@@ -27,11 +27,29 @@ PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 
 ## 分支与 PR
 
 - 分支建议：`pmXX/<function-id>-<slug>`；工程壳任务使用 `pmXX/<task>-<slug>`。
+- 一个正式任务只允许一个实现分支和一个 PR；不得为同一任务额外创建“评审记录”“最终版”“修复版”等旁支。需要修复时继续推送原 PR 分支，确需替换时先关闭旧 PR 并在 Issue 中记录继承关系。
 - PR 标题包含 PM 和 Function ID，例如 `[PM05][C10-F01] build VLESS inbound IR`。
 - PR 必须关联 Worker issue，并链接 PM tracking issue。
 - PR 描述写明变更、原因、完成证据、已知限制、临时变通和技术债。
 - PM 负责本领域普通 PR review 和合并；跨 PM 契约变更同时通知 provider/consumer PM。
 - Reviewer 只处理 ownership、共享架构、Wave 或全局契约冲突，不审批普通 PR。
+- 纯评审只在目标 PR 提交 Review/Comment，不创建分支。Reviewer 只有在确实产生必须合入主线的文档或修复时才创建分支，并必须同时创建对应 PR。
+
+## 分支生命周期与回收
+
+GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任务分支、以及在 tracking issue 明确记录阻塞原因的暂停分支。没有 Open PR、没有阻塞记录且未合入的分支属于孤儿分支。
+
+每个任务按以下状态闭环：
+
+1. **创建**：Issue 已存在；分支记录 Role、任务/Function IDs、基线 commit 和允许路径。
+2. **活动**：PM README 与 tracking issue 的 Active Worker/branch/PR 必须一致；同一 PM 只有一个 Active Worker。
+3. **评审**：评审直接落在原 PR；不得另开只保存评审文字的分支。
+4. **结束**：PR 合并或关闭后，同一轮更新 Issue/PM 状态并停止对应 Role Session。
+5. **回收**：合并后立即删除远端 head branch。干净的临时 worktree 和已合并本地分支同轮删除；存在未提交内容时禁止强删，必须在 tracking issue 记录文件、负责人和处理条件。
+
+仓库启用 GitHub `delete_branch_on_merge`。Supervisor 在每批 Zcode 启动前和合并后核对远端分支、Open PR、worktree 与 PM Active Worker，确保不存在无 PR、无 Issue、无负责人或任务已经结束的分支。Dependabot 等自动分支只在对应 PR Open 时保留。
+
+关闭但未合并的 PR 必须先确认唯一提交已被新 PR、Issue 说明或补丁证据接管，再删除分支；禁止用强删掩盖未交接工作。
 
 ## 合并与快速上线
 
@@ -45,3 +63,5 @@ PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 
 Supervisor 主要查看 Milestone、PM tracking issue、阻塞和跨 PM 契约 PR，不读取逐函数日志。无共享路径、未冻结契约或直接依赖冲突时，可同时运行 2–3 个 PM。
 
 Supervisor 每次检查进度时至少交叉核对：PM README/PLAN 状态、tracking issue、关联 PR diff、Function IDs、验证命令或运行证据。Issue 被关闭但代码未合并、PR 已合并但调用方未接入、只有自报百分比，均不视为能力完成。
+
+Supervisor 同时维护分支生命周期：新任务前检查孤儿分支，PR 结束后核对远端 head branch、对应 worktree、本地分支和 Role Session 是否完成回收。Supervisor 只判断全局状态和回收条件，不下沉代替 PM/Reviewer 做代码实现或逐行评审。
