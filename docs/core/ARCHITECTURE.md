@@ -84,7 +84,9 @@ Draft / Client / Template
 
 这些是协作边界，不是僵硬权限系统。需要修改共享契约时，相关 PM 先写清影响，普通变更可直接协作；只有全局冲突时再让 Reviewer 判断。
 
-PM 默认保持路径和状态隔离。确实不能完全拆开的共享 contract 允许 provider/consumer PM 直接沟通和共同评审，但必须指定一个落盘负责人；其他 PM 通过接口消费，避免多个 PM 同时修改同一共享文件。`bundle/manifest/apply-result` 属于 PM07/PM08 必须共同确认的共享契约。
+PM 默认保持路径和状态隔离。确实不能完全拆开的共享 contract 允许 provider/consumer PM 直接沟通和共同评审，但必须指定一个落盘负责人；其他 PM 通过接口消费，避免多个 PM 同时修改同一共享文件。
+
+`internal/contracts/bundle` 的唯一落盘负责人是 PM07，PM08 是评审方和消费者。PM07 必须在 PM08 开始 Bundle Apply 前先落盘最小 `manifest/apply-result` contract；该最小任务只冻结 schema/version、目标 Node/Slot、最终 Xray JSON、可选 `TrafficPolicyDocument` 和逐阶段 Apply result，不要求提前实现 Wave 3 的 Controller deployment 编排。后续 contract 变更仍由 PM07 落盘，PM08 提供 Node Apply 兼容性评审。
 
 `go.mod` 由 PM00 维护整体一致性，但其他 Go PM 可以为本领域加入必要的直接依赖，不需要等待专门审批；避免顺手升级无关依赖即可。`web/package.json` 由 PM16 维护。
 

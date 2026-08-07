@@ -45,6 +45,9 @@ PM 从 `docs/README.md` 到本文件，再到自己的 README；默认不读取�
 6. GitHub PM tracking issue 保存领域进度；Worker issue 默认对应一个 Function ID 或不可拆最小组，PR 必须关联两者并写明完成证据与技术债。
 7. 系统或权限操作需要特权时直接使用 root/`sudo -n`；不要把权限问题扩张成设计任务。
 8. Subagent 不是正式 Role，不受 Role 模型和新 Session 限制；PM 和 Worker 均可在自身任务范围内使用 Subagent，但不能借此改变 ownership。
+9. PM 默认隔离 owned paths 和状态生命周期。共享 contract 由一个 PM 唯一落盘，其他 PM 作为 reviewer/consumer；当前 Bundle contract 由 PM07 落盘、PM08 评审和消费。
+10. PM 负责持续更新自己 `docs/pm/PMxx/README.md` 的当前任务、已完成能力、阻塞和下游交接，并维护本 PM 的 Worker note/Issue/PR 对应关系；Worker 只更新自己的任务文件、实现和交接证据，不改写 PM ownership 或全局状态。
+11. PM 接受 Worker 完成时必须现场核对 diff、允许路径和验证输出，再更新 README/Issue；没有可复查证据的口头完成不计入进度。
 
 ## Worker 任务说明模板
 

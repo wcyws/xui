@@ -20,6 +20,7 @@
 - Transport/Security 最终渲染
 - SSH/部署
 - Web 表单
+- Traffic Policy/Binding 的保存、额度生命周期和 Node enforcement
 
 ## 输入与交付
 
@@ -28,6 +29,7 @@
 
 **主要交付：**
 - 定义 Xray Neutral IR、Inbound、Outbound 和协议组合校验；不连接 SSH。
+- `C12-F07` 仅在 Inbound 模型中表达可选 Traffic Policy 引用；引用指向 PM10 独立维护的策略状态，不保存额度、不修改 Draft。
 - 自有路径中的接口、实现、迁移和必要验证说明。
 - 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
 

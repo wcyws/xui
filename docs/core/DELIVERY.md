@@ -76,6 +76,7 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 ### 全局并发规则
 
 - Supervisor 同时激活 2–3 个 PM；Wave 表示依赖阶段，不表示同一 Wave 的全部 PM 必须同时启动。
+- PM 默认隔离 owned paths 和状态生命周期；共享 contract 必须只有一个落盘负责人，consumer/reviewer 不并发修改同一文件。
 - 并发前检查 owned paths、共享 contracts、`go.mod`、router、migration 与 provider/consumer 依赖；任何一项存在未解决交集时先冻结最小接口。
 - 每个 PM 仍只维护一个 Active Worker。不同 PM 的 Worker 可以并行，前提是不会修改同一文件或等待彼此尚未定义的契约。
 - Wave 1 推荐分批：PM00先建立最小共享 contracts；随后 PM01、PM05并行；PM16可作为第三个独立 PM建立前端壳。
@@ -108,6 +109,7 @@ Reviewer查看真实仓库、工具链和现有代码，建立 Git 基线，确�
 - PM02 与 PM03 对齐 `AuthMaterial` 和 SSH executor 接口；
 - PM05/PM06 提供 IR 和编译结果，PM17 做 Draft 预览，PM08 消费部署产物；
 - PM01 提供 Node command 注册方式，各 Node 领域实现自己的 handler。
+- PM07 在 PM08 开始 Bundle Apply 前提前落盘最小 `internal/contracts/bundle` contract；PM08 评审 Node Apply 语义并消费该 contract，不能自行维护第二份 Bundle 类型。PM07 的 Controller deployment 实现仍留在 Wave 3。
 
 ### Wave 3 — 部署、状态和核心 UI
 
@@ -149,8 +151,8 @@ Reviewer复核产品主链：
 | 用户能力 | 主要 PM 链路 | 边界说明 |
 |---|---|---|
 | 添加并接管 Node | PM16 UI → PM02 Node/Credential → PM03 SSH/Bootstrap → PM01 Node Platform → PM09 Snapshot | Node 不主动回连；Bootstrap 完成后通过 SSH/IPC 读取状态 |
-| 编辑并部署 Xray | PM16 UI → PM17 Draft/Revision → PM05 IR → PM06 Compiler → PM07 Controller Deployment → PM03 SSH → PM08 Node Slot/Apply | Web 不拼 JSON；Compiler 不连 SSH；Node 负责 A/B Slot 原子应用 |
-| 流量、配额和到期自治 | PM10 Counter/Quota/Enforcement → PM08 Xray runtime → PM09 Snapshot/Dashboard → PM16 UI | enforcement 在 Node 本地执行，Controller 只配置和展示 |
+| 编辑并部署 Xray | PM16 UI → PM17 Draft/Revision → PM05 IR → PM06 Compiler → PM07 Controller Deployment → PM03 SSH → PM08 Node Slot/Apply | Web 不拼 JSON；Compiler 不连 SSH；PM07 落盘共享 Bundle contract，PM08 评审并消费；Node 负责 A/B Slot 原子应用 |
+| 流量、配额和到期自治 | PM10 Policy/Counter/Quota/Enforcement → PM07 Bundle contract/Deployment → PM08 Apply/Xray runtime → PM09 Snapshot/Dashboard → PM16 UI | Traffic Policy 独立保存且不修改 Draft；enforcement 在 Node 本地执行 |
 | 域名和证书 | PM16 UI → PM12 Controller policy/Cloudflare → PM03 transport → PM12 Node ACME → PM08 Xray reload → PM09 status | 首次策略由中心 Push，续签由 Node 自治 |
 | DD/重装和恢复 | PM16 UI → PM14 Backup/DD plan → PM03 SSH/reconnect → PM01 Bootstrap foundation → PM08/PM12/PM10 恢复运行状态 | 破坏性动作仍由用户显式触发，但不增加额外治理系统 |
 | Template/Copy/Export | PM16 UI → PM15 Template/Export → PM04 Client → PM17 Draft → PM05/PM06 config semantics | Template 不自动覆盖已存在 Draft；导出保持静态/LAN 使用 |
@@ -196,5 +198,7 @@ Type/interface/DTO/command：
 - PM README：当前能力、当前任务、阻塞和下游交接。
 - Reviewer → Supervisor：全局拆分、依赖、Reference 和真实风险。
 - Supervisor → 用户：产品能力、关键决定、阻塞和下一步，不汇报逐函数流水账。
+- Worker → PM：Function IDs、commit/PR、实际修改路径、验证命令与结果、遗留项；PM 现场核对后才更新本领域进度。
+- PM → Supervisor：短证据包包含 branch/commit 或 PR、README 状态变化、可复查验证和跨 PM 交接。Supervisor 在 Wave/contract 边界抽查真实 Git 和关键测试，不以口头汇报代替完成证据。
 
 GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。

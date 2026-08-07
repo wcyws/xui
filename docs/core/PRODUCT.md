@@ -13,7 +13,7 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 
 ## P0 功能
 
-1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate、Traffic Policy、Slot。
+1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate、Slot；Traffic Policy/Binding 是独立状态，不属于 Draft。
 2. Protocol / Transport / Security 分层；VLESS Encryption 属于协议配置。
 3. P0 Inbound 仅包含 VLESS、Hysteria2；严格按原始 v2.0 快速上线，不在当前阶段扩张其他复杂协议。
 4. Outbound：Freedom、VLESS、Hysteria2、WireGuard/WARP、SOCKS5、HTTP、Blackhole。

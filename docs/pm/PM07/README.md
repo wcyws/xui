@@ -1,6 +1,7 @@
 # PM07 — Controller Deployment & Slot Planning
 
 - 建议波次：Wave 3
+- 前置契约里程碑：PM08 开始 Bundle Apply 前，提前落盘最小共享 Bundle contract
 - 范围规模：22 个 Function ID / 83 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
@@ -12,7 +13,7 @@
 ## 边界
 
 **负责：**
-- `internal/contracts/bundle`
+- `internal/contracts/bundle`（唯一落盘负责人）
 - `internal/controller/coreversions`
 - `internal/controller/deployment`
 - `internal/controller/httpapi/deployment`
@@ -30,15 +31,17 @@
 - PM03 SSH transport
 - PM17 revision contract
 - PM06 compiler
-- PM08 node deployment command contract
+- PM08 对 Bundle Apply 语义的评审；Wave 3 编排阶段再消费 PM08 node deployment command contract
 
 **主要交付：**
 - 实现版本发现、部署计划、Bundle、Push、Revision rollback 和 Controller Slot API。
+- 在 PM08 Bundle Apply 前先落盘最小 `manifest/apply-result` contract，包含 schema/version、目标 Node/Slot、最终 Xray JSON、可选 `TrafficPolicyDocument` 和逐阶段 Apply result。
 - 自有路径中的接口、实现、迁移和必要验证说明。
 - 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
 
 ## 开发分段
 
+0. **共享 Bundle contract** — 不新增 Function ID；PM07 落盘，PM08 评审，必须早于 PM08 的 N08 Apply 实现
 1. **Xray 版本与 Slot 计划** — C18-F01, C18-F02, C18-F03, C18-F04, C18-F05, C18-F06, C18-F07, C18-F08
 2. **部署编排与回滚** — C19-F01, C19-F02, C19-F03, C19-F04, C19-F05, C19-F06, C19-F07, C19-F08
 3. **Deployment/Slot REST adapters** — C02-F22, C02-F24, C02-F33, C02-F34, C02-F35, C02-F36
@@ -62,11 +65,12 @@
 - PM03 SSH transport
 - PM17 revision contract
 - PM06 compiler
-- PM08 node deployment command contract
+- 最小 Bundle contract 无需等待 PM08 实现；由 PM08 评审语义
+- Wave 3 deployment 编排依赖 PM08 node deployment command contract
 
 **主要调用方：** PM11(1)
 
-**主要被调用方：** PM00(12), PM03(6), PM17(6), PM06(1)
+**主要被调用方：** PM00(12), PM03(6), PM17(6), PM06(1), PM10(1)
 
 跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
 
@@ -81,9 +85,9 @@
 
 ## 建议起步
 
-1. `C18-F01` — `ListConfiguredXrayVersions()`
-2. `C18-F02` — `FetchOfficialVersionList()`
-3. `C18-F03` — `CreateSlotPlan(nodeID, slot, version)`
+1. `BUNDLE-CONTRACT` — 落盘最小 `manifest/apply-result`，邀请 PM08 评审；这是 PM08 Apply 的前置条件，不占 Function ID
+2. `C18-F01` — `ListConfiguredXrayVersions()`
+3. `C18-F02` — `FetchOfficialVersionList()`
 
 PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一个简短任务说明。任务完成后更新本文件的状态区。
 
@@ -101,4 +105,4 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前任务：无
 - 已完成能力：无
 - 阻塞/待协作：无
-- 建议第一项：`C18-F01`
+- 建议第一项：`BUNDLE-CONTRACT`

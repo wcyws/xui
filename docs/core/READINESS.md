@@ -1,6 +1,6 @@
 # 最终 Reviewer 全面沙盘结论
 
-> 历史说明：本文件记录 2026-08-06 文档沙盘。2026-08-07 的真实 Repository Intake 和新增用户要求发现了架构冲突，本文件的“全面通过”不再代表当前 readiness。当前结论以 `docs/core/REVIEW_2026-08-07.md` 和 `docs/core/STATUS.md` 为准。
+> 历史说明：本文件记录 2026-08-06 文档沙盘。2026-08-07 的真实 Repository Intake 曾发现三个 P0 架构冲突，现已按用户裁决落地；当前 readiness 以 `docs/core/REVIEW_2026-08-07.md` 和 `docs/core/STATUS.md` 为准。
 
 - 评审日期：2026-08-06
 - 评审角色：阶段性 Reviewer
@@ -215,7 +215,7 @@ PM00 先明确 Go module 和最小 result/error/task 契约，PM01、PM05 可并
 
 - PM02 先做 Credential 数据和安全引用，PM03 先做 Transport；连接测试后接；
 - PM17 先做 Draft/Revision Repository，Validation/Preview 后接 PM05/PM06；
-- PM08 先做 Slot Repository 和 Xray Process，Bundle Apply 后接 Compiler 产物。
+- PM08 先做 Slot Repository 和 Xray Process；Bundle Apply 后接 Compiler 产物，并必须等待 PM07 提前落盘的最小 Bundle contract。
 
 ### Wave 3
 
