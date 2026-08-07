@@ -81,6 +81,10 @@
 
 > 所有 Role 新任务必须开新 Session。Subagent 不是 Role，不受限制；Worker 也可以使用自己的 Subagent。Supervisor 新 Session 由用户创建，其他 Role 由上级 Role 根据指派创建。
 
+> 协议范围按照原始 v2.0，当前暂时只需要 VLESS 和 Hysteria2 两种 Inbound，不必过度复杂化。
+
+> 保持 PM 之间的隔离性；如果某部分无法完全切开，则相关 PM 可以共享这一部分并直接沟通。
+
 ---
 
 ## 项目目标和产品定位
@@ -506,6 +510,8 @@ PM 必须按产品领域和状态生命周期划分，而不是：
 - Telemetry 与 Traffic/Quota Enforcement 分开；
 - Repository 和 State 随业务领域归属；
 - 全部 Web UI 使用一个 PM，按里程碑恢复会话，避免四个微型 UI PM。
+- Traffic/Quota 使用独立策略状态，不修改 Xray Draft；部署时将 Traffic Policy 与编译后的 Xray 配置共同装入部署产物。
+- PM 默认隔离 owned paths 和状态生命周期；确实无法切开的共享 contract 允许相关 PM 共同讨论，但必须指定一个落盘负责人，其他 PM 作为 consumer/reviewer，避免同时修改同一文件。
 
 PM 数量不是同时运行的 Agent 数量。按 Wave 只激活当前需要的 PM。
 

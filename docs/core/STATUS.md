@@ -30,15 +30,15 @@
 
 ## 下一步
 
-1. 用户确认较宽协议/Transport 范围属于 P0 还是 post-P0；
-2. 修正 PM10 Traffic/Draft 冲突和 PM07/PM08 Bundle contract 所有权；
+1. 按用户裁决修正 PM10 Traffic/Draft Catalog：Traffic Policy 独立保存，不修改 Draft；
+2. 固定 PM07/PM08 共享 Bundle contract 的落盘负责人和协作接口；
 3. 补充状态权威矩阵、PM 函数过滤视图和首个纵向上线切片；
-4. 创建 Wave 1 Milestone 和 PM tracking issues；
+4. 创建 Wave 1 PM tracking issues；
 5. 按最多 2–3 个无冲突 PM 分批启动 Wave 1。
 
 ## 真实未完成项
 
-- Git baseline；
+- 产品代码 baseline；
 - Go/React 产品骨架；
 - 真实 Supervisor/Reviewer/PM/Worker 实施会话；
 - 编译、SQLite、SSH、Xray、浏览器和 Node 自治验证；
