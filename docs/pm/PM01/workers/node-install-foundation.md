@@ -167,3 +167,16 @@ unit 模板最小集：`xnode-agent.service`（`ExecStart` 指向 agent binary +
 - 工具链：`gofmt -l cmd/xnode/ internal/node/install/`、`go vet ./cmd/xnode/... ./internal/node/install/...`、`go test ./...`。
 - CLI smoke（不修改宿主）：`xnode version` 打印版本；`xnode bootstrap --dry-run` 用 temp 根打印检测/计划不写入宿主。changed-files 仅落在允许路径。
 - 依赖新增：Go 1.25.0（官方 tarball 安装到 `/usr/local/go`，软链 `/usr/local/bin/{go,gofmt}`）。无新增 Go 第三方依赖（仅标准库 + 内部 contracts）。
+
+## 完成证据（验证命令与真实结果）
+
+- `gofmt -l cmd/xnode/ internal/node/install/` → 空（干净）。
+- `go vet ./cmd/xnode/... ./internal/node/install/...` → 无输出（通过）。
+- `go test ./...` → `ok cmd/xnode` / `ok internal/node/install` / `ok internal/contracts/{bundle,errors,result}`（全绿）。
+- 新增 33 个测试，覆盖：每 Function 正常 + 失败路径与错误码（`errors.CodeOf`/`errors.Is`）；temp-dir `InitNode` 跑两次证幂等；fake runner 验证 `daemon-reload` 调用与失败停止点（`InitNode.units`/`node.daemon_reload_failed`）；目录失败停在 `InitNode.dirs`（含 `path`）；agent 缺失停在 `InitNode.agent`；Install/Upgrade 覆盖正常替换、输入不存在、复制失败、版本读取失败、升级失败保留旧 binary（swap-fail 回滚断言）；只读 `xnode detect` CLI smoke（不修改宿主）。
+- changed files 仅在允许路径（`cmd/xnode`、`internal/node/install`、`docs/pm/PM01`）；未改动 `go.mod` 与 `internal/contracts/**`。
+
+## 完成后
+
+- PR：#31 `[PM01][N00-F01..F06] Node install/bootstrap foundation`（`pm01/node-install-foundation` → `main`）。
+- 实现、测试、文档、PR 完成后暂停，等待独立 Zcode Reviewer。不自行合并，不启动 N01/N02/N03 或其他 PM01 任务。
