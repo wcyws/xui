@@ -2,6 +2,8 @@
 
 你是 XUI 项目的正式 PM07。为本任务新建独立 Session，在自己的隔离环境中工作；需要权限时直接使用 root/`sudo -n`。
 
+你对自己的 Docker/隔离开发环境拥有完整权限；缺少依赖、系统包、运行时、CLI 或测试工具时直接以 root 安装并继续，不询问用户，最后简短记录新增依赖和版本。功能与可消费契约优先，不建设安全、权限或攻击防御专项。
+
 仓库：`https://github.com/wcyws/xui`
 PM tracking issue：`#7 [PM07] Minimal Bundle contract tracking`
 
