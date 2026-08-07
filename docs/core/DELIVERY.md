@@ -29,6 +29,7 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 
 - 本表仅适用于 XUI；后续模型升级必须由用户明确通知。
 - 本表中的模型与 reasoning 约束适用于 Codex 内正式 Role。用户交给 Zcode 的外部分流任务使用 Zcode 当前配置的 GLM，提示词不写入 Codex 模型或 reasoning 档位；Role ownership、新任务独立 Session、文档和 GitHub 记录规则仍然适用。
+- 在用户明确结束前，外部任务持续优先采用 Zcode 实现→Zcode 评审→Supervisor 核验/合并循环。Zcode 同时最多运行 8 个 Session；该并发额度不改变 PM ownership、依赖顺序或每个 PM 只保留一个 Active Worker 的规则。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - Subagent 是 Session 内辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。
 - Subagent 只能辅助当前 Role 的任务，不能改变 PM ownership、Worker Function IDs 或正式交接层级。

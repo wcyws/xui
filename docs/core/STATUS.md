@@ -2,12 +2,12 @@
 
 - 活动文档版本：v3.6 P0 架构裁决落地版
 - 更新时间：2026-08-07
-- 当前阶段：首批 Zcode 实现已返回，进入合并前正式评审
+- 当前阶段：首批 Zcode 实现与评审已合并，进入 Wave 1 Controller 基础
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PM16 Web Foundation 与 PM07 Bundle contract 已在 PR 中，尚未合入 `main`
-- Active PM：PM16（PR #10 待 Reviewer）、PM07（PR #12 待 PM08 消费者评审）
-- Active Worker：PM16 `WEB-SCAFFOLD`、PM07 `BUNDLE-CONTRACT` 均已完成实现并进入评审
+- 产品代码：PM16 Web Foundation 与 PM07 Bundle contract 已合入 `main`
+- Active PM：无；下一项为 PM00 Controller Platform 基础
+- Active Worker：无
 - Reference 源码：尚未拉取；`reference_projects/` 仅有占位文件
 
 ## 已完成
@@ -31,15 +31,17 @@
 - 用户外部分流预留两个低交集 PM：PM16 `WEB-SCAFFOLD`（Issue #5）和 PM07 `BUNDLE-CONTRACT`（Issue #7）。Zcode 使用 GLM，因此对应提示词不携带 Codex 模型/reasoning 要求；Role ownership、独立 Session、文档和 GitHub 记录规则仍然适用。
 - Reviewer 架构更正 PR #8 已合入 `main`（merge commit `b6cb124`），PM07 `BUNDLE-CONTRACT` 的启动门禁已满足，可以从该 commit 或更新的 `main` 开始。
 - Zcode 已返回 PM16 PR #10 与 PM07 PR #12。Supervisor 已在隔离 worktree 独立复验：PM16 `npm ci`、`npm run typecheck`、`npm run build` 通过；PM07 使用 Go 1.25.0 执行 build、vet、test 通过，且 package imports 仅为 `encoding/json`、`errors`、`fmt`。
+- Zcode 对 PR #10 和 PR #12 的正式评审均为 APPROVE；两项已分别通过 merge commit `4d77d59` 与 `15bc653` 合入 `main`。
+- 用户指定持续采用 Zcode 实现→Zcode 评审→Supervisor 核验/合并模式，直到用户明确说结束；Zcode 可并发，最多 8 个 Session，同时继续遵守 PM 路径隔离、依赖顺序和单 PM 单 Active Worker。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 为 PM16 PR #10 启动独立 Reviewer Session，核对 Web Foundation 的规格、路径边界和可运行结果；
-2. 为 PM07 PR #12 启动 PM08 消费者评审 Session，只在 PR 留反馈，不直接修改 PM07-owned contract；
-3. 两条评审通过后分别合并；PM16 暂停至 Wave 3，PM07 contract 合并后解除 PM08 Bundle Apply 前置依赖；
-4. 合并完成并更新状态后，再选择下一批最多 2–3 个无冲突 PM，当前不抢跑新功能。
+1. 使用 Zcode 启动 PM00 的最小 Controller Platform contracts/scaffold 任务，保留现有 `go.mod` 和 PM07 Bundle contract；
+2. Zcode 返回 PR 后，另开 Zcode Reviewer Session 做规格与代码评审；
+3. PM00 common result/error contract 稳定并合入后，再并发 PM01 Node Foundation 与 PM05 Xray Domain 首个 Function Worker；
+4. 每轮最多并发 8 个 Zcode Session，但不得以并发绕过 provider/consumer 依赖或让同一 PM 同时维护多个 Active Worker。
 
 ## 真实未完成项
 

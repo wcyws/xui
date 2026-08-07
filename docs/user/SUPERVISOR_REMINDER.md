@@ -75,3 +75,4 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - 角色按权属更新持久文档和 GitHub 状态：Reviewer 只改本次全局判断影响的 core/catalog/route/PM 边界，PM 维护自己的 README/Worker tracking，Worker 维护任务实现与交接；Supervisor 用 commit/PR、实际路径、Function IDs 和验证输出核验进度，不接受无证据的口头完成。
 - Zcode 分流使用 PM16 `WEB-SCAFFOLD` 与 PM07 `BUNDLE-CONTRACT`，对应提示词在 `docs/prompts/`；它们路径低交集，但仍必须从最新 main 新建正式 PM Session。Zcode 使用用户配置的 GLM，两份提示词不得写入 Codex 模型或 reasoning 档位；Codex 内正式 Role 的固定模型规则不变。
 - Zcode 返回后先由 Supervisor 复验真实命令，再按职责进入正式评审：PM16 实现交 Reviewer，PM07 共享 contract 交 PM08 做消费者语义确认；未通过前不继续启动后续功能。
+- 在用户明确说结束前，持续优先使用 Zcode 完成“实现→独立 Zcode 评审→Supervisor 证据核验与合并”；Zcode 可并发，最多 8 个 Session。并发不能破坏 PM 隔离、provider/consumer 依赖或单 PM 单 Active Worker。
