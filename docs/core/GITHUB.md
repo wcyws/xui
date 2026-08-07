@@ -43,3 +43,5 @@ PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 
 ## Supervisor 视图
 
 Supervisor 主要查看 Milestone、PM tracking issue、阻塞和跨 PM 契约 PR，不读取逐函数日志。无共享路径、未冻结契约或直接依赖冲突时，可同时运行 2–3 个 PM。
+
+Supervisor 每次检查进度时至少交叉核对：PM README/PLAN 状态、tracking issue、关联 PR diff、Function IDs、验证命令或运行证据。Issue 被关闭但代码未合并、PR 已合并但调用方未接入、只有自报百分比，均不视为能力完成。

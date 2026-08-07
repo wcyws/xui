@@ -25,20 +25,21 @@
 - 最终阶段性 Reviewer 全面沙盘。
 - 用户新增的对话记录、防漂移、功能优先、root 开发、PM 并发和 GitHub Issue/PR 要求已进入正式文档。
 - XUI Role 模型与 Session 层级已固定：Supervisor/Reviewer/PM 使用 `gpt-5.6-sol medium`，Worker 使用 `gpt-5.6-luna max`；正式 Role 每个新任务必须新建 Session，Subagent 不按 Role 管理。
+- 用户外部分流预留两个低交集 PM：PM16 `WEB-SCAFFOLD`（Issue #5）和 PM07 `BUNDLE-CONTRACT`（Issue #7）；均须等待各自启动条件并遵守正式 Role 规则。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 用户确认较宽协议/Transport 范围属于 P0 还是 post-P0；
-2. 修正 PM10 Traffic/Draft 冲突和 PM07/PM08 Bundle contract 所有权；
+1. 按用户裁决修正 PM10 Traffic/Draft Catalog：Traffic Policy 独立保存，不修改 Draft；
+2. 固定 PM07/PM08 共享 Bundle contract 的落盘负责人和协作接口；
 3. 补充状态权威矩阵、PM 函数过滤视图和首个纵向上线切片；
-4. 创建 Wave 1 Milestone 和 PM tracking issues；
+4. 创建 Wave 1 PM tracking issues；
 5. 按最多 2–3 个无冲突 PM 分批启动 Wave 1。
 
 ## 真实未完成项
 
-- Git baseline；
+- 产品代码 baseline；
 - Go/React 产品骨架；
 - 真实 Supervisor/Reviewer/PM/Worker 实施会话；
 - 编译、SQLite、SSH、Xray、浏览器和 Node 自治验证；

@@ -23,6 +23,7 @@ Supervisor 是长期、轻量、唯一直接面向用户的角色。
 6. 每次只并发协调 2–3 个不存在共享路径、未冻结契约或直接依赖冲突的 PM。
 7. 通过 GitHub Milestone 和 PM tracking issue 查看高层进度；不跟踪逐函数流水账。
 8. 为每个新的 Reviewer 或 PM 任务创建独立 Session，并显式指定 `gpt-5.6-sol`、reasoning `medium`。
+9. 通过 PM 文档、tracking issue、PR diff、Function IDs 和验证证据交叉核对进度；不接受只有百分比或口头“完成”。
 
 ## 不承担
 

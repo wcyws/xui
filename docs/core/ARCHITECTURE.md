@@ -73,6 +73,7 @@ Draft / Client / Template
 - REST DTO 由后端提供方定义并给出示例；PM16 在 `web/src/api` 或对应 feature 中维护 TypeScript 类型。初期不要求引入 OpenAPI/codegen。
 - Compiler 不连接 SSH。
 - Traffic 不修改 Draft。
+- Traffic/Quota 维护独立策略状态并生成 `TrafficPolicyDocument`；deployment bundle 可以同时携带最终 Xray JSON 与 Traffic Policy，但 Traffic 模块不得调用 Draft patch 接口。
 - Template 更新不自动覆盖已有 Node Draft。
 
 ### 5. 适配器使用注册方式降低争用
@@ -82,6 +83,8 @@ Draft / Client / Template
 - 领域代码通过小型注册函数接入，不把所有路由和 command 写进一个共享大文件。
 
 这些是协作边界，不是僵硬权限系统。需要修改共享契约时，相关 PM 先写清影响，普通变更可直接协作；只有全局冲突时再让 Reviewer 判断。
+
+PM 默认保持路径和状态隔离。确实不能完全拆开的共享 contract 允许 provider/consumer PM 直接沟通和共同评审，但必须指定一个落盘负责人；其他 PM 通过接口消费，避免多个 PM 同时修改同一共享文件。`bundle/manifest/apply-result` 属于 PM07/PM08 必须共同确认的共享契约。
 
 `go.mod` 由 PM00 维护整体一致性，但其他 Go PM 可以为本领域加入必要的直接依赖，不需要等待专门审批；避免顺手升级无关依赖即可。`web/package.json` 由 PM16 维护。
 

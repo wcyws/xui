@@ -15,7 +15,7 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 
 1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate、Traffic Policy、Slot。
 2. Protocol / Transport / Security 分层；VLESS Encryption 属于协议配置。
-3. Inbound：VLESS、Hysteria2。
+3. P0 Inbound 仅包含 VLESS、Hysteria2；严格按原始 v2.0 快速上线，不在当前阶段扩张其他复杂协议。
 4. Outbound：Freedom、VLESS、Hysteria2、WireGuard/WARP、SOCKS5、HTTP、Blackhole。
 5. Transport：RAW、XHTTP、WebSocket、gRPC、Hysteria Transport。
 6. Security：None、TLS、REALITY；覆盖 Sockopt、Happy Eyeballs、FinalMask、QUIC Params、XMUX、Mux/XUDP。
@@ -40,6 +40,7 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 - Compiler 不连接 SSH。
 - Node 模块不得依赖 Controller。
 - Traffic 不修改 Draft。
+- Node/Inbound/Client 的额度和到期策略由独立 Traffic Policy/Binding 状态维护；部署时与 Xray 配置一起下发，但不回写 Draft。
 - Template 更新不自动覆盖 Node Draft。
 - 中心 Push 覆盖节点手工配置，不做反向合并。
 - 配额、到期和证书续签不得依赖 Controller 在线。
