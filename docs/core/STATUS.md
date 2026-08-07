@@ -6,8 +6,8 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PM16 Web Foundation 与 PM07 Bundle contract 已合入 `main`
-- Active PM：无；下一项为 PM00 Controller Platform 基础
-- Active Worker：无
+- Active PM：PM00（tracking Issue #17）
+- Active Worker：`COMMON-RESULT-ERROR`（Issue #18，branch `pm00/common-result-error`，PR #19）
 - Reference 源码：尚未拉取；`reference_projects/` 仅有占位文件
 
 ## 已完成
@@ -33,6 +33,7 @@
 - Zcode 已返回 PM16 PR #10 与 PM07 PR #12。Supervisor 已在隔离 worktree 独立复验：PM16 `npm ci`、`npm run typecheck`、`npm run build` 通过；PM07 使用 Go 1.25.0 执行 build、vet、test 通过，且 package imports 仅为 `encoding/json`、`errors`、`fmt`。
 - Zcode 对 PR #10 和 PR #12 的正式评审均为 APPROVE；两项已分别通过 merge commit `4d77d59` 与 `15bc653` 合入 `main`。
 - 用户指定持续采用 Zcode 实现→Zcode 评审→Supervisor 核验/合并模式，直到用户明确说结束；Zcode 可并发，最多 8 个 Session，同时继续遵守 PM 路径隔离、依赖顺序和单 PM 单 Active Worker。
+- 分支泛滥确认为框架缺口：旧规则只约束创建，没有规定结束后的回收。现已补充一任务一分支一 PR、纯评审不建分支、合并后同轮删除远端 head、干净 worktree/本地分支回收、脏 worktree登记阻塞，以及每批 Zcode 前后由 Supervisor 做孤儿分支审计。
 
 完整结论见 `docs/core/READINESS.md`。
 

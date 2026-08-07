@@ -207,7 +207,7 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 
 ## Role 文档更新责任
 
-- Supervisor：用户新增/纠正同轮更新 `USER_DIALOGUE.md`、`SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`；只维护产品方向、全局状态、并发与阻塞。
+- Supervisor：用户新增/纠正同轮更新 `USER_DIALOGUE.md`、`SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`；只维护产品方向、全局状态、并发、阻塞和分支生命周期，不下沉代替 PM/Reviewer 做实现或逐行评审。
 - Reviewer：每个阶段性任务更新受影响的 core 架构/评审/状态文档和 GitHub architecture issue；不修改无关 PM 日常状态。结论、证据和遗留风险写清后退出。
 - PM：每完成或接收一个 Worker，更新自己的 README/PLAN/函数视图、PM tracking issue、Active Worker/branch/PR、已完成能力、阻塞、接口交接和技术债；不得修改其他 PM 的状态记录。
 - Worker：维护自己的 Worker note、Function Issue 和 PR 证据；不改全局架构、ownership 或其他 PM 文档。完成后向 PM 返回代码、验证、未完成项和风险。
@@ -222,4 +222,5 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 3. 对照 PR diff、Function IDs 和验证证据确认真实完成度；
 4. 检查 provider/consumer 交接是否已经被实际调用方消费，而不是只定义空接口；
 5. 出现 ownership、共享状态、Wave 或产品范围冲突时，新建阶段性 Reviewer Session；
-6. 每个 Wave 结束验证可运行的端到端用户能力，不以函数数量或 PR 数量代替产品进度。
+6. 每批任务启动前和 PR 结束后核对 Open PR、远端分支、worktree、本地分支与 Active Worker；合并分支同轮回收，脏 worktree 只登记阻塞、不强删；
+7. 每个 Wave 结束验证可运行的端到端用户能力，不以函数数量或 PR 数量代替产品进度。

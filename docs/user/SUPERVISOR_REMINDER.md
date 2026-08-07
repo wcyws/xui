@@ -76,3 +76,4 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - Zcode 分流使用 PM16 `WEB-SCAFFOLD` 与 PM07 `BUNDLE-CONTRACT`，对应提示词在 `docs/prompts/`；它们路径低交集，但仍必须从最新 main 新建正式 PM Session。Zcode 使用用户配置的 GLM，两份提示词不得写入 Codex 模型或 reasoning 档位；Codex 内正式 Role 的固定模型规则不变。
 - Zcode 返回后先由 Supervisor 复验真实命令，再按职责进入正式评审：PM16 实现交 Reviewer，PM07 共享 contract 交 PM08 做消费者语义确认；未通过前不继续启动后续功能。
 - 在用户明确说结束前，持续优先使用 Zcode 完成“实现→独立 Zcode 评审→Supervisor 证据核验与合并”；Zcode 可并发，最多 8 个 Session。并发不能破坏 PM 隔离、provider/consumer 依赖或单 PM 单 Active Worker。
+- Supervisor 负责分支生命周期而不是逐行代码工作：一任务一分支一 PR，纯评审直接写目标 PR；每批 Zcode 前检查孤儿分支，PR 合并/关闭后同轮回收远端 head、干净 worktree 和本地分支。脏 worktree 禁止强删，记录负责人和处理条件。
