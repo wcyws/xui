@@ -85,7 +85,7 @@
 
 > 保持 PM 之间的隔离性；如果某部分无法完全切开，则相关 PM 可以共享这一部分并直接沟通。
 
-> Reviewer、PM、Worker 的职责边界必须清晰，各自更新自己权属范围文档并按规则执行。Supervisor 要能交互验证真实项目进度并统管全局，不能只听口头汇报。
+> Reviewer、PM、Worker 必须按清晰的职责边界更新各自权属文档并遵守路由；Supervisor 要通过实际 Git/PR、修改路径、Function IDs 和验证命令交互核验真实项目进度并统管全局，不能只接受口头完成汇报。
 
 > 可以额外分配两个交集简单的 PM，由用户交给 Zcode 开发以分流 token 消耗；正式 PM 仍遵守 XUI 模型、Session、文档和 GitHub 规则。
 

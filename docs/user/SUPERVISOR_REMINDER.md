@@ -72,5 +72,5 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - P0 严格按原始 v2.0，仅实现 VLESS、Hysteria2 两种 Inbound，不扩张复杂协议。
 - Traffic/Quota 使用独立策略状态，不修改 Draft；部署时与 Xray 配置共同下发。
 - PM 默认隔离；切不开的共享 contract 允许相关 PM 沟通和共同评审，但必须指定一个落盘负责人。
-- Reviewer/PM/Worker 必须各自更新权属范围内的正式文档和 GitHub 状态。Supervisor 通过文档、Issue、PR diff、Function IDs 和验证证据交叉核对，不依赖口头进度。
+- 角色按权属更新持久文档和 GitHub 状态：Reviewer 只改本次全局判断影响的 core/catalog/route/PM 边界，PM 维护自己的 README/Worker tracking，Worker 维护任务实现与交接；Supervisor 用 commit/PR、实际路径、Function IDs 和验证输出核验进度，不接受无证据的口头完成。
 - Zcode 分流使用 PM16 `WEB-SCAFFOLD` 与 PM07 `BUNDLE-CONTRACT`，对应提示词在 `docs/prompts/`；它们路径低交集，但仍必须从最新 main 新建正式 PM Session。

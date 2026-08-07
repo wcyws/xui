@@ -454,7 +454,8 @@
   - PM03 SSH transport
   - PM17 revision contract
   - PM06 compiler
-  - PM08 node deployment command contract
+  - PM08 Bundle Apply semantic review
+  - PM08 node deployment command contract (Wave 3 orchestration only)
   references:
   - XTLS/Xray-install
   - XTLS/Xray-core
@@ -463,6 +464,11 @@
   - C18-F01
   - C18-F02
   - C18-F03
+  dependency_phases:
+    contract_bootstrap:
+    - PM07 lands minimal bundle manifest/apply-result before PM08 Apply
+    deployment_integration:
+    - PM08 node deployment command contract
 - pm: PM08
   title: Node Xray, Slots & Deployment Apply
   outcome: 实现节点 Xray 进程、Slot A/B、Slot Repository、Bundle Apply 和 deployment IPC。
@@ -520,6 +526,7 @@
   - PM01 node platform/state core
   - PM05 IR types
   - PM06 compiler output contract
+  - PM07 minimal bundle contract
   references:
   - XTLS/Xray-core
   - XTLS/Xray-install
@@ -533,6 +540,7 @@
     - PM01 node state core
     apply_integration:
     - PM06 compiler output contract
+    - PM07 minimal bundle contract
 - pm: PM09
   title: Telemetry, Events & Dashboard Read Models
   outcome: 建立 Node 指标/事件/状态导出、Controller snapshot 持久化与解析、Dashboard read model。
@@ -674,6 +682,8 @@
   owned_paths:
   - internal/controller/traffic
   - internal/controller/httpapi/traffic
+  - internal/controller/store/traffic
+  - migrations/controller/traffic
   - internal/node/traffic
   - internal/node/quota
   - internal/node/ipc/traffic
@@ -685,6 +695,7 @@
   - PM04 client contract
   - PM08 Xray runtime control
   - PM09 snapshot/event contracts
+  - PM07 bundle contract for deployment document integration
   references:
   - XTLS/Xray-core
   - MHSanaei/3x-ui

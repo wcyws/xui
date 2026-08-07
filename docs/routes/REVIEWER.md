@@ -56,4 +56,4 @@ Reference 动作：
 
 Reviewer 发布结论后退出。日常实现、Worker review 和本领域集成由 PM 负责。
 
-Reviewer 必须把结论同步到受影响的 core/评审/状态文档和 GitHub architecture issue，并附一致性或运行证据；不接管 PM 日常 README，也不以口头判断替代实际 diff。
+Reviewer 只更新本次全局判断直接影响的 `docs/core/`、`docs/catalog/`、角色路由、相关 PM 边界和 GitHub architecture issue；不代替 PM 维护日常进度，也不直接管理 Worker。结论必须附当前 Git/文件/一致性或运行证据，不能只复述旧沙盘、口头判断或 Agent 自报状态。

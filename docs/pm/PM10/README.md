@@ -14,6 +14,8 @@
 **负责：**
 - `internal/controller/traffic`
 - `internal/controller/httpapi/traffic`
+- `internal/controller/store/traffic`
+- `migrations/controller/traffic`
 - `internal/node/traffic`
 - `internal/node/quota`
 - `internal/node/ipc/traffic`
@@ -36,6 +38,8 @@
 
 **主要交付：**
 - 实现 Controller traffic policy/view、Node counters、流量采集、配额/到期判定和本地 enforcement。
+- 独立保存 Node/Inbound/Client Traffic Policy/Binding；setter 不调用 Draft 服务，`BuildTrafficPolicyBundle` 从独立策略状态生成部署文档。
+- 向 PM07 交付 `TrafficPolicyDocument`；PM07 将其作为 Bundle 的可选组成部分，PM08 Apply 后不得清零既有 usage。
 - 自有路径中的接口、实现、迁移和必要验证说明。
 - 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
 
@@ -69,10 +73,11 @@
 - PM04 client contract
 - PM08 Xray runtime control
 - PM09 snapshot/event contracts
+- PM07 Bundle contract（仅部署文档接入阶段）
 
-**主要调用方：** PM01(4), PM09(1)
+**主要调用方：** PM01(4), PM07(1), PM09(1)
 
-**主要被调用方：** PM00(10), PM08(5), PM17(4), PM09(3), PM03(3)
+**主要被调用方：** PM00(10), PM08(5), PM09(3), PM03(3), PM04(1)
 
 跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
 
@@ -81,6 +86,9 @@
 - Counter Repository、stat name 解析和 delta 计算可以先独立实现。
 - 配额/到期执行接 PM08 的运行时控制。
 - Controller 聚合视图再接 PM09 的 Snapshot/Event DTO；PM09 未完成不阻塞前两段。
+- Controller Traffic Policy/Binding 使用自有 repository/migration；不得通过 PM17 `PatchDraft` 或 PM04 binding setter 间接保存。
+- `BuildTrafficPolicyBundle` 读取独立策略状态和 PM04 的只读 Node Client 视图，交给 PM07 deployment；不读取或修改 Draft。
+- `C23-F08` 是 Client traffic reset 的唯一副作用执行者；PM04 `C09-F09` 最多构造目标明确的 request DTO，不得直接 reset。
 ## Reference 提示
 
 | 功能问题 | 项目 | 参考内容 |

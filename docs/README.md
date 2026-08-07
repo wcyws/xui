@@ -26,7 +26,7 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 
 ## 当前状态
 
-读取 [`core/STATUS.md`](core/STATUS.md)。最终阶段性 Reviewer 沙盘见 [`core/READINESS.md`](core/READINESS.md)。目前产品代码尚未创建，下一步是 Repository Intake，然后按 [`core/DELIVERY.md`](core/DELIVERY.md) 的 Wave 开始实现。
+读取 [`core/STATUS.md`](core/STATUS.md)。早期阶段性 Reviewer 沙盘见 [`core/READINESS.md`](core/READINESS.md)，Repository Intake 与 P0 裁决见 [`core/REVIEW_2026-08-07.md`](core/REVIEW_2026-08-07.md)。目前产品代码尚未创建，下一步按 [`core/DELIVERY.md`](core/DELIVERY.md) 准备 Wave 1。
 
 ## 运行约定
 
