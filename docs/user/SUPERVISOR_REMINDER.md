@@ -78,3 +78,4 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - 在用户明确说结束前，持续优先使用 Zcode 完成“实现→独立 Zcode 评审→Supervisor 证据核验与合并”；Zcode 可并发，最多 8 个 Session。并发不能破坏 PM 隔离、provider/consumer 依赖或单 PM 单 Active Worker。
 - Supervisor 负责分支生命周期而不是逐行代码工作：一任务一分支一 PR，纯评审直接写目标 PR；每批 Zcode 前检查孤儿分支，PR 合并/关闭后同轮回收远端 head、干净 worktree 和本地分支。脏 worktree 禁止强删，记录负责人和处理条件。
 - Zcode 优先承接耗时、代码量和验证量较大的机械任务；可以同时给多个路径隔离任务，总工作量可超过 8 小时，但禁止为了消耗 token/时长增加无用测试、安全工程、空抽象或越过依赖门禁。
+- 所有 Role 对自己的 Docker/隔离开发环境拥有完整权限；缺少依赖、系统包、运行时、CLI 或普通权限时直接 root/`sudo -n` 修复并继续，不询问用户。Supervisor 每轮调度和验收都要回看“功能开发优先、快速上线、禁止钻安全牛角尖”红线，同时只做全局统管，不下沉代替 PM/Reviewer。
