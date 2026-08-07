@@ -1,0 +1,58 @@
+/**
+ * The swappable data-access boundary for XUI web.
+ *
+ * The UI talks ONLY to an `ApiClient`. Today the default provider is the mock
+ * implementation (`mockApiClient`); a real REST implementation can later be
+ * supplied through `ApiProvider` without changing any component.
+ *
+ * Design rules:
+ *  - Every method returns a `Result<T>`. No method throws for expected
+ *    failures; all failures surface as a structured `ApiError`.
+ *  - Read methods are async to model real I/O.
+ *  - "Observable" Task accessors (`watchTask`) return an unsubscribe function
+ *    so subscribers can simulate streaming phase/log updates from the mock.
+ */
+
+import type { Result } from './errors';
+import type {
+  DashboardSummary,
+  NodeDetail,
+  NodeSummary,
+  Task,
+  TaskLogEntry,
+  XrayConfigSnapshot,
+} from './types';
+
+/** Observer for streaming Task updates (phases + appended log lines). */
+export interface TaskObserver {
+  /** Called whenever the task's phases or state change. */
+  onTask: (task: Task) => void;
+  /** Called for each newly appended log line (after onTask for the same tick). */
+  onLog?: (entry: TaskLogEntry) => void;
+}
+
+export interface ApiClient {
+  readonly kind: 'mock' | 'rest';
+
+  // --- Dashboard ---
+  getDashboardSummary(): Promise<Result<DashboardSummary>>;
+
+  // --- Nodes ---
+  listNodes(): Promise<Result<NodeSummary[]>>;
+  getNode(id: string): Promise<Result<NodeDetail>>;
+  getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>>;
+
+  // --- Tasks ---
+  listTasks(): Promise<Result<Task[]>>;
+  getTask(id: string): Promise<Result<Task>>;
+  /** Subscribe to observable Task updates. Returns an unsubscribe function. */
+  watchTask(id: string, observer: TaskObserver): () => void;
+}
+
+/**
+ * Type guard helpers so consumers can narrow `Result` ergonomically. Exported
+ * for tests and components that prefer function-style checks.
+ */
+export const isOk = <T>(r: Result<T>): r is { ok: true; value: T } => r.ok;
+export const isErr = <T>(r: Result<T>): r is { ok: false; error: import('./errors').ApiError } =>
+  !r.ok;
