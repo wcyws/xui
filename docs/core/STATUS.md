@@ -28,7 +28,8 @@
 - P0 Inbound 仅为 VLESS/Hysteria2；Traffic Policy/Binding 独立保存且不修改 Draft。
 - PM 默认隔离；`internal/contracts/bundle` 由 PM07 唯一落盘，PM08 评审并消费，最小 contract 必须早于 PM08 Bundle Apply。
 - 角色状态闭环已明确：Reviewer/PM/Worker 各自更新权属文档，Supervisor 通过 Git/PR、修改路径和验证命令抽查真实进度。
-- 用户外部分流预留两个低交集 PM：PM16 `WEB-SCAFFOLD`（Issue #5）和 PM07 `BUNDLE-CONTRACT`（Issue #7）；均须等待各自启动条件并遵守正式 Role 规则。
+- 用户外部分流预留两个低交集 PM：PM16 `WEB-SCAFFOLD`（Issue #5）和 PM07 `BUNDLE-CONTRACT`（Issue #7）。Zcode 使用 GLM，因此对应提示词不携带 Codex 模型/reasoning 要求；Role ownership、独立 Session、文档和 GitHub 记录规则仍然适用。
+- Reviewer 架构更正 PR #8 已合入 `main`（merge commit `b6cb124`），PM07 `BUNDLE-CONTRACT` 的启动门禁已满足，可以从该 commit 或更新的 `main` 开始。
 
 完整结论见 `docs/core/READINESS.md`。
 
