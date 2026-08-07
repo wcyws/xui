@@ -34,15 +34,16 @@
 - Zcode 对 PR #10 和 PR #12 的正式评审均为 APPROVE；两项已分别通过 merge commit `4d77d59` 与 `15bc653` 合入 `main`。
 - 用户指定持续采用 Zcode 实现→Zcode 评审→Supervisor 核验/合并模式，直到用户明确说结束；Zcode 可并发，最多 8 个 Session，同时继续遵守 PM 路径隔离、依赖顺序和单 PM 单 Active Worker。
 - 分支泛滥确认为框架缺口：旧规则只约束创建，没有规定结束后的回收。现已补充一任务一分支一 PR、纯评审不建分支、合并后同轮删除远端 head、干净 worktree/本地分支回收、脏 worktree登记阻塞，以及每批 Zcode 前后由 Supervisor 做孤儿分支审计。
+- 用户要求下一批优先交给 Zcode 承担耗 token/耗时但不需要复杂架构推理的有效工作。已准备 PR #19 Reviewer 提示词；通过后并发 PM00 C02-F02/F03/F04、PM01 N00-F01..F06、PM05 C11-F01/F02/F03/F05，三个任务路径隔离，预计总工作量超过 8 小时。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 使用 Zcode 启动 PM00 的最小 Controller Platform contracts/scaffold 任务，保留现有 `go.mod` 和 PM07 Bundle contract；
-2. Zcode 返回 PR 后，另开 Zcode Reviewer Session 做规格与代码评审；
-3. PM00 common result/error contract 稳定并合入后，再并发 PM01 Node Foundation 与 PM05 Xray Domain 首个 Function Worker；
-4. 每轮最多并发 8 个 Zcode Session，但不得以并发绕过 provider/consumer 依赖或让同一 PM 同时维护多个 Active Worker。
+1. 使用 `docs/prompts/ZCODE_REVIEW_PM00_COMMON_RESULT_ERROR.md` 独立评审 PR #19；
+2. PR #19 APPROVE 并合入后，同时启动 Issue #23、#24、#25 对应的三个 Zcode 实现 Session；
+3. 每个实现返回后分别使用新的 Zcode Reviewer Session，评审直接落在原 PR，不创建评审分支；
+4. 继续遵守最多 8 个 Zcode Session、PM 路径隔离、依赖门禁和单 PM 单 Active Worker。
 
 ## 真实未完成项
 
