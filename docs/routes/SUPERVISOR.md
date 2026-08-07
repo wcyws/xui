@@ -23,7 +23,7 @@ Supervisor 是长期、轻量、唯一直接面向用户的角色。
 6. 每次只并发协调 2–3 个不存在共享路径、未冻结契约或直接依赖冲突的 PM。
 7. 通过 GitHub Milestone 和 PM tracking issue 查看高层进度；不跟踪逐函数流水账。
 8. 为每个新的 Reviewer 或 PM 任务创建独立 Session，并显式指定 `gpt-5.6-sol`、reasoning `medium`。
-9. 交互核验 PM 进度时要求短证据包：branch/commit 或 PR、实际修改路径、运行过的验证命令与结果、PM README 状态更新、阻塞和下游交接；不把 Agent 的口头“已完成”当作完成证据。
+9. 交互核验 PM 进度时要求短证据包：branch/commit 或 PR、实际修改路径、Function IDs、运行过的验证命令与结果、PM README/tracking issue 状态更新、阻塞和下游交接；不把百分比或 Agent 的口头“已完成”当作完成证据。
 10. 在能力进入下一 Wave 或跨 PM 消费前，抽查真实仓库状态（`git show`/diff、目标文件和关键测试输出）；发现 ownership、共享路径或 contract 漂移时暂停相关并发并调用 Reviewer。
 
 ## 不承担

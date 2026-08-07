@@ -20,6 +20,7 @@
 **不负责：**
 - Draft/Revision 生命周期
 - Xray JSON 编译
+- Traffic Policy/Quota 的保存、额度/到期/reset 生命周期
 - Node 本地配额执行
 
 ## 输入与交付
@@ -30,6 +31,7 @@
 
 **主要交付：**
 - 实现全局 Client、节点绑定及 Client Repository/REST adapters。
+- Client Binding 只维护 ClientRef、Inbound 关联和 enabled 等非 Traffic 字段；quota/expiry/reset 的执行请求必须交给 PM10，PM04 不把这些字段写入 Draft。`C09-F09` 只构造 reset request DTO，不执行 reset。
 - 自有路径中的接口、实现、迁移和必要验证说明。
 - 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
 
