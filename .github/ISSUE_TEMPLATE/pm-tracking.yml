@@ -1,0 +1,34 @@
+name: PM tracking
+description: Track one XUI PM domain across its active wave or milestone.
+title: "[PMxx] "
+labels:
+  - pm-tracking
+body:
+  - type: input
+    id: pm
+    attributes:
+      label: PM
+      placeholder: PM00
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and durable docs
+      description: Link the PM README/PLAN and summarize owned capability and paths.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Current capability, active worker, and blockers
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Provider/consumer contracts and downstream handoff
+  - type: textarea
+    id: debt
+    attributes:
+      label: Workarounds and technical debt

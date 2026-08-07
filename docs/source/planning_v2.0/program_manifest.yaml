@@ -1,0 +1,503 @@
+program_id: xpanel-v2
+spec_version: '2.0'
+date: '2026-08-06'
+status: Ready
+authority_order:
+- latest_user_decision
+- requirements_baseline
+- product_spec
+- function_contract_catalog
+- pm_lane_decision
+- worker_detail
+risk_appetite: functional_correctness_over_low_probability_hardening
+roles:
+  global_agent:
+    writer: docs/spec, coord/program, program integration
+    functions:
+    - G-F01
+    - G-F02
+    - G-F03
+    - G-F04
+    - G-F05
+    - G-F06
+    - G-F07
+    - G-F08
+    - G-F09
+    - G-F10
+    - G-F11
+    - G-F12
+    - G-F13
+    - G-F14
+    - G-F15
+    - G-F16
+    - G-F17
+    - G-F18
+    - G-F19
+    - G-F20
+    - G-F21
+    - G-F22
+    - G-F23
+    - G-F24
+    - G-F25
+    - G-F26
+    - G-F27
+    - G-F28
+    - G-F29
+    - G-F30
+  pm_agent:
+    writer: one lane integration target
+    functions:
+    - P-F01
+    - P-F02
+    - P-F03
+    - P-F04
+    - P-F05
+    - P-F06
+    - P-F07
+    - P-F08
+    - P-F09
+    - P-F10
+    - P-F11
+    - P-F12
+    - P-F13
+    - P-F14
+    - P-F15
+    - P-F16
+    - P-F17
+    - P-F18
+    - P-F19
+    - P-F20
+    - P-F21
+    - P-F22
+    - P-F23
+    - P-F24
+    - P-F25
+    - P-F26
+    - P-F27
+    - P-F28
+    - P-F29
+    - P-F30
+    - P-F31
+  worker_agent:
+    writer: one isolated candidate only
+    functions:
+    - W-F01
+    - W-F02
+    - W-F03
+    - W-F04
+    - W-F05
+    - W-F06
+    - W-F07
+    - W-F08
+    - W-F09
+    - W-F10
+    - W-F11
+    - W-F12
+    - W-F13
+    - W-F14
+    - W-F15
+metrics:
+  requirements: 58
+  modules: 43
+  functions: 541
+  function_points: 1598
+  direct_call_edges: 641
+  module_edges: 113
+  pm_lanes: 8
+  worker_packages: 55
+  http_routes: 68
+  node_commands: 17
+  module_graph_acyclic: true
+pm_lanes:
+  PM00:
+    name: Platform, Contracts & Control Runtime
+    modules:
+    - C00
+    - C01
+    - C02
+    - C06
+    - N02
+    - N03
+    integration_target: integration/pm00-platform
+    summary: Controller bootstrap, persistence, HTTP/event transport, task engine,
+      node IPC contracts and node local state.
+    depends_on: []
+    metrics:
+      modules: 6
+      functions: 199
+      points: 523
+      pm_functions: 105
+      worker_functions: 94
+      worker_packages: 19
+    status: Ready
+    single_writer: PM00
+    contract_gate: PM00-CONTRACTS-ACCEPTED
+  PM01:
+    name: Node Access, Inventory & Bootstrap
+    modules:
+    - C03
+    - C04
+    - C05
+    - C07
+    - N00
+    - N01
+    integration_target: integration/pm01-node-access
+    summary: Node records, root credentials, SSH/SFTP, one-click bootstrap, node package
+      installation and agent lifecycle.
+    depends_on:
+    - PM00
+    metrics:
+      modules: 6
+      functions: 50
+      points: 157
+      pm_functions: 36
+      worker_functions: 14
+      worker_packages: 6
+    status: Ready
+    single_writer: PM01
+    contract_gate: PM01-CONTRACTS-ACCEPTED
+  PM02:
+    name: Xray Domain Model, Configuration & Compiler
+    modules:
+    - C09
+    - C10
+    - C11
+    - C12
+    - C13
+    - C14
+    - C15
+    - C16
+    - C17
+    integration_target: integration/pm02-xray-config
+    summary: Global clients, node drafts, normalized IR, modern Xray protocol/transport/security
+      models, advanced stream fields and compiler.
+    depends_on:
+    - PM00
+    metrics:
+      modules: 9
+      functions: 89
+      points: 253
+      pm_functions: 46
+      worker_functions: 43
+      worker_packages: 12
+    status: Ready
+    single_writer: PM02
+    contract_gate: PM02-CONTRACTS-ACCEPTED
+  PM03:
+    name: Core Versions, Deployment & Dual Slots
+    modules:
+    - C18
+    - C19
+    - N04
+    - N07
+    - N08
+    integration_target: integration/pm03-deployment
+    summary: Xray versions, bundle push, node apply, local Xray API/process, A/B slots
+      and manual switching.
+    depends_on:
+    - PM00
+    - PM01
+    - PM02
+    metrics:
+      modules: 5
+      functions: 43
+      points: 158
+      pm_functions: 26
+      worker_functions: 17
+      worker_packages: 8
+    status: Ready
+    single_writer: PM03
+    contract_gate: PM03-CONTRACTS-ACCEPTED
+  PM04:
+    name: Telemetry, Traffic, Quota & Node Autonomy
+    modules:
+    - C22
+    - C23
+    - N05
+    - N06
+    - N10
+    - N12
+    integration_target: integration/pm04-traffic
+    summary: Controller probes, node snapshots, Xray statistics, local counters, quota/expiry
+      enforcement and offline event retention.
+    depends_on:
+    - PM00
+    - PM02
+    - PM03
+    metrics:
+      modules: 6
+      functions: 50
+      points: 147
+      pm_functions: 39
+      worker_functions: 11
+      worker_packages: 5
+    status: Ready
+    single_writer: PM04
+    contract_gate: PM04-CONTRACTS-ACCEPTED
+  PM05:
+    name: Relay, Domains, Cloudflare & Certificates
+    modules:
+    - C20
+    - C21
+    - N09
+    integration_target: integration/pm05-network-services
+    summary: Encrypted relay/landing composition, hostnames, Cloudflare DNS/proxy
+      configuration and autonomous node certificate lifecycle.
+    depends_on:
+    - PM00
+    - PM01
+    - PM02
+    - PM03
+    metrics:
+      modules: 3
+      functions: 34
+      points: 100
+      pm_functions: 29
+      worker_functions: 5
+      worker_packages: 2
+    status: Ready
+    single_writer: PM05
+    contract_gate: PM05-CONTRACTS-ACCEPTED
+  PM06:
+    name: System Operations, Backup & DD/Reinstall
+    modules:
+    - C25
+    - C26
+    - C27
+    - N11
+    integration_target: integration/pm06-system-ops
+    summary: Kernel/system update, tuning, custom commands, controller/node backup
+      and destructive DD/reinstall with restore.
+    depends_on:
+    - PM00
+    - PM01
+    - PM03
+    - PM04
+    metrics:
+      modules: 4
+      functions: 35
+      points: 150
+      pm_functions: 33
+      worker_functions: 2
+      worker_packages: 2
+    status: Ready
+    single_writer: PM06
+    contract_gate: PM06-CONTRACTS-ACCEPTED
+  PM07:
+    name: Reuse, Export, Dashboard & Web UI
+    modules:
+    - C08
+    - C24
+    - C28
+    - C29
+    integration_target: integration/pm07-ux
+    summary: Templates/copying, static LAN export, dashboards and complete node-centric
+      React UI.
+    depends_on:
+    - PM00
+    - PM01
+    - PM02
+    - PM03
+    - PM04
+    - PM05
+    - PM06
+    metrics:
+      modules: 4
+      functions: 41
+      points: 110
+      pm_functions: 40
+      worker_functions: 1
+      worker_packages: 1
+    status: Ready
+    single_writer: PM07
+    contract_gate: PM07-CONTRACTS-ACCEPTED
+requirements:
+- id: RQ-001
+  text: Controller 运行在 NAS/主流 Linux 的 Docker 容器中，不要求公网地址。
+  trace: C00,C02,C29
+- id: RQ-002
+  text: Controller 仅主动通过 SSH/SFTP 连接节点；节点不反向依赖 Controller。
+  trace: C05,C07,C19,C22,N02
+- id: RQ-003
+  text: 目标规模通常不超过 5 个节点，UI 优先单节点清晰管理而非大规模调度。
+  trace: C03,C28,C29
+- id: RQ-004
+  text: P0 节点系统为 Debian 12/13，统一 root 接管。
+  trace: C07,N00,N11
+- id: RQ-005
+  text: 本地 NAS 可抽象为 Node，但默认不运行 Xray；Controller 与 Node 接口解耦。
+  trace: C03,C05,C07
+- id: RQ-006
+  text: NAS 离线、断网、容器停止时，节点代理、限额、到期、重置、证书和重启恢复不受影响。
+  trace: N01,N03,N04,N05,N06,N07,N09
+- id: RQ-007
+  text: 节点不运行完整 Panel、Web UI 或公网管理 HTTP API。
+  trace: N00,N01,N02
+- id: RQ-008
+  text: 节点允许轻量常驻 xnode-agent；管理命令通过 Unix Socket/SSH 执行。
+  trace: N01,N02
+- id: RQ-009
+  text: 中心 UI 可编辑某节点完整 Xray 配置并 Push。
+  trace: C10,C12,C13,C14,C15,C16,C17,C19,C29
+- id: RQ-010
+  text: 支持整节点、入站、出站、客户端集合和模板快速复制复用。
+  trace: C08,C09,C10
+- id: RQ-011
+  text: 客户端身份全局共享，复制时 UUID/Auth 不自动变化。
+  trace: C09,C24
+- id: RQ-012
+  text: 客户端用量、配额、到期、重置和启停按节点独立。
+  trace: C09,C23,N03,N05,N06
+- id: RQ-013
+  text: 节点总额度、入站额度、客户端额度和到期采用父子 AND 判定。
+  trace: C23,N06
+- id: RQ-014
+  text: 节点总流量模式至少支持 inbound+outbound 双向总量和 outbound-only。
+  trace: C03,C23,N05
+- id: RQ-015
+  text: 用户配额使用用户 uplink+downlink，并合并同节点多个入站。
+  trace: C23,N05
+- id: RQ-016
+  text: 普通配置 Push 不清零任何流量；重置必须是显式操作。
+  trace: C19,C23,N05,N08
+- id: RQ-017
+  text: Hysteria2 用户禁用/到期/满额允许触发受控 Xray 重载。
+  trace: N04,N06
+- id: RQ-018
+  text: P0 只支持 Xray；TUIC 和第二 Core 后置。
+  trace: C11,C17,C18,N07
+- id: RQ-019
+  text: P0 主要入站协议为 VLESS、Hysteria2。
+  trace: C12
+- id: RQ-020
+  text: Protocol、Transport、Security、Advanced Stream 严格分层。
+  trace: C11,C12,C13,C14,C15,C16,C17
+- id: RQ-021
+  text: P0 Transport 包含 RAW、XHTTP、WebSocket、gRPC、Hysteria Transport。
+  trace: C14
+- id: RQ-022
+  text: Security 包含 None、TLS、REALITY；VLESS Encryption 属于 VLESS 协议参数。
+  trace: C15
+- id: RQ-023
+  text: 不得遗漏 Sockopt、Happy Eyeballs、FinalMask、QUIC Params、XMUX、Mux/XUDP 等现代字段。
+  trace: C16
+- id: RQ-024
+  text: Happy Eyeballs 按竞速参数完整建模，不简化为普通 IPv4/IPv6 枚举。
+  trace: C16
+- id: RQ-025
+  text: P0 不提供通用路由 UI。
+  trace: C17,C29
+- id: RQ-026
+  text: 每个入站绑定默认出站，Compiler 生成最小 inboundTag->outboundTag 规则。
+  trace: C12,C17
+- id: RQ-027
+  text: P0 出站包含 Freedom、VLESS、Hysteria2、WireGuard/WARP、SOCKS5、HTTP、Blackhole。
+  trace: C13
+- id: RQ-028
+  text: 中转机到落地机链路必须加密，优先低开销；不得默认明文代理链。
+  trace: C20
+- id: RQ-029
+  text: 节点有两个完整 Xray Slot，同一时刻仅一个运行，主备由 UI 手动切换。
+  trace: C18,C19,N04,N07,N08
+- id: RQ-030
+  text: Core 更新必须按目标 Xray 版本编译配置，避免旧字段直接复用。
+  trace: C11,C14,C15,C16,C17,C18
+- id: RQ-031
+  text: 节点可手工修改，但下一次统一或单节点 Push 直接覆盖；不做节点配置反向导入。
+  trace: C10,C19,N08
+- id: RQ-032
+  text: 证书签发和续签在节点本地自治；Controller 负责配置和 Push。
+  trace: C21,N09
+- id: RQ-033
+  text: Cloudflare 入站场景支持域名、DNS、代理开关、XHTTP+TLS 等组合。
+  trace: C21,C12,C14,C15
+- id: RQ-034
+  text: 订阅仅由局域网中心生成静态文件，不提供公网订阅服务。
+  trace: C24,C29
+- id: RQ-035
+  text: 支持 apt/system upgrade、内核列表/安装/默认内核/重启。
+  trace: C25,N11
+- id: RQ-036
+  text: 支持对单节点执行 DD/重装，并尽量保存和回填节点重要状态。
+  trace: C26,C27,N12
+- id: RQ-037
+  text: 中心面向用户只提供 Web UI，不要求复杂 CLI 交互。
+  trace: C02,C29
+- id: RQ-038
+  text: 支持命令模板、一次性命令和任务实时日志。
+  trace: C02,C06,C25,N11
+- id: RQ-039
+  text: 不实现机场计费、支付、套餐、经销商、TG 通知、复杂公网订阅。
+  trace: C24,C29
+- id: RQ-040
+  text: P0 不追求 RBAC、企业审计、供应链校验、Core checksum 等额外保障。
+  trace: C00,C04,C18,N07
+- id: RQ-041
+  text: 保留 config test、基本启动检查和 Slot 失败恢复，因为它们属于功能正确性。
+  trace: C17,C19,N04,N07,N08
+- id: RQ-042
+  text: 实现目标是整体功能正确、可用、易调试，不为小概率事件增加复杂架构。
+  trace: 全部
+- id: RQ-043
+  text: 采用模块化单体：Controller、xnode-agent、xnode CLI、React UI；不拆微服务。
+  trace: C00,N00,N01,C29
+- id: RQ-044
+  text: 全局 Agent/Supervisor 统管用户沟通、需求基线、Spec 版本和全局进度。
+  trace: 交付治理
+- id: RQ-045
+  text: 多个 PM Agent 分领互不重叠模块，拥有模块接口、函数调用图和集成目标。
+  trace: 交付治理
+- id: RQ-046
+  text: Worker 只实现边界明确的函数切片，不设计模块连接、函数连接或共享接口。
+  trace: 交付治理
+- id: RQ-047
+  text: 每个 integration target 只有一个 writer；Worker 在隔离 checkout 返回 candidate。
+  trace: 交付治理
+- id: RQ-048
+  text: Spec/架构偏离走 Deviation Gate；发布、DD 等不可逆动作走显式 Gate。
+  trace: 交付治理
+- id: RQ-049
+  text: 进度按状态、函数点、候选和测试证据观察，不使用固定期限判断失败。
+  trace: 交付治理
+- id: RQ-050
+  text: 每个函数必须有 owner、输入输出、直接调用、状态副作用、错误事件和测试要求。
+  trace: 函数目录
+- id: RQ-051
+  text: 每个模块必须有唯一 PM、路径所有权、依赖/消费者和契约版本。
+  trace: 模块目录
+- id: RQ-052
+  text: 跨 PM 接口由提供方 PM 拥有、消费方 PM 使用、Supervisor 登记版本；Worker 不修改。
+  trace: 交付治理
+- id: RQ-053
+  text: 针对单节点的局部 UI 修改仍编译并 Push 完整 Revision，避免远端混合状态。
+  trace: C10,C17,C19,N08
+- id: RQ-054
+  text: 共享客户端身份在多个节点保持一致，但任何节点/入站满额只影响该节点可用性。
+  trace: C09,C23,N06
+- id: RQ-055
+  text: 未来跨 Core 流量统一累加，P0 单 Core 的统一 Metric 合同需预留 core 字段。
+  trace: C23,N05
+- id: RQ-056
+  text: 配置字段参考优先级：目标 Xray 官方结构/源码，其次当前 3x-ui，再参考其他活跃项目。
+  trace: C11-C17
+- id: RQ-057
+  text: DD 实现置于独立 Adapter/分支模块，可参考成熟重装项目，但不污染普通部署。
+  trace: C26,N11
+- id: RQ-058
+  text: 任何用户新约束先进入 Requirement Baseline，再传播到受影响 PM/函数/Worker 包。
+  trace: 交付治理
+documents:
+- 00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md
+- 01_THREE_ROLE_DELIVERY_SPEC.md
+- 02_PM_LANE_AND_MODULE_OWNERSHIP.md
+- 03_FUNCTION_CONTRACT_CATALOG.md
+- 04_WORKER_PACKAGE_CATALOG.md
+- 05_CROSS_MODULE_CALL_GRAPH.md
+- 06_CONTROL_STATE_SCHEMAS.md
+- 07_DEBUG_TEST_AND_ACCEPTANCE.md
+- 08_IMPLEMENTATION_WAVES.md
+- 09_REVIEW_REPORT.md
+- 10_API_AND_COMMAND_ADAPTER_CATALOG.md
+- XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md
+- 11_AGENT_BOOTSTRAP_PROMPTS.md
+- tools/audit_spec.py

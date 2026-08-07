@@ -1,0 +1,901 @@
+# XUI 用户要求与关键对话完整汇总
+
+本文件是 XUI 项目中唯一有效的用户要求事实文件。
+
+维护原则：
+
+- 不按对话轮次编号，不把用户要求拆成大量碎片文件。
+- 按主题保存完整含义、关键原话、反复纠正的原因和最终确认结果。
+- 可以整理重复表达，但不能为了缩短上下文而删除产品细节、角色边界、Reference 用途或用户纠正。
+- `SUPERVISOR_REMINDER.md` 只是日常摘要；发生歧义时以本文件为准。
+- 原始 v2.0 规划保存在 `docs/source/planning_v2.0/`，本文件不能替代原始函数契约和调用图。
+- 用户提出重要新增、纠正或否定时，应在同一轮更新本文件、Supervisor 摘要和项目状态。
+
+---
+
+## 用户反复强调的关键原话
+
+以下表达用于保留用户真实关注点和纠正语境。它们不是孤立口号，应与后续主题要求一起理解。
+
+> supervisor不适合过重的任务, 它是统一全局, 和用户对接的, 上下文被污染将容易造成漂移.
+
+> 为用户需求单独建一个目录, 专门记录用户的要求, 尽量不压缩, 只归纳, 简化表述, 避免supervisor漂移.
+
+> 权限不要太死, 和核心功能无关的测试/审计/安全等等都不是重点, 不要钻牛角尖浪费token.
+
+> 所有文档移到docs下面不要放外面.
+
+> 之前不是切了很多片的吗, 你丢失了非常多信息.
+
+> 还是有问题, 丢失了参考项目, 你怎么就把中心化管理那个参考项目丢了?
+
+> remnawave 就是这个.
+
+> 用户对话写到一个文件更好, 后面更适合摘要, 摘要对话给supervisor作为提醒, 避免漂移.
+
+> 你要做到我放到codex就可以直接开始.
+
+> 你写的文档太多不可能让所有agent去读, 因此路由, 指南非常重要, 哪些是谁看的, 项目分工是什么, 框架是什么, 文档应该统一入口.
+
+> 如果一级路由不够, 就多设置几级, 到PM最多3级.
+
+> 当前边界PM任务会不会太重了, 你仔细看一遍.
+
+> 参考项目你放到哪里了, 谁参考, 参考什么? 写清楚了?
+
+> 拉不拉源码? 怎么参考?
+
+> Reviewer 是什么? 你加了一层结构吗? 还是说PM分两个角色一个Reviewer一个PM?
+
+> reference项目可以拉到项目根目录, 名字就叫reference_projects.
+
+> role分工更新了, 多了Reviewer, 原来的skill要重写.
+
+> refrence项目是否太多了, 你认真审了没有, 哪些功能参考哪些项目, 做到文档提示没有.
+
+> 如果你没记录, 忘了我们的对话, 说明文档工作依然没做到位, 该做的事情又忘了.
+
+> 不要分编号, 我的话不多, 汇总就行.
+
+> 反复提醒你不要设置硬gate, 模型已经足够聪明, 文档说明就完全够用了.
+
+> 继续推演完善, 主要是从框架, 开发任务划分方面.
+
+> 用户对话怎么又没了, 只剩那么点?
+
+> 最后派Reviewer进行一次全面沙盘, 完成后打包把文件发给我.
+
+> 以后我说的话你别忘了放到记录里面。你的工作职责必须时刻记住。
+
+> 请链接github, 你可以在github上工作, 项目名xui.
+
+> 如果各PM之间没有交集, 你可以并发2-3个PM. 请善用github强大的审计/issue/PR等系统.
+
+> 任务切割精确到函数功能. PM子包更是重中之重, 必须十分详实, 同时尽量避免PM漂移. supervisor更是严禁漂移.
+
+> 功能开发要求快速上线，功能第一；搞不定的功能先寻找可工作的变通方案，上线之后再逐步debug。必要测试、安全、错误处理和恢复不能喧宾夺主。
+
+> 任何人开发本项目，以root身份（环境仍使用各自环境），不要因为权限问题反复纠结。
+
+> Supervisor、Reviewer、PM 全部使用 gpt-5.6-sol medium，Worker 使用 gpt-5.6-luna max。仅限本项目，后期升级由用户通知。
+
+> 所有 Role 新任务必须开新 Session。Subagent 不是 Role，不受限制；Worker 也可以使用自己的 Subagent。Supervisor 新 Session 由用户创建，其他 Role 由上级 Role 根据指派创建。
+
+---
+
+## 项目目标和产品定位
+
+XUI/XPanel 是一个部署在局域网、NAS 或 Docker 环境中的中心 Controller，用来管理少量自主运行的 Debian VPS Xray 节点。典型规模约为五台以内，不按大规模商业机场设计。
+
+项目重点是：
+
+- 在一个中心界面中管理多个 Node；
+- 通过 SSH/SFTP 安装、配置、升级和运维 Node；
+- 为 Xray 提供完整、现代、可视化且可追溯的配置能力；
+- Node 在 Controller 离线时仍能保持核心运行和自治；
+- 让后续 Codex/Agent 能依据清晰文档直接开始实现，而不是重新猜需求或重新规划。
+
+项目不是：
+
+- 机场销售系统；
+- 支付、订单、套餐、代理商或分销系统；
+- 公开订阅服务；
+- Telegram 机器人平台；
+- 面向海量节点的分布式控制平面；
+- 微服务、事件总线或企业治理展示项目。
+
+---
+
+## 技术框架
+
+### Controller
+
+- Go 模块化单体，不拆微服务。
+- React + TypeScript + Vite SPA。
+- SQLite 持久化。
+- 运行于局域网/NAS/Docker 环境。
+- 主动通过 SSH/SFTP 连接 Node。
+- 不要求 Redis、PostgreSQL、外部消息队列或独立任务集群。
+- 长任务需要阶段、进度、日志、结果和可恢复错误，但不建设重型工作流平台。
+
+### Node
+
+Node 运行在 Debian 12/13 VPS，核心组件包括：
+
+- Xray；
+- 轻量 `xnode-agent`；
+- `xnode` CLI；
+- Node 本地 SQLite；
+- Unix Domain Socket IPC。
+
+通信约束：
+
+- Node 不暴露面向 Controller 的公网 HTTP API；
+- Node 不主动回连或定时回调 Controller；
+- Controller 通过 SSH/SFTP 和远端 `xnode` 命令主动读取与下发；
+- `xnode CLI → UDS → xnode-agent` 是节点内部命令路径。
+
+### Node 自治
+
+Controller 离线期间，Node 仍需维持：
+
+- Xray 进程；
+- 已部署配置；
+- 流量计数；
+- 配额和到期判断；
+- Client 本地启停；
+- 证书续签；
+- 必要的 Xray reload/restart；
+- Slot 状态和恢复；
+- 本地事件与状态记录。
+
+Controller 负责配置、编排和展示，但不能成为节点运行时的单点依赖。
+
+---
+
+## 产品功能范围
+
+### Node 清单、凭据和接入
+
+- 添加、编辑、删除 Node；
+- SSH endpoint、用户名、端口和认证材料；
+- 凭据安全存储和展示时脱敏；
+- SSH 连通性检查；
+- SFTP 上传和原子替换；
+- Node 环境探测；
+- Bootstrap/升级 Agent；
+- Node 版本、运行状态和最近快照；
+- Bootstrap 可重复执行，避免一次失败后只能手工恢复。
+
+### Xray 领域模型和配置
+
+支持完整现代 Xray 配置，不只覆盖常见字段：
+
+- Inbound/Outbound；
+- VLESS、Trojan、Shadowsocks、SOCKS、HTTP、WireGuard、Hysteria2 等目标范围内协议；
+- TCP/RAW、WebSocket、gRPC、HTTPUpgrade、Splithttp/XHTTP、KCP、QUIC 等 Transport；
+- TLS、REALITY 及相关密钥和握手字段；
+- Routing、DNS、Policy、Stats/API；
+- sockopt、mark、TProxy、interface、domainStrategy；
+- Happy Eyeballs；
+- XHTTP 细节；
+- XMUX/Mux/XUDP；
+- QUIC 参数；
+- FinalMask 和其他当前版本高级字段。
+
+行为原则：
+
+- Web UI 不直接拼最终 JSON；
+- Draft/Client/Template 先进入中立 IR；
+- Protocol、Transport、Security 由 Xray Model 解释；
+- Compiler 生成最终 JSON、Diff、Hash 和部署产物；
+- Xray-core 是协议语义和默认值的最高事实源；
+- 面板项目只用于字段覆盖、交互和对象关系查漏。
+
+### Draft、Revision 和配置工作区
+
+- 每个 Node 有可编辑 Draft；
+- 支持 patch、replace、Raw JSON、规范化和校验；
+- 支持 Revision 历史；
+- 支持预览最终 JSON；
+- 支持 Diff；
+- 支持保存但不部署；
+- 支持从当前运行配置或模板生成 Draft；
+- Draft/Revision 与 Client 身份生命周期分离。
+
+### Client 和节点绑定
+
+- Client 是全局身份；
+- Client 可以绑定一个或多个 Node/Inbound；
+- 每个 Node 上的流量、配额、到期和启用状态是节点本地状态；
+- 中心展示全局关系，但 Node 负责离线 enforcement；
+- 不能把全局 Client 简化成只存在于某个单独 Inbound 的临时字段。
+
+### 部署和双 Slot
+
+- 每个 Node 支持 A/B 双 Slot；
+- 用户可以明确选择目标 Slot；
+- 编译、上传、配置测试、切换和回滚应可观察；
+- Slot 切换是明确操作，不偷偷覆盖；
+- SDF 等与此项目无关的概念不得混入；
+- Controller 负责计划和传输，Node 负责原子应用、进程操作和本地恢复；
+- 支持版本选择、Xray binary/geodata 管理和运行状态检查。
+
+### 流量、配额和到期
+
+- 从 Xray Stats/API 采集 Counter；
+- 正确处理 raw counter、delta、重启和 reset；
+- 记录 Client/Inbound/Node 维度流量；
+- 支持总配额、周期配额、到期时间和状态；
+- Node 本地执行禁用和恢复；
+- Controller 获取快照并展示趋势、摘要和事件；
+- Telemetry/Read Model 与会改变运行状态的 Traffic/Quota Enforcement 分开。
+
+### Relay/中转
+
+- 支持加密中转/落地组合；
+- 支持入口和落地联动；
+- 生成和验证 RelayLink/相关配置；
+- 最小路由模型可以表达 `inboundTag → outboundTag`；
+- 产品流程参考 X-Panel，但通信和状态架构仍按 XUI 自有约束；
+- 不引入商业套餐或公开订阅逻辑。
+
+### Domain、Cloudflare 和证书
+
+- 管理域名和 DNS Provider；
+- Cloudflare 凭据；
+- ACME DNS-01；
+- 证书签发、续签、撤销和状态；
+- 首次策略由 Controller Push；
+- Node 本地负责后续续签和必要 reload；
+- 证书自治不能被中心面板参考项目的实现方式删除。
+
+### Template、Copy 和静态导出
+
+- 模板创建、复制、复用和应用；
+- Node/Inbound/Client 配置复制；
+- 模板不能无提示覆盖现有 Draft；
+- 生成 VLESS/Hysteria2 等分享链接；
+- 提供局域网静态订阅/导出文件；
+- 不建设公网订阅服务和订阅销售系统。
+
+### System Operations
+
+- 系统信息；
+- apt update/upgrade；
+- kernel 列表、安装和清理；
+- systemd 服务状态和日志；
+- 自定义命令；
+- 任务阶段和输出；
+- 只做核心运维需要的确认、恢复和可观察性，不扩张成企业审计平台。
+
+### Backup、Restore 和 DD/Reinstall
+
+- Controller 备份；
+- Node 状态和配置备份；
+- 恢复计划；
+- DD/Reinstall 参数、网络、磁盘和引导识别；
+- 重装后的重新连接和 Bootstrap；
+- 恢复 Xray、Slot、证书、流量/配额等关键状态；
+- DD 是显式的破坏性用户操作，但不需要引入复杂审批系统。
+
+### Dashboard 和 Web UI
+
+- Dashboard；
+- Node 列表和详情；
+- Xray 配置编辑器；
+- Client 管理；
+- Draft、Raw JSON、最终 JSON 和 Diff；
+- Deployment 和 Slot；
+- Traffic/Quota/Events；
+- Relay、Certificate、Template、Export；
+- System Operations、Backup 和 DD；
+- Task 阶段、日志、错误和恢复提示。
+
+前端在早期可使用 mock DTO 建壳，不需要等待所有后端完成；后续按产品里程碑接入真实 API。
+
+---
+
+## 明确非重点
+
+以下内容不是当前主线：
+
+- 企业 RBAC；
+- SIEM；
+- 完整审计平台；
+- 合规工作流；
+- 复杂权限矩阵；
+- 形式化治理；
+- 大量低价值边界测试；
+- 纯为了指标而增加的测试和安全文档；
+- 微服务拆分；
+- 分布式一致性和共识；
+- 任何与小规模局域网自用场景无关的商业能力。
+
+必要的输入校验、错误处理、恢复、安全存储和关键路径测试仍需实现，但不得压过核心产品开发。
+
+---
+
+## 原始规划和信息保全
+
+用户最初提供的 v2.0 是完整规划，不得被后续摘要替代。
+
+原始规模包括：
+
+- 58 个 Requirement；
+- 43 个 Module；
+- 541 个产品/API/IPC Function；
+- 1598 Function Points；
+- 641 条直接调用边；
+- 113 个模块连接对；
+- 68 个 HTTP Route；
+- 17 个 Node Command；
+- 55 个历史 Worker Package；
+- 8 个原始候选 PM Lane；
+- 7 个原始实施 Wave。
+
+当前 18 PM 是活动 ownership 覆盖层，不得改写或删除原始 43 模块、541 函数、55 Worker Package 和调用图。
+
+原始资料统一保存在：
+
+```text
+docs/source/planning_v2.0/
+```
+
+详细问题优先从 Function ID、模块和调用边查询，不凭摘要猜测。
+
+---
+
+## 角色模型
+
+### Supervisor
+
+Supervisor 是长期、轻量、唯一直接面向用户的角色。
+
+负责：
+
+- 接收并保存用户要求；
+- 维护产品方向和高层状态；
+- 根据能力和 Wave 协调 PM；
+- 在需要全局判断时调用 Reviewer；
+- 向用户汇报产品能力、决定、阻塞和下一步。
+
+不负责：
+
+- 默认读取全部函数契约；
+- 研究所有 Reference 源码；
+- 直接创建和管理 Worker；
+- 替 PM 做领域实现；
+- 成为测试、审计、安全或权限治理负责人。
+
+Supervisor 上下文保护方式是“读摘要、按需回查完整要求”，不是删除完整用户要求。
+
+### Reviewer
+
+Reviewer 是独立、阶段性角色，不是每个 PM 内部再配一个 Reviewer，也不是永久增加的一层管理结构。
+
+典型使用时机：
+
+- Repository Intake；
+- PM 边界和负载复核；
+- Wave 调整；
+- 跨 PM ownership/接口冲突；
+- Reference 项目选择、替换或共用版本；
+- 项目阶段收口；
+- 最终全面沙盘。
+
+负责：
+
+- 理解全局产品和原始规划；
+- 检查 PM 是否过重、过碎或长期横跨多个领域；
+- 检查 541 个函数覆盖和调用关系；
+- 检查端到端产品链；
+- 给出短结论后退出。
+
+不负责：
+
+- 日常管理 PM；
+- 审批每个 Worker；
+- 编写领域产品代码；
+- 成为硬 gatekeeper。
+
+### PM
+
+PM 负责一个完整领域生命周期：
+
+- 理解本领域状态和接口；
+- 维护本领域 README 和交接；
+- 选择下一函数或最小内聚任务；
+- 指导一个 Active Worker；
+- 自己 review Worker；
+- 完成本领域集成和下游交接；
+- 针对具体问题研究 Reference。
+
+PM 工作区持久，但 Agent 会话可重建。跨 Wave 的 PM 不需要保留一个长期隐藏上下文；新会话从 README 和实际代码恢复。
+
+### Worker
+
+Worker 默认完成一个 Function ID。
+
+确实不可分割时，可以完成一个最小内聚任务，例如：
+
+- encode/decode 对；
+- constructor + validate；
+- 必须同时实现才能编译的薄 adapter 组合。
+
+Worker 不重新设计项目架构，不扩大 PM ownership，不读取全部文档和 Reference 仓库。
+
+### 并行与权限
+
+- 每个 PM 同时聚焦一个 Active Worker，主要目的是避免上下文混乱，不需要脚本强制。
+- 权限和路径是协作边界，不是僵硬 ACL。
+- 正常跨 PM 接口由相关 PM 直接协商；只有全局冲突才调用 Reviewer。
+- 模型根据真实代码做判断，文档用于提供方向和边界。
+
+---
+
+## 文档结构和路由
+
+所有项目文档必须位于 `docs/`。根目录只允许代码、工具、配置和 `reference_projects/` 等非文档内容。
+
+唯一入口：
+
+```text
+docs/README.md
+```
+
+路由原则：
+
+- 新 Agent 不递归读取全部 `docs/`；
+- 先识别角色，再读取最小必要集合；
+- PM 路由最多三级：
+
+```text
+docs/README.md
+  → docs/routes/PM_INDEX.md
+    → docs/pm/PMxx/README.md
+```
+
+默认读取：
+
+- Supervisor：入口、Supervisor 路由、提醒摘要、状态；
+- Reviewer：入口、完整用户要求、核心架构/交付/Reference/状态、PM 索引，catalog 按需；
+- PM：入口、PM_INDEX、自己的 README；
+- Worker：PM 给出的任务说明、相关代码和明确列出的 Reference 文件。
+
+归档和原始规划不进入默认上下文，只在追溯或查细节时读取。
+
+---
+
+## 当前开发任务划分原则
+
+PM 必须按产品领域和状态生命周期划分，而不是：
+
+- 按目录平均分；
+- 按 Reference 仓库分；
+- 把所有持久化放给一个长期 Persistence PM；
+- 把所有 Node State 放给一个横向 PM；
+- 为少量页面建立多个微型 UI PM。
+
+当前活动方案收敛为 18 个领域 PM：
+
+- PM00 Controller Platform、Store Core、Task；
+- PM01 Node Platform Foundation；
+- PM02 Node Inventory、Credential；
+- PM03 SSH/SFTP、Bootstrap；
+- PM04 Client、Node Binding；
+- PM05 Xray IR 和 Protocol Model；
+- PM06 Stream、Security、Compiler；
+- PM07 Controller Deployment 和 Slot Planning；
+- PM08 Node Xray、Slot、Apply；
+- PM09 Telemetry、Event、Dashboard Read Model；
+- PM10 Traffic、Quota、Node Autonomy；
+- PM11 Encrypted Relay；
+- PM12 Domain、Cloudflare、Certificate；
+- PM13 System Operations；
+- PM14 DD/Reinstall、Backup/Restore；
+- PM15 Reuse、Template、Static Export；
+- PM16 Web Application 和 Operations UI；
+- PM17 Draft、Revision、Configuration Workspace。
+
+关键边界：
+
+- Client/Binding 与 Draft/Revision 分开；
+- Xray Model 与 Compiler 分开；
+- Controller Deployment 与 Node Apply 分开；
+- Telemetry 与 Traffic/Quota Enforcement 分开；
+- Repository 和 State 随业务领域归属；
+- 全部 Web UI 使用一个 PM，按里程碑恢复会话，避免四个微型 UI PM。
+
+PM 数量不是同时运行的 Agent 数量。按 Wave 只激活当前需要的 PM。
+
+---
+
+## 推荐实施顺序
+
+### Repository Intake
+
+阶段性 Reviewer：
+
+- 检查真实系统、用户、路径、Git、工具链和已有代码；
+- 建立文档/工具 Git 基线；
+- 确认代码目录和共享接口边界；
+- 更新状态；
+- 不代写产品领域代码。
+
+### Wave 1
+
+- PM00 Controller 基础；
+- PM01 Node 平台基础；
+- PM05 Xray IR/Protocol；
+- PM16 只做 React/Vite 壳、路由、API client 边界和 mock 数据，完成后暂停。
+
+### Wave 2
+
+- PM02 Node/Credential；
+- PM03 SSH/Bootstrap；
+- PM04 Client/Binding；
+- PM17 Draft/Revision；
+- PM06 Compiler；
+- PM08 Node Xray/Slot/Apply。
+
+### Wave 3
+
+- PM07 Controller Deployment；
+- PM09 Telemetry/Dashboard；
+- PM10 Traffic/Quota/Autonomy；
+- PM16 核心页面里程碑。
+
+### Wave 4
+
+- PM11 Relay；
+- PM12 Domain/Certificate；
+- PM13 System Operations；
+- PM15 Template/Export；
+- PM16 相应页面里程碑。
+
+### Wave 5
+
+- PM14 DD/Reinstall/Restore；
+- PM16 Operations UI 里程碑。
+
+### Program Integration
+
+Reviewer 复核端到端产品链，而不是建立新的治理工程。
+
+---
+
+## 端到端产品链
+
+### 添加并接管 Node
+
+```text
+PM16 UI
+  → PM02 Node/Credential
+    → PM03 SSH/Bootstrap
+      → PM01 Node Platform
+        → PM09 Snapshot/Dashboard
+```
+
+### 编辑并部署 Xray
+
+```text
+PM16 UI
+  → PM17 Draft/Revision
+    → PM05 IR/Protocol
+      → PM06 Compiler
+        → PM07 Controller Deployment
+          → PM03 SSH/SFTP
+            → PM08 Node Slot/Apply
+```
+
+### 流量、配额和到期自治
+
+```text
+PM10 Counter/Quota/Enforcement
+  → PM08 Xray runtime
+    → PM09 Snapshot/Dashboard
+      → PM16 UI
+```
+
+### 域名和证书
+
+```text
+PM16 UI
+  → PM12 Controller policy/Cloudflare
+    → PM03 transport
+      → PM12 Node ACME
+        → PM08 Xray reload
+          → PM09 status
+```
+
+### Relay
+
+```text
+PM16 UI
+  → PM11 Relay model/preset
+    → PM05/PM06 Xray semantics
+      → PM07/PM08 deployment
+        → PM09 status
+```
+
+### Template、Copy 和 Export
+
+```text
+PM16 UI
+  → PM15 Template/Export
+    → PM04 Client
+      → PM17 Draft
+        → PM05/PM06 config semantics
+```
+
+### DD、重装和恢复
+
+```text
+PM16 UI
+  → PM14 Backup/DD plan
+    → PM03 SSH/reconnect
+      → PM01 Bootstrap foundation
+        → PM08/PM12/PM10 恢复运行状态
+```
+
+这些链路用于理解责任，不代表每次接口变化都要经过 Reviewer。
+
+---
+
+## Reference 项目
+
+Reference 不能遗漏，也不能机械地做到“一 PM 一个仓库”。项目必须少而直接相关，并在 PM 文档中写明“哪个功能看哪个项目、参考什么、不采用什么”。
+
+### 源码位置
+
+外部源码拉到项目根目录：
+
+```text
+reference_projects/<owner>__<repository>/
+```
+
+示例：
+
+```text
+reference_projects/XTLS__Xray-core/
+reference_projects/remnawave__panel/
+reference_projects/MHSanaei__3x-ui/
+```
+
+外部仓库源码默认不提交到 XUI Git。
+
+### 使用角色
+
+- Supervisor 不拉、不读源码；
+- Reviewer 处理跨 PM 共用仓库、版本固定和全局模型问题；
+- PM 围绕具体功能问题定向研究；
+- Worker 只读取任务明确指定的文件。
+
+### 研究记录
+
+需要记录：
+
+- repository 和实际 commit；
+- 研究问题和关联 Function IDs；
+- 查看文件；
+- 观察到的真实行为；
+- XUI 采用什么；
+- XUI 明确不采用什么；
+- 是否复制代码及许可证影响。
+
+不需要 checkout 审批脚本或硬 gate。版本和研究结论写清楚即可。
+
+### 活动最小集
+
+#### `XTLS/Xray-core`
+
+权威事实源。参考：
+
+- 协议和配置字段；
+- 默认值；
+- 校验；
+- Stats/API；
+- 运行时行为；
+- 版本兼容；
+- XHTTP、REALITY、FinalMask 等高级语义。
+
+任何面板实现与 Xray-core 冲突时，以目标版本 Xray-core 为准。
+
+#### `MHSanaei/3x-ui`
+
+产品和字段覆盖参考。参考：
+
+- 现代 Xray 表单字段；
+- config round-trip；
+- Client、流量、到期；
+- 分享链接；
+- Xray 管理 UI。
+
+不把其 schema 当作高于 Xray-core 的事实，也不直接复制受许可证约束代码。
+
+#### `remnawave/panel`
+
+用户明确确认的全项目中心化、多节点 Xray 管理架构参考。不能再次缩窄成仅 PM09/PM10 的流量项目。
+
+参考：
+
+- Node/Host/Client/Config 关系；
+- 多节点状态聚合；
+- Dashboard 信息架构；
+- 配置管理流程；
+- 中心对象边界。
+
+主要涉及 Reviewer、PM00、PM02、PM04、PM09、PM10、PM15、PM16、PM17。
+
+不采用：
+
+- 与“Controller 主动 SSH、Node 不回连”冲突的通信拓扑；
+- 商业套餐、支付、订阅销售；
+- 会破坏 Node 自治的中心依赖。
+
+#### `xeefei/X-Panel`
+
+专项产品流程参考：
+
+- 加密 Relay；
+- 入口/落地联动；
+- 域名；
+- Cloudflare；
+- 证书产品交互。
+
+不照搬整体架构。
+
+#### `XTLS/Xray-install`
+
+专项实现参考：
+
+- Xray 版本发现和安装；
+- 升级；
+- systemd；
+- service user；
+- FHS 目录；
+- 重装后恢复。
+
+其单 Slot 假设不能替代 XUI A/B Slot。
+
+#### `go-acme/lego`
+
+ACME/DNS 权威库参考：
+
+- DNS Provider；
+- DNS-01；
+- 签发；
+- 续签；
+- 撤销；
+- 错误分类。
+
+Node 证书自治不能被中心化实现替代。
+
+#### `bin456789/reinstall`
+
+DD/Reinstall 专项参考：
+
+- Debian 参数；
+- 网络探测；
+- 磁盘和引导；
+- 重连；
+- 恢复流程。
+
+XUI 仍需维护自己的状态和恢复计划。
+
+---
+
+## 不设置硬 Gate
+
+用户已多次否定脚本化硬 gate。
+
+因此：
+
+- 不要求通过 PASS/FAIL 脚本才允许启动；
+- 不要求工具批准 Worker；
+- 不要求工具批准 Reference checkout；
+- 不要求 Reviewer 审批每个函数；
+- 不把权限边界变成复杂 ACL；
+- 不为文档指标制造治理工具。
+
+文档提供清晰边界，PM/Worker 基于真实代码判断。临时脚本可以用于 Reviewer 自己核对一致性，但不能成为项目运行前置条件或替代模型思考。
+
+---
+
+## 对话记录和角色防漂移红线
+
+- 用户提出的重要新增、纠正、否定和工作方式要求，Supervisor 必须在同一轮写入本文件，并同步日常摘要和真实状态；不得依赖会话记忆留到以后补写。
+- Supervisor 必须持续记住自己的职责：面向用户、保存要求、维护产品方向和高层状态、协调当前 PM、按需调用阶段性 Reviewer；不得下沉到逐函数实现或被大规模技术细节污染。
+- PM README 是领域执行的主要恢复点，必须详实保存范围、非范围、Function IDs、输入输出、调用关系、路径、Reference、完成证据、当前状态和下游交接，避免 PM Agent 会话重建后漂移。
+- Worker 任务默认精确到一个 Function ID；只有不可分割、必须一起实现或验证的最小内聚函数组才可合并，并必须显式列出全部 Function IDs。
+
+---
+
+## 功能优先和快速上线原则
+
+- 所有角色均以可工作的完整产品能力为第一优先级，优先打通纵向功能链并快速形成可运行版本。
+- 遇到暂时难以实现的非核心最优方案，应先寻找可观察、可恢复的工程变通方案，记录技术债，产品上线后再逐步调试和替换。
+- 不建设独立安全、权限、防攻击、合规或审计治理工程；不因形式化防御工作阻塞功能交付。
+- 仍保留核心功能不可缺少的最低边界：凭据不得明文泄露，危险系统操作必须明确目标并可恢复，输入错误不得破坏核心状态。这些属于功能正确性和鲁棒性，而不是安全专项。
+- 必要测试集中在高价值主链、状态转换、恢复和已发现缺陷；禁止为了覆盖率、流程或形式指标拖慢上线。
+- 该原则适用于 Supervisor、Reviewer、PM 和 Worker，是项目执行红线。
+
+---
+
+## 开发身份、并发和 GitHub
+
+- 项目开发和系统操作默认以 root 身份执行；每个 Agent 仍使用自己的隔离环境、工作区或会话，不因普通权限设计反复停滞。
+- 在破坏性命令、凭据和外部系统写入方面仍须先确认精确目标；root 身份用于减少环境摩擦，不代表扩大任务授权范围。
+- 当 PM 之间没有共享契约、同一文件或直接依赖冲突时，Supervisor 可以并发启动 2–3 个 PM；存在强耦合时先确定 provider/consumer 契约再并发。
+- GitHub 是正式协作和审计平台。仓库名为 `xui`；使用 Issue 保存功能任务、Function IDs、依赖和完成证据，使用分支和 PR 保存代码审查及变更历史。
+- PM 子包与 GitHub Issue 必须可互相定位；PR 应关联 Issue/Function IDs，并说明验证证据、未完成项和技术债。GitHub 审计用于提高可追溯性，不能演变成新的硬 Gate。
+
+---
+
+## Role 模型和 Session 约束
+
+以下规则只适用于 XUI 项目；除非用户后续明确通知升级，否则不得自行更换：
+
+| Role | 模型 | Reasoning | Session 创建者 |
+|---|---|---|---|
+| Supervisor | `gpt-5.6-sol` | `medium` | 用户 |
+| Reviewer | `gpt-5.6-sol` | `medium` | Supervisor |
+| PM | `gpt-5.6-sol` | `medium` | Supervisor |
+| Worker | `gpt-5.6-luna` | `max` | 所属 PM |
+
+- 每个正式 Role 接收一个新任务时必须创建新 Session；不得把旧 Role Session 直接改派为另一个新任务。
+- Role 是 Supervisor、Reviewer、PM、Worker 四种正式项目职责。Subagent 只是某个 Session 内的辅助执行单元，不等于 Role，不受上述模型和新 Session 规则限制。
+- Supervisor、Reviewer、PM、Worker 均可在自己的任务范围内使用 Subagent；Worker 也明确允许使用自己的 Subagent。
+- Subagent 不得借辅助身份改变 Role ownership、越过上级指派或绕开 PM/Worker 的正式交接记录。
+- Reviewer 完成阶段性任务后结束；PM/Worker 后续新任务按层级重新创建 Session，并从持久文档、GitHub Issue 和真实代码恢复上下文。
+
+---
+
+## Codex 直接启动要求
+
+最终文档必须达到：
+
+- 一个唯一入口；
+- 新 Agent 能快速识别角色；
+- Supervisor 读取最少文档即可决定下一步；
+- Reviewer 能按需查询完整事实；
+- PM 最多三级找到自己的任务；
+- 每个 PM 文档包含目标、边界、输入、交付、开发分段、函数索引、协作和 Reference；
+- Worker 得到一个函数或最小内聚任务；
+- 原始规划完整保留；
+- 当前真实状态明确；
+- 不需要重新询问已经确认的产品目标；
+- 不需要重新发明角色结构和 PM 划分；
+- Reference 的位置、使用者、问题和研究方式明确；
+- 产品代码尚未开始时必须诚实写明。
+
+推荐启动语义：
+
+```text
+读取 docs/README.md。你是 Supervisor。按路由调用阶段性 Reviewer完成 Repository Intake，更新真实状态，然后按 Wave 1 启动对应 PM。不要递归读取全部文档。
+```
+
+---
+
+## 最终 Reviewer 沙盘要求
+
+在交付最终压缩包前，Reviewer 应全面检查：
+
+- 根目录是否再次出现旧文档和第二入口；
+- 用户要求是否完整且没有被过度压缩；
+- Supervisor 摘要是否保留关键纠正；
+- 角色路由是否清楚；
+- Reviewer 是否保持阶段性；
+- PM 数量和负载是否合理；
+- 541 个函数是否唯一归属；
+- 641 条调用边是否保留；
+- PM README 与机器目录是否一致；
+- Wave 是否能串起核心产品链；
+- Reference 是否是最小直接集，并落到 PM 功能；
+- Remnawave 是否保持全项目中心化管理参考；
+- 原始 v2.0 是否逐文件保全；
+- 活动文档是否包含硬 gate；
+- 当前状态是否诚实区分“文档可开始”和“产品已完成”。
+
+本轮用户最终要求是：完成这次全面 Reviewer 沙盘后，打包并提供最终文件。

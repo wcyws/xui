@@ -1,0 +1,67 @@
+# PM 路由索引
+
+PM 从 `docs/README.md` 到本文件，再到自己的 README；默认不读取其他 PM 工作包。
+
+每个 PM 新任务由 Supervisor 创建独立 Session，固定使用 `gpt-5.6-sol`、reasoning `medium`。PM 为每个 Worker 新任务创建独立 Session，固定使用 `gpt-5.6-luna`、reasoning `max`。
+
+## PM 列表
+
+| PM | 领域范围 | 函数 | 点数 | 建议波次 | Reference |
+|---|---|---:|---:|---|---|
+| [PM00](../pm/PM00/README.md) | Controller Platform, Store Core & Task Runtime | 40 | 111 | Wave 1 | remnawave/panel |
+| [PM01](../pm/PM01/README.md) | Node Platform Foundation | 24 | 68 | Wave 1 | XTLS/Xray-install |
+| [PM02](../pm/PM02/README.md) | Node Inventory, Credentials & Repositories | 41 | 113 | Wave 2 | remnawave/panel |
+| [PM03](../pm/PM03/README.md) | SSH Transport & Node Bootstrap | 20 | 65 | Wave 2 | XTLS/Xray-install |
+| [PM04](../pm/PM04/README.md) | Clients, Node Bindings & Repositories | 29 | 77 | Wave 2 | remnawave/panel / MHSanaei/3x-ui |
+| [PM05](../pm/PM05/README.md) | Xray Domain & Protocol Model | 29 | 74 | Wave 1 | XTLS/Xray-core / MHSanaei/3x-ui |
+| [PM06](../pm/PM06/README.md) | Xray Stream, Security & Compiler | 37 | 108 | Wave 2 | XTLS/Xray-core / MHSanaei/3x-ui |
+| [PM07](../pm/PM07/README.md) | Controller Deployment & Slot Planning | 22 | 83 | Wave 3 | XTLS/Xray-install / XTLS/Xray-core |
+| [PM08](../pm/PM08/README.md) | Node Xray, Slots & Deployment Apply | 34 | 110 | Wave 2 | XTLS/Xray-core / XTLS/Xray-install |
+| [PM09](../pm/PM09/README.md) | Telemetry, Events & Dashboard Read Models | 42 | 113 | Wave 3 | remnawave/panel / MHSanaei/3x-ui |
+| [PM10](../pm/PM10/README.md) | Traffic, Quota & Node Autonomy | 43 | 127 | Wave 3 | XTLS/Xray-core / MHSanaei/3x-ui / remnawave/panel |
+| [PM11](../pm/PM11/README.md) | Encrypted Relay & Repository | 23 | 63 | Wave 4 | xeefei/X-Panel / XTLS/Xray-core |
+| [PM12](../pm/PM12/README.md) | Domain, Cloudflare & Certificate Autonomy | 39 | 109 | Wave 4 | go-acme/lego / xeefei/X-Panel |
+| [PM13](../pm/PM13/README.md) | System Operations | 30 | 90 | Wave 4 | 无默认外部项目 |
+| [PM14](../pm/PM14/README.md) | DD/Reinstall & Backup/Restore | 16 | 93 | Wave 5 | bin456789/reinstall / XTLS/Xray-install |
+| [PM15](../pm/PM15/README.md) | Reuse, Static Export & Template Repository | 33 | 91 | Wave 4 | MHSanaei/3x-ui / remnawave/panel |
+| [PM16](../pm/PM16/README.md) | Web Application & Operations UI | 16 | 38 | Wave 1 foundation; Wave 3–5 features | remnawave/panel / MHSanaei/3x-ui / XTLS/Xray-core / xeefei/X-Panel |
+| [PM17](../pm/PM17/README.md) | Drafts, Revisions & Configuration Workspace | 23 | 65 | Wave 2 | remnawave/panel / MHSanaei/3x-ui |
+
+## 选择原则
+
+- PM 按产品领域和状态生命周期划分，不按参考仓库数量划分。
+- Repository/State 随业务领域垂直归属，避免横跨全项目的持久化 PM。
+- Client/Binding 与 Draft/Revision 分开；Telemetry 与 Traffic/Quota 分开。
+- Web UI 为一个 PM、三个里程碑，避免为少量页面创建多个微型 PM。
+- PM 工作区持久，Agent 会话可重建；PM 数量不等于同时运行的 Agent 数量。
+
+## PM 通用约定
+
+1. 只维护自己 README 列出的领域和路径；读取其他领域接口不等于拥有其实现。
+2. 同时聚焦一个 Active Worker；Worker 默认一个函数，也可处理不可再拆的最小内聚任务。
+3. PM 自己 review Worker，并维护本领域集成和下游交接。
+4. 一般跨 PM 接口由相关 PM 直接对齐；只有 ownership 或全局架构冲突才调用 Reviewer。
+5. Reference 只围绕具体功能问题使用，结论记录实际 commit、查看文件、采用和拒绝内容。
+6. GitHub PM tracking issue 保存领域进度；Worker issue 默认对应一个 Function ID 或不可拆最小组，PR 必须关联两者并写明完成证据与技术债。
+7. 系统或权限操作需要特权时直接使用 root/`sudo -n`；不要把权限问题扩张成设计任务。
+8. Subagent 不是正式 Role，不受 Role 模型和新 Session 限制；PM 和 Worker 均可在自身任务范围内使用 Subagent，但不能借此改变 ownership。
+
+## Worker 任务说明模板
+
+PM 在 `docs/pm/<PM>/workers/` 下写一个简短任务文件即可：
+
+```text
+任务：<Function ID 或最小任务名>
+目标：
+包含的 Function IDs：
+输入/输出与调用接口：
+主要代码路径：
+需要保持的错误/日志行为：
+Reference 文件（没有则写无）：
+完成后如何证明行为：
+GitHub PM issue / Worker issue：
+允许的临时变通和后续技术债：
+不在本任务处理：
+```
+
+模板是上下文传递工具，不是审批表。实际代码清楚时可以保持很短。

@@ -1,0 +1,137 @@
+# XUI 技术框架与代码边界
+
+## 总体框架
+
+XUI 采用单仓库、Go 模块化单体 Controller + React/TypeScript SPA + 自治 Node Runtime。
+
+```text
+Browser
+  → Controller REST API
+    → Controller domain/service/repository
+      → SSH/SFTP
+        → xnode CLI
+          → Unix Domain Socket
+            → xnode-agent
+              → Xray / local SQLite / system adapters
+```
+
+- Controller：Go 模块化单体、SQLite、React + TypeScript + Vite。
+- Node：`xnode-agent`、`xnode` CLI、Node SQLite、Xray 和 systemd adapters。
+- Controller 主动连接 Node；Node 不主动回连，不开放公网管理 HTTP。
+- Controller 离线后，Node 继续维护 Xray、Active Slot、流量、配额、到期、证书续签和恢复。
+- 不引入 Redis、消息队列、PostgreSQL、微服务或分布式一致性系统。
+
+## 代码组织原则
+
+### 1. 共享内核保持很小
+
+共享内容只包括跨领域确实共同的稳定类型：
+
+- `result` / `errors`
+- `task`
+- Node `command` envelope
+- deployment `bundle`
+- telemetry `snapshot`
+
+共享包不承载业务流程，不成为“万能 common”。PM00 负责保持共享契约简洁，但领域错误、状态机和业务规则留在各自包内。
+
+### 2. Controller 使用垂直领域包
+
+每个领域尽量同时拥有自己的 service、repository、migration 和 HTTP adapter：
+
+```text
+internal/controller/<domain>/
+internal/controller/store/<domain>/
+internal/controller/httpapi/<domain>/
+migrations/controller/<domain>/
+```
+
+Node/Credential、Client/Binding、Draft/Revision、Traffic、Relay、Certificate、Template 等都随业务 PM 垂直归属，避免一个跨全项目 Persistence PM 长期等待所有领域。
+
+### 3. Node 同样按领域垂直组织
+
+```text
+internal/node/<domain>/
+internal/node/state/<domain>/
+internal/node/ipc/<domain>/
+migrations/node/<domain>/
+```
+
+Node Platform 只维护 Agent、UDS common、DB core 和 Meta State。Slot、Traffic、Certificate、Event、System 等状态归相应领域。
+
+### 4. Xray 配置有单一生成路径
+
+```text
+Draft / Client / Template
+  → Neutral IR
+    → Protocol / Transport / Security validation
+      → Compiler
+        → final Xray JSON
+```
+
+- Web 不直接拼 Xray JSON。
+- REST DTO 由后端提供方定义并给出示例；PM16 在 `web/src/api` 或对应 feature 中维护 TypeScript 类型。初期不要求引入 OpenAPI/codegen。
+- Compiler 不连接 SSH。
+- Traffic 不修改 Draft。
+- Template 更新不自动覆盖已有 Node Draft。
+
+### 5. 适配器使用注册方式降低争用
+
+- PM00 维护 Controller HTTP common、router 和注册接口；领域 PM 实现自己的 route group/handler。
+- PM01 维护 Node IPC envelope、UDS common 和 handler registry；领域 PM 实现自己的 command handler。
+- 领域代码通过小型注册函数接入，不把所有路由和 command 写进一个共享大文件。
+
+这些是协作边界，不是僵硬权限系统。需要修改共享契约时，相关 PM 先写清影响，普通变更可直接协作；只有全局冲突时再让 Reviewer 判断。
+
+`go.mod` 由 PM00 维护整体一致性，但其他 Go PM 可以为本领域加入必要的直接依赖，不需要等待专门审批；避免顺手升级无关依赖即可。`web/package.json` 由 PM16 维护。
+
+## 目标代码树
+
+```text
+xui/
+├── go.mod
+├── cmd/
+│   ├── xpanel-controller/
+│   ├── xnode-agent/
+│   └── xnode/
+├── internal/
+│   ├── contracts/{result,errors,task,command,bundle,snapshot}/
+│   ├── controller/
+│   │   ├── app/
+│   │   ├── store/<domain>/
+│   │   ├── httpapi/{common,<domain>}/
+│   │   └── <domain>/
+│   ├── xraymodel/{ir,inbound,outbound,transport,security,advanced,compiler}/
+│   └── node/
+│       ├── agent/
+│       ├── install/
+│       ├── ipc/{common,<domain>}/
+│       ├── state/<domain>/
+│       └── <domain>/
+├── migrations/{controller,node}/<domain>/
+├── web/
+├── testdata/
+├── reference_projects/
+├── tools/
+└── docs/
+```
+
+## 依赖方向
+
+```text
+contracts                   → 不依赖业务包
+xraymodel                   → contracts
+controller domain           → contracts + xraymodel types（按需）
+controller deployment       → compiler + SSH transport + bundle contract
+node domain                 → contracts；不依赖 controller
+web                         → REST DTO；不依赖 Go 内部实现
+```
+
+依赖方向用代码 review 和清晰包边界维持，不设置额外审批脚本。
+
+## 实现风格
+
+- 先完成最小可用纵向能力，再补高级选项。
+- 接口以真实调用方为依据，不预先建立庞大抽象层。
+- 错误码、Task 阶段和日志要足以在 UI 和现场定位失败。
+- 测试优先覆盖编译、状态转换、配额执行、Slot 切换和恢复等高价值行为。

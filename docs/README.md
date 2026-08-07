@@ -1,0 +1,49 @@
+# XUI 文档入口
+
+所有新 Codex/Agent 会话从这里开始。先识别角色，再沿对应路由读取；不要递归加载整个 `docs/`。
+
+## 角色路由
+
+| 角色 | 下一份文档 | 主要职责 |
+|---|---|---|
+| Supervisor | [`routes/SUPERVISOR.md`](routes/SUPERVISOR.md) | 长期、轻量、面向用户；保存要求、维护产品方向和高层状态、协调 PM、按需调用 Reviewer |
+| Reviewer | [`routes/REVIEWER.md`](routes/REVIEWER.md) | 阶段性全局分析；检查框架、PM 边界、Wave、跨 PM 接口和 Reference 使用，结论后退出 |
+| PM | [`routes/PM_INDEX.md`](routes/PM_INDEX.md) | 找到自己的领域 README；负责本领域拆解、Worker 指导、集成和交接 |
+| Worker | PM 提供的 `docs/pm/<PM>/workers/<task>.md` | 实现一个函数或一个不可再拆的最小内聚任务，完成后退出 |
+
+Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己审阅 Worker。
+
+## 文档分层
+
+- `user/`：用户要求主题汇总和 Supervisor 防漂移摘要。
+- `core/`：当前产品、架构、开发划分、Reference、状态和沙盘结论。
+- `routes/`：角色入口。
+- `pm/`：18 个领域工作包；每个 PM 默认只读自己的 README。
+- `catalog/`：541 个 Function ID、调用关系、PM ownership 和 Reference Manifest，供 Reviewer/PM 按需查询。
+- `source/planning_v2.0/`：用户最初提供的完整规划，作为细节事实库，不进入默认上下文。
+- `archive/`：被替代内容，只用于历史追溯。
+- 根目录 `reference_projects/`：外部参考源码；不是 XUI 产品代码，也不提交到 XUI Git。
+
+## 当前状态
+
+读取 [`core/STATUS.md`](core/STATUS.md)。最终阶段性 Reviewer 沙盘见 [`core/READINESS.md`](core/READINESS.md)。目前产品代码尚未创建，下一步是 Repository Intake，然后按 [`core/DELIVERY.md`](core/DELIVERY.md) 的 Wave 开始实现。
+
+## 运行约定
+
+1. 用户重要要求在同一轮合并到 `user/USER_DIALOGUE.md`，并同步 Supervisor 摘要和真实状态。
+2. Supervisor 保持轻量；完整拆分与跨域分析交给阶段性 Reviewer。
+3. PM 路由最多三级：本文件 → `PM_INDEX.md` → 自己的 README。
+4. PM 同时聚焦一个 Active Worker；Worker 默认一个函数，必要时可是一组不可分割的最小函数任务。
+5. 文档说明是主要协作机制，不设置脚本式硬 gate；工具只能作为可选便利，不能替代模型判断。
+6. Reference 按具体功能问题使用，不为每个 PM 机械分配仓库，也不一次性拉取全部源码。
+7. 测试、安全、审计和权限只做到核心功能正确、可恢复和可调试所需的程度。
+8. 用户的重要新增或纠正必须在同一轮同步到完整对话、Supervisor 摘要和真实状态。
+9. 无共享路径、未冻结契约或直接依赖冲突时，Supervisor 可并发 2–3 个 PM；详细规则见 [`core/DELIVERY.md`](core/DELIVERY.md)。
+10. GitHub Issue/PR 是正式开发追踪与审计记录，但不构成脚本式硬 Gate；详细规则见 [`core/GITHUB.md`](core/GITHUB.md)。
+11. 开发和系统操作需要特权时直接使用 root 或 `sudo -n`；Agent 仍使用自己的 HOME、GitHub 凭据和隔离环境，不建立权限治理工程。
+
+## Codex 启动语句
+
+```text
+读取 docs/README.md。你是 Supervisor。先按 Reviewer 路由完成真实 Repository Intake，更新 docs/core/STATUS.md，然后按 Wave 1 启动 PM00、PM01、PM05，并让 PM16 只建立前端壳。不要递归读取全部文档。
+```

@@ -1,0 +1,103 @@
+# PM03 — SSH Transport & Node Bootstrap
+
+- 建议波次：Wave 2
+- 范围规模：20 个 Function ID / 65 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
+
+## 任务目标
+
+实现 SSH/SFTP transport、连接池、远端原子操作和一键 Node Bootstrap。
+
+## 边界
+
+**负责：**
+- `internal/controller/sshtransport`
+- `internal/controller/bootstrap`
+- `internal/controller/httpapi/bootstrap`
+
+**不负责：**
+- 节点业务对象建模
+- Xray 配置编译
+- 系统运维与 DD
+
+## 输入与交付
+
+**主要输入：**
+- PM00 task/result contracts
+- PM01 node package/layout contract
+- PM02 credential/auth contract
+
+**主要交付：**
+- 实现 SSH/SFTP transport、连接池、远端原子操作和一键 Node Bootstrap。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **SSH 连接、执行与 SFTP** — C05-F01, C05-F02, C05-F03, C05-F04, C05-F05, C05-F06, C05-F07, C05-F08, C05-F09, C05-F10
+2. **Bootstrap 计划与阶段** — C07-F01, C07-F02, C07-F03, C07-F04, C07-F05, C07-F06, C07-F07, C07-F08, C07-F09
+3. **Bootstrap REST adapter** — C02-F15
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C02 | 1 | C02-F15 |
+| C05 | 10 | C05-F01, C05-F02, C05-F03, C05-F04, C05-F05, C05-F06, C05-F07, C05-F08, C05-F09, C05-F10 |
+| C07 | 9 | C07-F01, C07-F02, C07-F03, C07-F04, C07-F05, C07-F06, C07-F07, C07-F08, C07-F09 |
+
+详细签名、输入输出、调用关系和错误语义按需查询 `docs/catalog/active_function_ownership.csv` 与 `docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md`。
+
+## 协作关系
+
+**实现依赖：**
+- PM00 task/result contracts
+- PM01 node package/layout contract
+- PM02 credential/auth contract
+
+**主要调用方：** PM13(11), PM12(7), PM14(7), PM07(6), PM02(4)
+
+**主要被调用方：** PM00(3), PM02(1)
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## PM02/PM03 起步配合
+
+- PM02 提供 `CredentialRef` / `AuthMaterial`，PM03 不读取 Controller Repository 细节。
+- PM03 提供 `Dial/Run/Ping` interface，PM02 的连接测试直接消费。
+- 两个 PM 可从各自 Repository/transport 基础并行开始。
+
+## Reference 提示
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Bootstrap 安装结果 | `XTLS/Xray-install` | 观察目录、systemd 和安装幂等；SSH transport 自行实现 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+1. `C05-F01` — `Dial(ctx, endpoint, auth)`
+2. `C05-F03` — `CloseConnection(nodeID)`
+3. `C05-F02` — `GetConnection(nodeID)`
+
+PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一个简短任务说明。任务完成后更新本文件的状态区。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+
+## 当前状态
+
+- 状态：未启动
+- 当前任务：无
+- 已完成能力：无
+- 阻塞/待协作：无
+- 建议第一项：`C05-F01`

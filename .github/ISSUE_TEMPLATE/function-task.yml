@@ -1,0 +1,40 @@
+name: Function task
+description: Implement one Function ID or one explicitly inseparable function group.
+title: "[PMxx][C00-F00] "
+labels:
+  - function-task
+body:
+  - type: input
+    id: pm
+    attributes:
+      label: PM and tracking issue
+      placeholder: PM00, #1
+    validations:
+      required: true
+  - type: input
+    id: functions
+    attributes:
+      label: Function IDs
+      placeholder: C00-F01
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Goal, input, output, calls, and allowed paths
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Minimum completion evidence
+    validations:
+      required: true
+  - type: textarea
+    id: excluded
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Allowed workaround and follow-up technical debt

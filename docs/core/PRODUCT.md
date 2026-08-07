@@ -1,0 +1,45 @@
+# XUI 产品基线
+
+本文件供 Reviewer 使用；Supervisor 默认读取摘要，PM 从自己的工作包获取相关片段。完整原始规格保存在 `docs/source/planning_v2.0/`。
+
+## 产品定义
+
+XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 Xray 节点。
+
+- Controller：Web UI、配置 Draft/Template、Xray Compiler、Task、SSH/SFTP、部署和状态查看。
+- Node：`xray`、`xnode-agent`、`xnode` CLI、本地 SQLite、systemd/ACME/apt/DD adapters。
+- Controller 主动连接 Node；Node 不主动回连，不提供公网 HTTP 管理 API。
+- Controller 离线后，Node 必须继续运行 Xray，并独立完成流量、配额、到期、证书续签、重启恢复和 Active Slot 保持。
+
+## P0 功能
+
+1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate、Traffic Policy、Slot。
+2. Protocol / Transport / Security 分层；VLESS Encryption 属于协议配置。
+3. Inbound：VLESS、Hysteria2。
+4. Outbound：Freedom、VLESS、Hysteria2、WireGuard/WARP、SOCKS5、HTTP、Blackhole。
+5. Transport：RAW、XHTTP、WebSocket、gRPC、Hysteria Transport。
+6. Security：None、TLS、REALITY；覆盖 Sockopt、Happy Eyeballs、FinalMask、QUIC Params、XMUX、Mux/XUDP。
+7. 每个 Node 两个完整 Xray Slot A/B，同时只允许一个 Active；UI 手动切换，可短暂断流。
+8. 全局 Client 身份可复用；每 Node 的用量、配额、到期、重置和启用状态独立。
+9. Node、Inbound、Client 任一额度耗尽时本地立即执行限制；HY2 允许重载 Xray。
+10. 中转链必须加密；默认 VLESS + RAW + REALITY。
+11. Template、Node Clone、Inbound/Outbound Copy、静态订阅/链接导出。
+12. Node 本地证书签发与续签；Controller 配置并首次 Push。
+13. Xray 更新、系统升级、Kernel、命令执行、备份、DD/Reinstall 与状态恢复。
+14. UI 可查看最终 JSON、Diff、Task 阶段和日志。
+
+## 非目标
+
+不做支付、套餐、经销商、工单、TG 通知、企业 RBAC/审计/SIEM、复杂路由、GeoIP/GeoSite、Balancer、多 Controller、节点 Web Panel、公网订阅或节点主动回连。
+
+测试、安全和审计只做到核心功能正确所必需的程度；不得发展成独立治理工程。
+
+## 不可违反的产品边界
+
+- Web 不直接拼 Xray JSON；必须经 IR/Compiler。
+- Compiler 不连接 SSH。
+- Node 模块不得依赖 Controller。
+- Traffic 不修改 Draft。
+- Template 更新不自动覆盖 Node Draft。
+- 中心 Push 覆盖节点手工配置，不做反向合并。
+- 配额、到期和证书续签不得依赖 Controller 在线。
