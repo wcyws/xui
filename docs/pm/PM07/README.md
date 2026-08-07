@@ -101,8 +101,30 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：无
-- 建议第一项：`BUNDLE-CONTRACT`
+- 状态：进行中（`BUNDLE-CONTRACT` 已实现，待 PM08 在 PR 中评审可消费性）
+- 当前任务：`BUNDLE-CONTRACT` — Active Worker 已完成，branch `pm07/bundle-contract`，待 PM08 PR 评审后合并
+- Active Worker：`BUNDLE-CONTRACT`（最小共享契约工程任务，不对应独立 Function ID；任务说明 `docs/pm/PM07/workers/bundle-contract.md`）
+- Active branch/PR：`pm07/bundle-contract` → PR 待开（关联 Issue #7 与架构 Issue #3）
+- 已完成能力：`internal/contracts/bundle` 最小 v1 contract 落盘
+  - `Bundle`（opaque 容器，同时携带最终 Xray JSON artifact 与独立 `TrafficPolicyDocument`，均为 `json.RawMessage`，Traffic 不回写 Draft）
+  - `Manifest`（`SchemaVersion`=`bundle.xui/v1`、`NodeID`、`Slot` A/B、`SwitchAfterApply`、`Components`）
+  - `ComponentDescriptor`（`Name`/`Kind`/`MediaType`/`Digest`/`JSON`）；well-known kind：`xray-config`、`traffic-policy`
+  - `ApplyResult`/`StageResult`（逐阶段：validate/extract/apply-policy/stage-slot/switch/record；状态：pending/running/succeeded/failed/skipped）
+  - 构造/解析示例与 round-trip 测试；依赖方向：仅 stdlib，不 import 任何 Controller/Node 业务包
+- 阻塞/待协作：等待 PM08 在 PR 中确认字段可满足 Node Apply（`N08-F01..F08`）后合并
+- 建议下一项：合并后暂停；不自行进入 Wave 3 Controller deployment 编排
+
+### PM08 交接（Bundle contract 消费说明）
+
+Provider：PM07（`internal/contracts/bundle` 唯一落盘）
+Consumer/Reviewer：PM08（Node Bundle Apply）
+
+消费方式（供 PM08 `N08-F01..F08`）：
+- `bundle.NewBundle(Manifest{...})` + `Bundle.AddComponent(...)` 组装；`json.Marshal(bundle)` 得到稳定 wire shape `{"manifest":{...},"components":[...]}`。
+- Node 侧 `json.Unmarshal` 回 `*bundle.Bundle`，`Bundle.Manifest()` 读目标 Node/Slot/`SwitchAfterApply`，`Bundle.XrayJSON()` 取最终 Xray config，`Bundle.TrafficPolicy()` 取独立 `TrafficPolicyDocument`（opaque，Node 原样应用，不回写 Draft）。
+- `N08-F02 ValidateBundleTarget` 校验 `Manifest.SchemaVersion`/`NodeID`/`Slot`；`N08-F04 ApplyPolicyDocument` 消费 `TrafficPolicy()`；逐阶段结果填入 `bundle.ApplyResult` + `StageResult`（用 `Stage*`/`Status*` 常量）。
+
+兼容性说明：
+- v1 字段集冻结（`SchemaVersionV1`）；新增字段须为 optional，不得改名/删除，否则升 schema 版本。
+- `Digest` 仅描述，不做密码学验证（与 `N08-F01` 一致）；`TrafficPolicyDocument` 内部结构由 PM10 定义，本 contract 不固化。
+- 后续 typed accessor 由 PM07 在 PM08/PM10 评审下增加；PM08 不得直接修改 PM07-owned 文件。
