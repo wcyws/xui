@@ -97,8 +97,23 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：无
-- 建议第一项：`GO-SCAFFOLD`
+- 状态：Wave 1 启动中，共享契约首轮已交付，等待独立评审
+- 当前任务：无（`COMMON-RESULT-ERROR` 实现完成，PR 待评审，PM00 未接续下一项）
+- Active Worker：`COMMON-RESULT-ERROR`（无独立 Function ID）
+  - Branch：`pm00/common-result-error`（从 `main` @ `cbdf923` 新建）
+  - PR：待创建后回填链接；关联 tracking #17 与 worker #18
+  - Worker 文件：[`workers/common-result-error.md`](workers/common-result-error.md)
+- 已完成能力：
+  - `internal/contracts/errors`：结构化 `DomainError`（稳定 `Code`、`Message`、可选 `Op`/`Context`、可包装底层 error），正确支持 `errors.Is`（按 Code 匹配）与 `errors.As`；提供 `New`/`Errorf`/`Wrap` 与 `NotFound`/`Invalid`/`Conflict`/`Unavailable` typed helper、`CodeOf` 提取器；仅依赖标准库。
+  - `internal/contracts/result`：泛型 `Result[T]`（`Ok`/`Success`、`Err`/`Failure`、`From`、`Map`/`MapErr`/`AndThen`、`MustGet`、`Into`），零值为失败并合成错误；仅依赖标准库 + `internal/contracts/errors`。
+  - 下游消费证明：`internal/contracts/result/example_test.go`（外部包 `result_test`）展示 PM01/PM05 风格消费，仅导入两个 contracts 包。
+- 阻塞/待协作：等待独立 Zcode Reviewer 评审 PR；未阻塞 PM01/PM05。
+- 下游交接（PM01 Node、PM05 Xray、后续 C02-F03/C02-F04）：
+  - Result 携带任意 `error`，但建议使用 `errors.NotFound/Invalid/...` 以获得稳定 `Code`。
+  - 匹配错误用 `errors.Is(err, errors.ErrNotFound)`；读取字段用 `errors.As` 或 `errors.CodeOf(err)`。
+  - 领域私有错误码：直接声明新的 `errors.Code` 常量即可（建议命名空间前缀，如 `node.bootstrap_failed`），无需改动本包。
+- 限制/技术债：
+  - 未实现 C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`，也未涉及 Controller 启动、SQLite、Task、HTTP、Node、Xray、Bundle、PM01/PM05 业务；本任务不声称这些能力。
+  - `DomainError` 当前带 `encoding/json`-style tag，但本任务不承诺 JSON 稳定 wire schema；如需稳定的 error wire 形态，留给 C02-F03/F04 或后续显式契约。
+  - 未引入 HTTP status 映射、日志、审计或权限框架（按产品边界不做）。
+- 建议下一项：待本 PR 合入后，由 Supervisor 决定是否启动 `GO-SCAFFOLD` 或并发 PM01/PM05 首个 Worker；PM00 不自行推进。
