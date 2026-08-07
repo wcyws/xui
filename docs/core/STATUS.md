@@ -6,8 +6,8 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PM16 Web Foundation 与 PM07 Bundle contract 已合入 `main`
-- Active PM：PM00（tracking Issue #17）
-- Active Worker：`COMMON-RESULT-ERROR`（Issue #18，branch `pm00/common-result-error`，PR #19）
+- Active PM：无；PM00、PM01、PM05 三项已解除门禁，等待用户并发投放 Zcode
+- Active Worker：无；待启动 Issue #23、#24、#25
 - Reference 源码：尚未拉取；`reference_projects/` 仅有占位文件
 
 ## 已完成
@@ -36,15 +36,16 @@
 - 分支泛滥确认为框架缺口：旧规则只约束创建，没有规定结束后的回收。现已补充一任务一分支一 PR、纯评审不建分支、合并后同轮删除远端 head、干净 worktree/本地分支回收、脏 worktree登记阻塞，以及每批 Zcode 前后由 Supervisor 做孤儿分支审计。
 - 用户要求下一批优先交给 Zcode 承担耗 token/耗时但不需要复杂架构推理的有效工作。已准备 PR #19 Reviewer 提示词；通过后并发 PM00 C02-F02/F03/F04、PM01 N00-F01..F06、PM05 C11-F01/F02/F03/F05，三个任务路径隔离，预计总工作量超过 8 小时。
 - 用户再次确认所有 Role 对各自 Docker/隔离开发环境拥有完整权限：缺少依赖、包、工具或权限时直接以 root 安装处理，不询问用户。功能开发、快速上线和鲁棒性优先，禁止在安全专项、攻击防御、权限治理或非核心最优方案上浪费时间；Supervisor 必须持续回看该红线并保持全局职责边界。
+- PM00 PR #19 已通过独立 Zcode Review：APPROVE，无 Blocker/Important；build、vet、tests、consumer probe 和依赖边界通过。PR 已合入 `main`（merge commit `abc7047`），远端任务分支已自动回收，Issue #23/#24/#25 启动门禁已解除。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 使用 `docs/prompts/ZCODE_REVIEW_PM00_COMMON_RESULT_ERROR.md` 独立评审 PR #19；
-2. PR #19 APPROVE 并合入后，同时启动 Issue #23、#24、#25 对应的三个 Zcode 实现 Session；
+1. 同时启动 Issue #23、#24、#25 对应的三个 Zcode 实现 Session；
+2. 三个 Session 必须分别从 merge commit `abc7047` 之后的最新 `main` 创建唯一任务分支；
 3. 每个实现返回后分别使用新的 Zcode Reviewer Session，评审直接落在原 PR，不创建评审分支；
-4. 继续遵守最多 8 个 Zcode Session、PM 路径隔离、依赖门禁和单 PM 单 Active Worker。
+4. 继续遵守最多 8 个 Zcode Session、PM 路径隔离和单 PM 单 Active Worker。
 
 ## 真实未完成项
 
