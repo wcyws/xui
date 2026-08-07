@@ -101,8 +101,22 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
+- 状态：Wave 1 Web Foundation 进行中（首个 Worker `WEB-SCAFFOLD` 完成，等待合并）
+- 当前任务：`WEB-SCAFFOLD` 已完成 review + PM16 独立验证，PR 待合并后暂停至 Wave 3
+- Active Worker：`WEB-SCAFFOLD`（Worker issue #9，分支 `pm16/web-scaffold-shell`，PR 见 #5 评论）
+- 已完成能力：
+  - React 18 + TypeScript + Vite 工程壳（`web/`）
+  - SPA 路由（Dashboard / Nodes / Xray / NotFound + Wave 3–5 预留空路由）
+  - `web/src/api`：可替换 `ApiClient` 边界 + DTO 类型 + 结构化错误（`Result<T>`/`ApiError`）+ mock 默认 provider（真实 REST seam 就位）
+  - mock DTO / mock 数据 / 可观察 Task 阶段与日志
+  - 基础展示组件：Task 阶段、错误、日志
+  - Dashboard / Nodes / Xray 最小页面骨架，消费 mock 数据
+- 验证证据（PM16 独立复现）：`npm install` ✓、`npm run build`（`tsc -b && vite build`，strict）✓、`npm run typecheck` ✓、`npm run dev` 启动并返回 SPA（`GET /`、`/nodes` 均 200，`<title>XUI</title>`）✓；Worker 另用 headless Chromium 渲染检查 6/6 路由渲染 mock 数据
 - 阻塞/待协作：无
-- 建议第一项：`WEB-SCAFFOLD`
+- 技术债（已登记）：
+  - 仅 mock 数据层；真实 REST 接入延后（替换 `<ApiProvider client>` 即可）
+  - 最小样式，无设计系统
+  - `npm audit`：3 moderate + 1 high（esbuild 经 vite、react-router 6）；修复需 major bump 到 React 19 / Vite 8 / RR7，违反本轮 pin，故保留
+  - `mockApiClient` `runScript` 计时器在最后一个观察者退订后最多残留 ≤1 tick（有 `runningScripts` 守卫，无调用泄漏；非阻塞 Minor）
+- 下一项建议：合并 `WEB-SCAFFOLD` PR 后暂停，等 Wave 3 再启动里程碑 A 的 C29-F01/F02/F04（Dashboard/Nodes/NodeXrayEditor）Worker
+- 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成
