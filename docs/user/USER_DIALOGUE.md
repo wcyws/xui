@@ -89,6 +89,8 @@
 
 > 可以额外分配两个交集简单的 PM，由用户交给 Zcode 开发以分流 token 消耗；正式 PM 仍遵守 XUI 模型、Session、文档和 GitHub 规则。
 
+> Zcode 使用 GLM。给 Zcode 的提示词删除 Codex 模型和 reasoning 信息；XUI 在 Codex 内部的正式 Role 模型规则保持不变。
+
 ---
 
 ## 项目目标和产品定位
