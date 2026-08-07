@@ -1,0 +1,273 @@
+/**
+ * Mock implementation of `ApiClient`.
+ *
+ * This is the default data provider for the web shell. It serves the in-memory
+ * fixtures in `mockData.ts` and simulates an observable, progressing Task so
+ * the phase/log presentation components have something live to render.
+ *
+ * Failure handling: read methods always resolve to a `Result`. Unknown ids
+ * resolve to a `not_found` error rather than throwing. The contract is: the
+ * boundary never swallows errors and never throws for expected failures.
+ *
+ * Seam for real REST: replace this object in `ApiProvider` with a `restApiClient`
+ * that maps fetch/HTTP errors into the same `ApiError` shape. The UI does not
+ * import this module directly.
+ */
+
+import type { ApiClient, TaskObserver } from './ApiClient';
+import { err, ok, type ApiError, type Result } from './errors';
+import {
+  mockDashboardSummary,
+  mockNodeDetails,
+  mockNodes,
+  mockRunningTask,
+  mockTasks,
+  mockXrayConfigs,
+} from './mockData';
+import type {
+  DashboardSummary,
+  NodeDetail,
+  NodeSummary,
+  Task,
+  TaskLogEntry,
+  XrayConfigSnapshot,
+} from './types';
+
+/** Simulated network latency for reads, to model real async I/O. */
+const READ_LATENCY_MS = 80;
+
+const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** Deep clone so callers cannot mutate the fixtures. */
+const clone = <T>(value: T): T =>
+  typeof structuredClone === 'function'
+    ? structuredClone(value)
+    : (JSON.parse(JSON.stringify(value)) as T);
+
+/**
+ * Build the scripted phase sequence for the running task so observers see it
+ * progress: stage -> apply -> verify, with a log line per transition, ending
+ * in a succeeded state. The script then loops back to its initial running
+ * snapshot so a long-lived observer keeps seeing activity.
+ */
+interface RunningTaskScript {
+  /** Snapshot emitted via onTask at each step. */
+  task: Task;
+  /** Log line emitted via onLog right after the task snapshot, if any. */
+  appendedLog?: TaskLogEntry;
+}
+
+const nowIso = () => new Date().toISOString();
+
+function buildRunningTaskScript(): RunningTaskScript[] {
+  const baseLogSeq = mockRunningTask.logs.length;
+  const steps: RunningTaskScript[] = [];
+
+  // Step 0: re-emit the initial running snapshot (stage phase running).
+  steps.push({ task: clone(mockRunningTask) });
+
+  // Step 1: stage -> apply.
+  {
+    const task = clone(mockRunningTask);
+    const stagePhase = task.phases.find((p) => p.id === 'stage')!;
+    const applyPhase = task.phases.find((p) => p.id === 'apply')!;
+    stagePhase.status = 'succeeded';
+    stagePhase.endedAt = nowIso();
+    applyPhase.status = 'running';
+    applyPhase.startedAt = nowIso();
+    task.progress = 2;
+    task.updatedAt = nowIso();
+    const entry: TaskLogEntry = {
+      seq: baseLogSeq + 1,
+      at: nowIso(),
+      level: 'info',
+      message: 'Config staged; applying to node',
+    };
+    task.logs.push(entry);
+    steps.push({ task, appendedLog: entry });
+  }
+
+  // Step 2: apply -> verify.
+  {
+    const task = clone(mockRunningTask);
+    const applyPhase = task.phases.find((p) => p.id === 'apply')!;
+    const verifyPhase = task.phases.find((p) => p.id === 'verify')!;
+    applyPhase.status = 'succeeded';
+    applyPhase.endedAt = nowIso();
+    verifyPhase.status = 'running';
+    verifyPhase.startedAt = nowIso();
+    task.progress = 3;
+    task.updatedAt = nowIso();
+    const entry: TaskLogEntry = {
+      seq: baseLogSeq + 2,
+      at: nowIso(),
+      level: 'info',
+      message: 'Apply complete; verifying health',
+    };
+    task.logs.push(entry);
+    steps.push({ task, appendedLog: entry });
+  }
+
+  // Step 3: verify -> succeeded (terminal).
+  {
+    const task = clone(mockRunningTask);
+    const verifyPhase = task.phases.find((p) => p.id === 'verify')!;
+    verifyPhase.status = 'succeeded';
+    verifyPhase.endedAt = nowIso();
+    task.state = 'succeeded';
+    task.progress = 4;
+    task.updatedAt = nowIso();
+    const entry: TaskLogEntry = {
+      seq: baseLogSeq + 3,
+      at: nowIso(),
+      level: 'info',
+      message: 'Health check passed; task succeeded',
+    };
+    task.logs.push(entry);
+    steps.push({ task, appendedLog: entry });
+  }
+
+  return steps;
+}
+
+const notFound = (refId: string, what: string): Result<never> =>
+  err('not_found', 'not_found', `${what} not found`, { refId });
+
+class MockApiClient implements ApiClient {
+  readonly kind = 'mock' as const;
+
+  /** Live task store keyed by id; the running task is mutated over time. */
+  private tasks: Map<string, Task> = new Map(mockTasks.map((t) => [t.id, clone(t)]));
+
+  /** Active subscriptions for a given task id. */
+  private watchers = new Map<string, Set<TaskObserver>>();
+
+  async getDashboardSummary(): Promise<Result<DashboardSummary>> {
+    await delay(READ_LATENCY_MS);
+    // Recompute live counts from the current task store.
+    const tasks = [...this.tasks.values()];
+    const summary: DashboardSummary = {
+      ...mockDashboardSummary,
+      runningTasks: tasks.filter((t) => t.state === 'running').length,
+      recentFailures: tasks.filter((t) => t.state === 'failed').length,
+      generatedAt: nowIso(),
+    };
+    return ok(summary);
+  }
+
+  async listNodes(): Promise<Result<NodeSummary[]>> {
+    await delay(READ_LATENCY_MS);
+    return ok(clone(mockNodes));
+  }
+
+  async getNode(id: string): Promise<Result<NodeDetail>> {
+    await delay(READ_LATENCY_MS);
+    const detail = mockNodeDetails[id];
+    if (!detail) return notFound(id, 'Node');
+    return ok(clone(detail));
+  }
+
+  async getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>> {
+    await delay(READ_LATENCY_MS);
+    const cfg = mockXrayConfigs[nodeId];
+    if (!cfg) return notFound(nodeId, 'Xray config for node');
+    return ok(clone(cfg));
+  }
+
+  async listTasks(): Promise<Result<Task[]>> {
+    await delay(READ_LATENCY_MS);
+    return ok([...this.tasks.values()].map(clone));
+  }
+
+  async getTask(id: string): Promise<Result<Task>> {
+    await delay(READ_LATENCY_MS);
+    const task = this.tasks.get(id);
+    if (!task) return notFound(id, 'Task');
+    return ok(clone(task));
+  }
+
+  /**
+   * Subscribe to scripted updates for the running task. For other task ids the
+   * observer is called once with the current snapshot and never again. Returns
+   * an unsubscribe function.
+   */
+  watchTask(id: string, observer: TaskObserver): () => void {
+    const task = this.tasks.get(id);
+    if (!task) {
+      // Surface a synthetic fault so the UI's error path is exercised.
+      const error: ApiError = {
+        phase: 'not_found',
+        cause: 'not_found',
+        message: 'Task not found',
+        refId: id,
+      };
+      // Observers cannot receive a Result, but the contract says never swallow:
+      // route the failure through a synthesized failed task update so it is
+      // visible. (Components should normally use getTask for initial load.)
+      observer.onTask({
+        id,
+        kind: 'xray_apply',
+        target: 'unknown',
+        state: 'failed',
+        progress: 0,
+        createdAt: nowIso(),
+        updatedAt: nowIso(),
+        phases: [{ id: 'fetch', label: 'Fetch', status: 'failed', message: error.message }],
+        logs: [{ seq: 1, at: nowIso(), level: 'error', message: error.message }],
+      });
+      return () => undefined;
+    }
+
+    let observers = this.watchers.get(id);
+    if (!observers) {
+      observers = new Set();
+      this.watchers.set(id, observers);
+    }
+    observers.add(observer);
+
+    // Emit the current snapshot immediately.
+    observer.onTask(clone(task));
+
+    // Only the running task has a scripted progression.
+    if (task.state === 'running') {
+      void this.runScript(id);
+    }
+
+    return () => {
+      const set = this.watchers.get(id);
+      if (set) {
+        set.delete(observer);
+        if (set.size === 0) this.watchers.delete(id);
+      }
+    };
+  }
+
+  /** Drive the running task through its script once, then stop. */
+  private async runScript(id: string): Promise<void> {
+    // Guard against multiple concurrent script runs for the same task.
+    if (this.runningScripts.has(id)) return;
+    this.runningScripts.add(id);
+
+    const steps = buildRunningTaskScript();
+    // Skip step 0 (initial snapshot) since we already emitted it.
+    for (let i = 1; i < steps.length; i++) {
+      await delay(1500);
+      const { task, appendedLog } = steps[i];
+      this.tasks.set(id, clone(task));
+      const set = this.watchers.get(id);
+      if (!set) break;
+      for (const observer of set) {
+        observer.onTask(clone(task));
+        if (appendedLog) observer.onLog?.(clone(appendedLog));
+      }
+      if (task.state !== 'running') break;
+    }
+
+    this.runningScripts.delete(id);
+  }
+
+  private runningScripts = new Set<string>();
+}
+
+/** Shared singleton mock client instance. */
+export const mockApiClient: ApiClient = new MockApiClient();
