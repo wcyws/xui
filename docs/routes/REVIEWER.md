@@ -55,3 +55,5 @@ Reference 动作：
 ```
 
 Reviewer 发布结论后退出。日常实现、Worker review 和本领域集成由 PM 负责。
+
+Reviewer 必须把结论同步到受影响的 core/评审/状态文档和 GitHub architecture issue，并附一致性或运行证据；不接管 PM 日常 README，也不以口头判断替代实际 diff。
