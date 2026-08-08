@@ -100,10 +100,18 @@ mismatch. Nil receiver and nil reader fail safely.
 ## Changes and handoff
 
 - Production/tests: `internal/node/deploy/**` only.
-- Durable handoff: this file only; PM README/status remains PM-owned.
-- Draft PR: [#64](https://github.com/wcyws/xui/pull/64), titled
+- Durable handoff: this file is Worker-owned evidence; PM acceptance is recorded
+  in `docs/pm/PM08/README.md`.
+- PR: [#64](https://github.com/wcyws/xui/pull/64), titled
   `[PM08][N08-F02] Validate bundle target against local node identity`; it
-  links #63 and #41 and must remain Draft. This Worker must not mark it Ready
-  or merge it.
+  links #63 and #41. The Worker stopped with it Draft; PM fixed-head re-review
+  passed at `3ea376e07fbc2c5c40eb86f2f23608b2adc89520` and the PM advanced the same
+  PR to Ready without merging it.
+- PM review closure: initial Standards review had no production hard finding;
+  Spec findings for typed-nil safety and closed-DB cause evidence were returned
+  to this same Worker/branch/PR. Revised-head review passed with Standards 0
+  hard findings and Spec 0 findings. The remaining duplicated test assertion
+  note was a non-blocking smell judgement and was intentionally not expanded
+  into low-value refactoring.
 - Known follow-up: production lifecycle does not yet write `node.id`; missing
   identity must fail honestly and is outside N08-F02.
