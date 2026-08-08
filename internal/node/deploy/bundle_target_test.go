@@ -189,8 +189,20 @@ func TestBundleTargetValidator_ValidateBundleTargetNilReaderFailsSafely(t *testi
 	assertBundleTargetError(t, err, CodeBundleTargetMetaReaderUnavailable)
 }
 
+func TestBundleTargetValidator_ValidateBundleTargetTypedNilReaderFailsSafely(t *testing.T) {
+	var reader *typedNilPanickingMetaReader
+
+	err := NewBundleTargetValidator(reader).ValidateBundleTarget(testManifest("node-7", bundle.SlotA))
+	assertBundleTargetError(t, err, CodeBundleTargetMetaReaderUnavailable)
+
+	invalid := testManifest("node-7", bundle.SlotA)
+	invalid.NodeID = " \t\n"
+	err = NewBundleTargetValidator(reader).ValidateBundleTarget(invalid)
+	assertBundleTargetError(t, err, CodeBundleTargetNodeIDBlank)
+}
+
 func TestBundleTargetValidator_ReaderErrorsRetainCauseAndNeverBecomeMismatch(t *testing.T) {
-	cause := &sqlLookupError{message: "database is locked"}
+	cause := &sqlLookupError{message: "database is locked", cause: sql.ErrConnDone}
 	reader := &recordingMetaReader{err: cause}
 	manifest := testManifest("node-7", bundle.SlotA)
 	manifest.Components = []bundle.ComponentDescriptor{
@@ -210,6 +222,9 @@ func TestBundleTargetValidator_ReaderErrorsRetainCauseAndNeverBecomeMismatch(t *
 	assertBundleTargetError(t, err, CodeBundleTargetMetaReadFailed)
 	if errors.Is(err, cause) == false {
 		t.Fatalf("errors.Is(err, cause) = false: %v", err)
+	}
+	if !errors.Is(err, sql.ErrConnDone) {
+		t.Fatalf("errors.Is(err, sql.ErrConnDone) = false: %v", err)
 	}
 	var gotCause *sqlLookupError
 	if !errors.As(err, &gotCause) || gotCause != cause {
@@ -318,6 +333,20 @@ func TestBundleTargetValidator_MetaRepositoryIntegrationIsReadOnly(t *testing.T)
 				if err := db.Ping(); err == nil {
 					t.Fatal("database Ping() succeeded after validator used closed database")
 				}
+				validationErr := assertBundleTargetError(t, err, CodeBundleTargetMetaReadFailed)
+				var metaError *derrors.DomainError
+				if !errors.As(validationErr.Err, &metaError) {
+					t.Fatalf("validator cause = %T, want MetaRepository DomainError: %v", validationErr.Err, validationErr.Err)
+				}
+				if metaError.Op != "core.MetaRepository.GetMeta" {
+					t.Fatalf("retained metadata cause op = %q, want core.MetaRepository.GetMeta", metaError.Op)
+				}
+				if metaError.Err == nil {
+					t.Fatalf("MetaRepository cause did not retain closed-DB SQL error: %v", metaError)
+				}
+				if !errors.Is(validationErr, metaError.Err) {
+					t.Fatalf("errors.Is(validator error, retained SQL cause) = false: %v", validationErr)
+				}
 				return
 			}
 			if after := databaseSnapshot(t, db); !reflect.DeepEqual(after, before) {
@@ -341,6 +370,14 @@ type recordingMetaReader struct {
 	keys  []string
 }
 
+type typedNilPanickingMetaReader struct {
+	value string
+}
+
+func (r *typedNilPanickingMetaReader) GetMeta(string) (string, error) {
+	return r.value, nil
+}
+
 func (r *recordingMetaReader) GetMeta(key string) (string, error) {
 	r.calls++
 	r.keys = append(r.keys, key)
@@ -349,9 +386,12 @@ func (r *recordingMetaReader) GetMeta(key string) (string, error) {
 
 type sqlLookupError struct {
 	message string
+	cause   error
 }
 
 func (e *sqlLookupError) Error() string { return e.message }
+
+func (e *sqlLookupError) Unwrap() error { return e.cause }
 
 func testManifest(nodeID string, slot bundle.Slot) bundle.Manifest {
 	return bundle.Manifest{
