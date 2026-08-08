@@ -6,9 +6,9 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create 与 PR #79 PM00 Controller migration composition 均已合入 `main`；PR #80 Stage Review 已合入且不修改产品代码
-- Active PM：无；下一条只启动 PM02 `C01-F58 CredentialRepo.Get`，tracking #38 保持开放
+- Active PM：PM02 `C01-F58 CredentialRepo.Get` 已从基线 `2b263a2` 启动；tracking #38 与 Worker issue #81 保持开放
 - Active Reviewer：无；PR #80 已完成并合入 `main`
-- Active Worker：无；C00-F03 Worker issue #78 已由 PR #79 合并自动关闭
+- Active Worker：issue #81；分支 `codex/pm02-c01-f58-credential-get`；隔离 worktree `/root/.codex/worktrees/worker-c01-f58/xui`；仅实现 C01-F58，禁止吞并 ResolveAuth
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 已完成
