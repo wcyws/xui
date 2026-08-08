@@ -93,10 +93,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 以 merge commit `b83cca105b1ce461f6319d812b83d1891b193e6d` 合入 `main`
-- 当前任务：无；Stage Reviewer 已选择 `N03-F01 OpenStateDB(path)` 为唯一下一切片，等待 Supervisor 创建新的 PM01 Session
-- Active Worker：无；历史 N00 Worker 文件见 [`workers/node-install-foundation.md`](workers/node-install-foundation.md)
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已完成实现与 PM 验收，非 Draft Ready PR #56 已创建、未合并
+- 当前任务：`N03-F01 OpenStateDB(path)`（2 points）实现与 PM 验收完成，分支 `codex/pm01-n03-f01`，PM tracking #21，Worker issue #55，Ready PR #56；不串行扩张到 N03-F02/F03
+- Active Worker：无；N03-F01 固定 Worker commits `6e9cb79` / `f06ed57` 已 cherry-pick 为 `ce67043` / `80fe168`，任务与验收证据见 [`workers/n03-f01-open-state-db.md`](workers/n03-f01-open-state-db.md)
+- Ownership 解释：活动 catalog 与 Stage 裁决将 N03-F01 的 Function PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实，本切片只记录差异、不修改 catalog
 - 已完成能力：
+  - `internal/node/state/core`：`OpenStateDB(path)` 打开 Node 本地 SQLite，DSN 对每个物理连接设置精确 5 秒 busy timeout，返回前在真实连接上建立并验证 WAL/timeout；失败关闭新 DB并返回 `node.db_open_failed`（含 phase/path/cause），成功记录 `NODE_DB_OPEN`；不运行 migration、不创建 schema。
   - `internal/node/install`：N00 六个 Function 全部实现 —
     - `N00-F05 DetectNodeEnvironment()` → `EnvironmentReport`（OS/kernel/arch/systemd/paths/isRoot，只读）。
     - `N00-F04 CreateNodeDirectories()` → `LayoutReport`（集中定义 FHS 布局，含 `/opt/xui`，生产 Root 报告为 `/`，幂等，失败带 `path` Context）。
@@ -107,14 +109,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 副作用（FS / 进程 / 版本 / 时钟）全部通过 `Filesystem`/`CommandRunner`/`VersionReader`/`Clock` 小接口注入；默认实现真实可用，测试用 temp dir + fake runner。
   - 错误用 PM00 `DomainError`/`Result` + PM01 namespaced `node.*` code（`node.directory_create_failed` 等，见 `errors.go`）。
   - `cmd/xnode`：bootstrap CLI（`version`/`detect`/`bootstrap`/`upgrade`），`detect` 为只读 smoke。
-- Reviewer 收敛证据：review #4887530833 的 1 个 Blocker、2 个 Important、1 个 Minor 均已映射到 N00-F06/F02/F04 并修复；PM01 在 commit `8e4f39a` 上独立执行 `gofmt -l`、目标 `go vet`、目标测试、`go test -count=1 ./...`、`go run ./cmd/xnode version`、只读 `go run ./cmd/xnode detect`，全部通过；GitHub 已确认 PR #31 为 MERGED。
-- 阻塞/待协作：无；`N03-F01` 不得顺带实现 `N03-F02` 或领域 state schema。
+- Reviewer 收敛证据：N03-F01 在固定点 `c3fac8f` 上顺序完成 Standards/Spec 两轴 PM 评审，均为 0 findings；PM fresh 执行 `gofmt -l`、`git diff --check`、focused ×100、focused race、`go vet ./...`、`go test -count=1 ./...` 及允许路径/禁区审计，全部通过。历史 N00 review #4887530833 findings 已修复，PR #31 已 MERGED。
+- 阻塞/待协作：无；N03-F01 Ready PR #56 待审阅/合并且不由 PM 合并；`N03-F02`、领域 state schema 与 Repository 均保持未实现，等待 Supervisor 另行评估。
 - 下游交接（PM09/PM13/PM10/PM12/PM08 等 Node 调用方）：
   - 安装布局：`install.Layout{}` 提供 `Path(name)`/`Paths()`/`AgentBinaryPath()`；逻辑名 `bin`/`etc`/`etc/agent`/`var`/`opt`/`run`/`log`/`units`。
   - 编排入口：`install.NewBootstrapper().InitNode(cfg)`（幂等，可重复执行）；升级入口 `install.NewUpgrader().Upgrade(path)`。
   - systemd unit 由 `install.RenderAgentUnit(AgentUnitSpec{})` 渲染，默认 `User=xui`、`UDSSocket=/run/xui/agent.sock`；不 enable/start、不创建系统用户、不设 capability（留给后续 PM01 Agent 任务）。
 - 限制/技术债：
-  - 仅实现 N00 六个 Function；未启动 N01 Agent 生命周期、N02 UDS、N03 Node DB（state.db 仅建目录占位，不创建）。
+  - 已实现 N00 六个 Function 与 N03-F01 OpenStateDB；未启动 N01 Agent 生命周期、N02 UDS、N03-F02/F03 或任何 Node migration/Repository。
   - unit 默认 service user 为 `xui` 但本任务不创建该系统用户；daemon-reload 注入但不在单元测试操作真实 systemd。
   - 无新增 Go 第三方依赖；新增 Go 1.25.0 工具链（官方 tarball）。
-- 建议下一项：按 `docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F01.md` 启动 `N03-F01`；PM01 不自行推进第二个 Function。
+- 建议下一项：本 Session 完成 N03-F01 后停止；由 Supervisor 在本 PR 审阅/合并后另行评估，PM01 不自行推进 N03-F02 或其他 Function。
