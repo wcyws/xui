@@ -87,20 +87,16 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 启动中，Neutral IR 机械基础层 PR #30 的 Review #4888031010 后续 findings 已修复并经 PM 复核，等待 Reviewer 复审
-- 当前任务：无新 Worker；`NEUTRAL-IR-FOUNDATION-REVIEW-FIX` 已完成（未接续下一 Function）
-- Active Worker：`NEUTRAL-IR-FOUNDATION`（C11-F01、C11-F02、C11-F03、C11-F05）
-  - Branch：`pm05/neutral-ir-foundation`（从 `main` @ `c914ec8` 新建）
-  - PR：#30；关联 tracking #22 与 worker #25
-  - Worker 文件：[`workers/neutral-ir-foundation.md`](workers/neutral-ir-foundation.md)
-  - Reviewer 状态：首轮 4 Important + 1 Minor 已在 `c1fee15` 修复；Review #4888031010 的普通数字/Profile.Name finding 已在 `c515966` 修复，oversized exponent 与文档格式缺口已在 `9430402` 修复
+- 状态：Neutral IR 基础层 C11-F01/F02/F03/F05 已通过 PR #30 以 merge commit `71f45f8` 合入 `main`
+- 当前任务：无；Worker issue #25 已完成，PM tracking #22 保持开放
+- Active Worker：无；历史任务与验收见 [`workers/neutral-ir-foundation.md`](workers/neutral-ir-foundation.md)
 - 已完成能力（`internal/xraymodel/ir`，仅依赖标准库 + `internal/contracts/errors` + `internal/contracts/result`）：
   - `C11-F01 NormalizeDraft`：稳定处理顺序（inbound → outbound，按 tag/id/port 排序）、完整 warnings 确定性排序、空集合返回非 nil 空切片、补默认值（Listen 默认 `0.0.0.0`、SchemaVersion 默认 `xray-ir.xui/v1`）、清理 UI-only 字段；**不修改调用方输入**（深拷贝 slices/`RawMessage`）。
   - `C11-F02 ResolveReferences`：解析 client / default-outbound / 显式 profile 引用并输出 opaque resolved profiles；空或缺失引用返回 `result.Err`，error code 为 `xray.ir.validation_ref_missing`（`ErrValidationRefMissing`），`Context` 含 `object_id`/`object_type`/`ref`/`path`。
   - `C11-F03 ValidateGraph`：检查重复 ID/tag、悬空 outbound/default dependency、端口冲突、未设端口、真实 outbound dependency cycle、不可达 outbound（Freedom/Blackhole 例外），并强制 P0 inbound 仅 VLESS/Hysteria2；返回结构化稳定 `ValidationReport`，**不生成 Xray JSON**。
   - `C11-F05 ComputeIRFingerprint`：使用保留 `json.Number` 的 canonical JSON，并以“去零 coefficient + 任意精度 exponent”的结构化 scientific 形式规范数字；不经 `float64`、不按巨大 exponent 展开零。对 map/集合顺序、JSON key 顺序、空白和任意大正/负指数的等值表示稳定，对大整数、dependency edge、profile payload 等真实语义变化生成不同 SHA-256；`Profile.Name` 作为展示字段不进入 fingerprint。
   - 自有稳定 code：`xray.ir.validation_ref_missing` / `xray.ir.validation_graph` / `xray.ir.validation_normalize`（基于 PM00 `errors.Code`）。
-- 阻塞/待协作：等待 Reviewer 对 PR #30 复审；PM 已复核 `c515966..9430402` 的允许路径与 diff，Standards/Spec 双轴审查在修正文档 import 证据后均无遗留 finding，并现场通过 oversized exponent targeted regressions、`go vet ./internal/xraymodel/ir/...`、IR tests 与 `go test ./... -count=1`。复审前不启动 PM05 后续 Worker。
+- 阻塞/待协作：C11-F04 `BuildNodeIR` 仍等待 C12-F09/F10 与 C13-F05..F11 的真实 builder provider；当前最小 Neutral IR 不等于 PM06 可直接消费的完整 compiler input。
 - 下游交接（PM17 `C10-F05`/`C10-F06` 经 C11-F04、PM06 Compiler、PM07/PM15）：
   - 管道：`NormalizeDraft` → `ResolveReferences` → `ValidateGraph` → `ComputeIRFingerprint`（见 `example_test.go`，**不伪装 BuildNodeIR**）。
   - 错误匹配：`errors.Is(err, ir.ErrValidationRefMissing)`；读取上下文用 `errors.As` 取 `*errors.DomainError`，`Context` 提供 object id/type、ref、path。
@@ -110,4 +106,4 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 未实现 C11-F04 `BuildNodeIR`、C11-F06 `UpgradeIRSchema`、C11-F07 `MergeRawPatch`、C12 Inbound builder、C13 Outbound builder、PM06 Compiler、最终 Xray JSON、Traffic Policy 持久化与 Draft 修改；本任务不声称这些能力。
   - Neutral IR 当前只提供单个 `OutboundConfig.DependencyOutboundID` 建图边用于悬空/环校验；更丰富的 relay/route 语义仍属于后续 builder。
   - 未引入反射框架、通用 schema engine、插件系统或安全校验（按产品边界不做）。
-- 建议下一项：待 PR #30 修复、复审并由 Supervisor 决定合入后，再决定是否启动 `C11-F04 BuildNodeIR`（依赖 Inbound/Outbound builder）或 C12/C13 首个 Worker；PM05 不自行推进。
+- 建议下一项：由后续 Stage Reviewer 在 C12/C13 builder 与其他高价值 provider 间重新选择；PM05 不自行推进 C11-F04。
