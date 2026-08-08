@@ -1,0 +1,376 @@
+package app_test
+
+import (
+	"bytes"
+	"context"
+	"database/sql"
+	"errors"
+	"log/slog"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+	"time"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/controller/app"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	coremigrations "github.com/wcyws/xui/migrations/controller/core"
+)
+
+const (
+	wantCredentialsVersion = 2001
+	wantCredentialsName    = "create_ssh_credentials"
+)
+
+func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *testing.T) {
+	dbPath := filepath.Join(t.TempDir(), "controller.db")
+	cfg := app.ControllerConfig{
+		DatabasePath:        dbPath,
+		DatabaseBusyTimeout: time.Second,
+	}
+
+	db, err := app.OpenControllerDB(context.Background(), cfg)
+	if err != nil {
+		t.Fatalf("OpenControllerDB() error = %v", err)
+	}
+	first, err := app.RunControllerMigrations(context.Background(), db)
+	if err != nil {
+		_ = db.Close()
+		t.Fatalf("first RunControllerMigrations() error = %v", err)
+	}
+	if want := (storecore.MigrationReport{
+		Applied:        []storecore.AppliedMigration{{Version: wantCredentialsVersion, Name: wantCredentialsName}},
+		CurrentVersion: wantCredentialsVersion,
+	}); !reflect.DeepEqual(first, want) {
+		t.Fatalf("first migration report = %#v, want %#v", first, want)
+	}
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{coremigrations.SchemaMigrationsTable, "ssh_credentials"}) {
+		t.Fatalf("first tables = %#v, want schema_migrations and ssh_credentials", tables)
+	}
+	if got := countRows(t, db, "ssh_credentials"); got != 0 {
+		t.Fatalf("credential rows after first migration = %d, want 0", got)
+	}
+	if got := migrationMetadata(t, db); !reflect.DeepEqual(got, []storecore.AppliedMigration{{Version: wantCredentialsVersion, Name: wantCredentialsName}}) {
+		t.Fatalf("first migration metadata = %#v, want one credential record", got)
+	}
+	firstSchema := tableDefinitions(t, db)
+	if err := db.Close(); err != nil {
+		t.Fatalf("close first database: %v", err)
+	}
+
+	reopened, err := app.OpenControllerDB(context.Background(), cfg)
+	if err != nil {
+		t.Fatalf("reopen OpenControllerDB() error = %v", err)
+	}
+	t.Cleanup(func() { _ = reopened.Close() })
+	second, err := app.RunControllerMigrations(context.Background(), reopened)
+	if err != nil {
+		t.Fatalf("second RunControllerMigrations() error = %v", err)
+	}
+	if len(second.Applied) != 0 || second.CurrentVersion != wantCredentialsVersion {
+		t.Fatalf("second migration report = %#v, want no applied migrations/current 2001", second)
+	}
+	if got := migrationMetadata(t, reopened); !reflect.DeepEqual(got, first.Applied) {
+		t.Fatalf("second migration metadata = %#v, want %#v", got, first.Applied)
+	}
+	if got := tableDefinitions(t, reopened); !reflect.DeepEqual(got, firstSchema) {
+		t.Fatalf("schema changed across idempotent rerun: got %#v, want %#v", got, firstSchema)
+	}
+	if got := countRows(t, reopened, "ssh_credentials"); got != 0 {
+		t.Fatalf("credential rows after rerun = %d, want 0", got)
+	}
+}
+
+func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
+	db := openControllerDB(t)
+	output := captureLogs(t, func() {
+		report, err := app.RunControllerMigrations(context.Background(), db)
+		if err != nil {
+			t.Fatalf("RunControllerMigrations() error = %v", err)
+		}
+		if report.CurrentVersion != wantCredentialsVersion || len(report.Applied) != 1 {
+			t.Fatalf("migration report = %#v, want one applied/current 2001", report)
+		}
+	})
+	assertLifecycleLog(t, output, 1, 1)
+	if !strings.Contains(output, "applied_count=1") || !strings.Contains(output, "current_version=2001") {
+		t.Fatalf("success log = %q, want safe report counters", output)
+	}
+	assertNoSensitiveMigrationLogData(t, output)
+}
+
+func TestRunControllerMigrations_LogsStartOnlyForNilContextAndNilDB(t *testing.T) {
+	t.Run("nil context preserves invalid error and does not write", func(t *testing.T) {
+		db := openControllerDB(t)
+		output := captureLogs(t, func() {
+			report, err := app.RunControllerMigrations(nil, db)
+			assertMigrationInvalid(t, report, err)
+		})
+		assertLifecycleLog(t, output, 1, 0)
+		assertNoSensitiveMigrationLogData(t, output)
+		if tables := controllerTables(t, db); len(tables) != 0 {
+			t.Fatalf("nil-context call created tables %#v", tables)
+		}
+	})
+
+	t.Run("nil database preserves invalid error", func(t *testing.T) {
+		output := captureLogs(t, func() {
+			report, err := app.RunControllerMigrations(context.Background(), nil)
+			assertMigrationInvalid(t, report, err)
+		})
+		assertLifecycleLog(t, output, 1, 0)
+		assertNoSensitiveMigrationLogData(t, output)
+	})
+}
+
+func TestRunControllerMigrations_PreCanceledContextIsReturnedUnchanged(t *testing.T) {
+	db := openControllerDB(t)
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	output := captureLogs(t, func() {
+		report, err := app.RunControllerMigrations(ctx, db)
+		if !errors.Is(err, context.Canceled) {
+			t.Fatalf("pre-canceled error = %v, want context.Canceled", err)
+		}
+		if !reflect.DeepEqual(report, storecore.MigrationReport{}) {
+			t.Fatalf("pre-canceled report = %#v, want zero report", report)
+		}
+	})
+	assertLifecycleLog(t, output, 1, 0)
+	assertNoSensitiveMigrationLogData(t, output)
+	if tables := controllerTables(t, db); len(tables) != 0 {
+		t.Fatalf("pre-canceled call created tables %#v", tables)
+	}
+}
+
+func TestRunControllerMigrations_ClosedDBPreservesMetadataFailure(t *testing.T) {
+	db := openControllerDB(t)
+	if err := db.Close(); err != nil {
+		t.Fatalf("close database: %v", err)
+	}
+	output := captureLogs(t, func() {
+		report, err := app.RunControllerMigrations(context.Background(), db)
+		if !reflect.DeepEqual(report, storecore.MigrationReport{}) {
+			t.Fatalf("closed DB report = %#v, want zero report", report)
+		}
+		assertMigrationCode(t, err, storecore.CodeMigrationMetadata)
+		var domainErr *derrors.DomainError
+		if !errors.As(err, &domainErr) || domainErr.Err == nil {
+			t.Fatalf("closed DB error = %T %v, want retained driver cause", err, err)
+		}
+	})
+	assertLifecycleLog(t, output, 1, 0)
+	assertNoSensitiveMigrationLogData(t, output)
+}
+
+func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testing.T) {
+	db := openControllerDB(t)
+	if _, err := app.RunControllerMigrations(context.Background(), db); err != nil {
+		t.Fatalf("initial migration: %v", err)
+	}
+	if _, err := db.Exec(`UPDATE schema_migrations SET name = 'conflicting_name' WHERE version = 2001`); err != nil {
+		t.Fatalf("create metadata conflict: %v", err)
+	}
+	output := captureLogs(t, func() {
+		report, err := app.RunControllerMigrations(context.Background(), db)
+		if err == nil {
+			t.Fatal("conflicting metadata error = nil")
+		}
+		if report.CurrentVersion != wantCredentialsVersion || len(report.Applied) != 0 {
+			t.Fatalf("conflicting metadata report = %#v, want current 2001/no applied", report)
+		}
+		assertMigrationCode(t, err, storecore.CodeMigrationConflict)
+	})
+	assertLifecycleLog(t, output, 1, 0)
+	assertNoSensitiveMigrationLogData(t, output)
+	if got := migrationMetadata(t, db); !reflect.DeepEqual(got, []storecore.AppliedMigration{{Version: wantCredentialsVersion, Name: "conflicting_name"}}) {
+		t.Fatalf("conflicting metadata was changed: %#v", got)
+	}
+}
+
+func TestRunControllerMigrations_SchemaFailureIsMigrationErrorAndAtomic(t *testing.T) {
+	db := openControllerDB(t)
+	if _, err := db.Exec(`CREATE TABLE ssh_credentials (id TEXT PRIMARY KEY, marker TEXT NOT NULL)`); err != nil {
+		t.Fatalf("pre-create conflicting schema: %v", err)
+	}
+	output := captureLogs(t, func() {
+		report, err := app.RunControllerMigrations(context.Background(), db)
+		if err == nil {
+			t.Fatal("schema conflict error = nil")
+		}
+		if !reflect.DeepEqual(report, storecore.MigrationReport{}) {
+			t.Fatalf("schema conflict report = %#v, want zero report", report)
+		}
+		assertMigrationCode(t, err, storecore.CodeMigrationFailed)
+		var migrationErr *storecore.MigrationError
+		if !errors.As(err, &migrationErr) {
+			t.Fatalf("schema conflict error = %T, want *MigrationError", err)
+		}
+		if migrationErr.Version != wantCredentialsVersion || migrationErr.Name != wantCredentialsName {
+			t.Fatalf("MigrationError = %#v, want version/name 2001/create_ssh_credentials", migrationErr)
+		}
+		if !strings.Contains(strings.ToLower(err.Error()), "ssh_credentials") {
+			t.Fatalf("schema conflict error = %q, want underlying schema cause", err)
+		}
+	})
+	assertLifecycleLog(t, output, 1, 0)
+	assertNoSensitiveMigrationLogData(t, output)
+	if got := countRows(t, db, "schema_migrations"); got != 0 {
+		t.Fatalf("failed migration metadata rows = %d, want 0", got)
+	}
+	var schema string
+	if err := db.QueryRow(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'ssh_credentials'`).Scan(&schema); err != nil {
+		t.Fatalf("read pre-existing schema: %v", err)
+	}
+	if !strings.Contains(schema, "marker") {
+		t.Fatalf("pre-existing schema changed: %q", schema)
+	}
+}
+
+func openControllerDB(t *testing.T) *sql.DB {
+	t.Helper()
+	db, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{
+		DatabasePath:        filepath.Join(t.TempDir(), "controller.db"),
+		DatabaseBusyTimeout: time.Second,
+	})
+	if err != nil {
+		t.Fatalf("OpenControllerDB() error = %v", err)
+	}
+	t.Cleanup(func() { _ = db.Close() })
+	return db
+}
+
+func captureLogs(t *testing.T, fn func()) string {
+	t.Helper()
+	var output bytes.Buffer
+	previous := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(&output, nil)))
+	t.Cleanup(func() { slog.SetDefault(previous) })
+	fn()
+	return output.String()
+}
+
+func assertLifecycleLog(t *testing.T, output string, wantStart, wantDone int) {
+	t.Helper()
+	if got := strings.Count(output, "msg="+app.EventAppDBMigrationStart); got != wantStart {
+		t.Fatalf("START events = %d in %q, want %d", got, output, wantStart)
+	}
+	if got := strings.Count(output, "msg="+app.EventAppDBMigrationDone); got != wantDone {
+		t.Fatalf("DONE events = %d in %q, want %d", got, output, wantDone)
+	}
+}
+
+func assertNoSensitiveMigrationLogData(t *testing.T, output string) {
+	t.Helper()
+	lower := strings.ToLower(output)
+	for _, forbidden := range []string{
+		"create table",
+		"select ",
+		"insert ",
+		"ssh_credentials",
+		"create_ssh_credentials",
+		"ciphertext",
+		"encrypted_secret",
+		"username",
+		"password",
+		"private_key",
+		"created_at",
+		"updated_at",
+		"db contents",
+	} {
+		if strings.Contains(lower, forbidden) {
+			t.Fatalf("migration log contains forbidden %q: %q", forbidden, output)
+		}
+	}
+}
+
+func assertMigrationInvalid(t *testing.T, report storecore.MigrationReport, err error) {
+	t.Helper()
+	if !reflect.DeepEqual(report, storecore.MigrationReport{}) {
+		t.Fatalf("invalid migration report = %#v, want zero report", report)
+	}
+	assertMigrationCode(t, err, storecore.CodeMigrationInvalid)
+}
+
+func assertMigrationCode(t *testing.T, err error, want derrors.Code) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("error = nil, want code %q", want)
+	}
+	if code, ok := derrors.CodeOf(err); !ok || code != want {
+		t.Fatalf("error code = %q (ok=%v), want %q; error=%v", code, ok, want, err)
+	}
+}
+
+func controllerTables(t *testing.T, db *sql.DB) []string {
+	t.Helper()
+	rows, err := db.Query(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name`)
+	if err != nil {
+		t.Fatalf("list controller tables: %v", err)
+	}
+	defer rows.Close()
+	var names []string
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			t.Fatalf("scan controller table: %v", err)
+		}
+		names = append(names, name)
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatalf("read controller tables: %v", err)
+	}
+	return names
+}
+
+func tableDefinitions(t *testing.T, db *sql.DB) map[string]string {
+	t.Helper()
+	rows, err := db.Query(`SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'`)
+	if err != nil {
+		t.Fatalf("read table definitions: %v", err)
+	}
+	defer rows.Close()
+	definitions := make(map[string]string)
+	for rows.Next() {
+		var name, definition string
+		if err := rows.Scan(&name, &definition); err != nil {
+			t.Fatalf("scan table definition: %v", err)
+		}
+		definitions[name] = definition
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatalf("read table definitions rows: %v", err)
+	}
+	return definitions
+}
+
+func migrationMetadata(t *testing.T, db *sql.DB) []storecore.AppliedMigration {
+	t.Helper()
+	rows, err := db.Query(`SELECT version, name FROM schema_migrations ORDER BY version`)
+	if err != nil {
+		t.Fatalf("read migration metadata: %v", err)
+	}
+	defer rows.Close()
+	var records []storecore.AppliedMigration
+	for rows.Next() {
+		var record storecore.AppliedMigration
+		if err := rows.Scan(&record.Version, &record.Name); err != nil {
+			t.Fatalf("scan migration metadata: %v", err)
+		}
+		records = append(records, record)
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatalf("read migration metadata rows: %v", err)
+	}
+	return records
+}
+
+func countRows(t *testing.T, db *sql.DB, table string) int {
+	t.Helper()
+	var count int
+	if err := db.QueryRow("SELECT COUNT(*) FROM " + table).Scan(&count); err != nil {
+		t.Fatalf("count %s rows: %v", table, err)
+	}
+	return count
+}
