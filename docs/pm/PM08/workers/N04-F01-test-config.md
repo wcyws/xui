@@ -7,8 +7,7 @@
 - Worker issue: [#42](https://github.com/wcyws/xui/issues/42).
 - Baseline: `45d98e9518f2b77c2773947f97ca00f81c921dd1` (`main`).
 - Branch: `pm08/n04-f01-test-config-42`.
-- Commit: the final local commit at branch `HEAD`; verify with
-  `git rev-parse HEAD` (the exact SHA is included in the Worker report).
+- Worker commit: `0c9d47c974005689833c6223e84eb029b106d87c`.
 
 ## Exact contract
 
@@ -140,5 +139,19 @@ ok  github.com/wcyws/xui/internal/xraymodel/ir
 
 ## Final workspace state
 
-The final commit must contain only the two implementation/test files above and
-this handoff file. No push was performed.
+The Worker commit contains only the two implementation/test files above and
+this handoff file. The Worker did not push.
+
+## PM acceptance
+
+- PM independently reviewed the complete diff from baseline `45d98e9` and
+  confirmed that the Worker commit changes only the two Xray files and this
+  handoff file.
+- PM fresh verification passed the gofmt check, commit diff check,
+  `go vet ./internal/node/xray/...`, all four verbose focused tests, and
+  `go test -count=1 ./...` across all nine packages present at the baseline.
+- PM independently repeated the fixed-Xray smoke: legal JSON exited `0` and
+  printed `Configuration OK.`; invalid JSON exited `23`.
+- No implementation blocker or extra technical-debt issue was found. Caller
+  integration remains future `N04-F09` / `N07-F03` work, not a hidden claim of
+  this tracer.
