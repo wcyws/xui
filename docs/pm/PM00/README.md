@@ -97,10 +97,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C01-F02 `WithTx(ctx, fn)` 已通过 PR [#53](https://github.com/wcyws/xui/pull/53) 合入 `main`；共享 result/error、HTTP common、C01-F01 migration、C01-F05 Health 与 C00-F02 DB open 也均已在 `main`
-- 当前任务：C01-F02 transaction runner 已完成；Worker issue [#52](https://github.com/wcyws/xui/issues/52)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
-- Active Worker：无；C01-F02 任务说明与证据见 [`workers/c01-f02-withtx-52.md`](workers/c01-f02-withtx-52.md)
-- 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02/F03/F04 HTTP common；Controller SQLite migration core、DB Health、DB open seam，以及统一 transaction runner
+- 状态：C00-F03 `RunControllerMigrations(ctx, db)` Worker implementation complete，PM review/PR pending；C01-F02 `WithTx(ctx, fn)` 已通过 PR [#53](https://github.com/wcyws/xui/pull/53) 合入 `main`；共享 result/error、HTTP common、C01-F01 migration、C01-F05 Health 与 C00-F02 DB open 也均已在 `main`
+- 当前任务：C00-F03 Worker issue [#78](https://github.com/wcyws/xui/issues/78)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
+- Active Worker：C00-F03；任务说明与证据见 [`workers/c00-f03-run-controller-migrations-78.md`](workers/c00-f03-run-controller-migrations-78.md)
+- 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02/F03/F04 HTTP common；Controller SQLite migration core、DB Health、DB open seam、C00-F03 credentials migration composition，以及统一 transaction runner
 - 未完成能力：Controller 其余启动/生命周期、C01 其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
 - 阻塞/待协作：PM02/PM04/PM17 只贡献领域 migration；不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy
 - 接受证据：C01-F02 Worker 固定 HEAD `c8aed9c` cherry-pick 后的 PM review HEAD `63d4218`；Standards/Spec 两次隔离评审均 0 findings；PM fresh `gofmt`/diff check、focused ×100、race、`go vet ./...`、`go test -count=1 ./...`、允许路径与依赖零差异审计全通过
