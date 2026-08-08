@@ -16,6 +16,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/app"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	coremigrations "github.com/wcyws/xui/migrations/controller/core"
+	"modernc.org/sqlite"
 )
 
 const (
@@ -149,6 +150,10 @@ func TestRunControllerMigrations_ClosedDBPreservesMetadataFailure(t *testing.T) 
 	if err := db.Close(); err != nil {
 		t.Fatalf("close database: %v", err)
 	}
+	_, rawCause := db.ExecContext(context.Background(), "SELECT 1")
+	if rawCause == nil {
+		t.Fatal("closed DB probe error = nil")
+	}
 	output := captureLogs(t, func() {
 		report, err := app.RunControllerMigrations(context.Background(), db)
 		if !reflect.DeepEqual(report, storecore.MigrationReport{}) {
@@ -158,6 +163,12 @@ func TestRunControllerMigrations_ClosedDBPreservesMetadataFailure(t *testing.T) 
 		var domainErr *derrors.DomainError
 		if !errors.As(err, &domainErr) || domainErr.Err == nil {
 			t.Fatalf("closed DB error = %T %v, want retained driver cause", err, err)
+		}
+		if errors.Unwrap(domainErr) != rawCause || domainErr.Err != rawCause {
+			t.Fatalf("closed DB raw cause = %p, want exact probe cause %p", domainErr.Err, rawCause)
+		}
+		if !errors.Is(err, rawCause) {
+			t.Fatalf("closed DB error chain does not retain raw cause %v: %v", rawCause, err)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 0)
@@ -210,8 +221,9 @@ func TestRunControllerMigrations_SchemaFailureIsMigrationErrorAndAtomic(t *testi
 		if migrationErr.Version != wantCredentialsVersion || migrationErr.Name != wantCredentialsName {
 			t.Fatalf("MigrationError = %#v, want version/name 2001/create_ssh_credentials", migrationErr)
 		}
-		if !strings.Contains(strings.ToLower(err.Error()), "ssh_credentials") {
-			t.Fatalf("schema conflict error = %q, want underlying schema cause", err)
+		var sqliteErr *sqlite.Error
+		if !errors.As(err, &sqliteErr) || sqliteErr == nil {
+			t.Fatalf("schema conflict error = %T %v, want concrete *sqlite.Error in cause chain", err, err)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 0)

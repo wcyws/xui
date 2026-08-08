@@ -24,12 +24,12 @@ func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.Migrati
 
 ## Worker 状态与交接
 
-- 状态：Implementation complete；Ready PR [#79](https://github.com/wcyws/xui/pull/79) 已创建，待 PM review，不由 Worker 合并。
+- 状态：Implementation complete；Ready PR [#79](https://github.com/wcyws/xui/pull/79) 已创建。PM fixed-head review [#4889635103](https://github.com/wcyws/xui/pull/79#pullrequestreview-4889635103) 提出 3 个 P2 remediation，当前由同一 Worker 修复，不由 Worker 合并。
 - Commits：
   - `630d05929df81f73578dbc38290a12b6baacdc36` — tests-only RED contract。
   - `81a40270fd438823732c8ed6e54e6284268f1334` — GREEN app implementation。
 - 当前 PR：[#79](https://github.com/wcyws/xui/pull/79)（non-Draft，base `main`）；不得由 Worker 合并。
-- 已完成 fresh verification：
+- 原 fixed-head fresh verification：
   - `go test ./internal/controller/app`
   - `go test -count=100 ./internal/controller/app -run 'TestRunControllerMigrations_'`
   - `go test -race ./internal/controller/app -run 'TestRunControllerMigrations_'`
@@ -37,5 +37,5 @@ func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.Migrati
 
 ## Remaining gates
 
-- 待完成：PM fresh allowed-path/import/source/ownership/edge/hash audits、`go vet ./...`、`go test -count=1 ./...`、push、唯一 PR 创建及 PM review。
+- 待完成：同一 Worker remediation commit 的 focused tests、PM fixed-head review/verification、PM review resolution 与最终 merge；PR/branch 已创建并已 push，不再列为 remaining gate。
 - 本切片不完成 `cmd/xpanel-controller` process entrypoint/config/build/start、C01-F58/C04-F04、C04-F01、Node endpoint/repository、SSH 或用户可见 REST；不得声称 Controller startup 或产品闭环已完成。
