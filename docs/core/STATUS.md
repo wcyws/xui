@@ -5,9 +5,9 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair 与 PR #64 PM08 Bundle target validation 均已合入 `main`
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation 与 PR #67 PM01 Meta write repository 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的当前 Wave 2 最小切片均已完成
-- Active Reviewer：无；下一切片已由 Stage Reviewer 唯一冻结为 PM01 `N03-F05 SetMeta(key, value)`，结论见 `REVIEW_2026-08-08_WAVE2_STAGE_N03_F05.md`
+- Active Reviewer：无；PM01 `N03-F05` 已完成，下一切片需优先重新裁决既有 `N00-F01 InitNode(config)` 的 Node ID/state DB/default meta 契约欠账
 - Active Worker：无
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -61,13 +61,14 @@
 - PM01 `N03-F04` 已通过 PR #60 以 merge commit `392b075` 合入 `main`：DB-bound `MetaRepository.GetMeta(key)` 对 exact 非空 key 严格只读查询 `node_meta` 并逐字节返回值，missing 可经共享 `ErrNotFound` 区分，invalid/nil/closed/SQL 失败保留结构化诊断与底层 cause，不 open/migrate/close/write。Worker issue #59 已由 PR 关闭，tracking #21 保持开放；Standards/Spec 均为 0 findings，Supervisor 合并前 focused ×100、race、全仓 vet/测试以及合并后全仓 vet/测试均通过。
 - N03-F01 的 root 基线测试可移植性已通过 PR #62 以 merge commit `0cae142` 修复：失败输入改为 root 与普通用户都会真实失败的只读 SQLite URI，不使用 UID skip；结构化错误 helper 精确比较 event/phase/path。Issue #61 已关闭，Function 完成数不变；Supervisor 独立验证 focused ×100、race、全仓 vet/测试及合并后全仓 vet/测试均通过，PM/Worker task、远端 head、本地分支和 worktree 已回收。
 - PM08 `N08-F02` 已通过 PR #64 以 merge commit `cab5c67` 合入 `main`：`BundleTargetValidator` 按 schema、非空 Node ID、A/B Slot 顺序校验后只读一次固定 `node.id`，exact match 本机身份；typed-nil reader 安全失败，Meta reader/closed DB cause 保持 `errors.Is`/`errors.As` 链，且不读取 payload、不修改 manifest/Meta/Slot。Issue #63 已关闭；Standards/Spec 均为 0 findings，Supervisor 合并前 focused ×100、race、全仓 vet/测试以及合并后全仓 vet/测试均通过。生产生命周期写入 `node.id` 仍是后续 provider blocker。
+- PM01 `N03-F05` 已通过 PR #67 以 merge commit `b2155b0` 合入 `main`：`MetaRepository.SetMeta(key,value)` 使用单条 SQLite UPSERT 原子插入/更新 value 与 `updated_at`，保留合法 key/value 原始字节并允许空 value；invalid/unavailable/SQL cause 可区分且诊断不泄漏 value，失败不留下新行或破坏旧行。Issue #66 已关闭；Standards/Spec 均为 0 findings，Supervisor 合并前 focused ×100、race、全仓 vet/测试以及合并后全仓 vet/测试均通过。该 generic provider 不等于 `node.id` production writer 已完成。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 启动唯一正式 PM01 Session 实现 `N03-F05 SetMeta(key, value)`；严格保持 generic repository seam，不 hardcode/seed `node.id`，不顺带修复 `N00-F01`；
-2. `N03-F05` 合入后优先重新裁决既有 `N00-F01 InitNode(config)` 的 Node ID/state DB/default meta 契约欠账；不得把 repository 完成误报为 `node.id` 生产链完成；
+1. 启动新的阶段性 Reviewer，优先核验并冻结既有 `N00-F01 InitNode(config)` 的 Node ID/state DB/default meta 契约补全边界，同时比较是否存在更高优先且已就绪的主链候选；
+2. 不得把 `N03-F05` repository 完成误报为 `node.id` 生产链完成；只有生产 `InitNode` 实际消费 Open/Migrate/SetMeta 并通过真实 CLI/lifecycle 验证后才能解除 N08-F02 blocker；
 3. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
 4. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
 5. 继续保持 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
