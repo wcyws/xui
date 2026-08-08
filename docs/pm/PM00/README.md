@@ -97,7 +97,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C01-F02 `WithTx(ctx, fn)` 已由 PM 验收并发布 Ready PR [#53](https://github.com/wcyws/xui/pull/53)，待 Supervisor 合入；此前共享 result/error、HTTP common、C01-F01 migration、C01-F05 Health 与 C00-F02 DB open 均已在 `main`
+- 状态：C01-F02 `WithTx(ctx, fn)` 已通过 PR [#53](https://github.com/wcyws/xui/pull/53) 合入 `main`；共享 result/error、HTTP common、C01-F01 migration、C01-F05 Health 与 C00-F02 DB open 也均已在 `main`
 - 当前任务：C01-F02 transaction runner 已完成；Worker issue [#52](https://github.com/wcyws/xui/issues/52)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
 - Active Worker：无；C01-F02 任务说明与证据见 [`workers/c01-f02-withtx-52.md`](workers/c01-f02-withtx-52.md)
 - 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02/F03/F04 HTTP common；Controller SQLite migration core、DB Health、DB open seam，以及统一 transaction runner
