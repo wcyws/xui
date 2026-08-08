@@ -7,7 +7,7 @@
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create 与 PR #79 PM00 Controller migration composition 均已合入 `main`
 - Active PM：无；PM00 `C00-F03` 已完成，tracking #17 保持开放但不自动启动相邻 Function
-- Active Reviewer：`reviewer/wave2-next-slice-4` 正基于 `main@25e4054` 比较 Credential Get/ResolveAuth、Controller entrypoint、Node repository与其他provider候选；只做文档合同冻结
+- Active Reviewer：`reviewer/wave2-next-slice-4` 已完成 Stage Review并唯一裁决 PM02 `C01-F58 CredentialRepo.Get`；纯文档分支待 Review/merge，不启动 PM/Worker
 - Active Worker：无；C00-F03 Worker issue #78 已由 PR #79 合并自动关闭
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -74,10 +74,10 @@
 
 ## 下一步
 
-1. 从当前 `main` 启动新的唯一 Stage Reviewer，重点重新比较 PM02 `C01-F58 CredentialRepo.Get`、C04-F04 ResolveAuth合同消歧、真实 controller entrypoint与Node/SSH/provider候选；不得自动延号；
-2. Reviewer 必须明确 C00-F03仅完成db migration composition，不等于config/build/start或用户可用Controller闭环，并保持 541 Functions / 1598 points / 645 edges；
-3. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
-4. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
+1. 合并本轮 Stage Review后只启动一条 PM02 `C01-F58 CredentialRepo.Get` PM/Worker链；只读消费现有 entity/table/Create，不实现 ResolveAuth、不使用 SQL seed/fake、不跨 PM；
+2. 后续 C04-F04 输出按当前 `credentials.AuthMaterial` handoff实现，PM03在 transport边界构造 signer；只有 consumer证明该类型不足时才另启 Reviewer纠偏；
+3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
+4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
 5. 继续保持 Supervisor + 当前 Reviewer（或后续当前 PM + 当前 Worker）的 2–3 个正式 Session 上限，不并发叠加另一条链；
 6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
 
