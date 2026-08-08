@@ -92,7 +92,7 @@ P0 入站协议仅 VLESS 与 Hysteria2。Neutral IR 类型为二者预留中性�
 - `gofmt -l internal/xraymodel/ir/` → 空（干净）。
 - `go vet ./internal/xraymodel/ir/` → 无输出（通过）。
 - `go test ./internal/xraymodel/ir/` → `ok ir`（含表驱动、golden、fingerprint 稳定性、example）。
-- `go test ./...` → 全部 `ok`（contracts/bundle、contracts/errors、contracts/result、controller/httpapi/common、node/install、xraymodel/ir 均未受影响/通过）。
+- `go test ./...` → 当前 tree 的全部 4 个包均通过：`internal/contracts/bundle`、`internal/contracts/errors`、`internal/contracts/result`、`internal/xraymodel/ir`。
 - 依赖证据（`go list`）：
   - 非测试导入：`bytes`、`crypto/sha256`、`encoding/hex`、`encoding/json`、`errors`、`io`、`math/big`、`sort`、`strconv`、`strings`（标准库）+ `internal/contracts/errors`、`internal/contracts/result`。
   - 测试导入（含 external tests）：`encoding/json`、`errors`、`fmt`、`os`、`path/filepath`、`reflect`、`testing` + `internal/contracts/errors`、`internal/xraymodel/ir`。
