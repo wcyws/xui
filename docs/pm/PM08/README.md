@@ -106,8 +106,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：`N04-F01` 已通过 PR #43 合入 `main`；`N08-F02` 已通过 PR #64 以 merge commit `cab5c67` 合入 `main`
-- 当前任务：Worker issue [#72](https://github.com/wcyws/xui/issues/72) `N08-F01 InspectBundle(path)`；分支 `pm08/n08-f01-inspect-bundle-72`，基线 `8151a1eacb01ad56791bc6fd3663b1da4084c9db`，代码提交 `134622a`；PM tracking #41 保持开放，PR 尚待创建
+- 当前任务：Worker issue [#72](https://github.com/wcyws/xui/issues/72) `N08-F01 InspectBundle(path)`；分支 `pm08/n08-f01-inspect-bundle-72`，基线 `8151a1eacb01ad56791bc6fd3663b1da4084c9db`，代码提交 `134622a`；PR [#73](https://github.com/wcyws/xui/pull/73) 已 OPEN/Ready/未合并，PM review/correction in progress；PM tracking #41 保持开放
 - 已完成能力：N08-F02 复用 `bundle.Manifest`，依次校验 v1 schema、非空 Node ID、Slot A/B，再恰好一次读取 deploy-owned `node.id` 并 exact match；N08-F01 读取并完整解码 public `bundle.Bundle` wire JSON，返回 `Manifest()`，保留 opaque descriptors；两者均不读取 payload、不拥有 DB 生命周期或任何写入副作用，且稳定保留各自错误的 `errors.Is`/`errors.As` 链
 - 验收证据：N08-F01 先记录 RED（实现缺失导致 focused build failure），再由 `134622a` GREEN；覆盖真实 v1 wire、opaque descriptors、全部稳定 path/read/decode errors、trailing whitespace/second value、N08-F02 显式 deferral，以及 production `InitNode` temp Root + real executable + `DryRun=true`、state DB reopen、exact/different target validation 和 metadata/file 不变。focused `-count=100`、focused race、gofmt/diff、`go vet ./...`、全量测试、source audit 22/22、23/23 hash、541/1598/645 审计均通过，详见 `workers/n08-f01-inspect-bundle.md`
 - 阻塞/待协作：无实现 blocker；PR #70 已由 production `xnode init --json` 生命周期写入 exact `node.id`，N08-F02 的 identity provider blocker 已解除；Slot migration/state、完整 Apply stages 与 IPC caller 仍未完成
-- 下一项：PM 对 #72 做 Standards/Spec review、创建与 #72/#41 关联的 Ready PR；保持 OPEN/未合并，完成本切片后停止，不自动启动 N08-F03
+- 下一项：在 PR #73 上完成 PM Standards/Spec review 与 correction；保持 OPEN/Ready/未合并，PM acceptance 前不宣称完成，不自动启动 N08-F03

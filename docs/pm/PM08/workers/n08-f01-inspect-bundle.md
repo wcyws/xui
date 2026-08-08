@@ -5,6 +5,7 @@
 - Role: unique formal PM08 Worker; Function ID: N08-F01; points: 3.
 - PM tracking issue: [#41](https://github.com/wcyws/xui/issues/41).
 - Worker issue: [#72](https://github.com/wcyws/xui/issues/72).
+- PR: [#73](https://github.com/wcyws/xui/pull/73), OPEN/Ready/未合并; PM review/correction in progress.
 - Baseline: `8151a1eacb01ad56791bc6fd3663b1da4084c9db` (`main`).
 - Branch: `pm08/n08-f01-inspect-bundle-72`.
 - Frozen contract: `docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md`.
@@ -93,5 +94,6 @@ points/edges, Slot/migration, N08-F03..F08, N02-F09, IPC, PM01 product code,
 `go.mod`, or `go.sum` changed. No Reference checkout was needed.
 
 N02-F09, N08-F03..F08, Slot lifecycle, staging, IPC, and complete deployment
-Apply remain unfinished. The branch is ready for PM Standards/Spec review and
-PR creation; it must remain unmerged until PM/Supervisor handoff is complete.
+Apply remain unfinished. PR #73 is OPEN/Ready and unmerged while PM
+Standards/Spec review and correction are in progress; PM acceptance is not yet
+claimed.
