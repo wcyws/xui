@@ -29,13 +29,15 @@ func cmdDetect(args []string) error {
 
 // cmdBootstrap implements the compatibility `xnode bootstrap` entrypoint. It
 // shares the parser, config and printer with the canonical `xnode init` command.
-func cmdBootstrap(args []string) error { return cmdInit(args) }
+func cmdBootstrap(args []string) error { return cmdInitNamed("bootstrap", args) }
 
 // cmdInit implements the canonical `xnode init` entrypoint. By default it
 // performs the full InitNode orchestration. With -dry-run it writes the
 // systemd unit but skips daemon-reload, allowing a temp-rooted CLI smoke.
-func cmdInit(args []string) error {
-	cfg, jsonOutput, err := parseInitConfig(args)
+func cmdInit(args []string) error { return cmdInitNamed("init", args) }
+
+func cmdInitNamed(command string, args []string) error {
+	cfg, jsonOutput, err := parseInitConfig(command, args)
 	if err != nil {
 		return err
 	}
@@ -52,8 +54,8 @@ func cmdInit(args []string) error {
 	return nil
 }
 
-func parseInitConfig(args []string) (install.InitNodeConfig, bool, error) {
-	fs := flag.NewFlagSet("init", flag.ContinueOnError)
+func parseInitConfig(command string, args []string) (install.InitNodeConfig, bool, error) {
+	fs := flag.NewFlagSet(command, flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	agentBinary := fs.String("agent-binary", "", "source xnode-agent binary to install")
 	serviceUser := fs.String("service-user", "", "systemd unit User (defaults to xui)")

@@ -2,6 +2,7 @@ package install
 
 import (
 	"errors"
+	"os"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -37,6 +38,52 @@ func newTestBootstrapper(t *testing.T) (Bootstrapper, *memFS, *fakeRunner) {
 	events := []string{}
 	wireFakeState(&b, &events, nil)
 	return b, fs, runner
+}
+
+// bootstrapOrderFS records the externally observable boundaries around the
+// production InitNode steps without adding production hooks solely for tests.
+type bootstrapOrderFS struct {
+	Filesystem
+	events *[]string
+	layout Layout
+	seen   map[string]bool
+}
+
+func (f *bootstrapOrderFS) mark(step string) {
+	if f.seen == nil {
+		f.seen = make(map[string]bool)
+	}
+	if f.seen[step] {
+		return
+	}
+	f.seen[step] = true
+	*f.events = append(*f.events, step)
+}
+
+func (f *bootstrapOrderFS) ReadFile(path string) ([]byte, error) {
+	if path == "/etc/os-release" {
+		f.mark("detect")
+	}
+	return f.Filesystem.ReadFile(path)
+}
+
+func (f *bootstrapOrderFS) MkdirAll(path string, perm os.FileMode) error {
+	if path == f.layout.Path("bin") {
+		f.mark("dirs")
+	}
+	return f.Filesystem.MkdirAll(path, perm)
+}
+
+func (f *bootstrapOrderFS) Copy(src, dst string, perm os.FileMode) error {
+	f.mark("agent")
+	return f.Filesystem.Copy(src, dst, perm)
+}
+
+func (f *bootstrapOrderFS) WriteFile(path string, data []byte, perm os.FileMode) error {
+	if strings.HasSuffix(path, "xnode-agent.service") {
+		f.mark("units")
+	}
+	return f.Filesystem.WriteFile(path, data, perm)
 }
 
 func TestBootstrapper_InitNode_FullAndIdempotent(t *testing.T) {
@@ -237,18 +284,30 @@ func TestBootstrapper_InitNode_StateOrderAndExactPaths(t *testing.T) {
 	root := filepath.Join(t.TempDir(), "node-root")
 	events := []string{}
 	wireFakeState(&b, &events, nil)
+	b.Layout.Root = root
+	b.fs = &bootstrapOrderFS{Filesystem: fs, events: &events, layout: b.Layout}
 
 	res := b.InitNode(InitNodeConfig{
 		NodeID:      "node- exact/id",
 		AgentBinary: src,
-		Root:        root,
 	})
 	if res.IsErr() {
 		t.Fatalf("InitNode() error = %v", res.Err())
 	}
-	wantEvents := []string{"open:" + filepath.Join(root, "var/lib/xui/state.db"), "migrate", "repo", "get:node.id", "set:node.id=node- exact/id", "close"}
+	wantEvents := []string{
+		"detect",
+		"dirs",
+		"open:" + filepath.Join(root, "var/lib/xui/state.db"),
+		"migrate",
+		"repo",
+		"get:node.id",
+		"set:node.id=node- exact/id",
+		"close",
+		"agent",
+		"units",
+	}
 	if !reflect.DeepEqual(events, wantEvents) {
-		t.Fatalf("state events = %#v, want %#v", events, wantEvents)
+		t.Fatalf("InitNode events = %#v, want %#v", events, wantEvents)
 	}
 	got := res.Value()
 	if got.NodeID != "node- exact/id" {
@@ -259,6 +318,82 @@ func TestBootstrapper_InitNode_StateOrderAndExactPaths(t *testing.T) {
 	}
 	if !reflect.DeepEqual(got.Steps, []string{"detect", "dirs", "state", "agent", "units"}) {
 		t.Errorf("InitResult.Steps = %#v", got.Steps)
+	}
+}
+
+func TestBootstrapper_InitNode_OpenFailureStopsBeforeCloseAndLaterStateSteps(t *testing.T) {
+	b, fs, runner := newTestBootstrapper(t)
+	src := "/tmp/agent-src"
+	writeBinary(t, fs, src, "agent-bytes")
+	events := []string{}
+	openErr := errors.New("state open failed")
+	b.openStateDB = func(path string) (nodeStateHandle, error) {
+		events = append(events, "open:"+path)
+		return nil, openErr
+	}
+
+	res := b.InitNode(InitNodeConfig{NodeID: "node-open-failure", AgentBinary: src})
+	if res.IsOk() {
+		t.Fatal("InitNode() succeeded, want open failure")
+	}
+	if !errors.Is(res.Err(), derrors.New(codeStateFailed, "")) {
+		t.Fatalf("error = %v, want state failure", res.Err())
+	}
+	if !errors.Is(res.Err(), openErr) {
+		t.Fatalf("error = %v, want original open failure", res.Err())
+	}
+	if !reflect.DeepEqual(events, []string{"open:/var/lib/xui/state.db"}) {
+		t.Fatalf("state events = %#v, want open only (no close/migrate/repo/get/set)", events)
+	}
+	if fs.Exists(b.Layout.AgentBinaryPath()) {
+		t.Fatal("agent installed after state open failure")
+	}
+	if runner.callsContaining("daemon-reload") {
+		t.Fatal("units ran after state open failure")
+	}
+}
+
+func TestBootstrapper_InitNode_CloseFailureAllowsSameIDRetry(t *testing.T) {
+	b, fs, _ := newTestBootstrapper(t)
+	src := "/tmp/agent-src"
+	writeBinary(t, fs, src, "agent-bytes")
+	events := []string{}
+	handle, meta := wireFakeState(&b, &events, nil)
+	closeErr := errors.New("state close failed")
+	handle.closeErr = closeErr
+	cfg := InitNodeConfig{NodeID: "node-close-retry", AgentBinary: src, DryRun: true}
+
+	failed := b.InitNode(cfg)
+	if failed.IsOk() {
+		t.Fatal("first InitNode() succeeded, want close failure")
+	}
+	if !errors.Is(failed.Err(), derrors.New(codeStateFailed, "")) {
+		t.Fatalf("first error = %v, want state failure", failed.Err())
+	}
+	if !errors.Is(failed.Err(), closeErr) {
+		t.Fatalf("first error = %v, want original close failure", failed.Err())
+	}
+	if handle.closeCalls != 1 {
+		t.Fatalf("first close calls = %d, want 1", handle.closeCalls)
+	}
+	if !meta.hasExact("node.id", cfg.NodeID) {
+		t.Fatalf("state identity after close failure = %#v, want committed node ID", meta.values)
+	}
+	if fs.Exists(b.Layout.AgentBinaryPath()) {
+		t.Fatal("agent installed after close failure")
+	}
+
+	handle.closeErr = nil
+	events = nil
+	retried := b.InitNode(cfg)
+	if retried.IsErr() {
+		t.Fatalf("same-ID retry error = %v", retried.Err())
+	}
+	if handle.closeCalls != 2 {
+		t.Fatalf("total close calls = %d, want 2", handle.closeCalls)
+	}
+	if !meta.hasExact("node.id", cfg.NodeID) {
+		t.Fatalf("state identity after retry = %#v, want unchanged exact node ID", meta.values)
 	}
 }
 
@@ -292,8 +427,6 @@ func TestBootstrapper_InitNode_StateHandleClosesOnceOnEveryStateExit(t *testing.
 	cases := []struct {
 		name       string
 		phase      string
-		wantAgent  bool
-		wantUnits  bool
 		wantClose  int
 		closeError bool
 	}{

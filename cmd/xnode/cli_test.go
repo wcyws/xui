@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"flag"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -135,6 +136,46 @@ func TestRun_InitJSONValidationErrorLeavesStdoutEmpty(t *testing.T) {
 	}
 	if buf.Len() != 0 {
 		t.Fatalf("validation error wrote stdout: %q", buf.String())
+	}
+}
+
+func TestRun_BootstrapDiagnosticsUseBootstrapInvocationLabel(t *testing.T) {
+	cases := []struct {
+		name string
+		args []string
+		want string
+	}{
+		{name: "help", args: []string{"bootstrap", "-h"}, want: "Usage of bootstrap:"},
+		{name: "parse error", args: []string{"bootstrap", "-not-a-flag"}, want: "flag provided but not defined: -not-a-flag"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var out, diagnostics bytes.Buffer
+			oldStdout, oldStderr := stdout, stderr
+			stdout, stderr = &out, &diagnostics
+			defer func() { stdout, stderr = oldStdout, oldStderr }()
+
+			err := run(tc.args)
+			if tc.name == "help" {
+				if err != flag.ErrHelp {
+					t.Fatalf("run(%v) error = %v, want flag.ErrHelp", tc.args, err)
+				}
+			} else if err == nil {
+				t.Fatalf("run(%v) error = nil, want parse error", tc.args)
+			}
+			if out.Len() != 0 {
+				t.Fatalf("run(%v) wrote stdout: %q", tc.args, out.String())
+			}
+			if !strings.Contains(diagnostics.String(), tc.want) {
+				t.Fatalf("run(%v) diagnostics = %q, want %q", tc.args, diagnostics.String(), tc.want)
+			}
+			if !strings.Contains(diagnostics.String(), "Usage of bootstrap:") {
+				t.Fatalf("run(%v) diagnostics = %q, want bootstrap usage", tc.args, diagnostics.String())
+			}
+			if strings.Contains(diagnostics.String(), "Usage of init:") {
+				t.Fatalf("run(%v) diagnostics used init label: %q", tc.args, diagnostics.String())
+			}
+		})
 	}
 }
 
