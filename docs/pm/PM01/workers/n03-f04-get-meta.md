@@ -55,4 +55,39 @@ Worker 使用独立正式 task，`gpt-5.6-luna` / max，project worktree 完全�
 - PM baseline：`b4b7b728221aca7ca514b4ab53b15c6cd0d55548`（包含 PR #58 merge `a22a47d`）。
 - Worker issue：#59。
 - PM tracking：#21。
-- 实现与验收：待 Worker。
+- 实现：Worker 已完成；待 PM cherry-pick 与现场验收。
+
+## Worker handoff
+
+日期：2026-08-08
+
+### 已实现
+
+- 分支：`codex/pm01-n03-f04-issue-59`，起点精确为 PM kickoff `4f45d20bdb2a508fd84109e645c7609806294c10`。
+- `NewMetaRepository(db *sql.DB) *MetaRepository` 只绑定调用方 DB；不打开、迁移、关闭或写入数据库。
+- `(*MetaRepository).GetMeta(key string) (string, error)` 对非空/非纯空白 key 保持原始 key 做一次参数化 exact `SELECT`，将值逐字节返回；不 trim 合法 key。
+- nil receiver、nil DB、空/纯空白 key 返回结构化 `DomainError`，不会 panic。
+- missing key 返回共享 `derrors.ErrNotFound` 可 `errors.Is` 的 `DomainError`；SQL/closed DB 错误包住底层 cause，可继续 `errors.Is`/`errors.As`。
+- 所有诊断错误携带 `NODE_META_GET`、`core.MetaRepository.GetMeta` 和 key context；不携带 value/secret。成功 debug event 同样只记录 op/key。
+- 测试验证 exact hit、二进制字节保持、missing 分类、无效输入、closed cause/脱敏、调用前后 row/value/`updated_at` 不变、fresh DB 不建表，以及 Open/Migrate/SQL seed/close/reopen 持久化。
+
+### Commits
+
+1. `23fa7e2be702beb7bd874aebfa54084484122fdf` — `test(state): specify meta repository lookup`（RED tests）
+2. `309e95d98cc07ba2d4d4828ae4943f1490dbbdc2` — `feat(state): add read-only meta repository`（最小 GREEN implementation）
+3. 本 handoff 文档所在 commit（完成后由 Worker 报告精确 hash）。
+
+### Fresh verification
+
+- `go test -count=100 ./internal/node/state/core`：通过。
+- `go test -race -count=1 ./internal/node/state/core`：通过。
+- `gofmt -l internal/node/state/core`：无输出；`git diff --check`：通过。
+- `go vet ./...`：通过。
+- `go test -count=1 ./...`：通过。
+- 从 kickoff 到实现提交的允许/禁止路径审计：仅 `internal/node/state/core/meta.go`、`internal/node/state/core/meta_test.go`；本 handoff 只新增本文件；无 migrations、shared contracts、Controller、cmd、PM README、go.mod/sum 或其他禁区改动。
+
+### 交接边界
+
+- F01 `OpenStateDB` 与 F02 `MigrateStateDB` 仍是唯一 open/migration seam；调用方负责生命周期与 schema 前置。
+- 本切片未添加 `SetMeta`、`WithStateTx`、context 参数、retry/cache/global singleton、默认 seed、迁移或领域 schema。
+- Worker 只 commit，不 push、建 PR 或关闭 issue；完成最终 clean 检查后 detach，PM 可 cherry-pick 上述三个 commit。
