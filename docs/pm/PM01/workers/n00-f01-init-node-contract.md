@@ -83,13 +83,22 @@ enable/start, layout or unit semantic changes, or any Reference checkout.
   `xnode init --json --dry-run`, reopens state.db, replays the same ID, rejects
   a different ID with empty stdout, and validates the identity through PM08's
   `BundleTargetValidator`.
-- Fresh verification:
-  - focused install contract `-count=100`: PASS (1.743s);
-  - focused install race: PASS (1.059s);
-  - focused CLI contract `-count=100`: PASS (2.009s);
-  - real CLI integration: PASS (0.548s);
+- Review correction: PR #70 was reviewed at fixed review head
+  `b52fb80af1dc85b996f73483a308b48f27c560e4`. The three review comments are
+  fixed at code head `7c14d93310f1679c993c2176cea0834df83becd2`: the shared
+  parser now receives `init`/`bootstrap` as its invocation label and has help
+  plus parse-diagnostic regressions; focused acceptance tests now cover the
+  nil-handle open stop point, close-error same-ID retry, and the exact full
+  `detect -> dirs -> open -> migrate -> repo -> get/set -> close -> agent ->
+  units` order; and the unused `wantAgent`/`wantUnits` table fields are gone.
+  These are code/review heads, not a self-referential moving “current head”.
+- Fresh verification after the correction:
+  - focused install contract `go test -run '^TestBootstrapper_InitNode_' -count=100 ./internal/node/install`: PASS (14.068s);
+  - focused CLI contract `go test -run '^(TestRun_|TestRealCLI_)' -count=100 ./cmd/xnode`: PASS (59.534s);
+  - focused install/CLI race: PASS (`1.300s` / `1.600s`);
+  - real CLI integration `TestRealCLI_InitJSONPersistsIdentityAndRejectsDifferentID`: PASS (0.566s);
   - `go vet ./...`: PASS;
-  - `go test -count=1 ./...`: PASS;
+  - `go test -count=1 ./...`: PASS (all packages);
   - `gofmt -l cmd/xnode internal/node/install internal/node/state/core`: empty;
   - `git diff --check`: PASS;
   - source audit: 22/22 PASS;
@@ -98,12 +107,11 @@ enable/start, layout or unit semantic changes, or any Reference checkout.
     four N00-F01 → N03-F01/F02/F04/F05 edges unchanged;
   - allowed/forbidden path audit: PASS; no dependency, Reference, PM03, PM08,
     N00-F02..F06, N03-F03, or system-user/enable/start changes.
-- Review findings: none received; same branch/PR remains the repair path if
-  findings arrive.
-- Ready PR: [#70](https://github.com/wcyws/xui/pull/70), non-Draft/OPEN/
-  MERGEABLE against `main`; the remote head is kept equal to this branch tip
-  and was rechecked through GitHub after the final documentation sync.
-- Standards/Spec self-review: 0 findings; no review findings have arrived.
+- Diff from the frozen baseline contains only the allowed PM01 paths; catalog
+  count/points remain `541 / 1598`.
+- Ready PR: [#70](https://github.com/wcyws/xui/pull/70), non-Draft/OPEN against
+  `main`; review head `b52fb80` and corrected code head `7c14d93` remain the
+  durable review anchors on this same branch/PR.
 - Remaining gates: PM/Supervisor handoff only. Do not merge or start another
   Function. The real
   production CLI evidence is the condition that releases the N08-F02 `node.id`
