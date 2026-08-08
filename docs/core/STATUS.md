@@ -7,7 +7,7 @@
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open 与 PR #53 PM00 transaction runner 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的首个 Wave 2 最小切片均已完成
-- Active Reviewer：无；Wave 2 下一切片复核已完成，结论发布后 Reviewer 退出
+- Active Reviewer：无；Stage Reviewer 已选择 PM01 `N03-F01 OpenStateDB(path)` 为唯一下一切片，结论见 `REVIEW_2026-08-08_WAVE2_STAGE_N03_F01.md`
 - Active Worker：无
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -61,10 +61,11 @@
 
 ## 下一步
 
-1. 创建阶段性 Reviewer，基于 Controller DB open/Health/Migrate/WithTx 均已合入的当前主链，明确 `C00-F03` 的 migration 聚合输入或选择下一个无边界漂移切片；
-2. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
-3. 继续保持 Supervisor + 当前 Reviewer，或 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
-4. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
+1. 从当前 `origin/main` 创建新的 PM01 Session，只启动单 Function `N03-F01 OpenStateDB(path)`；PM01 再创建一个新 Worker Session，完成并复核后退出本链；
+2. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
+3. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
+4. 继续保持 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
+5. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
 
 ## 真实未完成项
 
