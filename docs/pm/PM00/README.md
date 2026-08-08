@@ -97,7 +97,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 进行中，共享契约已合入（PR #19），PR #29 的正式 Reviewer 修复项已在原任务分支完成，等待后续独立核验/合并
+- 状态：Wave 1 进行中，共享契约已合入（PR #19），PR #29 的正式 Reviewer 修复项已完成并经 PM00 fresh verification 通过，等待正式 Reviewer 复审与后续合并决定
 - 当前任务：`HTTP-COMMON-ADAPTERS`（C02-F02/C02-F03/C02-F04）完成 Review #4887530521 的 4 Important + 2 Minor 修复，PM00 未接续下一项
 - Active Worker：`HTTP-COMMON-ADAPTERS`（Function IDs：C02-F02、C02-F03、C02-F04）
   - Branch：`pm00/http-common-adapters`（从 `main` @ `c914ec8` 新建，即 PR #19 合入后基线）
@@ -112,7 +112,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
     - C02-F04 `MapDomainError(err)`：`errors.As` 取 `*DomainError`，映射 5 个共享 code 到 status + wire code；未知/nil/领域私有 code 统一 `INTERNAL_ERROR` 且不泄漏原始文本。
     - request id 经最小 context helper（`WithRequestID`/`RequestIDFrom`/`NewRequestID` + `RequestIDHeader`）传递，无 middleware/单例/认证。
   - 下游消费证明：`internal/contracts/result/example_test.go` 与 `internal/controller/httpapi/common/example_test.go`（外部包）展示 PM01/PM05/未来 C02 handler 风格消费，仅导入 contracts + common 包。
-- 阻塞/待协作：等待独立 Zcode Reviewer 评审本轮 PR；未阻塞 PM01/PM05。
+- 阻塞/待协作：等待正式 Reviewer 对 Review #4887530521 修复的复审；未阻塞 PM01/PM05，PR #29 未合并。
 - 下游交接（PM01 Node、PM05 Xray、未来 C02 handler）：
   - handler 可用稳定入口 `common.WriteAPIResult(w, result.Ok(v))`；需要传递 `r.Context()` 或观测 marshal/write error 时使用 `common.WriteAPIResultContext(w, r.Context(), result)`。`DecodeJSON` → 业务 `result.Result[T]` → 写响应，错误自动落 `API_BAD_JSON`/`MapDomainError`。
   - 错误建议用 `errors.NotFound/Invalid/...` 以获得稳定 wire code；未知错误自动落 `INTERNAL_ERROR`（不泄漏）。

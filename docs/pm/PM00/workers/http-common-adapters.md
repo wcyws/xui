@@ -85,4 +85,4 @@ func makeHandler() http.Handler {
 
 ## 完成后
 
-实现、测试、文档、PR 完成后暂停，等待独立 Zcode Reviewer。不自行合并，不启动 PM00 下一任务。
+实现、测试、文档、PR 修复完成且 PM00 fresh verification 通过后暂停，等待正式 Reviewer 复审与后续合并决定。不自行合并，不启动 PM00 下一任务。
