@@ -137,20 +137,16 @@ func TestOpenStateDB_RejectsMissingParentAndClosesNewDatabase(t *testing.T) {
 	assertNoOpenDatabaseDescriptors(t, dbPath)
 }
 
-func TestOpenStateDB_RejectsUnwritableParentAndClosesNewDatabase(t *testing.T) {
-	parent := filepath.Join(t.TempDir(), "unwritable")
-	if err := os.Mkdir(parent, 0o555); err != nil {
-		t.Fatalf("mkdir unwritable parent: %v", err)
-	}
-	t.Cleanup(func() { _ = os.Chmod(parent, 0o700) })
-	dbPath := filepath.Join(parent, "state.db")
+func TestOpenStateDB_RejectsMissingReadOnlyDatabaseAndClosesNewDatabase(t *testing.T) {
+	dbPath := filepath.Join(t.TempDir(), "state.db")
+	readOnlyPath := "file:" + dbPath + "?mode=ro"
 
-	db, err := OpenStateDB(dbPath)
+	db, err := OpenStateDB(readOnlyPath)
 	if db != nil {
 		_ = db.Close()
-		t.Fatal("OpenStateDB() returned a database on unwritable path failure")
+		t.Fatal("OpenStateDB() returned a database on read-only path failure")
 	}
-	assertStateDBOpenFailure(t, err, dbPath, "connect")
+	assertStateDBOpenFailure(t, err, readOnlyPath, "connect")
 	assertNoOpenDatabaseDescriptors(t, dbPath)
 }
 
@@ -208,10 +204,14 @@ func assertStateDBOpenFailure(t *testing.T, err error, path, wantPhase string) *
 		"path":  path,
 	}
 	for _, pair := range domainErr.Context {
-		delete(wantContext, pair.Key)
-		if pair.Key == "path" && pair.Value != path {
-			t.Fatalf("path context = %q, want %q", pair.Value, path)
+		wantValue, ok := wantContext[pair.Key]
+		if !ok {
+			continue
 		}
+		if pair.Value != wantValue {
+			t.Fatalf("%s context = %q, want %q", pair.Key, pair.Value, wantValue)
+		}
+		delete(wantContext, pair.Key)
 	}
 	if len(wantContext) != 0 {
 		t.Fatalf("error context missing %#v: %#v", wantContext, domainErr.Context)
