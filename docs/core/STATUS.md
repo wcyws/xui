@@ -7,7 +7,7 @@
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository 与 PR #70 N00-F01 identity/state lifecycle contract correction 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的当前 Wave 2 最小切片均已完成
-- Active Reviewer：`reviewer/wave2-next-slice` 正基于 `main@39f9101` 重新审计 ownership、活动调用边与已落地 provider，并裁决下一唯一 Function；只允许文档合同冻结，不实现产品代码
+- Active Reviewer：无；Stage Reviewer 已通过 PR #71 裁决唯一下一切片为 PM08 `N08-F01 InspectBundle(path)`，冻结真实 Bundle wire file inspection 与显式 N08-F02 integration seam
 - Active Worker：无
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -63,13 +63,14 @@
 - PM08 `N08-F02` 已通过 PR #64 以 merge commit `cab5c67` 合入 `main`：`BundleTargetValidator` 按 schema、非空 Node ID、A/B Slot 顺序校验后只读一次固定 `node.id`，exact match 本机身份；typed-nil reader 安全失败，Meta reader/closed DB cause 保持 `errors.Is`/`errors.As` 链，且不读取 payload、不修改 manifest/Meta/Slot。Issue #63 已关闭；Standards/Spec 均为 0 findings，Supervisor 合并前 focused ×100、race、全仓 vet/测试以及合并后全仓 vet/测试均通过。生产生命周期写入 `node.id` 仍是后续 provider blocker。
 - PM01 `N03-F05` 已通过 PR #67 以 merge commit `b2155b0` 合入 `main`：`MetaRepository.SetMeta(key,value)` 使用单条 SQLite UPSERT 原子插入/更新 value 与 `updated_at`，保留合法 key/value 原始字节并允许空 value；invalid/unavailable/SQL cause 可区分且诊断不泄漏 value，失败不留下新行或破坏旧行。Issue #66 已关闭；Standards/Spec 均为 0 findings，Supervisor 合并前 focused ×100、race、全仓 vet/测试以及合并后全仓 vet/测试均通过。该 generic provider 不等于 `node.id` production writer 已完成。
 - PM01 既有 `N00-F01` 合同已通过 PR #70 以 merge commit `918106f` 完成纠偏：`InitNode` 在写入前 exact 校验 Node ID，按 detect→目录→state DB open/migrate/get-or-set/close→agent→units 编排，same-ID 重放幂等、different-ID 冲突不覆盖，并由真实 `xnode init --json` 与兼容 `bootstrap` CLI 提供生产入口。Issue #69 已关闭；Standards/Spec 均为 0 findings，Supervisor 合并前 install/CLI focused ×100、race、source audit 22/22、hash、全仓 vet/测试以及合并后全仓 vet/测试均通过。该纠偏不重复增加 Function 或 points，总数保持 541 / 1598；`node.id` production writer blocker 已解除。
+- Stage Reviewer 已通过 PR #71 以 merge commit `3ea88a5` 冻结 PM08 `N08-F01 InspectBundle(path)` 为下一唯一切片：复用 PM07 Bundle v1 codec、现有 N08-F02 validator 与 PR #70 production `node.id` writer，只读取并完整解码真实本地 Bundle wire file，不吞并 target validation、Slot、staging、IPC 或完整 Apply。Supervisor 独立纠正 Manifest descriptor 携带 opaque RawMessage 且仅浅复制的事实后，fresh 通过 source audit 22/22、23 个 hash、ownership 541/541、1598 points、edges 645/645、全仓 vet/测试；计数与调用边不变。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 从当前 `main` 启动新的唯一 Stage Reviewer，重新核对 ownership、活动调用边、已落地 provider 与最小可运行依赖，裁决且冻结下一条唯一 Function 切片；不得机械延续相邻编号；
-2. Reviewer 应重点比较已解除 Node identity provider 阻塞后的 PM03 SSH transport 路径，以及 PM00/PM06/PM08 可独立形成真实产品闭环的候选，但不得在评审阶段实现代码；
+1. 从当前 `main` 启动唯一 PM08 `N08-F01 InspectBundle(path)`，严格按 [`REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md`](REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md) 的输入、输出、错误、幂等、副作用、允许路径与 production-provider integration 验收；
+2. 只完成既有 Worker-owned 3-point Function，不增加 Function/points/edges；不得顺带实现 N08-F03..F08、N02-F09、Slot/migration、Node IPC 或修改 shared bundle contract；
 3. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
 4. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
 5. 继续保持 Supervisor + 当前 Reviewer（或后续当前 PM + 当前 Worker）的 2–3 个正式 Session 上限，不并发叠加另一条链；
