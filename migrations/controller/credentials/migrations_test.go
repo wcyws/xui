@@ -3,7 +3,6 @@ package credentials_test
 import (
 	"context"
 	"database/sql"
-	"errors"
 	"path/filepath"
 	"testing"
 
@@ -79,8 +78,11 @@ func TestCredentialMigrationConflictLeavesMetadataUnchanged(t *testing.T) {
 		return nil
 	}}}
 	_, err := storecore.NewMigrator(db, conflicting).Migrate(context.Background())
-	if err == nil || !errors.Is(err, derrors.ErrConflict) {
+	if err == nil {
 		t.Fatalf("conflicting Migrate() error = %v, want conflict", err)
+	}
+	if code, ok := derrors.CodeOf(err); !ok || code != storecore.CodeMigrationConflict {
+		t.Fatalf("conflicting migration code = %q (ok=%v), want %q", code, ok, storecore.CodeMigrationConflict)
 	}
 	var count int
 	if err := db.QueryRow(`SELECT COUNT(*) FROM schema_migrations WHERE version = 2001 AND name = 'create_ssh_credentials'`).Scan(&count); err != nil {
@@ -99,8 +101,11 @@ func TestCredentialMigrationSchemaFailureLeavesNoMetadataRecord(t *testing.T) {
 		return err
 	}}}
 	_, err := storecore.NewMigrator(db, definition).Migrate(context.Background())
-	if err == nil || !errors.Is(err, storecore.CodeMigrationFailed) {
+	if err == nil {
 		t.Fatalf("schema failure error = %v, want migration failure", err)
+	}
+	if code, ok := derrors.CodeOf(err); !ok || code != storecore.CodeMigrationFailed {
+		t.Fatalf("schema failure code = %q (ok=%v), want %q", code, ok, storecore.CodeMigrationFailed)
 	}
 	var count int
 	if err := db.QueryRow(`SELECT COUNT(*) FROM schema_migrations WHERE version = 2001`).Scan(&count); err != nil {
