@@ -5,8 +5,8 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation 与 PR #30 PM05 Neutral IR 均已合入 `main`
-- Active PM：无；PM05/Worker 已完成并归档
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR 与 PR #40 PM02 SecretCodec provider 均已合入 `main`
+- Active PM：无；PM02/Worker 已完成，下一步启动 PM08
 - Active Reviewer：无；Wave 2 首批依赖复核已完成，结论发布后 Reviewer 退出
 - Active Worker：无
 - Reference 源码：尚未拉取；`reference_projects/` 仅有占位文件
@@ -49,16 +49,17 @@
 - PR #30 第一轮 findings 已修复，但第二轮复审发现 C11-F05 数字 token 未做无精度损失的 canonicalization，以及可选 Profile Name 进入 semantic fingerprint；已回到原 PM05/Worker 会话做最小修复。
 - PR #30 后续 oversized exponent 与证据漂移均已修复；最终 Reviewer 对 `3314dc9` 实质结论 APPROVED、0 findings。GitHub 因 reviewer 与 PR 作者同为 `wcyws` 拒绝原生 APPROVE 状态，Review #4888128256 以锚定 head 的 COMMENT 记录实质批准。
 - PR #30 已以 merge commit `71f45f8` 合入 `main`；合并后 `go test ./... -count=1` 的 7 个实际包全部通过。远端任务分支、本地分支和 3 个干净 PM/Worker/Reviewer worktree 已同轮回收。
+- PM02 `C04-F06/C04-F07` 已落地 AES-256-GCM SecretCodec 与 PM03 可消费的内存态 `CredentialRef/AuthMaterial` 边界；PR #40 以 merge commit `7219e64` 合入 `main`，合并后 `go test ./... -count=1` 的 8 个实际包全部通过。Worker issue #39 已关闭，PM02 tracking #38 保持开放；远端任务分支、本地分支和 3 个干净 PM/Worker/Reviewer worktree 已同轮回收。
+- 历史已完成 Worker issues #23/#24/#25 已按真实合并状态关闭，修复 GitHub 生命周期漂移。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 先启动 PM02 最小任务 `C04-F06` + `C04-F07`，仅落地 SecretCodec encode/decode 与 PM03 可消费的最小 auth 材料边界，不触及 Repository、migration、router 或 `go.mod`；
-2. PM02/Worker/PR 收口并退出后，再启动 PM08 `N04-F01` `TestConfig(binary, configPath)`，仅落地 Xray 官方 config test 执行边界，不触及 Slot DB、Bundle Apply 或共享 contract；
-3. 两个 PM 不同时启动：Supervisor + 当前 PM + 当前 Worker = 3 个正式 Session，每条链合并、回收并退出后再启下一条；
-4. 启动前为 PM02/PM08 分别创建 PM tracking issue 和 Worker issue；当前 GitHub 无两者的 tracking issue，也无相关 Open PR；
-5. 后续 Repository 类任务必须先由其 provider 补齐 Controller SQLite core 或 Node state DB/migration core，不让 PM02、PM04、PM17、PM08 并发发明四套 DB 基建。
+1. 启动 PM08 `N04-F01` `TestConfig(binary, configPath)`，仅落地 Xray 官方 config test 执行边界，不触及 Slot DB、Bundle Apply 或共享 contract；
+2. PM08 启动时创建 PM tracking issue 与 Worker issue，并固定读取 Xray-core commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go`；
+3. 继续保持 Supervisor + 当前 PM + 当前 Worker = 3 个正式 Session，PM08 合并、回收并退出前不启动另一条 PM 链；
+4. 后续 Repository 类任务必须先由其 provider 补齐 Controller SQLite core 或 Node state DB/migration core，不让 PM02、PM04、PM17、PM08 并发发明四套 DB 基建。
 
 ## 真实未完成项
 
