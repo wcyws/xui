@@ -93,8 +93,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已完成实现与 PM 验收，等待 Ready PR 审阅/合并
-- 当前任务：`N03-F01 OpenStateDB(path)`（2 points）实现与 PM 验收完成，分支 `codex/pm01-n03-f01`，PM tracking #21，Worker issue #55；Ready PR 待创建，不串行扩张到 N03-F02/F03
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已完成实现与 PM 验收，非 Draft Ready PR #56 已创建、未合并
+- 当前任务：`N03-F01 OpenStateDB(path)`（2 points）实现与 PM 验收完成，分支 `codex/pm01-n03-f01`，PM tracking #21，Worker issue #55，Ready PR #56；不串行扩张到 N03-F02/F03
 - Active Worker：无；N03-F01 固定 Worker commits `6e9cb79` / `f06ed57` 已 cherry-pick 为 `ce67043` / `80fe168`，任务与验收证据见 [`workers/n03-f01-open-state-db.md`](workers/n03-f01-open-state-db.md)
 - Ownership 解释：活动 catalog 与 Stage 裁决将 N03-F01 的 Function PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实，本切片只记录差异、不修改 catalog
 - 已完成能力：
@@ -110,7 +110,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 错误用 PM00 `DomainError`/`Result` + PM01 namespaced `node.*` code（`node.directory_create_failed` 等，见 `errors.go`）。
   - `cmd/xnode`：bootstrap CLI（`version`/`detect`/`bootstrap`/`upgrade`），`detect` 为只读 smoke。
 - Reviewer 收敛证据：N03-F01 在固定点 `c3fac8f` 上顺序完成 Standards/Spec 两轴 PM 评审，均为 0 findings；PM fresh 执行 `gofmt -l`、`git diff --check`、focused ×100、focused race、`go vet ./...`、`go test -count=1 ./...` 及允许路径/禁区审计，全部通过。历史 N00 review #4887530833 findings 已修复，PR #31 已 MERGED。
-- 阻塞/待协作：无；N03-F01 Ready PR 待创建且不由 PM 合并；`N03-F02`、领域 state schema 与 Repository 均保持未实现，等待 Supervisor 另行评估。
+- 阻塞/待协作：无；N03-F01 Ready PR #56 待审阅/合并且不由 PM 合并；`N03-F02`、领域 state schema 与 Repository 均保持未实现，等待 Supervisor 另行评估。
 - 下游交接（PM09/PM13/PM10/PM12/PM08 等 Node 调用方）：
   - 安装布局：`install.Layout{}` 提供 `Path(name)`/`Paths()`/`AgentBinaryPath()`；逻辑名 `bin`/`etc`/`etc/agent`/`var`/`opt`/`run`/`log`/`units`。
   - 编排入口：`install.NewBootstrapper().InitNode(cfg)`（幂等，可重复执行）；升级入口 `install.NewUpgrader().Upgrade(path)`。

@@ -1,6 +1,6 @@
 # Worker Task — N03-F01 OpenStateDB(path)
 
-- 状态：PM accepted；Ready PR 待创建
+- 状态：PM accepted；Ready PR #56 已创建，未合并
 - Function ID：`N03-F01`（2 points）
 - PM / tracking issue：PM01 / #21
 - Worker issue：#55
@@ -62,3 +62,4 @@ Worker 只提交代码、测试与本文件 handoff；不改 PM README，不 pus
 - Spec review（固定点 `c3fac8f`）：0 findings；冻结接口、WAL、精确 5 秒 replacement-safe timeout、返回前验证、失败清理、事件/错误语义、零 schema 副作用与禁止范围逐项满足。
 - PM fresh verification：`gofmt -l` 无输出；`git diff --check` 通过；focused ×100、focused race、`go vet ./...`、`go test -count=1 ./...` 全通过；相对 `939b659` 的路径与禁区审计通过。
 - 未实现：N03-F02/F03、migration、`schema_migrations`、业务 schema、Meta/Slot/Counter Repository、Agent lifecycle；不自动启动后续函数。
+- GitHub：非 Draft Ready PR #56；Worker issue #55 由 PR 合并时关闭，PM tracking #21 保持开放；PM 不合并。
