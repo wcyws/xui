@@ -78,7 +78,8 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 
 ### 全局并发规则
 
-- Supervisor 同时激活 2–3 个 PM；Wave 表示依赖阶段，不表示同一 Wave 的全部 PM 必须同时启动。
+- 非 Zcode 场景下，本地新对话总并发最多 2–3 个；Reviewer、PM、Worker 全部计入总数。PM 创建 Worker 前必须由 Supervisor 预留并发槽位，不能在 2–3 个 PM 之上继续叠加 Worker 对话。
+- Supervisor 在上述总额度内安排 PM；Wave 表示依赖阶段，不表示同一 Wave 的全部 PM 必须同时启动。
 - PM 默认隔离 owned paths 和状态生命周期；共享 contract 必须只有一个落盘负责人，consumer/reviewer 不并发修改同一文件。
 - 并发前检查 owned paths、共享 contracts、`go.mod`、router、migration 与 provider/consumer 依赖；任何一项存在未解决交集时先冻结最小接口。
 - 每个 PM 仍只维护一个 Active Worker。不同 PM 的 Worker 可以并行，前提是不会修改同一文件或等待彼此尚未定义的契约。
