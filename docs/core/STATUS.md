@@ -7,7 +7,7 @@
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository 与 PR #70 N00-F01 identity/state lifecycle contract correction 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的当前 Wave 2 最小切片均已完成
-- Active Reviewer：无；上一轮 Stage Reviewer 裁决的 PM01 既有 `N00-F01 InitNode(config)` 合同补正已经完成，下一唯一切片须由新的 Stage Reviewer 基于当前 `main` 重新裁决
+- Active Reviewer：`reviewer/wave2-next-slice` 正基于 `main@39f9101` 重新审计 ownership、活动调用边与已落地 provider，并裁决下一唯一 Function；只允许文档合同冻结，不实现产品代码
 - Active Worker：无
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
