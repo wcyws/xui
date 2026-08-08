@@ -97,10 +97,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 已落地共享 result/error 与 HTTP common；PR #29 已以 merge commit `5b1e6539dfab5e506e68ea4c5b4fd3e813be901b` 合入 `main`
-- 当前任务：无
-- Active Worker：无；历史 Worker issue #23 已关闭
-- 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，以及 C02-F02 `DecodeJSON`、C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`
-- 未完成能力：Controller 启动、SQLite/migration core、Task Engine/Repository、router 与其余 HTTP adapters
-- 阻塞/待协作：无；领域 Repository 必须等待 PM00 提供共享 migration core，不得自建 `schema_migrations` 或第二套 runner
-- 唯一下一项：`C01-F01 Migrate(ctx)`；按 [`../../core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md`](../../core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md) 创建新的 PM/Worker Session、Worker issue、分支和 PR
+- 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)` 已由 PM 现场接受，进入 Ready PR 集成阶段
+- 当前任务：`C01-F01 Migrate(ctx)`；Worker issue [#45](https://github.com/wcyws/xui/issues/45)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17)，分支 `codex/pm00-c01-f01-migrate-45`
+- Active Worker：无；C01-F01 Worker 已在提交 `7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb` 完成并退出
+- 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02 `DecodeJSON`、C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`；本分支新增已接受的 Controller SQLite migration core
+- 未完成能力：Controller 启动、C01 其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
+- 阻塞/待协作：C01-F01 合入 `main` 后，PM02/PM04/PM17 只贡献领域 migration；不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy
+- 接受证据：PM 完整审查 baseline..Worker HEAD 与允许路径；Standards/Spec 双轴最终 0 finding；`gofmt`、`git diff --check`、focused test、target vet、focused race test、`go test -count=1 ./...` 全通过
+- 交接/技术债：公开 seam 为 `NewMigrator(db, migrations).Migrate(ctx)`；`Up func(*sql.Tx) error` 若内部执行长任务且忽略 context，runner 只能在事务边界前后响应取消；不在本切片扩张 context-aware seam
+- 唯一下一项：保持本链直到 C01-F01 PR 评审/合入；不并发启动 C01-F02 或其他 PM00 Function
