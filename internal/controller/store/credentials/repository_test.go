@@ -149,16 +149,25 @@ func TestCredentialRepositoryRejectsInvalidInputBeforeTransaction(t *testing.T) 
 func TestCredentialRepositoryDuplicateDoesNotOverwriteAndUsesOneTransaction(t *testing.T) {
 	db, _ := openCredentialDB(t)
 	defer db.Close()
-	repo := storecredentials.NewRepository(db, storecore.NewTransactor(db))
 	first := credentials.SSHCredential{ID: "duplicate-id", Name: "old", Kind: credentials.CredentialKindPassword, Username: "old-user", EncryptedSecret: []byte("old-cipher")}
-	if _, err := repo.Create(context.Background(), first); err != nil {
+	firstRunner := &recordingRunner{db: db}
+	firstRepo := storecredentials.NewRepository(db, firstRunner)
+	if _, err := firstRepo.Create(context.Background(), first); err != nil {
 		t.Fatalf("first Create() error = %v", err)
+	}
+	if firstRunner.calls != 1 {
+		t.Fatalf("successful WithTx calls = %d, want 1", firstRunner.calls)
 	}
 	second := first
 	second.Name = "new"
 	second.Username = "new-user"
 	second.EncryptedSecret = []byte("new-cipher")
-	created, err := repo.Create(context.Background(), second)
+	secondRunner := &recordingRunner{db: db}
+	secondRepo := storecredentials.NewRepository(db, secondRunner)
+	created, err := secondRepo.Create(context.Background(), second)
+	if secondRunner.calls != 1 {
+		t.Fatalf("duplicate WithTx calls = %d, want 1", secondRunner.calls)
+	}
 	if !errors.Is(err, derrors.ErrConflict) {
 		t.Fatalf("duplicate Create() error = %v, want conflict", err)
 	}
@@ -172,6 +181,130 @@ func TestCredentialRepositoryDuplicateDoesNotOverwriteAndUsesOneTransaction(t *t
 	}
 	if name != first.Name || username != first.Username || !bytesEqual(stored, first.EncryptedSecret) {
 		t.Fatalf("duplicate row = (%q, %q, %q), want original", name, username, stored)
+	}
+}
+
+func TestCredentialRepositoryDomainErrorsHaveExactDiagnostics(t *testing.T) {
+	type errorCase struct {
+		name      string
+		id        string
+		phase     string
+		code      derrors.Code
+		cause     error
+		invoke    func(*sql.DB, credentials.SSHCredential) (error, int)
+		wantRows  int
+		wantCause bool
+	}
+	beginCause := errors.New("forced begin failure")
+	commitCause := errors.New("forced commit failure")
+	cases := []errorCase{
+		{
+			name:  "invalid",
+			id:    "invalid-id",
+			phase: "entity",
+			code:  derrors.CodeInvalid,
+			invoke: func(db *sql.DB, input credentials.SSHCredential) (error, int) {
+				input.Name = ""
+				runner := &recordingRunner{db: db}
+				_, err := storecredentials.NewRepository(db, runner).Create(context.Background(), input)
+				return err, runner.calls
+			},
+		},
+		{
+			name:  "unavailable",
+			id:    "unavailable-id",
+			phase: "dependencies",
+			code:  derrors.CodeUnavailable,
+			invoke: func(db *sql.DB, input credentials.SSHCredential) (error, int) {
+				_, err := storecredentials.NewRepository(db, nil).Create(context.Background(), input)
+				return err, 0
+			},
+		},
+		{
+			name:  "conflict",
+			id:    "conflict-id",
+			phase: "insert",
+			code:  derrors.CodeConflict,
+			invoke: func(db *sql.DB, input credentials.SSHCredential) (error, int) {
+				firstRunner := &recordingRunner{db: db}
+				if _, err := storecredentials.NewRepository(db, firstRunner).Create(context.Background(), input); err != nil {
+					return err, firstRunner.calls
+				}
+				secondRunner := &recordingRunner{db: db}
+				_, err := storecredentials.NewRepository(db, secondRunner).Create(context.Background(), input)
+				return err, secondRunner.calls
+			},
+			wantRows: 1,
+		},
+		{
+			name:  "begin",
+			id:    "begin-id",
+			phase: "begin",
+			code:  storecredentials.CodeCredentialRepoCreateFailed,
+			cause: beginCause,
+			invoke: func(db *sql.DB, input credentials.SSHCredential) (error, int) {
+				runner := &recordingRunner{db: db, mode: "begin", cause: beginCause}
+				_, err := storecredentials.NewRepository(db, runner).Create(context.Background(), input)
+				return err, runner.calls
+			},
+			wantCause: true,
+		},
+		{
+			name:  "insert",
+			id:    "insert-id",
+			phase: "insert",
+			code:  storecredentials.CodeCredentialRepoCreateFailed,
+			cause: sql.ErrTxDone,
+			invoke: func(db *sql.DB, input credentials.SSHCredential) (error, int) {
+				runner := &recordingRunner{db: db, mode: "callback"}
+				_, err := storecredentials.NewRepository(db, runner).Create(context.Background(), input)
+				return err, runner.calls
+			},
+			wantCause: true,
+		},
+		{
+			name:  "commit",
+			id:    "commit-id",
+			phase: "commit",
+			code:  storecredentials.CodeCredentialRepoCreateFailed,
+			cause: commitCause,
+			invoke: func(db *sql.DB, input credentials.SSHCredential) (error, int) {
+				runner := &recordingRunner{db: db, mode: "commit", cause: commitCause}
+				_, err := storecredentials.NewRepository(db, runner).Create(context.Background(), input)
+				return err, runner.calls
+			},
+			wantCause: true,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			db, _ := openCredentialDB(t)
+			defer db.Close()
+			input := credentials.SSHCredential{
+				ID:              tc.id,
+				Name:            "diagnostic-name",
+				Kind:            credentials.CredentialKindPrivateKey,
+				Username:        "root",
+				EncryptedSecret: []byte("diagnostic-ciphertext"),
+			}
+			err, calls := tc.invoke(db, input)
+			assertExactDomainError(t, err, tc.code, tc.phase, input, tc.cause, tc.wantCause)
+			if tc.name == "invalid" || tc.name == "unavailable" {
+				if calls != 0 {
+					t.Fatalf("%s WithTx calls = %d, want 0", tc.name, calls)
+				}
+			} else if calls != 1 {
+				t.Fatalf("%s WithTx calls = %d, want 1", tc.name, calls)
+			}
+			var rows int
+			if err := db.QueryRow(`SELECT COUNT(*) FROM ssh_credentials WHERE id = ?`, input.ID).Scan(&rows); err != nil {
+				t.Fatalf("observe %s rows: %v", tc.name, err)
+			}
+			if rows != tc.wantRows {
+				t.Fatalf("%s rows = %d, want %d", tc.name, rows, tc.wantRows)
+			}
+		})
 	}
 }
 
@@ -196,19 +329,39 @@ func TestCredentialRepositoryRejectsNilAndTypedNilDependencies(t *testing.T) {
 func TestCredentialRepositoryMapsTransactionFailuresAndPreservesCause(t *testing.T) {
 	db, _ := openCredentialDB(t)
 	defer db.Close()
-	valid := credentials.SSHCredential{ID: "failure-id", Name: "name", Kind: credentials.CredentialKindPassword, Username: "root", EncryptedSecret: []byte("cipher")}
-	cause := errors.New("forced transaction failure")
-	for _, mode := range []string{"begin", "callback", "commit"} {
-		t.Run(mode, func(t *testing.T) {
-			runner := &recordingRunner{db: db, mode: mode, cause: cause}
+	cases := []struct {
+		mode      string
+		cause     error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "callback", wantPhase: "insert"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.mode, func(t *testing.T) {
+			valid := credentials.SSHCredential{ID: "failure-" + tc.mode, Name: "name", Kind: credentials.CredentialKindPassword, Username: "root", EncryptedSecret: []byte("cipher")}
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
 			repo := storecredentials.NewRepository(db, runner)
 			_, err := repo.Create(context.Background(), valid)
 			assertCode(t, err, storecredentials.CodeCredentialRepoCreateFailed)
-			if !errors.Is(err, cause) {
-				t.Fatalf("Create() error = %v, want cause %v", err, cause)
+			if tc.mode == "callback" {
+				if !errors.Is(err, sql.ErrTxDone) {
+					t.Fatalf("callback Create() error = %v, want sql.ErrTxDone cause", err)
+				}
+			} else if !errors.Is(err, tc.cause) {
+				t.Fatalf("%s Create() error = %v, want cause %v", tc.mode, err, tc.cause)
 			}
+			assertPhase(t, err, tc.wantPhase)
 			if runner.calls != 1 {
 				t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+			}
+			var count int
+			if err := db.QueryRow(`SELECT COUNT(*) FROM ssh_credentials WHERE id = ?`, valid.ID).Scan(&count); err != nil {
+				t.Fatalf("observe %s row: %v", tc.mode, err)
+			}
+			if count != 0 {
+				t.Fatalf("%s failure left %d rows, want 0", tc.mode, count)
 			}
 		})
 	}
@@ -216,7 +369,8 @@ func TestCredentialRepositoryMapsTransactionFailuresAndPreservesCause(t *testing
 
 func TestCredentialRepositoryCancellationClosedDBAndDiagnostics(t *testing.T) {
 	db, _ := openCredentialDB(t)
-	repo := storecredentials.NewRepository(db, storecore.NewTransactor(db))
+	runner := &recordingRunner{db: db}
+	repo := storecredentials.NewRepository(db, runner)
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	credential := credentials.SSHCredential{ID: "cancel-id", Name: "name", Kind: credentials.CredentialKindPrivateKey, Username: "root", EncryptedSecret: []byte("ciphertext-secret")}
@@ -228,10 +382,21 @@ func TestCredentialRepositoryCancellationClosedDBAndDiagnostics(t *testing.T) {
 	if strings.Contains(err.Error(), string(credential.EncryptedSecret)) {
 		t.Fatalf("canceled error leaks ciphertext: %q", err)
 	}
+	if runner.calls != 0 {
+		t.Fatalf("canceled WithTx calls = %d, want 0", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM ssh_credentials WHERE id = ?`, credential.ID).Scan(&count); err != nil {
+		t.Fatalf("observe canceled row: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("canceled Create() left %d rows, want 0", count)
+	}
 	if err := db.Close(); err != nil {
 		t.Fatalf("close DB: %v", err)
 	}
-	_, err = repo.Create(context.Background(), credential)
+	closedRepo := storecredentials.NewRepository(db, storecore.NewTransactor(db))
+	_, err = closedRepo.Create(context.Background(), credential)
 	assertCode(t, err, storecredentials.CodeCredentialRepoCreateFailed)
 	if strings.Contains(err.Error(), string(credential.EncryptedSecret)) {
 		t.Fatalf("closed DB error leaks ciphertext: %q", err)
@@ -254,12 +419,18 @@ func (r *recordingRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) er
 	if err != nil {
 		return err
 	}
+	if r.mode == "callback" {
+		if err := tx.Rollback(); err != nil {
+			return err
+		}
+		return fn(tx)
+	}
 	callbackErr := fn(tx)
 	if callbackErr != nil {
 		_ = tx.Rollback()
 		return callbackErr
 	}
-	if r.mode == "callback" || r.mode == "commit" {
+	if r.mode == "commit" {
 		_ = tx.Rollback()
 		return r.cause
 	}
@@ -301,6 +472,55 @@ func assertCode(t *testing.T, err error, want derrors.Code) {
 	got, ok := derrors.CodeOf(err)
 	if !ok || got != want {
 		t.Fatalf("error code = %q (ok=%v), want %q; err=%v", got, ok, want, err)
+	}
+}
+
+func assertPhase(t *testing.T, err error, want string) {
+	t.Helper()
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want domain error with phase %q", err, want)
+	}
+	for _, pair := range domainErr.Context {
+		if pair.Key == "phase" {
+			if pair.Value != want {
+				t.Fatalf("error phase = %q, want %q", pair.Value, want)
+			}
+			return
+		}
+	}
+	t.Fatalf("error context has no phase, want %q", want)
+}
+
+func assertExactDomainError(t *testing.T, err error, wantCode derrors.Code, wantPhase string, input credentials.SSHCredential, cause error, wantCause bool) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("error = nil, want domain code %q", wantCode)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want *DomainError", err)
+	}
+	if domainErr.Code != wantCode {
+		t.Fatalf("domain code = %q, want %q", domainErr.Code, wantCode)
+	}
+	if domainErr.Op != "storecredentials.Repository.Create" {
+		t.Fatalf("domain op = %q, want storecredentials.Repository.Create", domainErr.Op)
+	}
+	wantContext := []derrors.KeyValue{
+		{Key: "event", Value: storecredentials.EventCredentialRepoCreate},
+		{Key: "phase", Value: wantPhase},
+		{Key: "credential_id", Value: input.ID},
+		{Key: "kind", Value: string(input.Kind)},
+	}
+	if !reflect.DeepEqual(domainErr.Context, wantContext) {
+		t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+	}
+	if strings.Contains(err.Error(), string(input.EncryptedSecret)) {
+		t.Fatalf("domain error leaks ciphertext: %q", err)
+	}
+	if wantCause && !errors.Is(err, cause) {
+		t.Fatalf("domain error = %v, want cause %v", err, cause)
 	}
 }
 

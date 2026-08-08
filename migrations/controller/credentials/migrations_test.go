@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -96,11 +97,10 @@ func TestCredentialMigrationConflictLeavesMetadataUnchanged(t *testing.T) {
 func TestCredentialMigrationSchemaFailureLeavesNoMetadataRecord(t *testing.T) {
 	db := openMigrationDB(t)
 	defer db.Close()
-	definition := []storecore.Migration{{Version: 2001, Name: "create_ssh_credentials", Up: func(tx *sql.Tx) error {
-		_, err := tx.Exec(`THIS IS NOT VALID SQL`)
-		return err
-	}}}
-	_, err := storecore.NewMigrator(db, definition).Migrate(context.Background())
+	if _, err := db.Exec(`CREATE TABLE ssh_credentials (id TEXT PRIMARY KEY, marker TEXT NOT NULL)`); err != nil {
+		t.Fatalf("pre-create credential schema: %v", err)
+	}
+	_, err := storecore.NewMigrator(db, credentialmigrations.Definitions()).Migrate(context.Background())
 	if err == nil {
 		t.Fatalf("schema failure error = %v, want migration failure", err)
 	}
@@ -113,6 +113,13 @@ func TestCredentialMigrationSchemaFailureLeavesNoMetadataRecord(t *testing.T) {
 	}
 	if count != 0 {
 		t.Fatalf("failed migration metadata count = %d, want 0", count)
+	}
+	var schema string
+	if err := db.QueryRow(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'ssh_credentials'`).Scan(&schema); err != nil {
+		t.Fatalf("observe pre-existing schema: %v", err)
+	}
+	if !strings.Contains(schema, "marker") {
+		t.Fatalf("pre-existing schema changed: %q", schema)
 	}
 }
 

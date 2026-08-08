@@ -58,6 +58,9 @@ func (r *Repository) Create(ctx context.Context, input credential.SSHCredential)
 	if ctx == nil {
 		return credential.SSHCredential{}, invalidCreateError(input, "context")
 	}
+	if err := ctx.Err(); err != nil {
+		return credential.SSHCredential{}, failedCreateError(input, "context", err)
+	}
 	if err := validateCredential(input); err != nil {
 		return credential.SSHCredential{}, invalidCreateError(input, "entity")
 	}
