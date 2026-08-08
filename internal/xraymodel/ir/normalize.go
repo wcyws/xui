@@ -96,6 +96,9 @@ func NormalizeDraft(draft NodeDraft) result.Result[NormalizedDraft] {
 		return outboundLess(&out.Outbounds[i], &out.Outbounds[j])
 	})
 
+	// Warnings are part of the normalized result, so their complete order must
+	// not depend on caller slice order or map iteration order.
+	stableSortWarnings(warnings)
 	out.Warnings = warnings
 	return result.Ok(out)
 }
@@ -121,6 +124,7 @@ func normalizeInbound(src *InboundConfig) (InboundConfig, []Warning) {
 		Protocol:          src.Protocol,
 		Listen:            src.Listen,
 		Port:              src.Port,
+		ProfileRefs:       cloneProfileRefs(src.ProfileRefs),
 		DefaultOutboundID: src.DefaultOutboundID,
 		TrafficPolicyRef:  src.TrafficPolicyRef,
 		ProtocolConfig:    cloneRawMessage(src.ProtocolConfig),
@@ -170,11 +174,12 @@ func normalizeInbound(src *InboundConfig) (InboundConfig, []Warning) {
 // warnings. The source is read only.
 func normalizeOutbound(src *OutboundConfig) (OutboundConfig, []Warning) {
 	ob := OutboundConfig{
-		ID:             src.ID,
-		Tag:            src.Tag,
-		Protocol:       src.Protocol,
-		SendThrough:    src.SendThrough,
-		ProtocolConfig: cloneRawMessage(src.ProtocolConfig),
+		ID:                   src.ID,
+		Tag:                  src.Tag,
+		Protocol:             src.Protocol,
+		SendThrough:          src.SendThrough,
+		DependencyOutboundID: src.DependencyOutboundID,
+		ProtocolConfig:       cloneRawMessage(src.ProtocolConfig),
 	}
 	ob.UIOnlyFields = nil
 
@@ -215,6 +220,35 @@ func outboundLess(a, b *OutboundConfig) bool {
 		return a.Tag < b.Tag
 	}
 	return a.ID < b.ID
+}
+
+// stableSortWarnings imposes a total order on the complete warning value. It
+// deliberately includes every field so equivalent drafts produce identical
+// warning slices even when warning generation originally visited a map in a
+// different order.
+func stableSortWarnings(warnings []Warning) {
+	sort.Slice(warnings, func(i, j int) bool {
+		a, b := warnings[i], warnings[j]
+		if a.Code != b.Code {
+			return a.Code < b.Code
+		}
+		if a.ObjectID != b.ObjectID {
+			return a.ObjectID < b.ObjectID
+		}
+		if a.Path != b.Path {
+			return a.Path < b.Path
+		}
+		return a.Message < b.Message
+	})
+}
+
+func cloneProfileRefs(refs []ProfileRef) []ProfileRef {
+	if len(refs) == 0 {
+		return []ProfileRef{}
+	}
+	cp := make([]ProfileRef, len(refs))
+	copy(cp, refs)
+	return cp
 }
 
 // cloneRawMessage returns a copy of m's bytes, or nil if m is empty/nil. This

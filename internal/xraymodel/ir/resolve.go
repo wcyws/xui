@@ -13,6 +13,9 @@ import (
 //
 //   - Inbound ClientRefs -> [GlobalClient] entries from the clients catalog,
 //     attached to each [ResolvedInbound.Clients].
+//   - Inbound ProfileRefs -> [Profile] entries from the profiles catalog,
+//     attached to each [ResolvedInbound.ResolvedProfiles]. Profile Config is
+//     copied as opaque JSON and is not interpreted here.
 //   - Inbound DefaultOutboundID -> a node-scoped outbound, recorded as
 //     [ResolvedInbound.ResolvedOutboundID] when present.
 //
@@ -27,12 +30,6 @@ import (
 // ResolveReferences does NOT mutate its inputs: the normalized draft, the
 // clients slice, and the profiles slice are read only. The returned ResolvedIR
 // owns copies of the resolved identity/config bytes.
-//
-// The profiles argument is accepted to match the catalog signature
-// ResolveReferences(draft, clients, profiles); P0 neutral resolution does not
-// yet consume profile values, but the parameter is part of the stable surface.
-// Profiles are still validated for presence of referenced IDs (a missing
-// profile reference is a VALIDATION_REF_MISSING), to keep the contract honest.
 func ResolveReferences(
 	draft NormalizedDraft,
 	clients []GlobalClient,
@@ -104,30 +101,33 @@ func ResolveReferences(
 			resolvedOutboundID = ib.DefaultOutboundID
 		}
 
-		// Resolve profile references carried inside the protocol config. The IR
-		// does not interpret ProtocolConfig; it only surfaces profile references
-		// that the draft declares explicitly via [extractProfileRefs]. This keeps
-		// the contract honest without coupling the IR to protocol semantics.
-		for _, pref := range extractProfileRefs(ib) {
+		// Resolve explicitly declared profile references. The profile payload stays
+		// opaque to this layer; only identity and catalog presence are handled.
+		resolvedProfiles := make([]Profile, 0, len(ib.ProfileRefs))
+		for j := range ib.ProfileRefs {
+			pref := ib.ProfileRefs[j]
 			if pref.ProfileID == "" {
 				return result.Err[ResolvedIR](refMissingError(
 					"profile reference is empty",
 					ib.ID, "inbound", pref.ProfileID,
-					pathf("inbounds[%d].profiles[]", i),
+					pathf("inbounds[%d].profile_refs[%d].profile_id", i, j),
 				))
 			}
-			if _, ok := profileIndex[pref.ProfileID]; !ok {
+			profile, ok := profileIndex[pref.ProfileID]
+			if !ok {
 				return result.Err[ResolvedIR](refMissingError(
 					"referenced profile is missing",
 					ib.ID, "inbound", pref.ProfileID,
-					pathf("inbounds[%d].profiles[%q]", i, pref.ProfileID),
+					pathf("inbounds[%d].profile_refs[%d].profile_id", i, j),
 				))
 			}
+			resolvedProfiles = append(resolvedProfiles, cloneProfile(&profile))
 		}
 
 		out.Inbounds = append(out.Inbounds, ResolvedInbound{
 			InboundConfig:      cloneInboundConfig(ib),
 			Clients:            resolvedClients,
+			ResolvedProfiles:   resolvedProfiles,
 			ResolvedOutboundID: resolvedOutboundID,
 		})
 	}
@@ -183,14 +183,4 @@ func indexProfiles(profiles []Profile) map[string]Profile {
 		}
 	}
 	return m
-}
-
-// extractProfileRefs returns the profile references an inbound declares. P0
-// neutral IR does not embed profile refs in the [InboundConfig] struct directly
-// (profiles are a forward extension point); this helper is the single place
-// that decides what counts as a profile reference, so the ResolveReferences
-// contract stays explicit. Today an inbound declares no profile refs; when the
-// C12 builders add a profile field, they route it through here.
-func extractProfileRefs(_ *InboundConfig) []ProfileRef {
-	return nil
 }

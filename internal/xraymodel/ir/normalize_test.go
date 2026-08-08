@@ -3,6 +3,7 @@ package ir
 import (
 	"encoding/json"
 	"errors"
+	"reflect"
 	"testing"
 
 	derr "github.com/wcyws/xui/internal/contracts/errors"
@@ -177,6 +178,43 @@ func TestNormalizeDraft_warnings(t *testing.T) {
 	}
 	if codes["normalize.duplicate_tag"] != 1 {
 		t.Errorf("duplicate_tag warnings = %d, want 1 (empty tag appears twice)", codes["normalize.duplicate_tag"])
+	}
+}
+
+// TestNormalizeDraft_warningsStableForReorderedEquivalentDrafts verifies the
+// complete normalized result, including warnings, is independent of inbound
+// and outbound slice order and duplicate-tag map iteration.
+func TestNormalizeDraft_warningsStableForReorderedEquivalentDrafts(t *testing.T) {
+	first := NodeDraft{
+		NodeID: "n1",
+		Inbounds: []InboundConfig{
+			{ID: "ib-b", Tag: "dup", Protocol: ProtocolVLESS, Port: 0},
+			{ID: "ib-a", Tag: "dup", Protocol: ProtocolHysteria2, Port: 0},
+		},
+		Outbounds: []OutboundConfig{
+			{ID: "ob-b", Tag: "dup-out"},
+			{ID: "ob-a", Tag: "dup-out"},
+		},
+	}
+	second := NodeDraft{
+		NodeID: "n1",
+		Inbounds: []InboundConfig{
+			first.Inbounds[1],
+			first.Inbounds[0],
+		},
+		Outbounds: []OutboundConfig{
+			first.Outbounds[1],
+			first.Outbounds[0],
+		},
+	}
+
+	firstResult := NormalizeDraft(first)
+	secondResult := NormalizeDraft(second)
+	if firstResult.IsErr() || secondResult.IsErr() {
+		t.Fatalf("NormalizeDraft failed: first=%v second=%v", firstResult.Err(), secondResult.Err())
+	}
+	if !reflect.DeepEqual(firstResult.Value(), secondResult.Value()) {
+		t.Errorf("reordered equivalent drafts differ:\nfirst=%+v\nsecond=%+v", firstResult.Value(), secondResult.Value())
 	}
 }
 

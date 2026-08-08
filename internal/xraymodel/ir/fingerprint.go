@@ -1,9 +1,11 @@
 package ir
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"io"
 	"sort"
 )
 
@@ -74,6 +76,31 @@ func ComputeIRFingerprint(node NodeIR) string {
 			// does not affect the fingerprint.
 			cw.writeCanonicalJSON("client_identity", clients[ci].Identity)
 		}
+		// Profile references and resolved profiles are both included so the
+		// fingerprint changes when either the declared binding or its effective
+		// opaque profile payload changes.
+		profileRefs := make([]ProfileRef, len(ib.ProfileRefs))
+		copy(profileRefs, ib.ProfileRefs)
+		sort.SliceStable(profileRefs, func(a, b int) bool {
+			return profileRefs[a].ProfileID < profileRefs[b].ProfileID
+		})
+		cw.writeInt("inbound_profile_refs_len", int64(len(profileRefs)))
+		for pi := range profileRefs {
+			cw.writeInt("profile_ref_idx", int64(pi))
+			cw.writeString("profile_ref_id", profileRefs[pi].ProfileID)
+		}
+		profiles := make([]Profile, len(ib.ResolvedProfiles))
+		copy(profiles, ib.ResolvedProfiles)
+		sort.SliceStable(profiles, func(a, b int) bool {
+			return profiles[a].ID < profiles[b].ID
+		})
+		cw.writeInt("inbound_profiles_len", int64(len(profiles)))
+		for pi := range profiles {
+			cw.writeInt("profile_idx", int64(pi))
+			cw.writeString("profile_id", profiles[pi].ID)
+			cw.writeString("profile_name", profiles[pi].Name)
+			cw.writeCanonicalJSON("profile_config", profiles[pi].Config)
+		}
 		// ProtocolConfig is opaque JSON; canonicalize.
 		cw.writeCanonicalJSON("inbound_protocol_config", ib.ProtocolConfig)
 	}
@@ -92,6 +119,7 @@ func ComputeIRFingerprint(node NodeIR) string {
 		cw.writeString("outbound_tag", ob.Tag)
 		cw.writeString("outbound_protocol", string(ob.Protocol))
 		cw.writeString("outbound_send_through", ob.SendThrough)
+		cw.writeString("outbound_dependency_id", ob.DependencyOutboundID)
 		cw.writeCanonicalJSON("outbound_protocol_config", ob.ProtocolConfig)
 	}
 
@@ -189,26 +217,32 @@ func itoa64(n int64) string { return itoa(int(n)) }
 
 // canonicalizeJSON re-marshals raw JSON so that object keys are sorted and
 // whitespace is normalized, making {"b":2,"a":1} and {"a":1, "b":2} identical.
-// Empty/nil/invalid JSON canonicalizes to the empty byte slice (so an unset
-// payload is consistent regardless of how it was expressed), which is the
-// desired "no incidental difference" behavior for the fingerprint.
+// Decoder.UseNumber preserves the original JSON number token instead of
+// converting it through float64, so distinct integers above 2^53 remain
+// distinct in the canonical form.
+// Empty/nil JSON canonicalizes to an empty byte slice. Invalid JSON is hashed
+// byte-for-byte because the payload is opaque and cannot be canonicalized.
 func canonicalizeJSON(raw []byte) []byte {
 	if len(raw) == 0 {
 		return nil
 	}
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.UseNumber()
 	var v any
-	if err := json.Unmarshal(raw, &v); err != nil {
+	if err := decoder.Decode(&v); err != nil {
+		return cloneRawMessage(raw)
+	}
+	// Match json.Unmarshal's whole-input behavior: a second JSON value or
+	// trailing non-whitespace means the payload is not canonicalizable here.
+	var extra any
+	if err := decoder.Decode(&extra); err != io.EOF {
 		// Not valid JSON: hash the raw bytes verbatim. This still gives a stable
 		// hash for the same input, and only non-JSON payloads are affected.
-		cp := make([]byte, len(raw))
-		copy(cp, raw)
-		return cp
+		return cloneRawMessage(raw)
 	}
 	canon, err := marshalCanonical(v)
 	if err != nil {
-		cp := make([]byte, len(raw))
-		copy(cp, raw)
-		return cp
+		return cloneRawMessage(raw)
 	}
 	return canon
 }

@@ -29,9 +29,9 @@ import (
 // old->new migration.
 const SchemaVersionV1 = "xray-ir.xui/v1"
 
-// ProtocolKind names a neutral inbound/outbound protocol. P0 scope is VLESS and
-// Hysteria2; additional kinds are reserved as extension points and are not
-// interpreted by this milestone.
+// ProtocolKind names a neutral inbound/outbound protocol. P0 inbound scope is
+// VLESS and Hysteria2; outbound kinds remain broader. Additional kinds are
+// reserved as extension points and are not interpreted by this milestone.
 type ProtocolKind string
 
 const (
@@ -116,6 +116,10 @@ type InboundConfig struct {
 	Port int `json:"port"`
 	// ClientRefs are the global clients bound to this inbound.
 	ClientRefs []ClientRef `json:"client_refs,omitempty"`
+	// ProfileRefs are the neutral profile references explicitly attached to this
+	// inbound. ResolveReferences expands them against the supplied profile
+	// catalog without interpreting their opaque Config payloads.
+	ProfileRefs []ProfileRef `json:"profile_refs,omitempty"`
 	// DefaultOutboundID is the neutral reference to the default outbound for
 	// this inbound (an outbound ID). Resolved + graph-checked by
 	// [ResolveReferences] / [ValidateGraph].
@@ -143,6 +147,10 @@ type OutboundConfig struct {
 	Protocol ProtocolKind `json:"protocol"`
 	// SendThrough is an optional source IP/interface hint.
 	SendThrough string `json:"send_through,omitempty"`
+	// DependencyOutboundID is the minimal Neutral IR graph edge from this
+	// outbound to another outbound. It is only for graph validation and
+	// fingerprinting; it does not build relay, route, or outbound behavior.
+	DependencyOutboundID string `json:"dependency_outbound_id,omitempty"`
 	// ProtocolConfig is the opaque, protocol-specific payload. The IR does not
 	// interpret these bytes.
 	ProtocolConfig json.RawMessage `json:"protocol_config,omitempty"`
@@ -204,6 +212,9 @@ type ResolvedInbound struct {
 	// Clients are the resolved global clients bound to this inbound, in the
 	// order of [InboundConfig.ClientRefs].
 	Clients []GlobalClient `json:"clients,omitempty"`
+	// ResolvedProfiles are the resolved profiles bound to this inbound, in the
+	// order of [InboundConfig.ProfileRefs]. Profile Config remains opaque.
+	ResolvedProfiles []Profile `json:"resolved_profiles,omitempty"`
 	// ResolvedOutboundID echoes DefaultOutboundID after resolution; it is set
 	// only when the referenced outbound exists.
 	ResolvedOutboundID string `json:"resolved_outbound_id,omitempty"`

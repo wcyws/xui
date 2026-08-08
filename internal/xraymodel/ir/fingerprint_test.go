@@ -107,6 +107,16 @@ func TestComputeIRFingerprint_formatDifferenceIrrelevant(t *testing.T) {
 	}
 }
 
+// TestComputeIRFingerprint_largeJSONNumbersRemainDistinct guards against
+// float64 precision loss during opaque JSON canonicalization.
+func TestComputeIRFingerprint_largeJSONNumbersRemainDistinct(t *testing.T) {
+	first := sampleNode(nil, json.RawMessage(`{"value":9007199254740992}`))
+	second := sampleNode(nil, json.RawMessage(`{"value":9007199254740993}`))
+	if gotFirst, gotSecond := ComputeIRFingerprint(first), ComputeIRFingerprint(second); gotFirst == gotSecond {
+		t.Fatalf("distinct large integer payloads collided: %s", gotFirst)
+	}
+}
+
 // TestComputeIRFingerprint_semanticChangeDetected verifies that a genuine
 // semantic change (different port / protocol / client membership / outbound)
 // produces a different fingerprint.
@@ -149,6 +159,12 @@ func TestComputeIRFingerprint_semanticChangeDetected(t *testing.T) {
 	changed.Inbounds[0].ProtocolConfig = json.RawMessage(`{"a":2}`)
 	if ComputeIRFingerprint(changed) == baseFP {
 		t.Error("protocol payload change not detected")
+	}
+	// Outbound dependency edge change.
+	changed = base
+	changed.Outbounds[0].DependencyOutboundID = "ob-2"
+	if ComputeIRFingerprint(changed) == baseFP {
+		t.Error("outbound dependency change not detected")
 	}
 }
 

@@ -20,12 +20,14 @@ import "sort"
 //     error): two inbounds sharing the same non-zero port.
 //   - Unset inbound port ([validation.unset_port], severity error): a port of 0
 //     is not a valid listener.
-//   - Inbound -> outbound dependency cycle ([validation.dependency_cycle],
-//     severity error): today the only dependency edge the Neutral IR carries is
-//     inbound.DefaultOutboundID -> outbound.ID; a cycle therefore requires an
-//     outbound to reference another outbound, which this layer does not model,
-//     so the check is structural and reserved for the richer graph once the
-//     builders add outbound-chaining. The reachability check
+//   - Inbound protocol boundary ([validation.inbound_protocol_unsupported],
+//     severity error): P0 inbounds are limited to VLESS and Hysteria2. Outbound
+//     protocol kinds remain broader.
+//   - Outbound dependency edges: dangling edges
+//     ([validation.dangling_dependency], severity error) and cycles
+//     ([validation.dependency_cycle], severity error) are checked on the
+//     minimal Neutral IR graph field. This does not build relay or route
+//     behavior. The reachability check
 //     ([validation.unreachable_outbound]) instead flags outbounds that no
 //     inbound references and that are not the implicit node-level defaults
 //     (Freedom/Blackhole), since those are the catalog's "不可达" case.
@@ -47,6 +49,17 @@ func ValidateGraph(irNode ResolvedIR) ValidationReport {
 
 	for i := range irNode.Inbounds {
 		ib := &irNode.Inbounds[i]
+
+		if !isAllowedInboundProtocol(ib.Protocol) {
+			findings = append(findings, Validation{
+				Severity:   SeverityError,
+				Code:       "validation.inbound_protocol_unsupported",
+				Message:    "inbound protocol is not allowed in P0; only vless and hysteria2 are supported",
+				ObjectID:   ib.ID,
+				ObjectType: "inbound",
+				Path:       pathf("inbounds[id=%s].protocol", ib.ID),
+			})
+		}
 
 		// Duplicate inbound ID.
 		if ib.ID != "" {
@@ -107,6 +120,7 @@ func ValidateGraph(irNode ResolvedIR) ValidationReport {
 	outboundByID := map[string]int{}
 	outboundByTag := map[string]int{}
 	referencedOutbounds := map[string]bool{}
+	outboundDependencies := map[string]string{}
 
 	for i := range irNode.Outbounds {
 		ob := &irNode.Outbounds[i]
@@ -138,6 +152,23 @@ func ValidateGraph(irNode ResolvedIR) ValidationReport {
 			outboundByTag[ob.Tag] = i
 		}
 	}
+	for i := range irNode.Outbounds {
+		ob := &irNode.Outbounds[i]
+		if ob.ID == "" || ob.DependencyOutboundID == "" {
+			continue
+		}
+		outboundDependencies[ob.ID] = ob.DependencyOutboundID
+		if _, exists := outboundByID[ob.DependencyOutboundID]; !exists {
+			findings = append(findings, Validation{
+				Severity:   SeverityError,
+				Code:       "validation.dangling_dependency",
+				Message:    "outbound dependency does not resolve to an outbound",
+				ObjectID:   ob.ID,
+				ObjectType: "outbound",
+				Path:       pathf("outbounds[id=%s].dependency_outbound_id", ob.ID),
+			})
+		}
+	}
 
 	// Inbound -> outbound references: dangling check + reachability bookkeeping.
 	for i := range irNode.Inbounds {
@@ -154,6 +185,20 @@ func ValidateGraph(irNode ResolvedIR) ValidationReport {
 					Path:       pathf("inbounds[id=%s].default_outbound_id", ib.ID),
 				})
 			}
+		}
+	}
+
+	// An outbound dependency means the target is also needed once the source is
+	// reachable from an inbound. This keeps reachability meaningful for the
+	// minimal graph without introducing route construction.
+	queue := make([]string, 0, len(referencedOutbounds))
+	for id := range referencedOutbounds {
+		queue = append(queue, id)
+	}
+	for head := 0; head < len(queue); head++ {
+		if dependency, ok := outboundDependencies[queue[head]]; ok && !referencedOutbounds[dependency] {
+			referencedOutbounds[dependency] = true
+			queue = append(queue, dependency)
 		}
 	}
 
@@ -181,13 +226,8 @@ func ValidateGraph(irNode ResolvedIR) ValidationReport {
 		})
 	}
 
-	// Dependency cycle check. The Neutral IR's only dependency edge today is
-	// inbound -> outbound, which is acyclic by construction; outbounds do not
-	// reference other outbounds yet. We still run a defensive reachability-from-
-	// inbounds walk so that once outbound chaining is added, the cycle/long-loop
-	// detection has a home. For now it can only flag a self-loop on an inbound's
-	// resolved outbound, which the model cannot express; kept as a no-op guard.
-	cycles := detectDependencyCycles(&irNode)
+	// Dependency cycle check over the minimal outbound-to-outbound graph edge.
+	cycles := detectDependencyCycles(irNode)
 	findings = append(findings, cycles...)
 
 	stableSortFindings(findings)
@@ -214,12 +254,90 @@ func isImplicitDefaultOutbound(p ProtocolKind) bool {
 	return false
 }
 
-// detectDependencyCycles is the structural home for cycle detection. The
-// current Neutral IR has only inbound -> outbound edges (acyclic), so this
-// returns no findings today; it exists so a richer graph (outbound chaining,
-// relay links) plugs in here without reshaping ValidateGraph.
-func detectDependencyCycles(_ *ResolvedIR) []Validation {
-	return nil
+func isAllowedInboundProtocol(p ProtocolKind) bool {
+	return p == ProtocolVLESS || p == ProtocolHysteria2
+}
+
+// detectDependencyCycles finds real cycles in the minimal outbound dependency
+// graph. Dangling edges are reported by ValidateGraph and are excluded here so
+// a missing target cannot masquerade as a cycle.
+func detectDependencyCycles(irNode ResolvedIR) []Validation {
+	outboundIDs := make(map[string]struct{}, len(irNode.Outbounds))
+	edges := make(map[string]string, len(irNode.Outbounds))
+	for i := range irNode.Outbounds {
+		ob := &irNode.Outbounds[i]
+		if ob.ID == "" {
+			continue
+		}
+		outboundIDs[ob.ID] = struct{}{}
+	}
+	for i := range irNode.Outbounds {
+		ob := &irNode.Outbounds[i]
+		if ob.ID == "" || ob.DependencyOutboundID == "" {
+			continue
+		}
+		if _, exists := outboundIDs[ob.DependencyOutboundID]; exists {
+			edges[ob.ID] = ob.DependencyOutboundID
+		}
+	}
+
+	ids := make([]string, 0, len(edges))
+	for id := range edges {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+
+	const (
+		unvisited = uint8(iota)
+		visiting
+		visited
+	)
+	state := make(map[string]uint8, len(ids))
+	stack := make([]string, 0, len(ids))
+	cycleIDs := map[string]struct{}{}
+	var visit func(string)
+	visit = func(id string) {
+		state[id] = visiting
+		stack = append(stack, id)
+		if next, ok := edges[id]; ok {
+			switch state[next] {
+			case unvisited:
+				visit(next)
+			case visiting:
+				for i := len(stack) - 1; i >= 0; i-- {
+					cycleIDs[stack[i]] = struct{}{}
+					if stack[i] == next {
+						break
+					}
+				}
+			}
+		}
+		stack = stack[:len(stack)-1]
+		state[id] = visited
+	}
+	for _, id := range ids {
+		if state[id] == unvisited {
+			visit(id)
+		}
+	}
+
+	cycleList := make([]string, 0, len(cycleIDs))
+	for id := range cycleIDs {
+		cycleList = append(cycleList, id)
+	}
+	sort.Strings(cycleList)
+	findings := make([]Validation, 0, len(cycleList))
+	for _, id := range cycleList {
+		findings = append(findings, Validation{
+			Severity:   SeverityError,
+			Code:       "validation.dependency_cycle",
+			Message:    "outbound dependency participates in a cycle",
+			ObjectID:   id,
+			ObjectType: "outbound",
+			Path:       pathf("outbounds[id=%s].dependency_outbound_id", id),
+		})
+	}
+	return findings
 }
 
 // hasError reports whether findings contains at least one SeverityError.
@@ -245,14 +363,20 @@ func stableSortFindings(findings []Validation) {
 		if a.Severity != b.Severity {
 			return a.Severity == SeverityError
 		}
-		// Then by object_type, object_id, code for a stable, order-independent
-		// ordering.
+		// Then by the complete finding identity, keeping equal reports independent
+		// from the order in which checks happened to append their findings.
 		if a.ObjectType != b.ObjectType {
 			return a.ObjectType < b.ObjectType
 		}
 		if a.ObjectID != b.ObjectID {
 			return a.ObjectID < b.ObjectID
 		}
-		return a.Code < b.Code
+		if a.Code != b.Code {
+			return a.Code < b.Code
+		}
+		if a.Path != b.Path {
+			return a.Path < b.Path
+		}
+		return a.Message < b.Message
 	})
 }

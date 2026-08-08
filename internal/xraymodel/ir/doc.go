@@ -2,9 +2,10 @@
 // intermediate representation that sits between the UI/Draft objects and the
 // final Xray JSON compiled by PM06.
 //
-// The Neutral IR isolates the UI from concrete Xray version fields. P0 protocol
-// scope is VLESS and Hysteria2 only; the types here expose neutral extension
-// points ([ProtocolKind], [InboundConfig.ProtocolConfig]) so later Workers
+// The Neutral IR isolates the UI from concrete Xray version fields. P0 inbound
+// protocol scope is VLESS and Hysteria2; outbound kinds remain broader. The
+// types here expose neutral extension points ([ProtocolKind],
+// [InboundConfig.ProtocolConfig]) so later Workers
 // (C12/C13 builders, C11-F04 BuildNodeIR) can attach protocol-specific models
 // without changing this layer's v1 surface.
 //

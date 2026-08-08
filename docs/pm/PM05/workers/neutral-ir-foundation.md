@@ -106,7 +106,7 @@ P0 入站协议仅 VLESS 与 Hysteria2。Neutral IR 类型为二者预留中性�
 - 无功能性变通。
 - 技术债（已在 PM05 README 记录）：
   1. C11-F04 `BuildNodeIR`、C11-F06/F07、C12/C13 builder、Compiler、最终 Xray JSON 未实现（按本任务范围排除）。
-  2. 循环依赖检测 `detectDependencyCycles` 为结构性占位（当前 Neutral IR 只有 inbound→ outbound 边，天然无环）；outbound 链/relay 引入后在此承接。
+  2. Neutral IR 目前只承载单个 `OutboundConfig.DependencyOutboundID` 建图边；本轮已实现该边的悬空与真实环校验。更丰富的 relay/route 语义仍留给后续 builder，本任务不实现。
   3. Neutral IR 的 protocol payload 为不透明 `json.RawMessage`，本任务不解析其语义（留给 C12/C13 builder）。
 
 ## Reviewer 修复任务（2026-08-08）
@@ -120,6 +120,17 @@ P0 入站协议仅 VLESS 与 Hysteria2。Neutral IR 类型为二者预留中性�
 - C11-F01：完整 `NormalizedDraft.Warnings` 必须独立于调用方 slice 顺序与 map iteration；增加重排等价 Draft 的完整结果比较。
 - 允许路径不变：`internal/xraymodel/ir/**` 与本 Worker 文件；PM05 README 由 PM 在验收后更新。禁止修改 `go.mod`、`internal/contracts/**`、其他 PM 路径及全局 core/catalog/route 文档。
 - 完成证据：逐条 reviewer regression、`gofmt -l internal/xraymodel/ir/`、`go vet ./internal/xraymodel/ir/...`、`go test ./internal/xraymodel/ir/...`、`go test ./...`；提交并推送原分支，但不得合并 PR、不得自行回复或解决 review threads（由 PM 复核后处理）。
+
+## Reviewer 修复完成证据（2026-08-08）
+
+- C11-F05：`canonicalizeJSON` 使用 `json.Decoder.UseNumber`；回归 `9007199254740992` vs `9007199254740993` fingerprint 不相同。
+- C11-F02：`InboundConfig.ProfileRefs` 可达，`ResolvedInbound.ResolvedProfiles` 保留解析结果；空/缺失 profile 均返回 `xray.ir.validation_ref_missing`，context 含 `object_id`/`object_type`/`ref`/`path`；`Profile.Config` 原样 opaque copy。
+- C11-F03：`OutboundConfig.DependencyOutboundID` 仅作为 Neutral IR 建图字段；回归覆盖 forward-edge、dangling dependency 与真实 cycle，且 dependency edge 纳入 fingerprint。
+- C11-F03：`ValidateGraph` 拒绝 inbound 的 Freedom/Blackhole/WireGuard/SOCKS/HTTP/未知协议；VLESS/Hysteria2 通过，outbound 协议范围未收窄。
+- C11-F01：warnings 按完整字段稳定排序；重排等价 Draft 的完整 `NormalizedDraft`（含 warnings）相同。
+- `gofmt -l $(rg --files internal/xraymodel/ir -g '*.go')`：无输出；`git diff --check`：通过。
+- `go vet ./internal/xraymodel/ir/...`：通过；`go test ./internal/xraymodel/ir/...`：通过；`go test ./...`：全部通过。
+- 本轮改动路径仅为 `internal/xraymodel/ir/**` 与本 Worker 文件；未改 `PM05/README.md`、`go.mod`、`internal/contracts/**` 或其他 PM/core/catalog/route 路径。
 
 ## 完成后
 

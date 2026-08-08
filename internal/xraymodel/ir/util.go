@@ -142,7 +142,7 @@ type fmtStringer interface {
 	String() string
 }
 
-// cloneInboundConfig returns a deep copy of src: its ClientRefs slice and
+// cloneInboundConfig returns a deep copy of src: its reference slices and
 // ProtocolConfig bytes are cloned, and UIOnlyFields is dropped (callers that
 // need it should copy it themselves). Used so the resolved/normalized outputs
 // never alias the caller's buffers.
@@ -153,6 +153,12 @@ func cloneInboundConfig(src *InboundConfig) InboundConfig {
 		copy(cp.ClientRefs, src.ClientRefs)
 	} else {
 		cp.ClientRefs = nil
+	}
+	if len(src.ProfileRefs) > 0 {
+		cp.ProfileRefs = make([]ProfileRef, len(src.ProfileRefs))
+		copy(cp.ProfileRefs, src.ProfileRefs)
+	} else {
+		cp.ProfileRefs = nil
 	}
 	cp.ProtocolConfig = cloneRawMessage(src.ProtocolConfig)
 	cp.UIOnlyFields = nil
@@ -172,5 +178,13 @@ func cloneOutboundConfig(src *OutboundConfig) OutboundConfig {
 func cloneGlobalClient(src *GlobalClient) GlobalClient {
 	cp := *src
 	cp.Identity = cloneRawMessage(src.Identity)
+	return cp
+}
+
+// cloneProfile returns a deep copy of src while preserving Config as opaque
+// bytes. The IR never interprets or rewrites profile payloads.
+func cloneProfile(src *Profile) Profile {
+	cp := *src
+	cp.Config = cloneRawMessage(src.Config)
 	return cp
 }

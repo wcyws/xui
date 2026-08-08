@@ -16,6 +16,7 @@ func TestResolveReferences_happy(t *testing.T) {
 		Inbounds: []InboundConfig{
 			{ID: "ib-1", Tag: "vless-in", Protocol: ProtocolVLESS, Port: 443,
 				ClientRefs:        []ClientRef{{ClientID: "c1"}, {ClientID: "c2"}},
+				ProfileRefs:       []ProfileRef{{ProfileID: "p1"}},
 				DefaultOutboundID: "ob-1"},
 		},
 		Outbounds: []OutboundConfig{
@@ -27,7 +28,7 @@ func TestResolveReferences_happy(t *testing.T) {
 		{ID: "c2", Name: "bob"},
 	}
 
-	res := ResolveReferences(draft, clients, nil)
+	res := ResolveReferences(draft, clients, []Profile{{ID: "p1", Name: "base", Config: []byte(`{"opaque":9007199254740993}`)}})
 	if res.IsErr() {
 		t.Fatalf("ResolveReferences failed: %v", res.Err())
 	}
@@ -46,6 +47,12 @@ func TestResolveReferences_happy(t *testing.T) {
 	}
 	if ib.ResolvedOutboundID != "ob-1" {
 		t.Errorf("ResolvedOutboundID = %q, want ob-1", ib.ResolvedOutboundID)
+	}
+	if len(ib.ResolvedProfiles) != 1 || ib.ResolvedProfiles[0].ID != "p1" {
+		t.Fatalf("ResolvedProfiles = %+v, want profile p1", ib.ResolvedProfiles)
+	}
+	if string(ib.ResolvedProfiles[0].Config) != `{"opaque":9007199254740993}` {
+		t.Errorf("profile Config changed while resolving: %s", ib.ResolvedProfiles[0].Config)
 	}
 }
 
@@ -159,11 +166,8 @@ func TestResolveReferences_noInputMutation(t *testing.T) {
 	}
 }
 
-// TestResolveReferences_missingProfile verifies that a declared-but-missing
-// profile reference is reported. P0 has no inbound-declared profile refs yet, so
-// this exercises the contract through the profile catalog path directly: an
-// empty profile catalog is fine (no refs), and the missing-outbound/client
-// paths above already prove the code is wired.
+// TestResolveReferences_profilesAccepted verifies that unused profile catalog
+// entries do not fail resolution when an inbound declares no profile refs.
 func TestResolveReferences_profilesAccepted(t *testing.T) {
 	// A non-empty profile catalog that is simply not referenced must succeed.
 	draft := NormalizedDraft{
@@ -177,6 +181,61 @@ func TestResolveReferences_profilesAccepted(t *testing.T) {
 	res := ResolveReferences(draft, []GlobalClient{{ID: "c1"}}, profiles)
 	if res.IsErr() {
 		t.Fatalf("ResolveReferences failed with unused profiles: %v", res.Err())
+	}
+}
+
+// TestResolveReferences_missingProfile verifies an explicitly declared missing
+// profile keeps the existing VALIDATION_REF_MISSING code and context shape.
+func TestResolveReferences_missingProfile(t *testing.T) {
+	draft := NormalizedDraft{
+		NodeID: "n1",
+		Inbounds: []InboundConfig{
+			{ID: "ib-1", Tag: "vless-in", Protocol: ProtocolVLESS, Port: 443,
+				ProfileRefs: []ProfileRef{{ProfileID: "missing"}}},
+		},
+	}
+	res := ResolveReferences(draft, nil, nil)
+	if res.IsOk() {
+		t.Fatal("ResolveReferences succeeded for a missing profile; want failure")
+	}
+	assertMissingProfileContext(t, res.Err(), "missing", "inbounds[0].profile_refs[0].profile_id")
+}
+
+// TestResolveReferences_emptyProfile verifies an empty profile ID is a real
+// missing reference rather than an ignored optional value.
+func TestResolveReferences_emptyProfile(t *testing.T) {
+	draft := NormalizedDraft{
+		NodeID: "n1",
+		Inbounds: []InboundConfig{
+			{ID: "ib-1", Tag: "vless-in", Protocol: ProtocolVLESS, Port: 443,
+				ProfileRefs: []ProfileRef{{ProfileID: ""}}},
+		},
+	}
+	res := ResolveReferences(draft, nil, []Profile{{ID: "p1"}})
+	if res.IsOk() {
+		t.Fatal("ResolveReferences succeeded for an empty profile; want failure")
+	}
+	assertMissingProfileContext(t, res.Err(), "", "inbounds[0].profile_refs[0].profile_id")
+}
+
+func assertMissingProfileContext(t *testing.T, err error, wantRef, wantPath string) {
+	t.Helper()
+	if !errors.Is(err, ErrValidationRefMissing) {
+		t.Fatalf("errors.Is(err, ErrValidationRefMissing) = false; err=%v", err)
+	}
+	var de *derr.DomainError
+	if !errors.As(err, &de) {
+		t.Fatalf("error is not DomainError: %T", err)
+	}
+	ctx := kvContext(de)
+	if ctx["object_id"] != "ib-1" || ctx["object_type"] != "inbound" {
+		t.Errorf("object context = %v, want inbound ib-1", ctx)
+	}
+	if ctx["ref"] != wantRef {
+		t.Errorf("ref = %q, want %q", ctx["ref"], wantRef)
+	}
+	if ctx["path"] != wantPath {
+		t.Errorf("path = %q, want %q", ctx["path"], wantPath)
 	}
 }
 

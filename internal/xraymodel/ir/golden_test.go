@@ -65,8 +65,8 @@ func TestGolden_NormalizeAndValidate(t *testing.T) {
 		SchemaVersion: SchemaVersionV1,
 		NodeID:        "n-golden",
 		Inbounds: []ResolvedInbound{
-			{InboundConfig: InboundConfig{ID: "ib-1", Tag: "dup-tag", Port: 443}},
-			{InboundConfig: InboundConfig{ID: "ib-2", Tag: "dup-tag", Port: 443}},
+			{InboundConfig: InboundConfig{ID: "ib-1", Tag: "dup-tag", Protocol: ProtocolVLESS, Port: 443}},
+			{InboundConfig: InboundConfig{ID: "ib-2", Tag: "dup-tag", Protocol: ProtocolVLESS, Port: 443}},
 		},
 		Outbounds: []ResolvedOutbound{
 			{OutboundConfig: OutboundConfig{ID: "ob-1", Tag: "freedom", Protocol: ProtocolFreedom}},

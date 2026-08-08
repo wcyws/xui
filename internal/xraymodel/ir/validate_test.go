@@ -18,7 +18,7 @@ func TestValidateGraph_table(t *testing.T) {
 			name: "clean graph",
 			ir: ResolvedIR{
 				Inbounds: []ResolvedInbound{
-					{InboundConfig: InboundConfig{ID: "ib-1", Tag: "vless-in", Port: 443}, ResolvedOutboundID: "ob-1"},
+					{InboundConfig: InboundConfig{ID: "ib-1", Tag: "vless-in", Protocol: ProtocolVLESS, Port: 443}, ResolvedOutboundID: "ob-1"},
 				},
 				Outbounds: []ResolvedOutbound{
 					{OutboundConfig: OutboundConfig{ID: "ob-1", Tag: "freedom", Protocol: ProtocolFreedom}},
@@ -30,8 +30,8 @@ func TestValidateGraph_table(t *testing.T) {
 			name: "duplicate inbound id",
 			ir: ResolvedIR{
 				Inbounds: []ResolvedInbound{
-					{InboundConfig: InboundConfig{ID: "dup", Tag: "t1", Port: 1}},
-					{InboundConfig: InboundConfig{ID: "dup", Tag: "t2", Port: 2}},
+					{InboundConfig: InboundConfig{ID: "dup", Tag: "t1", Protocol: ProtocolVLESS, Port: 1}},
+					{InboundConfig: InboundConfig{ID: "dup", Tag: "t2", Protocol: ProtocolVLESS, Port: 2}},
 				},
 			},
 			wantOK:    false,
@@ -41,8 +41,8 @@ func TestValidateGraph_table(t *testing.T) {
 			name: "duplicate inbound tag",
 			ir: ResolvedIR{
 				Inbounds: []ResolvedInbound{
-					{InboundConfig: InboundConfig{ID: "a", Tag: "same", Port: 1}},
-					{InboundConfig: InboundConfig{ID: "b", Tag: "same", Port: 2}},
+					{InboundConfig: InboundConfig{ID: "a", Tag: "same", Protocol: ProtocolVLESS, Port: 1}},
+					{InboundConfig: InboundConfig{ID: "b", Tag: "same", Protocol: ProtocolVLESS, Port: 2}},
 				},
 			},
 			wantOK:    false,
@@ -63,8 +63,8 @@ func TestValidateGraph_table(t *testing.T) {
 			name: "port conflict between inbounds",
 			ir: ResolvedIR{
 				Inbounds: []ResolvedInbound{
-					{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Port: 443}},
-					{InboundConfig: InboundConfig{ID: "b", Tag: "t2", Port: 443}},
+					{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Protocol: ProtocolVLESS, Port: 443}},
+					{InboundConfig: InboundConfig{ID: "b", Tag: "t2", Protocol: ProtocolVLESS, Port: 443}},
 				},
 			},
 			wantOK:    false,
@@ -74,7 +74,7 @@ func TestValidateGraph_table(t *testing.T) {
 			name: "unset port",
 			ir: ResolvedIR{
 				Inbounds: []ResolvedInbound{
-					{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Port: 0}},
+					{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Protocol: ProtocolVLESS, Port: 0}},
 				},
 			},
 			wantOK:    false,
@@ -84,7 +84,7 @@ func TestValidateGraph_table(t *testing.T) {
 			name: "dangling default outbound",
 			ir: ResolvedIR{
 				Inbounds: []ResolvedInbound{
-					{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Port: 1}, ResolvedOutboundID: "ghost"},
+					{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Protocol: ProtocolVLESS, Port: 1}, ResolvedOutboundID: "ghost"},
 				},
 			},
 			wantOK:    false,
@@ -94,7 +94,7 @@ func TestValidateGraph_table(t *testing.T) {
 			name: "unreachable outbound warns but is valid",
 			ir: ResolvedIR{
 				Inbounds: []ResolvedInbound{
-					{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Port: 1}, ResolvedOutboundID: "ob-used"},
+					{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Protocol: ProtocolVLESS, Port: 1}, ResolvedOutboundID: "ob-used"},
 				},
 				Outbounds: []ResolvedOutbound{
 					{OutboundConfig: OutboundConfig{ID: "ob-used", Tag: "used", Protocol: ProtocolVLESS}},
@@ -130,13 +130,83 @@ func TestValidateGraph_table(t *testing.T) {
 	}
 }
 
+func TestValidateGraph_inboundProtocolBoundary(t *testing.T) {
+	protocols := []ProtocolKind{
+		ProtocolFreedom,
+		ProtocolBlackhole,
+		ProtocolWireGuard,
+		ProtocolSocks,
+		ProtocolHTTP,
+		ProtocolKind("unknown"),
+	}
+	for _, protocol := range protocols {
+		t.Run(string(protocol), func(t *testing.T) {
+			report := ValidateGraph(ResolvedIR{
+				Inbounds: []ResolvedInbound{{InboundConfig: InboundConfig{
+					ID: "ib-1", Tag: "in", Protocol: protocol, Port: 443,
+				}}},
+			})
+			if report.Valid {
+				t.Fatalf("protocol %q accepted as inbound; findings=%+v", protocol, report.Findings)
+			}
+			if !hasFindingCode(report.Findings, "validation.inbound_protocol_unsupported") {
+				t.Fatalf("missing inbound protocol finding: %+v", report.Findings)
+			}
+		})
+	}
+}
+
+func TestValidateGraph_outboundDependencyDangling(t *testing.T) {
+	report := ValidateGraph(ResolvedIR{
+		Inbounds: []ResolvedInbound{{InboundConfig: InboundConfig{
+			ID: "ib-1", Tag: "in", Protocol: ProtocolVLESS, Port: 443,
+		}, ResolvedOutboundID: "ob-a"}},
+		Outbounds: []ResolvedOutbound{{OutboundConfig: OutboundConfig{
+			ID: "ob-a", Tag: "a", Protocol: ProtocolSocks, DependencyOutboundID: "ghost",
+		}}},
+	})
+	if report.Valid {
+		t.Fatalf("dangling dependency accepted: %+v", report.Findings)
+	}
+	if !hasFindingCode(report.Findings, "validation.dangling_dependency") {
+		t.Fatalf("missing dangling dependency finding: %+v", report.Findings)
+	}
+}
+
+func TestValidateGraph_outboundDependencyCycle(t *testing.T) {
+	report := ValidateGraph(ResolvedIR{
+		Inbounds: []ResolvedInbound{{InboundConfig: InboundConfig{
+			ID: "ib-1", Tag: "in", Protocol: ProtocolVLESS, Port: 443,
+		}, ResolvedOutboundID: "ob-a"}},
+		Outbounds: []ResolvedOutbound{
+			{OutboundConfig: OutboundConfig{ID: "ob-a", Tag: "a", Protocol: ProtocolSocks, DependencyOutboundID: "ob-b"}},
+			{OutboundConfig: OutboundConfig{ID: "ob-b", Tag: "b", Protocol: ProtocolHTTP, DependencyOutboundID: "ob-a"}},
+		},
+	})
+	if report.Valid {
+		t.Fatalf("dependency cycle accepted: %+v", report.Findings)
+	}
+	if !hasFindingCode(report.Findings, "validation.dependency_cycle") {
+		t.Fatalf("missing dependency cycle finding: %+v", report.Findings)
+	}
+}
+
+func hasFindingCode(findings []Validation, want string) bool {
+	for _, finding := range findings {
+		if finding.Code == want {
+			return true
+		}
+	}
+	return false
+}
+
 // TestValidateGraph_findingsCarryObjectIDPath verifies the catalog requirement
 // that errors carry object_id and path.
 func TestValidateGraph_findingsCarryObjectIDPath(t *testing.T) {
 	irNode := ResolvedIR{
 		Inbounds: []ResolvedInbound{
-			{InboundConfig: InboundConfig{ID: "ib-1", Tag: "dup", Port: 1}},
-			{InboundConfig: InboundConfig{ID: "ib-2", Tag: "dup", Port: 2}},
+			{InboundConfig: InboundConfig{ID: "ib-1", Tag: "dup", Protocol: ProtocolVLESS, Port: 1}},
+			{InboundConfig: InboundConfig{ID: "ib-2", Tag: "dup", Protocol: ProtocolVLESS, Port: 2}},
 		},
 	}
 	report := ValidateGraph(irNode)
@@ -181,7 +251,7 @@ func TestValidateGraph_stableOrder(t *testing.T) {
 func TestValidateGraph_doesNotMutateInput(t *testing.T) {
 	irNode := ResolvedIR{
 		Inbounds: []ResolvedInbound{
-			{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Port: 1}},
+			{InboundConfig: InboundConfig{ID: "a", Tag: "t1", Protocol: ProtocolVLESS, Port: 1}},
 		},
 	}
 	snapshot := irNode.Inbounds[0].ID
