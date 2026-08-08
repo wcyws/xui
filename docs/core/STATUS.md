@@ -41,6 +41,7 @@
 - 用户于 2026-08-08 明确结束 Zcode 参与。后续由 Supervisor 按正式 Codex Reviewer/PM/Worker 层级自行安排，除非用户再次明确启用 Zcode。
 - Supervisor 已为 PR #29、#30、#31 分别创建新的正式 Reviewer Session；三项并行评审，不创建评审分支，也不由 Reviewer 实现修复。
 - 用户补充：非 Zcode 场景下本地新对话总并发最多 2–3 个，所有正式 Reviewer/PM/Worker 对话都计入；当前已经启动的本批任务允许继续，下一批起严格执行，不再叠加高并发。
+- 用户再次纠正职责边界：用户只与 Supervisor 对话，不负责批准 Reviewer/PM/Worker 的任务、工具或权限请求。下级 Role 必须自行处理普通执行问题，只向 Supervisor 返回需要全局裁决的 blocker。
 
 完整结论见 `docs/core/READINESS.md`。
 
