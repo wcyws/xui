@@ -73,9 +73,8 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - Traffic/Quota 使用独立策略状态，不修改 Draft；部署时与 Xray 配置共同下发。
 - PM 默认隔离；切不开的共享 contract 允许相关 PM 沟通和共同评审，但必须指定一个落盘负责人。
 - 角色按权属更新持久文档和 GitHub 状态：Reviewer 只改本次全局判断影响的 core/catalog/route/PM 边界，PM 维护自己的 README/Worker tracking，Worker 维护任务实现与交接；Supervisor 用 commit/PR、实际路径、Function IDs 和验证输出核验进度，不接受无证据的口头完成。
-- Zcode 分流使用 PM16 `WEB-SCAFFOLD` 与 PM07 `BUNDLE-CONTRACT`，对应提示词在 `docs/prompts/`；它们路径低交集，但仍必须从最新 main 新建正式 PM Session。Zcode 使用用户配置的 GLM，两份提示词不得写入 Codex 模型或 reasoning 档位；Codex 内正式 Role 的固定模型规则不变。
-- Zcode 返回后先由 Supervisor 复验真实命令，再按职责进入正式评审：PM16 实现交 Reviewer，PM07 共享 contract 交 PM08 做消费者语义确认；未通过前不继续启动后续功能。
-- 在用户明确说结束前，持续优先使用 Zcode 完成“实现→独立 Zcode 评审→Supervisor 证据核验与合并”；Zcode 可并发，最多 8 个 Session。并发不能破坏 PM 隔离、provider/consumer 依赖或单 PM 单 Active Worker。
-- Supervisor 负责分支生命周期而不是逐行代码工作：一任务一分支一 PR，纯评审直接写目标 PR；每批 Zcode 前检查孤儿分支，PR 合并/关闭后同轮回收远端 head、干净 worktree 和本地分支。脏 worktree 禁止强删，记录负责人和处理条件。
-- Zcode 优先承接耗时、代码量和验证量较大的机械任务；可以同时给多个路径隔离任务，总工作量可超过 8 小时，但禁止为了消耗 token/时长增加无用测试、安全工程、空抽象或越过依赖门禁。
+- Zcode 分流已于 2026-08-08 由用户明确结束；`docs/prompts/` 中的 Zcode 提示词只作为历史审计记录，除非用户再次明确启用，不得继续投放。
+- 后续使用正式 Codex Role 链：Supervisor 新建 Reviewer/PM Session，PM 新建 Worker Session；Reviewer 只评审，PM/Worker 负责实现和修复，Supervisor 负责证据核验、合并与全局调度。
+- Supervisor 负责分支生命周期而不是逐行代码工作：一任务一分支一 PR，纯评审直接写目标 PR；每批并发任务前后检查孤儿分支，PR 合并/关闭后同轮回收远端 head、干净 worktree 和本地分支。脏 worktree 禁止强删，记录负责人和处理条件。
+- 历史 Zcode 批次仍保留审计证据，但不再构成当前调度方式。正式 Codex 任务同样禁止增加无用测试、安全工程、空抽象或越过依赖门禁。
 - 所有 Role 对自己的 Docker/隔离开发环境拥有完整权限；缺少依赖、系统包、运行时、CLI 或普通权限时直接 root/`sudo -n` 修复并继续，不询问用户。Supervisor 每轮调度和验收都要回看“功能开发优先、快速上线、禁止钻安全牛角尖”红线，同时只做全局统管，不下沉代替 PM/Reviewer。
