@@ -40,6 +40,9 @@ Worker issue [#45](https://github.com/wcyws/xui/issues/45)。
 
 分支：`codex/pm00-c01-f01-migrate-45`。
 
+PM 集成：Ready PR [#46](https://github.com/wcyws/xui/pull/46)，关联 tracking #17
+并在合入时关闭 Worker issue #45；PM 不自行合并。
+
 实现状态：Worker 提交 `7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb`
 已由 PM 现场接受；Worker 按任务要求未 push、未创建 PR、未合并。
 

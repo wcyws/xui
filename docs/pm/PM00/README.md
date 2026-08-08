@@ -98,7 +98,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)` 已由 PM 现场接受，进入 Ready PR 集成阶段
-- 当前任务：`C01-F01 Migrate(ctx)`；Worker issue [#45](https://github.com/wcyws/xui/issues/45)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17)，分支 `codex/pm00-c01-f01-migrate-45`
+- 当前任务：`C01-F01 Migrate(ctx)`；Ready PR [#46](https://github.com/wcyws/xui/pull/46)，Worker issue [#45](https://github.com/wcyws/xui/issues/45)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17)，分支 `codex/pm00-c01-f01-migrate-45`
 - Active Worker：无；C01-F01 Worker 已在提交 `7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb` 完成并退出
 - 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02 `DecodeJSON`、C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`；本分支新增已接受的 Controller SQLite migration core
 - 未完成能力：Controller 启动、C01 其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
