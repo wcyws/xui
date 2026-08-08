@@ -18,7 +18,7 @@
 - 分支：`codex/pm00-c01-f05-health-48`
 - Worker commits：`45a5aa56f86629a11cd8a0f0c58bb1714f8c7813`，finding 修正 `c71bbba582b19d20205ea8d5c9c93e38aed111e6`
 - PM commits：实现 `22757e4`，finding 修正 `01384d9`
-- PR：待 PM 创建 Ready PR
+- PR：Ready [#49](https://github.com/wcyws/xui/pull/49)，不由 PM 合并
 
 ## 实现与边界
 

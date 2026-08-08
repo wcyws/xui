@@ -97,8 +97,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)` 已通过 PR #46 合入 `main`，C01-F05 `Health(ctx)` 已完成 PM 验收并待 Ready PR 合入
-- 当前任务：C01-F05 已验收；Worker issue [#48](https://github.com/wcyws/xui/issues/48) 待 Ready PR 关联后关闭，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
+- 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)` 已通过 PR #46 合入 `main`，C01-F05 `Health(ctx)` 已完成 PM 验收并提交 Ready PR [#49](https://github.com/wcyws/xui/pull/49)
+- 当前任务：C01-F05 已验收；Worker issue [#48](https://github.com/wcyws/xui/issues/48) 已完成，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
 - Active Worker：无；C01-F05 正式 Worker task `019fe020-96cf-73b0-8daf-ed248f929f4a` 已完成并退出，任务说明见 [`workers/c01-f05-health-48.md`](workers/c01-f05-health-48.md)
 - 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02 `DecodeJSON`、C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`；Controller SQLite migration core 已在 `main`；C01-F05 Controller DB Health seam 已验收待合入
 - 未完成能力：Controller 启动、C01-F02/C01 其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
