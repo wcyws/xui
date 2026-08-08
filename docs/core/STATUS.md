@@ -2,12 +2,12 @@
 
 - 活动文档版本：v3.6 P0 架构裁决落地版
 - 更新时间：2026-08-08
-- 当前阶段：Wave 1 PM00/PM01/PM05 已合并，准备按真实依赖选择 Wave 2 首批任务
+- 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation 与 PR #30 PM05 Neutral IR 均已合入 `main`
 - Active PM：无；PM05/Worker 已完成并归档
-- Active Reviewer：无；下一步启动阶段性 Wave 2 依赖复核
+- Active Reviewer：无；Wave 2 首批依赖复核已完成，结论发布后 Reviewer 退出
 - Active Worker：无
 - Reference 源码：尚未拉取；`reference_projects/` 仅有占位文件
 
@@ -54,16 +54,17 @@
 
 ## 下一步
 
-1. 启动一个阶段性 Reviewer，基于当前 `main`、PM owned paths、共享 contract 与调用依赖选择 Wave 2 首批 1–2 个 PM 任务；
-2. Reviewer 明确 provider/consumer 顺序、Function IDs、允许路径与最小验证后退出；
-3. Supervisor 在本地新对话总并发 2–3 个的上限内创建正式 PM Session，并为 Worker 预留并发槽位；
-4. 下一批继续执行一任务一分支一 PR、小步验证提交、PM 独立复核、Reviewer 按需阶段性收敛和合并后同轮回收。
+1. 先启动 PM02 最小任务 `C04-F06` + `C04-F07`，仅落地 SecretCodec encode/decode 与 PM03 可消费的最小 auth 材料边界，不触及 Repository、migration、router 或 `go.mod`；
+2. PM02/Worker/PR 收口并退出后，再启动 PM08 `N04-F01` `TestConfig(binary, configPath)`，仅落地 Xray 官方 config test 执行边界，不触及 Slot DB、Bundle Apply 或共享 contract；
+3. 两个 PM 不同时启动：Supervisor + 当前 PM + 当前 Worker = 3 个正式 Session，每条链合并、回收并退出后再启下一条；
+4. 启动前为 PM02/PM08 分别创建 PM tracking issue 和 Worker issue；当前 GitHub 无两者的 tracking issue，也无相关 Open PR；
+5. 后续 Repository 类任务必须先由其 provider 补齐 Controller SQLite core 或 Node state DB/migration core，不让 PM02、PM04、PM17、PM08 并发发明四套 DB 基建。
 
 ## 真实未完成项
 
-- 编译、SQLite、SSH、Xray、浏览器和 Node 自治验证；
+- Controller SQLite core、Node state DB/migration core、SSH transport、完整 Xray compiler、真实 Xray 运行时与 Node 自治验证；
 - Reference 实际源码 checkout。
 
-因此当前结论是：**P0 文档和任务边界已消除已知启动冲突，可以准备 Wave 1；这不表示产品代码已经完成。**
+因此当前结论是：**Wave 1 首批能力已有可编译代码和验证，但 PM00/PM01/PM05 领域并未全部完成；Wave 2 只启动不依赖缺失基建的最小切片。**
 
 2026-08-07 更新：Repository Intake 发现的三个 P0 冲突已按用户裁决落地，详见 `docs/core/REVIEW_2026-08-07.md`；后续仍按 Wave 和 PM 隔离规则启动，不一次性激活全部 PM。
