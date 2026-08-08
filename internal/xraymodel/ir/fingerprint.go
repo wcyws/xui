@@ -5,9 +5,10 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"io"
+	"math/big"
 	"sort"
-	"strconv"
 	"strings"
 )
 
@@ -216,10 +217,11 @@ func (w *canonicalWriter) writeLen(n int64) {
 // already imported elsewhere; this keeps the writer self-contained).
 func itoa64(n int64) string { return itoa(int(n)) }
 
-// canonicalJSONNumber converts a valid JSON number into one base-10 spelling
-// without passing through float64. It removes insignificant leading/trailing
-// zeros, applies the exponent to the decimal point, and normalizes all zero
-// spellings (including negative zero) to "0".
+// canonicalJSONNumber converts a valid JSON number into a unique structured
+// scientific spelling without passing through binary floating point. The
+// coefficient has no leading or trailing zero, and the exponent is arbitrary
+// precision. Keeping the exponent separate means its numeric value never
+// controls the amount of output or zero padding.
 func canonicalJSONNumber(raw string) string {
 	if raw == "" {
 		return raw
@@ -228,27 +230,42 @@ func canonicalJSONNumber(raw string) string {
 	negative := raw[0] == '-'
 	if negative {
 		raw = raw[1:]
+		if raw == "" {
+			return original
+		}
 	}
 
-	exponent := 0
+	exponent := new(big.Int)
 	mantissa := raw
 	if exponentIndex := strings.IndexAny(raw, "eE"); exponentIndex >= 0 {
 		mantissa = raw[:exponentIndex]
-		parsed, err := strconv.Atoi(raw[exponentIndex+1:])
-		if err != nil {
+		exponentText := raw[exponentIndex+1:]
+		if len(exponentText) > 0 && exponentText[0] == '+' {
+			exponentText = exponentText[1:]
+		}
+		if exponentText == "" {
 			// json.Decoder only supplies valid JSON numbers. Keep a defensive
-			// lossless fallback for direct/internal callers with an oversized or
-			// malformed exponent rather than routing it through float64.
+			// lossless fallback for direct/internal callers with a malformed
+			// exponent.
 			return original
 		}
-		exponent = parsed
+		if _, ok := exponent.SetString(exponentText, 10); !ok {
+			return original
+		}
 	}
 
 	decimalPosition := len(mantissa)
-	digits := mantissa
+	digits := make([]byte, 0, len(mantissa))
 	if dot := strings.IndexByte(mantissa, '.'); dot >= 0 {
 		decimalPosition = dot
-		digits = mantissa[:dot] + mantissa[dot+1:]
+	}
+	for i := 0; i < len(mantissa); i++ {
+		if mantissa[i] != '.' {
+			digits = append(digits, mantissa[i])
+		}
+	}
+	if len(digits) == 0 {
+		return original
 	}
 
 	leadingZeros := 0
@@ -258,23 +275,28 @@ func canonicalJSONNumber(raw string) string {
 	if leadingZeros == len(digits) {
 		return "0"
 	}
+	digitCount := len(digits)
 	digits = digits[leadingZeros:]
-	decimalPosition = decimalPosition - leadingZeros + exponent
-	digits = strings.TrimRight(digits, "0")
+	trailingZeros := 0
+	for len(digits)-trailingZeros > 0 && digits[len(digits)-1-trailingZeros] == '0' {
+		trailingZeros++
+	}
+	digits = digits[:len(digits)-trailingZeros]
 
-	var canonical string
-	switch {
-	case decimalPosition <= 0:
-		canonical = "0." + strings.Repeat("0", -decimalPosition) + digits
-	case decimalPosition >= len(digits):
-		canonical = digits + strings.Repeat("0", decimalPosition-len(digits))
-	default:
-		canonical = digits[:decimalPosition] + "." + digits[decimalPosition:]
-	}
+	// A mantissa with digits D and decimal point at P has value
+	// D * 10^(exponent + P - len(D)). Removing trailing zeros from D moves
+	// those powers of ten into the exponent. All arithmetic here is on the
+	// arbitrary-precision exponent, not on expanded decimal output.
+	exponent.Add(exponent, big.NewInt(int64(decimalPosition-digitCount+trailingZeros)))
+	exponentText := exponent.String()
+	canonical := make([]byte, 0, len(digits)+len(exponentText)+2)
 	if negative {
-		return "-" + canonical
+		canonical = append(canonical, '-')
 	}
-	return canonical
+	canonical = append(canonical, digits...)
+	canonical = append(canonical, 'e')
+	canonical = append(canonical, exponentText...)
+	return string(canonical)
 }
 
 // canonicalizeJSON re-marshals raw JSON so that object keys are sorted and
@@ -340,16 +362,8 @@ func appendCanonical(b *encodeBuf, v any) error {
 		}
 	case json.Number:
 		b.write([]byte(canonicalJSONNumber(x.String())))
-	case float64:
-		// json.Unmarshal into any yields float64 for numbers; canonicalize via
-		// encoding/json's number encoding to match Go's standard form.
-		b.write(jsonFloatBytes(x))
 	case json.RawMessage:
-		var inner any
-		if err := json.Unmarshal(x, &inner); err != nil {
-			return err
-		}
-		return appendCanonical(b, inner)
+		b.write(canonicalizeJSON(x))
 	case string:
 		appendJSONString(b, x)
 	case []any:
@@ -382,13 +396,7 @@ func appendCanonical(b *encodeBuf, v any) error {
 		}
 		b.writeByte('}')
 	default:
-		// Fall back to standard encoding for anything unexpected; the result is
-		// still stable for identical inputs.
-		enc, err := json.Marshal(x)
-		if err != nil {
-			return err
-		}
-		b.write(enc)
+		return errors.New("unsupported value in canonical JSON")
 	}
 	return nil
 }
@@ -427,15 +435,4 @@ func appendJSONString(b *encodeBuf, s string) {
 func hexNibble(b *encodeBuf, v byte) {
 	const hex = "0123456789abcdef"
 	b.writeByte(hex[v&0x0f])
-}
-
-// jsonFloatBytes returns a canonical byte form for a float64 number using
-// encoding/json's encoder so it matches Go's standard number rendering.
-func jsonFloatBytes(f float64) []byte {
-	// Reuse the standard encoder for exact parity with Go's JSON number form.
-	enc, err := json.Marshal(f)
-	if err != nil {
-		return []byte("null")
-	}
-	return enc
 }

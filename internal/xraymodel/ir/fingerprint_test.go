@@ -136,6 +136,56 @@ func TestComputeIRFingerprint_equivalentJSONNumbersCanonicalized(t *testing.T) {
 	}
 }
 
+func TestComputeIRFingerprint_oversizedExponentsEquivalent(t *testing.T) {
+	for name, values := range map[string][2]string{
+		"positive": {
+			"1e9223372036854775809",
+			"10e9223372036854775808",
+		},
+		"negative": {
+			"1e-9223372036854775809",
+			"10e-9223372036854775810",
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			left := sampleNode(nil, json.RawMessage(`{"value":`+values[0]+`}`))
+			right := sampleNode(nil, json.RawMessage(`{"value":`+values[1]+`}`))
+			if got, want := ComputeIRFingerprint(left), ComputeIRFingerprint(right); got != want {
+				t.Fatalf("equivalent oversized exponents differ: %s != %s", got, want)
+			}
+		})
+	}
+}
+
+func TestCanonicalJSONNumber_oversizedExponentOutputIsBounded(t *testing.T) {
+	for name, raw := range map[string]string{
+		"positive": "1e1000000",
+		"negative": "1e-1000000",
+	} {
+		t.Run(name, func(t *testing.T) {
+			got := canonicalJSONNumber(raw)
+			if limit := len(raw) + 32; len(got) > limit {
+				t.Fatalf("canonical output expanded with exponent value: len(got)=%d, len(raw)=%d, limit=%d", len(got), len(raw), limit)
+			}
+		})
+	}
+}
+
+func TestCanonicalJSONNumber_usesUniqueScientificForm(t *testing.T) {
+	for raw, want := range map[string]string{
+		"1":        "1e0",
+		"10":       "1e1",
+		"1.2300":   "123e-2",
+		"0.0010":   "1e-3",
+		"-0.000":   "0",
+		"-123.450": "-12345e-2",
+	} {
+		if got := canonicalJSONNumber(raw); got != want {
+			t.Errorf("canonicalJSONNumber(%q) = %q, want %q", raw, got, want)
+		}
+	}
+}
+
 // TestComputeIRFingerprint_profileNameIsNonSemantic verifies that Profile.Name
 // is display metadata, while profile identity and opaque Config remain semantic.
 func TestComputeIRFingerprint_profileNameIsNonSemantic(t *testing.T) {
