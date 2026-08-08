@@ -109,8 +109,8 @@ Test-first red/green evidence and final command output:
   passed.
 - Subsequent behavior slices passed through the same public seam: round-trip,
   random nonce/ciphertext distinction, wrong key, tampering, stable domain
-  errors, error non-disclosure, nil/empty inputs, invalid keys, and zero-value
-  codec behavior.
+  errors, error text/message/op/context non-disclosure, nil/empty inputs,
+  invalid keys, and zero-value codec behavior.
 
 Final checks on Go 1.25.0:
 
@@ -122,3 +122,12 @@ Final checks on Go 1.25.0:
   github.com/wcyws/xui/internal/controller/credentials`, exit 0
 - `go test -count=1 ./...` → all packages passed (`cmd/xnode`, PM00
   contracts, credentials, HTTP common, node install, and xraymodel/ir), exit 0
+
+## PM acceptance
+
+PM02 independently reviewed the Worker commit against baseline
+`e71fdfbf991fc0c1b10d539a1d879bd3ba9d9141`. All changed files are inside the
+allowed paths. PM02 added an explicit assertion that the structured domain
+error's message, operation, and every context key/value remain free of key and
+plaintext material; the implementation already emitted no sensitive context.
+The final branch gate is recorded in the PR and GitHub issues #38 and #39.

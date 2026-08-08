@@ -62,9 +62,7 @@ func TestSecretCodecRejectsWrongKeyAndTamperingWithStableSafeError(t *testing.T)
 		t.Fatalf("wrong-key and tamper errors differ:\n%q\n%q", wrongKeyErr, tamperedErr)
 	}
 	for _, err := range []error{wrongKeyErr, tamperedErr} {
-		if strings.Contains(err.Error(), string(plain)) || strings.Contains(err.Error(), string(key)) {
-			t.Fatalf("error leaks secret material: %q", err)
-		}
+		assertDomainErrorDoesNotContain(t, err, plain, key)
 	}
 }
 
@@ -85,9 +83,7 @@ func TestSecretCodecRejectsInvalidKeysWithoutLeakingKey(t *testing.T) {
 	key := []byte("short-key")
 	err := requireResultErr(t, credentials.NewSecretCodec(key))
 	assertDomainCode(t, err, credentials.CodeSecretCodecInvalidKey)
-	if strings.Contains(err.Error(), string(key)) {
-		t.Fatalf("invalid-key error leaks key: %q", err)
-	}
+	assertDomainErrorDoesNotContain(t, err, key)
 
 	var zero credentials.SecretCodec
 	zeroErr := requireResultErr(t, zero.Encode([]byte("secret")))
@@ -115,5 +111,26 @@ func assertDomainCode(t *testing.T, err error, want derrors.Code) {
 	got, ok := derrors.CodeOf(err)
 	if !ok || got != want {
 		t.Fatalf("error code = (%q, %v), want (%q, true); error = %v", got, ok, want, err)
+	}
+}
+
+func assertDomainErrorDoesNotContain(t *testing.T, err error, secrets ...[]byte) {
+	t.Helper()
+
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error type = %T, want *DomainError", err)
+	}
+
+	values := []string{err.Error(), domainErr.Message, domainErr.Op}
+	for _, item := range domainErr.Context {
+		values = append(values, item.Key, item.Value)
+	}
+	for _, secret := range secrets {
+		for _, value := range values {
+			if strings.Contains(value, string(secret)) {
+				t.Fatalf("domain error leaks secret material: %q", value)
+			}
+		}
 	}
 }
