@@ -80,6 +80,9 @@ mismatch. Nil receiver and nil reader fail safely.
 
 - Production/tests: `internal/node/deploy/**` only.
 - Durable handoff: this file only; PM README/status remains PM-owned.
-- Draft PR: pending implementation; it must remain Draft and link #63/#41.
+- Draft PR: [#64](https://github.com/wcyws/xui/pull/64), titled
+  `[PM08][N08-F02] Validate bundle target against local node identity`; it
+  links #63 and #41 and must remain Draft. This Worker must not mark it Ready
+  or merge it.
 - Known follow-up: production lifecycle does not yet write `node.id`; missing
   identity must fail honestly and is outside N08-F02.
