@@ -51,13 +51,14 @@
 - PR #30 已以 merge commit `71f45f8` 合入 `main`；合并后 `go test ./... -count=1` 的 7 个实际包全部通过。远端任务分支、本地分支和 3 个干净 PM/Worker/Reviewer worktree 已同轮回收。
 - PM02 `C04-F06/C04-F07` 已落地 AES-256-GCM SecretCodec 与 PM03 可消费的内存态 `CredentialRef/AuthMaterial` 边界；PR #40 以 merge commit `7219e64` 合入 `main`，合并后 `go test ./... -count=1` 的 8 个实际包全部通过。Worker issue #39 已关闭，PM02 tracking #38 保持开放；远端任务分支、本地分支和 3 个干净 PM/Worker/Reviewer worktree 已同轮回收。
 - 历史已完成 Worker issues #23/#24/#25 已按真实合并状态关闭，修复 GitHub 生命周期漂移。
+- PM08 串行下一任务已建立 tracking issue #41 与 Worker issue #42；官方 Xray-core Reference 已在忽略目录固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，并构建同 commit 的 Xray 26.7.28。真实 smoke 已确认 `run -test -format json -c /dev/stdin` 对 `{}` 返回 0/`Configuration OK.`，非法 JSON 返回 23。当前唯一 blocker 是 Codex desktop 任务协调接口无响应，PM08 正式 Session 尚未创建；不以 subagent 或 Supervisor 实现代替。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
 1. 启动 PM08 `N04-F01` `TestConfig(binary, configPath)`，仅落地 Xray 官方 config test 执行边界，不触及 Slot DB、Bundle Apply 或共享 contract；
-2. PM08 启动时创建 PM tracking issue 与 Worker issue，并固定读取 Xray-core commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go`；
+2. PM08 复用已创建的 tracking issue #41 与 Worker issue #42，并读取已固定的 Xray-core commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go`；
 3. 继续保持 Supervisor + 当前 PM + 当前 Worker = 3 个正式 Session，PM08 合并、回收并退出前不启动另一条 PM 链；
 4. 后续 Repository 类任务必须先由其 provider 补齐 Controller SQLite core 或 Node state DB/migration core，不让 PM02、PM04、PM17、PM08 并发发明四套 DB 基建。
 
