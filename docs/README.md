@@ -26,7 +26,7 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 
 ## 当前状态
 
-读取 [`core/STATUS.md`](core/STATUS.md)。早期阶段性 Reviewer 沙盘见 [`core/READINESS.md`](core/READINESS.md)，Repository Intake 与 P0 裁决见 [`core/REVIEW_2026-08-07.md`](core/REVIEW_2026-08-07.md)。目前产品代码尚未创建，下一步按 [`core/DELIVERY.md`](core/DELIVERY.md) 准备 Wave 1。
+读取 [`core/STATUS.md`](core/STATUS.md)。早期阶段性 Reviewer 沙盘见 [`core/READINESS.md`](core/READINESS.md)，Repository Intake 与 P0 裁决见 [`core/REVIEW_2026-08-07.md`](core/REVIEW_2026-08-07.md)。Wave 1 首批已落地 HTTP common、Node install、Neutral IR、最小 Bundle contract 和 Web shell；当前按真实 main 依赖选择 Wave 2 最小任务，以 [`core/STATUS.md`](core/STATUS.md) 为当前事实。
 
 ## 运行约定
 
@@ -45,5 +45,5 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 ## Codex 启动语句
 
 ```text
-读取 docs/README.md。你是 Supervisor。先按 Reviewer 路由完成真实 Repository Intake，更新 docs/core/STATUS.md，然后按 Wave 1 启动 PM00、PM01、PM05，并让 PM16 只建立前端壳。不要递归读取全部文档。
+读取 docs/README.md。你是 Supervisor。以 docs/core/STATUS.md、真实 main 代码和 GitHub 状态接手；按当前依赖只启动一条 PM/Worker 链，验证并合并后再调度下一条。不要递归读取全部文档。
 ```
