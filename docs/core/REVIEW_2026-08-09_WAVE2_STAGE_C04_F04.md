@@ -157,7 +157,7 @@ C04-F04 合入后也不自动延号。Supervisor/PM 先依据真实 main、provi
 ## Stage findings
 
 - 独立双轴草稿复审：Standards 首轮 2 项（STATUS 漂移、验收清单可能被误读为永久硬 Gate），Spec 首轮 1 项（Decode 分类事实错误）；均已在 `e3bf3e1` 修复或澄清，fixed-head 复审为 **Standards 0 / Spec 0**，baseline smell judgement calls 0。
-- Supervisor 对 PR #83 的独立复审追加 Standards 3 项与 Spec 1 项：已把“每个 Function 后新 Reviewer”改为 Supervisor/PM 默认重评、把 Worker 测试机械细节下放 PM、修正 completed Reviewer 状态，并明确由 `credentials_test` 真实调用 public seam满足 caller-side integration、不得 fake C03-F06/C05-F02。修复后再次独立双轴复审，结果记录于最终交接。
+- Supervisor 对 PR #83 的独立复审追加 Standards 3 项与 Spec 1 项：已把“每个 Function 后新 Reviewer”改为 Supervisor/PM 默认重评、把 Worker 测试机械细节下放 PM、修正 completed Reviewer 状态，并明确由 `credentials_test` 真实调用 public seam满足 caller-side integration、不得 fake C03-F06/C05-F02。`9313172` fixed-head 独立复审为 **Standards 0 / Spec 0**；Spec 轴结合分列的 canonical 字段与既有最小调用方集成先例后撤回中间的严格解释 finding。
 - 产品/ownership blocker：**0**；C04-F04 可按上述边界启动。
 - Reviewer 纠偏：**0**；真实 consumer尚未证明 AuthMaterial不足，维持上一 Stage 的架构裁决。
 - Remaining gates：真实 Node endpoint/repository、PM03 SSH transport、Controller process entrypoint、Credential REST、Compiler与 Slot/Apply 主链仍未完成；C04-F04只交付 credential ciphertext 到内存 AuthMaterial 的真实 seam。
