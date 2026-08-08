@@ -47,4 +47,10 @@ Worker 只提交代码、测试与本文件 handoff；不改 PM README，不 pus
 
 ## Worker handoff
 
-待 Worker 填写固定 commit、验证结果、允许路径审计、偏差与 worktree 状态。
+- 完成分支：`codex/pm01-n03-f01-issue-55`；基线：`c3fac8f99d7e28f620dfec380af10439131dd66a`（父提交 `939b65932a6341d57e4f294667bd23d8b029c110`）。
+- 代码与测试固定提交：`6e9cb79bcfcddb132971002c404384e4fab8c98d`（`feat(node): open state database`）。最终包含本 handoff 的提交 SHA 在 Worker 回报中提供。
+- 实现：Node 独立 SQLite 打开边界；DSN 对每条物理连接设置精确 `5000 ms` busy timeout；真实连接上建立并验证 WAL/timeout；所有失败路径关闭新 DB；成功记录 `NODE_DB_OPEN`；失败返回 `node.db_open_failed` 并保留 `phase`、`path`、cause；不运行 migration、不创建 schema/business 表。
+- 测试覆盖：首次打开、WAL、精确 5 秒 timeout、物理连接替换、关闭重开持久化、非法/不可写路径、WAL 失败清理、成功事件、稳定错误上下文/cause、空白路径与零 schema 副作用。
+- Fresh verification：`gofmt -l` owned Go files 无输出；`git diff --check` 与 staged diff check 通过；`go test -count=100 ./internal/node/state/core/...` 通过；`go test -race -count=1 ./internal/node/state/core/...` 通过；`go vet ./...` 通过；`go test -count=1 ./...` 通过。
+- 允许路径审计：代码与测试仅在 `internal/node/state/core/**`，本 handoff 仅在本文件；未修改 PM README、Controller、migration、Node state 领域包、Xray、SSH、go.mod/sum 或其他禁区。Node core 未 import Controller。
+- 当前 worktree：代码提交后干净；本 handoff 提交后应保持干净。无偏差、无剩余范围、未 push、未建 PR、未关闭 issue。
