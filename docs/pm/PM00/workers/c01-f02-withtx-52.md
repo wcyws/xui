@@ -2,7 +2,7 @@
 
 - 任务：C01-F02 `WithTx(ctx, fn)`，2 points，Implementation owner = Worker / WP-PM00-002。
 - 目标：为未来 Controller repository 提供唯一事务策略；consumer 只提交事务函数，不复制 `BeginTx` / `Commit` / `Rollback`。
-- GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，Worker issue [#52](https://github.com/wcyws/xui/issues/52)。
+- GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，Worker issue [#52](https://github.com/wcyws/xui/issues/52)，Ready PR [#53](https://github.com/wcyws/xui/pull/53)。
 - 允许路径：`internal/controller/store/core/**` 与本任务文件；Worker 不修改 PM README。
 - Reference：无；使用现有 `database/sql`、`log/slog`、PM00 core/error 约定与已固定 SQLite driver。
 
