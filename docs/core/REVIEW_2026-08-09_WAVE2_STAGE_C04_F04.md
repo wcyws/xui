@@ -131,22 +131,18 @@ func (r *AuthResolver) ResolveAuth(
 
 ## 测试与真实 integration acceptance
 
-1. TDD RED证明 `NewAuthResolver`/`ResolveAuth` 不存在；GREEN只在 PM02 credentials package实现上述 seam。
-2. 真实 password integration：`OpenControllerDB -> RunControllerMigrations -> NewSecretCodec -> Encode -> core.NewTransactor -> C01-F57 Create -> close/reopen -> NewRepository -> NewAuthResolver -> C04-F04 ResolveAuth`。返回 exact username/password、nil private key；不得 SQL seed或 fake repository冒充成功链。
-3. 同一真实链覆盖 private-key kind，返回 exact username/private key、nil password。两类输出都不携带 persistence metadata/ciphertext，DB前后 schema/rows exact snapshot不变。
-4. repeated resolve 返回 byte-equal、backing-array独立材料；修改第一次返回后，第二次 resolve与 close/reopen 后 resolve仍返回原 secret，ciphertext保持不变。
-5. invalid/nil context、invalid ref、nil resolver、nil/typed-nil getter全部按本文分类，验证 failure stop point、zero output和 no panic；getter恰好调用零或一次。
-6. repository not-found/pre-cancel/closed/query/timestamp error原样保持其 code/op/phase/cause；不得吞掉 `sql.ErrNoRows`、context sentinel、SQLite cause或 `*time.ParseError`。
-7. zero codec原样保持 `credentials.secret_codec_invalid_key`；wrong key、tampered/unknown/truncated ciphertext统一保持现有 `credentials.secret_decode` 和相同安全错误；失败 zero output，error/log/context不包含 secret、ciphertext、key、username、name或 material。
-8. fake getter只用于无法由合法 schema创建的 invalid persisted username/kind，并证明在 Decode 前失败；不得用 fake作为 success integration或新增 production abstraction。
-9. fresh focused `go test -count=100`、focused race、`gofmt -l`、`git diff --check`、允许/禁止路径与 import audit、source audit 22/22、source manifest 23/23 hashes、active catalog 541/1598/645/endpoints、`go vet ./...` 与 `go test -count=1 ./...` 全部通过。
-10. PM/PR交接明确只完成 C04-F04。PM03 signer/Dial/GetConnection、Node endpoint/repository、Credential CRUD/REST和真实 Controller entrypoint仍未完成，不得宣称 SSH或用户闭环。
-
-上述命令和针对性 cases 是本切片的 fresh 交接证据，不是新增永久脚本 gate；typed-nil检查只证明 injected interface 不会 panic，测试不得扩张为低价值穷举、安全工程或覆盖率任务。
+1. 必须有一个位于外部测试包 `credentials_test` 的 caller-side integration test，真实调用 public resolver seam，并走通 `OpenControllerDB -> RunControllerMigrations -> NewSecretCodec -> Encode -> core.NewTransactor -> C01-F57 Create -> close/reopen -> NewRepository -> NewAuthResolver -> C04-F04 ResolveAuth`。这满足原始合同“至少一个调用方集成测试”：测试是 public API 的真实调用方；合同没有要求尚未实现的 catalog direct caller C03-F06/C05-F02 必须在本切片同时落地。不得 fake 两个 caller或宣称它们已完成。
+2. 真实链覆盖 password 与 private-key 两种 kind；各自返回 exact username、只填充对应的 fresh material bytes，另一字段为 nil，且不携带 persistence metadata或 ciphertext。
+3. DB schema/rows 在 resolve 前后不变；重复 resolve 结果稳定且 material bytes相互独立，修改一次返回不影响后续调用或持久化 ciphertext。
+4. invalid context/ref/dependency不 panic且返回 zero material；repository errors保留既有 code/op/phase/cause，Decode 对 zero codec与 malformed/wrong-key/tamper保持既有安全分类，所有错误与日志不泄漏认证材料。
+5. 无法表达 AuthMaterial 的 persisted username/kind在 Decode 前失败；不得用异常 fixture替代第 1 项真实成功链。
+6. diff只包含 C04-F04 所需 PM02 credentials path、其测试以及 PM02 自有交接文档；不得出现 SSH signer、catalog caller实现、repository/schema/DB lifecycle或禁止路径变更。
+7. PM 依据上述可观察行为选择测试组织、fake/fixture细节和 RED/GREEN 工作方式，并提供足以复查的 focused 与 caller-side integration evidence；不把次数、测试文件布局、race/lint/coverage或辅助工具设为永久启动 Gate。
+8. PM/PR交接明确只完成 C04-F04。PM03 signer/Dial/GetConnection、Node endpoint/repository、Credential CRUD/REST和真实 Controller entrypoint仍未完成，不得宣称 SSH或用户闭环。
 
 ## Remaining gates
 
-C04-F04 合入后也不自动延号。新的 Stage Reviewer须在真实 main 上重新比较：
+C04-F04 合入后也不自动延号。Supervisor/PM 先依据真实 main、provider/consumer graph与当前产品链重新选择；仅在全局范围、ownership或跨 PM contract仍不清楚时，才新建阶段性 Reviewer：
 
 1. PM03 是否已有足够 endpoint、host-key、timeout、keepalive与 connection ownership事实来冻结 C05-F01，且由 transport边界消费 AuthMaterial构造 signer；
 2. C05-F02 仍需 Node ID 到 endpoint/CredentialRef 的真实 provider，不能用隐藏 map或跨 PM repository access补洞；
@@ -159,6 +155,7 @@ C04-F04 合入后也不自动延号。新的 Stage Reviewer须在真实 main 上
 ## Stage findings
 
 - 独立双轴草稿复审：Standards 首轮 2 项（STATUS 漂移、验收清单可能被误读为永久硬 Gate），Spec 首轮 1 项（Decode 分类事实错误）；均已在 `e3bf3e1` 修复或澄清，fixed-head 复审为 **Standards 0 / Spec 0**，baseline smell judgement calls 0。
+- Supervisor 对 PR #83 的独立复审追加 Standards 3 项与 Spec 1 项：已把“每个 Function 后新 Reviewer”改为 Supervisor/PM 默认重评、把 Worker 测试机械细节下放 PM、修正 completed Reviewer 状态，并明确由 `credentials_test` 真实调用 public seam满足 caller-side integration、不得 fake C03-F06/C05-F02。修复后再次独立双轴复审，结果记录于最终交接。
 - 产品/ownership blocker：**0**；C04-F04 可按上述边界启动。
 - Reviewer 纠偏：**0**；真实 consumer尚未证明 AuthMaterial不足，维持上一 Stage 的架构裁决。
 - Remaining gates：真实 Node endpoint/repository、PM03 SSH transport、Controller process entrypoint、Credential REST、Compiler与 Slot/Apply 主链仍未完成；C04-F04只交付 credential ciphertext 到内存 AuthMaterial 的真实 seam。
