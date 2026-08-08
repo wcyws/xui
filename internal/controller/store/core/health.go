@@ -130,7 +130,8 @@ func healthFailure(phase string, cause error) error {
 	if cause == nil {
 		cause = errors.New("unknown database health failure")
 	}
-	return derrors.Wrap(cause, CodeDBUnhealthy, "controller database is unhealthy").
+	return derrors.New(CodeDBUnhealthy, "controller database is unhealthy").
 		WithOp("core.HealthChecker.Health").
-		WithContext("phase", phase)
+		WithContext("phase", phase).
+		WithWrap(cause)
 }

@@ -34,4 +34,5 @@
 - `go test -race ./internal/controller/store/core -run 'TestHealthChecker' -count=1` 通过。
 - `go vet ./internal/controller/store/core` 通过。
 - `go test ./internal/controller/store/core -count=1` 与 `go test -count=1 ./...` 通过。
+- 回归覆盖 cause 本身为其他 `DomainError` 时外层仍保持 `controller.db_unhealthy`，且 `errors.Is/As` 可观察 inner cause。
 - 测试覆盖 WAL/busy timeout happy path、重开库、schema/business data 无残留、非 WAL、零 timeout、只读、已关闭 DB、nil 输入及取消/超时 context 不触发探针。

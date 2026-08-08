@@ -222,6 +222,32 @@ func TestHealthChecker_RejectsNilInputs(t *testing.T) {
 	}
 }
 
+func TestHealthFailureKeepsOuterCodeWhenCauseIsDomainError(t *testing.T) {
+	cause := derrors.Invalid("probe rejected", "sqlite.probe")
+	err := healthFailure("read_write", cause)
+
+	var outer *derrors.DomainError
+	if !errors.As(err, &outer) {
+		t.Fatalf("healthFailure() error = %T, want *DomainError", err)
+	}
+	if outer.Code != CodeDBUnhealthy {
+		t.Fatalf("outer code = %q, want %q", outer.Code, CodeDBUnhealthy)
+	}
+	if !healthErrorHasContext(outer, "phase", "read_write") {
+		t.Fatalf("outer context = %#v, want phase=read_write", outer.Context)
+	}
+	if !errors.Is(err, cause) {
+		t.Fatalf("errors.Is(healthFailure(), cause) = false, want true")
+	}
+	var inner *derrors.DomainError
+	if !errors.As(errors.Unwrap(err), &inner) {
+		t.Fatalf("unwrapped cause = %T, want *DomainError", errors.Unwrap(err))
+	}
+	if inner.Code != derrors.CodeInvalid {
+		t.Fatalf("inner code = %q, want %q", inner.Code, derrors.CodeInvalid)
+	}
+}
+
 type healthSchemaObject struct {
 	ObjectType string
 	Name       string
