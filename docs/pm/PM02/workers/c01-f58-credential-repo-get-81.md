@@ -6,7 +6,7 @@
 - Function：`C01-F58 CredentialRepo.Get(ctx, credentialID)`，既有 2 points；没有新增 Function、points 或 active call edge
 - Baseline：`2b263a2d4bd0543339eeaf6f47bfb3aebe136ee5`
 - Branch：`codex/pm02-c01-f58-credential-get`
-- PR：[#82](https://github.com/wcyws/xui/pull/82)，READY、OPEN、未合并；正文含 `Closes #81` 与 `Refs #38`
+- PR：[#82](https://github.com/wcyws/xui/pull/82)，READY、OPEN、未合并；PM final Standards/Spec review complete；正文含 `Closes #81` 与 `Refs #38`
 - Product GREEN head：`0438e5b`; current PR head also includes the handoff-document commits below（最终 exact head 以 `git rev-parse HEAD` 为准）
 
 ## Scope and frozen seam
@@ -66,6 +66,6 @@ Real success coverage is `OpenControllerDB -> RunControllerMigrations -> SecretC
 
 ## Active/open handoff
 
-PR #82 is Ready and unmerged. PM review should inspect the fixed head and the two allowed product diff paths. If findings arrive, fixes must continue on this same branch/PR, with each thread answered and resolved; do not create another Worker or merge from this handoff. Until merge, C01-F58 is an active/open implementation, not a merged product capability.
+PR #82 is Ready and unmerged. PM final Standards/Spec review is complete: Spec findings 0 and current actionable Standards findings 0. The initial fixed head `ed1bc0a` had one Standards chronology finding and three Spec evidence findings; remediation commits `3966ca9` and `5b6b040` fixed them, and all four native threads were replied to and resolved. The only retained Standards item is the truthful historical chronology exception documented above; operation-specific diagnostics and test-only exact snapshot strings were reviewed as non-actionable smell heuristics. Until merge, C01-F58 is an active/open implementation, not a merged product capability.
 
 After merge, the next Stage Reviewer must re-evaluate C04-F04 ResolveAuth, C04-F08/C04-F05 masked read, C04-F01 ID/view, Node repository/schema/endpoint/FK policy, or another higher-value provider. No automatic Function continuation is claimed here.
