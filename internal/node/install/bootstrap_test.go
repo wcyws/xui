@@ -2,9 +2,13 @@ package install
 
 import (
 	"errors"
+	"path/filepath"
+	"reflect"
+	"strings"
 	"testing"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/node/state/core"
 )
 
 // newTestBootstrapper wires a Bootstrapper to the temp-rooted memFS and a fake
@@ -180,5 +184,241 @@ func TestBootstrapper_InitNode_AgentMissingStopsAtAgent(t *testing.T) {
 	}
 	if !errors.Is(res.Err(), derrors.New(codeBinaryMissing, "")) {
 		t.Errorf("underlying code not binary_missing")
+	}
+}
+
+func TestBootstrapper_InitNode_ContractFieldsAndValidationAreFrozen(t *testing.T) {
+	configType := reflect.TypeOf(InitNodeConfig{})
+	for _, field := range []string{"NodeID", "StateDBPath", "Root"} {
+		if _, ok := configType.FieldByName(field); !ok {
+			t.Fatalf("InitNodeConfig.%s is missing", field)
+		}
+	}
+	resultType := reflect.TypeOf(InitResult{})
+	for _, field := range []string{"NodeID", "StateDBPath"} {
+		if _, ok := resultType.FieldByName(field); !ok {
+			t.Fatalf("InitResult.%s is missing", field)
+		}
+	}
+
+	for _, nodeID := range []string{"", " node", "node ", "\tnode", "node\n", " \t"} {
+		b, fs, runner := newTestBootstrapper(t)
+		events := []string{}
+		wireFakeState(&b, &events, nil)
+		src := "/tmp/agent-src"
+		writeBinary(t, fs, src, "agent-bytes")
+
+		res := b.InitNode(InitNodeConfig{NodeID: nodeID, AgentBinary: src})
+		if res.IsOk() {
+			t.Fatalf("NodeID %q succeeded, want validation failure", nodeID)
+		}
+		if !errors.Is(res.Err(), derrors.New(codeConfigInvalid, "")) {
+			t.Fatalf("NodeID %q error = %v, want config-invalid cause", nodeID, res.Err())
+		}
+		if len(events) != 0 || len(runner.calls) != 0 {
+			t.Fatalf("NodeID %q side effects before validation: state=%v runner=%v", nodeID, events, runner.calls)
+		}
+		for _, name := range []string{"bin", "etc", "etc/agent", "var", "opt", "run", "log"} {
+			if fs.Exists(Layout{}.Path(name)) {
+				t.Fatalf("NodeID %q created layout path %q before validation", nodeID, name)
+			}
+		}
+	}
+}
+
+func TestBootstrapper_InitNode_StateOrderAndExactPaths(t *testing.T) {
+	b, fs, _ := newTestBootstrapper(t)
+	src := "/tmp/agent-src"
+	writeBinary(t, fs, src, "agent-bytes")
+	root := filepath.Join(t.TempDir(), "node-root")
+	events := []string{}
+	wireFakeState(&b, &events, nil)
+
+	res := b.InitNode(InitNodeConfig{
+		NodeID:      "node- exact/id",
+		AgentBinary: src,
+		Root:        root,
+	})
+	if res.IsErr() {
+		t.Fatalf("InitNode() error = %v", res.Err())
+	}
+	wantEvents := []string{"open:" + filepath.Join(root, "var/lib/xui/state.db"), "migrate", "repo", "get:node.id", "set:node.id=node- exact/id", "close"}
+	if !reflect.DeepEqual(events, wantEvents) {
+		t.Fatalf("state events = %#v, want %#v", events, wantEvents)
+	}
+	got := res.Value()
+	if got.NodeID != "node- exact/id" {
+		t.Errorf("InitResult.NodeID = %q, want exact bytes", got.NodeID)
+	}
+	if got.StateDBPath != filepath.Join(root, "var/lib/xui/state.db") {
+		t.Errorf("InitResult.StateDBPath = %q, want explicit Layout-derived path", got.StateDBPath)
+	}
+	if !reflect.DeepEqual(got.Steps, []string{"detect", "dirs", "state", "agent", "units"}) {
+		t.Errorf("InitResult.Steps = %#v", got.Steps)
+	}
+}
+
+func TestBootstrapper_InitNode_StateHandleClosesOnceOnEveryStateExit(t *testing.T) {
+	cases := []struct {
+		name       string
+		phase      string
+		wantAgent  bool
+		wantUnits  bool
+		wantClose  int
+		closeError bool
+	}{
+		{name: "migration", phase: "migrate", wantClose: 1},
+		{name: "repository", phase: "repo", wantClose: 1},
+		{name: "get", phase: "get", wantClose: 1},
+		{name: "set", phase: "set", wantClose: 1},
+		{name: "close", phase: "close", wantClose: 1, closeError: true},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			b, fs, runner := newTestBootstrapper(t)
+			src := "/tmp/agent-src"
+			writeBinary(t, fs, src, "agent-bytes")
+			events := []string{}
+			handle, meta := wireFakeState(&b, &events, nil)
+			if tc.phase == "migrate" {
+				b.migrateStateDB = func(nodeStateHandle) error {
+					events = append(events, "migrate")
+					return errors.New("migration failed")
+				}
+			}
+			if tc.phase == "repo" {
+				b.newMetaRepository = func(nodeStateHandle) nodeMetaRepository {
+					events = append(events, "repo")
+					return nil
+				}
+			}
+			if tc.phase == "get" {
+				meta.getErr = errors.New("meta read failed")
+			}
+			if tc.phase == "set" {
+				meta.setErr = errors.New("meta write failed")
+			}
+			if tc.closeError {
+				handle.closeErr = errors.New("close failed")
+			}
+
+			res := b.InitNode(InitNodeConfig{NodeID: "node-1", AgentBinary: src})
+			if res.IsOk() {
+				t.Fatal("InitNode() succeeded, want state failure")
+			}
+			if !errors.Is(res.Err(), derrors.New(codeStateFailed, "")) {
+				t.Fatalf("error = %v, want state failure cause", res.Err())
+			}
+			if handle.closeCalls != tc.wantClose {
+				t.Fatalf("close calls = %d, want %d (events=%v)", handle.closeCalls, tc.wantClose, events)
+			}
+			if runner.callsContaining("daemon-reload") {
+				t.Fatal("units ran after state failure")
+			}
+			if fs.Exists(b.Layout.AgentBinaryPath()) {
+				t.Fatal("agent installed after state failure")
+			}
+		})
+	}
+}
+
+func TestBootstrapper_InitNode_SameIDReplayAndDifferentIDConflict(t *testing.T) {
+	b, fs, _ := newTestBootstrapper(t)
+	src := "/tmp/agent-src"
+	writeBinary(t, fs, src, "agent-bytes")
+	events := []string{}
+	_, meta := wireFakeState(&b, &events, map[string]string{"node.id": "node-1"})
+
+	same := b.InitNode(InitNodeConfig{NodeID: "node-1", AgentBinary: src})
+	if same.IsErr() {
+		t.Fatalf("same ID replay error = %v", same.Err())
+	}
+	if !meta.hasExact("node.id", "node-1") {
+		t.Fatalf("same ID replay changed stored identity: %#v", meta.values)
+	}
+
+	events = nil
+	different := b.InitNode(InitNodeConfig{NodeID: "node-2", AgentBinary: src})
+	if different.IsOk() {
+		t.Fatal("different ID replay succeeded, want identity conflict")
+	}
+	if !errors.Is(different.Err(), derrors.New(codeIdentityConflict, "")) {
+		t.Fatalf("different ID error = %v, want identity conflict", different.Err())
+	}
+	if meta.values["node.id"] != "node-1" {
+		t.Fatalf("different ID replay overwrote identity: %#v", meta.values)
+	}
+	if strings.Contains(strings.Join(events, "\n"), "set:node.id=node-2") {
+		t.Fatalf("different ID replay attempted overwrite: %v", events)
+	}
+}
+
+type stateTestHandle struct {
+	events     *[]string
+	closeErr   error
+	closeCalls int
+}
+
+func (h *stateTestHandle) Close() error {
+	h.closeCalls++
+	*h.events = append(*h.events, "close")
+	return h.closeErr
+}
+
+type stateTestMeta struct {
+	events  *[]string
+	values  map[string]string
+	getErr  error
+	setErr  error
+	getCall []string
+}
+
+func (m *stateTestMeta) GetMeta(key string) (string, error) {
+	*m.events = append(*m.events, "get:"+key)
+	m.getCall = append(m.getCall, key)
+	if m.getErr != nil {
+		return "", m.getErr
+	}
+	value, ok := m.values[key]
+	if !ok {
+		return "", derrors.NotFound("missing", "test.meta", "key", key)
+	}
+	return value, nil
+}
+
+func (m *stateTestMeta) SetMeta(key, value string) error {
+	*m.events = append(*m.events, "set:"+key+"="+value)
+	if m.setErr != nil {
+		return m.setErr
+	}
+	m.values[key] = value
+	return nil
+}
+
+func (m *stateTestMeta) hasExact(key, value string) bool { return m.values[key] == value }
+
+func wireFakeState(b *Bootstrapper, events *[]string, initial map[string]string) (*stateTestHandle, *stateTestMeta) {
+	if initial == nil {
+		initial = map[string]string{}
+	}
+	handle := &stateTestHandle{events: events}
+	meta := &stateTestMeta{events: events, values: initial}
+	b.openStateDB = func(path string) (nodeStateHandle, error) {
+		*events = append(*events, "open:"+path)
+		return handle, nil
+	}
+	b.migrateStateDB = func(nodeStateHandle) error {
+		*events = append(*events, "migrate")
+		return nil
+	}
+	b.newMetaRepository = func(nodeStateHandle) nodeMetaRepository {
+		*events = append(*events, "repo")
+		return meta
+	}
+	return handle, meta
+}
+func TestInitNode_UsesStateProviderIdentityVocabulary(t *testing.T) {
+	if core.NodeIDMetaKey != "node.id" {
+		t.Fatalf("core.NodeIDMetaKey = %q, want exact node.id", core.NodeIDMetaKey)
 	}
 }

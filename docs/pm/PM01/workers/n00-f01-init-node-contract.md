@@ -1,0 +1,76 @@
+# Worker Task — N00-F01 InitNode(config) contract correction
+
+## Scope and frozen authority
+
+- Role: PM01 Worker
+- Function: existing `N00-F01 InitNode(config)` correction; no new Function ID or points
+- Worker issue: [#69](https://github.com/wcyws/xui/issues/69)
+- PM tracking: [#21](https://github.com/wcyws/xui/issues/21)
+- Baseline: `932119fafb76002daa2d2341c423bf46b3e085eb`
+- Branch: `pm01/n00-f01-init-node-contract`
+- Frozen contract: `docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md`
+
+This note is the durable Worker handoff. It records only the existing N00-F01
+contract gap: authoritative Node ID persistence, the existing Node state DB
+lifecycle, and the shared `bootstrap`/`init` CLI adapter.
+
+## Expected contract
+
+Keep `install.NewBootstrapper().InitNode(cfg)`, `result.Result[InitResult]`,
+the existing config fields (`AgentBinary`, `ServiceUser`, `UDSSocket`,
+`DryRun`), result fields, and human-readable `bootstrap` behavior. Add:
+
+- exact required `NodeID` (reject blank or edge whitespace before detection or
+  any write; preserve valid bytes exactly);
+- optional `StateDBPath`, defaulting to the existing `Layout.Path("var")` plus
+  `state.db`;
+- optional `Root`, configuring the existing `Layout.Root` only.
+
+The production order is `validate -> detect -> dirs -> OpenStateDB ->
+MigrateStateDB -> NewMetaRepository -> GetMeta/SetMeta("node.id") -> close ->
+agent -> units`. A same-ID replay succeeds; a different existing ID fails
+without overwrite; every opened handle closes exactly once; close failure is a
+state failure; later failures retain committed host state for retry.
+
+The state core change is only the provider-owned exact `node.id` constant.
+`N03-F05` remains a generic provider, not the production writer. `bootstrap` is
+retained, `init` is added, and both use one parser/config/printer with optional
+`--json`; JSON success writes only `InitResult` to stdout, while errors use
+stderr and a non-zero process status.
+
+## Allowed paths and exclusions
+
+Allowed product paths are the existing `internal/node/install` bootstrap/types/
+tests plus minimal same-package lifecycle/error support, `cmd/xnode` bootstrap/
+version/CLI tests, `internal/node/state/core/meta.go` and its tests for the
+constant only, this note, and the PM01 README status. The active catalog is
+untouched unless its frozen four N00-F01 edges drift.
+
+Do not implement N00-F02..F06, N03-F03, PM03, PM08 behavior, N01/N02/N07/N08,
+domain schema/migration, Controller/Xray, dependency files, system users,
+enable/start, layout or unit semantic changes, or any Reference checkout.
+
+## Verification and handoff checklist
+
+- RED tests are committed before the implementation.
+- Focused tests cover validation/write ordering, state stop points, exact close
+  ownership, fresh/reopened state, same/different IDs, fail-forward retry, and
+  shared CLI JSON behavior.
+- Real CLI builds `xnode`, uses a real executable agent source, temp `Root`,
+  `--dry-run`, reopens and inspects `state.db`, reruns same ID, rejects a
+  different ID without mutation, and validates the exact identity through the
+  existing PM08 `BundleTargetValidator`.
+- Fresh focused `-count=100`, focused race, CLI, source/manifest hash,
+  `gofmt -l`, `git diff --check`, `go vet ./...`, full `go test -count=1 ./...`,
+  and allowed/forbidden path audits are recorded here before handoff.
+- Ready PR is non-Draft, links #69 and #21, does not merge, does not start a
+  next Function, and states that only real production CLI evidence removes the
+  N08-F02 blocker.
+
+## Status
+
+- Intake: complete; clean baseline and unique branch confirmed.
+- RED: pending initial test commit.
+- GREEN: not started.
+- Review findings: none received.
+- Remaining gates: all implementation and fresh verification gates above.
