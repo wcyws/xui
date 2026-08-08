@@ -80,7 +80,7 @@
 2. C04-F04 输出按当前 `credentials.AuthMaterial` handoff实现，PM03在 transport边界构造 signer；只有 consumer证明该类型不足时才另启 Reviewer纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
-5. 继续保持 Supervisor + 后续 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
+5. 继续保持 Supervisor + 后续 PM + 后续 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
 6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
 
 ## 真实未完成项

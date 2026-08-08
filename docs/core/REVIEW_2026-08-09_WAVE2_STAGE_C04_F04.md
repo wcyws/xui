@@ -65,7 +65,7 @@ C04-F07 SecretCodec.Decode-/                    \
 - Function：`C04-F04 ResolveAuth`，既有 3 points。
 - PM/interface owner：**PM02**；implementation owner：**Worker**；active Worker unit只有 C04-F04。
 - 产品路径：`internal/controller/credentials/resolve_auth.go`（文件名可按同包清晰性微调）与同包 focused/integration tests。
-- constructor、窄依赖接口和测试 fake 是实现该 service 不可分离的 composition plumbing，不新增 Function ID，也不改变 direct-call graph。
+- constructor 与窄依赖接口是实现该 service 的 composition plumbing，不新增 Function ID，也不改变 direct-call graph。
 
 冻结 public seam：
 
@@ -88,7 +88,7 @@ func (r *AuthResolver) ResolveAuth(
 
 - `CredentialGetter` 只表达既有 C01-F58 seam；不得扩成 CRUD repository interface、generic service locator或跨领域 registry。
 - `CredentialRef.ID` 必须 non-empty、非全空白且无首尾空白，exact 传给 Get；不得 trim/normalize。
-- 调用顺序固定为输入/getter依赖校验 → 恰好一次 `getter.Get(ctx, ref.ID)` → 校验 persisted kind/username → 恰好一次 `codec.Decode(entity.EncryptedSecret)` → 构造返回值。失败即停止。
+- 调用顺序固定为输入/getter依赖校验 → `getter.Get(ctx, ref.ID)` → 校验 persisted kind/username → `codec.Decode(entity.EncryptedSecret)` → 构造返回值。失败即停止。
 - Password credential 返回 exact username、fresh decoded bytes置于 `Password`，`PrivateKey == nil`；private-key credential反之。不得返回 name、ID、timestamps、ciphertext、codec、repository或 signer。
 - PM02 不 import `golang.org/x/crypto/ssh` 或任何 SSH transport library。PM03 C05-F01 才把 AuthMaterial 转为库原生 auth method/signer。
 
@@ -137,8 +137,10 @@ func (r *AuthResolver) ResolveAuth(
 4. invalid context/ref/dependency不 panic且返回 zero material；repository errors保留既有 code/op/phase/cause，Decode 对 zero codec与 malformed/wrong-key/tamper保持既有安全分类，所有错误与日志不泄漏认证材料。
 5. 无法表达 AuthMaterial 的 persisted username/kind在 Decode 前失败；不得用异常 fixture替代第 1 项真实成功链。
 6. diff只包含 C04-F04 所需 PM02 credentials path、其测试以及 PM02 自有交接文档；不得出现 SSH signer、catalog caller实现、repository/schema/DB lifecycle或禁止路径变更。
-7. PM 依据上述可观察行为选择测试组织、fake/fixture细节和 RED/GREEN 工作方式，并提供足以复查的 focused 与 caller-side integration evidence；不把次数、测试文件布局、race/lint/coverage或辅助工具设为永久启动 Gate。
+7. 除第 1 项为证明 public seam 的外部 caller boundary 外，PM 依据上述可观察行为选择其余测试组织、fake/fixture细节和 RED/GREEN 工作方式，并提供足以复查的 focused 与 caller-side integration evidence；不把次数、其他测试文件布局、race/lint/coverage或辅助工具设为永久启动 Gate。
 8. PM/PR交接明确只完成 C04-F04。PM03 signer/Dial/GetConnection、Node endpoint/repository、Credential CRUD/REST和真实 Controller entrypoint仍未完成，不得宣称 SSH或用户闭环。
+
+这里没有豁免原始 required verification。原始 catalog 将 `Direct caller(s)` 与 `Required verification` 分列，后者只写“至少一个调用方集成测试”，没有写“必须同时实现一个 catalog direct caller”。当前已合入的 N03-F05/N08-F02 Stage 也把“最小调用方集成”定义为外部消费者通过 public seam 串接真实 providers，同时明确不冒充尚缺 production caller/provider。故本切片用 `credentials_test` 证明包外 caller 可消费 AuthMaterial；C03-F06/C05-F02 的产品集成仍作为明确 remaining gate。
 
 ## Remaining gates
 
