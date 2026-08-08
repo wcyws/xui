@@ -111,7 +111,31 @@ Test-first red/green evidence and final command output:
 - Subsequent behavior slices passed through the same public seam: round-trip,
   random nonce/ciphertext distinction, wrong key, tampering, stable domain
   errors, error text/message/op/context non-disclosure, nil/empty inputs,
-  invalid keys, and zero-value codec behavior.
+  invalid keys, and zero-value Encode behavior.
+
+## PR #40 remediation regression evidence
+
+The remediation adds only public-seam tests; production API and AES-GCM
+implementation are unchanged. Each slice was written before its targeted test
+run and passed against the already-correct production implementation confirmed
+by Reviewer overlay. Because this is a regression-test remediation rather than
+a production fix, no new red result was expected or observed; the prior
+implementation remained green throughout.
+
+The added slices cover:
+
+- truncated stored input → `CodeSecretDecode`, `SecretCodec.Decode`, and safe
+  error text/context;
+- unknown version → the same stable safe decode error as truncation;
+- replacement of `crypto/rand.Reader` with a failing reader →
+  `CodeSecretEncode`, `SecretCodec.Encode`, safe error text/context, and
+  `t.Cleanup` restoration without `t.Parallel`;
+- zero-value `SecretCodec.Decode` → `CodeSecretCodecInvalidKey` and
+  `SecretCodec.Decode`;
+- Encode plaintext input remains unchanged;
+- Decode stored input remains unchanged;
+- decoded bytes are independent from stored/ciphertext backing storage in both
+  mutation directions.
 
 Final checks on Go 1.25.0:
 
@@ -124,11 +148,12 @@ Final checks on Go 1.25.0:
 - `go test -count=1 ./...` → all packages passed (`cmd/xnode`, PM00
   contracts, credentials, HTTP common, node install, and xraymodel/ir), exit 0
 
-## PM acceptance
+## Worker-scope handoff
 
-PM02 independently reviewed the Worker commit against baseline
-`e71fdfbf991fc0c1b10d539a1d879bd3ba9d9141`. All changed files are inside the
-allowed paths. PM02 added an explicit assertion that the structured domain
-error's message, operation, and every context key/value remain free of key and
-plaintext material; the implementation already emitted no sensitive context.
-The final branch gate is recorded in the PR and GitHub issues #38 and #39.
+This remediation Worker commit is restricted to
+`internal/controller/credentials/**` and
+`docs/pm/PM02/workers/**`. Earlier PM-owned acceptance commits in PR #40 also
+changed `docs/pm/PM02/README.md`; that path is outside this Worker commit and
+is not claimed here. This document makes no assertion that the entire PR diff
+is inside Worker allowed paths. PM README/status reconciliation remains PM
+work.

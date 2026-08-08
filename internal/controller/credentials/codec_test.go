@@ -2,6 +2,7 @@ package credentials_test
 
 import (
 	"bytes"
+	cryptorand "crypto/rand"
 	"errors"
 	"strings"
 	"testing"
@@ -63,6 +64,106 @@ func TestSecretCodecRejectsWrongKeyAndTamperingWithStableSafeError(t *testing.T)
 	}
 	for _, err := range []error{wrongKeyErr, tamperedErr} {
 		assertDomainErrorDoesNotContain(t, err, plain, key)
+	}
+}
+
+func TestSecretCodecRejectsTruncatedStoredInputWithStableSafeError(t *testing.T) {
+	key := []byte("0123456789abcdef0123456789abcdef")
+	plain := []byte("truncated-secret")
+	codec := requireResultOK(t, credentials.NewSecretCodec(key))
+	stored := requireResultOK(t, codec.Encode(plain))
+	truncated := append([]byte(nil), stored[:1]...)
+
+	err := requireResultErr(t, codec.Decode(truncated))
+	assertDomainCode(t, err, credentials.CodeSecretDecode)
+	assertDomainErrorHasOperation(t, err, "SecretCodec.Decode")
+	assertDomainErrorDoesNotContain(t, err, truncated, key, plain)
+}
+
+func TestSecretCodecRejectsUnknownVersionWithSameStableSafeError(t *testing.T) {
+	key := []byte("0123456789abcdef0123456789abcdef")
+	plain := []byte("unknown-version-secret")
+	codec := requireResultOK(t, credentials.NewSecretCodec(key))
+	stored := requireResultOK(t, codec.Encode(plain))
+	unknownVersion := append([]byte(nil), stored...)
+	unknownVersion[0] = 0x7f
+
+	unknownVersionErr := requireResultErr(t, codec.Decode(unknownVersion))
+	truncatedErr := requireResultErr(t, codec.Decode(stored[:1]))
+	assertDomainCode(t, unknownVersionErr, credentials.CodeSecretDecode)
+	assertDomainErrorHasOperation(t, unknownVersionErr, "SecretCodec.Decode")
+	if unknownVersionErr.Error() != truncatedErr.Error() {
+		t.Fatalf("unknown-version error = %q, truncated error = %q; want one stable error", unknownVersionErr, truncatedErr)
+	}
+	assertDomainErrorDoesNotContain(t, unknownVersionErr, unknownVersion, key, plain)
+}
+
+func TestSecretCodecReportsEntropySourceFailureSafely(t *testing.T) {
+	key := []byte("0123456789abcdef0123456789abcdef")
+	plain := []byte("entropy-failure-plaintext")
+	codec := requireResultOK(t, credentials.NewSecretCodec(key))
+
+	previousReader := cryptorand.Reader
+	cryptorand.Reader = failingEntropyReader{}
+	t.Cleanup(func() {
+		cryptorand.Reader = previousReader
+	})
+
+	err := requireResultErr(t, codec.Encode(plain))
+	assertDomainCode(t, err, credentials.CodeSecretEncode)
+	assertDomainErrorHasOperation(t, err, "SecretCodec.Encode")
+	assertDomainErrorDoesNotContain(t, err, plain, key)
+}
+
+func TestSecretCodecZeroValueDecodeReportsInvalidKey(t *testing.T) {
+	var codec credentials.SecretCodec
+
+	err := requireResultErr(t, codec.Decode([]byte("stored")))
+	assertDomainCode(t, err, credentials.CodeSecretCodecInvalidKey)
+	assertDomainErrorHasOperation(t, err, "SecretCodec.Decode")
+}
+
+func TestSecretCodecEncodeDoesNotModifyPlaintextInput(t *testing.T) {
+	codec := requireResultOK(t, credentials.NewSecretCodec([]byte("0123456789abcdef0123456789abcdef")))
+	plain := []byte("input-must-remain-unchanged")
+	wantPlain := append([]byte(nil), plain...)
+
+	_ = requireResultOK(t, codec.Encode(plain))
+	if !bytes.Equal(plain, wantPlain) {
+		t.Fatalf("Encode modified plaintext input: got %q, want %q", plain, wantPlain)
+	}
+}
+
+func TestSecretCodecDecodeDoesNotModifyStoredInput(t *testing.T) {
+	codec := requireResultOK(t, credentials.NewSecretCodec([]byte("0123456789abcdef0123456789abcdef")))
+	stored := requireResultOK(t, codec.Encode([]byte("stored-input-must-remain-unchanged")))
+	wantStored := append([]byte(nil), stored...)
+
+	_ = requireResultOK(t, codec.Decode(stored))
+	if !bytes.Equal(stored, wantStored) {
+		t.Fatalf("Decode modified stored input: got %x, want %x", stored, wantStored)
+	}
+}
+
+func TestSecretCodecDecodeReturnsIndependentPlaintextBytes(t *testing.T) {
+	codec := requireResultOK(t, credentials.NewSecretCodec([]byte("0123456789abcdef0123456789abcdef")))
+	stored := requireResultOK(t, codec.Encode([]byte("independent-plaintext")))
+	wantStored := append([]byte(nil), stored...)
+	decoded := requireResultOK(t, codec.Decode(stored))
+	wantDecoded := append([]byte(nil), decoded...)
+
+	decoded[0] ^= 1
+	if !bytes.Equal(stored, wantStored) {
+		t.Fatal("modifying decoded bytes modified stored ciphertext backing storage")
+	}
+	if bytes.Equal(decoded, wantDecoded) {
+		t.Fatal("decoded mutation did not affect decoded output")
+	}
+
+	decodedAfterOutputMutation := append([]byte(nil), decoded...)
+	stored[len(stored)-1] ^= 1
+	if !bytes.Equal(decoded, decodedAfterOutputMutation) {
+		t.Fatal("modifying stored ciphertext modified decoded output")
 	}
 }
 
@@ -133,4 +234,22 @@ func assertDomainErrorDoesNotContain(t *testing.T, err error, secrets ...[]byte)
 			}
 		}
 	}
+}
+
+func assertDomainErrorHasOperation(t *testing.T, err error, want string) {
+	t.Helper()
+
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error type = %T, want *DomainError", err)
+	}
+	if domainErr.Op != want {
+		t.Fatalf("domain error operation = %q, want %q", domainErr.Op, want)
+	}
+}
+
+type failingEntropyReader struct{}
+
+func (failingEntropyReader) Read([]byte) (int, error) {
+	return 0, errors.New("entropy source unavailable")
 }
