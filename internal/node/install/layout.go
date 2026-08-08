@@ -28,12 +28,14 @@ type dirSpec struct {
 
 // layoutSpecs is the authoritative, ordered list of directories the installer
 // creates (N00-F04) and references (every other Function). Order matters: it is
-// the order directories appear in LayoutReport.Created.
+// the order directories appear in LayoutReport.Created and the canonical order
+// used by CLI output.
 var layoutSpecs = []dirSpec{
 	{name: "bin", rel: "/usr/local/bin", perm: 0o755},
 	{name: "etc", rel: "/etc/xui", perm: 0o755},
 	{name: "etc/agent", rel: "/etc/xui/agent", perm: 0o755},
 	{name: "var", rel: "/var/lib/xui", perm: 0o755},
+	{name: "opt", rel: "/opt/xui", perm: 0o755},
 	{name: "run", rel: "/run/xui", perm: 0o755},
 	{name: "log", rel: "/var/log/xui", perm: 0o755},
 }
@@ -54,11 +56,20 @@ type Layout struct {
 // resolve joins the layout root with an absolute rel path. rel must begin with
 // "/"; when Root is "/" or empty this returns rel unchanged.
 func (l Layout) resolve(rel string) string {
-	root := l.Root
-	if root == "" {
+	root := l.resolvedRoot()
+	if root == "/" {
 		return rel
 	}
 	return filepath.Join(root, rel)
+}
+
+// resolvedRoot returns the effective root represented by a Layout. An empty
+// Root is the production layout and therefore resolves to "/".
+func (l Layout) resolvedRoot() string {
+	if l.Root == "" {
+		return "/"
+	}
+	return l.Root
 }
 
 // Path returns the absolute path for a logical layout name. It panics for an

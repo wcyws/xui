@@ -30,20 +30,21 @@ func NewUpgrader() Upgrader {
 }
 
 // Upgrade replaces the installed agent binary with the one at srcPath using a
-// temp file and an atomic rename. The sequence is:
+// same-directory staging file and one atomic rename over the live target. The
+// sequence is:
 //
 //  1. Validate srcPath exists (node.binary_missing otherwise).
 //  2. Read the current (old) version from the installed binary, if present.
 //  3. Copy srcPath to a temp file beside the target, chmod 0755.
 //  4. Read the new version from the temp file (node.version_unreadable aborts
 //     before the swap so the old binary is untouched).
-//  5. Back up the existing target (if any) to "<target>.upgrade-backup".
-//  6. Atomically rename the temp file over the target.
-//  7. On any failure after the backup, restore the backup and mark RolledBack.
+//  5. Atomically rename the temp file over the target. On POSIX this replaces
+//     an existing target without a target-path absence window.
 //
-// On success the backup is removed. On a failure where no swap happened the old
-// binary is left in place. The returned *DomainError carries old/new version in
-// Context when known.
+// On any failure before or during the swap, the old target is left untouched and
+// the staging file is cleaned up. No backup/restore phase is needed, so a
+// failed swap reports RolledBack=false. The returned *DomainError carries
+// old/new version in Context when known.
 func (u Upgrader) Upgrade(srcPath string) (*UpgradeResult, error) {
 	const op = "UpgradeNodePackage"
 	fs := u.fs
@@ -77,50 +78,30 @@ func (u Upgrader) Upgrade(srcPath string) (*UpgradeResult, error) {
 	// Stage the new binary in a temp file beside the target.
 	tmp := target + ".upgrade-new"
 	if err := fs.Copy(srcPath, tmp, mode0755); err != nil {
-		return nil, errUpgradeFailed(op, oldVersion, "", errBinaryCopyFailed(op, srcPath, tmp, err))
+		cause := errBinaryCopyFailed(op, srcPath, tmp, err)
+		return nil, errUpgradeFailed(op, oldVersion, "", withStagingCleanup(cause, fs, tmp))
 	}
 	if err := fs.Chmod(tmp, mode0755); err != nil {
-		_ = fs.Remove(tmp)
-		return nil, errUpgradeFailed(op, oldVersion, "", err)
+		return nil, errUpgradeFailed(op, oldVersion, "", withStagingCleanup(err, fs, tmp))
 	}
 
 	// Read the new version from the staged file BEFORE swapping. A version-read
 	// failure here means we reject the upgrade without touching the old binary.
 	newVersion, err := version.Read(tmp)
 	if err != nil {
-		_ = fs.Remove(tmp)
-		return nil, errUpgradeFailed(op, oldVersion, "", errVersionUnreadable(op, tmp, err))
+		cause := errVersionUnreadable(op, tmp, err)
+		return nil, errUpgradeFailed(op, oldVersion, "", withStagingCleanup(cause, fs, tmp))
 	}
 
-	// Back up the existing target so we can roll back.
-	backup := target + ".upgrade-backup"
-	hadBackup := false
-	if replaced {
-		// Move the current binary aside. Rename is atomic; if it fails we abort
-		// before any destructive step.
-		if err := fs.Rename(target, backup); err != nil {
-			_ = fs.Remove(tmp)
-			return nil, errUpgradeFailed(op, oldVersion, newVersion, err)
-		}
-		hadBackup = true
-	}
-
-	// Atomic swap: rename staged file over the target.
+	// Atomic swap: rename the staged file over the target. The source and target
+	// are in the same directory, so the OS implementation keeps the target path
+	// continuously available while replacing its directory entry.
 	if err := fs.Rename(tmp, target); err != nil {
-		// Swap failed: restore the backup if we made one.
-		if hadBackup {
-			_ = fs.Rename(backup, target)
-		}
-		_ = fs.Remove(tmp)
-		return &UpgradeResult{
+		result := &UpgradeResult{
 			Binary: target, OldVersion: oldVersion, NewVersion: newVersion,
-			Replaced: replaced, UpgradedAt: clock.Now(), RolledBack: hadBackup,
-		}, errUpgradeFailed(op, oldVersion, newVersion, err)
-	}
-
-	// Success: clean up the backup.
-	if hadBackup {
-		_ = fs.Remove(backup)
+			Replaced: replaced, UpgradedAt: clock.Now(), RolledBack: false,
+		}
+		return result, errUpgradeFailed(op, oldVersion, newVersion, withStagingCleanup(err, fs, tmp))
 	}
 
 	return &UpgradeResult{

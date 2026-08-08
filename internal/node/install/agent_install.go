@@ -29,9 +29,9 @@ func NewAgentInstaller() AgentInstaller {
 	}
 }
 
-// Install copies the binary at srcPath into the agent target path
-// (Layout.AgentBinaryPath), preserving executable mode 0755, then reads the
-// installed version. It returns:
+// Install stages the binary at srcPath beside the agent target, preserves
+// executable mode 0755, and atomically renames the staged file over the target
+// after the staging checks. It then reads the installed version. It returns:
 //
 //   - node.binary_missing (invalid) when srcPath does not exist;
 //   - node.binary_copy_failed when the copy fails (Context: src, dst);
@@ -60,16 +60,18 @@ func (a AgentInstaller) Install(srcPath string) (*InstallResult, error) {
 
 	dst := a.Layout.AgentBinaryPath()
 	replaced := fs.Exists(dst)
+	tmp := dst + ".install-new"
 
 	hash, _ := sha256OfFile(fs, srcPath)
 
-	if err := fs.Copy(srcPath, dst, mode0755); err != nil {
-		return nil, errBinaryCopyFailed(op, srcPath, dst, err)
+	if err := fs.Copy(srcPath, tmp, mode0755); err != nil {
+		return nil, errBinaryCopyFailed(op, srcPath, dst, withStagingCleanup(err, fs, tmp))
 	}
 	// Preserve executable permission regardless of the source's mode on the
-	// (fake) filesystem; a service binary must be executable.
-	if err := fs.Chmod(dst, mode0755); err != nil {
-		return nil, errBinaryCopyFailed(op, srcPath, dst, err)
+	// (fake) filesystem; a service binary must be executable. This happens on
+	// the staging path so a chmod failure cannot damage the live target.
+	if err := fs.Chmod(tmp, mode0755); err != nil {
+		return nil, errBinaryCopyFailed(op, srcPath, dst, withStagingCleanup(err, fs, tmp))
 	}
 
 	result := &InstallResult{
@@ -77,6 +79,9 @@ func (a AgentInstaller) Install(srcPath string) (*InstallResult, error) {
 		SourceHash:  hash,
 		Replaced:    replaced,
 		InstalledAt: clock.Now(),
+	}
+	if err := fs.Rename(tmp, dst); err != nil {
+		return nil, errBinaryCopyFailed(op, srcPath, dst, withStagingCleanup(err, fs, tmp))
 	}
 	// Version read is best-effort on install: a working binary that reports an
 	// unfamiliar version shape should still install. Callers that need a strict

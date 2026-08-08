@@ -113,7 +113,7 @@ func printUpgradeResult(w io.Writer, r install.UpgradeResult) {
 
 // orderedKeys returns the standard layout-name order for stable printing.
 func orderedKeys(m map[string]string) []string {
-	order := []string{"bin", "etc", "etc/agent", "var", "run", "log", "units"}
+	order := []string{"bin", "etc", "etc/agent", "var", "opt", "run", "log", "units"}
 	out := make([]string, 0, len(order))
 	for _, k := range order {
 		if _, ok := m[k]; ok {

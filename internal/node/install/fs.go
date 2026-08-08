@@ -1,6 +1,7 @@
 package install
 
 import (
+	"fmt"
 	"io"
 	"os"
 )
@@ -117,4 +118,24 @@ func (OSFilesystem) RemoveAll(path string) error {
 // Remove implements Filesystem.
 func (OSFilesystem) Remove(path string) error {
 	return os.Remove(path)
+}
+
+// cleanupStaging removes a temporary file if it exists. A failed copy may not
+// have created the path, so a missing staging file is already a successful
+// cleanup. Any other removal failure is returned to the caller instead of
+// being silently discarded.
+func cleanupStaging(fs Filesystem, path string) error {
+	if !fs.Exists(path) {
+		return nil
+	}
+	return fs.Remove(path)
+}
+
+// withStagingCleanup preserves the primary operation error while making a
+// staging cleanup failure observable to the caller.
+func withStagingCleanup(primary error, fs Filesystem, path string) error {
+	if cleanupErr := cleanupStaging(fs, path); cleanupErr != nil {
+		return fmt.Errorf("%w; failed to clean staging file %q: %v", primary, path, cleanupErr)
+	}
+	return primary
 }

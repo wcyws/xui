@@ -94,6 +94,39 @@ func TestAgentInstaller_Install_ReplaceExisting(t *testing.T) {
 	}
 }
 
+func TestAgentInstaller_Install_SameSourceAndTargetDoesNotTruncate(t *testing.T) {
+	fs := newMemFS(t)
+	if err := fs.MkdirAll("/usr/local/bin", 0o755); err != nil {
+		t.Fatal(err)
+	}
+	target := "/usr/local/bin/xnode-agent"
+	writeBinary(t, fs, target, "existing-agent")
+
+	inst := AgentInstaller{
+		fs:      fs,
+		version: &fakeVersionReader{version: "1.0.0"},
+		clock:   fixedClock{},
+		Layout:  Layout{},
+	}
+	res, err := inst.Install(target)
+	if err != nil {
+		t.Fatalf("Install(src==dst) error: %v", err)
+	}
+	if !res.Replaced {
+		t.Errorf("Replaced = false, want true")
+	}
+	got, err := fs.ReadFile(target)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != "existing-agent" {
+		t.Errorf("same-path install content = %q, want existing-agent", string(got))
+	}
+	if fs.Exists(target + ".install-new") {
+		t.Errorf("staging file remains after same-path install")
+	}
+}
+
 func TestAgentInstaller_Install_InputMissing(t *testing.T) {
 	fs := newMemFS(t)
 	inst := AgentInstaller{fs: fs, version: &fakeVersionReader{}, clock: fixedClock{}, Layout: Layout{}}
@@ -125,10 +158,12 @@ func TestAgentInstaller_Install_CopyFails(t *testing.T) {
 	if err := fs.MkdirAll("/usr/local/bin", 0o755); err != nil {
 		t.Fatal(err)
 	}
+	target := "/usr/local/bin/xnode-agent"
+	writeBinary(t, fs, target, "old-agent")
 	src := "/tmp/xnode-agent"
 	writeBinary(t, fs, src, "x")
-	// inject copy failure targeting the destination
-	fs.failCopy = "/usr/local/bin/xnode-agent"
+	// Inject copy failure targeting the staging destination.
+	fs.failCopy = ".install-new"
 
 	inst := AgentInstaller{fs: fs, version: &fakeVersionReader{}, clock: fixedClock{}, Layout: Layout{}}
 	_, err := inst.Install(src)
@@ -141,6 +176,59 @@ func TestAgentInstaller_Install_CopyFails(t *testing.T) {
 	}
 	if de.Code != "node.binary_copy_failed" {
 		t.Errorf("Code = %q, want node.binary_copy_failed", de.Code)
+	}
+	got, readErr := fs.ReadFile(target)
+	if readErr != nil || string(got) != "old-agent" {
+		t.Errorf("copy failure changed old target: content=%q err=%v", string(got), readErr)
+	}
+	if fs.Exists(target + ".install-new") {
+		t.Errorf("staging file remains after copy failure")
+	}
+}
+
+func TestAgentInstaller_Install_ChmodFailsPreservesTargetAndCleansStaging(t *testing.T) {
+	fs := newMemFS(t)
+	mkdir(t, fs, "/usr/local/bin")
+	target := "/usr/local/bin/xnode-agent"
+	writeBinary(t, fs, target, "old-agent")
+	src := "/tmp/xnode-agent"
+	writeBinary(t, fs, src, "new-agent")
+	fs.failChmod = ".install-new"
+
+	inst := AgentInstaller{fs: fs, version: &fakeVersionReader{}, clock: fixedClock{}, Layout: Layout{}}
+	_, err := inst.Install(src)
+	if err == nil {
+		t.Fatalf("Install succeeded, want chmod error")
+	}
+	got, readErr := fs.ReadFile(target)
+	if readErr != nil || string(got) != "old-agent" {
+		t.Errorf("chmod failure changed old target: content=%q err=%v", string(got), readErr)
+	}
+	if fs.Exists(target + ".install-new") {
+		t.Errorf("staging file remains after chmod failure")
+	}
+}
+
+func TestAgentInstaller_Install_RenameFailsPreservesTargetAndCleansStaging(t *testing.T) {
+	fs := newMemFS(t)
+	mkdir(t, fs, "/usr/local/bin")
+	target := "/usr/local/bin/xnode-agent"
+	writeBinary(t, fs, target, "old-agent")
+	src := "/tmp/xnode-agent"
+	writeBinary(t, fs, src, "new-agent")
+	fs.failRename = ".install-new"
+
+	inst := AgentInstaller{fs: fs, version: &fakeVersionReader{}, clock: fixedClock{}, Layout: Layout{}}
+	_, err := inst.Install(src)
+	if err == nil {
+		t.Fatalf("Install succeeded, want rename error")
+	}
+	got, readErr := fs.ReadFile(target)
+	if readErr != nil || string(got) != "old-agent" {
+		t.Errorf("rename failure changed old target: content=%q err=%v", string(got), readErr)
+	}
+	if fs.Exists(target + ".install-new") {
+		t.Errorf("staging file remains after rename failure")
 	}
 }
 

@@ -62,6 +62,9 @@ func TestEnvironmentDetector_Detect_DebianLike(t *testing.T) {
 	if r.Paths["etc"] != "/etc/xui" {
 		t.Errorf("Paths[etc] = %q, want /etc/xui", r.Paths["etc"])
 	}
+	if r.Paths["opt"] != "/opt/xui" {
+		t.Errorf("Paths[opt] = %q, want /opt/xui", r.Paths["opt"])
+	}
 	if r.Paths["units"] != "/etc/systemd/system" {
 		t.Errorf("Paths[units] = %q", r.Paths["units"])
 	}

@@ -115,7 +115,7 @@ type UpgradeResult struct {
     NewVersion  string
     Replaced    bool
     UpgradedAt  time.Time
-    RolledBack  bool   // 升级失败是否已回滚（恢复旧 binary）
+    RolledBack  bool   // 仅在显式恢复成功时为 true；原子 swap 失败保持 false
 }
 ```
 
@@ -144,6 +144,7 @@ type UpgradeResult struct {
 | etc | `/etc/xui` | 0755 | 配置 |
 | etc agent | `/etc/xui/agent` | 0755 | agent 配置 |
 | var | `/var/lib/xui` | 0755 | 持久状态（state.db 由 N03 负责，本任务只建目录） |
+| opt | `/opt/xui` | 0755 | XUI 可选/扩展安装数据 |
 | run | `/run/xui` | 0755 | UDS/运行时（RuntimeDirectory 等价） |
 | log | `/var/log/xui` | 0755 | 日志 |
 | units | `/etc/systemd/system` | 0755 | systemd unit |
@@ -162,7 +163,7 @@ unit 模板最小集：`xnode-agent.service`（`ExecStart` 指向 agent binary +
 - 每个 Function 一个直接 `*_test.go`，覆盖正常 + 失败路径与错误码（`errors.CodeOf` / `errors.Is`）。
 - temp dir 集成测试：`InitNode` 完整跑两次，证明幂等（第二次 `Created` 为空、`Replaced` 依语义、Steps 一致）。
 - fake `CommandRunner` 验证 `daemon-reload` 被调用，并在失败时 InitNode 停在 units 步骤。
-- Install/Upgrade 覆盖：正常替换、输入不存在、复制失败、版本读取失败、升级失败保留旧 binary（回滚断言）。
+- Install/Upgrade 覆盖：正常替换、输入不存在、复制失败、版本读取失败、原子 swap 失败保留旧 binary（`RolledBack=false` 断言）。
 - 目录错误断言 Context 含 `path`。
 - 工具链：`gofmt -l cmd/xnode/ internal/node/install/`、`go vet ./cmd/xnode/... ./internal/node/install/...`、`go test ./...`。
 - CLI smoke（不修改宿主）：`xnode version` 打印版本；`xnode bootstrap --dry-run` 用 temp 根打印检测/计划不写入宿主。changed-files 仅落在允许路径。
@@ -180,3 +181,20 @@ unit 模板最小集：`xnode-agent.service`（`ExecStart` 指向 agent binary +
 
 - PR：#31 `[PM01][N00-F01..F06] Node install/bootstrap foundation`（`pm01/node-install-foundation` → `main`）。
 - 实现、测试、文档、PR 完成后暂停，等待独立 Zcode Reviewer。不自行合并，不启动 N01/N02/N03 或其他 PM01 任务。
+
+## PR31 评审修复交接（2026-08-08）
+
+- 范围：仅处理 PR #31 的 3 个未解决评审线程，对应 N00-F06、N00-F02、N00-F04；不改变 N00-F01/F03/F05 的行为，不启动 N01/N02/N03。
+- N00-F06：升级先写同目录 `xnode-agent.upgrade-new`，校验并 `chmod` 后直接一次 `Rename(staging, target)` 覆盖 live target；不再执行 `target -> backup`。因此 swap/rename 失败时旧 target 路径和内容保持不变，`RolledBack` 明确为 `false`，staging 清理错误会进入返回错误。
+- N00-F02：安装先写同目录 `xnode-agent.install-new`，再 `chmod` 和原子 rename，安装完成后按原有 best-effort 语义读取版本；`src == dst` 只读取源并复制到 staging，不会截断 live target。copy/chmod/rename 失败均清理 staging，并保留旧 target。
+- N00-F04：权威布局补齐 `opt -> /opt/xui`；`LayoutReport.Paths`、Create 顺序、CLI 输出顺序和测试统一；zero-value `Layout` 的报告 Root 归一为 `/`，自定义 Root 原样保留。
+- 精准回归覆盖：升级 rename 失败 target 仍存在且内容不变、不会虚报 rollback；安装 src==dst；安装 staging copy/chmod/rename 失败不损坏旧 target 且清理 staging；opt 路径/CLI 输出；默认与自定义 Root。
+- 真实验证结果：
+  - `gofmt -l cmd/xnode/ internal/node/install/` → 空。
+  - `go vet ./cmd/xnode/... ./internal/node/install/...` → 通过，无输出。
+  - `go test -count=1 ./internal/node/install ./cmd/xnode` → 两个包均 `ok`。
+  - `go test -count=1 ./...` → `cmd/xnode`、`internal/contracts/{bundle,errors,result}`、`internal/node/install` 均 `ok`。
+  - `go run ./cmd/xnode version` → `xnode 0.0.0-dev`。
+  - `go run ./cmd/xnode detect` → 只读通过；输出包含 `/opt/xui`，未运行 bootstrap/upgrade smoke。
+  - `git diff --check` → 通过；改动路径仍仅为 `cmd/xnode/**`、`internal/node/install/**`、本 Worker tracking。
+- GitHub 操作边界：未回复或解决 review threads，未 push，未合并；本交接只供 PM01/Supervisor 复核。

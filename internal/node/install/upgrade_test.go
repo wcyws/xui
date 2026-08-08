@@ -164,28 +164,36 @@ func TestUpgrader_Upgrade_NewVersionUnreadableAbortsBeforeSwap(t *testing.T) {
 	}
 }
 
-func TestUpgrader_Upgrade_SwapFailsRollsBack(t *testing.T) {
+func TestUpgrader_Upgrade_SwapFailsPreservesTargetWithoutFalseRollback(t *testing.T) {
 	fs, vr := newUpgradeFS(t)
 	src := "/tmp/new-agent"
 	writeBinary(t, fs, src, "new-bytes")
-	// The final swap renames "xnode-agent.upgrade-new" over "xnode-agent".
-	// Inject a rename failure that matches only the staged temp path so the
-	// backup step (target -> backup) still succeeds and we exercise the
-	// swap-failure rollback path.
+	// The only rename is the final atomic replacement of
+	// "xnode-agent.upgrade-new" over "xnode-agent". Injecting its failure must
+	// leave the old target in place; there is no target->backup absence window.
 	fs.failRename = "upgrade-new"
 	u := Upgrader{fs: fs, version: vr, clock: fixedClock{}, Layout: Layout{}}
 	res, err := u.Upgrade(src)
 	if err == nil {
 		t.Fatalf("Upgrade succeeded, want swap error")
 	}
-	if !res.RolledBack {
-		t.Errorf("RolledBack = false, want true")
+	if res == nil {
+		t.Fatalf("Upgrade returned nil result on swap error")
 	}
-	// old binary restored to original content
+	if res.RolledBack {
+		t.Errorf("RolledBack = true, want false because target was never removed")
+	}
+	// The old target remains present and unchanged after the failed atomic swap.
+	if !fs.Exists("/usr/local/bin/xnode-agent") {
+		t.Fatalf("old binary disappeared after failed atomic swap")
+	}
 	if got, _ := fs.ReadFile("/usr/local/bin/xnode-agent"); string(got) != "old-bytes" {
-		t.Errorf("old binary NOT restored after rollback: %q", string(got))
+		t.Errorf("old binary changed after failed atomic swap: %q", string(got))
+	}
+	if fs.Exists("/usr/local/bin/xnode-agent.upgrade-new") {
+		t.Errorf("staging file remains after failed atomic swap")
 	}
 	if fs.Exists("/usr/local/bin/xnode-agent.upgrade-backup") {
-		t.Errorf("backup should be renamed back over target during rollback")
+		t.Errorf("backup should never be created by atomic swap")
 	}
 }

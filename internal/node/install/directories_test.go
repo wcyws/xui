@@ -2,6 +2,8 @@ package install
 
 import (
 	"errors"
+	"os"
+	"path/filepath"
 	"testing"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -17,21 +19,47 @@ func TestDirectoryCreator_Create_NewDirectories(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Create error: %v", err)
 	}
-	// All six layout directories created.
+	// All seven layout directories created.
 	if len(report.Created) != len(layoutSpecs) {
 		t.Errorf("Created count = %d, want %d (%v)", len(report.Created), len(layoutSpecs), report.Created)
 	}
+	if report.Root != "/" {
+		t.Errorf("Root = %q, want production root /", report.Root)
+	}
 	// Paths exposed.
-	for _, name := range []string{"bin", "etc", "etc/agent", "var", "run", "log", "units"} {
+	for _, name := range []string{"bin", "etc", "etc/agent", "var", "opt", "run", "log", "units"} {
 		if _, ok := report.Paths[name]; !ok {
 			t.Errorf("Paths missing %q", name)
 		}
+	}
+	if report.Paths["opt"] != "/opt/xui" {
+		t.Errorf("Paths[opt] = %q, want /opt/xui", report.Paths["opt"])
 	}
 	// Each directory exists on disk, relocated under the temp root.
 	for _, spec := range layoutSpecs {
 		if !fs.Exists(spec.rel) {
 			t.Errorf("directory %s (%s) was not created", spec.name, spec.rel)
 		}
+	}
+}
+
+func TestDirectoryCreator_Create_CustomRootIsReported(t *testing.T) {
+	root := t.TempDir()
+	c := DirectoryCreator{fs: OSFilesystem{}, Layout: Layout{Root: root}}
+
+	report, err := c.Create()
+	if err != nil {
+		t.Fatalf("Create error: %v", err)
+	}
+	if report.Root != root {
+		t.Errorf("Root = %q, want %q", report.Root, root)
+	}
+	wantOpt := filepath.Join(root, "opt/xui")
+	if report.Paths["opt"] != wantOpt {
+		t.Errorf("Paths[opt] = %q, want %q", report.Paths["opt"], wantOpt)
+	}
+	if info, err := os.Stat(wantOpt); err != nil || !info.IsDir() {
+		t.Errorf("custom opt directory missing or not a directory: info=%v err=%v", info, err)
 	}
 }
 

@@ -63,7 +63,8 @@ type LayoutReport struct {
 	// already-existing directories are not listed here.
 	Created []string
 	// Paths maps logical names to absolute paths that the layout guarantees
-	// exist after a successful call (bin, etc, etc/agent, var, run, log, units).
+	// exist after a successful call (bin, etc, etc/agent, var, opt, run, log,
+	// units).
 	Paths map[string]string
 }
 

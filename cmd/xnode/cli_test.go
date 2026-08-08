@@ -3,8 +3,11 @@ package main
 import (
 	"bytes"
 	"os"
+	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/wcyws/xui/internal/node/install"
 )
 
 // TestRun_VersionAndHelp exercises the no-mutation CLI commands.
@@ -54,9 +57,17 @@ func TestRun_DetectSmoke(t *testing.T) {
 		t.Fatalf("detect error: %v", err)
 	}
 	out := buf.String()
-	for _, want := range []string{"environment:", "arch:", "systemd:", "paths:"} {
+	for _, want := range []string{"environment:", "arch:", "systemd:", "paths:", "    opt        /opt/xui"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("detect output missing %q:\n%s", want, out)
 		}
+	}
+}
+
+func TestOrderedKeys_UsesAuthoritativeLayoutOrder(t *testing.T) {
+	want := []string{"bin", "etc", "etc/agent", "var", "opt", "run", "log", "units"}
+	got := orderedKeys(install.Layout{}.Paths())
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("orderedKeys() = %v, want %v", got, want)
 	}
 }

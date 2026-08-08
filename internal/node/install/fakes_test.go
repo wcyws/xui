@@ -22,6 +22,7 @@ type memFS struct {
 	failMkdir  string // a path substring whose presence makes MkdirAll fail
 	failCopy   string // a src path substring whose presence makes Copy fail
 	failWrite  string // a path substring whose presence makes WriteFile fail
+	failChmod  string // a path substring whose presence makes Chmod fail
 	failRename string // a path substring whose presence makes Rename fail
 }
 
@@ -66,8 +67,13 @@ func (m *memFS) WriteFile(path string, data []byte, perm os.FileMode) error {
 	}
 	return os.WriteFile(m.abs(path), data, perm)
 }
-func (m *memFS) ReadFile(path string) ([]byte, error)      { return os.ReadFile(m.abs(path)) }
-func (m *memFS) Chmod(path string, perm os.FileMode) error { return os.Chmod(m.abs(path), perm) }
+func (m *memFS) ReadFile(path string) ([]byte, error) { return os.ReadFile(m.abs(path)) }
+func (m *memFS) Chmod(path string, perm os.FileMode) error {
+	if m.failChmod != "" && strings.Contains(path, m.failChmod) {
+		return fmt.Errorf("injected chmod failure on %s", path)
+	}
+	return os.Chmod(m.abs(path), perm)
+}
 func (m *memFS) Rename(old, new string) error {
 	if m.failRename != "" && (strings.Contains(old, m.failRename) || strings.Contains(new, m.failRename)) {
 		return fmt.Errorf("injected rename failure old=%s new=%s", old, new)

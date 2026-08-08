@@ -37,7 +37,7 @@ func (c DirectoryCreator) Create() (*LayoutReport, error) {
 	layout := c.Layout
 
 	report := &LayoutReport{
-		Root:  layout.Root,
+		Root:  layout.resolvedRoot(),
 		Paths: layout.Paths(),
 	}
 
