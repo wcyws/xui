@@ -97,7 +97,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C00-F03 `RunControllerMigrations(ctx, db)` Worker implementation complete，PM review/PR pending；C01-F02 `WithTx(ctx, fn)` 已通过 PR [#53](https://github.com/wcyws/xui/pull/53) 合入 `main`；共享 result/error、HTTP common、C01-F01 migration、C01-F05 Health 与 C00-F02 DB open 也均已在 `main`
+- 状态：C00-F03 `RunControllerMigrations(ctx, db)` Worker implementation complete，Ready PR [#79](https://github.com/wcyws/xui/pull/79) 已创建、PM review pending；C01-F02 `WithTx(ctx, fn)` 已通过 PR [#53](https://github.com/wcyws/xui/pull/53) 合入 `main`；共享 result/error、HTTP common、C01-F01 migration、C01-F05 Health 与 C00-F02 DB open 也均已在 `main`
 - 当前任务：C00-F03 Worker issue [#78](https://github.com/wcyws/xui/issues/78)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
 - Active Worker：C00-F03；任务说明与证据见 [`workers/c00-f03-run-controller-migrations-78.md`](workers/c00-f03-run-controller-migrations-78.md)
 - 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02/F03/F04 HTTP common；Controller SQLite migration core、DB Health、DB open seam、C00-F03 credentials migration composition，以及统一 transaction runner

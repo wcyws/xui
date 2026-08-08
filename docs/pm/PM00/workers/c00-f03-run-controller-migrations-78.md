@@ -24,11 +24,11 @@ func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.Migrati
 
 ## Worker 状态与交接
 
-- 状态：Implementation complete，待 PM review/PR。
+- 状态：Implementation complete；Ready PR [#79](https://github.com/wcyws/xui/pull/79) 已创建，待 PM review，不由 Worker 合并。
 - Commits：
   - `630d05929df81f73578dbc38290a12b6baacdc36` — tests-only RED contract。
   - `81a40270fd438823732c8ed6e54e6284268f1334` — GREEN app implementation。
-- 当前 PR：待创建；不得由 Worker 合并。
+- 当前 PR：[#79](https://github.com/wcyws/xui/pull/79)（non-Draft，base `main`）；不得由 Worker 合并。
 - 已完成 fresh verification：
   - `go test ./internal/controller/app`
   - `go test -count=100 ./internal/controller/app -run 'TestRunControllerMigrations_'`
