@@ -87,13 +87,13 @@ Function IDs/1598 points, and active edges 645 rows/645 unique endpoints.
 
 ## PM final review and closure
 
-PM fixed-head review at `70a5e48805828036834d3ec1d970d506926c1507` recorded
-Standards 0 hard findings and one Spec finding: the PM08 README and this note
-still described PR creation as pending. The same branch corrected both
-documents to the actual PR #73 OPEN/Ready/CLEAN/unmerged state and recorded PM
-review in progress. The inline thread was replied to and resolved. PM
-re-review at the same head is Standards 0 / Spec 0, with PM acceptance
-complete and no blocker.
+PM initial fixed-head review at `9b466f572cb75f8b07e1cfd831260d4454e198b6`
+recorded Standards 0 hard findings and one Spec finding: the PM08 README and
+this note still described PR creation as pending. The same branch corrected
+both documents to the actual PR #73 OPEN/Ready/CLEAN/unmerged state in commit
+`70a5e48805828036834d3ec1d970d506926c1507`. The inline thread was replied to
+and resolved. PM re-review at correction head `70a5e48805828036834d3ec1d970d506c1507`
+is Standards 0 / Spec 0, with PM acceptance complete and no blocker.
 
 PM fresh verification passed focused `-count=100`, focused race, gofmt/diff/
 allowed-path checks, source audit 22/22, source hash 23/23, catalog
