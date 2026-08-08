@@ -55,6 +55,18 @@ const (
 	// underlying error is wrapped so its original code is preserved.
 	codeBootstrapFailed derrors.Code = "node.bootstrap_failed"
 
+	// codeConfigInvalid signals a configuration value that cannot be accepted
+	// before any host detection or write takes place.
+	codeConfigInvalid derrors.Code = "node.config_invalid"
+
+	// codeStateFailed signals a Node state lifecycle failure. Context carries the
+	// state phase and database path; the original cause remains wrapped.
+	codeStateFailed derrors.Code = "node.state_failed"
+
+	// codeIdentityConflict signals an attempt to initialize a host whose exact
+	// existing node.id differs from the requested identity.
+	codeIdentityConflict derrors.Code = "node.identity_conflict"
+
 	// codeUpgradeFailed signals a binary upgrade failure. Context carries
 	// "old_version" and "new_version" when known; the old binary is preserved
 	// (or restored) on this error.
@@ -132,6 +144,28 @@ func errBootstrapFailed(step string, cause error) *derrors.DomainError {
 	return derrors.New(codeBootstrapFailed, "node bootstrap failed").
 		WithOp("InitNode." + step).
 		WithWrap(cause)
+}
+
+func errConfigInvalid(field string) *derrors.DomainError {
+	return derrors.New(codeConfigInvalid, "node initialization configuration is invalid").
+		WithOp("InitNode.validate").
+		WithContext("field", field)
+}
+
+func errStateFailed(phase, path string, cause error) *derrors.DomainError {
+	err := derrors.New(codeStateFailed, "node state initialization failed").
+		WithOp("InitNode.state."+phase).
+		WithContext("phase", phase, "path", path)
+	if cause != nil {
+		err = err.WithWrap(cause)
+	}
+	return err
+}
+
+func errIdentityConflict(path, existing, requested string) *derrors.DomainError {
+	return derrors.New(codeIdentityConflict, "node identity conflicts with existing state").
+		WithOp("InitNode.state.identity").
+		WithContext("path", path, "existing_node_id", existing, "requested_node_id", requested)
 }
 
 // errUpgradeFailed builds an upgrade failure carrying old/new version when known.

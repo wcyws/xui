@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
 	"io"
@@ -26,35 +27,56 @@ func cmdDetect(args []string) error {
 	return nil
 }
 
-// cmdBootstrap implements `xnode bootstrap`. By default it performs the full
-// InitNode orchestration. With -dry-run it writes the systemd unit but skips the
-// daemon-reload, giving a no-host-mutation smoke for the units step; combined
-// with a temp-staged agent binary and the production paths it still creates
-// directories and installs the agent, so prefer running dry-run in environments
-// where daemon-reload must not run.
-func cmdBootstrap(args []string) error {
-	fs := flag.NewFlagSet("bootstrap", flag.ContinueOnError)
-	agentBinary := fs.String("agent-binary", "", "source xnode-agent binary to install")
-	serviceUser := fs.String("service-user", "", "systemd unit User (defaults to xui)")
-	udsSocket := fs.String("uds-socket", "", "agent UDS path (defaults to /run/xui/agent.sock)")
-	dryRun := fs.Bool("dry-run", false, "write units but skip the daemon-reload (smoke)")
-	if err := fs.Parse(args); err != nil {
+// cmdBootstrap implements the compatibility `xnode bootstrap` entrypoint. It
+// shares the parser, config and printer with the canonical `xnode init` command.
+func cmdBootstrap(args []string) error { return cmdInitNamed("bootstrap", args) }
+
+// cmdInit implements the canonical `xnode init` entrypoint. By default it
+// performs the full InitNode orchestration. With -dry-run it writes the
+// systemd unit but skips daemon-reload, allowing a temp-rooted CLI smoke.
+func cmdInit(args []string) error { return cmdInitNamed("init", args) }
+
+func cmdInitNamed(command string, args []string) error {
+	cfg, jsonOutput, err := parseInitConfig(command, args)
+	if err != nil {
 		return err
 	}
 
 	b := install.NewBootstrapper()
-	cfg := install.InitNodeConfig{
-		AgentBinary: *agentBinary,
-		ServiceUser: *serviceUser,
-		UDSSocket:   *udsSocket,
-		DryRun:      *dryRun,
-	}
 	res := b.InitNode(cfg)
 	if res.IsErr() {
 		return res.Err()
 	}
+	if jsonOutput {
+		return printInitResultJSON(stdout, res.Value())
+	}
 	printInitResult(stdout, res.Value())
 	return nil
+}
+
+func parseInitConfig(command string, args []string) (install.InitNodeConfig, bool, error) {
+	fs := flag.NewFlagSet(command, flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	agentBinary := fs.String("agent-binary", "", "source xnode-agent binary to install")
+	serviceUser := fs.String("service-user", "", "systemd unit User (defaults to xui)")
+	udsSocket := fs.String("uds-socket", "", "agent UDS path (defaults to /run/xui/agent.sock)")
+	dryRun := fs.Bool("dry-run", false, "write units but skip the daemon-reload (smoke)")
+	nodeID := fs.String("node-id", "", "authoritative exact Node ID (required)")
+	stateDBPath := fs.String("state-db", "", "state database path (defaults to <var>/state.db)")
+	root := fs.String("root", "", "layout root override (defaults to /)")
+	jsonOutput := fs.Bool("json", false, "print only the InitResult JSON")
+	if err := fs.Parse(args); err != nil {
+		return install.InitNodeConfig{}, false, err
+	}
+	return install.InitNodeConfig{
+		NodeID:      *nodeID,
+		AgentBinary: *agentBinary,
+		ServiceUser: *serviceUser,
+		UDSSocket:   *udsSocket,
+		DryRun:      *dryRun,
+		StateDBPath: *stateDBPath,
+		Root:        *root,
+	}, *jsonOutput, nil
 }
 
 // cmdUpgrade implements `xnode upgrade -agent-binary <path>`.
@@ -100,6 +122,10 @@ func printInitResult(w io.Writer, r install.InitResult) {
 	if r.Agent.Binary != "" {
 		fmt.Fprintf(w, "  agent: %s version=%s replaced=%v\n", r.Agent.Binary, r.Agent.Version, r.Agent.Replaced)
 	}
+}
+
+func printInitResultJSON(w io.Writer, r install.InitResult) error {
+	return json.NewEncoder(w).Encode(r)
 }
 
 func printUpgradeResult(w io.Writer, r install.UpgradeResult) {
