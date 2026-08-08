@@ -83,6 +83,12 @@ RED was committed before production implementation:
 GREEN implementation:
 
 - `4b8d302 feat(pm02): implement C01-F57 credential create`
+- `97f0f1b fix(pm02): close C01-F57 review evidence gaps` — PM review remediation:
+  cancellation/deadline is rejected before entity/dependency/transaction work;
+  callback INSERT failure uses a completed transaction and preserves
+  `sql.ErrTxDone`; commit failure remains post-callback and distinct; the real
+  credentials definition is used for schema-drift failure; exact diagnostics and
+  injected transaction counts are asserted.
 - Real integration path in `repository_test.go`: `OpenControllerDB` → explicit
   `core.NewMigrator(db, credentialmigrations.Definitions())` → same-DB
   `core.NewTransactor(db)` → real `SecretCodec.Encode` → `Create` → close/reopen →
@@ -111,6 +117,9 @@ go test -count=1 ./...               PASS
 
 Catalog counts remain unchanged because this worker completes the existing
 2-point C01-F57 only.
+
+PM review result: Standards/Spec remediation accepted; PR #76 is Ready, OPEN and
+unmerged at the reviewed code head `97f0f1b609f51f36affd6fc5404388821afc7ea6`.
 
 ## Handoff and remaining work
 
