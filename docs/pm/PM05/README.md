@@ -87,20 +87,20 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 启动中，Neutral IR 机械基础层 PR #30 处于 Reviewer changes-required 修复阶段
-- 当前任务：`NEUTRAL-IR-FOUNDATION-REVIEW-FIX`（收敛 PR #30 的 4 Important + 1 Minor；不接续下一 Function）
+- 状态：Wave 1 启动中，Neutral IR 机械基础层 PR #30 的 Reviewer findings 已修复并经 PM 复核，等待 Reviewer 复审
+- 当前任务：无新 Worker；`NEUTRAL-IR-FOUNDATION-REVIEW-FIX` 已完成（未接续下一 Function）
 - Active Worker：`NEUTRAL-IR-FOUNDATION`（C11-F01、C11-F02、C11-F03、C11-F05）
   - Branch：`pm05/neutral-ir-foundation`（从 `main` @ `c914ec8` 新建）
   - PR：#30；关联 tracking #22 与 worker #25
   - Worker 文件：[`workers/neutral-ir-foundation.md`](workers/neutral-ir-foundation.md)
-  - Reviewer 结论：CHANGES REQUIRED（2026-08-08）；修复边界为 fingerprint 大整数保真、显式 profile resolution、真实 dependency-cycle validation、P0 inbound 协议限制、warnings 稳定顺序
+  - Reviewer 原结论：CHANGES REQUIRED（2026-08-08）；4 Important + 1 Minor 已在 commit `c1fee15` 修复
 - 已完成能力（`internal/xraymodel/ir`，仅依赖标准库 + `internal/contracts/errors` + `internal/contracts/result`）：
-  - `C11-F01 NormalizeDraft`：稳定处理顺序（inbound → outbound，按 tag/id/port 排序）、空集合返回非 nil 空切片、补默认值（Listen 默认 `0.0.0.0`、SchemaVersion 默认 `xray-ir.xui/v1`）、清理 UI-only 字段、输出 warnings；**不修改调用方输入**（深拷贝 slices/`RawMessage`）。
-  - `C11-F02 ResolveReferences`：解析 client / default-outbound / profile 引用；缺失引用返回 `result.Err`，error code 为 `xray.ir.validation_ref_missing`（`ErrValidationRefMissing`），`Context` 含 `object_id`/`object_type`/`ref`/`path`。
-  - `C11-F03 ValidateGraph`：检查重复 ID、重复 tag、悬空 outbound 引用、端口冲突、未设端口、不可达 outbound（Freedom/Blackhole 例外）；返回结构化 `ValidationReport`（findings 按 severity + object 排序，路径以 `object id`/`tag` 表达，输入顺序无关），**不生成 Xray JSON**。
-  - `C11-F05 ComputeIRFingerprint`：对语义等价但 map 顺序 / 集合顺序 / 无意义格式差异（含 JSON key 顺序与空白）生成相同 SHA-256；真实语义变化（port/protocol/client/default outbound/node id/payload）必须改变 fingerprint。
+  - `C11-F01 NormalizeDraft`：稳定处理顺序（inbound → outbound，按 tag/id/port 排序）、完整 warnings 确定性排序、空集合返回非 nil 空切片、补默认值（Listen 默认 `0.0.0.0`、SchemaVersion 默认 `xray-ir.xui/v1`）、清理 UI-only 字段；**不修改调用方输入**（深拷贝 slices/`RawMessage`）。
+  - `C11-F02 ResolveReferences`：解析 client / default-outbound / 显式 profile 引用并输出 opaque resolved profiles；空或缺失引用返回 `result.Err`，error code 为 `xray.ir.validation_ref_missing`（`ErrValidationRefMissing`），`Context` 含 `object_id`/`object_type`/`ref`/`path`。
+  - `C11-F03 ValidateGraph`：检查重复 ID/tag、悬空 outbound/default dependency、端口冲突、未设端口、真实 outbound dependency cycle、不可达 outbound（Freedom/Blackhole 例外），并强制 P0 inbound 仅 VLESS/Hysteria2；返回结构化稳定 `ValidationReport`，**不生成 Xray JSON**。
+  - `C11-F05 ComputeIRFingerprint`：使用保留 `json.Number` 的 canonical JSON；对 map/集合顺序、JSON key 顺序与空白稳定，对大整数、dependency edge、profile payload 等真实语义变化生成不同 SHA-256。
   - 自有稳定 code：`xray.ir.validation_ref_missing` / `xray.ir.validation_graph` / `xray.ir.validation_normalize`（基于 PM00 `errors.Code`）。
-- 阻塞/待协作：无外部阻塞；正式 Luna/max Worker 正在修复 PR #30 review findings。修复验收前不启动 PM05 后续 Worker。
+- 阻塞/待协作：等待 Reviewer 对 PR #30 复审；PM 已复核允许路径与 diff，并现场通过 targeted regressions、`go vet ./internal/xraymodel/ir/...`、IR tests 与 `go test ./...`。复审前不启动 PM05 后续 Worker。
 - 下游交接（PM17 `C10-F05`/`C10-F06` 经 C11-F04、PM06 Compiler、PM07/PM15）：
   - 管道：`NormalizeDraft` → `ResolveReferences` → `ValidateGraph` → `ComputeIRFingerprint`（见 `example_test.go`，**不伪装 BuildNodeIR**）。
   - 错误匹配：`errors.Is(err, ir.ErrValidationRefMissing)`；读取上下文用 `errors.As` 取 `*errors.DomainError`，`Context` 提供 object id/type、ref、path。
@@ -108,6 +108,6 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - P0 入站协议仅 VLESS/Hysteria2；类型为二者预留中性扩展点（`Protocol` + 不透明 `ProtocolConfig`）。
 - 限制/技术债：
   - 未实现 C11-F04 `BuildNodeIR`、C11-F06 `UpgradeIRSchema`、C11-F07 `MergeRawPatch`、C12 Inbound builder、C13 Outbound builder、PM06 Compiler、最终 Xray JSON、Traffic Policy 持久化与 Draft 修改；本任务不声称这些能力。
-  - 原实现中的循环依赖 no-op、profile resolution 不可达、fingerprint 大整数精度、P0 inbound 协议边界与 warning 顺序均为当前 review 修复项，不再作为可接受技术债保留。
+  - Neutral IR 当前只提供单个 `OutboundConfig.DependencyOutboundID` 建图边用于悬空/环校验；更丰富的 relay/route 语义仍属于后续 builder。
   - 未引入反射框架、通用 schema engine、插件系统或安全校验（按产品边界不做）。
 - 建议下一项：待 PR #30 修复、复审并由 Supervisor 决定合入后，再决定是否启动 `C11-F04 BuildNodeIR`（依赖 Inbound/Outbound builder）或 C12/C13 首个 Worker；PM05 不自行推进。
