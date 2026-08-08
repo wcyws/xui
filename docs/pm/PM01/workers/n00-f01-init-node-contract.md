@@ -100,7 +100,10 @@ enable/start, layout or unit semantic changes, or any Reference checkout.
     N00-F02..F06, N03-F03, or system-user/enable/start changes.
 - Review findings: none received; same branch/PR remains the repair path if
   findings arrive.
-- Remaining gates: PM two-axis review, Ready non-Draft PR creation, and PM/
-  Supervisor handoff. Do not merge or start another Function. The real
+- Ready PR: [#70](https://github.com/wcyws/xui/pull/70), non-Draft/OPEN/
+  MERGEABLE against `main`, head `41655c41206e63bbea8b11e95b20780ac14b4e3a`.
+- Standards/Spec self-review: 0 findings; no review findings have arrived.
+- Remaining gates: PM/Supervisor handoff only. Do not merge or start another
+  Function. The real
   production CLI evidence is the condition that releases the N08-F02 `node.id`
   producer blocker; N03-F05 is not the production writer.

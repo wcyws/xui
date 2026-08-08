@@ -95,7 +95,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 - 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01/F02/F04/F05 已分别通过 PR #56/#58/#60/#67 合入；N03-F01 root-portable test 基线维护已通过 PR #62 合入且 Function 完成数不变
 - 当前任务：既有 N00-F01 的 Node ID/state DB/default meta 合同补正；Stage 裁决见 [`../../core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md`](../../core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md)
-- Active Worker：`pm01/n00-f01-init-node-contract`；RED `52ee06a`、GREEN `77bacca`、真实 CLI 验收 `aac8ff2`；Ready PR 待创建。该 correction 仍计同一个已完成 Function，不增加 Function 数或 points；不启动 N03-F03 或其他 Function
+- Active Worker：`pm01/n00-f01-init-node-contract`；RED `52ee06a`、GREEN `77bacca`、真实 CLI 验收 `aac8ff2`、文档 `41655c4`；Ready PR [#70](https://github.com/wcyws/xui/pull/70) 已创建、非 Draft、OPEN、未合并。该 correction 仍计同一个已完成 Function，不增加 Function 数或 points；不启动 N03-F03 或其他 Function
 - Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实；Stage Reviewer 仅为 N00-F01 补入 N03-F01/F02/F04/F05 四条生产编排边，不改变 Function ownership/count/points
 - 已完成能力：
   - `internal/node/state/core`：`OpenStateDB(path)` 打开 Node 本地 SQLite，DSN 对每个物理连接设置精确 5 秒 busy timeout，返回前在真实连接上建立并验证 WAL/timeout；失败关闭新 DB并返回 `node.db_open_failed`（含 phase/path/cause），成功记录 `NODE_DB_OPEN`；不运行 migration、不创建 schema。
