@@ -93,9 +93,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已通过 PR #58 合入 `main`；N03-F04 已通过 PR #60 以 merge commit `392b075` 合入 `main`
-- 当前任务：无；`N03-F04 GetMeta(key)`（2 points）已完成，Worker issue #59 已由 PR #60 关闭，PM tracking #21 保持开放；冻结接口、实现交接与 PM 验收证据见 [`workers/n03-f04-get-meta.md`](workers/n03-f04-get-meta.md)
-- Active Worker：无；N03-F04 唯一正式 Worker 已在 fixed HEAD `ae7f8ec` clean/detached 后停止，PM 按序 cherry-pick 为 `5449efb` / `3c9a57d` / `2a56862`；不启动 N03-F03/F05 或其他 Function
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已通过 PR #58 合入 `main`；N03-F04 已通过 PR #60 以 merge commit `392b075` 合入 `main`；N03-F01 root-portable test 基线维护已由 PM 验收，Ready PR #62 待 Supervisor 处理，Function 完成数不变
+- 当前任务：N03-F01 test portability 基线维护（issue #61 / PR #62）已在固定 code head `61297e1bbdf3df9c7bcfb5c62616b1274f8e50d0` 完成双轴 0 findings 与 PM fresh 验收；这不是新 Function，不改变 Function points/count；任务证据见 [`workers/n03-f01-root-portable-test.md`](workers/n03-f01-root-portable-test.md)
+- Active Worker：无；本维护任务的唯一正式 Worker 已停止，分支 `pm01/n03-f01-root-portable-test`、Ready PR #62 保持 OPEN 且未合并；不启动 N03-F03/F05 或其他 Function
 - Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实，本切片只记录差异、不修改 catalog
 - 已完成能力：
   - `internal/node/state/core`：`OpenStateDB(path)` 打开 Node 本地 SQLite，DSN 对每个物理连接设置精确 5 秒 busy timeout，返回前在真实连接上建立并验证 WAL/timeout；失败关闭新 DB并返回 `node.db_open_failed`（含 phase/path/cause），成功记录 `NODE_DB_OPEN`；不运行 migration、不创建 schema。
@@ -111,7 +111,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 副作用（FS / 进程 / 版本 / 时钟）全部通过 `Filesystem`/`CommandRunner`/`VersionReader`/`Clock` 小接口注入；默认实现真实可用，测试用 temp dir + fake runner。
   - 错误用 PM00 `DomainError`/`Result` + PM01 namespaced `node.*` code（`node.directory_create_failed` 等，见 `errors.go`）。
   - `cmd/xnode`：bootstrap CLI（`version`/`detect`/`bootstrap`/`upgrade`），`detect` 为只读 smoke。
-- Reviewer 收敛证据：N03-F04 在固定 PM head `2a56862` 上由同一 PM 顺序完成 Standards 再 Spec 审查，均为 0 findings；PM fresh 执行 focused ×100、focused race、`gofmt -l`、`git diff --check`、`go vet ./...`、`go test -count=1 ./...` 与允许/禁止路径及 production 只读审计，全部通过。N03-F02 固定点 `70bbae2` 与 N03-F01 固定点 `c3fac8f` 的双轴评审同为 0 findings；历史 N00 review #4887530833 findings 已修复，PR #31 已 MERGED。
+- Reviewer 收敛证据：N03-F01 portability 在首轮固定 head `e894f693` 发现 Standards judgement call 1（测试名漂移）与 Spec finding 1（context helper 未比较 phase/event value），同一 Worker/分支/PR 修正后在固定 code head `61297e1b` 重跑 Standards 与 Spec 均为 0 findings；PM fresh 的 root focused ×100、普通用户 focused、focused/package race、`gofmt -l`、`git diff --check`、`go vet ./...`、`go test -count=1 ./...`、允许/禁止路径与 Function declarations `54 -> 54` 全部通过。N03-F04 在固定 PM head `2a56862` 上双轴审查为 0 findings并通过同类 fresh gates；N03-F02 固定点 `70bbae2` 与原 N03-F01 固定点 `c3fac8f` 的双轴评审同为 0 findings；历史 N00 review #4887530833 findings 已修复，PR #31 已 MERGED。
 - 阻塞/待协作：无；N03-F04 只建立 DB-bound、严格只读的 Meta repository seam，F01/F02 仍是唯一 open/migration seam；领域 Repository 和其他 state schema 保持未实现。
 - 下游交接（PM09/PM13/PM10/PM12/PM08 等 Node 调用方）：
   - 安装布局：`install.Layout{}` 提供 `Path(name)`/`Paths()`/`AgentBinaryPath()`；逻辑名 `bin`/`etc`/`etc/agent`/`var`/`opt`/`run`/`log`/`units`。
@@ -119,6 +119,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - systemd unit 由 `install.RenderAgentUnit(AgentUnitSpec{})` 渲染，默认 `User=xui`、`UDSSocket=/run/xui/agent.sock`；不 enable/start、不创建系统用户、不设 capability（留给后续 PM01 Agent 任务）。
 - 限制/技术债：
   - 已实现 N00 六个 Function、N03-F01 OpenStateDB、N03-F02 MigrateStateDB 与 N03-F04 GetMeta；未启动 N01 Agent 生命周期、N02 UDS、N03-F03/F05、SetMeta 或任何领域 migration/schema。
+  - PR #62 仅将 N03-F01 失败清理测试改为 root/普通用户均真实失败的 SQLite `mode=ro` 输入并加强精确 context 断言；无 production 行为、schema、migration、repository 或 Function 计数变化。
   - unit 默认 service user 为 `xui` 但本任务不创建该系统用户；daemon-reload 注入但不在单元测试操作真实 systemd。
   - 无新增 Go 第三方依赖；新增 Go 1.25.0 工具链（官方 tarball）。
 - 建议下一项：由下一轮 Stage Reviewer 基于已合入的 N03-F01/N03-F02/N03-F04 seam 选择唯一下一 Function；PM01 不自行推进 N03-F03/F05、RunAgent 或其他 Function。

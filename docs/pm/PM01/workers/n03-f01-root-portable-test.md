@@ -1,6 +1,6 @@
 # Worker Task — N03-F01 Root-Portable Test Baseline
 
-- 状态：verified；Ready PR #62 已创建，未合并
+- 状态：PM accepted；Ready PR #62 保持 OPEN，未合并
 - Role：PM01 Worker
 - Function ID：`N03-F01`
 - Worker issue：#61
@@ -32,10 +32,15 @@
 - package/full verification：`go test -count=1 ./internal/node/state/core/...`、`go test -race -count=1 ./internal/node/state/core/...`、`go vet ./...`、`go test -count=1 ./...` 均通过。
 - `gofmt`：`gofmt -l internal/node/state/core/*_test.go` 无输出。
 - `git diff --check`：相对基线 `d463a1246093c6de11c5a87abf73732c686a9cb7` 通过。
-- 允许路径审计：相对基线仅 `internal/node/state/core/state_test.go` 与本 note；无 production、PM01 README、Controller/migration/schema/repository、PM08、`go.mod`/`go.sum` 变更。
+- 允许路径审计：Worker code head 相对基线仅 `internal/node/state/core/state_test.go` 与本 note；PM 验收后同一 PR 另同步 `docs/pm/PM01/README.md`。三者均在允许路径内；无 production、Controller/migration/schema/repository、PM08、`go.mod`/`go.sum` 变更。
 - Function count：core Go function declarations 基线/HEAD 均为 54；无新增 Function ID。
-- commits：`51cbb698c13a66cea3b35be48ecceb2e5e854ceb`（测试修复与初始 note）、`4a1f23d52fa6d6bc931d1bd1dc9a66a4c593e969`（evidence sync）、`e894f693e90f3800facc2742e4e25fdba552b6a2`（PR/note 状态 sync）、`cc5ed9ef29ea752362e770e936e96ac995d28ed7`（逐项 context assertion 与测试重命名）；本次 note sync commit 随后提交。
+- Worker commits：`51cbb698c13a66cea3b35be48ecceb2e5e854ceb`（测试修复与初始 note）、`4a1f23d52fa6d6bc931d1bd1dc9a66a4c593e969`（evidence sync）、`e894f693e90f3800facc2742e4e25fdba552b6a2`（PR/note 状态 sync）、`cc5ed9ef29ea752362e770e936e96ac995d28ed7`（逐项 context assertion 与测试重命名）、`61297e1bbdf3df9c7bcfb5c62616b1274f8e50d0`（返修证据 sync）；PM 验收文档继续提交到同一任务分支。
 - PR：[#62](https://github.com/wcyws/xui/pull/62)，标题 `[PM01][N03-F01] make OpenStateDB failure test root-portable`，Ready、OPEN、未合并；正文关联 `Closes #61` 与 tracking #21。
 - 限制/技术债：仅修复测试 portability baseline；不改 production 行为；fd 检查沿用现有 Linux `/proc` 语义，非 Linux 会由既有 helper 跳过。
 
-不修改 PM01 README。完成后向 PM 返回 branch、commits、PR、实际 diff paths、验证证据、风险与剩余限制。
+## PM 验收
+
+- 首轮固定 head `e894f693e90f3800facc2742e4e25fdba552b6a2`：Standards hard violation 0、judgement call 1（测试名不再匹配输入）；Spec missing/scope creep 0、incorrect 1（helper 未比较 `event`/`phase` value）。findings 已记录到 PR #62，并由同一 Worker 在同一分支/PR 修正。
+- 返修固定 code head `61297e1bbdf3df9c7bcfb5c62616b1274f8e50d0`：Standards hard violation 0、judgement call/smell 0；Spec missing/partial、scope creep、incorrect implementation 均为 0。
+- PM fresh：root focused ×100、普通用户 `wcyws` focused、focused race、package race、`go vet ./...`、`go test -count=1 ./...`、`gofmt -l`、`git diff --check`、允许/禁止路径与 Function declarations `54 -> 54` 全部通过。
+- 结论：这是 N03-F01 已有测试的 portability baseline repair，不是新 Function，不改变 Function points/count；PR #62 Ready、OPEN、未合并，交回 Supervisor。
