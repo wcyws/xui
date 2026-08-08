@@ -105,8 +105,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：无
-- 建议第一项：`N04-F01`
+- 状态：`N04-F01` 已实现并通过 PM 独立验收，等待 Ready PR 合并
+- 当前任务：Worker issue #42；分支 `pm08/n04-f01-test-config-42`；Worker commit `0c9d47c974005689833c6223e84eb029b106d87c`
+- 已完成能力：`TestConfig(binary, configPath)` 通过参数数组执行 `xray run -test -c <configPath>`，保留 stdout、stderr、启动状态与退出码；exit 23、其他非零和 missing binary 可稳定分类并保留底层错误链
+- 验收证据：PM fresh 通过 `gofmt`/diff check、`go vet ./internal/node/xray/...`、4 个 focused tests、`go test -count=1 ./...`；固定 Xray 26.7.28 / commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 合法配置 exit 0 + `Configuration OK.`、非法 JSON exit 23
+- 阻塞/待协作：无；冻结两参数接口不接收 caller context，未来若需调用方 cancellation 由 PM 另行裁决契约
+- 下一项：本 PR 仅交付 `N04-F01`；`N04-F09`、`N07-F03` 仍未启动
