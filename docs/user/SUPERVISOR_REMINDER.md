@@ -80,3 +80,5 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - 历史 Zcode 批次仍保留审计证据，但不再构成当前调度方式。正式 Codex 任务同样禁止增加无用测试、安全工程、空抽象或越过依赖门禁。
 - 所有 Role 对自己的 Docker/隔离开发环境拥有完整权限；缺少依赖、系统包、运行时、CLI 或普通权限时直接 root/`sudo -n` 修复并继续，不询问用户。Supervisor 每轮调度和验收都要回看“功能开发优先、快速上线、禁止钻安全牛角尖”红线，同时只做全局统管，不下沉代替 PM/Reviewer。
 - 用户只负责与 Supervisor 对话。严禁 Reviewer、PM、Worker 直接要求用户批准任务、工具、权限或实现方案；触发普通 approval 的路径应自行换用现有权限下的替代方式。只有产品方向或授权范围确需变化时，下级先报告 Supervisor，由 Supervisor 决定是否向用户提问。
+- 当前开发容器权限很高：能由 Supervisor 根据规则、代码、测试或 Reference 决定的事项直接批准，不把决定转交用户。仅当 Supervisor 也拿不准、现有 Reference/文档没有依据，并且确实需要产品方向或授权范围裁决时才询问用户。
+- 用户于 2026-08-08 临时允许 Supervisor 接手两个卡在批准界面的 Reviewer 工作；仅用于解除本次阻塞。后续继续严守 Supervisor 本职，不把临时接管扩张为常态 Reviewer/PM 实现工作。
