@@ -5,7 +5,7 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open 与 PR #53 PM00 transaction runner 均已合入 `main`
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner 与 PR #56 PM01 Node state DB open 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的首个 Wave 2 最小切片均已完成
 - Active Reviewer：无；Stage Reviewer 已选择 PM01 `N03-F01 OpenStateDB(path)` 为唯一下一切片，结论见 `REVIEW_2026-08-08_WAVE2_STAGE_N03_F01.md`
 - Active Worker：无
@@ -56,12 +56,13 @@
 - PM00 `C01-F05` 已通过 PR #49 以 merge commit `fb16e66` 合入 `main`：Controller DB Health 在同一固定连接核验 WAL、正数 busy timeout，并以事务内 `user_version` 读写探针证明可写后完整回滚；稳定错误码为 `controller.db_unhealthy`，保留 phase 与底层 cause。Worker issue #48 已关闭，tracking #17 保持开放；Supervisor 合并前 focused ×100、race、vet、全量测试以及合并后全量测试均通过。
 - PM00 `C00-F02` 已通过 PR #51 以 merge commit `632f94a` 合入 `main`：`OpenControllerDB` 设置 WAL，通过 DSN 为每个物理连接设置 busy timeout，再调用唯一 Health seam；任一步失败均关闭新 DB并返回保留 cause 的 `DB_OPEN_FAILED`。任务 issue #50 已完成，tracking #17 保持开放；Supervisor 合并前 focused ×100、race、全仓 vet/测试及合并后全量测试均通过。
 - PM00 `C01-F02` 已通过 PR #53 以 merge commit `9f94a44` 合入 `main`：统一 transaction runner 单次 begin，成功才 commit，错误与取消均 rollback，保留 callback/rollback/commit cause，panic rollback 后原值重抛，并记录唯一 `tx_id` 与耗时。Worker issue #52 已关闭，tracking #17 保持开放；Supervisor 合并前 focused ×100、race、全仓 vet/测试及合并后全量测试均通过。
+- PM01 `N03-F01` 已通过 PR #56 以 merge commit `b32eccc` 合入 `main`：Node 本地 SQLite 采用 WAL，DSN 对每个物理连接设置精确 5 秒 busy timeout，返回前在真实连接验证策略，失败关闭新 DB并保留 phase/path/cause。Worker issue #55 已关闭，tracking #21 保持开放；Supervisor 合并前 focused ×100、race、全仓 vet/测试及合并后全量测试均通过。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 从当前 `origin/main` 创建新的 PM01 Session，只启动单 Function `N03-F01 OpenStateDB(path)`；PM01 再创建一个新 Worker Session，完成并复核后退出本链；
+1. 创建阶段性 Reviewer，基于 N03-F01 已合入的真实 Node DB seam 重新评估单 Function `N03-F02 MigrateStateDB(db)` 的边界与优先级；
 2. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
 3. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
 4. 继续保持 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
@@ -69,7 +70,7 @@
 
 ## 真实未完成项
 
-- Controller migration composition/其余启动链、Node state DB/migration core、SSH transport、完整 Xray compiler、真实 Xray 运行时与 Node 自治验证；
+- Controller migration composition/其余启动链、Node state migration core、SSH transport、完整 Xray compiler、真实 Xray 运行时与 Node 自治验证；
 - Xray process wrapper 后续能力与其他 Reference 的按需 checkout。
 
 因此当前结论是：**Wave 1 首批能力已有可编译代码和验证，但 PM00/PM01/PM05 领域并未全部完成；Wave 2 只启动不依赖缺失基建的最小切片。**
