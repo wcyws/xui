@@ -30,6 +30,14 @@ SSHCredential{ID, Name, Kind, Username, EncryptedSecret, CreatedAt, UpdatedAt}
 - `internal/controller/httpapi/common.WriteAPIResult` 已能把任意 typed data 包进统一 JSON envelope；因此本切片能证明 PM02 DTO 可被 PM00 shared adapter消费，但不能声称尚缺的 C04-F08/C02-F73、router或真实 Controller process已完成。
 - 既有总量保持 **541 unique Functions / 1598 points / 645 unique active edges**。
 
+Fresh verification（草稿首轮 fixed head）：
+
+- `python3 docs/source/planning_v2.0/tools/audit_spec.py`：**22/22 checks passed**。
+- 在 `docs/source/planning_v2.0` 执行 `sha256sum -c ../../catalog/source_planning_v2.0.sha256`：**23/23 entries OK**。
+- 解析 active catalogs：ownership **541 rows / 541 unique IDs / 1598 points / 0 missing PM**；calls **645 rows / 645 unique edges / 0 missing endpoint**。
+- `go vet ./...` 与 `go test -count=1 ./...`：全仓通过。
+- `git diff --check`：通过；`git diff --name-status 90101cfc32d69b94c78357ba02bacf729c1f6e33...HEAD` 仅包含新增本文与修改 `docs/core/STATUS.md`，无产品代码、catalog或 PM 日常状态变更。
+
 ## 候选比较
 
 | 候选 | 当前真实 provider / 缺口 | 单 Worker价值与风险 | 裁决 |
@@ -120,6 +128,6 @@ C04-F05 合入后不自动延号。Supervisor/PM基于真实 main重新比较下
 
 ## Stage findings
 
-- 独立双轴复审结果在本 PR fixed head 完成后记录；所有 finding修复前不得标为 Ready。
+- 独立双轴首轮复审：Standards 1 项，指出 STATUS 在复审结果记录前提前宣称 Ready；Spec 1 项，指出 Stage 未落盘 fresh source/hash/catalog/diff/vet/test evidence。两项均在当前修复 commit纠正，fixed-head复审归零前不得标为 Ready。
 - 产品/ownership blocker：**0**；C04-F05 可按上述边界启动。
 - Reviewer 纠偏：未来真实 UI若证明 ID 必需，必须带 actual consumer evidence重新冻结 API；本轮不预埋未批准字段。
