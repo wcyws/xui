@@ -76,6 +76,27 @@ mismatch. Nil receiver and nil reader fail safely.
   focused `-count=100`, focused race, `go vet ./...`, full
   `go test -count=1 ./...`, and allowed/forbidden path audit.
 
+## PM fixed-head correction
+
+- P1 typed-nil reader regression was first run against the prior implementation
+  and produced the intended nil-pointer panic in the focused test:
+
+  ```text
+  $ go test -run '^TestBundleTargetValidator_ValidateBundleTargetTypedNilReaderFailsSafely$' -count=1 ./internal/node/deploy/...
+  panic: runtime error: invalid memory address or nil pointer dereference
+  ... (*typedNilPanickingMetaReader).GetMeta ... bundle_target.go:146
+  ```
+
+- The minimal fix uses nilable-kind reflection only at the existing reader
+  availability seam. Field validation still runs first; typed-nil readers now
+  return `CodeBundleTargetMetaReaderUnavailable` without invoking `GetMeta`.
+- P2 closed-DB integration now proves the validator retains the inner
+  `core.MetaRepository.GetMeta` `DomainError`, its underlying SQL cause, and
+  `errors.Is` reaches that cause without comparing error strings. The fake
+  reader cause also retains `errors.As` and `errors.Is(sql.ErrConnDone)`.
+- Correction GREEN focused set:
+  `go test -run '^(TestBundleTargetValidator_ValidateBundleTargetTypedNilReaderFailsSafely|TestBundleTargetValidator_ReaderErrorsRetainCauseAndNeverBecomeMismatch|TestBundleTargetValidator_MetaRepositoryIntegrationIsReadOnly)$' -count=1 ./internal/node/deploy/...` — pass.
+
 ## Changes and handoff
 
 - Production/tests: `internal/node/deploy/**` only.
