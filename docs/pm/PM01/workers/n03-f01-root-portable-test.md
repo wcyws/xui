@@ -1,6 +1,6 @@
 # Worker Task — N03-F01 Root-Portable Test Baseline
 
-- 状态：verified；等待唯一 Ready PR
+- 状态：verified；Ready PR #62 已创建，未合并
 - Role：PM01 Worker
 - Function ID：`N03-F01`
 - Worker issue：#61
@@ -33,8 +33,8 @@
 - `git diff --check`：相对基线 `d463a1246093c6de11c5a87abf73732c686a9cb7` 通过。
 - 允许路径审计：相对基线仅 `internal/node/state/core/state_test.go` 与本 note；无 production、PM01 README、Controller/migration/schema/repository、PM08、`go.mod`/`go.sum` 变更。
 - Function count：core Go function declarations 基线/HEAD 均为 54；无新增 Function ID。
-- commits：`51cbb69`（测试修复与初始 note），本 note evidence sync commit 待提交。
-- PR：待 push 后创建唯一 Ready PR，标题含 `[PM01][N03-F01]`，关联 `Closes #61` 与 tracking #21。
+- commits：`51cbb698c13a66cea3b35be48ecceb2e5e854ceb`（测试修复与初始 note）、`4a1f23d52fa6d6bc931d1bd1dc9a66a4c593e969`（evidence sync）；本次 PR/note 状态同步为当前分支最后一个 docs commit。
+- PR：[#62](https://github.com/wcyws/xui/pull/62)，标题 `[PM01][N03-F01] make OpenStateDB failure test root-portable`，Ready、OPEN、未合并；正文关联 `Closes #61` 与 tracking #21。
 - 限制/技术债：仅修复测试 portability baseline；不改 production 行为；fd 检查沿用现有 Linux `/proc` 语义，非 Linux 会由既有 helper 跳过。
 
 不修改 PM01 README。完成后向 PM 返回 branch、commits、PR、实际 diff paths、验证证据、风险与剩余限制。
