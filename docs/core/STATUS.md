@@ -1,13 +1,14 @@
 # XUI 当前状态
 
 - 活动文档版本：v3.6 P0 架构裁决落地版
-- 更新时间：2026-08-07
-- 当前阶段：首批 Zcode 实现与评审已合并，进入 Wave 1 Controller 基础
+- 更新时间：2026-08-08
+- 当前阶段：Wave 1 三个返回 PR 进入正式 Codex Reviewer 并行复核
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PM16 Web Foundation 与 PM07 Bundle contract 已合入 `main`
-- Active PM：无；PM00、PM01、PM05 三项已解除门禁，等待用户并发投放 Zcode
-- Active Worker：无；待启动 Issue #23、#24、#25
+- 产品代码：PM16 Web Foundation、PM07 Bundle contract 与 PM00 common result/error 已合入 `main`；PR #29、#30、#31 待评审
+- Active PM：PM00、PM05、PM01 的实现已分别返回 PR #29、#30、#31，当前等待 Reviewer 结论
+- Active Reviewer：PR #29（`019fdec4-890b-7202-91c0-84005e61ca4d`）、PR #30（`019fdec4-8cea-7750-8923-fcae83f3625d`）、PR #31（`019fdec4-89fa-7751-be3f-5a11390d9d66`）各有一个独立正式 Codex Reviewer Session
+- Active Worker：无
 - Reference 源码：尚未拉取；`reference_projects/` 仅有占位文件
 
 ## 已完成
@@ -37,15 +38,17 @@
 - 用户要求下一批优先交给 Zcode 承担耗 token/耗时但不需要复杂架构推理的有效工作。已准备 PR #19 Reviewer 提示词；通过后并发 PM00 C02-F02/F03/F04、PM01 N00-F01..F06、PM05 C11-F01/F02/F03/F05，三个任务路径隔离，预计总工作量超过 8 小时。
 - 用户再次确认所有 Role 对各自 Docker/隔离开发环境拥有完整权限：缺少依赖、包、工具或权限时直接以 root 安装处理，不询问用户。功能开发、快速上线和鲁棒性优先，禁止在安全专项、攻击防御、权限治理或非核心最优方案上浪费时间；Supervisor 必须持续回看该红线并保持全局职责边界。
 - PM00 PR #19 已通过独立 Zcode Review：APPROVE，无 Blocker/Important；build、vet、tests、consumer probe 和依赖边界通过。PR 已合入 `main`（merge commit `abc7047`），远端任务分支已自动回收，Issue #23/#24/#25 启动门禁已解除。
+- 用户于 2026-08-08 明确结束 Zcode 参与。后续由 Supervisor 按正式 Codex Reviewer/PM/Worker 层级自行安排，除非用户再次明确启用 Zcode。
+- Supervisor 已为 PR #29、#30、#31 分别创建新的正式 Reviewer Session；三项并行评审，不创建评审分支，也不由 Reviewer 实现修复。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 同时启动 Issue #23、#24、#25 对应的三个 Zcode 实现 Session；
-2. 三个 Session 必须分别从 merge commit `abc7047` 之后的最新 `main` 创建唯一任务分支；
-3. 每个实现返回后分别使用新的 Zcode Reviewer Session，评审直接落在原 PR，不创建评审分支；
-4. 继续遵守最多 8 个 Zcode Session、PM 路径隔离和单 PM 单 Active Worker。
+1. 等待 PR #29、#30、#31 三个正式 Reviewer 的独立结论与验证证据；
+2. 无阻塞项的 PR 由 Supervisor 核验证据后合并，并在同轮回收任务分支和干净 worktree；
+3. 有 Blocker/Important 的 PR 由 Supervisor 新建对应 PM Session，PM 再创建 Worker Session 完成修复，Reviewer 不代写实现；
+4. 本批收敛后再按依赖、路径隔离和 2–3 个 PM 并发上限安排下一批正式 Codex PM。
 
 ## 真实未完成项
 
