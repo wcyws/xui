@@ -7,7 +7,7 @@
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair 与 PR #64 PM08 Bundle target validation 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的当前 Wave 2 最小切片均已完成
-- Active Reviewer：无；PM08 `N08-F02` 已完成，下一切片需由新的阶段性 Reviewer 基于当前 `main` 重新比较并冻结
+- Active Reviewer：无；下一切片已由 Stage Reviewer 唯一冻结为 PM01 `N03-F05 SetMeta(key, value)`，结论见 `REVIEW_2026-08-08_WAVE2_STAGE_N03_F05.md`
 - Active Worker：无
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -66,11 +66,12 @@
 
 ## 下一步
 
-1. 启动一个新的阶段性 Reviewer Session，基于已包含 PR #64 的真实 `main` 比较 PM01/PM03/PM06/PM08 等候选，只冻结一个下一 Function；不得机械续做相邻 N08 Function；
-2. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
-3. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
-4. 继续保持 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
-5. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
+1. 启动唯一正式 PM01 Session 实现 `N03-F05 SetMeta(key, value)`；严格保持 generic repository seam，不 hardcode/seed `node.id`，不顺带修复 `N00-F01`；
+2. `N03-F05` 合入后优先重新裁决既有 `N00-F01 InitNode(config)` 的 Node ID/state DB/default meta 契约欠账；不得把 repository 完成误报为 `node.id` 生产链完成；
+3. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
+4. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
+5. 继续保持 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
+6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
 
 ## 真实未完成项
 
