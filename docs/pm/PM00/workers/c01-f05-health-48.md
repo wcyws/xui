@@ -14,10 +14,11 @@
 
 ## Worker 状态
 
-- 状态：Completed — ready for PM review
+- 状态：Accepted — Standards/Spec final review 0 findings
 - 分支：`codex/pm00-c01-f05-health-48`
-- Worker commit：最终 commit SHA 在 Worker 完成回报中提供；PM 可直接 cherry-pick
-- PR：未创建（按任务约束）
+- Worker commits：`45a5aa56f86629a11cd8a0f0c58bb1714f8c7813`，finding 修正 `c71bbba582b19d20205ea8d5c9c93e38aed111e6`
+- PM commits：实现 `22757e4`，finding 修正 `01384d9`
+- PR：待 PM 创建 Ready PR
 
 ## 实现与边界
 
@@ -36,3 +37,4 @@
 - `go test ./internal/controller/store/core -count=1` 与 `go test -count=1 ./...` 通过。
 - 回归覆盖 cause 本身为其他 `DomainError` 时外层仍保持 `controller.db_unhealthy`，且 `errors.Is/As` 可观察 inner cause。
 - 测试覆盖 WAL/busy timeout happy path、重开库、schema/business data 无残留、非 WAL、零 timeout、只读、已关闭 DB、nil 输入及取消/超时 context 不触发探针。
+- PM 最终复评：Standards 0 findings；Spec 0 findings。
