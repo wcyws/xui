@@ -5,7 +5,7 @@ managed_by: REVIEWER
 repositories:
 - id: xray-core
   repository: XTLS/Xray-core
-  local_path: reference_projects/XTLS__Xray-core
+  local_path: reference_projects/Xray-core
   classification:
   - authority
   - xray_semantics
@@ -26,11 +26,11 @@ repositories:
   excluded_scope:
   - panel business behavior
   clone_when: an active function needs source-level Xray semantics
-  pinned_ref: null
-  pinned_commit: null
+  pinned_ref: v26.7.28
+  pinned_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
   license: null
-  checkout_status: not_cloned
-  last_verified: null
+  checkout_status: checked_out_detached
+  last_verified: '2026-08-08'
   verification:
     verified_at: '2026-08-06'
     archived: false
