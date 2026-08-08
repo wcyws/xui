@@ -93,8 +93,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已通过 PR #58 以 merge commit `a22a47d` 合入 `main`；N03-F04 已完成 Worker 实现、PM 双轴审查与现场验收，等待 Ready PR
-- 当前任务：`N03-F04 GetMeta(key)`（2 points）已验收，Worker issue #59，Tracks PM01 #21；冻结接口、实现交接与 PM 验收证据见 [`workers/n03-f04-get-meta.md`](workers/n03-f04-get-meta.md)
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已通过 PR #58 以 merge commit `a22a47d` 合入 `main`；N03-F04 已完成 Worker 实现、PM 双轴审查与现场验收，Ready PR #60 已开放且未 merge
+- 当前任务：`N03-F04 GetMeta(key)`（2 points）已验收，Ready PR #60，Closes Worker issue #59 / Tracks PM01 #21；冻结接口、实现交接与 PM 验收证据见 [`workers/n03-f04-get-meta.md`](workers/n03-f04-get-meta.md)
 - Active Worker：无；N03-F04 唯一正式 Worker 已在 fixed HEAD `ae7f8ec` clean/detached 后停止，PM 按序 cherry-pick 为 `5449efb` / `3c9a57d` / `2a56862`；不启动 N03-F03/F05 或其他 Function
 - Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实，本切片只记录差异、不修改 catalog
 - 已完成能力：
@@ -121,4 +121,4 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 已实现 N00 六个 Function、N03-F01 OpenStateDB、N03-F02 MigrateStateDB 与 N03-F04 GetMeta；未启动 N01 Agent 生命周期、N02 UDS、N03-F03/F05、SetMeta 或任何领域 migration/schema。
   - unit 默认 service user 为 `xui` 但本任务不创建该系统用户；daemon-reload 注入但不在单元测试操作真实 systemd。
   - 无新增 Go 第三方依赖；新增 Go 1.25.0 工具链（官方 tarball）。
-- 建议下一项：等待 N03-F04 Ready PR review/merge；本 PM 不推进 N03-F03/F05、RunAgent 或其他 Function。
+- 建议下一项：等待 N03-F04 Ready PR #60 review/merge；本 PM 不推进 N03-F03/F05、RunAgent 或其他 Function。

@@ -55,7 +55,7 @@ Worker 使用独立正式 task，`gpt-5.6-luna` / max，project worktree 完全�
 - PM baseline：`b4b7b728221aca7ca514b4ab53b15c6cd0d55548`（包含 PR #58 merge `a22a47d`）。
 - Worker issue：#59。
 - PM tracking：#21。
-- 实现：Worker 与 PM 验收均已完成；等待 Ready PR review/merge。
+- 实现：Worker 与 PM 验收均已完成；Ready PR #60 已开放，等待 review/merge。
 
 ## Worker handoff
 
@@ -104,3 +104,4 @@ Worker 使用独立正式 task，`gpt-5.6-luna` / max，project worktree 完全�
 - PM fresh `go vet ./...` 与 `go test -count=1 ./...`：通过。
 - 允许路径审计仅有 `internal/node/state/core/meta.go`、`meta_test.go`、本 Worker 文档与 PM01 README；禁止路径为零；production `meta.go` 不含写 SQL、migration、open 或 close。
 - 结论：N03-F04 契约已满足；F01/F02 仍是唯一 open/migration seam；N03-F03/F05 与其他 Function 未启动。
+- 发布：Ready、非 Draft PR #60；`Closes #59` / `Tracks #21`；PM 未 merge。
