@@ -92,11 +92,16 @@ enable/start, layout or unit semantic changes, or any Reference checkout.
   `detect -> dirs -> open -> migrate -> repo -> get/set -> close -> agent ->
   units` order; and the unused `wantAgent`/`wantUnits` table fields are gone.
   These are code/review heads, not a self-referential moving “current head”.
-- Fresh verification after the correction:
-  - focused install contract `go test -run '^TestBootstrapper_InitNode_' -count=100 ./internal/node/install`: PASS (14.068s);
-  - focused CLI contract `go test -run '^(TestRun_|TestRealCLI_)' -count=100 ./cmd/xnode`: PASS (59.534s);
-  - focused install/CLI race: PASS (`1.300s` / `1.600s`);
-  - real CLI integration `TestRealCLI_InitJSONPersistsIdentityAndRejectsDifferentID`: PASS (0.566s);
+- Second review: fixed review head `c61d96fe85f680457484161e9088d07568bc9448`
+  identified one Standards judgement call: `stateTestMeta.getCall` and its
+  `GetMeta` append were never read because `events` already asserts exact key
+  and order. They were removed at code head
+  `750cf4d8c94bcb32dd589f6c14d7f7e3663b8a46`; no production behavior changed.
+- Fresh verification after the second review correction:
+  - focused install contract `go test -run '^TestBootstrapper_InitNode_' -count=100 ./internal/node/install`: PASS (14.123s);
+  - focused CLI contract `go test -run '^(TestRun_|TestRealCLI_)' -count=100 ./cmd/xnode`: PASS (59.282s);
+  - focused install/CLI race: PASS (`1.325s` / `1.654s`);
+  - real CLI integration `TestRealCLI_InitJSONPersistsIdentityAndRejectsDifferentID`: PASS (0.594s);
   - `go vet ./...`: PASS;
   - `go test -count=1 ./...`: PASS (all packages);
   - `gofmt -l cmd/xnode internal/node/install internal/node/state/core`: empty;
@@ -110,8 +115,9 @@ enable/start, layout or unit semantic changes, or any Reference checkout.
 - Diff from the frozen baseline contains only the allowed PM01 paths; catalog
   count/points remain `541 / 1598`.
 - Ready PR: [#70](https://github.com/wcyws/xui/pull/70), non-Draft/OPEN against
-  `main`; review head `b52fb80` and corrected code head `7c14d93` remain the
-  durable review anchors on this same branch/PR.
+  `main`; first review head `b52fb80` → code head `7c14d93`, and second review
+  head `c61d96f` → code head `750cf4d` remain the durable review anchors on
+  this same branch/PR.
 - Remaining gates: PM/Supervisor handoff only. Do not merge or start another
   Function. The real
   production CLI evidence is the condition that releases the N08-F02 `node.id`
