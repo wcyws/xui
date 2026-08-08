@@ -14,8 +14,24 @@
 
 ## Worker 状态
 
-- 状态：Active
-- 分支：`codex/pm00-c01-f05-health`
-- Worker commit：待完成
-- PR：待创建
+- 状态：Completed — ready for PM review
+- 分支：`codex/pm00-c01-f05-health-48`
+- Worker commit：最终 commit SHA 在 Worker 完成回报中提供；PM 可直接 cherry-pick
+- PR：未创建（按任务约束）
 
+## 实现与边界
+
+- `DBHealth`、`HealthChecker`、`NewHealthChecker` 和 `Health(ctx)` 均位于 `internal/controller/store/core/health.go`。
+- `Health(ctx)` 只使用注入的 `*sql.DB`，在同一个保留 `*sql.Conn` 上依次完成 ping、`PRAGMA journal_mode`、`PRAGMA busy_timeout` 和可回滚的主库读写探针。
+- 成功条件固定为 `Ready=true`、`JournalMode=wal`、`BusyTimeoutMS>0` 且读写探针成功；探针在事务中写入/读取 `user_version` 后 defer rollback，不创建表、不触碰 `schema_migrations` 或业务数据。
+- 所有失败使用 `controller.db_unhealthy`，并携带 `phase=ping|journal_mode|busy_timeout|read_write`；原始 cause 保留，取消/超时可由 `errors.Is` 观察。
+- 未引入全局 DB、单例、重试、监控、Dashboard adapter、迁移或依赖变更。
+
+## 验证证据
+
+- TDD focused RED：实现缺失时 `go test ./internal/controller/store/core -run 'TestHealthChecker' -count=1` 因缺少公开 seam 编译失败。
+- TDD GREEN：同一 focused test 通过；重复 `-count=100` 通过。
+- `go test -race ./internal/controller/store/core -run 'TestHealthChecker' -count=1` 通过。
+- `go vet ./internal/controller/store/core` 通过。
+- `go test ./internal/controller/store/core -count=1` 与 `go test -count=1 ./...` 通过。
+- 测试覆盖 WAL/busy timeout happy path、重开库、schema/business data 无残留、非 WAL、零 timeout、只读、已关闭 DB、nil 输入及取消/超时 context 不触发探针。
