@@ -529,18 +529,16 @@ func (h *stateTestHandle) Close() error {
 }
 
 type stateTestMeta struct {
-	events  *[]string
-	values  map[string]string
-	getErr  error
-	setErr  error
-	getCall []string
+	events *[]string
+	values map[string]string
+	getErr error
+	setErr error
 }
 
 func (m *stateTestMeta) GetMeta(key string) (string, error) {
 	if m.events != nil {
 		*m.events = append(*m.events, "get:"+key)
 	}
-	m.getCall = append(m.getCall, key)
 	if m.getErr != nil {
 		return "", m.getErr
 	}
