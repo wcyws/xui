@@ -95,8 +95,7 @@ func TestCredentialRepositoryGetUsesRealCreateReopenAndDoesNotWrite(t *testing.T
 }
 
 func TestCredentialRepositoryGetReturnsIndependentCiphertextBytes(t *testing.T) {
-	db, _ := openCredentialDB(t)
-	defer db.Close()
+	db, path := openCredentialDB(t)
 	input := credentials.SSHCredential{
 		ID:              "credential-get-bytes",
 		Name:            "bytes",
@@ -122,6 +121,21 @@ func TestCredentialRepositoryGetReturnsIndependentCiphertextBytes(t *testing.T) 
 	}
 	if &first.EncryptedSecret[0] == &second.EncryptedSecret[0] {
 		t.Fatal("successive Get() ciphertext slices share backing array")
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB before ciphertext reopen: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB for ciphertext isolation: %v", err)
+	}
+	defer reopened.Close()
+	third, err := storecredentials.NewRepository(reopened, nil).Get(context.Background(), input.ID)
+	if err != nil {
+		t.Fatalf("reopened Get() error = %v", err)
+	}
+	if !bytesEqual(third.EncryptedSecret, input.EncryptedSecret) {
+		t.Fatalf("reopened Get() ciphertext = %x, want %x", third.EncryptedSecret, input.EncryptedSecret)
 	}
 }
 
@@ -233,10 +247,55 @@ func TestCredentialRepositoryGetPreCanceledAndClosedDBFailures(t *testing.T) {
 	if !reflect.DeepEqual(got, credentials.SSHCredential{}) {
 		t.Fatalf("closed DB Get() entity = %#v, want zero", got)
 	}
+	var closedDomainErr *derrors.DomainError
+	if !errors.As(err, &closedDomainErr) || closedDomainErr.Err == nil {
+		t.Fatalf("closed DB error = %v, want concrete wrapped cause", err)
+	}
+	if closedDomainErr.Err.Error() != "sql: database is closed" {
+		t.Fatalf("closed DB cause = %q, want %q", closedDomainErr.Err, "sql: database is closed")
+	}
 	for _, secret := range []string{"ciphertext-secret", "private-key", "root"} {
 		if strings.Contains(err.Error(), secret) {
 			t.Fatalf("closed DB error leaks %q: %q", secret, err)
 		}
+	}
+}
+
+func TestCredentialRepositoryGetScanFailureAfterRealCreatePreservesCauseAndNoWrite(t *testing.T) {
+	db, _ := openCredentialDB(t)
+	defer db.Close()
+	input := credentials.SSHCredential{
+		ID:              "credential-get-scan-failure",
+		Name:            "scan failure",
+		Kind:            credentials.CredentialKindPassword,
+		Username:        "root",
+		EncryptedSecret: []byte("scan-ciphertext"),
+	}
+	if _, err := storecredentials.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), input); err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+	if _, err := db.Exec("ALTER TABLE ssh_credentials RENAME TO ssh_credentials_rows"); err != nil {
+		t.Fatalf("scan failure fixture rename: %v", err)
+	}
+	if _, err := db.Exec("CREATE VIEW ssh_credentials AS SELECT id, NULL AS name, kind, username, encrypted_secret, created_at, updated_at FROM ssh_credentials_rows"); err != nil {
+		t.Fatalf("scan failure fixture view: %v", err)
+	}
+	before := snapshotCredentialDB(t, db)
+	got, err := storecredentials.NewRepository(db, nil).Get(context.Background(), input.ID)
+	assertGetError(t, err, storecredentials.CodeCredentialRepoGetFailed, "query", input.ID, nil)
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) || domainErr.Err == nil {
+		t.Fatalf("scan error = %v, want concrete wrapped cause", err)
+	}
+	if !strings.Contains(domainErr.Err.Error(), "converting NULL to string is unsupported") {
+		t.Fatalf("scan cause = %q, want conversion diagnostic", domainErr.Err)
+	}
+	if !reflect.DeepEqual(got, credentials.SSHCredential{}) {
+		t.Fatalf("scan failure entity = %#v, want zero", got)
+	}
+	after := snapshotCredentialDB(t, db)
+	if !reflect.DeepEqual(after, before) {
+		t.Fatalf("scan failure Get() changed database snapshot:\nbefore=%#v\nafter=%#v", before, after)
 	}
 }
 
@@ -325,7 +384,7 @@ type credentialDBSnapshot struct {
 func snapshotCredentialDB(t *testing.T, db *sql.DB) credentialDBSnapshot {
 	t.Helper()
 	snapshot := credentialDBSnapshot{}
-	rows, err := db.Query(`SELECT type, name, tbl_name, COALESCE(sql, '') FROM sqlite_master WHERE name IN ('schema_migrations', 'ssh_credentials') ORDER BY type, name`)
+	rows, err := db.Query(`SELECT type, name, tbl_name, COALESCE(sql, '') FROM sqlite_master ORDER BY type, name`)
 	if err != nil {
 		t.Fatalf("snapshot sqlite_master: %v", err)
 	}
@@ -369,18 +428,17 @@ func snapshotCredentialDB(t *testing.T, db *sql.DB) credentialDBSnapshot {
 	if err := db.QueryRow(`SELECT COUNT(*) FROM ssh_credentials`).Scan(&snapshot.RowCount); err != nil {
 		t.Fatalf("snapshot credential row count: %v", err)
 	}
-	rows, err = db.Query(`SELECT id, name, kind, username, encrypted_secret, created_at, updated_at FROM ssh_credentials ORDER BY id`)
+	rows, err = db.Query(`SELECT quote(id), quote(name), quote(kind), quote(username), typeof(encrypted_secret), quote(encrypted_secret), quote(created_at), quote(updated_at) FROM ssh_credentials ORDER BY id`)
 	if err != nil {
 		t.Fatalf("snapshot credentials: %v", err)
 	}
 	for rows.Next() {
-		var id, name, kind, username, createdAt, updatedAt string
-		var encrypted []byte
-		if err := rows.Scan(&id, &name, &kind, &username, &encrypted, &createdAt, &updatedAt); err != nil {
+		var id, name, kind, username, encryptedType, encryptedLiteral, createdAt, updatedAt string
+		if err := rows.Scan(&id, &name, &kind, &username, &encryptedType, &encryptedLiteral, &createdAt, &updatedAt); err != nil {
 			rows.Close()
 			t.Fatalf("scan credential snapshot: %v", err)
 		}
-		snapshot.Credentials = append(snapshot.Credentials, fmt.Sprintf("%s|%s|%s|%s|%x|%s|%s", id, name, kind, username, encrypted, createdAt, updatedAt))
+		snapshot.Credentials = append(snapshot.Credentials, fmt.Sprintf("%s|%s|%s|%s|%s|%s|%s|%s", id, name, kind, username, encryptedType, encryptedLiteral, createdAt, updatedAt))
 	}
 	if err := rows.Err(); err != nil {
 		rows.Close()
