@@ -93,10 +93,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已通过 PR #58 合入 `main`；N03-F04 已通过 PR #60 以 merge commit `392b075` 合入 `main`；N03-F01 root-portable test 基线维护已由 PM 验收并以 PR #62 合入 `main`（merge commit `0cae142645ca614fe9a629f166780a06d3380f0a`），Function 完成数不变；N03-F05 Worker correction 已在分支 `pm01/n03-f05-set-meta-66` 完成，Ready PR #67 待 PM/Supervisor 处理
-- 当前任务：N03-F05 `SetMeta(key, value)`（issue #66）已在固定代码 head `ca6ab85` 完成 PM findings correction；补齐 rejected insert/no-row 原子性证据，任务证据见 [`workers/n03-f05-set-meta.md`](workers/n03-f05-set-meta.md)
-- Active Worker：无；N03-F05 formal Worker 已在 handoff 后停止，分支 `pm01/n03-f05-set-meta-66` 的 Ready PR #67 保持 OPEN、非 Draft 且未合并；不启动 N03-F03 或其他 Function
-- Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实，本切片只记录差异、不修改 catalog
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01/F02/F04/F05 已分别通过 PR #56/#58/#60/#67 合入；N03-F01 root-portable test 基线维护已通过 PR #62 合入且 Function 完成数不变
+- 当前任务：无；Stage Reviewer 已选择既有 N00-F01 的 Node ID/state DB/default meta 合同补正作为唯一下一切片，详见 [`../../core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md`](../../core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md)
+- Active Worker：无；PR #67 已合入并回收。后续 N00-F01 correction 仍计同一个已完成 Function，不增加 Function 数或 points；不得并发启动 N03-F03 或其他 Function
+- Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实；Stage Reviewer 仅为 N00-F01 补入 N03-F01/F02/F04/F05 四条生产编排边，不改变 Function ownership/count/points
 - 已完成能力：
   - `internal/node/state/core`：`OpenStateDB(path)` 打开 Node 本地 SQLite，DSN 对每个物理连接设置精确 5 秒 busy timeout，返回前在真实连接上建立并验证 WAL/timeout；失败关闭新 DB并返回 `node.db_open_failed`（含 phase/path/cause），成功记录 `NODE_DB_OPEN`；不运行 migration、不创建 schema。
   - `internal/node/state/core` + `migrations/node/core`：`MigrateStateDB(db)` 作为唯一 Node migration runner，v1 `create_node_meta` 只创建 Node 自有 `schema_migrations` 与 `node_meta`；definitions 写前校验，单项 schema/version record 同事务，重跑幂等，version/name 冲突稳定失败，nil/closed DB 保留 cause；与 Controller metadata/runner 完全独立。
@@ -123,4 +123,4 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - PR #62 已合入 `main`；其改动仅将 N03-F01 失败清理测试改为 root/普通用户均真实失败的 SQLite `mode=ro` 输入并加强精确 context 断言，无 production 行为、schema、migration、repository 或 Function 计数变化。
   - unit 默认 service user 为 `xui` 但本任务不创建该系统用户；daemon-reload 注入但不在单元测试操作真实 systemd。
   - 无新增 Go 第三方依赖；新增 Go 1.25.0 工具链（官方 tarball）。
-- 建议下一项：先由 PM 在同一 N03-F05 Worker/PR 上完成现场复核并交 Supervisor 处理 Ready PR；在该生命周期结束前不启动 N03-F03 或其他 Function。N03-F05 不代表 `node.id` production writer 已完成。
+- 建议下一项：按 Stage 裁决只启动既有 N00-F01 correction，使生产 `InitNode` 消费 Open/Migrate/Meta 并由真实 `xnode init --json` 写入 exact `node.id`；N03-F05 本身不代表 production writer 已完成。

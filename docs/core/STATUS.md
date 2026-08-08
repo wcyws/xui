@@ -1,13 +1,13 @@
 # XUI 当前状态
 
 - 活动文档版本：v3.6 P0 架构裁决落地版
-- 更新时间：2026-08-08
+- 更新时间：2026-08-09
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation 与 PR #67 PM01 Meta write repository 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的当前 Wave 2 最小切片均已完成
-- Active Reviewer：无；PM01 `N03-F05` 已完成，下一切片需优先重新裁决既有 `N00-F01 InitNode(config)` 的 Node ID/state DB/default meta 契约欠账
+- Active Reviewer：无；Stage Reviewer 已裁决唯一下一切片为 PM01 既有 `N00-F01 InitNode(config)` 合同补正，冻结 Node ID/state DB/default meta 与 `xnode init --json` provider seam
 - Active Worker：无
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -19,7 +19,7 @@
 - 四角色 Skill；
 - 18 个领域 PM 工作包；
 - 541 个 Function ID 唯一 ownership；
-- 641 条活动调用边；
+- 645 条活动调用边（原始 641 条保留，另有 4 条 N00-F01 生产编排边）；
 - Wave 和端到端产品链；
 - 7 个 Reference 的功能映射和 Manifest；
 - 原始 v2.0 规划逐文件保全；
@@ -67,8 +67,8 @@
 
 ## 下一步
 
-1. 启动新的阶段性 Reviewer，优先核验并冻结既有 `N00-F01 InitNode(config)` 的 Node ID/state DB/default meta 契约补全边界，同时比较是否存在更高优先且已就绪的主链候选；
-2. 不得把 `N03-F05` repository 完成误报为 `node.id` 生产链完成；只有生产 `InitNode` 实际消费 Open/Migrate/SetMeta 并通过真实 CLI/lifecycle 验证后才能解除 N08-F02 blocker；
+1. 从当前 `main` 启动唯一 PM01 `N00-F01 InitNode(config)` 合同补正；按 [`REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md`](REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md) 冻结既有 CLI 兼容、exact `node.id`、state DB lifecycle、失败恢复和真实 CLI 验收；
+2. 该 Function 已随 PR #31 计入完成，本修复不得重复增加完成 Function 数或 points；不得把 `N03-F05` generic repository 误报为 production writer；
 3. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
 4. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
 5. 继续保持 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
@@ -76,7 +76,7 @@
 
 ## 真实未完成项
 
-- Controller migration composition/其余启动链、Node Meta 写入与领域 state migrations、SSH transport、完整 Xray compiler、真实 Xray 运行时与 Node 自治验证；
+- Controller migration composition/其余启动链、Node `node.id` production initialization 与领域 state migrations、SSH transport、完整 Xray compiler、真实 Xray 运行时与 Node 自治验证；
 - Xray process wrapper 后续能力与其他 Reference 的按需 checkout。
 
 因此当前结论是：**Wave 1 首批能力已有可编译代码和验证，但 PM00/PM01/PM05 领域并未全部完成；Wave 2 只启动不依赖缺失基建的最小切片。**
