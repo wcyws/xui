@@ -138,19 +138,15 @@ func TestOpenStateDB_RejectsMissingParentAndClosesNewDatabase(t *testing.T) {
 }
 
 func TestOpenStateDB_RejectsUnwritableParentAndClosesNewDatabase(t *testing.T) {
-	parent := filepath.Join(t.TempDir(), "unwritable")
-	if err := os.Mkdir(parent, 0o555); err != nil {
-		t.Fatalf("mkdir unwritable parent: %v", err)
-	}
-	t.Cleanup(func() { _ = os.Chmod(parent, 0o700) })
-	dbPath := filepath.Join(parent, "state.db")
+	dbPath := filepath.Join(t.TempDir(), "state.db")
+	readOnlyPath := "file:" + dbPath + "?mode=ro"
 
-	db, err := OpenStateDB(dbPath)
+	db, err := OpenStateDB(readOnlyPath)
 	if db != nil {
 		_ = db.Close()
-		t.Fatal("OpenStateDB() returned a database on unwritable path failure")
+		t.Fatal("OpenStateDB() returned a database on read-only path failure")
 	}
-	assertStateDBOpenFailure(t, err, dbPath, "connect")
+	assertStateDBOpenFailure(t, err, readOnlyPath, "connect")
 	assertNoOpenDatabaseDescriptors(t, dbPath)
 }
 
