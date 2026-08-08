@@ -7,7 +7,7 @@
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider 与 PR #43 PM08 Xray TestConfig tracer 均已合入 `main`
 - Active PM：无；PM02 与 PM08 的首个 Wave 2 最小切片均已完成
-- Active Reviewer：无；Wave 2 首批依赖复核已完成，结论发布后 Reviewer 退出
+- Active Reviewer：无；Wave 2 下一切片复核已完成，结论发布后 Reviewer 退出
 - Active Worker：无
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -57,10 +57,10 @@
 
 ## 下一步
 
-1. 创建阶段性 Reviewer，从当前 `main` 重新选择下一个不依赖缺失 Store/State 基建的单 Function 或最小内聚任务；
-2. 按 Reviewer 结论只启动一条新的 PM/Worker 链，并继续复用现有 PM tracking issue 或建立明确的新 Worker issue；
+1. 唯一启动 PM00 `C01-F01 Migrate(ctx)`，先冻结 Controller SQLite migration core；任务契约见 [`REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md`](REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md)；
+2. 只启动这一条 PM/Worker 链，并继续复用 PM00 tracking #17、为 `C01-F01` 建立明确的新 Worker issue；
 3. 继续保持 Supervisor + 当前 Reviewer，或 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
-4. Repository 类任务必须先由其 provider 补齐 Controller SQLite core 或 Node state DB/migration core，不让 PM02、PM04、PM17、PM08 并发发明四套 DB 基建。
+4. `C01-F01` 合并后再复核 PM00 `C01-F02`/Controller open、PM01 Node state core、PM03 SSH 与 PM08 process wrapper；PM02、PM04、PM17、PM08 仍不得自行发明 DB core 或 migration runner。
 
 ## 真实未完成项
 
