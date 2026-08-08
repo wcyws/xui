@@ -101,8 +101,26 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：无
-- 建议第一项：`C04-F06`
+- 状态：已启动；首个最小 provider 任务已完成正式 Review remediation，等待合并
+- PM tracking：GitHub #38
+- 当前任务：GitHub #39 — C04-F06 `SecretCodec.Encode` + C04-F07
+  `SecretCodec.Decode`
+- Active Worker Session：`019fdfb1-9e1f-7883-ad59-75ab14a08487`（已完成）
+- Active branch：`pm02/c04-f06-f07-secret-codec`
+- Active PR：GitHub #40（Open；Ready for review；不得由本任务合并）
+- 已完成能力：标准库 AES-256-GCM 的版本化 secret 编解码；wrong-key、篡改和
+  非法输入返回稳定、可定位且不携带敏感材料的 domain error；nil/空 secret 明确拒绝。
+- 已冻结下游边界：`CredentialRef{ID string}` 与
+  `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`。后续 C04-F04
+  负责读取 Credential Repository 并解密；PM03 C05-F02/C05-F01 只消费内存
+  `AuthMaterial`，不得直接读取 Repository、持久化或记录明文材料。
+- 完成证据：`gofmt -l internal/controller/credentials` 无输出；
+  `git diff --check`、`go vet ./internal/controller/credentials/...`、
+  `go test -count=1 ./internal/controller/credentials/...`、
+  `go test -count=1 ./...` 全部通过。
+- Review remediation：Review 4888172560 指出的 Worker/PM 路径表述与 PR 状态已
+  对齐；public seam 回归覆盖截断、未知版本、随机源失败、零值 Decode、Encode/Decode
+  输入不变性及 Decode 独立输出，生产 API 与算法未改。
+- Reference：未使用；标准库、catalog 与 PM00 errors/result contracts 足够。
+- 阻塞/待协作：无；PR 合并前保持本 PM 不启动第二个 Worker。
+- 后续候选：PR 合并后再按依赖选择 C04-F05 或 C01-F57，不在本任务扩张。
