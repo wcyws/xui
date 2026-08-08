@@ -91,5 +91,6 @@ entrypoint 及 C03-F06/C05-F02 真实 production callers 仍是 remaining work�
 
 Supervisor fixed-head review `08b3f1b17ca23bb643c83b3569f874cc549dd03c` found one
 P2 documentation-truth issue: PM02 README used future tense for the already-delivered
-C04-F04 Repository Get + Decode seam. This remediation updates that README only; no
-product or test files and no prior verification evidence are changed.
+C04-F04 Repository Get + Decode seam. The README carries the product-truth correction;
+the Worker note records this review chronology. No product or test files and no prior
+verification evidence are changed.
