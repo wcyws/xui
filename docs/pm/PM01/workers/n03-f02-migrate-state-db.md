@@ -133,4 +133,4 @@ migrations/node/core/metadata.go
 - PM fresh verification：`gofmt -l internal/node/state/core/*.go migrations/node/core/*.go` 无输出；`git diff --check` 通过；focused ×100、focused race、`go vet ./...`、`go test -count=1 ./...` 全通过。
 - 允许路径审计：相对 `18b1cae` 仅修改 `internal/node/state/core/**`、`migrations/node/core/**` 与 `docs/pm/PM01/**`；未修改 Controller、Node 领域 state/migrations、agent/xray、go.mod/sum 或相邻 Function。
 - 未实现：N03-F03/F04/F05、RunAgent、GetMeta/SetMeta、默认数据与 slots/traffic/certificate/event/task 表；不自动启动后续函数。
-- GitHub：Worker issue #57 由后续 PR 合并时关闭，PM tracking #21 保持开放；PM 只创建 Ready PR，不合并。
+- GitHub：非 Draft Ready PR #58 已创建；Worker issue #57 由 PR 合并时关闭，PM tracking #21 保持开放；PM 不合并。

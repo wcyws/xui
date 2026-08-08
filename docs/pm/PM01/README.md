@@ -93,8 +93,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已由 PM 验收，待 Ready PR
-- 当前任务：`N03-F02 MigrateStateDB(db)`（2 points）PM accepted；PM tracking #21 与 Worker issue #57 保持开放至合并；冻结接口和验收证据见 [`workers/n03-f02-migrate-state-db.md`](workers/n03-f02-migrate-state-db.md)
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已由 PM 验收并创建 Ready PR #58
+- 当前任务：`N03-F02 MigrateStateDB(db)`（2 points）PM accepted，Ready PR #58；PM tracking #21 与 Worker issue #57 保持开放至合并；冻结接口和验收证据见 [`workers/n03-f02-migrate-state-db.md`](workers/n03-f02-migrate-state-db.md)
 - Active Worker：无；唯一 Worker 已在 `codex/pm01-n03-f02-issue-57` 完成并停止，固定 commits `692837e` / `61dab29` / `9b7ecb1` 已按序 cherry-pick 为 `9db8b65` / `940222a` / `70bbae2`；不串行扩张到 N03-F03/F04/F05
 - Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实，本切片只记录差异、不修改 catalog
 - 已完成能力：
@@ -120,4 +120,4 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 已实现 N00 六个 Function、N03-F01 OpenStateDB 与 N03-F02 MigrateStateDB；未启动 N01 Agent 生命周期、N02 UDS、N03-F03/F04/F05、Meta Repository 或任何领域 migration/schema。
   - unit 默认 service user 为 `xui` 但本任务不创建该系统用户；daemon-reload 注入但不在单元测试操作真实 systemd。
   - 无新增 Go 第三方依赖；新增 Go 1.25.0 工具链（官方 tarball）。
-- 建议下一项：本 Session 创建 N03-F02 非 Draft Ready PR 后停止；不自行推进 N03-F03/F04/F05 或 RunAgent。
+- 建议下一项：N03-F02 Ready PR #58 已创建，本 Session 停止；不自行推进 N03-F03/F04/F05 或 RunAgent。
