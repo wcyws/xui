@@ -50,9 +50,9 @@ type MappedError struct {
 // Any error that carries no recognizable domain code — including wrapped causes
 // and plain errors — also maps to 500 INTERNAL_ERROR, per the catalog's
 // "未知错误为 INTERNAL_ERROR" rule. The original error's message is surfaced
-// only when it is a typed DomainError (so a domain's own wording is preserved);
-// otherwise a generic message is used so internal cause text is not leaked to
-// API clients.
+// only for known client-facing domain codes (invalid, not_found, conflict, and
+// unavailable); CodeInternal, private domain codes, and non-domain errors use
+// a generic message so internal cause text is not leaked to API clients.
 //
 // This function never inspects secrets or performs redaction beyond the above;
 // callers are responsible for not putting secrets in DomainError.Message.
@@ -75,12 +75,18 @@ func MapDomainError(err error) MappedError {
 	// DomainError that wraps another DomainError still matches by code.
 	switch {
 	case hasDomain:
-		// We have the typed error: translate its stable code to the wire code
-		// and reuse its human message. codeOf() guarantees a non-empty wire
-		// code; if the message is empty, newAPIError fills a generic one.
+		// We have the typed error: translate its stable code to the wire code.
+		// Only known client-facing domain codes may reuse their message. Internal
+		// and private codes deliberately get the generic fallback message.
+		code := codeOf(de.Code)
+		message := ""
+		switch code {
+		case APIInvalidArgument, APINotFound, APIConflict, APIUnavailable:
+			message = de.Message
+		}
 		return MappedError{
-			Status: statusFor(codeOf(de.Code)),
-			Error:  newAPIError(codeOf(de.Code), de.Message),
+			Status: statusFor(code),
+			Error:  newAPIError(code, message),
 		}
 	default:
 		// Unknown / plain / wrapped-non-domain error: stable fallback. Do not

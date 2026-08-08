@@ -9,8 +9,9 @@
 //     rejecting trailing non-whitespace, mapping all decode failures to a
 //     stable API_BAD_JSON error.
 //   - C02-F03 [WriteAPIResult]: render a [result.Result] as the unified JSON
-//     envelope, stamping the request id and the right HTTP status / content
-//     type for both success and failure.
+//     envelope, stamping a non-empty request id and the right HTTP status /
+//     content type for both success and failure. [WriteAPIResultContext] is the
+//     context-aware, error-returning helper for callers that need observability.
 //   - C02-F04 [MapDomainError]: map a domain error (the
 //     [github.com/wcyws/xui/internal/contracts/errors.DomainError] family, or
 //     any error) onto a stable HTTP status + [APIError], defaulting unknown
@@ -27,8 +28,9 @@
 // minimal helpers in this package ([WithRequestID], [RequestIDFrom],
 // [RequestIDHeader]). There is no middleware framework and no global state: a
 // handler accepts a context that already carries the id (a future C02-F01
-// router or any test can inject it), and WriteAPIResult reads it back. This
-// keeps the three functions self-contained and testable with httptest.
+// router or any test can inject it), and WriteAPIResultContext reads it back.
+// The stable two-argument WriteAPIResult entry generates an id automatically.
+// This keeps the three functions self-contained and testable with httptest.
 //
 // # Ownership and dependency direction
 //

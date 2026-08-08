@@ -29,51 +29,6 @@ type envelope struct {
 	Error     *APIError `json:"error,omitempty"`
 }
 
-// WriteOption configures a [WriteAPIResult] call. The functional-option pattern
-// keeps the common case (just write the result) a one-liner while leaving room
-// for the few real knobs (an explicit request id, a non-default id fallback).
-type WriteOption func(*writeConfig)
-
-// writeConfig holds the resolved options for one WriteAPIResult call.
-type writeConfig struct {
-	requestID    string
-	idFallback   string
-	hasRequestID bool
-}
-
-// WithRequestIDOption forces a specific request id into the response envelope
-// and the echoed header, bypassing the context lookup. It is useful in tests
-// and in handlers that already hold an id. (Named …Option to avoid clashing
-// with the context helper [WithRequestID].)
-func WithRequestIDOption(id string) WriteOption {
-	return func(c *writeConfig) {
-		c.requestID = id
-		c.hasRequestID = true
-	}
-}
-
-// WithIDFallback sets the fallback id used when the context carries no request
-// id. Defaults to a freshly generated id (see [NewRequestID]).
-func WithIDFallback(id string) WriteOption {
-	return func(c *writeConfig) {
-		c.idFallback = id
-	}
-}
-
-// resolveRequestID computes the request id to stamp on the response, combining
-// the option overrides and the context. Option override wins; otherwise the
-// context is consulted; otherwise the fallback (or a fresh id) is used.
-func resolveRequestID(ctx context.Context, c *writeConfig) string {
-	if c.hasRequestID {
-		return c.requestID
-	}
-	fallback := c.idFallback
-	if fallback == "" {
-		fallback = NewRequestID()
-	}
-	return RequestIDFrom(ctx, fallback)
-}
-
 // apiErrorOf extracts the [APIError] to render for a given failure error. It
 // recognizes the [DecodeJSON] bad-JSON error (→ API_BAD_JSON) and otherwise
 // delegates to [MapDomainError] (which yields INTERNAL_ERROR for unknown
@@ -91,31 +46,24 @@ func apiErrorOf(err error) (APIError, int) {
 	return m.Error, m.Status
 }
 
-// WriteAPIResult implements C02-F03. It renders a [result.Result] as the unified
-// JSON envelope (see [envelope]) on w: success writes HTTP 200 with the value
-// under "data"; failure maps the error via C02-F04 (or C02-F02's API_BAD_JSON)
-// and writes the matching status with the [APIError] under "error". In both
-// cases it sets Content-Type: application/json; charset=utf-8 and echoes the
-// request id on the [RequestIDHeader] and in the envelope.
-//
-// ctx is the request context; the request id is read from it (see
-// [WithRequestID]) unless overridden by an option. The generic T is the result's
-// success value type; on failure the value is ignored.
-//
-// Encoding failures stay observable: if marshalling the success value fails,
-// WriteAPIResult falls back to writing a 500 INTERNAL_ERROR envelope (rather
-// than leaving the client with a truncated/empty body) and returns the
-// marshal error to the caller. A failure to write to the underlying ResponseWriter
-// (e.g. client disconnected) is also returned, so a handler can log it.
-//
-// WriteAPIResult sets headers and writes the status line itself; callers must
-// not have written the response body before calling it.
-func WriteAPIResult[T any](w http.ResponseWriter, ctx context.Context, r result.Result[T], opts ...WriteOption) error {
-	cfg := &writeConfig{}
-	for _, o := range opts {
-		o(cfg)
+// WriteAPIResult implements the stable C02-F03 catalog entry:
+// WriteAPIResult(w, result). It renders the unified JSON envelope while
+// generating a non-empty request id. Callers that need to observe marshal or
+// write errors should use [WriteAPIResultContext], which accepts the request
+// context and returns the underlying error.
+func WriteAPIResult[T any](w http.ResponseWriter, r result.Result[T]) {
+	_ = WriteAPIResultContext(w, context.Background(), r)
+}
+
+// WriteAPIResultContext is the observability-aware compatibility helper for
+// C02-F03. It accepts the request context so a router/handler can propagate a
+// request id with [WithRequestID], and returns marshal/write errors to callers.
+// A nil context or an empty context request id gets a fresh non-empty id.
+func WriteAPIResultContext[T any](w http.ResponseWriter, ctx context.Context, r result.Result[T]) error {
+	requestID := RequestIDFrom(ctx, "")
+	if requestID == "" {
+		requestID = NewRequestID()
 	}
-	requestID := resolveRequestID(ctx, cfg)
 
 	// Echo the id on the header first, before any body write, so it is present
 	// even if a later write fails.
@@ -154,7 +102,7 @@ func writeJSON(w http.ResponseWriter, status int, env envelope) error {
 		fallback := envelope{
 			OK:        false,
 			RequestID: env.RequestID,
-			Error:     ptrAPIError(newAPIError(APIInternalError, "response could not be encoded")),
+			Error:     ptrAPIError(newAPIError(APIInternalError, "")),
 		}
 		body, _ = json.Marshal(fallback) // static payload; cannot fail
 		status = http.StatusInternalServerError

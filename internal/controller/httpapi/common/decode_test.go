@@ -141,7 +141,7 @@ func TestDecodeJSON_BadJSONErrorPreservesCause(t *testing.T) {
 	if err == nil {
 		t.Fatalf("want error, got nil")
 	}
-	// It must yield the stable BAD_JSON transport payload + 400 status.
+	// It must yield the stable API_BAD_JSON transport payload + 400 status.
 	api, status := apiErrorOf(err)
 	if api.Code != APIBadJSON {
 		t.Fatalf("apiErrorOf code = %q, want %q", api.Code, APIBadJSON)
@@ -170,6 +170,13 @@ func TestDecodeJSON_BodyTooLarge(t *testing.T) {
 	api, _ := apiErrorOf(err)
 	if api.Code != APIBadJSON {
 		t.Errorf("error code = %q, want %q", api.Code, APIBadJSON)
+	}
+}
+
+func TestMaxJSONBodyIsFixedAtOneMiB(t *testing.T) {
+	const want int64 = 1 << 20
+	if MaxJSONBody != want {
+		t.Fatalf("MaxJSONBody = %d, want fixed 1 MiB (%d)", MaxJSONBody, want)
 	}
 }
 

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -34,7 +35,7 @@ func TestWriteAPIResult(t *testing.T) {
 		ctx := WithRequestID(context.Background(), "req-success-1")
 		r := result.Ok(greet{Msg: "hello"})
 
-		if err := WriteAPIResult(rec, ctx, r); err != nil {
+		if err := WriteAPIResultContext(rec, ctx, r); err != nil {
 			t.Fatalf("WriteAPIResult error: %v", err)
 		}
 
@@ -78,7 +79,7 @@ func TestWriteAPIResult(t *testing.T) {
 		ctx := WithRequestID(context.Background(), "req-fail-2")
 		r := result.Err[greet](derrors.NotFound("node missing", "node.Get"))
 
-		if err := WriteAPIResult(rec, ctx, r); err != nil {
+		if err := WriteAPIResultContext(rec, ctx, r); err != nil {
 			t.Fatalf("WriteAPIResult error: %v", err)
 		}
 
@@ -106,7 +107,7 @@ func TestWriteAPIResult(t *testing.T) {
 		}
 	})
 
-	t.Run("bad JSON error renders BAD_JSON and 400", func(t *testing.T) {
+	t.Run("bad JSON error renders API_BAD_JSON and 400", func(t *testing.T) {
 		rec := httptest.NewRecorder()
 		ctx := context.Background()
 		// Simulate a handler that called DecodeJSON and got a bad-JSON error.
@@ -114,7 +115,7 @@ func TestWriteAPIResult(t *testing.T) {
 		decErr := DecodeJSON(req, &struct{}{})
 
 		r := result.Err[greet](decErr)
-		if err := WriteAPIResult(rec, ctx, r); err != nil {
+		if err := WriteAPIResultContext(rec, ctx, r); err != nil {
 			t.Fatalf("WriteAPIResult error: %v", err)
 		}
 		if got := rec.Code; got != http.StatusBadRequest {
@@ -132,7 +133,7 @@ func TestWriteAPIResult(t *testing.T) {
 		ctx := context.Background()
 		r := result.Err[greet](errors.New("db down"))
 
-		if err := WriteAPIResult(rec, ctx, r); err != nil {
+		if err := WriteAPIResultContext(rec, ctx, r); err != nil {
 			t.Fatalf("WriteAPIResult error: %v", err)
 		}
 		if got := rec.Code; got != http.StatusInternalServerError {
@@ -145,29 +146,29 @@ func TestWriteAPIResult(t *testing.T) {
 		}
 	})
 
-	t.Run("option request id overrides context", func(t *testing.T) {
+	t.Run("context helper uses context request id", func(t *testing.T) {
 		rec := httptest.NewRecorder()
-		ctx := WithRequestID(context.Background(), "ctx-id")
+		ctx := WithRequestID(context.Background(), "context-id")
 		r := result.Ok(42)
 
-		if err := WriteAPIResult(rec, ctx, r, WithRequestIDOption("opt-id")); err != nil {
+		if err := WriteAPIResultContext(rec, ctx, r); err != nil {
 			t.Fatalf("WriteAPIResult error: %v", err)
 		}
-		if rid := rec.Header().Get(RequestIDHeader); rid != "opt-id" {
-			t.Errorf("header request id = %q, want opt-id", rid)
+		if rid := rec.Header().Get(RequestIDHeader); rid != "context-id" {
+			t.Errorf("header request id = %q, want context-id", rid)
 		}
 		var env envelopeForTest
 		_ = json.Unmarshal(rec.Body.Bytes(), &env)
-		if env.RequestID != "opt-id" {
-			t.Errorf("envelope request_id = %q, want opt-id", env.RequestID)
+		if env.RequestID != "context-id" {
+			t.Errorf("envelope request_id = %q, want context-id", env.RequestID)
 		}
 	})
 
-	t.Run("no request id in context generates one", func(t *testing.T) {
+	t.Run("context helper generates id when context has none", func(t *testing.T) {
 		rec := httptest.NewRecorder()
 		r := result.Ok(1)
 
-		if err := WriteAPIResult(rec, context.Background(), r); err != nil {
+		if err := WriteAPIResultContext(rec, context.Background(), r); err != nil {
 			t.Fatalf("WriteAPIResult error: %v", err)
 		}
 		var env envelopeForTest
@@ -179,6 +180,51 @@ func TestWriteAPIResult(t *testing.T) {
 			t.Errorf("header request id = %q, want %q", rid, env.RequestID)
 		}
 	})
+
+	t.Run("context helper never emits empty id for nil or empty context value", func(t *testing.T) {
+		tests := []struct {
+			name string
+			ctx  context.Context
+		}{
+			{name: "nil context", ctx: nil},
+			{name: "empty context value", ctx: WithRequestID(context.Background(), "")},
+		}
+		for _, tt := range tests {
+			t.Run(tt.name, func(t *testing.T) {
+				rec := httptest.NewRecorder()
+				if err := WriteAPIResultContext(rec, tt.ctx, result.Ok(1)); err != nil {
+					t.Fatalf("WriteAPIResultContext error: %v", err)
+				}
+
+				var env envelopeForTest
+				if err := json.Unmarshal(rec.Body.Bytes(), &env); err != nil {
+					t.Fatalf("unmarshal: %v", err)
+				}
+				if env.RequestID == "" {
+					t.Fatal("envelope request_id is empty")
+				}
+				if got := rec.Header().Get(RequestIDHeader); got == "" || got != env.RequestID {
+					t.Fatalf("header request id = %q, want %q", got, env.RequestID)
+				}
+			})
+		}
+	})
+
+	t.Run("catalog entry uses two arguments and generates id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		WriteAPIResult(rec, result.Ok(1))
+
+		var env envelopeForTest
+		if err := json.Unmarshal(rec.Body.Bytes(), &env); err != nil {
+			t.Fatalf("unmarshal: %v", err)
+		}
+		if env.RequestID == "" {
+			t.Fatal("catalog entry emitted an empty request id")
+		}
+		if rec.Header().Get(RequestIDHeader) != env.RequestID {
+			t.Fatalf("header request id = %q, want %q", rec.Header().Get(RequestIDHeader), env.RequestID)
+		}
+	})
 }
 
 // TestWriteAPIResult_PrimitiveValue verifies the generic works for a non-struct
@@ -186,7 +232,7 @@ func TestWriteAPIResult(t *testing.T) {
 func TestWriteAPIResult_PrimitiveValue(t *testing.T) {
 	rec := httptest.NewRecorder()
 	r := result.Ok(7)
-	if err := WriteAPIResult(rec, context.Background(), r, WithRequestIDOption("p")); err != nil {
+	if err := WriteAPIResultContext(rec, WithRequestID(context.Background(), "p"), r); err != nil {
 		t.Fatalf("WriteAPIResult error: %v", err)
 	}
 	if rec.Code != http.StatusOK {
@@ -215,7 +261,7 @@ func TestWriteAPIResult_UnmarshallableValue(t *testing.T) {
 	rec := httptest.NewRecorder()
 	// A channel cannot be JSON-marshalled.
 	r := result.Ok(make(chan int))
-	err := WriteAPIResult(rec, context.Background(), r, WithRequestIDOption("u"))
+	err := WriteAPIResultContext(rec, WithRequestID(context.Background(), "u"), r)
 	if err == nil {
 		t.Fatalf("WriteAPIResult: want error for unmarshallable value, got nil")
 	}
@@ -232,7 +278,7 @@ func TestWriteAPIResult_UnmarshallableValue(t *testing.T) {
 	if env.OK {
 		t.Errorf("ok = true, want false")
 	}
-	if env.Error == nil || env.Error.Code != APIInternalError {
+	if env.Error == nil || env.Error.Code != APIInternalError || env.Error.Message != "internal error" {
 		t.Errorf("error = %+v, want code %q", env.Error, APIInternalError)
 	}
 }
@@ -256,6 +302,12 @@ func TestRequestIDHelpers(t *testing.T) {
 			t.Errorf("got %q, want fallback", got)
 		}
 	})
+	t.Run("RequestIDFrom handles empty context value", func(t *testing.T) {
+		ctx := WithRequestID(context.Background(), "")
+		if got := RequestIDFrom(ctx, "fallback"); got != "fallback" {
+			t.Errorf("got %q, want fallback", got)
+		}
+	})
 	t.Run("NewRequestID is non-empty and hex-ish", func(t *testing.T) {
 		id := NewRequestID()
 		if len(id) != 32 {
@@ -266,4 +318,29 @@ func TestRequestIDHelpers(t *testing.T) {
 			t.Errorf("two generated ids equal: %q (low randomness)", id)
 		}
 	})
+}
+
+type writeErrorResponseWriter struct {
+	header http.Header
+}
+
+func (w *writeErrorResponseWriter) Header() http.Header {
+	if w.header == nil {
+		w.header = make(http.Header)
+	}
+	return w.header
+}
+
+func (w *writeErrorResponseWriter) WriteHeader(int) {}
+
+func (w *writeErrorResponseWriter) Write([]byte) (int, error) {
+	return 0, io.ErrClosedPipe
+}
+
+func TestWriteAPIResultContext_PropagatesWriteError(t *testing.T) {
+	w := &writeErrorResponseWriter{}
+	err := WriteAPIResultContext(w, context.Background(), result.Ok("value"))
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("WriteAPIResultContext error = %v, want %v", err, io.ErrClosedPipe)
+	}
 }

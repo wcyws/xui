@@ -14,6 +14,7 @@ package common_test
 // id boundary, and a stable error vocabulary.
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -60,11 +61,11 @@ func makeHandler() http.Handler {
 		var req createInboundRequest
 		if err := common.DecodeJSON(r, &req); err != nil {
 			// Decode failure is already an API_BAD_JSON error; pass it through.
-			_ = common.WriteAPIResult[inboundView](w, r.Context(), result.Err[inboundView](err))
+			_ = common.WriteAPIResultContext(w, r.Context(), result.Err[inboundView](err))
 			return
 		}
 		// Domain work returns a Result; WriteAPIResult renders it uniformly.
-		_ = common.WriteAPIResult(w, r.Context(), fakeApply(req))
+		_ = common.WriteAPIResultContext(w, r.Context(), fakeApply(req))
 	})
 }
 
@@ -123,7 +124,29 @@ func ExampleDecodeJSON_badBody() {
 	fmt.Println("body:", rec.Body.String())
 	// Output:
 	// status: 400
-	// body: {"ok":false,"request_id":"req-example-3","error":{"code":"BAD_JSON","message":"request body is not valid JSON"}}
+	// body: {"ok":false,"request_id":"req-example-3","error":{"code":"API_BAD_JSON","message":"request body is not valid JSON"}}
+}
+
+// ExampleWriteAPIResult_catalogEntry proves the stable C02-F03 public entry
+// retains the catalog's two-argument, no-return shape. Callers that need to
+// observe marshal/write errors use WriteAPIResultContext instead.
+func ExampleWriteAPIResult_catalogEntry() {
+	rec := httptest.NewRecorder()
+	var _ func(http.ResponseWriter, result.Result[inboundView]) = common.WriteAPIResult[inboundView]
+	common.WriteAPIResult(rec, result.Ok(inboundView{ID: "inb_1", Tag: "vless-443"}))
+
+	var env struct {
+		OK        bool   `json:"ok"`
+		RequestID string `json:"request_id"`
+	}
+	_ = json.NewDecoder(rec.Body).Decode(&env)
+	fmt.Println("status:", rec.Code)
+	fmt.Println("ok:", env.OK)
+	fmt.Println("request-id-nonempty:", env.RequestID != "")
+	// Output:
+	// status: 200
+	// ok: true
+	// request-id-nonempty: true
 }
 
 // ExampleMapDomainError shows the stable mapping for a wrapped not-found error,

@@ -9,10 +9,8 @@ import (
 )
 
 // MaxJSONBody limits how much a single [DecodeJSON] call is willing to read.
-// It is a robustness guard against an unbounded request body, not a product
-// policy: handlers that genuinely need more can wrap the request with their own
-// [io.LimitReader] before calling DecodeJSON. The default is generous for JSON
-// API payloads (1 MiB).
+// It is a fixed robustness boundary for this adapter (1 MiB), not a
+// configurable product policy in this task.
 const MaxJSONBody int64 = 1 << 20
 
 // badJSONError builds the stable [APIError] returned by [DecodeJSON] for every

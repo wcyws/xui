@@ -97,30 +97,30 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 进行中，共享契约已合入（PR #19），HTTP common adapter 切片实现完成，等待独立评审
-- 当前任务：`HTTP-COMMON-ADAPTERS`（C02-F02/C02-F03/C02-F04）实现完成，PR 待评审，PM00 未接续下一项
+- 状态：Wave 1 进行中，共享契约已合入（PR #19），PR #29 的正式 Reviewer 修复项已在原任务分支完成，等待后续独立核验/合并
+- 当前任务：`HTTP-COMMON-ADAPTERS`（C02-F02/C02-F03/C02-F04）完成 Review #4887530521 的 4 Important + 2 Minor 修复，PM00 未接续下一项
 - Active Worker：`HTTP-COMMON-ADAPTERS`（Function IDs：C02-F02、C02-F03、C02-F04）
   - Branch：`pm00/http-common-adapters`（从 `main` @ `c914ec8` 新建，即 PR #19 合入后基线）
-  - PR：待创建后回填链接；关联 tracking #17 与 worker #23
+  - PR：[PR #29](https://github.com/wcyws/xui/pull/29)；关联 tracking #17 与 worker #23
   - Worker 文件：[`workers/http-common-adapters.md`](workers/http-common-adapters.md)
 - 已完成能力（含此前 `COMMON-RESULT-ERROR`）：
   - `internal/contracts/errors`：结构化 `DomainError`（稳定 `Code`、`Message`、可选 `Op`/`Context`、可包装底层 error），正确支持 `errors.Is`（按 Code 匹配）与 `errors.As`；提供 `New`/`Errorf`/`Wrap` 与 `NotFound`/`Invalid`/`Conflict`/`Unavailable` typed helper、`CodeOf` 提取器；仅依赖标准库。
   - `internal/contracts/result`：泛型 `Result[T]`（`Ok`/`Success`、`Err`/`Failure`、`From`、`Map`/`MapErr`/`AndThen`、`MustGet`、`Into`），零值为失败并合成错误；仅依赖标准库 + `internal/contracts/errors`。
   - `internal/controller/httpapi/common`（本轮新增）：
     - C02-F02 `DecodeJSON(r, dst)`：单 JSON value 解码 + 拒绝尾随非空内容 + 统一 `API_BAD_JSON`；底层 cause 经 `errors.As` 可达。
-    - C02-F03 `WriteAPIResult[T](w, ctx, result.Result[T], opts...)`：成功/失败统一 envelope（`ok`/`request_id`/`data?`/`error?`），写 request id（头 + envelope）、content type、status；编码/写失败可观察。
+    - C02-F03 稳定入口 `WriteAPIResult[T](w, result.Result[T])` 保持 Catalog 的两参数、无返回值契约；`WriteAPIResultContext[T](w, ctx, result.Result[T]) error` 负责 context request-id 与 marshal/write error observability。两者共享统一 envelope（`ok`/`request_id`/`data?`/`error?`），任何路径都生成非空 request id。
     - C02-F04 `MapDomainError(err)`：`errors.As` 取 `*DomainError`，映射 5 个共享 code 到 status + wire code；未知/nil/领域私有 code 统一 `INTERNAL_ERROR` 且不泄漏原始文本。
     - request id 经最小 context helper（`WithRequestID`/`RequestIDFrom`/`NewRequestID` + `RequestIDHeader`）传递，无 middleware/单例/认证。
   - 下游消费证明：`internal/contracts/result/example_test.go` 与 `internal/controller/httpapi/common/example_test.go`（外部包）展示 PM01/PM05/未来 C02 handler 风格消费，仅导入 contracts + common 包。
 - 阻塞/待协作：等待独立 Zcode Reviewer 评审本轮 PR；未阻塞 PM01/PM05。
 - 下游交接（PM01 Node、PM05 Xray、未来 C02 handler）：
-  - handler 调用点保持单行：`common.DecodeJSON` → 业务 `result.Result[T]` → `common.WriteAPIResult`，错误自动落 `API_BAD_JSON`/`MapDomainError`。
+  - handler 可用稳定入口 `common.WriteAPIResult(w, result.Ok(v))`；需要传递 `r.Context()` 或观测 marshal/write error 时使用 `common.WriteAPIResultContext(w, r.Context(), result)`。`DecodeJSON` → 业务 `result.Result[T]` → 写响应，错误自动落 `API_BAD_JSON`/`MapDomainError`。
   - 错误建议用 `errors.NotFound/Invalid/...` 以获得稳定 wire code；未知错误自动落 `INTERNAL_ERROR`（不泄漏）。
-  - request id：router（C02-F01）注入 `common.WithRequestID(ctx, id)`，`WriteAPIResult` 自动回写。
-  - 领域私有 error code 会被映射为 `INTERNAL_ERROR`；若需要透传为 wire code，扩展 `common.codeOf` 单点映射表即可。
+  - request id：router（C02-F01）注入 `common.WithRequestID(ctx, id)`，`WriteAPIResultContext` 回写；稳定两参数入口在 context 不可用时自动生成非空 id，nil/空 context value 同样 fallback。
+  - 领域私有 error code、`CodeInternal`、plain/wrapped unknown 均为 `500 / INTERNAL_ERROR / internal error`；invalid/not_found/conflict/unavailable 可保留 `DomainError.Message`。
 - 限制/技术债：
   - 未实现 C02-F01 router、C02-F05 SSE、C02-F06 artifact、C02-F07 SPA、Task handlers 或领域 API；envelope DTO 只服务 C02-F02/F03/F04。
   - wire envelope 当前为约定，未在 OpenAPI/JSON Schema 固化；待 router/handler 落地后统一文档。
-  - `MaxJSONBody`（1 MiB）为鲁棒性默认；更大 payload 由 handler 自包 `io.LimitReader`。
+  - `MaxJSONBody` 固定为 1 MiB；本任务不提供配置层，超出上限的 payload 由 `DecodeJSON` 拒绝。
   - 未引入认证、middleware framework、全局单例、审计、安全过滤或 schema/validator（按产品边界不做）。
 - 建议下一项：待本轮 PR 合入后，由 Supervisor 决定是否启动 C02-F01 router、`GO-SCAFFOLD` 或并发 PM01/PM05 首个 Worker；PM00 不自行推进。

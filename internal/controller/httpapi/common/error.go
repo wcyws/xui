@@ -40,7 +40,7 @@ const (
 	// APIBadJSON is produced by C02-F02 DecodeJSON for empty body, malformed
 	// JSON, type mismatch, or trailing non-whitespace content. The catalog
 	// specifies this code by name (debug event API_BAD_JSON).
-	APIBadJSON APICode = "BAD_JSON"
+	APIBadJSON APICode = "API_BAD_JSON"
 )
 
 // APIError is the error payload rendered inside the "error" field of the JSON

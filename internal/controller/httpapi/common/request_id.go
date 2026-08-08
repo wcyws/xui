@@ -24,8 +24,8 @@ type requestIDKey struct{}
 // with [RequestIDFrom]. There is no global state and no middleware framework;
 // the helper exists purely so the id has a typed place to live across the call.
 //
-// An empty id is stored as-is; callers SHOULD prefer [NewRequestID] but are not
-// forced to.
+// An empty id is treated as absent by [RequestIDFrom], so callers cannot cause
+// a response helper to emit an empty request id.
 func WithRequestID(ctx context.Context, id string) context.Context {
 	if ctx == nil {
 		ctx = context.Background()

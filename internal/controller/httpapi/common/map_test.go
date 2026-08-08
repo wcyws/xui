@@ -56,10 +56,10 @@ func TestMapDomainError(t *testing.T) {
 		},
 		{
 			name:         "internal (explicit CodeInternal)",
-			err:          derrors.New(derrors.CodeInternal, "boom"),
+			err:          derrors.New(derrors.CodeInternal, "secret internal details"),
 			wantStatus:   http.StatusInternalServerError,
 			wantCode:     APIInternalError,
-			wantMsgExact: "boom",
+			wantMsgExact: "internal error",
 		},
 		{
 			name:       "wrapped invalid still maps via errors.Is",
@@ -77,31 +77,35 @@ func TestMapDomainError(t *testing.T) {
 			wantCode:   APIInvalidArgument,
 		},
 		{
-			name:       "unknown plain error maps to INTERNAL_ERROR",
-			err:        errors.New("something broke"),
-			wantStatus: http.StatusInternalServerError,
-			wantCode:   APIInternalError,
+			name:         "unknown plain error maps to INTERNAL_ERROR",
+			err:          errors.New("something broke"),
+			wantStatus:   http.StatusInternalServerError,
+			wantCode:     APIInternalError,
+			wantMsgExact: "internal error",
 		},
 		{
-			name:       "unknown wrapped plain error maps to INTERNAL_ERROR",
-			err:        fmt.Errorf("outer: %w", errors.New("inner")),
-			wantStatus: http.StatusInternalServerError,
-			wantCode:   APIInternalError,
+			name:         "unknown wrapped plain error maps to INTERNAL_ERROR",
+			err:          fmt.Errorf("outer: %w", errors.New("inner")),
+			wantStatus:   http.StatusInternalServerError,
+			wantCode:     APIInternalError,
+			wantMsgExact: "internal error",
 		},
 		{
-			name:       "nil error maps to INTERNAL_ERROR (programming error at boundary)",
-			err:        nil,
-			wantStatus: http.StatusInternalServerError,
-			wantCode:   APIInternalError,
+			name:         "nil error maps to INTERNAL_ERROR (programming error at boundary)",
+			err:          nil,
+			wantStatus:   http.StatusInternalServerError,
+			wantCode:     APIInternalError,
+			wantMsgExact: "internal error",
 		},
 		{
 			name: "domain-private unknown code maps to INTERNAL_ERROR (not leaked)",
 			// A domain package may declare its own Code constant; the transport
 			// layer must NOT leak that raw string and must fall back to
 			// INTERNAL_ERROR per the catalog rule.
-			err:        &derrors.DomainError{Code: "node.bootstrap_failed", Message: "bootstrap failed"},
-			wantStatus: http.StatusInternalServerError,
-			wantCode:   APIInternalError,
+			err:          &derrors.DomainError{Code: "node.bootstrap_failed", Message: "secret bootstrap details"},
+			wantStatus:   http.StatusInternalServerError,
+			wantCode:     APIInternalError,
+			wantMsgExact: "internal error",
 		},
 	}
 
@@ -137,8 +141,40 @@ func TestMapDomainError_DoesNotLeakUnknownCauseMessage(t *testing.T) {
 	if m.Error.Message == secret || contains(m.Error.Message, secret) {
 		t.Errorf("wire message leaked cause text: %q", m.Error.Message)
 	}
-	if m.Error.Message == "" {
-		t.Errorf("wire message empty; want generic non-empty message")
+	if m.Error.Message != "internal error" {
+		t.Errorf("wire message = %q, want internal error", m.Error.Message)
+	}
+}
+
+func TestMapDomainError_DoesNotLeakInternalOrPrivateMessage(t *testing.T) {
+	for _, tt := range []struct {
+		name string
+		err  error
+	}{
+		{
+			name: "internal domain error",
+			err:  derrors.New(derrors.CodeInternal, "password=hunter2"),
+		},
+		{
+			name: "private domain error",
+			err:  &derrors.DomainError{Code: "node.private_failure", Message: "token=super-secret"},
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			m := MapDomainError(tt.err)
+			if m.Status != http.StatusInternalServerError {
+				t.Fatalf("status = %d, want 500", m.Status)
+			}
+			if m.Error.Code != APIInternalError {
+				t.Fatalf("code = %q, want %q", m.Error.Code, APIInternalError)
+			}
+			if m.Error.Message != "internal error" {
+				t.Fatalf("message = %q, want generic internal error", m.Error.Message)
+			}
+			if contains(m.Error.Message, "hunter2") || contains(m.Error.Message, "super-secret") {
+				t.Fatalf("message leaked secret: %q", m.Error.Message)
+			}
+		})
 	}
 }
 
