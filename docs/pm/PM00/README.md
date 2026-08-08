@@ -98,11 +98,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)` 已通过 PR #46 合入 `main`（merge commit `4d1e4489b53fb7f2a125068023df8ae221fe84ec`）
-- 当前任务：无；Worker issue [#45](https://github.com/wcyws/xui/issues/45) 已关闭，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
-- Active Worker：无；C01-F01 Worker 已在提交 `7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb` 完成并退出
+- 当前任务：C01-F05 `Health(ctx)`；Worker issue [#48](https://github.com/wcyws/xui/issues/48) 已启动，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
+- Active Worker：C01-F05，分支 `codex/pm00-c01-f05-health`；任务说明见 [`workers/c01-f05-health-48.md`](workers/c01-f05-health-48.md)
 - 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02 `DecodeJSON`、C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`；Controller SQLite migration core 已在 `main`
-- 未完成能力：Controller 启动、C01 其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
+- 未完成能力：Controller 启动、C01-F05（进行中）及其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
 - 阻塞/待协作：PM02/PM04/PM17 只贡献领域 migration；不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy
 - 接受证据：PM 完整审查 baseline..Worker HEAD 与允许路径；Standards/Spec 双轴最终 0 finding；`gofmt`、`git diff --check`、focused test、target vet、focused race test、`go test -count=1 ./...` 全通过
 - 交接/技术债：公开 seam 为 `NewMigrator(db, migrations).Migrate(ctx)`；`Up func(*sql.Tx) error` 若内部执行长任务且忽略 context，runner 只能在事务边界前后响应取消；不在本切片扩张 context-aware seam
-- 唯一下一项：尚未启动；先由阶段性 Reviewer 比较 C01-F02/Controller open、Node state core、SSH 与 Xray process wrapper
+- 唯一下一项：完成并验收 C01-F05；后续 C00-F02 打开并配置 SQLite 后调用该 seam，C01-F02 在任何业务 Repository 前单独完成
