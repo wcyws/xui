@@ -93,26 +93,27 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 启动中，N00 Node Install Foundation（N00-F01..F06）已实现并验证，PR 待独立评审
-- 当前任务：等待 `NODE-INSTALL-FOUNDATION` PR 评审
-- Active Worker：`NODE-INSTALL-FOUNDATION`（N00-F01..F06）
+- 状态：Wave 1 启动中，N00 Node Install Foundation（N00-F01..F06）已实现；PR #31 的 Reviewer Blocker/Important/Minor 已由正式 Worker 修复并经 PM01 独立复验，等待 Reviewer 复审
+- 当前任务：收敛 PR #31（Issue #24）评审结论，不启动 N01/N02/N03
+- Active Worker：无（`PR31-REVIEW-REMEDIATION`，N00-F02/F04/F06，已完成 commit `8e4f39a`）
   - Branch：`pm01/node-install-foundation`（从 `main` @ `c914ec8` 新建）
   - 启动门禁：PR #19 已合入 `main`（merge commit `abc7047`）✅
   - Worker 文件：[`workers/node-install-foundation.md`](workers/node-install-foundation.md)
 - 已完成能力：
   - `internal/node/install`：N00 六个 Function 全部实现 —
     - `N00-F05 DetectNodeEnvironment()` → `EnvironmentReport`（OS/kernel/arch/systemd/paths/isRoot，只读）。
-    - `N00-F04 CreateNodeDirectories()` → `LayoutReport`（集中定义 FHS 布局，幂等，失败带 `path` Context）。
-    - `N00-F02 InstallAgent(binary)` → `InstallResult`（验证输入、复制/替换、保留可执行权限、返回版本/hash/target）。
+    - `N00-F04 CreateNodeDirectories()` → `LayoutReport`（集中定义 FHS 布局，含 `/opt/xui`，生产 Root 报告为 `/`，幂等，失败带 `path` Context）。
+    - `N00-F02 InstallAgent(binary)` → `InstallResult`（同目录 staging + chmod + 原子 rename；`src == dst` 与 staging 失败不损坏 live binary；返回版本/hash/target）。
     - `N00-F03 InstallSystemdUnits(templates)` → `error`（渲染最小 unit、写入、可注入 daemon-reload；支持 dry-run）。
     - `N00-F01 InitNode(config)` → `InitResult`（detect→dirs→agent→units 顺序编排，幂等，失败在正确步骤停止并保留底层 code）。
-    - `N00-F06 UpgradeNodePackage(binary)` → `UpgradeResult`（临时文件 + 原子 rename，失败回滚保留旧 binary，回显新旧版本）。
+    - `N00-F06 UpgradeNodePackage(binary)` → `UpgradeResult`（同目录 staging 校验后单次原子 rename 覆盖；swap 失败保持旧 binary 与 live target，且不虚报 rollback；回显新旧版本）。
   - 副作用（FS / 进程 / 版本 / 时钟）全部通过 `Filesystem`/`CommandRunner`/`VersionReader`/`Clock` 小接口注入；默认实现真实可用，测试用 temp dir + fake runner。
   - 错误用 PM00 `DomainError`/`Result` + PM01 namespaced `node.*` code（`node.directory_create_failed` 等，见 `errors.go`）。
   - `cmd/xnode`：bootstrap CLI（`version`/`detect`/`bootstrap`/`upgrade`），`detect` 为只读 smoke。
-- 阻塞/待协作：等待独立 Zcode Reviewer 评审 PR；未阻塞相邻 PM。
+- Reviewer 收敛证据：review #4887530833 的 1 个 Blocker、2 个 Important、1 个 Minor 均已映射到 N00-F06/F02/F04 并修复；PM01 在 commit `8e4f39a` 上独立执行 `gofmt -l`、目标 `go vet`、目标测试、`go test -count=1 ./...`、`go run ./cmd/xnode version`、只读 `go run ./cmd/xnode detect`，全部通过；等待 Reviewer 复审，不自行合并。
+- 阻塞/待协作：仅等待 Reviewer 对 PR #31 复审；未阻塞相邻 PM。
 - 下游交接（PM09/PM13/PM10/PM12/PM08 等 Node 调用方）：
-  - 安装布局：`install.Layout{}` 提供 `Path(name)`/`Paths()`/`AgentBinaryPath()`；逻辑名 `bin`/`etc`/`etc/agent`/`var`/`run`/`log`/`units`。
+  - 安装布局：`install.Layout{}` 提供 `Path(name)`/`Paths()`/`AgentBinaryPath()`；逻辑名 `bin`/`etc`/`etc/agent`/`var`/`opt`/`run`/`log`/`units`。
   - 编排入口：`install.NewBootstrapper().InitNode(cfg)`（幂等，可重复执行）；升级入口 `install.NewUpgrader().Upgrade(path)`。
   - systemd unit 由 `install.RenderAgentUnit(AgentUnitSpec{})` 渲染，默认 `User=xui`、`UDSSocket=/run/xui/agent.sock`；不 enable/start、不创建系统用户、不设 capability（留给后续 PM01 Agent 任务）。
 - 限制/技术债：
