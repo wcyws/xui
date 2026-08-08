@@ -92,7 +92,7 @@ recorded Standards 0 hard findings and one Spec finding: the PM08 README and
 this note still described PR creation as pending. The same branch corrected
 both documents to the actual PR #73 OPEN/Ready/CLEAN/unmerged state in commit
 `70a5e48805828036834d3ec1d970d506926c1507`. The inline thread was replied to
-and resolved. PM re-review at correction head `70a5e48805828036834d3ec1d970d506c1507`
+and resolved. PM re-review at correction head `70a5e48805828036834d3ec1d970d506926c1507`
 is Standards 0 / Spec 0, with PM acceptance complete and no blocker.
 
 PM fresh verification passed focused `-count=100`, focused race, gofmt/diff/
