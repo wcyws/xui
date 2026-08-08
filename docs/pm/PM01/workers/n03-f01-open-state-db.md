@@ -1,6 +1,6 @@
 # Worker Task — N03-F01 OpenStateDB(path)
 
-- 状态：Active
+- 状态：PM accepted；Ready PR 待创建
 - Function ID：`N03-F01`（2 points）
 - PM / tracking issue：PM01 / #21
 - Worker issue：#55
@@ -54,3 +54,11 @@ Worker 只提交代码、测试与本文件 handoff；不改 PM README，不 pus
 - Fresh verification：`gofmt -l` owned Go files 无输出；`git diff --check` 与 staged diff check 通过；`go test -count=100 ./internal/node/state/core/...` 通过；`go test -race -count=1 ./internal/node/state/core/...` 通过；`go vet ./...` 通过；`go test -count=1 ./...` 通过。
 - 允许路径审计：代码与测试仅在 `internal/node/state/core/**`，本 handoff 仅在本文件；未修改 PM README、Controller、migration、Node state 领域包、Xray、SSH、go.mod/sum 或其他禁区。Node core 未 import Controller。
 - 当前 worktree：代码提交后干净；本 handoff 提交后应保持干净。无偏差、无剩余范围、未 push、未建 PR、未关闭 issue。
+
+## PM acceptance
+
+- PM cherry-pick：Worker code `6e9cb79bcfcddb132971002c404384e4fab8c98d` → `ce67043`；Worker handoff `f06ed5721a0d6becd0c0905bded7852826cc05a4` → `80fe168`。
+- Standards review（固定点 `c3fac8f`）：0 findings；Node core 独立、命名和错误约定一致，未引入不必要抽象或依赖。
+- Spec review（固定点 `c3fac8f`）：0 findings；冻结接口、WAL、精确 5 秒 replacement-safe timeout、返回前验证、失败清理、事件/错误语义、零 schema 副作用与禁止范围逐项满足。
+- PM fresh verification：`gofmt -l` 无输出；`git diff --check` 通过；focused ×100、focused race、`go vet ./...`、`go test -count=1 ./...` 全通过；相对 `939b659` 的路径与禁区审计通过。
+- 未实现：N03-F02/F03、migration、`schema_migrations`、业务 schema、Meta/Slot/Counter Repository、Agent lifecycle；不自动启动后续函数。
