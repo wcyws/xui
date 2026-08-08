@@ -101,23 +101,17 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：首个最小 provider 任务已通过 PR #40 以 merge commit `7219e64c67e9e46cb5e14117d850eee84104076d` 合入 `main`
-- PM tracking：GitHub #38
-- 当前任务：无；GitHub #39 已完成
-- Active Worker：无；历史任务为 C04-F06 `SecretCodec.Encode` + C04-F07 `SecretCodec.Decode`
-- 已完成能力：标准库 AES-256-GCM 的版本化 secret 编解码；wrong-key、篡改和
-  非法输入返回稳定、可定位且不携带敏感材料的 domain error；nil/空 secret 明确拒绝。
+- 状态：C04-F06/C04-F07 已通过 PR #40 以 merge commit `7219e64c67e9e46cb5e14117d850eee84104076d` 合入 `main`；当前 C01-F57 已完成代码、测试与本地验收，PR 尚待创建
+- PM tracking：GitHub #38；当前 Worker issue：GitHub #75
+- 当前任务：C01-F57 `CredentialRepo.Create(ctx, credential)`（既有 2 points），只包含不可分离的 `SSHCredential` entity 与 credentials migration provider；不新增 Function、points 或 active edge
+- Active Worker：`codex/pm02-c01-f57-75`；RED `8e58354`，GREEN `4b8d302`；交接说明见 [`workers/c01-f57-credential-repo-create-75.md`](workers/c01-f57-credential-repo-create-75.md)
+- 已完成能力：`CredentialKind`/`SSHCredential` persistence entity；version `2001` / `create_ssh_credentials` migration；caller-owned DB + injected `TxRunner` repository；opaque ciphertext 单条参数化 `INSERT ... ON CONFLICT(id) DO NOTHING`、duplicate conflict、输入/返回隔离、UTC RFC3339Nano 同时戳与结构化 error diagnostics。
 - 已冻结下游边界：`CredentialRef{ID string}` 与
   `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`。后续 C04-F04
   负责读取 Credential Repository 并解密；PM03 C05-F02/C05-F01 只消费内存
   `AuthMaterial`，不得直接读取 Repository、持久化或记录明文材料。
-- 完成证据：`gofmt -l internal/controller/credentials` 无输出；
-  `git diff --check`、`go vet ./internal/controller/credentials/...`、
-  `go test -count=1 ./internal/controller/credentials/...`、
-  `go test -count=1 ./...` 全部通过。
-- Review remediation：Review 4888172560 指出的 Worker/PM 路径表述与 PR 状态已
-  对齐；public seam 回归覆盖截断、未知版本、随机源失败、零值 Decode、Encode/Decode
-  输入不变性及 Decode 独立输出，生产 API 与算法未改。
-- Reference：未使用；标准库、catalog 与 PM00 errors/result contracts 足够。
-- 阻塞/待协作：无。
-- 后续候选：由 Supervisor 后续按依赖选择 C04-F05 或 C01-F57；PM02 不自行启动第二个 Worker。
+- 完成证据：C01-F57 focused `go test -count=100`、focused race、`gofmt -l`、`git diff --check`、source audit 22/22、source manifest 23/23、active catalog 541/1598/645/endpoints、`go vet ./...` 与 `go test -count=1 ./...` 均通过；真实链路覆盖 `OpenControllerDB -> Definitions -> core.Migrator -> same-DB core.Transactor -> SecretCodec.Encode -> Create -> close/reopen -> read-only SQL observe`。
+- TDD 证据：RED 先以 `8e58354` 提交，基线因缺少 entity/store/migration 实现而 focused build failure；GREEN `4b8d302` 补齐实现并通过上述验收。未修改 `go.mod/go.sum`、PM00 core、app、HTTP、Node、SSH、Client、Draft、Xray 或 Bundle。
+- Review/Reference：未使用 Reference；实现只复用 PM00 errors、OpenControllerDB、Migrator、Transactor 与 PM02 SecretCodec public seam，Repository 不调用 codec。
+- 阻塞/待协作：PR #75 尚待创建；C00-F03 composition、C01-F58..F61、C04-F01/C04-F04、Node endpoint、SSH 与用户可见 REST create 仍未完成。
+- 后续候选：PR #75 合入后由 Supervisor/Reviewer 重新裁决 C00-F03、C01-F58/C04-F04 或 Node repository；PM02 不自行启动第二个 Worker。
