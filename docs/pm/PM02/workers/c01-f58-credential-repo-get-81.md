@@ -41,6 +41,8 @@ func (r *Repository) Get(
    - no-write snapshot 扩展为完整 `sqlite_master` metadata，而非仅按两个名称过滤。
    - ciphertext isolation 增加 mutate-first-return -> close/reopen -> Get 证明。
    - closed DB 断言稳定 concrete cause；增加 real Create 后的 controlled view-based Scan failure，断言 query phase、cause、zero entity 与 no-write。
+4. `5ff5f68 test(pm02): cover nil credential repository receiver`
+   - 增加 `var nilRepo *storecredentials.Repository; nilRepo.Get(...)` focused case，断言 `CodeUnavailable`、`dependencies`、完整 event/op/credential_id、nil cause、zero entity 且无 panic/query。
 
 ### Process chronology deviation
 
@@ -66,6 +68,6 @@ Real success coverage is `OpenControllerDB -> RunControllerMigrations -> SecretC
 
 ## Active/open handoff
 
-PR #82 is Ready and unmerged. PM final Standards/Spec review is complete: Spec findings 0 and current actionable Standards findings 0. The initial fixed head `ed1bc0a` had one Standards chronology finding and three Spec evidence findings; remediation commits `3966ca9` and `5b6b040` fixed them, and all four native threads were replied to and resolved. The only retained Standards item is the truthful historical chronology exception documented above; operation-specific diagnostics and test-only exact snapshot strings were reviewed as non-actionable smell heuristics. Until merge, C01-F58 is an active/open implementation, not a merged product capability.
+PR #82 is Ready and unmerged. The initial fixed head `ed1bc0a` had one Standards chronology finding and three Spec evidence findings; remediation commits `3966ca9` and `5b6b040` fixed them, and all four native threads were replied to and resolved. Supervisor fixed head `127fed7` then found one nil-receiver Spec evidence gap; `5ff5f68` adds the exact nil receiver dependency/error/zero-entity/no-panic case. Its native thread `discussion_r3741717028` must be replied to and resolved after final gates. The only retained Standards item is the truthful historical chronology exception documented above; operation-specific diagnostics and test-only exact snapshot strings were reviewed as non-actionable smell heuristics. Until merge, C01-F58 is an active/open implementation, not a merged product capability.
 
 After merge, the next Stage Reviewer must re-evaluate C04-F04 ResolveAuth, C04-F08/C04-F05 masked read, C04-F01 ID/view, Node repository/schema/endpoint/FK policy, or another higher-value provider. No automatic Function continuation is claimed here.
