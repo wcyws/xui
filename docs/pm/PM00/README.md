@@ -97,12 +97,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C00-F03 `RunControllerMigrations(ctx, db)` remediation 已完成，Ready PR [#79](https://github.com/wcyws/xui/pull/79) 保持 OPEN/non-Draft；等待 PM second-pass review [#4889655661](https://github.com/wcyws/xui/pull/79#pullrequestreview-4889655661) resolution，不启动下一 Worker。
-- 当前任务：C00-F03 Worker issue [#78](https://github.com/wcyws/xui/issues/78)，branch `pm00/c00-f03-run-controller-migrations`，remediation commit `70375ad09b9ee6e76bc1e749ac9313eaab0c2f47` 已 push；PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放。
-- Active Worker：C00-F03 remediation；任务说明、提交、验证和 remaining gates 见 [`workers/c00-f03-run-controller-migrations-78.md`](workers/c00-f03-run-controller-migrations-78.md)。
+- 状态：C00-F03 `RunControllerMigrations(ctx, db)` 已完成，最终 code/test head 为 `a80d563c62de773d1d7383ad80414d4e74664d6f`；Ready PR [#79](https://github.com/wcyws/xui/pull/79) OPEN/CLEAN、non-Draft、未合并；PM Standards/Spec implementation review 0/0，等待 PM 最终 resolve/merge。
+- 当前任务：C00-F03 Worker issue [#78](https://github.com/wcyws/xui/issues/78)，branch `pm00/c00-f03-run-controller-migrations`，最终 remediation 已 push；PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放。
+- Active Worker：C00-F03 已完成并停止；不得启动下一 Worker/Function。任务说明、提交、验证和 remaining gates 见 [`workers/c00-f03-run-controller-migrations-78.md`](workers/c00-f03-run-controller-migrations-78.md)。
 - 已完成能力：共享 result/error、HTTP common、Controller SQLite migration core、DB Health、DB open seam、C00-F03 credentials migration composition，以及统一 transaction runner；本轮只完成 C00-F03，不宣称 Controller startup 或产品闭环。
-- 已完成证据：真实 `OpenControllerDB → RunControllerMigrations → close/reopen → rerun`、首次 2001 credentials schema/空 rows、幂等 metadata/schema、invalid/cancel/closed/conflict/schema error chains（含 concrete SQLite/raw-cause identity）、生命周期日志安全性；remediation HEAD 已通过 focused ×100、race、`go vet ./...`、`go test -count=1 ./...`，fixed-head source 22/22、hash 23/23、catalog 541/1598/645、allowed-path/import audits 保持通过。
+- 已完成证据：真实 `OpenControllerDB → RunControllerMigrations → close/reopen → rerun`、首次 2001 credentials schema/空 rows、幂等 metadata/schema、invalid/cancel/closed/conflict/schema error chains（含 concrete SQLite 与 raw-cause chain visibility）、生命周期日志安全性；PM final fresh matrix 在最终 head 通过 focused ×100、race、gofmt/diff、source audit 22/22、hash 23/23、ownership 541/1598、edges 645/endpoints、allowed/forbidden paths/import boundary、`go vet ./...`、`go test -count=1 ./...`。
 - 未完成能力：Controller process entrypoint/config/build/start、C01 其余 Store/SQLite functions、Credential Get/ResolveAuth、Node endpoint/repository、SSH、Task Engine/Repository、router 与用户可见 REST。
-- 阻塞/待协作：当前仅等待 remediation fixed-head review/resolution 和 merge；PM02/PM04/PM17 继续只贡献领域 migration，不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy。
+- 阻塞/待协作：当前仅等待 PR #79 final review resolution 与 merge；PM02/PM04/PM17 继续只贡献领域 migration，不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy。
 - 交接/技术债：C00-F03 无已知技术债；DB 仍 caller-owned，未来 repository 使用既有 `core.NewTransactor(db)`，不得复制事务策略。真实 `cmd/xpanel-controller` 仍是后续 remaining gate。
-- Active 项：C00-F03 remediation；不得启动下一 Worker/Function，直至 PR #79 review 与 merge 完成。
+- Active 项：无；C00-F03 已完成并停止，下一 Function 需待 PR #79 合并后由 PM 重新选择。

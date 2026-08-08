@@ -24,11 +24,14 @@ func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.Migrati
 
 ## Worker 状态与交接
 
-- 状态：Implementation complete；Ready PR [#79](https://github.com/wcyws/xui/pull/79) 已创建。PM fixed-head review [#4889635103](https://github.com/wcyws/xui/pull/79#pullrequestreview-4889635103) 的 3 个 P2 remediation 已由同一 Worker 在 `70375ad09b9ee6e76bc1e749ac9313eaab0c2f47` 修复；second-pass review [#4889655661](https://github.com/wcyws/xui/pull/79#pullrequestreview-4889655661) 待 PM resolution，不由 Worker 合并。
+- 状态：Implementation complete；最终 code/test head `a80d563c62de773d1d7383ad80414d4e74664d6f` 已 push。Ready PR [#79](https://github.com/wcyws/xui/pull/79) OPEN/CLEAN、non-Draft、未合并；PM Standards/Spec implementation review 0/0，second-pass review [#4889655661](https://github.com/wcyws/xui/pull/79#pullrequestreview-4889655661) 已回复，待 PM resolve/merge，不由 Worker 合并。
 - Commits：
   - `630d05929df81f73578dbc38290a12b6baacdc36` — tests-only RED contract。
   - `81a40270fd438823732c8ed6e54e6284268f1334` — GREEN app implementation。
-  - `70375ad09b9ee6e76bc1e749ac9313eaab0c2f47` — remediation tests/docs for concrete driver and raw-cause chains。
+  - `d0dafc541e9681cac29f50ed9f4ec5ed68c58cde` — initial docs/PR handoff。
+  - `70375ad09b9ee6e76bc1e749ac9313eaab0c2f47` — first remediation for concrete SQLite and raw-cause chain coverage。
+  - `92d1ac541205e7b7ecf609577546dbe784fa5b7a` — remediation handoff/status docs。
+  - `a80d563c62de773d1d7383ad80414d4e74664d6f` — final closed-DB proof correction and final status docs。
 - 当前 PR：[#79](https://github.com/wcyws/xui/pull/79)（non-Draft，base `main`）；不得由 Worker 合并。
 - 原 fixed-head fresh verification：
   - `go test ./internal/controller/app`
@@ -36,8 +39,9 @@ func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.Migrati
   - `go test -race ./internal/controller/app -run 'TestRunControllerMigrations_'`
   - `gofmt`、`git diff --check`
   - remediation fresh `go test -count=100 ./internal/controller/app -run 'TestRunControllerMigrations_'`、focused race、`go vet ./...`、`go test -count=1 ./...`
+  - PM final fresh matrix at `a80d563`: focused ×100、race、gofmt/diff、source audit 22/22、hash 23/23、ownership 541/1598、edges 645/endpoints、allowed/forbidden paths/import boundary、vet/full test；Standards/Spec implementation 0/0。
 
 ## Remaining gates
 
-- 待完成：PM fixed-head review/verification、PM review resolution 与最终 merge；remediation 已提交、验证、push，PR/branch 已创建，不再列为 remaining gate。
-- 本切片不完成 `cmd/xpanel-controller` process entrypoint/config/build/start、C01-F58/C04-F04、C04-F01、Node endpoint/repository、SSH 或用户可见 REST；不得声称 Controller startup 或产品闭环已完成。
+- 待完成：PR #79 final review resolution 与 merge；Worker 已完成、停止，不再启动下一 Function。
+- 后续产品 gates：`cmd/xpanel-controller` process entrypoint/config/build/start、C01-F58/C04-F04、C04-F01、Node endpoint/repository、SSH、用户可见 REST，以及完整 Controller startup/product closure，均不属于本切片。
