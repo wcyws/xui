@@ -5,9 +5,9 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open 与 PR #58 PM01 Node state migration core 均已合入 `main`
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core 与 PR #60 PM01 read-only Meta repository 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的首个 Wave 2 最小切片均已完成
-- Active Reviewer：无；上一轮 Stage Reviewer 已选择并冻结 PM01 `N03-F02 MigrateStateDB(db)`，该切片现已合并，等待下一轮阶段选择
+- Active Reviewer：无；上一轮 Stage Reviewer 已选择并冻结 PM01 `N03-F04 GetMeta(key)`，该切片现已合并，等待下一轮阶段选择
 - Active Worker：无
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -58,12 +58,13 @@
 - PM00 `C01-F02` 已通过 PR #53 以 merge commit `9f94a44` 合入 `main`：统一 transaction runner 单次 begin，成功才 commit，错误与取消均 rollback，保留 callback/rollback/commit cause，panic rollback 后原值重抛，并记录唯一 `tx_id` 与耗时。Worker issue #52 已关闭，tracking #17 保持开放；Supervisor 合并前 focused ×100、race、全仓 vet/测试及合并后全量测试均通过。
 - PM01 `N03-F01` 已通过 PR #56 以 merge commit `b32eccc` 合入 `main`：Node 本地 SQLite 采用 WAL，DSN 对每个物理连接设置精确 5 秒 busy timeout，返回前在真实连接验证策略，失败关闭新 DB并保留 phase/path/cause。Worker issue #55 已关闭，tracking #21 保持开放；Supervisor 合并前 focused ×100、race、全仓 vet/测试及合并后全量测试均通过。
 - PM01 `N03-F02` 已通过 PR #58 以 merge commit `a22a47d` 合入 `main`：唯一 Node migration runner 独立拥有 Node `schema_migrations`，v1 `create_node_meta` 只创建 metadata 与 `node_meta` 两张表，definition 写前校验，schema/version record 同事务，重跑幂等、冲突稳定失败、回滚后可重试，并保留 nil/closed DB cause。Worker issue #57 已由 PR 关闭，tracking #21 保持开放；Standards/Spec 均为 0 findings，Supervisor 合并前 focused ×100、race、全仓 vet/测试以及合并后全仓 vet/测试均通过。
+- PM01 `N03-F04` 已通过 PR #60 以 merge commit `392b075` 合入 `main`：DB-bound `MetaRepository.GetMeta(key)` 对 exact 非空 key 严格只读查询 `node_meta` 并逐字节返回值，missing 可经共享 `ErrNotFound` 区分，invalid/nil/closed/SQL 失败保留结构化诊断与底层 cause，不 open/migrate/close/write。Worker issue #59 已由 PR 关闭，tracking #21 保持开放；Standards/Spec 均为 0 findings，Supervisor 合并前 focused ×100、race、全仓 vet/测试以及合并后全仓 vet/测试均通过。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 创建阶段性 Reviewer，基于 N03-F01/N03-F02 已合入的真实 Node DB 与 migration seam，重新评估唯一下一 Function 的依赖、边界与优先级；
+1. 创建阶段性 Reviewer，基于 N03-F01/N03-F02/N03-F04 已合入的真实 Node DB、migration 与 read seam，重新评估唯一下一 Function 的依赖、边界与优先级；
 2. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
 3. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
 4. 继续保持 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
@@ -71,7 +72,7 @@
 
 ## 真实未完成项
 
-- Controller migration composition/其余启动链、Node Meta Repository 与领域 state migrations、SSH transport、完整 Xray compiler、真实 Xray 运行时与 Node 自治验证；
+- Controller migration composition/其余启动链、Node Meta 写入与领域 state migrations、SSH transport、完整 Xray compiler、真实 Xray 运行时与 Node 自治验证；
 - Xray process wrapper 后续能力与其他 Reference 的按需 checkout。
 
 因此当前结论是：**Wave 1 首批能力已有可编译代码和验证，但 PM00/PM01/PM05 领域并未全部完成；Wave 2 只启动不依赖缺失基建的最小切片。**
