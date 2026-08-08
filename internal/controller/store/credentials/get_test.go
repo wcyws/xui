@@ -172,6 +172,17 @@ func TestCredentialRepositoryGetRejectsInvalidInputsBeforeQuery(t *testing.T) {
 }
 
 func TestCredentialRepositoryGetMapsDependenciesAndIgnoresTxRunner(t *testing.T) {
+	var nilRepo *storecredentials.Repository
+	nilRepoEntity, nilRepoErr := nilRepo.Get(context.Background(), "credential-get-nil-repo")
+	assertGetError(t, nilRepoErr, derrors.CodeUnavailable, "dependencies", "credential-get-nil-repo", nil)
+	var nilRepoDomainErr *derrors.DomainError
+	if !errors.As(nilRepoErr, &nilRepoDomainErr) || nilRepoDomainErr.Err != nil {
+		t.Fatalf("nil receiver error = %v, want nil cause", nilRepoErr)
+	}
+	if !reflect.DeepEqual(nilRepoEntity, credentials.SSHCredential{}) {
+		t.Fatalf("nil receiver Get() entity = %#v, want zero", nilRepoEntity)
+	}
+
 	var nilDB *sql.DB
 	got, err := storecredentials.NewRepository(nilDB, nil).Get(context.Background(), "credential-get-deps")
 	assertGetError(t, err, derrors.CodeUnavailable, "dependencies", "credential-get-deps", nil)
