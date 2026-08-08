@@ -10,6 +10,8 @@
 - 真实阻塞：C04-F05 自身无启动 blocker；C04-F08、C02-F73及路由尚未实现。若后续列表或 mutation UI 证明 response 必须携带 ID，需要新的跨 PM/API contract 纠偏，不得由本 Worker扩字段。
 - 下一步：Supervisor 在本文合并后创建独立 PM02 Session，由 PM02 创建一个 C04-F05 Worker；本 Reviewer 只提交文档 PR 后退出。
 
+本次调用 Reviewer 的唯一理由是 **PM02 `CredentialView` 将跨到 PM00 shared HTTP adapter，且 ID 是否属于 API whitelist 在既有合同中存在真实歧义**。合并本文只发布这一个 durable cross-PM/API contract；它不建立逐 Function Reviewer gate，也不要求后续普通 PM 任务取得 Reviewer 批准。本文合并后，由 Supervisor 结合 advisory candidate 与已发布合同选择并启动 PM02；日常实现、Worker review及领域内后续排序仍由 PM负责。
+
 ## 结论与实际依赖
 
 从指定基线 `90101cfc32d69b94c78357ba02bacf729c1f6e33` 唯一启动 **PM02 `C04-F05 MaskCredential`**。
@@ -60,6 +62,7 @@ Fresh verification（草稿首轮 fixed head）：
 - PM/interface owner：**PM02**；implementation owner：**Worker**；active Worker unit只有 C04-F05。
 - 产品路径：`internal/controller/credentials/**` 中的 types/projection及必要测试；文件名由 PM按同包清晰性决定。
 - 跨 PM consumer seam：PM02 owns `CredentialView`；未来 C04-F08/C02-F73传递该值，现有 PM00-owned `internal/controller/httpapi/common.WriteAPIResult` 只负责 envelope/JSON，不重建、不扩展、不反射过滤 credential DTO。
+- Reviewer 冻结的全局 seam 仅是下述 public Go struct、JSON whitelist及 PM02→PM00 ownership/消费方向。PM仍自行决定同包内部文件名、代码布局、projection实现方式、测试组织与 RED/GREEN 顺序，只要 observable contract保持一致。
 
 冻结 public seam：
 
@@ -108,8 +111,8 @@ func MaskCredential(entity SSHCredential) CredentialView
 ## 必要 acceptance 与 caller-side integration 含义
 
 1. 直接投影 password 与 private-key entity时，Go view与 JSON data都精确包含对应 `name/type/updated_at`，不得出现 `id`、`username`、`encrypted_secret`/`secret`、`created_at` 或 input中其他字段和值。
-2. 至少一个**包外 consumer**通过 public `MaskCredential` seam取得 view，再交给现有 PM00 `httpapi/common.WriteAPIResult` 生成真实 success envelope，证明 exact JSON keys和 timestamp可跨 PM边界消费。测试可自行构造合法 `SSHCredential`；C04-F05 没有 repository callee，故不要求为纯投影重复搭建 DB lifecycle。
-3. 第 2 项只满足原始 “至少一个调用方集成测试” 的可消费性证据：包外 test是 public seam consumer，PM00 common adapter是真实下游边界；它**不等于** direct catalog caller C04-F08或产品 caller C02-F73已实现，不得新增 fake service/handler来冒充二者。
+2. 提供**包外 compatibility evidence**：public `MaskCredential` 输出必须能交给真实现有 PM00 `httpapi/common.WriteAPIResult`，并观察到 exact success envelope、JSON keys和 timestamp，证明跨 PM边界可消费。PM可选择等价的 package-external integration/example组织方式，并可自行构造合法 `SSHCredential`；C04-F05 没有 repository callee，故不要求为纯投影重复搭建 DB lifecycle，也不规定一套 synthetic test architecture。
+3. 第 2 项是可观察兼容性证据，不是 C04-F08/C02-F73 的替身或 fake，也不要求新建临时 service/handler/router。它只证明未来真实 callers可以消费同一 public seam；C04-F08/C02-F73仍是明确 remaining，不得宣称已完成。
 4. 证明输出类型不可能序列化 forbidden fields，且调用前后 entity所有字段（包括 ciphertext bytes和timestamps）不变；MaskCredential无 DB、transaction、codec、log、HTTP request或 SSH side effect。
 5. diff只包含 C04-F05所需 PM02 credential code/tests与 PM02自有交接文档；不得出现 repository/schema/HTTP product handler/SSH/entrypoint或禁止字段。
 6. PM决定 RED/GREEN步骤、具体测试布局、fixture/fake细节和 focused command；Reviewer不规定 exact call count、测试文件名、永久脚本 gate、coverage或实现顺序。PM/PR提供足以复查上述 observable contract的 focused 与 cross-PM consumer evidence即可。
@@ -117,7 +120,7 @@ func MaskCredential(entity SSHCredential) CredentialView
 
 ## Remaining gates
 
-C04-F05 合入后不自动延号。Supervisor/PM基于真实 main重新比较下一 Function；只有全局 ownership、跨 PM/API contract仍不清楚时才另启 Reviewer：
+C04-F05 合入后不自动延号。Supervisor/PM基于真实 main重新比较下一 Function；后续普通 PM任务不需要 Reviewer批准，只有全局 ownership、跨 PM/API contract再次出现真实不确定性时才另启 Reviewer：
 
 1. C04-F08 可在 F05 合入后消费 C01-F58 Get与唯一 CredentialView；caller-side product integration仍需区分 package consumer proof和未实现 C02-F73。
 2. 若 C02-F71/List 或 mutation UI需要返回 credential ID，先显式纠偏 CredentialView/API contract；不得让后续 Worker扩字段或建立第二 DTO。
@@ -129,5 +132,6 @@ C04-F05 合入后不自动延号。Supervisor/PM基于真实 main重新比较下
 ## Stage findings
 
 - 独立双轴首轮复审：Standards 1 项，指出 STATUS 在复审结果记录前提前宣称 Ready；Spec 1 项，指出 Stage 未落盘 fresh source/hash/catalog/diff/vet/test evidence。两项均已修复。第二轮 Standards 发现 STATUS 下一步仍残留一处 Ready 时序措辞，同样已修复。合同内容 fixed head `56095e7c2ac10705a5d560153b4ae570448bc70b` 复审为 **Standards 0 / Spec 0**；最终 commit只记录该结果与 Ready 状态。
+- Supervisor 复审为 Spec 0；Standards 提出 2 项风险：Reviewer可能被误读为逐 Function gate，以及 caller-side acceptance可能被误读为强制 synthetic architecture。Supervisor裁决本次 Reviewer因 CredentialView ownership/ID whitelist的真实跨 PM/API歧义而正当，同时要求明确 PM自治和等价 compatibility evidence。上述段落已据此修复；修复 head的复审结果在完成后追加。
 - 产品/ownership blocker：**0**；C04-F05 可按上述边界启动。
 - Reviewer 纠偏：未来真实 UI若证明 ID 必需，必须带 actual consumer evidence重新冻结 API；本轮不预埋未批准字段。
