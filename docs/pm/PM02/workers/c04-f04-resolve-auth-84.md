@@ -41,3 +41,46 @@ GitHub PM issue / Worker issue：[#38](https://github.com/wcyws/xui/issues/38) /
 允许的临时变通和后续技术债：无。
 
 不在本任务处理：`internal/controller/store/credentials/**`、migrations、core/app/cmd、`go.mod/go.sum`、SSH transport/library/signer、Node/HTTP/Client/Draft/Xray/Slot/Bundle、write/transaction/cache、C03-F06/C05-F02 实现或 fake。
+
+## Implementation handoff
+
+实现 commit：`3feaa9e` `feat(credentials): resolve persisted auth material`。
+
+已落地的 public seam 只有本任务冻结的四项：`CredentialGetter`、
+`AuthResolver`、`NewAuthResolver` 和 `(*AuthResolver).ResolveAuth`。Resolve 顺序为
+context/ref/dependency 校验、exact `CredentialGetter.Get`、persisted username/kind
+校验、`SecretCodec.Decode`、`AuthMaterial` 构造。getter 与 Decode error 原样返回；
+resolver-owned invalid/unavailable/material-invalid error 使用固定 operation/event/
+phase/credential_id diagnostics；所有失败返回 zero material。成功时只填充 Password
+或 PrivateKey 一项，decoded bytes 直接转移给 caller，resolver 不保留 plaintext 副本。
+
+测试位于外部包 `credentials_test`。`TestAuthResolverRealPersistenceReturnsExactExclusiveFreshMaterial`
+真实走通 `OpenControllerDB -> RunControllerMigrations -> SecretCodec.Encode ->
+core.NewTransactor/Create -> close/reopen -> NewRepository -> NewAuthResolver ->
+ResolveAuth`，覆盖 password/private_key、exact username、exclusive fields、repeated
+fresh bytes、mutation isolation、ciphertext preservation 和 schema/row no-write。
+其它 focused tests 覆盖 nil context/ref、typed-nil getter、nil resolver、getter
+passthrough、zero/wrong/tampered codec、persisted username/kind before Decode、zero
+material 和 diagnostics no-secret 行为。没有实现或伪造 C03-F06/C05-F02 caller。
+
+## Fresh verification evidence
+
+验证环境为 Linux/root、固定 worktree `/root/.codex/worktrees/worker-pm02-c04-f04/xui`。
+
+```text
+go test ./internal/controller/credentials -run '^TestAuthResolver' -count=100  PASS
+go test -race ./internal/controller/credentials -run '^TestAuthResolver' -count=1  PASS
+test -z "$(gofmt -l internal/controller/credentials/resolve_auth.go internal/controller/credentials/resolve_auth_test.go)"  PASS
+git diff --check  PASS
+python3 docs/source/planning_v2.0/tools/audit_spec.py  PASS (22/22)
+(cd docs/source/planning_v2.0 && sha256sum -c ../../catalog/source_planning_v2.0.sha256)  PASS (23/23 OK)
+active catalog audit  PASS (541 rows / 541 unique IDs / 1598 points / 645 unique edges / 0 missing endpoints)
+allowed/forbidden path + production import/no-write/no-secret audit  PASS
+go vet ./...  PASS
+go test -count=1 ./...  PASS
+```
+
+当前仍未 push/创建 PR；完成 PR 后应保持 OPEN、Ready、CLEAN、MERGEABLE、unmerged，
+正文关联 `Closes #84` 与 tracking #38，并明确只有 C04-F04 已完成。PM03 signer/
+Dial/GetConnection、Node endpoint/repository、Credential CRUD/REST、Controller
+entrypoint 及 C03-F06/C05-F02 真实 production callers 仍是 remaining work。

@@ -234,6 +234,28 @@ func TestAuthResolverPassesThroughGetterAndDecodeErrorsWithoutSecrets(t *testing
 	assertZeroAuthMaterial(t, got)
 	assertDomainCode(t, err, credentials.CodeSecretDecode)
 	assertDomainErrorHasOperation(t, err, "SecretCodec.Decode")
+	tamperedErr := err
+
+	wrongKey := requireResultOK(t, credentials.NewSecretCodec([]byte("abcdef0123456789abcdef0123456789")))
+	wrongKeyResolver := credentials.NewAuthResolver(
+		&recordingGetter{entity: decodeGetter.entity},
+		wrongKey,
+	)
+	got, err = wrongKeyResolver.ResolveAuth(ctx, ref)
+	assertZeroAuthMaterial(t, got)
+	assertDomainCode(t, err, credentials.CodeSecretDecode)
+	assertDomainErrorHasOperation(t, err, "SecretCodec.Decode")
+	if err.Error() != tamperedErr.Error() {
+		t.Fatalf("wrong-key and tamper errors differ: wrong-key=%q tamper=%q", err, tamperedErr)
+	}
+
+	malformedGetter := &recordingGetter{entity: decodeGetter.entity}
+	malformedGetter.entity.EncryptedSecret = encoded[:1]
+	malformedResolver := credentials.NewAuthResolver(malformedGetter, codec)
+	got, err = malformedResolver.ResolveAuth(ctx, ref)
+	assertZeroAuthMaterial(t, got)
+	assertDomainCode(t, err, credentials.CodeSecretDecode)
+	assertDomainErrorHasOperation(t, err, "SecretCodec.Decode")
 }
 
 type recordingGetter struct {
