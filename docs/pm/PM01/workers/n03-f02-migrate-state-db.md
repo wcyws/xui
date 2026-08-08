@@ -1,6 +1,6 @@
 # Worker Task — N03-F02 MigrateStateDB(db)
 
-- 状态：PM kickoff；待唯一独立 Worker task 实现
+- 状态：Worker complete；待 PM 按固定证据接手
 - Function ID：`N03-F02`（2 points）
 - PM / tracking issue：PM01 / #21
 - Worker issue：#57
@@ -79,7 +79,51 @@ Worker 只提交代码、测试与本文件 handoff；不改 PM README，不 pus
 
 ## Worker handoff
 
-待 Worker 填写固定 commits、实现摘要、fresh verification、路径审计和剩余范围。
+### 固定 commits（按 TDD 顺序）
+
+1. `692837e` — red tests：冻结 `MigrateStateDB` 公共 seam 的 v1、幂等、重开持久化、冲突、事务回滚/重试、nil/closed cause 行为。
+2. `61dab29` — implementation/green：新增 Node 独立 migration definitions、report/error 类型和事务 runner。
+3. 本 handoff 文档所在 commit — handoff：记录最终验证、路径审计和剩余范围；完整 SHA 由 PM 从 Git 现场固定。
+
+### 实现摘要
+
+- `MigrateStateDB(db *sql.DB) (MigrationReport, error)` 在写入 metadata 前校验显式 definitions，按 version 排序并处理同 version/name 幂等与冲突。
+- v1 稳定名为 `create_node_meta`，只创建 `schema_migrations` 与 `node_meta`；不写默认数据、不创建领域表。
+- 每个 migration 的 `node_meta` schema change 与 `schema_migrations` version/name record 在同一事务中提交；失败 rollback 后可重试。
+- nil/closed DB、metadata 读写、definition、conflict 和 migration failure 均使用 Node namespace error；底层 cause 保留在错误链中。
+- Node metadata 只由 `internal/node/state/core` 与 `migrations/node/core` 拥有；没有 Controller import、第二 metadata/runner、全局 registry 或 `init()` 自注册。
+
+### Fresh verification
+
+在分支 `codex/pm01-n03-f02-issue-57`、起点 `a81cff7` 上执行：
+
+```text
+gofmt -l internal/node/state/core/*.go migrations/node/core/*.go
+git diff --check
+go test -count=100 ./internal/node/state/core/... ./migrations/node/core/...
+go test -race -count=1 ./internal/node/state/core/... ./migrations/node/core/...
+go vet ./...
+go test -count=1 ./...
+```
+
+结果：全部成功；gofmt、diff check、vet 无输出且 exit 0；focused×100、focused race 和 full suite 均 exit 0。
+
+### Path audit
+
+实现 commit 相对起点 `a81cff7` 的变更仅为：
+
+```text
+internal/node/state/core/migrate.go
+internal/node/state/core/migrate_test.go
+migrations/node/core/metadata.go
+```
+
+本 handoff 只新增本任务文件自身；未修改 PM README、Controller、Node 领域 state/migrations、agent/xray、go.mod/sum 或 N03-F03/F04/F05。
+
+### Remaining scope
+
+- N03-F03 `WithStateTx`、N03-F04 `GetMeta`、N03-F05 `SetMeta` 及所有 Node 领域表仍未实现。
+- PM 需现场核对上述三个 commit、允许路径和验证输出，再自行完成 review、README/issue 同步与后续 PR 流程。
 
 ## PM acceptance
 
