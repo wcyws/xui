@@ -13,14 +13,11 @@ import (
 )
 
 // InitNodeConfig is the input to N00-F01 InitNode. It carries the agent source
-// binary path and optional overrides for the service user/UDS socket used when
-// rendering the systemd unit. The orchestration is idempotent: running InitNode
-// twice with the same config leaves the host in the same state.
+// binary path, the exact authoritative Node ID, optional state/layout overrides,
+// and optional service user/UDS values used when rendering the systemd unit. The
+// orchestration is idempotent: running InitNode twice with the same config
+// leaves the host in the same state.
 type InitNodeConfig struct {
-	// NodeID is the authoritative exact identity to persist in node.id. It must
-	// be non-empty and contain no leading or trailing whitespace; valid bytes are
-	// stored without trimming or normalization.
-	NodeID string
 	// AgentBinary is the source agent binary to install (N00-F02 input). It must
 	// already exist on disk.
 	AgentBinary string
@@ -39,6 +36,10 @@ type InitNodeConfig struct {
 	// An empty value leaves the bootstrapper's current layout unchanged; the
 	// production bootstrapper's zero layout remains rooted at "/".
 	Root string
+	// NodeID is the authoritative exact identity to persist in node.id. It must
+	// be non-empty and contain no leading or trailing whitespace; valid bytes are
+	// stored without trimming or normalization.
+	NodeID string
 }
 
 // nodeStateHandle is the caller-owned Node state database handle used by the
@@ -96,12 +97,11 @@ func newNodeMetaRepository(handle nodeStateHandle) nodeMetaRepository {
 	return nodestate.NewMetaRepository(sqlHandle.db)
 }
 
-// Bootstrapper implements N00-F01 InitNode. It composes the four sub-functions
-// (DetectNodeEnvironment, CreateNodeDirectories, InstallAgent,
-// InstallSystemdUnits) in that fixed order and aggregates their reports into an
-// InitResult. Side effects are shared across the composed components via the
-// injected fs/runner/version/clock fields, so one fake set drives a full
-// end-to-end bootstrap in a temp directory.
+// Bootstrapper implements N00-F01 InitNode. It composes the four installer
+// sub-functions plus the Node state lifecycle in a fixed order and aggregates
+// their reports into an InitResult. Side effects are shared across the composed
+// components via the injected fs/runner/version/clock/state fields, so one fake
+// set drives a full end-to-end bootstrap in a temp directory.
 //
 // On a step failure, InitNode stops at the failing step, returns the partial
 // InitResult aggregated so far wrapped in a *DomainError with code

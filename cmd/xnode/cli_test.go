@@ -4,12 +4,17 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 
+	"github.com/wcyws/xui/internal/contracts/bundle"
+	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/install"
+	"github.com/wcyws/xui/internal/node/state/core"
 )
 
 // TestRun_VersionAndHelp exercises the no-mutation CLI commands.
@@ -130,5 +135,131 @@ func TestRun_InitJSONValidationErrorLeavesStdoutEmpty(t *testing.T) {
 	}
 	if buf.Len() != 0 {
 		t.Fatalf("validation error wrote stdout: %q", buf.String())
+	}
+}
+
+func TestRealCLI_InitJSONPersistsIdentityAndRejectsDifferentID(t *testing.T) {
+	_, sourceFile, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("runtime.Caller() failed")
+	}
+	repoRoot := filepath.Clean(filepath.Join(filepath.Dir(sourceFile), "../.."))
+	temp := t.TempDir()
+	xnodePath := filepath.Join(temp, "xnode")
+	build := exec.Command("go", "build", "-o", xnodePath, "./cmd/xnode")
+	build.Dir = repoRoot
+	if output, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("build real xnode: %v\n%s", err, output)
+	}
+	agentSource := filepath.Join(temp, "real-agent-source")
+	agentBytes, err := os.ReadFile(xnodePath)
+	if err != nil {
+		t.Fatalf("read built xnode for executable agent source: %v", err)
+	}
+	if err := os.WriteFile(agentSource, agentBytes, 0o755); err != nil {
+		t.Fatalf("write real executable agent source: %v", err)
+	}
+
+	layoutRoot := filepath.Join(temp, "node-root")
+	args := []string{
+		"init",
+		"--node-id", "real-cli-node-1",
+		"--agent-binary", agentSource,
+		"--root", layoutRoot,
+		"--dry-run",
+		"--json",
+	}
+	stdout, stderr, err := runRealCLI(t, xnodePath, args...)
+	if err != nil {
+		t.Fatalf("first real xnode init: %v\nstderr=%s", err, stderr)
+	}
+	assertCLIInitJSON(t, stdout, "real-cli-node-1", filepath.Join(layoutRoot, "var/lib/xui/state.db"))
+	statePath := filepath.Join(layoutRoot, "var/lib/xui/state.db")
+	assertCLIStateAndValidator(t, statePath, "real-cli-node-1")
+
+	stdout, stderr, err = runRealCLI(t, xnodePath, args...)
+	if err != nil {
+		t.Fatalf("same-ID real xnode init: %v\nstderr=%s", err, stderr)
+	}
+	assertCLIInitJSON(t, stdout, "real-cli-node-1", statePath)
+	assertCLIStateAndValidator(t, statePath, "real-cli-node-1")
+
+	conflictArgs := append([]string(nil), args...)
+	conflictArgs[2] = "real-cli-node-2"
+	stdout, stderr, err = runRealCLI(t, xnodePath, conflictArgs...)
+	if err == nil {
+		t.Fatal("different-ID real xnode init succeeded")
+	}
+	if len(stdout) != 0 {
+		t.Fatalf("different-ID JSON error wrote stdout: %q", stdout)
+	}
+	if !strings.Contains(stderr, "node.identity_conflict") {
+		t.Fatalf("different-ID stderr = %q, want identity conflict", stderr)
+	}
+	assertCLIStateAndValidator(t, statePath, "real-cli-node-1")
+}
+
+func runRealCLI(t *testing.T, binary string, args ...string) (string, string, error) {
+	t.Helper()
+	cmd := exec.Command(binary, args...)
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	err := cmd.Run()
+	return stdout.String(), stderr.String(), err
+}
+
+func assertCLIInitJSON(t *testing.T, output, wantNodeID, wantStatePath string) {
+	t.Helper()
+	if !json.Valid([]byte(output)) {
+		t.Fatalf("real CLI stdout is not JSON: %q", output)
+	}
+	var result install.InitResult
+	if err := json.Unmarshal([]byte(output), &result); err != nil {
+		t.Fatalf("decode real CLI JSON: %v", err)
+	}
+	if result.NodeID != wantNodeID || result.StateDBPath != wantStatePath {
+		t.Fatalf("real CLI result identity/path = (%q,%q), want (%q,%q)", result.NodeID, result.StateDBPath, wantNodeID, wantStatePath)
+	}
+	if !reflect.DeepEqual(result.Steps, []string{"detect", "dirs", "state", "agent", "units"}) {
+		t.Fatalf("real CLI result steps = %#v", result.Steps)
+	}
+}
+
+func assertCLIStateAndValidator(t *testing.T, statePath, wantNodeID string) {
+	t.Helper()
+	db, err := core.OpenStateDB(statePath)
+	if err != nil {
+		t.Fatalf("reopen CLI state database: %v", err)
+	}
+	repo := core.NewMetaRepository(db)
+	value, err := repo.GetMeta(core.NodeIDMetaKey)
+	if err != nil {
+		_ = db.Close()
+		t.Fatalf("read CLI node.id: %v", err)
+	}
+	if value != wantNodeID {
+		_ = db.Close()
+		t.Fatalf("CLI node.id = %q, want %q", value, wantNodeID)
+	}
+	var rows int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM node_meta`).Scan(&rows); err != nil {
+		_ = db.Close()
+		t.Fatalf("count CLI node_meta rows: %v", err)
+	}
+	if rows != 1 {
+		_ = db.Close()
+		t.Fatalf("CLI node_meta rows = %d, want one", rows)
+	}
+	if err := deploy.NewBundleTargetValidator(repo).ValidateBundleTarget(bundle.Manifest{
+		SchemaVersion: bundle.SchemaVersionV1,
+		NodeID:        wantNodeID,
+		Slot:          bundle.SlotB,
+	}); err != nil {
+		_ = db.Close()
+		t.Fatalf("PM08 validator on CLI state: %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close CLI inspection DB: %v", err)
 	}
 }

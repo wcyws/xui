@@ -90,11 +90,6 @@ type InstallResult struct {
 // each completed orchestration step. On failure, the wrapped error names the
 // step that stopped the bootstrap (see [errBootstrapFailed]).
 type InitResult struct {
-	// NodeID is the exact authoritative identity persisted in node.id.
-	NodeID string
-	// StateDBPath is the resolved path of the state database used by the state
-	// step.
-	StateDBPath string
 	// Environment is the report from the detect step (N00-F05).
 	Environment EnvironmentReport
 	// Layout is the report from the directory step (N00-F04).
@@ -102,9 +97,14 @@ type InitResult struct {
 	// Agent is the report from the agent-install step (N00-F02).
 	Agent InstallResult
 	// Steps names the orchestration steps that completed successfully, in order
-	// (a subset of: "detect", "dirs", "agent", "units"). On failure it ends at
+	// (a subset of: "detect", "dirs", "state", "agent", "units"). On failure it ends at
 	// the step that succeeded just before the failing one.
 	Steps []string
+	// NodeID is the exact authoritative identity persisted in node.id.
+	NodeID string
+	// StateDBPath is the resolved path of the state database used by the state
+	// step.
+	StateDBPath string
 }
 
 // UpgradeResult is the output of N00-F06 UpgradeNodePackage. It reports the old
