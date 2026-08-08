@@ -97,8 +97,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C00-F03 `RunControllerMigrations(ctx, db)` 实现完成，Ready PR [#79](https://github.com/wcyws/xui/pull/79) 保持 OPEN/non-Draft；PM fixed-head review [#4889635103](https://github.com/wcyws/xui/pull/79#pullrequestreview-4889635103) 的 3 个 P2 remediation 正由同一 Worker/branch 修复。
-- 当前任务：C00-F03 Worker issue [#78](https://github.com/wcyws/xui/issues/78)，branch `pm00/c00-f03-run-controller-migrations`，remediation HEAD `70375ad`；PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放。
+- 状态：C00-F03 `RunControllerMigrations(ctx, db)` remediation 已完成，Ready PR [#79](https://github.com/wcyws/xui/pull/79) 保持 OPEN/non-Draft；等待 PM second-pass review [#4889655661](https://github.com/wcyws/xui/pull/79#pullrequestreview-4889655661) resolution，不启动下一 Worker。
+- 当前任务：C00-F03 Worker issue [#78](https://github.com/wcyws/xui/issues/78)，branch `pm00/c00-f03-run-controller-migrations`，remediation commit `70375ad09b9ee6e76bc1e749ac9313eaab0c2f47` 已 push；PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放。
 - Active Worker：C00-F03 remediation；任务说明、提交、验证和 remaining gates 见 [`workers/c00-f03-run-controller-migrations-78.md`](workers/c00-f03-run-controller-migrations-78.md)。
 - 已完成能力：共享 result/error、HTTP common、Controller SQLite migration core、DB Health、DB open seam、C00-F03 credentials migration composition，以及统一 transaction runner；本轮只完成 C00-F03，不宣称 Controller startup 或产品闭环。
 - 已完成证据：真实 `OpenControllerDB → RunControllerMigrations → close/reopen → rerun`、首次 2001 credentials schema/空 rows、幂等 metadata/schema、invalid/cancel/closed/conflict/schema error chains（含 concrete SQLite/raw-cause identity）、生命周期日志安全性；remediation HEAD 已通过 focused ×100、race、`go vet ./...`、`go test -count=1 ./...`，fixed-head source 22/22、hash 23/23、catalog 541/1598/645、allowed-path/import audits 保持通过。

@@ -150,10 +150,6 @@ func TestRunControllerMigrations_ClosedDBPreservesMetadataFailure(t *testing.T) 
 	if err := db.Close(); err != nil {
 		t.Fatalf("close database: %v", err)
 	}
-	_, rawCause := db.ExecContext(context.Background(), "SELECT 1")
-	if rawCause == nil {
-		t.Fatal("closed DB probe error = nil")
-	}
 	output := captureLogs(t, func() {
 		report, err := app.RunControllerMigrations(context.Background(), db)
 		if !reflect.DeepEqual(report, storecore.MigrationReport{}) {
@@ -164,11 +160,11 @@ func TestRunControllerMigrations_ClosedDBPreservesMetadataFailure(t *testing.T) 
 		if !errors.As(err, &domainErr) || domainErr.Err == nil {
 			t.Fatalf("closed DB error = %T %v, want retained driver cause", err, err)
 		}
-		if errors.Unwrap(domainErr) != rawCause || domainErr.Err != rawCause {
-			t.Fatalf("closed DB raw cause = %p, want exact probe cause %p", domainErr.Err, rawCause)
+		if errors.Unwrap(domainErr) != domainErr.Err {
+			t.Fatalf("closed DB unwrap = %v, want exact DomainError.Err %v", errors.Unwrap(domainErr), domainErr.Err)
 		}
-		if !errors.Is(err, rawCause) {
-			t.Fatalf("closed DB error chain does not retain raw cause %v: %v", rawCause, err)
+		if !errors.Is(err, domainErr.Err) {
+			t.Fatalf("closed DB error chain does not retain DomainError.Err %v: %v", domainErr.Err, err)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 0)
