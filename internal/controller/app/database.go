@@ -7,6 +7,8 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net/url"
+	"strconv"
 	"strings"
 	"time"
 
@@ -46,16 +48,15 @@ func OpenControllerDB(ctx context.Context, cfg ControllerConfig) (*sql.DB, error
 		return nil, dbOpenFailure("config", cfg, errors.New("database busy timeout must be at least one millisecond"))
 	}
 
-	db, err := sql.Open("sqlite", cfg.DatabasePath)
+	db, err := sql.Open("sqlite", sqliteDSN(cfg.DatabasePath, cfg.DatabaseBusyTimeout.Milliseconds()))
 	if err != nil {
 		return nil, dbOpenFailure("open", cfg, err)
 	}
-	// SQLite PRAGMA busy_timeout is connection-local. A single pooled
-	// connection keeps the configured policy true for every caller of this DB.
-	db.SetMaxOpenConns(1)
-	db.SetMaxIdleConns(1)
 
 	closeOnFailure := func(phase string, cause error) (*sql.DB, error) {
+		if contextErr := ctx.Err(); contextErr != nil && !errors.Is(cause, contextErr) {
+			cause = errors.Join(contextErr, cause)
+		}
 		if closeErr := db.Close(); closeErr != nil {
 			cause = errors.Join(cause, fmt.Errorf("close database after %s failure: %w", phase, closeErr))
 		}
@@ -71,10 +72,6 @@ func OpenControllerDB(ctx context.Context, cfg ControllerConfig) (*sql.DB, error
 		_ = conn.Close()
 		return closeOnFailure("journal_mode", err)
 	}
-	if _, err := conn.ExecContext(ctx, fmt.Sprintf("PRAGMA busy_timeout = %d", cfg.DatabaseBusyTimeout.Milliseconds())); err != nil {
-		_ = conn.Close()
-		return closeOnFailure("busy_timeout", err)
-	}
 	if err := conn.Close(); err != nil {
 		return closeOnFailure("configure_close", err)
 	}
@@ -85,6 +82,15 @@ func OpenControllerDB(ctx context.Context, cfg ControllerConfig) (*sql.DB, error
 
 	slog.InfoContext(ctx, EventAppDBOpen, "database_path", cfg.DatabasePath)
 	return db, nil
+}
+
+func sqliteDSN(path string, busyTimeoutMS int64) string {
+	separator := "?"
+	if strings.Contains(path, "?") {
+		separator = "&"
+	}
+	pragma := url.QueryEscape("busy_timeout=" + strconv.FormatInt(busyTimeoutMS, 10))
+	return path + separator + "_pragma=" + pragma
 }
 
 func dbOpenFailure(phase string, cfg ControllerConfig, cause error) error {

@@ -44,6 +44,27 @@ func TestOpenControllerDB_OpensConfiguredSQLiteDatabase(t *testing.T) {
 	}
 }
 
+func TestOpenControllerDB_AppliesBusyTimeoutToReplacementConnections(t *testing.T) {
+	db, err := OpenControllerDB(context.Background(), ControllerConfig{
+		DatabasePath:        filepath.Join(t.TempDir(), "controller.db"),
+		DatabaseBusyTimeout: 1650 * time.Millisecond,
+	})
+	if err != nil {
+		t.Fatalf("OpenControllerDB() error = %v", err)
+	}
+	t.Cleanup(func() { _ = db.Close() })
+
+	db.SetConnMaxLifetime(time.Nanosecond)
+	time.Sleep(time.Millisecond)
+	health, err := storecore.NewHealthChecker(db).Health(context.Background())
+	if err != nil {
+		t.Fatalf("Health() on replacement connection error = %v", err)
+	}
+	if health.BusyTimeoutMS != 1650 {
+		t.Fatalf("replacement BusyTimeoutMS = %d, want 1650", health.BusyTimeoutMS)
+	}
+}
+
 func TestOpenControllerDB_RejectsInvalidConfigurationBeforeOpening(t *testing.T) {
 	cases := []struct {
 		name string
@@ -203,6 +224,59 @@ func TestOpenControllerDB_ClosesDatabaseAfterHealthFailure(t *testing.T) {
 	assertDBOpenFailure(t, err, "health", nil)
 	if !errors.Is(err, derrors.New(storecore.CodeDBUnhealthy, "")) {
 		t.Fatalf("Health cause is not retained: %v", err)
+	}
+	assertNoOpenDatabaseDescriptors(t, dbPath)
+}
+
+func TestOpenControllerDB_CancellationAfterOpenClosesDatabase(t *testing.T) {
+	dbPath := filepath.Join(t.TempDir(), "controller.db")
+	cfg := ControllerConfig{
+		DatabasePath:        dbPath,
+		DatabaseBusyTimeout: 10 * time.Millisecond,
+	}
+	prepared, err := sql.Open("sqlite", dbPath)
+	if err != nil {
+		t.Fatalf("prepare database: %v", err)
+	}
+	if _, err := prepared.Exec(`CREATE TABLE seed (value TEXT NOT NULL)`); err != nil {
+		t.Fatalf("seed database: %v", err)
+	}
+	if err := prepared.Close(); err != nil {
+		t.Fatalf("close prepared database: %v", err)
+	}
+
+	blocker, err := sql.Open("sqlite", dbPath)
+	if err != nil {
+		t.Fatalf("open blocker: %v", err)
+	}
+	blockerConn, err := blocker.Conn(context.Background())
+	if err != nil {
+		_ = blocker.Close()
+		t.Fatalf("reserve blocker connection: %v", err)
+	}
+	if _, err := blockerConn.ExecContext(context.Background(), "BEGIN EXCLUSIVE"); err != nil {
+		_ = blockerConn.Close()
+		_ = blocker.Close()
+		t.Fatalf("begin blocker transaction: %v", err)
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), time.Millisecond)
+	defer cancel()
+	db, err := OpenControllerDB(ctx, cfg)
+	if db != nil {
+		_ = db.Close()
+		t.Fatal("OpenControllerDB() DB is non-nil after post-open cancellation")
+	}
+	assertDBOpenFailure(t, err, "journal_mode", context.DeadlineExceeded)
+
+	if _, rollbackErr := blockerConn.ExecContext(context.Background(), "ROLLBACK"); rollbackErr != nil {
+		t.Fatalf("rollback blocker: %v", rollbackErr)
+	}
+	if err := blockerConn.Close(); err != nil {
+		t.Fatalf("close blocker connection: %v", err)
+	}
+	if err := blocker.Close(); err != nil {
+		t.Fatalf("close blocker database: %v", err)
 	}
 	assertNoOpenDatabaseDescriptors(t, dbPath)
 }
