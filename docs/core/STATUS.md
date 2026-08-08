@@ -5,9 +5,9 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create 与 PR #79 PM00 Controller migration composition 均已合入 `main`
-- Active PM：无；PM00 `C00-F03` 已完成，tracking #17 保持开放但不自动启动相邻 Function
-- Active Reviewer：`reviewer/wave2-next-slice-4` 已完成 Stage Review并唯一裁决 PM02 `C01-F58 CredentialRepo.Get`；纯文档分支待 Review/merge，不启动 PM/Worker
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create 与 PR #79 PM00 Controller migration composition 均已合入 `main`；PR #80 Stage Review 已合入且不修改产品代码
+- Active PM：无；下一条只启动 PM02 `C01-F58 CredentialRepo.Get`，tracking #38 保持开放
+- Active Reviewer：无；PR #80 已完成并合入 `main`
 - Active Worker：无；C00-F03 Worker issue #78 已由 PR #79 合并自动关闭
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -69,12 +69,13 @@
 - PM02 `C01-F57` 已通过 PR #76 以 merge commit `cf39c09` 合入 `main`：新增 ciphertext-only `SSHCredential` persistence entity、version 2001 `create_ssh_credentials` domain migration 与显式 TxRunner repository Create；单次 `ON CONFLICT(id) DO NOTHING` 稳定拒绝 duplicate overwrite，UTC timestamps、typed-nil、context/closed/callback/commit、exact diagnostics/cause 和 bytes isolation 均有真实 SQLite/重开证据。Issue #75 已关闭；首审 1 minor + 3 important 及 Supervisor 追加证据均由同一 Worker修复，最终 Standards/Spec 0/0。Supervisor fresh 通过三包×100、race、8-path、22/22、23 hash、541/1598/645、全仓 vet/测试及合并后全仓 vet/测试；既有 2-point Function 不重复增加总数。
 - Stage Reviewer 已通过 PR #77 以 merge commit `454a37e` 冻结 PM00 `C00-F03 RunControllerMigrations(ctx, db)` 为下一唯一切片：在 app composition root显式聚合当前真实 non-empty credentials `Definitions()`并消费唯一 Migrator；ctx仅为调用期plumbing，不新增可配置provider/registry/entrypoint，逐类保留现有 migration错误与 nil/empty report语义。Supervisor 修正接口措辞、错误分类和重跑验收后，fresh 通过22/22、23 hash、541/1598/645、全仓 vet/测试；计数不变，真实 Controller process entrypoint仍未完成。
 - PM00 `C00-F03` 已通过 PR #79 以 merge commit `2710613` 合入 `main`：`app.RunControllerMigrations(ctx, db)` 每次构造 fresh local definitions、显式聚合 credentials v2001 provider并调用唯一 Migrator；START每次一次、DONE仅成功，nil ctx只供logger临时Background且原值传core，所有report/error/DB ownership语义保持。Issue #78已关闭；两轮评审与6个threads修正文档状态、raw cause证据和handoff层级，最终 Standards/Spec 0/0。Supervisor fresh通过focused×100、race、4-path、22/22、23 hash、541/1598/645、全仓vet/测试及合并后全仓vet/测试；既有3-point Function不重复增加总数。
+- Stage Reviewer 已通过 PR #80 以 merge commit `c87a1eb` 冻结 PM02 `C01-F58 CredentialRepo.Get` 为下一唯一切片：只读复用现有 Repository、credentials v2001 schema 与 C01-F57 Create，直接消费 caller-owned DB且不使用 transaction；精确区分 invalid/unavailable/not-found/query/timestamp failure，返回独立 ciphertext bytes 与 UTC timestamps，并以真实 Create→关闭→重开→Get 证明持久化边界。Supervisor 修正 SQLite `query_only` 连接范围、timestamp cause 表述和 C00-F03 状态漂移后，fresh 通过 22/22、23 hash、541/1598/645、全仓 vet/测试及合并后全仓 vet/测试；计数不变，不吞并 C04-F04 ResolveAuth。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 合并本轮 Stage Review后只启动一条 PM02 `C01-F58 CredentialRepo.Get` PM/Worker链；只读消费现有 entity/table/Create，不实现 ResolveAuth、不使用 SQL seed/fake、不跨 PM；
+1. 只启动一条 PM02 `C01-F58 CredentialRepo.Get` PM/Worker链；只读消费现有 entity/table/Create，不实现 ResolveAuth、不使用 SQL seed/fake、不跨 PM；
 2. 后续 C04-F04 输出按当前 `credentials.AuthMaterial` handoff实现，PM03在 transport边界构造 signer；只有 consumer证明该类型不足时才另启 Reviewer纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
