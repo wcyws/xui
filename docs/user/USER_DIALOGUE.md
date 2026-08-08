@@ -937,3 +937,7 @@ XUI 仍需维护自己的状态和恢复计划。
 用户再次纠正：不要把 Reviewer/PM 的任务交给用户批准；用户只负责与 Supervisor 对话。Supervisor 必须记住自己的职责，不能把下级执行和批准流程转嫁给用户。
 
 执行解释：Reviewer、PM、Worker 的普通工具、权限、环境、任务拆分和实现决策由各 Role 及其上级链自行处理。下级不得直接向用户请求批准；确实涉及产品方向或授权范围扩张时，只向 Supervisor 报告，由 Supervisor 统一与用户交互。
+
+用户补充：当前开发容器权限很高；Supervisor 能决定的事项由 Supervisor 自行批准。只有 Supervisor 拿不准、参考项目也没有依据，并且确实需要人批准时才找用户。本次暂时允许 Supervisor 接手卡住的 Reviewer 工作，但 Supervisor 的核心任务仍是做好本职。
+
+执行解释：Supervisor 首先依据项目规则、真实代码、验证证据和 Reference 自主裁决，不把普通决定上抛。本次仅为解除两个批准界面阻塞而临时接管 Reviewer 收尾；完成后恢复角色边界，Supervisor 继续负责全局调度、证据核验、合并和分支生命周期。

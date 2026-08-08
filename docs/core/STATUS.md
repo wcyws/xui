@@ -42,6 +42,7 @@
 - Supervisor 已为 PR #29、#30、#31 分别创建新的正式 Reviewer Session；三项并行评审，不创建评审分支，也不由 Reviewer 实现修复。
 - 用户补充：非 Zcode 场景下本地新对话总并发最多 2–3 个，所有正式 Reviewer/PM/Worker 对话都计入；当前已经启动的本批任务允许继续，下一批起严格执行，不再叠加高并发。
 - 用户再次纠正职责边界：用户只与 Supervisor 对话，不负责批准 Reviewer/PM/Worker 的任务、工具或权限请求。下级 Role 必须自行处理普通执行问题，只向 Supervisor 返回需要全局裁决的 blocker。
+- 用户明确审批路由：容器权限充足，Supervisor 能判断的事项直接批准；只有 Supervisor 拿不准、项目文档与 Reference 也无依据且确需人工产品/授权裁决时才询问用户。本次仅临时允许 Supervisor 接手两个卡住 Reviewer 的收尾，不改变 Supervisor 长期职责。
 - PR #29 与 PR #31 已完成独立复审并分别以 merge commit `5b1e653`、`b83cca1` 合入 `main`；合并后的 `go test -count=1 ./...` 通过，远端 head、本地分支和干净 worktree 已同轮回收。
 - PR #30 第一轮 findings 已修复，但第二轮复审发现 C11-F05 数字 token 未做无精度损失的 canonicalization，以及可选 Profile Name 进入 semantic fingerprint；已回到原 PM05/Worker 会话做最小修复。
 

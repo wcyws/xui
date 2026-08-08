@@ -35,6 +35,8 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - Subagent 只能辅助当前 Role 的任务，不能改变 PM ownership、Worker Function IDs 或正式交接层级。
 - 所有 Role 在各自 Docker/隔离环境中拥有完整开发权限。缺少编译器、运行时、系统包、CLI 或测试依赖时直接使用 root/`sudo -n` 安装并继续，不因普通环境或权限问题询问用户；只需在交接证据中简短记录新增依赖和版本。
 - 用户只与 Supervisor 对话。Reviewer、PM、Worker 不得把工具批准、权限批准、任务批准或实现选择直接交给用户；普通问题自行处理，真正涉及产品方向或授权范围扩张的 blocker 只上报 Supervisor，由 Supervisor 判断是否需要询问用户。
+- 当前开发容器权限充足。下级拿不准的普通执行事项先交 Supervisor；凡 Supervisor 能依据项目规则、实际代码、测试证据或 Reference 判断的，由 Supervisor 直接批准。只有 Supervisor 也无法判断、现有文档与 Reference 均无依据，并且确实需要产品方向或授权扩张裁决时，才询问用户。
+- 2026-08-08 用户仅临时授权 Supervisor 接手两个卡在批准界面的 Reviewer 收尾。该例外不改变长期职责：Supervisor 仍以全局调度、证据核验、合并和生命周期管理为主，不常态化代替 Reviewer 做领域评审。
 
 ## 为什么收敛为 18 个 PM
 
