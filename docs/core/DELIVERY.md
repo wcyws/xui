@@ -34,6 +34,7 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - Subagent 是 Session 内辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。
 - Subagent 只能辅助当前 Role 的任务，不能改变 PM ownership、Worker Function IDs 或正式交接层级。
 - 所有 Role 在各自 Docker/隔离环境中拥有完整开发权限。缺少编译器、运行时、系统包、CLI 或测试依赖时直接使用 root/`sudo -n` 安装并继续，不因普通环境或权限问题询问用户；只需在交接证据中简短记录新增依赖和版本。
+- 用户只与 Supervisor 对话。Reviewer、PM、Worker 不得把工具批准、权限批准、任务批准或实现选择直接交给用户；普通问题自行处理，真正涉及产品方向或授权范围扩张的 blocker 只上报 Supervisor，由 Supervisor 判断是否需要询问用户。
 
 ## 为什么收敛为 18 个 PM
 
