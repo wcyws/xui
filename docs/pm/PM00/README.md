@@ -97,12 +97,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)`、C01-F05 `Health(ctx)` 与 C00-F02 `OpenControllerDB(ctx, cfg)` 已分别通过 PR #46、#49、[#51](https://github.com/wcyws/xui/pull/51) 合入 `main`
-- 当前任务：PM 直接实现的 C00-F02 `OpenControllerDB(ctx, cfg)` 已验收；任务 issue [#50](https://github.com/wcyws/xui/issues/50)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
-- Active Worker：无；C00-F02 catalog implementation owner 为 PM，本任务不创建 Worker或实现 Subagent；任务说明见 [`c00-f02-open-controller-db-50.md`](c00-f02-open-controller-db-50.md)
-- 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02 `DecodeJSON`、C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`；Controller SQLite migration core、DB Health 与 DB open seam 均已在 `main`
-- 未完成能力：Controller 其余启动/生命周期、C01-F02/C01 其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
+- 状态：C01-F02 `WithTx(ctx, fn)` 已由 PM 验收并发布 Ready PR [#53](https://github.com/wcyws/xui/pull/53)，待 Supervisor 合入；此前共享 result/error、HTTP common、C01-F01 migration、C01-F05 Health 与 C00-F02 DB open 均已在 `main`
+- 当前任务：C01-F02 transaction runner 已完成；Worker issue [#52](https://github.com/wcyws/xui/issues/52)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
+- Active Worker：无；C01-F02 任务说明与证据见 [`workers/c01-f02-withtx-52.md`](workers/c01-f02-withtx-52.md)
+- 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02/F03/F04 HTTP common；Controller SQLite migration core、DB Health、DB open seam，以及统一 transaction runner
+- 未完成能力：Controller 其余启动/生命周期、C01 其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
 - 阻塞/待协作：PM02/PM04/PM17 只贡献领域 migration；不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy
-- 接受证据：C00-F02 固定 diff `69594d0...08704bc`；首轮 Standards 0、Spec 2 findings，修正后最终 Standards/Spec 均 0 findings；fresh `gofmt`/固定 diff check、focused ×100、race、`go vet ./...`、`go test -count=1 ./...`、允许路径和依赖零差异审计全通过
-- 交接/技术债：`OpenControllerDB(ctx, ControllerConfig)` 设置 WAL，并以 DSN 为每个物理连接设置 busy timeout，再调用唯一 `NewHealthChecker(db).Health(ctx)`；失败关闭新 DB并返回 `DB_OPEN_FAILED`。无已知 C00-F02 技术债
-- Active 项：无；C00-F03 仍须单独消费 C01-F01，C01-F02 必须在任何业务 Repository 前独立完成
+- 接受证据：C01-F02 Worker 固定 HEAD `c8aed9c` cherry-pick 后的 PM review HEAD `63d4218`；Standards/Spec 两次隔离评审均 0 findings；PM fresh `gofmt`/diff check、focused ×100、race、`go vet ./...`、`go test -count=1 ./...`、允许路径与依赖零差异审计全通过
+- 交接/技术债：未来 Controller repository 构造 `core.NewTransactor(db)`，只把本次业务写入放进 `WithTx(ctx, fn)`；不得复制 begin/commit/rollback、重试或隐藏嵌套事务。无已知 C01-F02 技术债
+- Active 项：无；C00-F03 仍须单独消费 C01-F01，不与 transaction runner 合并
