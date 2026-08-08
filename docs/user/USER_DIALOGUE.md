@@ -945,3 +945,7 @@ XUI 仍需维护自己的状态和恢复计划。
 用户再次纠正：当前 PM 仍在向用户发送 approval，这是异常。Supervisor 后续创建任何 Reviewer、PM 或其他正式 Codex 新对话时，必须在创建界面把权限选项全部勾选为“完全访问”，不能只在任务提示词中口头写“已授权”。
 
 执行解释：创建者在提交新对话前必须显式选择完全访问，并在启动后先用实际环境状态确认权限生效；如果创建工具或目标主机不能确认该权限档位，则不启动该对话，先向 Supervisor 报告。下级 Role 即使遇到 shell、sandbox、bwrap 或 approval UI 问题，也不得把 approval 请求发送给用户，应放弃该调用、改用现有权限下的替代路径，或把真正的环境 blocker 只报告给 Supervisor。
+
+用户再次强调：当前机器有多个用户共同参与 XUI；所有用户都以 root 权限进行项目开发，但各自继续使用自己的用户环境、HOME、Codex 配置、凭据和 token 额度。不得要求用户反复重申。
+
+执行解释：root 是项目执行权限，不代表合并或共享各用户的 Codex 环境与认证状态。每个 Supervisor/Role 使用当前 Linux 用户自己的 token；某个用户额度耗尽是正常的 Supervisor 轮换信号，不得因此请求 approval、修改其他用户配置或挪用其他用户 token。用户会在另一个用户环境创建新的 Supervisor；新 Supervisor 必须从唯一文档入口、Git/PR 真实状态和现有任务交接继续，不能要求用户重新说明已记录规则。
