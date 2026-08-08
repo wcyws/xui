@@ -94,8 +94,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 以 merge commit `b83cca105b1ce461f6319d812b83d1891b193e6d` 合入 `main`
-- 当前任务：无；Stage Reviewer 已选择 `N03-F01 OpenStateDB(path)` 为唯一下一切片，等待 Supervisor 创建新的 PM01 Session
-- Active Worker：无；历史 N00 Worker 文件见 [`workers/node-install-foundation.md`](workers/node-install-foundation.md)
+- 当前任务：`N03-F01 OpenStateDB(path)`（2 points）已 kickoff，分支 `codex/pm01-n03-f01`，PM tracking #21，Worker issue #55；仅实现 Node SQLite open seam，不串行扩张到 N03-F02/F03
+- Active Worker：N03-F01，任务契约见 [`workers/n03-f01-open-state-db.md`](workers/n03-f01-open-state-db.md)；Worker 独立 task/branch 待创建，最终固定 commit 由 PM cherry-pick
+- Ownership 解释：活动 catalog 与 Stage 裁决将 N03-F01 的 Function PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实，本切片只记录差异、不修改 catalog
 - 已完成能力：
   - `internal/node/install`：N00 六个 Function 全部实现 —
     - `N00-F05 DetectNodeEnvironment()` → `EnvironmentReport`（OS/kernel/arch/systemd/paths/isRoot，只读）。
