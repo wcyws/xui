@@ -1,0 +1,48 @@
+package app
+
+import (
+	"context"
+	"database/sql"
+	"log/slog"
+
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	credentialmigrations "github.com/wcyws/xui/migrations/controller/credentials"
+)
+
+const (
+	// EventAppDBMigrationStart is the stable debug event emitted before a
+	// Controller database migration call.
+	EventAppDBMigrationStart = "APP_DB_MIGRATION_START"
+	// EventAppDBMigrationDone is the stable debug event emitted after a
+	// successful Controller database migration call.
+	EventAppDBMigrationDone = "APP_DB_MIGRATION_DONE"
+)
+
+// RunControllerMigrations composes the Controller's domain migration
+// definitions and applies them to the caller-owned database. The caller's
+// context and database are passed through unchanged to the existing
+// migration core; this function owns neither resource lifecycle.
+func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.MigrationReport, error) {
+	loggerContext := ctx
+	if loggerContext == nil {
+		loggerContext = context.Background()
+	}
+	slog.InfoContext(loggerContext, EventAppDBMigrationStart)
+
+	definitions := make([]storecore.Migration, 0)
+	definitions = append(definitions, credentialmigrations.Definitions()...)
+	report, err := storecore.NewMigrator(db, definitions).Migrate(ctx)
+	if err != nil {
+		return report, err
+	}
+
+	slog.InfoContext(
+		loggerContext,
+		EventAppDBMigrationDone,
+		"applied_count",
+		len(report.Applied),
+		"current_version",
+		report.CurrentVersion,
+	)
+	return report, nil
+}
