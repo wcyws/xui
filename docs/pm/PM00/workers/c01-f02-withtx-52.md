@@ -32,10 +32,19 @@ app/DB open、migration/schema、领域 repository、Node、HTTP/UI、`go.mod` /
 
 ## Worker 状态
 
-- 状态：Kickoff — awaiting Worker
+- 状态：Worker complete — awaiting PM review
 - Worker branch：`codex/pm00-c01-f02-withtx-52`
-- Worker task/thread：启动后登记
-- 固定 review commit：待 Worker handoff
-- Standards/Spec findings：待 PM review
-- Fresh verification：待完成
-
+- Worker task/thread：当前 Worker execution；source thread `019fe053-7e5a-7ba3-9099-3ae7dc2b5938`
+- Commits：
+  - `771ac959c4664e486d772e5f2639f661b2dd81cc` — tests-only RED contract and controlled driver seams
+  - `a519506ec30bb231676168e7e09e9ee1ac4530f0` — `NewTransactor` / `WithTx` implementation
+- 固定 review commit：`a519506ec30bb231676168e7e09e9ee1ac4530f0`
+- Standards/Spec findings：待 PM fixed-commit review
+- Fresh verification：
+  - focused `go test ./internal/controller/store/core -run '^TestTransactor_' -count=100` — pass
+  - focused `go test -race ./internal/controller/store/core -run '^TestTransactor_' -count=1` — pass
+  - `gofmt` and `git diff --check` — pass
+  - `go vet ./...` — pass
+  - `go test -count=1 ./...` — pass
+- Path audit：kickoff-to-HEAD names only `internal/controller/store/core/transactor.go` and `internal/controller/store/core/transactor_test.go`; `go.mod` / `go.sum` zero diff. This handoff update is the only additional allowed path.
+- Known limitations：none known; no push, PR, issue close, PM README, app/DB open, migration, repository, Node, HTTP/UI, or dependency-file changes.
