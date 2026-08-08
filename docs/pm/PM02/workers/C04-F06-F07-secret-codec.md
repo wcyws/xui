@@ -76,16 +76,17 @@ passes the resulting in-memory `AuthMaterial` to C05-F01 `Dial(ctx, endpoint,
 auth)`. PM03 must not read the Credential Repository or stored ciphertext
 directly. PM03 must not log or persist the byte fields.
 
-## Allowed paths
+## Worker commit allowed paths
 
-Only these paths may change:
+Only the original Worker implementation commit and the reused Worker
+remediation commit may change these paths:
 
 - `internal/controller/credentials/**`
 - `docs/pm/PM02/workers/**`
 
 ## Excluded scope
 
-This worker does not modify PM README files, PM00 shared contracts, Go module
+Worker commits do not modify PM README files, PM00 shared contracts, Go module
 files, stores, migrations, HTTP/router adapters, SSH transport, or any other
 PM documentation. It does not implement C04-F01/F02/F04, Repository CRUD,
 `CreateCredential`, `UpdateCredential`, `TestCredential`, `ResolveAuth`, SSH
@@ -157,3 +158,11 @@ changed `docs/pm/PM02/README.md`; that path is outside this Worker commit and
 is not claimed here. This document makes no assertion that the entire PR diff
 is inside Worker allowed paths. PM README/status reconciliation remains PM
 work.
+
+## PM-owned PR integration scope
+
+After each Worker handoff, PM02 may update `docs/pm/PM02/README.md`, this Worker
+tracking document, and tests under `internal/controller/credentials/**` to
+record independent acceptance, current PR state, or a narrowly scoped review
+correction. Those PM-owned commits are part of the approved PR #40 scope but
+are not part of, and are not judged against, the Worker commit allowlist above.

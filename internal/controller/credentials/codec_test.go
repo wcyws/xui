@@ -117,10 +117,12 @@ func TestSecretCodecReportsEntropySourceFailureSafely(t *testing.T) {
 
 func TestSecretCodecZeroValueDecodeReportsInvalidKey(t *testing.T) {
 	var codec credentials.SecretCodec
+	stored := []byte("zero-value-stored-secret")
 
-	err := requireResultErr(t, codec.Decode([]byte("stored")))
+	err := requireResultErr(t, codec.Decode(stored))
 	assertDomainCode(t, err, credentials.CodeSecretCodecInvalidKey)
 	assertDomainErrorHasOperation(t, err, "SecretCodec.Decode")
+	assertDomainErrorDoesNotContain(t, err, stored)
 }
 
 func TestSecretCodecEncodeDoesNotModifyPlaintextInput(t *testing.T) {
