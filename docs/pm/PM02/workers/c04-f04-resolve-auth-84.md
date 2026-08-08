@@ -88,3 +88,8 @@ CLEAN、MERGEABLE、unmerged，base 为 `main`。`26076fdcc930942c418d29e4542532
 `Closes #84` 与 tracking #38，并明确只有 C04-F04 已完成。PM03 signer/
 Dial/GetConnection、Node endpoint/repository、Credential CRUD/REST、Controller
 entrypoint 及 C03-F06/C05-F02 真实 production callers 仍是 remaining work。
+
+Supervisor fixed-head review `08b3f1b17ca23bb643c83b3569f874cc549dd03c` found one
+P2 documentation-truth issue: PM02 README used future tense for the already-delivered
+C04-F04 Repository Get + Decode seam. This remediation updates that README only; no
+product or test files and no prior verification evidence are changed.

@@ -106,10 +106,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前任务：C04-F04 `ResolveAuth` 已在 [PR #85](https://github.com/wcyws/xui/pull/85) 实现并通过 PM fixed-head 双轴审查；只完成该 Function，没有实现或 fake catalog direct callers C03-F06/C05-F02。
 - Active Worker：无；唯一 Worker 已停止于分支 `codex/pm02-c04-f04-resolve-auth`、PR #85 Ready/OPEN/CLEAN/MERGEABLE/unmerged。Worker issue [#84](https://github.com/wcyws/xui/issues/84)，交接说明见 [`workers/c04-f04-resolve-auth-84.md`](workers/c04-f04-resolve-auth-84.md)。
 - 已完成能力：`CredentialKind`/`SSHCredential` persistence entity；version `2001` / `create_ssh_credentials` migration；caller-owned DB + injected `TxRunner` repository；opaque ciphertext 单条参数化 `INSERT ... ON CONFLICT(id) DO NOTHING`、duplicate conflict、输入/返回隔离、UTC RFC3339Nano 同时戳与结构化 error diagnostics。
-- 已冻结下游边界：`CredentialRef{ID string}` 与
-  `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`。后续 C04-F04
-  负责读取 Credential Repository 并解密；PM03 C05-F02/C05-F01 只消费内存
-  `AuthMaterial`，不得直接读取 Repository、持久化或记录明文材料。
+- 已落地下游边界：`CredentialRef{ID string}` 与
+  `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`。C04-F04
+  现已读取 Credential Repository 并解密后返回内存 `AuthMaterial`；未来 PM03
+  C05-F02/C05-F01 只消费 `AuthMaterial`，并在 transport 边界构造 signer/transport
+  auth，不得直接读取 Repository、持久化或记录明文材料。
 - C01-F58 已合入能力：caller-owned DB 上单条固定七列参数化 `QueryRowContext` 只读查询；不使用 `TxRunner`；exact ID、invalid/unavailable/not-found/context/query/timestamp structured errors 与 causes；独立 ciphertext bytes；RFC3339Nano parse 后 UTC；所有失败 zero entity。
 - 完成证据：C01-F57 focused `go test -count=100`、focused race、`gofmt -l`、`git diff --check`、source audit 22/22、source manifest 23/23、active catalog 541/1598/645/endpoints、`go vet ./...` 与 `go test -count=1 ./...` 均通过；真实链路覆盖 `OpenControllerDB -> Definitions -> core.Migrator -> same-DB core.Transactor -> SecretCodec.Encode -> Create -> close/reopen -> read-only SQL observe`。
 - C01-F58 完成前 fresh 证据：focused `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryGet' -count=100`、focused race、`gofmt -l`、`git diff --check`、source audit 22/22、source manifest 23/23、active catalog 541/1598/645/endpoints、`go vet ./...` 与 `go test -count=1 ./...` 均通过；真实链路覆盖 `OpenControllerDB -> RunControllerMigrations -> SecretCodec.Encode -> core.NewTransactor -> Create -> close/reopen -> Get`，完整 `sqlite_master` no-write snapshot、mutate-first-bytes 后 close/reopen/Get、closed concrete cause 与 controlled Scan cause 也已验证。
