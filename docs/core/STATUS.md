@@ -5,7 +5,7 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer 与 PR #46 PM00 Controller migration core 均已合入 `main`
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core 与 PR #49 PM00 Controller DB Health 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的首个 Wave 2 最小切片均已完成
 - Active Reviewer：无；Wave 2 下一切片复核已完成，结论发布后 Reviewer 退出
 - Active Worker：无
@@ -53,13 +53,14 @@
 - 历史已完成 Worker issues #23/#24/#25 已按真实合并状态关闭，修复 GitHub 生命周期漂移。
 - PM08 `N04-F01` 已通过 PR #43 以 merge commit `e25b107` 合入 `main`：`TestConfig(binary, configPath)` 使用参数数组执行官方 `xray run -test -c <config>`，保留 stdout/stderr、启动状态与退出码，并稳定分类 exit 23、其他非零和 missing binary。Worker issue #42 已关闭，tracking #41 保持开放；合并后 `go test ./... -count=1` 全部通过。
 - PM00 `C01-F01` 已通过 PR #46 以 merge commit `4d1e448` 合入 `main`：Controller migration core 唯一拥有 `schema_migrations`，按版本顺序幂等应用领域 migration，并保证单项 schema 变更与版本记录同事务。Worker issue #45 已关闭，tracking #17 保持开放；合并后全量测试通过。
+- PM00 `C01-F05` 已通过 PR #49 以 merge commit `fb16e66` 合入 `main`：Controller DB Health 在同一固定连接核验 WAL、正数 busy timeout，并以事务内 `user_version` 读写探针证明可写后完整回滚；稳定错误码为 `controller.db_unhealthy`，保留 phase 与底层 cause。Worker issue #48 已关闭，tracking #17 保持开放；Supervisor 合并前 focused ×100、race、vet、全量测试以及合并后全量测试均通过。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 创建阶段性 Reviewer，基于 `C01-F01` 已合入的当前 `main` 比较 PM00 `C01-F02`/Controller open、PM01 Node state core、PM03 SSH 与 PM08 process wrapper；
-2. 按 Reviewer 结论只启动一条新的 PM/Worker 链，并建立明确的 Worker issue、单一分支和 PR；
+1. 按阶段性 Reviewer 结论启动 PM00 `C00-F02 OpenControllerDB`，消费已合入的 `C01-F05 Health(ctx)`，不得复制健康检查 SQL；
+2. `C00-F03` 后续单独消费 `C01-F01`，`C01-F02` 则必须在任何业务 Repository 前完成；
 3. 继续保持 Supervisor + 当前 Reviewer，或 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
 4. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
 
