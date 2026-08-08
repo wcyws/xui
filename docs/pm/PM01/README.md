@@ -93,14 +93,15 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已通过 PR #58 合入 `main`；N03-F04 已通过 PR #60 以 merge commit `392b075` 合入 `main`；N03-F01 root-portable test 基线维护已由 PM 验收，Ready PR #62 待 Supervisor 处理，Function 完成数不变
-- 当前任务：N03-F01 test portability 基线维护（issue #61 / PR #62）已在固定 code head `61297e1bbdf3df9c7bcfb5c62616b1274f8e50d0` 完成双轴 0 findings 与 PM fresh 验收；这不是新 Function，不改变 Function points/count；任务证据见 [`workers/n03-f01-root-portable-test.md`](workers/n03-f01-root-portable-test.md)
-- Active Worker：无；本维护任务的唯一正式 Worker 已停止，分支 `pm01/n03-f01-root-portable-test`、Ready PR #62 保持 OPEN 且未合并；不启动 N03-F03/F05 或其他 Function
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已通过 PR #58 合入 `main`；N03-F04 已通过 PR #60 以 merge commit `392b075` 合入 `main`；N03-F01 root-portable test 基线维护已由 PM 验收，Ready PR #62 待 Supervisor 处理，Function 完成数不变；N03-F05 Worker 实现已在分支 `pm01/n03-f05-set-meta-66` 完成，Ready PR 待创建
+- 当前任务：N03-F05 `SetMeta(key, value)`（issue #66）已在固定实现 head `9304d48` 完成 RED/GREEN 与 fresh gates；任务证据见 [`workers/n03-f05-set-meta.md`](workers/n03-f05-set-meta.md)
+- Active Worker：唯一正式 Worker 为 N03-F05，分支 `pm01/n03-f05-set-meta-66`；PR 尚待在同一分支创建并保持 Ready、非 Draft；不启动 N03-F03 或其他 Function
 - Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实，本切片只记录差异、不修改 catalog
 - 已完成能力：
   - `internal/node/state/core`：`OpenStateDB(path)` 打开 Node 本地 SQLite，DSN 对每个物理连接设置精确 5 秒 busy timeout，返回前在真实连接上建立并验证 WAL/timeout；失败关闭新 DB并返回 `node.db_open_failed`（含 phase/path/cause），成功记录 `NODE_DB_OPEN`；不运行 migration、不创建 schema。
   - `internal/node/state/core` + `migrations/node/core`：`MigrateStateDB(db)` 作为唯一 Node migration runner，v1 `create_node_meta` 只创建 Node 自有 `schema_migrations` 与 `node_meta`；definitions 写前校验，单项 schema/version record 同事务，重跑幂等，version/name 冲突稳定失败，nil/closed DB 保留 cause；与 Controller metadata/runner 完全独立。
   - `internal/node/state/core`：`NewMetaRepository(db).GetMeta(key)` 对 exact 非空 key 严格只读查询 `node_meta` 并逐字节返回值；missing 通过共享 `ErrNotFound` 区分，invalid/nil/closed/SQL 失败均为带 `NODE_META_GET` 的结构化错误且保留底层 cause，不打开、迁移、关闭或修改 DB。
+  - `internal/node/state/core`：N03-F05 `SetMeta(key, value)` 复用 caller-owned DB，以单条 SQLite UPSERT 精确写入 key/value 并刷新 `updated_at`；空 value 合法、同值重放幂等，invalid/unavailable/SQL write 失败保持 `node.meta_*` 诊断与 cause，错误和 debug event 不泄漏 value。
   - `internal/node/install`：N00 六个 Function 全部实现 —
     - `N00-F05 DetectNodeEnvironment()` → `EnvironmentReport`（OS/kernel/arch/systemd/paths/isRoot，只读）。
     - `N00-F04 CreateNodeDirectories()` → `LayoutReport`（集中定义 FHS 布局，含 `/opt/xui`，生产 Root 报告为 `/`，幂等，失败带 `path` Context）。
@@ -117,9 +118,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 安装布局：`install.Layout{}` 提供 `Path(name)`/`Paths()`/`AgentBinaryPath()`；逻辑名 `bin`/`etc`/`etc/agent`/`var`/`opt`/`run`/`log`/`units`。
   - 编排入口：`install.NewBootstrapper().InitNode(cfg)`（幂等，可重复执行）；升级入口 `install.NewUpgrader().Upgrade(path)`。
   - systemd unit 由 `install.RenderAgentUnit(AgentUnitSpec{})` 渲染，默认 `User=xui`、`UDSSocket=/run/xui/agent.sock`；不 enable/start、不创建系统用户、不设 capability（留给后续 PM01 Agent 任务）。
-- 限制/技术债：
-  - 已实现 N00 六个 Function、N03-F01 OpenStateDB、N03-F02 MigrateStateDB 与 N03-F04 GetMeta；未启动 N01 Agent 生命周期、N02 UDS、N03-F03/F05、SetMeta 或任何领域 migration/schema。
+  - 限制/技术债：
+  - 已实现 N00 六个 Function、N03-F01 OpenStateDB、N03-F02 MigrateStateDB、N03-F04 GetMeta 与 Worker head 上的 N03-F05 SetMeta；未启动 N01 Agent 生命周期、N02 UDS、N03-F03 或任何领域 migration/schema。
   - PR #62 仅将 N03-F01 失败清理测试改为 root/普通用户均真实失败的 SQLite `mode=ro` 输入并加强精确 context 断言；无 production 行为、schema、migration、repository 或 Function 计数变化。
   - unit 默认 service user 为 `xui` 但本任务不创建该系统用户；daemon-reload 注入但不在单元测试操作真实 systemd。
   - 无新增 Go 第三方依赖；新增 Go 1.25.0 工具链（官方 tarball）。
-- 建议下一项：由下一轮 Stage Reviewer 基于已合入的 N03-F01/N03-F02/N03-F04 seam 选择唯一下一 Function；PM01 不自行推进 N03-F03/F05、RunAgent 或其他 Function。
+- 建议下一项：先由 PM 在同一 N03-F05 Worker/PR 上完成现场复核并交 Supervisor 处理 Ready PR；在该生命周期结束前不启动 N03-F03 或其他 Function。N03-F05 不代表 `node.id` production writer 已完成。
