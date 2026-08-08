@@ -127,4 +127,10 @@ migrations/node/core/metadata.go
 
 ## PM acceptance
 
-待 PM 固定 commit 顺序执行 Standards/Spec 两轴评审、返修闭环、fresh 全验、文档/issue 同步与 Ready PR。
+- PM cherry-pick：Worker RED `692837e` → `9db8b65`；GREEN `61dab29` → `940222a`；handoff `9b7ecb1` → `70bbae2`。
+- Standards review（固定点 `70bbae2`）：0 findings；Node-only ownership、命名/导出注释、错误链、单一 runner/metadata、无 registry/init 与依赖边界符合仓库约定。
+- Spec review（固定点 `70bbae2`）：0 findings；冻结接口、v1 精确两表、首次/重跑 report、重开持久、version/name conflict、schema+metadata 同事务 rollback/retry、nil/closed cause 与禁止范围逐项满足。
+- PM fresh verification：`gofmt -l internal/node/state/core/*.go migrations/node/core/*.go` 无输出；`git diff --check` 通过；focused ×100、focused race、`go vet ./...`、`go test -count=1 ./...` 全通过。
+- 允许路径审计：相对 `18b1cae` 仅修改 `internal/node/state/core/**`、`migrations/node/core/**` 与 `docs/pm/PM01/**`；未修改 Controller、Node 领域 state/migrations、agent/xray、go.mod/sum 或相邻 Function。
+- 未实现：N03-F03/F04/F05、RunAgent、GetMeta/SetMeta、默认数据与 slots/traffic/certificate/event/task 表；不自动启动后续函数。
+- GitHub：Worker issue #57 由后续 PR 合并时关闭，PM tracking #21 保持开放；PM 只创建 Ready PR，不合并。
