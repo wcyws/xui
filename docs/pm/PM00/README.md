@@ -97,12 +97,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)` 已通过 PR #46 合入 `main`，C01-F05 `Health(ctx)` 已通过 PR [#49](https://github.com/wcyws/xui/pull/49) 合入 `main`
-- 当前任务：C01-F05 已验收；Worker issue [#48](https://github.com/wcyws/xui/issues/48) 已完成，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
-- Active Worker：无；C01-F05 正式 Worker task `019fe020-96cf-73b0-8daf-ed248f929f4a` 已完成并退出，任务说明见 [`workers/c01-f05-health-48.md`](workers/c01-f05-health-48.md)
-- 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02 `DecodeJSON`、C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`；Controller SQLite migration core 与 C01-F05 Controller DB Health seam 均已在 `main`
-- 未完成能力：Controller 启动、C01-F02/C01 其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
+- 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)` 已通过 PR #46 合入 `main`，C01-F05 `Health(ctx)` 已通过 PR [#49](https://github.com/wcyws/xui/pull/49) 合入 `main`；C00-F02 已完成实现与复评，non-Draft Ready PR [#51](https://github.com/wcyws/xui/pull/51) 待 Supervisor 处理
+- 当前任务：PM 直接实现的 C00-F02 `OpenControllerDB(ctx, cfg)` 已验收；任务 issue [#50](https://github.com/wcyws/xui/issues/50)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
+- Active Worker：无；C00-F02 catalog implementation owner 为 PM，本任务不创建 Worker或实现 Subagent；任务说明见 [`c00-f02-open-controller-db-50.md`](c00-f02-open-controller-db-50.md)
+- 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02 `DecodeJSON`、C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`；Controller SQLite migration core 与 C01-F05 Controller DB Health seam 均已在 `main`；C00-F02 DB open seam 已在 Ready PR 分支
+- 未完成能力：Controller 其余启动/生命周期、C01-F02/C01 其余 Store/SQLite functions、Task Engine/Repository、router 与其余 HTTP adapters
 - 阻塞/待协作：PM02/PM04/PM17 只贡献领域 migration；不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy
-- 接受证据：PM 完整审查 `b5c0996...01384d9` 与允许路径；Standards/Spec 最终复评均 0 finding；fresh `gofmt`/`git diff --check`、focused、focused ×100、race、target vet、`go test -count=1 ./...` 全通过
-- 交接/技术债：迁移 seam 仍为 `NewMigrator(db, migrations).Migrate(ctx)`；新增健康 seam 为 `NewHealthChecker(db).Health(ctx)`，在单一固定连接核验 WAL、正数 busy timeout 与完全回滚的 `user_version` 读写探针。无已知 C01-F05 技术债
-- 唯一下一项：C00-F02 后续负责打开 SQLite、设置 WAL/busy timeout、调用 Health，失败时关闭 DB且不得复制健康 SQL；C00-F03 单独消费 C01-F01；C01-F02 必须在任何业务 Repository 前完成
+- 接受证据：C00-F02 固定 diff `69594d0...08704bc`；首轮 Standards 0、Spec 2 findings，修正后最终 Standards/Spec 均 0 findings；fresh `gofmt`/固定 diff check、focused ×100、race、`go vet ./...`、`go test -count=1 ./...`、允许路径和依赖零差异审计全通过
+- 交接/技术债：`OpenControllerDB(ctx, ControllerConfig)` 设置 WAL，并以 DSN 为每个物理连接设置 busy timeout，再调用唯一 `NewHealthChecker(db).Health(ctx)`；失败关闭新 DB并返回 `DB_OPEN_FAILED`。无已知 C00-F02 技术债
+- Active 项：无；C00-F03 仍须单独消费 C01-F01，C01-F02 必须在任何业务 Repository 前独立完成
