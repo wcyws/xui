@@ -71,7 +71,7 @@ material 和 diagnostics no-secret 行为。没有实现或伪造 C03-F06/C05-F0
 go test ./internal/controller/credentials -run '^TestAuthResolver' -count=100  PASS
 go test -race ./internal/controller/credentials -run '^TestAuthResolver' -count=1  PASS
 test -z "$(gofmt -l internal/controller/credentials/resolve_auth.go internal/controller/credentials/resolve_auth_test.go)"  PASS
-git diff --check  PASS
+git diff --check 1bca08aed2081583af0ead001a7c9f0cf8e5aa12..HEAD  PASS (pinned baseline-to-head diff check)
 python3 docs/source/planning_v2.0/tools/audit_spec.py  PASS (22/22)
 (cd docs/source/planning_v2.0 && sha256sum -c ../../catalog/source_planning_v2.0.sha256)  PASS (23/23 OK)
 active catalog audit  PASS (541 rows / 541 unique IDs / 1598 points / 645 unique edges / 0 missing endpoints)
@@ -80,7 +80,10 @@ go vet ./...  PASS
 go test -count=1 ./...  PASS
 ```
 
-当前仍未 push/创建 PR；完成 PR 后应保持 OPEN、Ready、CLEAN、MERGEABLE、unmerged，
-正文关联 `Closes #84` 与 tracking #38，并明确只有 C04-F04 已完成。PM03 signer/
+PR #85: https://github.com/wcyws/xui/pull/85；当前为 OPEN、Ready (`isDraft=false`)、
+CLEAN、MERGEABLE、unmerged，head 为 `26076fdcc930942c418d29e4542532725c7f30f5`，
+base 为 `main`。正文已关联 `Closes #84` 与 tracking #38，并明确只有 C04-F04
+已完成；本次 note-only remediation push 后以 `git rev-parse HEAD` 记录新的 exact
+head。PM03 signer/
 Dial/GetConnection、Node endpoint/repository、Credential CRUD/REST、Controller
 entrypoint 及 C03-F06/C05-F02 真实 production callers 仍是 remaining work。
