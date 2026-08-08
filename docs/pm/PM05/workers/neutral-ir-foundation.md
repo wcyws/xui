@@ -109,6 +109,18 @@ P0 入站协议仅 VLESS 与 Hysteria2。Neutral IR 类型为二者预留中性�
   2. 循环依赖检测 `detectDependencyCycles` 为结构性占位（当前 Neutral IR 只有 inbound→ outbound 边，天然无环）；outbound 链/relay 引入后在此承接。
   3. Neutral IR 的 protocol payload 为不透明 `json.RawMessage`，本任务不解析其语义（留给 C12/C13 builder）。
 
+## Reviewer 修复任务（2026-08-08）
+
+- 正式 Worker Session：新建 `gpt-5.6-luna`、reasoning `max` Session；沿用本 Worker issue #25、原分支与 PR #30，不新开平行实现分支。
+- Function ID 边界：仍仅为 C11-F01、C11-F02、C11-F03、C11-F05；五条 review finding 是原声明能力的缺口修复，不新增 Function ID。
+- C11-F05：JSON canonicalization 必须保留数字词法/精度，至少证明 `9007199254740992` 与 `9007199254740993` 的 payload fingerprint 不同；不得经 `float64` 折叠。
+- C11-F02：在 PM05 Neutral IR 中增加显式、可达的 inbound profile reference 及 resolved profile 表达；缺失/空 profile ID 使用既有 `VALIDATION_REF_MISSING` 语义和 object/ref/path context。Profile payload 继续保持 opaque，不实现 C12 builder。
+- C11-F03：增加 Neutral IR 可表达的最小 outbound dependency edge，并实现真实 dangling/cycle validation 与回归测试；dependency edge 也必须进入 fingerprint。只建图和校验，不实现 relay、route builder 或 C13 outbound builder。
+- C11-F03：在保证执行的校验点拒绝 inbound 的 Freedom/Blackhole/WireGuard/SOCKS/HTTP/任意未知协议；P0 inbound 只允许 VLESS/Hysteria2，outbound 协议范围不因此缩窄。
+- C11-F01：完整 `NormalizedDraft.Warnings` 必须独立于调用方 slice 顺序与 map iteration；增加重排等价 Draft 的完整结果比较。
+- 允许路径不变：`internal/xraymodel/ir/**` 与本 Worker 文件；PM05 README 由 PM 在验收后更新。禁止修改 `go.mod`、`internal/contracts/**`、其他 PM 路径及全局 core/catalog/route 文档。
+- 完成证据：逐条 reviewer regression、`gofmt -l internal/xraymodel/ir/`、`go vet ./internal/xraymodel/ir/...`、`go test ./internal/xraymodel/ir/...`、`go test ./...`；提交并推送原分支，但不得合并 PR、不得自行回复或解决 review threads（由 PM 复核后处理）。
+
 ## 完成后
 
-实现、测试、文档、PR 完成后暂停，等待独立 Zcode Reviewer。不自行合并，不启动 PM05 下一任务。
+完成上述 Reviewer 修复、测试、提交并推送原分支后暂停，交 PM05 复核。不自行合并，不启动 PM05 下一任务。
