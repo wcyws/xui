@@ -34,7 +34,7 @@
 - `git diff --check`：相对基线 `d463a1246093c6de11c5a87abf73732c686a9cb7` 通过。
 - 允许路径审计：相对基线仅 `internal/node/state/core/state_test.go` 与本 note；无 production、PM01 README、Controller/migration/schema/repository、PM08、`go.mod`/`go.sum` 变更。
 - Function count：core Go function declarations 基线/HEAD 均为 54；无新增 Function ID。
-- commits：`51cbb698c13a66cea3b35be48ecceb2e5e854ceb`（测试修复与初始 note）、`4a1f23d52fa6d6bc931d1bd1dc9a66a4c593e969`（evidence sync）、`e894f693e90f3800facc2742e4e25fdba552b6a2`（PR/note 状态 sync）；本轮 review correction commit 待提交。
+- commits：`51cbb698c13a66cea3b35be48ecceb2e5e854ceb`（测试修复与初始 note）、`4a1f23d52fa6d6bc931d1bd1dc9a66a4c593e969`（evidence sync）、`e894f693e90f3800facc2742e4e25fdba552b6a2`（PR/note 状态 sync）、`cc5ed9ef29ea752362e770e936e96ac995d28ed7`（逐项 context assertion 与测试重命名）；本次 note sync commit 随后提交。
 - PR：[#62](https://github.com/wcyws/xui/pull/62)，标题 `[PM01][N03-F01] make OpenStateDB failure test root-portable`，Ready、OPEN、未合并；正文关联 `Closes #61` 与 tracking #21。
 - 限制/技术债：仅修复测试 portability baseline；不改 production 行为；fd 检查沿用现有 Linux `/proc` 语义，非 Linux 会由既有 helper 跳过。
 
