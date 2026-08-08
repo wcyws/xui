@@ -101,7 +101,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C04-F06/C04-F07 已通过 PR #40 以 merge commit `7219e64c67e9e46cb5e14117d850eee84104076d` 合入 `main`；当前 C01-F57 已完成代码、测试与本地验收，PR 尚待创建
+- 状态：C04-F06/C04-F07 已通过 PR #40 以 merge commit `7219e64c67e9e46cb5e14117d850eee84104076d` 合入 `main`；当前 C01-F57 PR [#76](https://github.com/wcyws/xui/pull/76) 已创建并保持 OPEN、未合并
 - PM tracking：GitHub #38；当前 Worker issue：GitHub #75
 - 当前任务：C01-F57 `CredentialRepo.Create(ctx, credential)`（既有 2 points），只包含不可分离的 `SSHCredential` entity 与 credentials migration provider；不新增 Function、points 或 active edge
 - Active Worker：`codex/pm02-c01-f57-75`；RED `8e58354`，GREEN `4b8d302`；交接说明见 [`workers/c01-f57-credential-repo-create-75.md`](workers/c01-f57-credential-repo-create-75.md)
@@ -113,5 +113,5 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 完成证据：C01-F57 focused `go test -count=100`、focused race、`gofmt -l`、`git diff --check`、source audit 22/22、source manifest 23/23、active catalog 541/1598/645/endpoints、`go vet ./...` 与 `go test -count=1 ./...` 均通过；真实链路覆盖 `OpenControllerDB -> Definitions -> core.Migrator -> same-DB core.Transactor -> SecretCodec.Encode -> Create -> close/reopen -> read-only SQL observe`。
 - TDD 证据：RED 先以 `8e58354` 提交，基线因缺少 entity/store/migration 实现而 focused build failure；GREEN `4b8d302` 补齐实现并通过上述验收。未修改 `go.mod/go.sum`、PM00 core、app、HTTP、Node、SSH、Client、Draft、Xray 或 Bundle。
 - Review/Reference：未使用 Reference；实现只复用 PM00 errors、OpenControllerDB、Migrator、Transactor 与 PM02 SecretCodec public seam，Repository 不调用 codec。
-- 阻塞/待协作：PR #75 尚待创建；C00-F03 composition、C01-F58..F61、C04-F01/C04-F04、Node endpoint、SSH 与用户可见 REST create 仍未完成。
+- 阻塞/待协作：Worker issue #75 由 PR #76 `Closes`；C00-F03 composition、C01-F58..F61、C04-F01/C04-F04、Node endpoint、SSH 与用户可见 REST create 仍未完成。
 - 后续候选：PR #75 合入后由 Supervisor/Reviewer 重新裁决 C00-F03、C01-F58/C04-F04 或 Node repository；PM02 不自行启动第二个 Worker。

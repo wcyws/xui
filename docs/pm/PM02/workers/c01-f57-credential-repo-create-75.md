@@ -6,6 +6,7 @@
 - Function：`C01-F57 CredentialRepo.Create(ctx, credential)`，既有 2 points；没有新增 Function、points 或 active call edge
 - Baseline：`f5e425e1dbb35d86b6eae3ef0b49e7c21f59a408`
 - Branch：`codex/pm02-c01-f57-75`
+- PR：[#76](https://github.com/wcyws/xui/pull/76)，OPEN、未合并；`Closes #75`，`Refs #38`
 
 ## Scope and public seams
 
