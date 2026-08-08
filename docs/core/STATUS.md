@@ -78,7 +78,7 @@
 
 ## 下一步
 
-1. 本轮 Stage Reviewer 已基于 C04-F04 的真实合入唯一冻结 PM02 `C04-F05 MaskCredential`；等待只文档 Ready PR 合入后再启动一条 PM02/Worker 链，不自动启动 C04-F08；
+1. 本轮 Stage Reviewer 已基于 C04-F04 的真实合入唯一冻结 PM02 `C04-F05 MaskCredential`；当前只文档草稿仍待 fixed-head 双轴复审归零，合入后才启动一条 PM02/Worker 链，不自动启动 C04-F08；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
