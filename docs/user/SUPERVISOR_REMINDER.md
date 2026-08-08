@@ -65,7 +65,8 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - 任务默认精确到 Function ID；PM README 必须详实记录边界、接口、路径、Reference、完成证据、状态和交接，以便会话重建而不漂移。Supervisor 更不得下沉逐函数细节。
 - 功能完整、鲁棒和快速上线优先；不建设独立安全、防攻击、权限、合规或审计治理工程。仅保留凭据不泄露、危险操作目标明确且可恢复、核心状态不被错误输入破坏等功能必需边界。
 - 开发默认以 root 身份执行，但继续使用各自隔离环境；不要因普通权限问题反复停滞。
-- 无共享文件、强依赖或未定契约的 PM 可并发 2–3 个；有交集时先明确 provider/consumer 契约。
+- 非 Zcode 场景下，本地新对话总并发最多 2–3 个，Reviewer、PM、Worker 全部计入；PM 创建 Worker 也占一个槽位，不能在 2–3 个 PM 之上继续叠加。已经启动的 2026-08-08 修复批次允许完成，下一批起严格执行。
+- 在总并发额度内，无共享文件、强依赖或未定契约的 PM 才可并发；有交集时先明确 provider/consumer 契约。
 - GitHub `xui` 作为正式协作和审计平台；Issue 对应功能和 Function IDs，PR 关联 Issue、验证证据、未完成项与技术债，但不形成硬 Gate。
 - XUI 固定模型：Supervisor/Reviewer/PM 使用 `gpt-5.6-sol` + `medium`；Worker 使用 `gpt-5.6-luna` + `max`。只有用户可通知升级。
 - 正式 Role 的每个新任务必须新建 Session：Supervisor Session 由用户创建；Supervisor 创建 Reviewer/PM；PM 创建 Worker。Subagent 不是 Role，不受该模型/Session 限制，Worker 也可以使用 Subagent。

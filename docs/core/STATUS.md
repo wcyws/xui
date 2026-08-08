@@ -40,6 +40,7 @@
 - PM00 PR #19 已通过独立 Zcode Review：APPROVE，无 Blocker/Important；build、vet、tests、consumer probe 和依赖边界通过。PR 已合入 `main`（merge commit `abc7047`），远端任务分支已自动回收，Issue #23/#24/#25 启动门禁已解除。
 - 用户于 2026-08-08 明确结束 Zcode 参与。后续由 Supervisor 按正式 Codex Reviewer/PM/Worker 层级自行安排，除非用户再次明确启用 Zcode。
 - Supervisor 已为 PR #29、#30、#31 分别创建新的正式 Reviewer Session；三项并行评审，不创建评审分支，也不由 Reviewer 实现修复。
+- 用户补充：非 Zcode 场景下本地新对话总并发最多 2–3 个，所有正式 Reviewer/PM/Worker 对话都计入；当前已经启动的本批任务允许继续，下一批起严格执行，不再叠加高并发。
 
 完整结论见 `docs/core/READINESS.md`。
 
@@ -48,7 +49,7 @@
 1. 等待 PR #29、#30、#31 三个正式 Reviewer 的独立结论与验证证据；
 2. 无阻塞项的 PR 由 Supervisor 核验证据后合并，并在同轮回收任务分支和干净 worktree；
 3. 有 Blocker/Important 的 PR 由 Supervisor 新建对应 PM Session，PM 再创建 Worker Session 完成修复，Reviewer 不代写实现；
-4. 本批收敛后再按依赖、路径隔离和 2–3 个 PM 并发上限安排下一批正式 Codex PM。
+4. 当前已启动的修复链继续收敛；下一批起按依赖、路径隔离和本地新对话总并发 2–3 个的上限安排，PM 与其 Worker 合计占用额度。
 
 ## 真实未完成项
 
