@@ -128,6 +128,6 @@ C04-F05 合入后不自动延号。Supervisor/PM基于真实 main重新比较下
 
 ## Stage findings
 
-- 独立双轴首轮复审：Standards 1 项，指出 STATUS 在复审结果记录前提前宣称 Ready；Spec 1 项，指出 Stage 未落盘 fresh source/hash/catalog/diff/vet/test evidence。两项均在当前修复 commit纠正，fixed-head复审归零前不得标为 Ready。
+- 独立双轴首轮复审：Standards 1 项，指出 STATUS 在复审结果记录前提前宣称 Ready；Spec 1 项，指出 Stage 未落盘 fresh source/hash/catalog/diff/vet/test evidence。两项均已修复。第二轮 Standards 发现 STATUS 下一步仍残留一处 Ready 时序措辞，同样已修复。合同内容 fixed head `56095e7c2ac10705a5d560153b4ae570448bc70b` 复审为 **Standards 0 / Spec 0**；最终 commit只记录该结果与 Ready 状态。
 - 产品/ownership blocker：**0**；C04-F05 可按上述边界启动。
 - Reviewer 纠偏：未来真实 UI若证明 ID 必需，必须带 actual consumer evidence重新冻结 API；本轮不预埋未批准字段。
