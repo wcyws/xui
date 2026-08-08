@@ -104,7 +104,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 状态：C04-F06/C04-F07 已通过 PR #40 以 merge commit `7219e64c67e9e46cb5e14117d850eee84104076d` 合入 `main`；C01-F57 已通过 PR [#76](https://github.com/wcyws/xui/pull/76) 以 merge commit `cf39c09` 合入 `main`；C01-F58 实现已在 PR [#82](https://github.com/wcyws/xui/pull/82) 提交，READY、OPEN、未合并
 - PM tracking：GitHub #38 保持开放；Worker issue #75 已由 PR #76 合并关闭；C01-F58 Worker issue #81 与 PR #82 保持 OPEN
 - 当前任务：C01-F58 `CredentialRepo.Get` active/open，等待 PM Standards/Spec review；PM02 不自动启动 ResolveAuth、Node repository 或其他相邻 Function
-- Active Worker：分支 `codex/pm02-c01-f58-credential-get`，head `0438e5b`；RED `a10df4d`、GREEN `0438e5b`；PR [#82](https://github.com/wcyws/xui/pull/82) Ready/未合并；交接说明见 [`workers/c01-f58-credential-repo-get-81.md`](workers/c01-f58-credential-repo-get-81.md)
+- Active Worker：分支 `codex/pm02-c01-f58-credential-get`；RED `a10df4d`、product GREEN `0438e5b`，当前 PR 还包含本 handoff 文档同步；PR [#82](https://github.com/wcyws/xui/pull/82) Ready/未合并；交接说明见 [`workers/c01-f58-credential-repo-get-81.md`](workers/c01-f58-credential-repo-get-81.md)
 - 已完成能力：`CredentialKind`/`SSHCredential` persistence entity；version `2001` / `create_ssh_credentials` migration；caller-owned DB + injected `TxRunner` repository；opaque ciphertext 单条参数化 `INSERT ... ON CONFLICT(id) DO NOTHING`、duplicate conflict、输入/返回隔离、UTC RFC3339Nano 同时戳与结构化 error diagnostics。
 - 已冻结下游边界：`CredentialRef{ID string}` 与
   `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`。后续 C04-F04

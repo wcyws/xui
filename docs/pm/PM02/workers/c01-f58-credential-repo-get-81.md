@@ -7,7 +7,7 @@
 - Baseline：`2b263a2d4bd0543339eeaf6f47bfb3aebe136ee5`
 - Branch：`codex/pm02-c01-f58-credential-get`
 - PR：[#82](https://github.com/wcyws/xui/pull/82)，READY、OPEN、未合并；正文含 `Closes #81` 与 `Refs #38`
-- Exact head：`0438e5b` (`feat(pm02): implement C01-F58 credential get`)
+- Product GREEN head：`0438e5b`; current PR head also includes the handoff-document commits below（最终 exact head 以 `git rev-parse HEAD` 为准）
 
 ## Scope and frozen seam
 
@@ -39,7 +39,7 @@ func (r *Repository) Get(
 
 ## Fresh verification evidence
 
-以下命令均在 Linux/root、固定工作树 `/root/.codex/worktrees/worker-c01-f58/xui`、exact head `0438e5b` 执行：
+以下命令均在 Linux/root、固定工作树 `/root/.codex/worktrees/worker-c01-f58/xui`、product GREEN head `0438e5b` 执行；文档同步只修改本 handoff 与 PM02 README，最终 branch/PR exact head 以 `git rev-parse HEAD` 为准：
 
 ```text
 go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryGet' -count=100  PASS
