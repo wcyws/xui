@@ -54,7 +54,24 @@ mismatch. Nil receiver and nil reader fail safely.
   exact metadata key and call count, nil receiver/reader, mismatch, cause
   preservation, payload non-disclosure, manifest immutability, and the
   temporary Node DB path through OpenStateDB/MigrateStateDB/MetaRepository.
-- GREEN: pending.
+- GREEN recorded after adding `internal/node/deploy/bundle_target.go`:
+
+  ```text
+  $ go test -count=1 ./internal/node/deploy/...
+  ok   github.com/wcyws/xui/internal/node/deploy  0.023s
+
+  $ go test -count=100 ./internal/node/deploy/...
+  ok   github.com/wcyws/xui/internal/node/deploy  1.254s
+
+  $ go test -race ./internal/node/deploy/...
+  ok   github.com/wcyws/xui/internal/node/deploy  1.116s
+
+  $ go vet ./internal/node/deploy/...
+  pass
+
+  $ git diff --check
+  pass
+  ```
 - Final required evidence: `gofmt`, `git diff --check`, focused tests,
   focused `-count=100`, focused race, `go vet ./...`, full
   `go test -count=1 ./...`, and allowed/forbidden path audit.
