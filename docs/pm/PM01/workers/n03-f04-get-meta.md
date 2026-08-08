@@ -55,7 +55,7 @@ Worker 使用独立正式 task，`gpt-5.6-luna` / max，project worktree 完全�
 - PM baseline：`b4b7b728221aca7ca514b4ab53b15c6cd0d55548`（包含 PR #58 merge `a22a47d`）。
 - Worker issue：#59。
 - PM tracking：#21。
-- 实现：Worker 已完成；待 PM cherry-pick 与现场验收。
+- 实现：Worker 与 PM 验收均已完成；等待 Ready PR review/merge。
 
 ## Worker handoff
 
@@ -75,7 +75,7 @@ Worker 使用独立正式 task，`gpt-5.6-luna` / max，project worktree 完全�
 
 1. `23fa7e2be702beb7bd874aebfa54084484122fdf` — `test(state): specify meta repository lookup`（RED tests）
 2. `309e95d98cc07ba2d4d4828ae4943f1490dbbdc2` — `feat(state): add read-only meta repository`（最小 GREEN implementation）
-3. 本 handoff 文档所在 commit（完成后由 Worker 报告精确 hash）。
+3. `ae7f8ec1ad904d130c598fac9a4e2b34bfcf51c9` — `docs(pm01): hand off N03-F04 meta repository`（final handoff）。
 
 ### Fresh verification
 
@@ -91,3 +91,16 @@ Worker 使用独立正式 task，`gpt-5.6-luna` / max，project worktree 完全�
 - F01 `OpenStateDB` 与 F02 `MigrateStateDB` 仍是唯一 open/migration seam；调用方负责生命周期与 schema 前置。
 - 本切片未添加 `SetMeta`、`WithStateTx`、context 参数、retry/cache/global singleton、默认 seed、迁移或领域 schema。
 - Worker 只 commit，不 push、建 PR 或关闭 issue；完成最终 clean 检查后 detach，PM 可 cherry-pick 上述三个 commit。
+
+## PM acceptance
+
+日期：2026-08-08
+
+- Worker fixed commits `23fa7e2` / `309e95d` / `ae7f8ec` 已按序 cherry-pick 为 PM commits `5449efb` / `3c9a57d` / `2a56862`。
+- 固定 PM review head `2a56862`：先 Standards、后 Spec 顺序审查，均为 0 findings，无返修。
+- PM fresh `go test -count=100 ./internal/node/state/core`：通过。
+- PM fresh `go test -race -count=1 ./internal/node/state/core`：通过。
+- PM fresh `gofmt -l internal/node/state/core` 无输出；`git diff --check origin/main...HEAD`：通过。
+- PM fresh `go vet ./...` 与 `go test -count=1 ./...`：通过。
+- 允许路径审计仅有 `internal/node/state/core/meta.go`、`meta_test.go`、本 Worker 文档与 PM01 README；禁止路径为零；production `meta.go` 不含写 SQL、migration、open 或 close。
+- 结论：N03-F04 契约已满足；F01/F02 仍是唯一 open/migration seam；N03-F03/F05 与其他 Function 未启动。
