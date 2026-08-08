@@ -3,6 +3,7 @@
 - PM：PM02 — Node Inventory, Credentials & Repositories
 - GitHub PM tracking issue：#38
 - GitHub Worker issue：#39 — `[PM02][C04-F06/C04-F07] implement SecretCodec Encode/Decode`
+- GitHub PR：#40 — `[PM02][C04-F06/C04-F07] implement SecretCodec Encode/Decode`
 - Role：formal PM02 Worker only
 - Baseline：`main` @ `e71fdfbf991fc0c1b10d539a1d879bd3ba9d9141`
 - Branch：`pm02/c04-f06-f07-secret-codec`

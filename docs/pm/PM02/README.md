@@ -107,7 +107,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `SecretCodec.Decode`
 - Active Worker Session：`019fdfb1-9e1f-7883-ad59-75ab14a08487`（已完成）
 - Active branch：`pm02/c04-f06-f07-secret-codec`
-- Active PR：待创建
+- Active PR：GitHub #40（draft；不得由本任务合并）
 - 已完成能力：标准库 AES-256-GCM 的版本化 secret 编解码；wrong-key、篡改和
   非法输入返回稳定、可定位且不携带敏感材料的 domain error；nil/空 secret 明确拒绝。
 - 已冻结下游边界：`CredentialRef{ID string}` 与
