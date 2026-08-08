@@ -1,0 +1,21 @@
+{
+  "valid": false,
+  "findings": [
+    {
+      "severity": "error",
+      "code": "validation.duplicate_tag",
+      "message": "inbound tag is not unique within the node",
+      "object_id": "dup-tag",
+      "object_type": "inbound",
+      "path": "inbounds[tag=dup-tag].tag"
+    },
+    {
+      "severity": "error",
+      "code": "validation.port_conflict",
+      "message": "inbound port conflicts with another inbound",
+      "object_id": "ib-2",
+      "object_type": "inbound",
+      "path": "inbounds[id=ib-2].port"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "xray-ir.xui/v1",
+  "node_id": "n-golden",
+  "inbounds": [
+    {
+      "id": "ib-1",
+      "tag": "hy2-in",
+      "protocol": "hysteria2",
+      "listen": "0.0.0.0",
+      "port": 8443,
+      "default_outbound_id": "ob-1"
+    },
+    {
+      "id": "ib-2",
+      "tag": "vless-in",
+      "protocol": "vless",
+      "listen": "0.0.0.0",
+      "port": 443,
+      "client_refs": [
+        {
+          "client_id": "c1"
+        },
+        {
+          "client_id": "c2"
+        }
+      ],
+      "default_outbound_id": "ob-1",
+      "traffic_policy_ref": "tp-1",
+      "protocol_config": {
+        "flow": "xtls-rprx-vision"
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "id": "ob-1",
+      "tag": "freedom-out",
+      "protocol": "freedom"
+    },
+    {
+      "id": "ob-2",
+      "tag": "wg-out",
+      "protocol": "wireguard"
+    }
+  ]
+}
