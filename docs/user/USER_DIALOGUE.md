@@ -941,3 +941,7 @@ XUI 仍需维护自己的状态和恢复计划。
 用户补充：当前开发容器权限很高；Supervisor 能决定的事项由 Supervisor 自行批准。只有 Supervisor 拿不准、参考项目也没有依据，并且确实需要人批准时才找用户。本次暂时允许 Supervisor 接手卡住的 Reviewer 工作，但 Supervisor 的核心任务仍是做好本职。
 
 执行解释：Supervisor 首先依据项目规则、真实代码、验证证据和 Reference 自主裁决，不把普通决定上抛。本次仅为解除两个批准界面阻塞而临时接管 Reviewer 收尾；完成后恢复角色边界，Supervisor 继续负责全局调度、证据核验、合并和分支生命周期。
+
+用户再次纠正：当前 PM 仍在向用户发送 approval，这是异常。Supervisor 后续创建任何 Reviewer、PM 或其他正式 Codex 新对话时，必须在创建界面把权限选项全部勾选为“完全访问”，不能只在任务提示词中口头写“已授权”。
+
+执行解释：创建者在提交新对话前必须显式选择完全访问，并在启动后先用实际环境状态确认权限生效；如果创建工具或目标主机不能确认该权限档位，则不启动该对话，先向 Supervisor 报告。下级 Role 即使遇到 shell、sandbox、bwrap 或 approval UI 问题，也不得把 approval 请求发送给用户，应放弃该调用、改用现有权限下的替代路径，或把真正的环境 blocker 只报告给 Supervisor。
