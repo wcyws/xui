@@ -101,7 +101,7 @@ enable/start, layout or unit semantic changes, or any Reference checkout.
 - Review findings: none received; same branch/PR remains the repair path if
   findings arrive.
 - Ready PR: [#70](https://github.com/wcyws/xui/pull/70), non-Draft/OPEN/
-  MERGEABLE against `main`, head `41655c41206e63bbea8b11e95b20780ac14b4e3a`.
+  MERGEABLE against `main`, head `242bc9951970bbc9db8c42b8cb0cf60826511a1d`.
 - Standards/Spec self-review: 0 findings; no review findings have arrived.
 - Remaining gates: PM/Supervisor handoff only. Do not merge or start another
   Function. The real
