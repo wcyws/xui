@@ -7,7 +7,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/wcyws/xui/internal/contracts/bundle"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/state/core"
 )
 
@@ -32,6 +34,8 @@ func newTestBootstrapper(t *testing.T) (Bootstrapper, *memFS, *fakeRunner) {
 		lookPath: func(string) (string, error) { return "/usr/bin/systemctl", nil },
 		Layout:   Layout{},
 	}
+	events := []string{}
+	wireFakeState(&b, &events, nil)
 	return b, fs, runner
 }
 
@@ -40,18 +44,18 @@ func TestBootstrapper_InitNode_FullAndIdempotent(t *testing.T) {
 	src := "/tmp/agent-src"
 	writeBinary(t, fs, src, "agent-bytes")
 
-	cfg := InitNodeConfig{AgentBinary: src}
+	cfg := InitNodeConfig{NodeID: "node-1", AgentBinary: src}
 
-	// First run: all four steps complete.
+	// First run: all five steps complete.
 	res := b.InitNode(cfg)
 	if res.IsErr() {
 		t.Fatalf("first InitNode error: %v", res.Err())
 	}
 	first := res.Value()
-	if len(first.Steps) != 4 {
-		t.Fatalf("Steps = %v, want 4", first.Steps)
+	if len(first.Steps) != 5 {
+		t.Fatalf("Steps = %v, want 5", first.Steps)
 	}
-	wantSteps := []string{"detect", "dirs", "agent", "units"}
+	wantSteps := []string{"detect", "dirs", "state", "agent", "units"}
 	for i, s := range wantSteps {
 		if first.Steps[i] != s {
 			t.Errorf("Steps[%d] = %q, want %q", i, first.Steps[i], s)
@@ -90,8 +94,8 @@ func TestBootstrapper_InitNode_FullAndIdempotent(t *testing.T) {
 	if !second.Agent.Replaced {
 		t.Errorf("second run Replaced = true, want true (binary already present)")
 	}
-	if len(second.Steps) != 4 {
-		t.Errorf("second run Steps = %v, want 4", second.Steps)
+	if len(second.Steps) != 5 {
+		t.Errorf("second run Steps = %v, want 5", second.Steps)
 	}
 }
 
@@ -102,7 +106,7 @@ func TestBootstrapper_InitNode_StopsOnDirectoryFailure(t *testing.T) {
 	src := "/tmp/agent-src"
 	writeBinary(t, fs, src, "agent-bytes")
 
-	res := b.InitNode(InitNodeConfig{AgentBinary: src})
+	res := b.InitNode(InitNodeConfig{NodeID: "node-1", AgentBinary: src})
 	if res.IsOk() {
 		t.Fatalf("InitNode succeeded, want error")
 	}
@@ -150,7 +154,7 @@ func TestBootstrapper_InitNode_StopsOnDaemonReloadFailure(t *testing.T) {
 	// Units step fails on daemon-reload.
 	runner.errs["systemctl daemon-reload"] = errors.New("systemd busy")
 
-	res := b.InitNode(InitNodeConfig{AgentBinary: src})
+	res := b.InitNode(InitNodeConfig{NodeID: "node-1", AgentBinary: src})
 	if res.IsOk() {
 		t.Fatalf("InitNode succeeded, want units error")
 	}
@@ -171,7 +175,7 @@ func TestBootstrapper_InitNode_AgentMissingStopsAtAgent(t *testing.T) {
 	b, fs, _ := newTestBootstrapper(t)
 	// directories must still be created so we reach the agent step.
 	_ = fs
-	res := b.InitNode(InitNodeConfig{AgentBinary: "/tmp/no-such-binary"})
+	res := b.InitNode(InitNodeConfig{NodeID: "node-1", AgentBinary: "/tmp/no-such-binary"})
 	if res.IsOk() {
 		t.Fatalf("InitNode succeeded, want agent error")
 	}
@@ -255,6 +259,32 @@ func TestBootstrapper_InitNode_StateOrderAndExactPaths(t *testing.T) {
 	}
 	if !reflect.DeepEqual(got.Steps, []string{"detect", "dirs", "state", "agent", "units"}) {
 		t.Errorf("InitResult.Steps = %#v", got.Steps)
+	}
+}
+
+func TestBootstrapper_InitNode_ExplicitStatePathIsNotRewritten(t *testing.T) {
+	b, fs, _ := newTestBootstrapper(t)
+	src := "/tmp/agent-src"
+	writeBinary(t, fs, src, "agent-bytes")
+	events := []string{}
+	wireFakeState(&b, &events, nil)
+	explicit := filepath.Join(t.TempDir(), "custom-state.db")
+
+	res := b.InitNode(InitNodeConfig{
+		NodeID:      "node-explicit",
+		AgentBinary: src,
+		StateDBPath: explicit,
+		Root:        filepath.Join(t.TempDir(), "root"),
+		DryRun:      true,
+	})
+	if res.IsErr() {
+		t.Fatalf("InitNode() error = %v", res.Err())
+	}
+	if res.Value().StateDBPath != explicit {
+		t.Fatalf("StateDBPath = %q, want exact override %q", res.Value().StateDBPath, explicit)
+	}
+	if len(events) == 0 || events[0] != "open:"+explicit {
+		t.Fatalf("state open events = %#v, want exact override first", events)
 	}
 }
 
@@ -374,7 +404,9 @@ type stateTestMeta struct {
 }
 
 func (m *stateTestMeta) GetMeta(key string) (string, error) {
-	*m.events = append(*m.events, "get:"+key)
+	if m.events != nil {
+		*m.events = append(*m.events, "get:"+key)
+	}
 	m.getCall = append(m.getCall, key)
 	if m.getErr != nil {
 		return "", m.getErr
@@ -387,7 +419,9 @@ func (m *stateTestMeta) GetMeta(key string) (string, error) {
 }
 
 func (m *stateTestMeta) SetMeta(key, value string) error {
-	*m.events = append(*m.events, "set:"+key+"="+value)
+	if m.events != nil {
+		*m.events = append(*m.events, "set:"+key+"="+value)
+	}
 	if m.setErr != nil {
 		return m.setErr
 	}
@@ -420,5 +454,186 @@ func wireFakeState(b *Bootstrapper, events *[]string, initial map[string]string)
 func TestInitNode_UsesStateProviderIdentityVocabulary(t *testing.T) {
 	if core.NodeIDMetaKey != "node.id" {
 		t.Fatalf("core.NodeIDMetaKey = %q, want exact node.id", core.NodeIDMetaKey)
+	}
+}
+
+func TestBootstrapper_InitNode_ProductionStatePersistsAndPM08Validates(t *testing.T) {
+	root := t.TempDir()
+	cfg := InitNodeConfig{
+		NodeID:      "production-node-1",
+		AgentBinary: "/bin/true",
+		Root:        root,
+		DryRun:      true,
+	}
+
+	first := NewBootstrapper().InitNode(cfg)
+	if first.IsErr() {
+		t.Fatalf("first production InitNode() error = %v", first.Err())
+	}
+	statePath := filepath.Join(root, "var/lib/xui/state.db")
+	if first.Value().StateDBPath != statePath {
+		t.Fatalf("first StateDBPath = %q, want %q", first.Value().StateDBPath, statePath)
+	}
+
+	assertProductionNodeIdentity(t, statePath, "production-node-1")
+
+	replay := NewBootstrapper().InitNode(cfg)
+	if replay.IsErr() {
+		t.Fatalf("same-ID production replay error = %v", replay.Err())
+	}
+	assertProductionNodeIdentity(t, statePath, "production-node-1")
+
+	different := NewBootstrapper().InitNode(InitNodeConfig{
+		NodeID:      "production-node-2",
+		AgentBinary: "/bin/true",
+		Root:        root,
+		DryRun:      true,
+	})
+	if different.IsOk() {
+		t.Fatal("different-ID production replay succeeded")
+	}
+	if !errors.Is(different.Err(), derrors.New(codeIdentityConflict, "")) {
+		t.Fatalf("different-ID production error = %v, want identity conflict", different.Err())
+	}
+	assertProductionNodeIdentity(t, statePath, "production-node-1")
+}
+
+func assertProductionNodeIdentity(t *testing.T, path, want string) {
+	t.Helper()
+	db, err := core.OpenStateDB(path)
+	if err != nil {
+		t.Fatalf("OpenStateDB(%q): %v", path, err)
+	}
+	repo := core.NewMetaRepository(db)
+	got, err := repo.GetMeta(core.NodeIDMetaKey)
+	if err != nil {
+		_ = db.Close()
+		t.Fatalf("GetMeta(%q): %v", core.NodeIDMetaKey, err)
+	}
+	if got != want {
+		_ = db.Close()
+		t.Fatalf("node.id = %q, want %q", got, want)
+	}
+	var rowCount int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM node_meta`).Scan(&rowCount); err != nil {
+		_ = db.Close()
+		t.Fatalf("count node_meta: %v", err)
+	}
+	if rowCount != 1 {
+		_ = db.Close()
+		t.Fatalf("node_meta row count = %d, want one exact default meta row", rowCount)
+	}
+	if err := deploy.NewBundleTargetValidator(repo).ValidateBundleTarget(bundle.Manifest{
+		SchemaVersion: bundle.SchemaVersionV1,
+		NodeID:        want,
+		Slot:          bundle.SlotA,
+	}); err != nil {
+		_ = db.Close()
+		t.Fatalf("PM08 BundleTargetValidator exact match error = %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close state database: %v", err)
+	}
+}
+
+func TestBootstrapper_InitNode_FailForwardAgentAndUnitsRetryWithSameID(t *testing.T) {
+	t.Run("agent failure", func(t *testing.T) {
+		root := t.TempDir()
+		cfg := InitNodeConfig{NodeID: "retry-agent", AgentBinary: filepath.Join(root, "missing-agent"), Root: root, DryRun: true}
+		failed := NewBootstrapper().InitNode(cfg)
+		if failed.IsOk() {
+			t.Fatal("missing agent InitNode() succeeded")
+		}
+		assertProductionNodeIdentity(t, filepath.Join(root, "var/lib/xui/state.db"), "retry-agent")
+
+		retry := cfg
+		retry.AgentBinary = "/bin/true"
+		if res := NewBootstrapper().InitNode(retry); res.IsErr() {
+			t.Fatalf("same-ID agent retry error = %v", res.Err())
+		}
+		assertProductionNodeIdentity(t, filepath.Join(root, "var/lib/xui/state.db"), "retry-agent")
+	})
+
+	t.Run("unit failure", func(t *testing.T) {
+		root := t.TempDir()
+		runner := newFakeRunner()
+		runner.outputs["uname -r"] = "6.1.0\n"
+		runner.outputs["uname -m"] = "x86_64\n"
+		runner.errs["systemctl daemon-reload"] = errors.New("daemon reload unavailable")
+		b := NewBootstrapper()
+		b.runner = runner
+		b.version = &fakeVersionReader{version: "test"}
+		cfg := InitNodeConfig{NodeID: "retry-units", AgentBinary: "/bin/true", Root: root}
+		failed := b.InitNode(cfg)
+		if failed.IsOk() {
+			t.Fatal("daemon-reload failure InitNode() succeeded")
+		}
+		if !errors.Is(failed.Err(), derrors.New(codeDaemonReloadFailed, "")) {
+			t.Fatalf("unit failure = %v, want daemon-reload cause", failed.Err())
+		}
+		assertProductionNodeIdentity(t, filepath.Join(root, "var/lib/xui/state.db"), "retry-units")
+
+		cfg.DryRun = true
+		if retry := b.InitNode(cfg); retry.IsErr() {
+			t.Fatalf("same-ID unit retry error = %v", retry.Err())
+		}
+		assertProductionNodeIdentity(t, filepath.Join(root, "var/lib/xui/state.db"), "retry-units")
+	})
+}
+
+func TestBootstrapper_InitNode_FailForwardMigrationAndMetaRetryWithSameID(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		fail func(*Bootstrapper)
+	}{
+		{
+			name: "migration",
+			fail: func(b *Bootstrapper) {
+				b.migrateStateDB = func(nodeStateHandle) error { return errors.New("injected migration failure") }
+			},
+		},
+		{
+			name: "meta read",
+			fail: func(b *Bootstrapper) {
+				b.newMetaRepository = func(nodeStateHandle) nodeMetaRepository {
+					return &stateTestMeta{values: map[string]string{}, getErr: errors.New("injected meta read failure")}
+				}
+			},
+		},
+		{
+			name: "meta write",
+			fail: func(b *Bootstrapper) {
+				b.newMetaRepository = func(nodeStateHandle) nodeMetaRepository {
+					return &stateTestMeta{values: map[string]string{}, setErr: errors.New("injected meta write failure")}
+				}
+			},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := t.TempDir()
+			cfg := InitNodeConfig{NodeID: "retry-" + tc.name, AgentBinary: "/bin/true", Root: root, DryRun: true}
+			b := NewBootstrapper()
+			tc.fail(&b)
+			failed := b.InitNode(cfg)
+			if failed.IsOk() {
+				t.Fatal("injected state failure InitNode() succeeded")
+			}
+			if !errors.Is(failed.Err(), derrors.New(codeStateFailed, "")) {
+				t.Fatalf("state failure = %v, want state failure", failed.Err())
+			}
+			statePath := filepath.Join(root, "var/lib/xui/state.db")
+			db, err := core.OpenStateDB(statePath)
+			if err != nil {
+				t.Fatalf("state database was not preserved after %s failure: %v", tc.name, err)
+			}
+			if err := db.Close(); err != nil {
+				t.Fatalf("close inspection database after %s failure: %v", tc.name, err)
+			}
+
+			if retry := NewBootstrapper().InitNode(cfg); retry.IsErr() {
+				t.Fatalf("same-ID %s retry error = %v", tc.name, retry.Err())
+			}
+			assertProductionNodeIdentity(t, statePath, cfg.NodeID)
+		})
 	}
 }

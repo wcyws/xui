@@ -70,7 +70,9 @@ enable/start, layout or unit semantic changes, or any Reference checkout.
 ## Status
 
 - Intake: complete; clean baseline and unique branch confirmed.
-- RED: pending initial test commit.
-- GREEN: not started.
+- RED: complete in `52ee06a` (tests intentionally failed against the frozen
+  baseline before implementation).
+- GREEN: implementation and focused contract coverage pass locally; commit and
+  fresh acceptance evidence are still being finalized.
 - Review findings: none received.
 - Remaining gates: all implementation and fresh verification gates above.

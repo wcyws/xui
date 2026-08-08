@@ -90,6 +90,11 @@ type InstallResult struct {
 // each completed orchestration step. On failure, the wrapped error names the
 // step that stopped the bootstrap (see [errBootstrapFailed]).
 type InitResult struct {
+	// NodeID is the exact authoritative identity persisted in node.id.
+	NodeID string
+	// StateDBPath is the resolved path of the state database used by the state
+	// step.
+	StateDBPath string
 	// Environment is the report from the detect step (N00-F05).
 	Environment EnvironmentReport
 	// Layout is the report from the directory step (N00-F04).

@@ -10,6 +10,11 @@ import (
 )
 
 const (
+	// NodeIDMetaKey is the provider-owned exact metadata vocabulary for the
+	// authoritative Node identity. Consumers and producers must use this key
+	// byte-for-byte; the repository remains generic.
+	NodeIDMetaKey = "node.id"
+
 	metaGetEvent = "NODE_META_GET"
 	metaGetOp    = "core.MetaRepository.GetMeta"
 	metaSetEvent = "NODE_META_SET"

@@ -6,7 +6,8 @@
 //
 //	xnode version                      - print the xnode binary version
 //	xnode detect                       - N00-F05: print the detected environment
-//	xnode bootstrap [flags]            - N00-F01: detect+dirs+agent+units
+//	xnode init [flags]                 - N00-F01: initialize identity/state and install
+//	xnode bootstrap [flags]            - N00-F01: compatibility alias for init
 //	  -agent-binary string             - source xnode-agent binary to install
 //	  -service-user string             - systemd unit User (default "xui")
 //	  -uds-socket string               - agent UDS path (default /run/xui/agent.sock)
@@ -32,9 +33,13 @@ var xnodeVersion = "0.0.0-dev"
 // capture output without touching the real os.Stdout.
 var stdout io.Writer = os.Stdout
 
+// stderr is the writer used for flag diagnostics and command failures. Keeping
+// it injectable lets tests prove that JSON stdout remains clean on errors.
+var stderr io.Writer = os.Stderr
+
 func main() {
 	if err := run(os.Args[1:]); err != nil {
-		fmt.Fprintln(os.Stderr, "xnode:", err)
+		fmt.Fprintln(stderr, "xnode:", err)
 		os.Exit(1)
 	}
 }
@@ -54,6 +59,8 @@ func run(args []string) error {
 		return nil
 	case "detect":
 		return cmdDetect(args[1:])
+	case "init":
+		return cmdInit(args[1:])
 	case "bootstrap":
 		return cmdBootstrap(args[1:])
 	case "upgrade":
@@ -69,7 +76,8 @@ func printUsage(w io.Writer) {
 commands:
   version                print the xnode version
   detect                 detect and print the node environment (read-only)
-  bootstrap              initialize the node: directories, agent, systemd units
+  init                   initialize the node and persist its exact identity
+  bootstrap              compatibility alias for init
   upgrade                atomically upgrade the installed agent binary
   help                   show this help`)
 }

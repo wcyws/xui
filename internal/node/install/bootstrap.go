@@ -1,10 +1,15 @@
 package install
 
 import (
+	"database/sql"
+	"errors"
 	"os"
+	"path/filepath"
+	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/result"
+	nodestate "github.com/wcyws/xui/internal/node/state/core"
 )
 
 // InitNodeConfig is the input to N00-F01 InitNode. It carries the agent source
@@ -12,6 +17,10 @@ import (
 // rendering the systemd unit. The orchestration is idempotent: running InitNode
 // twice with the same config leaves the host in the same state.
 type InitNodeConfig struct {
+	// NodeID is the authoritative exact identity to persist in node.id. It must
+	// be non-empty and contain no leading or trailing whitespace; valid bytes are
+	// stored without trimming or normalization.
+	NodeID string
 	// AgentBinary is the source agent binary to install (N00-F02 input). It must
 	// already exist on disk.
 	AgentBinary string
@@ -23,6 +32,68 @@ type InitNodeConfig struct {
 	// through to the unit installer). Detection, directories and agent install
 	// still run.
 	DryRun bool
+	// StateDBPath optionally overrides the state database path. When empty,
+	// InitNode uses filepath.Join(Layout.Path("var"), "state.db").
+	StateDBPath string
+	// Root optionally configures the existing Layout.Root for this invocation.
+	// An empty value leaves the bootstrapper's current layout unchanged; the
+	// production bootstrapper's zero layout remains rooted at "/".
+	Root string
+}
+
+// nodeStateHandle is the caller-owned Node state database handle used by the
+// bootstrap orchestration. The implementation adapter wraps the *sql.DB
+// returned by the state core; tests inject a small handle to prove ownership
+// and exactly-once close behavior without opening a real database.
+type nodeStateHandle interface {
+	Close() error
+}
+
+// nodeMetaRepository is the narrow metadata seam consumed by InitNode. The
+// concrete production implementation is state/core.MetaRepository; the
+// repository does not own the database lifecycle.
+type nodeMetaRepository interface {
+	GetMeta(key string) (string, error)
+	SetMeta(key, value string) error
+}
+
+type stateDBOpener func(path string) (nodeStateHandle, error)
+type stateDBMigrator func(nodeStateHandle) error
+type stateMetaFactory func(nodeStateHandle) nodeMetaRepository
+
+// sqlStateHandle adapts the state core's *sql.DB to the narrow bootstrap seam.
+type sqlStateHandle struct{ db *sql.DB }
+
+func (h *sqlStateHandle) Close() error {
+	if h == nil || h.db == nil {
+		return errors.New("node state database handle is unavailable")
+	}
+	return h.db.Close()
+}
+
+func openNodeStateDB(path string) (nodeStateHandle, error) {
+	db, err := nodestate.OpenStateDB(path)
+	if err != nil {
+		return nil, err
+	}
+	return &sqlStateHandle{db: db}, nil
+}
+
+func migrateNodeStateDB(handle nodeStateHandle) error {
+	sqlHandle, ok := handle.(*sqlStateHandle)
+	if !ok || sqlHandle == nil || sqlHandle.db == nil {
+		return errors.New("node state database handle is unavailable")
+	}
+	_, err := nodestate.MigrateStateDB(sqlHandle.db)
+	return err
+}
+
+func newNodeMetaRepository(handle nodeStateHandle) nodeMetaRepository {
+	sqlHandle, ok := handle.(*sqlStateHandle)
+	if !ok || sqlHandle == nil {
+		return nil
+	}
+	return nodestate.NewMetaRepository(sqlHandle.db)
 }
 
 // Bootstrapper implements N00-F01 InitNode. It composes the four sub-functions
@@ -47,6 +118,12 @@ type Bootstrapper struct {
 	lookPath func(string) (string, error)
 	// Layout is the shared layout for the composed components.
 	Layout Layout
+	// State lifecycle seams default to the production Node state core and are
+	// injectable so the orchestration order and ownership can be tested without
+	// touching a host database.
+	openStateDB       stateDBOpener
+	migrateStateDB    stateDBMigrator
+	newMetaRepository stateMetaFactory
 }
 
 // NewBootstrapper builds a Bootstrapper with OS defaults and the production
@@ -64,9 +141,17 @@ func NewBootstrapper() Bootstrapper {
 }
 
 // InitNode runs the full bootstrap and returns a Result carrying the InitResult
-// or a *DomainError. The order is fixed: detect -> dirs -> agent -> units.
+// or a *DomainError. The order is fixed: validate -> detect -> dirs -> state ->
+// agent -> units.
 func (b Bootstrapper) InitNode(cfg InitNodeConfig) result.Result[InitResult] {
-	out := InitResult{}
+	if err := validateInitNodeConfig(cfg); err != nil {
+		return result.Err[InitResult](errBootstrapFailed("validate", err))
+	}
+	if cfg.Root != "" {
+		b.Layout.Root = cfg.Root
+	}
+
+	out := InitResult{NodeID: cfg.NodeID, StateDBPath: b.stateDBPath(cfg)}
 
 	// 1) Detect environment (N00-F05).
 	det := b.detector()
@@ -87,7 +172,15 @@ func (b Bootstrapper) InitNode(cfg InitNodeConfig) result.Result[InitResult] {
 	out.Layout = *layout
 	out.Steps = append(out.Steps, "dirs")
 
-	// 3) Install agent (N00-F02).
+	// 3) Initialize the Node state identity before installing runnable service
+	// artifacts. This is fail-forward: committed state is never removed after a
+	// later agent or unit failure.
+	if err := b.initializeState(out.StateDBPath, cfg.NodeID); err != nil {
+		return result.Err[InitResult](errBootstrapFailed("state", err))
+	}
+	out.Steps = append(out.Steps, "state")
+
+	// 4) Install agent (N00-F02).
 	inst := b.agentInstaller()
 	install, err := inst.Install(cfg.AgentBinary)
 	if err != nil {
@@ -96,7 +189,7 @@ func (b Bootstrapper) InitNode(cfg InitNodeConfig) result.Result[InitResult] {
 	out.Agent = *install
 	out.Steps = append(out.Steps, "agent")
 
-	// 4) Install systemd units (N00-F03). The unit directory may not exist on a
+	// 5) Install systemd units (N00-F03). The unit directory may not exist on a
 	// clean host; ensure it is present before writing units.
 	ui := b.unitInstaller(cfg.DryRun)
 	if err := b.ensureUnitDir(); err != nil {
@@ -113,6 +206,76 @@ func (b Bootstrapper) InitNode(cfg InitNodeConfig) result.Result[InitResult] {
 	out.Steps = append(out.Steps, "units")
 
 	return result.Ok(out)
+}
+
+func validateInitNodeConfig(cfg InitNodeConfig) error {
+	if cfg.NodeID == "" || strings.TrimSpace(cfg.NodeID) != cfg.NodeID {
+		return errConfigInvalid("NodeID")
+	}
+	return nil
+}
+
+func (b Bootstrapper) stateDBPath(cfg InitNodeConfig) string {
+	if cfg.StateDBPath != "" {
+		return cfg.StateDBPath
+	}
+	return filepath.Join(b.Layout.Path("var"), "state.db")
+}
+
+func (b Bootstrapper) initializeState(path, nodeID string) (err error) {
+	open := b.openStateDB
+	if open == nil {
+		open = openNodeStateDB
+	}
+	migrate := b.migrateStateDB
+	if migrate == nil {
+		migrate = migrateNodeStateDB
+	}
+	newMeta := b.newMetaRepository
+	if newMeta == nil {
+		newMeta = newNodeMetaRepository
+	}
+
+	handle, openErr := open(path)
+	if handle == nil {
+		if openErr == nil {
+			openErr = errors.New("state opener returned a nil handle")
+		}
+		return errStateFailed("open", path, openErr)
+	}
+	defer func() {
+		closeErr := handle.Close()
+		if closeErr == nil {
+			return
+		}
+		if err == nil {
+			err = errStateFailed("close", path, closeErr)
+			return
+		}
+		err = errStateFailed("close", path, errors.Join(err, closeErr))
+	}()
+	if openErr != nil {
+		return errStateFailed("open", path, openErr)
+	}
+
+	if err := migrate(handle); err != nil {
+		return errStateFailed("migrate", path, err)
+	}
+	meta := newMeta(handle)
+	if meta == nil {
+		return errStateFailed("repo", path, errors.New("metadata repository is unavailable"))
+	}
+	existing, err := meta.GetMeta(nodestate.NodeIDMetaKey)
+	if err != nil && !errors.Is(err, derrors.ErrNotFound) {
+		return errStateFailed("get", path, err)
+	}
+	if err == nil && existing != nodeID {
+		return errIdentityConflict(path, existing, nodeID)
+	}
+	if err := meta.SetMeta(nodestate.NodeIDMetaKey, nodeID); err != nil {
+		return errStateFailed("set", path, err)
+	}
+	return nil
 }
 
 // detector builds the EnvironmentDetector sharing this bootstrapper's side
