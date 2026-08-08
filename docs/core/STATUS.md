@@ -2,13 +2,13 @@
 
 - 活动文档版本：v3.6 P0 架构裁决落地版
 - 更新时间：2026-08-08
-- 当前阶段：Wave 1 PM00/PM01 已合并，PM05 进行第二轮最小评审修复
+- 当前阶段：Wave 1 PM00/PM01/PM05 已合并，准备按真实依赖选择 Wave 2 首批任务
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PR #29 PM00 HTTP common adapters 与 PR #31 PM01 Node install foundation 已合入 `main`；PR #30 PM05 Neutral IR 仍开放
-- Active PM：PM05 复用原正式 PM Session 收敛 PR #30 第二轮 findings
-- Active Reviewer：无；PR #29/#31 已 APPROVED，PR #30 已提交 CHANGES REQUESTED
-- Active Worker：PM05 只复用原 Worker Session，不创建新对话
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation 与 PR #30 PM05 Neutral IR 均已合入 `main`
+- Active PM：无；PM05/Worker 已完成并归档
+- Active Reviewer：无；下一步启动阶段性 Wave 2 依赖复核
+- Active Worker：无
 - Reference 源码：尚未拉取；`reference_projects/` 仅有占位文件
 
 ## 已完成
@@ -47,15 +47,17 @@
 - 多用户续接规则已明确：各 Linux 用户均以 root 权限参与，但使用各自独立环境、Codex 配置、凭据与 token；某用户额度耗尽后，由用户在另一用户环境创建新 Supervisor，按持久文档与 Git/PR 真实状态继续，不迁移或混用认证配置。
 - PR #29 与 PR #31 已完成独立复审并分别以 merge commit `5b1e653`、`b83cca1` 合入 `main`；合并后的 `go test -count=1 ./...` 通过，远端 head、本地分支和干净 worktree 已同轮回收。
 - PR #30 第一轮 findings 已修复，但第二轮复审发现 C11-F05 数字 token 未做无精度损失的 canonicalization，以及可选 Profile Name 进入 semantic fingerprint；已回到原 PM05/Worker 会话做最小修复。
+- PR #30 后续 oversized exponent 与证据漂移均已修复；最终 Reviewer 对 `3314dc9` 实质结论 APPROVED、0 findings。GitHub 因 reviewer 与 PR 作者同为 `wcyws` 拒绝原生 APPROVE 状态，Review #4888128256 以锚定 head 的 COMMENT 记录实质批准。
+- PR #30 已以 merge commit `71f45f8` 合入 `main`；合并后 `go test ./... -count=1` 的 7 个实际包全部通过。远端任务分支、本地分支和 3 个干净 PM/Worker/Reviewer worktree 已同轮回收。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. PM05/Worker 在原 PR #30 分支修复数字 canonicalization 与 Profile Name fingerprint 边界；
-2. PM05 独立复验并推送后，复用原 Reviewer 进行最终复审，不创建新对话；
-3. PR #30 通过后由 Supervisor 合并并回收分支/worktree；
-4. 本批完全收敛后，再按本地新对话总并发 2–3 个的上限安排下一批。
+1. 启动一个阶段性 Reviewer，基于当前 `main`、PM owned paths、共享 contract 与调用依赖选择 Wave 2 首批 1–2 个 PM 任务；
+2. Reviewer 明确 provider/consumer 顺序、Function IDs、允许路径与最小验证后退出；
+3. Supervisor 在本地新对话总并发 2–3 个的上限内创建正式 PM Session，并为 Worker 预留并发槽位；
+4. 下一批继续执行一任务一分支一 PR、小步验证提交、PM 独立复核、Reviewer 按需阶段性收敛和合并后同轮回收。
 
 ## 真实未完成项
 
