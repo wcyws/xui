@@ -2,6 +2,7 @@
 package deploy
 
 import (
+	"reflect"
 	"strings"
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
@@ -133,7 +134,7 @@ func (v *BundleTargetValidator) ValidateBundleTarget(manifest bundle.Manifest) e
 			nil,
 		)
 	}
-	if v.meta == nil {
+	if isNilMetaReader(v.meta) {
 		return bundleTargetError(
 			CodeBundleTargetMetaReaderUnavailable,
 			"bundle target metadata reader is unavailable",
@@ -179,4 +180,17 @@ func bundleTargetError(code derrors.Code, message, phase string, manifest bundle
 		err = err.WithWrap(cause)
 	}
 	return err
+}
+
+func isNilMetaReader(reader MetaReader) bool {
+	if reader == nil {
+		return true
+	}
+	value := reflect.ValueOf(reader)
+	switch value.Kind() {
+	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice, reflect.UnsafePointer:
+		return value.IsNil()
+	default:
+		return false
+	}
 }
