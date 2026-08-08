@@ -5,7 +5,7 @@
 - Role: unique formal PM08 Worker; Function ID: N08-F01; points: 3.
 - PM tracking issue: [#41](https://github.com/wcyws/xui/issues/41).
 - Worker issue: [#72](https://github.com/wcyws/xui/issues/72).
-- PR: [#73](https://github.com/wcyws/xui/pull/73), OPEN/Ready/未合并; PM review/correction in progress.
+- PR: [#73](https://github.com/wcyws/xui/pull/73), OPEN/Ready/CLEAN/未合并; PM two-axis acceptance completed at reviewed head `70a5e48805828036834d3ec1d970d506926c1507`.
 - Baseline: `8151a1eacb01ad56791bc6fd3663b1da4084c9db` (`main`).
 - Branch: `pm08/n08-f01-inspect-bundle-72`.
 - Frozen contract: `docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md`.
@@ -85,6 +85,21 @@ Repository audits also pass at this handoff: `audit_spec.py` 22/22, source
 planning SHA-256 manifest 23/23 `OK`, active ownership 541 rows/541 unique
 Function IDs/1598 points, and active edges 645 rows/645 unique endpoints.
 
+## PM final review and closure
+
+PM fixed-head review at `70a5e48805828036834d3ec1d970d506926c1507` recorded
+Standards 0 hard findings and one Spec finding: the PM08 README and this note
+still described PR creation as pending. The same branch corrected both
+documents to the actual PR #73 OPEN/Ready/CLEAN/unmerged state and recorded PM
+review in progress. The inline thread was replied to and resolved. PM
+re-review at the same head is Standards 0 / Spec 0, with PM acceptance
+complete and no blocker.
+
+PM fresh verification passed focused `-count=100`, focused race, gofmt/diff/
+allowed-path checks, source audit 22/22, source hash 23/23, catalog
+541/1598/645, `go vet ./...`, and `go test -count=1 ./...`. The Worker stops
+here; no adjacent Function is started.
+
 ## Scope and follow-up
 
 Changed product paths are only `internal/node/deploy/inspect_bundle.go` and
@@ -94,6 +109,5 @@ points/edges, Slot/migration, N08-F03..F08, N02-F09, IPC, PM01 product code,
 `go.mod`, or `go.sum` changed. No Reference checkout was needed.
 
 N02-F09, N08-F03..F08, Slot lifecycle, staging, IPC, and complete deployment
-Apply remain unfinished. PR #73 is OPEN/Ready and unmerged while PM
-Standards/Spec review and correction are in progress; PM acceptance is not yet
-claimed.
+Apply remain unfinished. PR #73 is OPEN/Ready/CLEAN and unmerged; this Worker
+stops after PM acceptance and does not start any adjacent Function.
