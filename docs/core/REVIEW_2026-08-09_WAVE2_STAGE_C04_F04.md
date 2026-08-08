@@ -158,6 +158,7 @@ C04-F04 合入后也不自动延号。新的 Stage Reviewer须在真实 main 上
 
 ## Stage findings
 
+- 独立双轴草稿复审：Standards 首轮 2 项（STATUS 漂移、验收清单可能被误读为永久硬 Gate），Spec 首轮 1 项（Decode 分类事实错误）；均已在 `e3bf3e1` 修复或澄清，fixed-head 复审为 **Standards 0 / Spec 0**，baseline smell judgement calls 0。
 - 产品/ownership blocker：**0**；C04-F04 可按上述边界启动。
 - Reviewer 纠偏：**0**；真实 consumer尚未证明 AuthMaterial不足，维持上一 Stage 的架构裁决。
 - Remaining gates：真实 Node endpoint/repository、PM03 SSH transport、Controller process entrypoint、Credential REST、Compiler与 Slot/Apply 主链仍未完成；C04-F04只交付 credential ciphertext 到内存 AuthMaterial 的真实 seam。
