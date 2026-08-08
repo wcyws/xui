@@ -441,6 +441,43 @@ func TestMetaRepository_SetMetaFailureDoesNotPartiallyChangeExistingRow(t *testi
 	}
 }
 
+func TestMetaRepository_SetMetaRejectedInsertLeavesNoRowAndRetainsCause(t *testing.T) {
+	db := openMigratedMetaTestDB(t)
+	key := "atomic-new.meta"
+	if _, err := db.Exec(`
+		CREATE TRIGGER reject_meta_insert
+		BEFORE INSERT ON node_meta
+		WHEN NEW.key = 'atomic-new.meta'
+		BEGIN
+			SELECT RAISE(ABORT, 'reject metadata insert');
+		END
+	`); err != nil {
+		t.Fatalf("create rejecting insert trigger: %v", err)
+	}
+
+	secretValue := "new-row-value-that-must-not-appear-in-errors"
+	err := NewMetaRepository(db).SetMeta(key, secretValue)
+	if err == nil {
+		t.Fatal("SetMeta() error = nil when insert trigger rejects write")
+	}
+	domainErr := assertMetaSetDiagnosticError(t, err, key, metaSetFailedCode)
+	if strings.Contains(err.Error(), secretValue) {
+		t.Fatalf("trigger failure error leaked value: %q", err)
+	}
+	if domainErr.Err == nil {
+		t.Fatalf("rejected-insert error did not retain SQL cause: %v", err)
+	}
+	if !errors.Is(err, domainErr.Err) {
+		t.Fatalf("errors.Is(err, retained cause) = false: %v", err)
+	}
+	if !strings.Contains(strings.ToLower(domainErr.Err.Error()), "reject metadata insert") {
+		t.Fatalf("retained cause = %q, want rejecting-insert detail", domainErr.Err)
+	}
+	if count := countMetaRows(t, db, key); count != 0 {
+		t.Fatalf("metadata row count for rejected key %q = %d, want 0", key, count)
+	}
+}
+
 type metaTestRow struct {
 	key       string
 	value     string
