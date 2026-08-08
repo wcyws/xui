@@ -93,12 +93,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 启动中，N00 Node Install Foundation（N00-F01..F06）已实现；PR #31 的 Reviewer Blocker/Important/Minor 已由正式 Worker 修复并经 PM01 独立复验，等待 Reviewer 复审
-- 当前任务：收敛 PR #31（Issue #24）评审结论，不启动 N01/N02/N03
-- Active Worker：无（`PR31-REVIEW-REMEDIATION`，N00-F02/F04/F06，已完成 commit `8e4f39a`）
-  - Branch：`pm01/node-install-foundation`（从 `main` @ `c914ec8` 新建）
-  - 启动门禁：PR #19 已合入 `main`（merge commit `abc7047`）✅
-  - Worker 文件：[`workers/node-install-foundation.md`](workers/node-install-foundation.md)
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 以 merge commit `b83cca105b1ce461f6319d812b83d1891b193e6d` 合入 `main`
+- 当前任务：无；Stage Reviewer 已选择 `N03-F01 OpenStateDB(path)` 为唯一下一切片，等待 Supervisor 创建新的 PM01 Session
+- Active Worker：无；历史 N00 Worker 文件见 [`workers/node-install-foundation.md`](workers/node-install-foundation.md)
 - 已完成能力：
   - `internal/node/install`：N00 六个 Function 全部实现 —
     - `N00-F05 DetectNodeEnvironment()` → `EnvironmentReport`（OS/kernel/arch/systemd/paths/isRoot，只读）。
@@ -110,8 +107,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 副作用（FS / 进程 / 版本 / 时钟）全部通过 `Filesystem`/`CommandRunner`/`VersionReader`/`Clock` 小接口注入；默认实现真实可用，测试用 temp dir + fake runner。
   - 错误用 PM00 `DomainError`/`Result` + PM01 namespaced `node.*` code（`node.directory_create_failed` 等，见 `errors.go`）。
   - `cmd/xnode`：bootstrap CLI（`version`/`detect`/`bootstrap`/`upgrade`），`detect` 为只读 smoke。
-- Reviewer 收敛证据：review #4887530833 的 1 个 Blocker、2 个 Important、1 个 Minor 均已映射到 N00-F06/F02/F04 并修复；PM01 在 commit `8e4f39a` 上独立执行 `gofmt -l`、目标 `go vet`、目标测试、`go test -count=1 ./...`、`go run ./cmd/xnode version`、只读 `go run ./cmd/xnode detect`，全部通过；等待 Reviewer 复审，不自行合并。
-- 阻塞/待协作：仅等待 Reviewer 对 PR #31 复审；未阻塞相邻 PM。
+- Reviewer 收敛证据：review #4887530833 的 1 个 Blocker、2 个 Important、1 个 Minor 均已映射到 N00-F06/F02/F04 并修复；PM01 在 commit `8e4f39a` 上独立执行 `gofmt -l`、目标 `go vet`、目标测试、`go test -count=1 ./...`、`go run ./cmd/xnode version`、只读 `go run ./cmd/xnode detect`，全部通过；GitHub 已确认 PR #31 为 MERGED。
+- 阻塞/待协作：无；`N03-F01` 不得顺带实现 `N03-F02` 或领域 state schema。
 - 下游交接（PM09/PM13/PM10/PM12/PM08 等 Node 调用方）：
   - 安装布局：`install.Layout{}` 提供 `Path(name)`/`Paths()`/`AgentBinaryPath()`；逻辑名 `bin`/`etc`/`etc/agent`/`var`/`opt`/`run`/`log`/`units`。
   - 编排入口：`install.NewBootstrapper().InitNode(cfg)`（幂等，可重复执行）；升级入口 `install.NewUpgrader().Upgrade(path)`。
@@ -120,4 +117,4 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 仅实现 N00 六个 Function；未启动 N01 Agent 生命周期、N02 UDS、N03 Node DB（state.db 仅建目录占位，不创建）。
   - unit 默认 service user 为 `xui` 但本任务不创建该系统用户；daemon-reload 注入但不在单元测试操作真实 systemd。
   - 无新增 Go 第三方依赖；新增 Go 1.25.0 工具链（官方 tarball）。
-- 建议下一项：PR 合入后由 Supervisor 决定是否启动 N01 Agent 生命周期或并发其他 PM；PM01 不自行推进。
+- 建议下一项：按 `docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F01.md` 启动 `N03-F01`；PM01 不自行推进第二个 Function。
