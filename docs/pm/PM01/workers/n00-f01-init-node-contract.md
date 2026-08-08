@@ -67,12 +67,40 @@ enable/start, layout or unit semantic changes, or any Reference checkout.
   next Function, and states that only real production CLI evidence removes the
   N08-F02 blocker.
 
-## Status
+## Status and evidence
 
-- Intake: complete; clean baseline and unique branch confirmed.
-- RED: complete in `52ee06a` (tests intentionally failed against the frozen
-  baseline before implementation).
-- GREEN: implementation and focused contract coverage pass locally; commit and
-  fresh acceptance evidence are still being finalized.
-- Review findings: none received.
-- Remaining gates: all implementation and fresh verification gates above.
+- Intake: complete; Linux/root/unrestricted, `git fetch --all --prune`, clean
+  baseline `932119fafb76002daa2d2341c423bf46b3e085eb == origin/main`, and the
+  unique branch were confirmed.
+- RED: `52ee06a`; the new contract tests failed before implementation because
+  the baseline lacked NodeID/Root/StateDBPath, state seams, and the provider
+  constant.
+- GREEN: `77bacca`; implementation, state lifecycle coverage, exact identity
+  conflict handling, and shared CLI parser/printer.
+- Real CLI coverage: `aac8ff2` adds a test that builds the real `xnode`, copies
+  that built executable as the real executable agent source (the repository has
+  no `cmd/xnode-agent`, which is outside this slice), runs temp-rooted
+  `xnode init --json --dry-run`, reopens state.db, replays the same ID, rejects
+  a different ID with empty stdout, and validates the identity through PM08's
+  `BundleTargetValidator`.
+- Fresh verification:
+  - focused install contract `-count=100`: PASS (1.743s);
+  - focused install race: PASS (1.059s);
+  - focused CLI contract `-count=100`: PASS (2.009s);
+  - real CLI integration: PASS (0.548s);
+  - `go vet ./...`: PASS;
+  - `go test -count=1 ./...`: PASS;
+  - `gofmt -l cmd/xnode internal/node/install internal/node/state/core`: empty;
+  - `git diff --check`: PASS;
+  - source audit: 22/22 PASS;
+  - source manifest hashes: all listed files `OK`;
+  - catalog count/points: baseline and HEAD both `541 / 1598`, with the active
+    four N00-F01 → N03-F01/F02/F04/F05 edges unchanged;
+  - allowed/forbidden path audit: PASS; no dependency, Reference, PM03, PM08,
+    N00-F02..F06, N03-F03, or system-user/enable/start changes.
+- Review findings: none received; same branch/PR remains the repair path if
+  findings arrive.
+- Remaining gates: PM two-axis review, Ready non-Draft PR creation, and PM/
+  Supervisor handoff. Do not merge or start another Function. The real
+  production CLI evidence is the condition that releases the N08-F02 `node.id`
+  producer blocker; N03-F05 is not the production writer.
