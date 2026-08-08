@@ -97,7 +97,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)` 已通过 PR #46 合入 `main`，C01-F05 `Health(ctx)` 已通过 PR [#49](https://github.com/wcyws/xui/pull/49) 合入 `main`；C00-F02 已完成实现与复评并进入 Ready PR 发布
+- 状态：Wave 1 已落地共享 result/error 与 HTTP common；`C01-F01 Migrate(ctx)` 已通过 PR #46 合入 `main`，C01-F05 `Health(ctx)` 已通过 PR [#49](https://github.com/wcyws/xui/pull/49) 合入 `main`；C00-F02 已完成实现与复评，non-Draft Ready PR [#51](https://github.com/wcyws/xui/pull/51) 待 Supervisor 处理
 - 当前任务：PM 直接实现的 C00-F02 `OpenControllerDB(ctx, cfg)` 已验收；任务 issue [#50](https://github.com/wcyws/xui/issues/50)，PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放
 - Active Worker：无；C00-F02 catalog implementation owner 为 PM，本任务不创建 Worker或实现 Subagent；任务说明见 [`c00-f02-open-controller-db-50.md`](c00-f02-open-controller-db-50.md)
 - 已完成能力：`internal/contracts/errors`、`internal/contracts/result`，C02-F02 `DecodeJSON`、C02-F03 `WriteAPIResult`、C02-F04 `MapDomainError`；Controller SQLite migration core 与 C01-F05 Controller DB Health seam 均已在 `main`；C00-F02 DB open seam 已在 Ready PR 分支
