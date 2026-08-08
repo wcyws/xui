@@ -32,14 +32,15 @@ app/DB open、migration/schema、领域 repository、Node、HTTP/UI、`go.mod` /
 
 ## Worker 状态
 
-- 状态：Worker complete — awaiting PM review
+- 状态：Accepted — final Standards/Spec review 0 findings
 - Worker branch：`codex/pm00-c01-f02-withtx-52`
-- Worker task/thread：当前 Worker execution；source thread `019fe053-7e5a-7ba3-9099-3ae7dc2b5938`
+- Worker task/thread：`019fe055-8857-7bf0-8b59-297d68dd3904`
 - Commits：
   - `771ac959c4664e486d772e5f2639f661b2dd81cc` — tests-only RED contract and controlled driver seams
   - `a519506ec30bb231676168e7e09e9ee1ac4530f0` — `NewTransactor` / `WithTx` implementation
-- 固定 review commit：`a519506ec30bb231676168e7e09e9ee1ac4530f0`
-- Standards/Spec findings：待 PM fixed-commit review
+  - `c8aed9c5c3984cc70ca7d94ef9355e4bd7b84da3` — Worker handoff and fixed Worker HEAD
+- 固定 review commit：Worker `c8aed9c5c3984cc70ca7d94ef9355e4bd7b84da3`；cherry-pick 后 PM `63d42187e56743cd27d6e861174afa780bb6ede4`
+- Standards/Spec findings：PM 依次完成两次隔离评审；Standards 0 findings，Spec 0 findings
 - Fresh verification：
   - focused `go test ./internal/controller/store/core -run '^TestTransactor_' -count=100` — pass
   - focused `go test -race ./internal/controller/store/core -run '^TestTransactor_' -count=1` — pass
@@ -47,4 +48,5 @@ app/DB open、migration/schema、领域 repository、Node、HTTP/UI、`go.mod` /
   - `go vet ./...` — pass
   - `go test -count=1 ./...` — pass
 - Path audit：kickoff-to-HEAD names only `internal/controller/store/core/transactor.go` and `internal/controller/store/core/transactor_test.go`; `go.mod` / `go.sum` zero diff. This handoff update is the only additional allowed path.
+- PM fresh verification：focused ×100、focused race、`go vet ./...`、`go test -count=1 ./...`、gofmt/diff check、允许路径和 `go.mod` / `go.sum` 零差异均通过。
 - Known limitations：none known; no push, PR, issue close, PM README, app/DB open, migration, repository, Node, HTTP/UI, or dependency-file changes.
