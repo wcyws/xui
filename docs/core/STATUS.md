@@ -2,13 +2,13 @@
 
 - 活动文档版本：v3.6 P0 架构裁决落地版
 - 更新时间：2026-08-08
-- 当前阶段：Wave 1 三个返回 PR 进入正式 Codex Reviewer 并行复核
+- 当前阶段：Wave 1 PM00/PM01 已合并，PM05 进行第二轮最小评审修复
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PM16 Web Foundation、PM07 Bundle contract 与 PM00 common result/error 已合入 `main`；PR #29、#30、#31 待评审
-- Active PM：PM00、PM05、PM01 的实现已分别返回 PR #29、#30、#31，当前等待 Reviewer 结论
-- Active Reviewer：PR #29（`019fdec4-890b-7202-91c0-84005e61ca4d`）、PR #30（`019fdec4-8cea-7750-8923-fcae83f3625d`）、PR #31（`019fdec4-89fa-7751-be3f-5a11390d9d66`）各有一个独立正式 Codex Reviewer Session
-- Active Worker：无
+- 产品代码：PR #29 PM00 HTTP common adapters 与 PR #31 PM01 Node install foundation 已合入 `main`；PR #30 PM05 Neutral IR 仍开放
+- Active PM：PM05 复用原正式 PM Session 收敛 PR #30 第二轮 findings
+- Active Reviewer：无；PR #29/#31 已 APPROVED，PR #30 已提交 CHANGES REQUESTED
+- Active Worker：PM05 只复用原 Worker Session，不创建新对话
 - Reference 源码：尚未拉取；`reference_projects/` 仅有占位文件
 
 ## 已完成
@@ -42,21 +42,20 @@
 - Supervisor 已为 PR #29、#30、#31 分别创建新的正式 Reviewer Session；三项并行评审，不创建评审分支，也不由 Reviewer 实现修复。
 - 用户补充：非 Zcode 场景下本地新对话总并发最多 2–3 个，所有正式 Reviewer/PM/Worker 对话都计入；当前已经启动的本批任务允许继续，下一批起严格执行，不再叠加高并发。
 - 用户再次纠正职责边界：用户只与 Supervisor 对话，不负责批准 Reviewer/PM/Worker 的任务、工具或权限请求。下级 Role 必须自行处理普通执行问题，只向 Supervisor 返回需要全局裁决的 blocker。
+- PR #29 与 PR #31 已完成独立复审并分别以 merge commit `5b1e653`、`b83cca1` 合入 `main`；合并后的 `go test -count=1 ./...` 通过，远端 head、本地分支和干净 worktree 已同轮回收。
+- PR #30 第一轮 findings 已修复，但第二轮复审发现 C11-F05 数字 token 未做无精度损失的 canonicalization，以及可选 Profile Name 进入 semantic fingerprint；已回到原 PM05/Worker 会话做最小修复。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 等待 PR #29、#30、#31 三个正式 Reviewer 的独立结论与验证证据；
-2. 无阻塞项的 PR 由 Supervisor 核验证据后合并，并在同轮回收任务分支和干净 worktree；
-3. 有 Blocker/Important 的 PR 由 Supervisor 新建对应 PM Session，PM 再创建 Worker Session 完成修复，Reviewer 不代写实现；
-4. 当前已启动的修复链继续收敛；下一批起按依赖、路径隔离和本地新对话总并发 2–3 个的上限安排，PM 与其 Worker 合计占用额度。
+1. PM05/Worker 在原 PR #30 分支修复数字 canonicalization 与 Profile Name fingerprint 边界；
+2. PM05 独立复验并推送后，复用原 Reviewer 进行最终复审，不创建新对话；
+3. PR #30 通过后由 Supervisor 合并并回收分支/worktree；
+4. 本批完全收敛后，再按本地新对话总并发 2–3 个的上限安排下一批。
 
 ## 真实未完成项
 
-- 产品代码 baseline；
-- Go/React 产品骨架；
-- 真实 Supervisor/Reviewer/PM/Worker 实施会话；
 - 编译、SQLite、SSH、Xray、浏览器和 Node 自治验证；
 - Reference 实际源码 checkout。
 
