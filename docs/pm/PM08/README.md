@@ -105,9 +105,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`N04-F01` 已通过 PR #43 合入 `main`（merge commit `e25b107d415155d9fe8247f0ae610b992ca6669e`）
-- 当前任务：无；Worker issue #42 已关闭，PM tracking #41 保持开放
-- 已完成能力：`TestConfig(binary, configPath)` 通过参数数组执行 `xray run -test -c <configPath>`，保留 stdout、stderr、启动状态与退出码；exit 23、其他非零和 missing binary 可稳定分类并保留底层错误链
-- 验收证据：PM fresh 通过 `gofmt`/diff check、`go vet ./internal/node/xray/...`、4 个 focused tests、`go test -count=1 ./...`；固定 Xray 26.7.28 / commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 合法配置 exit 0 + `Configuration OK.`、非法 JSON exit 23
-- 阻塞/待协作：无；冻结两参数接口不接收 caller context，未来若需调用方 cancellation 由 PM 另行裁决契约
-- 下一项：尚未启动；先基于当前 `main` 复核 Xray process wrapper 与缺失 Node state core 的依赖，再创建一个新的单 Function Worker
+- 状态：`N04-F01` 已通过 PR #43 合入 `main`；`N08-F02` 已由 PM 接受并形成 Ready PR #64，等待 Supervisor 处理，未合并
+- 当前任务：`N08-F02 ValidateBundleTarget(manifest)`；Worker issue #63，branch `pm08/n08-f02-validate-bundle-target-63`，PR #64；正式 Worker Session `019fe1d6-8b24-7151-97fd-31a6150d6064` 已停止，PM tracking #41 保持开放
+- 已完成能力：复用 `bundle.Manifest`，依次校验 v1 schema、非空 Node ID、Slot A/B，再恰好一次读取 deploy-owned `node.id` 并 exact match；稳定区分字段失败与 mismatch，nil/typed-nil reader 安全失败，MetaRepository not-found/closed/SQL cause 保持 `errors.Is`/`errors.As` 链；不读取 payload、不拥有 DB 生命周期或任何写入副作用
+- 验收证据：PM 对固定 head `3314896` 做 Standards/Spec 两轴评审后将 typed-nil 与 closed-DB cause 两项退回同一 Worker/PR；修订 head `3ea376e` 复审为 Standards 0 hard findings、Spec 0 findings。PM fresh 通过 focused `-count=100`、focused race、gofmt check、diff check、`go vet ./...`、`go test -count=1 ./...` 和允许/禁止路径审计
+- 阻塞/待协作：生产生命周期尚未写入 `node.id`；缺失身份会按设计明确失败，后续 producer 必须复用同一 metadata key，不得由本切片 seed
+- 下一项：未启动；本任务停在 Ready PR #64，不自动启动 N08 其他 Function
