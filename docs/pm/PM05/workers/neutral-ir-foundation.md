@@ -94,8 +94,8 @@ P0 入站协议仅 VLESS 与 Hysteria2。Neutral IR 类型为二者预留中性�
 - `go test ./internal/xraymodel/ir/` → `ok ir`（含表驱动、golden、fingerprint 稳定性、example）。
 - `go test ./...` → 全部 `ok`（contracts/bundle、contracts/errors、contracts/result、controller/httpapi/common、node/install、xraymodel/ir 均未受影响/通过）。
 - 依赖证据（`go list`）：
-  - 非测试导入：`crypto/sha256`、`encoding/hex`、`encoding/json`、`sort`、`strconv`、`strings`（标准库）+ `internal/contracts/errors`、`internal/contracts/result`。
-  - 测试导入：`encoding/json`、`errors`、`os`、`path/filepath`、`testing` + `internal/contracts/errors`、`internal/xraymodel/ir`。
+  - 非测试导入：`bytes`、`crypto/sha256`、`encoding/hex`、`encoding/json`、`errors`、`io`、`math/big`、`sort`、`strconv`、`strings`（标准库）+ `internal/contracts/errors`、`internal/contracts/result`。
+  - 测试导入（含 external tests）：`encoding/json`、`errors`、`fmt`、`os`、`path/filepath`、`reflect`、`testing` + `internal/contracts/errors`、`internal/xraymodel/ir`。
   - 禁止导入检查：无 `internal/controller/**`、`internal/node/**`、`xraymodel/inbound`、`xraymodel/outbound`、compiler、drafts、traffic 包导入（grep 命中仅为注释/字段/JSON key 文本）。
 - `go.mod` 未改动（保留 `module github.com/wcyws/xui`、`go 1.25.0`）。
 - golden 生成方式：`IR_UPDATE_GOLDEN=1 go test ./internal/xraymodel/ir/ -run TestGolden`；fixture 为 `testdata/normalize_input.json` → `testdata/normalize_golden.json` 与 `testdata/validate_golden.json`。
