@@ -6,6 +6,7 @@
 - Function：N03-F05 `SetMeta(key, value)`（2 points）
 - Worker issue：[#66](https://github.com/wcyws/xui/issues/66)
 - PM tracking：[#21](https://github.com/wcyws/xui/issues/21)
+- Ready PR：[#67](https://github.com/wcyws/xui/pull/67)（非 Draft，未合并）
 - 分支：`pm01/n03-f05-set-meta-66`
 - 基线：`9c6c631c0643a38512224de980112a23f203c79c`
 - 固定实现 head（handoff 文档提交前）：`9304d48`
@@ -48,4 +49,4 @@ SetMeta 的诊断 identity 固定为 `NODE_META_SET` / `core.MetaRepository.SetM
 - N03-F05 已完成实现，等待 PM 在同一 Worker 分支/PR 上复核；本 Worker 不 merge。
 - `node.id` production writer 仍未完成：本切片不 seed、hardcode 或 validate `node.id`，也不修复 N00-F01。
 - N03-F03、Slot/N08、Controller、IPC、Xray、policy、certificate、migrations、catalog、`go.mod`/`go.sum` 均未启动且不属于本切片。
-- 代码提交后只需在本分支创建一个 Ready、非 Draft PR，关联 #66 与 #21；任何 review finding 继续在同一分支/PR 修复。
+- PR #67 是本任务唯一的 Ready、非 Draft PR，关联 #66 与 #21；任何 review finding 继续在同一分支/PR 修复。

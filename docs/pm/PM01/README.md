@@ -93,9 +93,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已通过 PR #58 合入 `main`；N03-F04 已通过 PR #60 以 merge commit `392b075` 合入 `main`；N03-F01 root-portable test 基线维护已由 PM 验收，Ready PR #62 待 Supervisor 处理，Function 完成数不变；N03-F05 Worker 实现已在分支 `pm01/n03-f05-set-meta-66` 完成，Ready PR 待创建
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01 已通过 PR #56 合入 `main`；N03-F02 已通过 PR #58 合入 `main`；N03-F04 已通过 PR #60 以 merge commit `392b075` 合入 `main`；N03-F01 root-portable test 基线维护已由 PM 验收，Ready PR #62 待 Supervisor 处理，Function 完成数不变；N03-F05 Worker 实现已在分支 `pm01/n03-f05-set-meta-66` 完成，Ready PR #67 待 PM/Supervisor 处理
 - 当前任务：N03-F05 `SetMeta(key, value)`（issue #66）已在固定实现 head `9304d48` 完成 RED/GREEN 与 fresh gates；任务证据见 [`workers/n03-f05-set-meta.md`](workers/n03-f05-set-meta.md)
-- Active Worker：唯一正式 Worker 为 N03-F05，分支 `pm01/n03-f05-set-meta-66`；PR 尚待在同一分支创建并保持 Ready、非 Draft；不启动 N03-F03 或其他 Function
+- Active Worker：唯一正式 Worker 为 N03-F05，分支 `pm01/n03-f05-set-meta-66`，Ready PR #67 保持 OPEN、非 Draft 且未合并；不启动 N03-F03 或其他 Function
 - Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实，本切片只记录差异、不修改 catalog
 - 已完成能力：
   - `internal/node/state/core`：`OpenStateDB(path)` 打开 Node 本地 SQLite，DSN 对每个物理连接设置精确 5 秒 busy timeout，返回前在真实连接上建立并验证 WAL/timeout；失败关闭新 DB并返回 `node.db_open_failed`（含 phase/path/cause），成功记录 `NODE_DB_OPEN`；不运行 migration、不创建 schema。
