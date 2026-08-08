@@ -7,7 +7,7 @@
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction 与 PR #73 PM08 Bundle inspection 均已合入 `main`
 - Active PM：无；PM08 `N08-F01` 已完成，tracking #41 保持开放但不自动启动相邻 Function
-- Active Reviewer：`reviewer/wave2-next-slice-2` 正基于 `main@5abd92e` 重新比较 provider-unblocking 与直接产品闭环候选，裁决下一唯一 Function；只做文档合同冻结
+- Active Reviewer：无；Stage Reviewer 已通过 PR #74 裁决唯一下一切片为 PM02 `C01-F57 CredentialRepo.Create(ctx, credential)` 与不可分离的 persistence entity/credentials migration provider
 - Active Worker：无；N08-F01 Worker issue #72 已由 PR #73 合并自动关闭
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -65,13 +65,14 @@
 - PM01 既有 `N00-F01` 合同已通过 PR #70 以 merge commit `918106f` 完成纠偏：`InitNode` 在写入前 exact 校验 Node ID，按 detect→目录→state DB open/migrate/get-or-set/close→agent→units 编排，same-ID 重放幂等、different-ID 冲突不覆盖，并由真实 `xnode init --json` 与兼容 `bootstrap` CLI 提供生产入口。Issue #69 已关闭；Standards/Spec 均为 0 findings，Supervisor 合并前 install/CLI focused ×100、race、source audit 22/22、hash、全仓 vet/测试以及合并后全仓 vet/测试均通过。该纠偏不重复增加 Function 或 points，总数保持 541 / 1598；`node.id` production writer blocker 已解除。
 - Stage Reviewer 已通过 PR #71 以 merge commit `3ea88a5` 冻结 PM08 `N08-F01 InspectBundle(path)` 为下一唯一切片：复用 PM07 Bundle v1 codec、现有 N08-F02 validator 与 PR #70 production `node.id` writer，只读取并完整解码真实本地 Bundle wire file，不吞并 target validation、Slot、staging、IPC 或完整 Apply。Supervisor 独立纠正 Manifest descriptor 携带 opaque RawMessage 且仅浅复制的事实后，fresh 通过 source audit 22/22、23 个 hash、ownership 541/541、1598 points、edges 645/645、全仓 vet/测试；计数与调用边不变。
 - PM08 `N08-F01` 已通过 PR #73 以 merge commit `b10cf67` 合入 `main`：`InspectBundle(path)` 对 exact 非空路径执行单次 `os.ReadFile`，通过 public `bundle.Bundle` JSON contract 完整解码并返回 shared shallow-copy `Manifest`，保留 opaque RawMessage；path/read/decode error 保持 stable event/op/code/phase/cause，target validation 仍显式属于 N08-F02。Issue #72 已关闭；PM 最终 Standards/Spec 0/0，Supervisor fresh 通过 focused ×100、race、4-path 审计、22/22、23 hash、541/1598/645、全仓 vet/测试及合并后全仓 vet/测试。该既有 3-point Function 不重复增加总数，N02-F09、N08-F03..F08、Slot、IPC 与完整 Apply 仍未完成。
+- Stage Reviewer 已通过 PR #74 以 merge commit `2b09c5b` 冻结 PM02 `C01-F57 CredentialRepo.Create` 为下一唯一切片：只保存 SecretCodec 输出的 opaque ciphertext，复用 PM00 DB/migration/transaction core，并携带不可分离的 `SSHCredential` persistence entity 与 version 2001 credentials migration provider；duplicate ID 使用单条 `ON CONFLICT(id) DO NOTHING` 稳定映射 conflict，nil/typed-nil dependency安全失败，其余 transaction failure保留 cause。Supervisor 修正 tx error可实现性、duplicate机制与 PM08 chronology 后，fresh 通过 22/22、23 hash、541/1598/645、全仓 vet/测试；计数不变。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. 从当前 `main` 启动新的唯一 Stage Reviewer，基于 N08-F01/N08-F02 已落地后的真实 provider 图重新裁决下一条唯一 Function；不得自动延续 N08-F03，也不得并行启动另一条 PM 链；
-2. Reviewer 必须重新比较可形成最小产品闭环的候选，明确排除仍缺 migration/state/credential/compiler/IPC provider 的伪完成路径，并保持 541 Functions / 1598 points / 645 edges 的真实计数；
+1. 从当前 `main` 启动唯一 PM02 `C01-F57 CredentialRepo.Create(ctx, credential)`，严格按 [`REVIEW_2026-08-09_WAVE2_STAGE_C01_F57.md`](REVIEW_2026-08-09_WAVE2_STAGE_C01_F57.md) 实现 entity、ciphertext boundary、version 2001 migration provider、TxRunner/Create合同与真实 SQLite 验收；
+2. 只完成既有 Worker-owned 2-point Function及其不可分离 schema/provider，不增加 Function/points/edges；不得实现 C00-F03、C01-F58..F61、C04-F01/F04、Node/SSH/HTTP 或修改 PM00 core；
 3. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
 4. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
 5. 继续保持 Supervisor + 当前 Reviewer（或后续当前 PM + 当前 Worker）的 2–3 个正式 Session 上限，不并发叠加另一条链；
