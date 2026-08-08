@@ -101,17 +101,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C04-F06/C04-F07 已通过 PR #40 以 merge commit `7219e64c67e9e46cb5e14117d850eee84104076d` 合入 `main`；C01-F57 已通过 PR [#76](https://github.com/wcyws/xui/pull/76) 以 merge commit `cf39c09` 合入 `main`
-- PM tracking：GitHub #38 保持开放；Worker issue #75 已由 PR #76 合并关闭
-- 当前任务：无；C01-F57 已完成，PM02 不自动启动 C01-F58或其他相邻 Function
-- Active Worker：无；C01-F57 RED `8e58354`、GREEN `4b8d302`、review remediation `97f0f1b`、merge `cf39c09`；交接说明见 [`workers/c01-f57-credential-repo-create-75.md`](workers/c01-f57-credential-repo-create-75.md)
+- 状态：C04-F06/C04-F07 已通过 PR #40 以 merge commit `7219e64c67e9e46cb5e14117d850eee84104076d` 合入 `main`；C01-F57 已通过 PR [#76](https://github.com/wcyws/xui/pull/76) 以 merge commit `cf39c09` 合入 `main`；C01-F58 实现已在 PR [#82](https://github.com/wcyws/xui/pull/82) 提交，READY、OPEN、未合并
+- PM tracking：GitHub #38 保持开放；Worker issue #75 已由 PR #76 合并关闭；C01-F58 Worker issue #81 与 PR #82 保持 OPEN
+- 当前任务：C01-F58 `CredentialRepo.Get` active/open，等待 PM Standards/Spec review；PM02 不自动启动 ResolveAuth、Node repository 或其他相邻 Function
+- Active Worker：分支 `codex/pm02-c01-f58-credential-get`，head `0438e5b`；RED `a10df4d`、GREEN `0438e5b`；PR [#82](https://github.com/wcyws/xui/pull/82) Ready/未合并；交接说明见 [`workers/c01-f58-credential-repo-get-81.md`](workers/c01-f58-credential-repo-get-81.md)
 - 已完成能力：`CredentialKind`/`SSHCredential` persistence entity；version `2001` / `create_ssh_credentials` migration；caller-owned DB + injected `TxRunner` repository；opaque ciphertext 单条参数化 `INSERT ... ON CONFLICT(id) DO NOTHING`、duplicate conflict、输入/返回隔离、UTC RFC3339Nano 同时戳与结构化 error diagnostics。
 - 已冻结下游边界：`CredentialRef{ID string}` 与
   `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`。后续 C04-F04
   负责读取 Credential Repository 并解密；PM03 C05-F02/C05-F01 只消费内存
   `AuthMaterial`，不得直接读取 Repository、持久化或记录明文材料。
+- C01-F58 待合入能力：caller-owned DB 上单条固定七列参数化 `QueryRowContext` 只读查询；不使用 `TxRunner`；exact ID、invalid/unavailable/not-found/context/query/timestamp structured errors 与 causes；独立 ciphertext bytes；RFC3339Nano parse 后 UTC；所有失败 zero entity。
 - 完成证据：C01-F57 focused `go test -count=100`、focused race、`gofmt -l`、`git diff --check`、source audit 22/22、source manifest 23/23、active catalog 541/1598/645/endpoints、`go vet ./...` 与 `go test -count=1 ./...` 均通过；真实链路覆盖 `OpenControllerDB -> Definitions -> core.Migrator -> same-DB core.Transactor -> SecretCodec.Encode -> Create -> close/reopen -> read-only SQL observe`。
-- TDD 证据：RED 先以 `8e58354` 提交，基线因缺少 entity/store/migration 实现而 focused build failure；GREEN `4b8d302` 补齐实现；review remediation `97f0f1b` 修复 cancellation-before-WithTx、真实 INSERT/commit failure、provider schema-drift、精确 diagnostics 与 injected TxRunner count evidence，并通过 focused ×100/race。未修改 `go.mod/go.sum`、PM00 core、app、HTTP、Node、SSH、Client、Draft、Xray 或 Bundle。
+- C01-F58 完成前 fresh 证据：focused `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryGet' -count=100`、focused race、`gofmt -l`、`git diff --check`、source audit 22/22、source manifest 23/23、active catalog 541/1598/645/endpoints、`go vet ./...` 与 `go test -count=1 ./...` 均通过；真实链路覆盖 `OpenControllerDB -> RunControllerMigrations -> SecretCodec.Encode -> core.NewTransactor -> Create -> close/reopen -> Get`，no-write snapshot 与 malformed timestamp cause 也已验证。
+- TDD 证据：C01-F57 RED 先以 `8e58354` 提交，GREEN `4b8d302`，review remediation `97f0f1b`；C01-F58 RED 先以 `a10df4d` 提交（基线 focused build 明确 `repo.Get undefined`），GREEN `0438e5b` 补齐实现与 focused tests。两个 Worker 均未修改 `go.mod/go.sum`、PM00 core/app、HTTP、Node、SSH、Client、Draft、Xray 或 Bundle。
 - Review/Reference：未使用 Reference；实现只复用 PM00 errors、OpenControllerDB、Migrator、Transactor 与 PM02 SecretCodec public seam，Repository 不调用 codec。
-- 阻塞/待协作：C00-F03 composition、C01-F58..F61、C04-F01/C04-F04、Node endpoint、SSH 与用户可见 REST create 仍未完成。
-- 后续候选：由 Supervisor/Reviewer重新裁决 C01-F58/C04-F04、Node repository或其他更高价值provider；PM02不自行启动第二个Worker。
+- 阻塞/待协作：C01-F58 当前仅等待 PM/PR review 与合入；C04-F04 ResolveAuth、C01-F59..F61、C04-F01/C04-F02/C04-F08、Node endpoint、SSH 与用户可见 REST create 仍未完成。
+- 后续候选：C01-F58 合入后由 Supervisor/Stage Reviewer 重新裁决 C04-F04/C04-F08、Node repository或其他更高价值 provider；PM02不自行启动第二个 Worker。
