@@ -7,7 +7,7 @@
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core 与 PR #60 PM01 read-only Meta repository 均已合入 `main`
 - Active PM：无；PM00、PM02 与 PM08 的首个 Wave 2 最小切片均已完成
-- Active Reviewer：无；上一轮 Stage Reviewer 已选择并冻结 PM01 `N03-F04 GetMeta(key)`，该切片现已合并，等待下一轮阶段选择
+- Active Reviewer：无；下一切片已复核并唯一冻结为 PM08 `N08-F02 ValidateBundleTarget(manifest)`，结论见 `REVIEW_2026-08-08_WAVE2_STAGE_N08_F02.md`；等待可用正式 PM08 Session
 - Active Worker：无
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -64,7 +64,7 @@
 
 ## 下一步
 
-1. 创建阶段性 Reviewer，基于 N03-F01/N03-F02/N03-F04 已合入的真实 Node DB、migration 与 read seam，重新评估唯一下一 Function 的依赖、边界与优先级；
+1. 启动唯一正式 PM08 Session 实现 `N08-F02 ValidateBundleTarget(manifest)`；严格按 `REVIEW_2026-08-08_WAVE2_STAGE_N08_F02.md` 的 reader、`node.id` vocabulary、路径与 TDD 边界执行；
 2. `C00-F03` 保持 db-only composition-root seam，等待至少一个真实领域 migration provider 后由 app 显式聚合；禁止空列表伪完成、全局 registry 或领域 `init()` 自注册；
 3. 领域 PM 只提供 migration，不得重建 DB core；任何业务 Repository 必须消费 C01-F02；
 4. 继续保持 Supervisor + 当前 PM + 当前 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
