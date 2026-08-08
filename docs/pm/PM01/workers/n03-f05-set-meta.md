@@ -9,7 +9,7 @@
 - Ready PR：[#67](https://github.com/wcyws/xui/pull/67)（非 Draft，未合并）
 - 分支：`pm01/n03-f05-set-meta-66`
 - 基线：`9c6c631c0643a38512224de980112a23f203c79c`
-- 固定实现 head（handoff 文档提交前）：`9304d48`
+- 固定代码 head（PM review correction）：`ca6ab85`
 
 ## 冻结契约
 
@@ -26,15 +26,16 @@ SetMeta 的诊断 identity 固定为 `NODE_META_SET` / `core.MetaRepository.SetM
 ## 已实现
 
 - `internal/node/state/core/meta.go`：增加 `SetMeta`、固定错误 helper 和单条 UPSERT。
-- `internal/node/state/core/meta_test.go`：覆盖 insert/update、exact key/value、空 value、同值重放、重开持久化、nil/blank/closed/unmigrated 输入、错误 code/event/op、cause、脱敏和失败原子性。
+- `internal/node/state/core/meta_test.go`：覆盖 insert/update、exact key/value、空 value、同值重放、重开持久化、nil/blank/closed/unmigrated 输入、错误 code/event/op、cause、脱敏，以及 rejected update 保留旧行和 rejected insert 不留下新行的失败原子性。
 - 测试使用公开生命周期 `OpenStateDB -> MigrateStateDB -> NewMetaRepository -> SetMeta -> GetMeta`；未把测试 seed 变成 production writer。
 
 ## TDD commits
 
 1. `e07a307` — `test(state): specify meta repository SetMeta`（RED）
 2. `9304d48` — `feat(state): add writable meta repository`（GREEN）
+3. `ca6ab85` — `test(state): cover rejected meta insert atomicity`（PM review correction）
 
-## Fresh 验证（固定实现 head `9304d48`）
+## Fresh 验证（最终代码 head `ca6ab85`，最终分支 head 由 PR #67 记录）
 
 - `go test -count=100 ./internal/node/state/core`：通过（100 次，5.901s）。
 - `go test -race -count=1 ./internal/node/state/core`：通过。
@@ -46,7 +47,7 @@ SetMeta 的诊断 identity 固定为 `NODE_META_SET` / `core.MetaRepository.SetM
 
 ## 交接边界与遗留项
 
-- N03-F05 已完成实现，等待 PM 在同一 Worker 分支/PR 上复核；本 Worker 不 merge。
+- N03-F05 已完成实现和 PM findings correction；formal Worker 已在 handoff 后停止，PR #67 留给 PM/Supervisor 复核，本 Worker 不 merge。
 - `node.id` production writer 仍未完成：本切片不 seed、hardcode 或 validate `node.id`，也不修复 N00-F01。
 - N03-F03、Slot/N08、Controller、IPC、Xray、policy、certificate、migrations、catalog、`go.mod`/`go.sum` 均未启动且不属于本切片。
 - PR #67 是本任务唯一的 Ready、非 Draft PR，关联 #66 与 #21；任何 review finding 继续在同一分支/PR 修复。
