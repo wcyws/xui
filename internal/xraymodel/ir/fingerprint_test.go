@@ -117,6 +117,52 @@ func TestComputeIRFingerprint_largeJSONNumbersRemainDistinct(t *testing.T) {
 	}
 }
 
+// TestComputeIRFingerprint_equivalentJSONNumbersCanonicalized verifies that
+// equal JSON numbers share one base-10 spelling without using float64.
+func TestComputeIRFingerprint_equivalentJSONNumbersCanonicalized(t *testing.T) {
+	for name, values := range map[string][]string{
+		"integer":       []string{"1", "1.0", "1e0", "1E+0"},
+		"fraction":      []string{"1.23", "1.2300", "123e-2", "1.23e0"},
+		"negative_zero": []string{"-0", "-0.0", "0", "0e10"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			want := ComputeIRFingerprint(sampleNode(nil, json.RawMessage(`{"value":`+values[0]+`}`)))
+			for _, value := range values[1:] {
+				if got := ComputeIRFingerprint(sampleNode(nil, json.RawMessage(`{"value":`+value+`}`))); got != want {
+					t.Errorf("value %s changed fingerprint: got %s, want %s", value, got, want)
+				}
+			}
+		})
+	}
+}
+
+// TestComputeIRFingerprint_profileNameIsNonSemantic verifies that Profile.Name
+// is display metadata, while profile identity and opaque Config remain semantic.
+func TestComputeIRFingerprint_profileNameIsNonSemantic(t *testing.T) {
+	withProfile := func(id, name string, config json.RawMessage) NodeIR {
+		node := sampleNode(nil, nil)
+		node.Inbounds[0].ProfileRefs = []ProfileRef{{ProfileID: id}}
+		node.Inbounds[0].ResolvedProfiles = []Profile{{ID: id, Name: name, Config: config}}
+		return node
+	}
+
+	base := withProfile("p1", "base", json.RawMessage(`{"level":1}`))
+	renamed := withProfile("p1", "renamed", json.RawMessage(`{"level":1}`))
+	if ComputeIRFingerprint(base) != ComputeIRFingerprint(renamed) {
+		t.Error("profile display-name change altered fingerprint")
+	}
+
+	idChanged := withProfile("p2", "base", json.RawMessage(`{"level":1}`))
+	if ComputeIRFingerprint(base) == ComputeIRFingerprint(idChanged) {
+		t.Error("profile ID change did not alter fingerprint")
+	}
+
+	configChanged := withProfile("p1", "base", json.RawMessage(`{"level":2}`))
+	if ComputeIRFingerprint(base) == ComputeIRFingerprint(configChanged) {
+		t.Error("profile Config change did not alter fingerprint")
+	}
+}
+
 // TestComputeIRFingerprint_semanticChangeDetected verifies that a genuine
 // semantic change (different port / protocol / client membership / outbound)
 // produces a different fingerprint.

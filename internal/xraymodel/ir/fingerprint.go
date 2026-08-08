@@ -7,6 +7,8 @@ import (
 	"encoding/json"
 	"io"
 	"sort"
+	"strconv"
+	"strings"
 )
 
 // ComputeIRFingerprint (C11-F05) returns a stable SHA-256 over the
@@ -98,7 +100,6 @@ func ComputeIRFingerprint(node NodeIR) string {
 		for pi := range profiles {
 			cw.writeInt("profile_idx", int64(pi))
 			cw.writeString("profile_id", profiles[pi].ID)
-			cw.writeString("profile_name", profiles[pi].Name)
 			cw.writeCanonicalJSON("profile_config", profiles[pi].Config)
 		}
 		// ProtocolConfig is opaque JSON; canonicalize.
@@ -215,11 +216,71 @@ func (w *canonicalWriter) writeLen(n int64) {
 // already imported elsewhere; this keeps the writer self-contained).
 func itoa64(n int64) string { return itoa(int(n)) }
 
+// canonicalJSONNumber converts a valid JSON number into one base-10 spelling
+// without passing through float64. It removes insignificant leading/trailing
+// zeros, applies the exponent to the decimal point, and normalizes all zero
+// spellings (including negative zero) to "0".
+func canonicalJSONNumber(raw string) string {
+	if raw == "" {
+		return raw
+	}
+	original := raw
+	negative := raw[0] == '-'
+	if negative {
+		raw = raw[1:]
+	}
+
+	exponent := 0
+	mantissa := raw
+	if exponentIndex := strings.IndexAny(raw, "eE"); exponentIndex >= 0 {
+		mantissa = raw[:exponentIndex]
+		parsed, err := strconv.Atoi(raw[exponentIndex+1:])
+		if err != nil {
+			// json.Decoder only supplies valid JSON numbers. Keep a defensive
+			// lossless fallback for direct/internal callers with an oversized or
+			// malformed exponent rather than routing it through float64.
+			return original
+		}
+		exponent = parsed
+	}
+
+	decimalPosition := len(mantissa)
+	digits := mantissa
+	if dot := strings.IndexByte(mantissa, '.'); dot >= 0 {
+		decimalPosition = dot
+		digits = mantissa[:dot] + mantissa[dot+1:]
+	}
+
+	leadingZeros := 0
+	for leadingZeros < len(digits) && digits[leadingZeros] == '0' {
+		leadingZeros++
+	}
+	if leadingZeros == len(digits) {
+		return "0"
+	}
+	digits = digits[leadingZeros:]
+	decimalPosition = decimalPosition - leadingZeros + exponent
+	digits = strings.TrimRight(digits, "0")
+
+	var canonical string
+	switch {
+	case decimalPosition <= 0:
+		canonical = "0." + strings.Repeat("0", -decimalPosition) + digits
+	case decimalPosition >= len(digits):
+		canonical = digits + strings.Repeat("0", decimalPosition-len(digits))
+	default:
+		canonical = digits[:decimalPosition] + "." + digits[decimalPosition:]
+	}
+	if negative {
+		return "-" + canonical
+	}
+	return canonical
+}
+
 // canonicalizeJSON re-marshals raw JSON so that object keys are sorted and
 // whitespace is normalized, making {"b":2,"a":1} and {"a":1, "b":2} identical.
-// Decoder.UseNumber preserves the original JSON number token instead of
-// converting it through float64, so distinct integers above 2^53 remain
-// distinct in the canonical form.
+// Decoder.UseNumber preserves the JSON number token before the decimal
+// canonicalizer runs, so distinct integers above 2^53 remain distinct.
 // Empty/nil JSON canonicalizes to an empty byte slice. Invalid JSON is hashed
 // byte-for-byte because the payload is opaque and cannot be canonicalized.
 func canonicalizeJSON(raw []byte) []byte {
@@ -278,7 +339,7 @@ func appendCanonical(b *encodeBuf, v any) error {
 			b.write([]byte("false"))
 		}
 	case json.Number:
-		b.write([]byte(x.String()))
+		b.write([]byte(canonicalJSONNumber(x.String())))
 	case float64:
 		// json.Unmarshal into any yields float64 for numbers; canonicalize via
 		// encoding/json's number encoding to match Go's standard form.

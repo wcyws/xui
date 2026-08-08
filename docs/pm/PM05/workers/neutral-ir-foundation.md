@@ -113,7 +113,7 @@ P0 入站协议仅 VLESS 与 Hysteria2。Neutral IR 类型为二者预留中性�
 
 - 正式 Worker Session：新建 `gpt-5.6-luna`、reasoning `max` Session；沿用本 Worker issue #25、原分支与 PR #30，不新开平行实现分支。
 - Function ID 边界：仍仅为 C11-F01、C11-F02、C11-F03、C11-F05；五条 review finding 是原声明能力的缺口修复，不新增 Function ID。
-- C11-F05：JSON canonicalization 必须保留数字词法/精度，至少证明 `9007199254740992` 与 `9007199254740993` 的 payload fingerprint 不同；不得经 `float64` 折叠。
+- C11-F05：JSON number 必须在不经 `float64` 的前提下保留任意大整数/高精度小数，并将等值表示规范成唯一 base-10 形式；至少证明 `1`/`1.0`/`1e0` 相同 fingerprint、`9007199254740992` 与 `9007199254740993` 不同；不得经 `float64` 折叠。
 - C11-F02：在 PM05 Neutral IR 中增加显式、可达的 inbound profile reference 及 resolved profile 表达；缺失/空 profile ID 使用既有 `VALIDATION_REF_MISSING` 语义和 object/ref/path context。Profile payload 继续保持 opaque，不实现 C12 builder。
 - C11-F03：增加 Neutral IR 可表达的最小 outbound dependency edge，并实现真实 dangling/cycle validation 与回归测试；dependency edge 也必须进入 fingerprint。只建图和校验，不实现 relay、route builder 或 C13 outbound builder。
 - C11-F03：在保证执行的校验点拒绝 inbound 的 Freedom/Blackhole/WireGuard/SOCKS/HTTP/任意未知协议；P0 inbound 只允许 VLESS/Hysteria2，outbound 协议范围不因此缩窄。
@@ -123,7 +123,7 @@ P0 入站协议仅 VLESS 与 Hysteria2。Neutral IR 类型为二者预留中性�
 
 ## Reviewer 修复完成证据（2026-08-08）
 
-- C11-F05：`canonicalizeJSON` 使用 `json.Decoder.UseNumber`；回归 `9007199254740992` vs `9007199254740993` fingerprint 不相同。
+- C11-F05：`canonicalizeJSON` 使用 `json.Decoder.UseNumber` 后执行无 `float64` 的 base-10 decimal canonicalization；回归 `1`/`1.0`/`1e0` 等值、负零、`9007199254740992` vs `9007199254740993`。\n- C11-F05：`Profile.Name` 作为展示字段不进入 semantic fingerprint；仅重命名保持 fingerprint，相同 ID/Config 的 ID 或 Config 改变仍会改变 fingerprint。
 - C11-F02：`InboundConfig.ProfileRefs` 可达，`ResolvedInbound.ResolvedProfiles` 保留解析结果；空/缺失 profile 均返回 `xray.ir.validation_ref_missing`，context 含 `object_id`/`object_type`/`ref`/`path`；`Profile.Config` 原样 opaque copy。
 - C11-F03：`OutboundConfig.DependencyOutboundID` 仅作为 Neutral IR 建图字段；回归覆盖 forward-edge、dangling dependency 与真实 cycle，且 dependency edge 纳入 fingerprint。
 - C11-F03：`ValidateGraph` 拒绝 inbound 的 Freedom/Blackhole/WireGuard/SOCKS/HTTP/未知协议；VLESS/Hysteria2 通过，outbound 协议范围未收窄。
