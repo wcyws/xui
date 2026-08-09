@@ -41,6 +41,7 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 9. 无共享路径、未冻结契约或直接依赖冲突时，Supervisor 可并发 2–3 个 PM；详细规则见 [`core/DELIVERY.md`](core/DELIVERY.md)。
 10. GitHub Issue/PR 是正式开发追踪与审计记录，但不构成脚本式硬 Gate；详细规则见 [`core/GITHUB.md`](core/GITHUB.md)。
 11. 开发和系统操作需要特权时直接使用 root 或 `sudo -n`；Agent 仍使用自己的 HOME、GitHub 凭据和隔离环境，不建立权限治理工程。
+12. 所有 Role 严格遵守唯一入口和角色路由，并阶段性整理各自权属文档；允许分层、去重和压缩，但不得丢失要求、事实、裁决、边界、Function/接口、证据、状态、阻塞、技术债或交接。整理后的文档必须让新 AI 能快速定位权威来源、恢复任务且不漂移；Supervisor 负责全局路由与一致性。
 
 ## Codex 启动语句
 
