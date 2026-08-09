@@ -190,6 +190,60 @@ func TestCredentialReaderPassesContextAndIDThroughExactlyOnce(t *testing.T) {
 	}
 }
 
+func TestCredentialReaderPropagatesRealRepositoryErrorIdentity(t *testing.T) {
+	ctx := context.Background()
+	db, path := openReaderDB(t, ctx)
+	codec := requireReaderCodec(t)
+	encoded := codec.Encode([]byte("reader-error-secret"))
+	if encoded.IsErr() {
+		t.Fatalf("SecretCodec.Encode() error = %v", encoded.Err())
+	}
+	repo := storecredentials.NewRepository(db, storecore.NewTransactor(db))
+	credentialID := "reader-real-error"
+	if _, err := repo.Create(ctx, credentials.SSHCredential{
+		ID:              credentialID,
+		Name:            "real error",
+		Kind:            credentials.CredentialKindPassword,
+		Username:        "root",
+		EncryptedSecret: encoded.Value(),
+	}); err != nil {
+		t.Fatalf("Repository.Create() error = %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial database: %v", err)
+	}
+
+	reopened, err := app.OpenControllerDB(ctx, app.ControllerConfig{
+		DatabasePath:        path,
+		DatabaseBusyTimeout: time.Second,
+	})
+	if err != nil {
+		t.Fatalf("reopen database: %v", err)
+	}
+	defer reopened.Close()
+
+	delegator := &readerRepositoryDelegator{
+		repo: storecredentials.NewRepository(reopened, nil),
+	}
+	reader := credentials.NewCredentialReader(delegator)
+	if err := reopened.Close(); err != nil {
+		t.Fatalf("close reopened database: %v", err)
+	}
+
+	got, gotErr := reader.GetCredential(ctx, credentialID)
+	assertZeroCredentialView(t, got)
+	if delegator.err == nil {
+		t.Fatal("recording repository error = nil, want real closed-DB error")
+	}
+	if gotErr != delegator.err {
+		t.Fatalf("reader error = %p, want exact repository error %p", gotErr, delegator.err)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(gotErr, &domainErr) {
+		t.Fatalf("reader error = %T, want repository *DomainError", gotErr)
+	}
+}
+
 func TestCredentialReaderReturnsLegitimateZeroViewSuccess(t *testing.T) {
 	getter := &readerRecordingGetter{entity: credentials.SSHCredential{}}
 	reader := credentials.NewCredentialReader(getter)
@@ -209,6 +263,17 @@ type readerRecordingGetter struct {
 	calls  int
 	ctx    context.Context
 	id     string
+}
+
+type readerRepositoryDelegator struct {
+	repo *storecredentials.Repository
+	err  error
+}
+
+func (d *readerRepositoryDelegator) Get(ctx context.Context, id string) (credentials.SSHCredential, error) {
+	entity, err := d.repo.Get(ctx, id)
+	d.err = err
+	return entity, err
 }
 
 func (g *readerRecordingGetter) Get(ctx context.Context, id string) (credentials.SSHCredential, error) {

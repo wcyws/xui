@@ -48,6 +48,7 @@ func (r *CredentialReader) GetCredential(
 - real persistence path 验证 exact ID forwarding、成功只返回 `name/type/updated_at`、success envelope 及 exact JSON keys；body 不含 `id`、`username`、`encrypted_secret`/`secret`、`created_at` 或其输入 values。
 - `sqlite_master`、migration rows、credential count/rows 在 reader/serializer 前后保持不变；reader 不修改 caller ciphertext。
 - focused tests 验证 nil context、empty/blank/leading/trailing-space IDs、nil receiver、nil getter、typed-nil getter均返回 zero view 与结构化 diagnostics；valid path getter 恰好一次。
+- package-external `TestCredentialReaderPropagatesRealRepositoryErrorIdentity` 真实创建、关闭/重开 Controller DB，使用真实 reopened `storecredentials.Repository`（经 thin recording delegator）在 closed-DB 路径产生 repository error，断言 reader 返回同一 error object 与 zero `CredentialView`。
 - canceled/deadline contexts与原始 ID按原值传入 getter；getter error identity保持完全相同；getter 返回 zero entity + nil error时返回合法 zero `CredentialView`。
 - 未实现或 fake C02-F73；credential CRUD/REST、router/Controller process、Node/SSH、其他 Function 仍未完成。
 
@@ -60,15 +61,31 @@ go test ./internal/controller/credentials -run '^TestCredentialReader' -count=10
 go test -race ./internal/controller/credentials -run '^TestCredentialReader' -count=100  PASS
 go test ./internal/controller/credentials -count=1  PASS
 test -z "$(gofmt -l internal/controller/credentials)"  PASS
-git diff --check c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32...HEAD  PASS
-allowed-path/import/side-effect/forbidden-field/unique DTO-mask audits  PASS
+git diff --check c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32...fad4bfc8ee6cf2539a25ae7af992f61b1cfc999a  PASS (first-review fixed head)
+base=c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32; git diff --name-only "$base...HEAD" | rg -v '^(docs/pm/PM02/README\.md|docs/pm/PM02/workers/c04-f08-get-credential-89\.md|internal/controller/credentials/(get_test|reader)\.go)$' | rg -q . && exit 1 || true  PASS (allowed paths)
+imports=$(go list -f '{{join .Imports "\n"}}' ./internal/controller/credentials); printf '%s\n' "$imports" | rg 'database/sql|http|ssh|xray|store|log' && exit 1 || true  PASS (imports)
+if rg -n 'entity\.(ID|Username|EncryptedSecret|CreatedAt)|CredentialView\{[^}]*\b(ID|Username|EncryptedSecret|CreatedAt)\b' internal/controller/credentials/reader.go internal/controller/credentials/view.go; then exit 1; fi  PASS (no-secret projection)
+test "$(rg -l '^type CredentialGetter interface' internal/controller/credentials --glob '*.go' | wc -l)" -eq 1; test "$(rg -l '^type CredentialView struct' internal/controller/credentials --glob '*.go' | wc -l)" -eq 1; test "$(rg -l '^func MaskCredential\(' internal/controller/credentials --glob '*.go' | wc -l)" -eq 1  PASS (unique getter/DTO/mask)
 python3 docs/source/planning_v2.0/tools/audit_spec.py  PASS (22/22)
 (cd docs/source/planning_v2.0 && sha256sum -c ../../catalog/source_planning_v2.0.sha256)  PASS (23/23 OK)
-active catalog audit  PASS (ownership 541 rows / 541 unique IDs / 1598 points / 0 missing PM; calls 645 rows / 645 unique edges / 0 missing endpoints)
+python3 - <<'PY'
+import csv
+from pathlib import Path
+root=Path('docs/catalog')
+def read(name):
+    with (root/name).open(newline='', encoding='utf-8-sig') as f: return list(csv.DictReader(f))
+own=read('active_function_ownership.csv'); edges=read('active_call_edges.csv'); ids={r['function_id'] for r in own}
+assert len(own)==541 and len(ids)==541 and sum(int(r['points']) for r in own)==1598 and not any(not r.get('pm') for r in own)
+assert len(edges)==645 and len({(r['caller_function'],r['callee_function']) for r in edges})==645
+assert not [(k,row[k]) for row in edges for k in ('caller_function','callee_function') if row[k] not in ids]
+print('active catalog audit: 541/541 IDs, 1598 points, 645/645 edges, 0 missing PM/endpoints')
+PY
 go vet ./...  PASS
 go test -count=1 ./...  PASS
 ```
 
 ## GitHub handoff
 
-Ready PR [#90](https://github.com/wcyws/xui/pull/90) is OPEN/CLEAN/MERGEABLE/unmerged with `Closes #89` and `Tracking #38`. It remains on this branch for PM exact-head review and same-PR remediation; no merge claim is made here. Final exact head/status are authoritative from PR metadata and `git rev-parse HEAD`.
+The first PM exact-head review fixed `fad4bfc8ee6cf2539a25ae7af992f61b1cfc999a` and returned Standards 3 / Spec 2 (README overlap); production behavior, scope creep, and baseline smells were accepted. The three native threads requested real repository error identity evidence, truthful README status, and pinned executable handoff audits. This same branch/PR is applying those remediations; final exact head/status are authoritative from PR #90 metadata and `git rev-parse HEAD`, without a self-referential hash in this note.
+
+Ready PR [#90](https://github.com/wcyws/xui/pull/90) remains OPEN/CLEAN/MERGEABLE/unmerged with `Closes #89` and `Tracking #38`; all remediation replies/resolutions remain on this PR and no merge claim is made here.
