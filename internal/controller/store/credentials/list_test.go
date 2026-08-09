@@ -172,6 +172,36 @@ func TestCredentialRepositoryListRepeatedReadsOwnRowsAndCiphertext(t *testing.T)
 	}
 }
 
+func TestCredentialRepositoryListDoesNotUseTxRunnerOrDatabaseLifecycle(t *testing.T) {
+	db, _ := openCredentialDB(t)
+	defer db.Close()
+	input := credentials.SSHCredential{
+		ID:              "credential-list-no-tx",
+		Name:            "no-tx",
+		Kind:            credentials.CredentialKindPassword,
+		Username:        "root",
+		EncryptedSecret: []byte("opaque-no-tx"),
+	}
+	if _, err := storecredentials.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), input); err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+	repo := storecredentials.NewRepository(db, &panicListTxRunner{})
+	got, err := repo.List(context.Background())
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	if len(got) != 1 || got[0].ID != input.ID {
+		t.Fatalf("List() = %#v, want one %q", got, input.ID)
+	}
+	var count int
+	if err := db.QueryRow("SELECT COUNT(*) FROM ssh_credentials").Scan(&count); err != nil {
+		t.Fatalf("query DB after List(): %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("credential rows after List() = %d, want 1", count)
+	}
+}
+
 func TestCredentialRepositoryListRejectsNilAndCanceledContext(t *testing.T) {
 	db, _ := openCredentialDB(t)
 	defer db.Close()
@@ -358,6 +388,50 @@ func TestCredentialRepositoryListTimestampFailuresPreserveParseCauseAndNoPartial
 	}
 }
 
+func TestCredentialRepositoryListNormalizesRFC3339NanoTimestampsToUTC(t *testing.T) {
+	db, _ := openCredentialDB(t)
+	defer db.Close()
+	input := credentials.SSHCredential{
+		ID:              "credential-list-offset",
+		Name:            "offset",
+		Kind:            credentials.CredentialKindPassword,
+		Username:        "root",
+		EncryptedSecret: []byte("opaque-offset"),
+	}
+	if _, err := storecredentials.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), input); err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+	const (
+		createdRaw = "2026-08-09T10:11:12.123456789+08:00"
+		updatedRaw = "2026-08-09T10:11:13.987654321+08:00"
+	)
+	if _, err := db.Exec("UPDATE ssh_credentials SET created_at = ?, updated_at = ? WHERE id = ?", createdRaw, updatedRaw, input.ID); err != nil {
+		t.Fatalf("timestamp fixture update: %v", err)
+	}
+
+	got, err := storecredentials.NewRepository(db, nil).List(context.Background())
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	if len(got) != 1 {
+		t.Fatalf("List() length = %d, want 1", len(got))
+	}
+	wantCreated, err := time.Parse(time.RFC3339Nano, createdRaw)
+	if err != nil {
+		t.Fatalf("parse expected created timestamp: %v", err)
+	}
+	wantUpdated, err := time.Parse(time.RFC3339Nano, updatedRaw)
+	if err != nil {
+		t.Fatalf("parse expected updated timestamp: %v", err)
+	}
+	if got[0].CreatedAt.Location() != time.UTC || got[0].UpdatedAt.Location() != time.UTC {
+		t.Fatalf("timestamp locations = (%v, %v), want UTC", got[0].CreatedAt.Location(), got[0].UpdatedAt.Location())
+	}
+	if !got[0].CreatedAt.Equal(wantCreated) || !got[0].UpdatedAt.Equal(wantUpdated) {
+		t.Fatalf("timestamps = (%s, %s), want (%s, %s)", got[0].CreatedAt, got[0].UpdatedAt, wantCreated.UTC(), wantUpdated.UTC())
+	}
+}
+
 func assertListError(t *testing.T, err error, wantCode derrors.Code, wantPhase string, cause error) {
 	t.Helper()
 	if err == nil {
@@ -384,3 +458,11 @@ func assertListError(t *testing.T, err error, wantCode derrors.Code, wantPhase s
 		t.Fatalf("error = %v, want cause %v", err, cause)
 	}
 }
+
+type panicListTxRunner struct{}
+
+func (*panicListTxRunner) WithTx(context.Context, func(*sql.Tx) error) error {
+	panic("List must not call TxRunner")
+}
+
+var _ storecredentials.TxRunner = (*panicListTxRunner)(nil)
