@@ -7,7 +7,7 @@
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service 与 PR #102 PM02 List Credentials HTTP handler 均已合入 `main`；PR #80/#83/#86/#91/#96 Stage Review 已合入且不修改产品代码
 - Active PM：无；PM02 `C02-F71 HandleListCredentials` 已通过 PR #102 以 merge commit `a7c3bc55e318dbaf0575b1d3b18eed3c336941a6` 合入，post-merge PM 状态通过 PR #103 以 merge commit `55a2c1f915febfb737aa36bbb1e7176b24c1ce29` 收口；tracking #38 保持开放
-- Active Reviewer：无；C02-F73 ownership/API/call-edge 冲突已由纯 docs/catalog PR [#91](https://github.com/wcyws/xui/pull/91) 合并解决
+- Active Reviewer：C04-F01 ownership/API/catalog 冲突由正式 Reviewer Session 处理，architecture issue [#104](https://github.com/wcyws/xui/issues/104) 已记录裁决；本纯 docs/catalog PR 未合并前 C04-F01 Worker 保持冻结
 - Active Worker：无；C02-F71 Worker/返修/PM closeout Session、issue #101、实现与收口分支及所有临时 worktree 均已结束或回收；C04-F01 尚未启动
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -21,7 +21,7 @@
 - 四角色 Skill；
 - 18 个领域 PM 工作包；
 - 541 个 Function ID 唯一 ownership；
-- 645 条活动调用边（原始 source 641 条保持不可变；active 删除 1 条与 canonical GET path 冲突的 C02-F73→C02-F02，并保留另增的 4 条 N00-F01 生产编排边与 1 条 C04-F09→C04-F05 真实 projection 边）；
+- 646 条活动调用边（原始 source 641 条保持不可变；active 删除 1 条与 canonical GET path 冲突的 C02-F73→C02-F02，并保留另增的 4 条 N00-F01 生产编排边、1 条 C04-F09→C04-F05 列表 projection 边与 1 条 C04-F01→C04-F05 创建 projection 边）；
 - Wave 和端到端产品链；
 - 7 个 Reference 的功能映射和 Manifest；
 - 原始 v2.0 规划逐文件保全；
@@ -87,12 +87,13 @@
 - Role Session/路由系统收敛已通过正式 Reviewer PR #99 以 merge commit `2594af91b403d447d2a41c163a11ec8feca8b8dc` 合入：正式 Role 必须是独立可见可恢复的新 Codex Session，Subagent 不得冒充；活动正式 Session 总数最多 3 个并包含 Supervisor；PM 负责 review/返修/Ready handoff，Supervisor 负责独立 gate/merge/recovery；Ready 过渡态以 `core/STATUS.md` exact head、live PR metadata 和 PR 分支 README 交叉核对。
 - PM02 `C04-F09` 已通过 PR #98 以 merge commit `f8c992df567f6ab6e2a53656cb59f7fe6e3fe62c` 合入 `main`：`CredentialListReader.ListCredentials(ctx)` 精确传递 context，按 C01-F60 deterministic order读取 entity并逐项复用唯一 C04-F05 `MaskCredential`，返回 fresh/non-nil-empty 三字段 views；error identity/cause原样保留且失败无 partial output，nil/typed-nil安全，无 DB/write/transaction/migration/codec/HTTP/SSH/cache/log lifecycle。PM terminal Standards/Spec/smells 0/0/0、2/2 threads resolved；Supervisor exact-head diff/允许路径/契约核对与最小 C04-F09、ResolveAuth/GetCredential dependency功能测试通过，合并后同组最小 focused回归通过。Issue #97关闭，PR #100 完成 PM README/tracking收口，所有任务分支/worktree/Role Session已回收。
 - PM02 `C02-F71` 已通过 PR #102 以 merge commit `a7c3bc55e318dbaf0575b1d3b18eed3c336941a6` 合入 `main`：bodyless list handler 精确传递 request context到 C04-F09，成功与空列表均经既有 C02-F03 context-aware serializer输出，nil结果稳定为 JSON `[]`，service/writer cause保持既有语义；未注册 router/process或扩张其他 CRUD。PM fixed-head Standards/Spec 0/0；Supervisor 仅执行 diff/授权路径/契约检查和单次 credential HTTP focused测试，合并后同一最小测试通过。Issue #101关闭，PR #103 完成 PM README/tracking收口，全部任务分支/worktree/Role Session已回收。
+- Stage Reviewer 已在 issue #104 裁决 C04-F01 的 ID/return/projection 冲突：request 仍只有 name/type/username/secret，C04-F01 service 生成 opaque ID，再经 C04-F06 Encode→C01-F57 Create→C04-F05 MaskCredential 返回唯一三字段 `CredentialView`；C01-F57 仍只接收 exact caller ID 并生成 UTC timestamps，C02-F72/common serializer 不接收或过滤 entity。active catalog 新增 C04-F01→C04-F05 并同步 caller/callee/output，edges 645→646；immutable source planning 仍为 641 edges/22 audits/23 hashes。本裁决只解除 Worker 前 blocker，不实现 C04-F01/C02-F72/router/process。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. C02-F71 已合并并完整回收；当前最短依赖就绪候选是 PM02 `C04-F01 CreateCredential`，它消费已合入的 C04-F06 SecretCodec 与 C01-F57 repository create，并为后续 C02-F72提供唯一 service seam。新正式 PM02 Session仍须从当前 main、PM02 README、active catalog 与 live GitHub冻结输入/返回契约；不得提前吞并 HTTP handler、router/process或其他 CRUD；
+1. C04-F01 实现仍被本 Reviewer 纯 docs/catalog PR 冻结；Supervisor 合并后创建新正式 PM02 Session，按 `service generates opaque ID -> C04-F06 Encode -> C01-F57 Create -> C04-F05 MaskCredential -> CredentialView` 冻结单一 C04-F01 Worker，不吞并 C02-F72、router/process或其他 CRUD；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
