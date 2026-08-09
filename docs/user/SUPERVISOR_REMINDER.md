@@ -57,7 +57,7 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-截至 2026-08-09 本次整理，PM02 `C01-F61 CredentialRepo.Delete` 已通过 PR #126 以 merge commit `5b7f571219143f7dc7d93d1cd9d8b40508b90025` 合入并由 PR #127 完成状态收口；PM/Worker Session、分支和 worktree 均已归档或回收，当前无活动下级 Role。C04-F03 仍不能启动：产品要求被节点引用时返回 `CREDENTIAL_IN_USE`，但 nodes表、credential FK/reference lookup不存在。下一最高价值基础切片是 `C01-F06 NodeRepo.Create`，先由正式 Reviewer冻结 Node entity、首个领域migration/schema、credential reference与caller-owned DB/TxRunner边界，再启动PM/Worker；不得用孤立表伪证C04-F03。
+截至 2026-08-09 本次整理，PM02 `C01-F61 CredentialRepo.Delete` 已通过 PR #126 合入并由 PR #127 完成状态收口；C01-F06 Node persistence 合同已由 Reviewer PR #129 合入。C01-F06 当前仍 blocked：production `OpenControllerDB` 没有对每个 pooled connection启用SQLite FK。下一唯一切片是新的正式 PM00/Worker链最小纠正既有 C00-F02并证明多连接/reopen `PRAGMA foreign_keys=1`，保持 WAL/`busy_timeout`/Health/close-on-failure；该 correction 合入后才启动 PM02 C01-F06。C04-F03 仍等待nodes FK及后续C01-F61 restrict分类，不得用孤立表或COUNT预查伪证。
 
 ## 新增执行红线
 
