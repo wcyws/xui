@@ -6,7 +6,7 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service 与 PR #123 PM02 Update Credential HTTP handler 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
-- Active PM：无；C01-F61 PM task `019fe66e-e8b1-72a3-a8b3-9f238c078143` 已归档，tracking #38 保持开放
+- Active PM：无；拟用于C00-F02 FK correction的正式PM00 task `019fe68f-96d2-7323-a303-85f7077792ae` 因wcyws隔离Codex账户Sol用量到限，在首回合/intake前systemError并已归档，clean worktree已回收；未创建issue/Worker/branch/PR或代码改动，tracking #17已记录续接证据
 - Active Reviewer：无；C01-F06 contract Reviewer task `019fe686-86fb-7240-a221-81457b0b5b3a`、issue #128 与 PR #129 已完成并归档/关闭/合并，合同见 `REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md`
 - Active Worker：无；C01-F61 Worker task `019fe671-b42c-7ea2-8d04-7191c8aa3e2f` 已归档，产品/收口分支与临时 worktree 均已回收
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
@@ -100,7 +100,7 @@
 
 ## 下一步
 
-1. C01-F06 formal Reviewer 合同已由 PR #129 合入；当前必须先创建新的正式 PM00/Worker链，对既有 C00-F02 做最小 correction：production `OpenControllerDB` 在每个 pooled connection启用 SQLite `foreign_keys=ON`，并直接证明多连接/reopen `PRAGMA foreign_keys=1`，保持现有 WAL/`busy_timeout`/Health/close-on-failure语义。该 correction 合并前不得启动 C01-F06；migration-only/test-only DSN不能解除blocker；
+1. C01-F06 formal Reviewer 合同已由 PR #129 合入；当前必须由另一用户隔离Codex环境的新Supervisor创建新的正式PM00/Worker链，对既有 C00-F02 做最小 correction：production `OpenControllerDB` 在每个 pooled connection启用 SQLite `foreign_keys=ON`，并直接证明多连接/reopen `PRAGMA foreign_keys=1`，保持现有 WAL/`busy_timeout`/Health/close-on-failure语义。wcyws PM00 task `019fe68f-96d2-7323-a303-85f7077792ae` 已因该账户Sol用量到限在intake前失败并归档，不得恢复为非正式Role或混用其他用户凭据；该 correction 合并前不得启动 C01-F06；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；

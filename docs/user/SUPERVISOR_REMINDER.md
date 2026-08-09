@@ -57,7 +57,7 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-截至 2026-08-09 本次整理，PM02 `C01-F61 CredentialRepo.Delete` 已通过 PR #126 合入并由 PR #127 完成状态收口；C01-F06 Node persistence 合同已由 Reviewer PR #129 合入。C01-F06 当前仍 blocked：production `OpenControllerDB` 没有对每个 pooled connection启用SQLite FK。下一唯一切片是新的正式 PM00/Worker链最小纠正既有 C00-F02并证明多连接/reopen `PRAGMA foreign_keys=1`，保持 WAL/`busy_timeout`/Health/close-on-failure；该 correction 合入后才启动 PM02 C01-F06。C04-F03 仍等待nodes FK及后续C01-F61 restrict分类，不得用孤立表或COUNT预查伪证。
+截至 2026-08-09 本次整理，PM02 `C01-F61 CredentialRepo.Delete` 已通过 PR #126 合入并由 PR #127 完成状态收口；C01-F06 Node persistence 合同已由 Reviewer PR #129 合入。C01-F06 当前仍 blocked：production `OpenControllerDB` 没有对每个 pooled connection启用SQLite FK。下一唯一切片是新的正式 PM00/Worker链最小纠正既有 C00-F02并证明多连接/reopen `PRAGMA foreign_keys=1`。wcyws正式PM00 task `019fe68f-96d2-7323-a303-85f7077792ae` 因该隔离账户Sol用量到限在intake前systemError，已归档且clean worktree回收，未创建issue/Worker/branch/PR或改代码；另一用户环境的新Supervisor应从`origin/main@f4a36a11aba182ba18f4f88bf4af4710d3ab0c5c`或更新head创建全新Sol/medium PM00，严禁混用Codex凭据或让Supervisor冒充PM。该correction合入后才启动PM02 C01-F06；C04-F03仍等待nodes FK及后续C01-F61 restrict分类。
 
 ## 新增执行红线
 
