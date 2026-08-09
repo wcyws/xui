@@ -57,7 +57,7 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-截至 2026-08-09 本次整理，PM02 `C01-F59 CredentialRepo.Update` 已通过 PR #113 合入并由 PR #114 完成状态收口。现有正式 PM02 task `019fe620-8217-7741-8f0b-74b41d242902` 正在冻结 C04-F02，但因 output/projection edge与SSH Pool invalidation合同冲突而等待正式Reviewer；尚无Worker，禁止猜测实现或重复创建PM。
+截至 2026-08-09 本次整理，PM02 `C04-F02 UpdateCredential` 已通过 PR #118 合入并由 PR #119 完成状态收口；产品 merge 为 `dc3458227f1b641f70db88d54c5451aebe92433f`，main 当前至少包含 closeout merge `825c4f2054fc12e6d56c3a1ceb9b00b71de8cbf0`。C04-F02 Reviewer/PM/Worker Session、分支和 worktree 均已归档或回收，当前无活动下级 Role。下一最高价值直接 consumer 是 `C02-F74 HandleUpdateCredential`，但其 active catalog output `SSHCredentialView` 与唯一真实 `CredentialView` 冲突；先创建一个最小正式 Reviewer Session 纠正合同，再启动新的 PM02/Worker 链，禁止让 Worker 猜测或顺手吞并 SSH invalidation/event-source、router/process和其他 CRUD。
 
 ## 新增执行红线
 
