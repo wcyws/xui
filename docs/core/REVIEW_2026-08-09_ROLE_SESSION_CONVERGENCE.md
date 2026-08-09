@@ -6,7 +6,7 @@
 
 实况证据：当前 Reviewer 是任务列表中独立可见的 Codex task `019fe5a7-5cd5-72c0-bd1a-811e28cad098`，由 Supervisor task `019fe58b-37b7-7081-99e6-5cd074638a4d` 委派；本轮只有这两个 XUI 正式 Session 活动。Linux 用户为 `wcyws`、`HOME=/home/wcyws`，`sudo -n id` 返回 `uid=0(root)`，可读 `/etc/shadow`、可写 `/root`；worktree 是 `/home/wcyws/.codex/worktrees/fb33/xui`，baseline/main/origin-main 均为 `af56fae`，启动时工作区干净。filesystem unrestricted、sandbox disabled、approval never。
 
-GitHub 证据：PR #98 为 Ready/Open、base `main`、exact head `ecad1053461eef5e0a0b446f4870a928084c0f71`，2/2 review threads resolved；Issue #97 和 PM tracking #38 均 Open；唯一非 Dependabot Open PR 是 #98；仓库启用 `delete_branch_on_merge`。这些事实与 `core/STATUS.md` 和 Supervisor 摘要一致。
+GitHub 证据：PR #98 为 Ready/Open、base `main`、exact head `ecad1053461eef5e0a0b446f4870a928084c0f71`，2/2 review threads resolved；Issue #97 和 PM tracking #38 均 Open；Reviewer 创建本证据 PR 前，唯一非 Dependabot Open 产品 PR 是 #98；本 Reviewer 文档 PR #99 创建后，Open 非 Dependabot PR 为 #98/#99，二者零文件重叠；仓库启用 `delete_branch_on_merge`。这些事实与 `core/STATUS.md` 和 Supervisor 摘要一致。
 
 修复：PR #98 分支已包含最新 PM02 README，但 `main` 上该副本在合并前仍停留在 C04-F09 启动前状态。为避免新 PM 从 `main` 重复启动同一 Function，PM 路由与 GitHub 生命周期现在明确以 `core/STATUS.md` exact head、live PR metadata 和 PR 分支 README 处理 Ready handoff 过渡态；Supervisor 合并后必须确认 README 回到 `main` 并完成回收。未复制 PR #98 的 PM02 改动，避免制造冲突。
 
