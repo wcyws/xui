@@ -86,3 +86,84 @@ func TestCredentialRepositoryListReadsCredentialsInIDOrderAfterReopen(t *testing
 		t.Fatalf("List() returned zero credential: %#v", got)
 	}
 }
+
+func TestCredentialRepositoryListReturnsNonNilEmptySlice(t *testing.T) {
+	db, _ := openCredentialDB(t)
+	defer db.Close()
+
+	got, err := storecredentials.NewRepository(db, nil).List(context.Background())
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("List() returned nil slice for empty table")
+	}
+	if len(got) != 0 {
+		t.Fatalf("List() length = %d, want 0", len(got))
+	}
+}
+
+func TestCredentialRepositoryListRepeatedReadsOwnRowsAndCiphertext(t *testing.T) {
+	db, _ := openCredentialDB(t)
+	defer db.Close()
+	creator := storecredentials.NewRepository(db, storecore.NewTransactor(db))
+	sharedCiphertext := []byte("opaque-list-shared-ciphertext")
+	inputs := []credentials.SSHCredential{
+		{
+			ID:              "credential-list-isolation-a",
+			Name:            "isolation-a",
+			Kind:            credentials.CredentialKindPassword,
+			Username:        "root-a",
+			EncryptedSecret: sharedCiphertext,
+		},
+		{
+			ID:              "credential-list-isolation-b",
+			Name:            "isolation-b",
+			Kind:            credentials.CredentialKindPrivateKey,
+			Username:        "root-b",
+			EncryptedSecret: sharedCiphertext,
+		},
+	}
+	for _, input := range inputs {
+		if _, err := creator.Create(context.Background(), input); err != nil {
+			t.Fatalf("Create(%q) error = %v", input.ID, err)
+		}
+	}
+	before := snapshotCredentialDB(t, db)
+
+	first, err := storecredentials.NewRepository(db, nil).List(context.Background())
+	if err != nil {
+		t.Fatalf("first List() error = %v", err)
+	}
+	if len(first) != 2 {
+		t.Fatalf("first List() length = %d, want 2", len(first))
+	}
+	first[0].Name = "mutated-name"
+	first[0].EncryptedSecret[0] ^= 0xff
+	if bytesEqual(first[0].EncryptedSecret, first[1].EncryptedSecret) {
+		t.Fatal("different List() rows share ciphertext backing array")
+	}
+
+	second, err := storecredentials.NewRepository(db, nil).List(context.Background())
+	if err != nil {
+		t.Fatalf("second List() error = %v", err)
+	}
+	if len(second) != 2 {
+		t.Fatalf("second List() length = %d, want 2", len(second))
+	}
+	for i, input := range inputs {
+		if second[i].Name != input.Name || second[i].ID != input.ID || second[i].Username != input.Username {
+			t.Fatalf("second List()[%d] = %#v, want original fields from %#v", i, second[i], input)
+		}
+		if !bytesEqual(second[i].EncryptedSecret, input.EncryptedSecret) {
+			t.Fatalf("second List()[%d] ciphertext = %q, want original %q", i, second[i].EncryptedSecret, input.EncryptedSecret)
+		}
+	}
+	if &second[0].EncryptedSecret[0] == &second[1].EncryptedSecret[0] {
+		t.Fatal("second List() rows share ciphertext backing array")
+	}
+	after := snapshotCredentialDB(t, db)
+	if !reflect.DeepEqual(after, before) {
+		t.Fatalf("List() changed database snapshot:\nbefore=%#v\nafter=%#v", before, after)
+	}
+}
