@@ -3,8 +3,8 @@
 - PM：PM02 — Node Inventory, Credentials & Repositories
 - Worker issue：[#109](https://github.com/wcyws/xui/issues/109)
 - PM tracking：[#38](https://github.com/wcyws/xui/issues/38)
-- PR：[#110](https://github.com/wcyws/xui/pull/110)，OPEN / Ready / CLEAN / MERGEABLE / unmerged；初始 PM fixed-head review 已完成，docs-only remediation 后当前 Ready for terminal PM review
-- Worker 状态：docs-only remediation 已完成；当前 Ready for terminal PM review，本次 Worker 在最终 handoff 后停止
+- PR：[#110](https://github.com/wcyws/xui/pull/110)，OPEN / Ready / CLEAN / MERGEABLE / unmerged；terminal PM review 已接受，当前 Ready for Supervisor gate
+- Worker 状态：已停止/idle；terminal docs-only acceptance sync 已完成，未启动下一 Function
 - Function：`C02-F72 HandleCreateCredential(w,r)`，3 points；没有新增 Function、points 或 active call edge
 - Baseline：`origin/main@89f963b2d3917801cc4e508a72e6af3d4ebf515c`
 - Product commit：`296aec360b407ef783f081724486ee5c4bd64981` (`feat(pm02): add credential create HTTP handler`)
@@ -16,7 +16,7 @@
 - Initial PM fixed-head review：head `bf05396f1fb9c8db817d3b7405466aa884553f72`；Standards `1 actionable P2` / Spec `0`。
 - 唯一 P2：`docs/pm/PM02/README.md` 将 C02-F72 handoff 插入在完整 C02-F73 block 与其后 Supervisor P3 round 之间，容易把该段落误归因于 F72。
 - Docs-only remediation：将 C02-F72 handoff 移到完整 C02-F73 block（包括 Supervisor P3 round）之后，并同步本 note 与 PM02 README 的 review/remediation/current-truth 记录；只修改本 note 与 PM02 README，不改产品代码或测试。
-- Current truth：PR #110 仍为 OPEN、非 draft、CLEAN、MERGEABLE、未合并，当前 Ready for terminal PM review；未启动其他 Function。Worker 在本次最终 handoff 后停止。
+- Current truth：terminal PM review accepted at head `0263aeb05f8e3dc5dd33df4e5502f733850f5e62`, Standards `0` / Spec `0`；PR #110 仍为 OPEN、非 draft、CLEAN、MERGEABLE、未合并，当前 Ready for Supervisor gate。PM 不负责 merge，未启动下一 Function；Worker 已停止/idle。
 
 ## Scope and frozen seam
 
@@ -54,4 +54,4 @@ Per Issue #109 and the direct Worker instructions, no full suite, race, vet, sec
 
 ## Remaining limits
 
-PR #110 is intentionally Ready, non-draft, OPEN and unmerged for PM fixed-head review. Router/process registration, user-visible REST closure, other credential CRUD, Node endpoint/repository work, SSH transport/signer, and controller process work remain outside this Function.
+PR #110 is intentionally Ready, non-draft, OPEN and unmerged for the Supervisor gate; PM does not merge. Router/process registration, user-visible REST closure, other credential CRUD, Node endpoint/repository work, SSH transport/signer, and controller process work remain outside this Function. No next Function was started.
