@@ -17,9 +17,11 @@ const (
 	eventCredentialGet    = "API_CREDENTIAL_GET"
 	eventCredentialList   = "API_CREDENTIAL_LIST"
 	eventCredentialCreate = "API_CREDENTIAL_CREATE"
+	eventCredentialUpdate = "API_CREDENTIAL_UPDATE"
 	operationGet          = "httpapi.credentials.HandleGetCredential"
 	operationList         = "httpapi.credentials.HandleListCredentials"
 	operationCreate       = "httpapi.credentials.HandleCreateCredential"
+	operationUpdate       = "httpapi.credentials.HandleUpdateCredential"
 )
 
 // CredentialReader is the narrow C04-F08 seam consumed by this handler. The
@@ -43,6 +45,13 @@ type CredentialCreator interface {
 	CreateCredential(context.Context, domaincredentials.CreateCredentialInput) (domaincredentials.CredentialView, error)
 }
 
+// CredentialUpdater is the narrow C04-F02 seam consumed by the update handler.
+// The HTTP adapter translates only its request DTO into the existing logical
+// patch and never receives persistence entities or secret projections.
+type CredentialUpdater interface {
+	UpdateCredential(context.Context, string, domaincredentials.CredentialUpdatePatch) (domaincredentials.CredentialView, error)
+}
+
 // CreateCredentialRequest is the complete HTTP body contract for C02-F72. The
 // service owns identity and timestamps; neither is accepted as request data.
 type CreateCredentialRequest struct {
@@ -52,17 +61,30 @@ type CreateCredentialRequest struct {
 	Secret   string                           `json:"secret"`
 }
 
+// UpdateCredentialRequest is the complete optional HTTP body contract for
+// C02-F74. A nil pointer preserves the corresponding service field; a
+// non-nil pointer preserves an explicitly present value, including empty
+// strings. The standard decoder retains its existing unknown-key behavior.
+type UpdateCredentialRequest struct {
+	Name     *string                           `json:"name"`
+	Type     *domaincredentials.CredentialKind `json:"type"`
+	Username *string                           `json:"username"`
+	Secret   *string                           `json:"secret"`
+}
+
 // Handler serves the credential HTTP endpoints owned by this package. The
-// current slices expose C02-F71, C02-F72, and C02-F73 through their respective
-// constructors and methods. Dependencies are caller-owned and checked at
-// request time so nil and typed-nil values cannot panic the transport
-// boundary.
+// current slices expose C02-F71, C02-F72, C02-F73, and C02-F74 through their
+// respective constructors and methods. Dependencies are caller-owned and
+// checked at request time so nil and typed-nil values cannot panic the
+// transport boundary.
 type Handler struct {
 	reader      CredentialReader
 	listReader  CredentialListReader
 	creator     CredentialCreator
+	updater     CredentialUpdater
 	serveList   bool
 	serveCreate bool
+	serveUpdate bool
 }
 
 // NewHandler binds the existing C04-F08 credential reader. It does not open a
@@ -83,11 +105,21 @@ func NewCreateHandler(creator CredentialCreator) *Handler {
 	return &Handler{creator: creator, serveCreate: true}
 }
 
+// NewUpdateHandler binds the existing C04-F02 credential updater. It does not
+// open a database, create a repository, or register a route.
+func NewUpdateHandler(updater CredentialUpdater) *Handler {
+	return &Handler{updater: updater, serveUpdate: true}
+}
+
 // ServeHTTP makes Handler usable as a standard library http.Handler. Callers
 // that need to observe reader or response-writer failures should invoke the
 // matching Handle method directly; ServeHTTP has no error return in the
 // net/http contract.
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if h != nil && h.serveUpdate {
+		_ = h.HandleUpdateCredential(w, r)
+		return
+	}
 	if h != nil && h.serveCreate {
 		_ = h.HandleCreateCredential(w, r)
 		return
@@ -208,6 +240,55 @@ func (h *Handler) HandleCreateCredential(w http.ResponseWriter, r *http.Request)
 	return common.WriteAPIResultContext(w, ctx, result.Ok(view))
 }
 
+// HandleUpdateCredential implements C02-F74. It decodes exactly the four
+// optional request fields through the shared PM00 decoder, reads the credential
+// ID only from r.PathValue("id"), translates a present secret into fresh bytes,
+// and passes the exact request context and patch to C04-F02 once. The updater
+// owns validation, persistence, and the non-secret view; this adapter does not
+// inspect entities, call MaskCredential, or duplicate projection. Decode,
+// updater, and writer failures remain observable, with errors.Join preserving
+// both causes when a response write also fails.
+func (h *Handler) HandleUpdateCredential(w http.ResponseWriter, r *http.Request) error {
+	if isNilLike(w) {
+		return errors.New("credential HTTP response writer is unavailable")
+	}
+	if r == nil {
+		return errors.New("credential HTTP request is unavailable")
+	}
+
+	ctx := r.Context()
+	credentialID := r.PathValue("id")
+	if h == nil || isNilLike(h.updater) {
+		dependencyErr := credentialUpdateHandlerError()
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.CredentialView](dependencyErr))
+		return joinErrors(dependencyErr, writeErr)
+	}
+
+	var request UpdateCredentialRequest
+	if decodeErr := common.DecodeJSON(r, &request); decodeErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.CredentialView](decodeErr))
+		return joinErrors(decodeErr, writeErr)
+	}
+
+	patch := domaincredentials.CredentialUpdatePatch{
+		Name:     request.Name,
+		Type:     request.Type,
+		Username: request.Username,
+	}
+	if request.Secret != nil {
+		secret := make([]byte, len(*request.Secret))
+		copy(secret, *request.Secret)
+		patch.Secret = &secret
+	}
+
+	view, updateErr := h.updater.UpdateCredential(ctx, credentialID, patch)
+	if updateErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.CredentialView](updateErr))
+		return joinErrors(updateErr, writeErr)
+	}
+	return common.WriteAPIResultContext(w, ctx, result.Ok(view))
+}
+
 func credentialHandlerError(code derrors.Code, message, phase, credentialID string) error {
 	return derrors.New(code, message).
 		WithOp(operationGet).
@@ -232,6 +313,15 @@ func credentialCreateHandlerError() error {
 		WithOp(operationCreate).
 		WithContext(
 			"event", eventCredentialCreate,
+			"phase", "dependencies",
+		)
+}
+
+func credentialUpdateHandlerError() error {
+	return derrors.New(derrors.CodeUnavailable, "credential update HTTP handler is unavailable").
+		WithOp(operationUpdate).
+		WithContext(
+			"event", eventCredentialUpdate,
 			"phase", "dependencies",
 		)
 }
