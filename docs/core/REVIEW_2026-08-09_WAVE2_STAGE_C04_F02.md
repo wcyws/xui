@@ -87,5 +87,5 @@ After merge, the PM/Worker scope is C04-F02 only under `internal/controller/cred
 ## Ready handoff
 
 - Reviewer issue: [#115](https://github.com/wcyws/xui/issues/115).
-- Sole Ready PR: created from branch `codex/reviewer-c04-f02-contract`; exact terminal head is authoritative in live PR metadata and the final Reviewer handoff.
+- Sole Ready PR: [#116](https://github.com/wcyws/xui/pull/116), branch `codex/reviewer-c04-f02-contract`; exact terminal head is authoritative in live PR metadata and the final Reviewer handoff.
 - Reviewer does not merge. This formal Reviewer Session ends after exact-head/minimal-gate handoff; Supervisor owns merge and branch lifecycle, then resumes existing PM02 task `019fe620-8217-7741-8f0b-74b41d242902`.
