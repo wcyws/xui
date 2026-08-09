@@ -63,6 +63,14 @@ PR head. The authoritative final delivery SHA is the value reported simultaneous
 `git rev-parse HEAD`, `git rev-parse origin/codex/pm02-c01-f61-credential-delete-125`, and
 PR #126 metadata at handoff.
 
+## PM terminal acceptance
+
+- Initial PM fixed-head review at `45aae7635d3b23754b92f546e8f528e2c76d26a0` found exactly 1 actionable Standards docs-truth finding and 0 Spec findings: the PM02 README still retained a stale `当前任务` line claiming that only C02-F74 post-merge closeout was active.
+- The same Worker remediated that finding in the same PR with README-only commit `b71fa035bdac19559b886889725e4397a27ad4d0`; no product code or tests changed.
+- Terminal acceptance at fixed product-equivalent head `b71fa035bdac19559b886889725e4397a27ad4d0`: Standards 0 actionable findings; Spec 0 findings.
+- PM fresh evidence at that head: focused `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` PASS; touched Go `gofmt` clean; baseline `git diff --check` PASS; exact four allowed paths PASS; clean detached PM worktree; PM local/remote head equality PASS.
+- This final acceptance sync changes only this Worker note and PM02 README. No focused test is rerun; no broad gate, merge, or next Function occurs.
+
 ## Handoff and remaining work
 
 This Worker is stopped after the one Ready PR handoff and does not merge. The future C04-F03
