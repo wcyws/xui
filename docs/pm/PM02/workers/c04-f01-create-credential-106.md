@@ -4,7 +4,8 @@
 - Baseline：`origin/main` / `a3203d840ab1dffbe877b192b9e9ac6cd4b16b97`
 - Branch：`codex/c04-f01-create-credential-106`
 - Product commit：`fa8625ea0d6cbe20a9afefc9c6914e6594f016d1`
-- Final head：`a5ac7dab62bb2c911d8ed15d6860b1c25deeec82`
+- PR creation head：`a5ac7dab62bb2c911d8ed15d6860b1c25deeec82`
+- Handoff docs commit：`14f24a4ece4f7a73fef29550bc6a1f83d3ff0c16`
 - Ready PR：[#107](https://github.com/wcyws/xui/pull/107)（OPEN、mergeable、非 draft、未合并）
 
 ## Delivered contract
