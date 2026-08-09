@@ -9,7 +9,15 @@
 - Branch：`codex/pm02-c01-f59-credential-update-112`
 - Product commit：`8036906` (`feat(credentials): add repository update`)
 - PR：[#113](https://github.com/wcyws/xui/pull/113)，OPEN / non-draft / Ready for PM review；未合并
-- 状态：实现、focused evidence、push 已完成；等待 PM fixed-head review。若需修复，继续使用本分支/本 PR；本 Worker 不 merge、不启动下一 Function。
+- 状态：PM fixed-head acceptance 已完成；当前为 Ready for Supervisor gate。若需后续修复，继续使用本分支/本 PR；本 Worker 不 merge、不启动下一 Function。
+
+## PM fixed-head acceptance
+
+- Initial fixed-head review：`adde64008c0db6b3a746ce17637aaa7d897bb6af`；Standards 0 actionable findings，Spec 0 findings。
+- Final fixed-head review：仍为 `adde64008c0db6b3a746ce17637aaa7d897bb6af`；Standards 0 actionable / Spec 0。
+- 唯一 judgment-only P3 是 callback bookkeeping 与 Create 的可能 duplicated code/data clump；因本任务冻结为单一 Function，抽取共享 helper 会扩张切片，明确 waived / nonactionable。
+- PM fresh minimal exact-head gate（只执行一次）：focused `TestCredentialRepositoryUpdate` PASS；gofmt empty；`git diff --check` PASS；exactly four authorized paths；local=remote=PR head；clean worktree。PR checks not required。
+- 以上 acceptance 后，PR #113 已 Ready for Supervisor gate；仍 OPEN/non-draft/CLEAN/MERGEABLE/unmerged。
 
 ## Frozen contract implemented
 
