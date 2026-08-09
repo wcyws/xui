@@ -48,6 +48,7 @@
 - 用户进一步明确新对话权限：Supervisor/PM 创建任何正式 Codex 新对话时，必须在创建界面将权限全部勾选为“完全访问”并在启动后验权；不能用 prompt 内的口头授权代替真实权限档位。当前 PM05/Worker 已收到停止 approval 请求与等待的纠偏指令。
 - 多用户续接规则已明确：各 Linux 用户均以 root 权限参与，但使用各自独立环境、Codex 配置、凭据与 token；某用户额度耗尽后，由用户在另一用户环境创建新 Supervisor，按持久文档与 Git/PR 真实状态继续，不迁移或混用认证配置。
 - 用户新增全角色文档红线：严格遵守唯一入口和角色路由，阶段性整理权属文档；可分层、去重和压缩，但不得丢失要求、事实、裁决、边界、Function/接口、证据、状态、阻塞、技术债或交接。Supervisor 负责系统核对入口、路由、摘要、状态与真实 Git/GitHub，保证新 AI 可恢复且不漂移。
+- 用户再次强化 Supervisor 执行红线：同轮保存完整用户对话；功能推进绝对优先；测试只做证明当前功能的最小、最简集合；除凭据不泄露、核心状态不被错误输入破坏、危险操作明确且可恢复外，其余安全/攻击防御/合规/审计专项一律不做；所有 Role 在各自 Linux 开发容器内以 root 最高权限、完全访问开发并保留独立 Codex 环境，可自行安装/删除包和调整系统设置，无需用户批准，普通权限/环境问题不得阻塞。
 - PR #29 与 PR #31 已完成独立复审并分别以 merge commit `5b1e653`、`b83cca1` 合入 `main`；合并后的 `go test -count=1 ./...` 通过，远端 head、本地分支和干净 worktree 已同轮回收。
 - PR #30 第一轮 findings 已修复，但第二轮复审发现 C11-F05 数字 token 未做无精度损失的 canonicalization，以及可选 Profile Name 进入 semantic fingerprint；已回到原 PM05/Worker 会话做最小修复。
 - PR #30 后续 oversized exponent 与证据漂移均已修复；最终 Reviewer 对 `3314dc9` 实质结论 APPROVED、0 findings。GitHub 因 reviewer 与 PR 作者同为 `wcyws` 拒绝原生 APPROVE 状态，Review #4888128256 以锚定 head 的 COMMENT 记录实质批准。

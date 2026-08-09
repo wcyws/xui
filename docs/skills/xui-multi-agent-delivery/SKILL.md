@@ -144,7 +144,8 @@ No script-based approval or checkout gate is required. Clear documentation and v
 - Keep Node autonomous and prevent Node packages from depending on Controller packages.
 - Let PMs directly align ordinary interfaces; call Reviewer only for global conflicts.
 - Prioritize usable product slices over governance, audit, or exhaustive testing infrastructure.
-- Functional completeness, robustness, and rapid release outrank security hardening, attack-defense, permission governance, compliance, broad scanning, and low-value test coverage.
-- Keep only the minimum behavior needed to avoid credential disclosure, accidental destructive targets, unrecoverable state loss, and broken core workflows; treat these as functional correctness, not a security program.
-- Use root or `sudo -n` for privileged development and system operations while retaining each Agent's own HOME, GitHub credentials, and isolated environment.
+- Tests must be the smallest, simplest set that proves the current function. Do not add unrelated tests, coverage work, broad lint matrices, or formal gates.
+- Functional completeness, robustness, and rapid release outrank security hardening, attack-defense, permission governance, compliance, broad scanning, and low-value test coverage; work in those categories must not delay delivery.
+- Keep only the minimum behavior needed to avoid credential disclosure, accidental destructive targets, unrecoverable state loss, and broken core workflows; treat these as functional correctness, not a security program, and do no other security work.
+- Every Role works with root-level full access inside its own Linux development container while retaining its own Codex HOME, configuration, credentials, token budget, and isolated environment. Install or remove packages, adjust system settings, and repair the environment as required for the function without asking the user; ordinary permission or environment issues are not blockers.
 - Track work through `docs/core/GITHUB.md`; GitHub history improves traceability but is not a hard approval gate.
