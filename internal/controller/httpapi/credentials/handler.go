@@ -55,7 +55,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // its safe envelope is written. If both reader and writer fail, errors.Join
 // preserves observability of both causes.
 func (h *Handler) HandleGetCredential(w http.ResponseWriter, r *http.Request) error {
-	if isNilResponseWriter(w) {
+	if isNilLike(w) {
 		return errors.New("credential HTTP response writer is unavailable")
 	}
 	if r == nil {
@@ -64,7 +64,7 @@ func (h *Handler) HandleGetCredential(w http.ResponseWriter, r *http.Request) er
 
 	ctx := r.Context()
 	credentialID := r.PathValue("id")
-	if h == nil || isNilCredentialReader(h.reader) {
+	if h == nil || isNilLike(h.reader) {
 		dependencyErr := credentialHandlerError(
 			derrors.CodeUnavailable,
 			"credential HTTP handler is unavailable",
@@ -77,14 +77,10 @@ func (h *Handler) HandleGetCredential(w http.ResponseWriter, r *http.Request) er
 
 	view, readErr := h.reader.GetCredential(ctx, credentialID)
 	if readErr != nil {
-		writeErr := h.writeResult(w, ctx, result.Err[domaincredentials.CredentialView](readErr))
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.CredentialView](readErr))
 		return joinErrors(readErr, writeErr)
 	}
-	return h.writeResult(w, ctx, result.Ok(view))
-}
-
-func (h *Handler) writeResult(w http.ResponseWriter, ctx context.Context, value result.Result[domaincredentials.CredentialView]) error {
-	return common.WriteAPIResultContext(w, ctx, value)
+	return common.WriteAPIResultContext(w, ctx, result.Ok(view))
 }
 
 func credentialHandlerError(code derrors.Code, message, phase, credentialID string) error {
@@ -108,27 +104,14 @@ func joinErrors(primary, secondary error) error {
 	}
 }
 
-func isNilCredentialReader(reader CredentialReader) bool {
-	if reader == nil {
+func isNilLike(value any) bool {
+	if value == nil {
 		return true
 	}
-	value := reflect.ValueOf(reader)
-	switch value.Kind() {
+	reflected := reflect.ValueOf(value)
+	switch reflected.Kind() {
 	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice:
-		return value.IsNil()
-	default:
-		return false
-	}
-}
-
-func isNilResponseWriter(writer http.ResponseWriter) bool {
-	if writer == nil {
-		return true
-	}
-	value := reflect.ValueOf(writer)
-	switch value.Kind() {
-	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice:
-		return value.IsNil()
+		return reflected.IsNil()
 	default:
 		return false
 	}
