@@ -3,7 +3,9 @@
 - PM：PM02 — Node Inventory, Credentials & Repositories
 - Worker issue：[#92](https://github.com/wcyws/xui/issues/92)
 - PM tracking：[#38](https://github.com/wcyws/xui/issues/38)
-- PR：[#93](https://github.com/wcyws/xui/pull/93)，OPEN / Ready / CLEAN / MERGEABLE / unmerged
+- PR：[#93](https://github.com/wcyws/xui/pull/93)，OPEN / Ready / CLEAN / MERGEABLE / unmerged；等待 Supervisor 处理
+- Worker 状态：已停止；Worker issue #92 与 PM tracking #38 保持开放
+- Review chronology：初始 fixed head `e53d8ad` 为 Standards 1 P2 / Spec 0；同一 PR docs-only remediation `4fc6348`；terminal review 为 Standards 0 / Spec 0，native thread 1/1 已回复并 resolved
 - Function：`C02-F73 HandleGetCredential(w,r)`，既有 3 points；没有新增 Function、points 或 active call edge
 - Baseline：`e292dfd58f6569b877e374131675dc8ab38c706a`
 - Branch：`codex/pm02-c02-f73-get-credential`
