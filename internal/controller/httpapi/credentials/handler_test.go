@@ -511,6 +511,145 @@ func TestHandleCreateCredentialPreservesServiceAndWriterCauses(t *testing.T) {
 	}
 }
 
+func TestHandleUpdateCredentialTranslatesPatchAndUsesCommonSerializer(t *testing.T) {
+	ctx := common.WithRequestID(context.WithValue(context.Background(), updateContextKey{}, "caller"), "update-request")
+	wantView := domaincredentials.CredentialView{
+		Name:      "updated display",
+		Type:      domaincredentials.CredentialKindPrivateKey,
+		UpdatedAt: time.Date(2026, time.August, 9, 14, 2, 0, 0, time.UTC),
+	}
+	updater := &recordingCredentialUpdater{view: wantView}
+	h := httpcredentials.NewUpdateHandler(updater)
+	req := httptest.NewRequest(http.MethodPatch, "/api/v1/credentials/path-id?credential_id=query-id", strings.NewReader(`{"name":"updated display","type":"private_key","username":"deployer","secret":"fresh-secret","unknown":"accepted"}`)).WithContext(ctx)
+	req.SetPathValue("id", "path-id")
+	rec := httptest.NewRecorder()
+
+	if err := h.HandleUpdateCredential(rec, req); err != nil {
+		t.Fatalf("HandleUpdateCredential() error = %v", err)
+	}
+	if updater.calls != 1 {
+		t.Fatalf("service calls = %d, want 1", updater.calls)
+	}
+	if updater.ctx != ctx {
+		t.Fatalf("service context = %p, want exact context %p", updater.ctx, ctx)
+	}
+	if updater.id != "path-id" {
+		t.Fatalf("service ID = %q, want path-id", updater.id)
+	}
+	if updater.patch.Name == nil || *updater.patch.Name != "updated display" {
+		t.Fatalf("patch name = %#v, want updated display", updater.patch.Name)
+	}
+	if updater.patch.Type == nil || *updater.patch.Type != domaincredentials.CredentialKindPrivateKey {
+		t.Fatalf("patch type = %#v, want private_key", updater.patch.Type)
+	}
+	if updater.patch.Username == nil || *updater.patch.Username != "deployer" {
+		t.Fatalf("patch username = %#v, want deployer", updater.patch.Username)
+	}
+	if updater.patch.Secret == nil || string(*updater.patch.Secret) != "fresh-secret" {
+		t.Fatalf("patch secret = %#v, want fresh-secret", updater.patch.Secret)
+	}
+	assertCreateSuccessEnvelope(t, rec, wantView, "fresh-secret", "deployer", "path-id", "query-id")
+}
+
+func TestHandleUpdateCredentialOmittedAndNullSecretRemainNil(t *testing.T) {
+	for _, body := range []string{
+		`{"name":"updated"}`,
+		`{"name":"updated","secret":null,"unknown":true}`,
+	} {
+		t.Run(body, func(t *testing.T) {
+			updater := &recordingCredentialUpdater{}
+			h := httpcredentials.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/credentials/path-id", strings.NewReader(body))
+			req.SetPathValue("id", "path-id")
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateCredential(rec, req); err != nil {
+				t.Fatalf("HandleUpdateCredential() error = %v", err)
+			}
+			if updater.calls != 1 {
+				t.Fatalf("service calls = %d, want 1", updater.calls)
+			}
+			if updater.patch.Secret != nil {
+				t.Fatalf("patch secret = %#v, want nil for omitted/null secret", updater.patch.Secret)
+			}
+		})
+	}
+}
+
+func TestHandleUpdateCredentialBadJSONDoesNotCallService(t *testing.T) {
+	updater := &recordingCredentialUpdater{}
+	h := httpcredentials.NewUpdateHandler(updater)
+	req := httptest.NewRequest(http.MethodPatch, "/api/v1/credentials/path-id", strings.NewReader(`{"name":`))
+	req.SetPathValue("id", "path-id")
+	rec := httptest.NewRecorder()
+
+	err := h.HandleUpdateCredential(rec, req)
+	if err == nil {
+		t.Fatal("HandleUpdateCredential() error = nil, want bad JSON error")
+	}
+	if updater.calls != 0 {
+		t.Fatalf("service calls = %d, want 0 after decode failure", updater.calls)
+	}
+	assertHandlerErrorEnvelope(t, rec, http.StatusBadRequest, "API_BAD_JSON")
+}
+
+func TestHandleUpdateCredentialMapsServiceErrorAndPreservesWriterCause(t *testing.T) {
+	serviceCause := errors.New("credential update service sentinel")
+	h := httpcredentials.NewUpdateHandler(&recordingCredentialUpdater{err: serviceCause})
+	req := httptest.NewRequest(http.MethodPatch, "/api/v1/credentials/path-id", strings.NewReader(`{"name":"updated","type":"password","username":"root","secret":"secret-value"}`))
+	req.SetPathValue("id", "path-id")
+	rec := httptest.NewRecorder()
+
+	err := h.HandleUpdateCredential(rec, req)
+	if err != serviceCause {
+		t.Fatalf("HandleUpdateCredential() error = %p/%v, want exact service cause %p/%v", err, err, serviceCause, serviceCause)
+	}
+	assertHandlerErrorEnvelope(t, rec, http.StatusInternalServerError, "INTERNAL_ERROR")
+	assertNoCredentialSecrets(t, rec.Body.String(), "secret-value", "root")
+
+	h = httpcredentials.NewUpdateHandler(&recordingCredentialUpdater{err: serviceCause})
+	req = httptest.NewRequest(http.MethodPatch, "/api/v1/credentials/path-id", strings.NewReader(`{"name":"updated","type":"password","username":"root","secret":"secret-value"}`))
+	req.SetPathValue("id", "path-id")
+	err = h.HandleUpdateCredential(&brokenResponseWriter{}, req)
+	if !errors.Is(err, serviceCause) {
+		t.Fatalf("error = %v, want service cause %v", err, serviceCause)
+	}
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("error = %v, want writer cause %v", err, io.ErrClosedPipe)
+	}
+}
+
+func TestHandleUpdateCredentialDependencyErrorIsTypedAndContextual(t *testing.T) {
+	var typedNil *recordingCredentialUpdater
+	for _, updater := range []httpcredentials.CredentialUpdater{nil, typedNil} {
+		h := httpcredentials.NewUpdateHandler(updater)
+		req := httptest.NewRequest(http.MethodPatch, "/api/v1/credentials/path-id", strings.NewReader(`{"secret":"secret-value"}`))
+		req.SetPathValue("id", "path-id")
+		rec := httptest.NewRecorder()
+
+		err := h.HandleUpdateCredential(rec, req)
+		if err == nil {
+			t.Fatal("HandleUpdateCredential() error = nil, want dependency error")
+		}
+		var domainErr *derrors.DomainError
+		if !errors.As(err, &domainErr) {
+			t.Fatalf("error = %T, want *DomainError", err)
+		}
+		if domainErr.Op != "httpapi.credentials.HandleUpdateCredential" {
+			t.Fatalf("error op = %q, want handler operation", domainErr.Op)
+		}
+		wantContext := []derrors.KeyValue{
+			{Key: "event", Value: "API_CREDENTIAL_UPDATE"},
+			{Key: "phase", Value: "dependencies"},
+		}
+		if !reflect.DeepEqual(domainErr.Context, wantContext) {
+			t.Fatalf("error context = %#v, want %#v", domainErr.Context, wantContext)
+		}
+		assertHandlerErrorEnvelope(t, rec, http.StatusServiceUnavailable, "UNAVAILABLE")
+		assertNoCredentialSecrets(t, rec.Body.String(), "secret-value")
+	}
+}
+
 type recordingCredentialReader struct {
 	view  domaincredentials.CredentialView
 	err   error
@@ -561,6 +700,26 @@ func (c *recordingCredentialCreator) CreateCredential(ctx context.Context, input
 		return domaincredentials.CredentialView{}, c.err
 	}
 	return c.view, nil
+}
+
+type recordingCredentialUpdater struct {
+	view  domaincredentials.CredentialView
+	err   error
+	calls int
+	ctx   context.Context
+	id    string
+	patch domaincredentials.CredentialUpdatePatch
+}
+
+func (u *recordingCredentialUpdater) UpdateCredential(ctx context.Context, id string, patch domaincredentials.CredentialUpdatePatch) (domaincredentials.CredentialView, error) {
+	u.calls++
+	u.ctx = ctx
+	u.id = id
+	u.patch = patch
+	if u.err != nil {
+		return domaincredentials.CredentialView{}, u.err
+	}
+	return u.view, nil
 }
 
 type panicBody struct{}
@@ -778,3 +937,4 @@ var _ http.Handler = (*httpcredentials.Handler)(nil)
 
 type listContextKey struct{}
 type createContextKey struct{}
+type updateContextKey struct{}
