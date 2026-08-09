@@ -109,5 +109,5 @@ Fresh Reviewer results:
 ## Ready handoff
 
 - Reviewer issue: [#128](https://github.com/wcyws/xui/issues/128).
-- Sole Ready PR: pending creation on branch `codex/reviewer-c01-f06-node-create-contract`.
+- Sole Ready PR: [#129](https://github.com/wcyws/xui/pull/129), branch `codex/reviewer-c01-f06-node-create-contract`.
 - Reviewer returns the terminal exact head after PR/handoff sync and waits for Supervisor merge.
