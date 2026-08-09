@@ -85,6 +85,6 @@ Fresh Reviewer results:
 ## Ready handoff
 
 - Reviewer issue: [#120](https://github.com/wcyws/xui/issues/120).
-- Sole branch: `codex/reviewer-c02-f74-contract`.
-- Reviewer creates one Ready docs/catalog PR and returns its exact head; Reviewer does not merge.
+- Sole Ready PR: [#121](https://github.com/wcyws/xui/pull/121), branch `codex/reviewer-c02-f74-contract`.
+- Reviewer returns the terminal exact head after this handoff sync; Reviewer does not merge.
 - Supervisor owns merge and branch/session lifecycle, then may create the next formal PM02 Session from merged main.
