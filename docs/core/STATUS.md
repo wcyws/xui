@@ -81,7 +81,7 @@
 
 ## 下一步
 
-1. C04-F08 与 PM00 common adapters已解除 C02-F73 的业务/HTTP provider blocker；由 Supervisor直接启动一条 PM00 `C02-F73 HandleGetCredential` PM/Worker链，不吞并router、Controller entrypoint或其他 credential handlers；
+1. C04-F08 与 PM00 common adapters已解除 C02-F73 的业务/HTTP provider blocker，但 active owner 是 PM02而非legacy PM00，且 GET path input与登记的 DecodeJSON callee存在合同歧义；先启动阶段性 Reviewer精确裁决，不启动错误 Role或让 Worker猜 GET body；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
