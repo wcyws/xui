@@ -59,9 +59,9 @@ Completion of C02-F73 只表示 isolated handler行为完成并验证，不声�
 
 ## Fresh review and verification
 
-- Review chronology：pre-PR review修正 PM02 current-state drift 与 active/source count推导；Supervisor PR review随后发现 Reviewer 对 handler/test mechanics 规定过细及 ownership catalog edited rows未保持CRLF convention，两项均在同一 PR收敛。final fixed-diff 独立复审为 **Standards 0 / Spec 0**。
+- Review chronology：pre-PR review修正 PM02 current-state drift 与 active/source count推导；Supervisor PR review随后收敛 Reviewer 对 handler/test mechanics 的过细规定。初始 EOL concern要求 edited rows恢复CRLF，但 final mandatory `git diff ... --check` 直接证明 changed CRLF records会被判 trailing whitespace，因此该 concern被终态 gate evidence supersede；本次 touched rows 49/539采用与既有 changed N00-F01 row 305相同的 bare-LF precedent。final fixed-diff 独立复审为 **Standards 0 / Spec 0**。
 - `python3 docs/source/planning_v2.0/tools/audit_spec.py`：**22/22 checks passed**；source `call_edges.csv` 保持 641。
 - 在 `docs/source/planning_v2.0` 执行 `sha256sum -c ../../catalog/source_planning_v2.0.sha256`：**23/23 entries OK**；`docs/source/` diff为空。
 - strict active catalog audit：**541 rows / 541 unique IDs / 1598 points / 0 missing PM；644 rows / 644 unique edges / 0 missing endpoint**；C02-F73 edges精确为 C04-F08/C02-F03。
-- ownership catalog保持既有 CRLF convention（edited rows 49/539 为CRLF，唯一 preexisting bare-LF仍为 N00-F01 row）；`git -c core.whitespace=cr-at-eol diff --check`、`go vet ./...`、`go test -count=1 ./...`：全部通过。
+- 为避免无语义的 542-line EOL normalization，ownership catalog只将本次 touched rows 49/539写为LF，并保留既有 N00-F01 row 305 LF；其余历史CRLF不改。终态为 539 CRLF / 3 localized bare-LF；标准 `git diff 38e3b55ca00d3279e4c386a70f5aba94dad4d977...HEAD --check`、`go vet ./...`、`go test -count=1 ./...`：全部通过。
 - baseline diff只包含两个 active catalogs、`docs/core/STATUS.md`、`docs/pm/PM02/README.md` 与本文；无产品代码、source planning、router、process或 Worker task修改。
