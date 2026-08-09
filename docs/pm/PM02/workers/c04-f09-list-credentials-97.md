@@ -6,7 +6,7 @@
 - Function：`C04-F09 ListCredentials(ctx)`，既有 3 points；没有新增 Function、points 或 active call edge
 - Baseline：`5c1904f8b3ca1de494fbca23cf5fa13d2702a137`
 - Branch：`codex/pm02-c04-f09-list-credentials`
-- Worktree：`/root/.codex/worktrees/worker-pm02-c04-f09/xui`
+- Worktree：`/home/wcyws/.codex/worktrees/worker-pm02-c04-f09-replacement/xui`
 
 ## Scope and frozen seam
 
@@ -30,7 +30,9 @@ func (r *CredentialListReader) ListCredentials(context.Context) ([]CredentialVie
 
 `ListCredentials` 把调用方传入的 context 原样交给现有 C01-F60 `Repository.List` 兼容依赖；保持 dependency 提供的 deterministic order；对每个 entity 精确调用既有 C04-F05 `MaskCredential`；成功空结果是 non-nil empty view slice。依赖 error 原样返回且返回 nil、无 partial views。nil receiver、nil dependency、typed-nil dependency安全失败。每次调用分配新的 view slice；不返回或嵌入 `SSHCredential`，不泄漏 ID、username、ciphertext/secret 或 createdAt。
 
-service 只导入 `context`、`reflect` 和 PM00 errors；不拥有 DB、transaction、migration、schema、codec/decrypt、write、cache、log、HTTP、SSH 或 lifecycle。
+`ListCredentials` 只导入 `context` 和 PM00 errors；包内私有 `isNilLike` helper
+集中拥有 typed-nil 的 `reflect` 检查。service 不拥有 DB、transaction,
+migration、schema、codec/decrypt、write、cache、log、HTTP、SSH 或 lifecycle。
 
 ## TDD commits
 
@@ -39,6 +41,19 @@ service 只导入 `context`、`reflect` 和 PM00 errors；不拥有 DB、transac
    - focused build按预期失败：`CredentialListReader`、`NewCredentialListReader`、`CredentialLister` 未定义。
 2. `2041577 feat(credentials): add CredentialListReader`
    - 新增唯一 entity lister seam，复用唯一既有 `MaskCredential` projection，保持 error identity、order、read-only 和 fresh outputs。
+
+## Fixed-head P3 remediation
+
+The fixed-head PM review at `aa40a8c03201facb5ce31389b32abe3878a2f42c` found one
+actionable Standards P3 in live thread
+[`discussion_r3743123216`](https://github.com/wcyws/xui/pull/98#discussion_r3743123216):
+`list.go` duplicated the typed-nil reflect check already used by the credential
+getter paths. Remediation commit `b6ee786` (`refactor(credentials): share
+nil-like dependency check`) adds the private package-local `isNilLike(any)`
+helper and reuses it from `CredentialReader.GetCredential`,
+`AuthResolver.ResolveAuth`, and `CredentialListReader.ListCredentials`.
+The helper preserves the prior nil and typed-nil behavior; no error, context,
+diagnostic, ordering, projection, or lifecycle behavior changes.
 
 ## Observable behavior evidence
 
@@ -68,6 +83,24 @@ go test -count=1 ./...  PASS
 
 No source planning, active catalogs, `go.mod`/`go.sum`, migrations/schema, store List, codec or other PM paths changed.
 
+Fresh remediation checks at code commit
+`b6ee786e5d04996c7549d0bdacbd5b6470debe65` in the replacement worktree:
+
+```text
+go test ./internal/controller/credentials -run '^(TestAuthResolver|TestCredentialReader|TestCredentialListReader)' -count=1  PASS
+go test ./internal/controller/credentials -run '^(TestAuthResolver|TestCredentialReader|TestCredentialListReader)' -count=100  PASS
+go test -race ./internal/controller/credentials -run '^(TestAuthResolver|TestCredentialReader|TestCredentialListReader)' -count=100  PASS
+go test ./internal/controller/credentials -count=1  PASS
+go vet ./internal/controller/credentials  PASS
+test -z "$(gofmt -l internal/controller/credentials)"  PASS
+git diff --check  PASS
+credentials scope/old-helper audit  PASS
+```
+
+Terminal PM-wide gates (`go vet ./...`, full repository test, catalog and
+source-planning audits) were not rerun by this replacement Worker; they remain
+the PM's post-remediation acceptance responsibility.
+
 ## GitHub handoff
 
-Ready PR [#98](https://github.com/wcyws/xui/pull/98) is OPEN/CLEAN/MERGEABLE/unmerged, with `Closes #97` and `Tracking #38`; PR head before the final docs-only sync was `20415778322cbb322c49288a3c79b7dbc7aa5f2d`. The Worker remains stopped after this handoff; final local/remote head and worktree status are authoritative from `git rev-parse HEAD`, GitHub PR metadata, and the final clean check.
+Ready PR [#98](https://github.com/wcyws/xui/pull/98) remains OPEN/CLEAN/MERGEABLE/unmerged, with `Closes #97` and `Tracking #38`. The remediation code commit is `b6ee786e5d04996c7549d0bdacbd5b6470debe65`; the final docs-sync head is authoritative from `git rev-parse HEAD` and GitHub PR metadata. The live review thread is `PRRT_kwDOTxM8us6XlLRs` / [`discussion_r3743123216`](https://github.com/wcyws/xui/pull/98#discussion_r3743123216), and the Worker reply/resolve is recorded after the remediation verification. The Worker remains stopped after this handoff; no merge claim is made here.
