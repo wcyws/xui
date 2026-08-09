@@ -23,7 +23,8 @@ Focused tests cover representative single/combined patches, copied ciphertext an
 
 ## Handoff and limitations
 
-- Initial PM fixed-head review at `8bf612324ad7fd2708b5c29d2cf865946fcc53ca`: Standards 1 actionable P2 / Spec 0; product behavior and scope pass. This remediation changes only this Worker note and `docs/pm/PM02/README.md`; no product or test changes. PM must re-review before terminal acceptance; this note does not claim acceptance.
+- Initial PM fixed-head review at `8bf612324ad7fd2708b5c29d2cf865946fcc53ca`: Standards 1 actionable P2 / Spec 0; product behavior and scope pass. PM terminal re-review at reviewed head `0dc6760b5c46136cc420435a7351e82cca103e84`: Standards 0 / Spec 0 / Fowler smells 0; the initial P2 is resolved. The fresh PM focused gate passed at `8bf612324ad7fd2708b5c29d2cf865946fcc53ca`; no tests or other gates were rerun for this docs remediation/acceptance sync. This final sync changes only this Worker note and `docs/pm/PM02/README.md`; no product/test changes. PR #118 is Ready for Supervisor, Worker stopped, and no next Function is active.
+- The reviewed head is `0dc6760b5c46136cc420435a7351e82cca103e84`; the final delivery head after this docs-only sync is authoritative via live PR metadata and is intentionally not recorded as the reviewed head.
 - PM owns fixed-head Standards/Spec review, any remediation routing, and acceptance; Worker does not merge and stops after the single Ready PR. PR #118 is the sole handoff; its live PR metadata is authoritative for the terminal head.
 - SSH invalidation, credential event source, credential-to-node mapping, C00-F08, C05-F03, C02-F74, HTTP/router/process, repository/schema/migration/codec behavior, other CRUD, and shared catalogs remain out of scope.
 - Until the later event-source/C00-F08/C05-F03 integration exists, already-pooled SSH connections may remain alive through their normal lifecycle; this service does not fake or directly call SSH pool invalidation.
