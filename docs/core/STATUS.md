@@ -5,9 +5,9 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get 与 PR #85 PM02 ResolveAuth 均已合入 `main`；PR #80/#83 Stage Review 已合入且不修改产品代码
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get 与 PR #85 PM02 ResolveAuth 均已合入 `main`；PR #80/#83/#86 Stage Review 已合入且不修改产品代码
 - Active PM：无；PM02 `C04-F04` 已完成，tracking #38 保持开放但不自动启动相邻 Function
-- Active Reviewer：无；本轮 Stage Reviewer 只为解决 PM02→PM00 `CredentialView` ownership/ID whitelist的真实跨 PM/API歧义而冻结 `C04-F05 MaskCredential`，只文档 Ready PR #86 等待 Supervisor复核/合并；未启动 PM/Worker，且不建立逐 Function Reviewer gate
+- Active Reviewer：无；PR #86 已完成并合入 `main`，不建立逐 Function Reviewer gate
 - Active Worker：无；C04-F04 Worker issue #84 已由 PR #85 合并自动关闭
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -73,12 +73,13 @@
 - PM02 `C01-F58` 已通过 PR #82 以 merge commit `f0138b8` 合入 `main`：`CredentialRepo.Get` 在 caller-owned DB 上执行单条固定七列参数化查询，不使用 TxRunner 或任何写/迁移/DB lifecycle，返回独立 opaque ciphertext 与 UTC timestamps，并稳定区分 invalid/unavailable/not-found/context/query/timestamp errors及其 causes。初审 1 项历史 Standards chronology 与 3 项 Spec evidence均由同一 Worker修复；Supervisor 独立追加 nil receiver证据后再次由同一 Worker修复，5/5 threads 全部 resolved，最终 Spec 0/current actionable Standards 0。Supervisor fresh通过focused×100、race、22/22、23 hash、541/1598/645、全仓vet/测试及合并后全仓vet/测试；Issue #81已关闭，既有2-point Function不重复增加总数。
 - Stage Reviewer 已通过 PR #83 以 merge commit `bb61800` 冻结 PM02 `C04-F04 ResolveAuth` 为下一唯一切片：依次消费 C01-F58 Get 与 C04-F07 Decode，返回现有 `AuthMaterial` 且 Password/PrivateKey只填一项；PM03 transport边界未来构造 signer，PM02禁止引入 SSH library或第二套 SSHAuth。Supervisor 复审修正 caller-side integration解释、Reviewer/PM任务边界和完成状态后，最终 Standards/Spec 0/0；fresh通过22/22、23 hash、541/1598/645、全仓vet/测试及合并后全仓vet/测试，计数不变。
 - PM02 `C04-F04` 已通过 PR #85 以 merge commit `04cd6b6` 合入 `main`：`AuthResolver` 以窄 `CredentialGetter` 依次读取 opaque credential、校验 username/kind、调用现有 SecretCodec Decode并返回只填 Password或PrivateKey一项的 caller-owned `AuthMaterial`；getter/codec errors原样保留，无DB写、transaction、cache、SSH或secret日志。PM首审2项handoff文档漂移、Supervisor追加1项PM状态真实性均由同一Worker修复，3/3 threads resolved，最终 Standards/Spec 0/0。Supervisor fresh通过focused×100、race、22/22、23 hash、541/1598/645、全仓vet/测试及合并后全仓vet/测试；Issue #84已关闭，C03-F06/C05-F02与PM03 signer仍未完成。
+- Stage Reviewer 已通过 PR #86 以 merge commit `34dfc2e` 冻结 PM02 `C04-F05 MaskCredential` 的跨 PM/API seam：唯一 `CredentialView` 只含 `name/type/updated_at`，不含 ID、username、secret/ciphertext或createdAt；PM02 owns projection，未来 PM00 common serializer只负责 envelope。Supervisor确认本次 Reviewer只解决真实 ownership/ID whitelist歧义，不形成逐Function gate，并将 caller-side要求收敛为可等价组织的真实 serializer compatibility evidence；最终 Standards/Spec 0/0，fresh通过22/22、23 hash、541/1598/645、全仓vet/测试。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. Supervisor 已选择 Stage Reviewer 的 advisory candidate，PR #86 载明 cross-PM/API contract且合并将发布该 durable contract；合入后由 Supervisor 启动一条 PM02/C04-F05 Worker链，不自动启动 C04-F08，后续普通 PM任务无需 Reviewer批准；
+1. 只启动一条 PM02 `C04-F05 MaskCredential` PM/Worker链，复用已发布 cross-PM/API contract；不自动启动 C04-F08，后续普通 PM任务无需 Reviewer批准；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
