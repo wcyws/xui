@@ -102,9 +102,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：C04-F06/C04-F07、C01-F57/C01-F58/C01-F60、C04-F04/C04-F05/C04-F08 与 C02-F73 均已合入 `main`；C01-F60 由 PR [#95](https://github.com/wcyws/xui/pull/95) 以 merge commit `328d539` 合入，当前 Stage Review baseline 为 `ecf0b4fa98b294a94325c0faaf1ce4202038ee2c`。
-- PM tracking：GitHub [#38](https://github.com/wcyws/xui/issues/38) 保持开放；C01-F60 Worker issue [#94](https://github.com/wcyws/xui/issues/94) 已由 PR #95 合并关闭，当前无 Active Worker。
-- 当前任务：无 Active PM/Worker；本 Stage Review 只纠正 C04-F09 缺少 C04-F05 provider edge 的 active catalog，发布后 C04-F09 可由 Supervisor/PM 按普通流程启动。
-- Worker 状态：C01-F60 Worker 已停止并合入；C04-F09 Worker 尚未启动。Reviewer 不启动 PM/Worker，也不规定 constructor、internal helper 或 test mechanics。
+- PM tracking：GitHub [#38](https://github.com/wcyws/xui/issues/38) 保持开放；C01-F60 Worker issue [#94](https://github.com/wcyws/xui/issues/94) 已由 PR #95 合并关闭；C04-F09 Worker issue [#97](https://github.com/wcyws/xui/issues/97) 由 PR [#98](https://github.com/wcyws/xui/pull/98) 交接，Worker 已停止等待 fixed-head review。
+- 当前任务：C04-F09 `ListCredentials(ctx)` 已由 Worker 实现并交接；代码 branch `codex/pm02-c04-f09-list-credentials`，PR [#98](https://github.com/wcyws/xui/pull/98) 保持 Ready/OPEN/CLEAN/MERGEABLE/unmerged，等待 PM/Supervisor fixed-head review 与后续合并决策。
+- Worker 状态：C01-F60 Worker 已停止并合入；C04-F09 Worker 已完成 RED `c411738`、GREEN `2041577`，handoff 见 [`workers/c04-f09-list-credentials-97.md`](workers/c04-f09-list-credentials-97.md)。Reviewer 不启动 PM/Worker，也不规定 constructor、internal helper 或 test mechanics。
 - 已完成能力：`CredentialKind`/`SSHCredential` persistence entity；version `2001` / `create_ssh_credentials` migration；caller-owned DB + injected `TxRunner` repository；opaque ciphertext 单条参数化 `INSERT ... ON CONFLICT(id) DO NOTHING`、duplicate conflict、输入/返回隔离、UTC RFC3339Nano 同时戳与结构化 error diagnostics。
 - 已落地下游边界：`CredentialRef{ID string}` 与
   `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`。C04-F04
@@ -127,4 +127,4 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - C02-F73 review chronology：初始 fixed head `e53d8ad` 为 Standards 1 P2 / Spec 0；同一 PR docs-only remediation `4fc6348` 修复该 finding；terminal review 为 Standards 0 / Spec 0，native thread 1/1 已回复并 resolved。PR #93 已以 merge `5757fb5` 合入 `main`；不据此声称 route registration、process 或产品 closure。
 - Supervisor P3 round：exact head `062fc13` 发现 2 项 Standards P3 baseline smells（handler 内 typed-nil reflect helper 重复、`writeResult` 无意义 middle-man）；同一 PR 的 remediation commit `7ce0ae7` 已合并为单一 `isNilLike(any)` 并内联两个 `common.WriteAPIResultContext` 调用；terminal re-review 为 Standards 0 / Spec 0、remaining smells 0，Supervisor P3 threads 2/2 resolved（PR total threads 3/3）。PR #93 已以 merge `5757fb5` 合入 `main`。
 - 阻塞/待协作：C04-F09 的 provider/catalog blocker由本 Stage Review解除；C04-F09/C02-F71、credential CRUD/REST、Node endpoint/repository、SSH transport/signer、Controller process entrypoint 与用户可见 REST 仍未完成。router/process不属于未来 C04-F09 Worker。
-- 后续候选：没有 Function 已启动；本 Stage Review 发布后可选择 C04-F09。冻结跨边界只要求 service按 C01-F60 deterministic order逐项调用现有 pure C04-F05，保持 order/read-only/error，输出既有三字段 view；禁止 secret/ID/username/createdAt，具体 constructor/internal/test mechanics由 PM自主决定。
+- 后续候选：C04-F09 代码已完成并等待 fixed-head review/merge；下游仍为 C02-F71。冻结跨边界已落实：service按 C01-F60 deterministic order逐项调用现有 pure C04-F05，保持 order/read-only/error，输出既有三字段 view；禁止 fake/no-op、entity泄漏、secret/ID/username/createdAt，具体 constructor/internal/test mechanics由 Worker按 PM授权自主决定。
