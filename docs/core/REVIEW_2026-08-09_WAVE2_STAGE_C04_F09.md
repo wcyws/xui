@@ -69,6 +69,7 @@ C04-F09 后续实现必须消费真实 C01-F60与现有 C04-F05，禁止：
 ## Fresh verification
 
 - 首轮 exact diff `ecf0b4fa98b294a94325c0faaf1ce4202038ee2c...fb58dc88293dd18a70f22f319c1b8b8dcfb06af2` 的独立双轴复审为 **Standards 1 / Spec 0**。唯一 Standards finding是本节仍以未来式列验证门槛、没有附已执行结果；`c7f7c49e53ee239c3318d9b94be67864fa518771` 补齐运行证据后复审仍为 **Standards 1 / Spec 0**，唯一 remaining是 terminal PR/head/worktree证据仍写成待执行。下列终态记录修复该 docs-only finding。Spec两轮均确认 direct edge、caller/callee同步、冻结边界、五文件scope与“不实现/不启动/不合并”完整，无 scope creep。
+- `83c2a0c9ab64eca5d38bca93d6420d9708956314` 的 Supervisor复审为 **Spec 0 / Standards 1 P2**。唯一 actionable finding由 byte evidence精确收窄：active call catalog中两条未发生语义变化的既有 records（C04-F09→C01-F60、C05-F02→C04-F04）被 patch context意外改成 LF。它们已恢复为 baseline CRLF；新增 C04-F09→C04-F05保持 LF，使 mandatory `git diff baseline...HEAD --check`通过。ownership rows C04-F05/C04-F09本身发生语义修改，按 PR #91 precedent保持 LF，因为把已修改行写回 CRLF会被 diff check判 trailing whitespace；不采用“所有 touched rows一律CRLF”的宽泛规则。
 - `git diff --check`：通过；baseline diff精确为两个 direct active catalogs、`docs/core/STATUS.md`、`docs/pm/PM02/README.md` 与本文，无 product code、immutable source planning或API/product spec修改。
 - `python3 docs/source/planning_v2.0/tools/audit_spec.py`：**22/22 checks passed**；source `call_edges.csv`保持 **641** rows。
 - 在 `docs/source/planning_v2.0` 执行 `sha256sum -c ../../catalog/source_planning_v2.0.sha256`：**23/23 entries OK**；`docs/source/` diff为空。
