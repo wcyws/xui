@@ -5,10 +5,10 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
-- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth 与 PR #88 PM02 MaskCredential 均已合入 `main`；PR #80/#83/#86 Stage Review 已合入且不修改产品代码
-- Active PM：PM02 `C04-F08 GetCredential` 已从基线 `c22e038` 启动；tracking #38 与 Worker issue #89 保持开放
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential 与 PR #90 PM02 GetCredential 均已合入 `main`；PR #80/#83/#86 Stage Review 已合入且不修改产品代码
+- Active PM：无；PM02 `C04-F08` 已完成，tracking #38 保持开放
 - Active Reviewer：无；PR #86 已完成并合入 `main`，不建立逐 Function Reviewer gate
-- Active Worker：issue #89；分支 `codex/pm02-c04-f08-get-credential`；隔离 worktree `/root/.codex/worktrees/worker-c04-f08/xui`；仅实现 C04-F08，禁止 C02-F73/HTTP scope creep
+- Active Worker：无；C04-F08 Worker issue #89 已由 PR #90 合并自动关闭
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 已完成
@@ -75,12 +75,13 @@
 - PM02 `C04-F04` 已通过 PR #85 以 merge commit `04cd6b6` 合入 `main`：`AuthResolver` 以窄 `CredentialGetter` 依次读取 opaque credential、校验 username/kind、调用现有 SecretCodec Decode并返回只填 Password或PrivateKey一项的 caller-owned `AuthMaterial`；getter/codec errors原样保留，无DB写、transaction、cache、SSH或secret日志。PM首审2项handoff文档漂移、Supervisor追加1项PM状态真实性均由同一Worker修复，3/3 threads resolved，最终 Standards/Spec 0/0。Supervisor fresh通过focused×100、race、22/22、23 hash、541/1598/645、全仓vet/测试及合并后全仓vet/测试；Issue #84已关闭，C03-F06/C05-F02与PM03 signer仍未完成。
 - Stage Reviewer 已通过 PR #86 以 merge commit `34dfc2e` 冻结 PM02 `C04-F05 MaskCredential` 的跨 PM/API seam：唯一 `CredentialView` 只含 `name/type/updated_at`，不含 ID、username、secret/ciphertext或createdAt；PM02 owns projection，未来 PM00 common serializer只负责 envelope。Supervisor确认本次 Reviewer只解决真实 ownership/ID whitelist歧义，不形成逐Function gate，并将 caller-side要求收敛为可等价组织的真实 serializer compatibility evidence；最终 Standards/Spec 0/0，fresh通过22/22、23 hash、541/1598/645、全仓vet/测试。
 - PM02 `C04-F05` 已通过 PR #88 以 merge commit `01474d4` 合入 `main`：新增唯一三字段 `CredentialView{name,type,updated_at}` 与无error、无副作用的 `MaskCredential` 纯投影；包外测试将真实输出交给 PM00 `WriteAPIResult`，验证success envelope及 forbidden字段/值均不出现，未实现或fake C04-F08/C02-F73。PM与Supervisor发现的3项均为handoff chronology/status并由同一Worker修复，3/3 threads resolved，最终 Standards/Spec 0/0。Supervisor fresh通过focused×100、race×100、22/22、23 hash、541/1598/645、全仓vet/测试及合并后全仓vet/测试；Issue #87已关闭。
+- PM02 `C04-F08` 已通过 PR #90 以 merge commit `051066a` 合入 `main`：`CredentialReader.GetCredential` 复用唯一 C01-F58 getter与 C04-F05 MaskCredential，exact传递context/ID、原样返回 repository error、失败zero view，且无DB lifecycle/write/tx/cache/log/HTTP/SSH；包外真实链覆盖Create→reopen→GetCredential→serializer与closed-DB repository error identity。PM首审3 Standards/2 Spec均由同一Worker修复，4/4 threads resolved；Supervisor最终 Spec 0/actionable Standards 0，并接受非阻塞test-helper duplication不扩scope。Fresh通过focused×100、race×100、22/22、23 hash、541/1598/645、全仓vet/测试及合并后全仓vet/测试；Issue #89已关闭，C02-F73仍未完成。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. C04-F05 已解除 C04-F08 的唯一缺失 callee；由 Supervisor直接启动一条 PM02 `C04-F08 GetCredential` PM/Worker链，复用 C01-F58 Get与唯一 CredentialView/MaskCredential，不实现 C02-F73 HTTP handler；
+1. C04-F08 与 PM00 common adapters已解除 C02-F73 的业务/HTTP provider blocker；由 Supervisor直接启动一条 PM00 `C02-F73 HandleGetCredential` PM/Worker链，不吞并router、Controller entrypoint或其他 credential handlers；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
