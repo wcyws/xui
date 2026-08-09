@@ -14,10 +14,12 @@ import (
 )
 
 const (
-	eventCredentialGet  = "API_CREDENTIAL_GET"
-	eventCredentialList = "API_CREDENTIAL_LIST"
-	operationGet        = "httpapi.credentials.HandleGetCredential"
-	operationList       = "httpapi.credentials.HandleListCredentials"
+	eventCredentialGet    = "API_CREDENTIAL_GET"
+	eventCredentialList   = "API_CREDENTIAL_LIST"
+	eventCredentialCreate = "API_CREDENTIAL_CREATE"
+	operationGet          = "httpapi.credentials.HandleGetCredential"
+	operationList         = "httpapi.credentials.HandleListCredentials"
+	operationCreate       = "httpapi.credentials.HandleCreateCredential"
 )
 
 // CredentialReader is the narrow C04-F08 seam consumed by this handler. The
@@ -34,15 +36,33 @@ type CredentialListReader interface {
 	ListCredentials(context.Context) ([]domaincredentials.CredentialView, error)
 }
 
+// CredentialCreator is the narrow C04-F01 seam consumed by the create handler.
+// The HTTP adapter translates only its request DTO into the existing logical
+// service input and never receives persistence entities or secret projections.
+type CredentialCreator interface {
+	CreateCredential(context.Context, domaincredentials.CreateCredentialInput) (domaincredentials.CredentialView, error)
+}
+
+// CreateCredentialRequest is the complete HTTP body contract for C02-F72. The
+// service owns identity and timestamps; neither is accepted as request data.
+type CreateCredentialRequest struct {
+	Name     string                           `json:"name"`
+	Type     domaincredentials.CredentialKind `json:"type"`
+	Username string                           `json:"username"`
+	Secret   string                           `json:"secret"`
+}
+
 // Handler serves the credential HTTP endpoints owned by this package. The
-// current slices expose C02-F71 and C02-F73 through their respective
+// current slices expose C02-F71, C02-F72, and C02-F73 through their respective
 // constructors and methods. Dependencies are caller-owned and checked at
 // request time so nil and typed-nil values cannot panic the transport
 // boundary.
 type Handler struct {
-	reader     CredentialReader
-	listReader CredentialListReader
-	serveList  bool
+	reader      CredentialReader
+	listReader  CredentialListReader
+	creator     CredentialCreator
+	serveList   bool
+	serveCreate bool
 }
 
 // NewHandler binds the existing C04-F08 credential reader. It does not open a
@@ -57,11 +77,21 @@ func NewListHandler(reader CredentialListReader) *Handler {
 	return &Handler{listReader: reader, serveList: true}
 }
 
+// NewCreateHandler binds the existing C04-F01 credential creator. It does not
+// open a database, create a repository, or register a route.
+func NewCreateHandler(creator CredentialCreator) *Handler {
+	return &Handler{creator: creator, serveCreate: true}
+}
+
 // ServeHTTP makes Handler usable as a standard library http.Handler. Callers
 // that need to observe reader or response-writer failures should invoke the
 // matching Handle method directly; ServeHTTP has no error return in the
 // net/http contract.
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if h != nil && h.serveCreate {
+		_ = h.HandleCreateCredential(w, r)
+		return
+	}
 	if h != nil && h.serveList {
 		_ = h.HandleListCredentials(w, r)
 		return
@@ -137,6 +167,47 @@ func (h *Handler) HandleListCredentials(w http.ResponseWriter, r *http.Request) 
 	return common.WriteAPIResultContext(w, ctx, result.Ok(views))
 }
 
+// HandleCreateCredential implements C02-F72. It decodes exactly the four
+// request fields through the shared PM00 decoder, translates that DTO into the
+// existing C04-F01 logical input, and passes the exact request context to the
+// creator once. The creator already owns validation and the non-secret view;
+// this adapter does not inspect entities, call MaskCredential, or duplicate
+// projection. Decode, creator, and writer failures remain observable, with
+// errors.Join preserving both causes when a response write also fails.
+func (h *Handler) HandleCreateCredential(w http.ResponseWriter, r *http.Request) error {
+	if isNilLike(w) {
+		return errors.New("credential HTTP response writer is unavailable")
+	}
+	if r == nil {
+		return errors.New("credential HTTP request is unavailable")
+	}
+
+	ctx := r.Context()
+	if h == nil || isNilLike(h.creator) {
+		dependencyErr := credentialCreateHandlerError()
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.CredentialView](dependencyErr))
+		return joinErrors(dependencyErr, writeErr)
+	}
+
+	var request CreateCredentialRequest
+	if decodeErr := common.DecodeJSON(r, &request); decodeErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.CredentialView](decodeErr))
+		return joinErrors(decodeErr, writeErr)
+	}
+
+	view, createErr := h.creator.CreateCredential(ctx, domaincredentials.CreateCredentialInput{
+		Name:     request.Name,
+		Type:     request.Type,
+		Username: request.Username,
+		Secret:   []byte(request.Secret),
+	})
+	if createErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.CredentialView](createErr))
+		return joinErrors(createErr, writeErr)
+	}
+	return common.WriteAPIResultContext(w, ctx, result.Ok(view))
+}
+
 func credentialHandlerError(code derrors.Code, message, phase, credentialID string) error {
 	return derrors.New(code, message).
 		WithOp(operationGet).
@@ -152,6 +223,15 @@ func credentialListHandlerError() error {
 		WithOp(operationList).
 		WithContext(
 			"event", eventCredentialList,
+			"phase", "dependencies",
+		)
+}
+
+func credentialCreateHandlerError() error {
+	return derrors.New(derrors.CodeUnavailable, "credential create HTTP handler is unavailable").
+		WithOp(operationCreate).
+		WithContext(
+			"event", eventCredentialCreate,
 			"phase", "dependencies",
 		)
 }
