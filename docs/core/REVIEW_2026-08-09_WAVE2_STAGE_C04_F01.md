@@ -4,11 +4,11 @@
 
 - 检查范围：`origin/main@0f7904cee9302e9bcf169cfd5adf2a8ed239d1ca`、canonical Reviewer route、XUI delivery skill、完整用户要求与 Supervisor 摘要、产品/架构/交付/状态、PM02 README、tracking [#38](https://github.com/wcyws/xui/issues/38#issuecomment-5230760645)、Reviewer issue [#104](https://github.com/wcyws/xui/issues/104)、C04-F01/C04-F05/C02-F72/C01-F57 source 与 active contracts/call edges，以及已合并的 entity/codec/repository/projection 代码。
 - 结论：这是 active catalog drift。C04-F01 服务端拥有 opaque credential ID 生成，请求仍精确只有 `name/type/username/secret`；服务经 `Encode -> Create -> MaskCredential` 后返回现有三字段 `CredentialView`，不返回 persistence `SSHCredential`。
-- PM/Wave 建议：本纯 docs/catalog 裁决合并后，Supervisor 可重新创建正式 PM02 Session 冻结 C04-F01 Worker contract；Reviewer 不创建 Worker、不实现产品代码、不启动 C02-F72 或其他 Function。
+- PM/Wave 建议：现有正式 PM02 task `019fe5cd-137b-7d93-ba37-2bb1cbab3587` 保持 active/contract-blocked 并等待本纯 docs/catalog 裁决；PR #105 合并后 Supervisor 恢复同一 PM Session，由该 PM 冻结 C04-F01 contract 并创建唯一 Worker。Reviewer 不创建 Worker、不实现产品代码、不启动 C02-F72 或其他 Function。
 - 接口或路径决定：PM02 service/domain 层在 repository 成功返回实际 UTC timestamps 后调用唯一 C04-F05 projection；C02-F72/PM00 common serializer 只消费 safe view，不过滤 entity，也不直接调用 C04-F05。
 - Reference 动作：无。当前 XUI contract 与真实 provider/consumer 代码足以裁决，无需拉取外部源码。
 - 真实阻塞：本 PR 只解除 Worker 前 contract/catalog blocker；C04-F01 product implementation、C02-F72、router/process 与用户可见 REST 闭环仍未完成。
-- 下一步：Supervisor 合并本 PR 后按普通 PM/Worker 链启动 C04-F01；PM 自主决定 constructor、private ID generator seam 与最小测试组织，但不得改变下述可观察合同。
+- 下一步：Supervisor 合并本 PR 后恢复现有 PM02 task `019fe5cd-137b-7d93-ba37-2bb1cbab3587`；该 PM 创建唯一 C04-F01 Worker。PM 自主决定 constructor、private ID generator seam 与最小测试组织，但不得改变下述可观察合同。
 
 ## Evidence and conflict
 
@@ -81,4 +81,4 @@ After merge, the PM/Worker frozen contract is one C04-F01 service only. It may a
 
 - Reviewer issue: [#104](https://github.com/wcyws/xui/issues/104).
 - Sole Ready PR: [#105](https://github.com/wcyws/xui/pull/105), branch `codex/reviewer-c04-f01-contract`; exact terminal head is authoritative in live PR metadata and the final Reviewer handoff.
-- Reviewer does not merge. This formal Reviewer Session ends after the exact-head/minimal-gate handoff; Supervisor owns merge, branch lifecycle, and subsequent PM02 Session creation.
+- Reviewer does not merge. This formal Reviewer Session ends after the exact-head/minimal-gate handoff; Supervisor owns merge and branch lifecycle, then resumes the existing contract-blocked PM02 task `019fe5cd-137b-7d93-ba37-2bb1cbab3587`. That same PM creates the sole C04-F01 Worker; no replacement PM Session is created.
