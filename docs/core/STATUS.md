@@ -7,7 +7,7 @@
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update 与 PR #118 PM02 UpdateCredential service 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116 Stage Review 已合入且不修改产品代码
 - Active PM：无；C04-F02 PM task `019fe620-8217-7741-8f0b-74b41d242902` 已归档，tracking #38 保持开放
-- Active Reviewer：无；C04-F02 Reviewer task `019fe62d-37b4-7d40-bf98-851f5c667220` 已归档。下一直接 consumer C02-F74 的 active output `SSHCredentialView` 与唯一真实 `CredentialView` 冲突，启动 Worker 前需要一个最小正式 Reviewer 裁决
+- Active Reviewer：C02-F74 contract Reviewer task `019fe64f-7d21-7a90-96aa-4558fd76056c`，issue #120，Ready PR #121，branch `codex/reviewer-c02-f74-contract`；已从 merged C04-F02 与既有 credential handlers 冻结唯一 `CredentialView`、optional patch DTO、path/context/call/error boundary，等待 Supervisor merge，未创建 PM/Worker
 - Active Worker：无；C04-F02 Worker task `019fe635-73ba-7ff3-8d27-ce57e313c0cb` 已归档，产品/收口分支与临时 worktree 均已回收
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -21,7 +21,7 @@
 - 四角色 Skill；
 - 18 个领域 PM 工作包；
 - 541 个 Function ID 唯一 ownership；
-- 646 条活动调用边（原始 source 641 条保持不可变；active 删除 1 条与 canonical GET path 冲突的 C02-F73→C02-F02，并保留另增的 4 条 N00-F01 生产编排边、1 条 C04-F09→C04-F05 列表 projection 边与 1 条 C04-F01→C04-F05 创建 projection 边）；
+- 647 条活动调用边（原始 source 641 条保持不可变；active 删除 1 条与 canonical GET path 冲突的 C02-F73→C02-F02，并保留另增的 4 条 N00-F01 生产编排边、C04-F09/C04-F01/C04-F02 各自到 C04-F05 的 3 条安全 projection 边）；
 - Wave 和端到端产品链；
 - 7 个 Reference 的功能映射和 Manifest；
 - 原始 v2.0 规划逐文件保全；
@@ -98,7 +98,7 @@
 
 ## 下一步
 
-1. 下一最高价值直接 consumer 是 PM02 `C02-F74 HandleUpdateCredential`；其 active catalog output 仍为不存在的 `SSHCredentialView`，与 C04-F02 已冻结并实现的唯一三字段 `CredentialView` 冲突。先创建一个正式 Reviewer Session，只纠正 C02-F74 output/handler contract 与必要 catalog/docs；Reviewer 合并后再创建一个新 PM02 Session和唯一 Worker，不提前吞并 SSH invalidation/event-source、router/process或其他 CRUD；
+1. C02-F74 formal Reviewer 已在 issue #120、Ready PR #121 与 `REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md` 冻结唯一 `CredentialView`、optional pointer patch DTO、path-only ID、exact context、一次 C04-F02 调用与既有 serializer/error boundary；等待 Supervisor 合并。合并后再创建一个新 PM02 Session和唯一 C02-F74 Worker，不提前吞并 SSH invalidation/event-source、router/process或其他 CRUD；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
