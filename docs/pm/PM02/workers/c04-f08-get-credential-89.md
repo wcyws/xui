@@ -62,10 +62,13 @@ go test -race ./internal/controller/credentials -run '^TestCredentialReader' -co
 go test ./internal/controller/credentials -count=1  PASS
 test -z "$(gofmt -l internal/controller/credentials)"  PASS
 git diff --check c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32...fad4bfc8ee6cf2539a25ae7af992f61b1cfc999a  PASS (first-review fixed head)
-base=c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32; git diff --name-only "$base...HEAD" | rg -v '^(docs/pm/PM02/README\.md|docs/pm/PM02/workers/c04-f08-get-credential-89\.md|internal/controller/credentials/(get_test|reader)\.go)$' | rg -q . && exit 1 || true  PASS (allowed paths)
+git diff --check c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32...66e38f8a711e69ec86fdcde7cb9558cafc4f3d20  PASS (second-review head)
+git diff --name-only c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32...66e38f8a711e69ec86fdcde7cb9558cafc4f3d20 | rg -v '^(docs/pm/PM02/README\.md|docs/pm/PM02/workers/c04-f08-get-credential-89\.md|internal/controller/credentials/(get_test|reader)\.go)$' | rg -q . && exit 1 || true  PASS (allowed paths at second-review head)
 imports=$(go list -f '{{join .Imports "\n"}}' ./internal/controller/credentials); printf '%s\n' "$imports" | rg 'database/sql|http|ssh|xray|store|log' && exit 1 || true  PASS (imports)
 if rg -n 'entity\.(ID|Username|EncryptedSecret|CreatedAt)|CredentialView\{[^}]*\b(ID|Username|EncryptedSecret|CreatedAt)\b' internal/controller/credentials/reader.go internal/controller/credentials/view.go; then exit 1; fi  PASS (no-secret projection)
 test "$(rg -l '^type CredentialGetter interface' internal/controller/credentials --glob '*.go' | wc -l)" -eq 1; test "$(rg -l '^type CredentialView struct' internal/controller/credentials --glob '*.go' | wc -l)" -eq 1; test "$(rg -l '^func MaskCredential\(' internal/controller/credentials --glob '*.go' | wc -l)" -eq 1  PASS (unique getter/DTO/mask)
+if awk '!/^[[:space:]]*\/\//' internal/controller/credentials/reader.go | rg -n 'ctx\.Err|slog|log\.|database/sql|sql\.|WithTx|Exec(Context)?|Query(Row)?Context|(^|[^[:alnum:]_])(Open|Close|Migrate|Decode|Encode)\b|http\.|ssh\.|cache'; then exit 1; fi  PASS (reader production no-write/lifecycle/log/cache audit)
+go test ./internal/controller/credentials -run '^TestCredentialReaderRealPersistenceAndCommonSerializer$|^TestCredentialReaderPropagatesRealRepositoryErrorIdentity$' -count=100  PASS (real DB snapshot + repository-error identity)
 python3 docs/source/planning_v2.0/tools/audit_spec.py  PASS (22/22)
 (cd docs/source/planning_v2.0 && sha256sum -c ../../catalog/source_planning_v2.0.sha256)  PASS (23/23 OK)
 python3 - <<'PY'
@@ -86,6 +89,6 @@ go test -count=1 ./...  PASS
 
 ## GitHub handoff
 
-The first PM exact-head review fixed `fad4bfc8ee6cf2539a25ae7af992f61b1cfc999a` and returned Standards 3 / Spec 2 (README overlap); production behavior, scope creep, and baseline smells were accepted. The three native threads requested real repository error identity evidence, truthful README status, and pinned executable handoff audits. This same branch/PR is applying those remediations; final exact head/status are authoritative from PR #90 metadata and `git rev-parse HEAD`, without a self-referential hash in this note.
+The first PM exact-head review fixed `fad4bfc8ee6cf2539a25ae7af992f61b1cfc999a` and returned Standards 3 / Spec 2 (README overlap); production behavior, scope creep, and baseline smells were accepted. The first remediation head was `66e38f8a711e69ec86fdcde7cb9558cafc4f3d20`; the second exact-head review at that immutable head had one Standards finding requiring only this note-only follow-up. The new note-only head/status are authoritative from PR #90 metadata and `git rev-parse HEAD`, without a self-referential hash in this note.
 
 Ready PR [#90](https://github.com/wcyws/xui/pull/90) remains OPEN/CLEAN/MERGEABLE/unmerged with `Closes #89` and `Tracking #38`; all remediation replies/resolutions remain on this PR and no merge claim is made here.
