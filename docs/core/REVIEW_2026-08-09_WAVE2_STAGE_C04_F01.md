@@ -77,4 +77,8 @@ After merge, the PM/Worker frozen contract is one C04-F01 service only. It may a
 - C04-F01 active output/callees exact; C04-F05 callers include C04-F01/C04-F08/C04-F09; C02-F72 output is canonical `CredentialView` and has no direct C04-F05 edge.
 - No full repository, race, security, vet, build, or product test gate: this PR changes only docs/catalog.
 
-Reviewer does not merge this PR. On Ready handoff it reports the exact head and exits; Supervisor owns merge and subsequent PM Session creation.
+## Ready handoff
+
+- Reviewer issue: [#104](https://github.com/wcyws/xui/issues/104).
+- Sole Ready PR: [#105](https://github.com/wcyws/xui/pull/105), branch `codex/reviewer-c04-f01-contract`; exact terminal head is authoritative in live PR metadata and the final Reviewer handoff.
+- Reviewer does not merge. This formal Reviewer Session ends after the exact-head/minimal-gate handoff; Supervisor owns merge, branch lifecycle, and subsequent PM02 Session creation.
