@@ -104,7 +104,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 状态：C04-F06/C04-F07 已通过 PR #40 合入 `main`；C01-F57 已通过 PR [#76](https://github.com/wcyws/xui/pull/76) 合入 `main`；C01-F58 已通过 PR [#82](https://github.com/wcyws/xui/pull/82) 以 merge commit `f0138b8` 合入 `main`；C04-F04 已通过 PR [#85](https://github.com/wcyws/xui/pull/85) 合入 `main`；C04-F05 当前在独立 Worker 分支实现。
 - PM tracking：GitHub [#38](https://github.com/wcyws/xui/issues/38) 保持开放；C01-F58 Worker issue #81 已关闭；C04-F04 的唯一 native sub-issue 为 [#84](https://github.com/wcyws/xui/issues/84)。
 - 当前任务：C04-F05 `MaskCredential` 在 Worker 分支 `codex/pm02-c04-f05-mask-credential` 实现，RED `f2020f7`、GREEN `227c72e`；只完成该 Function，没有实现或 fake C04-F08/C02-F73。交接说明见 [`workers/c04-f05-mask-credential-87.md`](workers/c04-f05-mask-credential-87.md)。
-- Active Worker：C04-F05 Worker issue [#87](https://github.com/wcyws/xui/issues/87)，分支 `codex/pm02-c04-f05-mask-credential`；PR 尚待创建，完成后保持 Ready/OPEN/CLEAN/MERGEABLE/unmerged。
+- Active Worker：C04-F05 Worker issue [#87](https://github.com/wcyws/xui/issues/87)，分支 `codex/pm02-c04-f05-mask-credential`，PR [#88](https://github.com/wcyws/xui/pull/88) 当前 Ready/OPEN/CLEAN/MERGEABLE/unmerged。
 - 已完成能力：`CredentialKind`/`SSHCredential` persistence entity；version `2001` / `create_ssh_credentials` migration；caller-owned DB + injected `TxRunner` repository；opaque ciphertext 单条参数化 `INSERT ... ON CONFLICT(id) DO NOTHING`、duplicate conflict、输入/返回隔离、UTC RFC3339Nano 同时戳与结构化 error diagnostics。
 - 已落地下游边界：`CredentialRef{ID string}` 与
   `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`。C04-F04

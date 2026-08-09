@@ -65,4 +65,4 @@ go test -count=1 ./...  PASS
 
 ## GitHub handoff
 
-PR：待创建；创建后必须保持 Ready/OPEN/CLEAN/MERGEABLE/unmerged，正文关联 `Closes #87` 与 parent tracking #38。Worker 不合并；最终 PR metadata 与 `git rev-parse HEAD` 是 exact head/status 权威来源。
+PR：[#88](https://github.com/wcyws/xui/pull/88)，Ready/OPEN/CLEAN/MERGEABLE/unmerged；正文关联 `Closes #87` 与 parent tracking #38。Worker 不合并；最终 PR metadata 与 `git rev-parse HEAD` 是 exact head/status 权威来源。
