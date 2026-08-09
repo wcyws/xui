@@ -2,7 +2,6 @@ package credentials
 
 import (
 	"context"
-	"reflect"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 )
@@ -39,7 +38,7 @@ func NewCredentialListReader(lister CredentialLister) *CredentialListReader {
 // returns a fresh non-secret view slice in the same order. A lister error is
 // returned unchanged and never produces partial views.
 func (r *CredentialListReader) ListCredentials(ctx context.Context) ([]CredentialView, error) {
-	if r == nil || isNilCredentialLister(r.lister) {
+	if r == nil || isNilLike(r.lister) {
 		return nil, credentialListError()
 	}
 
@@ -53,19 +52,6 @@ func (r *CredentialListReader) ListCredentials(ctx context.Context) ([]Credentia
 		views = append(views, MaskCredential(entity))
 	}
 	return views, nil
-}
-
-func isNilCredentialLister(lister CredentialLister) bool {
-	if lister == nil {
-		return true
-	}
-	value := reflect.ValueOf(lister)
-	switch value.Kind() {
-	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice:
-		return value.IsNil()
-	default:
-		return false
-	}
 }
 
 func credentialListError() error {

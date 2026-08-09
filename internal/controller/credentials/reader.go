@@ -37,7 +37,7 @@ func (r *CredentialReader) GetCredential(ctx context.Context, credentialID strin
 	if !validCredentialRef(CredentialRef{ID: credentialID}) {
 		return CredentialView{}, credentialGetError(derrors.CodeInvalid, "credential ID is invalid", "credential_id", credentialID)
 	}
-	if r == nil || isNilCredentialGetter(r.getter) {
+	if r == nil || isNilLike(r.getter) {
 		return CredentialView{}, credentialGetError(derrors.CodeUnavailable, "credential reader is unavailable", "dependencies", credentialID)
 	}
 

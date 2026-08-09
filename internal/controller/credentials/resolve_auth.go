@@ -2,7 +2,6 @@ package credentials
 
 import (
 	"context"
-	"reflect"
 	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -54,7 +53,7 @@ func (r *AuthResolver) ResolveAuth(ctx context.Context, ref CredentialRef) (Auth
 	if !validCredentialRef(ref) {
 		return AuthMaterial{}, authResolveError(derrors.CodeInvalid, "credential reference is invalid", "credential_ref", ref.ID)
 	}
-	if r == nil || isNilCredentialGetter(r.getter) {
+	if r == nil || isNilLike(r.getter) {
 		return AuthMaterial{}, authResolveError(derrors.CodeUnavailable, "credential auth resolver is unavailable", "dependencies", ref.ID)
 	}
 
@@ -93,19 +92,6 @@ func validCredentialRef(ref CredentialRef) bool {
 
 func validAuthUsername(username string) bool {
 	return username != "" && strings.TrimSpace(username) == username
-}
-
-func isNilCredentialGetter(getter CredentialGetter) bool {
-	if getter == nil {
-		return true
-	}
-	value := reflect.ValueOf(getter)
-	switch value.Kind() {
-	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice:
-		return value.IsNil()
-	default:
-		return false
-	}
 }
 
 func authResolveError(code derrors.Code, message, phase, credentialID string) error {
