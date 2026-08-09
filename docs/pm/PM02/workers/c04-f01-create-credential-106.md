@@ -1,0 +1,21 @@
+# C04-F01 `CreateCredential` — Worker handoff
+
+- Function：`C04-F01 CreateCredential(input)`；Worker issue [#106](https://github.com/wcyws/xui/issues/106)；PM tracking [#38](https://github.com/wcyws/xui/issues/38)
+- Baseline：`origin/main` / `a3203d840ab1dffbe877b192b9e9ac6cd4b16b97`
+- Branch：`codex/c04-f01-create-credential-106`
+- Product commit：`fa8625ea0d6cbe20a9afefc9c6914e6594f016d1`
+
+## Delivered contract
+
+`CreateCredentialInput` has exactly `Name`, `Type`, `Username`, and `Secret`. Valid input performs `ID generation -> SecretCodec.Encode -> Repository.Create -> MaskCredential` once, returns the existing `CredentialView`, and never returns persistence identity, username, secret material, ciphertext, or timestamps beyond the existing `UpdatedAt` view field. Invalid input and nil/typed-nil dependencies stop before durable work; failures return zero view and preserve dependency causes without exposing sensitive diagnostics. There is no collision retry or adjacent Function work.
+
+## Scope and verification
+
+Changed only `internal/controller/credentials/create.go`, its focused `create_test.go`, this note, and the PM02 README status. The focused command passed:
+
+```text
+go test ./internal/controller/credentials -run '^TestCredentialCreator' -count=1
+ok   github.com/wcyws/xui/internal/controller/credentials
+```
+
+`gofmt` was run on the two touched Go files and `git diff --check` passed. No full repository, race, vet, broad lint, security/audit, source/catalog count gate, or unrelated package command was run. PR publication and PM fixed-head review remain pending; this Worker will not merge.
