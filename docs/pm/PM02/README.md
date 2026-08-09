@@ -101,6 +101,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- C04-F02 Worker：正式 task `019fe635-73ba-7ff3-8d27-ce57e313c0cb` 已从 `origin/main@23c91ca3f4df56354c2f1d7dfd628d5c6c567218` 启动，分支为 `codex/pm02-c04-f02-update-credential`，product commit 为 `96a60cd4bb8599d28e4bd55f33c1d6e1949ea1ad`。`UpdateCredential` 已按 frozen `Get → optional Encode → Update → MaskCredential` 实现，单次 focused credentials test、gofmt 与 product diff-check 已通过；Worker note 见 [`workers/c04-f02-update-credential-117.md`](workers/c04-f02-update-credential-117.md)。当前只等待该唯一 Worker PR 的 Ready handoff，PM 负责 fixed-head review/remediation/acceptance，不启动相邻 Function。
+- C04-F02 仍不包含 SSH invalidation/event-source/credential-to-node mapping、C00-F08、C05-F03、C02-F74、HTTP/router/process、repository/schema/migration/codec behavior、其他 CRUD 或 shared catalog；真实 invalidation 继续作为后续 PM00/PM03 integration blocker。
 - 状态：C04-F06/C04-F07、C01-F57/C01-F58/C01-F59/C01-F60、C04-F01/C04-F04/C04-F05/C04-F08/C04-F09、C02-F71/C02-F72/C02-F73 均已合入 `main`；C01-F59 由 PR [#113](https://github.com/wcyws/xui/pull/113) 以 merge commit `613a39b24411d4547847b10e9d9bde53074a0263` 合入，Supervisor post-merge 单次 focused `TestCredentialRepositoryUpdate` 通过。
 - PM tracking：GitHub [#38](https://github.com/wcyws/xui/issues/38) 保持开放；C01-F59 Worker issue [#112](https://github.com/wcyws/xui/issues/112) 已由 PR #113 合并关闭，Worker task 已归档；此前 C02-F72 #109、C04-F01 #106、C01-F60 #94、C04-F09 #97 与 C02-F71 #101 也均随对应 PR 合并关闭。
 - 当前任务：正式 PM02 task `019fe620-8217-7741-8f0b-74b41d242902` active/contract-blocked；无 Worker。正式 Reviewer issue #115 已冻结 C04-F02 safe output/projection 与 honest invalidation boundary；等待唯一纯 docs/catalog PR [#116](https://github.com/wcyws/xui/pull/116) 合并后恢复本同一 PM Session，再创建唯一 C04-F02 Worker。
