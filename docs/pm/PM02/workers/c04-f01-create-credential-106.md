@@ -4,6 +4,8 @@
 - Baseline：`origin/main` / `a3203d840ab1dffbe877b192b9e9ac6cd4b16b97`
 - Branch：`codex/c04-f01-create-credential-106`
 - Product commit：`fa8625ea0d6cbe20a9afefc9c6914e6594f016d1`
+- Final head：`a5ac7dab62bb2c911d8ed15d6860b1c25deeec82`
+- Ready PR：[#107](https://github.com/wcyws/xui/pull/107)（OPEN、mergeable、非 draft、未合并）
 
 ## Delivered contract
 
@@ -18,4 +20,4 @@ go test ./internal/controller/credentials -run '^TestCredentialCreator' -count=1
 ok   github.com/wcyws/xui/internal/controller/credentials
 ```
 
-`gofmt` was run on the two touched Go files and `git diff --check` passed. No full repository, race, vet, broad lint, security/audit, source/catalog count gate, or unrelated package command was run. PR publication and PM fixed-head review remain pending; this Worker will not merge.
+`gofmt` was run on the two touched Go files and `git diff --check` passed. No full repository, race, vet, broad lint, security/audit, source/catalog count gate, or unrelated package command was run. PR #107 is ready for PM fixed-head review; this Worker will not merge.
