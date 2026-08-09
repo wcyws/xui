@@ -3,8 +3,8 @@
 - PM：PM02 — Node Inventory, Credentials & Repositories
 - Worker issue：[#101](https://github.com/wcyws/xui/issues/101)
 - PM tracking：[#38](https://github.com/wcyws/xui/issues/38)
-- PR：[#102](https://github.com/wcyws/xui/pull/102)，OPEN / Ready / CLEAN / MERGEABLE / unmerged；交给 PM 做 fixed-head review/remediation，不得 merge
-- Worker 状态：实现、最小 focused 验证、文档同步、push、PR 创建均已完成；Worker 即将停止
+- PR：[#102](https://github.com/wcyws/xui/pull/102)，OPEN / Ready / CLEAN / MERGEABLE / unmerged；PM fixed-head review 已完成，不得 merge
+- Worker 状态：产品实现、最小 focused 验证、文档同步、push、PR 创建与 PM fixed-head acceptance 均已完成；Worker stopped，Ready for Supervisor
 - Function：`C02-F71 HandleListCredentials(w,r)`，3 points；没有新增 Function、points 或 active call edge
 - Baseline：`cd58d716c02cfebe650699d096796fa54ec9e101` (`origin/main`)
 - Product commit：`bb848edc5998af542707cdee24583ebda5e1cd88` (`feat(pm02): add credential list HTTP handler`)
@@ -49,6 +49,15 @@ git diff --check  PASS
 
 Focused behavior includes success/non-empty list, empty list as `[]`, exact context, one service call, existing success/error serializer mapping, service and writer cause observation, nil/typed-nil safety, forbidden-field checks, and read-only replay. Per issue #101, no full-repo test, race, repetition-count, coverage, unrelated lint/security/audit gate was run.
 
+## PM fixed-head acceptance
+
+- Review fixed head：`0f3f9e0536df38eb85fdd9575d7cc024d3562b68`
+- Terminal PM decision：Standards `0` actionable / Spec `0`。
+- Waived judgement 1：broken-writer、nil/typed-nil 与 replay focused cases 是 issue #101 明确要求的最小 direct set，因此保持，不做测试删减或产品修改。
+- Waived judgement 2：C04-F09 contract 已保证 diagnostics 不含 credential material；issue #101 要求 preserve service cause，且 C02-F73 已建立相同 return pattern。因此不基于 artificial serializer-redaction sentinel 引入 wrapper 或 error-contract change。
+- PM fresh exact-head gate：`go test ./internal/controller/httpapi/credentials -run '^TestHandle(Get|List)Credential' -count=1` PASS；`gofmt -l` empty；`git diff --check` PASS；exactly 4 authorized files；docs-only request 前 worktree clean。
+- 本次后续只允许更新本 handoff 与 PM02 README；不改 product code/tests、不加 tests、不碰 issue/catalog/core/user/route、不 merge、不启动下一 Function/Reviewer。
+
 ## Environment and remaining limits
 
-当前用户保留自己的 `HOME=/home/wcyws` 与 `CODEX_HOME=/home/wcyws/.codex`；未借用其他用户的 Codex 状态。`sudo -n` 已按 PM02 live-host 指令复核为成功；本任务无需 privileged mutation。当前正式 Worker 仍只负责本 Function；不得启动下一 Function 或 Reviewer。PR #102 已交给 PM 做 fixed-head review/remediation；本 handoff 不声称 route registration、process wiring 或用户可见 REST 闭环完成。
+当前用户保留自己的 `HOME=/home/wcyws` 与 `CODEX_HOME=/home/wcyws/.codex`；未借用其他用户的 Codex 状态。`sudo -n` 已按 PM02 live-host 指令复核为成功；本任务无需 privileged mutation。PM fixed-head acceptance 已完成，Worker stopped/Ready for Supervisor；不得启动下一 Function 或 Reviewer。本 handoff 不声称 route registration、process wiring 或用户可见 REST 闭环完成。
