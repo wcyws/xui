@@ -23,6 +23,7 @@ Focused tests cover representative single/combined patches, copied ciphertext an
 
 ## Handoff and limitations
 
+- Initial PM fixed-head review at `8bf612324ad7fd2708b5c29d2cf865946fcc53ca`: Standards 1 actionable P2 / Spec 0; product behavior and scope pass. This remediation changes only this Worker note and `docs/pm/PM02/README.md`; no product or test changes. PM must re-review before terminal acceptance; this note does not claim acceptance.
 - PM owns fixed-head Standards/Spec review, any remediation routing, and acceptance; Worker does not merge and stops after the single Ready PR. PR #118 is the sole handoff; its live PR metadata is authoritative for the terminal head.
 - SSH invalidation, credential event source, credential-to-node mapping, C00-F08, C05-F03, C02-F74, HTTP/router/process, repository/schema/migration/codec behavior, other CRUD, and shared catalogs remain out of scope.
 - Until the later event-source/C00-F08/C05-F03 integration exists, already-pooled SSH connections may remain alive through their normal lifecycle; this service does not fake or directly call SSH pool invalidation.
