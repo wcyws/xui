@@ -10,10 +10,18 @@
 
 ## Scope and frozen seam
 
-本 Worker 只实现 C04-F09，产品代码和测试严格位于：
+本 Worker 的原始 C04-F09 产品实现和测试严格位于：
 
 - `internal/controller/credentials/list.go`
 - `internal/controller/credentials/list_test.go`
+
+fixed-head P3 remediation 仅在同一 credentials package 增加/修改以下文件，
+用于复用 package-local typed-nil helper；不改变 C04-F04/C04-F08/C04-F09
+行为，也没有其他产品路径：
+
+- `internal/controller/credentials/nil_like.go`（新增 private helper）
+- `internal/controller/credentials/reader.go`（CredentialReader call site）
+- `internal/controller/credentials/resolve_auth.go`（AuthResolver call site）
 
 新增的窄依赖和 service seam 为：
 
