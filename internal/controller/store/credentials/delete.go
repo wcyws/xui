@@ -1,0 +1,128 @@
+package credentials
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"log/slog"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+)
+
+const (
+	// EventCredentialRepoDelete identifies the Delete repository operation in
+	// diagnostics. Its context contains no credential material.
+	EventCredentialRepoDelete = "CREDENTIAL_REPO_DELETE"
+	// CodeCredentialRepoDeleteFailed identifies transaction and persistence
+	// failures while deleting a credential.
+	CodeCredentialRepoDeleteFailed derrors.Code = "credentials.repo_delete_failed"
+	operationDelete                             = "storecredentials.Repository.Delete"
+)
+
+const deleteCredentialSQL = `
+DELETE FROM ssh_credentials
+WHERE id = ?`
+
+// Delete removes one credential from the caller-owned database. It uses the
+// injected transaction runner exactly once for valid input and performs one
+// parameterized DELETE in its callback.
+func (r *Repository) Delete(ctx context.Context, credentialID string) error {
+	if ctx == nil {
+		return invalidDeleteError(credentialID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return failedDeleteError(credentialID, "context", err)
+	}
+	if !validCredentialText(credentialID) {
+		return invalidDeleteError(credentialID, "credential_id")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return unavailableDeleteError(credentialID)
+	}
+
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		result, err := tx.ExecContext(ctx, deleteCredentialSQL, credentialID)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		if rows == 0 {
+			callbackErr = sql.ErrNoRows
+			return sql.ErrNoRows
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if callbackEntered && errors.Is(callbackErr, sql.ErrNoRows) && errors.Is(err, sql.ErrNoRows) {
+			return notFoundDeleteError(credentialID, err)
+		}
+		return failedDeleteError(credentialID, deleteFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return failedDeleteError(credentialID, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		"credential repository delete",
+		"event", EventCredentialRepoDelete,
+		"phase", "commit",
+		"credential_id", credentialID,
+	)
+	return nil
+}
+
+func deleteFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "delete"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
+
+func diagnosticDeleteError(code derrors.Code, message, phase, credentialID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationDelete).
+		WithContext(
+			"event", EventCredentialRepoDelete,
+			"phase", phase,
+			"credential_id", credentialID,
+		).
+		WithWrap(cause)
+}
+
+func invalidDeleteError(credentialID, phase string) error {
+	return diagnosticDeleteError(derrors.CodeInvalid, "credential ID is invalid", phase, credentialID, nil)
+}
+
+func unavailableDeleteError(credentialID string) error {
+	return diagnosticDeleteError(derrors.CodeUnavailable, "credential repository is unavailable", "dependencies", credentialID, nil)
+}
+
+func notFoundDeleteError(credentialID string, cause error) error {
+	return diagnosticDeleteError(derrors.CodeNotFound, "credential was not found", "delete", credentialID, cause)
+}
+
+func failedDeleteError(credentialID, phase string, cause error) error {
+	return diagnosticDeleteError(CodeCredentialRepoDeleteFailed, "credential repository delete failed", phase, credentialID, cause)
+}
