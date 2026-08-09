@@ -211,6 +211,174 @@ func TestHandleGetCredentialNilArgumentsDoNotPanic(t *testing.T) {
 	}
 }
 
+func TestHandleListCredentialsSuccessAndEmptyUsesArray(t *testing.T) {
+	tests := []struct {
+		name  string
+		views []domaincredentials.CredentialView
+	}{
+		{
+			name: "success",
+			views: []domaincredentials.CredentialView{
+				{
+					Name:      "list display name",
+					Type:      domaincredentials.CredentialKindPrivateKey,
+					UpdatedAt: time.Date(2026, time.August, 9, 12, 0, 0, 0, time.UTC),
+				},
+				{
+					Name:      "second display name",
+					Type:      domaincredentials.CredentialKindPassword,
+					UpdatedAt: time.Date(2026, time.August, 9, 12, 1, 0, 0, time.UTC),
+				},
+			},
+		},
+		{name: "empty", views: nil},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := common.WithRequestID(context.WithValue(context.Background(), listContextKey{}, "marker"), "list-request")
+			service := &recordingCredentialListReader{views: tc.views}
+			before := append([]domaincredentials.CredentialView(nil), service.views...)
+			h := httpcredentials.NewListHandler(service)
+			req := httptest.NewRequest(http.MethodGet, "/api/v1/credentials?credential_id=query-credential-id", &panicBody{}).WithContext(ctx)
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleListCredentials(rec, req); err != nil {
+				t.Fatalf("HandleListCredentials() error = %v", err)
+			}
+			if service.calls != 1 {
+				t.Fatalf("service calls = %d, want 1", service.calls)
+			}
+			if service.ctx != ctx {
+				t.Fatalf("service context = %p, want exact context %p", service.ctx, ctx)
+			}
+			if !reflect.DeepEqual(service.views, before) {
+				t.Fatalf("handler changed service views: before=%#v after=%#v", before, service.views)
+			}
+			assertHandlerListSuccessEnvelope(t, rec, tc.views)
+			assertNoCredentialSecrets(t, rec.Body.String(), "query-credential-id", "query-username", "ciphertext-value")
+		})
+	}
+}
+
+func TestHandleListCredentialsMapsErrorsAndPreservesServiceCause(t *testing.T) {
+	tests := []struct {
+		name       string
+		err        error
+		wantStatus int
+		wantCode   string
+	}{
+		{
+			name:       "unavailable",
+			err:        derrors.Unavailable("credential list is unavailable", "credentials.CredentialListReader.ListCredentials"),
+			wantStatus: http.StatusServiceUnavailable,
+			wantCode:   "UNAVAILABLE",
+		},
+		{
+			name:       "internal secret details stay hidden",
+			err:        derrors.New(derrors.CodeInternal, "secret-ciphertext-id-username-created_at"),
+			wantStatus: http.StatusInternalServerError,
+			wantCode:   "INTERNAL_ERROR",
+		},
+		{
+			name:       "plain error",
+			err:        errors.New("plain credential list failure"),
+			wantStatus: http.StatusInternalServerError,
+			wantCode:   "INTERNAL_ERROR",
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			service := &recordingCredentialListReader{err: tc.err}
+			h := httpcredentials.NewListHandler(service)
+			req := httptest.NewRequest(http.MethodGet, "/api/v1/credentials", nil)
+			rec := httptest.NewRecorder()
+
+			gotErr := h.HandleListCredentials(rec, req)
+			if gotErr != tc.err {
+				t.Fatalf("HandleListCredentials() error = %p/%v, want exact service cause %p/%v", gotErr, gotErr, tc.err, tc.err)
+			}
+			assertHandlerErrorEnvelope(t, rec, tc.wantStatus, tc.wantCode)
+			assertNoCredentialSecrets(t, rec.Body.String(), "secret-ciphertext-id-username-created_at")
+		})
+	}
+}
+
+func TestHandleListCredentialsObservesBrokenWriterAndServiceCause(t *testing.T) {
+	serviceCause := errors.New("credential list service sentinel")
+	h := httpcredentials.NewListHandler(&recordingCredentialListReader{err: serviceCause})
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/credentials", nil)
+
+	err := h.HandleListCredentials(&brokenResponseWriter{}, req)
+	if !errors.Is(err, serviceCause) {
+		t.Fatalf("error = %v, want service cause %v", err, serviceCause)
+	}
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("error = %v, want writer cause %v", err, io.ErrClosedPipe)
+	}
+}
+
+func TestHandleListCredentialsNilAndTypedNilDependenciesAreSafe(t *testing.T) {
+	var typedNil *recordingCredentialListReader
+	for _, tc := range []struct {
+		name string
+		h    *httpcredentials.Handler
+	}{
+		{name: "nil dependency", h: httpcredentials.NewListHandler(nil)},
+		{name: "typed nil dependency", h: httpcredentials.NewListHandler(typedNil)},
+		{name: "nil handler", h: nil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req := httptest.NewRequest(http.MethodGet, "/api/v1/credentials", nil)
+			rec := httptest.NewRecorder()
+			err := tc.h.HandleListCredentials(rec, req)
+			if tc.name == "nil handler" {
+				if err == nil {
+					t.Fatal("nil handler error = nil, want error")
+				}
+				return
+			}
+			if err == nil {
+				t.Fatal("dependency error = nil, want unavailable error")
+			}
+			assertHandlerErrorEnvelope(t, rec, http.StatusServiceUnavailable, "UNAVAILABLE")
+		})
+	}
+}
+
+func TestHandleListCredentialsRepeatsReadOnly(t *testing.T) {
+	views := []domaincredentials.CredentialView{{
+		Name:      "replay display name",
+		Type:      domaincredentials.CredentialKindPrivateKey,
+		UpdatedAt: time.Date(2026, time.August, 9, 13, 0, 0, 0, time.UTC),
+	}}
+	service := &recordingCredentialListReader{views: views}
+	h := httpcredentials.NewListHandler(service)
+	ctx := common.WithRequestID(context.Background(), "replay-request")
+	var bodies []string
+	for i := 0; i < 2; i++ {
+		req := httptest.NewRequest(http.MethodGet, "/api/v1/credentials", nil).WithContext(ctx)
+		rec := httptest.NewRecorder()
+		if err := h.HandleListCredentials(rec, req); err != nil {
+			t.Fatalf("replay %d error = %v", i, err)
+		}
+		if rec.Code != http.StatusOK {
+			t.Fatalf("replay %d status = %d, want 200", i, rec.Code)
+		}
+		bodies = append(bodies, rec.Body.String())
+	}
+	if service.calls != 2 {
+		t.Fatalf("service calls = %d, want 2 read-only calls", service.calls)
+	}
+	if bodies[0] != bodies[1] {
+		t.Fatalf("replay bodies differ: first=%s second=%s", bodies[0], bodies[1])
+	}
+	if !reflect.DeepEqual(service.views, views) {
+		t.Fatalf("replay changed service views: got=%#v want=%#v", service.views, views)
+	}
+}
+
 type recordingCredentialReader struct {
 	view  domaincredentials.CredentialView
 	err   error
@@ -227,6 +395,22 @@ func (r *recordingCredentialReader) GetCredential(ctx context.Context, id string
 		return domaincredentials.CredentialView{}, r.err
 	}
 	return r.view, nil
+}
+
+type recordingCredentialListReader struct {
+	views []domaincredentials.CredentialView
+	err   error
+	calls int
+	ctx   context.Context
+}
+
+func (r *recordingCredentialListReader) ListCredentials(ctx context.Context) ([]domaincredentials.CredentialView, error) {
+	r.calls++
+	r.ctx = ctx
+	if r.err != nil {
+		return nil, r.err
+	}
+	return r.views, nil
 }
 
 type panicBody struct{}
@@ -350,6 +534,51 @@ func assertHandlerErrorEnvelope(t *testing.T, rec *httptest.ResponseRecorder, wa
 	}
 }
 
+func assertHandlerListSuccessEnvelope(t *testing.T, rec *httptest.ResponseRecorder, want []domaincredentials.CredentialView) {
+	t.Helper()
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+	var envelope struct {
+		OK        bool                               `json:"ok"`
+		RequestID string                             `json:"request_id"`
+		Data      []domaincredentials.CredentialView `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode list success envelope: %v; body=%s", err, rec.Body.String())
+	}
+	if !envelope.OK || envelope.RequestID == "" || envelope.Data == nil {
+		t.Fatalf("list success envelope = %#v, want ok/non-nil data/request ID", envelope)
+	}
+	wantData := want
+	if wantData == nil {
+		wantData = make([]domaincredentials.CredentialView, 0)
+	}
+	if !reflect.DeepEqual(envelope.Data, wantData) {
+		t.Fatalf("list data = %#v, want %#v", envelope.Data, wantData)
+	}
+	if wantData != nil && len(wantData) == 0 {
+		var raw struct {
+			Data json.RawMessage `json:"data"`
+		}
+		if err := json.Unmarshal(rec.Body.Bytes(), &raw); err != nil {
+			t.Fatalf("decode raw list data: %v", err)
+		}
+		if string(raw.Data) != "[]" {
+			t.Fatalf("empty list data = %s, want []", raw.Data)
+		}
+	}
+}
+
+func assertNoCredentialSecrets(t *testing.T, body string, forbidden ...string) {
+	t.Helper()
+	for _, value := range append([]string{`"id"`, `"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`}, forbidden...) {
+		if strings.Contains(body, value) {
+			t.Fatalf("response contains forbidden credential field/value %q: %s", value, body)
+		}
+	}
+}
+
 func sortedHandlerKeys(values map[string]json.RawMessage) []string {
 	keys := make([]string, 0, len(values))
 	for key := range values {
@@ -360,3 +589,5 @@ func sortedHandlerKeys(values map[string]json.RawMessage) []string {
 }
 
 var _ http.Handler = (*httpcredentials.Handler)(nil)
+
+type listContextKey struct{}
