@@ -84,3 +84,4 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - Supervisor/PM 创建新的正式 Codex 对话时，必须在创建界面将权限选项全部勾选为“完全访问”，并在启动后核验真实权限；prompt 中写“已授权”不能替代实际权限档位。无法确认完全访问就不启动，下级遇到 approval UI 只能改用替代路径或向 Supervisor 报告 blocker，严禁直接请求用户批准。
 - 当前机器由多个 Linux 用户共同参与 XUI；所有用户均以 root 权限执行项目工作，但必须保留各自独立的 HOME、Codex 配置、认证凭据和 token 额度。当前用户额度耗尽时不改配置、不借用他人 token、不向用户请求 approval；用户会从另一用户环境创建新 Supervisor，新 Supervisor 直接按文档、Git/PR 和任务交接续接。
 - 用户于 2026-08-08 临时允许 Supervisor 接手两个卡在批准界面的 Reviewer 工作；仅用于解除本次阻塞。后续继续严守 Supervisor 本职，不把临时接管扩张为常态 Reviewer/PM 实现工作。
+- 当前 Supervisor 在本用户 token 额度允许期间持续推荐最高价值的下一项目并监控活动链；只在关键状态、风险、阻塞和验收节点汇报，不用无变化轮询刷屏。额度耗尽前必须留下真实 Git/GitHub、Role、验证、阻塞和下一推荐交接。
