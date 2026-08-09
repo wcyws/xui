@@ -3,11 +3,12 @@
 - PM：PM02 — Node Inventory, Credentials & Repositories
 - Worker issue：[#101](https://github.com/wcyws/xui/issues/101)
 - PM tracking：[#38](https://github.com/wcyws/xui/issues/38)
-- PR：待推送后创建 Ready PR；不得 merge
-- Worker 状态：实现与最小 focused 验证已完成；文档同步、push、PR 创建待完成
+- PR：[#102](https://github.com/wcyws/xui/pull/102)，OPEN / Ready / CLEAN / MERGEABLE / unmerged；交给 PM 做 fixed-head review/remediation，不得 merge
+- Worker 状态：实现、最小 focused 验证、文档同步、push、PR 创建均已完成；Worker 即将停止
 - Function：`C02-F71 HandleListCredentials(w,r)`，3 points；没有新增 Function、points 或 active call edge
 - Baseline：`cd58d716c02cfebe650699d096796fa54ec9e101` (`origin/main`)
 - Product commit：`bb848edc5998af542707cdee24583ebda5e1cd88` (`feat(pm02): add credential list HTTP handler`)
+- Docs sync commit：`6545dffccfba8d3036aeb66c7603f7a917e3287e` (`docs(pm02): hand off credential list handler`)
 - Branch：`codex/pm02-c02-f71-list-credentials`
 - Worktree：`/home/wcyws/.codex/worktrees/e3ca/xui`
 
@@ -50,4 +51,4 @@ Focused behavior includes success/non-empty list, empty list as `[]`, exact cont
 
 ## Environment and remaining limits
 
-当前用户保留自己的 `HOME=/home/wcyws` 与 `CODEX_HOME=/home/wcyws/.codex`；未借用其他用户的 Codex 状态。`sudo -n` 已按 PM02 live-host 指令复核为成功；本任务无需 privileged mutation。当前正式 Worker 仍只负责本 Function；不得启动下一 Function 或 Reviewer。PR 创建后，PM 负责 fixed-head review/remediation 路由；本 handoff 不声称 route registration、process wiring 或用户可见 REST 闭环完成。
+当前用户保留自己的 `HOME=/home/wcyws` 与 `CODEX_HOME=/home/wcyws/.codex`；未借用其他用户的 Codex 状态。`sudo -n` 已按 PM02 live-host 指令复核为成功；本任务无需 privileged mutation。当前正式 Worker 仍只负责本 Function；不得启动下一 Function 或 Reviewer。PR #102 已交给 PM 做 fixed-head review/remediation；本 handoff 不声称 route registration、process wiring 或用户可见 REST 闭环完成。
