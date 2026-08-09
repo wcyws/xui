@@ -10,6 +10,6 @@ GitHub 证据：PR #98 为 Ready/Open、base `main`、exact head `ecad1053461eef
 
 修复：PR #98 分支已包含最新 PM02 README，但 `main` 上该副本在合并前仍停留在 C04-F09 启动前状态。为避免新 PM 从 `main` 重复启动同一 Function，PM 路由与 GitHub 生命周期现在明确以 `core/STATUS.md` exact head、live PR metadata 和 PR 分支 README 处理 Ready handoff 过渡态；Supervisor 合并后必须确认 README 回到 `main` 并完成回收。未复制 PR #98 的 PM02 改动，避免制造冲突。
 
-未解决风险：本次不验证或批准 PR #98 的产品实现；其 mergeability 当前 GitHub API 返回 `UNKNOWN`，应由 Supervisor 在 fixed-head gate 时刷新并独立判断。模型/reasoning 由正式任务创建参数和委派记录约束，当前线程读取接口不回显运行时 model 字段，因此只能确认配置要求与创建链，不能用该接口二次证明运行时字段。
+未解决风险：本次不验证或批准 PR #98 的产品实现；最终刷新时 GitHub API 返回 `MERGEABLE`，但仍应由 Supervisor 在 fixed-head gate 时独立判断。模型/reasoning 由正式任务创建参数和委派记录约束，当前线程读取接口不回显运行时 model 字段，因此只能确认配置要求与创建链，不能用该接口二次证明运行时字段。
 
 下一步：Supervisor 先处理本 Reviewer 文档 PR，再独立 gate PR #98；不要启动下一 Function，直到 PR #98 的 merge、post-merge 验证和生命周期回收完成。
