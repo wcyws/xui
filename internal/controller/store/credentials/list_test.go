@@ -2,10 +2,14 @@ package credentials_test
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/app"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
@@ -165,5 +169,111 @@ func TestCredentialRepositoryListRepeatedReadsOwnRowsAndCiphertext(t *testing.T)
 	after := snapshotCredentialDB(t, db)
 	if !reflect.DeepEqual(after, before) {
 		t.Fatalf("List() changed database snapshot:\nbefore=%#v\nafter=%#v", before, after)
+	}
+}
+
+func TestCredentialRepositoryListRejectsNilAndCanceledContext(t *testing.T) {
+	db, _ := openCredentialDB(t)
+	defer db.Close()
+	repo := storecredentials.NewRepository(db, nil)
+
+	got, err := repo.List(nil)
+	assertListError(t, err, derrors.CodeInvalid, "context", nil)
+	if got != nil {
+		t.Fatalf("nil-context List() slice = %#v, want nil", got)
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	got, err = repo.List(ctx)
+	assertListError(t, err, storecredentials.CodeCredentialRepoListFailed, "context", context.Canceled)
+	if got != nil {
+		t.Fatalf("canceled List() slice = %#v, want nil", got)
+	}
+}
+
+func TestCredentialRepositoryListMapsUnavailableAndClosedDependencies(t *testing.T) {
+	var nilRepo *storecredentials.Repository
+	got, err := nilRepo.List(context.Background())
+	assertListError(t, err, derrors.CodeUnavailable, "dependencies", nil)
+	if got != nil {
+		t.Fatalf("nil receiver List() slice = %#v, want nil", got)
+	}
+
+	var nilDB *sql.DB
+	got, err = storecredentials.NewRepository(nilDB, nil).List(context.Background())
+	assertListError(t, err, derrors.CodeUnavailable, "dependencies", nil)
+	if got != nil {
+		t.Fatalf("nil DB List() slice = %#v, want nil", got)
+	}
+
+	db, _ := openCredentialDB(t)
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	got, err = storecredentials.NewRepository(db, nil).List(context.Background())
+	assertListError(t, err, storecredentials.CodeCredentialRepoListFailed, "query", nil)
+	if got != nil {
+		t.Fatalf("closed DB List() slice = %#v, want nil", got)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) || domainErr.Err == nil {
+		t.Fatalf("closed DB error = %v, want concrete wrapped cause", err)
+	}
+	if domainErr.Err.Error() != "sql: database is closed" {
+		t.Fatalf("closed DB cause = %q, want %q", domainErr.Err, "sql: database is closed")
+	}
+}
+
+func TestCredentialRepositoryListDiagnosticsDoNotContainCredentialMaterial(t *testing.T) {
+	db, _ := openCredentialDB(t)
+	input := credentials.SSHCredential{
+		ID:              "credential-list-diagnostics",
+		Name:            "list-diagnostic-name",
+		Kind:            credentials.CredentialKindPrivateKey,
+		Username:        "list-diagnostic-user",
+		EncryptedSecret: []byte("list-diagnostic-ciphertext"),
+	}
+	if _, err := storecredentials.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), input); err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	_, err := storecredentials.NewRepository(db, nil).List(context.Background())
+	if err == nil {
+		t.Fatal("closed DB List() error = nil, want failure")
+	}
+	for _, material := range []string{input.ID, input.Name, input.Username, string(input.EncryptedSecret)} {
+		if strings.Contains(err.Error(), material) {
+			t.Fatalf("List() error leaks credential material %q: %q", material, err)
+		}
+	}
+}
+
+func assertListError(t *testing.T, err error, wantCode derrors.Code, wantPhase string, cause error) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("error = nil, want code %q", wantCode)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want *DomainError", err)
+	}
+	if domainErr.Code != wantCode {
+		t.Fatalf("domain code = %q, want %q", domainErr.Code, wantCode)
+	}
+	if domainErr.Op != "storecredentials.Repository.List" {
+		t.Fatalf("domain op = %q, want storecredentials.Repository.List", domainErr.Op)
+	}
+	wantContext := []derrors.KeyValue{
+		{Key: "event", Value: storecredentials.EventCredentialRepoList},
+		{Key: "phase", Value: wantPhase},
+	}
+	if !reflect.DeepEqual(domainErr.Context, wantContext) {
+		t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+	}
+	if cause != nil && !errors.Is(err, cause) {
+		t.Fatalf("error = %v, want cause %v", err, cause)
 	}
 }
