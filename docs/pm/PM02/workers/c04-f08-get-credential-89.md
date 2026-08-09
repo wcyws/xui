@@ -71,4 +71,4 @@ go test -count=1 ./...  PASS
 
 ## GitHub handoff
 
-The Worker will push this branch and open one Ready (not draft), unmerged PR with `Closes #89` and `Tracking #38`. The PR remains on this branch for PM exact-head review and same-PR remediation; no merge claim is made here. Final exact head and PR metadata are authoritative after the PR is created.
+Ready PR [#90](https://github.com/wcyws/xui/pull/90) is OPEN/CLEAN/MERGEABLE/unmerged with `Closes #89` and `Tracking #38`. It remains on this branch for PM exact-head review and same-PR remediation; no merge claim is made here. Final exact head/status are authoritative from PR metadata and `git rev-parse HEAD`.

@@ -104,7 +104,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 状态：C04-F06/C04-F07 已通过 PR #40 合入 `main`；C01-F57 已通过 PR [#76](https://github.com/wcyws/xui/pull/76) 合入 `main`；C01-F58 已通过 PR [#82](https://github.com/wcyws/xui/pull/82) 以 merge commit `f0138b8` 合入 `main`；C04-F04 已通过 PR [#85](https://github.com/wcyws/xui/pull/85) 合入 `main`；C04-F05 已通过 PR [#88](https://github.com/wcyws/xui/pull/88) 合入 `main`，当前基线为 `c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32`。
 - PM tracking：GitHub [#38](https://github.com/wcyws/xui/issues/38) 保持开放；C04-F08 native sub-issue 为 [#89](https://github.com/wcyws/xui/issues/89)，此前 C04-F05/C04-F04/C01-F58 Worker issues #87/#84/#81 已按合并状态关闭。
 - 当前任务：C04-F08 `GetCredential` 已在 Worker 分支实现，RED `f6b3da6`、GREEN `d028afa`；只完成该 Function，没有实现或 fake C02-F73。交接说明见 [`workers/c04-f08-get-credential-89.md`](workers/c04-f08-get-credential-89.md)。
-- Active Worker：C04-F08 Worker 正在准备唯一 Ready PR；Worker issue [#89](https://github.com/wcyws/xui/issues/89)，分支 `codex/pm02-c04-f08-get-credential`，PR 尚待创建，保持未合并。
+- Active Worker：C04-F08 Worker 已提交唯一 Ready PR；Worker issue [#89](https://github.com/wcyws/xui/issues/89)，分支 `codex/pm02-c04-f08-get-credential`，PR [#90](https://github.com/wcyws/xui/pull/90) 保持 Ready/OPEN/CLEAN/MERGEABLE/unmerged，最终 exact head/status 以 PR metadata 与 `git rev-parse HEAD` 为权威来源。
 - 已完成能力：`CredentialKind`/`SSHCredential` persistence entity；version `2001` / `create_ssh_credentials` migration；caller-owned DB + injected `TxRunner` repository；opaque ciphertext 单条参数化 `INSERT ... ON CONFLICT(id) DO NOTHING`、duplicate conflict、输入/返回隔离、UTC RFC3339Nano 同时戳与结构化 error diagnostics。
 - 已落地下游边界：`CredentialRef{ID string}` 与
   `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`。C04-F04
