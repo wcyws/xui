@@ -47,6 +47,8 @@ GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任�
 4. **结束**：PR 合并或关闭后，同一轮更新 Issue/PM 状态并停止对应 Role Session。
 5. **回收**：合并后立即删除远端 head branch。干净的临时 worktree 和已合并本地分支同轮删除；存在未提交内容时禁止强删，必须在 tracking issue 记录文件、负责人和处理条件。
 
+Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，`main` 上该 README 的启动前状态不代表任务可以重新启动。PM/Supervisor 必须用 `core/STATUS.md` 中的 exact head、live PR metadata 和 PR 分支 README 交叉核对；Supervisor 合并后再确认 README 已进入 `main`，并完成 Issue、分支、worktree 和 Role Session 回收。
+
 仓库启用 GitHub `delete_branch_on_merge`。Supervisor 在每批 Zcode 启动前和合并后核对远端分支、Open PR、worktree 与 PM Active Worker，确保不存在无 PR、无 Issue、无负责人或任务已经结束的分支。Dependabot 等自动分支只在对应 PR Open 时保留。
 
 关闭但未合并的 PR 必须先确认唯一提交已被新 PR、Issue 说明或补丁证据接管，再删除分支；禁止用强删掩盖未交接工作。
