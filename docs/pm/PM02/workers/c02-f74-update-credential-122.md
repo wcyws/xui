@@ -10,6 +10,7 @@
 - Baseline: `origin/main@a7cb841804eaddb24b5e2b6fd16742897a5ccf25`
 - Branch: `codex/pm02-c02-f74-update-credential`
 - Product commit: `01f1eb6` (`feat(pm02): add credential update HTTP handler`)
+- Ready PR: [#123](https://github.com/wcyws/xui/pull/123), `OPEN / non-draft / CLEAN / MERGEABLE / unmerged`
 
 ## Delivered
 
@@ -34,5 +35,6 @@ Focused tests cover exact patch/path/context/service-call behavior, unknown-key 
 
 ## Handoff and boundaries
 
-- The required Worker note and PM02 README are the only documentation changes. The sole non-draft Ready PR is created from this branch after the docs sync; PM owns fixed-head Standards/Spec review and any same-branch remediation. Worker does not merge and does not start another Function.
+- The required Worker note and PM02 README are the only documentation changes. PR #123 is the sole non-draft Ready PR and includes `Closes #122` and `Refs #38`; PM owns fixed-head Standards/Spec review and any same-branch remediation. Worker does not merge and does not start another Function.
+- The terminal delivery head is authoritative from live PR metadata and `git rev-parse HEAD` after this final docs sync.
 - No router/process/app registration, SSH invalidation/event source/credential-to-node mapping, C00-F08/C05-F03, repository/schema/migration/codec/projection/common refactor, other CRUD, or adjacent Function was changed.
