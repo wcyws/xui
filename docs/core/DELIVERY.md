@@ -6,14 +6,9 @@
 User
   ↓
 Supervisor（长期、轻量、面向用户）
-  ├─ 协调当前 PM
-  └─ 在需要全局判断时调用 Reviewer
-          ↓
-Reviewer（阶段性拆分/复核，结论后退出）
-          ↓
-PM（一个完整领域的持久工作区）
-          ↓
-Worker（一个函数或最小内聚任务的短会话）
+  ├─ Reviewer（仅在需要全局判断时创建；结论后退出）
+  └─ PM（一个完整领域的持久工作区）
+       └─ Worker（一个函数或最小内聚任务的短会话）
 ```
 
 Reviewer 不是审批流水线。文档负责传递边界和上下文，模型依据实际代码状态做判断。
@@ -31,8 +26,9 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - Zcode 外部分流仅是截至 2026-08-07 的历史执行方式。用户已于 2026-08-08 明确停止 Zcode 参与；除非用户再次明确启用，不得新建 Zcode 任务。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
-- Subagent 是 Session 内辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。
-- Subagent 只能辅助当前 Role 的任务，不能改变 PM ownership、Worker Function IDs 或正式交接层级。
+- “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
+- Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
+- 新建正式 Session 时必须在创建界面选择“完全访问”，启动后由创建者核验真实用户、HOME、cwd/worktree、filesystem/sandbox 与 approval 状态；无法确认完全访问则不启动该 Role。
 - 所有 Role 在各自 Docker/隔离环境中拥有完整开发权限。缺少编译器、运行时、系统包、CLI 或测试依赖时直接使用 root/`sudo -n` 安装并继续，不因普通环境或权限问题询问用户；只需在交接证据中简短记录新增依赖和版本。
 - 用户只与 Supervisor 对话。Reviewer、PM、Worker 不得把工具批准、权限批准、任务批准或实现选择直接交给用户；普通问题自行处理，真正涉及产品方向或授权范围扩张的 blocker 只上报 Supervisor，由 Supervisor 判断是否需要询问用户。
 - 当前开发容器权限充足。下级拿不准的普通执行事项先交 Supervisor；凡 Supervisor 能依据项目规则、实际代码、测试证据或 Reference 判断的，由 Supervisor 直接批准。只有 Supervisor 也无法判断、现有文档与 Reference 均无依据，并且确实需要产品方向或授权扩张裁决时，才询问用户。
@@ -81,8 +77,8 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 
 ### 全局并发规则
 
-- 非 Zcode 场景下，本地新对话总并发最多 2–3 个；Reviewer、PM、Worker 全部计入总数。PM 创建 Worker 前必须由 Supervisor 预留并发槽位，不能在 2–3 个 PM 之上继续叠加 Worker 对话。
-- Supervisor 在上述总额度内安排 PM；Wave 表示依赖阶段，不表示同一 Wave 的全部 PM 必须同时启动。
+- 非 Zcode 场景下，活动正式 Session 总数最多 3 个并包含 Supervisor；Reviewer、PM、Worker 都计入。典型实现链正好是 `Supervisor + 1 PM + 1 Worker`，不得再叠加另一 PM/Reviewer。若没有 Worker，可在确认无路径、契约或依赖冲突时运行 `Supervisor + 2 PM`；某 PM 要创建 Worker 前必须先释放一个正式 Session 槽位。
+- Supervisor 在上述总额度内安排 Role；Wave 表示依赖阶段，不表示同一 Wave 的全部 PM 必须同时启动。Subagent 不能作为绕过正式 Session 上限的替代 Role。
 - PM 默认隔离 owned paths 和状态生命周期；共享 contract 必须只有一个落盘负责人，consumer/reviewer 不并发修改同一文件。
 - 并发前检查 owned paths、共享 contracts、`go.mod`、router、migration 与 provider/consumer 依赖；任何一项存在未解决交集时先冻结最小接口。
 - 每个 PM 仍只维护一个 Active Worker。不同 PM 的 Worker 可以并行，前提是不会修改同一文件或等待彼此尚未定义的契约。

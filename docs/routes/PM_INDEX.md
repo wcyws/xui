@@ -4,6 +4,8 @@ PM 从 `docs/README.md` 到本文件，再到自己的 README；默认不读取�
 
 每个 PM 新任务由 Supervisor 创建独立 Session，固定使用 `gpt-5.6-sol`、reasoning `medium`。PM 为每个 Worker 新任务创建独立 Session，固定使用 `gpt-5.6-luna`、reasoning `max`。
 
+这里的独立 Session 必须通过 Codex 新建任务/Session 流程创建，并在任务列表中独立可见、可恢复；Subagent 或同一会话内辅助 agent 不算正式 PM/Worker。创建者必须选择“完全访问”，并在启动后核验模型、reasoning、真实用户/HOME、cwd/worktree、filesystem/sandbox 与 approval 状态。
+
 ## PM 列表
 
 | PM | 领域范围 | 函数 | 点数 | 建议波次 | Reference |
@@ -44,7 +46,7 @@ PM 从 `docs/README.md` 到本文件，再到自己的 README；默认不读取�
 5. Reference 只围绕具体功能问题使用，结论记录实际 commit、查看文件、采用和拒绝内容。
 6. GitHub PM tracking issue 保存领域进度；Worker issue 默认对应一个 Function ID 或不可拆最小组，PR 必须关联两者并写明完成证据与技术债。
 7. 系统或权限操作需要特权时直接使用 root/`sudo -n`；不要把权限问题扩张成设计任务。
-8. Subagent 不是正式 Role，不受 Role 模型和新 Session 限制；PM 和 Worker 均可在自身任务范围内使用 Subagent，但不能借此改变 ownership。
+8. Subagent 不是正式 Role，不受 Role 模型和新 Session 限制；PM 和 Worker 均可在自身任务范围内使用 Subagent，但不能借此冒充 Worker/PM、绕过新 Session 或并发限制、改变 ownership，或替代正式交接。
 9. PM 默认隔离 owned paths 和状态生命周期。共享 contract 由一个 PM 唯一落盘，其他 PM 作为 reviewer/consumer；当前 Bundle contract 由 PM07 落盘、PM08 评审和消费。
 10. PM 每接收或完成一个 Worker，都必须同步自己的 README/PLAN、tracking issue、Active Worker/branch/PR、已完成能力、阻塞、交接和技术债；Worker 只更新自己的任务文件、实现和交接证据，不改写 PM ownership 或其他 PM 状态。
 11. PM 接受 Worker 完成时必须现场核对 diff、允许路径和验证输出，再更新 README/Issue；没有可复查证据的口头完成不计入进度。

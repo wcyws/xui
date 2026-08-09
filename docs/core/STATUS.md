@@ -4,14 +4,16 @@
 - 更新时间：2026-08-09
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
-- Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
+- Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler 与 PR #95 PM02 Credential repository list 均已合入 `main`；PR #80/#83/#86/#91/#96 Stage Review 已合入且不修改产品代码
-- Active PM：PM02 `C04-F09 ListCredentials` Worker 已交付 Ready PR #98；原 root PM 因其用户 token 额度耗尽退出，当前用户环境的新 PM02 接替会话正在对 fixed head `aa40a8c` 完成 Standards/Spec 与 fresh 验收，tracking #38 保持开放
+- Active PM：无；PM02 `C04-F09 ListCredentials` 已在 PR #98 的 exact head `ecad1053461eef5e0a0b446f4870a928084c0f71` 完成 PM terminal acceptance（Standards/Spec/smells 0/0/0、2/2 threads resolved、全套 fresh gates通过），等待 Supervisor 独立门禁与合并；tracking #38 保持开放
 - Active Reviewer：无；C02-F73 ownership/API/call-edge 冲突已由纯 docs/catalog PR [#91](https://github.com/wcyws/xui/pull/91) 合并解决
-- Active Worker：C04-F09 Worker 已完成 RED/GREEN 与交接并停止；issue #97 在 PR #98 合并前保持开放，不得并发启动相邻 Function
+- Active Worker：无；C04-F09 Worker 与本次额度切换返修均已停止，issue #97 在 PR #98 合并前保持开放，不得并发启动相邻 Function
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
-## 已完成
+## 交付历史与持久证据
+
+本节按时间保留已合并能力、裁决和验证证据，供审计与恢复，不是当前任务入口。当前活动状态和下一步只看文件顶部与“下一步”；详细领域状态回到对应 PM README/Worker note/GitHub Issue/PR，避免新 AI 从历史段落误判当前任务。
 
 - 唯一文档入口和角色路由；
 - 完整、无编号、主题化用户要求文件；
@@ -86,11 +88,11 @@
 
 ## 下一步
 
-1. C04-F09 Ready PR #98 正由接替 PM02 对 fixed head `aa40a8c` 完成两轴评审与 fresh gates；通过后由 Supervisor 独立核验、合并、post-merge 验证并回收 issue/branch/worktree，未通过则只在同一 PR 做最小返修；service契约仍为按 C01-F60 deterministic order读取 entities，并逐项调用现有 C04-F05 `MaskCredential` 得到三字段 `CredentialView`，保持 order/read-only/error，禁止 fake/no-op、entity泄漏、重做 projection或吞并C02-F71；
+1. C04-F09 Ready PR #98 已完成 PM terminal acceptance，最终 exact head 为 `ecad1053461eef5e0a0b446f4870a928084c0f71`；下一步由 Supervisor 独立核验、合并、post-merge 验证并回收 issue/branch/worktree。service契约仍为按 C01-F60 deterministic order读取 entities，并逐项调用现有 C04-F05 `MaskCredential` 得到三字段 `CredentialView`，保持 order/read-only/error，禁止 fake/no-op、entity泄漏、重做 projection或吞并C02-F71；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
-5. 继续保持 Supervisor + 后续 PM + 后续 Worker 的 2–3 个正式 Session 上限，不并发叠加另一条链；
+5. 活动正式 Session 总数最多 3 个并包含 Supervisor；典型链为 `Supervisor + 1 PM + 1 Worker`。正式 Role 必须是独立可见、可恢复的新 Codex Session，Subagent 不得冒充 Role 或绕过上限；
 6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
 
 ## 真实未完成项

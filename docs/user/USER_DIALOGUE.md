@@ -849,7 +849,7 @@ XUI 仍需维护自己的状态和恢复计划。
 
 - 项目开发和系统操作默认以 root 身份执行；每个 Agent 仍使用自己的隔离环境、工作区或会话，不因普通权限设计反复停滞。
 - 在破坏性命令、凭据和外部系统写入方面仍须先确认精确目标；root 身份用于减少环境摩擦，不代表扩大任务授权范围。
-- 当 PM 之间没有共享契约、同一文件或直接依赖冲突时，Supervisor 可以并发启动 2–3 个 PM；存在强耦合时先确定 provider/consumer 契约再并发。
+- 活动正式 Session 总数最多 3 个并包含 Supervisor；典型实现链是 `Supervisor + 1 PM + 1 Worker`。只有无 Worker且 PM 之间没有共享契约、同一文件或直接依赖冲突时，才可运行 `Supervisor + 2 PM`；任一 PM 创建 Worker 前先释放槽位，存在强耦合时先确定 provider/consumer 契约。
 - GitHub 是正式协作和审计平台。仓库名为 `xui`；使用 Issue 保存功能任务、Function IDs、依赖和完成证据，使用分支和 PR 保存代码审查及变更历史。
 - PM 子包与 GitHub Issue 必须可互相定位；PR 应关联 Issue/Function IDs，并说明验证证据、未完成项和技术债。GitHub 审计用于提高可追溯性，不能演变成新的硬 Gate。
 
@@ -961,3 +961,9 @@ XUI 仍需维护自己的状态和恢复计划。
 用户新增要求：所有 Role 必须严格遵守项目文档和角色路由，并阶段性整理各自权属文档。文档可以压缩和去重，但不得丢失用户要求、产品事实、架构裁决、职责边界、Function/接口关系、验证证据、Git/GitHub 状态、阻塞、技术债或下游交接；必须保持高可读性和清晰路由，使新 AI 能从唯一入口快速找到权威信息、恢复任务且不发生偏移。Supervisor 对全局文档一致性、路由质量和防漂移负首要责任。
 
 执行解释：整理不是删除历史事实或把权威内容压成无法复核的结论。Role 应把当前状态与历史证据分层、合并重复表述、修正过期状态并保留可定位链接；发现入口重复、路由断裂、权威来源冲突、摘要过期或文档与真实 Git/GitHub 不一致时，应在本 Role 权属内及时修复，跨 Role 冲突上报 Supervisor，必要时由 Supervisor 创建阶段性 Reviewer Session 系统收敛。
+
+## 2026-08-09 正式 Session 载体纠正
+
+用户纠正：Reviewer、PM、Worker 必须分别使用新的正式 Session，并继续严格限制模型和 reasoning；不能因为 subagent 可以指定同样模型，就把 subagent 当作正式 Role。当前在途 agent 返回后，Supervisor 必须系统重读和整理文档，避免遗漏信息。
+
+执行解释：“正式 Session”必须通过 Codex 新建任务/Session 流程创建，在任务列表中独立可见、可恢复，并按层级由 Supervisor 创建 Reviewer/PM、PM 创建 Worker；创建时选择“完全访问”，启动后核验模型、reasoning、用户/HOME、cwd/worktree 和权限。Subagent 只可辅助父 Session 已有任务，不得冒充正式 Role、绕过并发上限或替代 Role ownership 与持久交接。本次错误创建的 subagent 链只允许收完既有 PR #98，不得扩展下一任务；之后严格恢复正式 Session 链。

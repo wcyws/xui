@@ -31,7 +31,7 @@ PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 
 - PR 标题包含 PM 和 Function ID，例如 `[PM05][C10-F01] build VLESS inbound IR`。
 - PR 必须关联 Worker issue，并链接 PM tracking issue。
 - PR 描述写明变更、原因、完成证据、已知限制、临时变通和技术债。
-- PM 负责本领域普通 PR review 和合并；跨 PM 契约变更同时通知 provider/consumer PM。
+- PM 负责本领域普通 PR review、返修闭环和 Ready handoff；Supervisor 在独立核验后负责合并与生命周期回收。跨 PM 契约变更同时通知 provider/consumer PM。
 - Reviewer 只处理 ownership、共享架构、Wave 或全局契约冲突，不审批普通 PR。
 - 纯评审只在目标 PR 提交 Review/Comment，不创建分支。Reviewer 只有在确实产生必须合入主线的文档或修复时才创建分支，并必须同时创建对应 PR。
 
@@ -61,7 +61,7 @@ GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任�
 
 ## Supervisor 视图
 
-Supervisor 主要查看 Milestone、PM tracking issue、阻塞和跨 PM 契约 PR，不读取逐函数日志。无共享路径、未冻结契约或直接依赖冲突时，可同时运行 2–3 个 PM。
+Supervisor 主要查看 Milestone、PM tracking issue、阻塞和跨 PM 契约 PR，不读取逐函数日志。活动正式 Session 总数最多 3 个并包含 Supervisor；典型实现链是 `Supervisor + 1 PM + 1 Worker`。只有在没有 Worker且路径、契约、依赖均无冲突时，才可运行 `Supervisor + 2 PM`。
 
 Supervisor 每次检查进度时至少交叉核对：PM README/PLAN 状态、tracking issue、关联 PR diff、Function IDs、验证命令或运行证据。Issue 被关闭但代码未合并、PR 已合并但调用方未接入、只有自报百分比，均不视为能力完成。
 

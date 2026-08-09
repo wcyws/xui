@@ -14,7 +14,7 @@ These rules apply only to XUI and remain fixed until the user explicitly changes
 - PM: `gpt-5.6-sol`, reasoning `medium`; Supervisor creates a fresh session for every PM task.
 - Worker: `gpt-5.6-luna`, reasoning `max`; its PM creates a fresh session for every Worker task.
 
-A subagent is not a formal XUI role. Subagents are not constrained by the role model/session matrix, and Workers may use their own subagents. Subagents must remain within the parent role's assigned scope and cannot change ownership or replace durable handoff records.
+A formal session is an independently visible and resumable Codex task/session created through the product's new-task/session flow. A spawned subagent, an in-session helper, or a model switch is not a formal XUI role session. Subagents are not constrained by the role model/session matrix, and Workers may use their own subagents, but they must remain within the parent role's assigned scope and cannot impersonate Reviewer/PM/Worker, bypass session/concurrency rules, change ownership, or replace durable handoff records.
 
 ## Authority
 
@@ -32,14 +32,9 @@ Start at `docs/README.md`. Do not recursively read all documentation.
 User
   ↓
 Supervisor — persistent, lightweight, user-facing
-  ├─ coordinates active PMs
-  └─ invokes Reviewer when global analysis is useful
-        ↓
-Reviewer — independent, temporary, global-analysis role
-        ↓
-PM — one bounded domain workspace
-        ↓
-Worker — one function or minimal cohesive task
+  ├─ Reviewer — independent, temporary, global-analysis role
+  └─ PM — one bounded domain workspace
+       └─ Worker — one function or minimal cohesive task
 ```
 
 Reviewer is not a permanent approval layer and is not duplicated inside every PM. PM performs normal Worker review.
@@ -61,7 +56,7 @@ Responsibilities:
 - invoke Reviewer for global decomposition, ownership conflicts, Reference selection, wave changes, or final convergence;
 - coordinate PMs at capability level, not function-log level.
 - record every important user addition or correction in the full dialogue, reminder, and status during the same turn;
-- run 2-3 PMs concurrently only when owned paths, shared contracts, and direct dependencies do not conflict;
+- keep at most three active formal sessions including Supervisor; the normal implementation chain is Supervisor + one PM + one Worker, while Supervisor + two PMs is allowed only before either PM creates a Worker and only when paths/contracts/dependencies do not conflict;
 - use GitHub milestones and PM tracking issues for high-level progress without following every function log.
 
 Do not load all function contracts, study every reference repository, or manage Workers directly.

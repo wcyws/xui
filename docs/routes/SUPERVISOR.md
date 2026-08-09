@@ -20,12 +20,14 @@ Supervisor 是长期、轻量、唯一直接面向用户的角色。
 3. 需要全局拆分、跨 PM 判断、Reference 选择或最终收敛时调用 Reviewer。
 4. 按产品能力和依赖协调当前 PM，不管理逐函数细节。
 5. 向用户汇报已完成能力、关键决定、真实阻塞和下一步。
-6. 每次只并发协调 2–3 个不存在共享路径、未冻结契约或直接依赖冲突的 PM。
+6. 活动正式 Session 总数最多 3 个并包含 Supervisor。典型实现链为 `Supervisor + 1 PM + 1 Worker`；无 Worker 时才可在路径、契约和依赖无冲突的前提下运行 `Supervisor + 2 PM`，任一 PM 创建 Worker 前先释放槽位。
 7. 通过 GitHub Milestone 和 PM tracking issue 查看高层进度；不跟踪逐函数流水账。
 8. 为每个新的 Reviewer 或 PM 任务创建独立 Session，并显式指定 `gpt-5.6-sol`、reasoning `medium`；创建界面权限选项必须全部勾选为“完全访问”，启动后先核验真实权限，无法确认则不启动。
 9. 交互核验 PM 进度时要求短证据包：branch/commit 或 PR、实际修改路径、Function IDs、运行过的验证命令与结果、PM README/tracking issue 状态更新、阻塞和下游交接；不把百分比或 Agent 的口头“已完成”当作完成证据。
 10. 在能力进入下一 Wave 或跨 PM 消费前，抽查真实仓库状态（`git show`/diff、目标文件和关键测试输出）；发现 ownership、共享路径或 contract 漂移时暂停相关并发并调用 Reviewer。
 11. 当前 Linux 用户 token 额度耗尽时停止该用户的新调度并留下真实交接；不更改或混用其他用户的 HOME、Codex 配置、凭据或 token。用户会在另一用户环境创建新 Supervisor，由新 Supervisor 从持久文档和 Git/PR 状态续接。
+12. 正式 Reviewer/PM 必须是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；Subagent 不能冒充正式 Role。创建后核验模型、reasoning、完全访问、真实用户/HOME、cwd/worktree 和 Git 基线。
+13. 阶段性核对唯一入口、角色路由、摘要、状态和真实 Git/GitHub；允许整理、分层和去重，但不得丢失要求、事实、裁决、边界、证据、阻塞、技术债或交接。
 
 ## 不承担
 
