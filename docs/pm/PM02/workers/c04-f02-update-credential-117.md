@@ -6,6 +6,7 @@
 - Baseline: `origin/main@23c91ca3f4df56354c2f1d7dfd628d5c6c567218`
 - Branch: `codex/pm02-c04-f02-update-credential`
 - Product commit: `96a60cd4bb8599d28e4bd55f33c1d6e1949ea1ad`
+- Ready PR: [#118](https://github.com/wcyws/xui/pull/118), `OPEN / non-draft / CLEAN / MERGEABLE`
 
 ## Delivered
 
@@ -22,6 +23,6 @@ Focused tests cover representative single/combined patches, copied ciphertext an
 
 ## Handoff and limitations
 
-- PM owns fixed-head Standards/Spec review, any remediation routing, and acceptance; Worker does not merge and stops after the single Ready PR.
+- PM owns fixed-head Standards/Spec review, any remediation routing, and acceptance; Worker does not merge and stops after the single Ready PR. PR #118 is the sole handoff; its live PR metadata is authoritative for the terminal head.
 - SSH invalidation, credential event source, credential-to-node mapping, C00-F08, C05-F03, C02-F74, HTTP/router/process, repository/schema/migration/codec behavior, other CRUD, and shared catalogs remain out of scope.
 - Until the later event-source/C00-F08/C05-F03 integration exists, already-pooled SSH connections may remain alive through their normal lifecycle; this service does not fake or directly call SSH pool invalidation.
