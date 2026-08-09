@@ -19,7 +19,7 @@
 - 四角色 Skill；
 - 18 个领域 PM 工作包；
 - 541 个 Function ID 唯一 ownership；
-- 644 条活动调用边（原始 source 641 条保持不可变；active 删除 1 条与 canonical GET path 冲突的 C02-F73→C02-F02，并保留另增的 4 条 N00-F01 生产编排边）；
+- 645 条活动调用边（原始 source 641 条保持不可变；active 删除 1 条与 canonical GET path 冲突的 C02-F73→C02-F02，并保留另增的 4 条 N00-F01 生产编排边与 1 条 C04-F09→C04-F05 真实 projection 边）；
 - Wave 和端到端产品链；
 - 7 个 Reference 的功能映射和 Manifest；
 - 原始 v2.0 规划逐文件保全；
@@ -79,12 +79,13 @@
 - Stage Reviewer 已通过 PR #91 以 merge commit `61b308c` 裁决 C02-F73 的真实 ownership/API/call-edge 冲突：active owner 维持 PM02；canonical `GET /api/v1/credentials/{id}` 只通过 Go 1.25 `r.PathValue("id")` 提供 logical `credential_id`，不得制造 GET body或 fake/no-op DecodeJSON，因此 active `C02-F73→C02-F02` 删除，直接 callees 精确为 C04-F08/C02-F03。source planning 641 edges与22/22/23 hashes不变；active总量精确为541 Functions/1598 points/644 edges。最终 Standards/Spec 0/0，Supervisor 合并后全仓 vet/测试通过；C02-F73 现可启动，router/process仍是后续未完成项。
 - PM02 `C02-F73` 已通过 PR #93 以 merge commit `5757fb5` 合入 `main`：isolated credential GET handler只取 `r.PathValue("id")` 与原 request context，精确调用现有 C04-F08 reader并经 C02-F03 context-aware serializer输出三字段 `CredentialView`；不读body/query，不越过service访问repository，不注册router/process。reader与writer双cause、nil/typed-nil、取消、request-id、稳定错误映射、replay/read-only及真实Create→reopen→handler证据均覆盖。PM首审1项状态P2与Supervisor追加2项P3 smell均由同一Worker修复，3/3 threads resolved，最终 Standards/Spec/smells 0/0/0。Supervisor exact-head通过focused×100、race、22/22、23 hash、541/1598/644、全仓vet/测试及合并后全仓vet/测试；Issue #92已关闭，router/process与其余credential CRUD仍未完成。
 - PM02 `C01-F60` 已通过 PR #95 以 merge commit `328d539` 合入 `main`：`CredentialRepo.List(ctx)` 使用固定七列无参数查询并按ID升序返回既有entity，empty为非nil空slice，opaque ciphertext逐项独立，RFC3339Nano timestamps转UTC；caller-owned DB、无tx/write/migration/lifecycle，nil/cancel/closed/query/scan/iteration/timestamp failure均保持stable diagnostics/cause且无partial rows。真实Create多条→close/reopen→List与controlled driver覆盖完整边界。PM首审2项docs P2、Supervisor overlap P2及后续thread-count/chronology漂移均由同一Worker修复，live 3/3 threads resolved；最终 Standards/Spec 0/0。Supervisor exact-head通过focused×100、race、22/22、23 hash、541/1598/644、全仓vet/测试及合并后全仓vet/测试；Issue #94已关闭，C04-F09/C02-F71仍未完成。
+- Stage Reviewer 已裁决 C04-F09 的真实 entity→view/provider 冲突：C01-F60 按 deterministic ID order 返回 `[]SSHCredential` entities，而 C04-F09/C02-F71 要求 masked `[]CredentialView`；唯一现有 projection 是 C04-F05 `MaskCredential`。active catalog 因此新增 direct `C04-F09→C04-F05` 并同步双方 caller/callee lists，active edges 644→645；source planning 641 edges及22/22/23 hashes保持不变。冻结实现边界仅为按 repository 顺序逐项调用现有 pure projection，保持 order/read-only/error，不得返回或复制 entity projection，也不得暴露 ID、username、ciphertext/secret、createdAt。本次 Reviewer 因真实 catalog/provider 矛盾介入，不形成逐 Function gate。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. C01-F60 已合并；下一步只启动一个阶段性 Reviewer核对 C04-F09 ListCredentials 的 entity→CredentialView projection 与 active call edge（当前缺 C04-F05 MaskCredential）是否需要全局catalog裁决，禁止Worker用fake/no-op或泄漏entity绕过；
+1. 本 Stage Review 发布后，C04-F09 可由 Supervisor/PM 按普通流程启动；service按 C01-F60 deterministic order读取 entities，并逐项调用现有 C04-F05 `MaskCredential` 得到三字段 `CredentialView`，保持 order/read-only/error，禁止 fake/no-op、entity泄漏或重做 projection；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
