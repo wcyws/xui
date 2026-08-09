@@ -379,6 +379,138 @@ func TestHandleListCredentialsRepeatsReadOnly(t *testing.T) {
 	}
 }
 
+func TestHandleCreateCredentialSuccessForPasswordAndPrivateKey(t *testing.T) {
+	tests := []struct {
+		name      string
+		body      string
+		input     domaincredentials.CreateCredentialInput
+		view      domaincredentials.CredentialView
+		requestID string
+	}{
+		{
+			name: "password",
+			body: `{"name":"password display","type":"password","username":"root","secret":"password-material"}`,
+			input: domaincredentials.CreateCredentialInput{
+				Name: "password display", Type: domaincredentials.CredentialKindPassword,
+				Username: "root", Secret: []byte("password-material"),
+			},
+			view: domaincredentials.CredentialView{
+				Name: "password display", Type: domaincredentials.CredentialKindPassword,
+				UpdatedAt: time.Date(2026, time.August, 9, 14, 0, 0, 0, time.UTC),
+			},
+			requestID: "create-password-request",
+		},
+		{
+			name: "private key",
+			body: `{"name":"private key display","type":"private_key","username":"deployer","secret":"-----BEGIN PRIVATE KEY-----\nkey-material\n-----END PRIVATE KEY-----"}`,
+			input: domaincredentials.CreateCredentialInput{
+				Name: "private key display", Type: domaincredentials.CredentialKindPrivateKey,
+				Username: "deployer", Secret: []byte("-----BEGIN PRIVATE KEY-----\nkey-material\n-----END PRIVATE KEY-----"),
+			},
+			view: domaincredentials.CredentialView{
+				Name: "private key display", Type: domaincredentials.CredentialKindPrivateKey,
+				UpdatedAt: time.Date(2026, time.August, 9, 14, 1, 0, 0, time.UTC),
+			},
+			requestID: "create-private-key-request",
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := common.WithRequestID(context.WithValue(context.Background(), createContextKey{}, tc.name), tc.requestID)
+			creator := &recordingCredentialCreator{view: tc.view}
+			h := httpcredentials.NewCreateHandler(creator)
+			req := httptest.NewRequest(http.MethodPost, "/api/v1/credentials", strings.NewReader(tc.body)).WithContext(ctx)
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleCreateCredential(rec, req); err != nil {
+				t.Fatalf("HandleCreateCredential() error = %v", err)
+			}
+			if creator.calls != 1 {
+				t.Fatalf("service calls = %d, want 1", creator.calls)
+			}
+			if creator.ctx != ctx {
+				t.Fatalf("service context = %p, want exact context %p", creator.ctx, ctx)
+			}
+			if !reflect.DeepEqual(creator.input, tc.input) {
+				t.Fatalf("service input = %#v, want %#v", creator.input, tc.input)
+			}
+			assertCreateSuccessEnvelope(t, rec, tc.view, tc.input.Username, string(tc.input.Secret))
+		})
+	}
+}
+
+func TestHandleCreateCredentialBadJSONDoesNotCallService(t *testing.T) {
+	creator := &recordingCredentialCreator{}
+	h := httpcredentials.NewCreateHandler(creator)
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/credentials", strings.NewReader(`{"name":`))
+	rec := httptest.NewRecorder()
+
+	err := h.HandleCreateCredential(rec, req)
+	if err == nil {
+		t.Fatal("HandleCreateCredential() error = nil, want bad JSON error")
+	}
+	if creator.calls != 0 {
+		t.Fatalf("service calls = %d, want 0 after decode failure", creator.calls)
+	}
+	assertHandlerErrorEnvelope(t, rec, http.StatusBadRequest, "API_BAD_JSON")
+	assertNoCredentialSecrets(t, rec.Body.String(), "password-material", "private-key-material")
+}
+
+func TestHandleCreateCredentialMapsServiceErrorsAndCallsOnce(t *testing.T) {
+	tests := []struct {
+		name       string
+		err        error
+		wantStatus int
+		wantCode   string
+	}{
+		{
+			name:       "validation",
+			err:        derrors.Invalid("credential input is invalid", "credentials.CredentialCreator.CreateCredential"),
+			wantStatus: http.StatusBadRequest,
+			wantCode:   "INVALID_ARGUMENT",
+		},
+		{
+			name:       "service failure",
+			err:        errors.New("credential create service sentinel"),
+			wantStatus: http.StatusInternalServerError,
+			wantCode:   "INTERNAL_ERROR",
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			creator := &recordingCredentialCreator{err: tc.err}
+			h := httpcredentials.NewCreateHandler(creator)
+			req := httptest.NewRequest(http.MethodPost, "/api/v1/credentials", strings.NewReader(`{"name":"create","type":"password","username":"root","secret":"secret-value"}`))
+			rec := httptest.NewRecorder()
+
+			gotErr := h.HandleCreateCredential(rec, req)
+			if gotErr != tc.err {
+				t.Fatalf("HandleCreateCredential() error = %p/%v, want exact service cause %p/%v", gotErr, gotErr, tc.err, tc.err)
+			}
+			if creator.calls != 1 {
+				t.Fatalf("service calls = %d, want 1", creator.calls)
+			}
+			assertHandlerErrorEnvelope(t, rec, tc.wantStatus, tc.wantCode)
+			assertNoCredentialSecrets(t, rec.Body.String(), "secret-value", "root")
+		})
+	}
+}
+
+func TestHandleCreateCredentialPreservesServiceAndWriterCauses(t *testing.T) {
+	serviceCause := errors.New("credential create service sentinel")
+	h := httpcredentials.NewCreateHandler(&recordingCredentialCreator{err: serviceCause})
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/credentials", strings.NewReader(`{"name":"create","type":"password","username":"root","secret":"secret-value"}`))
+
+	err := h.HandleCreateCredential(&brokenResponseWriter{}, req)
+	if !errors.Is(err, serviceCause) {
+		t.Fatalf("error = %v, want service cause %v", err, serviceCause)
+	}
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("error = %v, want writer cause %v", err, io.ErrClosedPipe)
+	}
+}
+
 type recordingCredentialReader struct {
 	view  domaincredentials.CredentialView
 	err   error
@@ -411,6 +543,24 @@ func (r *recordingCredentialListReader) ListCredentials(ctx context.Context) ([]
 		return nil, r.err
 	}
 	return r.views, nil
+}
+
+type recordingCredentialCreator struct {
+	view  domaincredentials.CredentialView
+	err   error
+	calls int
+	ctx   context.Context
+	input domaincredentials.CreateCredentialInput
+}
+
+func (c *recordingCredentialCreator) CreateCredential(ctx context.Context, input domaincredentials.CreateCredentialInput) (domaincredentials.CredentialView, error) {
+	c.calls++
+	c.ctx = ctx
+	c.input = input
+	if c.err != nil {
+		return domaincredentials.CredentialView{}, c.err
+	}
+	return c.view, nil
 }
 
 type panicBody struct{}
@@ -570,6 +720,42 @@ func assertHandlerListSuccessEnvelope(t *testing.T, rec *httptest.ResponseRecord
 	}
 }
 
+func assertCreateSuccessEnvelope(t *testing.T, rec *httptest.ResponseRecorder, want domaincredentials.CredentialView, forbidden ...string) {
+	t.Helper()
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+	var envelope map[string]json.RawMessage
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode create success envelope: %v; body=%s", err, rec.Body.String())
+	}
+	if got := sortedHandlerKeys(envelope); !reflect.DeepEqual(got, []string{"data", "ok", "request_id"}) {
+		t.Fatalf("envelope keys = %v, want [data ok request_id]", got)
+	}
+	var ok bool
+	if err := json.Unmarshal(envelope["ok"], &ok); err != nil || !ok {
+		t.Fatalf("envelope ok = %v, decode error = %v", ok, err)
+	}
+	var data map[string]json.RawMessage
+	if err := json.Unmarshal(envelope["data"], &data); err != nil {
+		t.Fatalf("decode create data: %v", err)
+	}
+	if got := sortedHandlerKeys(data); !reflect.DeepEqual(got, []string{"name", "type", "updated_at"}) {
+		t.Fatalf("create data keys = %v, want [name type updated_at]", got)
+	}
+	var got domaincredentials.CredentialView
+	if err := json.Unmarshal(envelope["data"], &got); err != nil {
+		t.Fatalf("decode create view: %v", err)
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("create data = %#v, want %#v", got, want)
+	}
+	if requestID := string(envelope["request_id"]); requestID == `""` || requestID == "null" {
+		t.Fatalf("request_id = %s, want non-empty", requestID)
+	}
+	assertNoCredentialSecrets(t, rec.Body.String(), append([]string{`"id"`, `"username"`, `"secret"`, `"ciphertext"`, `"encrypted_secret"`, `"created_at"`}, forbidden...)...)
+}
+
 func assertNoCredentialSecrets(t *testing.T, body string, forbidden ...string) {
 	t.Helper()
 	for _, value := range append([]string{`"id"`, `"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`}, forbidden...) {
@@ -591,3 +777,4 @@ func sortedHandlerKeys(values map[string]json.RawMessage) []string {
 var _ http.Handler = (*httpcredentials.Handler)(nil)
 
 type listContextKey struct{}
+type createContextKey struct{}
