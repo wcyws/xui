@@ -251,6 +251,113 @@ func TestCredentialRepositoryListDiagnosticsDoNotContainCredentialMaterial(t *te
 	}
 }
 
+func TestCredentialRepositoryListScanFailureReturnsNoPartialRows(t *testing.T) {
+	db, _ := openCredentialDB(t)
+	defer db.Close()
+	creator := storecredentials.NewRepository(db, storecore.NewTransactor(db))
+	inputs := []credentials.SSHCredential{
+		{
+			ID:              "credential-list-scan-a",
+			Name:            "scan-a",
+			Kind:            credentials.CredentialKindPassword,
+			Username:        "root-a",
+			EncryptedSecret: []byte("opaque-scan-a"),
+		},
+		{
+			ID:              "credential-list-scan-z",
+			Name:            "scan-z",
+			Kind:            credentials.CredentialKindPrivateKey,
+			Username:        "root-z",
+			EncryptedSecret: []byte("opaque-scan-z"),
+		},
+	}
+	for _, input := range inputs {
+		if _, err := creator.Create(context.Background(), input); err != nil {
+			t.Fatalf("Create(%q) error = %v", input.ID, err)
+		}
+	}
+	if _, err := db.Exec("ALTER TABLE ssh_credentials RENAME TO ssh_credentials_rows"); err != nil {
+		t.Fatalf("scan failure fixture rename: %v", err)
+	}
+	if _, err := db.Exec("CREATE VIEW ssh_credentials AS SELECT id, CASE WHEN id = 'credential-list-scan-z' THEN NULL ELSE name END AS name, kind, username, encrypted_secret, created_at, updated_at FROM ssh_credentials_rows"); err != nil {
+		t.Fatalf("scan failure fixture view: %v", err)
+	}
+	before := snapshotCredentialDB(t, db)
+
+	got, err := storecredentials.NewRepository(db, nil).List(context.Background())
+	assertListError(t, err, storecredentials.CodeCredentialRepoListFailed, "scan", nil)
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) || domainErr.Err == nil {
+		t.Fatalf("scan error = %v, want concrete wrapped cause", err)
+	}
+	if !strings.Contains(domainErr.Err.Error(), "converting NULL to string is unsupported") {
+		t.Fatalf("scan cause = %q, want conversion diagnostic", domainErr.Err)
+	}
+	if got != nil {
+		t.Fatalf("scan failure List() slice = %#v, want nil/no partial rows", got)
+	}
+	after := snapshotCredentialDB(t, db)
+	if !reflect.DeepEqual(after, before) {
+		t.Fatalf("List() scan failure changed database snapshot:\nbefore=%#v\nafter=%#v", before, after)
+	}
+}
+
+func TestCredentialRepositoryListTimestampFailuresPreserveParseCauseAndNoPartialRows(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		column string
+		phase  string
+	}{
+		{name: "created", column: "created_at", phase: "parse_created_at"},
+		{name: "updated", column: "updated_at", phase: "parse_updated_at"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			db, _ := openCredentialDB(t)
+			defer db.Close()
+			creator := storecredentials.NewRepository(db, storecore.NewTransactor(db))
+			inputs := []credentials.SSHCredential{
+				{
+					ID:              "credential-list-parse-a",
+					Name:            "parse-a",
+					Kind:            credentials.CredentialKindPassword,
+					Username:        "root-a",
+					EncryptedSecret: []byte("opaque-parse-a"),
+				},
+				{
+					ID:              "credential-list-parse-z",
+					Name:            "parse-z",
+					Kind:            credentials.CredentialKindPrivateKey,
+					Username:        "root-z",
+					EncryptedSecret: []byte("opaque-parse-z"),
+				},
+			}
+			for _, input := range inputs {
+				if _, err := creator.Create(context.Background(), input); err != nil {
+					t.Fatalf("Create(%q) error = %v", input.ID, err)
+				}
+			}
+			if _, err := db.Exec("UPDATE ssh_credentials SET "+tc.column+" = ? WHERE id = ?", "not-a-rfc3339-timestamp", inputs[1].ID); err != nil {
+				t.Fatalf("malformed timestamp fixture: %v", err)
+			}
+			before := snapshotCredentialDB(t, db)
+
+			got, err := storecredentials.NewRepository(db, nil).List(context.Background())
+			assertListError(t, err, storecredentials.CodeCredentialRepoListFailed, tc.phase, nil)
+			var parseErr *time.ParseError
+			if !errors.As(err, &parseErr) {
+				t.Fatalf("timestamp error = %v, want *time.ParseError cause", err)
+			}
+			if got != nil {
+				t.Fatalf("timestamp failure List() slice = %#v, want nil/no partial rows", got)
+			}
+			after := snapshotCredentialDB(t, db)
+			if !reflect.DeepEqual(after, before) {
+				t.Fatalf("List() timestamp failure changed database snapshot:\nbefore=%#v\nafter=%#v", before, after)
+			}
+		})
+	}
+}
+
 func assertListError(t *testing.T, err error, wantCode derrors.Code, wantPhase string, cause error) {
 	t.Helper()
 	if err == nil {
