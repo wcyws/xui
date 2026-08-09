@@ -6,9 +6,9 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update 与 PR #118 PM02 UpdateCredential service 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116 Stage Review 已合入且不修改产品代码
-- Active PM：无；C04-F02 PM task `019fe620-8217-7741-8f0b-74b41d242902` 已归档，tracking #38 保持开放
-- Active Reviewer：C02-F74 contract Reviewer task `019fe64f-7d21-7a90-96aa-4558fd76056c`，issue #120，Ready PR #121，branch `codex/reviewer-c02-f74-contract`；已从 merged C04-F02 与既有 credential handlers 冻结唯一 `CredentialView`、optional patch DTO、path/context/call/error boundary，等待 Supervisor merge，未创建 PM/Worker
-- Active Worker：无；C04-F02 Worker task `019fe635-73ba-7ff3-8d27-ce57e313c0cb` 已归档，产品/收口分支与临时 worktree 均已回收
+- Active PM：PM02 task `019fe656-016a-7ac2-bc3c-5d3df9ef989f` 已完成 C02-F74 fixed-head review并交付 Ready PR #123 exact head `6f8aefce0a9b21393b7d807bcaa4600a0b885967`；Standards/Spec/smells 0/0/0，等待 Supervisor gate/merge，tracking #38 保持开放
+- Active Reviewer：无；C02-F74 contract Reviewer task `019fe64f-7d21-7a90-96aa-4558fd76056c`、issue #120 与 PR #121 已完成并归档/关闭/合并，合同见 `REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md`
+- Active Worker：C02-F74 Worker task `019fe658-af73-7592-9201-8be60359d9f4` 已停止/idle，issue #122 与唯一 Ready PR #123 等待 Supervisor；分支/worktree 在合并前保留，不启动下一 Function
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 交付历史与持久证据
@@ -98,7 +98,7 @@
 
 ## 下一步
 
-1. C02-F74 formal Reviewer 已在 issue #120、Ready PR #121 与 `REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md` 冻结唯一 `CredentialView`、optional pointer patch DTO、path-only ID、exact context、一次 C04-F02 调用与既有 serializer/error boundary；等待 Supervisor 合并。合并后再创建一个新 PM02 Session和唯一 C02-F74 Worker，不提前吞并 SSH invalidation/event-source、router/process或其他 CRUD；
+1. C02-F74 Ready PR #123 exact head `6f8aefce0a9b21393b7d807bcaa4600a0b885967` 已完成 PM fixed-head 0/0/0 review与单次 focused PASS，等待 Supervisor 独立最小 gate/merge/lifecycle recovery；不提前吞并 SSH invalidation/event-source、router/process或其他 CRUD；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
