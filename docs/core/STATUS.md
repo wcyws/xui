@@ -7,7 +7,7 @@
 - Git：本轮建立本地 `main` baseline 并推送 GitHub；以 `git log -1` 为实际 commit 证据
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get 与 PR #85 PM02 ResolveAuth 均已合入 `main`；PR #80/#83 Stage Review 已合入且不修改产品代码
 - Active PM：无；PM02 `C04-F04` 已完成，tracking #38 保持开放但不自动启动相邻 Function
-- Active Reviewer：无；本轮 Stage Reviewer 只为解决 PM02→PM00 `CredentialView` ownership/ID whitelist的真实跨 PM/API歧义而冻结 `C04-F05 MaskCredential`，PR #86 等待 Supervisor复核/合并；未启动 PM/Worker，且不建立逐 Function Reviewer gate
+- Active Reviewer：无；本轮 Stage Reviewer 只为解决 PM02→PM00 `CredentialView` ownership/ID whitelist的真实跨 PM/API歧义而冻结 `C04-F05 MaskCredential`，只文档 Ready PR #86 等待 Supervisor复核/合并；未启动 PM/Worker，且不建立逐 Function Reviewer gate
 - Active Worker：无；C04-F04 Worker issue #84 已由 PR #85 合并自动关闭
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -78,7 +78,7 @@
 
 ## 下一步
 
-1. Supervisor 已选择 Stage Reviewer 的 advisory candidate，并以 PR #86 发布 cross-PM/API contract；合入后由 Supervisor 启动一条 PM02/C04-F05 Worker链，不自动启动 C04-F08，后续普通 PM任务无需 Reviewer批准；
+1. Supervisor 已选择 Stage Reviewer 的 advisory candidate，PR #86 载明 cross-PM/API contract且合并将发布该 durable contract；合入后由 Supervisor 启动一条 PM02/C04-F05 Worker链，不自动启动 C04-F08，后续普通 PM任务无需 Reviewer批准；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
