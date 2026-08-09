@@ -6,6 +6,7 @@
 - PR：[#93](https://github.com/wcyws/xui/pull/93)，OPEN / Ready / CLEAN / MERGEABLE / unmerged；等待 Supervisor 处理
 - Worker 状态：已停止；Worker issue #92 与 PM tracking #38 保持开放
 - Review chronology：初始 fixed head `e53d8ad` 为 Standards 1 P2 / Spec 0；同一 PR docs-only remediation `4fc6348`；terminal review 为 Standards 0 / Spec 0，native thread 1/1 已回复并 resolved
+- Supervisor P3 round：exact head `062fc13` 发现 2 项 Standards P3 baseline smells（重复 typed-nil reflect helper、无意义 `writeResult` middle-man）；remediation commit `7ce0ae7` 已在同一 PR 合并为单一 `isNilLike(any)` 并内联两个 `common.WriteAPIResultContext` 调用，terminal P3 re-review pending
 - Function：`C02-F73 HandleGetCredential(w,r)`，既有 3 points；没有新增 Function、points 或 active call edge
 - Baseline：`e292dfd58f6569b877e374131675dc8ab38c706a`
 - Branch：`codex/pm02-c02-f73-get-credential`
