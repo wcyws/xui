@@ -22,3 +22,13 @@ ok   github.com/wcyws/xui/internal/controller/credentials
 ```
 
 `gofmt` was run on the two touched Go files and `git diff --check` passed. No full repository, race, vet, broad lint, security/audit, source/catalog count gate, or unrelated package command was run. PR #107 is ready for PM fixed-head review; this Worker will not merge.
+
+## Terminal PM acceptance
+
+- Fixed product/docs head accepted：`6e52b2bc1fe676dcf7aa970545c03c33f5b28632`
+- PM review：Standards `0 actionable` / Spec `0`
+- Fresh minimal gate：focused C04-F01 test PASS; gofmt clean; `git diff --check` PASS; exact four authorized files; local = remote = PR head; clean worktree
+- PR [#107](https://github.com/wcyws/xui/pull/107)：Ready / OPEN / CLEAN / MERGEABLE / unmerged；issue [#106](https://github.com/wcyws/xui/issues/106) remains OPEN until merge
+- Worker state：stopped/idle after handoff；no next Function is started
+
+This terminal docs sync intentionally does not record its future commit SHA; live Git and PR metadata remain authoritative for the current branch head.
