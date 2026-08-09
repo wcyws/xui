@@ -68,6 +68,10 @@ C04-F09 后续实现必须消费真实 C01-F60与现有 C04-F05，禁止：
 
 ## Fresh verification
 
-- 独立 Standards/Spec双轴复审与终态 findings记录在本 PR fixed-head review后补充。
-- 必须终态通过：`git diff --check`；source audit 22/22；source manifest 23/23；ownership 541/541/1598/0 missing PM；active calls 645/645/0 missing endpoint；C04-F09 active callees精确为 C01-F60/C04-F05；C04-F05 callers包含 C04-F08/C04-F09；`go vet ./...`；`go test -count=1 ./...`。
-- PR终态要求 Ready/CLEAN/MERGEABLE/unmerged、local head等于remote head且worktree clean。
+- 首轮 exact diff `ecf0b4fa98b294a94325c0faaf1ce4202038ee2c...fb58dc88293dd18a70f22f319c1b8b8dcfb06af2` 的独立双轴复审为 **Standards 1 / Spec 0**。唯一 Standards finding是本节仍以未来式列验证门槛、没有附已执行结果；本段即为该 docs-only remediation。Spec确认 direct edge、caller/callee同步、冻结边界、五文件scope与“不实现/不启动/不合并”均完整，无 scope creep。
+- `git diff --check`：通过；baseline diff精确为两个 direct active catalogs、`docs/core/STATUS.md`、`docs/pm/PM02/README.md` 与本文，无 product code、immutable source planning或API/product spec修改。
+- `python3 docs/source/planning_v2.0/tools/audit_spec.py`：**22/22 checks passed**；source `call_edges.csv`保持 **641** rows。
+- 在 `docs/source/planning_v2.0` 执行 `sha256sum -c ../../catalog/source_planning_v2.0.sha256`：**23/23 entries OK**；`docs/source/` diff为空。
+- strict active catalog audit：ownership **541 rows / 541 unique Functions / 1598 points / 0 missing PM**；calls **645 rows / 645 unique edges / 0 missing endpoint**；C04-F09 callees精确为 C01-F60/C04-F05，C04-F05 callers同步包含 C04-F08/C04-F09。
+- `go vet ./...` 与 `go test -count=1 ./...`：全仓通过。
+- PR [#96](https://github.com/wcyws/xui/pull/96) 已发布为 Ready；首轮 metadata为 OPEN/CLEAN/MERGEABLE/unmerged，`headRefOid`与 local/remote均为 `fb58dc88293dd18a70f22f319c1b8b8dcfb06af2`，当时worktree clean。remediation push后将再次 fresh核验终态 local=remote、clean与 PR metadata。
