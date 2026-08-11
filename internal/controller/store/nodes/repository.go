@@ -140,6 +140,9 @@ func (r *Repository) Create(ctx context.Context, input node.Node) (node.Node, er
 		if errors.Is(callbackErr, errForeignKeysDisabled) {
 			return node.Node{}, unavailableCreateError(input, "foreign_keys", err)
 		}
+		if callbackPhase == "foreign_keys" && callbackErr != nil {
+			return node.Node{}, unavailableCreateError(input, "foreign_keys", err)
+		}
 		if callbackPhase == "credential_lookup" && errors.Is(callbackErr, sql.ErrNoRows) {
 			return node.Node{}, notFoundCreateError(input, err)
 		}
