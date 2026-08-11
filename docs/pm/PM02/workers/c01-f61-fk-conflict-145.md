@@ -29,7 +29,7 @@ The merged authoritative contract is [`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RES
 
 After the PM's previous handoff, Supervisor observed PM Session `019fef0a-2296-7003-82d3-c2762625d89f` as `idle` and marked the chain `RED`. The same PM Session later resumed, Supervisor merged PR #151 as main `518af63e7e2a57bd58f4fdead4cbbe79f7856f4c`, and PM re-accepted this exact Worker Session as independently visible, resumable, and live `active`; implementation authorization is now under the merged 1811 contract.
 
-Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` supplied the merged contract through PR #151; this Worker did not create a second branch or Worker Session. The sole product PR is [#152](https://github.com/wcyws/xui/pull/152), OPEN, Ready/non-draft and unmerged; the product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`. The Worker completed and returned to `idle`; it does not merge the PR.
+Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` supplied the merged contract through PR #151; this Worker did not create a second branch or Worker Session. Product PR [#152](https://github.com/wcyws/xui/pull/152) exact head `821c012e3e0e0aeb212bc9ba5649f610c4e3873f` was merged as `main@37bf804d4cfe468c81653469777be4d4d3732d5e`; issue #145 is CLOSED. The Worker completed and remains `idle`, so there is no Active Worker.
 
 ## Goal
 
@@ -65,7 +65,7 @@ The focused suite must prove:
 - existing missing credential remains not-found;
 - current success, validation, dependency, transaction and diagnostics behavior remains intact.
 
-Worker focused result: `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` PASS (`0.035s`). PM fixed product-equivalent review head `76089388b494edda1261aee385809ab026780986` also passed the same command once (`0.035s`), with Standards `0` and Spec `0`; gofmt/diff/exact four-path/head/clean checks passed. Product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`; sole product PR is [#152](https://github.com/wcyws/xui/pull/152), base `main`, head `pm02/c01-f61-fk-conflict`, OPEN/Ready/non-draft/unmerged. Terminal docs sync does not rerun product tests; final delivery head and mergeability use live PR metadata.
+Worker focused result: `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` PASS (`0.035s`). PM fixed product-equivalent review head `76089388b494edda1261aee385809ab026780986` also passed the same command once (`0.035s`), with Standards `0` and Spec `0`; gofmt/diff/exact four-path/head/clean checks passed. Product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`; PR #152 exact head `821c012e3e0e0aeb212bc9ba5649f610c4e3873f` was merged as `main@37bf804d4cfe468c81653469777be4d4d3732d5e`, and Supervisor post-merge focused Delete PASS (`0.037s`) with `main==origin/main`. This closeout changes docs only and does not rerun product tests.
 
 Also run `gofmt` on touched Go files, `git diff --check`, exact allowed-path audit, and local/remote/PR head equality checks. Do not run full repository, race, vet, security, catalog, source, coverage or repetition gates.
 
