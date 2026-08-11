@@ -110,8 +110,40 @@ CredentialRef、host-key trust source 与 pool ownership 合同，不能用 inse
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
+- 状态：C05-F01 Worker implementation complete; verification and PR handoff in progress
+- 当前任务：`pm03/c05-f01-ssh-dial-184` / Issue #184
+- 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier, staged DomainErrors, caller-owned idempotent Close
 - 阻塞/待协作：C05-F01 无启动 blocker；C05-F02 仍缺 production host-key trust source 与 pool integration contract
 - 建议第一项：按 Issue #181 Reviewer handoff 启动唯一 `C05-F01` Worker
+
+## C05-F01 Worker handoff — Issue #184
+
+当前唯一 Worker 是 `019ff052-f358-7da1-ac9c-2662f4cf430a`，向 PM03 Session
+`019ff04e-4edf-73e1-96ad-65233ab3b915` 汇报，正式分配为
+`gpt-5.6-luna / max`。该 Worker 在
+`remote-ssh-codex-managed:wcyws` 的独立 worktree
+`/home/wcyws/.codex/worktrees/f0f7/xui` 中运行，当前 Linux 身份为
+`uid=1001(wcyws) gid=0(root)`，`HOME=/home/wcyws`、
+`CODEX_HOME=/home/wcyws/.codex`；`sudo -n id` 已验证返回 root，文件系统为
+unrestricted，approval policy 为 `never`。remote-root 的含义是可验证可用的
+sudo root/full access，不是切换 Linux 用户或借用 root 用户的 Codex
+HOME/CODEX_HOME/auth/quota；当前 `wcyws` 身份必须保持独立状态。
+
+基线为 `HEAD == origin/main ==
+66e709fab6cb96c0bfcc66a2bceb8793947bd087`，实现分支唯一为
+`pm03/c05-f01-ssh-dial-184`。GitHub Function Issue 为
+[#184](https://github.com/wcyws/xui/issues/184)，冻结合同与 Reviewer 记录为
+[#181](https://github.com/wcyws/xui/issues/181)；本分支将只对应一个 Ready
+non-draft PR（PR 号在创建后补入本节和 Worker note）。
+
+实现路径严格限定为 `internal/controller/sshtransport/**`、`go.mod`、`go.sum`
+及 focused tests；本次没有修改 credentials/errors 契约或任何相邻 PM 路径。
+数据流为：`Endpoint + AuthMaterial + mandatory HostKeyVerifier` → 输入/依赖
+校验与 password/private-key auth 构造 → `net.Dialer.DialContext` → 带 caller
+context 的 SSH handshake watcher + `ssh.NewClientConn` → `ssh.NewClient` →
+caller-owned、并发安全、幂等 `SSHConnection.Close`。错误阶段保持
+`SSH_DNS`/`SSH_CONNECT`/`SSH_AUTH`，仅携带 `event`、`phase`、`host`、decimal
+`port` context 并保留 cause；没有 secret/key logging、keepalive、pool、Run、
+SFTP 或 bootstrap。
+
+Worker task note：[`workers/C05-F01-SSH-DIAL-184.md`](workers/C05-F01-SSH-DIAL-184.md)。

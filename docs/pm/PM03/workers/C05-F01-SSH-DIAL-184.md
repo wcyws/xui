@@ -1,0 +1,69 @@
+# PM03 Worker — C05-F01 SSH Dial
+
+## Identity and gate evidence
+
+- Function: `C05-F01` — `Dial(ctx, endpoint, auth) -> *SSHConnection`
+- Function Issue: [#184](https://github.com/wcyws/xui/issues/184)
+- Frozen review / Reviewer: [#181](https://github.com/wcyws/xui/issues/181)
+- PM03 Session: `019ff04e-4edf-73e1-96ad-65233ab3b915`
+- Worker Session: `019ff052-f358-7da1-ac9c-2662f4cf430a`
+- Worker model/reasoning: `gpt-5.6-luna / max`
+- Host/access: `remote-ssh-codex-managed:wcyws`, unrestricted filesystem,
+  approval policy `never`
+- Runtime identity: `uid=1001(wcyws) gid=0(root)`; `sudo -n id` returned
+  `uid=0(root) gid=0(root)`
+- Independent Codex state: `HOME=/home/wcyws`,
+  `CODEX_HOME=/home/wcyws/.codex`; the Worker did not move to or borrow the
+  root user's Codex configuration, authentication, or quota
+- Cwd/worktree: `/home/wcyws/.codex/worktrees/f0f7/xui`
+- Baseline: `HEAD == origin/main ==
+  66e709fab6cb96c0bfcc66a2bceb8793947bd087`
+- Branch: `pm03/c05-f01-ssh-dial-184`
+- PR: pending; this branch is reserved for exactly one Ready non-draft PR for
+  Issue #184 and must not be merged by the Worker
+
+The startup audit found no competing C05-F01 Worker, branch, PR, or issue;
+there was no existing `internal/controller/sshtransport` package and no
+`golang.org/x/crypto` dependency before this slice. Active catalog ownership is
+`C03-F06 → C05-F01 → C05-F02`, with PM03 owning the Worker package.
+
+## Contract and data flow
+
+The public seam remains the frozen `Endpoint`, mandatory injected
+`HostKeyVerifier`, `NewDialer`, `Dialer.Dial`, and caller-owned
+concurrent-safe/idempotent `SSHConnection.Close`. `Dial` validates exact host,
+port, timeout, username, and exclusive auth material; parses password or
+unencrypted private-key auth; uses `net.Dialer.DialContext`; watches caller
+context through `ssh.NewClientConn`; then constructs `ssh.NewClient` and
+transfers ownership exactly once.
+
+Runtime failures use stable `SSH_DNS`, `SSH_CONNECT`, or `SSH_AUTH`
+`DomainError` codes, preserve the cause for `errors.Is`/`errors.As`, and expose
+only `event=SSH_DIAL`, `phase`, exact `host`, and decimal `port` context. No
+username, password, private key, signer, server key bytes, or complete
+`AuthMaterial` is logged or placed in diagnostics.
+
+## Allowed paths and proof
+
+- `internal/controller/sshtransport/dial.go`
+- `internal/controller/sshtransport/dial_test.go`
+- `internal/controller/sshtransport/dial_external_test.go`
+- `go.mod` / `go.sum` with direct `golang.org/x/crypto/ssh v0.53.0`
+- this note and the PM03 README status/handoff
+
+Focused tests are deterministic and in-process only: password and unencrypted
+private-key SSH servers, exact endpoint/username and fixed host-key checks,
+invalid/auth/verifier/key zero-network failures, injected DNS/connect errors,
+stalled-handshake context cancellation, host-key/server-auth rejection, and
+concurrent/repeated Close.
+
+## Handoff
+
+The Worker owns no keepalive, pool, C05-F02/C05-F04, Run, SFTP, bootstrap,
+real-host infrastructure, C22/NodeSnapshot, cmd/config/static SPA, adjacent
+CRUD, broad security/testing/governance, Dependabot, or Reference work. After
+the focused verification and one-branch push, PM03 should review this exact
+slice, confirm the final PR link below, and hand it to Supervisor for the
+normal merge decision.
+
+Final evidence, commit, and PR metadata are appended here before Worker exit.
