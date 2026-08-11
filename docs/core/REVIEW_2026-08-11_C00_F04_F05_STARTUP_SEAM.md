@@ -1,5 +1,9 @@
 # C00-F04/C00-F05 Controller startup seam review
 
+- Reviewer Session：`019fefea-040e-7463-9455-6b55d97c3d4a`
+- GitHub：[Issue #169](https://github.com/wcyws/xui/issues/169) / [PR #170](https://github.com/wcyws/xui/pull/170)
+- Branch：`codex/reviewer-c00-f04-f05-startup-seam`
+
 ## 检查范围
 
 - `main@0e9070bae464e7bdcaede90e383e3739e7705f18` 的 C00-F04、C00-F05、C02-F01、C22-F01 active contracts、ownership 和 direct edges；
