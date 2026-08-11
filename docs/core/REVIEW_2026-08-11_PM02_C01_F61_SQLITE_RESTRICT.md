@@ -8,7 +8,7 @@
 - 接口或路径决定：repository 将且仅将符合下述 exact predicate 的 delete cause 映射为 generic `CodeConflict`；C04-F03 后续再把该稳定 repository code 映射为 `CREDENTIAL_IN_USE`。
 - Reference 动作：未使用外部 Reference。pinned module cache内的 modernc public API、generated SQLite constants/source和 live production behavior已足以裁决。
 - 真实阻塞：本 Reviewer 文档合入前，Worker仍受错误 `787` 合同阻塞；C04-F03继续 blocked。
-- 下一步：Supervisor fixed-head检查并合并本 sole Reviewer PR；随后通知 PM02/Worker按修正合同继续，不合并、不创建新 Role。
+- 下一步：Supervisor fixed-head检查并合并sole Reviewer PR [#151](https://github.com/wcyws/xui/pull/151)；随后通知 PM02/Worker按修正合同继续，不创建新 Role。
 
 ## Root cause and constants
 
@@ -65,3 +65,9 @@ missing_rows=0 caller_db_usable=true
 ## Explicit exclusions
 
 本Reviewer不改产品代码、tests、schema、migrations、go.mod/go.sum、catalog/source或其他PM文档；不读取/提交/测试/覆盖Worker dirty实现；不创建或联系Worker；不实现C04-F03/C02-F75，不merge、不启动下一Function，不运行broad gates。
+
+## Ready handoff
+
+- Reviewer issue：[#150](https://github.com/wcyws/xui/issues/150)。
+- Sole Ready PR：[#151](https://github.com/wcyws/xui/pull/151)，branch `codex/reviewer-c01-f61-sqlite-restrict-contract`。
+- Reviewer在terminal exact head完成diff/path/remote/PR一致性核验后退出；不自行merge。
