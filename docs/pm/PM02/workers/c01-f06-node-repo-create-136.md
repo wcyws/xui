@@ -27,7 +27,32 @@ GitHub PM issue / Worker issue：tracking [#38](https://github.com/wcyws/xui/iss
 
 PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/root/.codex/worktrees/c485/xui`；branch `pm02/c01-f06-node-create`；baseline `a250e33a4aaf4721e42643b94406b2030735ab04`。
 
-Worker task/session/worktree/head：创建后补录。
+## Worker handoff
+
+- Worker task/session：`019feea6-008a-7ff3-b6d7-c75f61342556`；model/reasoning：`gpt-5.6-luna` / `max`。
+- Worker worktree：`/root/.codex/worktrees/588d/xui`；remote-root Linux、root、`HOME=/root`、`CODEX_HOME=/root/.codex`、完全访问；唯一实现分支：`pm02/c01-f06-node-create`。
+- PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/root/.codex/worktrees/c485/xui`；`a250e33a4aaf4721e42643b94406b2030735ab04`。
+- 当前 product/evidence head：`92dd368`；最终 docs-sync head 以本文件和 PM02 README 的最后提交、GitHub PR metadata 与 `git rev-parse HEAD` 为准。
+
+### TDD chronology
+
+- Strict RED → GREEN vertical slices：`8906cd7` migration RED → `5f4a29b` migration GREEN；`e0c4634` Repository.Create success RED → `4028961` success GREEN；`1a4e1de` unreadable-FK RED → `f316167` unavailable classification GREEN。
+- `ca4214a` 是 product GREEN 后追加的 post-GREEN characterization batch（missing credential、duplicate、begin/insert/commit rollback/cause）；不能作为严格 RED chronology 声明。
+- PM correction 后继续拆分为独立 post-GREEN evidence commits：`8f4e76e` validation/dependency characterization；`92dd368` disabled-FK characterization。两者均未制造 product-code churn，不能作为严格 RED chronology 声明。
+
+### Fresh evidence
+
+- `gofmt -l internal/controller/nodes/types.go internal/controller/store/nodes/repository.go internal/controller/store/nodes/repository_test.go migrations/controller/nodes/migrations.go migrations/controller/nodes/migrations_test.go`：empty。
+- `git diff --check a250e33a4aaf4721e42643b94406b2030735ab04...HEAD`：PASS。
+- exact allowed-path audit：PASS；仅修改本任务允许的 7 个文件路径。
+- `go test ./migrations/controller/nodes ./internal/controller/store/nodes -run '^(TestDefinitionsCreateNodesMigration|TestRepositoryCreate)' -count=1`：PASS。
+- 未运行 full/race/vet/security/coverage/source-catalog/unrelated broad gates。
+
+### Ready handoff and limits
+
+- 已交付最小 `Node` entity、`2002/create_nodes` provider、immediate `ON UPDATE/DELETE RESTRICT` credential FK/index、caller-owned DB + injected PM00 TxRunner `Repository.Create`、安全 diagnostics 和稳定 phases/causes。
+- PM02 不修改 PM00 app composition；C00-F03 后续仍需显式追加 `nodes.Definitions()`，在该 composition 合入前不得声称 production Controller 会创建 nodes 表。
+- 未实现 Node 其他 CRUD、C03 services、C04-F03/C01-F61 correction、HTTP/router/process、SSH、Reference 或相邻 Function；不合并，等待 PM02 fixed-head review。
 
 允许的临时变通和后续技术债：无。C00-F03 后续单独追加 nodes `Definitions()`；C01-F61 FK-restrict classification correction 在 C04-F03 前另做。
 
