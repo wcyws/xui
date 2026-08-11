@@ -6,7 +6,7 @@
 - Branch: `pm02/c02-f75-delete-credential`
 - Baseline: `e2146a6cd98337fb79f89425885897a98ac60339`
 - Formal Worker Session: `019fefa7-bcad-7990-8e15-51ec07dd8597`
-- Status: implementation, focused verification, commit, push, Ready PR handoff, and terminal PM docs-truth re-review complete
+- Status: implementation, focused verification, commit, push, terminal PM review, and Ready PR handoff complete; Worker Session archived
 
 ## Goal and direct flow
 
@@ -90,7 +90,8 @@ credential REST route remains blocked by C02-F01 router/process composition.
   Product-equivalent focused PASS remains from `b3a59008d6649b7f0fe5e43a0d792d874c3d6a1f`;
   product tests are not rerun.
 - Same-PR remediation commit `9a4aa8d643e01b975abd8104128e3f68fd7bee7e` is
-  complete. This terminal sync changes only the stale PM02 lifecycle sentence and
-  this Worker note; PR #162 remains Ready/open/non-draft/CLEAN and its final head
-  will be this terminal docs-only sync commit. The user-visible credential REST
-  route remains blocked by C02-F01 router/process composition.
+  complete. PM terminal acceptance changes only PM02 lifecycle/handoff truth and
+  this Worker note; PR #162 remains Ready/open/non-draft/CLEAN, and final delivery
+  exact head is recorded by live PR metadata. Worker Session
+  `019fefa7-bcad-7990-8e15-51ec07dd8597` is archived. The user-visible credential
+  REST route remains blocked by C02-F01 router/process composition.
