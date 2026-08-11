@@ -55,6 +55,8 @@ PM 开始或恢复任务前，必须把 `docs/core/STATUS.md` 顶部当前状态
 12. PM 是 Worker 防漂移的直接监督者。下发前确保 Worker 只看到当前 Function/最小任务所需的业务目标、代码路径、调用关系、边界和证据；发现 Worker 从局部信息推断整体、扩张范围、增加无需求防御或偏离用户目标时立即纠正或停止。
 13. PM 审查代码时必须确认主流程与支线分离、修改最小并保持现有架构/风格；禁止无需求抽象、配置、扩展机制、无限重试、多层异常捕获、理论性输入校验和低概率复杂兜底。
 14. PM 接受 Worker 前必须从入口到输出/副作用复查修改链路、调用关系和数据流，确认逻辑自洽、链路闭环、无无意义代码且未破坏主业务流程；测试只保留证明当前明确功能的最小集合，安全只保留项目定义的最低功能边界。
+15. PM 创建 Worker 后必须完成启动验收，并在 README/tracking 持久记录 exact task/session ID、模型/reasoning、权限、cwd/worktree 与 baseline。只有正式 Session 独立可见、可恢复且状态为 `active` 才可写 Active；未 materialize、prompt conflict、`stopped` 或 `systemError` 都是启动失败。
+16. 等待 Worker 必须 bounded wait；timeout/错误后重查正式 Session 终态。发现 conflict/stopped/systemError 时保全 worktree/branch、停止创建新 Worker、更新 README/tracking 并向 Supervisor 返回 blocker。PM 是唯一 Worker 控制者；Supervisor 不直接管理 Worker。
 
 ## Worker 任务说明模板
 

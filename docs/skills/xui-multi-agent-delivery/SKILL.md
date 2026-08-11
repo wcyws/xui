@@ -58,6 +58,8 @@ Responsibilities:
 - record every important user addition or correction in the full dialogue, reminder, and status during the same turn;
 - keep at most five active formal sessions: one Supervisor, at most two PMs, and at most one Worker under each active PM. Reviewer also counts toward the five-session total. Two complete PM/Worker chains may run only when paths, contracts, dependencies, and Git lifecycle do not conflict;
 - control each PM session's creation, continuation, ending, and replacement; PMs continue to control their own Worker lifecycle;
+- count a Role as Active only when its formal Session is independently visible/resumable and reports `active`; worktrees, dirty diffs, processes, branches, and Issue/PR text are not substitutes;
+- if a PM stops reporting and its formal Session is stopped or missing, preserve the chain and restore/replace the PM Session; never descend to contacting, restarting, replacing, diff-reading, process-watching, or accepting its Worker;
 - monitor Supervisor context quality and, when accumulated history materially harms current-requirement understanding, stop new dispatch, persist a complete handoff, end the current Supervisor session, and ask the user to create a new Supervisor;
 - use GitHub milestones and PM tracking issues for high-level progress without following every function log.
 
@@ -105,6 +107,8 @@ PM responsibilities:
 - use Reference projects only for concrete questions.
 - keep a detailed durable function index and plan so a replacement PM session does not reconstruct the domain from hidden chat context;
 - maintain the PM GitHub tracking issue and ensure Worker PRs link Function IDs, evidence, unfinished work, and technical debt.
+- after creating a Worker, accept startup by recording the exact task/session ID, model/reasoning, access, cwd/worktree, and baseline; non-materialization, prompt conflict, `stopped`, or `systemError` is startup failure;
+- wait with a bounded call and recheck terminal Session state after timeout/error; on conflict or stop, preserve the worktree, start no replacement Worker, update README/tracking, and return a blocker to Supervisor.
 
 The PM workspace is durable; the Agent session is disposable. A later session can resume from the README and code without preserving hidden context.
 
