@@ -21,7 +21,7 @@ const (
 	// CodeDraftRepoGetOrCreateFailed identifies transaction and persistence
 	// failures while getting or creating a draft.
 	CodeDraftRepoGetOrCreateFailed derrors.Code = "drafts.repo_get_or_create_failed"
-	operationGetOrCreate                       = "storedrafts.Repository.GetOrCreate"
+	operationGetOrCreate                        = "storedrafts.Repository.GetOrCreate"
 
 	// EventDraftRepoSave identifies the Save repository operation in
 	// diagnostics. Only opaque identifiers are emitted; Payload is never logged.
@@ -29,7 +29,7 @@ const (
 	// CodeDraftRepoSaveFailed identifies transaction and persistence failures
 	// while saving a draft.
 	CodeDraftRepoSaveFailed derrors.Code = "drafts.repo_save_failed"
-	operationSave                       = "storedrafts.Repository.Save"
+	operationSave                        = "storedrafts.Repository.Save"
 )
 
 const (
@@ -397,7 +397,7 @@ const (
 	// CodeRevisionRepoCreateFailed identifies transaction and persistence
 	// failures while creating a revision.
 	CodeRevisionRepoCreateFailed derrors.Code = "drafts.revision_repo_create_failed"
-	operationRevisionCreate                 = "storedrafts.Repository.CreateRevision"
+	operationRevisionCreate                   = "storedrafts.Repository.CreateRevision"
 )
 
 const insertRevisionSQL = `
@@ -562,4 +562,96 @@ func revisionCreateFailurePhase(callbackEntered bool, callbackPhase string, call
 		return "commit"
 	}
 	return callbackPhase
+}
+
+const (
+	// EventRevisionRepoGet identifies the GetRevision repository operation in
+	// diagnostics. Only opaque identifiers are emitted; Payload is never logged.
+	EventRevisionRepoGet = "REVISION_REPO_GET"
+	// CodeRevisionRepoGetFailed identifies query, scan, and timestamp parse
+	// failures while reading one revision.
+	CodeRevisionRepoGetFailed derrors.Code = "drafts.revision_repo_get_failed"
+	operationRevisionGet                   = "storedrafts.Repository.GetRevision"
+)
+
+const selectRevisionGetSQL = `
+SELECT revision_id, node_id, revision_number, payload, created_at
+FROM node_revisions
+WHERE revision_id = ?`
+
+// GetRevision reads one immutable Node Draft revision by its exact revision_id
+// from the caller-owned, already-migrated database. It is read-only and does
+// not use the repository transaction seam. A missing revision_id is reported as
+// NotFound. Payload is opaque JSON and is never emitted to diagnostics.
+func (r *Repository) GetRevision(ctx context.Context, revisionID string) (draft.Revision, error) {
+	if ctx == nil {
+		return draft.Revision{}, invalidRevisionGetError(revisionID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return draft.Revision{}, failedRevisionGetError(revisionID, "context", err)
+	}
+	if !validDraftText(revisionID) {
+		return draft.Revision{}, invalidRevisionGetError(revisionID, "entity")
+	}
+	if r == nil || r.db == nil {
+		return draft.Revision{}, unavailableRevisionGetError(revisionID)
+	}
+
+	var (
+		got          draft.Revision
+		createdAtRaw string
+	)
+	if err := r.db.QueryRowContext(ctx, selectRevisionGetSQL, revisionID).Scan(
+		&got.RevisionID,
+		&got.NodeID,
+		&got.RevisionNumber,
+		&got.Payload,
+		&createdAtRaw,
+	); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return draft.Revision{}, notFoundRevisionGetError(revisionID, err)
+		}
+		return draft.Revision{}, failedRevisionGetError(revisionID, revisionGetQueryFailurePhase(err), err)
+	}
+
+	createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+	if err != nil {
+		return draft.Revision{}, failedRevisionGetError(revisionID, "parse_created_at", err)
+	}
+	got.CreatedAt = createdAt.UTC()
+	return got, nil
+}
+
+func revisionGetQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticRevisionGetError(code derrors.Code, message, phase, revisionID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationRevisionGet).
+		WithContext(
+			"event", EventRevisionRepoGet,
+			"phase", phase,
+			"revision_id", revisionID,
+		).
+		WithWrap(cause)
+}
+
+func invalidRevisionGetError(revisionID, phase string) error {
+	return diagnosticRevisionGetError(derrors.CodeInvalid, "revision get input is invalid", phase, revisionID, nil)
+}
+
+func unavailableRevisionGetError(revisionID string) error {
+	return diagnosticRevisionGetError(derrors.CodeUnavailable, "revision repository is unavailable", "dependencies", revisionID, nil)
+}
+
+func notFoundRevisionGetError(revisionID string, cause error) error {
+	return diagnosticRevisionGetError(derrors.CodeNotFound, "revision was not found", "lookup", revisionID, cause)
+}
+
+func failedRevisionGetError(revisionID, phase string, cause error) error {
+	return diagnosticRevisionGetError(CodeRevisionRepoGetFailed, "revision repository get failed", phase, revisionID, cause)
 }

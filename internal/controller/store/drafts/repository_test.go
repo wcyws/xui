@@ -742,6 +742,158 @@ func TestDraftRepositoryCreateRevisionMapsTransactionFailuresAndDoesNotPersist(t
 	}
 }
 
+func TestDraftRepositoryGetRevisionReturnsPersistedFieldsAndCreatedAtAfterReopen(t *testing.T) {
+	db, path := openDraftDB(t)
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	input := draft.Revision{
+		RevisionID:     "rev-get-1",
+		NodeID:         "node-get-1",
+		RevisionNumber: 3,
+		Payload:        []byte(`{"v":3}`),
+	}
+	created, err := repo.CreateRevision(context.Background(), input)
+	if err != nil {
+		t.Fatalf("CreateRevision() error = %v", err)
+	}
+
+	got, err := repo.GetRevision(context.Background(), "rev-get-1")
+	if err != nil {
+		t.Fatalf("GetRevision() error = %v", err)
+	}
+	if got.RevisionID != "rev-get-1" || got.NodeID != "node-get-1" || got.RevisionNumber != 3 {
+		t.Fatalf("got = %+v, want echoed identity fields", got)
+	}
+	if !bytesEqual(got.Payload, []byte(`{"v":3}`)) {
+		t.Fatalf("got Payload = %q, want {\"v\":3}", got.Payload)
+	}
+	if got.CreatedAt.Location() != time.UTC {
+		t.Fatalf("got CreatedAt not UTC: %s", got.CreatedAt)
+	}
+	if !got.CreatedAt.Equal(created.CreatedAt) {
+		t.Fatalf("got CreatedAt = %s, want created %s", got.CreatedAt, created.CreatedAt)
+	}
+	// GetRevision is read-only and must not touch the transaction seam.
+	// (No runner is involved here; the assertion is the absence of any
+	// mutation observable through a recordingRunner, covered by the dedicated
+	// once-and-not-found tests below.)
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	repo2 := storedrafts.NewRepository(reopened, storecore.NewTransactor(reopened))
+	reread, err := repo2.GetRevision(context.Background(), "rev-get-1")
+	if err != nil {
+		t.Fatalf("GetRevision after reopen error = %v", err)
+	}
+	if reread.RevisionID != got.RevisionID || reread.NodeID != got.NodeID || reread.RevisionNumber != got.RevisionNumber {
+		t.Fatalf("reread = %+v, want %+v", reread, got)
+	}
+	if !bytesEqual(reread.Payload, got.Payload) {
+		t.Fatalf("reread Payload = %q, want %q", reread.Payload, got.Payload)
+	}
+	if !reread.CreatedAt.Equal(got.CreatedAt) {
+		t.Fatalf("reread CreatedAt = %s, want %s", reread.CreatedAt, got.CreatedAt)
+	}
+}
+
+func TestDraftRepositoryGetRevisionDoesNotInvokeTransactionRunner(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	seedRepo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	if _, err := seedRepo.CreateRevision(context.Background(), draft.Revision{
+		RevisionID:     "rev-runner",
+		NodeID:         "node-runner",
+		RevisionNumber: 1,
+		Payload:        []byte(`{}`),
+	}); err != nil {
+		t.Fatalf("seed CreateRevision() error = %v", err)
+	}
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	if _, err := repo.GetRevision(context.Background(), "rev-runner"); err != nil {
+		t.Fatalf("GetRevision() error = %v", err)
+	}
+	if runner.calls != 0 {
+		t.Fatalf("WithTx calls = %d, want 0 (read-only path)", runner.calls)
+	}
+}
+
+func TestDraftRepositoryGetRevisionReturnsNotFoundForUnknownRevisionID(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	_, err := repo.GetRevision(context.Background(), "missing-rev")
+	assertCode(t, err, derrors.CodeNotFound)
+	assertPhase(t, err, "lookup")
+	if !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("GetRevision() error = %v, want errors.Is ErrNotFound", err)
+	}
+}
+
+func TestDraftRepositoryGetRevisionRejectsInvalidRevisionID(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	cases := []struct {
+		name       string
+		revisionID string
+	}{
+		{"empty", ""},
+		{"blank", " \t"},
+		{"leading_space", " rev-1"},
+		{"trailing_space", "rev-1 "},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			runner.calls = 0
+			_, err := repo.GetRevision(context.Background(), tc.revisionID)
+			assertCode(t, err, derrors.CodeInvalid)
+			if runner.calls != 0 {
+				t.Fatalf("WithTx calls = %d, want 0 for invalid revision_id", runner.calls)
+			}
+		})
+	}
+}
+
+func TestDraftRepositoryGetRevisionRejectsNilContext(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	_, err := repo.GetRevision(nil, "rev-1")
+	assertCode(t, err, derrors.CodeInvalid)
+	if runner.calls != 0 {
+		t.Fatalf("WithTx calls = %d, want 0 for nil ctx", runner.calls)
+	}
+}
+
+func TestDraftRepositoryGetRevisionRejectsNilDB(t *testing.T) {
+	var db *sql.DB
+	if _, err := storedrafts.NewRepository(db, nil).GetRevision(context.Background(), "rev-1"); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	// GetRevision is read-only and does not use the transaction seam, so a
+	// nil/typed-nil runner must NOT surface as unavailable. Only a missing db
+	// is a hard dependency. A nil runner with a real db still reads (here it
+	// finds no row and reports NotFound).
+	opened, _ := openDraftDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var runner storedrafts.TxRunner = typedNil
+	if _, err := storedrafts.NewRepository(opened, runner).GetRevision(context.Background(), "definitely-missing"); !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("nil runner GetRevision() error = %v, want not found (read-only path ignores runner)", err)
+	}
+	if _, err := storedrafts.NewRepository(opened, nil).GetRevision(context.Background(), "also-missing"); !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("nil runner interface GetRevision() error = %v, want not found (read-only path ignores runner)", err)
+	}
+}
+
 type recordingRunner struct {
 	db    *sql.DB
 	calls int
