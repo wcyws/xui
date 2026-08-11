@@ -289,3 +289,171 @@ func notFoundGetError(clientID string, cause error) error {
 func failedGetError(clientID, phase string, cause error) error {
 	return diagnosticGetError(CodeClientRepoGetFailed, "client repository get failed", phase, clientID, cause)
 }
+
+const (
+	// EventClientRepoUpdate identifies the Update repository operation in
+	// diagnostics. Its context carries only the opaque client ID.
+	EventClientRepoUpdate = "CLIENT_REPO_UPDATE"
+	// CodeClientRepoUpdateFailed identifies transaction and persistence
+	// failures while updating a client.
+	CodeClientRepoUpdateFailed derrors.Code = "clients.repo_update_failed"
+	operationUpdate                         = "storeclients.Repository.Update"
+)
+
+const (
+	selectClientCreatedAtSQL = `SELECT created_at FROM global_clients WHERE id = ?`
+	updateClientSQL          = `UPDATE global_clients SET vless_id = ?, name = ?, updated_at = ? WHERE id = ?`
+)
+
+// errClientUpdateNotFound signals that the created_at lookup leg of an update
+// targeted a row that does not exist. It is deliberately distinct from
+// sql.ErrNoRows so the outer handler can map only the genuine lookup miss to
+// CodeNotFound; a zero-rows UPDATE (theoretically impossible after a successful
+// SELECT) is classified as a transaction failure instead.
+var errClientUpdateNotFound = errors.New("client was not found for update")
+
+// Update replaces the mutable identity fields (vless_id and name) of one
+// existing client on the caller-owned, already-migrated database. It uses the
+// injected transaction runner exactly once for valid input and returns the
+// persisted entity with its stored creation time and a repository-owned update
+// time. Caller-supplied timestamps are never trusted.
+func (r *Repository) Update(ctx context.Context, input client.Client) (client.Client, error) {
+	if ctx == nil {
+		return client.Client{}, invalidUpdateError(input, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return client.Client{}, failedUpdateError(input, "context", err)
+	}
+	if err := validateClient(input); err != nil {
+		return client.Client{}, invalidUpdateError(input, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return client.Client{}, unavailableUpdateError(input)
+	}
+
+	// One repository-owned UTC instant is captured before entering the
+	// transaction and used verbatim for both the persisted column and the
+	// returned entity.
+	now := time.Now().UTC()
+
+	var createdAt time.Time
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		var createdAtRaw string
+		if err := tx.QueryRowContext(ctx, selectClientCreatedAtSQL, input.ID).Scan(&createdAtRaw); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				callbackErr = errClientUpdateNotFound
+				return errClientUpdateNotFound
+			}
+			callbackErr = err
+			return err
+		}
+		parsed, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		createdAt = parsed.UTC()
+
+		result, err := tx.ExecContext(
+			ctx,
+			updateClientSQL,
+			input.VLESSID,
+			input.Name,
+			now.Format(time.RFC3339Nano),
+			input.ID,
+		)
+		if err != nil {
+			// A UNIQUE violation on vless_id surfaces here as a generic
+			// SQLite driver error, exactly as it does in Create. It is not
+			// reclassified as a conflict: it propagates as a transaction
+			// failure so the classification stays stable and predictable.
+			callbackErr = err
+			return err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		if rows == 0 {
+			callbackErr = errors.New("client update affected zero rows after successful lookup")
+			return callbackErr
+		}
+
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(callbackErr, errClientUpdateNotFound) {
+			return client.Client{}, notFoundUpdateError(input, err)
+		}
+		return client.Client{}, failedUpdateError(input, updateFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return client.Client{}, failedUpdateError(input, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventClientRepoUpdate,
+		"op", operationUpdate,
+		"phase", "commit",
+		"client_id", input.ID,
+	)
+	return client.Client{
+		ID:        input.ID,
+		VLESSID:   input.VLESSID,
+		Name:      input.Name,
+		CreatedAt: createdAt,
+		UpdatedAt: now,
+	}, nil
+}
+
+func updateFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "update"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
+
+func diagnosticUpdateError(code derrors.Code, message, phase string, input client.Client, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationUpdate).
+		WithContext(
+			"event", EventClientRepoUpdate,
+			"phase", phase,
+			"client_id", input.ID,
+		).
+		WithWrap(cause)
+}
+
+func invalidUpdateError(input client.Client, phase string) error {
+	return diagnosticUpdateError(derrors.CodeInvalid, "client update input is invalid", phase, input, nil)
+}
+
+func unavailableUpdateError(input client.Client) error {
+	return diagnosticUpdateError(derrors.CodeUnavailable, "client repository is unavailable", "dependencies", input, nil)
+}
+
+func notFoundUpdateError(input client.Client, cause error) error {
+	return diagnosticUpdateError(derrors.CodeNotFound, "client was not found", "lookup", input, cause)
+}
+
+func failedUpdateError(input client.Client, phase string, cause error) error {
+	return diagnosticUpdateError(CodeClientRepoUpdateFailed, "client repository update failed", phase, input, cause)
+}

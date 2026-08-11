@@ -443,3 +443,286 @@ func TestClientRepositoryGet(t *testing.T) {
 		}
 	})
 }
+
+func TestClientRepositoryUpdate(t *testing.T) {
+	t.Run("updates vless and name and preserves created_at after reopen", func(t *testing.T) {
+		db, path := openClientDB(t)
+		repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		original := clients.Client{
+			ID:        "client-update-target",
+			VLESSID:   "11111111-1111-1111-1111-111111111111",
+			Name:      "alpha",
+			CreatedAt: time.Unix(11, 12),
+			UpdatedAt: time.Unix(13, 14),
+		}
+		created, err := repo.Create(context.Background(), original)
+		if err != nil {
+			t.Fatalf("Create() error = %v", err)
+		}
+
+		candidate := clients.Client{
+			ID:        original.ID,
+			VLESSID:   "22222222-2222-2222-2222-222222222222",
+			Name:      "beta",
+			CreatedAt: time.Date(2001, 2, 3, 4, 5, 6, 7, time.FixedZone("caller", 3600)),
+			UpdatedAt: time.Date(2002, 3, 4, 5, 6, 7, 8, time.FixedZone("caller", -3600)),
+		}
+		candidateBefore := candidate
+		updateRunner := &recordingRunner{db: db}
+		updated, err := storeclients.NewRepository(db, updateRunner).Update(context.Background(), candidate)
+		if err != nil {
+			t.Fatalf("Update() error = %v", err)
+		}
+		if updateRunner.calls != 1 {
+			t.Fatalf("successful Update() WithTx calls = %d, want 1", updateRunner.calls)
+		}
+		if !reflect.DeepEqual(candidate, candidateBefore) {
+			t.Fatalf("Update() mutated input: got %#v want %#v", candidate, candidateBefore)
+		}
+		if updated.ID != candidate.ID || updated.VLESSID != candidate.VLESSID || updated.Name != candidate.Name {
+			t.Fatalf("Update() entity fields = %#v, want updated fields with immutable ID", updated)
+		}
+		if !updated.CreatedAt.Equal(created.CreatedAt) || updated.CreatedAt.Location() != time.UTC {
+			t.Fatalf("Update() CreatedAt = %s, want original %s in UTC", updated.CreatedAt, created.CreatedAt)
+		}
+		if !updated.UpdatedAt.After(created.CreatedAt) || updated.UpdatedAt.Location() != time.UTC {
+			t.Fatalf("Update() UpdatedAt = %s, want newer UTC time than %s", updated.UpdatedAt, created.CreatedAt)
+		}
+		if updated.UpdatedAt.Equal(candidate.UpdatedAt) || updated.CreatedAt.Equal(candidate.CreatedAt) {
+			t.Fatalf("Update() trusted caller timestamps: got (%s, %s)", updated.CreatedAt, updated.UpdatedAt)
+		}
+
+		got, err := storeclients.NewRepository(db, nil).Get(context.Background(), original.ID)
+		if err != nil {
+			t.Fatalf("Get() error = %v", err)
+		}
+		if got.VLESSID != candidate.VLESSID || got.Name != candidate.Name {
+			t.Fatalf("Get() after update = %#v, want updated fields", got)
+		}
+		if !got.CreatedAt.Equal(created.CreatedAt) {
+			t.Fatalf("Get() CreatedAt = %s, want original %s", got.CreatedAt, created.CreatedAt)
+		}
+		if !got.UpdatedAt.Equal(updated.UpdatedAt) {
+			t.Fatalf("Get() UpdatedAt = %s, want returned %s", got.UpdatedAt, updated.UpdatedAt)
+		}
+
+		if err := db.Close(); err != nil {
+			t.Fatalf("close initial DB: %v", err)
+		}
+		reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+		if err != nil {
+			t.Fatalf("reopen DB error = %v", err)
+		}
+		defer reopened.Close()
+		persisted, err := storeclients.NewRepository(reopened, nil).Get(context.Background(), original.ID)
+		if err != nil {
+			t.Fatalf("Get() after reopen error = %v", err)
+		}
+		if persisted.ID != updated.ID || persisted.VLESSID != updated.VLESSID || persisted.Name != updated.Name {
+			t.Fatalf("persisted fields = %#v, want %#v", persisted, updated)
+		}
+		if !persisted.CreatedAt.Equal(updated.CreatedAt) || !persisted.UpdatedAt.Equal(updated.UpdatedAt) {
+			t.Fatalf("persisted timestamps = (%s, %s), want (%s, %s)", persisted.CreatedAt, persisted.UpdatedAt, updated.CreatedAt, updated.UpdatedAt)
+		}
+	})
+
+	t.Run("missing id returns not found and does not create", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		runner := &recordingRunner{db: db}
+		input := clients.Client{
+			ID:      "client-update-missing",
+			VLESSID: "11111111-1111-1111-1111-111111111111",
+			Name:    "missing",
+		}
+		got, err := storeclients.NewRepository(db, runner).Update(context.Background(), input)
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "lookup")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("Update(missing) error = %v, want ErrNotFound", err)
+		}
+		if !reflect.DeepEqual(got, clients.Client{}) {
+			t.Fatalf("not-found entity = %#v, want zero", got)
+		}
+		if runner.calls != 1 {
+			t.Fatalf("not-found WithTx calls = %d, want 1", runner.calls)
+		}
+		var count int
+		if err := db.QueryRow(`SELECT COUNT(*) FROM global_clients WHERE id = ?`, input.ID).Scan(&count); err != nil {
+			t.Fatalf("observe not-found row: %v", err)
+		}
+		if count != 0 {
+			t.Fatalf("not-found row count = %d, want 0", count)
+		}
+	})
+
+	t.Run("duplicate vless returns failed without changing rows", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		first := clients.Client{ID: "client-conflict-a", VLESSID: "shared-vless", Name: "alpha"}
+		if _, err := storeclients.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), first); err != nil {
+			t.Fatalf("first Create() error = %v", err)
+		}
+		second := clients.Client{ID: "client-conflict-b", VLESSID: "unique-vless", Name: "beta"}
+		createdSecond, err := storeclients.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), second)
+		if err != nil {
+			t.Fatalf("second Create() error = %v", err)
+		}
+
+		conflictInput := clients.Client{
+			ID:      second.ID,
+			VLESSID: first.VLESSID,
+			Name:    "beta-renamed",
+		}
+		runner := &recordingRunner{db: db}
+		got, err := storeclients.NewRepository(db, runner).Update(context.Background(), conflictInput)
+		assertCode(t, err, storeclients.CodeClientRepoUpdateFailed)
+		assertPhase(t, err, "update")
+		if runner.calls != 1 {
+			t.Fatalf("duplicate vless WithTx calls = %d, want 1", runner.calls)
+		}
+		if !reflect.DeepEqual(got, clients.Client{}) {
+			t.Fatalf("duplicate vless entity = %#v, want zero", got)
+		}
+
+		preserved, err := storeclients.NewRepository(db, nil).Get(context.Background(), second.ID)
+		if err != nil {
+			t.Fatalf("Get() after conflict error = %v", err)
+		}
+		if preserved.VLESSID != createdSecond.VLESSID || preserved.Name != createdSecond.Name {
+			t.Fatalf("conflict changed original row = %#v, want %#v", preserved, createdSecond)
+		}
+		if !preserved.CreatedAt.Equal(createdSecond.CreatedAt) || !preserved.UpdatedAt.Equal(createdSecond.UpdatedAt) {
+			t.Fatalf("conflict changed timestamps = (%s, %s), want (%s, %s)", preserved.CreatedAt, preserved.UpdatedAt, createdSecond.CreatedAt, createdSecond.UpdatedAt)
+		}
+		var count int
+		if err := db.QueryRow(`SELECT COUNT(*) FROM global_clients`).Scan(&count); err != nil {
+			t.Fatalf("observe row count: %v", err)
+		}
+		if count != 2 {
+			t.Fatalf("row count after conflict = %d, want 2", count)
+		}
+	})
+
+	t.Run("rejects invalid input before transaction", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		runner := &recordingRunner{db: db}
+		repo := storeclients.NewRepository(db, runner)
+		base := clients.Client{ID: "id", VLESSID: "vless-1", Name: "name"}
+		cases := []struct {
+			name   string
+			mutate func(*clients.Client)
+		}{
+			{"empty_id", func(c *clients.Client) { c.ID = "" }},
+			{"blank_id", func(c *clients.Client) { c.ID = " \t" }},
+			{"trimmed_id", func(c *clients.Client) { c.ID = " id" }},
+			{"empty_vless", func(c *clients.Client) { c.VLESSID = "" }},
+			{"blank_vless", func(c *clients.Client) { c.VLESSID = "\n" }},
+			{"trimmed_vless", func(c *clients.Client) { c.VLESSID = "vless " }},
+			{"empty_name", func(c *clients.Client) { c.Name = "" }},
+			{"blank_name", func(c *clients.Client) { c.Name = "\t" }},
+			{"trimmed_name", func(c *clients.Client) { c.Name = " name" }},
+		}
+		for _, tc := range cases {
+			t.Run(tc.name, func(t *testing.T) {
+				candidate := base
+				tc.mutate(&candidate)
+				_, err := repo.Update(context.Background(), candidate)
+				assertCode(t, err, derrors.CodeInvalid)
+				assertPhase(t, err, "entity")
+			})
+		}
+		if runner.calls != 0 {
+			t.Fatalf("WithTx calls = %d, want 0 for invalid input", runner.calls)
+		}
+	})
+
+	t.Run("rejects nil context", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		valid := clients.Client{ID: "id", VLESSID: "vless-1", Name: "name"}
+		repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		_, err := repo.Update(nil, valid)
+		assertCode(t, err, derrors.CodeInvalid)
+		assertPhase(t, err, "context")
+	})
+
+	t.Run("rejects nil and typed-nil dependencies", func(t *testing.T) {
+		valid := clients.Client{ID: "id", VLESSID: "vless-1", Name: "name"}
+		var db *sql.DB
+		if _, err := storeclients.NewRepository(db, nil).Update(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil DB error = %v, want unavailable", err)
+		}
+		opened, _ := openClientDB(t)
+		defer opened.Close()
+		var typedNil *recordingRunner
+		var runner storeclients.TxRunner = typedNil
+		if _, err := storeclients.NewRepository(opened, runner).Update(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+		}
+		if _, err := storeclients.NewRepository(opened, nil).Update(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil runner error = %v, want unavailable", err)
+		}
+	})
+
+	t.Run("transaction failures preserve original row", func(t *testing.T) {
+		for _, tc := range []struct {
+			mode      string
+			cause     error
+			wantCause error
+			wantPhase string
+		}{
+			{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+			{mode: "callback", wantCause: sql.ErrTxDone, wantPhase: "update"},
+			{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+		} {
+			t.Run(tc.mode, func(t *testing.T) {
+				db, _ := openClientDB(t)
+				defer db.Close()
+				original := clients.Client{
+					ID:      "client-update-failure-" + tc.mode,
+					VLESSID: "vless-original-" + tc.mode,
+					Name:    "original",
+				}
+				creator := storeclients.NewRepository(db, storecore.NewTransactor(db))
+				created, err := creator.Create(context.Background(), original)
+				if err != nil {
+					t.Fatalf("Create() error = %v", err)
+				}
+				input := clients.Client{
+					ID:      original.ID,
+					VLESSID: "vless-replacement-" + tc.mode,
+					Name:    "replacement",
+				}
+				runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+				got, err := storeclients.NewRepository(db, runner).Update(context.Background(), input)
+				assertCode(t, err, storeclients.CodeClientRepoUpdateFailed)
+				assertPhase(t, err, tc.wantPhase)
+				wantCause := tc.wantCause
+				if wantCause == nil {
+					wantCause = tc.cause
+				}
+				if !errors.Is(err, wantCause) {
+					t.Fatalf("%s Update() error = %v, want cause %v", tc.mode, err, wantCause)
+				}
+				if !reflect.DeepEqual(got, clients.Client{}) {
+					t.Fatalf("%s failure entity = %#v, want zero", tc.mode, got)
+				}
+				if runner.calls != 1 {
+					t.Fatalf("%s WithTx calls = %d, want 1", tc.mode, runner.calls)
+				}
+				preserved, err := storeclients.NewRepository(db, nil).Get(context.Background(), original.ID)
+				if err != nil {
+					t.Fatalf("Get() after %s failure error = %v", tc.mode, err)
+				}
+				if preserved.VLESSID != created.VLESSID || preserved.Name != created.Name {
+					t.Fatalf("%s failure changed original row = %#v, want %#v", tc.mode, preserved, created)
+				}
+				if !preserved.CreatedAt.Equal(created.CreatedAt) || !preserved.UpdatedAt.Equal(created.UpdatedAt) {
+					t.Fatalf("%s failure changed timestamps = (%s, %s), want (%s, %s)", tc.mode, preserved.CreatedAt, preserved.UpdatedAt, created.CreatedAt, created.UpdatedAt)
+				}
+			})
+		}
+	})
+}
