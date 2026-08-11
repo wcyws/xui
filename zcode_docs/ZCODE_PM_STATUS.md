@@ -33,8 +33,9 @@ stacked chain: `#195 → #199 → #203 → #205 → #207`（base=main，按序�
 |---|---|---|---|
 | C01-F21 | DraftRepo.GetOrCreate + Draft 实体 + node_drafts(3002) | #197 | #196 |
 | C01-F22 | DraftRepo.Save | #201 | #200 |
+| C01-F23 | DraftRepo.CreateRevision + Revision 实体 + node_revisions(3003) | #209 | #208 |
 
-stacked chain: `#197 → #201`（base=main）。
+stacked chain: `#197 → #201 → #209`（base=main）。
 
 **全部切片**：Zcode-PM 独立 review，`go build/vet/test` 真实 SQLite 临时库全绿，纯追加不改既有代码，仅新建/追加 PM04/PM17 owned paths。
 
