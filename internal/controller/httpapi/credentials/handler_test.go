@@ -650,6 +650,113 @@ func TestHandleUpdateCredentialDependencyErrorIsTypedAndContextual(t *testing.T)
 	}
 }
 
+func TestHandleDeleteCredentialUsesOnlyPathValueAndExactContext(t *testing.T) {
+	ctx := common.WithRequestID(context.WithValue(context.Background(), struct{}{}, "caller"), "delete-request")
+	wantReport := domaincredentials.DeleteReport{ID: "path-id"}
+	deleter := &recordingCredentialDeleter{report: wantReport}
+	h := httpcredentials.NewDeleteHandler(deleter)
+	req := httptest.NewRequest(http.MethodDelete, "/api/v1/credentials/route-id?credential_id=query-id", &panicBody{}).WithContext(ctx)
+	req.SetPathValue("id", "path-id")
+	rec := httptest.NewRecorder()
+
+	if err := h.HandleDeleteCredential(rec, req); err != nil {
+		t.Fatalf("HandleDeleteCredential() error = %v", err)
+	}
+	if deleter.calls != 1 {
+		t.Fatalf("service calls = %d, want 1", deleter.calls)
+	}
+	if deleter.ctx != ctx {
+		t.Fatalf("service context = %p, want exact context %p", deleter.ctx, ctx)
+	}
+	if deleter.id != "path-id" {
+		t.Fatalf("service ID = %q, want path-id", deleter.id)
+	}
+	if got := rec.Header().Get(common.RequestIDHeader); got != "delete-request" {
+		t.Fatalf("request ID header = %q, want delete-request", got)
+	}
+	assertDeleteSuccessEnvelope(t, rec, wantReport)
+}
+
+func TestHandleDeleteCredentialNilAndTypedNilDependenciesAreContextual(t *testing.T) {
+	var typedNil *recordingCredentialDeleter
+	for _, tc := range []struct {
+		name    string
+		deleter httpcredentials.CredentialDeleter
+	}{
+		{name: "nil dependency", deleter: nil},
+		{name: "typed nil dependency", deleter: typedNil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			const credentialID = "safe-credential-id"
+			h := httpcredentials.NewDeleteHandler(tc.deleter)
+			req := httptest.NewRequest(http.MethodDelete, "/api/v1/credentials/route-id", nil)
+			req.SetPathValue("id", credentialID)
+			rec := httptest.NewRecorder()
+
+			err := h.HandleDeleteCredential(rec, req)
+			if err == nil {
+				t.Fatal("HandleDeleteCredential() error = nil, want dependency error")
+			}
+			var domainErr *derrors.DomainError
+			if !errors.As(err, &domainErr) {
+				t.Fatalf("error = %T, want *DomainError", err)
+			}
+			if domainErr.Code != derrors.CodeUnavailable {
+				t.Fatalf("error code = %q, want %q", domainErr.Code, derrors.CodeUnavailable)
+			}
+			if domainErr.Op != "httpapi.credentials.HandleDeleteCredential" {
+				t.Fatalf("error op = %q, want handler operation", domainErr.Op)
+			}
+			wantContext := []derrors.KeyValue{
+				{Key: "event", Value: "API_CREDENTIAL_DELETE"},
+				{Key: "phase", Value: "dependencies"},
+				{Key: "credential_id", Value: credentialID},
+			}
+			if !reflect.DeepEqual(domainErr.Context, wantContext) {
+				t.Fatalf("error context = %#v, want %#v", domainErr.Context, wantContext)
+			}
+			assertHandlerErrorEnvelope(t, rec, http.StatusServiceUnavailable, "UNAVAILABLE")
+		})
+	}
+}
+
+func TestHandleDeleteCredentialPassesServiceErrorUnchanged(t *testing.T) {
+	serviceCause := errors.New("credential repository conflict cause")
+	serviceErr := derrors.New(domaincredentials.CodeCredentialInUse, "credential is in use").WithWrap(serviceCause)
+	h := httpcredentials.NewDeleteHandler(&recordingCredentialDeleter{err: serviceErr})
+	req := httptest.NewRequest(http.MethodDelete, "/api/v1/credentials/error-id", nil)
+	req.SetPathValue("id", "error-id")
+	rec := httptest.NewRecorder()
+
+	gotErr := h.HandleDeleteCredential(rec, req)
+	if gotErr != serviceErr {
+		t.Fatalf("HandleDeleteCredential() error = %p/%v, want exact service cause %p/%v", gotErr, gotErr, serviceErr, serviceErr)
+	}
+	if !errors.Is(gotErr, serviceCause) {
+		t.Fatalf("error = %v, want service cause %v", gotErr, serviceCause)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(gotErr, &domainErr) || domainErr.Code != domaincredentials.CodeCredentialInUse {
+		t.Fatalf("error = %#v, want CREDENTIAL_IN_USE domain error", gotErr)
+	}
+	assertHandlerErrorEnvelope(t, rec, http.StatusInternalServerError, "INTERNAL_ERROR")
+}
+
+func TestHandleDeleteCredentialPreservesServiceAndWriterCauses(t *testing.T) {
+	serviceCause := errors.New("credential delete service sentinel")
+	h := httpcredentials.NewDeleteHandler(&recordingCredentialDeleter{err: serviceCause})
+	req := httptest.NewRequest(http.MethodDelete, "/api/v1/credentials/broken-id", nil)
+	req.SetPathValue("id", "broken-id")
+
+	err := h.HandleDeleteCredential(&brokenResponseWriter{}, req)
+	if !errors.Is(err, serviceCause) {
+		t.Fatalf("error = %v, want service cause %v", err, serviceCause)
+	}
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("error = %v, want writer cause %v", err, io.ErrClosedPipe)
+	}
+}
+
 type recordingCredentialReader struct {
 	view  domaincredentials.CredentialView
 	err   error
@@ -722,9 +829,30 @@ func (u *recordingCredentialUpdater) UpdateCredential(ctx context.Context, id st
 	return u.view, nil
 }
 
+type recordingCredentialDeleter struct {
+	report domaincredentials.DeleteReport
+	err    error
+	calls  int
+	ctx    context.Context
+	id     string
+}
+
+func (d *recordingCredentialDeleter) DeleteCredential(ctx context.Context, id string) (domaincredentials.DeleteReport, error) {
+	if d == nil {
+		panic("typed-nil deleter must not be called")
+	}
+	d.calls++
+	d.ctx = ctx
+	d.id = id
+	if d.err != nil {
+		return domaincredentials.DeleteReport{}, d.err
+	}
+	return d.report, nil
+}
+
 type panicBody struct{}
 
-func (*panicBody) Read([]byte) (int, error) { panic("GET handler must not read request body") }
+func (*panicBody) Read([]byte) (int, error) { panic("bodyless handler must not read request body") }
 func (*panicBody) Close() error             { return nil }
 
 type brokenResponseWriter struct{}
@@ -840,6 +968,27 @@ func assertHandlerErrorEnvelope(t *testing.T, rec *httptest.ResponseRecorder, wa
 	}
 	if envelope.Error.Code != wantCode {
 		t.Fatalf("error code = %q, want %q", envelope.Error.Code, wantCode)
+	}
+}
+
+func assertDeleteSuccessEnvelope(t *testing.T, rec *httptest.ResponseRecorder, want domaincredentials.DeleteReport) {
+	t.Helper()
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+	var envelope struct {
+		OK        bool                           `json:"ok"`
+		RequestID string                         `json:"request_id"`
+		Data      domaincredentials.DeleteReport `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode delete success envelope: %v; body=%s", err, rec.Body.String())
+	}
+	if !envelope.OK || envelope.RequestID == "" {
+		t.Fatalf("delete success envelope = %#v, want ok and request ID", envelope)
+	}
+	if !reflect.DeepEqual(envelope.Data, want) {
+		t.Fatalf("delete data = %#v, want %#v", envelope.Data, want)
 	}
 }
 
