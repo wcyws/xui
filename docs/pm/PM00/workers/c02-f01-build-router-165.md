@@ -55,6 +55,13 @@ go test ./internal/controller/httpapi -run '^TestBuildRouter' -count=1
 ok   github.com/wcyws/xui/internal/controller/httpapi  0.005s
 ```
 
-Ready PR: [#166](https://github.com/wcyws/xui/pull/166), titled `[PM00][C02-F01] build credential router and SPA composition`, is OPEN/READY/CLEAN against `main` with `draft=false`; implementation commit `6792f1e239e84d32a7fe18345ed498bfb9ec514b` remains in the final branch. Worker delivery is accepted, and PM00 will archive this Worker Session immediately after this closeout. Supervisor alone merges.
+Product PR [#166](https://github.com/wcyws/xui/pull/166), titled `[PM00][C02-F01] build credential router and SPA composition`, was merged as `a8cfd342bc1d49b437b570297ddf486ecc36aa96`; [Issue #165](https://github.com/wcyws/xui/issues/165) is `CLOSED/completed`, and live `main == origin/main` at that exact merge commit. Supervisor fresh merged-main verification passed:
 
-Downstream handoff: C00-F05 and the future `cmd/xpanel-controller` entrypoint must construct the five real credential services and the concrete SPA `http.Handler` from built `web/dist` artifacts, pass them to `BuildRouter`, start the HTTP server, and own lifecycle/error logging before credential REST is user-accessible. This Worker does not claim a live process.
+```text
+go test ./internal/controller/httpapi -run '^TestBuildRouter' -count=1
+ok   github.com/wcyws/xui/internal/controller/httpapi  0.003s
+```
+
+Formal Worker Session `019fefd2-d517-7922-8a8a-ccc7ebe9e41b` remains archived and is absent from the live task list; no Worker is Active. This post-merge closeout changes only this note and the PM00 README, has no blocker, does not resume a Worker, and does not start another Function.
+
+Downstream limitation/handoff: `BuildRouter` now exists on `main`, but user-accessible credential REST remains blocked by C00-F05 and the future `cmd/xpanel-controller` entrypoint. They must supply config, construct the five real credential services and the concrete SPA `http.Handler` from built `web/dist` artifacts, pass them to `BuildRouter`, start the HTTP server, and own lifecycle/error logging. This closeout does not claim a live process.
