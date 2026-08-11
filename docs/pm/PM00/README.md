@@ -97,13 +97,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：既有 C00-F02 `OpenControllerDB` 的 SQLite FK correction 已实现并通过 PM fixed-head Standards/Spec 审查与最小 fresh 验证；Function ID 仍为 C00-F02，不新增 Function/points。production DB 现在对每个 pooled physical connection 启用 `foreign_keys=ON`，并直接证明 separately acquired multiple connections 与 close/reopen 后 `PRAGMA foreign_keys=1`。
-- 当前任务：correction issue [#130](https://github.com/wcyws/xui/issues/130)，Ready PR [#134](https://github.com/wcyws/xui/pull/134)，branch `codex/pm00-c00-f02-foreign-keys`；Worker 执行期间 `main` 前进后已重新基于 exact `origin/main@6e4253f8f6f61d7155c39f24be2a7916d20391da`。PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放。
-- 当前正式 PM00 task：`019fee87-2fbb-7f22-8f85-7ac00e2693e5`（gpt-5.6-sol / medium），worktree `/root/.codex/worktrees/06ff/xui`；Linux `root`、`HOME=/root`、完全访问、当前 cwd/worktree 与 clean branch baseline 已核验。
-- Active Worker：无。唯一正式 Worker task `019fee8a-4894-7ca3-b77a-c606d51f5822` 已在 worktree `/root/.codex/worktrees/d703/xui` 完成 fixed head `989f151854627d2d17026f65e739c1588090c9fe` 并停止；red/green/docs 已由 PM 集成后 rebase 到最新 main。任务说明见 [`workers/c00-f02-foreign-keys-correction-130.md`](workers/c00-f02-foreign-keys-correction-130.md)。
+- 状态：既有 C00-F02 `OpenControllerDB` 的 SQLite FK correction 已通过 [PR #134](https://github.com/wcyws/xui/pull/134) 合并到 `main@41c6a80202b609fb563722e3dde14788efa570a8`，[Issue #130](https://github.com/wcyws/xui/issues/130) 已关闭；Function ID 仍为 C00-F02，不新增 Function/points。production DB 对每个 pooled physical connection 启用 `foreign_keys=ON`，并已直接证明 separately acquired multiple connections 与 close/reopen 后 `PRAGMA foreign_keys=1`。
+- 当前任务：C00-F02 correction 生命周期已完成；旧产品 branch `codex/pm00-c00-f02-foreign-keys`、本地产品 branch、正式 PM/Worker worktree 均已回收。PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放以追踪 PM00 其余范围。
+- Active PM / Worker：无。正式 PM task `019fee87-2fbb-7f22-8f85-7ac00e2693e5` 与唯一 Worker task `019fee8a-4894-7ca3-b77a-c606d51f5822` 已完成并停止；历史 red/green/固定 head 与命令证据保留在 [`workers/c00-f02-foreign-keys-correction-130.md`](workers/c00-f02-foreign-keys-correction-130.md)、Issue #130 和 PR #134。
 - 已完成能力：共享 result/error、HTTP common、Controller SQLite migration core、DB Health、既有 DB open seam、C00-F03 credentials migration composition，以及统一 transaction runner；历史证据分别保留在对应 Worker note、Issue/PR 与 `core/STATUS.md`，不在当前状态重复展开。
-- 当前验收：Standards 首轮唯一 README 状态漂移已由 PM 修正，代码/测试无 finding；Spec 0 findings。fresh direct FK test 与全部 `TestOpenControllerDB_` focused regression 通过，保持现有 WAL、per-connection busy timeout、Health、failure cleanup、caller-owned DB lifecycle 和 `APP_DB_OPEN` / `DB_OPEN_FAILED` phase/context/cause 语义。
+- 合并证据：Supervisor 独立 gate 后合并 PR #134；最终 PM fixed-head review 为 Standards 0 / Spec 0，fresh direct FK test 与全部 `TestOpenControllerDB_` focused regression 通过，并保持现有 WAL、per-connection busy timeout、Health、failure cleanup、caller-owned DB lifecycle 和 `APP_DB_OPEN` / `DB_OPEN_FAILED` phase/context/cause 语义。本 closeout 不重复运行测试。
 - 未完成能力：Controller process entrypoint/config/build/start、C01 其余 Store/SQLite functions、Credential Get/ResolveAuth、Node endpoint/repository、SSH、Task Engine/Repository、router 与用户可见 REST。
-- 阻塞/待协作：C01-F06 在本 correction 合并前严格 blocked；本 PM/Worker 不启动或实现 C01-F06。PM02/PM04/PM17 继续只贡献领域 migration，不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy。
+- 下游交接：C00-F02 correction 合并已解除 C01-F06 的 SQLite per-connection foreign-key prerequisite；C01-F06 本身仍未实现，后续必须作为独立 Function/生命周期启动，不得把“前置解除”误记为功能完成。PM02/PM04/PM17 继续只贡献领域 migration，不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy。
 - 交接/技术债：本 correction 当前无新增技术债；DB 仍 caller-owned，repository 继续使用既有 `core.NewTransactor(db)`。真实 `cmd/xpanel-controller` 仍是后续 remaining gate。
-- Active 项：C00-F02 FK correction #130 / Ready PR #134；Worker、PM fixed-head review、最小 fresh 验证和 GitHub handoff 已完成，停在 Ready，PM 不 merge。
+- Active 项：无；C00-F02 FK correction #130 / PR #134 已完成合并与生命周期回收。本 closeout 只同步 PM00 权属状态，不启动 C01-F06 或任何相邻 Function。
