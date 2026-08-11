@@ -108,6 +108,6 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 已完成能力：共享 result/error、HTTP common、Controller SQLite migration core、DB Health、既有 DB open seam、C00-F03 credentials 与 Nodes migration composition，以及统一 transaction runner；历史证据分别保留在对应 Worker note、Issue/PR 与 `core/STATUS.md`，不在当前状态重复展开。
 - 合并证据：Supervisor 独立 gate 后合并 PR #134；最终 PM fixed-head review 为 Standards 0 / Spec 0，fresh direct FK test 与全部 `TestOpenControllerDB_` focused regression 通过，并保持现有 WAL、per-connection busy timeout、Health、failure cleanup、caller-owned DB lifecycle 和 `APP_DB_OPEN` / `DB_OPEN_FAILED` phase/context/cause 语义。本 closeout 不重复运行测试。
 - 未完成能力：Controller process entrypoint/config/build/start、C01 其余 Store/SQLite functions、Credential Get/ResolveAuth、Node endpoint/repository、SSH、Task Engine/Repository、router 与用户可见 REST。
-- 下游交接：C00-F02 correction 合并已解除 C01-F06 的 SQLite per-connection foreign-key prerequisite；C01-F06 本身仍未实现，后续必须作为独立 Function/生命周期启动，不得把“前置解除”误记为功能完成。PM02/PM04/PM17 继续只贡献领域 migration，不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy。
+- 下游交接：C00-F02 correction 已解除 SQLite per-connection foreign-key prerequisite；C01-F06 随后由 PR #138 合入，Nodes migration provider 又由本次 PR #142 接入 production composition。PM02/PM04/PM17 继续只贡献领域 migration，不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy；其余 Node CRUD/service/HTTP/SSH 仍须独立启动。
 - 交接/技术债：本 correction 当前无新增技术债；DB 仍 caller-owned，repository 继续使用既有 `core.NewTransactor(db)`。真实 `cmd/xpanel-controller` 仍是后续 remaining gate。
 - Active 项：无；C00-F02 FK correction #130 / PR #134 已完成合并与生命周期回收。本 closeout 只同步 PM00 权属状态，不启动 C01-F06 或任何相邻 Function。
