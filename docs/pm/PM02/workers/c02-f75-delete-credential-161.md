@@ -6,7 +6,7 @@
 - Branch: `pm02/c02-f75-delete-credential`
 - Baseline: `e2146a6cd98337fb79f89425885897a98ac60339`
 - Formal Worker Session: `019fefa7-bcad-7990-8e15-51ec07dd8597`
-- Status: implementation and focused verification complete; commit and Ready PR handoff pending
+- Status: implementation, focused verification, commit, push, and Ready PR handoff complete; PM fixed-head review pending
 
 ## Goal and direct flow
 
@@ -82,6 +82,8 @@ credential REST route remains blocked by C02-F01 router/process composition.
   — PASS (exit 0, `0.005s`). Post-test `git diff --check` — PASS.
 - No repository/FK integration, generic stream/replay matrix, full/race/vet/security/
   coverage/governance gate, router/process, or next Function work was performed.
-- Commit, push, Ready non-draft PR linked to #161 and #38, and PM fixed-head review
-  remain pending. The user-visible credential REST route remains blocked by C02-F01
-  router/process composition.
+- Product commit: `cb89c9e94bf5424bf1e45cb05841282e945a6726`.
+- Ready PR: [#162](https://github.com/wcyws/xui/pull/162), OPEN, non-draft, CLEAN,
+  base `main`, linked with `Closes #161` and `Refs #38`.
+  PM fixed-head review remains pending. The user-visible credential REST route
+  remains blocked by C02-F01 router/process composition.
