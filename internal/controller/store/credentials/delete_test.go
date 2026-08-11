@@ -20,6 +20,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/credentials"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
+	"modernc.org/sqlite"
 )
 
 func TestCredentialRepositoryDeleteUsesRealCreateReopenAndGet(t *testing.T) {
@@ -147,6 +148,205 @@ func TestCredentialRepositoryDeleteMapsDependenciesAndNotFound(t *testing.T) {
 	if count != 0 {
 		t.Fatalf("not-found row count = %d, want 0", count)
 	}
+}
+
+func TestCredentialRepositoryDeleteMapsReferencedCredentialToConflictAndRollsBack(t *testing.T) {
+	db, _ := openComposedCredentialDB(t)
+	defer db.Close()
+
+	credential := credentials.SSHCredential{
+		ID:              "credential-delete-referenced",
+		Name:            "referenced-name",
+		Kind:            credentials.CredentialKindPassword,
+		Username:        "referenced-user",
+		EncryptedSecret: []byte("referenced-ciphertext"),
+	}
+	created, err := storecredentials.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), credential)
+	if err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+
+	var foreignKeys int
+	if err := db.QueryRow(`PRAGMA foreign_keys`).Scan(&foreignKeys); err != nil {
+		t.Fatalf("observe foreign_keys: %v", err)
+	}
+	if foreignKeys != 1 {
+		t.Fatalf("foreign_keys = %d, want 1", foreignKeys)
+	}
+	if _, err := db.Exec(`
+INSERT INTO nodes (id, alias, host, ssh_port, credential_id, created_at, updated_at)
+VALUES (?, ?, ?, ?, ?, ?, ?)`,
+		"node-delete-referenced",
+		"referenced-node",
+		"127.0.0.1",
+		22,
+		credential.ID,
+		"2026-08-11T00:00:00Z",
+		"2026-08-11T00:00:00Z",
+	); err != nil {
+		t.Fatalf("insert referencing node: %v", err)
+	}
+
+	runner := &realDeleteRunner{db: db}
+	err = storecredentials.NewRepository(db, runner).Delete(context.Background(), credential.ID)
+	var sqliteErr *sqlite.Error
+	if !errors.As(err, &sqliteErr) {
+		t.Fatalf("Delete() error = %v, want *sqlite.Error cause", err)
+	}
+	if sqliteErr.Code() != 1811 {
+		t.Fatalf("sqlite error code = %d, want 1811", sqliteErr.Code())
+	}
+	if sqliteErr.Error() != "constraint failed: FOREIGN KEY constraint failed (1811)" {
+		t.Fatalf("sqlite error message = %q, want exact RESTRICT message", sqliteErr.Error())
+	}
+	assertDeleteError(t, err, derrors.CodeConflict, "delete", credential.ID, sqliteErr)
+	if runner.calls != 1 || runner.commitCalls != 0 || runner.rollbackCalls != 1 {
+		t.Fatalf("transaction calls = %+v, want one WithTx/rollback and no commit", runner)
+	}
+
+	preserved, err := storecredentials.NewRepository(db, nil).Get(context.Background(), credential.ID)
+	if err != nil {
+		t.Fatalf("Get() after FK conflict error = %v", err)
+	}
+	assertCredentialFields(t, preserved, created)
+	var nodeCount int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM nodes WHERE credential_id = ?`, credential.ID).Scan(&nodeCount); err != nil {
+		t.Fatalf("observe referencing node after rollback: %v", err)
+	}
+	if nodeCount != 1 {
+		t.Fatalf("referencing node count after rollback = %d, want 1", nodeCount)
+	}
+	if _, err := db.Exec(`SELECT 1`); err != nil {
+		t.Fatalf("caller-owned DB unusable after FK conflict: %v", err)
+	}
+}
+
+func TestCredentialRepositoryDeleteRejectsNearMisses(t *testing.T) {
+	cases := []struct {
+		name  string
+		cause error
+	}{
+		{name: "sqlite_787", cause: newDeleteForeignKeyInsertCause(t)},
+		{name: "sqlite_base_19", cause: newDeleteBaseConstraintCause(t)},
+		{name: "sqlite_1811_wrong_message", cause: newDeleteWrongTriggerMessageCause(t)},
+		{name: "exact_message_wrong_type", cause: errors.New("constraint failed: FOREIGN KEY constraint failed (1811)")},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			state := &deleteDriverState{execErr: tc.cause}
+			db := openDeleteDriverDB(t, state)
+			const credentialID = "credential-delete-classifier-near-miss"
+
+			err := storecredentials.NewRepository(db, storecore.NewTransactor(db)).Delete(context.Background(), credentialID)
+			assertDeleteError(t, err, storecredentials.CodeCredentialRepoDeleteFailed, "delete", credentialID, tc.cause)
+			snapshot := state.snapshot()
+			assertDeleteDriverCall(t, snapshot, credentialID)
+			if snapshot.commitCalls != 0 || snapshot.rollbackCalls != 1 {
+				t.Fatalf("transaction calls = %+v, want one rollback and no commit", snapshot)
+			}
+		})
+	}
+}
+
+func newDeleteForeignKeyInsertCause(t *testing.T) error {
+	t.Helper()
+	db, _ := openComposedCredentialDB(t)
+	defer func() {
+		if err := db.Close(); err != nil {
+			t.Errorf("close FK near-miss DB: %v", err)
+		}
+	}()
+
+	_, err := db.Exec(`
+INSERT INTO nodes (id, alias, host, ssh_port, credential_id, created_at, updated_at)
+VALUES (?, ?, ?, ?, ?, ?, ?)`,
+		"node-delete-classifier-near-miss",
+		"near-miss-node",
+		"127.0.0.1",
+		22,
+		"credential-delete-does-not-exist",
+		"2026-08-11T00:00:00Z",
+		"2026-08-11T00:00:00Z",
+	)
+	if err == nil {
+		t.Fatal("foreign-key insert near miss error = nil")
+	}
+	var sqliteErr *sqlite.Error
+	if !errors.As(err, &sqliteErr) {
+		t.Fatalf("foreign-key insert near miss error = %v, want *sqlite.Error", err)
+	}
+	if sqliteErr.Code() != 787 {
+		t.Fatalf("foreign-key insert near miss code = %d, want 787", sqliteErr.Code())
+	}
+	return err
+}
+
+func newDeleteBaseConstraintCause(t *testing.T) error {
+	t.Helper()
+	db, err := sql.Open("sqlite", ":memory:")
+	if err != nil {
+		t.Fatalf("open base-constraint near-miss DB: %v", err)
+	}
+	defer func() {
+		if err := db.Close(); err != nil {
+			t.Errorf("close base-constraint near-miss DB: %v", err)
+		}
+	}()
+	if _, err := db.Exec(`CREATE VIRTUAL TABLE delete_base_constraint_probe USING rtree(id, min_x, max_x)`); err != nil {
+		t.Fatalf("create base-constraint near-miss table: %v", err)
+	}
+
+	_, err = db.Exec(`INSERT INTO delete_base_constraint_probe (id, min_x, max_x) VALUES (?, ?, ?)`, 1, 2, 1)
+	if err == nil {
+		t.Fatal("base-constraint near miss error = nil")
+	}
+	var sqliteErr *sqlite.Error
+	if !errors.As(err, &sqliteErr) {
+		t.Fatalf("base-constraint near miss error = %v, want *sqlite.Error", err)
+	}
+	if sqliteErr.Code() != 19 {
+		t.Fatalf("base-constraint near miss code = %d, want 19", sqliteErr.Code())
+	}
+	return err
+}
+
+func newDeleteWrongTriggerMessageCause(t *testing.T) error {
+	t.Helper()
+	db, err := sql.Open("sqlite", ":memory:")
+	if err != nil {
+		t.Fatalf("open trigger near-miss DB: %v", err)
+	}
+	defer func() {
+		if err := db.Close(); err != nil {
+			t.Errorf("close trigger near-miss DB: %v", err)
+		}
+	}()
+	if _, err := db.Exec(`
+CREATE TABLE delete_trigger_probe (id INTEGER PRIMARY KEY);
+CREATE TRIGGER delete_trigger_probe_abort
+BEFORE INSERT ON delete_trigger_probe
+BEGIN
+	SELECT RAISE(ABORT, 'not a foreign key');
+END;`); err != nil {
+		t.Fatalf("create trigger near-miss schema: %v", err)
+	}
+
+	_, err = db.Exec(`INSERT INTO delete_trigger_probe (id) VALUES (?)`, 1)
+	if err == nil {
+		t.Fatal("wrong-message near miss error = nil")
+	}
+	var sqliteErr *sqlite.Error
+	if !errors.As(err, &sqliteErr) {
+		t.Fatalf("wrong-message near miss error = %v, want *sqlite.Error", err)
+	}
+	if sqliteErr.Code() != 1811 {
+		t.Fatalf("wrong-message near miss code = %d, want 1811", sqliteErr.Code())
+	}
+	if sqliteErr.Error() == "constraint failed: FOREIGN KEY constraint failed (1811)" {
+		t.Fatalf("wrong-message near miss unexpectedly matched exact RESTRICT message: %q", sqliteErr.Error())
+	}
+	return err
 }
 
 func TestCredentialRepositoryDeleteTransactionFailuresPreserveCauseAndOriginalRow(t *testing.T) {
@@ -467,3 +667,27 @@ var _ driver.ConnBeginTx = (*deleteDriverConn)(nil)
 var _ driver.ExecerContext = (*deleteDriverConn)(nil)
 var _ driver.Tx = (*deleteDriverTx)(nil)
 var _ driver.Result = deleteDriverResult{}
+
+type realDeleteRunner struct {
+	db            *sql.DB
+	calls         int
+	commitCalls   int
+	rollbackCalls int
+}
+
+func (r *realDeleteRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) error {
+	r.calls++
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	if err := fn(tx); err != nil {
+		r.rollbackCalls++
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			return errors.Join(err, rollbackErr)
+		}
+		return err
+	}
+	r.commitCalls++
+	return tx.Commit()
+}
