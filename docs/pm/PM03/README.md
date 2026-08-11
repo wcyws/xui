@@ -120,7 +120,6 @@ source 与 pool ownership 合同，不能用 insecure default、隐藏 map 或 f
 - 当前任务：`pm03/c05-f01-ssh-dial-184` / Issue #184
 - 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier, staged DomainErrors, caller-owned idempotent Close
 - 阻塞/待协作：C05-F01 无启动 blocker；C05-F02 仍缺 production host-key trust source 与 pool integration contract
-- 当前 immutable head：`08f0dde85755a7e11f32a7ccf6f25748b680595a`
 - 生命周期：post-archive closeout recorded; do not start another Worker or claim Supervisor acceptance/merge; Supervisor owns final merge, Issue #184, branch/worktree, and PM lifecycle
 
 ## C05-F01 Worker handoff — Issue #184
