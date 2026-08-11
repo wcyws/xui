@@ -28,3 +28,9 @@
 - Focused verification: `go test ./internal/controller/credentials -run '^TestCredentialDeleter' -count=1` — PASS (`0.012s`). It covers exact context/ID and exactly-once delegation, conflict/cause mapping, non-conflict identity passthrough, invalid/nil-like dependencies, and a real `OpenControllerDB -> RunControllerMigrations -> Repository.Delete -> service` success plus FK-conflict chain. Touched Go was formatted; staged `git diff --check` passed.
 - Review: fixed point `9fc5092e462dd58283a11743dfb750e1daef3241`; Standards 0 documented violations / one non-actionable duplication judgement; Spec 0 findings. The real-test SQL is postcondition observation and FK fixture setup, not a service precheck.
 - Remaining gates and limits: PM must independently verify the final PR head, allowed paths, clean state and mergeability; PM owns review and Ready handoff, while Supervisor owns the independent gate and merge. No full/race/vet/security/coverage/unrelated gates were run, and no next Function was started.
+
+## Post-merge closeout
+
+- PR [#156](https://github.com/wcyws/xui/pull/156) merged as `bbe16648066c3ddc1bd55420f216a2766a12edb9`; issue #155 is CLOSED/completed and remote branch `pm02/c04-f03-delete-credential` is deleted. `main==origin/main` at that merge commit.
+- Supervisor post-merge `go test ./internal/controller/credentials -run '^TestCredentialDeleter' -count=1` PASS (`0.017s`). No product test was rerun during docs-only closeout.
+- Worker Session `019fef74-5063-7391-970c-d85d48fe8896` is archived, absent from the live task list, and no longer Active. No C02-F75 or next Function was started.
