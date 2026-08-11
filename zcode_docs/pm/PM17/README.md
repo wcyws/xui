@@ -96,8 +96,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：无
-- 建议第一项：`C01-F21`
+- 状态：C01-F21 实现完成，PR #197 待 Codex 审核
+- 当前任务：C01-F21（等 Codex 审核合并）
+- 已完成能力（待合并）：`C01-F21 DraftRepo.GetOrCreate` — PR #197 / issue #196；门禁仅依赖 PM00 store core，build/vet/test 全过
+- 阻塞/待协作：migration version `3002` 与 PM00 composition 注册、payload 默认 `{}` 语义、PM17 tracking issue 待 Codex 确认
+- 建议下一项：`C01-F22 DraftRepo.Save`（C01-F21 合并后同模式推进）
