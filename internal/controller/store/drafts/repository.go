@@ -388,3 +388,178 @@ func saveFailurePhase(callbackEntered bool, callbackPhase string, callbackErr er
 	}
 	return callbackPhase
 }
+
+const (
+	// EventRevisionRepoCreate identifies the CreateRevision repository operation
+	// in diagnostics. Only opaque identifiers are emitted; Payload is never
+	// logged.
+	EventRevisionRepoCreate = "REVISION_REPO_CREATE"
+	// CodeRevisionRepoCreateFailed identifies transaction and persistence
+	// failures while creating a revision.
+	CodeRevisionRepoCreateFailed derrors.Code = "drafts.revision_repo_create_failed"
+	operationRevisionCreate                 = "storedrafts.Repository.CreateRevision"
+)
+
+const insertRevisionSQL = `
+INSERT INTO node_revisions
+    (revision_id, node_id, revision_number, payload, created_at)
+VALUES (?, ?, ?, ?, ?)
+ON CONFLICT(revision_id) DO NOTHING`
+
+// CreateRevision inserts one immutable Node Draft revision. It calls the
+// injected transaction runner exactly once for valid input and performs a
+// single parameterized no-op-on-conflict INSERT in its callback. A duplicate
+// revision_id is reported as Conflict (RowsAffected == 0). A duplicate
+// (node_id, revision_number) pair violates the composite UNIQUE constraint and
+// surfaces as an INSERT exec error, classified as a stable failed/insert
+// failure rather than Conflict. The repository owns CreatedAt (captured once
+// before the transaction); Payload is opaque JSON and is never emitted to
+// diagnostics.
+func (r *Repository) CreateRevision(ctx context.Context, input draft.Revision) (draft.Revision, error) {
+	if ctx == nil {
+		return draft.Revision{}, invalidRevisionCreateError(input, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return draft.Revision{}, failedRevisionCreateError(input, "context", err)
+	}
+	if err := validateRevision(input); err != nil {
+		return draft.Revision{}, invalidRevisionCreateError(input, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return draft.Revision{}, unavailableRevisionCreateError(input)
+	}
+
+	// The timestamp is intentionally captured once, before entering the
+	// transaction, and is used verbatim for both the persisted column and the
+	// returned entity. Caller-provided timestamps are never trusted.
+	now := time.Now().UTC()
+	payload := append([]byte(nil), input.Payload...)
+
+	callbackEntered := false
+	callbackCompleted := false
+	callbackPhase := "transaction"
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		callbackPhase = "insert"
+		result, execErr := tx.ExecContext(
+			ctx,
+			insertRevisionSQL,
+			input.RevisionID,
+			input.NodeID,
+			input.RevisionNumber,
+			payload,
+			now.Format(time.RFC3339Nano),
+		)
+		if execErr != nil {
+			callbackErr = execErr
+			return execErr
+		}
+		rows, rowsErr := result.RowsAffected()
+		if rowsErr != nil {
+			callbackErr = rowsErr
+			return rowsErr
+		}
+		if rows == 0 {
+			callbackErr = errRevisionIDConflict
+			return errRevisionIDConflict
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(callbackErr, errRevisionIDConflict) {
+			return draft.Revision{}, conflictRevisionCreateError(input, err)
+		}
+		return draft.Revision{}, failedRevisionCreateError(input, revisionCreateFailurePhase(callbackEntered, callbackPhase, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return draft.Revision{}, failedRevisionCreateError(input, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventRevisionRepoCreate,
+		"op", operationRevisionCreate,
+		"phase", "commit",
+		"revision_id", input.RevisionID,
+		"node_id", input.NodeID,
+	)
+	return draft.Revision{
+		RevisionID:     input.RevisionID,
+		NodeID:         input.NodeID,
+		RevisionNumber: input.RevisionNumber,
+		Payload:        payload,
+		CreatedAt:      now,
+	}, nil
+}
+
+// errRevisionIDConflict is the in-callback sentinel used to disambiguate a
+// zero-rows INSERT (duplicate revision_id, absorbed by ON CONFLICT DO NOTHING)
+// from other transaction failures. It is mapped to CodeConflict after the
+// callback returns. A (node_id, revision_number) composite UNIQUE violation is
+// not absorbed and therefore surfaces as an exec error, not this sentinel.
+var errRevisionIDConflict = errors.New("revision ID already exists")
+
+func validateRevision(input draft.Revision) error {
+	if !validDraftText(input.RevisionID) || !validDraftText(input.NodeID) {
+		return errors.New("revision text is invalid")
+	}
+	if !validRevisionNumber(input.RevisionNumber) {
+		return errors.New("revision number is invalid")
+	}
+	if len(input.Payload) == 0 {
+		return errors.New("revision payload is empty")
+	}
+	return nil
+}
+
+func validRevisionNumber(value int) bool {
+	return value > 0
+}
+
+func diagnosticRevisionCreateError(code derrors.Code, message, phase string, input draft.Revision, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationRevisionCreate).
+		WithContext(
+			"event", EventRevisionRepoCreate,
+			"phase", phase,
+			"revision_id", input.RevisionID,
+			"node_id", input.NodeID,
+		).
+		WithWrap(cause)
+}
+
+func invalidRevisionCreateError(input draft.Revision, phase string) error {
+	return diagnosticRevisionCreateError(derrors.CodeInvalid, "revision input is invalid", phase, input, nil)
+}
+
+func unavailableRevisionCreateError(input draft.Revision) error {
+	return diagnosticRevisionCreateError(derrors.CodeUnavailable, "revision repository is unavailable", "dependencies", input, nil)
+}
+
+func conflictRevisionCreateError(input draft.Revision, cause error) error {
+	return diagnosticRevisionCreateError(derrors.CodeConflict, "revision already exists", "insert", input, cause)
+}
+
+func failedRevisionCreateError(input draft.Revision, phase string, cause error) error {
+	return diagnosticRevisionCreateError(CodeRevisionRepoCreateFailed, "revision repository create failed", phase, input, cause)
+}
+
+func revisionCreateFailurePhase(callbackEntered bool, callbackPhase string, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return callbackPhase
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return callbackPhase
+}

@@ -13,24 +13,32 @@ import (
 
 func TestDefinitionsAreFreshAndFreezeDraftMigration(t *testing.T) {
 	first := draftmigrations.Definitions()
-	if len(first) != 1 {
-		t.Fatalf("Definitions() length = %d, want 1", len(first))
+	if len(first) != 2 {
+		t.Fatalf("Definitions() length = %d, want 2", len(first))
 	}
 	if first[0].Version != 3002 || first[0].Name != "create_node_drafts" || first[0].Up == nil {
 		t.Fatalf("Definitions()[0] = %#v, want version 3002/create_node_drafts/up", first[0])
 	}
+	if first[1].Version != 3003 || first[1].Name != "create_node_revisions" || first[1].Up == nil {
+		t.Fatalf("Definitions()[1] = %#v, want version 3003/create_node_revisions/up", first[1])
+	}
 	first[0].Version = 99
 	first[0].Name = "mutated"
+	first[1].Version = 99
+	first[1].Name = "mutated"
 	second := draftmigrations.Definitions()
 	if second[0].Version != 3002 || second[0].Name != "create_node_drafts" {
-		t.Fatalf("Definitions() shares mutable definition: %#v", second[0])
+		t.Fatalf("Definitions() shares mutable definition[0]: %#v", second[0])
 	}
-	if &first[0] == &second[0] {
+	if second[1].Version != 3003 || second[1].Name != "create_node_revisions" {
+		t.Fatalf("Definitions() shares mutable definition[1]: %#v", second[1])
+	}
+	if &first[0] == &second[0] || &first[1] == &second[1] {
 		t.Fatal("Definitions() returned the same backing element")
 	}
 }
 
-func TestDraftMigrationCreatesNodeDraftsTable(t *testing.T) {
+func TestDraftMigrationCreatesNodeDraftsAndNodeRevisionsTables(t *testing.T) {
 	db := openMigrationDB(t)
 	defer db.Close()
 
@@ -38,23 +46,53 @@ func TestDraftMigrationCreatesNodeDraftsTable(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 1 || report.Applied[0].Version != 3002 || report.Applied[0].Name != "create_node_drafts" {
-		t.Fatalf("migration report = %#v", report)
+	if len(report.Applied) != 2 {
+		t.Fatalf("migration report applied length = %d, want 2", len(report.Applied))
+	}
+	if report.Applied[0].Version != 3002 || report.Applied[0].Name != "create_node_drafts" {
+		t.Fatalf("report.Applied[0] = %#v, want 3002/create_node_drafts", report.Applied[0])
+	}
+	if report.Applied[1].Version != 3003 || report.Applied[1].Name != "create_node_revisions" {
+		t.Fatalf("report.Applied[1] = %#v, want 3003/create_node_revisions", report.Applied[1])
 	}
 	var tableCount int
-	if err := db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('schema_migrations', 'node_drafts')`).Scan(&tableCount); err != nil {
+	if err := db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('schema_migrations', 'node_drafts', 'node_revisions')`).Scan(&tableCount); err != nil {
 		t.Fatalf("observe migration tables: %v", err)
 	}
-	if tableCount != 2 {
-		t.Fatalf("migration table count = %d, want 2", tableCount)
+	if tableCount != 3 {
+		t.Fatalf("migration table count = %d, want 3", tableCount)
 	}
-	var version int
-	var name string
-	if err := db.QueryRow(`SELECT version, name FROM schema_migrations`).Scan(&version, &name); err != nil {
-		t.Fatalf("observe metadata: %v", err)
+	// schema_migrations stores one row per applied migration. Verify both rows
+	// are present and that the highest version is the revisions migration.
+	var rowCount int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM schema_migrations`).Scan(&rowCount); err != nil {
+		t.Fatalf("observe metadata rows: %v", err)
 	}
-	if version != 3002 || name != "create_node_drafts" {
-		t.Fatalf("metadata = (%d, %q), want (3002, create_node_drafts)", version, name)
+	if rowCount != 2 {
+		t.Fatalf("schema_migrations row count = %d, want 2", rowCount)
+	}
+	for _, expected := range []struct {
+		version int
+		name    string
+	}{
+		{3002, "create_node_drafts"},
+		{3003, "create_node_revisions"},
+	} {
+		var gotName string
+		if err := db.QueryRow(`SELECT name FROM schema_migrations WHERE version = ?`, expected.version).Scan(&gotName); err != nil {
+			t.Fatalf("observe metadata for version %d: %v", expected.version, err)
+		}
+		if gotName != expected.name {
+			t.Fatalf("schema_migrations version %d name = %q, want %q", expected.version, gotName, expected.name)
+		}
+	}
+	var latestVersion int
+	var latestName string
+	if err := db.QueryRow(`SELECT version, name FROM schema_migrations ORDER BY version DESC LIMIT 1`).Scan(&latestVersion, &latestName); err != nil {
+		t.Fatalf("observe latest metadata: %v", err)
+	}
+	if latestVersion != 3003 || latestName != "create_node_revisions" {
+		t.Fatalf("latest metadata = (%d, %q), want (3003, create_node_revisions)", latestVersion, latestName)
 	}
 }
 

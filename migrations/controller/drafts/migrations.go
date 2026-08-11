@@ -16,6 +16,13 @@ const (
 	// NodeDraftsMigrationName is the stable migration name paired with the
 	// version in schema_migrations.
 	NodeDraftsMigrationName = "create_node_drafts"
+
+	// NodeRevisionsMigrationVersion is the stable Controller migration ID for
+	// the node_revisions table.
+	NodeRevisionsMigrationVersion = 3003
+	// NodeRevisionsMigrationName is the stable migration name paired with the
+	// version in schema_migrations.
+	NodeRevisionsMigrationName = "create_node_revisions"
 )
 
 // CreateNodeDraftsSQL is intentionally a plain CREATE TABLE statement. PM00's
@@ -29,6 +36,21 @@ CREATE TABLE node_drafts (
     updated_at TEXT NOT NULL
 )`
 
+// CreateNodeRevisionsSQL is intentionally a plain CREATE TABLE statement. The
+// composite UNIQUE(node_id, revision_number) makes a duplicate (node_id,
+// revision_number) pair surface as an INSERT exec error rather than a no-op,
+// mirroring the secondary-UNIQUE conflict classification used by the Node
+// repository. PM00's migration runner owns metadata and atomic execution.
+const CreateNodeRevisionsSQL = `
+CREATE TABLE node_revisions (
+    revision_id     TEXT PRIMARY KEY,
+    node_id         TEXT NOT NULL,
+    revision_number INTEGER NOT NULL,
+    payload         BLOB NOT NULL CHECK (length(payload) > 0),
+    created_at      TEXT NOT NULL,
+    UNIQUE (node_id, revision_number)
+)`
+
 // Definitions returns a fresh list of the drafts domain migrations. The caller
 // passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
@@ -38,6 +60,14 @@ func Definitions() []storecore.Migration {
 			Name:    NodeDraftsMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateNodeDraftsSQL)
+				return err
+			},
+		},
+		{
+			Version: NodeRevisionsMigrationVersion,
+			Name:    NodeRevisionsMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(CreateNodeRevisionsSQL)
 				return err
 			},
 		},

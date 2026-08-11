@@ -11,3 +11,14 @@ type Draft struct {
 	CreatedAt time.Time
 	UpdatedAt time.Time
 }
+
+// Revision is an immutable historical snapshot of one Node Draft. The
+// repository owns CreatedAt; the caller provides revision_id, node_id,
+// revision_number, and an opaque payload.
+type Revision struct {
+	RevisionID     string
+	NodeID         string
+	RevisionNumber int
+	Payload        []byte
+	CreatedAt      time.Time
+}

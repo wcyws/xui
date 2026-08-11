@@ -486,6 +486,262 @@ func TestDraftRepositorySaveCancellationBeforeTransaction(t *testing.T) {
 	}
 }
 
+func TestDraftRepositoryCreateRevisionPersistsFieldsAndCreatedAtAfterReopen(t *testing.T) {
+	db, path := openDraftDB(t)
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	before := time.Now().UTC()
+	input := draft.Revision{
+		RevisionID:     "rev-1",
+		NodeID:         "node-1",
+		RevisionNumber: 1,
+		Payload:        []byte(`{"v":1}`),
+	}
+	created, err := repo.CreateRevision(context.Background(), input)
+	if err != nil {
+		t.Fatalf("CreateRevision() error = %v", err)
+	}
+	if created.RevisionID != "rev-1" || created.NodeID != "node-1" || created.RevisionNumber != 1 {
+		t.Fatalf("created = %+v, want echoed identity fields", created)
+	}
+	if !bytesEqual(created.Payload, []byte(`{"v":1}`)) {
+		t.Fatalf("created Payload = %q, want {\"v\":1}", created.Payload)
+	}
+	if created.CreatedAt.Location() != time.UTC {
+		t.Fatalf("created CreatedAt not UTC: %s", created.CreatedAt)
+	}
+	if !created.CreatedAt.After(before.Add(-time.Second)) {
+		t.Fatalf("created CreatedAt = %s, want generated near now", created.CreatedAt)
+	}
+	// The returned Payload must be a defensive copy, not the caller's slice.
+	input.Payload[0] = 'x'
+	if bytesEqual(created.Payload, input.Payload) {
+		t.Fatalf("returned Payload aliases caller slice")
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	var (
+		gotRevisionID     string
+		gotNodeID         string
+		gotRevisionNumber int
+		gotPayload        []byte
+		createdAtStr      string
+	)
+	if err := reopened.QueryRow(
+		`SELECT revision_id, node_id, revision_number, payload, created_at FROM node_revisions WHERE revision_id = ?`,
+		"rev-1",
+	).Scan(&gotRevisionID, &gotNodeID, &gotRevisionNumber, &gotPayload, &createdAtStr); err != nil {
+		t.Fatalf("observe persisted revision: %v", err)
+	}
+	if gotRevisionID != "rev-1" || gotNodeID != "node-1" || gotRevisionNumber != 1 || !bytesEqual(gotPayload, []byte(`{"v":1}`)) {
+		t.Fatalf("persisted revision = (%q, %q, %d, %q), want (rev-1, node-1, 1, {\"v\":1})", gotRevisionID, gotNodeID, gotRevisionNumber, gotPayload)
+	}
+	parsed, err := time.Parse(time.RFC3339Nano, createdAtStr)
+	if err != nil {
+		t.Fatalf("parse created_at %q: %v", createdAtStr, err)
+	}
+	if !parsed.Equal(created.CreatedAt) {
+		t.Fatalf("persisted created_at = %s, want %s", parsed, created.CreatedAt)
+	}
+}
+
+func TestDraftRepositoryCreateRevisionReturnsConflictOnDuplicateRevisionID(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	input := draft.Revision{
+		RevisionID:     "rev-dup",
+		NodeID:         "node-dup",
+		RevisionNumber: 1,
+		Payload:        []byte(`{}`),
+	}
+	if _, err := repo.CreateRevision(context.Background(), input); err != nil {
+		t.Fatalf("first CreateRevision() error = %v", err)
+	}
+	runner := &recordingRunner{db: db}
+	repoWithRunner := storedrafts.NewRepository(db, runner)
+	_, err := repoWithRunner.CreateRevision(context.Background(), input)
+	assertCode(t, err, derrors.CodeConflict)
+	if !errors.Is(err, derrors.ErrConflict) {
+		t.Fatalf("duplicate revision_id error = %v, want errors.Is ErrConflict", err)
+	}
+	assertPhase(t, err, "insert")
+	if runner.calls != 1 {
+		t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM node_revisions WHERE revision_id = ?`, "rev-dup").Scan(&count); err != nil {
+		t.Fatalf("observe rows: %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("rows = %d, want 1 (duplicate not persisted)", count)
+	}
+}
+
+func TestDraftRepositoryCreateRevisionMapsCompositeUniqueConflictAsFailedInsert(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	first := draft.Revision{
+		RevisionID:     "rev-a",
+		NodeID:         "node-pair",
+		RevisionNumber: 7,
+		Payload:        []byte(`{"a":1}`),
+	}
+	if _, err := repo.CreateRevision(context.Background(), first); err != nil {
+		t.Fatalf("first CreateRevision() error = %v", err)
+	}
+	runner := &recordingRunner{db: db}
+	repoWithRunner := storedrafts.NewRepository(db, runner)
+	// Different revision_id but the same (node_id, revision_number) pair violates
+	// the composite UNIQUE constraint and must surface as a stable failed/insert
+	// failure, not as a Conflict.
+	second := draft.Revision{
+		RevisionID:     "rev-b",
+		NodeID:         "node-pair",
+		RevisionNumber: 7,
+		Payload:        []byte(`{"b":2}`),
+	}
+	_, err := repoWithRunner.CreateRevision(context.Background(), second)
+	assertCode(t, err, storedrafts.CodeRevisionRepoCreateFailed)
+	assertPhase(t, err, "insert")
+	if errors.Is(err, derrors.ErrConflict) {
+		t.Fatalf("composite UNIQUE violation classified as Conflict, want failed/insert: %v", err)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM node_revisions WHERE node_id = ?`, "node-pair").Scan(&count); err != nil {
+		t.Fatalf("observe rows: %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("rows = %d, want 1 (composite-conflict row not persisted)", count)
+	}
+	var revisionID string
+	if err := db.QueryRow(`SELECT revision_id FROM node_revisions WHERE node_id = ?`, "node-pair").Scan(&revisionID); err != nil {
+		t.Fatalf("observe surviving revision: %v", err)
+	}
+	if revisionID != "rev-a" {
+		t.Fatalf("surviving revision_id = %q, want rev-a", revisionID)
+	}
+}
+
+func TestDraftRepositoryCreateRevisionRejectsInvalidEntity(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	cases := []struct {
+		name string
+		in   draft.Revision
+	}{
+		{"empty_revision_id", draft.Revision{RevisionID: "", NodeID: "node-1", RevisionNumber: 1, Payload: []byte(`{}`)}},
+		{"blank_revision_id", draft.Revision{RevisionID: " \t", NodeID: "node-1", RevisionNumber: 1, Payload: []byte(`{}`)}},
+		{"leading_space_revision_id", draft.Revision{RevisionID: " rev-1", NodeID: "node-1", RevisionNumber: 1, Payload: []byte(`{}`)}},
+		{"trailing_space_revision_id", draft.Revision{RevisionID: "rev-1 ", NodeID: "node-1", RevisionNumber: 1, Payload: []byte(`{}`)}},
+		{"empty_node_id", draft.Revision{RevisionID: "rev-1", NodeID: "", RevisionNumber: 1, Payload: []byte(`{}`)}},
+		{"blank_node_id", draft.Revision{RevisionID: "rev-1", NodeID: " \t", RevisionNumber: 1, Payload: []byte(`{}`)}},
+		{"leading_space_node_id", draft.Revision{RevisionID: "rev-1", NodeID: " node-1", RevisionNumber: 1, Payload: []byte(`{}`)}},
+		{"trailing_space_node_id", draft.Revision{RevisionID: "rev-1", NodeID: "node-1 ", RevisionNumber: 1, Payload: []byte(`{}`)}},
+		{"zero_revision_number", draft.Revision{RevisionID: "rev-1", NodeID: "node-1", RevisionNumber: 0, Payload: []byte(`{}`)}},
+		{"negative_revision_number", draft.Revision{RevisionID: "rev-1", NodeID: "node-1", RevisionNumber: -1, Payload: []byte(`{}`)}},
+		{"empty_payload", draft.Revision{RevisionID: "rev-1", NodeID: "node-1", RevisionNumber: 1, Payload: []byte{}}},
+		{"nil_payload", draft.Revision{RevisionID: "rev-1", NodeID: "node-1", RevisionNumber: 1, Payload: nil}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			runner := &recordingRunner{db: db}
+			repo := storedrafts.NewRepository(db, runner)
+			_, err := repo.CreateRevision(context.Background(), tc.in)
+			assertCode(t, err, derrors.CodeInvalid)
+			if runner.calls != 0 {
+				t.Fatalf("WithTx calls = %d, want 0 for invalid entity", runner.calls)
+			}
+		})
+	}
+}
+
+func TestDraftRepositoryCreateRevisionRejectsNilContext(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	_, err := repo.CreateRevision(nil, draft.Revision{
+		RevisionID:     "rev-1",
+		NodeID:         "node-1",
+		RevisionNumber: 1,
+		Payload:        []byte(`{}`),
+	})
+	assertCode(t, err, derrors.CodeInvalid)
+	if runner.calls != 0 {
+		t.Fatalf("WithTx calls = %d, want 0 for nil ctx", runner.calls)
+	}
+}
+
+func TestDraftRepositoryCreateRevisionRejectsNilAndTypedNilDependencies(t *testing.T) {
+	valid := draft.Revision{RevisionID: "rev-1", NodeID: "node-1", RevisionNumber: 1, Payload: []byte(`{}`)}
+	var db *sql.DB
+	if _, err := storedrafts.NewRepository(db, nil).CreateRevision(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	opened, _ := openDraftDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var runner storedrafts.TxRunner = typedNil
+	if _, err := storedrafts.NewRepository(opened, runner).CreateRevision(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+	}
+	if _, err := storedrafts.NewRepository(opened, nil).CreateRevision(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil runner error = %v, want unavailable", err)
+	}
+}
+
+func TestDraftRepositoryCreateRevisionMapsTransactionFailuresAndDoesNotPersist(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	cases := []struct {
+		mode      string
+		cause     error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.mode, func(t *testing.T) {
+			revisionID := "rev-tx-" + tc.mode
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			repo := storedrafts.NewRepository(db, runner)
+			_, err := repo.CreateRevision(context.Background(), draft.Revision{
+				RevisionID:     revisionID,
+				NodeID:         "node-tx",
+				RevisionNumber: 1,
+				Payload:        []byte(`{}`),
+			})
+			assertCode(t, err, storedrafts.CodeRevisionRepoCreateFailed)
+			if !errors.Is(err, tc.cause) {
+				t.Fatalf("%s CreateRevision() error = %v, want cause %v", tc.mode, err, tc.cause)
+			}
+			assertPhase(t, err, tc.wantPhase)
+			if runner.calls != 1 {
+				t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+			}
+			var count int
+			if err := db.QueryRow(`SELECT COUNT(*) FROM node_revisions WHERE revision_id = ?`, revisionID).Scan(&count); err != nil {
+				t.Fatalf("observe %s row: %v", tc.mode, err)
+			}
+			if count != 0 {
+				t.Fatalf("%s failure left %d rows, want 0", tc.mode, count)
+			}
+		})
+	}
+}
+
 type recordingRunner struct {
 	db    *sql.DB
 	calls int
