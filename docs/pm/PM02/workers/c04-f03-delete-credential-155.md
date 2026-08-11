@@ -17,3 +17,14 @@
 不在本任务：SQLite/driver classification、standalone COUNT/reference precheck、fake lookup、修改 repository code/error、nodes schema/migrations、其他 CRUD、C02-F75、HTTP/router/process、SSH、catalog/global docs、相邻 Function、broad/race/vet/security/coverage/unrelated gates、merge 或下一 Function。
 
 交接要求：使用唯一 branch `pm02/c04-f03-delete-credential`，提交并 push，创建一个 Ready non-draft PR，`Closes #155`、`Refs #38`；向 PM 返回 exact commit/PR、实际路径、focused 输出、diff/data-flow self-review 和遗留项，保持 unmerged。
+
+## Worker handoff
+
+- Runtime acceptance: `pwd=/root/.codex/worktrees/dd0d/xui`; `uid=0(root) gid=0(root) groups=0(root)`; `HOME=/root`; `CODEX_HOME=/root/.codex`; unrestricted filesystem / `danger-full-access` / approval `never`. The worker checkout is intentionally detached at the task baseline; `/root/.codex/worktrees/7481/xui` holds the same local branch name for PM02.
+- Baseline: `9fc5092e462dd58283a11743dfb750e1daef3241`; `origin/main=0f6c8c3021829911b373ea6d71cef8f3072b30b6`; remote branch `pm02/c04-f03-delete-credential` was advanced from the baseline.
+- Product commit: `a4b46cd0920d8442d665b9b080e898ce0fa3b706`; Ready PR [#156](https://github.com/wcyws/xui/pull/156), `OPEN / non-draft`, `Closes #155`, `Refs #38`; it remains unmerged.
+- Changed product paths: `internal/controller/credentials/delete.go` and `internal/controller/credentials/delete_test.go`. No repository, migration, schema, HTTP, router, process, SSH, catalog, or adjacent Function files changed.
+- Service flow: validate nil context and exact trimmed/non-blank ID, reject nil/typed-nil repository dependency, call `CredentialDeleterRepository.Delete(ctx, credentialID)` exactly once on the valid path, return `DeleteReport{ID: credentialID}` on success, map only repository `derrors.CodeConflict` to `CodeCredentialInUse` (`CREDENTIAL_IN_USE`) with the original repository error as the direct wrapped cause, and return every other repository error unchanged.
+- Focused verification: `go test ./internal/controller/credentials -run '^TestCredentialDeleter' -count=1` — PASS (`0.012s`). It covers exact context/ID and exactly-once delegation, conflict/cause mapping, non-conflict identity passthrough, invalid/nil-like dependencies, and a real `OpenControllerDB -> RunControllerMigrations -> Repository.Delete -> service` success plus FK-conflict chain. Touched Go was formatted; staged `git diff --check` passed.
+- Review: fixed point `9fc5092e462dd58283a11743dfb750e1daef3241`; Standards 0 documented violations / one non-actionable duplication judgement; Spec 0 findings. The real-test SQL is postcondition observation and FK fixture setup, not a service precheck.
+- Remaining gates and limits: PM must independently verify the final PR head, allowed paths, clean state and mergeability; PM owns acceptance and merge. No full/race/vet/security/coverage/unrelated gates were run, and no next Function was started.
