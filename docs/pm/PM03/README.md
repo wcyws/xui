@@ -107,6 +107,19 @@ Supervisor 负责 closeout PR 合并及最终 PM/worktree/local-branch cleanup�
 仍需 production Node endpoint、CredentialRef、host-key trust source 与 pool
 ownership 合同，不能用 insecure default、隐藏 map 或 fake provider 绕过。
 
+### C05-F02 Reviewer handoff（Issue #188）
+
+[`REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md`](../../core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md)
+已确认缺失的 production edge 是 `C05-F02→C01-F07`；下一唯一 implementation leaf 是
+PM02 C01-F07，不是 PM03 C05-F02。C05-F02 后续必须消费 Node 的 exact endpoint和
+`CredentialRef`、C04-F04、C05-F01与 mandatory trust provider。PM03拥有 pool、
+keepalive、per-node C05-F03 eviction/Close和 connection ownership；`connect_count`
+只计成功纳入 pool 的新 authenticated connection，cache hit/failed attempt不计且不
+持久化。现有 requirements/code 尚不足以冻结 host-key persistence shape、health probe、
+keepalive阈值、`GetConnection(nodeID)` context ownership、concurrent dial
+cancellation/coalescing、retry或 whole-pool shutdown API，
+因此不得启动 C05-F02 Worker或发明 map/goroutine/config/schema。
+
 ## 完成定义
 
 - 本范围的用户可见能力和核心内部能力已连通。
@@ -118,10 +131,10 @@ ownership 合同，不能用 insecure default、隐藏 map 或 fake provider 绕
 ## 当前状态
 
 - 状态：C05-F01 已合并到 `main`；accepted head `030848e77fc27a710bf9627eccd5312198ff8890`，merge commit `b07575281965d76ee546663eb0b81b2e710101c4`，Issue #184 closed，Worker archived/no Active Worker，远端产品分支已删除，merged-main focused test PASS（`ok ... 0.241s`）
-- 当前任务：`pm03/c05-f01-closeout` / docs-only closeout PR [#186](https://github.com/wcyws/xui/pull/186)；不启动 Worker 或下一 Function
+- 当前任务：无 Active PM03 task/Worker；等待 Supervisor先调度 PM02 C01-F07
 - 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier, staged DomainErrors, caller-owned idempotent Close
-- 阻塞/待协作：C05-F01 无遗留 blocker；C05-F02 仍缺 production Node endpoint、CredentialRef、host-key trust source 与 pool integration contract
-- 生命周期：等待 Supervisor 合并 docs-only closeout PR #186，并由 Supervisor 完成 PM/worktree/local-branch cleanup
+- 阻塞/待协作：C05-F02 先缺 C01-F07；其后仍缺 PM02 concrete host-key trust contract 与 health/keepalive/context ownership/concurrency/whole-pool lifecycle最小合同
+- 生命周期：PM03 无 Active Session/Worker；本 Reviewer只返回 contract handoff，不启动实现
 
 ## C05-F01 Worker handoff — Issue #184
 
