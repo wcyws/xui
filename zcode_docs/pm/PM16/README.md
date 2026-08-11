@@ -1,0 +1,122 @@
+# PM16 — Web Application & Operations UI
+
+- 建议波次：Wave 1 建立前端壳；Wave 3–5 分阶段实现页面
+- 范围规模：16 个 Function ID / 38 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
+
+## 任务目标
+
+实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。
+
+## 边界
+
+**负责：**
+- `web`
+- `web/src/app`
+- `web/src/api`
+- `web/src/features/dashboard`
+- `web/src/features/nodes`
+- `web/src/features/xray`
+- `web/src/features/clients`
+- `web/src/features/templates`
+- `web/src/features/export`
+- `web/src/features/deployments`
+- `web/src/features/statistics`
+- `web/src/features/certificates`
+- `web/src/features/system`
+- `web/src/features/dd`
+
+**不负责：**
+- 自行生成 Xray JSON
+- 后端领域规则
+- 持久化和 SSH 实现
+
+## 输入与交付
+
+**主要输入：**
+- Foundation：无后端前置，使用 mock API 建立 SPA shell、路由和 API client 约定。
+- 里程碑 A：PM00 HTTP conventions、PM02 Node API、PM17 Draft API、PM06 validation DTO、PM09 Dashboard DTO。
+- 里程碑 B：PM04 Client API、PM15 Template/Export API。
+- 里程碑 C：PM07 Deployment、PM10 Traffic、PM12 Certificate、PM13 System、PM14 Recovery API。
+
+**主要交付：**
+- 实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **里程碑 A：SPA 壳、Dashboard、Node 与 Xray 配置** — C29-F01, C29-F02, C29-F03, C29-F04, C29-F05, C29-F06, C29-F07, C29-F16
+2. **里程碑 B：Client、Template 与 Export** — C29-F08, C29-F09, C29-F15
+3. **里程碑 C：Deployment、Statistics、Certificate、System、DD** — C29-F10, C29-F11, C29-F12, C29-F13, C29-F14
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C29 | 16 | C29-F01, C29-F02, C29-F03, C29-F04, C29-F05, C29-F06, C29-F07, C29-F08, C29-F09, C29-F10, C29-F11, C29-F12, C29-F13, C29-F14, C29-F15, C29-F16 |
+
+详细签名、输入输出、调用关系和错误语义按需查询 `docs/catalog/active_function_ownership.csv` 与 `docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md`。
+
+## 协作关系
+
+**实现依赖：**
+- Foundation：无；使用 mock 数据。
+- 里程碑 A：PM00、PM02、PM17、PM06、PM09。
+- 里程碑 B：PM04、PM15。
+- 里程碑 C：PM07、PM10、PM12、PM13、PM14。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## Reference 提示
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Dashboard/Node 信息架构 | `remnawave/panel` | 节点列表、详情和状态聚合 |
+| Xray/Client/Export UI | `MHSanaei/3x-ui` | 字段表单、round-trip、客户端和链接 |
+| Xray 字段事实 | `XTLS/Xray-core` | 只在字段语义不明确时查询 |
+| Relay/Certificate 产品流程 | `xeefei/X-Panel` | 只用于对应 Operations 页面 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+0. `WEB-SCAFFOLD` — 建立 React/TypeScript/Vite、路由、API client 边界和 mock 数据；这是最小内聚工程任务，不占用 Function ID。
+1. `C29-F01` — `DashboardPage()`
+2. `C29-F02` — `NodesPage()`
+3. `C29-F04` — `NodeXrayEditor(nodeID)`
+
+PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一个简短任务说明。任务完成后更新本文件的状态区。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+
+## 当前状态
+
+- 状态：Wave 1 Web Foundation 进行中（首个 Worker `WEB-SCAFFOLD` 完成，等待合并）
+- 当前任务：`WEB-SCAFFOLD` 已完成 review + PM16 独立验证，PR 待合并后暂停至 Wave 3
+- Active Worker：`WEB-SCAFFOLD`（Worker issue #9，分支 `pm16/web-scaffold-shell`，PR 见 #5 评论）
+- 已完成能力：
+  - React 18 + TypeScript + Vite 工程壳（`web/`）
+  - SPA 路由（Dashboard / Nodes / Xray / NotFound + Wave 3–5 预留空路由）
+  - `web/src/api`：可替换 `ApiClient` 边界 + DTO 类型 + 结构化错误（`Result<T>`/`ApiError`）+ mock 默认 provider（真实 REST seam 就位）
+  - mock DTO / mock 数据 / 可观察 Task 阶段与日志
+  - 基础展示组件：Task 阶段、错误、日志
+  - Dashboard / Nodes / Xray 最小页面骨架，消费 mock 数据
+- 验证证据（PM16 独立复现）：`npm install` ✓、`npm run build`（`tsc -b && vite build`，strict）✓、`npm run typecheck` ✓、`npm run dev` 启动并返回 SPA（`GET /`、`/nodes` 均 200，`<title>XUI</title>`）✓；Worker 另用 headless Chromium 渲染检查 6/6 路由渲染 mock 数据
+- 阻塞/待协作：无
+- 技术债（已登记）：
+  - 仅 mock 数据层；真实 REST 接入延后（替换 `<ApiProvider client>` 即可）
+  - 最小样式，无设计系统
+  - `npm audit`：3 moderate + 1 high（esbuild 经 vite、react-router 6）；修复需 major bump 到 React 19 / Vite 8 / RR7，违反本轮 pin，故保留
+  - `mockApiClient` `runScript` 计时器在最后一个观察者退订后最多残留 ≤1 tick（有 `runningScripts` 守卫，无调用泄漏；非阻塞 Minor）
+- 下一项建议：合并 `WEB-SCAFFOLD` PR 后暂停，等 Wave 3 再启动里程碑 A 的 C29-F01/F02/F04（Dashboard/Nodes/NodeXrayEditor）Worker
+- 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成

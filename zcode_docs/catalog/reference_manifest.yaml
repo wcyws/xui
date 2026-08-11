@@ -1,0 +1,218 @@
+version: 3
+policy: minimal direct references; source checkout is driven by concrete implementation questions
+checkout_root: reference_projects
+managed_by: REVIEWER
+repositories:
+- id: xray-core
+  repository: XTLS/Xray-core
+  local_path: reference_projects/Xray-core
+  classification:
+  - authority
+  - xray_semantics
+  users:
+  - REVIEWER
+  - PM05
+  - PM06
+  - PM07
+  - PM08
+  - PM10
+  - PM11
+  - PM16
+  reference_scope:
+  - protocol and configuration fields
+  - defaults and validation
+  - Stats/API and runtime behavior
+  - version compatibility
+  excluded_scope:
+  - panel business behavior
+  clone_when: an active function needs source-level Xray semantics
+  pinned_ref: v26.7.28
+  pinned_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+  license: null
+  checkout_status: checked_out_detached
+  last_verified: '2026-08-08'
+  verification:
+    verified_at: '2026-08-06'
+    archived: false
+    default_branch: main
+    latest_seen_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    latest_seen_at: '2026-07-28T07:59:48Z'
+- id: 3x-ui
+  repository: MHSanaei/3x-ui
+  local_path: reference_projects/MHSanaei__3x-ui
+  classification:
+  - cross_pm_product_reference
+  users:
+  - REVIEWER
+  - PM04
+  - PM05
+  - PM06
+  - PM09
+  - PM10
+  - PM15
+  - PM16
+  - PM17
+  reference_scope:
+  - modern Xray field coverage
+  - configuration round trip
+  - client traffic expiry and share interactions
+  - Xray management UI
+  excluded_scope:
+  - commercial panel features
+  - treating panel schema as authority over Xray-core
+  clone_when: an active PM needs concrete field or UI behavior not covered by docs
+  pinned_ref: null
+  pinned_commit: null
+  license: null
+  checkout_status: not_cloned
+  last_verified: null
+  verification:
+    verified_at: '2026-08-06'
+    archived: false
+    default_branch: main
+    latest_seen_commit: 3883882726b708e8b3984b14152db8595d628c01
+    latest_seen_at: '2026-08-04T09:52:45Z'
+- id: remnawave
+  repository: remnawave/panel
+  local_path: reference_projects/remnawave__panel
+  classification:
+  - cross_pm_architecture_reference
+  - centralized_multi_node_xray_management
+  users:
+  - REVIEWER
+  - PM00
+  - PM02
+  - PM04
+  - PM09
+  - PM10
+  - PM15
+  - PM16
+  - PM17
+  reference_scope:
+  - centralized multi-node domain model
+  - Node Host Client Config relationships
+  - status aggregation and dashboard information architecture
+  - configuration management workflow
+  excluded_scope:
+  - node callback architecture conflicting with XUI
+  - billing subscription sales and commercial features
+  clone_when: global model or one of the listed PMs needs source-level confirmation
+  pinned_ref: null
+  pinned_commit: null
+  license: null
+  checkout_status: not_cloned
+  last_verified: null
+  verification:
+    verified_at: '2026-08-06'
+    archived: false
+    default_branch: main
+    latest_seen_commit: 01ac1ca58fd21705ec50932a9f2478d4a652d540
+    latest_seen_at: '2026-08-04T02:21:17Z'
+- id: x-panel
+  repository: xeefei/X-Panel
+  local_path: reference_projects/xeefei__X-Panel
+  classification:
+  - focused_product_reference
+  users:
+  - PM11
+  - PM12
+  - PM16
+  reference_scope:
+  - encrypted relay product flow
+  - entry and landing coordination
+  - domain Cloudflare and certificate interactions
+  excluded_scope:
+  - adopting its entire communication architecture
+  clone_when: relay or certificate product-flow functions enter implementation
+  pinned_ref: null
+  pinned_commit: null
+  license: null
+  checkout_status: not_cloned
+  last_verified: null
+  verification:
+    verified_at: '2026-08-06'
+    archived: false
+    default_branch: main
+    latest_seen_commit: 2448d1bcbe2056e3014a6fef38ad095755fd1dd2
+    latest_seen_at: '2026-06-18T15:15:13Z'
+- id: xray-install
+  repository: XTLS/Xray-install
+  local_path: reference_projects/XTLS__Xray-install
+  classification:
+  - focused_implementation_reference
+  users:
+  - PM01
+  - PM03
+  - PM07
+  - PM08
+  - PM14
+  reference_scope:
+  - Xray version discovery and install
+  - systemd and service user
+  - FHS directory layout
+  - upgrade and post-reinstall recovery
+  excluded_scope:
+  - single-slot assumptions replacing XUI dual-slot design
+  clone_when: install service layout or version functions enter implementation
+  pinned_ref: null
+  pinned_commit: null
+  license: null
+  checkout_status: not_cloned
+  last_verified: null
+  verification:
+    verified_at: '2026-08-06'
+    archived: false
+    default_branch: main
+    latest_seen_commit: e741a4f56d368afbb9e5be3361b40c4552d3710d
+    latest_seen_at: '2026-01-18T22:07:49Z'
+- id: lego
+  repository: go-acme/lego
+  local_path: reference_projects/go-acme__lego
+  classification:
+  - focused_authority_library
+  users:
+  - REVIEWER
+  - PM12
+  reference_scope:
+  - ACME and DNS provider APIs
+  - issuance renewal revocation
+  - error classification
+  excluded_scope:
+  - central controller replacing node certificate autonomy
+  clone_when: certificate ACME or DNS provider functions enter implementation
+  pinned_ref: null
+  pinned_commit: null
+  license: null
+  checkout_status: not_cloned
+  last_verified: null
+  verification:
+    verified_at: '2026-08-06'
+    archived: false
+    default_branch: main
+    latest_seen_commit: 2a58c3522708e4c7393a67be691bd0c3a16d8441
+    latest_seen_at: '2026-08-03T10:16:16Z'
+- id: reinstall
+  repository: bin456789/reinstall
+  local_path: reference_projects/bin456789__reinstall
+  classification:
+  - focused_implementation_reference
+  users:
+  - PM14
+  reference_scope:
+  - Debian reinstall parameters
+  - network disk and boot detection
+  - reconnect and recovery
+  excluded_scope:
+  - stateless one-shot workflow replacing XUI state tracking
+  clone_when: DD or reinstall functions enter implementation
+  pinned_ref: null
+  pinned_commit: null
+  license: null
+  checkout_status: not_cloned
+  last_verified: null
+  verification:
+    verified_at: '2026-08-06'
+    archived: false
+    default_branch: main
+    latest_seen_commit: 27dd00c0784bc39fbc91f6fd6cfec500a4903bd4
+    latest_seen_at: '2026-08-04T13:10:05Z'
