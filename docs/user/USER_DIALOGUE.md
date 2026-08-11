@@ -1007,3 +1007,7 @@ XUI 仍需维护自己的状态和恢复计划。
 用户进一步纠正：Supervisor 可以简单监控 Worker 链是否仍在运行，但不得直接管理 Worker，也不得把 Worker worktree 中存在未提交 diff、文件时间或进程迹象当成正式 Session 仍 Active 的证据。正式 Session 已停止或提示 prompt conflict 时，必须立即停止无效等待并回到 Role 层级处理；Supervisor 只管理 PM 生命周期，由 PM 管理 Worker 的继续、返修、停止或替换。
 
 执行解释：Supervisor 的持续监控对象是 PM 返回的短证据包、正式 Session 状态、GitHub Issue/PR、branch/worktree 生命周期和关键 gate，不持续检查 Worker 未提交实现、测试进程或逐行 diff。发现 Worker Session 停止时只通知并监督所属 PM 处理；不得越级联系、重启、替换、验收或接管 Worker。worktree/branch 仅证明可恢复的 Git 状态，不能替代正式 Session 活动证据。
+
+用户对本次真实失效进一步冻结判定：Role 只有在正式 Session 列表中独立可见、可恢复且状态为 `active` 时才算 Active；worktree、dirty diff、进程、branch、Issue/PR 文本都不能替代。PM 创建 Worker 后必须自己完成启动验收并持久记录 exact task/session ID、模型/reasoning、完全访问、cwd/worktree 和 baseline；启动未 materialize、prompt conflict、`stopped` 或 `systemError` 都是启动失败。PM 等待 Worker 必须 bounded wait，timeout/错误后重查正式 Session 终态；停止或 conflict 时立即保全 worktree、停止创建新 Worker、更新 PM README/tracking 并向 Supervisor 返回 blocker。
+
+Supervisor 不得因 PM 未汇报而下沉接管 Worker。若 PM 本身未汇报且正式 PM Session 已停止或不可见，只能判定 PM 链失联，保全现状并恢复或替换 PM Session，再由 PM 处理 Worker。Reviewer 仍是阶段性全局角色，不成为每次 Role 启动 gate；本规则只用简明文档和 bounded wait 落实，不增加脚本硬 gate、轮询系统、审计专项或复杂治理。

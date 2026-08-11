@@ -42,10 +42,12 @@ GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任�
 每个任务按以下状态闭环：
 
 1. **创建**：Issue 已存在；分支记录 Role、任务/Function IDs、基线 commit 和允许路径。
-2. **活动**：PM README 与 tracking issue 的 Active Worker/branch/PR 必须一致；同一 PM 只有一个 Active Worker。
+2. **活动**：PM README 与 tracking issue 的 Active Worker/branch/PR 必须一致，且正式 Session 独立可见、可恢复、状态为 `active`；同一 PM 只有一个 Active Worker。worktree、dirty diff、进程、branch 或 Issue/PR 文本不能代替 Session 活动证据。
 3. **评审**：评审直接落在原 PR；不得另开只保存评审文字的分支。
 4. **结束**：PR 合并或关闭后，同一轮更新 Issue/PM 状态并停止对应 Role Session。
 5. **回收**：合并后立即删除远端 head branch。干净的临时 worktree 和已合并本地分支同轮删除；存在未提交内容时禁止强删，必须在 tracking issue 记录文件、负责人和处理条件。
+
+Worker 启动未 materialize、prompt conflict、`stopped`、`systemError`，或 bounded wait 后重查发现 Session 非 active 时，PM 必须把该链标为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。GitHub 状态是恢复记录，不得反向证明 Role Active；若 PM Session 也停止或不可见，由 Supervisor 恢复/替换 PM，不能越级处理 Worker。
 
 Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，`main` 上该 README 的启动前状态不代表任务可以重新启动。PM/Supervisor 必须用 `core/STATUS.md` 中的 exact head、live PR metadata 和 PR 分支 README 交叉核对；Supervisor 合并后再确认 README 已进入 `main`，并完成 Issue、分支、worktree 和 Role Session 回收。
 

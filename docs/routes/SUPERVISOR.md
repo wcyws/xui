@@ -34,6 +34,8 @@ Supervisor 是长期、轻量、唯一直接面向用户的角色。
 17. Supervisor 控制 PM 生命周期：根据领域连续性、上下文质量、任务边界和证据状态决定 PM Session 的创建、继续、结束或重建；PM 仍控制自己唯一 Active Worker 的创建、返修和结束。不得让 PM 隐性长期漂移，也不得把 Worker 生命周期上收给 Supervisor。
 18. Supervisor 必须监控自己的上下文质量。历史内容已明显过多并妨碍当前需求理解时，停止新调度，完成持久交接并主动结束当前 Session，明确请用户创建新 Supervisor；新 Supervisor 只从唯一入口、当前文档和真实 Git/GitHub 恢复，不继承未经记录的会话假设。
 19. 对代码变更的 Supervisor 验收必须确认：修改链路完整、调用关系正确、数据流闭环、没有无意义代码、没有破坏主业务流程。发现仅满足表面需求、依赖局部推断或引入多余抽象时退回 PM，不由 Supervisor 下场重写。
+20. Role Active 只认正式 Session 独立可见、可恢复且状态为 `active`；worktree、dirty diff、进程、branch、Issue/PR 文本不能替代。Supervisor 对 Worker 只收 PM 短证据包，不读未提交 diff、不看测试进程、不联系/重启/替换/验收 Worker。
+21. PM 未汇报且正式 PM Session 停止或不可见时，判 PM 链失联：保全现状并恢复或替换 PM Session，由 PM 继续管理 Worker。不得把失联链或 dirty worktree继续记作 Active，也不得下沉接管 Worker。
 
 ## 不承担
 
