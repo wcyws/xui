@@ -6,9 +6,9 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service、PR #123 PM02 Update Credential HTTP handler、PR #156 PM02 DeleteCredential service、PR #162 PM02 Delete Credential HTTP handler 与 PR #166 PM00 BuildRouter 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
-- Role lifecycle：**GREEN / no subordinate Active Role**。2026-08-11 live 正式 Session 列表仅当前 Supervisor `019fefcb-b4c0-7001-bde2-bed28e975e65` 为 `active`；C02-F01 PM00 与 Worker均已归档，不计 Active。
+- Role lifecycle：**GREEN / temporary Reviewer Ready**。2026-08-11 live 正式 Session 中 Supervisor `019fefcb-b4c0-7001-bde2-bed28e975e65` 与 temporary Reviewer `019fefea-040e-7463-9455-6b55d97c3d4a` 为 `active`；当前无 PM/Worker Active。
 - Active PM：无。C02-F01 PM00 已完成 PR #166/#167、归档其 Worker并由 Supervisor归档。
-- Active Reviewer：无。C02-F01 fresh dependency review未发现跨 ownership/contract/error冲突，因此未创建Reviewer；Reviewer不成为逐Function常设gate。
+- Active Reviewer：C00-F04/C00-F05/C22-F01 startup seam Reviewer 已完成裁决并 Ready；Issue #169 / PR #170 / branch `codex/reviewer-c00-f04-f05-startup-seam`，等待 Supervisor 独立核验、合并与归档。Reviewer不成为逐Function常设gate。
 - Active Worker：无。C02-F01 Worker 已由 PM00归档，其worktree已回收。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与 `eb3c557920e4f686e68550f7567b78eca865d0a2` 继续作为历史证据保留，不代表Active/WIP；无证明不得删除。
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
@@ -111,7 +111,7 @@
 
 ## 下一步
 
-1. C02-F01已由PR #166/#167完成产品实现和closeout；当前无Active Reviewer/PM/Worker。下一条真实主链依赖是PM00 C00-F05 与未来 `cmd/xpanel-controller` 的真实 process composition：config、Controller DB/migrations、五个 credential services、built `web/dist` SPA handler、`BuildRouter`、HTTP server start/lifecycle/error logging。启动前 fresh 核对 C00-F05 冻结合同、C02-F01/C22-F01 调用边、现有 config/process缺口与最小 focused test；只有真实跨 ownership/contract/error冲突才创建阶段性Reviewer，不得把 router-only 完成宣称为用户可访问REST闭环；
+1. C02-F01已由PR #166/#167完成产品实现和closeout。Reviewer Issue #169 已确认 C00-F04 必须先于 C00-F05，并冻结最小 PM00 consumer / PM09 provider seam；详见 `core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md`。本 Reviewer PR 合入后下一 PM 为 PM00，第一 Function/slice 为 C00-F04 minimal real composition；之后顺序为 PM09 real C22-F01 provider -> PM00 C00-F05。未来 `cmd/xpanel-controller` 仍须闭合 config、Controller DB/migrations、real codec/repository/five services、built `web/dist` SPA handler、BuildRouter、HTTP server/lifecycle/error logging；不得把 router/controller container 或 no-op polling 宣称为用户可访问REST闭环；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
