@@ -1,0 +1,34 @@
+# C01-F06 — NodeRepo.Create
+
+任务：实现冻结的 C01-F06 `NodeRepo.Create` 最小持久化切片。
+
+目标：在 caller-owned Controller DB 与 injected PM00 `TxRunner` 上创建最小 Node 记录，并提供 PM02 version `2002/create_nodes` migration provider。
+
+包含的 Function IDs：C01-F06。
+
+输入/输出与调用接口：`storenodes.NewRepository(db, tx)`；`Repository.Create(ctx, nodes.Node) (nodes.Node, error)`。Node 精确字段为 `ID/Alias/Host/SSHPort/CredentialID/CreatedAt/UpdatedAt`；repository 忽略 caller timestamps，拥有单一 UTC timestamp。冻结直接调用方仍为 future C03-F01/C03-F09，本任务不新增 call edge。
+
+主要代码路径：
+
+- `internal/controller/nodes/**`
+- `internal/controller/store/nodes/**`
+- `migrations/controller/nodes/**`
+- 本文件与 `docs/pm/PM02/README.md`
+
+需要保持的错误/日志行为：transaction 内先验证 `PRAGMA foreign_keys=1`，再 exact credential lookup，再 `INSERT ... ON CONFLICT(id) DO NOTHING`；稳定 `NODE_REPO_CREATE` / `storenodes.Repository.Create`、invalid/unavailable/not-found/conflict/`nodes.repo_create_failed` phases 与 concrete causes；所有失败返回 zero Node，diagnostics 只含 safe metadata。
+
+Reference 文件：无；以冻结合同、真实 PM00 store core 与已合入 credential repository 风格为准。
+
+完成后如何证明行为：在 `Repository.Create` public seam 以真实 SQLite、credentials + nodes `Definitions()`、PM00 Migrator/TxRunner 做逐片 RED → GREEN；focused test 证明成功持久化、验证/依赖、FK prerequisite、credential not-found、duplicate、rollback/commit cause 和 caller-owned lifecycle；最后执行 fresh focused test、touched Go `gofmt`、`git diff --check` 与 exact allowed-path review。
+
+修改链路、调用关系与数据流闭环：caller Node → validate → one UTC timestamp → one `WithTx` → same-transaction FK pragma → exact credential lookup → parameterized insert → returned fresh Node；migration provider 只由 focused test 显式组合，production composition 留给 C00-F03。
+
+GitHub PM issue / Worker issue：tracking [#38](https://github.com/wcyws/xui/issues/38)；Worker [#136](https://github.com/wcyws/xui/issues/136)；冻结 Reviewer [#128](https://github.com/wcyws/xui/issues/128)。
+
+PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/root/.codex/worktrees/c485/xui`；branch `pm02/c01-f06-node-create`；baseline `a250e33a4aaf4721e42643b94406b2030735ab04`。
+
+Worker task/session/worktree/head：创建后补录。
+
+允许的临时变通和后续技术债：无。C00-F03 后续单独追加 nodes `Definitions()`；C01-F61 FK-restrict classification correction 在 C04-F03 前另做。
+
+不在本任务处理：DB open/migrate/compose/close product lifecycle、PM00 app composition、C03 services、C04-F03/C01-F61 correction、HTTP/router/process、SSH、其他 Node CRUD、Reference、安全/coverage/governance/catalog或相邻 Function。
