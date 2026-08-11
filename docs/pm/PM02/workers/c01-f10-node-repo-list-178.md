@@ -8,6 +8,22 @@
 - Branch: `pm02/c01-f10-node-repo-list`
 - Baseline: `775de645181ee46dce5a5371c4668fba1ff3b1ff`
 
+## Startup gate truth
+
+- Formal Worker task `019ff023-dff4-7e03-8784-0fecdfaaf93e` was independently
+  listed, readable/resumable, and live `active` at startup; PM controller is
+  `019ff01f-cb85-7142-b700-b3a15cd772bc`.
+- Accepted runtime: `gpt-5.6-luna/max` on
+  `remote-ssh-codex-managed:wcyws`, cwd/worktree
+  `/home/wcyws/.codex/worktrees/d4cc/xui`.
+- Runtime identity: `uid=1001(wcyws) gid=0(root)`;
+  `HOME=/home/wcyws`; `CODEX_HOME=/home/wcyws/.codex`.
+- Access/approval: `danger-full-access/unrestricted`, permission profile
+  `disabled`, approval `never`.
+- Startup worktree truth: clean detached
+  `HEAD==origin/main==775de645181ee46dce5a5371c4668fba1ff3b1ff`; the required
+  branch was created only after this gate passed.
+
 ## Frozen scope
 
 Implement only the scheduler-required unfiltered/all-node repository path. The
@@ -47,9 +63,10 @@ transport, HTTP, adjacent CRUD, or unrelated test/gate work is in scope.
 
 ## Status
 
-Startup gate passed on the isolated XUI worktree. Implementation and focused
-verification pass; commit and PR handoff are pending. No PM acceptance is
-claimed here.
+Implementation and focused verification are complete. After this docs-only
+remediation, the authoritative final head is the live PR metadata and
+`git rev-parse HEAD`; PR #179 remains Ready/open/unmerged and awaits PM
+fixed-head re-review. No PM acceptance, merge, or next Function is claimed.
 
 ## Focused verification before handoff
 
