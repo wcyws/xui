@@ -320,3 +320,126 @@ func assertPhase(t *testing.T, err error, want string) {
 }
 
 var _ storeclients.TxRunner = (*recordingRunner)(nil)
+
+func TestClientRepositoryGet(t *testing.T) {
+	t.Run("reads exact row and matches created entity", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		input := clients.Client{
+			ID:      "client-get-target",
+			VLESSID: "11111111-1111-1111-1111-111111111111",
+			Name:    "target",
+		}
+		creator := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		created, err := creator.Create(context.Background(), input)
+		if err != nil {
+			t.Fatalf("Create() error = %v", err)
+		}
+		got, err := storeclients.NewRepository(db, nil).Get(context.Background(), input.ID)
+		if err != nil {
+			t.Fatalf("Get() error = %v", err)
+		}
+		if got.ID != created.ID || got.VLESSID != created.VLESSID || got.Name != created.Name {
+			t.Fatalf("Get() = %#v, want created fields %#v", got, created)
+		}
+		if !got.CreatedAt.Equal(created.CreatedAt) || !got.UpdatedAt.Equal(created.UpdatedAt) {
+			t.Fatalf("timestamps = (%s, %s), want (%s, %s)", got.CreatedAt, got.UpdatedAt, created.CreatedAt, created.UpdatedAt)
+		}
+		if got.CreatedAt.Location() != time.UTC || got.UpdatedAt.Location() != time.UTC {
+			t.Fatalf("timestamps locations = (%v, %v), want UTC", got.CreatedAt.Location(), got.UpdatedAt.Location())
+		}
+	})
+
+	t.Run("reads exact row after reopen", func(t *testing.T) {
+		db, path := openClientDB(t)
+		input := clients.Client{
+			ID:      "client-get-reopen",
+			VLESSID: "22222222-2222-2222-2222-222222222222",
+			Name:    "reopen",
+		}
+		creator := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		created, err := creator.Create(context.Background(), input)
+		if err != nil {
+			t.Fatalf("Create() error = %v", err)
+		}
+		if err := db.Close(); err != nil {
+			t.Fatalf("close initial DB: %v", err)
+		}
+		reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+		if err != nil {
+			t.Fatalf("reopen DB error = %v", err)
+		}
+		defer reopened.Close()
+		got, err := storeclients.NewRepository(reopened, nil).Get(context.Background(), input.ID)
+		if err != nil {
+			t.Fatalf("Get() after reopen error = %v", err)
+		}
+		if got.ID != created.ID || got.VLESSID != created.VLESSID || got.Name != created.Name {
+			t.Fatalf("Get() after reopen = %#v, want created fields %#v", got, created)
+		}
+		if !got.CreatedAt.Equal(created.CreatedAt) || !got.UpdatedAt.Equal(created.UpdatedAt) {
+			t.Fatalf("timestamps after reopen = (%s, %s), want (%s, %s)", got.CreatedAt, got.UpdatedAt, created.CreatedAt, created.UpdatedAt)
+		}
+	})
+
+	t.Run("missing id returns not found", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		got, err := storeclients.NewRepository(db, nil).Get(context.Background(), "client-get-missing")
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "lookup")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("Get(missing) error = %v, want ErrNotFound", err)
+		}
+		if !reflect.DeepEqual(got, clients.Client{}) {
+			t.Fatalf("Get(missing) = %#v, want zero client", got)
+		}
+	})
+
+	t.Run("rejects invalid client id", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		repo := storeclients.NewRepository(db, nil)
+		for _, clientID := range []string{"", " ", " id", "id ", "id\t"} {
+			got, err := repo.Get(context.Background(), clientID)
+			assertCode(t, err, derrors.CodeInvalid)
+			assertPhase(t, err, "entity")
+			if !reflect.DeepEqual(got, clients.Client{}) {
+				t.Fatalf("Get(%q) = %#v, want zero client", clientID, got)
+			}
+		}
+	})
+
+	t.Run("rejects nil context", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		repo := storeclients.NewRepository(db, nil)
+		got, err := repo.Get(nil, "client-get-nil-ctx")
+		assertCode(t, err, derrors.CodeInvalid)
+		assertPhase(t, err, "context")
+		if !reflect.DeepEqual(got, clients.Client{}) {
+			t.Fatalf("Get(nil ctx) = %#v, want zero client", got)
+		}
+	})
+
+	t.Run("rejects nil and typed-nil dependencies", func(t *testing.T) {
+		var nilRepo *storeclients.Repository
+		got, err := nilRepo.Get(context.Background(), "client-get-nil-repo")
+		if !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil repo error = %v, want unavailable", err)
+		}
+		assertPhase(t, err, "dependencies")
+		if !reflect.DeepEqual(got, clients.Client{}) {
+			t.Fatalf("nil repo Get() = %#v, want zero client", got)
+		}
+
+		got, err = storeclients.NewRepository(nil, nil).Get(context.Background(), "client-get-nil-db")
+		if !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil DB error = %v, want unavailable", err)
+		}
+		assertPhase(t, err, "dependencies")
+		if !reflect.DeepEqual(got, clients.Client{}) {
+			t.Fatalf("nil DB Get() = %#v, want zero client", got)
+		}
+	})
+}

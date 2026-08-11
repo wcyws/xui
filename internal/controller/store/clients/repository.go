@@ -192,3 +192,100 @@ func createFailurePhase(callbackEntered bool, callbackErr error, callbackComplet
 	}
 	return "transaction"
 }
+
+const (
+	// EventClientRepoGet identifies the Get repository operation in
+	// diagnostics. It carries no client material beyond the opaque ID context.
+	EventClientRepoGet = "CLIENT_REPO_GET"
+	// CodeClientRepoGetFailed identifies query, scan, and timestamp parse
+	// failures while reading one client.
+	CodeClientRepoGetFailed derrors.Code = "clients.repo_get_failed"
+	operationGet                         = "storeclients.Repository.Get"
+)
+
+const selectClientGetSQL = `
+SELECT id, vless_id, name, created_at, updated_at
+FROM global_clients
+WHERE id = ?`
+
+// Get reads one opaque client by its exact ID from the caller-owned,
+// already-migrated database. It is read-only and does not use the repository
+// transaction seam; callers may construct the repository with a nil or
+// typed-nil runner.
+func (r *Repository) Get(ctx context.Context, clientID string) (client.Client, error) {
+	if ctx == nil {
+		return client.Client{}, invalidGetError(clientID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return client.Client{}, failedGetError(clientID, "context", err)
+	}
+	if !validClientText(clientID) {
+		return client.Client{}, invalidGetError(clientID, "entity")
+	}
+	if r == nil || r.db == nil {
+		return client.Client{}, unavailableGetError(clientID)
+	}
+
+	var (
+		got                        client.Client
+		createdAtRaw, updatedAtRaw string
+	)
+	if err := r.db.QueryRowContext(ctx, selectClientGetSQL, clientID).Scan(
+		&got.ID,
+		&got.VLESSID,
+		&got.Name,
+		&createdAtRaw,
+		&updatedAtRaw,
+	); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return client.Client{}, notFoundGetError(clientID, err)
+		}
+		return client.Client{}, failedGetError(clientID, getQueryFailurePhase(err), err)
+	}
+
+	createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+	if err != nil {
+		return client.Client{}, failedGetError(clientID, "parse_created_at", err)
+	}
+	updatedAt, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+	if err != nil {
+		return client.Client{}, failedGetError(clientID, "parse_updated_at", err)
+	}
+	got.CreatedAt = createdAt.UTC()
+	got.UpdatedAt = updatedAt.UTC()
+	return got, nil
+}
+
+func getQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticGetError(code derrors.Code, message, phase, clientID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationGet).
+		WithContext(
+			"event", EventClientRepoGet,
+			"phase", phase,
+			"client_id", clientID,
+		).
+		WithWrap(cause)
+}
+
+func invalidGetError(clientID, phase string) error {
+	return diagnosticGetError(derrors.CodeInvalid, "client get input is invalid", phase, clientID, nil)
+}
+
+func unavailableGetError(clientID string) error {
+	return diagnosticGetError(derrors.CodeUnavailable, "client repository is unavailable", "dependencies", clientID, nil)
+}
+
+func notFoundGetError(clientID string, cause error) error {
+	return diagnosticGetError(derrors.CodeNotFound, "client was not found", "lookup", clientID, cause)
+}
+
+func failedGetError(clientID, phase string, cause error) error {
+	return diagnosticGetError(CodeClientRepoGetFailed, "client repository get failed", phase, clientID, cause)
+}
