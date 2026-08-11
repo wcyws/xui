@@ -97,10 +97,14 @@ host-key verifier、PM03-owned password/private-key signer construction、stable
 不启动 keepalive，不实现 C05-F02/F04、pool、Run、SFTP 或 bootstrap。
 
 C05-F01 Worker implementation/remediation and PM fixed-head review are complete.
-PM03 must archive this Worker, then hand PR #185 to Supervisor as Ready; do not
-start another Worker and do not claim Supervisor acceptance. C05-F02 仍需
-production Node endpoint、CredentialRef、host-key trust source 与 pool ownership
-合同，不能用 insecure default、隐藏 map 或 fake provider 绕过。
+Worker Session `019ff052-f358-7da1-ac9c-2662f4cf430a` is archived and absent from
+the PM03 Active list. PR #185 is Ready for the Supervisor final gate and remains
+open/non-draft/clean/unmerged; Issue #184 remains open. No Worker archive or Ready
+handoff is pending. Do not start another Worker or claim Supervisor
+acceptance/merge. Supervisor owns final merge, Issue #184, branch/worktree, and PM
+lifecycle. C05-F02 仍需 production Node endpoint、CredentialRef、host-key trust
+source 与 pool ownership 合同，不能用 insecure default、隐藏 map 或 fake provider
+绕过。
 
 ## 完成定义
 
@@ -112,33 +116,34 @@ production Node endpoint、CredentialRef、host-key trust source 与 pool owners
 
 ## 当前状态
 
-- 状态：PM fixed-head re-review and focused verification complete; Worker archive and Supervisor Ready handoff are pending
+- 状态：C05-F01 Worker implementation/remediation and PM fixed-head review complete; Worker Session `019ff052-f358-7da1-ac9c-2662f4cf430a` is archived and absent from the PM03 Active list; PR #185 is Ready for the Supervisor final gate (open/non-draft/clean/unmerged); Issue #184 remains open; no Worker archive or Ready handoff is pending
 - 当前任务：`pm03/c05-f01-ssh-dial-184` / Issue #184
 - 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier, staged DomainErrors, caller-owned idempotent Close
 - 阻塞/待协作：C05-F01 无启动 blocker；C05-F02 仍缺 production host-key trust source 与 pool integration contract
-- 当前 remediation head：`be442d3dbf5e7d98ae9672130f056410f0587ef4`
-- 生命周期：PM fixed-head re-review/focused verification → PM archive Worker → handoff to Supervisor as Ready；不声明 Supervisor 已接受
+- 当前 immutable head：`08f0dde85755a7e11f32a7ccf6f25748b680595a`
+- 生命周期：post-archive closeout recorded; do not start another Worker or claim Supervisor acceptance/merge; Supervisor owns final merge, Issue #184, branch/worktree, and PM lifecycle
 
 ## C05-F01 Worker handoff — Issue #184
 
-当前唯一 Worker 是 `019ff052-f358-7da1-ac9c-2662f4cf430a`，向 PM03 Session
+已归档且不在 PM03 Active list 的 Worker Session 是
+`019ff052-f358-7da1-ac9c-2662f4cf430a`，曾向 PM03 Session
 `019ff04e-4edf-73e1-96ad-65233ab3b915` 汇报，正式分配为
-`gpt-5.6-luna / max`。该 Worker 在
+`gpt-5.6-luna / max`。该 Worker 曾在
 `remote-ssh-codex-managed:wcyws` 的独立 worktree
-`/home/wcyws/.codex/worktrees/f0f7/xui` 中运行，当前 Linux 身份为
+`/home/wcyws/.codex/worktrees/f0f7/xui` 中运行，运行时 Linux 身份为
 `uid=1001(wcyws) gid=0(root)`，`HOME=/home/wcyws`、
 `CODEX_HOME=/home/wcyws/.codex`；`sudo -n id` 已验证返回 root，文件系统为
 unrestricted，approval policy 为 `never`。remote-root 的含义是可验证可用的
 sudo root/full access，不是切换 Linux 用户或借用 root 用户的 Codex
-HOME/CODEX_HOME/auth/quota；当前 `wcyws` 身份必须保持独立状态。
+HOME/CODEX_HOME/auth/quota；该 Worker 使用的 `wcyws` 身份保持独立状态。
 
 基线为 `HEAD == origin/main ==
 66e709fab6cb96c0bfcc66a2bceb8793947bd087`，实现分支唯一为
 `pm03/c05-f01-ssh-dial-184`。实现提交为
 `0cc4eab155ea133d3256ce5f60e8198803510aa7`。GitHub Function Issue 为
 [#184](https://github.com/wcyws/xui/issues/184)，冻结合同与 Reviewer 记录为
-[#181](https://github.com/wcyws/xui/issues/181)；本分支将只对应一个 Ready
-non-draft PR：[#185](https://github.com/wcyws/xui/pull/185)。
+[#181](https://github.com/wcyws/xui/issues/181)；本分支只对应一个
+Ready/non-draft/clean/unmerged PR：[#185](https://github.com/wcyws/xui/pull/185)。
 
 实现路径严格限定为 `internal/controller/sshtransport/**`、`go.mod`、`go.sum`
 及 focused tests；本次没有修改 credentials/errors 契约或任何相邻 PM 路径。

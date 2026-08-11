@@ -73,9 +73,15 @@ minimal slice.
 The Worker owns no keepalive, pool, C05-F02/C05-F04, Run, SFTP, bootstrap,
 real-host infrastructure, C22/NodeSnapshot, cmd/config/static SPA, adjacent
 CRUD, broad security/testing/governance, Dependabot, or Reference work. The
-required lifecycle is PM fixed-head re-review/focused verification, then PM
-archives this Worker, then PM hands [PR #185](https://github.com/wcyws/xui/pull/185)
-to Supervisor as Ready. Supervisor acceptance is not claimed by this Worker.
+Worker implementation/remediation and PM fixed-head re-review/focused verification
+are complete. Worker Session `019ff052-f358-7da1-ac9c-2662f4cf430a` is archived
+and absent from the PM03 Active list. [PR #185](https://github.com/wcyws/xui/pull/185)
+is Ready for the Supervisor final gate and remains open/non-draft/clean/unmerged;
+Issue #184 remains open. No Worker archive or Ready handoff is pending. Do not
+start another Worker or claim Supervisor acceptance/merge. Supervisor owns final
+merge, Issue #184, branch/worktree, and PM lifecycle. C05-F02 remains blocked on
+the production Node endpoint, CredentialRef, host-key trust source, and pool
+ownership contract.
 
 ## Final evidence
 
