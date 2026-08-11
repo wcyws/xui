@@ -90,7 +90,8 @@ func sqliteDSN(path string, busyTimeoutMS int64) string {
 		separator = "&"
 	}
 	pragma := url.QueryEscape("busy_timeout=" + strconv.FormatInt(busyTimeoutMS, 10))
-	return path + separator + "_pragma=" + pragma
+	foreignKeys := url.QueryEscape("foreign_keys=ON")
+	return path + separator + "_pragma=" + pragma + "&_pragma=" + foreignKeys
 }
 
 func dbOpenFailure(phase string, cfg ControllerConfig, cause error) error {

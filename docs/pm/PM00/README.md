@@ -97,12 +97,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C00-F03 `RunControllerMigrations(ctx, db)` 已完成，最终 code/test head 为 `a80d563c62de773d1d7383ad80414d4e74664d6f`；Ready PR [#79](https://github.com/wcyws/xui/pull/79) OPEN/CLEAN、non-Draft、未合并；PM Standards/Spec implementation review 0/0，等待 PM 最终 resolve/merge。
-- 当前任务：C00-F03 Worker issue [#78](https://github.com/wcyws/xui/issues/78)，branch `pm00/c00-f03-run-controller-migrations`，最终 remediation 已 push；PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放。
-- Active Worker：C00-F03 已完成并停止；不得启动下一 Worker/Function。任务说明、提交、验证和 remaining gates 见 [`workers/c00-f03-run-controller-migrations-78.md`](workers/c00-f03-run-controller-migrations-78.md)。
-- 已完成能力：共享 result/error、HTTP common、Controller SQLite migration core、DB Health、DB open seam、C00-F03 credentials migration composition，以及统一 transaction runner；本轮只完成 C00-F03，不宣称 Controller startup 或产品闭环。
-- 已完成证据：真实 `OpenControllerDB → RunControllerMigrations → close/reopen → rerun`、首次 2001 credentials schema/空 rows、幂等 metadata/schema、invalid/cancel/closed/conflict/schema error chains（含 concrete SQLite 与 raw-cause chain visibility）、生命周期日志安全性；PM final fresh matrix 在最终 head 通过 focused ×100、race、gofmt/diff、source audit 22/22、hash 23/23、ownership 541/1598、edges 645/endpoints、allowed/forbidden paths/import boundary、`go vet ./...`、`go test -count=1 ./...`。
+- 状态：既有 C00-F02 `OpenControllerDB` 的 SQLite FK correction 已实现并通过 PM fixed-head Standards/Spec 审查与最小 fresh 验证；Function ID 仍为 C00-F02，不新增 Function/points。production DB 现在对每个 pooled physical connection 启用 `foreign_keys=ON`，并直接证明 separately acquired multiple connections 与 close/reopen 后 `PRAGMA foreign_keys=1`。
+- 当前任务：correction issue [#130](https://github.com/wcyws/xui/issues/130)，Ready PR [#134](https://github.com/wcyws/xui/pull/134)，branch `codex/pm00-c00-f02-foreign-keys`；Worker 执行期间 `main` 前进后已重新基于 exact `origin/main@6e4253f8f6f61d7155c39f24be2a7916d20391da`。PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放。
+- 当前正式 PM00 task：`019fee87-2fbb-7f22-8f85-7ac00e2693e5`（gpt-5.6-sol / medium），worktree `/root/.codex/worktrees/06ff/xui`；Linux `root`、`HOME=/root`、完全访问、当前 cwd/worktree 与 clean branch baseline 已核验。
+- Active Worker：无。唯一正式 Worker task `019fee8a-4894-7ca3-b77a-c606d51f5822` 已在 worktree `/root/.codex/worktrees/d703/xui` 完成 fixed head `989f151854627d2d17026f65e739c1588090c9fe` 并停止；red/green/docs 已由 PM 集成后 rebase 到最新 main。任务说明见 [`workers/c00-f02-foreign-keys-correction-130.md`](workers/c00-f02-foreign-keys-correction-130.md)。
+- 已完成能力：共享 result/error、HTTP common、Controller SQLite migration core、DB Health、既有 DB open seam、C00-F03 credentials migration composition，以及统一 transaction runner；历史证据分别保留在对应 Worker note、Issue/PR 与 `core/STATUS.md`，不在当前状态重复展开。
+- 当前验收：Standards 首轮唯一 README 状态漂移已由 PM 修正，代码/测试无 finding；Spec 0 findings。fresh direct FK test 与全部 `TestOpenControllerDB_` focused regression 通过，保持现有 WAL、per-connection busy timeout、Health、failure cleanup、caller-owned DB lifecycle 和 `APP_DB_OPEN` / `DB_OPEN_FAILED` phase/context/cause 语义。
 - 未完成能力：Controller process entrypoint/config/build/start、C01 其余 Store/SQLite functions、Credential Get/ResolveAuth、Node endpoint/repository、SSH、Task Engine/Repository、router 与用户可见 REST。
-- 阻塞/待协作：当前仅等待 PR #79 final review resolution 与 merge；PM02/PM04/PM17 继续只贡献领域 migration，不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy。
-- 交接/技术债：C00-F03 无已知技术债；DB 仍 caller-owned，未来 repository 使用既有 `core.NewTransactor(db)`，不得复制事务策略。真实 `cmd/xpanel-controller` 仍是后续 remaining gate。
-- Active 项：无；C00-F03 已完成并停止，下一 Function 需待 PR #79 合并后由 PM 重新选择。
+- 阻塞/待协作：C01-F06 在本 correction 合并前严格 blocked；本 PM/Worker 不启动或实现 C01-F06。PM02/PM04/PM17 继续只贡献领域 migration，不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy。
+- 交接/技术债：本 correction 当前无新增技术债；DB 仍 caller-owned，repository 继续使用既有 `core.NewTransactor(db)`。真实 `cmd/xpanel-controller` 仍是后续 remaining gate。
+- Active 项：C00-F02 FK correction #130 / Ready PR #134；Worker、PM fixed-head review、最小 fresh 验证和 GitHub handoff 已完成，停在 Ready，PM 不 merge。
