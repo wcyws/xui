@@ -894,6 +894,213 @@ func TestDraftRepositoryGetRevisionRejectsNilDB(t *testing.T) {
 	}
 }
 
+func TestDraftRepositoryListRevisionsReturnsEmptyNonNilSliceForUnknownNodeID(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	got, err := repo.ListRevisions(context.Background(), "node-no-revisions")
+	if err != nil {
+		t.Fatalf("ListRevisions() error = %v", err)
+	}
+	if got == nil {
+		t.Fatalf("got = nil, want non-nil empty slice")
+	}
+	if len(got) != 0 {
+		t.Fatalf("len(got) = %d, want 0", len(got))
+	}
+	if runner.calls != 0 {
+		t.Fatalf("WithTx calls = %d, want 0 (read-only path)", runner.calls)
+	}
+}
+
+func TestDraftRepositoryListRevisionsReturnsOnlyMatchingNodeOrderedByRevisionNumber(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	ctx := context.Background()
+	// Seed revisions for the target node out of revision_number order to verify
+	// the ORDER BY clause, plus a revision belonging to a different node_id to
+	// verify the WHERE filter.
+	seed := []draft.Revision{
+		{RevisionID: "rev-list-a", NodeID: "node-list", RevisionNumber: 3, Payload: []byte(`{"v":3}`)},
+		{RevisionID: "rev-list-b", NodeID: "node-list", RevisionNumber: 1, Payload: []byte(`{"v":1}`)},
+		{RevisionID: "rev-list-c", NodeID: "node-list", RevisionNumber: 2, Payload: []byte(`{"v":2}`)},
+		{RevisionID: "rev-list-other", NodeID: "node-other", RevisionNumber: 1, Payload: []byte(`{"other":true}`)},
+	}
+	created := make(map[string]draft.Revision, len(seed))
+	for _, in := range seed {
+		c, err := repo.CreateRevision(ctx, in)
+		if err != nil {
+			t.Fatalf("seed CreateRevision(%q) error = %v", in.RevisionID, err)
+		}
+		created[in.RevisionID] = c
+	}
+
+	// Use a recording runner to additionally assert ListRevisions is read-only.
+	runner := &recordingRunner{db: db}
+	repoWithRunner := storedrafts.NewRepository(db, runner)
+	got, err := repoWithRunner.ListRevisions(ctx, "node-list")
+	if err != nil {
+		t.Fatalf("ListRevisions() error = %v", err)
+	}
+	if len(got) != 3 {
+		t.Fatalf("len(got) = %d, want 3 (only node-list)", len(got))
+	}
+	// revision_number ascending maps to rev-list-b (1), rev-list-c (2),
+	// rev-list-a (3); rev-list-other must be excluded.
+	wantOrder := []string{"rev-list-b", "rev-list-c", "rev-list-a"}
+	for i, wantID := range wantOrder {
+		if got[i].RevisionID != wantID {
+			t.Fatalf("got[%d].RevisionID = %q, want %q (ascending revision_number)", i, got[i].RevisionID, wantID)
+		}
+		want := created[wantID]
+		if got[i].NodeID != want.NodeID {
+			t.Fatalf("got[%d].NodeID = %q, want %q", i, got[i].NodeID, want.NodeID)
+		}
+		if got[i].RevisionNumber != want.RevisionNumber {
+			t.Fatalf("got[%d].RevisionNumber = %d, want %d", i, got[i].RevisionNumber, want.RevisionNumber)
+		}
+		if !bytesEqual(got[i].Payload, want.Payload) {
+			t.Fatalf("got[%d].Payload = %q, want %q", i, got[i].Payload, want.Payload)
+		}
+		if got[i].CreatedAt.Location() != time.UTC {
+			t.Fatalf("got[%d].CreatedAt not UTC: %s", i, got[i].CreatedAt)
+		}
+		if !got[i].CreatedAt.Equal(want.CreatedAt) {
+			t.Fatalf("got[%d].CreatedAt = %s, want %s", i, got[i].CreatedAt, want.CreatedAt)
+		}
+	}
+	if runner.calls != 0 {
+		t.Fatalf("WithTx calls = %d, want 0 (read-only path)", runner.calls)
+	}
+}
+
+func TestDraftRepositoryListRevisionsPersistsOrderAfterReopen(t *testing.T) {
+	db, path := openDraftDB(t)
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	ctx := context.Background()
+	// Seed out of revision_number order to exercise the ORDER BY clause on
+	// reopen as well.
+	seed := []draft.Revision{
+		{RevisionID: "rev-reopen-2", NodeID: "node-reopen", RevisionNumber: 2, Payload: []byte(`{"v":2}`)},
+		{RevisionID: "rev-reopen-1", NodeID: "node-reopen", RevisionNumber: 1, Payload: []byte(`{"v":1}`)},
+	}
+	for _, in := range seed {
+		if _, err := repo.CreateRevision(ctx, in); err != nil {
+			t.Fatalf("seed CreateRevision(%q) error = %v", in.RevisionID, err)
+		}
+	}
+	before, err := repo.ListRevisions(ctx, "node-reopen")
+	if err != nil {
+		t.Fatalf("ListRevisions() before reopen error = %v", err)
+	}
+	if len(before) != 2 || before[0].RevisionID != "rev-reopen-1" || before[1].RevisionID != "rev-reopen-2" {
+		t.Fatalf("before reopen order = %v, want [rev-reopen-1, rev-reopen-2]", before)
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	repo2 := storedrafts.NewRepository(reopened, storecore.NewTransactor(reopened))
+	after, err := repo2.ListRevisions(ctx, "node-reopen")
+	if err != nil {
+		t.Fatalf("ListRevisions() after reopen error = %v", err)
+	}
+	if len(after) != len(before) {
+		t.Fatalf("len(after) = %d, want %d", len(after), len(before))
+	}
+	for i := range before {
+		if after[i].RevisionID != before[i].RevisionID {
+			t.Fatalf("after[%d].RevisionID = %q, want %q", i, after[i].RevisionID, before[i].RevisionID)
+		}
+		if after[i].NodeID != before[i].NodeID {
+			t.Fatalf("after[%d].NodeID = %q, want %q", i, after[i].NodeID, before[i].NodeID)
+		}
+		if after[i].RevisionNumber != before[i].RevisionNumber {
+			t.Fatalf("after[%d].RevisionNumber = %d, want %d", i, after[i].RevisionNumber, before[i].RevisionNumber)
+		}
+		if !bytesEqual(after[i].Payload, before[i].Payload) {
+			t.Fatalf("after[%d].Payload = %q, want %q", i, after[i].Payload, before[i].Payload)
+		}
+		if !after[i].CreatedAt.Equal(before[i].CreatedAt) {
+			t.Fatalf("after[%d].CreatedAt = %s, want %s", i, after[i].CreatedAt, before[i].CreatedAt)
+		}
+	}
+}
+
+func TestDraftRepositoryListRevisionsRejectsNilContext(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	_, err := repo.ListRevisions(nil, "node-1")
+	assertCode(t, err, derrors.CodeInvalid)
+	if runner.calls != 0 {
+		t.Fatalf("WithTx calls = %d, want 0 for nil ctx", runner.calls)
+	}
+}
+
+func TestDraftRepositoryListRevisionsRejectsInvalidNodeID(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	cases := []struct {
+		name   string
+		nodeID string
+	}{
+		{"empty", ""},
+		{"blank", " \t"},
+		{"leading_space", " node-1"},
+		{"trailing_space", "node-1 "},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			runner.calls = 0
+			_, err := repo.ListRevisions(context.Background(), tc.nodeID)
+			assertCode(t, err, derrors.CodeInvalid)
+			if runner.calls != 0 {
+				t.Fatalf("WithTx calls = %d, want 0 for invalid node_id", runner.calls)
+			}
+		})
+	}
+}
+
+func TestDraftRepositoryListRevisionsRejectsNilDB(t *testing.T) {
+	var db *sql.DB
+	if _, err := storedrafts.NewRepository(db, nil).ListRevisions(context.Background(), "node-1"); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	// ListRevisions is read-only and does not use the transaction seam, so a
+	// nil/typed-nil runner must NOT surface as unavailable. Only a missing db
+	// is a hard dependency. A nil runner with a real db still reads (here it
+	// finds no rows and returns a non-nil empty slice).
+	opened, _ := openDraftDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var runner storedrafts.TxRunner = typedNil
+	got, err := storedrafts.NewRepository(opened, runner).ListRevisions(context.Background(), "node-no-revisions")
+	if err != nil {
+		t.Fatalf("nil runner ListRevisions() error = %v, want nil (read-only path ignores runner)", err)
+	}
+	if got == nil || len(got) != 0 {
+		t.Fatalf("nil runner got = %v, want non-nil empty slice", got)
+	}
+	got2, err := storedrafts.NewRepository(opened, nil).ListRevisions(context.Background(), "node-no-revisions")
+	if err != nil {
+		t.Fatalf("nil runner interface ListRevisions() error = %v, want nil (read-only path ignores runner)", err)
+	}
+	if got2 == nil || len(got2) != 0 {
+		t.Fatalf("nil runner interface got = %v, want non-nil empty slice", got2)
+	}
+}
+
 type recordingRunner struct {
 	db    *sql.DB
 	calls int

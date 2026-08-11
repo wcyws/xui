@@ -655,3 +655,109 @@ func notFoundRevisionGetError(revisionID string, cause error) error {
 func failedRevisionGetError(revisionID, phase string, cause error) error {
 	return diagnosticRevisionGetError(CodeRevisionRepoGetFailed, "revision repository get failed", phase, revisionID, cause)
 }
+
+const (
+	// EventRevisionRepoList identifies the ListRevisions repository operation in
+	// diagnostics. Only opaque identifiers are emitted; Payload is never logged.
+	EventRevisionRepoList = "REVISION_REPO_LIST"
+	// CodeRevisionRepoListFailed identifies query, scan, iteration, and
+	// timestamp parse failures while reading revisions for one node.
+	CodeRevisionRepoListFailed derrors.Code = "drafts.revision_repo_list_failed"
+	operationRevisionList                   = "storedrafts.Repository.ListRevisions"
+)
+
+const selectRevisionListSQL = `
+SELECT revision_id, node_id, revision_number, payload, created_at
+FROM node_revisions
+WHERE node_id = ?
+ORDER BY revision_number ASC`
+
+// ListRevisions reads every immutable revision for nodeID in deterministic
+// ascending revision_number order from the caller-owned, already-migrated
+// database. It is read-only and does not use the repository transaction seam.
+// When no revisions exist, it returns a non-nil empty slice. Payload is opaque
+// JSON and is never emitted to diagnostics.
+func (r *Repository) ListRevisions(ctx context.Context, nodeID string) ([]draft.Revision, error) {
+	if ctx == nil {
+		return nil, invalidRevisionListError(nodeID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedRevisionListError(nodeID, "context", err)
+	}
+	if !validDraftText(nodeID) {
+		return nil, invalidRevisionListError(nodeID, "entity")
+	}
+	if r == nil || r.db == nil {
+		return nil, unavailableRevisionListError(nodeID)
+	}
+
+	rows, err := r.db.QueryContext(ctx, selectRevisionListSQL, nodeID)
+	if err != nil {
+		return nil, failedRevisionListError(nodeID, revisionListQueryFailurePhase(err), err)
+	}
+
+	// items is intentionally a non-nil empty slice so that callers can
+	// distinguish "no rows" from a transport-level error without a nil check.
+	items := make([]draft.Revision, 0)
+	for rows.Next() {
+		var (
+			got          draft.Revision
+			createdAtRaw string
+		)
+		if err := rows.Scan(
+			&got.RevisionID,
+			&got.NodeID,
+			&got.RevisionNumber,
+			&got.Payload,
+			&createdAtRaw,
+		); err != nil {
+			_ = rows.Close()
+			return nil, failedRevisionListError(nodeID, "scan", err)
+		}
+		createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedRevisionListError(nodeID, "parse_created_at", err)
+		}
+		got.CreatedAt = createdAt.UTC()
+		items = append(items, got)
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return nil, failedRevisionListError(nodeID, "rows", err)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, failedRevisionListError(nodeID, "rows", err)
+	}
+	return items, nil
+}
+
+func revisionListQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticRevisionListError(code derrors.Code, message, phase, nodeID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationRevisionList).
+		WithContext(
+			"event", EventRevisionRepoList,
+			"phase", phase,
+			"node_id", nodeID,
+		).
+		WithWrap(cause)
+}
+
+func invalidRevisionListError(nodeID, phase string) error {
+	return diagnosticRevisionListError(derrors.CodeInvalid, "revision list input is invalid", phase, nodeID, nil)
+}
+
+func unavailableRevisionListError(nodeID string) error {
+	return diagnosticRevisionListError(derrors.CodeUnavailable, "revision repository is unavailable", "dependencies", nodeID, nil)
+}
+
+func failedRevisionListError(nodeID, phase string, cause error) error {
+	return diagnosticRevisionListError(CodeRevisionRepoListFailed, "revision repository list failed", phase, nodeID, cause)
+}
