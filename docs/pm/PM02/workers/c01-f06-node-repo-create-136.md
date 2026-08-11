@@ -32,7 +32,7 @@ PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/r
 - Worker task/session：`019feea6-008a-7ff3-b6d7-c75f61342556`；model/reasoning：`gpt-5.6-luna` / `max`。
 - Worker worktree：`/root/.codex/worktrees/588d/xui`；remote-root Linux、root、`HOME=/root`、`CODEX_HOME=/root/.codex`、完全访问；唯一实现分支：`pm02/c01-f06-node-create`。
 - PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/root/.codex/worktrees/c485/xui`；`a250e33a4aaf4721e42643b94406b2030735ab04`。
-- 当前 product/evidence head：`92dd368`；Ready handoff PR [#138](https://github.com/wcyws/xui/pull/138) 在 docs-sync 前的 exact head：`9b2cb0270a70760e707eccfbde0f3a6f440dd7e4`（OPEN / non-draft / MERGEABLE / unmerged）。后续 docs-only sync 不重跑 product test；最终 live head 以 PR metadata 与 `git rev-parse HEAD` 为准。
+- Product/evidence head：`92dd368`；terminal product-equivalent review head：`620722025ec77ce9ef2b13c0b5e2e76963208ac8`；final delivery head：`5f84a4c008508c24d6604e828b03d1f34e675d54`。PR [#138](https://github.com/wcyws/xui/pull/138) 已以 merge commit `85be43117c034f80844aed949eea9ad09fd40b9c` 合入 `main`，issue [#136](https://github.com/wcyws/xui/issues/136) CLOSED。
 
 ### TDD chronology
 
@@ -44,13 +44,13 @@ PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/r
 
 - PM02 formal fixed-head review at `e3e97c9e11568be1872fdf66c0746e620035af2f`：Standards `1` actionable、Spec `0`。唯一 finding 是 migration test 中 bespoke `containsFold` → `stringFold` → `lower` helper，应遵循 sibling migration style 使用标准库 `strings.Contains`。
 - Same-branch narrow remediation product/test commit：`3970e742af43bd110ef2cc7c6c2dee01bba14e78`。只修改 `migrations/controller/nodes/migrations_test.go`，删除三个 helper、加入 `strings.Contains`；未改 product code、测试案例、scope 或 migration behavior。
-- `3970e74` 是既有 GREEN 后的 review remediation，不是新的 RED→GREEN slice；本轮没有新增测试案例，也没有 broad gate。PM terminal fixed-head re-review pending。
+- `3970e74` 是既有 GREEN 后的 review remediation，不是新的 RED→GREEN slice；本轮没有新增测试案例，也没有 broad gate。PM terminal fixed-head re-review 已以 Standards `0` / Spec `0` / Fowler smells `0` 关闭。
 
 ### PM terminal acceptance
 
 - Fixed product-equivalent head `620722025ec77ce9ef2b13c0b5e2e76963208ac8` terminal re-review：Standards `0`、Spec `0`、Fowler smells `0`；首轮 finding 已完全关闭。
 - PM fresh exact-head gate：`go test ./migrations/controller/nodes ./internal/controller/store/nodes -run '^(TestDefinitionsCreateNodesMigration|TestRepositoryCreate)' -count=1` PASS；touched Go `gofmt` empty；baseline `git diff --check` PASS；exact 7-path audit PASS；local/remote head equality PASS。
-- PR [#138](https://github.com/wcyws/xui/pull/138) 已 Ready for Supervisor，保持 OPEN / non-draft / unmerged。Worker 停止，PM02 不合并、不启动相邻 Function；本 terminal acceptance sync 为 docs-only，不重跑 product test。
+- PR [#138](https://github.com/wcyws/xui/pull/138) 已由 Supervisor 独立核验并合入；Worker 已结束，无 Active Worker。PM02 不启动相邻 Function；post-merge closeout 为 docs-only，不重跑 product test。
 
 ### Fresh evidence
 
@@ -64,8 +64,14 @@ PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/r
 
 - 已交付最小 `Node` entity、`2002/create_nodes` provider、immediate `ON UPDATE/DELETE RESTRICT` credential FK/index、caller-owned DB + injected PM00 TxRunner `Repository.Create`、安全 diagnostics 和稳定 phases/causes。
 - PM02 不修改 PM00 app composition；C00-F03 后续仍需显式追加 `nodes.Definitions()`，在该 composition 合入前不得声称 production Controller 会创建 nodes 表。
-- 未实现 Node 其他 CRUD、C03 services、C04-F03/C01-F61 correction、HTTP/router/process、SSH、Reference 或相邻 Function；不合并，等待 PM02 fixed-head review。
-- Ready PR：[#138](https://github.com/wcyws/xui/pull/138)，关联 Worker issue [#136](https://github.com/wcyws/xui/issues/136) 与 tracking [#38](https://github.com/wcyws/xui/issues/38)；Worker 不合并，交 PM02 formal fixed-head review。
+- 未实现 Node 其他 CRUD、C03 services、C04-F03/C01-F61 correction、HTTP/router/process、SSH、Reference 或相邻 Function；C00-F03 production migration composition 仍是后续独立任务。
+- Merged delivery：PR [#138](https://github.com/wcyws/xui/pull/138)、merge `85be43117c034f80844aed949eea9ad09fd40b9c`、Worker issue [#136](https://github.com/wcyws/xui/issues/136) CLOSED；tracking [#38](https://github.com/wcyws/xui/issues/38) 保持开放。
+
+### Post-merge closeout
+
+- 无 Active Worker；正式 Worker session `019feea6-008a-7ff3-b6d7-c75f61342556` 已结束。远端实现分支已删除；本地实现分支仅因已结束 Worker worktree `/root/.codex/worktrees/588d/xui` 占用而待后续回收。
+- Closeout PR [#139](https://github.com/wcyws/xui/pull/139) / branch `pm02/c01-f06-closeout` 基于 `origin/main@85be43117c034f80844aed949eea9ad09fd40b9c`，初始 docs head `6be3195aa47c86359a39be8d0d6d151352377260`；只更新本 Worker note 与 PM02 README。不运行产品测试、不启动相邻 Function、不合并；最终 exact head 以 live PR metadata 为准。
+- C01-F06 Node entity、repository Create 与 PM02 `2002/create_nodes` provider 已进入 main；production composition 尚未进入 main，仍由后续 C00-F03 显式追加 `nodes.Definitions()`。
 
 允许的临时变通和后续技术债：无。C00-F03 后续单独追加 nodes `Definitions()`；C01-F61 FK-restrict classification correction 在 C04-F03 前另做。
 
