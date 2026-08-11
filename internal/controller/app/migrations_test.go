@@ -22,6 +22,8 @@ import (
 const (
 	wantCredentialsVersion = 2001
 	wantCredentialsName    = "create_ssh_credentials"
+	wantNodesVersion       = 2002
+	wantNodesName          = "create_nodes"
 )
 
 func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *testing.T) {
@@ -41,19 +43,25 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		t.Fatalf("first RunControllerMigrations() error = %v", err)
 	}
 	if want := (storecore.MigrationReport{
-		Applied:        []storecore.AppliedMigration{{Version: wantCredentialsVersion, Name: wantCredentialsName}},
-		CurrentVersion: wantCredentialsVersion,
+		Applied: []storecore.AppliedMigration{
+			{Version: wantCredentialsVersion, Name: wantCredentialsName},
+			{Version: wantNodesVersion, Name: wantNodesName},
+		},
+		CurrentVersion: wantNodesVersion,
 	}); !reflect.DeepEqual(first, want) {
 		t.Fatalf("first migration report = %#v, want %#v", first, want)
 	}
-	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{coremigrations.SchemaMigrationsTable, "ssh_credentials"}) {
-		t.Fatalf("first tables = %#v, want schema_migrations and ssh_credentials", tables)
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials"}) {
+		t.Fatalf("first tables = %#v, want nodes, schema_migrations, and ssh_credentials", tables)
 	}
 	if got := countRows(t, db, "ssh_credentials"); got != 0 {
 		t.Fatalf("credential rows after first migration = %d, want 0", got)
 	}
-	if got := migrationMetadata(t, db); !reflect.DeepEqual(got, []storecore.AppliedMigration{{Version: wantCredentialsVersion, Name: wantCredentialsName}}) {
-		t.Fatalf("first migration metadata = %#v, want one credential record", got)
+	if got := migrationMetadata(t, db); !reflect.DeepEqual(got, []storecore.AppliedMigration{
+		{Version: wantCredentialsVersion, Name: wantCredentialsName},
+		{Version: wantNodesVersion, Name: wantNodesName},
+	}) {
+		t.Fatalf("first migration metadata = %#v, want credentials and nodes records", got)
 	}
 	firstSchema := tableDefinitions(t, db)
 	if err := db.Close(); err != nil {
@@ -69,8 +77,8 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 	if err != nil {
 		t.Fatalf("second RunControllerMigrations() error = %v", err)
 	}
-	if len(second.Applied) != 0 || second.CurrentVersion != wantCredentialsVersion {
-		t.Fatalf("second migration report = %#v, want no applied migrations/current 2001", second)
+	if len(second.Applied) != 0 || second.CurrentVersion != wantNodesVersion {
+		t.Fatalf("second migration report = %#v, want no applied migrations/current 2002", second)
 	}
 	if got := migrationMetadata(t, reopened); !reflect.DeepEqual(got, first.Applied) {
 		t.Fatalf("second migration metadata = %#v, want %#v", got, first.Applied)
