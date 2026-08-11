@@ -12,7 +12,7 @@
 
 The first Worker lifecycle is `RED/closed`. On 2026-08-11 the live formal Session list showed only the Supervisor and replacement PM02 Session; the old Worker Session was not visible or resumable. Its exact Session ID and terminal prompt-conflict payload could not be recovered, so this is an explicit evidence gap and must not be invented. The dirty worktree, branch, and uncommitted files are preservation evidence only and do not establish an Active Worker.
 
-PM recovery keeps issue #145, branch `pm02/c01-f61-fk-conflict`, and one future PR. Before replacement, PM must preserve the two uncommitted paths without reading, testing, or committing their implementation and retire the old worktree lifecycle. Only one fresh formal Worker Session that is independently visible, resumable, `active`, `gpt-5.6-luna / max`, and full access may then resume those preserved changes. Its exact Session ID, cwd/worktree, access, and baseline must be recorded here and in tracking #38/#145 after startup acceptance.
+PM recovery keeps issue #145, branch `pm02/c01-f61-fk-conflict`, and one future PR. The two uncommitted paths were preserved without reading, testing, or committing their implementation as stash commit `eb3c557920e4f686e68550f7567b78eca865d0a2` (`pm02-c01-f61-worker-recovery-2026-08-11`); the old worktree lifecycle can now be retired. Only one fresh formal Worker Session that is independently visible, resumable, `active`, `gpt-5.6-luna / max`, and full access may resume that stash. Its exact Session ID, cwd/worktree, access, and baseline must be recorded here and in tracking #38/#145 after startup acceptance.
 
 ## Goal
 
