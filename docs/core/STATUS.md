@@ -6,10 +6,10 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service 与 PR #123 PM02 Update Credential HTTP handler 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
-- Role lifecycle：**RED**。2026-08-11 live 正式 Session 列表中 PM02 与其 Worker 均不可见，不能判 Active；PM02 branch/worktree 仍停在 `pm02/c01-f61-fk-conflict@f6b52a1`，issue #38/#145 OPEN、无 PR。此前 STATUS 记录首个 Worker 因 prompt conflict 停止，但本次工具未取得原始 conflict payload，保留该证据缺口。
-- Active PM：无可确认的 active PM。PM02 链已失联；Supervisor 只能保全现状并恢复或替换 PM02 Session，由恢复后的 PM 核对并管理 Worker，不能下沉接管。
-- Active Reviewer：无。阶段性 Reviewer issue #148 已完成，PR #149 已 Ready handoff，等待 Supervisor fixed-head 验收与合并；Reviewer 已退出且不成为后续 Role 启动 gate。
-- Active Worker：无。`/root/.codex/worktrees/f307/xui` 的 `delete.go`、`delete_test.go` 两处未提交修改仅是 PM02 可恢复 Git 状态；禁止读取实现、测试、提交、删除、覆盖，亦不能据此等待或判 Active。
+- Role lifecycle：**GREEN / closed**。2026-08-11 live 正式 Session 列表只剩当前 Supervisor active；C01-F61 的 Reviewer、PM02 与 Worker Sessions 均已归档。项目 worktree 只剩 `/work/xui`，本地/远端 `pm02/c01-f61-*` 与 Reviewer task branches 均已回收。
+- Active PM：无。替代 PM02 Session `019fef0a-2296-7003-82d3-c2762625d89f` 已完成 PR #152/#153、归档其 Worker并由 Supervisor归档。
+- Active Reviewer：无。Role lifecycle Reviewer PR #149 与 SQLite contract Reviewer PR #151 均已合并，Sessions、worktrees和branches已回收；Reviewer不成为逐 Function 常设 gate。
+- Active Worker：无。替代 Worker Session `019fef0d-6d49-70b3-898f-1d1d58a01d74` 已由 PM02归档，其worktree自动回收。恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与 `eb3c557920e4f686e68550f7567b78eca865d0a2` 因不与最终合并blob完全相同而保留为历史证据，不代表Active/WIP；无证明不得删除。
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 交付历史与持久证据
@@ -55,6 +55,8 @@
 - PM00 `C00-F02` pooled-connection foreign-key correction 已通过 PR #134 以 merge commit `41c6a80202b609fb563722e3dde14788efa570a8` 合入 `main`：production DSN 对每个物理连接启用 `foreign_keys=ON`，focused 真实 SQLite 测试证明多连接与 reopen 后 `PRAGMA foreign_keys=1`，保持既有 WAL、busy timeout、Health 和 close-on-failure 语义。Issue #130 已关闭，PR #135 以 merge commit `a250e33a4aaf4721e42643b94406b2030735ab04` 完成 PM00 状态收口，PM00/Worker Session、任务分支和 worktree 已回收；C01-F06 前置阻塞已解除。
 - PM02 `C01-F06 NodeRepo.Create` 已通过 PR #138 以 merge commit `85be43117c034f80844aed949eea9ad09fd40b9c` 合入 `main`：交付最小 Node entity、version `2002/create_nodes` provider、immediate credential RESTRICT FK/index，以及 caller-owned DB + injected TxRunner 的单事务 Create。首轮唯一冗余 helper finding 已窄修复，terminal Standards/Spec/Fowler 为 0/0/0；Supervisor fresh focused test 与 7-path audit 通过。Issue #136 已关闭，PR #139 以 merge commit `7d69a50f48e658a0d0da041d11700f7a04c5260b` 完成状态收口，PM02/Worker Session、分支和 worktree 已归档或回收；production composition 明确留给后续 C00-F03。
 - PM00 `C00-F03` nodes migration composition correction 已通过 PR #142 以 merge commit `3a553cfd50896a9ed83e5bfca789408a1e98584c` 合入 `main`：既有 `RunControllerMigrations` 在 credentials 后显式 append nodes `Definitions()`，继续使用唯一 Migrator；真实 RED→GREEN证明 production composition 创建 nodes schema 并记录 2001/2002 metadata。PM review 发现并窄修复两处仍假设 2001-only 的旧测试期望，terminal Standards/Spec 为 0/0；Supervisor fresh focused composition test通过。Issue #140 已关闭，PR #143 以 merge commit `fa04df52616ce5782306463de52094c768497876` 完成状态收口，PM00/Worker Session、分支和 worktree 已归档或回收。
+- Role lifecycle truth 已由 PR #149 以 merge commit `5f3554ab4c6193e3ec7a30ab6820f34b66b31697` 合入：只有正式 Session 独立可见、可恢复且状态为 `active` 才算 Active；PM必须 bounded wait并管理Worker启动/停止/替换，Supervisor只管理PM生命周期并消费PM短证据，不以worktree/diff/process替代Session或越级管理Worker。
+- PM02 `C01-F61` narrow correction 的真实合同已由 Reviewer PR #151 以 merge commit `518af63e7e2a57bd58f4fdead4cbbe79f7856f4c` 冻结：当前 production migrations与modernc v1.54.0的immediate `ON DELETE RESTRICT` 返回 `*sqlite.Error` code `1811` 与 exact message，而不是787。产品 PR #152 以 merge commit `37bf804d4cfe468c81653469777be4d4d3732d5e` 合入 exact type+code+message classifier并保留driver cause、not-found、单TxRunner/rollback和caller-owned DB语义；Supervisor合并后focused Delete PASS。Issue #145已关闭，PR #153以merge commit `5f778c5daabfcf18339bc156ef7238a4693c70b0` 完成PM closeout，全部正式Roles、worktrees和task branches已回收。
 - PR #29 与 PR #31 已完成独立复审并分别以 merge commit `5b1e653`、`b83cca1` 合入 `main`；合并后的 `go test -count=1 ./...` 通过，远端 head、本地分支和干净 worktree 已同轮回收。
 - PR #30 第一轮 findings 已修复，但第二轮复审发现 C11-F05 数字 token 未做无精度损失的 canonicalization，以及可选 Profile Name 进入 semantic fingerprint；已回到原 PM05/Worker 会话做最小修复。
 - PR #30 后续 oversized exponent 与证据漂移均已修复；最终 Reviewer 对 `3314dc9` 实质结论 APPROVED、0 findings。GitHub 因 reviewer 与 PR 作者同为 `wcyws` 拒绝原生 APPROVE 状态，Review #4888128256 以锚定 head 的 COMMENT 记录实质批准。
@@ -106,13 +108,13 @@
 
 ## 下一步
 
-1. 阶段性Reviewer issue #150已由真实production composition裁决C01-F61合同：pinned immediate `ON DELETE RESTRICT`通过SQLite内部trigger返回`*sqlite.Error` exact code `1811`与exact message `constraint failed: FOREIGN KEY constraint failed (1811)`，不是787。repository必须以driver type + exact code + exact message组合映射`CodeConflict`并保留cause；不得仅匹配1811/base-19/message、独立`COUNT`、fake lookup或吞并C04-F03。详情见[`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md`](REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md)；PM/Worker lifecycle由Supervisor/PM依据live Session另行处理；
+1. C01-F61已由PR #151/#152/#153完成合同、产品实现和closeout，当前无Active Reviewer/PM/Worker。下一条已知依赖是PM02-owned C04-F03：只把现有repository `CodeConflict`映射为service `CREDENTIAL_IN_USE`；新Supervisor必须先核对PM02 README、catalog合同、真实service/error模型与live Git/GitHub，边界清楚则创建唯一正式PM02并由PM创建唯一Worker，存在真实ownership/调用边/错误合同冲突时才创建阶段性Reviewer；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
 5. 活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。正式 Role 必须是独立可见、可恢复的新 Codex Session，Subagent 不得冒充 Role 或绕过总数、PM 数或 Active Worker 上限；
 6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
-7. C04-F03 继续 blocked：等待C01-F61按issue #150的exact 1811+message classifier合入repository `CodeConflict`，之后C04-F03才映射`CREDENTIAL_IN_USE`；不得以独立COUNT预查、generic DB failure或repository直接输出service code伪称合同完成。
+7. C04-F03 的repository前置已解除，但service Function仍未启动：必须消费现有Delete的`CodeConflict`，不得重复driver分类、独立COUNT预查、fake lookup、把repository改成service code或吞并C02-F75/router/process/相邻Function。
 8. C01-F06 同时提供PM02 nodes `Definitions()`但不接管PM00 app composition；provider合入后由PM00 C00-F03显式追加到`RunControllerMigrations`，不得用全局registry/`init()`或只在测试中迁移来声称production table已接入。
 
 ## 真实未完成项
