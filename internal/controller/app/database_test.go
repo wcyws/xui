@@ -65,6 +65,80 @@ func TestOpenControllerDB_AppliesBusyTimeoutToReplacementConnections(t *testing.
 	}
 }
 
+func TestOpenControllerDB_EnablesForeignKeysPerConnectionAndAfterReopen(t *testing.T) {
+	ctx := context.Background()
+	cfg := ControllerConfig{
+		DatabasePath:        filepath.Join(t.TempDir(), "controller.db"),
+		DatabaseBusyTimeout: time.Second,
+	}
+
+	db, err := OpenControllerDB(ctx, cfg)
+	if err != nil {
+		t.Fatalf("OpenControllerDB() error = %v", err)
+	}
+
+	firstConn, err := db.Conn(ctx)
+	if err != nil {
+		_ = db.Close()
+		t.Fatalf("acquire first connection: %v", err)
+	}
+	secondConn, err := db.Conn(ctx)
+	if err != nil {
+		_ = firstConn.Close()
+		_ = db.Close()
+		t.Fatalf("acquire second connection: %v", err)
+	}
+	assertForeignKeysEnabled(t, firstConn, "first connection")
+	assertForeignKeysEnabled(t, secondConn, "second connection")
+	if err := secondConn.Close(); err != nil {
+		t.Fatalf("close second connection: %v", err)
+	}
+	if err := firstConn.Close(); err != nil {
+		t.Fatalf("close first connection: %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial database: %v", err)
+	}
+
+	reopened, err := OpenControllerDB(ctx, cfg)
+	if err != nil {
+		t.Fatalf("reopen OpenControllerDB() error = %v", err)
+	}
+	firstConn, err = reopened.Conn(ctx)
+	if err != nil {
+		_ = reopened.Close()
+		t.Fatalf("acquire reopened first connection: %v", err)
+	}
+	secondConn, err = reopened.Conn(ctx)
+	if err != nil {
+		_ = firstConn.Close()
+		_ = reopened.Close()
+		t.Fatalf("acquire reopened second connection: %v", err)
+	}
+	assertForeignKeysEnabled(t, firstConn, "reopened first connection")
+	assertForeignKeysEnabled(t, secondConn, "reopened second connection")
+	if err := secondConn.Close(); err != nil {
+		t.Fatalf("close reopened second connection: %v", err)
+	}
+	if err := firstConn.Close(); err != nil {
+		t.Fatalf("close reopened first connection: %v", err)
+	}
+	if err := reopened.Close(); err != nil {
+		t.Fatalf("close reopened database: %v", err)
+	}
+}
+
+func assertForeignKeysEnabled(t *testing.T, conn *sql.Conn, name string) {
+	t.Helper()
+	var foreignKeys int
+	if err := conn.QueryRowContext(context.Background(), "PRAGMA foreign_keys").Scan(&foreignKeys); err != nil {
+		t.Fatalf("query foreign_keys on %s: %v", name, err)
+	}
+	if foreignKeys != 1 {
+		t.Fatalf("foreign_keys on %s = %d, want 1", name, foreignKeys)
+	}
+}
+
 func TestOpenControllerDB_RejectsInvalidConfigurationBeforeOpening(t *testing.T) {
 	cases := []struct {
 		name string
