@@ -59,23 +59,27 @@ transport, HTTP, adjacent CRUD, or unrelated test/gate work is in scope.
   audit, and final path/data-flow review;
 - one intentional commit, one pushed branch, and one Ready non-draft PR titled
   `[PM02][C01-F10] implement unfiltered NodeRepo.List` with `Closes #178` and
-  `Refs #38`; the PR remains OPEN/Ready/non-draft/unmerged for the Supervisor
-  final gate.
+  `Refs #38`; before merge, the PR remained OPEN/Ready/non-draft/unmerged for
+  the Supervisor final gate.
 
 ## Status
 
-PM terminal acceptance is complete; this Worker is Ready for Supervisor and
-ready to be archived by PM. PM accepted fixed product-equivalent head
-`3087e0af156cce4e79ec79697a8dd8a63ac7b37a` with Standards `0`, Spec `0`, and
-Fowler smells `0`. PM fresh focused
+Post-merge closeout is complete. Supervisor merged PR #179 final head
+`41525becf7a840bde9d5c32e9be0598290615edd` as exact merge commit
+`1ed1cb8d81fee7e0c7086650214498411d265900`; Worker issue #178 is
+CLOSED/completed and PM tracking #38 remains open. Supervisor verified exact
+merged `main==origin/main` and freshly ran
 `go test ./internal/controller/store/nodes -run '^TestRepositoryList' -count=1`
-PASS (`0.072s`). The exact allowed-path, data-flow, and read-only audit passed:
-the repository reads the caller-owned migrated DB directly with the fixed
-seven-column `ORDER BY id ASC` query, with no transaction, migration, DB
-lifecycle, credential lookup, telemetry, or polling. PR #179 remains
-OPEN/Ready/non-draft/unmerged; Worker issue #178 is open and PM tracking #38
-is open. No next Function is started. Supervisor owns the final gate, merge,
-issue/branch/worktree cleanup, and PM lifecycle cleanup.
+with PASS (`ok ... 0.050s`). Formal Worker Session
+`019ff023-dff4-7e03-8784-0fecdfaaf93e` is archived and absent from the live
+task list. This docs-only closeout creates no Worker, changes or reruns no
+product test, and starts no next Function.
+
+C01-F10 closes only the scheduler-required unfiltered/all-node repository
+node-source leaf. C22-F01/F02, PM03 transport, the concrete NodeSnapshot
+contract, the real node producer, parser, snapshot repository/store, and their
+remaining review-DAG dependencies are still blocked; this merge does not claim
+telemetry/polling completion or C00-F05 readiness.
 
 ## Focused verification before handoff
 
@@ -102,7 +106,10 @@ evidence for this slice.
   Fowler smells `0`; this same-PR acceptance-document sync is the final Worker
   handoff change, and the authoritative final head is the live PR metadata and
   `git rev-parse HEAD` after this sync.
-- PR #179 remains OPEN/Ready/non-draft/unmerged; Worker issue #178 and tracking
-  #38 remain open. The Worker is ready to be archived by PM; no next Function
-  is started. Supervisor owns the final gate, merge, issue/branch/worktree, and
-  PM lifecycle cleanup.
+- Supervisor merged PR #179 final head
+  `41525becf7a840bde9d5c32e9be0598290615edd` as exact merge commit
+  `1ed1cb8d81fee7e0c7086650214498411d265900`; Worker issue #178 is
+  CLOSED/completed and tracking #38 remains open.
+- The Worker Session is archived/absent. This post-merge closeout changes only
+  this Worker note and the PM02 README, starts no next Function, and leaves the
+  remaining C22/transport/NodeSnapshot DAG blockers explicit for Supervisor.
