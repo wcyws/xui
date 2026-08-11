@@ -46,6 +46,12 @@ PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/r
 - Same-branch narrow remediation product/test commit：`3970e742af43bd110ef2cc7c6c2dee01bba14e78`。只修改 `migrations/controller/nodes/migrations_test.go`，删除三个 helper、加入 `strings.Contains`；未改 product code、测试案例、scope 或 migration behavior。
 - `3970e74` 是既有 GREEN 后的 review remediation，不是新的 RED→GREEN slice；本轮没有新增测试案例，也没有 broad gate。PM terminal fixed-head re-review pending。
 
+### PM terminal acceptance
+
+- Fixed product-equivalent head `620722025ec77ce9ef2b13c0b5e2e76963208ac8` terminal re-review：Standards `0`、Spec `0`、Fowler smells `0`；首轮 finding 已完全关闭。
+- PM fresh exact-head gate：`go test ./migrations/controller/nodes ./internal/controller/store/nodes -run '^(TestDefinitionsCreateNodesMigration|TestRepositoryCreate)' -count=1` PASS；touched Go `gofmt` empty；baseline `git diff --check` PASS；exact 7-path audit PASS；local/remote head equality PASS。
+- PR [#138](https://github.com/wcyws/xui/pull/138) 已 Ready for Supervisor，保持 OPEN / non-draft / unmerged。Worker 停止，PM02 不合并、不启动相邻 Function；本 terminal acceptance sync 为 docs-only，不重跑 product test。
+
 ### Fresh evidence
 
 - `gofmt -l internal/controller/nodes/types.go internal/controller/store/nodes/repository.go internal/controller/store/nodes/repository_test.go migrations/controller/nodes/migrations.go migrations/controller/nodes/migrations_test.go`：empty。
