@@ -139,7 +139,7 @@ func TestRepositoryGet(t *testing.T) {
 	})
 
 	t.Run("preserves query cause and exact query", func(t *testing.T) {
-		db := openNodeGetDriverDB(t, "query-error")
+		db := openNodeGetDriverDB(t)
 		got, err := storenodes.NewRepository(db, nil).Get(context.Background(), "node-get-query")
 		assertNodeGetError(t, err, storenodes.CodeNodeRepoGetFailed, "query", "node-get-query", errNodeGetQuery)
 		if !reflect.DeepEqual(got, nodes.Node{}) {
@@ -243,14 +243,14 @@ var (
 
 const nodeGetTestDriverName = "xui_nodes_get_test"
 
-func openNodeGetDriverDB(t *testing.T, mode string) *sql.DB {
+func openNodeGetDriverDB(t *testing.T) *sql.DB {
 	t.Helper()
 	nodeGetDriverOnce.Do(func() {
 		sql.Register(nodeGetTestDriverName, nodeGetDriver{})
 	})
-	db, err := sql.Open(nodeGetTestDriverName, mode)
+	db, err := sql.Open(nodeGetTestDriverName, "")
 	if err != nil {
-		t.Fatalf("sql.Open(%q) error = %v", mode, err)
+		t.Fatalf("sql.Open() error = %v", err)
 	}
 	t.Cleanup(func() {
 		if err := db.Close(); err != nil {
@@ -262,13 +262,11 @@ func openNodeGetDriverDB(t *testing.T, mode string) *sql.DB {
 
 type nodeGetDriver struct{}
 
-func (nodeGetDriver) Open(name string) (driver.Conn, error) {
-	return &nodeGetDriverConn{mode: name}, nil
+func (nodeGetDriver) Open(string) (driver.Conn, error) {
+	return &nodeGetDriverConn{}, nil
 }
 
-type nodeGetDriverConn struct {
-	mode string
-}
+type nodeGetDriverConn struct{}
 
 func (*nodeGetDriverConn) Prepare(string) (driver.Stmt, error) {
 	return nil, errors.New("node get test driver does not prepare statements")
@@ -289,9 +287,6 @@ func (c *nodeGetDriverConn) QueryContext(ctx context.Context, query string, args
 	}
 	if len(args) != 1 || args[0].Value != "node-get-query" {
 		return nil, fmt.Errorf("unexpected node get arguments %#v", args)
-	}
-	if c.mode != "query-error" {
-		return nil, fmt.Errorf("unknown node get test driver mode %q", c.mode)
 	}
 	return nil, errNodeGetQuery
 }
