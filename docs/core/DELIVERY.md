@@ -33,6 +33,8 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - 用户只与 Supervisor 对话。Reviewer、PM、Worker 不得把工具批准、权限批准、任务批准或实现选择直接交给用户；普通问题自行处理，真正涉及产品方向或授权范围扩张的 blocker 只上报 Supervisor，由 Supervisor 判断是否需要询问用户。
 - 当前开发容器权限充足。下级拿不准的普通执行事项先交 Supervisor；凡 Supervisor 能依据项目规则、实际代码、测试证据或 Reference 判断的，由 Supervisor 直接批准。只有 Supervisor 也无法判断、现有文档与 Reference 均无依据，并且确实需要产品方向或授权扩张裁决时，才询问用户。
 - 2026-08-08 用户仅临时授权 Supervisor 接手两个卡在批准界面的 Reviewer 收尾。该例外不改变长期职责：Supervisor 仍以全局调度、证据核验、合并和生命周期管理为主，不常态化代替 Reviewer 做领域评审。
+- PM Session 的生命周期由 Supervisor 控制。Supervisor 根据领域连续性、当前任务、上下文质量和持久证据决定 PM 的创建、保留、结束或重建；PM 负责自己唯一 Active Worker 的完整生命周期，Worker 粒度和结束规则不变。
+- Supervisor 自身出现明显上下文过载、历史噪声开始影响当前需求理解时，不得继续调度来“撑完”任务。先暂停新工作，把用户要求、真实 Git/GitHub、活动 Role、阻塞和下一步同步到持久文档，然后主动结束当前 Supervisor，由用户创建新的 Supervisor Session。
 
 ## 为什么收敛为 18 个 PM
 
@@ -77,12 +79,12 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 
 ### 全局并发规则
 
-- 非 Zcode 场景下，活动正式 Session 总数最多 3 个并包含 Supervisor；Reviewer、PM、Worker 都计入。典型实现链正好是 `Supervisor + 1 PM + 1 Worker`，不得再叠加另一 PM/Reviewer。若没有 Worker，可在确认无路径、契约或依赖冲突时运行 `Supervisor + 2 PM`；某 PM 要创建 Worker 前必须先释放一个正式 Session 槽位。
-- Supervisor 在上述总额度内安排 Role；Wave 表示依赖阶段，不表示同一 Wave 的全部 PM 必须同时启动。Subagent 不能作为绕过正式 Session 上限的替代 Role。
+- 非 Zcode 场景下，活动正式 Session 总数最多 5 个并包含 Supervisor：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。允许 `Supervisor + 2 PM + 2 Worker` 两条完整链并行；Reviewer 也计入总数，创建 Reviewer 时必须保证总数不超过 5，并由 Supervisor 判断是否暂停一条实现链以避免全局判断与冲突实现同时推进。
+- Supervisor 在上述总额度内安排 Role；Wave 表示依赖阶段，不表示同一 Wave 的全部 PM 必须同时启动。最多只能有 2 个活动 PM，每个 PM 只能有 1 个 Active Worker。Subagent 不能作为绕过正式 Session、PM 数或 Active Worker 上限的替代 Role。
 - PM 默认隔离 owned paths 和状态生命周期；共享 contract 必须只有一个落盘负责人，consumer/reviewer 不并发修改同一文件。
 - 并发前检查 owned paths、共享 contracts、`go.mod`、router、migration 与 provider/consumer 依赖；任何一项存在未解决交集时先冻结最小接口。
 - 每个 PM 仍只维护一个 Active Worker。不同 PM 的 Worker 可以并行，前提是不会修改同一文件或等待彼此尚未定义的契约。
-- Wave 1 推荐分批：PM00先建立最小共享 contracts；随后 PM01、PM05并行；PM16可作为第三个独立 PM建立前端壳。
+- Wave 1 推荐分批：PM00先建立最小共享 contracts；随后在依赖和路径隔离时从 PM01、PM05、PM16 中选择最多 2 个 PM 并行，不得同时激活 3 个 PM。
 - 并发用于加快能力交付，不得用并发数量替代端到端集成。
 
 ### Repository Intake
@@ -180,9 +182,17 @@ PM 子包必须能独立恢复领域上下文：README 保存范围和高层状�
 
 PM 在任务说明中写明 Function IDs、允许路径、输入输出和完成标准即可，不使用脚本式审批。
 
-普通 CRUD 和薄 adapter 只需编译、smoke 或最小调用方证据；Compiler、Slot、Counter、Quota、恢复等高价值状态行为只保留证明其核心状态转换的最小针对性测试。不得为了测试数量、覆盖率、全量 lint、低价值边界或与当前功能无关的回归矩阵增加工作；这些不得阻塞功能合并。
+普通 CRUD 和薄 adapter 只需编译、smoke 或最小调用方证据；Compiler、Slot、Counter、Quota、恢复等高价值状态行为只保留证明其核心状态转换的最小针对性测试。测试范围以当前明确需求、改动链路和真实高价值风险为边界，不为理论输入、低概率场景或无需求防御增加排列组合。不得为了测试数量、覆盖率、全量 lint、低价值边界或与当前功能无关的回归矩阵增加工作；这些不得阻塞功能合并。
 
-功能实现、可运行主链和鲁棒恢复始终优先；任何钻牛角尖或延迟功能推进的行为都不允许。禁止把任务扩张为独立安全、攻击防御、权限治理、合规、形式审计或非功能测试工程，也禁止围绕非核心最优方案耗时。暂时难以实现时先采用可观察、可恢复的工作方案并记录技术债。安全只保留凭据不泄露、危险操作目标明确且可恢复、错误输入不破坏核心状态这类直接影响功能正确性的最低边界，其余安全类工作一律不做。
+功能实现、可运行主链和鲁棒恢复始终优先；任何钻牛角尖或延迟功能推进的行为都不允许。安全只保留凭据不泄露、危险操作目标明确且可恢复、错误输入不破坏核心状态这类直接影响功能正确性的最低边界，其余安全类工作一律不做。禁止把任务扩张为独立安全、攻击防御、权限治理、合规、形式审计或非功能测试工程，也禁止无需求引入过度防御代码、无限重试、多层异常捕获、理论性输入校验或基本不会发生场景的复杂兜底。暂时难以实现时先采用最小、可观察、可恢复的工作方案并记录技术债。
+
+### 分析、修改与完成红线
+
+1. 开始开发、调试或逆向分析前，先理解当前代码结构、业务目标、系统架构、调用关系和影响范围；用户目标是所有判断的首要标准，不得从局部信息直接推断整体逻辑。
+2. 信息不足时，结合业务流程建立最小假设，用代码、工具、运行证据或已有上下文验证，再根据结果调整方案；只有验证后仍缺少会改变产品方向或授权范围的事实，才沿 Role 链上报并由 Supervisor 决定是否询问用户。
+3. 修改优先最小范围并保持现有架构和代码风格；主流程与支线逻辑分离，不为了表面完成需求引入不合理设计，也不主动新增无需求抽象层、配置项或扩展机制。
+4. 使用最少且清晰的代码完成正确业务逻辑。终极要求是代码逻辑自洽、调用正确、数据流闭环，避免冗余兜底和过度设计。
+5. 完成后必须复查：修改链路是否完整、调用关系是否正确、数据流是否闭环、是否引入无意义代码、是否破坏主业务流程。任一项不能由 diff、代码或最小运行证据证明时，不得声明完成。
 
 ### 跨 PM 协作
 
@@ -210,7 +220,7 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 
 ## Role 文档更新责任
 
-- Supervisor：用户新增/纠正同轮更新 `USER_DIALOGUE.md`、`SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`；只维护产品方向、全局状态、并发、阻塞和分支生命周期，不下沉代替 PM/Reviewer 做实现或逐行评审。
+- Supervisor：用户新增/纠正同轮更新 `USER_DIALOGUE.md`、`SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`；只维护产品方向、全局状态、PM 生命周期、并发、阻塞和分支生命周期，不下沉代替 PM/Reviewer 做实现或逐行评审。Supervisor 同时监督 Reviewer/PM 防漂移，并要求 PM 监督自己的 Worker 防漂移。
 - Reviewer：每个阶段性任务更新受影响的 core 架构/评审/状态文档和 GitHub architecture issue；不修改无关 PM 日常状态。结论、证据和遗留风险写清后退出。
 - PM：每完成或接收一个 Worker，更新自己的 README/PLAN/函数视图、PM tracking issue、Active Worker/branch/PR、已完成能力、阻塞、接口交接和技术债；不得修改其他 PM 的状态记录。
 - Worker：维护自己的 Worker note、Function Issue 和 PR 证据；不改全局架构、ownership 或其他 PM 文档。完成后向 PM 返回代码、验证、未完成项和风险。
@@ -221,7 +231,7 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 ## Supervisor 全局统管方式
 
 1. 以 `core/STATUS.md`、Milestone 和 PM tracking issue 建立全局能力视图；
-2. 依据 owned paths、共享 contract 和调用边选择最多 2–3 个无冲突 PM；
+2. 依据 owned paths、共享 contract 和调用边选择最多 2 个无冲突 PM，每个 PM 最多运行 1 个 Worker；
 3. 对照 PR diff、Function IDs 和验证证据确认真实完成度；
 4. 检查 provider/consumer 交接是否已经被实际调用方消费，而不是只定义空接口；
 5. 出现 ownership、共享状态、Wave 或产品范围冲突时，新建阶段性 Reviewer Session；

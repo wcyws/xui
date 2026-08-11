@@ -57,15 +57,18 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-截至 2026-08-09 本次整理，PM02 `C01-F61 CredentialRepo.Delete` 已通过 PR #126 合入并由 PR #127 完成状态收口；C01-F06 Node persistence 合同已由 Reviewer PR #129 合入。C01-F06 当前仍 blocked：production `OpenControllerDB` 没有对每个 pooled connection启用SQLite FK。下一唯一切片是新的正式 PM00/Worker链最小纠正既有 C00-F02并证明多连接/reopen `PRAGMA foreign_keys=1`。wcyws正式PM00 task `019fe68f-96d2-7323-a303-85f7077792ae` 因该隔离账户Sol用量到限在intake前systemError，已归档且clean worktree回收，未创建issue/Worker/branch/PR或改代码；另一用户环境的新Supervisor应从`origin/main@f4a36a11aba182ba18f4f88bf4af4710d3ab0c5c`或更新head创建全新Sol/medium PM00，严禁混用Codex凭据或让Supervisor冒充PM。该correction合入后才启动PM02 C01-F06；C04-F03仍等待nodes FK及后续C01-F61 restrict分类。
+截至 2026-08-11，PM02 `C01-F61 CredentialRepo.Delete` 已通过 PR #126 合入并由 PR #127 完成状态收口；C01-F06 Node persistence 合同已由 Reviewer PR #129 合入。C01-F06 当前仍 blocked：production `OpenControllerDB` 没有对每个 pooled connection 启用 SQLite FK。C00-F02 correction 已存在 issue #130、分支 `codex/pm00-c00-f02-foreign-keys@c544411` 和 clean detached worktree，但只有 PM00/Worker 文档交接，无 Worker、产品代码或 PR；当前保持暂停，真实细节以 `core/STATUS.md` 和 live Git/GitHub 为准。该 correction 合入后才可启动 C01-F06；C04-F03 仍等待 nodes FK 及后续 C01-F61 restrict 分类。
 
 ## 新增执行红线
 
 - 用户的重要新增和纠正必须由 Supervisor 在同一轮同步到完整对话、本摘要和真实状态，严禁依赖短期会话记忆。
 - 任务默认精确到 Function ID；PM README 必须详实记录边界、接口、路径、Reference、完成证据、状态和交接，以便会话重建而不漂移。Supervisor 更不得下沉逐函数细节。
-- 功能完整、鲁棒和快速上线绝对优先；任何钻牛角尖、非核心最优化或延迟功能推进的行为都不允许。测试采用证明当前功能的最小、最简集合，不做与功能无关的测试或覆盖率工程。安全只保留凭据不泄露、危险操作目标明确且可恢复、核心状态不被错误输入破坏等最低功能边界，其余安全、攻击防御、权限治理、合规和审计专项一律不做。
+- 功能完整、鲁棒和快速上线绝对优先；任何钻牛角尖、非核心最优化或延迟功能推进的行为都不允许。测试采用证明当前明确功能的最小、最简集合，不做与功能无关的测试或覆盖率工程。安全只保留凭据不泄露、危险操作目标明确且可恢复、核心状态不被错误输入破坏等最低功能边界，其余安全、攻击防御、权限治理、合规和审计专项一律不做。
+- 代码红线：主流程与支线分离，以最少且清晰的代码实现正确业务；优先当前明确需求和最小修改，保持现有架构与风格。禁止无需求抽象/配置/扩展机制、过度防御、无限重试、多层异常捕获、理论性输入校验和低概率复杂兜底。
+- 分析红线：开发、调试、逆向前同时核对代码实现、业务流程、系统架构、影响范围和用户目标，并以用户目标为首要标准；信息不足时建立最小业务假设，用代码、工具或上下文验证后调整，确有产品方向或授权缺口才沿 Role 链询问用户。
+- 完成红线：修改链路完整、调用关系正确、数据流闭环、无无意义代码、主业务流程未被破坏；终极标准是逻辑自洽、链路闭环、避免冗余兜底和过度设计。
 - 所有 Role 在各自 Linux 开发容器内以 root 最高权限工作，同时保留各自 Codex HOME、配置、认证和 token；可为功能自行安装/删除包、调整系统设置和修复环境，无需用户批准，普通权限或开发环境问题不得阻塞进度。
-- 非 Zcode 场景下活动正式 Session 总数最多 3 个并包含 Supervisor。典型实现链是 `Supervisor + 1 PM + 1 Worker`；只有无 Worker且无路径/契约/依赖冲突时才可运行 `Supervisor + 2 PM`，PM 创建 Worker 前先释放槽位。
+- 非 Zcode 场景下活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。两条完整 PM/Worker 链仅在路径、契约、依赖和 Git 生命周期无冲突时并行；Reviewer 也计入总数。
 - 在总并发额度内，无共享文件、强依赖或未定契约的 PM 才可并发；有交集时先明确 provider/consumer 契约。
 - GitHub `xui` 作为正式协作和审计平台；Issue 对应功能和 Function IDs，PR 关联 Issue、验证证据、未完成项与技术债，但不形成硬 Gate。
 - XUI 固定模型：Supervisor/Reviewer/PM 使用 `gpt-5.6-sol` + `medium`；Worker 使用 `gpt-5.6-luna` + `max`。只有用户可通知升级。
@@ -85,5 +88,7 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - 当前机器由多个 Linux 用户共同参与 XUI；所有用户均以 root 权限执行项目工作，但必须保留各自独立的 HOME、Codex 配置、认证凭据和 token 额度。当前用户额度耗尽时不改配置、不借用他人 token、不向用户请求 approval；用户会从另一用户环境创建新 Supervisor，新 Supervisor 直接按文档、Git/PR 和任务交接续接。
 - 用户于 2026-08-08 临时允许 Supervisor 接手两个卡在批准界面的 Reviewer 工作；仅用于解除本次阻塞。后续继续严守 Supervisor 本职，不把临时接管扩张为常态 Reviewer/PM 实现工作。
 - 当前 Supervisor 在本用户 token 额度允许期间持续推荐最高价值的下一项目并监控活动链；只在关键状态、风险、阻塞和验收节点汇报，不用无变化轮询刷屏。额度耗尽前必须留下真实 Git/GitHub、Role、验证、阻塞和下一推荐交接。
+- Supervisor 负责 PM Session 的创建、保留、结束和重建；PM 继续负责自己唯一 Active Worker 的生命周期。Supervisor/PM 分别监督下一级防漂移，不越级接管日常实现。
+- Supervisor 必须主动监控自身防漂移：历史内容明显过多并影响当前需求理解时，立即停止新调度，写全持久交接并主动结束当前 Session，请用户创建新 Supervisor；不得在受污染上下文中继续推进。
 - 所有 Role 必须严格沿唯一入口和角色路由执行，并阶段性整理自己的权属文档；可以分层、去重和压缩，但不得丢失用户要求、事实、裁决、边界、Function/接口、证据、状态、阻塞、技术债或交接。Supervisor 对全局入口、路由、摘要、状态与真实 Git/GitHub 一致性负首要责任，确保新 AI 可快速恢复且不漂移。
 - Supervisor 日常可以只读本摘要，但任何用户新增、纠正或否定都必须同轮归纳进完整 `USER_DIALOGUE.md`；摘要不得替代、删减或覆盖原始信息。

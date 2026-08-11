@@ -56,7 +56,9 @@ Responsibilities:
 - invoke Reviewer for global decomposition, ownership conflicts, Reference selection, wave changes, or final convergence;
 - coordinate PMs at capability level, not function-log level.
 - record every important user addition or correction in the full dialogue, reminder, and status during the same turn;
-- keep at most three active formal sessions including Supervisor; the normal implementation chain is Supervisor + one PM + one Worker, while Supervisor + two PMs is allowed only before either PM creates a Worker and only when paths/contracts/dependencies do not conflict;
+- keep at most five active formal sessions: one Supervisor, at most two PMs, and at most one Worker under each active PM. Reviewer also counts toward the five-session total. Two complete PM/Worker chains may run only when paths, contracts, dependencies, and Git lifecycle do not conflict;
+- control each PM session's creation, continuation, ending, and replacement; PMs continue to control their own Worker lifecycle;
+- monitor Supervisor context quality and, when accumulated history materially harms current-requirement understanding, stop new dispatch, persist a complete handoff, end the current Supervisor session, and ask the user to create a new Supervisor;
 - use GitHub milestones and PM tracking issues for high-level progress without following every function log.
 
 Do not load all function contracts, study every reference repository, or manage Workers directly.
@@ -147,5 +149,10 @@ No script-based approval or checkout gate is required. Clear documentation and v
 - Tests must be the smallest, simplest set that proves the current function. Do not add unrelated tests, coverage work, broad lint matrices, or formal gates.
 - Functional completeness, robustness, and rapid release outrank security hardening, attack-defense, permission governance, compliance, broad scanning, and low-value test coverage; work in those categories must not delay delivery.
 - Keep only the minimum behavior needed to avoid credential disclosure, accidental destructive targets, unrecoverable state loss, and broken core workflows; treat these as functional correctness, not a security program, and do no other security work.
+- Before development, debugging, or reverse analysis, understand the current code structure, business flow, system architecture, user goal, call chain, and affected scope. The user goal is the primary standard; do not infer global behavior from local evidence.
+- When information is insufficient, form the smallest business-grounded hypothesis, verify it with code, tools, runtime evidence, or context, and revise the approach. Ask the user only when verified evidence still leaves a product-direction or authorization decision unresolved.
+- Prefer the smallest change that preserves the existing architecture and code style. Keep the main path separate from side logic and use the minimum amount of code needed, with clear logic, to implement the correct business behavior.
+- Do not add requirement-free abstraction layers, configuration, extension mechanisms, defensive code, infinite retries, layered exception catching, theoretical input validation, or complex fallbacks for scenarios that are unlikely and not required.
+- Before completion, verify the full modification chain, call relationships, and data flow; remove meaningless code and confirm the main business path is intact. The final standard is self-consistent logic, a closed end-to-end chain, and no redundant fallback or over-design.
 - Every Role works with root-level full access inside its own Linux development container while retaining its own Codex HOME, configuration, credentials, token budget, and isolated environment. Install or remove packages, adjust system settings, and repair the environment as required for the function without asking the user; ordinary permission or environment issues are not blockers.
 - Track work through `docs/core/GITHUB.md`; GitHub history improves traceability but is not a hard approval gate.
