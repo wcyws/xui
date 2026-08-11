@@ -106,13 +106,13 @@
 
 ## 下一步
 
-1. C01-F06 provider 与 C00-F03 production composition 已由 PR #138/#139/#142/#143 完成并收口；当前无 Active Role。下一条已知依赖是 PM02-owned C01-F61 narrow correction：在现有 `CredentialRepo.Delete` 中把真实 SQLite FK `ON DELETE RESTRICT` cause 稳定分类为 repository conflict/in-use，同时保留 driver cause、missing credential not-found、单事务和 rollback语义；不得用独立 `COUNT` 预查、fake reference lookup或吞并 C04-F03 service。新 Supervisor 必须先核验 live main、PM02 README、冻结 Reviewer 文档和真实 Delete/nodes schema，再决定是否可直接创建 PM02，存在合同歧义时才启动阶段性 Reviewer；
+1. 阶段性Reviewer issue #150已由真实production composition裁决C01-F61合同：pinned immediate `ON DELETE RESTRICT`通过SQLite内部trigger返回`*sqlite.Error` exact code `1811`与exact message `constraint failed: FOREIGN KEY constraint failed (1811)`，不是787。repository必须以driver type + exact code + exact message组合映射`CodeConflict`并保留cause；不得仅匹配1811/base-19/message、独立`COUNT`、fake lookup或吞并C04-F03。详情见[`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md`](REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md)；PM/Worker lifecycle由Supervisor/PM依据live Session另行处理；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
 5. 活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。正式 Role 必须是独立可见、可恢复的新 Codex Session，Subagent 不得冒充 Role 或绕过总数、PM 数或 Active Worker 上限；
 6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
-7. C04-F03 继续 blocked：nodes FK落地后仍需C01-F61把具体FK restrict cause稳定分类为repository conflict/in-use语义，C04-F03再映射为`CREDENTIAL_IN_USE`；不得以独立COUNT预查或generic DB failure伪称服务合同完成。
+7. C04-F03 继续 blocked：等待C01-F61按issue #150的exact 1811+message classifier合入repository `CodeConflict`，之后C04-F03才映射`CREDENTIAL_IN_USE`；不得以独立COUNT预查、generic DB failure或repository直接输出service code伪称合同完成。
 8. C01-F06 同时提供PM02 nodes `Definitions()`但不接管PM00 app composition；provider合入后由PM00 C00-F03显式追加到`RunControllerMigrations`，不得用全局registry/`init()`或只在测试中迁移来声称production table已接入。
 
 ## 真实未完成项
