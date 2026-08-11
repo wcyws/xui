@@ -3,11 +3,13 @@ package nodes_test
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"path/filepath"
 	"reflect"
 	"testing"
 	"time"
 
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/app"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/nodes"
@@ -95,6 +97,33 @@ FROM nodes WHERE id = ?`, input.ID).Scan(
 	}
 }
 
+func TestRepositoryCreateTreatsUnreadableForeignKeysAsUnavailable(t *testing.T) {
+	db, _ := openNodeDB(t)
+	defer db.Close()
+	input := nodes.Node{
+		ID:           "node-unreadable-fk",
+		Alias:        "node",
+		Host:         "example.internal",
+		SSHPort:      22,
+		CredentialID: "credential-1",
+	}
+	runner := &closedTransactionRunner{db: db}
+	created, err := storenodes.NewRepository(db, runner).Create(context.Background(), input)
+	if !reflect.DeepEqual(created, nodes.Node{}) {
+		t.Fatalf("Create() result = %#v, want zero node", created)
+	}
+	if !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("Create() error = %v, want unavailable", err)
+	}
+	if !errors.Is(err, sql.ErrTxDone) {
+		t.Fatalf("Create() error = %v, want sql.ErrTxDone cause", err)
+	}
+	assertPhase(t, err, "foreign_keys")
+	if runner.calls != 1 {
+		t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+	}
+}
+
 type countingRunner struct {
 	runner *storecore.Transactor
 	calls  int
@@ -103,6 +132,23 @@ type countingRunner struct {
 func (r *countingRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) error {
 	r.calls++
 	return r.runner.WithTx(ctx, fn)
+}
+
+type closedTransactionRunner struct {
+	db    *sql.DB
+	calls int
+}
+
+func (r *closedTransactionRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) error {
+	r.calls++
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	if err := tx.Rollback(); err != nil {
+		return err
+	}
+	return fn(tx)
 }
 
 func openNodeDB(t *testing.T) (*sql.DB, string) {
@@ -118,4 +164,21 @@ func openNodeDB(t *testing.T) (*sql.DB, string) {
 		t.Fatalf("Migrate() error = %v", err)
 	}
 	return db, path
+}
+
+func assertPhase(t *testing.T, err error, want string) {
+	t.Helper()
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want domain error with phase %q", err, want)
+	}
+	for _, pair := range domainErr.Context {
+		if pair.Key == "phase" {
+			if pair.Value != want {
+				t.Fatalf("error phase = %q, want %q", pair.Value, want)
+			}
+			return
+		}
+	}
+	t.Fatalf("error context has no phase, want %q", want)
 }
