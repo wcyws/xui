@@ -114,3 +114,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 已完成能力：无
 - 阻塞/待协作：无
 - 建议第一项：`N03-F18`
+
+### C00-F05 cross-PM provider contract — Issue #169
+
+- 2026-08-11 Reviewer 结论见 [`core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md`](../../core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md)：C22-F01 active owner 保持 PM09；PM00 只拥有 `NodePollingScheduler.ScheduleNodePolling(context.Context) error` consumer seam。
+- C22-F01 concrete scheduler 由 PM09 封装 node source、固定 default 30-second interval 与真实 C22-F02 dependency。同步 startup/registration failure 返回 error 供 C00-F05 终止启动；后台单节点 failure 仍按 C22-F02 offline 语义处理。
+- C00-F04 Ready 后 C22-F01 才是本跨 PM 主链的候选第一切片；若真实 C22-F02 provider 仍不可构造，必须报告 direct dependency，不得以 production no-op/fake polling 解除 C00-F05 blocker。此项不改变 PM09 其余领域的默认建议起步顺序。

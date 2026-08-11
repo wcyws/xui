@@ -111,7 +111,7 @@
 
 ## 下一步
 
-1. C02-F01已由PR #166/#167完成产品实现和closeout；当前无Active Reviewer/PM/Worker。下一条真实主链依赖是PM00 C00-F05 与未来 `cmd/xpanel-controller` 的真实 process composition：config、Controller DB/migrations、五个 credential services、built `web/dist` SPA handler、`BuildRouter`、HTTP server start/lifecycle/error logging。启动前 fresh 核对 C00-F05 冻结合同、C02-F01/C22-F01 调用边、现有 config/process缺口与最小 focused test；只有真实跨 ownership/contract/error冲突才创建阶段性Reviewer，不得把 router-only 完成宣称为用户可访问REST闭环；
+1. C02-F01已由PR #166/#167完成产品实现和closeout。Reviewer Issue #169 已确认 C00-F04 必须先于 C00-F05，并冻结最小 PM00 consumer / PM09 provider seam；详见 `core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md`。本 Reviewer PR 合入后下一 PM 为 PM00，第一 Function/slice 为 C00-F04 minimal real composition；之后顺序为 PM09 real C22-F01 provider -> PM00 C00-F05。未来 `cmd/xpanel-controller` 仍须闭合 config、Controller DB/migrations、real codec/repository/five services、built `web/dist` SPA handler、BuildRouter、HTTP server/lifecycle/error logging；不得把 router/controller container 或 no-op polling 宣称为用户可访问REST闭环；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；

@@ -121,3 +121,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Frozen scope：仅五个现有 credential service seams、一个注入的 SPA `http.Handler`、五条 exact `/api/v1/credentials` method/path route、API/SPA separation 和一次 `route_count=6` construction log；不实现 process/config/listener/service/repository/SQLite/SSH/business-error/static-filesystem 或相邻 Function。
 - Lifecycle / evidence：正式 Worker Session `019fefd2-d517-7922-8a8a-ccc7ebe9e41b` 已由 PM00 接受并归档，当前 live task list 中不存在该 Worker；没有 Active Worker。Supervisor 在 merged `main` fresh 执行 `go test ./internal/controller/httpapi -run '^TestBuildRouter' -count=1` PASS（`ok github.com/wcyws/xui/internal/controller/httpapi 0.003s`）。Worker note：[`workers/c02-f01-build-router-165.md`](workers/c02-f01-build-router-165.md)。本 closeout 无 blocker、无产品代码或测试修改。
 - 下游限制/交接：`BuildRouter` 现已存在，但 user-accessible credential REST 仍受 C00-F05 与未来 `cmd/xpanel-controller` 的 config、五个真实 credential services、built `web/dist` concrete SPA handler、HTTP server start/lifecycle/error logging composition 阻塞；本 closeout 不启动或伪造这些能力，不声称 live process。
+
+### Reviewer-frozen next slice — Issue #169
+
+- 2026-08-11 Reviewer 结论见 [`core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md`](../../core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md)：C00-F04 必须先于 C00-F05；下一 PM 为 PM00，第一 Function/slice 为 C00-F04 minimal real composition。
+- C00-F04 只构造 `Controller`、required Dependencies、PM00-owned `HTTPServer.Start(ctx, handler) error` 与 `NodePollingScheduler.ScheduleNodePolling(ctx) error` consumer seams，以及同一 migrated caller-owned DB 上的唯一 transactor/repository/五个 real credential services；不启动 HTTP/polling，不实现 command/config/static filesystem/C00-F05/C22-F01/SSH/Compiler/TaskRunner。
+- C00-F05 继续被 C00-F04 与 PM09 real C22-F01 provider 阻塞；不得注入 production no-op polling，也不得在 StartController 重复构造 service/repository。user-accessible REST 只有在后续 command/config/DB+migrations/real codec/SPA/server lifecycle 全链闭合后才可声明。
