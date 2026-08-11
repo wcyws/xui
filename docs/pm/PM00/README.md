@@ -110,4 +110,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 未完成能力：Controller process entrypoint/config/build/start、C01 其余 Store/SQLite functions、Credential Get/ResolveAuth、Node endpoint/repository、SSH、Task Engine/Repository、router 与用户可见 REST。
 - 下游交接：C00-F02 correction 已解除 SQLite per-connection foreign-key prerequisite；C01-F06 随后由 PR #138 合入，Nodes migration provider 又由本次 PR #142 接入 production composition。PM02/PM04/PM17 继续只贡献领域 migration，不得自建 `schema_migrations`、runner、DB lifecycle 或 driver policy；其余 Node CRUD/service/HTTP/SSH 仍须独立启动。
 - 交接/技术债：本 correction 当前无新增技术债；DB 仍 caller-owned，repository 继续使用既有 `core.NewTransactor(db)`。真实 `cmd/xpanel-controller` 仍是后续 remaining gate。
-- Active 项：无；C00-F02 FK correction #130 / PR #134 已完成合并与生命周期回收。本 closeout 只同步 PM00 权属状态，不启动 C01-F06 或任何相邻 Function。
+- 历史 Active 项：无；C00-F02 FK correction #130 / PR #134 已完成合并与生命周期回收。本 closeout 只同步 PM00 权属状态，不启动 C01-F06 或任何相邻 Function。
+
+### C02-F01 Worker handoff — Issue #165
+
+- 当前任务：C02-F01 `BuildRouter(services) -> http.Handler`，唯一 Active Worker 为 Session `019fefd2-d517-7922-8a8a-ccc7ebe9e41b`，状态 independently visible/resumable and live `active`; PM00 accepted startup GREEN. Branch `pm00/c02-f01-build-router`, baseline and fetched `origin/main` both `8f2b1b65ed11a5cd92c460767249f118ca055377`.
+- 启动事实：`gpt-5.6-luna/max`; cwd `/home/wcyws/.codex/worktrees/f71a/xui`; `uid=1001(wcyws) gid=0(root) groups=0(root),10(uucp),27(sudo)`; `HOME=/home/wcyws`; `CODEX_HOME=/home/wcyws/.codex`; danger-full-access, unrestricted filesystem, approval `never`, isolated worktree.
+- Frozen scope：仅五个现有 credential service seams、一个注入的 SPA `http.Handler`、五条 exact `/api/v1/credentials` method/path route、API/SPA separation 和一次 `route_count=6` construction log；不实现 process/config/listener/service/repository/SQLite/SSH/business-error/static-filesystem 或相邻 Function。
+- Worker note：[`workers/c02-f01-build-router-165.md`](workers/c02-f01-build-router-165.md)。允许路径仅为该 note、本 README、`internal/controller/httpapi/router.go` 与 `internal/controller/httpapi/router_test.go`。Focused `TestBuildRouter` 已 fresh PASS；最终 fixed head、PR、PM review、Ready handoff 和 downstream limitation 在本节与 Worker note 收口。
