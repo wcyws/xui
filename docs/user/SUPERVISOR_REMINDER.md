@@ -57,7 +57,7 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-截至 2026-08-11，PM02 `C01-F61 CredentialRepo.Delete` 已通过 PR #126 合入并由 PR #127 完成状态收口；C01-F06 Node persistence 合同已由 Reviewer PR #129 合入。C01-F06 当前仍 blocked：production `OpenControllerDB` 没有对每个 pooled connection 启用 SQLite FK。C00-F02 correction 已存在 issue #130、分支 `codex/pm00-c00-f02-foreign-keys@c544411` 和 clean detached worktree，但只有 PM00/Worker 文档交接，无 Worker、产品代码或 PR；当前保持暂停，真实细节以 `core/STATUS.md` 和 live Git/GitHub 为准。该 correction 合入后才可启动 C01-F06；C04-F03 仍等待 nodes FK 及后续 C01-F61 restrict 分类。
+截至 2026-08-11，PM00 C00-F02 pooled-connection FK correction 已由 PR #134 合入并由 PR #135 完成状态收口，issue #130、PM00/Worker Session、任务分支和 worktree 均已关闭或回收。C01-F06 的 production FK 前置因此解除；当前正式链为 PM02 task `019feea3-00e4-7771-9cc8-25fb1c395309` → Worker task `019feea6-008a-7ff3-b6d7-c75f61342556`，只实现 issue #136 冻结的最小 Node migration/provider 与 `NodeRepo.Create`，不得提前吞并 composition、service、HTTP、SSH 或相邻 CRUD。C04-F03 仍等待 nodes FK 落地及后续 C01-F61 restrict 分类。活动 worktree、exact head 和 GitHub 状态始终以 `core/STATUS.md` 与 live 事实交叉核对。
 
 ## 新增执行红线
 
