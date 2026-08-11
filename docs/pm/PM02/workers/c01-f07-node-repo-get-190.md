@@ -81,6 +81,15 @@ Focused evidence so far:
   `docs/pm/PM02/README.md`, and this Worker note.
 - PR #191 is open, non-draft, targets `main`, and carries `Closes #190` plus
   `Refs #38`.
+- PM terminal product review ACCEPTED the fixed product-equivalent head
+  `e425676528a4bd78300abfa6ab2a40d0b7eb0249`: Standards 0 findings, Spec 0
+  findings; PM fresh `go test ./internal/controller/store/nodes -run
+  '^TestRepositoryGet$' -count=1` PASS (`0.046s`), `gofmt -l` empty,
+  base-to-head `git diff --check` PASS, exact allowed paths, and clean
+  branch/remote/PR alignment.
+- This terminal acceptance-document sync is docs-only; the authoritative final
+  PR head after the sync is live PR metadata. The C05-F02 blockers remain
+  unchanged.
 
 The C05-F02 blockers remain intact after this leaf: concrete PM02-owned
 host-key trust persistence plus PM03 health/keepalive/context ownership,
