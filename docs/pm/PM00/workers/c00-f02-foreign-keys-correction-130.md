@@ -3,7 +3,7 @@
 - 任务：对既有 `OpenControllerDB(ctx, cfg)` 做最小 production connection-policy correction。
 - Function ID：C00-F02（既有 Function 的纠偏，不新增 Function/points）。
 - GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，correction issue [#130](https://github.com/wcyws/xui/issues/130)。
-- 分支：`codex/pm00-c00-f02-foreign-keys`，基线 `origin/main@4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7`（包含 framework PR #131）。
+- 分支：`codex/pm00-c00-f02-foreign-keys`；Worker 启动基线 `origin/main@4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7`，PM 集成后 Ready 基线更新为 `origin/main@6e4253f8f6f61d7155c39f24be2a7916d20391da`。
 - 输入/输出与调用接口：保持现有 `OpenControllerDB(context.Context, ControllerConfig) (*sql.DB, error)`；成功 DB 仍由 caller 关闭。
 - 主要代码路径：`internal/controller/app/database.go` 与最小直接测试；Worker 只维护本任务文件，不改 PM00 README 或其他 Role 文档。
 - 必须保持：WAL、每个 physical connection 的精确正数 `busy_timeout`、唯一 `core.NewHealthChecker(db).Health(ctx)`、失败时关闭新 DB、`APP_DB_OPEN` / `DB_OPEN_FAILED` 的 phase/context/cause 语义。
@@ -16,7 +16,7 @@
 ## Session 与交接
 
 - PM task：`019fee87-2fbb-7f22-8f85-7ac00e2693e5`（gpt-5.6-sol / medium），worktree `/root/.codex/worktrees/06ff/xui`；Linux root、`HOME=/root`、`CODEX_HOME=/root/.codex`、完全访问已核验，未混用其他用户 Codex 凭据。
-- PM 已在最新 `origin/main@4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7` 上核验上述显式分支与 framework rules。正式 Worker 从该 branch 创建独立 Codex worktree task，启动后在此记录真实 task/thread、worktree、commit、测试与 handoff。
+- PM 启动时在 `origin/main@4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7` 上核验上述显式分支与 framework rules；Worker 完成后又核验 main 的 PR #132/#133 前进，并将集成分支 rebase 到 `origin/main@6e4253f8f6f61d7155c39f24be2a7916d20391da`。
 - Worker 完成后停止，不建相邻任务；PM 对固定 head 做 Standards/Spec review、必要返修路由和最小 fresh 验证，再维护 README/Issue/PR；PM 不 merge。
 
 ## Worker 状态
