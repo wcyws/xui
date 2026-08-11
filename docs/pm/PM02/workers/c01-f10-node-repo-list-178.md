@@ -64,3 +64,15 @@ claimed here.
 The broad `go test ./... -count=1` command completed incidentally before PM02
 bounded acceptance was restated; it is not required or used as acceptance
 evidence for this slice.
+
+## PR handoff
+
+- Product implementation commit: `5703043ea6e60de31301055650ad593328a0cd68`.
+- Ready non-draft PR: [#179](https://github.com/wcyws/xui/pull/179), titled
+  `[PM02][C01-F10] implement unfiltered NodeRepo.List`, base `main`, branch
+  `pm02/c01-f10-node-repo-list`, with `Closes #178` and `Refs #38`.
+- PR was opened at the product commit above and remains OPEN/unmerged. The
+  same-PR docs sync is the final handoff change; the authoritative final head
+  is the live PR metadata and `git rev-parse HEAD` after this sync.
+- PM02 owns fixed-head Standards+Spec review and any instructed same-branch
+  remediation. No merge, next Function, or broader dependency work is claimed.
