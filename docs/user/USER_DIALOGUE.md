@@ -1003,3 +1003,7 @@ XUI 仍需维护自己的状态和恢复计划。
 用户要求 Supervisor 持续监控正式 Role 的执行、证据、越界、状态和生命周期；当 Supervisor 判断需要更换 Session 以避免历史上下文污染时，必须明确告知用户，并提供一份可以直接创建下一 Supervisor 的完整提示词。
 
 执行解释：持续监控不等于无变化轮询刷屏或越级管理 Worker。Supervisor 只在 RED/GREEN、finding/返修、Ready、merge、阻塞、Role 生命周期和文档漂移等关键节点介入。换会话前必须停止新调度，确认活动 Role、Git/GitHub、worktree/branch、验证结果、下一依赖和用户红线均已进入权威文档；下一 Supervisor 提示词必须要求从 `docs/README.md` 唯一入口及 live 事实重新核验，不能直接相信旧会话摘要。
+
+用户进一步纠正：Supervisor 可以简单监控 Worker 链是否仍在运行，但不得直接管理 Worker，也不得把 Worker worktree 中存在未提交 diff、文件时间或进程迹象当成正式 Session 仍 Active 的证据。正式 Session 已停止或提示 prompt conflict 时，必须立即停止无效等待并回到 Role 层级处理；Supervisor 只管理 PM 生命周期，由 PM 管理 Worker 的继续、返修、停止或替换。
+
+执行解释：Supervisor 的持续监控对象是 PM 返回的短证据包、正式 Session 状态、GitHub Issue/PR、branch/worktree 生命周期和关键 gate，不持续检查 Worker 未提交实现、测试进程或逐行 diff。发现 Worker Session 停止时只通知并监督所属 PM 处理；不得越级联系、重启、替换、验收或接管 Worker。worktree/branch 仅证明可恢复的 Git 状态，不能替代正式 Session 活动证据。

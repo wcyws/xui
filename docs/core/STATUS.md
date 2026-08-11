@@ -6,9 +6,9 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service 与 PR #123 PM02 Update Credential HTTP handler 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
-- Active PM：无；C00-F03 PM00 task `019feed0-74cb-7d62-84fc-e87c185dcd66` 已完成、归档并回收 worktree/branches。下一 Supervisor 启动新链前必须重新核验本文件、目标 PM README 与 live Git/GitHub。
+- Active PM：PM02 C01-F61 narrow correction 已创建 issue #145、branch `pm02/c01-f61-fk-conflict` 与启动提交 `f6b52a1`，但首个正式 Worker Session 因 prompt conflict 停止；PM02 必须先按 Role 层级恢复或明确 blocker，不能创建第二个并行 Worker。Supervisor 只控制 PM 生命周期，不越级管理 Worker。
 - Active Reviewer：无；Supervisor 框架 Reviewer 与 C01-F06 合同 Reviewer 均已完成、结论落盘并归档。
-- Active Worker：无；C00-F03 Worker task `019feed2-c99c-7f82-9502-04b1597fcec0` 已由 PM00 归档，worktree 与任务分支已回收。
+- Active Worker：无可确认的运行中 Worker。C01-F61 Worker worktree `/root/.codex/worktrees/f307/xui` 保留两处未提交实现修改，属于 PM02 管理的可恢复状态，不证明 Session Active；禁止 Supervisor直接续写、测试、提交、重启或替换 Worker。
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 交付历史与持久证据
