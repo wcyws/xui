@@ -105,7 +105,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   Issue [#190](https://github.com/wcyws/xui/issues/190)，唯一产品分支
   `pm02/c01-f07-node-repo-get`，PM Session
   `019ff092-3645-7e81-a850-a0f81ac24f4c`；正式 Worker Session
-  `019ff095-975d-7dd3-9f8c-2a3ca13ceb82` 已接受，Ready PR
+  `019ff095-975d-7dd3-9f8c-2a3ca13ceb82` 已由 PM02 接受后归档且不在 Active
+  list；当前无 Active PM02/Worker。Ready PR
   [#191](https://github.com/wcyws/xui/pull/191) 当前 remediation product
   head 为 `4cd758008a7895539c53cfc66baef7d1b852a8c6`。focused
   `go test ./internal/controller/store/nodes -run '^TestRepositoryGet$' -count=1`

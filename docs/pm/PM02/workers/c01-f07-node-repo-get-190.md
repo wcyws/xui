@@ -68,6 +68,11 @@ was completed in this same Worker Session: the product remediation head is
 `4cd758008a7895539c53cfc66baef7d1b852a8c6`, and Ready PR #191 is open at
 https://github.com/wcyws/xui/pull/191.
 
+Worker Session `019ff095-975d-7dd3-9f8c-2a3ca13ceb82` was accepted and then
+archived by PM02; it is absent from the Active list. The prior PM02 Session and
+the lifecycle-recovery attempts are also archived, so no Active PM02/Worker
+remains. PR #191 is Ready only for the Supervisor final gate and merge.
+
 Focused evidence so far:
 
 - `gofmt -w internal/controller/store/nodes/get.go internal/controller/store/nodes/get_test.go`
