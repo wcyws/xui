@@ -70,7 +70,7 @@ PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/r
 ### Post-merge closeout
 
 - 无 Active Worker；正式 Worker session `019feea6-008a-7ff3-b6d7-c75f61342556` 已结束。远端实现分支已删除；本地实现分支仅因已结束 Worker worktree `/root/.codex/worktrees/588d/xui` 占用而待后续回收。
-- Closeout branch `pm02/c01-f06-closeout` 基于 `origin/main@85be43117c034f80844aed949eea9ad09fd40b9c`，只更新本 Worker note 与 PM02 README；不运行产品测试、不启动相邻 Function、不合并。
+- Closeout PR [#139](https://github.com/wcyws/xui/pull/139) / branch `pm02/c01-f06-closeout` 基于 `origin/main@85be43117c034f80844aed949eea9ad09fd40b9c`，初始 docs head `6be3195aa47c86359a39be8d0d6d151352377260`；只更新本 Worker note 与 PM02 README。不运行产品测试、不启动相邻 Function、不合并；最终 exact head 以 live PR metadata 为准。
 - C01-F06 Node entity、repository Create 与 PM02 `2002/create_nodes` provider 已进入 main；production composition 尚未进入 main，仍由后续 C00-F03 显式追加 `nodes.Definitions()`。
 
 允许的临时变通和后续技术债：无。C00-F03 后续单独追加 nodes `Definitions()`；C01-F61 FK-restrict classification correction 在 C04-F03 前另做。
