@@ -30,7 +30,7 @@ GitHub PM issue / Worker issue：PM00 tracking #17；Worker #140。唯一实现�
 
 ## Ready handoff
 
-- 环境：正式 Worker task `019feed2-c99c-7f82-9502-04b1597fcec0`，`gpt-5.6-luna` / `max`，remote-root，完全访问，独立 worktree `/root/.codex/worktrees/608c/xui`。
+- 环境：正式 Worker task `019feed2-c99c-7f82-9502-04b1597fcec0`，`gpt-5.6-luna` / `max`，remote-root，完全访问，独立 worktree `/root/.codex/worktrees/608c/xui`；Ready 后已由 PM00 归档，可恢复。
 - RED：`4c2f359aa4d4813e0555cbb624e7b07815ddba00`；唯一 focused test 因实际只有 `2001/create_ssh_credentials`、current 2001 而失败，PM00 已独立复现。
 - GREEN：`f67ff57679b830f30a34894bed2c4c7175e050e3`；production diff 仅为 Nodes import 与 credentials 后的一条 append；同一 focused test PASS。
 - 窄返修：`f8cd30f4fcb3791c38d67625e34fd309198769b1`；只同步两个受 composition 影响的既有 2001-only 测试期望，未新增或运行其他测试。
