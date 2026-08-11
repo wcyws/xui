@@ -1,0 +1,73 @@
+# C02-F75 — HandleDeleteCredential
+
+- PM: PM02
+- Worker issue: [#161](https://github.com/wcyws/xui/issues/161)
+- PM tracking: [#38](https://github.com/wcyws/xui/issues/38)
+- Branch: `pm02/c02-f75-delete-credential`
+- Baseline: `e2146a6cd98337fb79f89425885897a98ac60339`
+- Formal Worker Session: pending creation
+- Status: startup note ready; no product implementation yet
+
+## Goal and direct flow
+
+Implement only C02-F75 for canonical bodyless
+`DELETE /api/v1/credentials/{id}`:
+
+```text
+exact r.Context() + exact r.PathValue("id")
+  -> C04-F03 DeleteCredential(ctx, id) exactly once
+  -> C02-F03 WriteAPIResultContext with typed DeleteReport
+```
+
+The handler reads no body and calls no decoder. It does not trim or normalize
+the ID, inspect query parameters, accept a body ID, or add fallback extraction.
+
+## Interfaces and error behavior
+
+- Add the narrow `CredentialDeleter` seam:
+  `DeleteCredential(context.Context, string) (credentials.DeleteReport, error)`.
+- Success serializes the exact returned `DeleteReport` once through the existing
+  context-aware serializer.
+- Dependency and service failures serialize one typed `result.Err[DeleteReport]`.
+  If writing succeeds, return the original primary error; if writing also fails,
+  preserve both causes with the existing package `joinErrors`.
+- Nil/typed-nil deleter dependency diagnostics use event
+  `API_CREDENTIAL_DELETE`, operation
+  `httpapi.credentials.HandleDeleteCredential`, phase `dependencies`, and safe
+  `credential_id` context.
+- Service errors, including `CREDENTIAL_IN_USE`, pass through unchanged. The
+  adapter does not access or classify repository, DB, SQLite, driver, or node
+  reference details.
+
+## Allowed paths
+
+- `internal/controller/httpapi/credentials/handler.go`
+- `internal/controller/httpapi/credentials/handler_test.go`
+- `docs/pm/PM02/README.md`
+- this Worker note
+
+## Minimal proof
+
+Run exactly the focused C02-F75 handler test command needed to prove:
+
+- request body is never read, exact context/path ID reach C04-F03 once, and the
+  exact success `DeleteReport` is serialized;
+- nil and typed-nil dependency diagnostics match the frozen event/op/phase;
+- representative service errors retain identity/cause, including
+  `CREDENTIAL_IN_USE`;
+- one service plus broken-writer case preserves both causes.
+
+Do not repeat repository/FK integration or add generic stream, replay, broad
+error, race, full-suite, vet, coverage, security, or governance matrices.
+
+## Out of scope and remaining blocker
+
+No router/process/C02-F01, route registration, SSH, event wiring,
+credential-to-node lookup, common refactor, DTO framework, other CRUD, catalog,
+global docs, or next Function. Even when C02-F75 is complete, the user-visible
+credential REST route remains blocked by C02-F01 router/process composition.
+
+## Handoff evidence
+
+Pending Worker startup acceptance, implementation, focused verification, PR,
+and PM fixed-head review.
