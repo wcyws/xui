@@ -22,6 +22,14 @@ const (
 	// failures while getting or creating a draft.
 	CodeDraftRepoGetOrCreateFailed derrors.Code = "drafts.repo_get_or_create_failed"
 	operationGetOrCreate                       = "storedrafts.Repository.GetOrCreate"
+
+	// EventDraftRepoSave identifies the Save repository operation in
+	// diagnostics. Only opaque identifiers are emitted; Payload is never logged.
+	EventDraftRepoSave = "DRAFT_REPO_SAVE"
+	// CodeDraftRepoSaveFailed identifies transaction and persistence failures
+	// while saving a draft.
+	CodeDraftRepoSaveFailed derrors.Code = "drafts.repo_save_failed"
+	operationSave                       = "storedrafts.Repository.Save"
 )
 
 const (
@@ -34,6 +42,10 @@ INSERT INTO node_drafts
     (node_id, payload, created_at, updated_at)
 VALUES (?, ?, ?, ?)
 ON CONFLICT(node_id) DO NOTHING`
+	updateDraftSQL = `
+UPDATE node_drafts
+SET payload = ?, updated_at = ?
+WHERE node_id = ?`
 )
 
 // defaultDraftPayload is the opaque JSON written when GetOrCreate creates a new
@@ -234,6 +246,137 @@ func failedGetOrCreateError(nodeID, phase string, cause error) error {
 }
 
 func getOrCreateFailurePhase(callbackEntered bool, callbackPhase string, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return callbackPhase
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return callbackPhase
+}
+
+// Save overwrites the mutable Payload of one existing draft with input.Payload.
+// It calls the injected transaction runner exactly once for valid input and
+// performs a single parameterized UPDATE in its callback. A row that does not
+// exist is reported as NotFound. The repository owns UpdatedAt (captured once
+// before the transaction); CreatedAt is preserved from the input and is never
+// modified by Save. Payload is opaque JSON and is never emitted to diagnostics.
+func (r *Repository) Save(ctx context.Context, input draft.Draft) (draft.Draft, error) {
+	if ctx == nil {
+		return draft.Draft{}, invalidSaveError(input.NodeID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return draft.Draft{}, failedSaveError(input.NodeID, "context", err)
+	}
+	if !validDraftText(input.NodeID) || len(input.Payload) == 0 {
+		return draft.Draft{}, invalidSaveError(input.NodeID, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return draft.Draft{}, unavailableSaveError(input.NodeID, nil)
+	}
+
+	// The timestamp is intentionally captured once, before entering the
+	// transaction, and is used verbatim for the persisted updated_at column and
+	// the returned entity. CreatedAt is preserved from the input.
+	now := time.Now().UTC()
+	payload := append([]byte(nil), input.Payload...)
+
+	callbackEntered := false
+	callbackCompleted := false
+	callbackPhase := "transaction"
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		callbackPhase = "update"
+		result, execErr := tx.ExecContext(
+			ctx,
+			updateDraftSQL,
+			payload,
+			now.Format(time.RFC3339Nano),
+			input.NodeID,
+		)
+		if execErr != nil {
+			callbackErr = execErr
+			return execErr
+		}
+		rows, rowsErr := result.RowsAffected()
+		if rowsErr != nil {
+			callbackErr = rowsErr
+			return rowsErr
+		}
+		if rows == 0 {
+			callbackErr = errDraftSaveNotFound
+			return errDraftSaveNotFound
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(callbackErr, errDraftSaveNotFound) {
+			return draft.Draft{}, notFoundSaveError(input.NodeID, err)
+		}
+		return draft.Draft{}, failedSaveError(input.NodeID, saveFailurePhase(callbackEntered, callbackPhase, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return draft.Draft{}, failedSaveError(input.NodeID, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventDraftRepoSave,
+		"op", operationSave,
+		"phase", "commit",
+		"node_id", input.NodeID,
+	)
+	return draft.Draft{
+		NodeID:    input.NodeID,
+		Payload:   payload,
+		CreatedAt: input.CreatedAt,
+		UpdatedAt: now,
+	}, nil
+}
+
+// errDraftSaveNotFound is the in-callback sentinel used to disambiguate a
+// zero-rows UPDATE (no such node_id) from other transaction failures. It is
+// mapped to CodeNotFound after the callback returns.
+var errDraftSaveNotFound = errors.New("draft node_id was not found")
+
+func diagnosticSaveError(code derrors.Code, message, phase, nodeID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationSave).
+		WithContext(
+			"event", EventDraftRepoSave,
+			"phase", phase,
+			"node_id", nodeID,
+		).
+		WithWrap(cause)
+}
+
+func invalidSaveError(nodeID, phase string) error {
+	return diagnosticSaveError(derrors.CodeInvalid, "draft input is invalid", phase, nodeID, nil)
+}
+
+func unavailableSaveError(nodeID string, cause error) error {
+	return diagnosticSaveError(derrors.CodeUnavailable, "draft repository is unavailable", "dependencies", nodeID, cause)
+}
+
+func notFoundSaveError(nodeID string, cause error) error {
+	return diagnosticSaveError(derrors.CodeNotFound, "draft was not found", "update", nodeID, cause)
+}
+
+func failedSaveError(nodeID, phase string, cause error) error {
+	return diagnosticSaveError(CodeDraftRepoSaveFailed, "draft repository save failed", phase, nodeID, cause)
+}
+
+func saveFailurePhase(callbackEntered bool, callbackPhase string, callbackErr error, callbackCompleted bool) string {
 	if !callbackEntered {
 		return "begin"
 	}

@@ -11,6 +11,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/app"
+	draft "github.com/wcyws/xui/internal/controller/drafts"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
 	draftmigrations "github.com/wcyws/xui/migrations/controller/drafts"
@@ -221,6 +222,264 @@ func TestDraftRepositoryCancellationBeforeTransaction(t *testing.T) {
 	assertCode(t, err, storedrafts.CodeDraftRepoGetOrCreateFailed)
 	if !errors.Is(err, context.Canceled) {
 		t.Fatalf("canceled GetOrCreate() error = %v, want context.Canceled cause", err)
+	}
+	if runner.calls != 0 {
+		t.Fatalf("canceled WithTx calls = %d, want 0", runner.calls)
+	}
+}
+
+func TestDraftRepositorySaveUpdatesPayloadPersistsAndPreservesCreatedAt(t *testing.T) {
+	db, path := openDraftDB(t)
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	ctx := context.Background()
+
+	created, err := repo.GetOrCreate(ctx, "node-save-1")
+	if err != nil {
+		t.Fatalf("GetOrCreate() error = %v", err)
+	}
+	if !bytesEqual(created.Payload, []byte("{}")) {
+		t.Fatalf("initial Payload = %q, want {}", created.Payload)
+	}
+	originalCreatedAt := created.CreatedAt
+
+	// Force a strictly newer UpdatedAt than the seeded created_at so the
+	// ordering assertions are deterministic on fast machines.
+	time.Sleep(10 * time.Millisecond)
+	saveBefore := time.Now().UTC()
+
+	saved, err := repo.Save(ctx, draft.Draft{
+		NodeID:    "node-save-1",
+		Payload:   []byte(`{"x":1}`),
+		CreatedAt: originalCreatedAt,
+	})
+	if err != nil {
+		t.Fatalf("Save() error = %v", err)
+	}
+	if saved.NodeID != "node-save-1" {
+		t.Fatalf("saved NodeID = %q, want node-save-1", saved.NodeID)
+	}
+	if !bytesEqual(saved.Payload, []byte(`{"x":1}`)) {
+		t.Fatalf("saved Payload = %q, want {\"x\":1}", saved.Payload)
+	}
+	if !saved.CreatedAt.Equal(originalCreatedAt) {
+		t.Fatalf("saved CreatedAt = %s, want original %s", saved.CreatedAt, originalCreatedAt)
+	}
+	if saved.UpdatedAt.Location() != time.UTC {
+		t.Fatalf("saved UpdatedAt not UTC: %s", saved.UpdatedAt)
+	}
+	if !saved.UpdatedAt.After(originalCreatedAt) {
+		t.Fatalf("saved UpdatedAt = %s, want after original CreatedAt %s", saved.UpdatedAt, originalCreatedAt)
+	}
+	if !saved.UpdatedAt.After(saveBefore.Add(-time.Second)) {
+		t.Fatalf("saved UpdatedAt = %s, want generated near now", saved.UpdatedAt)
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	repo2 := storedrafts.NewRepository(reopened, storecore.NewTransactor(reopened))
+	// GetOrCreate hits the existing row, so it must read back the saved state.
+	read, err := repo2.GetOrCreate(ctx, "node-save-1")
+	if err != nil {
+		t.Fatalf("GetOrCreate after reopen error = %v", err)
+	}
+	if !bytesEqual(read.Payload, []byte(`{"x":1}`)) {
+		t.Fatalf("read Payload = %q, want {\"x\":1}", read.Payload)
+	}
+	if !read.CreatedAt.Equal(originalCreatedAt) {
+		t.Fatalf("read CreatedAt = %s, want original %s", read.CreatedAt, originalCreatedAt)
+	}
+	if !read.UpdatedAt.Equal(saved.UpdatedAt) {
+		t.Fatalf("read UpdatedAt = %s, want saved %s", read.UpdatedAt, saved.UpdatedAt)
+	}
+}
+
+func TestDraftRepositorySaveCallsRunnerOnce(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	seedRepo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	if _, err := seedRepo.GetOrCreate(context.Background(), "node-save-once"); err != nil {
+		t.Fatalf("seed GetOrCreate() error = %v", err)
+	}
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	if _, err := repo.Save(context.Background(), draft.Draft{
+		NodeID:  "node-save-once",
+		Payload: []byte(`{"x":1}`),
+	}); err != nil {
+		t.Fatalf("Save() error = %v", err)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+	}
+}
+
+func TestDraftRepositorySaveReturnsNotFoundForUnknownNodeID(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	_, err := repo.Save(context.Background(), draft.Draft{
+		NodeID:  "missing-node",
+		Payload: []byte(`{"x":1}`),
+	})
+	assertCode(t, err, derrors.CodeNotFound)
+	assertPhase(t, err, "update")
+	if !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("Save() error = %v, want errors.Is ErrNotFound", err)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM node_drafts WHERE node_id = ?`, "missing-node").Scan(&count); err != nil {
+		t.Fatalf("observe rows: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("rows = %d, want 0 for unknown node_id", count)
+	}
+}
+
+func TestDraftRepositorySaveRejectsInvalidEntity(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	cases := []struct {
+		name string
+		in   draft.Draft
+	}{
+		{"empty_payload", draft.Draft{NodeID: "node-1", Payload: []byte{}}},
+		{"nil_payload", draft.Draft{NodeID: "node-1", Payload: nil}},
+		{"empty_node_id", draft.Draft{NodeID: "", Payload: []byte(`{}`)}},
+		{"blank_node_id", draft.Draft{NodeID: " \t", Payload: []byte(`{}`)}},
+		{"leading_space_node_id", draft.Draft{NodeID: " node-1", Payload: []byte(`{}`)}},
+		{"trailing_space_node_id", draft.Draft{NodeID: "node-1 ", Payload: []byte(`{}`)}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			runner := &recordingRunner{db: db}
+			repo := storedrafts.NewRepository(db, runner)
+			_, err := repo.Save(context.Background(), tc.in)
+			assertCode(t, err, derrors.CodeInvalid)
+			if runner.calls != 0 {
+				t.Fatalf("WithTx calls = %d, want 0 for invalid entity", runner.calls)
+			}
+		})
+	}
+}
+
+func TestDraftRepositorySaveRejectsNilContext(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	_, err := repo.Save(nil, draft.Draft{
+		NodeID:  "node-1",
+		Payload: []byte(`{}`),
+	})
+	assertCode(t, err, derrors.CodeInvalid)
+	if runner.calls != 0 {
+		t.Fatalf("WithTx calls = %d, want 0 for nil ctx", runner.calls)
+	}
+}
+
+func TestDraftRepositorySaveRejectsNilAndTypedNilDependencies(t *testing.T) {
+	valid := draft.Draft{NodeID: "node-1", Payload: []byte(`{}`)}
+	var db *sql.DB
+	if _, err := storedrafts.NewRepository(db, nil).Save(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	opened, _ := openDraftDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var runner storedrafts.TxRunner = typedNil
+	if _, err := storedrafts.NewRepository(opened, runner).Save(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+	}
+	if _, err := storedrafts.NewRepository(opened, nil).Save(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil runner error = %v, want unavailable", err)
+	}
+}
+
+func TestDraftRepositorySaveMapsTransactionFailuresAndPreservesExistingRow(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	seedRepo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	ctx := context.Background()
+	seeded, err := seedRepo.GetOrCreate(ctx, "node-save-tx")
+	if err != nil {
+		t.Fatalf("seed GetOrCreate() error = %v", err)
+	}
+	// The callback mode (rollback then invoke) does not exercise UPDATE
+	// meaningfully, so only begin/commit failures are asserted here.
+	cases := []struct {
+		mode      string
+		cause     error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.mode, func(t *testing.T) {
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			repo := storedrafts.NewRepository(db, runner)
+			_, err := repo.Save(ctx, draft.Draft{
+				NodeID:    "node-save-tx",
+				Payload:   []byte(`{"x":1}`),
+				CreatedAt: seeded.CreatedAt,
+			})
+			assertCode(t, err, storedrafts.CodeDraftRepoSaveFailed)
+			if !errors.Is(err, tc.cause) {
+				t.Fatalf("%s Save() error = %v, want cause %v", tc.mode, err, tc.cause)
+			}
+			assertPhase(t, err, tc.wantPhase)
+			if runner.calls != 1 {
+				t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+			}
+			// The existing row must be unchanged: default payload and the
+			// seeded updated_at (commit failure rolled the UPDATE back; begin
+			// failure never started a transaction).
+			var (
+				gotPayload   []byte
+				createdAtStr string
+				updatedAtStr string
+			)
+			if err := db.QueryRow(`SELECT payload, created_at, updated_at FROM node_drafts WHERE node_id = ?`, "node-save-tx").Scan(&gotPayload, &createdAtStr, &updatedAtStr); err != nil {
+				t.Fatalf("observe row: %v", err)
+			}
+			if !bytesEqual(gotPayload, []byte("{}")) {
+				t.Fatalf("%s left Payload = %q, want {}", tc.mode, gotPayload)
+			}
+			parsedUpdated, err := time.Parse(time.RFC3339Nano, updatedAtStr)
+			if err != nil {
+				t.Fatalf("parse updated_at %q: %v", updatedAtStr, err)
+			}
+			if !parsedUpdated.Equal(seeded.UpdatedAt) {
+				t.Fatalf("%s left UpdatedAt = %s, want seeded %s", tc.mode, parsedUpdated, seeded.UpdatedAt)
+			}
+		})
+	}
+}
+
+func TestDraftRepositorySaveCancellationBeforeTransaction(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	_, err := repo.Save(ctx, draft.Draft{
+		NodeID:  "node-1",
+		Payload: []byte(`{}`),
+	})
+	assertCode(t, err, storedrafts.CodeDraftRepoSaveFailed)
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("canceled Save() error = %v, want context.Canceled cause", err)
 	}
 	if runner.calls != 0 {
 		t.Fatalf("canceled WithTx calls = %d, want 0", runner.calls)
