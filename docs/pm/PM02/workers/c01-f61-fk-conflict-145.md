@@ -24,6 +24,12 @@ After restoring the preserved stash, the exact real `2001/create_ssh_credentials
 
 All exploratory PRAGMA/deferred-FK and diagnostic-message changes were reverted. The restored implementation remains only as dirty, unstaged working-tree content in `delete.go` and `delete_test.go`; it has no implementation commit, push, or PR. The Worker is waiting for a Supervisor contract decision. Recovery options are either a formal contract correction to the observed production code path or fresh evidence that the production path emits `787`; no code broadening, schema change, synthetic error, or deferred test path is authorized meanwhile.
 
+## Current formal lifecycle
+
+After the PM's previous handoff, Supervisor observed PM Session `019fef0a-2296-7003-82d3-c2762625d89f` as `idle` and marked the chain `RED`. On 2026-08-11 the same PM Session resumed and the live formal list again reported it independently visible, resumable, and `active`. The same Worker Session `019fef0d-6d49-70b3-898f-1d1d58a01d74` currently reports `idle`, so it is not an Active Worker while the contract is blocked; its worktree, stash, and dirty files are preservation evidence only.
+
+Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` is currently `active` on `codex/reviewer-c01-f61-sqlite-restrict-contract@b1b525a82bfa0bbceb972a5d7d5225a5dbae7c99`, while fresh `origin/main` remains `5f3554ab4c6193e3ec7a30ab6820f34b66b31697`. PM must not resume implementation or inspect/modify the product diff before Supervisor supplies the merged exact contract. After merge, only PM may continue this same Worker Session and must re-verify that it is independently visible, resumable, and live `active` before authorizing work.
+
 ## Goal
 
 Correct only the existing `CredentialRepo.Delete(ctx, credentialID)` classification. A real modernc SQLite `ON DELETE RESTRICT` failure with extended code `SQLITE_CONSTRAINT_FOREIGNKEY=787` must return stable repository `CodeConflict` / in-use semantics while preserving the original driver cause.
