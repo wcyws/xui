@@ -726,3 +726,221 @@ func TestClientRepositoryUpdate(t *testing.T) {
 		}
 	})
 }
+
+func TestClientRepositoryDelete(t *testing.T) {
+	t.Run("create then delete then get returns not found", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		input := clients.Client{
+			ID:      "client-delete-target",
+			VLESSID: "11111111-1111-1111-1111-111111111111",
+			Name:    "target",
+		}
+		creator := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		if _, err := creator.Create(context.Background(), input); err != nil {
+			t.Fatalf("Create() error = %v", err)
+		}
+
+		runner := &recordingRunner{db: db}
+		repo := storeclients.NewRepository(db, runner)
+		if err := repo.Delete(context.Background(), input.ID); err != nil {
+			t.Fatalf("Delete() error = %v", err)
+		}
+		if runner.calls != 1 {
+			t.Fatalf("successful Delete() WithTx calls = %d, want 1", runner.calls)
+		}
+
+		got, err := storeclients.NewRepository(db, nil).Get(context.Background(), input.ID)
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "lookup")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("Get() after delete error = %v, want ErrNotFound", err)
+		}
+		if !reflect.DeepEqual(got, clients.Client{}) {
+			t.Fatalf("Get() after delete = %#v, want zero client", got)
+		}
+		var count int
+		if err := db.QueryRow(`SELECT COUNT(*) FROM global_clients WHERE id = ?`, input.ID).Scan(&count); err != nil {
+			t.Fatalf("observe row count after delete: %v", err)
+		}
+		if count != 0 {
+			t.Fatalf("row count after delete = %d, want 0", count)
+		}
+	})
+
+	t.Run("delete missing id returns not found", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		runner := &recordingRunner{db: db}
+		err := storeclients.NewRepository(db, runner).Delete(context.Background(), "client-delete-missing")
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "delete")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("Delete(missing) error = %v, want ErrNotFound", err)
+		}
+		if runner.calls != 1 {
+			t.Fatalf("not-found WithTx calls = %d, want 1", runner.calls)
+		}
+	})
+
+	t.Run("delete already deleted id returns not found", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		input := clients.Client{
+			ID:      "client-delete-twice",
+			VLESSID: "22222222-2222-2222-2222-222222222222",
+			Name:    "twice",
+		}
+		creator := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		if _, err := creator.Create(context.Background(), input); err != nil {
+			t.Fatalf("Create() error = %v", err)
+		}
+		if err := storeclients.NewRepository(db, storecore.NewTransactor(db)).Delete(context.Background(), input.ID); err != nil {
+			t.Fatalf("first Delete() error = %v", err)
+		}
+		runner := &recordingRunner{db: db}
+		err := storeclients.NewRepository(db, runner).Delete(context.Background(), input.ID)
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "delete")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("second Delete() error = %v, want ErrNotFound", err)
+		}
+		if runner.calls != 1 {
+			t.Fatalf("second Delete() WithTx calls = %d, want 1", runner.calls)
+		}
+	})
+
+	t.Run("rejects invalid client id before transaction", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		runner := &recordingRunner{db: db}
+		repo := storeclients.NewRepository(db, runner)
+		for _, clientID := range []string{"", " ", " id", "id ", "id\t"} {
+			err := repo.Delete(context.Background(), clientID)
+			assertCode(t, err, derrors.CodeInvalid)
+			assertPhase(t, err, "entity")
+		}
+		if runner.calls != 0 {
+			t.Fatalf("WithTx calls = %d, want 0 for invalid input", runner.calls)
+		}
+	})
+
+	t.Run("rejects nil context", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		err := repo.Delete(nil, "client-delete-nil-ctx")
+		assertCode(t, err, derrors.CodeInvalid)
+		assertPhase(t, err, "context")
+	})
+
+	t.Run("rejects nil and typed-nil dependencies", func(t *testing.T) {
+		var nilRepo *storeclients.Repository
+		err := nilRepo.Delete(context.Background(), "client-delete-nil-repo")
+		if !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil repo error = %v, want unavailable", err)
+		}
+		assertPhase(t, err, "dependencies")
+
+		var db *sql.DB
+		if err := storeclients.NewRepository(db, nil).Delete(context.Background(), "client-delete-nil-db"); !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil DB error = %v, want unavailable", err)
+		}
+
+		opened, _ := openClientDB(t)
+		defer opened.Close()
+		var typedNil *recordingRunner
+		var runner storeclients.TxRunner = typedNil
+		if err := storeclients.NewRepository(opened, runner).Delete(context.Background(), "client-delete-typed-nil"); !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+		}
+		if err := storeclients.NewRepository(opened, nil).Delete(context.Background(), "client-delete-nil-runner"); !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil runner error = %v, want unavailable", err)
+		}
+	})
+
+	t.Run("transaction failures preserve existing row", func(t *testing.T) {
+		for _, tc := range []struct {
+			mode      string
+			cause     error
+			wantCause error
+			wantPhase string
+		}{
+			{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+			{mode: "callback", wantCause: sql.ErrTxDone, wantPhase: "delete"},
+			{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+		} {
+			t.Run(tc.mode, func(t *testing.T) {
+				db, _ := openClientDB(t)
+				defer db.Close()
+				original := clients.Client{
+					ID:      "client-delete-failure-" + tc.mode,
+					VLESSID: "vless-original-" + tc.mode,
+					Name:    "original",
+				}
+				creator := storeclients.NewRepository(db, storecore.NewTransactor(db))
+				created, err := creator.Create(context.Background(), original)
+				if err != nil {
+					t.Fatalf("Create() error = %v", err)
+				}
+				runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+				err = storeclients.NewRepository(db, runner).Delete(context.Background(), original.ID)
+				assertCode(t, err, storeclients.CodeClientRepoDeleteFailed)
+				assertPhase(t, err, tc.wantPhase)
+				wantCause := tc.wantCause
+				if wantCause == nil {
+					wantCause = tc.cause
+				}
+				if !errors.Is(err, wantCause) {
+					t.Fatalf("%s Delete() error = %v, want cause %v", tc.mode, err, wantCause)
+				}
+				if runner.calls != 1 {
+					t.Fatalf("%s WithTx calls = %d, want 1", tc.mode, runner.calls)
+				}
+				preserved, err := storeclients.NewRepository(db, nil).Get(context.Background(), original.ID)
+				if err != nil {
+					t.Fatalf("Get() after %s failure error = %v", tc.mode, err)
+				}
+				if preserved.VLESSID != created.VLESSID || preserved.Name != created.Name {
+					t.Fatalf("%s failure changed original row = %#v, want %#v", tc.mode, preserved, created)
+				}
+				if !preserved.CreatedAt.Equal(created.CreatedAt) || !preserved.UpdatedAt.Equal(created.UpdatedAt) {
+					t.Fatalf("%s failure changed timestamps = (%s, %s), want (%s, %s)", tc.mode, preserved.CreatedAt, preserved.UpdatedAt, created.CreatedAt, created.UpdatedAt)
+				}
+			})
+		}
+	})
+
+	t.Run("delete survives reopen", func(t *testing.T) {
+		db, path := openClientDB(t)
+		input := clients.Client{
+			ID:      "client-delete-reopen",
+			VLESSID: "33333333-3333-3333-3333-333333333333",
+			Name:    "reopen",
+		}
+		creator := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		if _, err := creator.Create(context.Background(), input); err != nil {
+			t.Fatalf("Create() error = %v", err)
+		}
+		if err := storeclients.NewRepository(db, storecore.NewTransactor(db)).Delete(context.Background(), input.ID); err != nil {
+			t.Fatalf("Delete() error = %v", err)
+		}
+		if err := db.Close(); err != nil {
+			t.Fatalf("close initial DB: %v", err)
+		}
+		reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+		if err != nil {
+			t.Fatalf("reopen DB error = %v", err)
+		}
+		defer reopened.Close()
+		got, err := storeclients.NewRepository(reopened, nil).Get(context.Background(), input.ID)
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "lookup")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("Get() after reopen error = %v, want ErrNotFound", err)
+		}
+		if !reflect.DeepEqual(got, clients.Client{}) {
+			t.Fatalf("Get() after reopen = %#v, want zero client", got)
+		}
+	})
+}

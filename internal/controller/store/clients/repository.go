@@ -457,3 +457,127 @@ func notFoundUpdateError(input client.Client, cause error) error {
 func failedUpdateError(input client.Client, phase string, cause error) error {
 	return diagnosticUpdateError(CodeClientRepoUpdateFailed, "client repository update failed", phase, input, cause)
 }
+
+const (
+	// EventClientRepoDelete identifies the Delete repository operation in
+	// diagnostics. Its context carries only the opaque client ID.
+	EventClientRepoDelete = "CLIENT_REPO_DELETE"
+	// CodeClientRepoDeleteFailed identifies transaction and persistence
+	// failures while deleting a client.
+	CodeClientRepoDeleteFailed derrors.Code = "clients.repo_delete_failed"
+	operationDelete                         = "storeclients.Repository.Delete"
+)
+
+const deleteClientSQL = `DELETE FROM global_clients WHERE id = ?`
+
+// errClientDeleteNotFound signals that the DELETE targeted a row that does not
+// exist. It is deliberately distinct from sql.ErrNoRows so the outer handler
+// can map only the genuine zero-rows DELETE to CodeNotFound; any other
+// transaction failure propagates as a repository failure instead.
+var errClientDeleteNotFound = errors.New("client was not found for delete")
+
+// Delete removes one opaque client by its exact ID from the caller-owned,
+// already-migrated database. It uses the injected transaction runner exactly
+// once for valid input and performs one parameterized DELETE in its callback.
+// No binding-level cascade is performed: the binding table is not implemented
+// in this repository seam.
+func (r *Repository) Delete(ctx context.Context, clientID string) error {
+	if ctx == nil {
+		return invalidDeleteError(clientID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return failedDeleteError(clientID, "context", err)
+	}
+	if !validClientText(clientID) {
+		return invalidDeleteError(clientID, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return unavailableDeleteError(clientID)
+	}
+
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		result, err := tx.ExecContext(ctx, deleteClientSQL, clientID)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		if rows == 0 {
+			callbackErr = errClientDeleteNotFound
+			return errClientDeleteNotFound
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(callbackErr, errClientDeleteNotFound) {
+			return notFoundDeleteError(clientID, err)
+		}
+		return failedDeleteError(clientID, deleteFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return failedDeleteError(clientID, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventClientRepoDelete,
+		"op", operationDelete,
+		"phase", "commit",
+		"client_id", clientID,
+	)
+	return nil
+}
+
+func deleteFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "delete"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
+
+func diagnosticDeleteError(code derrors.Code, message, phase, clientID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationDelete).
+		WithContext(
+			"event", EventClientRepoDelete,
+			"phase", phase,
+			"client_id", clientID,
+		).
+		WithWrap(cause)
+}
+
+func invalidDeleteError(clientID, phase string) error {
+	return diagnosticDeleteError(derrors.CodeInvalid, "client delete input is invalid", phase, clientID, nil)
+}
+
+func unavailableDeleteError(clientID string) error {
+	return diagnosticDeleteError(derrors.CodeUnavailable, "client repository is unavailable", "dependencies", clientID, nil)
+}
+
+func notFoundDeleteError(clientID string, cause error) error {
+	return diagnosticDeleteError(derrors.CodeNotFound, "client was not found", "delete", clientID, cause)
+}
+
+func failedDeleteError(clientID, phase string, cause error) error {
+	return diagnosticDeleteError(CodeClientRepoDeleteFailed, "client repository delete failed", phase, clientID, cause)
+}
