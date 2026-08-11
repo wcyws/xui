@@ -48,4 +48,13 @@ go test ./internal/controller/httpapi -run '^TestBuildRouter' -count=1
 ok   github.com/wcyws/xui/internal/controller/httpapi  0.004s
 ```
 
-Ready PR: [#166](https://github.com/wcyws/xui/pull/166), titled `[PM00][C02-F01] build credential router and SPA composition`, is open against `main` with `draft=false`; the implementation commit is `6792f1e239e84d32a7fe18345ed498bfb9ec514b`. PM00 fixed-head review/remediation remains the next acceptance step on this same branch/PR. Supervisor alone merges; this Worker does not claim a live/user-accessible Controller process until downstream C00-F05 and entrypoint composition exist.
+PM00 terminal acceptance is recorded at reviewed fixed head `2f9b8c0e49b089dd61e5e5374f7a130bfeb2aadc`: Standards `0`, Spec `0`, exact four-path scope and diff-check PASS, and no blockers. PM fresh focused verification on the product-equivalent head passed:
+
+```text
+go test ./internal/controller/httpapi -run '^TestBuildRouter' -count=1
+ok   github.com/wcyws/xui/internal/controller/httpapi  0.005s
+```
+
+Ready PR: [#166](https://github.com/wcyws/xui/pull/166), titled `[PM00][C02-F01] build credential router and SPA composition`, is OPEN/READY/CLEAN against `main` with `draft=false`; implementation commit `6792f1e239e84d32a7fe18345ed498bfb9ec514b` remains in the final branch. Worker delivery is accepted, and PM00 will archive this Worker Session immediately after this closeout. Supervisor alone merges.
+
+Downstream handoff: C00-F05 and the future `cmd/xpanel-controller` entrypoint must construct the five real credential services and the concrete SPA `http.Handler` from built `web/dist` artifacts, pass them to `BuildRouter`, start the HTTP server, and own lifecycle/error logging before credential REST is user-accessible. This Worker does not claim a live process.
