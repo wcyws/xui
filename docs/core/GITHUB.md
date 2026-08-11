@@ -60,10 +60,12 @@ Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，
 - Compiler、Slot、Counter、Quota、恢复等关键状态行为只需要证明当前功能的最小针对性验证。
 - 与当前功能无关的测试、覆盖率、全量 lint、安全扫描、攻击防御、合规和形式化审计一律不做，也不得成为功能合并 Gate。安全只保留凭据不泄露、核心状态不被错误输入破坏、危险操作目标明确且可恢复的最低功能边界。
 - 暂时无法完成最优实现时，可合并可观察、可恢复的变通方案；必须建立或关联 `tech-debt` Issue，说明替换条件。
+- PR 必须优先保持最小修改并延续现有架构和代码风格，不得主动增加无需求抽象层、配置项、扩展机制、过度防御、无限重试、多层异常捕获、理论性输入校验或低概率复杂兜底。
+- PM Ready handoff 与 Supervisor 合并前核验都必须确认：修改链路完整、调用关系正确、数据流闭环、无无意义代码、主业务流程未被破坏。证据使用证明当前功能的最小编译、smoke、调用方或针对性状态验证，不扩张无关矩阵。
 
 ## Supervisor 视图
 
-Supervisor 主要查看 Milestone、PM tracking issue、阻塞和跨 PM 契约 PR，不读取逐函数日志。活动正式 Session 总数最多 3 个并包含 Supervisor；典型实现链是 `Supervisor + 1 PM + 1 Worker`。只有在没有 Worker且路径、契约、依赖均无冲突时，才可运行 `Supervisor + 2 PM`。
+Supervisor 主要查看 Milestone、PM tracking issue、阻塞和跨 PM 契约 PR，不读取逐函数日志。活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`；两条完整链仅在路径、契约、依赖和 Git 生命周期均无冲突时并行，Reviewer 同样计入总数。
 
 Supervisor 每次检查进度时至少交叉核对：PM README/PLAN 状态、tracking issue、关联 PR diff、Function IDs、验证命令或运行证据。Issue 被关闭但代码未合并、PR 已合并但调用方未接入、只有自报百分比，均不视为能力完成。
 

@@ -57,3 +57,5 @@ Reference 动作：
 Reviewer 发布结论后退出。日常实现、Worker review 和本领域集成由 PM 负责。
 
 Reviewer 只更新本次全局判断直接影响的 `docs/core/`、`docs/catalog/`、角色路由、相关 PM 边界和 GitHub architecture issue；不代替 PM 维护日常进度，也不直接管理 Worker。结论必须附当前 Git/文件/一致性或运行证据，不能只复述旧沙盘、口头判断或 Agent 自报状态。
+
+Reviewer 分析同样以用户目标为首要标准，必须同时核对当前代码、业务流程、系统架构和影响范围，不从局部信息推断整体。Reviewer 应主动指出无需求抽象、过度防御、复杂兜底、主支线混杂、调用断链或数据流未闭环，但不得把评审扩张为安全、覆盖率或治理专项。

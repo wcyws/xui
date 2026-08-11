@@ -52,6 +52,9 @@ PM 开始或恢复任务前，必须把 `docs/core/STATUS.md` 顶部当前状态
 9. PM 默认隔离 owned paths 和状态生命周期。共享 contract 由一个 PM 唯一落盘，其他 PM 作为 reviewer/consumer；当前 Bundle contract 由 PM07 落盘、PM08 评审和消费。
 10. PM 每接收或完成一个 Worker，都必须同步自己的 README/PLAN、tracking issue、Active Worker/branch/PR、已完成能力、阻塞、交接和技术债；Worker 只更新自己的任务文件、实现和交接证据，不改写 PM ownership 或其他 PM 状态。
 11. PM 接受 Worker 完成时必须现场核对 diff、允许路径和验证输出，再更新 README/Issue；没有可复查证据的口头完成不计入进度。
+12. PM 是 Worker 防漂移的直接监督者。下发前确保 Worker 只看到当前 Function/最小任务所需的业务目标、代码路径、调用关系、边界和证据；发现 Worker 从局部信息推断整体、扩张范围、增加无需求防御或偏离用户目标时立即纠正或停止。
+13. PM 审查代码时必须确认主流程与支线分离、修改最小并保持现有架构/风格；禁止无需求抽象、配置、扩展机制、无限重试、多层异常捕获、理论性输入校验和低概率复杂兜底。
+14. PM 接受 Worker 前必须从入口到输出/副作用复查修改链路、调用关系和数据流，确认逻辑自洽、链路闭环、无无意义代码且未破坏主业务流程；测试只保留证明当前明确功能的最小集合，安全只保留项目定义的最低功能边界。
 
 ## Worker 任务说明模板
 
@@ -66,6 +69,7 @@ PM 在 `docs/pm/<PM>/workers/` 下写一个简短任务文件即可：
 需要保持的错误/日志行为：
 Reference 文件（没有则写无）：
 完成后如何证明行为：
+修改链路、调用关系与数据流闭环：
 GitHub PM issue / Worker issue：
 允许的临时变通和后续技术债：
 不在本任务处理：
