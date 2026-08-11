@@ -59,14 +59,23 @@ transport, HTTP, adjacent CRUD, or unrelated test/gate work is in scope.
   audit, and final path/data-flow review;
 - one intentional commit, one pushed branch, and one Ready non-draft PR titled
   `[PM02][C01-F10] implement unfiltered NodeRepo.List` with `Closes #178` and
-  `Refs #38`; the PR remains open and unmerged for PM fixed-head review.
+  `Refs #38`; the PR remains OPEN/Ready/non-draft/unmerged for the Supervisor
+  final gate.
 
 ## Status
 
-Implementation and focused verification are complete. After this docs-only
-remediation, the authoritative final head is the live PR metadata and
-`git rev-parse HEAD`; PR #179 remains Ready/open/unmerged and awaits PM
-fixed-head re-review. No PM acceptance, merge, or next Function is claimed.
+PM terminal acceptance is complete; this Worker is Ready for Supervisor and
+ready to be archived by PM. PM accepted fixed product-equivalent head
+`3087e0af156cce4e79ec79697a8dd8a63ac7b37a` with Standards `0`, Spec `0`, and
+Fowler smells `0`. PM fresh focused
+`go test ./internal/controller/store/nodes -run '^TestRepositoryList' -count=1`
+PASS (`0.072s`). The exact allowed-path, data-flow, and read-only audit passed:
+the repository reads the caller-owned migrated DB directly with the fixed
+seven-column `ORDER BY id ASC` query, with no transaction, migration, DB
+lifecycle, credential lookup, telemetry, or polling. PR #179 remains
+OPEN/Ready/non-draft/unmerged; Worker issue #178 is open and PM tracking #38
+is open. No next Function is started. Supervisor owns the final gate, merge,
+issue/branch/worktree cleanup, and PM lifecycle cleanup.
 
 ## Focused verification before handoff
 
@@ -88,8 +97,12 @@ evidence for this slice.
 - Ready non-draft PR: [#179](https://github.com/wcyws/xui/pull/179), titled
   `[PM02][C01-F10] implement unfiltered NodeRepo.List`, base `main`, branch
   `pm02/c01-f10-node-repo-list`, with `Closes #178` and `Refs #38`.
-- PR was opened at the product commit above and remains OPEN/unmerged. The
-  same-PR docs sync is the final handoff change; the authoritative final head
-  is the live PR metadata and `git rev-parse HEAD` after this sync.
-- PM02 owns fixed-head Standards+Spec review and any instructed same-branch
-  remediation. No merge, next Function, or broader dependency work is claimed.
+- PM terminal acceptance is recorded at fixed product-equivalent head
+  `3087e0af156cce4e79ec79697a8dd8a63ac7b37a` with Standards `0` / Spec `0` /
+  Fowler smells `0`; this same-PR acceptance-document sync is the final Worker
+  handoff change, and the authoritative final head is the live PR metadata and
+  `git rev-parse HEAD` after this sync.
+- PR #179 remains OPEN/Ready/non-draft/unmerged; Worker issue #178 and tracking
+  #38 remain open. The Worker is ready to be archived by PM; no next Function
+  is started. Supervisor owns the final gate, merge, issue/branch/worktree, and
+  PM lifecycle cleanup.
