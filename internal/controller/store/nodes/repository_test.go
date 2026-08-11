@@ -320,6 +320,42 @@ func TestRepositoryCreateRejectsInvalidInputAndDependenciesBeforeTransaction(t *
 	}
 }
 
+func TestRepositoryCreateTreatsDisabledForeignKeysAsUnavailableBeforeLookup(t *testing.T) {
+	db, _ := openNodeDB(t)
+	defer db.Close()
+	conn, err := db.Conn(context.Background())
+	if err != nil {
+		t.Fatalf("DB.Conn() error = %v", err)
+	}
+	defer conn.Close()
+	if _, err := conn.ExecContext(context.Background(), `PRAGMA foreign_keys = OFF`); err != nil {
+		t.Fatalf("disable foreign keys: %v", err)
+	}
+	if _, err := conn.ExecContext(context.Background(), `DROP TABLE ssh_credentials`); err != nil {
+		t.Fatalf("drop credential table: %v", err)
+	}
+
+	input := nodes.Node{
+		ID:           "node-disabled-fk",
+		Alias:        "node",
+		Host:         "example.internal",
+		SSHPort:      22,
+		CredentialID: "credential-missing",
+	}
+	runner := &connectionRunner{conn: conn}
+	created, err := storenodes.NewRepository(db, runner).Create(context.Background(), input)
+	if !reflect.DeepEqual(created, nodes.Node{}) {
+		t.Fatalf("Create() result = %#v, want zero node", created)
+	}
+	if !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("Create() error = %v, want unavailable", err)
+	}
+	assertPhase(t, err, "foreign_keys")
+	if runner.calls != 1 {
+		t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+	}
+}
+
 type countingRunner struct {
 	runner *storecore.Transactor
 	calls  int
@@ -377,6 +413,25 @@ func (r *failureRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) erro
 	if r.mode == "commit" {
 		_ = tx.Rollback()
 		return r.cause
+	}
+	return tx.Commit()
+}
+
+type connectionRunner struct {
+	conn  *sql.Conn
+	calls int
+}
+
+func (r *connectionRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) error {
+	r.calls++
+	tx, err := r.conn.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	callbackErr := fn(tx)
+	if callbackErr != nil {
+		_ = tx.Rollback()
+		return callbackErr
 	}
 	return tx.Commit()
 }
