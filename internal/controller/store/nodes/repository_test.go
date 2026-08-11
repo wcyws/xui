@@ -264,6 +264,62 @@ func TestRepositoryCreatePreservesTransactionFailurePhasesAndCauses(t *testing.T
 	}
 }
 
+func TestRepositoryCreateRejectsInvalidInputAndDependenciesBeforeTransaction(t *testing.T) {
+	db, _ := openNodeDB(t)
+	defer db.Close()
+	valid := nodes.Node{
+		ID:           "node-valid",
+		Alias:        "node",
+		Host:         "example.internal",
+		SSHPort:      22,
+		CredentialID: "credential-1",
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	typedNilRunner := (*countingRunner)(nil)
+	var typedNil storenodes.TxRunner = typedNilRunner
+	cases := []struct {
+		name      string
+		ctx       context.Context
+		repo      *storenodes.Repository
+		wantCode  derrors.Code
+		wantPhase string
+		wantCause error
+	}{
+		{name: "nil_context", ctx: nil, repo: storenodes.NewRepository(db, &countingRunner{runner: storecore.NewTransactor(db)}), wantCode: derrors.CodeInvalid, wantPhase: "context"},
+		{name: "canceled_context", ctx: ctx, repo: storenodes.NewRepository(db, &countingRunner{runner: storecore.NewTransactor(db)}), wantCode: storenodes.CodeNodeRepoCreateFailed, wantPhase: "context", wantCause: context.Canceled},
+		{name: "invalid_id", ctx: context.Background(), repo: storenodes.NewRepository(db, &countingRunner{runner: storecore.NewTransactor(db)}), wantCode: derrors.CodeInvalid, wantPhase: "entity"},
+		{name: "invalid_port", ctx: context.Background(), repo: storenodes.NewRepository(db, &countingRunner{runner: storecore.NewTransactor(db)}), wantCode: derrors.CodeInvalid, wantPhase: "entity"},
+		{name: "nil_repository", ctx: context.Background(), repo: nil, wantCode: derrors.CodeUnavailable, wantPhase: "dependencies"},
+		{name: "nil_db", ctx: context.Background(), repo: storenodes.NewRepository(nil, &countingRunner{runner: storecore.NewTransactor(db)}), wantCode: derrors.CodeUnavailable, wantPhase: "dependencies"},
+		{name: "nil_runner", ctx: context.Background(), repo: storenodes.NewRepository(db, nil), wantCode: derrors.CodeUnavailable, wantPhase: "dependencies"},
+		{name: "typed_nil_runner", ctx: context.Background(), repo: storenodes.NewRepository(db, typedNil), wantCode: derrors.CodeUnavailable, wantPhase: "dependencies"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			input := valid
+			if tc.name == "invalid_id" {
+				input.ID = " node"
+			}
+			if tc.name == "invalid_port" {
+				input.SSHPort = 65536
+			}
+			created, err := tc.repo.Create(tc.ctx, input)
+			if !reflect.DeepEqual(created, nodes.Node{}) {
+				t.Fatalf("Create() result = %#v, want zero node", created)
+			}
+			if code, ok := derrors.CodeOf(err); !ok || code != tc.wantCode {
+				t.Fatalf("Create() error code = %q (ok=%v), want %q; err=%v", code, ok, tc.wantCode, err)
+			}
+			assertPhase(t, err, tc.wantPhase)
+			if tc.wantCause != nil && !errors.Is(err, tc.wantCause) {
+				t.Fatalf("Create() error = %v, want cause %v", err, tc.wantCause)
+			}
+		})
+	}
+}
+
 type countingRunner struct {
 	runner *storecore.Transactor
 	calls  int
