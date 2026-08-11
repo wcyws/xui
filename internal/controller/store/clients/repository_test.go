@@ -944,3 +944,166 @@ func TestClientRepositoryDelete(t *testing.T) {
 		}
 	})
 }
+
+func TestClientRepositoryListReturnsNonNilEmptySlice(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+
+	got, err := storeclients.NewRepository(db, nil).List(context.Background(), clients.ClientFilter{})
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("List() returned nil slice for empty table")
+	}
+	if len(got) != 0 {
+		t.Fatalf("List() length = %d, want 0", len(got))
+	}
+}
+
+func TestClientRepositoryListReadsAllInIDOrder(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+
+	type spec struct {
+		vless                  string
+		name                   string
+		createdRaw, updatedRaw string
+	}
+	// Insertion order is intentionally not id-sorted (map iteration), and
+	// created_at is set in the reverse of id order, so only an id-ascending
+	// sort yields the expected sequence: alpha, mike, zulu.
+	specs := map[string]spec{
+		"client-list-zulu":  {vless: "33333333-3333-3333-3333-333333333333", name: "zulu", createdRaw: "2026-08-11T01:00:00.000000000Z", updatedRaw: "2026-08-11T01:00:00.500000000Z"},
+		"client-list-alpha": {vless: "11111111-1111-1111-1111-111111111111", name: "alpha", createdRaw: "2026-08-11T03:00:00.000000000Z", updatedRaw: "2026-08-11T03:00:00.500000000Z"},
+		"client-list-mike":  {vless: "22222222-2222-2222-2222-222222222222", name: "mike", createdRaw: "2026-08-11T02:00:00.000000000Z", updatedRaw: "2026-08-11T02:00:00.500000000Z"},
+	}
+	creator := storeclients.NewRepository(db, storecore.NewTransactor(db))
+	for id, s := range specs {
+		if _, err := creator.Create(context.Background(), clients.Client{ID: id, VLESSID: s.vless, Name: s.name}); err != nil {
+			t.Fatalf("Create(%q) error = %v", id, err)
+		}
+		if _, err := db.Exec(`UPDATE global_clients SET created_at = ?, updated_at = ? WHERE id = ?`, s.createdRaw, s.updatedRaw, id); err != nil {
+			t.Fatalf("set timestamps for %q: %v", id, err)
+		}
+	}
+
+	got, err := storeclients.NewRepository(db, nil).List(context.Background(), clients.ClientFilter{})
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("List() returned nil slice for non-empty table")
+	}
+	wantIDs := []string{"client-list-alpha", "client-list-mike", "client-list-zulu"}
+	if len(got) != len(wantIDs) {
+		t.Fatalf("List() length = %d, want %d", len(got), len(wantIDs))
+	}
+	want := make([]clients.Client, 0, len(wantIDs))
+	for _, id := range wantIDs {
+		s := specs[id]
+		created, err := time.Parse(time.RFC3339Nano, s.createdRaw)
+		if err != nil {
+			t.Fatalf("parse created %q: %v", s.createdRaw, err)
+		}
+		updated, err := time.Parse(time.RFC3339Nano, s.updatedRaw)
+		if err != nil {
+			t.Fatalf("parse updated %q: %v", s.updatedRaw, err)
+		}
+		want = append(want, clients.Client{
+			ID:        id,
+			VLESSID:   s.vless,
+			Name:      s.name,
+			CreatedAt: created.UTC(),
+			UpdatedAt: updated.UTC(),
+		})
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("List() = %#v, want %#v", got, want)
+	}
+}
+
+func TestClientRepositoryListSurvivesReopen(t *testing.T) {
+	db, path := openClientDB(t)
+	creator := storeclients.NewRepository(db, storecore.NewTransactor(db))
+	inputs := []clients.Client{
+		{ID: "client-list-reopen-b", VLESSID: "22222222-2222-2222-2222-222222222222", Name: "bravo"},
+		{ID: "client-list-reopen-a", VLESSID: "11111111-1111-1111-1111-111111111111", Name: "alpha"},
+	}
+	for _, in := range inputs {
+		if _, err := creator.Create(context.Background(), in); err != nil {
+			t.Fatalf("Create(%q) error = %v", in.ID, err)
+		}
+	}
+	before, err := storeclients.NewRepository(db, nil).List(context.Background(), clients.ClientFilter{})
+	if err != nil {
+		t.Fatalf("List() before reopen error = %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	after, err := storeclients.NewRepository(reopened, nil).List(context.Background(), clients.ClientFilter{})
+	if err != nil {
+		t.Fatalf("List() after reopen error = %v", err)
+	}
+	if !reflect.DeepEqual(after, before) {
+		t.Fatalf("List() after reopen = %#v, want %#v", after, before)
+	}
+	if len(after) != 2 || after[0].ID != "client-list-reopen-a" || after[1].ID != "client-list-reopen-b" {
+		t.Fatalf("List() after reopen order = %#v, want id-ascending [a, b]", after)
+	}
+}
+
+func TestClientRepositoryListPreservesCancellationCause(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	got, err := storeclients.NewRepository(db, nil).List(ctx, clients.ClientFilter{})
+	assertCode(t, err, storeclients.CodeClientRepoListFailed)
+	assertPhase(t, err, "context")
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("canceled List() error = %v, want context.Canceled cause", err)
+	}
+	if got != nil {
+		t.Fatalf("canceled List() slice = %#v, want nil", got)
+	}
+}
+
+func TestClientRepositoryListRejectsNilContextAndDependencies(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+
+	got, err := storeclients.NewRepository(db, nil).List(nil, clients.ClientFilter{})
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+	if got != nil {
+		t.Fatalf("nil-context List() slice = %#v, want nil", got)
+	}
+
+	var nilRepo *storeclients.Repository
+	got, err = nilRepo.List(context.Background(), clients.ClientFilter{})
+	if !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil-receiver error = %v, want unavailable", err)
+	}
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-receiver List() slice = %#v, want nil", got)
+	}
+
+	var nilDB *sql.DB
+	got, err = storeclients.NewRepository(nilDB, nil).List(context.Background(), clients.ClientFilter{})
+	if !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil-DB error = %v, want unavailable", err)
+	}
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-DB List() slice = %#v, want nil", got)
+	}
+}
