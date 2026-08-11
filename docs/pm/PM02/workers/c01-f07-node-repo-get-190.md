@@ -63,9 +63,9 @@ PM startup gate and live uniqueness passed. Formal Worker startup was accepted
 GREEN in Session `019ff095-975d-7dd3-9f8c-2a3ca13ceb82` with
 `gpt-5.6-luna / max`, `wcyws`, and the isolated clean worktree at the required
 baseline. The sole product branch `pm02/c01-f07-node-repo-get` is attached and
-clean. Implementation and focused proof pass. The intentional implementation
-commit is the current pushed HEAD on the sole product branch, and Ready PR #191
-is open at
+clean. Implementation and focused proof pass. PM02 fixed-head review remediation
+was completed in this same Worker Session: the product remediation head is
+`4cd758008a7895539c53cfc66baef7d1b852a8c6`, and Ready PR #191 is open at
 https://github.com/wcyws/xui/pull/191.
 
 Focused evidence so far:
@@ -73,8 +73,12 @@ Focused evidence so far:
 - `gofmt -w internal/controller/store/nodes/get.go internal/controller/store/nodes/get_test.go`
 - `go test ./internal/controller/store/nodes -run '^TestRepositoryGet$' -count=1` — PASS
 - `git diff --check` — PASS
-- Product paths are limited to `internal/controller/store/nodes/get.go`,
-  `internal/controller/store/nodes/get_test.go`, and this Worker note.
+- Removed the speculative mode seam from the controlled Get test driver while
+  retaining exact query/argument checks and the controlled query cause.
+- Synchronized the existing README C01-F07 entry to the accepted Worker,
+  branch, PR, remediation head, focused proof, and unchanged C05-F02 blockers.
+- Remediation paths are limited to `internal/controller/store/nodes/get_test.go`,
+  `docs/pm/PM02/README.md`, and this Worker note.
 - PR #191 is open, non-draft, targets `main`, and carries `Closes #190` plus
   `Refs #38`.
 

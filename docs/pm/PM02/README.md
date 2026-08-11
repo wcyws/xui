@@ -101,19 +101,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- C01-F07 `NodeRepo.Get(ctx,nodeID)` 已启动：Function Issue
-  [#190](https://github.com/wcyws/xui/issues/190)，唯一产品分支
+- C01-F07 `NodeRepo.Get(ctx,nodeID)` 已完成同一 Worker remediation：Function
+  Issue [#190](https://github.com/wcyws/xui/issues/190)，唯一产品分支
   `pm02/c01-f07-node-repo-get`，PM Session
-  `019ff092-3645-7e81-a850-a0f81ac24f4c`。PM startup gate 已核验独立可见、
-  可恢复、live `active`、`gpt-5.6-sol/medium` 请求、wcyws 独立
-  HOME/CODEX_HOME、unrestricted/approval never、`sudo -n` root、clean isolated
-  worktree 与 exact baseline
-  `a74f5fe65c99681d6318874ab8177da46062ef3d`；创建前不存在竞争
-  Issue/PR/branch/Worker。正式 `gpt-5.6-luna/max` Worker 尚待创建和独立启动
-  验收，产品实现尚未开始。冻结范围为 caller-owned migrated DB 上 exact-ID
-  固定七列只读、`NODE_REPO_GET`/not-found/cause、UTC timestamp 与 focused
-  close/reopen proof；禁止 Tx/迁移/DB lifecycle/write/credential/SSH/pool/trust/
-  telemetry/service/HTTP/相邻 CRUD/C05-F02 扩张。详见
+  `019ff092-3645-7e81-a850-a0f81ac24f4c`；正式 Worker Session
+  `019ff095-975d-7dd3-9f8c-2a3ca13ceb82` 已接受，Ready PR
+  [#191](https://github.com/wcyws/xui/pull/191) 当前 remediation product
+  head 为 `4cd758008a7895539c53cfc66baef7d1b852a8c6`。focused
+  `go test ./internal/controller/store/nodes -run '^TestRepositoryGet$' -count=1`
+  已 PASS，touched Go 已 gofmt，`git diff --check` 已 PASS。冻结范围为
+  caller-owned migrated DB 上 exact-ID 固定七列只读、`NODE_REPO_GET`/not-found/
+  cause、UTC timestamp 与 focused close/reopen proof；禁止 Tx/迁移/DB lifecycle/
+  write/credential/SSH/pool/trust/telemetry/service/HTTP/相邻 CRUD/C05-F02
+  扩张。C05-F02 的 trust 与 pool/context/lifecycle blockers 保持不变。详见
   [`workers/c01-f07-node-repo-get-190.md`](workers/c01-f07-node-repo-get-190.md)。
 - C05-F02 dependency review：Issue [#188](https://github.com/wcyws/xui/issues/188)
   已确认 active graph 缺少 `C05-F02→C01-F07`。下一唯一实现切片是 PM02
