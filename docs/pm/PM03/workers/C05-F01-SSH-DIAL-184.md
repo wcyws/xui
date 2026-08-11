@@ -21,9 +21,10 @@
 - Branch: `pm03/c05-f01-ssh-dial-184`
 - Implementation commit: `0cc4eab155ea133d3256ce5f60e8198803510aa7`
 - Remediation commit: `be442d3dbf5e7d98ae9672130f056410f0587ef4`; same branch and PR only
-- PR: [#185](https://github.com/wcyws/xui/pull/185), Ready/non-draft, with
-  `Closes #184` and Reviewer contract `#181`; this branch has exactly this one
-  PR and must not be merged by the Worker
+- Accepted head: `030848e77fc27a710bf9627eccd5312198ff8890`
+- PR: [#185](https://github.com/wcyws/xui/pull/185), merged by Supervisor as
+  merge commit `b07575281965d76ee546663eb0b81b2e710101c4`; Issue #184 closed
+- Remote product branch `pm03/c05-f01-ssh-dial-184`: deleted after merge
 
 The startup audit found no competing C05-F01 Worker, branch, PR, or issue;
 there was no existing `internal/controller/sshtransport` package and no
@@ -73,15 +74,16 @@ minimal slice.
 The Worker owns no keepalive, pool, C05-F02/C05-F04, Run, SFTP, bootstrap,
 real-host infrastructure, C22/NodeSnapshot, cmd/config/static SPA, adjacent
 CRUD, broad security/testing/governance, Dependabot, or Reference work. The
-Worker implementation/remediation and PM fixed-head re-review/focused verification
-are complete. Worker Session `019ff052-f358-7da1-ac9c-2662f4cf430a` is archived
-and absent from the PM03 Active list. [PR #185](https://github.com/wcyws/xui/pull/185)
-is Ready for the Supervisor final gate and remains open/non-draft/clean/unmerged;
-Issue #184 remains open. No Worker archive or Ready handoff is pending. Do not
-start another Worker or claim Supervisor acceptance/merge. Supervisor owns final
-merge, Issue #184, branch/worktree, and PM lifecycle. C05-F02 remains blocked on
-the production Node endpoint, CredentialRef, host-key trust source, and pool
-ownership contract.
+Worker implementation/remediation and PM fixed-head review are complete. Worker
+Session `019ff052-f358-7da1-ac9c-2662f4cf430a` is archived and absent from the
+PM03 Active list. [PR #185](https://github.com/wcyws/xui/pull/185) is merged at
+accepted head `030848e77fc27a710bf9627eccd5312198ff8890` as merge commit
+`b07575281965d76ee546663eb0b81b2e710101c4`; Issue #184 is closed and the remote
+product branch is absent. merged-main focused test passed (`ok ... 0.241s`). No
+Worker or next Function is active. C05-F02 remains blocked on the production
+Node endpoint, CredentialRef, host-key trust source, and pool ownership contract.
+Supervisor owns the docs-only closeout PR merge and final PM/worktree/local-branch
+cleanup.
 
 ## Final evidence
 
@@ -101,4 +103,9 @@ ownership contract.
   password, private key, signer, server key bytes, or complete AuthMaterial in
   diagnostics
 - PR template inspected at `.github/pull_request_template.md`; exactly one
-  Ready non-draft PR opened at [#185](https://github.com/wcyws/xui/pull/185)
+  product PR opened at [#185](https://github.com/wcyws/xui/pull/185), then merged
+  by Supervisor at accepted head `030848e77fc27a710bf9627eccd5312198ff8890`
+- merged-main `go test -count=1 ./internal/controller/sshtransport`: pass
+  (`ok ... 0.241s`)
+- Issue #184 closed at merge; remote product branch absent; Worker archived with
+  no Active Worker
