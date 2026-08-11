@@ -86,6 +86,20 @@
 
 PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一个简短任务说明。任务完成后更新本文件的状态区。
 
+### C05-F01 Reviewer handoff（Issue #181）
+
+`C05-F01` 的最小实现合同已由
+[`REVIEW_2026-08-11_C05_F01_SSH_DIAL.md`](../../core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md)
+冻结：只实现 context-aware DNS/TCP + authenticated SSH Dial、mandatory injected
+host-key verifier、PM03-owned password/private-key signer construction、stable
+`SSH_DNS/SSH_CONNECT/SSH_AUTH` cause chain，以及 caller-owned/idempotently closeable
+`SSHConnection`。本切片使用唯一 `golang.org/x/crypto/ssh v0.53.0` dependency，
+不启动 keepalive，不实现 C05-F02/F04、pool、Run、SFTP 或 bootstrap。
+
+PM03 下一步只启动一个 C05-F01 Worker。C05-F02 仍需 production Node endpoint、
+CredentialRef、host-key trust source 与 pool ownership 合同，不能用 insecure default、
+隐藏 map 或 fake provider 绕过。
+
 ## 完成定义
 
 - 本范围的用户可见能力和核心内部能力已连通。
@@ -99,5 +113,5 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 状态：未启动
 - 当前任务：无
 - 已完成能力：无
-- 阻塞/待协作：无
-- 建议第一项：`C05-F01`
+- 阻塞/待协作：C05-F01 无启动 blocker；C05-F02 仍缺 production host-key trust source 与 pool integration contract
+- 建议第一项：按 Issue #181 Reviewer handoff 启动唯一 `C05-F01` Worker
