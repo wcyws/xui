@@ -13,7 +13,7 @@
 
 The first Worker lifecycle is `RED/closed`. On 2026-08-11 the live formal Session list showed only the Supervisor and replacement PM02 Session; the old Worker Session was not visible or resumable. Its exact Session ID and terminal prompt-conflict payload could not be recovered, so this is an explicit evidence gap and must not be invented. The dirty worktree, branch, and uncommitted files are preservation evidence only and do not establish an Active Worker.
 
-PM recovery keeps issue #145, branch `pm02/c01-f61-fk-conflict`, and one future PR. The two uncommitted paths were preserved without reading, testing, or committing their implementation as stash commit `eb3c557920e4f686e68550f7567b78eca865d0a2` (`pm02-c01-f61-worker-recovery-2026-08-11`); the old worktree lifecycle can now be retired. The replacement formal Worker Session is independently visible, resumable, `active`, `gpt-5.6-luna / max`, and full access; its exact startup and blocker evidence are recorded below.
+PM recovery keeps issue #145, branch `pm02/c01-f61-fk-conflict`, and one product PR. The two uncommitted paths were preserved without reading, testing, or committing their implementation as stash commit `eb3c557920e4f686e68550f7567b78eca865d0a2` (`pm02-c01-f61-worker-recovery-2026-08-11`); the old worktree lifecycle can now be retired. The replacement formal Worker Session was independently visible, resumable, `active`, `gpt-5.6-luna / max`, and full access during implementation; it completed and is now `idle`. Its exact startup and delivery evidence are recorded below.
 
 ## Accepted replacement startup and merged contract
 
@@ -29,7 +29,7 @@ The merged authoritative contract is [`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RES
 
 After the PM's previous handoff, Supervisor observed PM Session `019fef0a-2296-7003-82d3-c2762625d89f` as `idle` and marked the chain `RED`. The same PM Session later resumed, Supervisor merged PR #151 as main `518af63e7e2a57bd58f4fdead4cbbe79f7856f4c`, and PM re-accepted this exact Worker Session as independently visible, resumable, and live `active`; implementation authorization is now under the merged 1811 contract.
 
-Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` supplied the merged contract through PR #151; this Worker did not create a second branch or Worker Session. The sole product PR is [#152](https://github.com/wcyws/xui/pull/152), OPEN, Ready/non-draft, unmerged, with GitHub mergeability currently `UNKNOWN`; the product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`, and the Worker does not merge it.
+Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` supplied the merged contract through PR #151; this Worker did not create a second branch or Worker Session. The sole product PR is [#152](https://github.com/wcyws/xui/pull/152), OPEN, Ready/non-draft and unmerged; the product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`. The Worker completed and returned to `idle`; it does not merge the PR.
 
 ## Goal
 
@@ -65,7 +65,7 @@ The focused suite must prove:
 - existing missing credential remains not-found;
 - current success, validation, dependency, transaction and diagnostics behavior remains intact.
 
-Final focused result: `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` PASS (`0.035s`). Product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`; sole product PR is [#152](https://github.com/wcyws/xui/pull/152), base `main`, head `pm02/c01-f61-fk-conflict`, OPEN/Ready/non-draft/unmerged, GitHub mergeability currently `UNKNOWN`.
+Worker focused result: `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` PASS (`0.035s`). PM fixed product-equivalent review head `76089388b494edda1261aee385809ab026780986` also passed the same command once (`0.035s`), with Standards `0` and Spec `0`; gofmt/diff/exact four-path/head/clean checks passed. Product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`; sole product PR is [#152](https://github.com/wcyws/xui/pull/152), base `main`, head `pm02/c01-f61-fk-conflict`, OPEN/Ready/non-draft/unmerged. Terminal docs sync does not rerun product tests; final delivery head and mergeability use live PR metadata.
 
 Also run `gofmt` on touched Go files, `git diff --check`, exact allowed-path audit, and local/remote/PR head equality checks. Do not run full repository, race, vet, security, catalog, source, coverage or repetition gates.
 
