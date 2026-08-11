@@ -32,7 +32,7 @@ PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/r
 - Worker task/session：`019feea6-008a-7ff3-b6d7-c75f61342556`；model/reasoning：`gpt-5.6-luna` / `max`。
 - Worker worktree：`/root/.codex/worktrees/588d/xui`；remote-root Linux、root、`HOME=/root`、`CODEX_HOME=/root/.codex`、完全访问；唯一实现分支：`pm02/c01-f06-node-create`。
 - PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/root/.codex/worktrees/c485/xui`；`a250e33a4aaf4721e42643b94406b2030735ab04`。
-- 当前 product/evidence head：`92dd368`；最终 docs-sync head 以本文件和 PM02 README 的最后提交、GitHub PR metadata 与 `git rev-parse HEAD` 为准。
+- 当前 product/evidence head：`92dd368`；Ready handoff PR [#138](https://github.com/wcyws/xui/pull/138) 在 docs-sync 前的 exact head：`9b2cb0270a70760e707eccfbde0f3a6f440dd7e4`（OPEN / non-draft / MERGEABLE / unmerged）。后续 docs-only sync 不重跑 product test；最终 live head 以 PR metadata 与 `git rev-parse HEAD` 为准。
 
 ### TDD chronology
 
@@ -53,6 +53,7 @@ PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/r
 - 已交付最小 `Node` entity、`2002/create_nodes` provider、immediate `ON UPDATE/DELETE RESTRICT` credential FK/index、caller-owned DB + injected PM00 TxRunner `Repository.Create`、安全 diagnostics 和稳定 phases/causes。
 - PM02 不修改 PM00 app composition；C00-F03 后续仍需显式追加 `nodes.Definitions()`，在该 composition 合入前不得声称 production Controller 会创建 nodes 表。
 - 未实现 Node 其他 CRUD、C03 services、C04-F03/C01-F61 correction、HTTP/router/process、SSH、Reference 或相邻 Function；不合并，等待 PM02 fixed-head review。
+- Ready PR：[#138](https://github.com/wcyws/xui/pull/138)，关联 Worker issue [#136](https://github.com/wcyws/xui/issues/136) 与 tracking [#38](https://github.com/wcyws/xui/issues/38)；Worker 不合并，交 PM02 formal fixed-head review。
 
 允许的临时变通和后续技术债：无。C00-F03 后续单独追加 nodes `Definitions()`；C01-F61 FK-restrict classification correction 在 C04-F03 前另做。
 
