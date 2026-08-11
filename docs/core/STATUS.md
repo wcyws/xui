@@ -6,10 +6,10 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service 与 PR #123 PM02 Update Credential HTTP handler 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
-- Role lifecycle：**RED**。2026-08-11 live 正式 Session 列表中 PM02 与其 Worker 均不可见，不能判 Active；PM02 branch/worktree 仍停在 `pm02/c01-f61-fk-conflict@f6b52a1`，issue #38/#145 OPEN、无 PR。此前 STATUS 记录首个 Worker 因 prompt conflict 停止，但本次工具未取得原始 conflict payload，保留该证据缺口。
-- Active PM：无可确认的 active PM。PM02 链已失联；Supervisor 只能保全现状并恢复或替换 PM02 Session，由恢复后的 PM 核对并管理 Worker，不能下沉接管。
-- Active Reviewer：无。阶段性 Reviewer issue #148 已完成，PR #149 已 Ready handoff，等待 Supervisor fixed-head 验收与合并；Reviewer 已退出且不成为后续 Role 启动 gate。
-- Active Worker：无。`/root/.codex/worktrees/f307/xui` 的 `delete.go`、`delete_test.go` 两处未提交修改仅是 PM02 可恢复 Git 状态；禁止读取实现、测试、提交、删除、覆盖，亦不能据此等待或判 Active。
+- Role lifecycle：**AMBER / CONTRACT BLOCKED**。2026-08-11 live正式Session列表确认Supervisor `019feee5-afb0-73d3-923d-928b8240a31d`、PM02 `019fef0a-2296-7003-82d3-c2762625d89f`、唯一Worker `019fef0d-6d49-70b3-898f-1d1d58a01d74`与阶段性Reviewer `019fef16-6d0f-7112-87f3-8c30dde041fe`均为active，总正式角色4。issue #145/#38记录Worker active-but-waiting、无实现commit/push/PR；Reviewer独立复现并在issue #150纠正错误787合同。
+- Active PM：PM02，formal Session `019fef0a-2296-7003-82d3-c2762625d89f`，只管理C01-F61 narrow correction。
+- Active Reviewer：formal Session `019fef16-6d0f-7112-87f3-8c30dde041fe`；issue #150、branch `codex/reviewer-c01-f61-sqlite-restrict-contract`，只裁决真实SQLite RESTRICT classifier，结论后退出。
+- Active Worker：PM02唯一Worker `019fef0d-6d49-70b3-898f-1d1d58a01d74` active-but-waiting；worktree `/root/.codex/worktrees/00bb/xui` 的dirty/staged `delete.go`/`delete_test.go`由PM/Worker拥有，Reviewer/Supervisor不得读取、测试、提交、删除、覆盖或直接联系。
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 交付历史与持久证据
@@ -106,13 +106,13 @@
 
 ## 下一步
 
-1. C01-F06 provider 与 C00-F03 production composition 已由 PR #138/#139/#142/#143 完成并收口；当前无 Active Role。下一条已知依赖是 PM02-owned C01-F61 narrow correction：在现有 `CredentialRepo.Delete` 中把真实 SQLite FK `ON DELETE RESTRICT` cause 稳定分类为 repository conflict/in-use，同时保留 driver cause、missing credential not-found、单事务和 rollback语义；不得用独立 `COUNT` 预查、fake reference lookup或吞并 C04-F03 service。新 Supervisor 必须先核验 live main、PM02 README、冻结 Reviewer 文档和真实 Delete/nodes schema，再决定是否可直接创建 PM02，存在合同歧义时才启动阶段性 Reviewer；
+1. PM02 C01-F61 narrow correction保持唯一Active Worker；阶段性Reviewer issue #150已由真实production composition裁决：pinned immediate `ON DELETE RESTRICT`通过SQLite内部trigger返回`*sqlite.Error` exact code `1811`与exact message `constraint failed: FOREIGN KEY constraint failed (1811)`，不是787。repository必须以driver type + exact code + exact message组合映射`CodeConflict`并保留cause；不得仅匹配1811/base-19/message、独立`COUNT`、fake lookup或吞并C04-F03。详情见[`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md`](REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md)；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
 5. 活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。正式 Role 必须是独立可见、可恢复的新 Codex Session，Subagent 不得冒充 Role 或绕过总数、PM 数或 Active Worker 上限；
 6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
-7. C04-F03 继续 blocked：nodes FK落地后仍需C01-F61把具体FK restrict cause稳定分类为repository conflict/in-use语义，C04-F03再映射为`CREDENTIAL_IN_USE`；不得以独立COUNT预查或generic DB failure伪称服务合同完成。
+7. C04-F03 继续 blocked：等待C01-F61按issue #150的exact 1811+message classifier合入repository `CodeConflict`，之后C04-F03才映射`CREDENTIAL_IN_USE`；不得以独立COUNT预查、generic DB failure或repository直接输出service code伪称合同完成。
 8. C01-F06 同时提供PM02 nodes `Definitions()`但不接管PM00 app composition；provider合入后由PM00 C00-F03显式追加到`RunControllerMigrations`，不得用全局registry/`init()`或只在测试中迁移来声称production table已接入。
 
 ## 真实未完成项
