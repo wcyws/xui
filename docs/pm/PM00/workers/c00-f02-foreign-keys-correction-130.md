@@ -21,8 +21,9 @@
 
 ## Worker 状态
 
-- 状态：等待正式 Worker task 创建。
-- Worker task/thread：待填。
-- Worker worktree：待填。
-- 提交与验证：待填。
+- 状态：red test 已提交，production 修正进行中。
+- Worker task/thread：`019fee8a-4894-7ca3-b77a-c606d51f5822`；PM source task/thread：`019fee87-2fbb-7f22-8f85-7ac00e2693e5`；模型：`gpt-5.6-luna / max`。
+- 启动核验：Linux user `root`，`HOME=/root`，`CODEX_HOME=/root/.codex`；完全访问、approval `never`；真实 cwd/worktree `/root/.codex/worktrees/d703/xui`；声明分支 `codex/pm00-c00-f02-foreign-keys`，实际 checkout 为 detached HEAD（`git status --short --branch` 为 `## HEAD (no branch)`）；HEAD `e04bf6c0d215b409bd8fa595a2054cdb51545d85`；remote `https://github.com/wcyws/xui.git`；merge-base `origin/main`=`4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7`。
+- red 提交：`583bc8a157ce9d4fd26018ed988b178e150deb58`（`test(app): cover per-connection foreign keys`），仅新增 `internal/controller/app/database_test.go` focused test。命令 `gofmt -w internal/controller/app/database_test.go && go test ./internal/controller/app -run '^TestOpenControllerDB_EnablesForeignKeysPerConnectionAndAfterReopen$' -count=1`；结果按预期失败：首个 production `*sql.Conn` 的 `PRAGMA foreign_keys` 为 `0`，期望 `1`。
+- 提交与验证：green commit 待填；测试与最终 handoff 待填。
 - PR：待填。
