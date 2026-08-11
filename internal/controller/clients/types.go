@@ -1,0 +1,13 @@
+package clients
+
+import "time"
+
+// Client 是 PM04 全局客户端持久化实体。repository 拥有 CreatedAt/UpdatedAt；
+// caller 提供 opaque ID 与 VLESS UUID 协议身份。
+type Client struct {
+	ID        string
+	VLESSID   string // VLESS UUID，全局唯一协议身份
+	Name      string
+	CreatedAt time.Time
+	UpdatedAt time.Time
+}
