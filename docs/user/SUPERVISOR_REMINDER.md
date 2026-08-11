@@ -57,7 +57,7 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-截至 2026-08-11，C01-F06 已由 PR #138/#139 完成，C00-F03 nodes production composition 已由 PR #142 合入并由 PR #143 收口；对应 issues、Role Sessions、任务分支和 worktrees 均已关闭、归档或回收，当前无 Active PM/Worker/Reviewer。exact main 始终以 live Git 为准，不在摘要硬编码会被本次 handoff 文档提交立刻淘汰的 head。下一条已知依赖是 PM02-owned C01-F61 narrow correction：把真实 SQLite FK restrict cause 稳定分类为 repository conflict/in-use，供后续 C04-F03 映射 `CREDENTIAL_IN_USE`；不得使用 race-prone standalone COUNT、fake lookup或吞并 service。当前 Supervisor 因历史上下文已明显增多，在完成本次持久交接后主动结束；新 Supervisor 从唯一入口和 live Git/GitHub重新核验后再调度。
+截至 2026-08-11，C01-F61 narrow correction 已完成：Reviewer PR #151冻结真实modernc/production `ON DELETE RESTRICT` 为 exact `*sqlite.Error` code 1811 + exact message；产品PR #152以merge commit `37bf804d4cfe468c81653469777be4d4d3732d5e` 合入repository `CodeConflict`分类并保留cause、not-found、单TxRunner/rollback与caller-owned DB语义；PR #153以merge commit `5f778c5daabfcf18339bc156ef7238a4693c70b0`完成PM closeout。对应issues、Reviewer/PM/Worker Sessions、任务分支和worktrees均已关闭、归档或回收，live正式列表仅剩当前Supervisor；open PR仍只允许Dependabot #14/#15/#47且不得处理。两个不与最终合并blob完全相同的PM02恢复stash `3786aac2a814e4b0765313b5bb504214aa9767f3` / `eb3c557920e4f686e68550f7567b78eca865d0a2` 作为历史证据保留，不代表Active/WIP且无证明不得删除。exact main始终以live Git为准。下一条已知依赖是PM02-owned C04-F03，只消费现有repository `CodeConflict`并映射service `CREDENTIAL_IN_USE`；不得重复driver分类、独立COUNT、fake lookup或吞并C02-F75/router/process。当前Supervisor已经历中断、职责纠偏、合同Reviewer与上下文压缩，在本次持久交接合入后主动结束；新Supervisor从唯一入口和live Git/GitHub重新核验后再调度。
 
 ## 新增执行红线
 
