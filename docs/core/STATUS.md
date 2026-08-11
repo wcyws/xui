@@ -6,10 +6,10 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service、PR #123 PM02 Update Credential HTTP handler 与 PR #156 PM02 DeleteCredential service 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
-- Role lifecycle：**GREEN / bounded Reviewer active**。2026-08-11 live 正式 Session 列表中，Supervisor `019fef6c-cbb7-7813-9518-962c8efe4b3c` 与本次 C02-F75 Reviewer `019fef93-0d9a-7153-b3a7-9f0359e46924` 独立可见、可恢复且为 `active`；C04-F03 PM02/Worker 均已归档，不计 Active。
-- Active PM：无。C04-F03 PM02 已完成 PR #156/#157、归档其 Worker并由 Supervisor归档。
-- Active Reviewer：C02-F75 route/body/call-edge/error 合同 Reviewer Session `019fef93-0d9a-7153-b3a7-9f0359e46924`，`gpt-5.6-sol / medium`、完全访问，Reviewer issue #159；仅因 canonical bodyless DELETE 与 active DecodeJSON edge 的真实冲突介入，不成为逐 Function 常设 gate。
-- Active Worker：无。C04-F03 Worker 已由 PM02归档，其worktree自动回收。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与 `eb3c557920e4f686e68550f7567b78eca865d0a2` 继续作为历史证据保留，不代表Active/WIP；无证明不得删除。
+- Role lifecycle：**GREEN / no subordinate Active Role**。2026-08-11 live 正式 Session 列表仅当前 Supervisor `019fef6c-cbb7-7813-9518-962c8efe4b3c` 为 `active`；C02-F75 Reviewer、PM02 与 Worker 均已归档，不计 Active。
+- Active PM：无。C02-F75 PM02 已完成 PR #162/#163、归档其 Worker并由 Supervisor归档。
+- Active Reviewer：无。C02-F75 一次性合同 Reviewer 已完成 PR #160 并归档；Reviewer 不成为逐 Function 常设 gate。
+- Active Worker：无。C02-F75 Worker 已由 PM02归档，其worktree已回收。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与 `eb3c557920e4f686e68550f7567b78eca865d0a2` 继续作为历史证据保留，不代表Active/WIP；无证明不得删除。
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 交付历史与持久证据
@@ -104,18 +104,19 @@
 - PM02 `C02-F74` 已通过 PR #123 以 merge commit `12c259102ccb52a552f9e5f48a92c3e48a55f870` 合入 `main`：HTTP adapter 解码四字段 optional patch、只取 path ID与 exact request context、单次调用 C04-F02，并经既有 context-aware serializer返回唯一三字段 `CredentialView`；present secret 使用 fresh bytes，omitted/null保持nil，unknown-key与 primary/writer cause沿用既有 common语义。PM terminal Standards/Spec/smells 0/0/0并拒绝越过最小测试预算的排列扩张；Supervisor exact-head只执行四路径/契约/gofmt/diff-check与单次 focused `TestHandleUpdateCredential`，合并后同一最小测试通过。Issue #122关闭，PR #124完成PM README/tracking收口，全部任务分支/worktree/Role Session已回收；router/process、SSH invalidation/event-source和其他CRUD仍未实现。
 - PM02 `C01-F61` 已通过 PR #126 以 merge commit `5b7f571219143f7dc7d93d1cd9d8b40508b90025` 合入 `main`：caller-owned DB + 既有 TxRunner上验证 exact ID、一次 WithTx/一次参数化 DELETE、RowsAffected-zero not-found、target-only close/reopen persistence与begin/delete/commit cause/rollback边界。首审唯一 Standards docs-truth finding由同一Worker纯文档修复，terminal Standards/Spec 0/0；Supervisor exact-head只执行四路径/契约/gofmt/diff-check与单次 focused `TestCredentialRepositoryDelete`，合并后同一最小测试通过。Issue #125关闭，PR #127完成PM README/tracking收口，全部任务分支/worktree/Role Session已回收。C04-F03/CREDENTIAL_IN_USE/reference lookup/C02-F75未实现或伪造。
 - PM02 `C04-F03` 已通过 PR #156 以 merge commit `bbe16648066c3ddc1bd55420f216a2766a12edb9` 合入 `main`：valid path精确一次调用现有 C01-F61 repository Delete并返回最小 `DeleteReport{ID}`；仅 repository `CodeConflict` 映射为 service `CREDENTIAL_IN_USE` 且保留 repository/driver cause，其余 repository error exact identity passthrough，invalid/dependency不调用repository。PM terminal Standards/Spec 0/0；Supervisor fixed-head只读两轴审查发现的唯一 docs权属P2由同一Worker单行修复，final gate与合并后单次 focused `TestCredentialDeleter`通过。Issue #155关闭，PR #157完成PM02 docs closeout，Worker/PM Sessions、worktrees及本地/远端任务分支均已归档或回收；未启动C02-F75/HTTP/router/process/SSH或相邻Function。
+- PM02 `C02-F75` 已通过 PR #162 以 merge commit `d4555de64bea562e2d150562bd86273a5a7edd02` 合入 `main`：canonical bodyless `DELETE /api/v1/credentials/{id}` 只读取 exact `r.PathValue("id")`/request context并精确一次调用C04-F03，success/error经既有context-aware C02-F03 serializer与typed `DeleteReport` envelope，service/writer双cause沿用`joinErrors`；不读取body/query、不访问repository/SQLite、不重复`CREDENTIAL_IN_USE`分类。PM terminal Standards/Spec 0/0；Supervisor exact-head与合并后focused `TestHandleDeleteCredential`分别PASS。Issue #161关闭，PR #163完成PM02 docs closeout，Reviewer/PM/Worker Sessions、worktrees及本地/远端任务分支均已归档或回收；用户可访问REST仍受C02-F01 router/process composition阻塞。
 
 完整结论见 `docs/core/READINESS.md`。
 
 ## 下一步
 
-1. C04-F03已由PR #156/#157完成产品实现和closeout；当前仅有本次 C02-F75 Reviewer active，无Active PM/Worker。Reviewer issue #159 已裁决 canonical bodyless DELETE 与 active DecodeJSON edge 的真实冲突：删除 C02-F75→C02-F02，保留 C04-F03/C02-F03。docs/catalog PR 合并并结束 Reviewer lifecycle 后，创建新的唯一正式PM02并由PM创建唯一Worker；
+1. C02-F75已由PR #160/#162/#163完成合同、产品实现和closeout；当前无Active Reviewer/PM/Worker。下一条真实主链依赖是C02-F01 router/Controller process composition；新Supervisor必须先核对其冻结合同、现有router/process边、ownership与focused tests，只有出现真实合同冲突才创建阶段性Reviewer，不得直接把isolated handler完成宣称为用户可访问REST闭环；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
 5. 活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。正式 Role 必须是独立可见、可恢复的新 Codex Session，Subagent 不得冒充 Role 或绕过总数、PM 数或 Active Worker 上限；
 6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
-7. C04-F03 已提供 service `CREDENTIAL_IN_USE` 与 `DeleteReport{ID}`；未来 C02-F75 只能作为 HTTP adapter 消费该 service，不得重新访问 repository、重复 in-use/SQLite 分类、吞并 router/process 或其他 Function。
+7. C02-F75 已作为 isolated HTTP adapter 消费 C04-F03；后续C02-F01只能负责既有handler的router/process composition，不得重复repository/service/error分类、扩张SSH/event wiring或吞并其他Function。
 8. C01-F06 同时提供PM02 nodes `Definitions()`但不接管PM00 app composition；provider合入后由PM00 C00-F03显式追加到`RunControllerMigrations`，不得用全局registry/`init()`或只在测试中迁移来声称production table已接入。
 
 ## 真实未完成项
