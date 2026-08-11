@@ -101,6 +101,29 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- C01-F07 `NodeRepo.Get(ctx,nodeID)` 已完成同一 Worker remediation：Function
+  Issue [#190](https://github.com/wcyws/xui/issues/190)，唯一产品分支
+  `pm02/c01-f07-node-repo-get`，PM Session
+  `019ff092-3645-7e81-a850-a0f81ac24f4c`；正式 Worker Session
+  `019ff095-975d-7dd3-9f8c-2a3ca13ceb82` 已由 PM02 接受后归档且不在 Active
+  list；当前无 Active PM02/Worker。Ready PR
+  [#191](https://github.com/wcyws/xui/pull/191) 当前 remediation product
+  head 为 `4cd758008a7895539c53cfc66baef7d1b852a8c6`。focused
+  `go test ./internal/controller/store/nodes -run '^TestRepositoryGet$' -count=1`
+  已 PASS，touched Go 已 gofmt，`git diff --check` 已 PASS。冻结范围为
+  caller-owned migrated DB 上 exact-ID 固定七列只读、`NODE_REPO_GET`/not-found/
+  cause、UTC timestamp 与 focused close/reopen proof；禁止 Tx/迁移/DB lifecycle/
+  write/credential/SSH/pool/trust/telemetry/service/HTTP/相邻 CRUD/C05-F02
+  扩张。PM terminal product review 已在 fixed product-equivalent head
+  `e425676528a4bd78300abfa6ab2a40d0b7eb0249` ACCEPT：Standards 0 findings、
+  Spec 0 findings；PM fresh `go test ./internal/controller/store/nodes -run
+  '^TestRepositoryGet$' -count=1` PASS (`0.046s`)，`gofmt -l` empty，
+  base-to-head `git diff --check` PASS，allowed paths exact 为 PM02 README、
+  Worker note、`get.go`、`get_test.go`，branch/remote/PR alignment clean。
+  本次 acceptance-document sync 仅 docs-only；sync 后 authoritative final PR
+  head 以 live PR metadata 为准。C05-F02 的 trust 与 pool/context/lifecycle
+  blockers 保持不变。详见
+  [`workers/c01-f07-node-repo-get-190.md`](workers/c01-f07-node-repo-get-190.md)。
 - C05-F02 dependency review：Issue [#188](https://github.com/wcyws/xui/issues/188)
   已确认 active graph 缺少 `C05-F02→C01-F07`。下一唯一实现切片是 PM02
   `C01-F07 NodeRepo.Get(ctx, nodeID)`：caller-owned migrated DB 上 exact-ID 固定七列只读，
