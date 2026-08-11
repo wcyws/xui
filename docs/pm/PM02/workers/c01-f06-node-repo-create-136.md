@@ -40,6 +40,12 @@ PM task/session/worktree/baseline：`019feea3-00e4-7771-9cc8-25fb1c395309`；`/r
 - `ca4214a` 是 product GREEN 后追加的 post-GREEN characterization batch（missing credential、duplicate、begin/insert/commit rollback/cause）；不能作为严格 RED chronology 声明。
 - PM correction 后继续拆分为独立 post-GREEN evidence commits：`8f4e76e` validation/dependency characterization；`92dd368` disabled-FK characterization。两者均未制造 product-code churn，不能作为严格 RED chronology 声明。
 
+### PM first fixed-head review and remediation
+
+- PM02 formal fixed-head review at `e3e97c9e11568be1872fdf66c0746e620035af2f`：Standards `1` actionable、Spec `0`。唯一 finding 是 migration test 中 bespoke `containsFold` → `stringFold` → `lower` helper，应遵循 sibling migration style 使用标准库 `strings.Contains`。
+- Same-branch narrow remediation product/test commit：`3970e742af43bd110ef2cc7c6c2dee01bba14e78`。只修改 `migrations/controller/nodes/migrations_test.go`，删除三个 helper、加入 `strings.Contains`；未改 product code、测试案例、scope 或 migration behavior。
+- `3970e74` 是既有 GREEN 后的 review remediation，不是新的 RED→GREEN slice；本轮没有新增测试案例，也没有 broad gate。PM terminal fixed-head re-review pending。
+
 ### Fresh evidence
 
 - `gofmt -l internal/controller/nodes/types.go internal/controller/store/nodes/repository.go internal/controller/store/nodes/repository_test.go migrations/controller/nodes/migrations.go migrations/controller/nodes/migrations_test.go`：empty。
