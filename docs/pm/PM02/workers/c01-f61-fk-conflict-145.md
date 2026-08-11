@@ -29,7 +29,7 @@ The merged authoritative contract is [`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RES
 
 After the PM's previous handoff, Supervisor observed PM Session `019fef0a-2296-7003-82d3-c2762625d89f` as `idle` and marked the chain `RED`. The same PM Session later resumed, Supervisor merged PR #151 as main `518af63e7e2a57bd58f4fdead4cbbe79f7856f4c`, and PM re-accepted this exact Worker Session as independently visible, resumable, and live `active`; implementation authorization is now under the merged 1811 contract.
 
-Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` supplied the merged contract through PR #151; this Worker did not create a second branch or Worker Session. The sole product PR is [#152](https://github.com/wcyws/xui/pull/152), OPEN, Ready, mergeable, and unmerged; the product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`, and the Worker does not merge it.
+Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` supplied the merged contract through PR #151; this Worker did not create a second branch or Worker Session. The sole product PR is [#152](https://github.com/wcyws/xui/pull/152), OPEN, Ready/non-draft, unmerged, with GitHub mergeability currently `UNKNOWN`; the product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`, and the Worker does not merge it.
 
 ## Goal
 
@@ -65,7 +65,7 @@ The focused suite must prove:
 - existing missing credential remains not-found;
 - current success, validation, dependency, transaction and diagnostics behavior remains intact.
 
-Final focused result: `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` PASS (`0.035s`). Delivery commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`; sole product PR is [#152](https://github.com/wcyws/xui/pull/152), base `main`, head `pm02/c01-f61-fk-conflict`, OPEN/Ready/mergeable/unmerged.
+Final focused result: `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` PASS (`0.035s`). Product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`; sole product PR is [#152](https://github.com/wcyws/xui/pull/152), base `main`, head `pm02/c01-f61-fk-conflict`, OPEN/Ready/non-draft/unmerged, GitHub mergeability currently `UNKNOWN`.
 
 Also run `gofmt` on touched Go files, `git diff --check`, exact allowed-path audit, and local/remote/PR head equality checks. Do not run full repository, race, vet, security, catalog, source, coverage or repetition gates.
 
