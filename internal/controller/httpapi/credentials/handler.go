@@ -18,10 +18,12 @@ const (
 	eventCredentialList   = "API_CREDENTIAL_LIST"
 	eventCredentialCreate = "API_CREDENTIAL_CREATE"
 	eventCredentialUpdate = "API_CREDENTIAL_UPDATE"
+	eventCredentialDelete = "API_CREDENTIAL_DELETE"
 	operationGet          = "httpapi.credentials.HandleGetCredential"
 	operationList         = "httpapi.credentials.HandleListCredentials"
 	operationCreate       = "httpapi.credentials.HandleCreateCredential"
 	operationUpdate       = "httpapi.credentials.HandleUpdateCredential"
+	operationDelete       = "httpapi.credentials.HandleDeleteCredential"
 )
 
 // CredentialReader is the narrow C04-F08 seam consumed by this handler. The
@@ -52,6 +54,13 @@ type CredentialUpdater interface {
 	UpdateCredential(context.Context, string, domaincredentials.CredentialUpdatePatch) (domaincredentials.CredentialView, error)
 }
 
+// CredentialDeleter is the narrow C04-F03 seam consumed by the delete
+// handler. The HTTP adapter passes the path ID through unchanged and never
+// accesses persistence details or classifies service errors.
+type CredentialDeleter interface {
+	DeleteCredential(context.Context, string) (domaincredentials.DeleteReport, error)
+}
+
 // CreateCredentialRequest is the complete HTTP body contract for C02-F72. The
 // service owns identity and timestamps; neither is accepted as request data.
 type CreateCredentialRequest struct {
@@ -73,7 +82,7 @@ type UpdateCredentialRequest struct {
 }
 
 // Handler serves the credential HTTP endpoints owned by this package. The
-// current slices expose C02-F71, C02-F72, C02-F73, and C02-F74 through their
+// current slices expose C02-F71, C02-F72, C02-F73, C02-F74, and C02-F75 through their
 // respective constructors and methods. Dependencies are caller-owned and
 // checked at request time so nil and typed-nil values cannot panic the
 // transport boundary.
@@ -82,9 +91,11 @@ type Handler struct {
 	listReader  CredentialListReader
 	creator     CredentialCreator
 	updater     CredentialUpdater
+	deleter     CredentialDeleter
 	serveList   bool
 	serveCreate bool
 	serveUpdate bool
+	serveDelete bool
 }
 
 // NewHandler binds the existing C04-F08 credential reader. It does not open a
@@ -111,6 +122,12 @@ func NewUpdateHandler(updater CredentialUpdater) *Handler {
 	return &Handler{updater: updater, serveUpdate: true}
 }
 
+// NewDeleteHandler binds the existing C04-F03 credential deleter. It does not
+// open a database, create a repository, or register a route.
+func NewDeleteHandler(deleter CredentialDeleter) *Handler {
+	return &Handler{deleter: deleter, serveDelete: true}
+}
+
 // ServeHTTP makes Handler usable as a standard library http.Handler. Callers
 // that need to observe reader or response-writer failures should invoke the
 // matching Handle method directly; ServeHTTP has no error return in the
@@ -118,6 +135,10 @@ func NewUpdateHandler(updater CredentialUpdater) *Handler {
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if h != nil && h.serveUpdate {
 		_ = h.HandleUpdateCredential(w, r)
+		return
+	}
+	if h != nil && h.serveDelete {
+		_ = h.HandleDeleteCredential(w, r)
 		return
 	}
 	if h != nil && h.serveCreate {
@@ -289,6 +310,36 @@ func (h *Handler) HandleUpdateCredential(w http.ResponseWriter, r *http.Request)
 	return common.WriteAPIResultContext(w, ctx, result.Ok(view))
 }
 
+// HandleDeleteCredential implements C02-F75 for the bodyless canonical route
+// DELETE /api/v1/credentials/{id}. The only logical input is the exact Go
+// 1.25 path value r.PathValue("id"); request bodies, query parameters, and
+// fallback ID sources are never inspected. The C04-F03 deleter receives the
+// exact request context and path ID once, and both success and failure use the
+// shared PM00 context-aware serializer with a typed DeleteReport envelope.
+func (h *Handler) HandleDeleteCredential(w http.ResponseWriter, r *http.Request) error {
+	if isNilLike(w) {
+		return errors.New("credential HTTP response writer is unavailable")
+	}
+	if r == nil {
+		return errors.New("credential HTTP request is unavailable")
+	}
+
+	ctx := r.Context()
+	credentialID := r.PathValue("id")
+	if h == nil || isNilLike(h.deleter) {
+		dependencyErr := credentialDeleteHandlerError(credentialID)
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.DeleteReport](dependencyErr))
+		return joinErrors(dependencyErr, writeErr)
+	}
+
+	report, deleteErr := h.deleter.DeleteCredential(ctx, credentialID)
+	if deleteErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaincredentials.DeleteReport](deleteErr))
+		return joinErrors(deleteErr, writeErr)
+	}
+	return common.WriteAPIResultContext(w, ctx, result.Ok(report))
+}
+
 func credentialHandlerError(code derrors.Code, message, phase, credentialID string) error {
 	return derrors.New(code, message).
 		WithOp(operationGet).
@@ -323,6 +374,16 @@ func credentialUpdateHandlerError() error {
 		WithContext(
 			"event", eventCredentialUpdate,
 			"phase", "dependencies",
+		)
+}
+
+func credentialDeleteHandlerError(credentialID string) error {
+	return derrors.New(derrors.CodeUnavailable, "credential delete HTTP handler is unavailable").
+		WithOp(operationDelete).
+		WithContext(
+			"event", eventCredentialDelete,
+			"phase", "dependencies",
+			"credential_id", credentialID,
 		)
 }
 

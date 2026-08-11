@@ -5,8 +5,8 @@
 - PM tracking: [#38](https://github.com/wcyws/xui/issues/38)
 - Branch: `pm02/c02-f75-delete-credential`
 - Baseline: `e2146a6cd98337fb79f89425885897a98ac60339`
-- Formal Worker Session: pending creation
-- Status: startup note ready; no product implementation yet
+- Formal Worker Session: `019fefa7-bcad-7990-8e15-51ec07dd8597`
+- Status: implementation and focused verification complete; commit and Ready PR handoff pending
 
 ## Goal and direct flow
 
@@ -69,5 +69,19 @@ credential REST route remains blocked by C02-F01 router/process composition.
 
 ## Handoff evidence
 
-Pending Worker startup acceptance, implementation, focused verification, PR,
-and PM fixed-head review.
+- Startup accepted by PM in the existing Worker worktree on branch
+  `pm02/c02-f75-delete-credential`, with baseline `ddbdd80950640faa69d82c013917badb36c437bd`
+  descending from `e2146a6cd98337fb79f89425885897a98ac60339`.
+- Product changes are limited to `internal/controller/httpapi/credentials/handler.go`
+  and `internal/controller/httpapi/credentials/handler_test.go`.
+- The handler adds the narrow C04-F03 deleter seam and canonical bodyless delete
+  flow; tests cover body unread, exact path/context delegation and typed report,
+  nil/typed-nil diagnostics, unchanged `CREDENTIAL_IN_USE` service identity/cause,
+  and service-plus-writer dual causes.
+- Focused verification: `go test ./internal/controller/httpapi/credentials -run '^TestHandleDeleteCredential' -count=1`
+  — PASS (exit 0, `0.005s`). Post-test `git diff --check` — PASS.
+- No repository/FK integration, generic stream/replay matrix, full/race/vet/security/
+  coverage/governance gate, router/process, or next Function work was performed.
+- Commit, push, Ready non-draft PR linked to #161 and #38, and PM fixed-head review
+  remain pending. The user-visible credential REST route remains blocked by C02-F01
+  router/process composition.
