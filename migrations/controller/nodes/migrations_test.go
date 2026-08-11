@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
@@ -44,7 +45,7 @@ func TestDefinitionsCreateNodesMigration(t *testing.T) {
 		"ON UPDATE RESTRICT",
 		"ON DELETE RESTRICT",
 	} {
-		if !containsFold(tableSQL, fragment) {
+		if !strings.Contains(tableSQL, fragment) {
 			t.Fatalf("nodes schema = %q, missing %q", tableSQL, fragment)
 		}
 	}
@@ -69,32 +70,4 @@ func openMigrationDB(t *testing.T) *sql.DB {
 		t.Fatalf("db.Ping() error = %v", err)
 	}
 	return db
-}
-
-func containsFold(value, fragment string) bool {
-	return len(value) >= len(fragment) &&
-		stringFold(value, fragment)
-}
-
-func stringFold(value, fragment string) bool {
-	for i := 0; i+len(fragment) <= len(value); i++ {
-		match := true
-		for j := range fragment {
-			if lower(value[i+j]) != lower(fragment[j]) {
-				match = false
-				break
-			}
-		}
-		if match {
-			return true
-		}
-	}
-	return false
-}
-
-func lower(value byte) byte {
-	if value >= 'A' && value <= 'Z' {
-		return value + ('a' - 'A')
-	}
-	return value
 }
