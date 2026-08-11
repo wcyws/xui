@@ -6,13 +6,23 @@
 - PM tracking: [#38](https://github.com/wcyws/xui/issues/38)
 - Baseline: `origin/main@c97a0c0c9818cc3176b8cf29f6dd60adf0853cd4`
 - Branch: `pm02/c01-f61-fk-conflict`
-- Formal Worker Session: replacement pending startup acceptance; fixed `gpt-5.6-luna / max`, full access, isolated worktree
+- Formal Worker Session: `019fef0d-6d49-70b3-898f-1d1d58a01d74`, startup accepted; creator-side request fixed `gpt-5.6-luna / max`, full access, isolated worktree
 
 ## Worker lifecycle recovery
 
 The first Worker lifecycle is `RED/closed`. On 2026-08-11 the live formal Session list showed only the Supervisor and replacement PM02 Session; the old Worker Session was not visible or resumable. Its exact Session ID and terminal prompt-conflict payload could not be recovered, so this is an explicit evidence gap and must not be invented. The dirty worktree, branch, and uncommitted files are preservation evidence only and do not establish an Active Worker.
 
-PM recovery keeps issue #145, branch `pm02/c01-f61-fk-conflict`, and one future PR. The two uncommitted paths were preserved without reading, testing, or committing their implementation as stash commit `eb3c557920e4f686e68550f7567b78eca865d0a2` (`pm02-c01-f61-worker-recovery-2026-08-11`); the old worktree lifecycle can now be retired. Only one fresh formal Worker Session that is independently visible, resumable, `active`, `gpt-5.6-luna / max`, and full access may resume that stash. Its exact Session ID, cwd/worktree, access, and baseline must be recorded here and in tracking #38/#145 after startup acceptance.
+PM recovery keeps issue #145, branch `pm02/c01-f61-fk-conflict`, and one future PR. The two uncommitted paths were preserved without reading, testing, or committing their implementation as stash commit `eb3c557920e4f686e68550f7567b78eca865d0a2` (`pm02-c01-f61-worker-recovery-2026-08-11`); the old worktree lifecycle can now be retired. The replacement formal Worker Session is independently visible, resumable, `active`, `gpt-5.6-luna / max`, and full access; its exact startup and blocker evidence are recorded below.
+
+## Accepted replacement startup and blocker
+
+The replacement Worker Session `019fef0d-6d49-70b3-898f-1d1d58a01d74` was accepted by PM02 as independently visible, resumable, and live `active`. The creator-side successful `create_thread` request is authoritative for `gpt-5.6-luna / max`; Worker runtime introspection exposed `model=null`, `reasoning_effort=null`, and `effort=null`, which is recorded as an evidence-surface gap rather than a conflicting model claim. It has `danger-full-access` with unrestricted filesystem access, runs as `uid=0(root)`, and uses cwd/worktree `/root/.codex/worktrees/00bb/xui`.
+
+The accepted startup was detached HEAD `4625f455ef4e4ea4c1c4a017285a970f97f31b11`, with `origin/main=5f3554ab4c6193e3ec7a30ab6820f34b66b31697`; detached status is expected for this product worktree. The task baseline recorded by issue #145 remains `origin/main@c97a0c0c9818cc3176b8cf29f6dd60adf0853cd4`. The same target branch is preserved through explicit `HEAD:pm02/c01-f61-fk-conflict` pushes; no second branch is created.
+
+After restoring the preserved stash, the exact real `2001/create_ssh_credentials` plus `2002/create_nodes` path was run with the production `nodes.credential_id TEXT NOT NULL REFERENCES ssh_credentials(id) ON DELETE RESTRICT` schema. The exact focused command `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` failed: the referenced-delete test observed the original modernc `*sqlite.Error` with `Code()==1811` and message `constraint failed: FOREIGN KEY constraint failed (1811)`, not the issue contract's `787`. The restored code currently classifies `787` only and does not classify `1811`.
+
+All exploratory PRAGMA/deferred-FK and diagnostic-message changes were reverted. The restored implementation remains only as dirty, unstaged working-tree content in `delete.go` and `delete_test.go`; it has no implementation commit, push, or PR. The Worker is waiting for a Supervisor contract decision. Recovery options are either a formal contract correction to the observed production code path or fresh evidence that the production path emits `787`; no code broadening, schema change, synthetic error, or deferred test path is authorized meanwhile.
 
 ## Goal
 
