@@ -118,10 +118,10 @@ ownership 合同，不能用 insecure default、隐藏 map 或 fake provider 绕
 ## 当前状态
 
 - 状态：C05-F01 已合并到 `main`；accepted head `030848e77fc27a710bf9627eccd5312198ff8890`，merge commit `b07575281965d76ee546663eb0b81b2e710101c4`，Issue #184 closed，Worker archived/no Active Worker，远端产品分支已删除，merged-main focused test PASS（`ok ... 0.241s`）
-- 当前任务：`pm03/c05-f01-closeout` docs-only post-merge closeout；不启动 Worker 或下一 Function
+- 当前任务：`pm03/c05-f01-closeout` / docs-only closeout PR [#186](https://github.com/wcyws/xui/pull/186)；不启动 Worker 或下一 Function
 - 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier, staged DomainErrors, caller-owned idempotent Close
 - 阻塞/待协作：C05-F01 无遗留 blocker；C05-F02 仍缺 production Node endpoint、CredentialRef、host-key trust source 与 pool integration contract
-- 生命周期：等待 Supervisor 合并 docs-only closeout PR，并由 Supervisor 完成 PM/worktree/local-branch cleanup
+- 生命周期：等待 Supervisor 合并 docs-only closeout PR #186，并由 Supervisor 完成 PM/worktree/local-branch cleanup
 
 ## C05-F01 Worker handoff — Issue #184
 

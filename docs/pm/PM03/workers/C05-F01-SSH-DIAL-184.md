@@ -85,6 +85,11 @@ Node endpoint, CredentialRef, host-key trust source, and pool ownership contract
 Supervisor owns the docs-only closeout PR merge and final PM/worktree/local-branch
 cleanup.
 
+Post-merge durable closeout is tracked by docs-only PR
+[#186](https://github.com/wcyws/xui/pull/186); it starts from merged main
+`b07575281965d76ee546663eb0b81b2e710101c4` and changes only this note and the
+PM03 README. Supervisor owns its merge and final lifecycle cleanup.
+
 ## Final evidence
 
 - `go test -count=1 ./internal/controller/sshtransport`: pass
