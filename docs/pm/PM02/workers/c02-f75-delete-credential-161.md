@@ -6,7 +6,7 @@
 - Branch: `pm02/c02-f75-delete-credential`
 - Baseline: `e2146a6cd98337fb79f89425885897a98ac60339`
 - Formal Worker Session: `019fefa7-bcad-7990-8e15-51ec07dd8597`
-- Status: implementation, focused verification, commit, push, terminal PM review, and Ready PR handoff complete; Worker Session archived
+- Status: merged and post-merge verified; Worker Session archived; no Active Worker
 
 ## Goal and direct flow
 
@@ -83,15 +83,20 @@ credential REST route remains blocked by C02-F01 router/process composition.
 - No repository/FK integration, generic stream/replay matrix, full/race/vet/security/
   coverage/governance gate, router/process, or next Function work was performed.
 - Product commit: `cb89c9e94bf5424bf1e45cb05841282e945a6726`.
-- Ready PR: [#162](https://github.com/wcyws/xui/pull/162), OPEN, non-draft, CLEAN,
-  base `main`, linked with `Closes #161` and `Refs #38`.
+- Product PR [#162](https://github.com/wcyws/xui/pull/162) exact head
+  `5ff4bc638d68e40d79080c7c69cf3b5decc1ce13` was merged to `main` as
+  `d4555de64bea562e2d150562bd86273a5a7edd02`; issue
+  [#161](https://github.com/wcyws/xui/issues/161) is CLOSED.
 - PM terminal docs-truth re-review after same-PR remediation commit
   `9a4aa8d643e01b975abd8104128e3f68fd7bee7e`: Standards 0 / Spec 0.
   Product-equivalent focused PASS remains from `b3a59008d6649b7f0fe5e43a0d792d874c3d6a1f`;
-  product tests are not rerun.
+  PM did not rerun product tests after the pre-merge docs-only sync.
 - Same-PR remediation commit `9a4aa8d643e01b975abd8104128e3f68fd7bee7e` is
   complete. PM terminal acceptance changes only PM02 lifecycle/handoff truth and
-  this Worker note; PR #162 remains Ready/open/non-draft/CLEAN, and final delivery
-  exact head is recorded by live PR metadata. Worker Session
-  `019fefa7-bcad-7990-8e15-51ec07dd8597` is archived. The user-visible credential
-  REST route remains blocked by C02-F01 router/process composition.
+  this Worker note. Supervisor independently ran the focused handler command on
+  exact merged `main@d4555de64bea562e2d150562bd86273a5a7edd02`: PASS
+  (`0.004s`). The remote and local product branches are deleted; Worker Session
+  `019fefa7-bcad-7990-8e15-51ec07dd8597` is archived and there is no Active
+  Worker. No product test was rerun during docs-only closeout, and no next
+  Function started. The isolated handler is complete; the user-visible
+  credential REST route remains blocked by C02-F01 router/process composition.
