@@ -131,10 +131,11 @@ HOME/CODEX_HOME/auth/quota；当前 `wcyws` 身份必须保持独立状态。
 
 基线为 `HEAD == origin/main ==
 66e709fab6cb96c0bfcc66a2bceb8793947bd087`，实现分支唯一为
-`pm03/c05-f01-ssh-dial-184`。GitHub Function Issue 为
+`pm03/c05-f01-ssh-dial-184`。实现提交为
+`0cc4eab155ea133d3256ce5f60e8198803510aa7`。GitHub Function Issue 为
 [#184](https://github.com/wcyws/xui/issues/184)，冻结合同与 Reviewer 记录为
 [#181](https://github.com/wcyws/xui/issues/181)；本分支将只对应一个 Ready
-non-draft PR（PR 号在创建后补入本节和 Worker note）。
+non-draft PR：[#185](https://github.com/wcyws/xui/pull/185)。
 
 实现路径严格限定为 `internal/controller/sshtransport/**`、`go.mod`、`go.sum`
 及 focused tests；本次没有修改 credentials/errors 契约或任何相邻 PM 路径。

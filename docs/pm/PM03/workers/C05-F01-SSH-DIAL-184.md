@@ -19,8 +19,10 @@
 - Baseline: `HEAD == origin/main ==
   66e709fab6cb96c0bfcc66a2bceb8793947bd087`
 - Branch: `pm03/c05-f01-ssh-dial-184`
-- PR: pending; this branch is reserved for exactly one Ready non-draft PR for
-  Issue #184 and must not be merged by the Worker
+- Implementation commit: `0cc4eab155ea133d3256ce5f60e8198803510aa7`
+- PR: [#185](https://github.com/wcyws/xui/pull/185), Ready/non-draft, with
+  `Closes #184` and Reviewer contract `#181`; this branch has exactly this one
+  PR and must not be merged by the Worker
 
 The startup audit found no competing C05-F01 Worker, branch, PR, or issue;
 there was no existing `internal/controller/sshtransport` package and no
@@ -63,7 +65,18 @@ The Worker owns no keepalive, pool, C05-F02/C05-F04, Run, SFTP, bootstrap,
 real-host infrastructure, C22/NodeSnapshot, cmd/config/static SPA, adjacent
 CRUD, broad security/testing/governance, Dependabot, or Reference work. After
 the focused verification and one-branch push, PM03 should review this exact
-slice, confirm the final PR link below, and hand it to Supervisor for the
-normal merge decision.
+slice and hand [PR #185](https://github.com/wcyws/xui/pull/185) to Supervisor for
+the normal merge decision.
 
-Final evidence, commit, and PR metadata are appended here before Worker exit.
+## Final evidence
+
+- `go test -count=1 ./internal/controller/sshtransport`: pass
+- `gofmt -l` on `dial.go`, `dial_test.go`, and `dial_external_test.go`: no output
+- `git diff --check` and staged diff check: pass
+- exact-path audit: only the allowed SSH transport/tests, `go.mod`/`go.sum`,
+  PM03 README, and this Worker note changed
+- secret-free diagnostic audit: no logging/printing calls and no username,
+  password, private key, signer, server key bytes, or complete AuthMaterial in
+  diagnostics
+- PR template inspected at `.github/pull_request_template.md`; exactly one
+  Ready non-draft PR opened at [#185](https://github.com/wcyws/xui/pull/185)
