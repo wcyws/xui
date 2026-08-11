@@ -4,7 +4,7 @@
 - Worker issue: [#190](https://github.com/wcyws/xui/issues/190)
 - PM tracking: [#38](https://github.com/wcyws/xui/issues/38)
 - PM Session: `019ff092-3645-7e81-a850-a0f81ac24f4c`
-- Worker Session: pending startup acceptance
+- Worker Session: `019ff095-975d-7dd3-9f8c-2a3ca13ceb82`
 - Branch: `pm02/c01-f07-node-repo-get`
 - Baseline: `a74f5fe65c99681d6318874ab8177da46062ef3d`
 
@@ -59,9 +59,24 @@ allowed unless a concrete focused blocker is first returned to PM02.
 
 ## Status
 
-PM startup gate and live uniqueness passed. The Function Issue and sole product
-branch exist. Formal Worker creation and independent startup acceptance are
-next; implementation has not started.
+PM startup gate and live uniqueness passed. Formal Worker startup was accepted
+GREEN in Session `019ff095-975d-7dd3-9f8c-2a3ca13ceb82` with
+`gpt-5.6-luna / max`, `wcyws`, and the isolated clean worktree at the required
+baseline. The sole product branch `pm02/c01-f07-node-repo-get` is attached and
+clean. Implementation and focused proof pass. The intentional implementation
+commit is the current pushed HEAD on the sole product branch, and Ready PR #191
+is open at
+https://github.com/wcyws/xui/pull/191.
+
+Focused evidence so far:
+
+- `gofmt -w internal/controller/store/nodes/get.go internal/controller/store/nodes/get_test.go`
+- `go test ./internal/controller/store/nodes -run '^TestRepositoryGet$' -count=1` — PASS
+- `git diff --check` — PASS
+- Product paths are limited to `internal/controller/store/nodes/get.go`,
+  `internal/controller/store/nodes/get_test.go`, and this Worker note.
+- PR #191 is open, non-draft, targets `main`, and carries `Closes #190` plus
+  `Refs #38`.
 
 The C05-F02 blockers remain intact after this leaf: concrete PM02-owned
 host-key trust persistence plus PM03 health/keepalive/context ownership,
