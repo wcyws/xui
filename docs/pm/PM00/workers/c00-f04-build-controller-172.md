@@ -32,7 +32,18 @@ C00-F01, event wiring, adjacent CRUD, security/governance, or broad tests.
 ## Evidence
 
 - RED: not run; the verified baseline did not contain the C00-F04 target files.
-- GREEN: `go test ./internal/controller/app -run ^TestBuildController -count=1` -> `ok github.com/wcyws/xui/internal/controller/app 0.016s`.
+- GREEN: `go test ./internal/controller/app -run ^TestBuildController -count=1` -> `ok github.com/wcyws/xui/internal/controller/app 0.019s`.
 - Required focused command: `go test ./internal/controller/app -run ^TestBuildController -count=1`.
 - Formatting/checks: `gofmt` completed for both changed Go files; `git diff --check` PASS; exact allowed-path audit PASS for the three paths above.
-- Commit/PR: pending; one PR will link Issues #172 and #17 and hand off to PM09 C22-F01.
+- Implementation commit: `97b4d6e5d822525e81b3d73a51303538d13e2bbc`.
+- PR: [#173](https://github.com/wcyws/xui/pull/173), titled `[PM00][C00-F04] build minimal real Controller composition`; branch is pushed and the PR references #172 and #17 without closing either.
+
+## Review and handoff
+
+- Read-only Standards review: 0 hard findings. The only noted judgement calls were
+  package-local `isNilLike` duplication and a test-only fixture clump; both remain
+  within the exact minimal scope.
+- Read-only Spec review: 0 missing, scope-creep, or wrong-behavior findings.
+- Handoff: PM00 may accept C00-F04; the next real provider belongs to PM09 C22-F01.
+  C00-F05 remains out of this PR and blocked until both slices are available.
+- No merge or issue closure was performed by this Worker.
