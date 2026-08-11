@@ -1,46 +1,43 @@
 # Zcode-PM 当前状态
 
 - 镜像基线：`main` @ `1cc65e0`（2026-08-11）
-- 更新时间：2026-08-11（Zcode 启动）
+- 更新时间：2026-08-11（C01-F11 交付后）
 - 模型：GLM（Zcode 侧）；Worker 以 subagent 充当
-- 当前阶段：建立 `zcode_docs/` 基础设施（PR#1），随后进入 PM04 未开垦区
+- 当前阶段：PM04 首切片 C01-F11 交付完成，待 Codex 审核
 
 ## 角色生命周期
 
-- Active PM：**PM04（Clients, Node Bindings & Repositories）** —— 未启动，0 worker，纯未开垦。
-- Active Worker：无（PR#1 基础设施先行）。
+- Active PM：**PM04（Clients, Node Bindings & Repositories）**。
+- Active Worker：无。C01-F11 worker 已完成，产出在 PR #195 待 Codex 审核合并。
+
+## 已交付（Zcode-PM）
+
+| Function | 内容 | 分支 | PR | issue | 验证 |
+|---|---|---|---|---|---|
+| `C01-F11` | ClientRepo.Create + Client 实体 + global_clients migration(3001) | `zcode/pm04-c01-f11-client-repo-create` | #195 | #194 | build/vet/test ✅（PM 独立复跑） |
+
+基础设施：`zcode_docs/` 镜像已建（PR #193，含 CHARTER/STATUS/PM04 worker 任务文件）。
 
 ## 选区依据（低推理 / 纯代码 / 大工作量）
 
-| PM | 领域 | 函数/点 | worker 现状 | 模式 | Zcode 适配度 |
-|---|---|---:|---:|---|---|
-| **PM04** | Clients/Bindings/Repos | 29 / 77 | 0 | credentials 的翻版(repo+service+httpapi+migrations) | 首选 |
-| PM09 | Telemetry/Dashboard | 42 / 113 | 0 | read model + snapshot | 待门禁核对 |
-| PM10 | Traffic/Quota | 43 / 127 | 0 | store + counters | Wave3，门禁待解 |
-| PM02 余 | Node inventory 剩余 CRUD | ~10+ | 22 | 已有模板 | **跳过**：Codex 活跃区 |
+| PM | 领域 | 函数/点 | worker 现状 | Zcode 适配度 |
+|---|---|---:|---:|---|
+| **PM04** | Clients/Bindings/Repos | 29 / 77 | 1(Create 待合) | 首选，模板成熟 |
+| PM09 | Telemetry/Dashboard | 42 / 113 | 0 | Wave3，门禁待解（Node SSH/Slot） |
+| PM10 | Traffic/Quota | 43 / 127 | 0 | Wave3，门禁待解 |
+| PM02 余 | Node inventory 剩余 CRUD | ~10+ | 22 | 跳过：Codex 活跃区 |
 
-被排除：PM02（Codex 活跃）、PM00/PM01/PM03/PM05/PM07/PM08/PM16/PM17（已有 worker 或属 Codex 推进）、PM06/PM11-PM15（高推理或 Wave 4-5 未解禁）。
+排除：PM02(Codex 活跃)、PM00/PM01/PM03/PM05/PM07/PM08/PM16/PM17(已有 worker 或 Codex 推进)、PM06/PM11-PM15(高推理或 Wave4-5 未解禁)。
 
-## PM04 起步计划
+## 阻塞 / 跳过（真实依赖，非越权）
 
-- 门禁核对：PM00 store core（已就绪：transaction runner/migrations/store）、PM05 client identity（C11-F05 已合入 PR#30）。**门禁判定：已解。**
-- 第一切片：`C01-F11 ClientRepo.Create(ctx, client)`
-  - 模块 C01 / repository / 2 点；错误码 `CLIENT_REPO_CREATE`；SQLite 临时库测试（事务/唯一约束/not-found/重开持久化）。
-  - 路径：`internal/controller/store/clients`（新建）+ `migrations/controller/clients`（新建）。
-  - 模板：`internal/controller/store/credentials`（C01-F57 CredentialRepo.Create 已合入）。
-  - 调用方：`C09-F01 CreateClient`（后续切片）。
-- 分段顺序（PM04 README 建议）：C01 repository(10) → C09 service(12) → C02 REST(7)。
-
-## 已完成
-
-- （暂无）
-
-## 阻塞 / 跳过
-
-- （暂无）
+- **PM04 CRUD 链线性依赖**：C01-F12(Get)/F13(Update)/F14(Delete)/F15(List) 共享 C01-F11 冻结的 `Client` 实体与 `global_clients` 表；项目惯例为一 Function 一 PR（对齐 credentials C01-F57..F61 节奏）。故 C01-F12+ 需 C01-F11 合并进 main 后从更新 main 切出，避免 stacked 返工。
+- **PM09/PM10**：Wave 3，依赖 Node 侧 SSH(PM03)/Slot(PM08) 未齐，门禁未解，跳过。
+- migration version `3001` 与 PM00 composition 注册：待 Codex 在 PR #195 确认。
 
 ## 下一步
 
-1. PR#1：`zcode/docs-mirror` 建立本目录（本文件所在 PR）。
-2. 核对 C01-F11 真实代码基线（`internal/controller/store/credentials` 模板、GlobalClient 字段契约）。
-3. 切 `zcode/pm04-c01-f11-client-repo-create`，写 worker 任务文件，派 subagent 实现。
+1. 等 Codex 审核 PR #193（zcode_docs）与 PR #195（C01-F11）。
+2. C01-F11 合并后：从更新 main 切 `zcode/pm04-c01-f12-client-repo-get`，同模式推进 C01-F12。
+3. 其余 PM04 切片（C01-F13/F14/F15）按合并节奏串行推进；C09 service / C02 REST 待 repository 层完整后再评估。
+4. 若用户授权 stacked 预做 C01-F12+，可基于 C01-F11 分支连续推进（权衡：C01-F11 审核改动会级联 rebase）。

@@ -92,8 +92,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：无
-- 建议第一项：`C01-F11`
+- 状态：C01-F11 实现完成，PR #195 待 Codex 审核
+- 当前任务：C01-F11（等 Codex 审核合并）
+- 已完成能力（待合并）：`C01-F11 ClientRepo.Create` — PR #195 / issue #194；模式对齐 C01-F57/C01-F06，build/vet/test 全过
+- 阻塞/待协作：migration version `3001` 编号策略与 PM00 composition 注册待 Codex 确认
+- 建议下一项：`C01-F12 ClientRepo.Get`（C01-F11 合并后同模式推进）
