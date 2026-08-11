@@ -98,8 +98,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：既有 C00-F02 `OpenControllerDB` 的 SQLite FK correction 已启动；Function ID 仍为 C00-F02，不新增 Function/points。production DB 必须在每个 pooled physical connection 启用 `foreign_keys=ON`，并直接证明 separately acquired multiple connections 与 close/reopen 后 `PRAGMA foreign_keys=1`。
-- 当前任务：correction issue [#130](https://github.com/wcyws/xui/issues/130)，branch `codex/pm00-c00-f02-foreign-keys`，exact baseline `origin/main@376ddba6b026b7f9fed503ec2afe43a04f97ef04`；PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放。
-- Active Worker：等待创建唯一正式 gpt-5.6-luna / max Worker task；任务说明见 [`workers/c00-f02-foreign-keys-correction-130.md`](workers/c00-f02-foreign-keys-correction-130.md)。
+- 当前任务：correction issue [#130](https://github.com/wcyws/xui/issues/130)，branch `codex/pm00-c00-f02-foreign-keys`，已按最新 framework merge 重新核验 exact baseline `origin/main@4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7`；PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 保持开放。
+- 当前正式 PM00 task：`019fee87-2fbb-7f22-8f85-7ac00e2693e5`（gpt-5.6-sol / medium），worktree `/root/.codex/worktrees/06ff/xui`；Linux `root`、`HOME=/root`、完全访问、当前 cwd/worktree 与 clean branch baseline 已核验。
+- Active Worker：等待从上述 branch 创建唯一正式 gpt-5.6-luna / max、完全访问、独立可见可恢复 Worker task；任务说明见 [`workers/c00-f02-foreign-keys-correction-130.md`](workers/c00-f02-foreign-keys-correction-130.md)。
 - 已完成能力：共享 result/error、HTTP common、Controller SQLite migration core、DB Health、既有 DB open seam、C00-F03 credentials migration composition，以及统一 transaction runner；历史证据分别保留在对应 Worker note、Issue/PR 与 `core/STATUS.md`，不在当前状态重复展开。
 - 当前验收：保持现有 WAL、per-connection busy timeout、Health、failure cleanup、caller-owned DB lifecycle 和 `APP_DB_OPEN` / `DB_OPEN_FAILED` phase/context/cause 语义；只新增 production per-connection FK policy 与最小直接测试。
 - 未完成能力：Controller process entrypoint/config/build/start、C01 其余 Store/SQLite functions、Credential Get/ResolveAuth、Node endpoint/repository、SSH、Task Engine/Repository、router 与用户可见 REST。
