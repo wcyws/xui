@@ -20,7 +20,7 @@
   66e709fab6cb96c0bfcc66a2bceb8793947bd087`
 - Branch: `pm03/c05-f01-ssh-dial-184`
 - Implementation commit: `0cc4eab155ea133d3256ce5f60e8198803510aa7`
-- Remediation commit: pending; same branch and PR only
+- Remediation commit: `be442d3dbf5e7d98ae9672130f056410f0587ef4`; same branch and PR only
 - PR: [#185](https://github.com/wcyws/xui/pull/185), Ready/non-draft, with
   `Closes #184` and Reviewer contract `#181`; this branch has exactly this one
   PR and must not be merged by the Worker
@@ -82,6 +82,13 @@ to Supervisor as Ready. Supervisor acceptance is not claimed by this Worker.
 - `go test -count=1 ./internal/controller/sshtransport`: pass
 - `gofmt -l` on `dial.go`, `dial_test.go`, and `dial_external_test.go`: no output
 - `git diff --check` and staged diff check: pass
+- fixed-head proof additions: injected `ECONNREFUSED` and timeout-like
+  `net.Error` both classify as `SSH_CONNECT` with preserved causes; stalled
+  handshake proves both `context.DeadlineExceeded` and `context.Canceled` as
+  `SSH_AUTH`; malformed private-key bytes are absent from diagnostics; a real
+  in-process successful dial closes concurrently/repeatedly with stable results
+  while the fake-client test retains exact underlying-close-at-most-once and
+  stable-error proof
 - exact-path audit: only the allowed SSH transport/tests, `go.mod`/`go.sum`,
   PM03 README, and this Worker note changed
 - secret-free diagnostic audit: no logging/printing calls and no username,
