@@ -124,6 +124,146 @@ func TestRepositoryCreateTreatsUnreadableForeignKeysAsUnavailable(t *testing.T) 
 	}
 }
 
+func TestRepositoryCreateReturnsCredentialNotFoundWithoutNode(t *testing.T) {
+	db, _ := openNodeDB(t)
+	defer db.Close()
+	input := nodes.Node{
+		ID:           "node-missing-credential",
+		Alias:        "node",
+		Host:         "example.internal",
+		SSHPort:      22,
+		CredentialID: "credential-missing",
+	}
+	runner := &countingRunner{runner: storecore.NewTransactor(db)}
+	created, err := storenodes.NewRepository(db, runner).Create(context.Background(), input)
+	if !reflect.DeepEqual(created, nodes.Node{}) {
+		t.Fatalf("Create() result = %#v, want zero node", created)
+	}
+	if !errors.Is(err, derrors.ErrNotFound) || !errors.Is(err, sql.ErrNoRows) {
+		t.Fatalf("Create() error = %v, want not-found with sql.ErrNoRows cause", err)
+	}
+	assertPhase(t, err, "credential_lookup")
+	if runner.calls != 1 {
+		t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM nodes WHERE id = ?`, input.ID).Scan(&count); err != nil {
+		t.Fatalf("observe missing-credential node: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("missing-credential node count = %d, want 0", count)
+	}
+}
+
+func TestRepositoryCreateDuplicateDoesNotOverwriteAndReturnsConflict(t *testing.T) {
+	db, _ := openNodeDB(t)
+	defer db.Close()
+	credential := credentials.SSHCredential{
+		ID:              "credential-duplicate",
+		Name:            "primary",
+		Kind:            credentials.CredentialKindPassword,
+		Username:        "root",
+		EncryptedSecret: []byte("opaque-ciphertext"),
+	}
+	if _, err := storecredentials.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), credential); err != nil {
+		t.Fatalf("seed credential: %v", err)
+	}
+	first := nodes.Node{
+		ID:           "node-duplicate",
+		Alias:        "old-alias",
+		Host:         "old.internal",
+		SSHPort:      22,
+		CredentialID: credential.ID,
+	}
+	if _, err := storenodes.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), first); err != nil {
+		t.Fatalf("first Create() error = %v", err)
+	}
+
+	second := first
+	second.Alias = "new-alias"
+	second.Host = "new.internal"
+	second.SSHPort = 2222
+	runner := &countingRunner{runner: storecore.NewTransactor(db)}
+	created, err := storenodes.NewRepository(db, runner).Create(context.Background(), second)
+	if !reflect.DeepEqual(created, nodes.Node{}) {
+		t.Fatalf("duplicate Create() result = %#v, want zero node", created)
+	}
+	if !errors.Is(err, derrors.ErrConflict) {
+		t.Fatalf("duplicate Create() error = %v, want conflict", err)
+	}
+	assertPhase(t, err, "insert")
+	if runner.calls != 1 {
+		t.Fatalf("duplicate WithTx calls = %d, want 1", runner.calls)
+	}
+	var alias, host string
+	var port int
+	if err := db.QueryRow(`SELECT alias, host, ssh_port FROM nodes WHERE id = ?`, first.ID).Scan(&alias, &host, &port); err != nil {
+		t.Fatalf("observe duplicate node: %v", err)
+	}
+	if alias != first.Alias || host != first.Host || port != first.SSHPort {
+		t.Fatalf("duplicate node = (%q, %q, %d), want original (%q, %q, %d)", alias, host, port, first.Alias, first.Host, first.SSHPort)
+	}
+}
+
+func TestRepositoryCreatePreservesTransactionFailurePhasesAndCauses(t *testing.T) {
+	cases := []struct {
+		name      string
+		mode      string
+		cause     error
+		wantPhase string
+		wantCause bool
+	}{
+		{name: "begin", mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin", wantCause: true},
+		{name: "insert", mode: "insert", wantPhase: "insert"},
+		{name: "commit", mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit", wantCause: true},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			db, _ := openNodeDB(t)
+			defer db.Close()
+			credential := credentials.SSHCredential{
+				ID:              "credential-failure-" + tc.name,
+				Name:            "primary",
+				Kind:            credentials.CredentialKindPassword,
+				Username:        "root",
+				EncryptedSecret: []byte("opaque-ciphertext"),
+			}
+			if _, err := storecredentials.NewRepository(db, storecore.NewTransactor(db)).Create(context.Background(), credential); err != nil {
+				t.Fatalf("seed credential: %v", err)
+			}
+			input := nodes.Node{
+				ID:           "node-failure-" + tc.name,
+				Alias:        "node",
+				Host:         "example.internal",
+				SSHPort:      22,
+				CredentialID: credential.ID,
+			}
+			runner := &failureRunner{db: db, mode: tc.mode, cause: tc.cause}
+			created, err := storenodes.NewRepository(db, runner).Create(context.Background(), input)
+			if !reflect.DeepEqual(created, nodes.Node{}) {
+				t.Fatalf("Create() result = %#v, want zero node", created)
+			}
+			if code, ok := derrors.CodeOf(err); !ok || code != storenodes.CodeNodeRepoCreateFailed {
+				t.Fatalf("Create() error code = %q (ok=%v), want %q; err=%v", code, ok, storenodes.CodeNodeRepoCreateFailed, err)
+			}
+			assertPhase(t, err, tc.wantPhase)
+			if tc.wantCause && !errors.Is(err, tc.cause) {
+				t.Fatalf("Create() error = %v, want cause %v", err, tc.cause)
+			}
+			if runner.calls != 1 {
+				t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+			}
+			var count int
+			if err := db.QueryRow(`SELECT COUNT(*) FROM nodes WHERE id = ?`, input.ID).Scan(&count); err != nil {
+				t.Fatalf("observe failed node: %v", err)
+			}
+			if count != 0 {
+				t.Fatalf("failed node count = %d, want 0", count)
+			}
+		})
+	}
+}
+
 type countingRunner struct {
 	runner *storecore.Transactor
 	calls  int
@@ -149,6 +289,40 @@ func (r *closedTransactionRunner) WithTx(ctx context.Context, fn func(*sql.Tx) e
 		return err
 	}
 	return fn(tx)
+}
+
+type failureRunner struct {
+	db    *sql.DB
+	mode  string
+	cause error
+	calls int
+}
+
+func (r *failureRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) error {
+	r.calls++
+	if r.mode == "begin" {
+		return r.cause
+	}
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	if r.mode == "insert" {
+		if _, err := tx.ExecContext(ctx, `DROP TABLE nodes`); err != nil {
+			_ = tx.Rollback()
+			return err
+		}
+	}
+	callbackErr := fn(tx)
+	if callbackErr != nil {
+		_ = tx.Rollback()
+		return callbackErr
+	}
+	if r.mode == "commit" {
+		_ = tx.Rollback()
+		return r.cause
+	}
+	return tx.Commit()
 }
 
 func openNodeDB(t *testing.T) (*sql.DB, string) {
