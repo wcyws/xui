@@ -11,6 +11,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"syscall"
 	"testing"
 	"time"
 
@@ -114,13 +115,14 @@ func TestDialInputAndDependencyFailuresDoNotCallNetwork(t *testing.T) {
 			wantPhase: phaseDependencies,
 		},
 		{
-			name:      "malformed private key",
-			ctx:       context.Background(),
-			endpoint:  endpoint,
-			auth:      credentials.AuthMaterial{Username: validAuth.Username, PrivateKey: []byte("not-a-private-key")},
-			verifier:  acceptHostKey,
-			wantCode:  CodeSSHAuth,
-			wantPhase: string(CodeSSHAuth),
+			name:       "malformed private key",
+			ctx:        context.Background(),
+			endpoint:   endpoint,
+			auth:       credentials.AuthMaterial{Username: validAuth.Username, PrivateKey: []byte("not-a-private-key")},
+			verifier:   acceptHostKey,
+			wantCode:   CodeSSHAuth,
+			wantPhase:  string(CodeSSHAuth),
+			wantSecret: []string{"not-a-private-key"},
 		},
 		{
 			name:       "encrypted private key",
@@ -187,6 +189,40 @@ func TestDialClassifiesInjectedDNSAndConnectFailures(t *testing.T) {
 	assertDialError(t, err, CodeSSHConnect, string(CodeSSHConnect), endpoint, connectErr)
 }
 
+func TestDialClassifiesInjectedConnectionRefusedAndTimeout(t *testing.T) {
+	endpoint := Endpoint{Host: "example.test", Port: 22, ConnectTimeout: time.Second}
+	auth := credentials.AuthMaterial{Username: "fixture-user", Password: []byte("fixture-password")}
+
+	refusedErr := &net.OpError{
+		Op:   "dial",
+		Net:  "tcp",
+		Addr: &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: endpoint.Port},
+		Err:  syscall.ECONNREFUSED,
+	}
+	refusedDialer := NewDialer(acceptHostKey)
+	refusedDialer.dialContext = func(context.Context, string, string) (net.Conn, error) {
+		return nil, refusedErr
+	}
+	_, err := refusedDialer.Dial(context.Background(), endpoint, auth)
+	assertDialError(t, err, CodeSSHConnect, string(CodeSSHConnect), endpoint, refusedErr)
+	if !stderrors.Is(err, syscall.ECONNREFUSED) {
+		t.Fatalf("connection-refused cause was not preserved: %v", err)
+	}
+
+	timeoutCause := fixtureTimeoutError{}
+	timeoutErr := &net.OpError{Op: "dial", Net: "tcp", Addr: refusedErr.Addr, Err: timeoutCause}
+	timeoutDialer := NewDialer(acceptHostKey)
+	timeoutDialer.dialContext = func(context.Context, string, string) (net.Conn, error) {
+		return nil, timeoutErr
+	}
+	_, err = timeoutDialer.Dial(context.Background(), endpoint, auth)
+	assertDialError(t, err, CodeSSHConnect, string(CodeSSHConnect), endpoint, timeoutErr)
+	var networkErr net.Error
+	if !stderrors.As(err, &networkErr) || !networkErr.Timeout() {
+		t.Fatalf("timeout-like cause was not preserved as a timeout net.Error: %v", err)
+	}
+}
+
 func TestDialHandshakeCancellationClosesRawConnection(t *testing.T) {
 	clientSide, serverSide := net.Pipe()
 	defer serverSide.Close()
@@ -206,6 +242,42 @@ func TestDialHandshakeCancellationClosesRawConnection(t *testing.T) {
 	assertDialError(t, err, CodeSSHAuth, string(CodeSSHAuth), Endpoint{Host: "example.test", Port: 22, ConnectTimeout: time.Second}, context.DeadlineExceeded)
 	if got := closeCalls.Load(); got == 0 {
 		t.Fatal("raw connection was not closed after handshake cancellation")
+	}
+}
+
+func TestDialHandshakeCanceledContextClosesRawConnection(t *testing.T) {
+	clientSide, serverSide := net.Pipe()
+	defer serverSide.Close()
+	var closeCalls atomic.Int32
+	writeStarted := make(chan struct{})
+	raw := &countingConn{Conn: clientSide, closeCalls: &closeCalls, writeStarted: writeStarted}
+	dialer := NewDialer(acceptHostKey)
+	dialer.dialContext = func(context.Context, string, string) (net.Conn, error) {
+		return raw, nil
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	result := make(chan error, 1)
+	go func() {
+		_, err := dialer.Dial(ctx, Endpoint{Host: "example.test", Port: 22, ConnectTimeout: time.Second}, credentials.AuthMaterial{
+			Username: "fixture-user",
+			Password: []byte("fixture-password"),
+		})
+		result <- err
+	}()
+
+	select {
+	case <-writeStarted:
+		cancel()
+	case err := <-result:
+		t.Fatalf("Dial() returned before handshake cancellation: %v", err)
+	case <-time.After(time.Second):
+		t.Fatal("stalled handshake did not start")
+	}
+	err := <-result
+	assertDialError(t, err, CodeSSHAuth, string(CodeSSHAuth), Endpoint{Host: "example.test", Port: 22, ConnectTimeout: time.Second}, context.Canceled)
+	if got := closeCalls.Load(); got == 0 {
+		t.Fatal("raw connection was not closed after canceled handshake")
 	}
 }
 
@@ -282,12 +354,21 @@ func acceptHostKey(string, net.Addr, string, []byte) error {
 
 type countingConn struct {
 	net.Conn
-	closeCalls *atomic.Int32
+	closeCalls   *atomic.Int32
+	writeStarted chan struct{}
+	writeOnce    sync.Once
 }
 
 func (c *countingConn) Close() error {
 	c.closeCalls.Add(1)
 	return c.Conn.Close()
+}
+
+func (c *countingConn) Write(payload []byte) (int, error) {
+	if c.writeStarted != nil {
+		c.writeOnce.Do(func() { close(c.writeStarted) })
+	}
+	return c.Conn.Write(payload)
 }
 
 type fakeSSHConn struct {
@@ -308,6 +389,12 @@ func (c *fakeSSHConn) OpenChannel(string, []byte) (ssh.Channel, <-chan *ssh.Requ
 }
 func (c *fakeSSHConn) Close() error { return c.close() }
 func (c *fakeSSHConn) Wait() error  { return nil }
+
+type fixtureTimeoutError struct{}
+
+func (fixtureTimeoutError) Error() string   { return "fixture connect timeout" }
+func (fixtureTimeoutError) Timeout() bool   { return true }
+func (fixtureTimeoutError) Temporary() bool { return true }
 
 func fixturePrivateKey(seed byte) ed25519.PrivateKey {
 	seedBytes := make([]byte, ed25519.SeedSize)

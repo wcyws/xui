@@ -110,11 +110,11 @@ CredentialRef、host-key trust source 与 pool ownership 合同，不能用 inse
 
 ## 当前状态
 
-- 状态：C05-F01 Worker implementation complete; verification and PR handoff in progress
+- 状态：PM fixed-head re-review and focused verification in progress; Worker archive and Supervisor Ready handoff are pending
 - 当前任务：`pm03/c05-f01-ssh-dial-184` / Issue #184
 - 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier, staged DomainErrors, caller-owned idempotent Close
 - 阻塞/待协作：C05-F01 无启动 blocker；C05-F02 仍缺 production host-key trust source 与 pool integration contract
-- 建议第一项：按 Issue #181 Reviewer handoff 启动唯一 `C05-F01` Worker
+- 生命周期：PM fixed-head re-review/focused verification → PM archive Worker → handoff to Supervisor as Ready；不声明 Supervisor 已接受
 
 ## C05-F01 Worker handoff — Issue #184
 

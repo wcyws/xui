@@ -94,9 +94,7 @@ func TestDialPasswordSuccessUsesExactEndpointAndVerifier(t *testing.T) {
 	if gotUser != testSSHUser {
 		t.Fatalf("server observed username %q, want exact %q", gotUser, testSSHUser)
 	}
-	if err := connection.Close(); err != nil {
-		t.Fatalf("Close() error = %v", err)
-	}
+	closeConcurrentlyAndRepeatedly(t, connection)
 }
 
 func TestDialPrivateKeySuccess(t *testing.T) {
@@ -327,4 +325,44 @@ func assertDomainError(t *testing.T, err error, wantCode domainerrors.Code, want
 	if wantCause != nil && !stderrors.Is(err, wantCause) {
 		t.Fatalf("errors.Is(error, cause) = false: %v", err)
 	}
+}
+
+func closeConcurrentlyAndRepeatedly(t *testing.T, connection *sshtransport.SSHConnection) {
+	t.Helper()
+	const callers = 32
+	results := make(chan error, callers)
+	var group sync.WaitGroup
+	group.Add(callers)
+	for range callers {
+		go func() {
+			defer group.Done()
+			results <- connection.Close()
+		}()
+	}
+	group.Wait()
+	close(results)
+
+	var first error
+	index := 0
+	for err := range results {
+		if index == 0 {
+			first = err
+			index++
+			continue
+		}
+		if !sameCloseResult(first, err) {
+			t.Fatalf("concurrent Close() result %v differs from first result %v", err, first)
+		}
+		index++
+	}
+	if err := connection.Close(); !sameCloseResult(first, err) {
+		t.Fatalf("repeated Close() result %v differs from first result %v", err, first)
+	}
+}
+
+func sameCloseResult(first, next error) bool {
+	if first == nil || next == nil {
+		return first == nil && next == nil
+	}
+	return first.Error() == next.Error()
 }

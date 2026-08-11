@@ -20,6 +20,7 @@
   66e709fab6cb96c0bfcc66a2bceb8793947bd087`
 - Branch: `pm03/c05-f01-ssh-dial-184`
 - Implementation commit: `0cc4eab155ea133d3256ce5f60e8198803510aa7`
+- Remediation commit: pending; same branch and PR only
 - PR: [#185](https://github.com/wcyws/xui/pull/185), Ready/non-draft, with
   `Closes #184` and Reviewer contract `#181`; this branch has exactly this one
   PR and must not be merged by the Worker
@@ -55,18 +56,26 @@ username, password, private key, signer, server key bytes, or complete
 
 Focused tests are deterministic and in-process only: password and unencrypted
 private-key SSH servers, exact endpoint/username and fixed host-key checks,
-invalid/auth/verifier/key zero-network failures, injected DNS/connect errors,
-stalled-handshake context cancellation, host-key/server-auth rejection, and
-concurrent/repeated Close.
+invalid/auth/verifier/key zero-network failures, injected DNS/connect/refused/
+timeout-like errors, stalled-handshake `context.DeadlineExceeded` and
+`context.Canceled`, host-key/server-auth rejection, real-success concurrent/
+repeated Close, and same-package fake-client at-most-once/stable-error Close.
+
+The deterministic key fixtures are intentionally duplicated between the
+package-external caller tests and same-package injected-failure tests. The
+external package proves the public seam, while the same-package tests require
+unexported injected dial and fake-client seams; PM03 rejects a shared test-only
+package or production export because the extra abstraction would violate this
+minimal slice.
 
 ## Handoff
 
 The Worker owns no keepalive, pool, C05-F02/C05-F04, Run, SFTP, bootstrap,
 real-host infrastructure, C22/NodeSnapshot, cmd/config/static SPA, adjacent
-CRUD, broad security/testing/governance, Dependabot, or Reference work. After
-the focused verification and one-branch push, PM03 should review this exact
-slice and hand [PR #185](https://github.com/wcyws/xui/pull/185) to Supervisor for
-the normal merge decision.
+CRUD, broad security/testing/governance, Dependabot, or Reference work. The
+required lifecycle is PM fixed-head re-review/focused verification, then PM
+archives this Worker, then PM hands [PR #185](https://github.com/wcyws/xui/pull/185)
+to Supervisor as Ready. Supervisor acceptance is not claimed by this Worker.
 
 ## Final evidence
 
