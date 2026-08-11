@@ -98,12 +98,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantCredentialsVersion || len(report.Applied) != 1 {
-			t.Fatalf("migration report = %#v, want one applied/current 2001", report)
+		if report.CurrentVersion != wantNodesVersion || len(report.Applied) != 2 {
+			t.Fatalf("migration report = %#v, want two applied/current 2002", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=1") || !strings.Contains(output, "current_version=2001") {
+	if !strings.Contains(output, "applied_count=2") || !strings.Contains(output, "current_version=2002") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -192,14 +192,17 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		if err == nil {
 			t.Fatal("conflicting metadata error = nil")
 		}
-		if report.CurrentVersion != wantCredentialsVersion || len(report.Applied) != 0 {
-			t.Fatalf("conflicting metadata report = %#v, want current 2001/no applied", report)
+		if report.CurrentVersion != wantNodesVersion || len(report.Applied) != 0 {
+			t.Fatalf("conflicting metadata report = %#v, want current 2002/no applied", report)
 		}
 		assertMigrationCode(t, err, storecore.CodeMigrationConflict)
 	})
 	assertLifecycleLog(t, output, 1, 0)
 	assertNoSensitiveMigrationLogData(t, output)
-	if got := migrationMetadata(t, db); !reflect.DeepEqual(got, []storecore.AppliedMigration{{Version: wantCredentialsVersion, Name: "conflicting_name"}}) {
+	if got := migrationMetadata(t, db); !reflect.DeepEqual(got, []storecore.AppliedMigration{
+		{Version: wantCredentialsVersion, Name: "conflicting_name"},
+		{Version: wantNodesVersion, Name: wantNodesName},
+	}) {
 		t.Fatalf("conflicting metadata was changed: %#v", got)
 	}
 }
