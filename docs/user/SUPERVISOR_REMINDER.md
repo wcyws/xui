@@ -57,7 +57,7 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-截至 2026-08-11，PM00 C00-F02 pooled-connection FK correction 已由 PR #134 合入并由 PR #135 完成状态收口，issue #130、PM00/Worker Session、任务分支和 worktree 均已关闭或回收。C01-F06 的 production FK 前置因此解除；当前正式链为 PM02 task `019feea3-00e4-7771-9cc8-25fb1c395309` → Worker task `019feea6-008a-7ff3-b6d7-c75f61342556`，只实现 issue #136 冻结的最小 Node migration/provider 与 `NodeRepo.Create`，不得提前吞并 composition、service、HTTP、SSH 或相邻 CRUD。C04-F03 仍等待 nodes FK 落地及后续 C01-F61 restrict 分类。活动 worktree、exact head 和 GitHub 状态始终以 `core/STATUS.md` 与 live 事实交叉核对。
+截至 2026-08-11，PM02 C01-F06 已由 PR #138 合入并由 PR #139 完成状态收口，issue #136、PM02/Worker Session、任务分支和 worktree 均已关闭、归档或回收。最小 Node entity、version 2002 migration provider 与 `NodeRepo.Create` 已存在，但 production composition 尚未接入 nodes provider；当前正式链为 PM00 task `019feed0-74cb-7d62-84fc-e87c185dcd66` → Worker task `019feed2-c99c-7f82-9502-04b1597fcec0`，只处理 issue #140 的 C00-F03 显式 composition。不得制造 registry/配置/抽象或吞并 migration core、DB lifecycle、service、HTTP、SSH和相邻 Function。活动 worktree、exact head 和 GitHub 状态始终以 `core/STATUS.md` 与 live 事实交叉核对。
 
 ## 新增执行红线
 
