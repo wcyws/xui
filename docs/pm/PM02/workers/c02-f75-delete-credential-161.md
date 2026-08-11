@@ -6,7 +6,7 @@
 - Branch: `pm02/c02-f75-delete-credential`
 - Baseline: `e2146a6cd98337fb79f89425885897a98ac60339`
 - Formal Worker Session: `019fefa7-bcad-7990-8e15-51ec07dd8597`
-- Status: implementation, focused verification, commit, push, and Ready PR handoff complete; PM fixed-head docs-truth remediation in progress
+- Status: implementation, focused verification, commit, push, Ready PR handoff, and terminal PM docs-truth re-review complete
 
 ## Goal and direct flow
 
@@ -85,9 +85,12 @@ credential REST route remains blocked by C02-F01 router/process composition.
 - Product commit: `cb89c9e94bf5424bf1e45cb05841282e945a6726`.
 - Ready PR: [#162](https://github.com/wcyws/xui/pull/162), OPEN, non-draft, CLEAN,
   base `main`, linked with `Closes #161` and `Refs #38`.
-- PM fresh focused PASS at product-equivalent head
-  `b3a59008d6649b7f0fe5e43a0d792d874c3d6a1f`; initial review recorded
-  Standards 1 P2 docs-truth finding and Spec 0. This same-PR remediation changes
-  only the stale PM02 lifecycle sentence and this Worker note; product tests are
-  not rerun. The user-visible credential REST route remains blocked by C02-F01
-  router/process composition.
+- PM terminal docs-truth re-review after same-PR remediation commit
+  `9a4aa8d643e01b975abd8104128e3f68fd7bee7e`: Standards 0 / Spec 0.
+  Product-equivalent focused PASS remains from `b3a59008d6649b7f0fe5e43a0d792d874c3d6a1f`;
+  product tests are not rerun.
+- Same-PR remediation commit `9a4aa8d643e01b975abd8104128e3f68fd7bee7e` is
+  complete. This terminal sync changes only the stale PM02 lifecycle sentence and
+  this Worker note; PR #162 remains Ready/open/non-draft/CLEAN and its final head
+  will be this terminal docs-only sync commit. The user-visible credential REST
+  route remains blocked by C02-F01 router/process composition.
