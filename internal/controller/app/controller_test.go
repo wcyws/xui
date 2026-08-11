@@ -1,0 +1,318 @@
+package app
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"net/http"
+	"path/filepath"
+	"testing"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
+	_ "modernc.org/sqlite"
+)
+
+var (
+	errBuildControllerServerCalled    = errors.New("HTTPServer.Start was called")
+	errBuildControllerSchedulerCalled = errors.New("NodePollingScheduler.ScheduleNodePolling was called")
+)
+
+func TestBuildController(t *testing.T) {
+	deps, db, spa, server, scheduler := buildControllerTestDependencies(t)
+
+	var typedNilSPA *buildControllerSPA
+	var typedNilServer *buildControllerServer
+	var typedNilScheduler *buildControllerScheduler
+
+	tests := []struct {
+		name           string
+		mutate         func(Dependencies) Dependencies
+		wantDependency string
+	}{
+		{
+			name: "valid composition",
+			mutate: func(deps Dependencies) Dependencies {
+				return deps
+			},
+		},
+		{
+			name: "nil database",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.DB = nil
+				return deps
+			},
+			wantDependency: "db",
+		},
+		{
+			name: "zero secret codec",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.SecretCodec = domaincredentials.SecretCodec{}
+				return deps
+			},
+			wantDependency: "secret_codec",
+		},
+		{
+			name: "nil SPA",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.SPA = nil
+				return deps
+			},
+			wantDependency: "spa",
+		},
+		{
+			name: "typed nil SPA",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.SPA = typedNilSPA
+				return deps
+			},
+			wantDependency: "spa",
+		},
+		{
+			name: "nil HTTP server",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.HTTPServer = nil
+				return deps
+			},
+			wantDependency: "http_server",
+		},
+		{
+			name: "typed nil HTTP server",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.HTTPServer = typedNilServer
+				return deps
+			},
+			wantDependency: "http_server",
+		},
+		{
+			name: "nil polling scheduler",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.NodePollingScheduler = nil
+				return deps
+			},
+			wantDependency: "node_polling_scheduler",
+		},
+		{
+			name: "typed nil polling scheduler",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.NodePollingScheduler = typedNilScheduler
+				return deps
+			},
+			wantDependency: "node_polling_scheduler",
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			controller, err := BuildController(test.mutate(deps))
+			if test.wantDependency == "" {
+				if err != nil {
+					t.Fatalf("BuildController() error = %v", err)
+				}
+				if controller == nil {
+					t.Fatal("BuildController() controller is nil")
+				}
+				assertBuildControllerServices(t, controller, deps, db, spa, server, scheduler)
+				return
+			}
+
+			if controller != nil {
+				t.Fatal("BuildController() controller is non-nil for invalid dependencies")
+			}
+			assertBuildControllerError(t, err, test.wantDependency)
+		})
+	}
+
+	if server.calls != 0 {
+		t.Fatalf("HTTPServer.Start calls = %d, want 0", server.calls)
+	}
+	if scheduler.calls != 0 {
+		t.Fatalf("NodePollingScheduler.ScheduleNodePolling calls = %d, want 0", scheduler.calls)
+	}
+	if spa.calls != 0 {
+		t.Fatalf("SPA calls = %d, want 0", spa.calls)
+	}
+}
+
+func buildControllerTestDependencies(t *testing.T) (Dependencies, *sql.DB, *buildControllerSPA, *buildControllerServer, *buildControllerScheduler) {
+	t.Helper()
+
+	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "controller.db"))
+	if err != nil {
+		t.Fatalf("sql.Open() error = %v", err)
+	}
+	t.Cleanup(func() { _ = db.Close() })
+	if _, err := RunControllerMigrations(context.Background(), db); err != nil {
+		t.Fatalf("RunControllerMigrations() error = %v", err)
+	}
+
+	codec := domaincredentials.NewSecretCodec([]byte("0123456789abcdef0123456789abcdef"))
+	if codec.IsErr() {
+		t.Fatalf("NewSecretCodec() error = %v", codec.Err())
+	}
+
+	spa := &buildControllerSPA{}
+	server := &buildControllerServer{}
+	scheduler := &buildControllerScheduler{}
+	return Dependencies{
+		DB:                   db,
+		SecretCodec:          codec.Value(),
+		SPA:                  spa,
+		HTTPServer:           server,
+		NodePollingScheduler: scheduler,
+	}, db, spa, server, scheduler
+}
+
+func assertBuildControllerServices(t *testing.T, controller *Controller, deps Dependencies, db *sql.DB, spa *buildControllerSPA, server *buildControllerServer, scheduler *buildControllerScheduler) {
+	t.Helper()
+
+	if controller.Services.CredentialReader == nil ||
+		controller.Services.CredentialListReader == nil ||
+		controller.Services.CredentialCreator == nil ||
+		controller.Services.CredentialUpdater == nil ||
+		controller.Services.CredentialDeleter == nil {
+		t.Fatal("Controller.Services has a nil credential seam")
+	}
+	if controller.Services.SPA != deps.SPA {
+		t.Fatal("Controller.Services.SPA is not the injected SPA")
+	}
+	if controller.HTTPServer != deps.HTTPServer {
+		t.Fatal("Controller.HTTPServer is not the injected server")
+	}
+	if controller.NodePollingScheduler != deps.NodePollingScheduler {
+		t.Fatal("Controller.NodePollingScheduler is not the injected scheduler")
+	}
+
+	ctx := context.Background()
+	created, err := controller.Services.CredentialCreator.CreateCredential(ctx, domaincredentials.CreateCredentialInput{
+		Name:     "initial",
+		Type:     domaincredentials.CredentialKindPassword,
+		Username: "root",
+		Secret:   []byte("initial-secret"),
+	})
+	if err != nil {
+		t.Fatalf("CreateCredential() error = %v", err)
+	}
+	if created.Name != "initial" || created.Type != domaincredentials.CredentialKindPassword {
+		t.Fatalf("created view = %#v, want initial/password", created)
+	}
+
+	var credentialID string
+	if err := db.QueryRowContext(ctx, "SELECT id FROM ssh_credentials WHERE name = ?", "initial").Scan(&credentialID); err != nil {
+		t.Fatalf("query created credential ID: %v", err)
+	}
+	got, err := controller.Services.CredentialReader.GetCredential(ctx, credentialID)
+	if err != nil {
+		t.Fatalf("GetCredential() error = %v", err)
+	}
+	if got.Name != "initial" || got.Type != domaincredentials.CredentialKindPassword {
+		t.Fatalf("read view = %#v, want initial/password", got)
+	}
+
+	listed, err := controller.Services.CredentialListReader.ListCredentials(ctx)
+	if err != nil {
+		t.Fatalf("ListCredentials() error = %v", err)
+	}
+	if len(listed) != 1 || listed[0].Name != "initial" {
+		t.Fatalf("listed views = %#v, want one initial credential", listed)
+	}
+
+	updatedName := "updated"
+	updatedSecret := []byte("updated-secret")
+	updated, err := controller.Services.CredentialUpdater.UpdateCredential(ctx, credentialID, domaincredentials.CredentialUpdatePatch{
+		Name:   &updatedName,
+		Secret: &updatedSecret,
+	})
+	if err != nil {
+		t.Fatalf("UpdateCredential() error = %v", err)
+	}
+	if updated.Name != "updated" || updated.Type != domaincredentials.CredentialKindPassword {
+		t.Fatalf("updated view = %#v, want updated/password", updated)
+	}
+
+	deleted, err := controller.Services.CredentialDeleter.DeleteCredential(ctx, credentialID)
+	if err != nil {
+		t.Fatalf("DeleteCredential() error = %v", err)
+	}
+	if deleted.ID != credentialID {
+		t.Fatalf("DeleteCredential() report ID = %q, want %q", deleted.ID, credentialID)
+	}
+	var remaining int
+	if err := db.QueryRowContext(ctx, "SELECT COUNT(*) FROM ssh_credentials").Scan(&remaining); err != nil {
+		t.Fatalf("count credentials after delete: %v", err)
+	}
+	if remaining != 0 {
+		t.Fatalf("credentials after delete = %d, want 0", remaining)
+	}
+
+	if spa.calls != 0 || server.calls != 0 || scheduler.calls != 0 {
+		t.Fatalf("consumer calls after composition = spa:%d server:%d scheduler:%d, want all 0", spa.calls, server.calls, scheduler.calls)
+	}
+}
+
+func assertBuildControllerError(t *testing.T, err error, dependency string) {
+	t.Helper()
+	if err == nil {
+		t.Fatal("BuildController() error = nil for invalid dependencies")
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("BuildController() error = %T, want *DomainError: %v", err, err)
+	}
+	if domainErr.Code != CodeAppBuildFailed {
+		t.Fatalf("BuildController() error code = %q, want %q", domainErr.Code, CodeAppBuildFailed)
+	}
+	if got := buildControllerContext(domainErr, "event"); got != EventAppBuildComponent {
+		t.Fatalf("BuildController() event = %q, want %q", got, EventAppBuildComponent)
+	}
+	if got := buildControllerContext(domainErr, "phase"); got != "dependencies" {
+		t.Fatalf("BuildController() phase = %q, want dependencies", got)
+	}
+	if got := buildControllerContext(domainErr, "dependency"); got != dependency {
+		t.Fatalf("BuildController() dependency = %q, want %q", got, dependency)
+	}
+	if domainErr.Err == nil {
+		t.Fatal("BuildController() DomainError lost dependency cause")
+	}
+	if dependency == "secret_codec" {
+		code, ok := derrors.CodeOf(domainErr.Err)
+		if !ok || code != domaincredentials.CodeSecretCodecInvalidKey {
+			t.Fatalf("BuildController() codec cause code = %q (ok=%v), want %q", code, ok, domaincredentials.CodeSecretCodecInvalidKey)
+		}
+	}
+}
+
+func buildControllerContext(err *derrors.DomainError, key string) string {
+	for _, pair := range err.Context {
+		if pair.Key == key {
+			return pair.Value
+		}
+	}
+	return ""
+}
+
+type buildControllerSPA struct {
+	calls int
+}
+
+func (s *buildControllerSPA) ServeHTTP(http.ResponseWriter, *http.Request) {
+	s.calls++
+}
+
+type buildControllerServer struct {
+	calls int
+}
+
+func (s *buildControllerServer) Start(context.Context, http.Handler) error {
+	s.calls++
+	return errBuildControllerServerCalled
+}
+
+type buildControllerScheduler struct {
+	calls int
+}
+
+func (s *buildControllerScheduler) ScheduleNodePolling(context.Context) error {
+	s.calls++
+	return errBuildControllerSchedulerCalled
+}
