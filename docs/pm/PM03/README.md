@@ -96,9 +96,11 @@ host-key verifier、PM03-owned password/private-key signer construction、stable
 `SSHConnection`。本切片使用唯一 `golang.org/x/crypto/ssh v0.53.0` dependency，
 不启动 keepalive，不实现 C05-F02/F04、pool、Run、SFTP 或 bootstrap。
 
-PM03 下一步只启动一个 C05-F01 Worker。C05-F02 仍需 production Node endpoint、
-CredentialRef、host-key trust source 与 pool ownership 合同，不能用 insecure default、
-隐藏 map 或 fake provider 绕过。
+C05-F01 Worker implementation/remediation and PM fixed-head review are complete.
+PM03 must archive this Worker, then hand PR #185 to Supervisor as Ready; do not
+start another Worker and do not claim Supervisor acceptance. C05-F02 仍需
+production Node endpoint、CredentialRef、host-key trust source 与 pool ownership
+合同，不能用 insecure default、隐藏 map 或 fake provider 绕过。
 
 ## 完成定义
 
