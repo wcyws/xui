@@ -29,7 +29,7 @@ The merged authoritative contract is [`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RES
 
 After the PM's previous handoff, Supervisor observed PM Session `019fef0a-2296-7003-82d3-c2762625d89f` as `idle` and marked the chain `RED`. The same PM Session later resumed, Supervisor merged PR #151 as main `518af63e7e2a57bd58f4fdead4cbbe79f7856f4c`, and PM re-accepted this exact Worker Session as independently visible, resumable, and live `active`; implementation authorization is now under the merged 1811 contract.
 
-Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` supplied the merged contract through PR #151; this Worker did not create a second branch or Worker Session. The sole product PR is [#152](https://github.com/wcyws/xui/pull/152), OPEN, Ready, mergeable, and unmerged at head `54082f6c4bbf2352ddc85f2733cc0293068e0151`; the Worker does not merge it.
+Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` supplied the merged contract through PR #151; this Worker did not create a second branch or Worker Session. The sole product PR is [#152](https://github.com/wcyws/xui/pull/152), OPEN, Ready, mergeable, and unmerged; the product implementation commit is `54082f6c4bbf2352ddc85f2733cc0293068e0151`, and the Worker does not merge it.
 
 ## Goal
 
