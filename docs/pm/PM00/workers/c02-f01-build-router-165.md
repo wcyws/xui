@@ -48,4 +48,4 @@ go test ./internal/controller/httpapi -run '^TestBuildRouter' -count=1
 ok   github.com/wcyws/xui/internal/controller/httpapi  0.004s
 ```
 
-Final branch/head, commit, Ready PR, and PM fixed-head review evidence are recorded here when the delivery is complete. Supervisor alone merges; this Worker does not claim a live/user-accessible Controller process until downstream C00-F05 and entrypoint composition exist.
+Ready PR: [#166](https://github.com/wcyws/xui/pull/166), titled `[PM00][C02-F01] build credential router and SPA composition`, is open against `main` with `draft=false`; the implementation commit is `6792f1e239e84d32a7fe18345ed498bfb9ec514b`. PM00 fixed-head review/remediation remains the next acceptance step on this same branch/PR. Supervisor alone merges; this Worker does not claim a live/user-accessible Controller process until downstream C00-F05 and entrypoint composition exist.
