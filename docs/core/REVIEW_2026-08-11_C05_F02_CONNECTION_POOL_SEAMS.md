@@ -2,6 +2,7 @@
 
 - Reviewer Session: `019ff086-d9a9-72a0-bd73-3a2784620575`
 - GitHub: [Issue #188](https://github.com/wcyws/xui/issues/188)
+- Reviewer PR: [#189](https://github.com/wcyws/xui/pull/189)
 - Baseline: `main == origin/main == 1c63c0cd581a4d0549362ab2dc48a092172a2cee`
 - Function: PM03 `C05-F02 GetConnection(nodeID)`
 
@@ -80,4 +81,4 @@ Host-key trust 是一个与 Node endpoint 身份绑定、需随 Node inventory �
 - Review result: Ready for Supervisor gate；docs/catalog only，无产品实现。
 - Next implementation: PM02 / C01-F07 exact slice above。
 - Reference action: none。
-- Reviewer never merges；Supervisor负责 PR merge、Issue #188 closure、branch/worktree cleanup 和 Reviewer Session archival。
+- Reviewer never merges；Supervisor负责 PR #189 merge、Issue #188 closure、branch/worktree cleanup 和 Reviewer Session archival。
