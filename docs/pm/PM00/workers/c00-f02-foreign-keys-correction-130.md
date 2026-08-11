@@ -21,7 +21,7 @@
 
 ## Worker 状态
 
-- 状态：完成，固定 head 交 PM 集成；不创建 PR、不 merge、不启动相邻任务。
+- 状态：完成并由 PM 集成、复审；Ready PR [#134](https://github.com/wcyws/xui/pull/134) 已创建，不 merge、不启动相邻任务。
 - Worker task/thread：`019fee8a-4894-7ca3-b77a-c606d51f5822`；PM source task/thread：`019fee87-2fbb-7f22-8f85-7ac00e2693e5`；模型：`gpt-5.6-luna / max`。
 - 启动核验：Linux user `root`，`HOME=/root`，`CODEX_HOME=/root/.codex`；完全访问、approval `never`；真实 cwd/worktree `/root/.codex/worktrees/d703/xui`；声明分支 `codex/pm00-c00-f02-foreign-keys`，实际 checkout 为 detached HEAD（`git status --short --branch` 为 `## HEAD (no branch)`）；HEAD `e04bf6c0d215b409bd8fa595a2054cdb51545d85`；remote `https://github.com/wcyws/xui.git`；merge-base `origin/main`=`4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7`。
 - red 提交：`583bc8a157ce9d4fd26018ed988b178e150deb58`（`test(app): cover per-connection foreign keys`），仅新增 `internal/controller/app/database_test.go` focused test。命令 `gofmt -w internal/controller/app/database_test.go && go test ./internal/controller/app -run '^TestOpenControllerDB_EnablesForeignKeysPerConnectionAndAfterReopen$' -count=1`；结果按预期失败：首个 production `*sql.Conn` 的 `PRAGMA foreign_keys` 为 `0`，期望 `1`。
@@ -30,4 +30,4 @@
 - green 验证：`go test ./internal/controller/app -run '^TestOpenControllerDB_EnablesForeignKeysPerConnectionAndAfterReopen$' -count=1` → `ok`；`go test ./internal/controller/app -run '^TestOpenControllerDB_' -count=1` → `ok`（WAL、replacement busy timeout、Health、failure cleanup/phase/cause、APP_DB_OPEN、reopen focused regression）；`git diff --check` → 通过；允许路径仅本任务 `database.go`、`database_test.go`、本 Worker note；最终 docs-only handoff commit 后以 `git rev-parse HEAD` 作为固定 head。
 - 保持语义与排除范围：保留 WAL、每连接精确正数 busy_timeout、唯一 Health 调用、失败关闭新 DB、caller-owned 成功 DB、`APP_DB_OPEN`/`DB_OPEN_FAILED` phase/context/cause；未修改 PM00 README、C01-F06、Node/migration/repository、C00-F03、Health 新语义、generic DSN redesign、依赖、安全、coverage、governance 或其他 Function。
 - Issue handoff：[#130 comment](https://github.com/wcyws/xui/issues/130#issuecomment-5248211994)，regex correction comment [#130 follow-up](https://github.com/wcyws/xui/issues/130#issuecomment-5248213568)。
-- PR：Worker 不创建；PM 集成固定 head 后按项目流程决定。
+- PR：Ready [#134](https://github.com/wcyws/xui/pull/134)；由 PM 创建并维护，PM/Worker 均不 merge。
