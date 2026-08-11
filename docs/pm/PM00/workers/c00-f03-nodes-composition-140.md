@@ -27,3 +27,12 @@ GitHub PM issue / Worker issue：PM00 tracking #17；Worker #140。唯一实现�
 不在本任务处理：registry、`init()`、配置/provider abstraction、migration core、DB lifecycle、Node repository、process entrypoint、C01-F61/C04-F03、其他 CRUD/service/HTTP/SSH 或任何相邻领域逻辑。
 
 完成前复核：修改链、调用关系和 migration 数据流闭环；保持现有日志/error/resource lifecycle；无无意义代码且不破坏 credentials-first 主流程。
+
+## Ready handoff
+
+- 环境：正式 Worker task `019feed2-c99c-7f82-9502-04b1597fcec0`，`gpt-5.6-luna` / `max`，remote-root，完全访问，独立 worktree `/root/.codex/worktrees/608c/xui`。
+- RED：`4c2f359aa4d4813e0555cbb624e7b07815ddba00`；唯一 focused test 因实际只有 `2001/create_ssh_credentials`、current 2001 而失败，PM00 已独立复现。
+- GREEN：`f67ff57679b830f30a34894bed2c4c7175e050e3`；production diff 仅为 Nodes import 与 credentials 后的一条 append；同一 focused test PASS。
+- 窄返修：`f8cd30f4fcb3791c38d67625e34fd309198769b1`；只同步两个受 composition 影响的既有 2001-only 测试期望，未新增或运行其他测试。
+- PM00 product fixed-head review：Standards 0 / Spec 0；同一 focused test fresh PASS，gofmt、diff-check、allowed-path PASS。调用和数据流闭环为 `RunControllerMigrations → credentials.Definitions → nodes.Definitions → sole PM00 Migrator → caller-owned DB`。
+- Ready PR：[#142](https://github.com/wcyws/xui/pull/142)。PM00 不合并，等待 Supervisor 独立 gate。
