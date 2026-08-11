@@ -14,3 +14,7 @@ type Node struct {
 	CreatedAt    time.Time
 	UpdatedAt    time.Time
 }
+
+// NodeFilter is the PM02-owned filter seam for the scheduler's all-node read.
+// It intentionally has no fields until a broader filter contract is frozen.
+type NodeFilter struct{}
