@@ -119,4 +119,6 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 - 2026-08-11 Reviewer 结论见 [`core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md`](../../core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md)：C22-F01 active owner 保持 PM09；PM00 只拥有 `NodePollingScheduler.ScheduleNodePolling(context.Context) error` consumer seam。
 - C22-F01 concrete scheduler 由 PM09 封装 node source、固定 default 30-second interval 与真实 C22-F02 dependency。同步 startup/registration failure 返回 error 供 C00-F05 终止启动；后台单节点 failure 仍按 C22-F02 offline 语义处理。
-- C00-F04 Ready 后 C22-F01 才是本跨 PM 主链的候选第一切片；若真实 C22-F02 provider 仍不可构造，必须报告 direct dependency，不得以 production no-op/fake polling 解除 C00-F05 blocker。此项不改变 PM09 其余领域的默认建议起步顺序。
+- Issue #176 的 fresh dependency review 取代“C22-F01 是候选第一切片”的旧判断，见 [`core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md`](../../core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md)。C22-F01 还直接依赖未实现的 PM02 C01-F10 node source；C22-F02 又依赖未实现的 PM03 C05-F04、PM09 C22-F03/C22-F04，C22-F04 依赖未实现的 C01-F35，真实 node producer N10-F06/N10-F07/N02-F08 也不存在。
+- 当前 durable requirements 只冻结了 version validation、raw JSON 可供 debug、各采集段 duration/error、poll failure 标记 offline 且不影响其他节点；没有冻结具体 NodeSnapshot 字段、JSON key/type、version encoding 或 parsed/raw persistence shape。不得据此发明 concrete schema，也不得先实现 production fake/no-op producer、parser、store 或 polling。
+- 下一实现切片是 PM02 C01-F10 的 unfiltered/all-node repository path，先解除 scheduler 的真实 node-source leaf；C22-F01 仍保持 blocked，直到 transport、NodeSnapshot contract/producer/parser/store/repository 与 C22-F02 均真实可构造。

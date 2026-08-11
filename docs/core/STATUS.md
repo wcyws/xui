@@ -22,7 +22,7 @@
 - 四角色 Skill；
 - 18 个领域 PM 工作包；
 - 541 个 Function ID 唯一 ownership；
-- 646 条活动调用边（原始 source 641 条保持不可变；active 删除与 canonical bodyless path route 冲突的 C02-F73→C02-F02、C02-F75→C02-F02，并保留另增的 4 条 N00-F01 生产编排边、C04-F09/C04-F01/C04-F02 各自到 C04-F05 的 3 条安全 projection 边）；
+- 647 条活动调用边（原始 source 641 条保持不可变；active 删除与 canonical bodyless path route 冲突的 C02-F73→C02-F02、C02-F75→C02-F02，并保留另增的 4 条 N00-F01 生产编排边、C04-F09/C04-F01/C04-F02 各自到 C04-F05 的 3 条安全 projection 边，以及 C22-F01→C01-F10 的真实 node-source 边）；
 - Wave 和端到端产品链；
 - 7 个 Reference 的功能映射和 Manifest；
 - 原始 v2.0 规划逐文件保全；
@@ -112,7 +112,7 @@
 
 ## 下一步
 
-1. C00-F04已由PR #173/#174完成产品实现和closeout。Reviewer Issue #169 / merged PR #170 冻结的下一依赖是 PM09 real C22-F01 provider；当前无Active Reviewer/PM/Worker。下一步先做 C22-F01 的 fresh dependency review，只有真实 C22-F02-shaped provider、node source与固定30s scheduler composition可构造时才创建 PM09；否则记录直接 blocker，禁止 production no-op/fake polling。C22-F01完成后才回到PM00 C00-F05。未来 `cmd/xpanel-controller` 仍须闭合 config、Controller DB/migrations、real codec/repository/five services、built `web/dist` SPA handler、BuildRouter、HTTP server/lifecycle/error logging；不得把 router/controller container 宣称为用户可访问REST闭环；
+1. C00-F04已由PR #173/#174完成产品实现和closeout。Issue #176 fresh review 已确认 PM09 C22-F01 不能作为下一实现切片：它还依赖未实现的 PM02 C01-F10 node source 与 PM09 C22-F02；C22-F02 再依赖未实现的 PM03 C05-F04、PM09 C22-F03/C22-F04，C22-F04 依赖未实现的 C01-F35，node-side N10-F06/N10-F07/N02-F08 producer chain 也不存在。下一最小实现切片是 PM02 C01-F10 的 unfiltered/all-node repository path；随后按 review DAG 解除 transport 与 snapshot contract/producer/parser/store/repository dependencies，最后才实现 C22-F02→C22-F01。durable requirements 尚不足以冻结 concrete NodeSnapshot fields/JSON keys/version encoding/persistence shape，禁止发明 schema 或 production no-op/fake polling。C22-F01完成后才回到PM00 C00-F05。未来 `cmd/xpanel-controller` 仍须闭合 config、Controller DB/migrations、real codec/repository/five services、built `web/dist` SPA handler、BuildRouter、HTTP server/lifecycle/error logging；不得把 router/controller container 宣称为用户可访问REST闭环；
 2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
