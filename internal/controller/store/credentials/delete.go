@@ -7,6 +7,7 @@ import (
 	"log/slog"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"modernc.org/sqlite"
 )
 
 const (
@@ -22,6 +23,11 @@ const (
 const deleteCredentialSQL = `
 DELETE FROM ssh_credentials
 WHERE id = ?`
+
+const (
+	sqliteConstraintTrigger        = 1811
+	sqliteConstraintTriggerMessage = "constraint failed: FOREIGN KEY constraint failed (1811)"
+)
 
 // Delete removes one credential from the caller-owned database. It uses the
 // injected transaction runner exactly once for valid input and performs one
@@ -70,6 +76,9 @@ func (r *Repository) Delete(ctx context.Context, credentialID string) error {
 	if err != nil {
 		if callbackEntered && errors.Is(callbackErr, sql.ErrNoRows) && errors.Is(err, sql.ErrNoRows) {
 			return notFoundDeleteError(credentialID, err)
+		}
+		if callbackEntered && isForeignKeyDeleteError(callbackErr) {
+			return conflictDeleteError(credentialID, err)
 		}
 		return failedDeleteError(credentialID, deleteFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
 	}
@@ -121,6 +130,17 @@ func unavailableDeleteError(credentialID string) error {
 
 func notFoundDeleteError(credentialID string, cause error) error {
 	return diagnosticDeleteError(derrors.CodeNotFound, "credential was not found", "delete", credentialID, cause)
+}
+
+func conflictDeleteError(credentialID string, cause error) error {
+	return diagnosticDeleteError(derrors.CodeConflict, "credential is in use", "delete", credentialID, cause)
+}
+
+func isForeignKeyDeleteError(err error) bool {
+	var sqliteErr *sqlite.Error
+	return errors.As(err, &sqliteErr) &&
+		sqliteErr.Code() == sqliteConstraintTrigger &&
+		sqliteErr.Error() == sqliteConstraintTriggerMessage
 }
 
 func failedDeleteError(credentialID, phase string, cause error) error {

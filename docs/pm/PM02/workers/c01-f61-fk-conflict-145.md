@@ -4,9 +4,10 @@
 - Function ID: C01-F61 only
 - Worker issue: [#145](https://github.com/wcyws/xui/issues/145)
 - PM tracking: [#38](https://github.com/wcyws/xui/issues/38)
-- Baseline: `origin/main@c97a0c0c9818cc3176b8cf29f6dd60adf0853cd4`
+- Baseline: `origin/main@518af63e7e2a57bd58f4fdead4cbbe79f7856f4c` after Supervisor merged Reviewer PR #151
 - Branch: `pm02/c01-f61-fk-conflict`
-- Formal Worker Session: `019fef0d-6d49-70b3-898f-1d1d58a01d74`, startup accepted; creator-side request fixed `gpt-5.6-luna / max`, full access, isolated worktree
+- Rebased task head: `origin/pm02/c01-f61-fk-conflict@436f7add2da3be3632bf45df1bc388e6ffd5c7f2`
+- Formal Worker Session: `019fef0d-6d49-70b3-898f-1d1d58a01d74`, startup and active status accepted; creator-side request fixed `gpt-5.6-luna / max`, full access, isolated worktree
 
 ## Worker lifecycle recovery
 
@@ -14,25 +15,25 @@ The first Worker lifecycle is `RED/closed`. On 2026-08-11 the live formal Sessio
 
 PM recovery keeps issue #145, branch `pm02/c01-f61-fk-conflict`, and one future PR. The two uncommitted paths were preserved without reading, testing, or committing their implementation as stash commit `eb3c557920e4f686e68550f7567b78eca865d0a2` (`pm02-c01-f61-worker-recovery-2026-08-11`); the old worktree lifecycle can now be retired. The replacement formal Worker Session is independently visible, resumable, `active`, `gpt-5.6-luna / max`, and full access; its exact startup and blocker evidence are recorded below.
 
-## Accepted replacement startup and blocker
+## Accepted replacement startup and merged contract
 
-The replacement Worker Session `019fef0d-6d49-70b3-898f-1d1d58a01d74` was accepted by PM02 as independently visible, resumable, and live `active`. The creator-side successful `create_thread` request is authoritative for `gpt-5.6-luna / max`; Worker runtime introspection exposed `model=null`, `reasoning_effort=null`, and `effort=null`, which is recorded as an evidence-surface gap rather than a conflicting model claim. It has `danger-full-access` with unrestricted filesystem access, runs as `uid=0(root)`, and uses cwd/worktree `/root/.codex/worktrees/00bb/xui`.
+The replacement Worker Session `019fef0d-6d49-70b3-898f-1d1d58a01d74` was accepted by PM02 as independently visible, resumable, and live `active`. The creator-side successful `create_thread` request is authoritative for `gpt-5.6-luna / max`; Worker runtime introspection exposed `model=null`, `reasoning_effort=null`, and `effort=null`, which is recorded as an evidence-surface gap rather than a conflicting model claim. It has `danger-full-access` with unrestricted filesystem access, runs as `uid=0(root)`, and uses `pwd=/root/.codex/worktrees/00bb/xui`, `uid=0(root)`, `HOME=/root`, and `CODEX_HOME=/root/.codex`.
 
-The accepted startup was detached HEAD `4625f455ef4e4ea4c1c4a017285a970f97f31b11`, with `origin/main=5f3554ab4c6193e3ec7a30ab6820f34b66b31697`; detached status is expected for this product worktree. The task baseline recorded by issue #145 remains `origin/main@c97a0c0c9818cc3176b8cf29f6dd60adf0853cd4`. The same target branch is preserved through explicit `HEAD:pm02/c01-f61-fk-conflict` pushes; no second branch is created.
+The originally accepted startup was detached HEAD `4625f455ef4e4ea4c1c4a017285a970f97f31b11`, with `origin/main=5f3554ab4c6193e3ec7a30ab6820f34b66b31697`; detached status is expected for this product worktree. After Supervisor merged Reviewer PR #151 as main `518af63e7e2a57bd58f4fdead4cbbe79f7856f4c`, PM rebased and force-with-lease pushed the same task branch at `436f7add2da3be3632bf45df1bc388e6ffd5c7f2`. The Worker then realigned to detached `HEAD=436f7add2da3be3632bf45df1bc388e6ffd5c7f2`, with `origin/main=518af63e7e2a57bd58f4fdead4cbbe79f7856f4c` and `origin/pm02/c01-f61-fk-conflict=436f7add2da3be3632bf45df1bc388e6ffd5c7f2`; no branch was created.
 
-After restoring the preserved stash, the exact real `2001/create_ssh_credentials` plus `2002/create_nodes` path was run with the production `nodes.credential_id TEXT NOT NULL REFERENCES ssh_credentials(id) ON DELETE RESTRICT` schema. The exact focused command `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` failed: the referenced-delete test observed the original modernc `*sqlite.Error` with `Code()==1811` and message `constraint failed: FOREIGN KEY constraint failed (1811)`, not the issue contract's `787`. The restored code currently classifies `787` only and does not classify `1811`.
+Before implementation, the two dirty Go blobs were verified against preserved stash commit `eb3c557920e4f686e68550f7567b78eca865d0a2`; a named safety stash `stash@{0}=3786aac2a814e4b0765313b5bb504214aa9767f3` (`pm02-c01-f61-realign-safety-2026-08-11`) was created and applied without dropping either stash. Post-apply only `internal/controller/store/credentials/delete.go` and `delete_test.go` were dirty; both safety and recovery stashes remain preserved.
 
-All exploratory PRAGMA/deferred-FK and diagnostic-message changes were reverted. The restored implementation remains only as dirty, unstaged working-tree content in `delete.go` and `delete_test.go`; it has no implementation commit, push, or PR. The Worker is waiting for a Supervisor contract decision. Recovery options are either a formal contract correction to the observed production code path or fresh evidence that the production path emits `787`; no code broadening, schema change, synthetic error, or deferred test path is authorized meanwhile.
+The merged authoritative contract is [`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md`](../../core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md): only `errors.As(cause, *sqlite.Error)`, `Code()==1811`, and exact `Error()=="constraint failed: FOREIGN KEY constraint failed (1811)"` map the existing Delete cause to repository `CodeConflict`; the original driver cause remains wrapped. The real production `2001/create_ssh_credentials` plus `2002/create_nodes` `nodes.credential_id ... REFERENCES ssh_credentials(id) ON DELETE RESTRICT` path now passes with one transaction runner, rollback/reference preservation, caller DB usability, and existing missing-ID not-found. Near-miss tests prove no match for real 787, base 19, 1811 with a wrong message, or the exact message from a non-sqlite error. Exploratory PRAGMA/deferred-FK changes remain reverted; no schema, migration, or synthetic FK path was added.
 
 ## Current formal lifecycle
 
-After the PM's previous handoff, Supervisor observed PM Session `019fef0a-2296-7003-82d3-c2762625d89f` as `idle` and marked the chain `RED`. On 2026-08-11 the same PM Session resumed and the live formal list again reported it independently visible, resumable, and `active`. The same Worker Session `019fef0d-6d49-70b3-898f-1d1d58a01d74` currently reports `idle`, so it is not an Active Worker while the contract is blocked; its worktree, stash, and dirty files are preservation evidence only.
+After the PM's previous handoff, Supervisor observed PM Session `019fef0a-2296-7003-82d3-c2762625d89f` as `idle` and marked the chain `RED`. The same PM Session later resumed, Supervisor merged PR #151 as main `518af63e7e2a57bd58f4fdead4cbbe79f7856f4c`, and PM re-accepted this exact Worker Session as independently visible, resumable, and live `active`; implementation authorization is now under the merged 1811 contract.
 
-Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` is currently `active` on `codex/reviewer-c01-f61-sqlite-restrict-contract@b1b525a82bfa0bbceb972a5d7d5225a5dbae7c99`, while fresh `origin/main` remains `5f3554ab4c6193e3ec7a30ab6820f34b66b31697`. PM must not resume implementation or inspect/modify the product diff before Supervisor supplies the merged exact contract. After merge, only PM may continue this same Worker Session and must re-verify that it is independently visible, resumable, and live `active` before authorizing work.
+Reviewer Session `019fef16-6d0f-7112-87f3-8c30dde041fe` supplied the merged contract through PR #151; this Worker did not create a second branch or Worker Session. The product PR remains uncreated until the final allowed-path audit and push complete.
 
 ## Goal
 
-Correct only the existing `CredentialRepo.Delete(ctx, credentialID)` classification. A real modernc SQLite `ON DELETE RESTRICT` failure with extended code `SQLITE_CONSTRAINT_FOREIGNKEY=787` must return stable repository `CodeConflict` / in-use semantics while preserving the original driver cause.
+Correct only the existing `CredentialRepo.Delete(ctx, credentialID)` classification. A real modernc SQLite `ON DELETE RESTRICT` failure maps to stable repository `CodeConflict` / in-use semantics only when `errors.As` reaches `*sqlite.Error`, `Code()==1811`, and `Error()=="constraint failed: FOREIGN KEY constraint failed (1811)"`; the original driver cause remains observable.
 
 Missing credential remains `CodeNotFound`. Valid input still enters exactly one `TxRunner.WithTx`, executes one parameterized `DELETE` in one transaction, and rolls back on the FK conflict. The DB remains caller-owned; existing begin/callback/commit and nil/dependency semantics remain unchanged.
 
@@ -58,10 +59,13 @@ go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryD
 The focused suite must prove:
 
 - real referenced delete yields `CodeConflict`;
-- `errors.As` reaches the original `*sqlite.Error` and `Code()==787`;
+- `errors.As` reaches the original `*sqlite.Error`, `Code()==1811`, and the exact RESTRICT message;
+- the classifier rejects real `787`, base `19`, `1811` with a wrong message, and the exact message from a wrong error type;
 - one `WithTx`, rollback/no commit, credential and node remain, and caller-owned DB stays usable;
 - existing missing credential remains not-found;
 - current success, validation, dependency, transaction and diagnostics behavior remains intact.
+
+Final focused result: `go test ./internal/controller/store/credentials -run '^TestCredentialRepositoryDelete' -count=1` PASS (`0.035s`).
 
 Also run `gofmt` on touched Go files, `git diff --check`, exact allowed-path audit, and local/remote/PR head equality checks. Do not run full repository, race, vet, security, catalog, source, coverage or repetition gates.
 
