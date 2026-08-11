@@ -101,6 +101,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- C05-F02 dependency review：Issue [#188](https://github.com/wcyws/xui/issues/188)
+  已确认 active graph 缺少 `C05-F02→C01-F07`。下一唯一实现切片是 PM02
+  `C01-F07 NodeRepo.Get(ctx, nodeID)`：caller-owned migrated DB 上 exact-ID 固定七列只读，
+  `NODE_REPO_GET`/not-found/cause、close/reopen与无事务/无副作用 focused proof；不实现
+  SSH/pool/trust/相邻 Node service。PM02 同时拥有未来与 Node endpoint 身份绑定的
+  host-key trust persistence，但现有 Node schema/durable requirements 不含任何可用字段或
+  enrollment/rotation contract，本轮禁止发明 schema。详见
+  [`REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md`](../../core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md)。
 - C01-F10 `NodeRepo.List(ctx, filter)` post-merge closeout：产品 PR [#179](https://github.com/wcyws/xui/pull/179) final head `41525becf7a840bde9d5c32e9be0598290615edd` 已由 Supervisor 以 exact merge commit `1ed1cb8d81fee7e0c7086650214498411d265900` 合入 `main`，Worker issue [#178](https://github.com/wcyws/xui/issues/178) 已 CLOSED/completed；tracking [#38](https://github.com/wcyws/xui/issues/38) 保持 open。Supervisor 在 exact merged `main==origin/main` 上 fresh 运行 `go test ./internal/controller/store/nodes -run '^TestRepositoryList' -count=1` 并 PASS（`ok ... 0.050s`）。formal Worker Session `019ff023-dff4-7e03-8784-0fecdfaaf93e` 已由 PM 归档且不在 live task list；本 closeout 不创建 Worker、不运行或修改 product tests、不启动 next Function。已合入能力只关闭 scheduler 所需的 unfiltered/all-node repository node-source leaf；C22-F01/F02、PM03 transport、concrete NodeSnapshot contract、node producer、parser、snapshot repository/store 等 review DAG 依赖仍 blocked，不声称 telemetry/polling 或 C00-F05 readiness。详细证据见 [`workers/c01-f10-node-repo-list-178.md`](workers/c01-f10-node-repo-list-178.md)。
 - C01-F61 narrow correction 已完成：issue [#145](https://github.com/wcyws/xui/issues/145) CLOSED/completed，产品 PR [#152](https://github.com/wcyws/xui/pull/152) 已以 exact head `821c012e3e0e0aeb212bc9ba5649f610c4e3873f` 合入 `main`，merge commit `37bf804d4cfe468c81653469777be4d4d3732d5e`。现有 `CredentialRepo.Delete` 仅将真实 modernc SQLite `ON DELETE RESTRICT` 的 exact `*sqlite.Error` predicate（`errors.As`、`Code()==1811`、`Error()=="constraint failed: FOREIGN KEY constraint failed (1811)"`）分类为 repository `CodeConflict`/in-use，并保留原始 driver cause、missing not-found、一次 `WithTx`/单事务/rollback 与 caller-owned DB 语义。Worker note：[`workers/c01-f61-fk-conflict-145.md`](workers/c01-f61-fk-conflict-145.md)。
 - 该轮 C02-F75 产品交付与唯一 Worker lifecycle 已完成。产品 PR [#162](https://github.com/wcyws/xui/pull/162) exact head `5ff4bc638d68e40d79080c7c69cf3b5decc1ce13` 已以 merge commit `d4555de64bea562e2d150562bd86273a5a7edd02` 合入 `main`，Worker issue [#161](https://github.com/wcyws/xui/issues/161) CLOSED，远端与本地产品分支 `pm02/c02-f75-delete-credential` 均已删除。在该轮收口时，Worker Session `019fefa7-bcad-7990-8e15-51ec07dd8597` 已归档，live task list 当时无 Active Worker；随后该轮在 `pm02/c02-f75-closeout` 完成 docs-only closeout，当时未创建/恢复 Worker、未启动下一 Function。
