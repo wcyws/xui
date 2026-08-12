@@ -892,3 +892,86 @@ func TestCloudflareRepositoryUpdateHostnameTransactionFailuresPreserveOriginalRo
 		})
 	}
 }
+
+func TestCloudflareRepositoryListHostnamesReturnsNonNilEmptySlice(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+
+	got, err := storecloudflare.NewRepository(db, nil).ListHostnames(context.Background(), certificate.HostnameFilter{})
+	if err != nil {
+		t.Fatalf("ListHostnames() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("ListHostnames() returned nil slice for empty table")
+	}
+	if len(got) != 0 {
+		t.Fatalf("ListHostnames() length = %d, want 0", len(got))
+	}
+}
+
+func TestCloudflareRepositoryListHostnamesReadsAllInIDOrderAfterReopen(t *testing.T) {
+	db, path := openCloudflareDB(t)
+	payloadZulu := []byte(`{"hostname":"zulu.example.com","ssl":"off"}`)
+	payloadAlpha := []byte(`{"hostname":"alpha.example.com","ssl":"on"}`)
+	inputs := []certificate.Hostname{
+		{ID: "hostname-zulu", ProviderID: "provider-zulu", Payload: append([]byte(nil), payloadZulu...)},
+		{ID: "hostname-alpha", ProviderID: "provider-alpha", Payload: append([]byte(nil), payloadAlpha...)},
+	}
+	creator := storecloudflare.NewRepository(db, storecore.NewTransactor(db))
+	created := make([]certificate.Hostname, 0, len(inputs))
+	for _, input := range inputs {
+		got, err := creator.CreateHostname(context.Background(), input)
+		if err != nil {
+			t.Fatalf("CreateHostname(%q) error = %v", input.ID, err)
+		}
+		created = append(created, got)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+
+	got, err := storecloudflare.NewRepository(reopened, nil).ListHostnames(context.Background(), certificate.HostnameFilter{})
+	if err != nil {
+		t.Fatalf("ListHostnames() error = %v", err)
+	}
+	want := []certificate.Hostname{created[1], created[0]}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("ListHostnames() = %#v, want %#v (id ascending, fields/provider_id/payload/timestamps preserved)", got, want)
+	}
+	if got == nil {
+		t.Fatal("ListHostnames() returned nil slice for non-empty table")
+	}
+}
+
+func TestCloudflareRepositoryListHostnamesRejectsNilContextAndDependencies(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+
+	got, err := storecloudflare.NewRepository(db, nil).ListHostnames(nil, certificate.HostnameFilter{})
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+	if got != nil {
+		t.Fatalf("nil-context ListHostnames() slice = %#v, want nil", got)
+	}
+
+	var nilRepo *storecloudflare.Repository
+	got, err = nilRepo.ListHostnames(context.Background(), certificate.HostnameFilter{})
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-receiver ListHostnames() slice = %#v, want nil", got)
+	}
+
+	var nilDB *sql.DB
+	got, err = storecloudflare.NewRepository(nilDB, nil).ListHostnames(context.Background(), certificate.HostnameFilter{})
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-DB ListHostnames() slice = %#v, want nil", got)
+	}
+}
