@@ -45,3 +45,10 @@ type CertificateProfile struct {
 	CreatedAt time.Time
 	UpdatedAt time.Time
 }
+
+// CertificateProfileFilter is the PM12 certificate profile list filter seam; it
+// currently carries no fields and awaits a frozen filter contract. The
+// repository accepts it today so callers depend on the ListProfiles signature
+// rather than an unstructured argument list, allowing filtering to be added
+// without breaking the call site.
+type CertificateProfileFilter struct{}
