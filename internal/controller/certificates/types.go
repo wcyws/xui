@@ -33,3 +33,15 @@ type Hostname struct {
 // callers depend on the ListHostnames signature rather than an unstructured
 // argument list, allowing filtering to be added without breaking the call site.
 type HostnameFilter struct{}
+
+// CertificateProfile is the PM12-owned persistence entity for a certificate
+// profile. Payload is opaque JSON (hostname/CA/mode/path) the repository
+// persists without parsing and never logs. The repository owns CreatedAt and
+// UpdatedAt; callers provide only the ID, Name, and opaque Payload.
+type CertificateProfile struct {
+	ID        string
+	Name      string
+	Payload   []byte // opaque JSON: hostname/CA/mode/path
+	CreatedAt time.Time
+	UpdatedAt time.Time
+}
