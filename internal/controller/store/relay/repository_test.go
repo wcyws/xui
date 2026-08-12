@@ -504,3 +504,111 @@ func bytesEqual(left, right []byte) bool {
 }
 
 var _ storerelay.TxRunner = (*recordingRunner)(nil)
+
+func TestRelayRepositoryGetReadsCreatedRowAndPersistsAfterReopen(t *testing.T) {
+	db, path := openRelayDB(t)
+	payload := []byte(`{"kind":"vless","settings":{}}`)
+	input := relay.RelayLink{
+		ID:            "relay-get-target",
+		SourceNodeID:  "source-node",
+		LandingNodeID: "landing-node",
+		Payload:       append([]byte(nil), payload...),
+	}
+	repo := storerelay.NewRepository(db, storecore.NewTransactor(db))
+	created, err := repo.Create(context.Background(), input)
+	if err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+
+	got, err := repo.Get(context.Background(), created.ID)
+	if err != nil {
+		t.Fatalf("Get() error = %v", err)
+	}
+	if got.ID != created.ID || got.SourceNodeID != created.SourceNodeID || got.LandingNodeID != created.LandingNodeID {
+		t.Fatalf("Get() fields = (%q, %q, %q), want created (%q, %q, %q)",
+			got.ID, got.SourceNodeID, got.LandingNodeID,
+			created.ID, created.SourceNodeID, created.LandingNodeID)
+	}
+	if !bytesEqual(got.Payload, created.Payload) {
+		t.Fatalf("Get() payload = %x, want %x", got.Payload, created.Payload)
+	}
+	if !got.CreatedAt.Equal(created.CreatedAt) || !got.UpdatedAt.Equal(created.UpdatedAt) {
+		t.Fatalf("Get() timestamps = (%s, %s), want (%s, %s)",
+			got.CreatedAt, got.UpdatedAt, created.CreatedAt, created.UpdatedAt)
+	}
+	if got.CreatedAt.Location() != time.UTC || got.UpdatedAt.Location() != time.UTC {
+		t.Fatalf("Get() timestamp locations = (%v, %v), want UTC",
+			got.CreatedAt.Location(), got.UpdatedAt.Location())
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+
+	gotReopened, err := storerelay.NewRepository(reopened, nil).Get(context.Background(), created.ID)
+	if err != nil {
+		t.Fatalf("Get() after reopen error = %v", err)
+	}
+	if !reflect.DeepEqual(gotReopened, got) {
+		t.Fatalf("Get() after reopen = %#v, want %#v", gotReopened, got)
+	}
+}
+
+func TestRelayRepositoryGetMissingReturnsNotFound(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	got, err := storerelay.NewRepository(db, nil).Get(context.Background(), "relay-get-missing")
+	assertCode(t, err, derrors.CodeNotFound)
+	assertPhase(t, err, "lookup")
+	if !errors.Is(err, sql.ErrNoRows) {
+		t.Fatalf("Get(missing) error = %v, want sql.ErrNoRows cause", err)
+	}
+	if !reflect.DeepEqual(got, relay.RelayLink{}) {
+		t.Fatalf("Get(missing) = %#v, want zero entity", got)
+	}
+}
+
+func TestRelayRepositoryGetRejectsInvalidRelayID(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	for _, relayID := range []string{"", " ", " relay", "relay ", "relay\t"} {
+		got, err := storerelay.NewRepository(db, nil).Get(context.Background(), relayID)
+		assertCode(t, err, derrors.CodeInvalid)
+		assertPhase(t, err, "entity")
+		if !reflect.DeepEqual(got, relay.RelayLink{}) {
+			t.Fatalf("Get(%q) = %#v, want zero entity", relayID, got)
+		}
+	}
+}
+
+func TestRelayRepositoryGetRejectsNilContextAndNilDB(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+
+	got, err := storerelay.NewRepository(db, nil).Get(nil, "relay-get-nil-ctx")
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+	if !reflect.DeepEqual(got, relay.RelayLink{}) {
+		t.Fatalf("nil context Get() = %#v, want zero entity", got)
+	}
+
+	var nilRepo *storerelay.Repository
+	got, err = nilRepo.Get(context.Background(), "relay-get-nil-repo")
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if !reflect.DeepEqual(got, relay.RelayLink{}) {
+		t.Fatalf("nil receiver Get() = %#v, want zero entity", got)
+	}
+
+	got, err = storerelay.NewRepository(nil, nil).Get(context.Background(), "relay-get-nil-db")
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if !reflect.DeepEqual(got, relay.RelayLink{}) {
+		t.Fatalf("nil db Get() = %#v, want zero entity", got)
+	}
+}
