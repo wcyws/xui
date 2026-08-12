@@ -1,0 +1,206 @@
+// Package cloudflare provides the PM12 Cloudflare provider persistence seam.
+package cloudflare
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"log/slog"
+	"reflect"
+	"strings"
+	"time"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	certificate "github.com/wcyws/xui/internal/controller/certificates"
+)
+
+const (
+	// EventCloudflareRepoCreateProvider identifies the CreateProvider repository
+	// operation in diagnostics. It is deliberately safe to emit without provider
+	// token or zone material.
+	EventCloudflareRepoCreateProvider = "CLOUDFLARE_REPO_CREATE_PROVIDER"
+	// CodeCloudflareRepoCreateProviderFailed identifies transaction and
+	// persistence failures while creating a Cloudflare provider.
+	CodeCloudflareRepoCreateProviderFailed derrors.Code = "cloudflare.repo_create_provider_failed"
+	operationCreate                                     = "storecloudflare.Repository.CreateProvider"
+)
+
+const insertProviderSQL = `
+INSERT INTO dns_providers (id, name, payload, created_at, updated_at)
+VALUES (?, ?, ?, ?, ?)
+ON CONFLICT(id) DO NOTHING`
+
+// TxRunner is the PM00 transaction seam consumed by a domain repository.
+// Implementations own begin/commit/rollback policy; the repository owns only
+// its single SQL callback.
+type TxRunner interface {
+	WithTx(context.Context, func(*sql.Tx) error) error
+}
+
+// Repository binds caller-owned Controller DB and transaction runner. It does
+// not open, migrate, health-check, or close the database.
+type Repository struct {
+	db *sql.DB
+	tx TxRunner
+}
+
+// NewRepository binds db and tx. Production callers pass the same db to
+// core.NewTransactor and this constructor explicitly.
+func NewRepository(db *sql.DB, tx TxRunner) *Repository {
+	return &Repository{db: db, tx: tx}
+}
+
+// CreateProvider inserts one opaque-payload Cloudflare provider. It calls the
+// injected transaction runner exactly once for valid input and performs one
+// parameterized no-op-on-conflict INSERT in its callback.
+func (r *Repository) CreateProvider(ctx context.Context, input certificate.CloudflareProvider) (certificate.CloudflareProvider, error) {
+	if ctx == nil {
+		return certificate.CloudflareProvider{}, invalidCreateProviderError(input, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return certificate.CloudflareProvider{}, failedCreateProviderError(input, "context", err)
+	}
+	if err := validateProvider(input); err != nil {
+		return certificate.CloudflareProvider{}, invalidCreateProviderError(input, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return certificate.CloudflareProvider{}, unavailableCreateProviderError(input)
+	}
+
+	// The timestamp is intentionally captured once, before entering the
+	// transaction, and is used verbatim for both persisted columns and the
+	// returned entity. Caller-provided timestamps are never trusted. The payload
+	// is cloned so the returned entity never aliases the caller's backing array.
+	now := time.Now().UTC()
+	created := input
+	created.CreatedAt = now
+	created.UpdatedAt = now
+	created.Payload = cloneBytes(input.Payload)
+
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+		result, err := tx.ExecContext(
+			ctx,
+			insertProviderSQL,
+			input.ID,
+			input.Name,
+			input.Payload,
+			now.Format(time.RFC3339Nano),
+			now.Format(time.RFC3339Nano),
+		)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		if rows == 0 {
+			callbackErr = errProviderConflict
+			return errProviderConflict
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(err, errProviderConflict) {
+			return certificate.CloudflareProvider{}, conflictCreateProviderError(input, err)
+		}
+		return certificate.CloudflareProvider{}, failedCreateProviderError(input, createProviderFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return certificate.CloudflareProvider{}, failedCreateProviderError(input, "callback", errors.New("transaction callback did not complete"))
+	}
+	slog.DebugContext(
+		ctx,
+		EventCloudflareRepoCreateProvider,
+		"op", operationCreate,
+		"provider_id", input.ID,
+	)
+	return created, nil
+}
+
+var errProviderConflict = errors.New("provider ID already exists")
+
+func validateProvider(input certificate.CloudflareProvider) error {
+	if !validProviderText(input.ID) || !validProviderText(input.Name) {
+		return errors.New("provider text is invalid")
+	}
+	if len(input.Payload) == 0 {
+		return errors.New("provider payload is empty")
+	}
+	return nil
+}
+
+func validProviderText(value string) bool {
+	return value != "" && strings.TrimSpace(value) == value
+}
+
+func cloneBytes(input []byte) []byte {
+	if input == nil {
+		return nil
+	}
+	return append([]byte(nil), input...)
+}
+
+func isNilLike(value any) bool {
+	if value == nil {
+		return true
+	}
+	rv := reflect.ValueOf(value)
+	switch rv.Kind() {
+	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice:
+		return rv.IsNil()
+	default:
+		return false
+	}
+}
+
+func diagnosticProviderError(code derrors.Code, message, phase string, input certificate.CloudflareProvider, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationCreate).
+		WithContext(
+			"event", EventCloudflareRepoCreateProvider,
+			"phase", phase,
+			"provider_id", input.ID,
+		).
+		WithWrap(cause)
+}
+
+func invalidCreateProviderError(input certificate.CloudflareProvider, phase string) error {
+	return diagnosticProviderError(derrors.CodeInvalid, "provider input is invalid", phase, input, nil)
+}
+
+func unavailableCreateProviderError(input certificate.CloudflareProvider) error {
+	return diagnosticProviderError(derrors.CodeUnavailable, "provider repository is unavailable", "dependencies", input, nil)
+}
+
+func conflictCreateProviderError(input certificate.CloudflareProvider, cause error) error {
+	return diagnosticProviderError(derrors.CodeConflict, "provider already exists", "insert", input, cause)
+}
+
+func failedCreateProviderError(input certificate.CloudflareProvider, phase string, cause error) error {
+	return diagnosticProviderError(CodeCloudflareRepoCreateProviderFailed, "provider repository create failed", phase, input, cause)
+}
+
+func createProviderFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "insert"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
