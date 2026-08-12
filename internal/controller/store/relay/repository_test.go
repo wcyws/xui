@@ -612,3 +612,236 @@ func TestRelayRepositoryGetRejectsNilContextAndNilDB(t *testing.T) {
 		t.Fatalf("nil db Get() = %#v, want zero entity", got)
 	}
 }
+
+func TestRelayRepositoryUpdateMutatesFieldsAndPersistsAfterReopen(t *testing.T) {
+	db, path := openRelayDB(t)
+	repo := storerelay.NewRepository(db, storecore.NewTransactor(db))
+	created, err := repo.Create(context.Background(), relay.RelayLink{
+		ID:            "relay-update-target",
+		SourceNodeID:  "source-node",
+		LandingNodeID: "landing-node",
+		Payload:       []byte(`{"kind":"vless","settings":{}}`),
+	})
+	if err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+
+	update := relay.RelayLink{
+		ID:            created.ID,
+		SourceNodeID:  "new-source",
+		LandingNodeID: "new-landing",
+		Payload:       []byte(`{"kind":"trojan","settings":{"a":1}}`),
+	}
+	updateBefore := cloneRelayLink(update)
+	updated, err := repo.Update(context.Background(), update)
+	if err != nil {
+		t.Fatalf("Update() error = %v", err)
+	}
+	if !reflect.DeepEqual(update, updateBefore) {
+		t.Fatalf("Update() mutated input: got %#v want %#v", update, updateBefore)
+	}
+	if updated.ID != update.ID || updated.SourceNodeID != update.SourceNodeID || updated.LandingNodeID != update.LandingNodeID {
+		t.Fatalf("updated fields = (%q, %q, %q), want input fields",
+			updated.ID, updated.SourceNodeID, updated.LandingNodeID)
+	}
+	if !bytesEqual(updated.Payload, update.Payload) {
+		t.Fatalf("updated payload = %x, want %x", updated.Payload, update.Payload)
+	}
+	if &updated.Payload[0] == &update.Payload[0] {
+		t.Fatal("updated payload shares input backing array")
+	}
+	if !updated.CreatedAt.Equal(created.CreatedAt) {
+		t.Fatalf("updated CreatedAt = %s, want created %s", updated.CreatedAt, created.CreatedAt)
+	}
+	if !updated.UpdatedAt.After(created.UpdatedAt) {
+		t.Fatalf("updated UpdatedAt = %s, want after created %s", updated.UpdatedAt, created.UpdatedAt)
+	}
+	if updated.CreatedAt.Location() != time.UTC || updated.UpdatedAt.Location() != time.UTC {
+		t.Fatalf("updated timestamp locations = (%v, %v), want UTC",
+			updated.CreatedAt.Location(), updated.UpdatedAt.Location())
+	}
+
+	got, err := repo.Get(context.Background(), created.ID)
+	if err != nil {
+		t.Fatalf("Get() after Update error = %v", err)
+	}
+	if got.SourceNodeID != update.SourceNodeID || got.LandingNodeID != update.LandingNodeID || !bytesEqual(got.Payload, update.Payload) {
+		t.Fatalf("Get() after Update = (%q, %q, %x), want updated fields",
+			got.SourceNodeID, got.LandingNodeID, got.Payload)
+	}
+	if !got.CreatedAt.Equal(created.CreatedAt) {
+		t.Fatalf("Get() CreatedAt = %s, want created %s (immutable)", got.CreatedAt, created.CreatedAt)
+	}
+	if !got.UpdatedAt.Equal(updated.UpdatedAt) {
+		t.Fatalf("Get() UpdatedAt = %s, want updated %s", got.UpdatedAt, updated.UpdatedAt)
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	gotReopened, err := storerelay.NewRepository(reopened, nil).Get(context.Background(), created.ID)
+	if err != nil {
+		t.Fatalf("Get() after reopen error = %v", err)
+	}
+	if !reflect.DeepEqual(gotReopened, got) {
+		t.Fatalf("Get() after reopen = %#v, want %#v", gotReopened, got)
+	}
+}
+
+func TestRelayRepositoryUpdateMissingReturnsNotFound(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	update := relay.RelayLink{
+		ID:            "relay-update-missing",
+		SourceNodeID:  "source",
+		LandingNodeID: "landing",
+		Payload:       []byte("payload"),
+	}
+	updated, err := storerelay.NewRepository(db, storecore.NewTransactor(db)).Update(context.Background(), update)
+	assertCode(t, err, derrors.CodeNotFound)
+	assertPhase(t, err, "lookup")
+	if !reflect.DeepEqual(updated, relay.RelayLink{}) {
+		t.Fatalf("Update(missing) = %#v, want zero entity", updated)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM relay_links WHERE id = ?`, update.ID).Scan(&count); err != nil {
+		t.Fatalf("observe missing row: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("missing Update() left %d rows, want 0", count)
+	}
+}
+
+func TestRelayRepositoryUpdateRejectsInvalidInputBeforeTransaction(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storerelay.NewRepository(db, runner)
+	base := relay.RelayLink{ID: "id", SourceNodeID: "source", LandingNodeID: "landing", Payload: []byte("payload")}
+	cases := []struct {
+		name   string
+		mutate func(*relay.RelayLink)
+	}{
+		{"empty_id", func(r *relay.RelayLink) { r.ID = "" }},
+		{"blank_id", func(r *relay.RelayLink) { r.ID = " \t" }},
+		{"trimmed_id", func(r *relay.RelayLink) { r.ID = " id" }},
+		{"empty_source_node_id", func(r *relay.RelayLink) { r.SourceNodeID = "" }},
+		{"blank_source_node_id", func(r *relay.RelayLink) { r.SourceNodeID = "\n" }},
+		{"trimmed_source_node_id", func(r *relay.RelayLink) { r.SourceNodeID = " source" }},
+		{"empty_landing_node_id", func(r *relay.RelayLink) { r.LandingNodeID = "" }},
+		{"blank_landing_node_id", func(r *relay.RelayLink) { r.LandingNodeID = "\t" }},
+		{"trimmed_landing_node_id", func(r *relay.RelayLink) { r.LandingNodeID = " landing" }},
+		{"empty_payload", func(r *relay.RelayLink) { r.Payload = nil }},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			candidate := cloneRelayLink(base)
+			tc.mutate(&candidate)
+			_, err := repo.Update(context.Background(), candidate)
+			assertCode(t, err, derrors.CodeInvalid)
+			if strings.Contains(err.Error(), string(base.Payload)) {
+				t.Fatalf("invalid Update() error leaks payload: %q", err)
+			}
+			if runner.calls != 0 {
+				t.Fatalf("WithTx calls = %d, want 0 for invalid input", runner.calls)
+			}
+		})
+	}
+}
+
+func TestRelayRepositoryUpdateRejectsNilContextAndNilDependencies(t *testing.T) {
+	valid := relay.RelayLink{ID: "id", SourceNodeID: "source", LandingNodeID: "landing", Payload: []byte("payload")}
+
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	_, err := storerelay.NewRepository(db, runner).Update(nil, valid)
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+	if strings.Contains(err.Error(), string(valid.Payload)) {
+		t.Fatalf("nil-context error leaks payload: %q", err)
+	}
+	if runner.calls != 0 {
+		t.Fatalf("nil-context WithTx calls = %d, want 0", runner.calls)
+	}
+
+	var nilDB *sql.DB
+	if _, err := storerelay.NewRepository(nilDB, nil).Update(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	opened, _ := openRelayDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var txRunner storerelay.TxRunner = typedNil
+	if _, err := storerelay.NewRepository(opened, txRunner).Update(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+	}
+	if _, err := storerelay.NewRepository(opened, nil).Update(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil runner error = %v, want unavailable", err)
+	}
+}
+
+func TestRelayRepositoryUpdateTransactionFailureLeavesRowUnchanged(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	repo := storerelay.NewRepository(db, storecore.NewTransactor(db))
+	original := relay.RelayLink{
+		ID:            "relay-update-failure",
+		SourceNodeID:  "source",
+		LandingNodeID: "landing",
+		Payload:       []byte("payload"),
+	}
+	if _, err := repo.Create(context.Background(), original); err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+
+	cases := []struct {
+		mode      string
+		cause     error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "callback", wantPhase: "update"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.mode, func(t *testing.T) {
+			update := cloneRelayLink(original)
+			update.SourceNodeID = "new-source"
+			update.LandingNodeID = "new-landing"
+			update.Payload = []byte("new-payload")
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			_, err := storerelay.NewRepository(db, runner).Update(context.Background(), update)
+			assertCode(t, err, storerelay.CodeRelayRepoUpdateFailed)
+			assertPhase(t, err, tc.wantPhase)
+			if strings.Contains(err.Error(), string(update.Payload)) {
+				t.Fatalf("%s Update() error leaks payload: %q", tc.mode, err)
+			}
+			if tc.mode == "callback" {
+				if !errors.Is(err, sql.ErrTxDone) {
+					t.Fatalf("callback Update() error = %v, want sql.ErrTxDone cause", err)
+				}
+			} else if !errors.Is(err, tc.cause) {
+				t.Fatalf("%s Update() error = %v, want cause %v", tc.mode, err, tc.cause)
+			}
+			if runner.calls != 1 {
+				t.Fatalf("%s WithTx calls = %d, want 1", tc.mode, runner.calls)
+			}
+		})
+	}
+
+	var sourceNodeID, landingNodeID string
+	var stored []byte
+	if err := db.QueryRow(`SELECT source_node_id, landing_node_id, payload FROM relay_links WHERE id = ?`, original.ID).Scan(&sourceNodeID, &landingNodeID, &stored); err != nil {
+		t.Fatalf("observe row after failures: %v", err)
+	}
+	if sourceNodeID != original.SourceNodeID || landingNodeID != original.LandingNodeID || !bytesEqual(stored, original.Payload) {
+		t.Fatalf("row after failures = (%q, %q, %q), want original unchanged",
+			sourceNodeID, landingNodeID, stored)
+	}
+}
