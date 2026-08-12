@@ -306,3 +306,177 @@ func notFoundGetError(relayID string, cause error) error {
 func failedGetError(relayID, phase string, cause error) error {
 	return diagnosticGetError(CodeRelayRepoGetFailed, "relay link repository get failed", phase, relayID, cause)
 }
+
+const (
+	// EventRelayRepoUpdate identifies the Update repository operation in
+	// diagnostics. Its context carries no relay material beyond the opaque ID;
+	// Payload is never emitted.
+	EventRelayRepoUpdate = "RELAY_REPO_UPDATE"
+	// CodeRelayRepoUpdateFailed identifies transaction and persistence failures
+	// while updating a relay link.
+	CodeRelayRepoUpdateFailed derrors.Code = "relay.repo_update_failed"
+	operationUpdate                        = "storerelay.Repository.Update"
+)
+
+const (
+	// selectRelayCreatedAtSQL reads the immutable creation timestamp of one
+	// relay link so Update can return it without trusting caller input and so a
+	// missing row is detected before any mutation.
+	selectRelayCreatedAtSQL = `SELECT created_at FROM relay_links WHERE id = ?`
+
+	// updateRelaySQL replaces the mutable fields of one relay link and stamps the
+	// repository-owned update time.
+	updateRelaySQL = `UPDATE relay_links SET source_node_id = ?, landing_node_id = ?, payload = ?, updated_at = ? WHERE id = ?`
+)
+
+// errRelayUpdateNotFound is the in-transaction sentinel for a missing relay
+// link. It is returned to the runner so the repository can map it to
+// CodeNotFound without conflating a missing row with a genuine query failure.
+var errRelayUpdateNotFound = errors.New("relay link was not found")
+
+// Update replaces the mutable fields (source_node_id, landing_node_id, payload)
+// of one existing relay link on the caller-owned database. It calls the
+// injected transaction runner exactly once for valid input and performs one
+// SELECT created_at followed by one UPDATE inside its callback. The repository
+// does not parse Payload; it is cloned so the caller retains ownership of its
+// backing array, and it is never emitted in diagnostics. The persisted and
+// returned update time is repository-owned; caller timestamps are ignored.
+func (r *Repository) Update(ctx context.Context, input relaylink.RelayLink) (relaylink.RelayLink, error) {
+	if ctx == nil {
+		return relaylink.RelayLink{}, invalidUpdateError(input, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return relaylink.RelayLink{}, failedUpdateError(input, "context", err)
+	}
+	if err := validateRelayLink(input); err != nil {
+		return relaylink.RelayLink{}, invalidUpdateError(input, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return relaylink.RelayLink{}, unavailableUpdateError(input)
+	}
+
+	// Capture one repository-owned UTC timestamp before entering the
+	// transaction; the same instant is persisted and returned verbatim. Payload
+	// is cloned so the caller retains ownership of its backing array.
+	now := time.Now().UTC()
+	payload := cloneBytes(input.Payload)
+
+	var createdAt time.Time
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		var createdAtRaw string
+		if err := tx.QueryRowContext(ctx, selectRelayCreatedAtSQL, input.ID).Scan(&createdAtRaw); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				callbackErr = errRelayUpdateNotFound
+				return errRelayUpdateNotFound
+			}
+			callbackErr = err
+			return err
+		}
+		parsed, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		createdAt = parsed.UTC()
+
+		result, err := tx.ExecContext(
+			ctx,
+			updateRelaySQL,
+			input.SourceNodeID,
+			input.LandingNodeID,
+			payload,
+			now.Format(time.RFC3339Nano),
+			input.ID,
+		)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		if rows == 0 {
+			callbackErr = errRelayUpdateNotFound
+			return errRelayUpdateNotFound
+		}
+
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(err, errRelayUpdateNotFound) {
+			return relaylink.RelayLink{}, notFoundUpdateError(input, err)
+		}
+		return relaylink.RelayLink{}, failedUpdateError(input, updateFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return relaylink.RelayLink{}, failedUpdateError(input, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventRelayRepoUpdate,
+		"op", operationUpdate,
+		"phase", "commit",
+		"relay_id", input.ID,
+	)
+	return relaylink.RelayLink{
+		ID:            input.ID,
+		SourceNodeID:  input.SourceNodeID,
+		LandingNodeID: input.LandingNodeID,
+		Payload:       payload,
+		CreatedAt:     createdAt,
+		UpdatedAt:     now,
+	}, nil
+}
+
+func updateFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "update"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
+
+func diagnosticUpdateError(code derrors.Code, message, phase string, input relaylink.RelayLink, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationUpdate).
+		WithContext(
+			"event", EventRelayRepoUpdate,
+			"phase", phase,
+			"relay_id", input.ID,
+		).
+		WithWrap(cause)
+}
+
+func invalidUpdateError(input relaylink.RelayLink, phase string) error {
+	return diagnosticUpdateError(derrors.CodeInvalid, "relay link update input is invalid", phase, input, nil)
+}
+
+func unavailableUpdateError(input relaylink.RelayLink) error {
+	return diagnosticUpdateError(derrors.CodeUnavailable, "relay link repository is unavailable", "dependencies", input, nil)
+}
+
+func notFoundUpdateError(input relaylink.RelayLink, cause error) error {
+	return diagnosticUpdateError(derrors.CodeNotFound, "relay link was not found", "lookup", input, cause)
+}
+
+func failedUpdateError(input relaylink.RelayLink, phase string, cause error) error {
+	return diagnosticUpdateError(CodeRelayRepoUpdateFailed, "relay link repository update failed", phase, input, cause)
+}
