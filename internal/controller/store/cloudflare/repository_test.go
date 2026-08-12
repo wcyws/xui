@@ -437,3 +437,209 @@ func (*panicCloudflareListTxRunner) WithTx(context.Context, func(*sql.Tx) error)
 
 var _ storecloudflare.TxRunner = (*recordingRunner)(nil)
 var _ storecloudflare.TxRunner = (*panicCloudflareListTxRunner)(nil)
+
+func cloneHostname(input certificate.Hostname) certificate.Hostname {
+	input.Payload = append([]byte(nil), input.Payload...)
+	return input
+}
+
+func TestCloudflareRepositoryCreateHostnamePersistsOpaquePayloadAfterReopen(t *testing.T) {
+	db, path := openCloudflareDB(t)
+	payload := []byte(`{"hostname":"app.example.com","ssl":"off"}`)
+	input := certificate.Hostname{
+		ID:         "hostname-1",
+		ProviderID: "provider-1",
+		Payload:    append([]byte(nil), payload...),
+		CreatedAt:  time.Unix(7, 8),
+		UpdatedAt:  time.Unix(9, 10),
+	}
+	inputBefore := cloneHostname(input)
+	repo := storecloudflare.NewRepository(db, storecore.NewTransactor(db))
+	created, err := repo.CreateHostname(context.Background(), input)
+	if err != nil {
+		t.Fatalf("CreateHostname() error = %v", err)
+	}
+	if !reflect.DeepEqual(input, inputBefore) {
+		t.Fatalf("CreateHostname() mutated input: got %#v want %#v", input, inputBefore)
+	}
+	if !bytesEqual(created.Payload, payload) {
+		t.Fatalf("returned payload = %s, want %s", created.Payload, payload)
+	}
+	if &created.Payload[0] == &input.Payload[0] {
+		t.Fatal("returned payload shares input backing array")
+	}
+	if !created.CreatedAt.Equal(created.UpdatedAt) || created.CreatedAt.Location() != time.UTC {
+		t.Fatalf("returned timestamps = (%s, %s), want same UTC instant", created.CreatedAt, created.UpdatedAt)
+	}
+	if !created.CreatedAt.After(time.Unix(9, 10)) {
+		t.Fatalf("returned CreatedAt = %s, want generated timestamp", created.CreatedAt)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	var got certificate.Hostname
+	var createdAt, updatedAt string
+	if err := reopened.QueryRow(`SELECT id, provider_id, payload, created_at, updated_at FROM hostnames WHERE id = ?`, input.ID).Scan(
+		&got.ID, &got.ProviderID, &got.Payload, &createdAt, &updatedAt,
+	); err != nil {
+		t.Fatalf("observe persisted hostname: %v", err)
+	}
+	if got.ID != input.ID || got.ProviderID != input.ProviderID || !bytesEqual(got.Payload, payload) {
+		t.Fatalf("persisted hostname = %#v, want input fields/payload", got)
+	}
+	parsedCreated, err := time.Parse(time.RFC3339Nano, createdAt)
+	if err != nil {
+		t.Fatalf("parse created_at %q: %v", createdAt, err)
+	}
+	parsedUpdated, err := time.Parse(time.RFC3339Nano, updatedAt)
+	if err != nil {
+		t.Fatalf("parse updated_at %q: %v", updatedAt, err)
+	}
+	if parsedCreated.Location() != time.UTC || !parsedCreated.Equal(parsedUpdated) || createdAt != updatedAt {
+		t.Fatalf("persisted timestamps = (%q, %q), want exact UTC equality", createdAt, updatedAt)
+	}
+}
+
+func TestCloudflareRepositoryCreateHostnameDuplicateDoesNotOverwrite(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+	first := certificate.Hostname{ID: "duplicate-host", ProviderID: "provider-1", Payload: []byte(`{"hostname":"old.example.com"}`)}
+	firstRunner := &recordingRunner{db: db}
+	firstRepo := storecloudflare.NewRepository(db, firstRunner)
+	if _, err := firstRepo.CreateHostname(context.Background(), first); err != nil {
+		t.Fatalf("first CreateHostname() error = %v", err)
+	}
+	if firstRunner.calls != 1 {
+		t.Fatalf("successful WithTx calls = %d, want 1", firstRunner.calls)
+	}
+	second := first
+	second.ProviderID = "provider-2"
+	second.Payload = []byte(`{"hostname":"new.example.com"}`)
+	secondRunner := &recordingRunner{db: db}
+	secondRepo := storecloudflare.NewRepository(db, secondRunner)
+	created, err := secondRepo.CreateHostname(context.Background(), second)
+	if secondRunner.calls != 1 {
+		t.Fatalf("duplicate WithTx calls = %d, want 1", secondRunner.calls)
+	}
+	if !errors.Is(err, derrors.ErrConflict) {
+		t.Fatalf("duplicate CreateHostname() error = %v, want conflict", err)
+	}
+	if !reflect.DeepEqual(created, certificate.Hostname{}) {
+		t.Fatalf("duplicate result = %#v, want zero entity", created)
+	}
+	var providerID string
+	var stored []byte
+	if err := db.QueryRow(`SELECT provider_id, payload FROM hostnames WHERE id = ?`, first.ID).Scan(&providerID, &stored); err != nil {
+		t.Fatalf("observe duplicate row: %v", err)
+	}
+	if providerID != first.ProviderID || !bytesEqual(stored, first.Payload) {
+		t.Fatalf("duplicate row = (%q, %s), want original", providerID, stored)
+	}
+}
+
+func TestCloudflareRepositoryCreateHostnameRejectsInvalidInputBeforeTransaction(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storecloudflare.NewRepository(db, runner)
+	base := certificate.Hostname{ID: "id", ProviderID: "provider-1", Payload: []byte(`{"hostname":"h"}`)}
+	cases := []struct {
+		name   string
+		mutate func(*certificate.Hostname)
+	}{
+		{"empty_id", func(h *certificate.Hostname) { h.ID = "" }},
+		{"blank_id", func(h *certificate.Hostname) { h.ID = " \t" }},
+		{"trimmed_id", func(h *certificate.Hostname) { h.ID = " id" }},
+		{"empty_provider_id", func(h *certificate.Hostname) { h.ProviderID = "" }},
+		{"blank_provider_id", func(h *certificate.Hostname) { h.ProviderID = "\n" }},
+		{"trimmed_provider_id", func(h *certificate.Hostname) { h.ProviderID = "provider-1 " }},
+		{"empty_payload", func(h *certificate.Hostname) { h.Payload = nil }},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			candidate := cloneHostname(base)
+			tc.mutate(&candidate)
+			_, err := repo.CreateHostname(context.Background(), candidate)
+			assertCode(t, err, derrors.CodeInvalid)
+			if runner.calls != 0 {
+				t.Fatalf("WithTx calls = %d, want 0 for invalid input", runner.calls)
+			}
+		})
+	}
+}
+
+func TestCloudflareRepositoryCreateHostnameRejectsNilContextAndDependencies(t *testing.T) {
+	valid := certificate.Hostname{ID: "id", ProviderID: "provider-1", Payload: []byte(`{"hostname":"h"}`)}
+
+	// nil context fails validation before dependencies are touched.
+	var nilRepo *storecloudflare.Repository
+	if _, err := nilRepo.CreateHostname(nil, valid); !errors.Is(err, derrors.ErrInvalid) {
+		t.Fatalf("nil ctx error = %v, want invalid", err)
+	}
+
+	opened, _ := openCloudflareDB(t)
+	defer opened.Close()
+
+	// nil receiver, nil DB, and typed-nil/nil runner each map to unavailable.
+	if _, err := nilRepo.CreateHostname(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil-receiver error = %v, want unavailable", err)
+	}
+	var nilDB *sql.DB
+	if _, err := storecloudflare.NewRepository(nilDB, nil).CreateHostname(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	var typedNil *recordingRunner
+	var runner storecloudflare.TxRunner = typedNil
+	if _, err := storecloudflare.NewRepository(opened, runner).CreateHostname(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+	}
+	if _, err := storecloudflare.NewRepository(opened, nil).CreateHostname(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil runner error = %v, want unavailable", err)
+	}
+}
+
+func TestCloudflareRepositoryCreateHostnameMapsTransactionFailuresAndPreservesCause(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+	cases := []struct {
+		mode      string
+		cause     error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "callback", wantPhase: "insert"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.mode, func(t *testing.T) {
+			valid := certificate.Hostname{ID: "failure-" + tc.mode, ProviderID: "provider-1", Payload: []byte(`{"hostname":"secret.example.com"}`)}
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			repo := storecloudflare.NewRepository(db, runner)
+			_, err := repo.CreateHostname(context.Background(), valid)
+			assertCode(t, err, storecloudflare.CodeCloudflareRepoCreateHostnameFailed)
+			if tc.mode == "callback" {
+				if !errors.Is(err, sql.ErrTxDone) {
+					t.Fatalf("callback CreateHostname() error = %v, want sql.ErrTxDone cause", err)
+				}
+			} else if !errors.Is(err, tc.cause) {
+				t.Fatalf("%s CreateHostname() error = %v, want cause %v", tc.mode, err, tc.cause)
+			}
+			assertPhase(t, err, tc.wantPhase)
+			if runner.calls != 1 {
+				t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+			}
+			var count int
+			if err := db.QueryRow(`SELECT COUNT(*) FROM hostnames WHERE id = ?`, valid.ID).Scan(&count); err != nil {
+				t.Fatalf("observe %s row: %v", tc.mode, err)
+			}
+			if count != 0 {
+				t.Fatalf("%s failure left %d rows, want 0", tc.mode, count)
+			}
+		})
+	}
+}
