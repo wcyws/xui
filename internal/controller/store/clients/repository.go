@@ -680,3 +680,168 @@ func unavailableListError() error {
 func failedListError(phase string, cause error) error {
 	return diagnosticListError(CodeClientRepoListFailed, "client repository list failed", phase, cause)
 }
+
+const (
+	// EventBindingRepoUpsert identifies the UpsertBinding repository operation
+	// in diagnostics. Its context carries only the opaque node and client IDs.
+	EventBindingRepoUpsert = "BINDING_REPO_UPSERT"
+	// CodeBindingRepoUpsertFailed identifies transaction and persistence
+	// failures while upserting a node-client binding.
+	CodeBindingRepoUpsertFailed derrors.Code = "clients.binding_upsert_failed"
+	operationUpsertBinding                  = "storeclients.Repository.UpsertBinding"
+)
+
+const (
+	selectBindingCreatedAtSQL = `SELECT created_at FROM node_client_bindings WHERE node_id = ? AND client_id = ?`
+	insertBindingSQL          = `INSERT INTO node_client_bindings (node_id, client_id, enabled, created_at, updated_at) VALUES (?, ?, ?, ?, ?)`
+	updateBindingSQL          = `UPDATE node_client_bindings SET enabled = ?, updated_at = ? WHERE node_id = ? AND client_id = ?`
+)
+
+// UpsertBinding writes one node-client binding: if a row for the
+// (node_id, client_id) composite key already exists it updates enabled (and
+// preserves the stored creation time); otherwise it inserts a new row. It uses
+// the injected transaction runner exactly once for valid input and returns the
+// persisted entity with its stored (or repository-owned) creation time and a
+// repository-owned update time. Caller-supplied timestamps are never trusted.
+func (r *Repository) UpsertBinding(ctx context.Context, input client.Binding) (client.Binding, error) {
+	if ctx == nil {
+		return client.Binding{}, invalidBindingUpsertError(input, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return client.Binding{}, failedBindingUpsertError(input, "context", err)
+	}
+	if !validClientText(input.NodeID) || !validClientText(input.ClientID) {
+		return client.Binding{}, invalidBindingUpsertError(input, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return client.Binding{}, unavailableBindingUpsertError(input)
+	}
+
+	// One repository-owned UTC instant is captured before entering the
+	// transaction and used verbatim for both the persisted column(s) and the
+	// returned entity.
+	now := time.Now().UTC()
+	enabled := 0
+	if input.Enabled {
+		enabled = 1
+	}
+
+	var created time.Time
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		// The SELECT created_at leg is the upsert discriminator: a hit drives
+		// UPDATE (preserving the stored creation time); a genuine miss drives
+		// INSERT (creation time becomes the repository-owned now). Any other
+		// scan error is a transaction failure.
+		var createdAtRaw string
+		scanErr := tx.QueryRowContext(ctx, selectBindingCreatedAtSQL, input.NodeID, input.ClientID).Scan(&createdAtRaw)
+		switch {
+		case scanErr == nil:
+			parsed, perr := time.Parse(time.RFC3339Nano, createdAtRaw)
+			if perr != nil {
+				callbackErr = perr
+				return perr
+			}
+			created = parsed.UTC()
+			if _, eerr := tx.ExecContext(
+				ctx,
+				updateBindingSQL,
+				enabled,
+				now.Format(time.RFC3339Nano),
+				input.NodeID,
+				input.ClientID,
+			); eerr != nil {
+				callbackErr = eerr
+				return eerr
+			}
+			callbackCompleted = true
+			return nil
+		case errors.Is(scanErr, sql.ErrNoRows):
+			if _, eerr := tx.ExecContext(
+				ctx,
+				insertBindingSQL,
+				input.NodeID,
+				input.ClientID,
+				enabled,
+				now.Format(time.RFC3339Nano),
+				now.Format(time.RFC3339Nano),
+			); eerr != nil {
+				callbackErr = eerr
+				return eerr
+			}
+			created = now
+			callbackCompleted = true
+			return nil
+		default:
+			callbackErr = scanErr
+			return scanErr
+		}
+	})
+	if err != nil {
+		return client.Binding{}, failedBindingUpsertError(input, bindingUpsertFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return client.Binding{}, failedBindingUpsertError(input, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventBindingRepoUpsert,
+		"op", operationUpsertBinding,
+		"phase", "commit",
+		"node_id", input.NodeID,
+		"client_id", input.ClientID,
+	)
+	return client.Binding{
+		NodeID:    input.NodeID,
+		ClientID:  input.ClientID,
+		Enabled:   input.Enabled,
+		CreatedAt: created,
+		UpdatedAt: now,
+	}, nil
+}
+
+func bindingUpsertFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "upsert"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
+
+func diagnosticBindingUpsertError(code derrors.Code, message, phase string, input client.Binding, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationUpsertBinding).
+		WithContext(
+			"event", EventBindingRepoUpsert,
+			"phase", phase,
+			"node_id", input.NodeID,
+			"client_id", input.ClientID,
+		).
+		WithWrap(cause)
+}
+
+func invalidBindingUpsertError(input client.Binding, phase string) error {
+	return diagnosticBindingUpsertError(derrors.CodeInvalid, "binding upsert input is invalid", phase, input, nil)
+}
+
+func unavailableBindingUpsertError(input client.Binding) error {
+	return diagnosticBindingUpsertError(derrors.CodeUnavailable, "binding repository is unavailable", "dependencies", input, nil)
+}
+
+func failedBindingUpsertError(input client.Binding, phase string, cause error) error {
+	return diagnosticBindingUpsertError(CodeBindingRepoUpsertFailed, "binding repository upsert failed", phase, input, cause)
+}
