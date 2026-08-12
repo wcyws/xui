@@ -845,3 +845,100 @@ func unavailableBindingUpsertError(input client.Binding) error {
 func failedBindingUpsertError(input client.Binding, phase string, cause error) error {
 	return diagnosticBindingUpsertError(CodeBindingRepoUpsertFailed, "binding repository upsert failed", phase, input, cause)
 }
+
+const (
+	// EventBindingRepoGet identifies the GetBinding repository operation in
+	// diagnostics. Its context carries only the opaque node and client IDs.
+	EventBindingRepoGet = "BINDING_REPO_GET"
+	// CodeBindingRepoGetFailed identifies query, scan, and timestamp parse
+	// failures while reading one node-client binding.
+	CodeBindingRepoGetFailed derrors.Code = "clients.binding_get_failed"
+	operationBindingGet                  = "storeclients.Repository.GetBinding"
+)
+
+const selectBindingGetSQL = `SELECT node_id, client_id, enabled, created_at, updated_at FROM node_client_bindings WHERE node_id = ? AND client_id = ?`
+
+// GetBinding reads one node-client binding by its exact (node_id, client_id)
+// composite key from the caller-owned, already-migrated database. It is
+// read-only and does not use the repository transaction seam; callers may
+// construct the repository with a nil or typed-nil runner.
+func (r *Repository) GetBinding(ctx context.Context, nodeID, clientID string) (client.Binding, error) {
+	if ctx == nil {
+		return client.Binding{}, invalidBindingGetError(nodeID, clientID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return client.Binding{}, failedBindingGetError(nodeID, clientID, "context", err)
+	}
+	if !validClientText(nodeID) || !validClientText(clientID) {
+		return client.Binding{}, invalidBindingGetError(nodeID, clientID, "entity")
+	}
+	if r == nil || r.db == nil {
+		return client.Binding{}, unavailableBindingGetError(nodeID, clientID)
+	}
+
+	var (
+		got                        client.Binding
+		enabledInt                 int
+		createdAtRaw, updatedAtRaw string
+	)
+	if err := r.db.QueryRowContext(ctx, selectBindingGetSQL, nodeID, clientID).Scan(
+		&got.NodeID,
+		&got.ClientID,
+		&enabledInt,
+		&createdAtRaw,
+		&updatedAtRaw,
+	); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return client.Binding{}, notFoundBindingGetError(nodeID, clientID, err)
+		}
+		return client.Binding{}, failedBindingGetError(nodeID, clientID, bindingGetQueryFailurePhase(err), err)
+	}
+	got.Enabled = enabledInt == 1
+
+	createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+	if err != nil {
+		return client.Binding{}, failedBindingGetError(nodeID, clientID, "parse_created_at", err)
+	}
+	updatedAt, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+	if err != nil {
+		return client.Binding{}, failedBindingGetError(nodeID, clientID, "parse_updated_at", err)
+	}
+	got.CreatedAt = createdAt.UTC()
+	got.UpdatedAt = updatedAt.UTC()
+	return got, nil
+}
+
+func bindingGetQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticBindingGetError(code derrors.Code, message, phase, nodeID, clientID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationBindingGet).
+		WithContext(
+			"event", EventBindingRepoGet,
+			"phase", phase,
+			"node_id", nodeID,
+			"client_id", clientID,
+		).
+		WithWrap(cause)
+}
+
+func invalidBindingGetError(nodeID, clientID, phase string) error {
+	return diagnosticBindingGetError(derrors.CodeInvalid, "binding get input is invalid", phase, nodeID, clientID, nil)
+}
+
+func unavailableBindingGetError(nodeID, clientID string) error {
+	return diagnosticBindingGetError(derrors.CodeUnavailable, "binding repository is unavailable", "dependencies", nodeID, clientID, nil)
+}
+
+func notFoundBindingGetError(nodeID, clientID string, cause error) error {
+	return diagnosticBindingGetError(derrors.CodeNotFound, "binding was not found", "lookup", nodeID, clientID, cause)
+}
+
+func failedBindingGetError(nodeID, clientID, phase string, cause error) error {
+	return diagnosticBindingGetError(CodeBindingRepoGetFailed, "binding repository get failed", phase, nodeID, clientID, cause)
+}

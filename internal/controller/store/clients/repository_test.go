@@ -1364,3 +1364,132 @@ func TestClientRepositoryUpsertBindingTransactionFailureLeavesNoRow(t *testing.T
 		})
 	}
 }
+
+func TestClientRepositoryGetBinding(t *testing.T) {
+	t.Run("reads exact row and matches upserted entity", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		input := clients.Binding{NodeID: "node-get-target", ClientID: "client-get-target", Enabled: true}
+		upserter := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		upserted, err := upserter.UpsertBinding(context.Background(), input)
+		if err != nil {
+			t.Fatalf("UpsertBinding() error = %v", err)
+		}
+		got, err := storeclients.NewRepository(db, nil).GetBinding(context.Background(), input.NodeID, input.ClientID)
+		if err != nil {
+			t.Fatalf("GetBinding() error = %v", err)
+		}
+		if got.NodeID != upserted.NodeID || got.ClientID != upserted.ClientID || got.Enabled != upserted.Enabled {
+			t.Fatalf("GetBinding() = %#v, want upserted fields %#v", got, upserted)
+		}
+		if !got.CreatedAt.Equal(upserted.CreatedAt) || !got.UpdatedAt.Equal(upserted.UpdatedAt) {
+			t.Fatalf("timestamps = (%s, %s), want (%s, %s)", got.CreatedAt, got.UpdatedAt, upserted.CreatedAt, upserted.UpdatedAt)
+		}
+		if got.CreatedAt.Location() != time.UTC || got.UpdatedAt.Location() != time.UTC {
+			t.Fatalf("timestamps locations = (%v, %v), want UTC", got.CreatedAt.Location(), got.UpdatedAt.Location())
+		}
+	})
+
+	t.Run("reads exact row after reopen", func(t *testing.T) {
+		db, path := openClientDB(t)
+		input := clients.Binding{NodeID: "node-get-reopen", ClientID: "client-get-reopen", Enabled: false}
+		upserter := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		upserted, err := upserter.UpsertBinding(context.Background(), input)
+		if err != nil {
+			t.Fatalf("UpsertBinding() error = %v", err)
+		}
+		if err := db.Close(); err != nil {
+			t.Fatalf("close initial DB: %v", err)
+		}
+		reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+		if err != nil {
+			t.Fatalf("reopen DB error = %v", err)
+		}
+		defer reopened.Close()
+		got, err := storeclients.NewRepository(reopened, nil).GetBinding(context.Background(), input.NodeID, input.ClientID)
+		if err != nil {
+			t.Fatalf("GetBinding() after reopen error = %v", err)
+		}
+		if got.NodeID != upserted.NodeID || got.ClientID != upserted.ClientID || got.Enabled != upserted.Enabled {
+			t.Fatalf("GetBinding() after reopen = %#v, want upserted fields %#v", got, upserted)
+		}
+		if !got.CreatedAt.Equal(upserted.CreatedAt) || !got.UpdatedAt.Equal(upserted.UpdatedAt) {
+			t.Fatalf("timestamps after reopen = (%s, %s), want (%s, %s)", got.CreatedAt, got.UpdatedAt, upserted.CreatedAt, upserted.UpdatedAt)
+		}
+	})
+
+	t.Run("missing composite key returns not found", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		got, err := storeclients.NewRepository(db, nil).GetBinding(context.Background(), "node-get-missing", "client-get-missing")
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "lookup")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("GetBinding(missing) error = %v, want ErrNotFound", err)
+		}
+		if !reflect.DeepEqual(got, clients.Binding{}) {
+			t.Fatalf("GetBinding(missing) = %#v, want zero binding", got)
+		}
+	})
+
+	t.Run("rejects invalid node and client ids", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		repo := storeclients.NewRepository(db, nil)
+		cases := []struct {
+			name     string
+			nodeID   string
+			clientID string
+		}{
+			{"empty_node", "", "client-1"},
+			{"blank_node", " \t", "client-1"},
+			{"trimmed_node", " node", "client-1"},
+			{"empty_client", "node-1", ""},
+			{"blank_client", "node-1", "\n"},
+			{"trimmed_client", "node-1", "client "},
+		}
+		for _, tc := range cases {
+			t.Run(tc.name, func(t *testing.T) {
+				got, err := repo.GetBinding(context.Background(), tc.nodeID, tc.clientID)
+				assertCode(t, err, derrors.CodeInvalid)
+				assertPhase(t, err, "entity")
+				if !reflect.DeepEqual(got, clients.Binding{}) {
+					t.Fatalf("GetBinding(node=%q, client=%q) = %#v, want zero binding", tc.nodeID, tc.clientID, got)
+				}
+			})
+		}
+	})
+
+	t.Run("rejects nil context", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		repo := storeclients.NewRepository(db, nil)
+		got, err := repo.GetBinding(nil, "node-get-nil-ctx", "client-get-nil-ctx")
+		assertCode(t, err, derrors.CodeInvalid)
+		assertPhase(t, err, "context")
+		if !reflect.DeepEqual(got, clients.Binding{}) {
+			t.Fatalf("GetBinding(nil ctx) = %#v, want zero binding", got)
+		}
+	})
+
+	t.Run("rejects nil and typed-nil dependencies", func(t *testing.T) {
+		var nilRepo *storeclients.Repository
+		got, err := nilRepo.GetBinding(context.Background(), "node-get-nil-repo", "client-get-nil-repo")
+		if !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil repo error = %v, want unavailable", err)
+		}
+		assertPhase(t, err, "dependencies")
+		if !reflect.DeepEqual(got, clients.Binding{}) {
+			t.Fatalf("nil repo GetBinding() = %#v, want zero binding", got)
+		}
+
+		got, err = storeclients.NewRepository(nil, nil).GetBinding(context.Background(), "node-get-nil-db", "client-get-nil-db")
+		if !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil DB error = %v, want unavailable", err)
+		}
+		assertPhase(t, err, "dependencies")
+		if !reflect.DeepEqual(got, clients.Binding{}) {
+			t.Fatalf("nil DB GetBinding() = %#v, want zero binding", got)
+		}
+	})
+}
