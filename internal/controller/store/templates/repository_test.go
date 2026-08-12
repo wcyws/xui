@@ -851,3 +851,255 @@ func assertTemplateListError(t *testing.T, err error, wantCode derrors.Code, wan
 }
 
 var _ storetemplates.TxRunner = (*panicTemplateListTxRunner)(nil)
+
+func TestTemplateRepositoryDeleteRemovesRowAndSurvivesReopen(t *testing.T) {
+	db, path := openTemplateDB(t)
+	creator := storetemplates.NewRepository(db, core.NewTransactor(db))
+	target := templates.Template{
+		ID:      "template-delete-target",
+		Name:    "target",
+		Payload: []byte(`{"inbounds":[]}`),
+	}
+	survivor := templates.Template{
+		ID:      "template-delete-survivor",
+		Name:    "survivor",
+		Payload: []byte(`{"inbounds":[{"port":3006}]}`),
+	}
+	createdTarget, err := creator.Create(context.Background(), target)
+	if err != nil {
+		t.Fatalf("Create(target) error = %v", err)
+	}
+	createdSurvivor, err := creator.Create(context.Background(), survivor)
+	if err != nil {
+		t.Fatalf("Create(survivor) error = %v", err)
+	}
+
+	runner := &recordingRunner{db: db}
+	if err := storetemplates.NewRepository(db, runner).Delete(context.Background(), target.ID); err != nil {
+		t.Fatalf("Delete() error = %v", err)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("successful Delete() WithTx calls = %d, want 1", runner.calls)
+	}
+
+	// Get reads the deleted target back as NotFound; the survivor is untouched.
+	assertTemplateGetError(t, mustGetErr(t, storetemplates.NewRepository(db, nil), target.ID), derrors.CodeNotFound, "lookup", target.ID, sql.ErrNoRows)
+	gotSurvivor, err := storetemplates.NewRepository(db, nil).Get(context.Background(), survivor.ID)
+	if err != nil {
+		t.Fatalf("Get(survivor) after Delete() error = %v", err)
+	}
+	if gotSurvivor.Name != createdSurvivor.Name || !bytesEqual(gotSurvivor.Payload, createdSurvivor.Payload) {
+		t.Fatalf("survivor after Delete() = %#v, want %#v", gotSurvivor, createdSurvivor)
+	}
+	if gotSurvivor.ID == createdTarget.ID {
+		t.Fatal("Delete() changed the survivor ID to the deleted target")
+	}
+
+	// Reopen and confirm the deletion is persisted.
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	reopenedRepo := storetemplates.NewRepository(reopened, nil)
+	assertTemplateGetError(t, mustGetErr(t, reopenedRepo, target.ID), derrors.CodeNotFound, "lookup", target.ID, sql.ErrNoRows)
+	gotSurvivor, err = reopenedRepo.Get(context.Background(), survivor.ID)
+	if err != nil {
+		t.Fatalf("Get(survivor) after reopen error = %v", err)
+	}
+	if gotSurvivor.Name != createdSurvivor.Name || !bytesEqual(gotSurvivor.Payload, createdSurvivor.Payload) {
+		t.Fatalf("survivor after reopen = %#v, want %#v", gotSurvivor, createdSurvivor)
+	}
+	var count int
+	if err := reopened.QueryRow(`SELECT COUNT(*) FROM templates`).Scan(&count); err != nil {
+		t.Fatalf("observe row count after reopen: %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("row count after reopen = %d, want 1 (survivor only)", count)
+	}
+}
+
+func TestTemplateRepositoryDeleteMissingIDReturnsNotFound(t *testing.T) {
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	missingID := "template-delete-missing"
+	err := storetemplates.NewRepository(db, runner).Delete(context.Background(), missingID)
+	assertTemplateDeleteError(t, err, derrors.CodeNotFound, "delete", missingID, sql.ErrNoRows)
+	if runner.calls != 1 {
+		t.Fatalf("not-found Delete() WithTx calls = %d, want 1", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM templates WHERE id = ?`, missingID).Scan(&count); err != nil {
+		t.Fatalf("observe not-found row: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("not-found row count = %d, want 0", count)
+	}
+}
+
+func TestTemplateRepositoryDeleteTwiceReturnsNotFound(t *testing.T) {
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+	repo := storetemplates.NewRepository(db, core.NewTransactor(db))
+	target := templates.Template{
+		ID:      "template-delete-twice",
+		Name:    "twice",
+		Payload: []byte(`{"inbounds":[]}`),
+	}
+	if _, err := repo.Create(context.Background(), target); err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+	if err := repo.Delete(context.Background(), target.ID); err != nil {
+		t.Fatalf("first Delete() error = %v", err)
+	}
+	runner := &recordingRunner{db: db}
+	err := storetemplates.NewRepository(db, runner).Delete(context.Background(), target.ID)
+	assertTemplateDeleteError(t, err, derrors.CodeNotFound, "delete", target.ID, sql.ErrNoRows)
+	if runner.calls != 1 {
+		t.Fatalf("second Delete() WithTx calls = %d, want 1", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM templates WHERE id = ?`, target.ID).Scan(&count); err != nil {
+		t.Fatalf("observe row after second Delete(): %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("row count after second Delete() = %d, want 0", count)
+	}
+}
+
+func TestTemplateRepositoryDeleteRejectsInvalidInputBeforeTransaction(t *testing.T) {
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storetemplates.NewRepository(db, runner)
+	for _, tc := range []struct {
+		name string
+		id   string
+	}{
+		{name: "empty", id: ""},
+		{name: "blank", id: " \t"},
+		{name: "leading", id: " template-delete-invalid"},
+		{name: "trailing", id: "template-delete-invalid "},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			err := repo.Delete(context.Background(), tc.id)
+			assertTemplateDeleteError(t, err, derrors.CodeInvalid, "entity", tc.id, nil)
+			if runner.calls != 0 {
+				t.Fatalf("invalid Delete() WithTx calls = %d, want 0", runner.calls)
+			}
+		})
+	}
+
+	err := repo.Delete(nil, "template-delete-invalid-context")
+	assertTemplateDeleteError(t, err, derrors.CodeInvalid, "context", "template-delete-invalid-context", nil)
+	if runner.calls != 0 {
+		t.Fatalf("nil-context Delete() WithTx calls = %d, want 0", runner.calls)
+	}
+}
+
+func TestTemplateRepositoryDeleteRejectsNilAndTypedNilDependencies(t *testing.T) {
+	var nilRepo *storetemplates.Repository
+	assertTemplateDeleteError(t, nilRepo.Delete(context.Background(), "template-delete-nil-repo"), derrors.CodeUnavailable, "dependencies", "template-delete-nil-repo", nil)
+
+	var nilDB *sql.DB
+	assertTemplateDeleteError(t, storetemplates.NewRepository(nilDB, nil).Delete(context.Background(), "template-delete-nil-db"), derrors.CodeUnavailable, "dependencies", "template-delete-nil-db", nil)
+
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+	var typedNil *recordingRunner
+	var tx storetemplates.TxRunner = typedNil
+	assertTemplateDeleteError(t, storetemplates.NewRepository(db, tx).Delete(context.Background(), "template-delete-typed-nil"), derrors.CodeUnavailable, "dependencies", "template-delete-typed-nil", nil)
+	assertTemplateDeleteError(t, storetemplates.NewRepository(db, nil).Delete(context.Background(), "template-delete-nil-runner"), derrors.CodeUnavailable, "dependencies", "template-delete-nil-runner", nil)
+}
+
+func TestTemplateRepositoryDeleteTransactionFailuresPreserveCauseAndOriginalRow(t *testing.T) {
+	for _, tc := range []struct {
+		mode      string
+		cause     error
+		wantCause error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "callback", wantCause: sql.ErrTxDone, wantPhase: "delete"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	} {
+		t.Run(tc.mode, func(t *testing.T) {
+			db, _ := openTemplateDB(t)
+			defer db.Close()
+			original := templates.Template{
+				ID:      "template-delete-failure-" + tc.mode,
+				Name:    "original",
+				Payload: []byte(`{"inbounds":[]}`),
+			}
+			creator := storetemplates.NewRepository(db, core.NewTransactor(db))
+			created, err := creator.Create(context.Background(), original)
+			if err != nil {
+				t.Fatalf("Create() error = %v", err)
+			}
+
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			err = storetemplates.NewRepository(db, runner).Delete(context.Background(), original.ID)
+			wantCause := tc.wantCause
+			if wantCause == nil {
+				wantCause = tc.cause
+			}
+			assertTemplateDeleteError(t, err, storetemplates.CodeTemplateRepoDeleteFailed, tc.wantPhase, original.ID, wantCause)
+			if runner.calls != 1 {
+				t.Fatalf("%s Delete() WithTx calls = %d, want 1", tc.mode, runner.calls)
+			}
+
+			// The existing row must survive every transaction failure mode.
+			preserved, err := storetemplates.NewRepository(db, nil).Get(context.Background(), original.ID)
+			if err != nil {
+				t.Fatalf("Get() after %s failure error = %v", tc.mode, err)
+			}
+			if preserved.Name != created.Name || !bytesEqual(preserved.Payload, created.Payload) || !preserved.CreatedAt.Equal(created.CreatedAt) || !preserved.UpdatedAt.Equal(created.UpdatedAt) {
+				t.Fatalf("%s failure changed original row = %#v, want %#v", tc.mode, preserved, created)
+			}
+		})
+	}
+}
+
+func assertTemplateDeleteError(t *testing.T, err error, wantCode derrors.Code, wantPhase, templateID string, cause error) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("error = nil, want code %q", wantCode)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want *DomainError", err)
+	}
+	if domainErr.Code != wantCode {
+		t.Fatalf("domain code = %q, want %q", domainErr.Code, wantCode)
+	}
+	if domainErr.Op != "storetemplates.Repository.Delete" {
+		t.Fatalf("domain op = %q, want storetemplates.Repository.Delete", domainErr.Op)
+	}
+	wantContext := []derrors.KeyValue{
+		{Key: "event", Value: storetemplates.EventTemplateRepoDelete},
+		{Key: "phase", Value: wantPhase},
+		{Key: "template_id", Value: templateID},
+	}
+	if !reflect.DeepEqual(domainErr.Context, wantContext) {
+		t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+	}
+	if cause != nil && !errors.Is(err, cause) {
+		t.Fatalf("error = %v, want cause %v", err, cause)
+	}
+}
+
+// mustGetErr returns the error from a Get call, failing the test if Get
+// unexpectedly succeeds. It keeps the NotFound assertions in Delete tests
+// single-line and focused on the error contract.
+func mustGetErr(t *testing.T, repo *storetemplates.Repository, id string) error {
+	t.Helper()
+	_, err := repo.Get(context.Background(), id)
+	if err == nil {
+		t.Fatalf("Get(%q) error = nil, want failure", id)
+	}
+	return err
+}

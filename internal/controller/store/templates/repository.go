@@ -566,3 +566,127 @@ func unavailableListError() error {
 func failedListError(phase string, cause error) error {
 	return diagnosticListError(CodeTemplateRepoListFailed, "template repository list failed", phase, cause)
 }
+
+const (
+	// EventTemplateRepoDelete identifies the Delete repository operation in
+	// diagnostics. Only the opaque template ID is emitted; the payload is
+	// never logged.
+	EventTemplateRepoDelete = "TEMPLATE_REPO_DELETE"
+	// CodeTemplateRepoDeleteFailed identifies transaction and persistence
+	// failures while deleting a template.
+	CodeTemplateRepoDeleteFailed derrors.Code = "templates.repo_delete_failed"
+	operationDelete                           = "storetemplates.Repository.Delete"
+)
+
+const deleteTemplateSQL = `DELETE FROM templates WHERE id = ?`
+
+// errTemplateDeleteNotFound is the in-transaction sentinel for a missing row
+// during Delete. It wraps sql.ErrNoRows so the not-found cause remains
+// observable through errors.Is once the transaction returns. It is translated
+// back to a not-found domain error at the repository boundary.
+var errTemplateDeleteNotFound = fmt.Errorf("template was not found: %w", sql.ErrNoRows)
+
+// Delete removes one opaque-payload template by its exact ID from the
+// caller-owned database. It uses the injected transaction runner exactly once
+// for valid input and performs one parameterized DELETE in its callback. The
+// payload is treated as opaque and is never parsed or emitted in diagnostics.
+func (r *Repository) Delete(ctx context.Context, templateID string) error {
+	if ctx == nil {
+		return invalidDeleteError(templateID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return failedDeleteError(templateID, "context", err)
+	}
+	if !validTemplateText(templateID) {
+		return invalidDeleteError(templateID, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return unavailableDeleteError(templateID)
+	}
+
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		result, err := tx.ExecContext(ctx, deleteTemplateSQL, templateID)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		if rows == 0 {
+			callbackErr = errTemplateDeleteNotFound
+			return errTemplateDeleteNotFound
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(callbackErr, errTemplateDeleteNotFound) {
+			return notFoundDeleteError(templateID, err)
+		}
+		return failedDeleteError(templateID, deleteFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return failedDeleteError(templateID, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventTemplateRepoDelete,
+		"op", operationDelete,
+		"phase", "commit",
+		"template_id", templateID,
+	)
+	return nil
+}
+
+func deleteFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "delete"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
+
+func diagnosticDeleteError(code derrors.Code, message, phase, templateID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationDelete).
+		WithContext(
+			"event", EventTemplateRepoDelete,
+			"phase", phase,
+			"template_id", templateID,
+		).
+		WithWrap(cause)
+}
+
+func invalidDeleteError(templateID, phase string) error {
+	return diagnosticDeleteError(derrors.CodeInvalid, "template ID is invalid", phase, templateID, nil)
+}
+
+func unavailableDeleteError(templateID string) error {
+	return diagnosticDeleteError(derrors.CodeUnavailable, "template repository is unavailable", "dependencies", templateID, nil)
+}
+
+func notFoundDeleteError(templateID string, cause error) error {
+	return diagnosticDeleteError(derrors.CodeNotFound, "template was not found", "delete", templateID, cause)
+}
+
+func failedDeleteError(templateID, phase string, cause error) error {
+	return diagnosticDeleteError(CodeTemplateRepoDeleteFailed, "template repository delete failed", phase, templateID, cause)
+}
