@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"log/slog"
 	"reflect"
 	"strings"
@@ -300,4 +301,162 @@ func notFoundGetError(templateID string, cause error) error {
 
 func failedGetError(templateID, phase string, cause error) error {
 	return diagnosticGetError(CodeTemplateRepoGetFailed, "template repository get failed", phase, templateID, cause)
+}
+
+const (
+	// EventTemplateRepoUpdate identifies the Update repository operation in
+	// diagnostics. Only the opaque template ID is emitted; the payload is
+	// never logged.
+	EventTemplateRepoUpdate = "TEMPLATE_REPO_UPDATE"
+	// CodeTemplateRepoUpdateFailed identifies transaction and persistence
+	// failures while updating a template.
+	CodeTemplateRepoUpdateFailed derrors.Code = "templates.repo_update_failed"
+	operationUpdate                          = "storetemplates.Repository.Update"
+)
+
+const (
+	selectTemplateCreatedAtSQL = `SELECT created_at FROM templates WHERE id = ?`
+	updateTemplateSQL          = `UPDATE templates SET name = ?, payload = ?, updated_at = ? WHERE id = ?`
+)
+
+// errTemplateUpdateNotFound is the in-transaction sentinel for a missing row
+// during Update. It wraps sql.ErrNoRows so the not-found cause remains
+// observable through errors.Is once the transaction returns. It is translated
+// back to a not-found domain error at the repository boundary.
+var errTemplateUpdateNotFound = fmt.Errorf("template was not found: %w", sql.ErrNoRows)
+
+// Update replaces the mutable name and opaque payload of one existing template
+// on the caller-owned database. It uses the injected transaction runner exactly
+// once for valid input, selects the immutable creation time inside the
+// transaction, and returns the persisted entity with its stored creation time
+// and repository-owned update time. The payload is treated as opaque and is
+// never parsed or emitted in diagnostics.
+func (r *Repository) Update(ctx context.Context, input template.Template) (template.Template, error) {
+	if ctx == nil {
+		return template.Template{}, invalidUpdateError(input, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return template.Template{}, failedUpdateError(input, "context", err)
+	}
+	if err := validateTemplate(input); err != nil {
+		return template.Template{}, invalidUpdateError(input, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return template.Template{}, unavailableUpdateError(input)
+	}
+
+	// One repository-owned UTC timestamp captured before the transaction; the
+	// same instant is persisted and returned verbatim. Caller-provided
+	// timestamps are deliberately ignored. The payload is cloned once so the
+	// returned entity never aliases caller storage.
+	now := time.Now().UTC()
+	payload := cloneBytes(input.Payload)
+
+	callbackEntered := false
+	callbackCompleted := false
+	var (
+		callbackErr  error
+		createdAtRaw string
+		createdAt    time.Time
+	)
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		if scanErr := tx.QueryRowContext(ctx, selectTemplateCreatedAtSQL, input.ID).Scan(&createdAtRaw); scanErr != nil {
+			if errors.Is(scanErr, sql.ErrNoRows) {
+				callbackErr = errTemplateUpdateNotFound
+				return errTemplateUpdateNotFound
+			}
+			callbackErr = scanErr
+			return scanErr
+		}
+		parsed, parseErr := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if parseErr != nil {
+			callbackErr = parseErr
+			return parseErr
+		}
+		createdAt = parsed.UTC()
+
+		if _, execErr := tx.ExecContext(
+			ctx,
+			updateTemplateSQL,
+			input.Name,
+			payload,
+			now.Format(time.RFC3339Nano),
+			input.ID,
+		); execErr != nil {
+			callbackErr = execErr
+			return execErr
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(err, errTemplateUpdateNotFound) {
+			return template.Template{}, notFoundUpdateError(input, err)
+		}
+		return template.Template{}, failedUpdateError(input, updateFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return template.Template{}, failedUpdateError(input, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventTemplateRepoUpdate,
+		"op", operationUpdate,
+		"phase", "commit",
+		"template_id", input.ID,
+	)
+	return template.Template{
+		ID:        input.ID,
+		Name:      input.Name,
+		Payload:   payload,
+		CreatedAt: createdAt,
+		UpdatedAt: now,
+	}, nil
+}
+
+func updateFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "update"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
+
+func diagnosticUpdateError(code derrors.Code, message, phase string, input template.Template, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationUpdate).
+		WithContext(
+			"event", EventTemplateRepoUpdate,
+			"phase", phase,
+			"template_id", input.ID,
+		).
+		WithWrap(cause)
+}
+
+func invalidUpdateError(input template.Template, phase string) error {
+	return diagnosticUpdateError(derrors.CodeInvalid, "template input is invalid", phase, input, nil)
+}
+
+func unavailableUpdateError(input template.Template) error {
+	return diagnosticUpdateError(derrors.CodeUnavailable, "template repository is unavailable", "dependencies", input, nil)
+}
+
+func notFoundUpdateError(input template.Template, cause error) error {
+	return diagnosticUpdateError(derrors.CodeNotFound, "template was not found", "lookup", input, cause)
+}
+
+func failedUpdateError(input template.Template, phase string, cause error) error {
+	return diagnosticUpdateError(CodeTemplateRepoUpdateFailed, "template repository update failed", phase, input, cause)
 }

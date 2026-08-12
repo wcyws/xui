@@ -431,3 +431,260 @@ func bytesEqual(left, right []byte) bool {
 }
 
 var _ storetemplates.TxRunner = (*recordingRunner)(nil)
+
+func TestTemplateRepositoryUpdateReplacesMutableFieldsAndPreservesCreatedAt(t *testing.T) {
+	db, path := openTemplateDB(t)
+	repo := storetemplates.NewRepository(db, core.NewTransactor(db))
+	original := templates.Template{
+		ID:      "template-update-target",
+		Name:    "primary",
+		Payload: []byte(`{"inbounds":[]}`),
+	}
+	created, err := repo.Create(context.Background(), original)
+	if err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+
+	candidate := templates.Template{
+		ID:        original.ID,
+		Name:      "renamed",
+		Payload:   []byte(`{"inbounds":[{"port":3006}]}`),
+		CreatedAt: time.Date(2001, 2, 3, 4, 5, 6, 7, time.FixedZone("caller", 3600)),
+		UpdatedAt: time.Date(2002, 3, 4, 5, 6, 7, 8, time.FixedZone("caller", -3600)),
+	}
+	candidateBefore := cloneTemplate(candidate)
+	updateRunner := &recordingRunner{db: db}
+	updated, err := storetemplates.NewRepository(db, updateRunner).Update(context.Background(), candidate)
+	if err != nil {
+		t.Fatalf("Update() error = %v", err)
+	}
+	if updateRunner.calls != 1 {
+		t.Fatalf("Update() WithTx calls = %d, want 1", updateRunner.calls)
+	}
+	if !reflect.DeepEqual(candidate, candidateBefore) {
+		t.Fatalf("Update() mutated input: got %#v want %#v", candidate, candidateBefore)
+	}
+	if updated.ID != original.ID || updated.Name != "renamed" {
+		t.Fatalf("Update() entity = %#v, want renamed fields with immutable ID", updated)
+	}
+	if !bytesEqual(updated.Payload, candidateBefore.Payload) {
+		t.Fatalf("Update() payload = %s, want new payload %s", updated.Payload, candidateBefore.Payload)
+	}
+	if &updated.Payload[0] == &candidate.Payload[0] {
+		t.Fatal("Update() returned payload shares caller backing array")
+	}
+	if !updated.CreatedAt.Equal(created.CreatedAt) || updated.CreatedAt.Location() != time.UTC {
+		t.Fatalf("Update() CreatedAt = %s, want original %s in UTC", updated.CreatedAt, created.CreatedAt)
+	}
+	if !updated.UpdatedAt.After(created.UpdatedAt) || updated.UpdatedAt.Location() != time.UTC {
+		t.Fatalf("Update() UpdatedAt = %s, want newer UTC time than %s", updated.UpdatedAt, created.UpdatedAt)
+	}
+	if updated.UpdatedAt.Equal(candidate.UpdatedAt) || updated.CreatedAt.Equal(candidate.CreatedAt) {
+		t.Fatalf("Update() trusted caller timestamps: got (%s, %s)", updated.CreatedAt, updated.UpdatedAt)
+	}
+	// Mutating the caller payload after Update must not affect the returned copy.
+	candidate.Payload[0] = 'X'
+	if !bytesEqual(updated.Payload, candidateBefore.Payload) {
+		t.Fatalf("Update() returned payload changed with caller mutation: %s", updated.Payload)
+	}
+
+	// Get reads back the new name/payload and the unchanged creation time.
+	getRepo := storetemplates.NewRepository(db, nil)
+	got, err := getRepo.Get(context.Background(), original.ID)
+	if err != nil {
+		t.Fatalf("Get() error = %v", err)
+	}
+	if got.Name != updated.Name || !bytesEqual(got.Payload, updated.Payload) {
+		t.Fatalf("Get() = %#v, want updated fields/payload %#v", got, updated)
+	}
+	if !got.CreatedAt.Equal(created.CreatedAt) {
+		t.Fatalf("Get() CreatedAt = %s, want unchanged %s", got.CreatedAt, created.CreatedAt)
+	}
+	if !got.UpdatedAt.Equal(updated.UpdatedAt) {
+		t.Fatalf("Get() UpdatedAt = %s, want updated %s", got.UpdatedAt, updated.UpdatedAt)
+	}
+
+	// Reopen and confirm persistence.
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	persisted, err := storetemplates.NewRepository(reopened, nil).Get(context.Background(), original.ID)
+	if err != nil {
+		t.Fatalf("Get() after reopen error = %v", err)
+	}
+	if persisted.Name != updated.Name || !bytesEqual(persisted.Payload, updated.Payload) {
+		t.Fatalf("persisted = %#v, want %#v", persisted, updated)
+	}
+	if !persisted.CreatedAt.Equal(updated.CreatedAt) || !persisted.UpdatedAt.Equal(updated.UpdatedAt) {
+		t.Fatalf("persisted timestamps = (%s, %s), want (%s, %s)", persisted.CreatedAt, persisted.UpdatedAt, updated.CreatedAt, updated.UpdatedAt)
+	}
+}
+
+func TestTemplateRepositoryUpdateNotFoundDoesNotCreate(t *testing.T) {
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	input := templates.Template{
+		ID:      "template-update-missing",
+		Name:    "missing",
+		Payload: []byte(`{"inbounds":[]}`),
+	}
+	got, err := storetemplates.NewRepository(db, runner).Update(context.Background(), input)
+	assertTemplateUpdateError(t, err, derrors.CodeNotFound, "lookup", input, sql.ErrNoRows)
+	if !reflect.DeepEqual(got, templates.Template{}) {
+		t.Fatalf("not-found entity = %#v, want zero", got)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("not-found WithTx calls = %d, want 1", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM templates WHERE id = ?`, input.ID).Scan(&count); err != nil {
+		t.Fatalf("observe not-found row: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("not-found row count = %d, want 0", count)
+	}
+}
+
+func TestTemplateRepositoryUpdateRejectsInvalidInputBeforeTransaction(t *testing.T) {
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storetemplates.NewRepository(db, runner)
+	base := templates.Template{ID: "id", Name: "name", Payload: []byte("payload")}
+	cases := []struct {
+		name   string
+		mutate func(*templates.Template)
+	}{
+		{"empty_id", func(t *templates.Template) { t.ID = "" }},
+		{"blank_id", func(t *templates.Template) { t.ID = " \t" }},
+		{"trimmed_id", func(t *templates.Template) { t.ID = " id" }},
+		{"empty_name", func(t *templates.Template) { t.Name = "" }},
+		{"blank_name", func(t *templates.Template) { t.Name = "\n" }},
+		{"trimmed_name", func(t *templates.Template) { t.Name = "name " }},
+		{"empty_payload", func(t *templates.Template) { t.Payload = nil }},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			candidate := cloneTemplate(base)
+			tc.mutate(&candidate)
+			_, err := repo.Update(context.Background(), candidate)
+			assertCode(t, err, derrors.CodeInvalid)
+			if runner.calls != 0 {
+				t.Fatalf("WithTx calls = %d, want 0 for invalid input", runner.calls)
+			}
+		})
+	}
+}
+
+func TestTemplateRepositoryUpdateRejectsNilContextAndDependencies(t *testing.T) {
+	valid := templates.Template{ID: "id", Name: "name", Payload: []byte("payload")}
+	var db *sql.DB
+	if _, err := storetemplates.NewRepository(db, nil).Update(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	opened, _ := openTemplateDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var runner storetemplates.TxRunner = typedNil
+	if _, err := storetemplates.NewRepository(opened, runner).Update(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+	}
+	if _, err := storetemplates.NewRepository(opened, nil).Update(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil runner error = %v, want unavailable", err)
+	}
+	runnerWithDB := &recordingRunner{db: opened}
+	repo := storetemplates.NewRepository(opened, runnerWithDB)
+	if _, err := repo.Update(nil, valid); !errors.Is(err, derrors.ErrInvalid) {
+		t.Fatalf("nil ctx error = %v, want invalid", err)
+	}
+	if runnerWithDB.calls != 0 {
+		t.Fatalf("nil ctx WithTx calls = %d, want 0", runnerWithDB.calls)
+	}
+}
+
+func TestTemplateRepositoryUpdateTransactionFailuresPreserveCauseAndOriginalRow(t *testing.T) {
+	for _, tc := range []struct {
+		mode      string
+		cause     error
+		wantCause error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "callback", wantCause: sql.ErrTxDone, wantPhase: "update"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	} {
+		t.Run(tc.mode, func(t *testing.T) {
+			db, _ := openTemplateDB(t)
+			defer db.Close()
+			original := templates.Template{
+				ID:      "template-update-failure-" + tc.mode,
+				Name:    "original",
+				Payload: []byte(`{"inbounds":[]}`),
+			}
+			creator := storetemplates.NewRepository(db, core.NewTransactor(db))
+			created, err := creator.Create(context.Background(), original)
+			if err != nil {
+				t.Fatalf("Create() error = %v", err)
+			}
+			candidate := templates.Template{
+				ID:      original.ID,
+				Name:    "replacement",
+				Payload: []byte(`{"inbounds":[{"port":3006}]}`),
+			}
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			got, err := storetemplates.NewRepository(db, runner).Update(context.Background(), candidate)
+			wantCause := tc.wantCause
+			if wantCause == nil {
+				wantCause = tc.cause
+			}
+			assertTemplateUpdateError(t, err, storetemplates.CodeTemplateRepoUpdateFailed, tc.wantPhase, candidate, wantCause)
+			if !reflect.DeepEqual(got, templates.Template{}) {
+				t.Fatalf("%s failure entity = %#v, want zero", tc.mode, got)
+			}
+			if runner.calls != 1 {
+				t.Fatalf("%s WithTx calls = %d, want 1", tc.mode, runner.calls)
+			}
+			preserved, err := storetemplates.NewRepository(db, nil).Get(context.Background(), original.ID)
+			if err != nil {
+				t.Fatalf("Get() after %s failure error = %v", tc.mode, err)
+			}
+			if preserved.Name != created.Name || !bytesEqual(preserved.Payload, created.Payload) || !preserved.CreatedAt.Equal(created.CreatedAt) || !preserved.UpdatedAt.Equal(created.UpdatedAt) {
+				t.Fatalf("%s failure changed original row = %#v, want %#v", tc.mode, preserved, created)
+			}
+		})
+	}
+}
+
+func assertTemplateUpdateError(t *testing.T, err error, wantCode derrors.Code, wantPhase string, input templates.Template, cause error) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("error = nil, want code %q", wantCode)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want *DomainError", err)
+	}
+	if domainErr.Code != wantCode {
+		t.Fatalf("domain code = %q, want %q", domainErr.Code, wantCode)
+	}
+	if domainErr.Op != "storetemplates.Repository.Update" {
+		t.Fatalf("domain op = %q, want storetemplates.Repository.Update", domainErr.Op)
+	}
+	wantContext := []derrors.KeyValue{
+		{Key: "event", Value: storetemplates.EventTemplateRepoUpdate},
+		{Key: "phase", Value: wantPhase},
+		{Key: "template_id", Value: input.ID},
+	}
+	if !reflect.DeepEqual(domainErr.Context, wantContext) {
+		t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+	}
+	if cause != nil && !errors.Is(err, cause) {
+		t.Fatalf("error = %v, want cause %v", err, cause)
+	}
+}
