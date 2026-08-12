@@ -204,3 +204,109 @@ func createProfileFailurePhase(callbackEntered bool, callbackErr error, callback
 	}
 	return "transaction"
 }
+
+const (
+	// EventCertificateRepoListProfiles identifies the ListProfiles repository
+	// operation in diagnostics. It is deliberately safe to emit without profile
+	// payload material.
+	EventCertificateRepoListProfiles = "CERTIFICATE_REPO_LIST_PROFILES"
+	// CodeCertificateRepoListProfilesFailed identifies query, scan, iteration,
+	// and timestamp failures while reading certificate profiles.
+	CodeCertificateRepoListProfilesFailed derrors.Code = "certificates.repo_list_profiles_failed"
+	operationList                                      = "storecertificates.Repository.ListProfiles"
+)
+
+const selectProfileListSQL = "SELECT id, name, payload, created_at, updated_at FROM certificate_profiles ORDER BY id ASC"
+
+// ListProfiles reads every persisted certificate profile in deterministic ID
+// order from the caller-owned, already-migrated database. It is a pure read:
+// it never consults the transaction runner, never mutates the database, and
+// trusts only caller-owned timestamps written back by CreateProfile. The
+// filter is accepted today as an opaque seam so callers depend on this
+// signature rather than an unstructured argument list; its contents are
+// intentionally ignored until the filter contract is frozen. The diagnostic
+// context emits only event/phase; payload material is never logged.
+func (r *Repository) ListProfiles(ctx context.Context, filter certmodel.CertificateProfileFilter) ([]certmodel.CertificateProfile, error) {
+	if ctx == nil {
+		return nil, invalidListError("context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedListError("context", err)
+	}
+	if r == nil || r.db == nil {
+		return nil, unavailableListError()
+	}
+	_ = filter
+
+	rows, err := r.db.QueryContext(ctx, selectProfileListSQL)
+	if err != nil {
+		return nil, failedListError(listQueryFailurePhase(err), err)
+	}
+
+	items := make([]certmodel.CertificateProfile, 0)
+	for rows.Next() {
+		var (
+			id, name                   string
+			payload                    []byte
+			createdAtRaw, updatedAtRaw string
+		)
+		if err := rows.Scan(&id, &name, &payload, &createdAtRaw, &updatedAtRaw); err != nil {
+			_ = rows.Close()
+			return nil, failedListError("scan", err)
+		}
+		createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListError("parse_created_at", err)
+		}
+		updatedAt, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListError("parse_updated_at", err)
+		}
+		items = append(items, certmodel.CertificateProfile{
+			ID:        id,
+			Name:      name,
+			Payload:   payload,
+			CreatedAt: createdAt.UTC(),
+			UpdatedAt: updatedAt.UTC(),
+		})
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return nil, failedListError("rows", err)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, failedListError("rows", err)
+	}
+	return items, nil
+}
+
+func listQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticListError(code derrors.Code, message, phase string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationList).
+		WithContext(
+			"event", EventCertificateRepoListProfiles,
+			"phase", phase,
+		).
+		WithWrap(cause)
+}
+
+func invalidListError(phase string) error {
+	return diagnosticListError(derrors.CodeInvalid, "profile list input is invalid", phase, nil)
+}
+
+func unavailableListError() error {
+	return diagnosticListError(derrors.CodeUnavailable, "profile repository is unavailable", "dependencies", nil)
+}
+
+func failedListError(phase string, cause error) error {
+	return diagnosticListError(CodeCertificateRepoListProfilesFailed, "profile repository list failed", phase, cause)
+}

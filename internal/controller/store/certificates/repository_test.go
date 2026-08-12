@@ -222,6 +222,89 @@ func TestCertificateRepositoryCreateProfileMapsTransactionFailuresAndPreservesCa
 	}
 }
 
+func TestCertificateRepositoryListProfilesReturnsNonNilEmptySlice(t *testing.T) {
+	db, _ := openCertificateDB(t)
+	defer db.Close()
+
+	got, err := storecertificates.NewRepository(db, nil).ListProfiles(context.Background(), certmodel.CertificateProfileFilter{})
+	if err != nil {
+		t.Fatalf("ListProfiles() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("ListProfiles() returned nil slice for empty table")
+	}
+	if len(got) != 0 {
+		t.Fatalf("ListProfiles() length = %d, want 0", len(got))
+	}
+}
+
+func TestCertificateRepositoryListProfilesReadsAllInIDOrderAfterReopen(t *testing.T) {
+	db, path := openCertificateDB(t)
+	payloadZulu := []byte(`{"hostname":"zulu.example.com","ca":"letsencrypt"}`)
+	payloadAlpha := []byte(`{"hostname":"alpha.example.com","ca":"zero"}`)
+	inputs := []certmodel.CertificateProfile{
+		{ID: "profile-zulu", Name: "zulu", Payload: append([]byte(nil), payloadZulu...)},
+		{ID: "profile-alpha", Name: "alpha", Payload: append([]byte(nil), payloadAlpha...)},
+	}
+	creator := storecertificates.NewRepository(db, storecore.NewTransactor(db))
+	created := make([]certmodel.CertificateProfile, 0, len(inputs))
+	for _, input := range inputs {
+		got, err := creator.CreateProfile(context.Background(), input)
+		if err != nil {
+			t.Fatalf("CreateProfile(%q) error = %v", input.ID, err)
+		}
+		created = append(created, got)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+
+	got, err := storecertificates.NewRepository(reopened, nil).ListProfiles(context.Background(), certmodel.CertificateProfileFilter{})
+	if err != nil {
+		t.Fatalf("ListProfiles() error = %v", err)
+	}
+	want := []certmodel.CertificateProfile{created[1], created[0]}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("ListProfiles() = %#v, want %#v (id ascending, fields/payload/timestamps preserved)", got, want)
+	}
+	if got == nil {
+		t.Fatal("ListProfiles() returned nil slice for non-empty table")
+	}
+}
+
+func TestCertificateRepositoryListProfilesRejectsNilContextAndDependencies(t *testing.T) {
+	db, _ := openCertificateDB(t)
+	defer db.Close()
+
+	got, err := storecertificates.NewRepository(db, nil).ListProfiles(nil, certmodel.CertificateProfileFilter{})
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+	if got != nil {
+		t.Fatalf("nil-context ListProfiles() slice = %#v, want nil", got)
+	}
+
+	var nilRepo *storecertificates.Repository
+	got, err = nilRepo.ListProfiles(context.Background(), certmodel.CertificateProfileFilter{})
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-receiver ListProfiles() slice = %#v, want nil", got)
+	}
+
+	var nilDB *sql.DB
+	got, err = storecertificates.NewRepository(nilDB, nil).ListProfiles(context.Background(), certmodel.CertificateProfileFilter{})
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-DB ListProfiles() slice = %#v, want nil", got)
+	}
+}
+
 type recordingRunner struct {
 	db    *sql.DB
 	calls int
