@@ -1493,3 +1493,154 @@ func TestClientRepositoryGetBinding(t *testing.T) {
 		}
 	})
 }
+
+func TestClientRepositoryListBindingsByNodeReturnsNonNilEmptySlice(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+
+	got, err := storeclients.NewRepository(db, nil).ListBindingsByNode(context.Background(), "node-empty")
+	if err != nil {
+		t.Fatalf("ListBindingsByNode() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("ListBindingsByNode() returned nil slice for empty result")
+	}
+	if len(got) != 0 {
+		t.Fatalf("ListBindingsByNode() length = %d, want 0", len(got))
+	}
+}
+
+func TestClientRepositoryListBindingsByNodeReadsOnlyNodeInClientIDOrder(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+
+	repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+	const targetNode = "node-target"
+	// Insertion order is intentionally not client_id-sorted (map iteration),
+	// and a sibling node shares one client_id to prove the node filter is
+	// applied: only target-node rows survive, in client_id-ascending order.
+	specs := map[string]clients.Binding{
+		"client-zulu":  {NodeID: targetNode, ClientID: "client-zulu", Enabled: false},
+		"client-alpha": {NodeID: targetNode, ClientID: "client-alpha", Enabled: true},
+		"client-mike":  {NodeID: targetNode, ClientID: "client-mike", Enabled: true},
+		"client-other": {NodeID: "node-other", ClientID: "client-alpha", Enabled: true},
+	}
+	upserted := map[string]clients.Binding{}
+	for key, b := range specs {
+		got, err := repo.UpsertBinding(context.Background(), b)
+		if err != nil {
+			t.Fatalf("UpsertBinding(%#v) error = %v", b, err)
+		}
+		upserted[key] = got
+	}
+
+	got, err := storeclients.NewRepository(db, nil).ListBindingsByNode(context.Background(), targetNode)
+	if err != nil {
+		t.Fatalf("ListBindingsByNode() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("ListBindingsByNode() returned nil slice for non-empty result")
+	}
+	wantOrder := []string{"client-alpha", "client-mike", "client-zulu"}
+	if len(got) != len(wantOrder) {
+		t.Fatalf("ListBindingsByNode() length = %d, want %d", len(got), len(wantOrder))
+	}
+	for i, clientID := range wantOrder {
+		if got[i].ClientID != clientID {
+			t.Fatalf("ListBindingsByNode()[%d].ClientID = %q, want %q", i, got[i].ClientID, clientID)
+		}
+		if got[i].NodeID != targetNode {
+			t.Fatalf("ListBindingsByNode()[%d].NodeID = %q, want %q", i, got[i].NodeID, targetNode)
+		}
+		want := upserted[clientID]
+		if got[i].Enabled != want.Enabled {
+			t.Fatalf("ListBindingsByNode()[%d].Enabled = %v, want %v", i, got[i].Enabled, want.Enabled)
+		}
+		if !got[i].CreatedAt.Equal(want.CreatedAt) || !got[i].UpdatedAt.Equal(want.UpdatedAt) {
+			t.Fatalf("ListBindingsByNode()[%d] timestamps = (%s, %s), want (%s, %s)", i, got[i].CreatedAt, got[i].UpdatedAt, want.CreatedAt, want.UpdatedAt)
+		}
+		if got[i].CreatedAt.Location() != time.UTC || got[i].UpdatedAt.Location() != time.UTC {
+			t.Fatalf("ListBindingsByNode()[%d] timestamps locations = (%v, %v), want UTC", i, got[i].CreatedAt.Location(), got[i].UpdatedAt.Location())
+		}
+	}
+}
+
+func TestClientRepositoryListBindingsByNodeSurvivesReopen(t *testing.T) {
+	db, path := openClientDB(t)
+	repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+	const targetNode = "node-reopen"
+	bindings := []clients.Binding{
+		{NodeID: targetNode, ClientID: "client-reopen-b", Enabled: true},
+		{NodeID: targetNode, ClientID: "client-reopen-a", Enabled: false},
+		// Sibling node reusing a client_id must remain filtered out across reopen.
+		{NodeID: "node-other", ClientID: "client-reopen-a", Enabled: true},
+	}
+	for _, b := range bindings {
+		if _, err := repo.UpsertBinding(context.Background(), b); err != nil {
+			t.Fatalf("UpsertBinding(%#v) error = %v", b, err)
+		}
+	}
+	before, err := storeclients.NewRepository(db, nil).ListBindingsByNode(context.Background(), targetNode)
+	if err != nil {
+		t.Fatalf("ListBindingsByNode() before reopen error = %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	after, err := storeclients.NewRepository(reopened, nil).ListBindingsByNode(context.Background(), targetNode)
+	if err != nil {
+		t.Fatalf("ListBindingsByNode() after reopen error = %v", err)
+	}
+	if !reflect.DeepEqual(after, before) {
+		t.Fatalf("ListBindingsByNode() after reopen = %#v, want %#v", after, before)
+	}
+	if len(after) != 2 || after[0].ClientID != "client-reopen-a" || after[1].ClientID != "client-reopen-b" {
+		t.Fatalf("ListBindingsByNode() after reopen order = %#v, want client_id-ascending [a, b] for target node", after)
+	}
+}
+
+func TestClientRepositoryListBindingsByNodeRejectsInvalidInputAndDependencies(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+
+	for _, nodeID := range []string{"", " ", " node", "node ", "node\t"} {
+		got, err := storeclients.NewRepository(db, nil).ListBindingsByNode(context.Background(), nodeID)
+		assertCode(t, err, derrors.CodeInvalid)
+		assertPhase(t, err, "entity")
+		if got != nil {
+			t.Fatalf("ListBindingsByNode(%q) slice = %#v, want nil", nodeID, got)
+		}
+	}
+
+	got, err := storeclients.NewRepository(db, nil).ListBindingsByNode(nil, "node-nil-ctx")
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+	if got != nil {
+		t.Fatalf("nil-context ListBindingsByNode() slice = %#v, want nil", got)
+	}
+
+	var nilRepo *storeclients.Repository
+	got, err = nilRepo.ListBindingsByNode(context.Background(), "node-nil-repo")
+	if !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil-receiver error = %v, want unavailable", err)
+	}
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-receiver ListBindingsByNode() slice = %#v, want nil", got)
+	}
+
+	var nilDB *sql.DB
+	got, err = storeclients.NewRepository(nilDB, nil).ListBindingsByNode(context.Background(), "node-nil-db")
+	if !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil-DB error = %v, want unavailable", err)
+	}
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-DB ListBindingsByNode() slice = %#v, want nil", got)
+	}
+}
