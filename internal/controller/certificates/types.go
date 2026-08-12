@@ -13,3 +13,17 @@ type CloudflareProvider struct {
 	CreatedAt time.Time
 	UpdatedAt time.Time
 }
+
+// Hostname is the PM12-owned persistence entity for a Cloudflare hostname bound
+// to a CloudflareProvider. Payload is opaque JSON the repository persists
+// without parsing and never logs. ProviderID is the relationship to a
+// CloudflareProvider; the repository does not validate its existence. The
+// repository owns CreatedAt and UpdatedAt; callers provide only the ID,
+// ProviderID, and opaque Payload.
+type Hostname struct {
+	ID         string
+	ProviderID string
+	Payload    []byte // opaque JSON
+	CreatedAt  time.Time
+	UpdatedAt  time.Time
+}

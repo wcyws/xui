@@ -16,6 +16,13 @@ const (
 	// DNSProvidersMigrationName is the stable migration name paired with the
 	// version in schema_migrations.
 	DNSProvidersMigrationName = "create_dns_providers"
+
+	// HostnamesMigrationVersion is the stable Controller migration ID for
+	// the hostnames table.
+	HostnamesMigrationVersion = 3009
+	// HostnamesMigrationName is the stable migration name paired with the
+	// version in schema_migrations.
+	HostnamesMigrationName = "create_hostnames"
 )
 
 // CreateDNSProvidersSQL is intentionally a plain CREATE TABLE statement.
@@ -30,6 +37,20 @@ CREATE TABLE dns_providers (
     updated_at TEXT NOT NULL
 )`
 
+// CreateHostnamesSQL is intentionally a plain CREATE TABLE statement.
+// PM00's migration runner owns metadata and atomic execution; IF NOT EXISTS
+// here would hide a domain schema drift or conflict. provider_id is a loose
+// relationship to dns_providers.id; no foreign key is enforced so a hostname
+// may be persisted before its provider (callee validates existence).
+const CreateHostnamesSQL = `
+CREATE TABLE hostnames (
+    id          TEXT PRIMARY KEY,
+    provider_id TEXT NOT NULL,
+    payload     BLOB NOT NULL CHECK (length(payload) > 0),
+    created_at  TEXT NOT NULL,
+    updated_at  TEXT NOT NULL
+)`
+
 // Definitions returns a fresh list of the certificates domain migrations.
 // The caller passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
@@ -39,6 +60,14 @@ func Definitions() []storecore.Migration {
 			Name:    DNSProvidersMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateDNSProvidersSQL)
+				return err
+			},
+		},
+		{
+			Version: HostnamesMigrationVersion,
+			Name:    HostnamesMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(CreateHostnamesSQL)
 				return err
 			},
 		},

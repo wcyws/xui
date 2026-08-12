@@ -15,19 +15,27 @@ import (
 
 func TestDefinitionsAreFreshAndFreezeCertificateMigration(t *testing.T) {
 	first := certmigrations.Definitions()
-	if len(first) != 1 {
-		t.Fatalf("Definitions() length = %d, want 1", len(first))
+	if len(first) != 2 {
+		t.Fatalf("Definitions() length = %d, want 2", len(first))
 	}
 	if first[0].Version != 3008 || first[0].Name != "create_dns_providers" || first[0].Up == nil {
 		t.Fatalf("Definitions()[0] = %#v, want version 3008/create_dns_providers/up", first[0])
 	}
+	if first[1].Version != 3009 || first[1].Name != "create_hostnames" || first[1].Up == nil {
+		t.Fatalf("Definitions()[1] = %#v, want version 3009/create_hostnames/up", first[1])
+	}
 	first[0].Version = 99
 	first[0].Name = "mutated"
+	first[1].Version = 98
+	first[1].Name = "mutated-too"
 	second := certmigrations.Definitions()
 	if second[0].Version != 3008 || second[0].Name != "create_dns_providers" {
 		t.Fatalf("Definitions() shares mutable definition: %#v", second[0])
 	}
-	if &first[0] == &second[0] {
+	if second[1].Version != 3009 || second[1].Name != "create_hostnames" {
+		t.Fatalf("Definitions() shares mutable definition: %#v", second[1])
+	}
+	if &first[0] == &second[0] || &first[1] == &second[1] {
 		t.Fatal("Definitions() returned the same backing element")
 	}
 }
@@ -40,30 +48,42 @@ func TestCertificateMigrationIsAtomicAndIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("first Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 1 || report.Applied[0].Version != 3008 || report.Applied[0].Name != "create_dns_providers" {
-		t.Fatalf("first migration report = %#v", report)
+	if len(report.Applied) != 2 {
+		t.Fatalf("first migration applied = %d, want 2", len(report.Applied))
+	}
+	if report.Applied[0].Version != 3008 || report.Applied[0].Name != "create_dns_providers" {
+		t.Fatalf("first applied[0] = %#v, want 3008/create_dns_providers", report.Applied[0])
+	}
+	if report.Applied[1].Version != 3009 || report.Applied[1].Name != "create_hostnames" {
+		t.Fatalf("first applied[1] = %#v, want 3009/create_hostnames", report.Applied[1])
 	}
 	var tableCount int
-	if err := db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('schema_migrations', 'dns_providers')`).Scan(&tableCount); err != nil {
+	if err := db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('schema_migrations', 'dns_providers', 'hostnames')`).Scan(&tableCount); err != nil {
 		t.Fatalf("observe migration tables: %v", err)
 	}
-	if tableCount != 2 {
-		t.Fatalf("migration table count = %d, want 2", tableCount)
+	if tableCount != 3 {
+		t.Fatalf("migration table count = %d, want 3", tableCount)
 	}
-	var version int
-	var name string
-	if err := db.QueryRow(`SELECT version, name FROM schema_migrations`).Scan(&version, &name); err != nil {
-		t.Fatalf("observe metadata: %v", err)
+	var name3008 string
+	if err := db.QueryRow(`SELECT name FROM schema_migrations WHERE version = 3008`).Scan(&name3008); err != nil {
+		t.Fatalf("observe metadata 3008: %v", err)
 	}
-	if version != 3008 || name != "create_dns_providers" {
-		t.Fatalf("metadata = (%d, %q), want (3008, create_dns_providers)", version, name)
+	if name3008 != "create_dns_providers" {
+		t.Fatalf("metadata 3008 name = %q, want create_dns_providers", name3008)
+	}
+	var name3009 string
+	if err := db.QueryRow(`SELECT name FROM schema_migrations WHERE version = 3009`).Scan(&name3009); err != nil {
+		t.Fatalf("observe metadata 3009: %v", err)
+	}
+	if name3009 != "create_hostnames" {
+		t.Fatalf("metadata 3009 name = %q, want create_hostnames", name3009)
 	}
 
 	report, err = storecore.NewMigrator(db, certmigrations.Definitions()).Migrate(context.Background())
 	if err != nil {
 		t.Fatalf("idempotent Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 0 || report.CurrentVersion != 3008 {
+	if len(report.Applied) != 0 || report.CurrentVersion != 3009 {
 		t.Fatalf("idempotent migration report = %#v", report)
 	}
 }

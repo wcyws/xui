@@ -309,3 +309,152 @@ func unavailableListError() error {
 func failedListError(phase string, cause error) error {
 	return diagnosticListError(CodeCloudflareRepoListProvidersFailed, "provider repository list failed", phase, cause)
 }
+
+const (
+	// EventCloudflareRepoCreateHostname identifies the CreateHostname repository
+	// operation in diagnostics. It is deliberately safe to emit without hostname
+	// payload material.
+	EventCloudflareRepoCreateHostname = "CLOUDFLARE_REPO_CREATE_HOSTNAME"
+	// CodeCloudflareRepoCreateHostnameFailed identifies transaction and
+	// persistence failures while creating a Cloudflare hostname.
+	CodeCloudflareRepoCreateHostnameFailed derrors.Code = "cloudflare.repo_create_hostname_failed"
+	operationCreateHostname                          = "storecloudflare.Repository.CreateHostname"
+)
+
+const insertHostnameSQL = `
+INSERT INTO hostnames (id, provider_id, payload, created_at, updated_at)
+VALUES (?, ?, ?, ?, ?)
+ON CONFLICT(id) DO NOTHING`
+
+var errHostnameConflict = errors.New("hostname ID already exists")
+
+// CreateHostname inserts one opaque-payload Cloudflare hostname bound to a
+// provider. It calls the injected transaction runner exactly once for valid
+// input and performs one parameterized no-op-on-conflict INSERT in its
+// callback. It does not validate that ProviderID references an existing
+// provider; that relationship is the callee's responsibility.
+func (r *Repository) CreateHostname(ctx context.Context, input certificate.Hostname) (certificate.Hostname, error) {
+	if ctx == nil {
+		return certificate.Hostname{}, invalidCreateHostnameError(input, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return certificate.Hostname{}, failedCreateHostnameError(input, "context", err)
+	}
+	if err := validateHostname(input); err != nil {
+		return certificate.Hostname{}, invalidCreateHostnameError(input, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return certificate.Hostname{}, unavailableCreateHostnameError(input)
+	}
+
+	// The timestamp is intentionally captured once, before entering the
+	// transaction, and is used verbatim for both persisted columns and the
+	// returned entity. Caller-provided timestamps are never trusted. The payload
+	// is cloned so the returned entity never aliases the caller's backing array.
+	now := time.Now().UTC()
+	created := input
+	created.CreatedAt = now
+	created.UpdatedAt = now
+	created.Payload = cloneBytes(input.Payload)
+
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+		result, err := tx.ExecContext(
+			ctx,
+			insertHostnameSQL,
+			input.ID,
+			input.ProviderID,
+			input.Payload,
+			now.Format(time.RFC3339Nano),
+			now.Format(time.RFC3339Nano),
+		)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		if rows == 0 {
+			callbackErr = errHostnameConflict
+			return errHostnameConflict
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(err, errHostnameConflict) {
+			return certificate.Hostname{}, conflictCreateHostnameError(input, err)
+		}
+		return certificate.Hostname{}, failedCreateHostnameError(input, createHostnameFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return certificate.Hostname{}, failedCreateHostnameError(input, "callback", errors.New("transaction callback did not complete"))
+	}
+	slog.DebugContext(
+		ctx,
+		EventCloudflareRepoCreateHostname,
+		"op", operationCreateHostname,
+		"hostname_id", input.ID,
+	)
+	return created, nil
+}
+
+func validateHostname(input certificate.Hostname) error {
+	if !validProviderText(input.ID) || !validProviderText(input.ProviderID) {
+		return errors.New("hostname text is invalid")
+	}
+	if len(input.Payload) == 0 {
+		return errors.New("hostname payload is empty")
+	}
+	return nil
+}
+
+func diagnosticCreateHostnameError(code derrors.Code, message, phase string, input certificate.Hostname, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationCreateHostname).
+		WithContext(
+			"event", EventCloudflareRepoCreateHostname,
+			"phase", phase,
+			"hostname_id", input.ID,
+		).
+		WithWrap(cause)
+}
+
+func invalidCreateHostnameError(input certificate.Hostname, phase string) error {
+	return diagnosticCreateHostnameError(derrors.CodeInvalid, "hostname input is invalid", phase, input, nil)
+}
+
+func unavailableCreateHostnameError(input certificate.Hostname) error {
+	return diagnosticCreateHostnameError(derrors.CodeUnavailable, "hostname repository is unavailable", "dependencies", input, nil)
+}
+
+func conflictCreateHostnameError(input certificate.Hostname, cause error) error {
+	return diagnosticCreateHostnameError(derrors.CodeConflict, "hostname already exists", "insert", input, cause)
+}
+
+func failedCreateHostnameError(input certificate.Hostname, phase string, cause error) error {
+	return diagnosticCreateHostnameError(CodeCloudflareRepoCreateHostnameFailed, "hostname repository create failed", phase, input, cause)
+}
+
+func createHostnameFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "insert"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
