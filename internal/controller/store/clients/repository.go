@@ -1043,3 +1043,104 @@ func unavailableBindingListNodeError(nodeID string) error {
 func failedBindingListNodeError(nodeID, phase string, cause error) error {
 	return diagnosticBindingListNodeError(CodeBindingRepoListNodeFailed, "binding repository list-node failed", phase, nodeID, cause)
 }
+
+const (
+	// EventBindingRepoListClient identifies the ListBindingsByClient repository
+	// operation in diagnostics. Its context carries only the opaque client ID.
+	EventBindingRepoListClient = "BINDING_REPO_LIST_CLIENT"
+	// CodeBindingRepoListClientFailed identifies query, scan, iteration, and
+	// timestamp failures while reading bindings scoped to one client.
+	CodeBindingRepoListClientFailed derrors.Code = "clients.binding_list_client_failed"
+	operationBindingListClient                  = "storeclients.Repository.ListBindingsByClient"
+)
+
+const selectBindingListClientSQL = `SELECT node_id, client_id, enabled, created_at, updated_at FROM node_client_bindings WHERE client_id = ? ORDER BY node_id ASC`
+
+// ListBindingsByClient reads every persisted node-client binding for one client
+// in deterministic node_id order from the caller-owned, already-migrated
+// database. It is read-only and does not use the repository transaction seam;
+// callers may construct the repository with a nil or typed-nil runner.
+func (r *Repository) ListBindingsByClient(ctx context.Context, clientID string) ([]client.Binding, error) {
+	if ctx == nil {
+		return nil, invalidBindingListClientError(clientID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedBindingListClientError(clientID, "context", err)
+	}
+	if !validClientText(clientID) {
+		return nil, invalidBindingListClientError(clientID, "entity")
+	}
+	if r == nil || r.db == nil {
+		return nil, unavailableBindingListClientError(clientID)
+	}
+
+	rows, err := r.db.QueryContext(ctx, selectBindingListClientSQL, clientID)
+	if err != nil {
+		return nil, failedBindingListClientError(clientID, bindingListClientQueryFailurePhase(err), err)
+	}
+
+	items := make([]client.Binding, 0)
+	for rows.Next() {
+		var (
+			got                        client.Binding
+			enabledInt                 int
+			createdAtRaw, updatedAtRaw string
+		)
+		if err := rows.Scan(&got.NodeID, &got.ClientID, &enabledInt, &createdAtRaw, &updatedAtRaw); err != nil {
+			_ = rows.Close()
+			return nil, failedBindingListClientError(clientID, "scan", err)
+		}
+		got.Enabled = enabledInt == 1
+		createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedBindingListClientError(clientID, "parse_created_at", err)
+		}
+		updatedAt, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedBindingListClientError(clientID, "parse_updated_at", err)
+		}
+		got.CreatedAt = createdAt.UTC()
+		got.UpdatedAt = updatedAt.UTC()
+		items = append(items, got)
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return nil, failedBindingListClientError(clientID, "rows", err)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, failedBindingListClientError(clientID, "rows", err)
+	}
+	return items, nil
+}
+
+func bindingListClientQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticBindingListClientError(code derrors.Code, message, phase, clientID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationBindingListClient).
+		WithContext(
+			"event", EventBindingRepoListClient,
+			"phase", phase,
+			"client_id", clientID,
+		).
+		WithWrap(cause)
+}
+
+func invalidBindingListClientError(clientID, phase string) error {
+	return diagnosticBindingListClientError(derrors.CodeInvalid, "binding list-client input is invalid", phase, clientID, nil)
+}
+
+func unavailableBindingListClientError(clientID string) error {
+	return diagnosticBindingListClientError(derrors.CodeUnavailable, "binding repository is unavailable", "dependencies", clientID, nil)
+}
+
+func failedBindingListClientError(clientID, phase string, cause error) error {
+	return diagnosticBindingListClientError(CodeBindingRepoListClientFailed, "binding repository list-client failed", phase, clientID, cause)
+}
