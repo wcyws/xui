@@ -458,3 +458,158 @@ func createHostnameFailurePhase(callbackEntered bool, callbackErr error, callbac
 	}
 	return "transaction"
 }
+
+const (
+	// EventCloudflareRepoUpdateHostname identifies the UpdateHostname repository
+	// operation in diagnostics. It is deliberately safe to emit without hostname
+	// payload material.
+	EventCloudflareRepoUpdateHostname = "CLOUDFLARE_REPO_UPDATE_HOSTNAME"
+	// CodeCloudflareRepoUpdateHostnameFailed identifies transaction and
+	// persistence failures while updating a Cloudflare hostname.
+	CodeCloudflareRepoUpdateHostnameFailed derrors.Code = "cloudflare.repo_update_hostname_failed"
+	operationUpdateHostname                          = "storecloudflare.Repository.UpdateHostname"
+)
+
+const (
+	selectHostnameCreatedAtSQL = "SELECT created_at FROM hostnames WHERE id = ?"
+	updateHostnameSQL          = "UPDATE hostnames SET provider_id = ?, payload = ?, updated_at = ? WHERE id = ?"
+)
+
+var errHostnameUpdateNotFound = errors.New("hostname was not found")
+
+// UpdateHostname replaces the mutable provider_id and payload of one existing
+// hostname on the caller-owned database. It calls the injected transaction
+// runner exactly once for valid input: the callback first SELECTs the stored
+// created_at (mapping a missing row to NotFound) and then UPDATEs the mutable
+// columns. The repository owns the updated_at timestamp; caller timestamps are
+// never trusted. The payload is cloned so the returned entity never aliases the
+// caller's backing array. It does not validate that ProviderID references an
+// existing provider; that relationship is the callee's responsibility.
+func (r *Repository) UpdateHostname(ctx context.Context, input certificate.Hostname) (certificate.Hostname, error) {
+	if ctx == nil {
+		return certificate.Hostname{}, invalidUpdateHostnameError(input, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return certificate.Hostname{}, failedUpdateHostnameError(input, "context", err)
+	}
+	if err := validateHostname(input); err != nil {
+		return certificate.Hostname{}, invalidUpdateHostnameError(input, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return certificate.Hostname{}, unavailableUpdateHostnameError(input)
+	}
+
+	// Generate one repository-owned UTC timestamp before entering the
+	// transaction. The same instant is persisted and returned verbatim; caller
+	// timestamps are deliberately ignored. The payload is cloned once so neither
+	// the persisted value nor the returned entity aliases the caller's backing
+	// array.
+	now := time.Now().UTC()
+	payload := cloneBytes(input.Payload)
+	var createdAt time.Time
+
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		var createdAtRaw string
+		if err := tx.QueryRowContext(ctx, selectHostnameCreatedAtSQL, input.ID).Scan(&createdAtRaw); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				callbackErr = errHostnameUpdateNotFound
+				return errHostnameUpdateNotFound
+			}
+			callbackErr = err
+			return err
+		}
+		parsed, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		createdAt = parsed.UTC()
+
+		if _, err := tx.ExecContext(
+			ctx,
+			updateHostnameSQL,
+			input.ProviderID,
+			payload,
+			now.Format(time.RFC3339Nano),
+			input.ID,
+		); err != nil {
+			callbackErr = err
+			return err
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(callbackErr, errHostnameUpdateNotFound) {
+			return certificate.Hostname{}, notFoundUpdateHostnameError(input, err)
+		}
+		return certificate.Hostname{}, failedUpdateHostnameError(input, updateHostnameFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return certificate.Hostname{}, failedUpdateHostnameError(input, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventCloudflareRepoUpdateHostname,
+		"op", operationUpdateHostname,
+		"phase", "commit",
+		"hostname_id", input.ID,
+	)
+	return certificate.Hostname{
+		ID:         input.ID,
+		ProviderID: input.ProviderID,
+		Payload:    payload,
+		CreatedAt:  createdAt,
+		UpdatedAt:  now,
+	}, nil
+}
+
+func diagnosticUpdateHostnameError(code derrors.Code, message, phase string, input certificate.Hostname, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationUpdateHostname).
+		WithContext(
+			"event", EventCloudflareRepoUpdateHostname,
+			"phase", phase,
+			"hostname_id", input.ID,
+		).
+		WithWrap(cause)
+}
+
+func invalidUpdateHostnameError(input certificate.Hostname, phase string) error {
+	return diagnosticUpdateHostnameError(derrors.CodeInvalid, "hostname input is invalid", phase, input, nil)
+}
+
+func unavailableUpdateHostnameError(input certificate.Hostname) error {
+	return diagnosticUpdateHostnameError(derrors.CodeUnavailable, "hostname repository is unavailable", "dependencies", input, nil)
+}
+
+func notFoundUpdateHostnameError(input certificate.Hostname, cause error) error {
+	return diagnosticUpdateHostnameError(derrors.CodeNotFound, "hostname was not found", "lookup", input, cause)
+}
+
+func failedUpdateHostnameError(input certificate.Hostname, phase string, cause error) error {
+	return diagnosticUpdateHostnameError(CodeCloudflareRepoUpdateHostnameFailed, "hostname repository update failed", phase, input, cause)
+}
+
+func updateHostnameFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "update"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
