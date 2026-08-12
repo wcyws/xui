@@ -613,3 +613,109 @@ func updateHostnameFailurePhase(callbackEntered bool, callbackErr error, callbac
 	}
 	return "transaction"
 }
+
+const (
+	// EventCloudflareRepoListHostnames identifies the ListHostnames repository
+	// operation in diagnostics. It is deliberately safe to emit without hostname
+	// payload material.
+	EventCloudflareRepoListHostnames = "CLOUDFLARE_REPO_LIST_HOSTNAMES"
+	// CodeCloudflareRepoListHostnamesFailed identifies query, scan, iteration,
+	// and timestamp failures while reading Cloudflare hostnames.
+	CodeCloudflareRepoListHostnamesFailed derrors.Code = "cloudflare.repo_list_hostnames_failed"
+	operationListHostnames                         = "storecloudflare.Repository.ListHostnames"
+)
+
+const selectHostnameListSQL = "SELECT id, provider_id, payload, created_at, updated_at FROM hostnames ORDER BY id ASC"
+
+// ListHostnames reads every persisted Cloudflare hostname in deterministic ID
+// order from the caller-owned, already-migrated database. It is a pure read:
+// it never consults the transaction runner, never mutates the database, and
+// trusts only caller-owned timestamps written back by CreateHostname or
+// UpdateHostname. The filter is accepted today as an opaque seam so callers
+// depend on this signature rather than an unstructured argument list; its
+// contents are intentionally ignored until the filter contract is frozen. The
+// diagnostic context emits only event/phase; payload material is never logged.
+func (r *Repository) ListHostnames(ctx context.Context, filter certificate.HostnameFilter) ([]certificate.Hostname, error) {
+	if ctx == nil {
+		return nil, invalidListHostnamesError("context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedListHostnamesError("context", err)
+	}
+	if r == nil || r.db == nil {
+		return nil, unavailableListHostnamesError()
+	}
+	_ = filter
+
+	rows, err := r.db.QueryContext(ctx, selectHostnameListSQL)
+	if err != nil {
+		return nil, failedListHostnamesError(listHostnamesQueryFailurePhase(err), err)
+	}
+
+	items := make([]certificate.Hostname, 0)
+	for rows.Next() {
+		var (
+			id, providerID            string
+			payload                   []byte
+			createdAtRaw, updatedAtRaw string
+		)
+		if err := rows.Scan(&id, &providerID, &payload, &createdAtRaw, &updatedAtRaw); err != nil {
+			_ = rows.Close()
+			return nil, failedListHostnamesError("scan", err)
+		}
+		createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListHostnamesError("parse_created_at", err)
+		}
+		updatedAt, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListHostnamesError("parse_updated_at", err)
+		}
+		items = append(items, certificate.Hostname{
+			ID:         id,
+			ProviderID: providerID,
+			Payload:    payload,
+			CreatedAt:  createdAt.UTC(),
+			UpdatedAt:  updatedAt.UTC(),
+		})
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return nil, failedListHostnamesError("rows", err)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, failedListHostnamesError("rows", err)
+	}
+	return items, nil
+}
+
+func listHostnamesQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticListHostnamesError(code derrors.Code, message, phase string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationListHostnames).
+		WithContext(
+			"event", EventCloudflareRepoListHostnames,
+			"phase", phase,
+		).
+		WithWrap(cause)
+}
+
+func invalidListHostnamesError(phase string) error {
+	return diagnosticListHostnamesError(derrors.CodeInvalid, "hostname list input is invalid", phase, nil)
+}
+
+func unavailableListHostnamesError() error {
+	return diagnosticListHostnamesError(derrors.CodeUnavailable, "hostname repository is unavailable", "dependencies", nil)
+}
+
+func failedListHostnamesError(phase string, cause error) error {
+	return diagnosticListHostnamesError(CodeCloudflareRepoListHostnamesFailed, "hostname repository list failed", phase, cause)
+}

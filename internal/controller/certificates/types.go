@@ -27,3 +27,9 @@ type Hostname struct {
 	CreatedAt  time.Time
 	UpdatedAt  time.Time
 }
+
+// HostnameFilter is the PM12 hostname list filter seam; it currently carries no
+// fields and awaits a frozen filter contract. The repository accepts it today so
+// callers depend on the ListHostnames signature rather than an unstructured
+// argument list, allowing filtering to be added without breaking the call site.
+type HostnameFilter struct{}
