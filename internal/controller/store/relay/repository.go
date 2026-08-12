@@ -578,3 +578,126 @@ func unavailableListError() error {
 func failedListError(phase string, cause error) error {
 	return diagnosticListError(CodeRelayRepoListFailed, "relay link repository list failed", phase, cause)
 }
+
+const (
+	// EventRelayRepoDelete identifies the Delete repository operation in
+	// diagnostics. Its context carries no relay material beyond the opaque ID;
+	// Payload is never emitted.
+	EventRelayRepoDelete = "RELAY_REPO_DELETE"
+	// CodeRelayRepoDeleteFailed identifies transaction and persistence failures
+	// while deleting a relay link.
+	CodeRelayRepoDeleteFailed derrors.Code = "relay.repo_delete_failed"
+	operationDelete                        = "storerelay.Repository.Delete"
+)
+
+const deleteRelaySQL = `DELETE FROM relay_links WHERE id = ?`
+
+// errRelayDeleteNotFound is the in-transaction sentinel for a missing relay
+// link. It is returned to the runner so the repository can map it to
+// CodeNotFound without conflating a missing row with a genuine delete failure.
+var errRelayDeleteNotFound = errors.New("relay link was not found")
+
+// Delete removes one relay link by its exact ID from the caller-owned,
+// already-migrated database. It calls the injected transaction runner exactly
+// once for valid input and performs one parameterized DELETE in its callback.
+// Payload is opaque and is never emitted in diagnostics.
+func (r *Repository) Delete(ctx context.Context, relayID string) error {
+	if ctx == nil {
+		return invalidDeleteError(relayID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return failedDeleteError(relayID, "context", err)
+	}
+	if !validRelayText(relayID) {
+		return invalidDeleteError(relayID, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return unavailableDeleteError(relayID)
+	}
+
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		result, err := tx.ExecContext(ctx, deleteRelaySQL, relayID)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		if rows == 0 {
+			callbackErr = errRelayDeleteNotFound
+			return errRelayDeleteNotFound
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(callbackErr, errRelayDeleteNotFound) {
+			return notFoundDeleteError(relayID, err)
+		}
+		return failedDeleteError(relayID, deleteFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return failedDeleteError(relayID, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventRelayRepoDelete,
+		"op", operationDelete,
+		"phase", "commit",
+		"relay_id", relayID,
+	)
+	return nil
+}
+
+func deleteFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "delete"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
+
+func diagnosticDeleteError(code derrors.Code, message, phase, relayID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationDelete).
+		WithContext(
+			"event", EventRelayRepoDelete,
+			"phase", phase,
+			"relay_id", relayID,
+		).
+		WithWrap(cause)
+}
+
+func invalidDeleteError(relayID, phase string) error {
+	return diagnosticDeleteError(derrors.CodeInvalid, "relay link delete input is invalid", phase, relayID, nil)
+}
+
+func unavailableDeleteError(relayID string) error {
+	return diagnosticDeleteError(derrors.CodeUnavailable, "relay link repository is unavailable", "dependencies", relayID, nil)
+}
+
+func notFoundDeleteError(relayID string, cause error) error {
+	return diagnosticDeleteError(derrors.CodeNotFound, "relay link was not found", "delete", relayID, cause)
+}
+
+func failedDeleteError(relayID, phase string, cause error) error {
+	return diagnosticDeleteError(CodeRelayRepoDeleteFailed, "relay link repository delete failed", phase, relayID, cause)
+}
