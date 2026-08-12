@@ -1795,3 +1795,223 @@ func TestClientRepositoryListBindingsByClientRejectsInvalidInputAndDependencies(
 		t.Fatalf("nil-DB ListBindingsByClient() slice = %#v, want nil", got)
 	}
 }
+
+func TestClientRepositoryDeleteBinding(t *testing.T) {
+	t.Run("upsert then delete then get returns not found", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		input := clients.Binding{NodeID: "node-delete-target", ClientID: "client-delete-target", Enabled: true}
+		upserter := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		if _, err := upserter.UpsertBinding(context.Background(), input); err != nil {
+			t.Fatalf("UpsertBinding() error = %v", err)
+		}
+
+		runner := &recordingRunner{db: db}
+		repo := storeclients.NewRepository(db, runner)
+		if err := repo.DeleteBinding(context.Background(), input.NodeID, input.ClientID); err != nil {
+			t.Fatalf("DeleteBinding() error = %v", err)
+		}
+		if runner.calls != 1 {
+			t.Fatalf("successful DeleteBinding() WithTx calls = %d, want 1", runner.calls)
+		}
+
+		got, err := storeclients.NewRepository(db, nil).GetBinding(context.Background(), input.NodeID, input.ClientID)
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "lookup")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("GetBinding() after delete error = %v, want ErrNotFound", err)
+		}
+		if !reflect.DeepEqual(got, clients.Binding{}) {
+			t.Fatalf("GetBinding() after delete = %#v, want zero binding", got)
+		}
+		var count int
+		if err := db.QueryRow(`SELECT COUNT(*) FROM node_client_bindings WHERE node_id = ? AND client_id = ?`, input.NodeID, input.ClientID).Scan(&count); err != nil {
+			t.Fatalf("observe row count after delete: %v", err)
+		}
+		if count != 0 {
+			t.Fatalf("row count after delete = %d, want 0", count)
+		}
+	})
+
+	t.Run("delete missing composite key returns not found", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		runner := &recordingRunner{db: db}
+		err := storeclients.NewRepository(db, runner).DeleteBinding(context.Background(), "node-delete-missing", "client-delete-missing")
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "delete")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("DeleteBinding(missing) error = %v, want ErrNotFound", err)
+		}
+		if runner.calls != 1 {
+			t.Fatalf("not-found WithTx calls = %d, want 1", runner.calls)
+		}
+	})
+
+	t.Run("delete already deleted composite key returns not found", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		input := clients.Binding{NodeID: "node-delete-twice", ClientID: "client-delete-twice", Enabled: true}
+		upserter := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		if _, err := upserter.UpsertBinding(context.Background(), input); err != nil {
+			t.Fatalf("UpsertBinding() error = %v", err)
+		}
+		if err := storeclients.NewRepository(db, storecore.NewTransactor(db)).DeleteBinding(context.Background(), input.NodeID, input.ClientID); err != nil {
+			t.Fatalf("first DeleteBinding() error = %v", err)
+		}
+		runner := &recordingRunner{db: db}
+		err := storeclients.NewRepository(db, runner).DeleteBinding(context.Background(), input.NodeID, input.ClientID)
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "delete")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("second DeleteBinding() error = %v, want ErrNotFound", err)
+		}
+		if runner.calls != 1 {
+			t.Fatalf("second DeleteBinding() WithTx calls = %d, want 1", runner.calls)
+		}
+	})
+
+	t.Run("rejects invalid node and client ids before transaction", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		runner := &recordingRunner{db: db}
+		repo := storeclients.NewRepository(db, runner)
+		cases := []struct {
+			name     string
+			nodeID   string
+			clientID string
+		}{
+			{"empty_node", "", "client-1"},
+			{"blank_node", " \t", "client-1"},
+			{"trimmed_node", " node", "client-1"},
+			{"empty_client", "node-1", ""},
+			{"blank_client", "node-1", "\n"},
+			{"trimmed_client", "node-1", "client "},
+		}
+		for _, tc := range cases {
+			t.Run(tc.name, func(t *testing.T) {
+				err := repo.DeleteBinding(context.Background(), tc.nodeID, tc.clientID)
+				assertCode(t, err, derrors.CodeInvalid)
+				assertPhase(t, err, "entity")
+			})
+		}
+		if runner.calls != 0 {
+			t.Fatalf("WithTx calls = %d, want 0 for invalid input", runner.calls)
+		}
+	})
+
+	t.Run("rejects nil context", func(t *testing.T) {
+		db, _ := openClientDB(t)
+		defer db.Close()
+		repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		err := repo.DeleteBinding(nil, "node-delete-nil-ctx", "client-delete-nil-ctx")
+		assertCode(t, err, derrors.CodeInvalid)
+		assertPhase(t, err, "context")
+	})
+
+	t.Run("rejects nil and typed-nil dependencies", func(t *testing.T) {
+		var nilRepo *storeclients.Repository
+		err := nilRepo.DeleteBinding(context.Background(), "node-delete-nil-repo", "client-delete-nil-repo")
+		if !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil repo error = %v, want unavailable", err)
+		}
+		assertPhase(t, err, "dependencies")
+
+		var db *sql.DB
+		if err := storeclients.NewRepository(db, nil).DeleteBinding(context.Background(), "node-delete-nil-db", "client-delete-nil-db"); !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil DB error = %v, want unavailable", err)
+		}
+
+		opened, _ := openClientDB(t)
+		defer opened.Close()
+		var typedNil *recordingRunner
+		var runner storeclients.TxRunner = typedNil
+		if err := storeclients.NewRepository(opened, runner).DeleteBinding(context.Background(), "node-delete-typed-nil", "client-delete-typed-nil"); !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+		}
+		if err := storeclients.NewRepository(opened, nil).DeleteBinding(context.Background(), "node-delete-nil-runner", "client-delete-nil-runner"); !errors.Is(err, derrors.ErrUnavailable) {
+			t.Fatalf("nil runner error = %v, want unavailable", err)
+		}
+	})
+
+	t.Run("transaction failures preserve existing row", func(t *testing.T) {
+		for _, tc := range []struct {
+			mode      string
+			cause     error
+			wantCause error
+			wantPhase string
+		}{
+			{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+			{mode: "callback", wantCause: sql.ErrTxDone, wantPhase: "delete"},
+			{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+		} {
+			t.Run(tc.mode, func(t *testing.T) {
+				db, _ := openClientDB(t)
+				defer db.Close()
+				original := clients.Binding{
+					NodeID:   "node-delete-failure-" + tc.mode,
+					ClientID: "client-delete-failure-" + tc.mode,
+					Enabled:  true,
+				}
+				upserter := storeclients.NewRepository(db, storecore.NewTransactor(db))
+				created, err := upserter.UpsertBinding(context.Background(), original)
+				if err != nil {
+					t.Fatalf("UpsertBinding() error = %v", err)
+				}
+				runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+				err = storeclients.NewRepository(db, runner).DeleteBinding(context.Background(), original.NodeID, original.ClientID)
+				assertCode(t, err, storeclients.CodeBindingRepoDeleteFailed)
+				assertPhase(t, err, tc.wantPhase)
+				wantCause := tc.wantCause
+				if wantCause == nil {
+					wantCause = tc.cause
+				}
+				if !errors.Is(err, wantCause) {
+					t.Fatalf("%s DeleteBinding() error = %v, want cause %v", tc.mode, err, wantCause)
+				}
+				if runner.calls != 1 {
+					t.Fatalf("%s WithTx calls = %d, want 1", tc.mode, runner.calls)
+				}
+				preserved, err := storeclients.NewRepository(db, nil).GetBinding(context.Background(), original.NodeID, original.ClientID)
+				if err != nil {
+					t.Fatalf("GetBinding() after %s failure error = %v", tc.mode, err)
+				}
+				if preserved.Enabled != created.Enabled {
+					t.Fatalf("%s failure changed original row = %#v, want %#v", tc.mode, preserved, created)
+				}
+				if !preserved.CreatedAt.Equal(created.CreatedAt) || !preserved.UpdatedAt.Equal(created.UpdatedAt) {
+					t.Fatalf("%s failure changed timestamps = (%s, %s), want (%s, %s)", tc.mode, preserved.CreatedAt, preserved.UpdatedAt, created.CreatedAt, created.UpdatedAt)
+				}
+			})
+		}
+	})
+
+	t.Run("delete survives reopen", func(t *testing.T) {
+		db, path := openClientDB(t)
+		input := clients.Binding{NodeID: "node-delete-reopen", ClientID: "client-delete-reopen", Enabled: true}
+		upserter := storeclients.NewRepository(db, storecore.NewTransactor(db))
+		if _, err := upserter.UpsertBinding(context.Background(), input); err != nil {
+			t.Fatalf("UpsertBinding() error = %v", err)
+		}
+		if err := storeclients.NewRepository(db, storecore.NewTransactor(db)).DeleteBinding(context.Background(), input.NodeID, input.ClientID); err != nil {
+			t.Fatalf("DeleteBinding() error = %v", err)
+		}
+		if err := db.Close(); err != nil {
+			t.Fatalf("close initial DB: %v", err)
+		}
+		reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+		if err != nil {
+			t.Fatalf("reopen DB error = %v", err)
+		}
+		defer reopened.Close()
+		got, err := storeclients.NewRepository(reopened, nil).GetBinding(context.Background(), input.NodeID, input.ClientID)
+		assertCode(t, err, derrors.CodeNotFound)
+		assertPhase(t, err, "lookup")
+		if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("GetBinding() after reopen error = %v, want ErrNotFound", err)
+		}
+		if !reflect.DeepEqual(got, clients.Binding{}) {
+			t.Fatalf("GetBinding() after reopen = %#v, want zero binding", got)
+		}
+	})
+}

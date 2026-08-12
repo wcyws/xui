@@ -1144,3 +1144,128 @@ func unavailableBindingListClientError(clientID string) error {
 func failedBindingListClientError(clientID, phase string, cause error) error {
 	return diagnosticBindingListClientError(CodeBindingRepoListClientFailed, "binding repository list-client failed", phase, clientID, cause)
 }
+
+const (
+	// EventBindingRepoDelete identifies the DeleteBinding repository operation
+	// in diagnostics. Its context carries only the opaque node and client IDs.
+	EventBindingRepoDelete = "BINDING_REPO_DELETE"
+	// CodeBindingRepoDeleteFailed identifies transaction and persistence
+	// failures while deleting a node-client binding.
+	CodeBindingRepoDeleteFailed derrors.Code = "clients.binding_delete_failed"
+	operationBindingDelete                  = "storeclients.Repository.DeleteBinding"
+)
+
+const deleteBindingSQL = `DELETE FROM node_client_bindings WHERE node_id = ? AND client_id = ?`
+
+// errBindingDeleteNotFound signals that the DELETE targeted a row that does not
+// exist. It is deliberately distinct from sql.ErrNoRows so the outer handler
+// can map only the genuine zero-rows DELETE to CodeNotFound; any other
+// transaction failure propagates as a repository failure instead.
+var errBindingDeleteNotFound = errors.New("binding was not found for delete")
+
+// DeleteBinding removes one node-client binding by its exact (node_id,
+// client_id) composite key from the caller-owned, already-migrated database.
+// It uses the injected transaction runner exactly once for valid input and
+// performs one parameterized DELETE in its callback.
+func (r *Repository) DeleteBinding(ctx context.Context, nodeID, clientID string) error {
+	if ctx == nil {
+		return invalidBindingDeleteError(nodeID, clientID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return failedBindingDeleteError(nodeID, clientID, "context", err)
+	}
+	if !validClientText(nodeID) || !validClientText(clientID) {
+		return invalidBindingDeleteError(nodeID, clientID, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return unavailableBindingDeleteError(nodeID, clientID)
+	}
+
+	callbackEntered := false
+	callbackCompleted := false
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		result, err := tx.ExecContext(ctx, deleteBindingSQL, nodeID, clientID)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		if rows == 0 {
+			callbackErr = errBindingDeleteNotFound
+			return errBindingDeleteNotFound
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(callbackErr, errBindingDeleteNotFound) {
+			return notFoundBindingDeleteError(nodeID, clientID, err)
+		}
+		return failedBindingDeleteError(nodeID, clientID, bindingDeleteFailurePhase(callbackEntered, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return failedBindingDeleteError(nodeID, clientID, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventBindingRepoDelete,
+		"op", operationBindingDelete,
+		"phase", "commit",
+		"node_id", nodeID,
+		"client_id", clientID,
+	)
+	return nil
+}
+
+func bindingDeleteFailurePhase(callbackEntered bool, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return "delete"
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return "transaction"
+}
+
+func diagnosticBindingDeleteError(code derrors.Code, message, phase, nodeID, clientID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationBindingDelete).
+		WithContext(
+			"event", EventBindingRepoDelete,
+			"phase", phase,
+			"node_id", nodeID,
+			"client_id", clientID,
+		).
+		WithWrap(cause)
+}
+
+func invalidBindingDeleteError(nodeID, clientID, phase string) error {
+	return diagnosticBindingDeleteError(derrors.CodeInvalid, "binding delete input is invalid", phase, nodeID, clientID, nil)
+}
+
+func unavailableBindingDeleteError(nodeID, clientID string) error {
+	return diagnosticBindingDeleteError(derrors.CodeUnavailable, "binding repository is unavailable", "dependencies", nodeID, clientID, nil)
+}
+
+func notFoundBindingDeleteError(nodeID, clientID string, cause error) error {
+	return diagnosticBindingDeleteError(derrors.CodeNotFound, "binding was not found", "delete", nodeID, clientID, cause)
+}
+
+func failedBindingDeleteError(nodeID, clientID, phase string, cause error) error {
+	return diagnosticBindingDeleteError(CodeBindingRepoDeleteFailed, "binding repository delete failed", phase, nodeID, clientID, cause)
+}
