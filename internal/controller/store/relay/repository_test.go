@@ -936,3 +936,211 @@ func TestRelayRepositoryListRejectsNilContextAndNilDB(t *testing.T) {
 		t.Fatalf("nil-DB List() slice = %#v, want nil", got)
 	}
 }
+
+func TestRelayRepositoryDeleteRemovesRowAndPersistsAfterReopen(t *testing.T) {
+	db, path := openRelayDB(t)
+	repo := storerelay.NewRepository(db, storecore.NewTransactor(db))
+	created, err := repo.Create(context.Background(), relay.RelayLink{
+		ID:            "relay-delete-target",
+		SourceNodeID:  "source-node",
+		LandingNodeID: "landing-node",
+		Payload:       []byte(`{"kind":"vless","settings":{}}`),
+	})
+	if err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+
+	runner := &recordingRunner{db: db}
+	deleteRepo := storerelay.NewRepository(db, runner)
+	if err := deleteRepo.Delete(context.Background(), created.ID); err != nil {
+		t.Fatalf("Delete() error = %v", err)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("Delete() WithTx calls = %d, want 1", runner.calls)
+	}
+
+	if _, err := repo.Get(context.Background(), created.ID); !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("Get() after Delete() error = %v, want not found", err)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM relay_links WHERE id = ?`, created.ID).Scan(&count); err != nil {
+		t.Fatalf("observe rows after Delete(): %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("rows after Delete() = %d, want 0", count)
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	if _, err := storerelay.NewRepository(reopened, nil).Get(context.Background(), created.ID); !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("Get() after reopen error = %v, want not found", err)
+	}
+	var reopenCount int
+	if err := reopened.QueryRow(`SELECT COUNT(*) FROM relay_links WHERE id = ?`, created.ID).Scan(&reopenCount); err != nil {
+		t.Fatalf("observe rows after reopen: %v", err)
+	}
+	if reopenCount != 0 {
+		t.Fatalf("rows after reopen = %d, want 0", reopenCount)
+	}
+}
+
+func TestRelayRepositoryDeleteMissingReturnsNotFound(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	err := storerelay.NewRepository(db, runner).Delete(context.Background(), "relay-delete-missing")
+	assertCode(t, err, derrors.CodeNotFound)
+	assertPhase(t, err, "delete")
+	if !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("Delete(missing) error = %v, want ErrNotFound sentinel", err)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("Delete(missing) WithTx calls = %d, want 1", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM relay_links WHERE id = ?`, "relay-delete-missing").Scan(&count); err != nil {
+		t.Fatalf("observe missing row: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("missing Delete() left %d rows, want 0", count)
+	}
+}
+
+func TestRelayRepositoryDeleteTwiceReturnsNotFound(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	repo := storerelay.NewRepository(db, storecore.NewTransactor(db))
+	created, err := repo.Create(context.Background(), relay.RelayLink{
+		ID:            "relay-delete-twice",
+		SourceNodeID:  "source",
+		LandingNodeID: "landing",
+		Payload:       []byte("payload"),
+	})
+	if err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+	if err := repo.Delete(context.Background(), created.ID); err != nil {
+		t.Fatalf("first Delete() error = %v", err)
+	}
+	err = repo.Delete(context.Background(), created.ID)
+	assertCode(t, err, derrors.CodeNotFound)
+	assertPhase(t, err, "delete")
+}
+
+func TestRelayRepositoryDeleteRejectsInvalidRelayID(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	for _, relayID := range []string{"", " ", " relay", "relay ", "relay\t"} {
+		runner := &recordingRunner{db: db}
+		err := storerelay.NewRepository(db, runner).Delete(context.Background(), relayID)
+		assertCode(t, err, derrors.CodeInvalid)
+		assertPhase(t, err, "entity")
+		if runner.calls != 0 {
+			t.Fatalf("Delete(%q) WithTx calls = %d, want 0", relayID, runner.calls)
+		}
+	}
+}
+
+func TestRelayRepositoryDeleteRejectsNilContextAndNilDependencies(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	err := storerelay.NewRepository(db, runner).Delete(nil, "relay-delete-nil-ctx")
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+	if runner.calls != 0 {
+		t.Fatalf("nil-context WithTx calls = %d, want 0", runner.calls)
+	}
+
+	var nilDB *sql.DB
+	if err := storerelay.NewRepository(nilDB, nil).Delete(context.Background(), "relay-delete-nil-db"); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	opened, _ := openRelayDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var txRunner storerelay.TxRunner = typedNil
+	if err := storerelay.NewRepository(opened, txRunner).Delete(context.Background(), "relay-delete-typed-nil"); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+	}
+	if err := storerelay.NewRepository(opened, nil).Delete(context.Background(), "relay-delete-nil-runner"); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil runner error = %v, want unavailable", err)
+	}
+}
+
+func TestRelayRepositoryDeleteTransactionFailureLeavesRowUnchanged(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+	repo := storerelay.NewRepository(db, storecore.NewTransactor(db))
+	original := relay.RelayLink{
+		ID:            "relay-delete-failure",
+		SourceNodeID:  "source",
+		LandingNodeID: "landing",
+		Payload:       []byte("payload"),
+	}
+	if _, err := repo.Create(context.Background(), original); err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+
+	cases := []struct {
+		mode      string
+		cause     error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "callback", wantPhase: "delete"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.mode, func(t *testing.T) {
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			err := storerelay.NewRepository(db, runner).Delete(context.Background(), original.ID)
+			assertCode(t, err, storerelay.CodeRelayRepoDeleteFailed)
+			assertPhase(t, err, tc.wantPhase)
+			assertExactDeleteErrorContext(t, err, tc.wantPhase, original.ID)
+			if tc.mode == "callback" {
+				if !errors.Is(err, sql.ErrTxDone) {
+					t.Fatalf("callback Delete() error = %v, want sql.ErrTxDone cause", err)
+				}
+			} else if !errors.Is(err, tc.cause) {
+				t.Fatalf("%s Delete() error = %v, want cause %v", tc.mode, err, tc.cause)
+			}
+			if runner.calls != 1 {
+				t.Fatalf("%s WithTx calls = %d, want 1", tc.mode, runner.calls)
+			}
+		})
+	}
+
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM relay_links WHERE id = ?`, original.ID).Scan(&count); err != nil {
+		t.Fatalf("observe row after failures: %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("rows after failures = %d, want 1 (unchanged)", count)
+	}
+}
+
+func assertExactDeleteErrorContext(t *testing.T, err error, wantPhase, relayID string) {
+	t.Helper()
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want *DomainError", err)
+	}
+	if domainErr.Op != "storerelay.Repository.Delete" {
+		t.Fatalf("domain op = %q, want storerelay.Repository.Delete", domainErr.Op)
+	}
+	wantContext := []derrors.KeyValue{
+		{Key: "event", Value: storerelay.EventRelayRepoDelete},
+		{Key: "phase", Value: wantPhase},
+		{Key: "relay_id", Value: relayID},
+	}
+	if !reflect.DeepEqual(domainErr.Context, wantContext) {
+		t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+	}
+}
