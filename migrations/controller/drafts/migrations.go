@@ -23,6 +23,13 @@ const (
 	// NodeRevisionsMigrationName is the stable migration name paired with the
 	// version in schema_migrations.
 	NodeRevisionsMigrationName = "create_node_revisions"
+
+	// NodeDraftsAppliedMigrationVersion is the stable Controller migration ID
+	// for the last_applied_revision_id column on node_drafts.
+	NodeDraftsAppliedMigrationVersion = 3004
+	// NodeDraftsAppliedMigrationName is the stable migration name paired with
+	// the version in schema_migrations.
+	NodeDraftsAppliedMigrationName = "add_node_drafts_last_applied_revision"
 )
 
 // CreateNodeDraftsSQL is intentionally a plain CREATE TABLE statement. PM00's
@@ -51,6 +58,12 @@ CREATE TABLE node_revisions (
     UNIQUE (node_id, revision_number)
 )`
 
+// AddNodeDraftsLastAppliedRevisionSQL is intentionally a plain ALTER TABLE
+// statement. The column is nullable TEXT; a NULL value means no revision has
+// been applied yet. PM00's migration runner owns metadata and atomic execution.
+const AddNodeDraftsLastAppliedRevisionSQL = `
+ALTER TABLE node_drafts ADD COLUMN last_applied_revision_id TEXT`
+
 // Definitions returns a fresh list of the drafts domain migrations. The caller
 // passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
@@ -68,6 +81,14 @@ func Definitions() []storecore.Migration {
 			Name:    NodeRevisionsMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateNodeRevisionsSQL)
+				return err
+			},
+		},
+		{
+			Version: NodeDraftsAppliedMigrationVersion,
+			Name:    NodeDraftsAppliedMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(AddNodeDraftsLastAppliedRevisionSQL)
 				return err
 			},
 		},

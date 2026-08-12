@@ -10,6 +10,10 @@ type Draft struct {
 	Payload   []byte
 	CreatedAt time.Time
 	UpdatedAt time.Time
+	// LastAppliedRevisionID is the revision_id most recently applied to this
+	// draft. An empty string means no revision has been applied yet; a NULL
+	// database value is read back as the empty string.
+	LastAppliedRevisionID string
 }
 
 // Revision is an immutable historical snapshot of one Node Draft. The

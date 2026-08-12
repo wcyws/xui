@@ -1101,6 +1101,191 @@ func TestDraftRepositoryListRevisionsRejectsNilDB(t *testing.T) {
 	}
 }
 
+func TestDraftRepositoryGetOrCreateNewRowHasEmptyLastAppliedRevision(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	created, err := repo.GetOrCreate(context.Background(), "node-applied-new")
+	if err != nil {
+		t.Fatalf("GetOrCreate() error = %v", err)
+	}
+	if created.LastAppliedRevisionID != "" {
+		t.Fatalf("new row LastAppliedRevisionID = %q, want empty", created.LastAppliedRevisionID)
+	}
+}
+
+func TestDraftRepositorySetAppliedRevisionPersistsAndReadsAfterReopen(t *testing.T) {
+	db, path := openDraftDB(t)
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	ctx := context.Background()
+	if _, err := repo.GetOrCreate(ctx, "node-applied-1"); err != nil {
+		t.Fatalf("GetOrCreate() error = %v", err)
+	}
+	runner := &recordingRunner{db: db}
+	repoWithRunner := storedrafts.NewRepository(db, runner)
+	if err := repoWithRunner.SetAppliedRevision(ctx, "node-applied-1", "revA"); err != nil {
+		t.Fatalf("SetAppliedRevision() error = %v", err)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+	}
+
+	// In-memory read back via GetOrCreate hit branch must surface the applied id.
+	reread, err := repo.GetOrCreate(ctx, "node-applied-1")
+	if err != nil {
+		t.Fatalf("GetOrCreate() reread error = %v", err)
+	}
+	if reread.LastAppliedRevisionID != "revA" {
+		t.Fatalf("reread LastAppliedRevisionID = %q, want revA", reread.LastAppliedRevisionID)
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	repo2 := storedrafts.NewRepository(reopened, storecore.NewTransactor(reopened))
+	after, err := repo2.GetOrCreate(ctx, "node-applied-1")
+	if err != nil {
+		t.Fatalf("GetOrCreate() after reopen error = %v", err)
+	}
+	if after.LastAppliedRevisionID != "revA" {
+		t.Fatalf("after reopen LastAppliedRevisionID = %q, want revA", after.LastAppliedRevisionID)
+	}
+}
+
+func TestDraftRepositorySetAppliedRevisionReturnsNotFoundForUnknownNodeID(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	err := repo.SetAppliedRevision(context.Background(), "missing-node", "revA")
+	assertCode(t, err, derrors.CodeNotFound)
+	assertPhase(t, err, "update")
+	if !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("SetAppliedRevision() error = %v, want errors.Is ErrNotFound", err)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM node_drafts WHERE node_id = ?`, "missing-node").Scan(&count); err != nil {
+		t.Fatalf("observe rows: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("rows = %d, want 0 for unknown node_id", count)
+	}
+}
+
+func TestDraftRepositorySetAppliedRevisionRejectsInvalidInput(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	cases := []struct {
+		name       string
+		nodeID     string
+		revisionID string
+	}{
+		{"empty_node_id", "", "rev-1"},
+		{"blank_node_id", " \t", "rev-1"},
+		{"leading_space_node_id", " node-1", "rev-1"},
+		{"trailing_space_node_id", "node-1 ", "rev-1"},
+		{"empty_revision_id", "node-1", ""},
+		{"blank_revision_id", "node-1", " \t"},
+		{"leading_space_revision_id", "node-1", " rev-1"},
+		{"trailing_space_revision_id", "node-1", "rev-1 "},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			runner := &recordingRunner{db: db}
+			repo := storedrafts.NewRepository(db, runner)
+			err := repo.SetAppliedRevision(context.Background(), tc.nodeID, tc.revisionID)
+			assertCode(t, err, derrors.CodeInvalid)
+			if runner.calls != 0 {
+				t.Fatalf("WithTx calls = %d, want 0 for invalid input", runner.calls)
+			}
+		})
+	}
+}
+
+func TestDraftRepositorySetAppliedRevisionRejectsNilContext(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storedrafts.NewRepository(db, runner)
+	err := repo.SetAppliedRevision(nil, "node-1", "rev-1")
+	assertCode(t, err, derrors.CodeInvalid)
+	if runner.calls != 0 {
+		t.Fatalf("WithTx calls = %d, want 0 for nil ctx", runner.calls)
+	}
+}
+
+func TestDraftRepositorySetAppliedRevisionRejectsNilAndTypedNilDependencies(t *testing.T) {
+	var db *sql.DB
+	if err := storedrafts.NewRepository(db, nil).SetAppliedRevision(context.Background(), "node-1", "rev-1"); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	opened, _ := openDraftDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var runner storedrafts.TxRunner = typedNil
+	if err := storedrafts.NewRepository(opened, runner).SetAppliedRevision(context.Background(), "node-1", "rev-1"); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+	}
+	if err := storedrafts.NewRepository(opened, nil).SetAppliedRevision(context.Background(), "node-1", "rev-1"); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil runner error = %v, want unavailable", err)
+	}
+}
+
+func TestDraftRepositorySetAppliedRevisionMapsTransactionFailuresAndPreservesExistingApplied(t *testing.T) {
+	db, _ := openDraftDB(t)
+	defer db.Close()
+	seedRepo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	ctx := context.Background()
+	if _, err := seedRepo.GetOrCreate(ctx, "node-applied-tx"); err != nil {
+		t.Fatalf("seed GetOrCreate() error = %v", err)
+	}
+	if err := seedRepo.SetAppliedRevision(ctx, "node-applied-tx", "revExisting"); err != nil {
+		t.Fatalf("seed SetAppliedRevision() error = %v", err)
+	}
+	// The callback mode (rollback then invoke) does not exercise UPDATE
+	// meaningfully, so only begin/commit failures are asserted here.
+	cases := []struct {
+		mode      string
+		cause     error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.mode, func(t *testing.T) {
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			repo := storedrafts.NewRepository(db, runner)
+			err := repo.SetAppliedRevision(ctx, "node-applied-tx", "revAttempt")
+			assertCode(t, err, storedrafts.CodeRevisionRepoSetAppliedFailed)
+			if !errors.Is(err, tc.cause) {
+				t.Fatalf("%s SetAppliedRevision() error = %v, want cause %v", tc.mode, err, tc.cause)
+			}
+			assertPhase(t, err, tc.wantPhase)
+			if runner.calls != 1 {
+				t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+			}
+			// The existing applied pointer must be unchanged: a begin failure
+			// never started a transaction; a commit failure rolled it back.
+			var applied sql.NullString
+			if err := db.QueryRow(`SELECT last_applied_revision_id FROM node_drafts WHERE node_id = ?`, "node-applied-tx").Scan(&applied); err != nil {
+				t.Fatalf("observe row: %v", err)
+			}
+			if !applied.Valid || applied.String != "revExisting" {
+				t.Fatalf("%s left last_applied_revision_id = %+v, want revExisting", tc.mode, applied)
+			}
+		})
+	}
+}
+
 type recordingRunner struct {
 	db    *sql.DB
 	calls int
