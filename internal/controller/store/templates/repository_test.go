@@ -688,3 +688,166 @@ func assertTemplateUpdateError(t *testing.T, err error, wantCode derrors.Code, w
 		t.Fatalf("error = %v, want cause %v", err, cause)
 	}
 }
+
+func TestTemplateRepositoryListReturnsNonNilEmptySlice(t *testing.T) {
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+
+	got, err := storetemplates.NewRepository(db, nil).List(context.Background(), templates.TemplateFilter{})
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("List() returned nil slice for empty table")
+	}
+	if len(got) != 0 {
+		t.Fatalf("List() length = %d, want 0", len(got))
+	}
+}
+
+func TestTemplateRepositoryListReadsTemplatesInIDOrderAfterReopen(t *testing.T) {
+	db, path := openTemplateDB(t)
+	// Seed out of ID order so ORDER BY id ASC is observable; each Create
+	// stamps its own repository-owned created_at, so the rows carry distinct
+	// creation instants.
+	inputs := []templates.Template{
+		{ID: "template-list-zulu", Name: "zulu", Payload: []byte(`{"inbounds":[]}`)},
+		{ID: "template-list-alpha", Name: "alpha", Payload: []byte(`{"inbounds":[{"port":3006}]}`)},
+	}
+	creator := storetemplates.NewRepository(db, core.NewTransactor(db))
+	created := make([]templates.Template, 0, len(inputs))
+	for _, input := range inputs {
+		got, err := creator.Create(context.Background(), input)
+		if err != nil {
+			t.Fatalf("Create(%q) error = %v", input.ID, err)
+		}
+		created = append(created, got)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+
+	got, err := storetemplates.NewRepository(reopened, nil).List(context.Background(), templates.TemplateFilter{})
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	// IDs sort ascending: alpha before zulu, regardless of insert order.
+	want := []templates.Template{created[1], created[0]}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("List() = %#v, want %#v", got, want)
+	}
+	if got == nil {
+		t.Fatal("List() returned nil slice for non-empty table")
+	}
+	// Belt-and-suspenders: confirm field/payload/timestamp parity per row.
+	if len(got) != 2 {
+		t.Fatalf("List() length = %d, want 2", len(got))
+	}
+	for i, wantRow := range want {
+		if got[i].ID != wantRow.ID || got[i].Name != wantRow.Name {
+			t.Fatalf("row %d = (%q,%q), want (%q,%q)", i, got[i].ID, got[i].Name, wantRow.ID, wantRow.Name)
+		}
+		if !bytesEqual(got[i].Payload, wantRow.Payload) {
+			t.Fatalf("row %d payload = %s, want %s", i, got[i].Payload, wantRow.Payload)
+		}
+		if !got[i].CreatedAt.Equal(wantRow.CreatedAt) || !got[i].UpdatedAt.Equal(wantRow.UpdatedAt) {
+			t.Fatalf("row %d timestamps = (%s,%s), want (%s,%s)", i, got[i].CreatedAt, got[i].UpdatedAt, wantRow.CreatedAt, wantRow.UpdatedAt)
+		}
+		if got[i].CreatedAt.Location() != time.UTC || got[i].UpdatedAt.Location() != time.UTC {
+			t.Fatalf("row %d locations = (%v,%v), want UTC", i, got[i].CreatedAt.Location(), got[i].UpdatedAt.Location())
+		}
+	}
+}
+
+func TestTemplateRepositoryListRejectsNilContextAndDependencies(t *testing.T) {
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+
+	got, err := storetemplates.NewRepository(db, nil).List(nil, templates.TemplateFilter{})
+	assertTemplateListError(t, err, derrors.CodeInvalid, "context", nil)
+	if got != nil {
+		t.Fatalf("nil-context List() slice = %#v, want nil", got)
+	}
+
+	var nilRepo *storetemplates.Repository
+	got, err = nilRepo.List(context.Background(), templates.TemplateFilter{})
+	assertTemplateListError(t, err, derrors.CodeUnavailable, "dependencies", nil)
+	if got != nil {
+		t.Fatalf("nil-receiver List() slice = %#v, want nil", got)
+	}
+
+	var nilDB *sql.DB
+	got, err = storetemplates.NewRepository(nilDB, nil).List(context.Background(), templates.TemplateFilter{})
+	assertTemplateListError(t, err, derrors.CodeUnavailable, "dependencies", nil)
+	if got != nil {
+		t.Fatalf("nil-DB List() slice = %#v, want nil", got)
+	}
+}
+
+func TestTemplateRepositoryListDoesNotUseTransactionOrMutateDatabase(t *testing.T) {
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+	// Seed one row via Create so List has something to read.
+	if _, err := storetemplates.NewRepository(db, core.NewTransactor(db)).Create(context.Background(), templates.Template{
+		ID:      "template-list-read-only",
+		Name:    "read-only",
+		Payload: []byte(`{"inbounds":[]}`),
+	}); err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+
+	got, err := storetemplates.NewRepository(db, &panicTemplateListTxRunner{}).List(context.Background(), templates.TemplateFilter{})
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	if len(got) != 1 || got[0].ID != "template-list-read-only" {
+		t.Fatalf("List() = %#v, want one read-only template", got)
+	}
+	var count int
+	if err := db.QueryRow("SELECT COUNT(*) FROM templates").Scan(&count); err != nil {
+		t.Fatalf("query templates after List(): %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("template rows after List() = %d, want 1", count)
+	}
+}
+
+type panicTemplateListTxRunner struct{}
+
+func (*panicTemplateListTxRunner) WithTx(context.Context, func(*sql.Tx) error) error {
+	panic("List must not call TxRunner")
+}
+
+func assertTemplateListError(t *testing.T, err error, wantCode derrors.Code, wantPhase string, cause error) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("error = nil, want code %q", wantCode)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want *DomainError", err)
+	}
+	if domainErr.Code != wantCode {
+		t.Fatalf("domain code = %q, want %q", domainErr.Code, wantCode)
+	}
+	if domainErr.Op != "storetemplates.Repository.List" {
+		t.Fatalf("domain op = %q, want storetemplates.Repository.List", domainErr.Op)
+	}
+	wantContext := []derrors.KeyValue{
+		{Key: "event", Value: storetemplates.EventTemplateRepoList},
+		{Key: "phase", Value: wantPhase},
+	}
+	if !reflect.DeepEqual(domainErr.Context, wantContext) {
+		t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+	}
+	if cause != nil && !errors.Is(err, cause) {
+		t.Fatalf("error = %v, want cause %v", err, cause)
+	}
+}
+
+var _ storetemplates.TxRunner = (*panicTemplateListTxRunner)(nil)

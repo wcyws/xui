@@ -12,3 +12,7 @@ type Template struct {
 	CreatedAt time.Time
 	UpdatedAt time.Time
 }
+
+// TemplateFilter is the PM15-owned filter seam for the template list read. It
+// intentionally has no fields until a broader filter contract is frozen.
+type TemplateFilter struct{}

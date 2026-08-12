@@ -23,7 +23,7 @@ const (
 	// CodeTemplateRepoCreateFailed identifies transaction and persistence
 	// failures while creating a template.
 	CodeTemplateRepoCreateFailed derrors.Code = "templates.repo_create_failed"
-	operationCreate                          = "storetemplates.Repository.Create"
+	operationCreate                           = "storetemplates.Repository.Create"
 )
 
 const insertTemplateSQL = `
@@ -215,7 +215,7 @@ const (
 	// CodeTemplateRepoGetFailed identifies query, scan, and timestamp parse
 	// failures while reading a template.
 	CodeTemplateRepoGetFailed derrors.Code = "templates.repo_get_failed"
-	operationGet                          = "storetemplates.Repository.Get"
+	operationGet                           = "storetemplates.Repository.Get"
 )
 
 const selectTemplateGetSQL = `SELECT id, name, payload, created_at, updated_at FROM templates WHERE id = ?`
@@ -311,7 +311,7 @@ const (
 	// CodeTemplateRepoUpdateFailed identifies transaction and persistence
 	// failures while updating a template.
 	CodeTemplateRepoUpdateFailed derrors.Code = "templates.repo_update_failed"
-	operationUpdate                          = "storetemplates.Repository.Update"
+	operationUpdate                           = "storetemplates.Repository.Update"
 )
 
 const (
@@ -459,4 +459,110 @@ func notFoundUpdateError(input template.Template, cause error) error {
 
 func failedUpdateError(input template.Template, phase string, cause error) error {
 	return diagnosticUpdateError(CodeTemplateRepoUpdateFailed, "template repository update failed", phase, input, cause)
+}
+
+const (
+	// EventTemplateRepoList identifies the Template List repository operation
+	// in diagnostics. It carries no template material.
+	EventTemplateRepoList = "TEMPLATE_REPO_LIST"
+	// CodeTemplateRepoListFailed identifies query, scan, iteration, and
+	// timestamp failures while reading Templates.
+	CodeTemplateRepoListFailed derrors.Code = "templates.repo_list_failed"
+	operationList                           = "storetemplates.Repository.List"
+)
+
+const selectTemplateListSQL = `
+SELECT id, name, payload, created_at, updated_at
+FROM templates
+ORDER BY id ASC`
+
+// List reads every persisted Template in deterministic ID order from the
+// caller-owned, already-migrated database. It is read-only and deliberately
+// does not use the repository transaction seam: a single read needs no
+// transaction scope and callers may construct the repository with a nil or
+// typed-nil runner. The filter is currently the empty all-template
+// representation and is intentionally not expanded here. The payload is treated
+// as opaque and is never parsed or emitted in diagnostics.
+func (r *Repository) List(ctx context.Context, filter template.TemplateFilter) ([]template.Template, error) {
+	if ctx == nil {
+		return nil, invalidListError("context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedListError("context", err)
+	}
+	if r == nil || r.db == nil {
+		return nil, unavailableListError()
+	}
+
+	rows, err := r.db.QueryContext(ctx, selectTemplateListSQL)
+	if err != nil {
+		return nil, failedListError(listQueryFailurePhase(err), err)
+	}
+
+	items := make([]template.Template, 0)
+	for rows.Next() {
+		var (
+			id, name                   string
+			payload                    []byte
+			createdAtRaw, updatedAtRaw string
+		)
+		if err := rows.Scan(&id, &name, &payload, &createdAtRaw, &updatedAtRaw); err != nil {
+			_ = rows.Close()
+			return nil, failedListError("scan", err)
+		}
+		createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListError("parse_created_at", err)
+		}
+		updatedAt, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListError("parse_updated_at", err)
+		}
+		items = append(items, template.Template{
+			ID:        id,
+			Name:      name,
+			Payload:   payload,
+			CreatedAt: createdAt.UTC(),
+			UpdatedAt: updatedAt.UTC(),
+		})
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return nil, failedListError("rows", err)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, failedListError("rows", err)
+	}
+	return items, nil
+}
+
+func listQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticListError(code derrors.Code, message, phase string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationList).
+		WithContext(
+			"event", EventTemplateRepoList,
+			"phase", phase,
+		).
+		WithWrap(cause)
+}
+
+func invalidListError(phase string) error {
+	return diagnosticListError(derrors.CodeInvalid, "template list input is invalid", phase, nil)
+}
+
+func unavailableListError() error {
+	return diagnosticListError(derrors.CodeUnavailable, "template repository is unavailable", "dependencies", nil)
+}
+
+func failedListError(phase string, cause error) error {
+	return diagnosticListError(CodeTemplateRepoListFailed, "template repository list failed", phase, cause)
 }
