@@ -34,7 +34,7 @@ const (
 
 const (
 	selectDraftSQL = `
-SELECT node_id, payload, created_at, updated_at
+SELECT node_id, payload, created_at, updated_at, last_applied_revision_id
 FROM node_drafts
 WHERE node_id = ?`
 	insertDraftSQL = `
@@ -113,8 +113,9 @@ func (r *Repository) GetOrCreate(ctx context.Context, nodeID string) (draft.Draf
 			gotPayload   []byte
 			createdAtRaw string
 			updatedAtRaw string
+			appliedNull  sql.NullString
 		)
-		scanErr := tx.QueryRowContext(ctx, selectDraftSQL, nodeID).Scan(&gotNodeID, &gotPayload, &createdAtRaw, &updatedAtRaw)
+		scanErr := tx.QueryRowContext(ctx, selectDraftSQL, nodeID).Scan(&gotNodeID, &gotPayload, &createdAtRaw, &updatedAtRaw, &appliedNull)
 		if scanErr == nil {
 			parsedCreated, perr := time.Parse(time.RFC3339Nano, createdAtRaw)
 			if perr != nil {
@@ -126,11 +127,16 @@ func (r *Repository) GetOrCreate(ctx context.Context, nodeID string) (draft.Draf
 				callbackErr = perr
 				return perr
 			}
+			applied := ""
+			if appliedNull.Valid {
+				applied = appliedNull.String
+			}
 			result = draft.Draft{
-				NodeID:    gotNodeID,
-				Payload:   gotPayload,
-				CreatedAt: parsedCreated.UTC(),
-				UpdatedAt: parsedUpdated.UTC(),
+				NodeID:                gotNodeID,
+				Payload:               gotPayload,
+				CreatedAt:             parsedCreated.UTC(),
+				UpdatedAt:             parsedUpdated.UTC(),
+				LastAppliedRevisionID: applied,
 			}
 			callbackCompleted = true
 			return nil
@@ -164,10 +170,11 @@ func (r *Repository) GetOrCreate(ctx context.Context, nodeID string) (draft.Draf
 			return errDraftConflict
 		}
 		result = draft.Draft{
-			NodeID:    nodeID,
-			Payload:   payload,
-			CreatedAt: now,
-			UpdatedAt: now,
+			NodeID:                nodeID,
+			Payload:               payload,
+			CreatedAt:             now,
+			UpdatedAt:             now,
+			LastAppliedRevisionID: "",
 		}
 		callbackCompleted = true
 		return nil
@@ -760,4 +767,141 @@ func unavailableRevisionListError(nodeID string) error {
 
 func failedRevisionListError(nodeID, phase string, cause error) error {
 	return diagnosticRevisionListError(CodeRevisionRepoListFailed, "revision repository list failed", phase, nodeID, cause)
+}
+
+const (
+	// EventRevisionRepoSetApplied identifies the SetAppliedRevision repository
+	// operation in diagnostics. Only opaque identifiers are emitted; Payload is
+	// never logged.
+	EventRevisionRepoSetApplied = "REVISION_REPO_SET_APPLIED"
+	// CodeRevisionRepoSetAppliedFailed identifies transaction and persistence
+	// failures while setting the applied revision pointer on a draft.
+	CodeRevisionRepoSetAppliedFailed derrors.Code = "drafts.revision_set_applied_failed"
+	operationSetApplied                           = "storedrafts.Repository.SetAppliedRevision"
+)
+
+const updateDraftAppliedSQL = `
+UPDATE node_drafts
+SET last_applied_revision_id = ?
+WHERE node_id = ?`
+
+// SetAppliedRevision records revisionID as the most recently applied revision
+// for nodeID's draft. It calls the injected transaction runner exactly once for
+// valid input and performs a single parameterized UPDATE in its callback. A
+// node_id that does not exist is reported as NotFound. The repository does not
+// validate that revisionID belongs to nodeID (the callee owns that check). Only
+// opaque identifiers are emitted to diagnostics; Payload is never logged.
+func (r *Repository) SetAppliedRevision(ctx context.Context, nodeID, revisionID string) error {
+	if ctx == nil {
+		return invalidSetAppliedError(nodeID, revisionID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return failedSetAppliedError(nodeID, revisionID, "context", err)
+	}
+	if !validDraftText(nodeID) || !validDraftText(revisionID) {
+		return invalidSetAppliedError(nodeID, revisionID, "entity")
+	}
+	if r == nil || r.db == nil || isNilLike(r.tx) {
+		return unavailableSetAppliedError(nodeID, revisionID)
+	}
+
+	callbackEntered := false
+	callbackCompleted := false
+	callbackPhase := "transaction"
+	var callbackErr error
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		callbackEntered = true
+		if tx == nil {
+			callbackErr = errors.New("transaction callback received nil transaction")
+			return callbackErr
+		}
+
+		callbackPhase = "update"
+		result, execErr := tx.ExecContext(
+			ctx,
+			updateDraftAppliedSQL,
+			revisionID,
+			nodeID,
+		)
+		if execErr != nil {
+			callbackErr = execErr
+			return execErr
+		}
+		rows, rowsErr := result.RowsAffected()
+		if rowsErr != nil {
+			callbackErr = rowsErr
+			return rowsErr
+		}
+		if rows == 0 {
+			callbackErr = errSetAppliedNotFound
+			return errSetAppliedNotFound
+		}
+		callbackCompleted = true
+		return nil
+	})
+	if err != nil {
+		if errors.Is(callbackErr, errSetAppliedNotFound) {
+			return notFoundSetAppliedError(nodeID, revisionID, err)
+		}
+		return failedSetAppliedError(nodeID, revisionID, setAppliedFailurePhase(callbackEntered, callbackPhase, callbackErr, callbackCompleted), err)
+	}
+	if !callbackCompleted {
+		return failedSetAppliedError(nodeID, revisionID, "callback", errors.New("transaction callback did not complete"))
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventRevisionRepoSetApplied,
+		"op", operationSetApplied,
+		"phase", "commit",
+		"node_id", nodeID,
+		"revision_id", revisionID,
+	)
+	return nil
+}
+
+// errSetAppliedNotFound is the in-callback sentinel used to disambiguate a
+// zero-rows UPDATE (no such node_id) from other transaction failures. It is
+// mapped to CodeNotFound after the callback returns.
+var errSetAppliedNotFound = errors.New("draft node_id was not found")
+
+func diagnosticSetAppliedError(code derrors.Code, message, phase, nodeID, revisionID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationSetApplied).
+		WithContext(
+			"event", EventRevisionRepoSetApplied,
+			"phase", phase,
+			"node_id", nodeID,
+			"revision_id", revisionID,
+		).
+		WithWrap(cause)
+}
+
+func invalidSetAppliedError(nodeID, revisionID, phase string) error {
+	return diagnosticSetAppliedError(derrors.CodeInvalid, "set applied revision input is invalid", phase, nodeID, revisionID, nil)
+}
+
+func unavailableSetAppliedError(nodeID, revisionID string) error {
+	return diagnosticSetAppliedError(derrors.CodeUnavailable, "draft repository is unavailable", "dependencies", nodeID, revisionID, nil)
+}
+
+func notFoundSetAppliedError(nodeID, revisionID string, cause error) error {
+	return diagnosticSetAppliedError(derrors.CodeNotFound, "draft was not found", "update", nodeID, revisionID, cause)
+}
+
+func failedSetAppliedError(nodeID, revisionID, phase string, cause error) error {
+	return diagnosticSetAppliedError(CodeRevisionRepoSetAppliedFailed, "draft repository set applied revision failed", phase, nodeID, revisionID, cause)
+}
+
+func setAppliedFailurePhase(callbackEntered bool, callbackPhase string, callbackErr error, callbackCompleted bool) string {
+	if !callbackEntered {
+		return "begin"
+	}
+	if callbackErr != nil {
+		return callbackPhase
+	}
+	if callbackCompleted {
+		return "commit"
+	}
+	return callbackPhase
 }
