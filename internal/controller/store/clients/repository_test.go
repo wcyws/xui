@@ -1107,3 +1107,260 @@ func TestClientRepositoryListRejectsNilContextAndDependencies(t *testing.T) {
 		t.Fatalf("nil-DB List() slice = %#v, want nil", got)
 	}
 }
+
+func TestClientRepositoryUpsertBindingCreatePersists(t *testing.T) {
+	db, path := openClientDB(t)
+	input := clients.Binding{NodeID: "node-1", ClientID: "client-1", Enabled: true}
+	inputBefore := input
+	repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+	upserted, err := repo.UpsertBinding(context.Background(), input)
+	if err != nil {
+		t.Fatalf("UpsertBinding() error = %v", err)
+	}
+	if !reflect.DeepEqual(input, inputBefore) {
+		t.Fatalf("UpsertBinding() mutated input: got %#v want %#v", input, inputBefore)
+	}
+	if upserted.NodeID != input.NodeID || upserted.ClientID != input.ClientID || upserted.Enabled != input.Enabled {
+		t.Fatalf("returned fields = %#v, want input fields", upserted)
+	}
+	if !upserted.CreatedAt.Equal(upserted.UpdatedAt) || upserted.CreatedAt.Location() != time.UTC {
+		t.Fatalf("returned timestamps = (%s, %s), want same UTC instant", upserted.CreatedAt, upserted.UpdatedAt)
+	}
+	if !upserted.CreatedAt.After(time.Unix(9, 10)) {
+		t.Fatalf("returned CreatedAt = %s, want generated timestamp", upserted.CreatedAt)
+	}
+
+	var enabled int
+	var createdAtRaw, updatedAtRaw string
+	if err := db.QueryRow(`SELECT enabled, created_at, updated_at FROM node_client_bindings WHERE node_id = ? AND client_id = ?`, input.NodeID, input.ClientID).Scan(&enabled, &createdAtRaw, &updatedAtRaw); err != nil {
+		t.Fatalf("observe persisted binding: %v", err)
+	}
+	if enabled != 1 {
+		t.Fatalf("persisted enabled = %d, want 1", enabled)
+	}
+	parsedCreated, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+	if err != nil {
+		t.Fatalf("parse created_at %q: %v", createdAtRaw, err)
+	}
+	parsedUpdated, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+	if err != nil {
+		t.Fatalf("parse updated_at %q: %v", updatedAtRaw, err)
+	}
+	if !parsedCreated.Equal(parsedUpdated) || createdAtRaw != updatedAtRaw {
+		t.Fatalf("persisted timestamps = (%q, %q), want exact equality", createdAtRaw, updatedAtRaw)
+	}
+	if !parsedCreated.Equal(upserted.CreatedAt) {
+		t.Fatalf("persisted CreatedAt = %s, want returned %s", parsedCreated, upserted.CreatedAt)
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	if err := reopened.QueryRow(`SELECT enabled FROM node_client_bindings WHERE node_id = ? AND client_id = ?`, input.NodeID, input.ClientID).Scan(&enabled); err != nil {
+		t.Fatalf("observe persisted binding after reopen: %v", err)
+	}
+	if enabled != 1 {
+		t.Fatalf("persisted enabled after reopen = %d, want 1", enabled)
+	}
+}
+
+func TestClientRepositoryUpsertBindingUpdateBranch(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+	first := clients.Binding{NodeID: "node-upd", ClientID: "client-upd", Enabled: true}
+	repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+	created, err := repo.UpsertBinding(context.Background(), first)
+	if err != nil {
+		t.Fatalf("first UpsertBinding() error = %v", err)
+	}
+	// Ensure the second upsert's repository-owned timestamp is strictly newer so
+	// updated_at is observably advanced while created_at stays frozen.
+	time.Sleep(3 * time.Millisecond)
+
+	second := clients.Binding{NodeID: first.NodeID, ClientID: first.ClientID, Enabled: false}
+	secondBefore := second
+	updateRunner := &recordingRunner{db: db}
+	updated, err := storeclients.NewRepository(db, updateRunner).UpsertBinding(context.Background(), second)
+	if err != nil {
+		t.Fatalf("second UpsertBinding() error = %v", err)
+	}
+	if updateRunner.calls != 1 {
+		t.Fatalf("update WithTx calls = %d, want 1", updateRunner.calls)
+	}
+	if !reflect.DeepEqual(second, secondBefore) {
+		t.Fatalf("UpsertBinding() mutated input: got %#v want %#v", second, secondBefore)
+	}
+	if updated.Enabled {
+		t.Fatalf("updated Enabled = true, want false")
+	}
+	if !updated.CreatedAt.Equal(created.CreatedAt) {
+		t.Fatalf("updated CreatedAt = %s, want original %s", updated.CreatedAt, created.CreatedAt)
+	}
+	if !updated.UpdatedAt.After(created.UpdatedAt) {
+		t.Fatalf("updated UpdatedAt = %s, want after %s", updated.UpdatedAt, created.UpdatedAt)
+	}
+
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM node_client_bindings WHERE node_id = ? AND client_id = ?`, first.NodeID, first.ClientID).Scan(&count); err != nil {
+		t.Fatalf("observe row count: %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("row count after update = %d, want 1 (no duplicate)", count)
+	}
+	var enabled int
+	var createdAtRaw string
+	if err := db.QueryRow(`SELECT enabled, created_at FROM node_client_bindings WHERE node_id = ? AND client_id = ?`, first.NodeID, first.ClientID).Scan(&enabled, &createdAtRaw); err != nil {
+		t.Fatalf("observe persisted binding: %v", err)
+	}
+	if enabled != 0 {
+		t.Fatalf("persisted enabled = %d, want 0 after flip", enabled)
+	}
+	persistedCreated, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+	if err != nil {
+		t.Fatalf("parse created_at %q: %v", createdAtRaw, err)
+	}
+	if !persistedCreated.Equal(created.CreatedAt) {
+		t.Fatalf("persisted created_at changed = %s, want %s", persistedCreated, created.CreatedAt)
+	}
+}
+
+func TestClientRepositoryUpsertBindingDistinctRows(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+	repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+	bindings := []clients.Binding{
+		{NodeID: "node-a", ClientID: "client-1", Enabled: true},
+		{NodeID: "node-a", ClientID: "client-2", Enabled: false},
+		{NodeID: "node-b", ClientID: "client-1", Enabled: false},
+	}
+	for _, b := range bindings {
+		if _, err := repo.UpsertBinding(context.Background(), b); err != nil {
+			t.Fatalf("UpsertBinding(%#v) error = %v", b, err)
+		}
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM node_client_bindings`).Scan(&count); err != nil {
+		t.Fatalf("observe row count: %v", err)
+	}
+	if count != 3 {
+		t.Fatalf("row count = %d, want 3 distinct composite-key rows", count)
+	}
+	for _, b := range bindings {
+		var enabled int
+		if err := db.QueryRow(`SELECT enabled FROM node_client_bindings WHERE node_id = ? AND client_id = ?`, b.NodeID, b.ClientID).Scan(&enabled); err != nil {
+			t.Fatalf("observe binding (%s,%s): %v", b.NodeID, b.ClientID, err)
+		}
+		want := 0
+		if b.Enabled {
+			want = 1
+		}
+		if enabled != want {
+			t.Fatalf("binding (%s,%s) enabled = %d, want %d", b.NodeID, b.ClientID, enabled, want)
+		}
+	}
+}
+
+func TestClientRepositoryUpsertBindingRejectsInvalidInput(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storeclients.NewRepository(db, runner)
+	base := clients.Binding{NodeID: "node-1", ClientID: "client-1", Enabled: true}
+	cases := []struct {
+		name   string
+		mutate func(*clients.Binding)
+	}{
+		{"empty_node", func(b *clients.Binding) { b.NodeID = "" }},
+		{"blank_node", func(b *clients.Binding) { b.NodeID = " \t" }},
+		{"trimmed_node", func(b *clients.Binding) { b.NodeID = " node" }},
+		{"empty_client", func(b *clients.Binding) { b.ClientID = "" }},
+		{"blank_client", func(b *clients.Binding) { b.ClientID = "\n" }},
+		{"trimmed_client", func(b *clients.Binding) { b.ClientID = "client " }},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			candidate := base
+			tc.mutate(&candidate)
+			_, err := repo.UpsertBinding(context.Background(), candidate)
+			assertCode(t, err, derrors.CodeInvalid)
+			assertPhase(t, err, "entity")
+		})
+	}
+	if runner.calls != 0 {
+		t.Fatalf("WithTx calls = %d, want 0 for invalid input", runner.calls)
+	}
+}
+
+func TestClientRepositoryUpsertBindingRejectsNilContextAndDependencies(t *testing.T) {
+	valid := clients.Binding{NodeID: "node-1", ClientID: "client-1", Enabled: true}
+
+	db, _ := openClientDB(t)
+	defer db.Close()
+	_, err := storeclients.NewRepository(db, storecore.NewTransactor(db)).UpsertBinding(nil, valid)
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+
+	var nilDB *sql.DB
+	_, err = storeclients.NewRepository(nilDB, nil).UpsertBinding(context.Background(), valid)
+	if !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	assertPhase(t, err, "dependencies")
+
+	opened, _ := openClientDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var runner storeclients.TxRunner = typedNil
+	_, err = storeclients.NewRepository(opened, runner).UpsertBinding(context.Background(), valid)
+	if !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+	}
+	_, err = storeclients.NewRepository(opened, nil).UpsertBinding(context.Background(), valid)
+	if !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil runner error = %v, want unavailable", err)
+	}
+}
+
+func TestClientRepositoryUpsertBindingTransactionFailureLeavesNoRow(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+	cases := []struct {
+		mode      string
+		cause     error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.mode, func(t *testing.T) {
+			valid := clients.Binding{NodeID: "node-fail-" + tc.mode, ClientID: "client-fail-" + tc.mode, Enabled: true}
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			repo := storeclients.NewRepository(db, runner)
+			got, err := repo.UpsertBinding(context.Background(), valid)
+			assertCode(t, err, storeclients.CodeBindingRepoUpsertFailed)
+			if !errors.Is(err, tc.cause) {
+				t.Fatalf("%s UpsertBinding() error = %v, want cause %v", tc.mode, err, tc.cause)
+			}
+			assertPhase(t, err, tc.wantPhase)
+			if runner.calls != 1 {
+				t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+			}
+			if !reflect.DeepEqual(got, clients.Binding{}) {
+				t.Fatalf("%s failure entity = %#v, want zero", tc.mode, got)
+			}
+			var count int
+			if err := db.QueryRow(`SELECT COUNT(*) FROM node_client_bindings WHERE node_id = ? AND client_id = ?`, valid.NodeID, valid.ClientID).Scan(&count); err != nil {
+				t.Fatalf("observe %s row: %v", tc.mode, err)
+			}
+			if count != 0 {
+				t.Fatalf("%s failure left %d rows, want 0", tc.mode, count)
+			}
+		})
+	}
+}

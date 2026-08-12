@@ -16,6 +16,12 @@ const (
 	// ClientsMigrationName is the stable migration name paired with the version
 	// in schema_migrations.
 	ClientsMigrationName = "create_global_clients"
+	// NodeClientBindingsMigrationVersion is the stable Controller migration ID
+	// for the node-client bindings table.
+	NodeClientBindingsMigrationVersion = 3005
+	// NodeClientBindingsMigrationName is the stable migration name paired with
+	// the version in schema_migrations.
+	NodeClientBindingsMigrationName = "create_node_client_bindings"
 )
 
 // CreateGlobalClientsSQL is intentionally a plain CREATE TABLE statement.
@@ -30,6 +36,19 @@ CREATE TABLE global_clients (
     updated_at TEXT NOT NULL
 )`
 
+// CreateNodeClientBindingsSQL is a plain CREATE TABLE statement for the
+// PM04 node-client bindings. The composite PRIMARY KEY (node_id, client_id)
+// is the upsert identity; enabled is a CHECK-constrained 0/1 flag.
+const CreateNodeClientBindingsSQL = `
+CREATE TABLE node_client_bindings (
+    node_id    TEXT NOT NULL,
+    client_id  TEXT NOT NULL,
+    enabled    INTEGER NOT NULL CHECK (enabled IN (0,1)),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (node_id, client_id)
+)`
+
 // Definitions returns a fresh list of the clients domain migrations.
 // The caller passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
@@ -39,6 +58,14 @@ func Definitions() []storecore.Migration {
 			Name:    ClientsMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateGlobalClientsSQL)
+				return err
+			},
+		},
+		{
+			Version: NodeClientBindingsMigrationVersion,
+			Name:    NodeClientBindingsMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(CreateNodeClientBindingsSQL)
 				return err
 			},
 		},
