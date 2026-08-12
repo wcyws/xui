@@ -480,3 +480,101 @@ func notFoundUpdateError(input relaylink.RelayLink, cause error) error {
 func failedUpdateError(input relaylink.RelayLink, phase string, cause error) error {
 	return diagnosticUpdateError(CodeRelayRepoUpdateFailed, "relay link repository update failed", phase, input, cause)
 }
+
+const (
+	// EventRelayRepoList identifies the List repository operation in
+	// diagnostics. It carries no relay material beyond the opaque ID context;
+	// Payload is never emitted.
+	EventRelayRepoList = "RELAY_REPO_LIST"
+	// CodeRelayRepoListFailed identifies query, scan, iteration, and timestamp
+	// failures while reading relay links.
+	CodeRelayRepoListFailed derrors.Code = "relay.repo_list_failed"
+	operationList                        = "storerelay.Repository.List"
+)
+
+const selectRelayListSQL = "SELECT id, source_node_id, landing_node_id, payload, created_at, updated_at FROM relay_links ORDER BY id ASC"
+
+// List reads every persisted relay link in deterministic ID order from the
+// caller-owned, already-migrated database. It is read-only and does not use the
+// repository transaction seam; Payload is opaque bytes returned without
+// interpretation, and it is never emitted in diagnostics. The filter is
+// currently the empty all-relay representation and is intentionally not
+// expanded here.
+func (r *Repository) List(ctx context.Context, filter relaylink.RelayFilter) ([]relaylink.RelayLink, error) {
+	if ctx == nil {
+		return nil, invalidListError("context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedListError("context", err)
+	}
+	if r == nil || r.db == nil {
+		return nil, unavailableListError()
+	}
+
+	rows, err := r.db.QueryContext(ctx, selectRelayListSQL)
+	if err != nil {
+		return nil, failedListError(listQueryFailurePhase(err), err)
+	}
+
+	items := make([]relaylink.RelayLink, 0)
+	for rows.Next() {
+		var (
+			got                    relaylink.RelayLink
+			createdRaw, updatedRaw string
+		)
+		if err := rows.Scan(&got.ID, &got.SourceNodeID, &got.LandingNodeID, &got.Payload, &createdRaw, &updatedRaw); err != nil {
+			_ = rows.Close()
+			return nil, failedListError("scan", err)
+		}
+		createdAt, err := time.Parse(time.RFC3339Nano, createdRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListError("parse_created_at", err)
+		}
+		updatedAt, err := time.Parse(time.RFC3339Nano, updatedRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListError("parse_updated_at", err)
+		}
+		got.CreatedAt = createdAt.UTC()
+		got.UpdatedAt = updatedAt.UTC()
+		items = append(items, got)
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return nil, failedListError("rows", err)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, failedListError("rows", err)
+	}
+	return items, nil
+}
+
+func listQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticListError(code derrors.Code, message, phase string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationList).
+		WithContext(
+			"event", EventRelayRepoList,
+			"phase", phase,
+		).
+		WithWrap(cause)
+}
+
+func invalidListError(phase string) error {
+	return diagnosticListError(derrors.CodeInvalid, "relay link list input is invalid", phase, nil)
+}
+
+func unavailableListError() error {
+	return diagnosticListError(derrors.CodeUnavailable, "relay link repository is unavailable", "dependencies", nil)
+}
+
+func failedListError(phase string, cause error) error {
+	return diagnosticListError(CodeRelayRepoListFailed, "relay link repository list failed", phase, cause)
+}

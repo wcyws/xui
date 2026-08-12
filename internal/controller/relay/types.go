@@ -14,3 +14,6 @@ type RelayLink struct {
 	CreatedAt     time.Time
 	UpdatedAt     time.Time
 }
+
+// RelayFilter 是 PM11 relay 列表过滤 seam；当前无字段，待 filter contract 冻结。
+type RelayFilter struct{}

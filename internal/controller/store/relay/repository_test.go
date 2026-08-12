@@ -845,3 +845,94 @@ func TestRelayRepositoryUpdateTransactionFailureLeavesRowUnchanged(t *testing.T)
 			sourceNodeID, landingNodeID, stored)
 	}
 }
+
+func TestRelayRepositoryListReturnsNonNilEmptySlice(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+
+	got, err := storerelay.NewRepository(db, nil).List(context.Background(), relay.RelayFilter{})
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("List() returned nil slice for empty table")
+	}
+	if len(got) != 0 {
+		t.Fatalf("List() length = %d, want 0", len(got))
+	}
+}
+
+func TestRelayRepositoryListReadsRelayLinksInIDOrderAfterReopen(t *testing.T) {
+	db, path := openRelayDB(t)
+	creator := storerelay.NewRepository(db, storecore.NewTransactor(db))
+	inputs := []relay.RelayLink{
+		{ID: "relay-list-zulu", SourceNodeID: "source-zulu", LandingNodeID: "landing-zulu", Payload: []byte(`{"z":1}`)},
+		{ID: "relay-list-alpha", SourceNodeID: "source-alpha", LandingNodeID: "landing-alpha", Payload: []byte(`{"a":1}`)},
+		{ID: "relay-list-mike", SourceNodeID: "source-mike", LandingNodeID: "landing-mike", Payload: []byte(`{"m":1}`)},
+	}
+	created := make([]relay.RelayLink, 0, len(inputs))
+	for _, input := range inputs {
+		got, err := creator.Create(context.Background(), input)
+		if err != nil {
+			t.Fatalf("Create(%q) error = %v", input.ID, err)
+		}
+		created = append(created, got)
+	}
+
+	got, err := storerelay.NewRepository(db, nil).List(context.Background(), relay.RelayFilter{})
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+	want := []relay.RelayLink{created[1], created[2], created[0]} // alpha, mike, zulu by id ASC
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("List() = %#v, want %#v", got, want)
+	}
+	if got == nil {
+		t.Fatal("List() returned nil slice for non-empty table")
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+
+	gotReopened, err := storerelay.NewRepository(reopened, nil).List(context.Background(), relay.RelayFilter{})
+	if err != nil {
+		t.Fatalf("List() after reopen error = %v", err)
+	}
+	if !reflect.DeepEqual(gotReopened, got) {
+		t.Fatalf("List() after reopen = %#v, want %#v", gotReopened, got)
+	}
+}
+
+func TestRelayRepositoryListRejectsNilContextAndNilDB(t *testing.T) {
+	db, _ := openRelayDB(t)
+	defer db.Close()
+
+	got, err := storerelay.NewRepository(db, nil).List(nil, relay.RelayFilter{})
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+	if got != nil {
+		t.Fatalf("nil-context List() slice = %#v, want nil", got)
+	}
+
+	var nilRepo *storerelay.Repository
+	got, err = nilRepo.List(context.Background(), relay.RelayFilter{})
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-receiver List() slice = %#v, want nil", got)
+	}
+
+	var nilDB *sql.DB
+	got, err = storerelay.NewRepository(nilDB, nil).List(context.Background(), relay.RelayFilter{})
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-DB List() slice = %#v, want nil", got)
+	}
+}
