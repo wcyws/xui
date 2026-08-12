@@ -328,4 +328,112 @@ func bytesEqual(left, right []byte) bool {
 	return reflect.DeepEqual(left, right)
 }
 
+func TestCloudflareRepositoryListProvidersReturnsNonNilEmptySlice(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+
+	got, err := storecloudflare.NewRepository(db, nil).ListProviders(context.Background())
+	if err != nil {
+		t.Fatalf("ListProviders() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("ListProviders() returned nil slice for empty table")
+	}
+	if len(got) != 0 {
+		t.Fatalf("ListProviders() length = %d, want 0", len(got))
+	}
+}
+
+func TestCloudflareRepositoryListProvidersReadsAllInIDOrderAfterReopen(t *testing.T) {
+	db, path := openCloudflareDB(t)
+	payloadZulu := []byte(`{"token":"zulu-secret","zone":"zone-zulu"}`)
+	payloadAlpha := []byte(`{"token":"alpha-secret","zone":"zone-alpha"}`)
+	inputs := []certificate.CloudflareProvider{
+		{ID: "provider-zulu", Name: "zulu", Payload: append([]byte(nil), payloadZulu...)},
+		{ID: "provider-alpha", Name: "alpha", Payload: append([]byte(nil), payloadAlpha...)},
+	}
+	creator := storecloudflare.NewRepository(db, storecore.NewTransactor(db))
+	created := make([]certificate.CloudflareProvider, 0, len(inputs))
+	for _, input := range inputs {
+		got, err := creator.CreateProvider(context.Background(), input)
+		if err != nil {
+			t.Fatalf("CreateProvider(%q) error = %v", input.ID, err)
+		}
+		created = append(created, got)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+
+	got, err := storecloudflare.NewRepository(reopened, nil).ListProviders(context.Background())
+	if err != nil {
+		t.Fatalf("ListProviders() error = %v", err)
+	}
+	want := []certificate.CloudflareProvider{created[1], created[0]}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("ListProviders() = %#v, want %#v (id ascending, fields/payload/timestamps preserved)", got, want)
+	}
+	if got == nil {
+		t.Fatal("ListProviders() returned nil slice for non-empty table")
+	}
+}
+
+func TestCloudflareRepositoryListProvidersRejectsNilContextAndDependencies(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+
+	got, err := storecloudflare.NewRepository(db, nil).ListProviders(nil)
+	assertCode(t, err, derrors.CodeInvalid)
+	assertPhase(t, err, "context")
+	if got != nil {
+		t.Fatalf("nil-context ListProviders() slice = %#v, want nil", got)
+	}
+
+	var nilRepo *storecloudflare.Repository
+	got, err = nilRepo.ListProviders(context.Background())
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-receiver ListProviders() slice = %#v, want nil", got)
+	}
+
+	var nilDB *sql.DB
+	got, err = storecloudflare.NewRepository(nilDB, nil).ListProviders(context.Background())
+	assertCode(t, err, derrors.CodeUnavailable)
+	assertPhase(t, err, "dependencies")
+	if got != nil {
+		t.Fatalf("nil-DB ListProviders() slice = %#v, want nil", got)
+	}
+}
+
+func TestCloudflareRepositoryListProvidersDoesNotUseTransaction(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+	input := certificate.CloudflareProvider{ID: "provider-read-only", Name: "ro", Payload: []byte(`{"token":"ro-secret"}`)}
+	if _, err := storecloudflare.NewRepository(db, storecore.NewTransactor(db)).CreateProvider(context.Background(), input); err != nil {
+		t.Fatalf("seed provider: %v", err)
+	}
+
+	repo := storecloudflare.NewRepository(db, &panicCloudflareListTxRunner{})
+	got, err := repo.ListProviders(context.Background())
+	if err != nil {
+		t.Fatalf("ListProviders() error = %v", err)
+	}
+	if len(got) != 1 || got[0].ID != input.ID {
+		t.Fatalf("ListProviders() = %#v, want one read-only provider", got)
+	}
+}
+
+type panicCloudflareListTxRunner struct{}
+
+func (*panicCloudflareListTxRunner) WithTx(context.Context, func(*sql.Tx) error) error {
+	panic("ListProviders must not call TxRunner")
+}
+
 var _ storecloudflare.TxRunner = (*recordingRunner)(nil)
+var _ storecloudflare.TxRunner = (*panicCloudflareListTxRunner)(nil)

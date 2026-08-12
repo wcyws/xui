@@ -204,3 +204,108 @@ func createProviderFailurePhase(callbackEntered bool, callbackErr error, callbac
 	}
 	return "transaction"
 }
+
+const (
+	// EventCloudflareRepoListProviders identifies the ListProviders repository
+	// operation in diagnostics. It is deliberately safe to emit without provider
+	// token or zone material.
+	EventCloudflareRepoListProviders = "CLOUDFLARE_REPO_LIST_PROVIDERS"
+	// CodeCloudflareRepoListProvidersFailed identifies query, scan, iteration,
+	// and timestamp failures while reading Cloudflare providers.
+	CodeCloudflareRepoListProvidersFailed derrors.Code = "cloudflare.repo_list_providers_failed"
+	operationList                                      = "storecloudflare.Repository.ListProviders"
+)
+
+const selectProviderListSQL = `
+SELECT id, name, payload, created_at, updated_at
+FROM dns_providers
+ORDER BY id ASC`
+
+// ListProviders reads every persisted Cloudflare provider in deterministic ID
+// order from the caller-owned, already-migrated database. It is a pure read:
+// it never consults the transaction runner, never mutates the database, and
+// trusts only caller-owned timestamps written back by CreateProvider. The
+// diagnostic context emits only event/phase; payload material is never logged.
+func (r *Repository) ListProviders(ctx context.Context) ([]certificate.CloudflareProvider, error) {
+	if ctx == nil {
+		return nil, invalidListError("context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedListError("context", err)
+	}
+	if r == nil || r.db == nil {
+		return nil, unavailableListError()
+	}
+
+	rows, err := r.db.QueryContext(ctx, selectProviderListSQL)
+	if err != nil {
+		return nil, failedListError(listQueryFailurePhase(err), err)
+	}
+
+	items := make([]certificate.CloudflareProvider, 0)
+	for rows.Next() {
+		var (
+			id, name                   string
+			payload                    []byte
+			createdAtRaw, updatedAtRaw string
+		)
+		if err := rows.Scan(&id, &name, &payload, &createdAtRaw, &updatedAtRaw); err != nil {
+			_ = rows.Close()
+			return nil, failedListError("scan", err)
+		}
+		createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListError("parse_created_at", err)
+		}
+		updatedAt, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListError("parse_updated_at", err)
+		}
+		items = append(items, certificate.CloudflareProvider{
+			ID:        id,
+			Name:      name,
+			Payload:   payload,
+			CreatedAt: createdAt.UTC(),
+			UpdatedAt: updatedAt.UTC(),
+		})
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return nil, failedListError("rows", err)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, failedListError("rows", err)
+	}
+	return items, nil
+}
+
+func listQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticListError(code derrors.Code, message, phase string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationList).
+		WithContext(
+			"event", EventCloudflareRepoListProviders,
+			"phase", phase,
+		).
+		WithWrap(cause)
+}
+
+func invalidListError(phase string) error {
+	return diagnosticListError(derrors.CodeInvalid, "provider list input is invalid", phase, nil)
+}
+
+func unavailableListError() error {
+	return diagnosticListError(derrors.CodeUnavailable, "provider repository is unavailable", "dependencies", nil)
+}
+
+func failedListError(phase string, cause error) error {
+	return diagnosticListError(CodeCloudflareRepoListProvidersFailed, "provider repository list failed", phase, cause)
+}
