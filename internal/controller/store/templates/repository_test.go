@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -220,6 +221,127 @@ func TestTemplateRepositoryMapsTransactionFailuresAndPreservesCause(t *testing.T
 				t.Fatalf("%s failure left %d rows, want 0", tc.mode, count)
 			}
 		})
+	}
+}
+
+func TestTemplateRepositoryGetRoundTripsCreatedRowAfterReopen(t *testing.T) {
+	db, path := openTemplateDB(t)
+	payload := []byte(`{"inbounds":[{"port":3006}]}`)
+	repo := storetemplates.NewRepository(db, core.NewTransactor(db))
+	created, err := repo.Create(context.Background(), templates.Template{
+		ID:      "template-get-target",
+		Name:    "primary",
+		Payload: append([]byte(nil), payload...),
+	})
+	if err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+	// Seed an adjacent row to prove Get selects only the requested ID.
+	if _, err := repo.Create(context.Background(), templates.Template{
+		ID:      "template-get-adjacent",
+		Name:    "adjacent",
+		Payload: []byte(`{"inbounds":[]}`),
+	}); err != nil {
+		t.Fatalf("Create(adjacent) error = %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+
+	getRepo := storetemplates.NewRepository(reopened, nil)
+	got, err := getRepo.Get(context.Background(), created.ID)
+	if err != nil {
+		t.Fatalf("Get() error = %v", err)
+	}
+	if got.ID != created.ID || got.Name != created.Name || !bytesEqual(got.Payload, payload) {
+		t.Fatalf("Get() = %#v, want created fields/payload %#v", got, created)
+	}
+	if !got.CreatedAt.Equal(created.CreatedAt) || !got.UpdatedAt.Equal(created.UpdatedAt) {
+		t.Fatalf("Get() timestamps = (%s, %s), want created (%s, %s)", got.CreatedAt, got.UpdatedAt, created.CreatedAt, created.UpdatedAt)
+	}
+	if got.CreatedAt.Location() != time.UTC || got.UpdatedAt.Location() != time.UTC {
+		t.Fatalf("Get() timestamp locations = (%v, %v), want UTC", got.CreatedAt.Location(), got.UpdatedAt.Location())
+	}
+
+	missing, err := getRepo.Get(context.Background(), "template-get-missing")
+	assertTemplateGetError(t, err, derrors.CodeNotFound, "lookup", "template-get-missing", sql.ErrNoRows)
+	if !reflect.DeepEqual(missing, templates.Template{}) {
+		t.Fatalf("missing Get() = %#v, want zero template", missing)
+	}
+
+	var count int
+	if err := reopened.QueryRow(`SELECT COUNT(*) FROM templates`).Scan(&count); err != nil {
+		t.Fatalf("observe row count: %v", err)
+	}
+	if count != 2 {
+		t.Fatalf("row count after Get = %d, want 2 (read-only)", count)
+	}
+}
+
+func TestTemplateRepositoryGetRejectsInvalidInputAndDependencies(t *testing.T) {
+	db, _ := openTemplateDB(t)
+	defer db.Close()
+	validRepo := storetemplates.NewRepository(db, nil)
+	for _, templateID := range []string{"", " ", " id", "id ", "id\t"} {
+		t.Run(fmt.Sprintf("invalid_%q", templateID), func(t *testing.T) {
+			got, err := validRepo.Get(context.Background(), templateID)
+			assertTemplateGetError(t, err, derrors.CodeInvalid, "entity", templateID, nil)
+			if !reflect.DeepEqual(got, templates.Template{}) {
+				t.Fatalf("Get(%q) = %#v, want zero template", templateID, got)
+			}
+		})
+	}
+
+	var nilRepo *storetemplates.Repository
+	got, err := nilRepo.Get(context.Background(), "template-get-nil-repo")
+	assertTemplateGetError(t, err, derrors.CodeUnavailable, "dependencies", "template-get-nil-repo", nil)
+	if !reflect.DeepEqual(got, templates.Template{}) {
+		t.Fatalf("nil repository Get() = %#v, want zero template", got)
+	}
+
+	got, err = storetemplates.NewRepository(nil, nil).Get(context.Background(), "template-get-nil-db")
+	assertTemplateGetError(t, err, derrors.CodeUnavailable, "dependencies", "template-get-nil-db", nil)
+	if !reflect.DeepEqual(got, templates.Template{}) {
+		t.Fatalf("nil DB Get() = %#v, want zero template", got)
+	}
+
+	got, err = validRepo.Get(nil, "template-get-nil-context")
+	assertTemplateGetError(t, err, derrors.CodeInvalid, "context", "template-get-nil-context", nil)
+	if !reflect.DeepEqual(got, templates.Template{}) {
+		t.Fatalf("nil context Get() = %#v, want zero template", got)
+	}
+}
+
+func assertTemplateGetError(t *testing.T, err error, wantCode derrors.Code, wantPhase, templateID string, cause error) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("error = nil, want code %q", wantCode)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want *DomainError", err)
+	}
+	if domainErr.Code != wantCode {
+		t.Fatalf("domain code = %q, want %q", domainErr.Code, wantCode)
+	}
+	if domainErr.Op != "storetemplates.Repository.Get" {
+		t.Fatalf("domain op = %q, want storetemplates.Repository.Get", domainErr.Op)
+	}
+	wantContext := []derrors.KeyValue{
+		{Key: "event", Value: storetemplates.EventTemplateRepoGet},
+		{Key: "phase", Value: wantPhase},
+		{Key: "template_id", Value: templateID},
+	}
+	if !reflect.DeepEqual(domainErr.Context, wantContext) {
+		t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+	}
+	if cause != nil && !errors.Is(err, cause) {
+		t.Fatalf("error = %v, want cause %v", err, cause)
 	}
 }
 

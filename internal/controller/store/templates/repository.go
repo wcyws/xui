@@ -205,3 +205,99 @@ func createFailurePhase(callbackEntered bool, callbackErr error, callbackComplet
 	}
 	return "transaction"
 }
+
+const (
+	// EventTemplateRepoGet identifies the Get repository operation in
+	// diagnostics. Only the opaque template ID is emitted; the payload is
+	// never logged.
+	EventTemplateRepoGet = "TEMPLATE_REPO_GET"
+	// CodeTemplateRepoGetFailed identifies query, scan, and timestamp parse
+	// failures while reading a template.
+	CodeTemplateRepoGetFailed derrors.Code = "templates.repo_get_failed"
+	operationGet                          = "storetemplates.Repository.Get"
+)
+
+const selectTemplateGetSQL = `SELECT id, name, payload, created_at, updated_at FROM templates WHERE id = ?`
+
+// Get reads one opaque-payload template by its exact ID from the caller-owned,
+// already-migrated database. It is read-only and deliberately does not use the
+// repository transaction seam: a single read needs no transaction scope and
+// callers may construct the repository with a nil or typed-nil runner. The
+// payload is treated as opaque and is never parsed or emitted in diagnostics.
+func (r *Repository) Get(ctx context.Context, templateID string) (template.Template, error) {
+	if ctx == nil {
+		return template.Template{}, invalidGetError(templateID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return template.Template{}, failedGetError(templateID, "context", err)
+	}
+	if !validTemplateText(templateID) {
+		return template.Template{}, invalidGetError(templateID, "entity")
+	}
+	if r == nil || r.db == nil {
+		return template.Template{}, unavailableGetError(templateID)
+	}
+
+	var (
+		got                        template.Template
+		createdAtRaw, updatedAtRaw string
+	)
+	if err := r.db.QueryRowContext(ctx, selectTemplateGetSQL, templateID).Scan(
+		&got.ID,
+		&got.Name,
+		&got.Payload,
+		&createdAtRaw,
+		&updatedAtRaw,
+	); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return template.Template{}, notFoundGetError(templateID, err)
+		}
+		return template.Template{}, failedGetError(templateID, getQueryFailurePhase(err), err)
+	}
+
+	createdAt, err := time.Parse(time.RFC3339Nano, createdAtRaw)
+	if err != nil {
+		return template.Template{}, failedGetError(templateID, "parse_created_at", err)
+	}
+	updatedAt, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+	if err != nil {
+		return template.Template{}, failedGetError(templateID, "parse_updated_at", err)
+	}
+	got.CreatedAt = createdAt.UTC()
+	got.UpdatedAt = updatedAt.UTC()
+	return got, nil
+}
+
+func getQueryFailurePhase(cause error) string {
+	if errors.Is(cause, context.Canceled) || errors.Is(cause, context.DeadlineExceeded) {
+		return "context"
+	}
+	return "query"
+}
+
+func diagnosticGetError(code derrors.Code, message, phase, templateID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationGet).
+		WithContext(
+			"event", EventTemplateRepoGet,
+			"phase", phase,
+			"template_id", templateID,
+		).
+		WithWrap(cause)
+}
+
+func invalidGetError(templateID, phase string) error {
+	return diagnosticGetError(derrors.CodeInvalid, "template ID is invalid", phase, templateID, nil)
+}
+
+func unavailableGetError(templateID string) error {
+	return diagnosticGetError(derrors.CodeUnavailable, "template repository is unavailable", "dependencies", templateID, nil)
+}
+
+func notFoundGetError(templateID string, cause error) error {
+	return diagnosticGetError(derrors.CodeNotFound, "template was not found", "lookup", templateID, cause)
+}
+
+func failedGetError(templateID, phase string, cause error) error {
+	return diagnosticGetError(CodeTemplateRepoGetFailed, "template repository get failed", phase, templateID, cause)
+}
