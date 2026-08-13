@@ -1,0 +1,60 @@
+# C02-F09 — HandleCreateNode HTTP adapter
+
+任务：实现 `C02-F09 HandleCreateNode(w,r)` 的最小独立 HTTP adapter。
+
+目标：消费已合入的 `C03-F01 CreateNode(input)`，把一个 Node create JSON request
+转换为现有 service input，精确调用一次 service，并复用既有 C02 common decoder、
+serializer 与 error semantics 返回现有 `nodes.Node`。
+
+包含的 Function IDs：仅 `C02-F09`。
+
+输入/输出与调用接口：
+
+- body DTO 精确为 `alias`、`host`、`port`、`credential`；不接收客户端 ID 或 timestamp；
+- 不读取 path/query；传递 `r.Context()` 的 exact context；
+- 直接 callee 精确为 `C02-F02 common.DecodeJSON`、`C03-F01 CreateNode`、
+  `C02-F03 common.WriteAPIResultContext`；
+- 成功输出是 C03-F01 返回的 exact existing `nodes.Node`，不复制 persistence/service
+  逻辑或 projection；
+- decode 成功后 C03-F01 精确调用一次；decode 失败时零调用。
+
+主要代码路径：
+
+- `internal/controller/httpapi/nodes/**`
+- `docs/pm/PM02/README.md`
+- 本任务说明
+
+需要保持的错误/日志行为：复用 common 的 `API_BAD_JSON`、domain-to-HTTP mapping、
+request-id envelope 和 writer-error semantics；service cause 保持可观察；adapter 私有
+dependency failure 使用 `API_NODE_CREATE` context。不得在 adapter 重做 service 校验、
+repository 错误分类或 logging。
+
+Reference 文件：无；现有 active catalog、C03-F01 service 与 credential create handler
+已经足够。
+
+完成后如何证明行为：
+
+- representative success：exact DTO translation、exact context、exact-once service、
+  exact returned Node envelope；
+- bad JSON：零 service call 与既有 `API_BAD_JSON` mapping；
+- 最小 service validation/dependency/plain error mapping 与 cause evidence；
+- writer failure 保留 writer cause，并在 service failure 时同时保留 service cause；
+- 必要的真实 service chain 只做最小一组；只运行当前 handler focused tests，外加必要的
+  C03-F01 focused real chain；不运行 broad/race/coverage/security；
+- `gofmt`、`git diff --check`、exact allowed-path audit。
+
+修改链路、调用关系与数据流闭环：HTTP body → `CreateNodeRequest` →
+`nodes.CreateNodeInput` → exact-once C03-F01 → exact returned `nodes.Node` → common result
+envelope。adapter 不接触 DB、repository、migration、router 或 process。
+
+GitHub PM issue / Worker issue：tracking #38 / Function Issue #314。
+
+允许的临时变通和后续技术债：无。
+
+不在本任务处理：C02-F08、C02-F10–F14、router/process、其他 Node CRUD、SSH、deploy、
+probe、snapshot、shared common/service/store/migration/catalog/source-planning、Reference、
+Zcode、broad/race/coverage/security。
+
+交付：一个唯一 `pm02/c02-f09-create-node` 分支与 Ready/unmerged PR，PR `Closes #314`
+并 `Refs #38`。Worker 返回 exact head、paths、tests、Standards findings 与 Spec findings；
+PM 自行 fixed-head review、必要返修与 Ready handoff。

@@ -101,6 +101,17 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- C02-F09 `HandleCreateNode(w,r)` 已完成 PM preflight 并进入唯一 Worker 启动阶段。
+  Function Issue [#314](https://github.com/wcyws/xui/issues/314) 已创建并关联 tracking
+  [#38](https://github.com/wcyws/xui/issues/38)；实现分支为
+  `pm02/c02-f09-create-node`，baseline 为
+  `c9ef35206c03fc2a86cd4f015b7f37e76871bd79`。冻结边界仅消费现有 C03-F01 与 C02
+  common：body 精确四字段 `alias/host/port/credential`，无 path/query，传递 exact request
+  context，decode 成功后精确一次调用 C03-F01，并序列化 exact returned `Node`。任务说明见
+  [`workers/c02-f09-handle-create-node-314.md`](workers/c02-f09-handle-create-node-314.md)。
+  不注册 router/process，不实现其他 Node CRUD、SSH/deploy/probe/snapshot，不修改 shared
+  common/service/store/migration/catalog，不触碰 Zcode。
+
 - C03-F01 `CreateNode(input)` 已完成 Supervisor final Spec P1 remediation、PM fixed-head
   acceptance 与 merged-main closeout。Issue [#311](https://github.com/wcyws/xui/issues/311)
   已 CLOSED，
