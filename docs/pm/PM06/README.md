@@ -93,9 +93,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - PM Session：`019ffb7b-b057-7e43-bd17-9e9e55610e5b`
 - 当前 main / Worker 分支：`origin/main@f6f51dc66ed19dd08b32d64231741a7752e895d3`；`codex/worker-c14-f03-validate-transport-337`；Ready PR [#338](https://github.com/wcyws/xui/pull/338)
 - Active Worker：C14-F03，Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee`（`gpt-5.6-luna` / `max`），独立 worktree `/home/wcyws/.codex/worktrees/ca0f/xui`，实现 commit `60e9cbc`
+- Worker startup acceptance：`status=active`（independently visible/resumable）；`uid=1001(wcyws)`；`HOME=/home/wcyws`；`CODEX_HOME=/home/wcyws/.codex`；`filesystem=unrestricted`；`sandbox=danger-full-access`；`approval=never`；`access=full`；`cwd=/home/wcyws/.codex/worktrees/ca0f/xui`；GitHub `account=wcyws active`、HTTPS、`gist/read:org/repo`。
 - C14-F03 交接：provider 为 package-owned C14-F01 `Kind` / `Config` 与 Raw/XHTTP/WS/GRPC/Hysteria arms/defaults；唯一 direct callers 为 C14-F04..F08，direct callee none；纯内存稳定 `ValidationReport`，不调用 IR/renderer/外部状态。
-- C14-F03 证明：`go test -count=1 ./internal/xraymodel/transport` PASS；touched Go `gofmt -l` 与 `git diff --check` 无输出；Standards 主 Worker 手审 PASS，Spec review PASS。
-- C14-F03 限制：XMUX 留给 C16；不扩 C14-F01 types，不做 aliases/额外字段/full/final compatibility、full suite、coverage 或 exact-Xray config tests；无产品 blocker/debt。
+- C14-F03 fixed-head review：旧 head `f44a1b8ee61138d648dac06f47c88cb916341879` 的 PM 结论为 Spec 0 findings；Standards 2 个 P2 documentation findings；product code、minimality、smells otherwise clean。本轮仅修正文档，等待 PM 对新 fixed head 复审。
+- C14-F03 证明：`go test -count=1 ./internal/xraymodel/transport` PASS；touched Go `gofmt -l` 与 `git diff --check` 无输出。
+- C14-F03 限制：XMUX 留给 C16；不扩 C14-F01 types，不做 aliases/额外字段/full/final compatibility、full suite、coverage 或 exact-Xray config tests；无产品代码 blocker/debt。
 - 已完成能力：C14-F01 package-owned transport constructor；C15-F06 无状态 `GenerateRealityShortID()` 使用 `crypto/rand.Reader` exact read 8 bytes 并返回 16-char lowercase hex，随机源失败返回空串与原 error
 - 阻塞/待协作：无
 - C15-F06 冻结边界：8 个 `crypto/rand` 字节编码为 16 个 lowercase hex 字符；成功非空，随机源失败返回空串与 error；public API 无输入，只允许 package-private reader test seam

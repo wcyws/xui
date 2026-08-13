@@ -56,10 +56,12 @@ C14-F02 patch/set/clear/kind-switch；C14-F04..F09；C15/C16/C17；PM05 IR；sec
 - Worker Session：`019ffb7e-8ebc-7b43-9147-f08f952d32ee`
 - PM Session：`019ffb7b-b057-7e43-bd17-9e9e55610e5b`
 - Model/reasoning：`gpt-5.6-luna` / `max`
+- Startup acceptance：`status=active`（independently visible/resumable）；`uid=1001(wcyws)`；`HOME=/home/wcyws`；`CODEX_HOME=/home/wcyws/.codex`；`filesystem=unrestricted`；`sandbox=danger-full-access`；`approval=never`；`access=full`。
 - Worktree：`/home/wcyws/.codex/worktrees/ca0f/xui`
+- cwd：`/home/wcyws/.codex/worktrees/ca0f/xui`
 - Branch：`codex/worker-c14-f03-validate-transport-337`
 - Baseline：`origin/main@f6f51dc66ed19dd08b32d64231741a7752e895d3`
-- Startup：fresh fetch 后 `HEAD`、`main`、`origin/main` 均为上述 baseline；GitHub account `wcyws` active，HTTPS，repo scope；worktree clean 后开始本任务。
+- Startup Git/auth：fresh fetch 后 `HEAD`、`main`、`origin/main` 均为上述 baseline；`GitHub account=wcyws active`；`protocol=HTTPS`；`scopes=gist/read:org/repo`；worktree clean 后开始本任务。
 - Recovery：PM correction 已授权本 Worker 在唯一 allowed path 创建此 note；不创建 replacement session/branch。
 
 ## 交付结果
@@ -67,10 +69,10 @@ C14-F02 patch/set/clear/kind-switch；C14-F04..F09；C15/C16/C17；PM05 IR；sec
 - Implementation commit：`60e9cbc`（`feat(pm06): implement transport validation`）。最终发布 head 以本分支推送后的 tip 与 PR 记录为准。
 - Changed paths：`internal/xraymodel/transport/validation.go`、`internal/xraymodel/transport/validation_test.go`、`docs/pm/PM06/README.md`、本 Worker note；未触及其他路径。
 - Focused proof：`go test -count=1 ./internal/xraymodel/transport` PASS；touched Go `gofmt -l` 无输出；`git diff --check` 无输出。
-- Standards：主 Worker 手审 PASS；实现保持 package-local、无 shared abstraction、无无关路径/测试。按 PM bounded-wait 指令，Standards child 在多次等待后仍为 `running`，已关闭；未产生可执行 review finding。
-- Spec：Issue #337 / frozen contract review PASS；所有 C14-F01 constructor results clean；结构 findings、精确 XHTTP mode 集合、Hysteria 版本/timeout 边界、code/path 排序均有 focused tests。
+- PM fixed-head review：在旧 head `f44a1b8ee61138d648dac06f47c88cb916341879`，Spec 为 0 findings；Standards 为 2 个 P2 documentation findings；product code、minimality、smells otherwise clean。以下 docs-only amendment 针对这 2 个文档 findings；等待 PM 对新 fixed head 复审，不把 Worker 自审写作 PM Standards acceptance。
+- Spec：PM fixed-head review 为 0 findings；所有 C14-F01 constructor results clean；结构 findings、精确 XHTTP mode 集合、Hysteria 版本/timeout 边界、code/path 排序均有 focused tests。
 - Provider/callers：`Kind` / `Config` 与五个 settings arms/defaults 来自 C14-F01；C14-F04、F05、F06、F07、F08 是唯一声明的 direct callers；本实现没有 product direct callee、没有 renderer/IR/外部副作用。
 - Lifecycle：`ValidateTransport` 是纯内存、只读输入、返回稳定 `ValidationReport`；Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 在唯一分支完成，无 replacement session/branch；PM Session `019ffb7b-b057-7e43-bd17-9e9e55610e5b`。
 - Known limits/debt：XMUX 不可由当前 C14-F01 `Config` 表达，留给 C16；不包含 aliases/case normalization、C14-F01 之外字段、Xray JSON renderer、full/final compatibility、full suite、coverage 或 exact-Xray config tests。
-- Blocker/debt：无产品 ownership blocker；仅记录 Standards child bounded-review runtime stall，主 Worker 已完成人工同轴审查。
+- Blocker/debt：无产品 ownership blocker；本轮仅修复 PM 指出的 2 个 P2 documentation findings，产品代码不变；PM 新 fixed-head 复审 pending。
 - Delivery：唯一 Ready（非 draft）、unmerged PR 已创建：[PR #338](https://github.com/wcyws/xui/pull/338)。标题为 `[PM06][C14-F03] Implement ValidateTransport(kind, config)`，正文包含 `Closes #337`、`Refs #298`、final head、changed paths、tests、known limits 与 debt；本次文档 closeout 不改变产品代码。
