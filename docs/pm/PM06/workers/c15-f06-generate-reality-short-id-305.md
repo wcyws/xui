@@ -24,4 +24,8 @@ GitHub PM issue / Worker issue：[#298](https://github.com/wcyws/xui/issues/298)
 
 不在本任务处理：C15-F01..F05/F07/F08、SecurityConfig/REALITY settings、side、renderer/compiler、keypair/certificate provider、UI/API/cache、PM05/shared IR/schema、security config、概率统计、安全专项、无关测试；不得读取、修改或依赖任何 Zcode 资产。
 
-Worker lifecycle：待 PM 创建唯一正式 `gpt-5.6-luna` / `max` Session 并完成启动验收后记录。
+Worker lifecycle（启动验收已通过）：Session `019ffa1a-f369-74b0-8df3-fc4275f2c086`；runtime metadata `gpt-5.6-luna/max`；root、`HOME=/root`；`danger-full-access/approval never`；独立 worktree `/root/.codex/worktrees/4faf/xui`；clean detached seed `c7caf331ca8f1a22c8d1ea21ae59f9c5aaa1e39c`；status `active`。
+
+实现证据（2026-08-13）：`internal/xraymodel/security/reality_short_id.go` 仅实现 `GenerateRealityShortID()`；public API 直接传入 `crypto/rand.Reader`，package-private helper exact read 8 bytes 后编码为 16 个 lowercase hex 字符，reader error 原样返回并返回空串。focused 验证：`go test -count=1 ./internal/xraymodel/security` 通过；`gofmt -l` 无输出；`git diff --check` 无输出。测试仅覆盖 deterministic format/decode、一个 preserved error cause 与 production reader smoke。
+
+Handoff：public API 无输入；唯一 package-private reader seam 只服务 deterministic/error tests；无 UI/API/cache、持久化、日志、shared IR/schema 或其他 C15 Function 变更。下一步交付唯一 Draft PR 到 `main`，正文包含 `Closes #305` 与 `Refs #298`；保持 Draft，等待 PM fixed-head review 和返修指令，不标 Ready、不合并。
