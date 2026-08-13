@@ -1119,3 +1119,22 @@ contract、production provider、架构裁决、主链前置和 critical-path �
 提示至少必须明确 GitHub 仓库 `wcyws/xui`、main 上的 `docs/core/ZCODE_COLLABORATION.md`、控制
 Issue #260、`zcode-review` 与 `zcode-ready` 两条精确查询及先返修后新任务的顺序。提示仍保持每次
 完全相同且不列逐任务 Issue，但必须足够自定位、可直接执行，不依赖 Zcode 猜测上下文。
+
+## 2026-08-13 新正式 Supervisor fresh/live 接手与当前执行边界
+
+用户创建新的正式 Supervisor Session `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5`，固定使用
+`gpt-5.6-sol / medium`、当前 Linux 用户自己的 HOME/CODEX_HOME/Codex 配置/GitHub 凭据/token，
+并要求 full/danger-full-access、sandbox disabled、approval never。用户不负责审批下级 Role 的普通
+执行请求；Reviewer/PM 必须是独立可见、可恢复的新 Codex task，Worker 只由 PM 创建。
+
+本 Supervisor 必须先完成 fresh/live gate 并向用户报告 GREEN/RED，再继续交付；严格遵守
+`docs/skills/xui-multi-agent-delivery/SKILL.md`，保留独立 fixed-head Standards/Spec gate、merge、
+closeout、全局状态同步与生命周期回收责任。当前完全不管 Zcode：不得读取、枚举、审核、等待、
+修改、归因或回收任何 Zcode task、branch、worktree、Issue、PR 或文档状态。
+
+执行事实：fresh gate 为 GREEN，`main` clean 且
+`HEAD == main == origin/main == 7c05d38bc69fc5c30bdf2370bc59b2f4db46b04e`；指定历史 PR/Issue、
+PM00/PM06/Worker 生命周期与最小 focused tests 均已核验。随后有界依赖复核排除继续受产品裁决或
+typed-contract 缺口阻塞的 C00-F05、C14-F04/F06/F07/F08，选择 PM06 `C14-F05` 作为唯一 preflight
+候选：只允许在现有 C14-F01 typed XHTTP surface 上真实消费 C14-F03 并形成 compiler 所需 renderer；
+PM 若不能证明 side/signature 与当前可表达字段足以构成诚实最小 slice，必须不创建 Worker并返回 blocker。

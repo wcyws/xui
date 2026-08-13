@@ -57,6 +57,16 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
+**2026-08-13 NEW SUPERVISOR LIVE GATE**：当前正式 Supervisor Session
+`019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` 已完成 fresh/live gate并判定 GREEN；当前用户、HOME、
+CODEX_HOME、GitHub auth、full access 与主 worktree均符合要求，fresh fetch 后
+`HEAD == main == origin/main == 7c05d38bc69fc5c30bdf2370bc59b2f4db46b04e` 且 clean。PR
+#328/#334/#338/#378/#379 均 merged，Issue #320/#337 closed；PM00、PM06 与对应 Workers 均
+`notLoaded`，已知 worktrees/branches 已回收。Node composition 与 transport focused tests fresh PASS。
+有界依赖复核未发现跨 PM ownership 冲突，因此不创建 Reviewer；唯一候选为 PM06 `C14-F05`
+preflight，只允许消费当前 typed XHTTP surface 与 C14-F03。若 side/signature 或当前字段不足，PM 不得
+创建 Worker或伪造 renderer。当前仍完全不读取、枚举、审核、等待、修改、归因或回收 Zcode。
+
 **2026-08-13 ACTIVE DELIVERY（Node create composition 与 transport validation 已完成）**：当前正式 Supervisor
 Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已从 handoff freeze 完成 live gate，并交付
 PM00 `C02-F01 + C00-F04` 有界 correction。产品 PR #328 accepted head
