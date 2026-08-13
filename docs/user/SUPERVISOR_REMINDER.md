@@ -57,19 +57,19 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-**2026-08-13 HANDOFF FREEZE（C02-F09 完成后）**：handoff docs 合入前的
-product/lifecycle baseline 为 `main == origin/main == f31704f2f5dc0a83dadaeda0b861fc096cce5b39`；
-下一 Supervisor 必须 fresh fetch 获取当前 main，不得把该 baseline 当作永久 head。冻结时主
-worktree clean 且 registry 仅剩主 worktree；只有当前 Supervisor
-`019ffb19-933f-7012-b6cf-d9207626f352` 为 active，没有 Active Reviewer、PM 或 Worker。
-C02-F09 accepted head `b94ef966618b9783c168e54566ee0e39851cdf06` 已由 PR #315 以 merge commit
-`e88d1aec3a999f09367e802212c1decad0fcf8bc` 合入，Issue #314 closed；docs-only closeout PR #318
-已以 merge commit `f31704f2f5dc0a83dadaeda0b861fc096cce5b39` 合入，tracking #38 保持 open。
-merged-main HTTP nodes/nodes/store/app focused tests PASS。Recovery PM/Worker 已归档，worktrees 与
-产品/closeout branches 已回收；旧 usage-limit PM/Worker 未恢复、未联系、未验收。已合入 handler
-尚未注册 router/process，不能声称用户可达 REST。下一 Supervisor 先 live gate，再有界评估 PM00
-router/composition 如何消费该 handler；不机械启动相邻 CRUD 或提前改 process。当前继续完全不管
-Zcode。精确状态、阻塞和恢复顺序以 STATUS 顶部 handoff block 为准。
+**2026-08-13 ACTIVE DELIVERY（Node create 内部 composition 已完成）**：当前正式 Supervisor
+Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已从 handoff freeze 完成 live gate，并交付
+PM00 `C02-F01 + C00-F04` 有界 correction。产品 PR #328 accepted head
+`80037b60605a1e99e3b39fb4225ba1b90afa0348` 已以 merge commit
+`5f24fc2cec4c09cb6507ebf47ffe017f06c5a439` 合入；Issue #320 closed；PM00 docs-only closeout
+PR #334 已以 merge commit `1365cf828f4233fddcfac5cb11b4ad36b4c46724` 合入，tracking #17
+保持 open。真实链现为 `BuildController -> real Node repository/NodeCreator -> Services ->
+BuildRouter -> C02-F09`，exact `POST /api/v1/nodes` 已注册且 construction `route_count=7`；
+Supervisor exact-head 与 merged-main router/app/Node focused tests fresh PASS，Standards 0 / Spec 0。
+PM00/Worker Sessions 均已归档，所属 worktrees 与本地/远端产品/closeout branches 已安全回收；
+当前本 Codex 正式链只有 Supervisor active，无 Active Reviewer、PM 或 Worker。该能力仍未启动
+`C00-F05`、cmd/process、HTTP server 或 polling，不能声称用户可达 REST；下一步先有界复核当前
+依赖图，选择一条不依赖现有产品裁决缺口的最小主线。当前继续完全不管 Zcode。
 
 截至 2026-08-13，Codex 的 C05-F03 产品 PR #294 与 PM03 closeout PR #295 已合入
 `main`（最新 closeout merge `bd63492bff9fed88463a941d4a8b941822988318`），merged-main
