@@ -9,9 +9,9 @@
 - PM tracking: [#38](https://github.com/wcyws/xui/issues/38)
 - Branch: `pm02/c01-f09-node-repo-delete`
 
-## Startup acceptance
+## Startup acceptance (historical)
 
-PM02 accepted the same queued request as GREEN. The formal Worker Session is independently visible, resumable, and `active`.
+PM02 accepted the same queued request as GREEN. At startup, the formal Worker Session was independently visible, resumable, and `active`; this is historical startup evidence only and does not describe the terminal lifecycle state.
 
 - identity: `uid=1001(wcyws)`, `HOME=/home/wcyws`, `CODEX_HOME=/home/wcyws/.codex`
 - access: full/danger-full-access, filesystem unrestricted, sandbox disabled, approval never
@@ -19,6 +19,10 @@ PM02 accepted the same queued request as GREEN. The formal Worker Session is ind
 - baseline: `HEAD == main == origin/main == 4c88ed9cc109a298f9dd5479b53cd622ec5490c6`
 - accepted baseline commit: `4c88ed9cc109a298f9dd5479b53cd622ec5490c6`
 - GitHub: `wcyws` active with repository access
+
+## Terminal lifecycle
+
+The same Worker Session `019ffbcd-7e0f-70b1-a9fc-7c31fb5177a4` completed normally. PM02 archived it; its exact terminal state is `notLoaded`, and there is currently no Active Worker. This terminal state supersedes the historical startup `active` statement without changing the implementation or review chronology.
 
 ## Frozen scope
 
