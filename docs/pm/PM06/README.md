@@ -88,11 +88,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C15-F06 `GenerateRealityShortID()` 合同已冻结，正式生命周期启动中
-- 当前任务：[C15-F06 Function Issue #305](https://github.com/wcyws/xui/issues/305)；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放
+- 状态：C15-F06 accepted；Ready handoff pending PM mark
+- 当前任务：[C15-F06 Function Issue #305](https://github.com/wcyws/xui/issues/305)；当前交付 Draft PR [#306](https://github.com/wcyws/xui/pull/306)；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放
 - PM Session：`019ffa15-3a8b-7fc0-bac3-39ba7aaa09ca`，`gpt-5.6-sol` / `medium`，root、`HOME=/root`、完全访问（danger-full-access / approval never），独立 worktree `/root/.codex/worktrees/69f8/xui`
 - 当前 baseline / seed 分支：`origin/main@783b01045a0cab8c28ecc9eeb418f3883c62a9a6`；`codex/pm06-c15-f06-seed`
-- Active Worker：Session `019ffa1a-f369-74b0-8df3-fc4275f2c086`；runtime metadata `gpt-5.6-luna/max`；root、`HOME=/root`；`danger-full-access/approval never`；独立 worktree `/root/.codex/worktrees/4faf/xui`；clean detached seed `c7caf331ca8f1a22c8d1ea21ae59f9c5aaa1e39c`；status `active`；Worker branch `codex/worker-c15-f06-reality-short-id-305`
+- Active Worker：Session `019ffa1a-f369-74b0-8df3-fc4275f2c086` 已完成并获 PM accepted；runtime metadata `gpt-5.6-luna/max`；root、`HOME=/root`；`danger-full-access/approval never`；独立 worktree `/root/.codex/worktrees/4faf/xui`；clean detached seed `c7caf331ca8f1a22c8d1ea21ae59f9c5aaa1e39c`；status `idle`，无 active implementation；Worker branch `codex/worker-c15-f06-reality-short-id-305`
 - 已完成能力：C14-F01 package-owned `Kind`/`Config`/typed settings 与 `CreateTransport`；严格支持 raw/xhttp/ws/grpc/hysteria，默认 XHTTP auto、Hysteria v2/UDP idle 60，空/未知 kind 明确失败
 - 阻塞/待协作：无
 - C15-F06 冻结边界：8 个 `crypto/rand` 字节编码为 16 个 lowercase hex 字符；成功非空，随机源失败返回空串与 error；public API 无输入，只允许 package-private reader test seam
