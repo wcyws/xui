@@ -62,16 +62,17 @@ allowed unless a concrete focused blocker is first returned to PM02.
 PM startup gate and live uniqueness passed. Formal Worker startup was accepted
 GREEN in Session `019ff095-975d-7dd3-9f8c-2a3ca13ceb82` with
 `gpt-5.6-luna / max`, `wcyws`, and the isolated clean worktree at the required
-baseline. The sole product branch `pm02/c01-f07-node-repo-get` is attached and
-clean. Implementation and focused proof pass. PM02 fixed-head review remediation
+baseline. Implementation and focused proof pass. PM02 fixed-head review remediation
 was completed in this same Worker Session: the product remediation head is
-`4cd758008a7895539c53cfc66baef7d1b852a8c6`, and Ready PR #191 is open at
-https://github.com/wcyws/xui/pull/191.
+`4cd758008a7895539c53cfc66baef7d1b852a8c6`.
 
 Worker Session `019ff095-975d-7dd3-9f8c-2a3ca13ceb82` was accepted and then
 archived by PM02; it is absent from the Active list. The prior PM02 Session and
 the lifecycle-recovery attempts are also archived, so no Active PM02/Worker
-remains. PR #191 is Ready only for the Supervisor final gate and merge.
+remains. PR #191 accepted head `bdbbbdc43ff9cc9967806262706bda6028eb81f7`
+was merged by Supervisor as `1cc65e013ecc4d1de98a4582ffd9a4c346c13cee`;
+Issue #190 is closed and the remote product branch is absent. The merged-main
+focused test passed (`0.040s`).
 
 Focused evidence so far:
 
@@ -84,8 +85,7 @@ Focused evidence so far:
   branch, PR, remediation head, focused proof, and unchanged C05-F02 blockers.
 - Remediation paths are limited to `internal/controller/store/nodes/get_test.go`,
   `docs/pm/PM02/README.md`, and this Worker note.
-- PR #191 is open, non-draft, targets `main`, and carries `Closes #190` plus
-  `Refs #38`.
+- PR #191 merged to `main`; Issue #190 closed and remote product branch absent.
 - PM terminal product review ACCEPTED the fixed product-equivalent head
   `e425676528a4bd78300abfa6ab2a40d0b7eb0249`: Standards 0 findings, Spec 0
   findings; PM fresh `go test ./internal/controller/store/nodes -run
