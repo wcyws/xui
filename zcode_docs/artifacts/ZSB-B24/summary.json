@@ -1,0 +1,66 @@
+{
+  "detection_rules": {
+    "dirs": [
+      "__tests__/",
+      "test/",
+      "tests/"
+    ],
+    "suffixes": [
+      ".test.ts",
+      ".test.tsx",
+      ".test.js",
+      ".test.jsx",
+      ".test.mts",
+      ".test.cjs",
+      ".spec.ts",
+      ".spec.tsx",
+      ".spec.js",
+      ".spec.jsx",
+      ".spec.mts",
+      ".spec.cjs"
+    ]
+  },
+  "dynamic_name_count": 0,
+  "frameworks_seen": [],
+  "note": "Inventory of tracked frontend test files under web/ parsed with fixed rules. Dynamic suite/test names (template literals or expressions) are marked dynamic=true. No coverage or browser tests are run.",
+  "selftest": {
+    "fixture": "fixtures/sample.test.ts",
+    "frameworks_detected": [
+      "vitest"
+    ],
+    "pass": true,
+    "suite_names": [
+      [
+        "describe",
+        "math",
+        false
+      ]
+    ],
+    "suites_match": true,
+    "test_names": [
+      [
+        "it",
+        "adds two numbers",
+        false
+      ],
+      [
+        "it",
+        "is skipped",
+        false
+      ],
+      [
+        "test",
+        null,
+        true
+      ]
+    ],
+    "tests_match": true
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "suite_count": 0,
+  "test_count": 0,
+  "test_file_count": 0,
+  "test_file_list_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "web_file_list_sha256": "ab39c760f0990db625a3cdf125af9e4e0a0664e277f62c2bfb48926736577bec",
+  "web_tracked_file_count": 36
+}
