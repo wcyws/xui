@@ -1,0 +1,576 @@
+{
+  "defs": [
+    {
+      "col": 8,
+      "file": "src/styles.css",
+      "line": 3,
+      "name": "--bg",
+      "value": "#0f1115"
+    },
+    {
+      "col": 17,
+      "file": "src/styles.css",
+      "line": 4,
+      "name": "--panel",
+      "value": "#171a21"
+    },
+    {
+      "col": 20,
+      "file": "src/styles.css",
+      "line": 5,
+      "name": "--panel-2",
+      "value": "#1e222b"
+    },
+    {
+      "col": 22,
+      "file": "src/styles.css",
+      "line": 6,
+      "name": "--text",
+      "value": "#e6e9ef"
+    },
+    {
+      "col": 19,
+      "file": "src/styles.css",
+      "line": 7,
+      "name": "--muted",
+      "value": "#9aa4b2"
+    },
+    {
+      "col": 20,
+      "file": "src/styles.css",
+      "line": 8,
+      "name": "--border",
+      "value": "#2a2f3a"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 9,
+      "name": "--accent",
+      "value": "#4c8dff"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 10,
+      "name": "--good",
+      "value": "#2f9e6b"
+    },
+    {
+      "col": 19,
+      "file": "src/styles.css",
+      "line": 11,
+      "name": "--warn",
+      "value": "#d99a1f"
+    },
+    {
+      "col": 19,
+      "file": "src/styles.css",
+      "line": 12,
+      "name": "--bad",
+      "value": "#d9534f"
+    },
+    {
+      "col": 18,
+      "file": "src/styles.css",
+      "line": 13,
+      "name": "--radius",
+      "value": "8px"
+    },
+    {
+      "col": 17,
+      "file": "src/styles.css",
+      "line": 14,
+      "name": "--mono",
+      "value": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    }
+  ],
+  "uses": [
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 31,
+      "name": "--bg"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 32,
+      "name": "--text"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 39,
+      "name": "--accent"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 47,
+      "name": "--muted"
+    },
+    {
+      "col": 16,
+      "file": "src/styles.css",
+      "line": 51,
+      "name": "--mono"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 62,
+      "name": "--panel"
+    },
+    {
+      "col": 27,
+      "file": "src/styles.css",
+      "line": 63,
+      "name": "--border"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 90,
+      "name": "--muted"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 93,
+      "name": "--panel-2"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 94,
+      "name": "--text"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 98,
+      "name": "--panel-2"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 99,
+      "name": "--text"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 131,
+      "name": "--muted"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 136,
+      "name": "--panel"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 137,
+      "name": "--border"
+    },
+    {
+      "col": 18,
+      "file": "src/styles.css",
+      "line": 138,
+      "name": "--radius"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 169,
+      "name": "--panel"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 170,
+      "name": "--border"
+    },
+    {
+      "col": 18,
+      "file": "src/styles.css",
+      "line": 171,
+      "name": "--radius"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 179,
+      "name": "--muted"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 186,
+      "name": "--good"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 189,
+      "name": "--warn"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 192,
+      "name": "--bad"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 201,
+      "name": "--border"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 202,
+      "name": "--panel-2"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 205,
+      "name": "--good"
+    },
+    {
+      "col": 17,
+      "file": "src/styles.css",
+      "line": 206,
+      "name": "--good"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 209,
+      "name": "--warn"
+    },
+    {
+      "col": 17,
+      "file": "src/styles.css",
+      "line": 210,
+      "name": "--warn"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 213,
+      "name": "--bad"
+    },
+    {
+      "col": 17,
+      "file": "src/styles.css",
+      "line": 214,
+      "name": "--bad"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 222,
+      "name": "--panel"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 223,
+      "name": "--border"
+    },
+    {
+      "col": 18,
+      "file": "src/styles.css",
+      "line": 224,
+      "name": "--radius"
+    },
+    {
+      "col": 28,
+      "file": "src/styles.css",
+      "line": 233,
+      "name": "--border"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 237,
+      "name": "--panel-2"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 241,
+      "name": "--muted"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 249,
+      "name": "--border"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 252,
+      "name": "--text"
+    },
+    {
+      "col": 17,
+      "file": "src/styles.css",
+      "line": 255,
+      "name": "--accent"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 267,
+      "name": "--muted"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 293,
+      "name": "--panel-2"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 294,
+      "name": "--border"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 297,
+      "name": "--good"
+    },
+    {
+      "col": 17,
+      "file": "src/styles.css",
+      "line": 298,
+      "name": "--good"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 301,
+      "name": "--warn"
+    },
+    {
+      "col": 17,
+      "file": "src/styles.css",
+      "line": 302,
+      "name": "--warn"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 306,
+      "name": "--bad"
+    },
+    {
+      "col": 17,
+      "file": "src/styles.css",
+      "line": 307,
+      "name": "--bad"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 322,
+      "name": "--muted"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 325,
+      "name": "--bad"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 328,
+      "name": "--warn"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 331,
+      "name": "--good"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 334,
+      "name": "--text"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 338,
+      "name": "--muted"
+    },
+    {
+      "col": 15,
+      "file": "src/styles.css",
+      "line": 349,
+      "name": "--panel-2"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 350,
+      "name": "--border"
+    },
+    {
+      "col": 18,
+      "file": "src/styles.css",
+      "line": 351,
+      "name": "--radius"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 367,
+      "name": "--muted"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 373,
+      "name": "--muted"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 379,
+      "name": "--muted"
+    },
+    {
+      "col": 16,
+      "file": "src/styles.css",
+      "line": 387,
+      "name": "--mono"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 403,
+      "name": "--muted"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 407,
+      "name": "--muted"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 413,
+      "name": "--accent"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 416,
+      "name": "--warn"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 422,
+      "name": "--bad"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 428,
+      "name": "--bad"
+    },
+    {
+      "col": 18,
+      "file": "src/styles.css",
+      "line": 429,
+      "name": "--radius"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 437,
+      "name": "--bad"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 441,
+      "name": "--muted"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 444,
+      "name": "--bad"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 448,
+      "name": "--muted"
+    },
+    {
+      "col": 16,
+      "file": "src/styles.css",
+      "line": 449,
+      "name": "--mono"
+    },
+    {
+      "col": 16,
+      "file": "src/styles.css",
+      "line": 454,
+      "name": "--mono"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 472,
+      "name": "--muted"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 478,
+      "name": "--border"
+    },
+    {
+      "col": 21,
+      "file": "src/styles.css",
+      "line": 479,
+      "name": "--accent"
+    },
+    {
+      "col": 10,
+      "file": "src/styles.css",
+      "line": 488,
+      "name": "--muted"
+    },
+    {
+      "col": 22,
+      "file": "src/styles.css",
+      "line": 491,
+      "name": "--border"
+    },
+    {
+      "col": 18,
+      "file": "src/styles.css",
+      "line": 492,
+      "name": "--radius"
+    }
+  ]
+}
