@@ -58,14 +58,19 @@ Worker [#311](https://github.com/wcyws/xui/issues/311)。
 PM/Worker 启动证据：
 
 - Worker Session `019ffa5c-3693-7061-aacb-e4f83e8fe0b1`，`gpt-5.6-luna` /
-  reasoning `max`，live `active`，完全访问；
+  reasoning `max`，启动时 live `active` 且完全访问；terminal Standards 等待阶段
+  以 `systemError` 结束，当前不再是 Active Worker；
 - worktree `/root/.codex/worktrees/ca75/xui`，唯一分支
   `pm02/c03-f01-create-node-311`，baseline
   `d546eda0d19b8821c4e4643a4d93fd67bd71d2da`，fresh `origin/main` 同值；
 - root/uid 0，`HOME=/root`，`CODEX_HOME=/root/.codex`，filesystem
   unrestricted。
 
-当前状态：实现与 focused tests 已 GREEN；唯一 Draft PR [#312](https://github.com/wcyws/xui/pull/312)
-已创建，product head `5ac33449c76105e8fb463cafec2af369d0c8b5d2`，分支已推送
-`origin/pm02/c03-f01-create-node-311`。完成 terminal verification 后转 Ready；不得合并、
-启动相邻 Function 或修改允许路径外文件。
+当前状态：Worker lifecycle blocker / RED。实现与 focused nodes/store/app tests、gofmt、
+diff/path audit 已 GREEN；首轮 Spec review 的唯一 call-count evidence gap 已在同一 PR 修复，
+terminal Spec re-review PASS。唯一 Draft PR [#312](https://github.com/wcyws/xui/pull/312)
+与 `origin/pm02/c03-f01-create-node-311` 保持 OPEN，clean local/remote/PR head 均为
+`85549b72c62d833952a6e60c6798d4cfdbe94204`。Worker Session 在等待 terminal Standards
+终态时以 `systemError` 结束，exact error 为 `Selected model is at capacity. Please try a
+different model.`；terminal Standards、PM fixed-head acceptance 与 Draft→Ready 尚未完成。
+按 lifecycle 规则保全现有 branch/worktree，不创建替代 Worker、不合并、不启动相邻 Function。
