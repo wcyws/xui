@@ -57,11 +57,14 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-**2026-08-13 HANDOFF FREEZE**：当前 live
-`main == origin/main == c9ef35206c03fc2a86cd4f015b7f37e76871bd79`，主 worktree clean 且 registry 仅剩主 worktree；只有
+**2026-08-13 HANDOFF FREEZE**：handoff docs 合入前的 product/lifecycle baseline 为
+`main == origin/main == c9ef35206c03fc2a86cd4f015b7f37e76871bd79`；docs-only PR #316 此后已合入，
+下一 Supervisor 必须 fresh fetch 获取当前 main，不得把该 baseline 当作当前 head。冻结时主
+worktree clean 且 registry 仅剩主 worktree；只有
 当前 Supervisor `019ffa4b-247c-7c53-9cfd-88c6769ca745` 为 active，没有 Active Reviewer、PM 或
 Worker。C03-F01 产品/closeout PR #312/#313 已合入，Issue #311 closed，merged-main nodes/store/app
-focused tests PASS。C02-F09 的 Issue #314 与 tracking #38 OPEN；PR #315 OPEN/Ready/MERGEABLE，
+focused tests PASS。C02-F09 的 Issue #314 与 tracking #38 OPEN；PR #315 OPEN/Ready，冻结核对时
+MERGEABLE，
 exact head `93007c841bc5f214bf90501a737c36bb5af2b2d3`，但 terminal Worker review 与 PM fixed-head
 acceptance 因本用户 usage limit systemError 未完成，**不得合并**。旧 PM
 `019ffaaf-4ba6-74c1-b9a8-c502076ed88e`、旧 Worker
