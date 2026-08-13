@@ -1,0 +1,19 @@
+[
+  {
+    "anchor": null,
+    "anchor_ok": null,
+    "col": 37,
+    "file_ok": false,
+    "form": "inline",
+    "kind": "relative",
+    "line": 26,
+    "outside_docs": null,
+    "raw": "../../core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+    "ref_label": null,
+    "resolved": "pm/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+    "source": "pm/PM02/workers/c01-f61-fk-conflict-145.md",
+    "status": "missing",
+    "style": "inline",
+    "target_file": "pm/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  }
+]

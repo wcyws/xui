@@ -6,31 +6,47 @@
 
 ## Approach
 A Markdown-aware extractor scans `docs/**/*.md` from the frozen source base.
-Fenced code blocks and inline code spans are skipped; escaped parentheses are
-honoured, so none of them produce false links. Each result records source
-file/line/column, raw target, resolved target and a classification.
+Headings (ATX + Setext) are slugged GitHub-style with duplicate de-duplication
+(`dup`, `dup-1`, ...). Inline `[text](dest)`, image, and reference-style links
+(`[text][ref]`, `[text][]`, `[text]`) are resolved against `[ref]: dest`
+definitions. Relative/pure anchors are validated against each target file's
+heading set. Fenced code, inline code and escaped parentheses never produce
+false links. Each result records source file/line/column, raw target, resolved
+target and a classification, plus a `status` (ok/missing/ambiguous/external).
 
 ## Fixture self-test
 `tools/ZSB-A06/fixtures/cases.md` + self-test prove the rules.
-- present_match (extracted == expected): **True**
+- present_match (inline+ref dests == expected): **True**
 - forbidden_clean (no fenced/inline false links): **True**
-- escaped-paren destination resolved to literal `foo(bar).md`: **True**
+- escaped_paren destination resolved to literal `foo(bar).md`: **True**
+- slugs_match (headings incl. duplicate dedup): **True**
+- dup_dedup_ok (`dup-heading` + `dup-heading-1`): **True**
+- anchor_resolves (`#some-section` -> heading): **True**
+- dangling_refs reported: **1** · ambiguous_refs reported: **1**
 
 ## Counts
 - scanned markdown files: 132
+- anchor headings indexed: 2376
 - total links: 275
 - by kind: {'external': 211, 'relative': 64}
-- missing relative targets: 1
+- by style: {'inline': 275}
+- by status: {'external': 211, 'missing': 1, 'ok': 63}
+- missing targets: 1
+- ambiguous targets: 0
 
 ## Artifacts
-| links.json | `f5e18a1dda4a9f4a7aea91a1fcddee19d7c69adb98fa87f2d24a1f487f5c4acf` |
-| links.tsv | `4176977c404c966e7e7fcdf74a56b291d423360e2cd830d035e0f0d77f54e2b2` |
-| summary.json | `49c469099ac2ad1a4f1d99554a9e33d2ed6db55a8fe50498a79cb514d431fce9` |
-| missing_relative.json | `212c6f53ebdda69f8453b26184b0afac5f0a6aaf1835461e133b115e9ffcc4ec` |
+| links.json | `2d12d9e43b996e7f5d06cb6faefaa5b03286b22fa4ff8ab397ba870d2f8104b3` |
+| links.tsv | `d4a81a3e4ba454ffd4b8e2043e7a355ec33352a6047dcf1689e6a806c342c7b8` |
+| summary.json | `e66786f8c9bdc0f1c3b9808d803c8ea26cca4754aac818852c0614f53ba7ba94` |
+| missing.json | `24c0edb6322b6481ee8613d52bd7ad4f675320f71c13e14491069cd70b99418d` |
+| ambiguous.json | `37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570` |
 
 ## Minimum proof
 - Two runs byte-identical.
 - Fixtures prove fenced/inline code and escaped parentheses are not false links.
+- Headings/anchors resolved GitHub-style with duplicate de-duplication.
+- Reference-style links included; missing/ambiguous targets reported mechanically.
+- Generated TSV passes `git diff --check` (no trailing whitespace).
 - No docs files modified (read-only extraction from the source base).
 
 ```
