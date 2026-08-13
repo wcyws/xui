@@ -57,7 +57,7 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-**2026-08-13 ACTIVE DELIVERY（Node create 内部 composition 已完成）**：当前正式 Supervisor
+**2026-08-13 ACTIVE DELIVERY（Node create composition 与 transport validation 已完成）**：当前正式 Supervisor
 Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已从 handoff freeze 完成 live gate，并交付
 PM00 `C02-F01 + C00-F04` 有界 correction。产品 PR #328 accepted head
 `80037b60605a1e99e3b39fb4225ba1b90afa0348` 已以 merge commit
@@ -66,9 +66,17 @@ PR #334 已以 merge commit `1365cf828f4233fddcfac5cb11b4ad36b4c46724` 合入，
 保持 open。真实链现为 `BuildController -> real Node repository/NodeCreator -> Services ->
 BuildRouter -> C02-F09`，exact `POST /api/v1/nodes` 已注册且 construction `route_count=7`；
 Supervisor exact-head 与 merged-main router/app/Node focused tests fresh PASS，Standards 0 / Spec 0。
-PM00/Worker Sessions 均已归档，所属 worktrees 与本地/远端产品/closeout branches 已安全回收；
-当前本 Codex 正式链只有 Supervisor active，无 Active Reviewer、PM 或 Worker。该能力仍未启动
-`C00-F05`、cmd/process、HTTP server 或 polling，不能声称用户可达 REST；下一步先有界复核当前
+PM00/Worker Sessions 均已归档，所属 worktrees 与本地/远端产品/closeout branches 已安全回收。
+随后 PM06 `C14-F03 ValidateTransport(kind, config)` 产品 PR #338 accepted head
+`3282bb765bee82a15713bfdee73cafa72257271c` 已以 merge commit
+`f9a5faadc7c6e7af7a82b81236831d7405444a7c` 合入，Issue #337 closed；docs-only closeout PR #378
+已以 merge commit `c3b64c131016033eb8239ce69698cdf32cfc066a` 合入。该纯内存 provider 只验证 C14-F01
+现有五种 typed transport arms，冻结 XHTTP/Hysteria 边界与 deterministic findings，不扩 XMUX/types，
+不渲染 Xray JSON。Supervisor Standards 0 / Spec 0，merged-main focused transport test fresh PASS；
+PM06/Worker Sessions 均已归档，worktrees 与 branches 已安全回收。当前
+`main == origin/main == c3b64c131016033eb8239ce69698cdf32cfc066a`，本 Codex 正式链只有 Supervisor
+active，无 Active Reviewer、PM 或 Worker。`C00-F05`、cmd/process、HTTP server、polling 与
+C14-F04..F08 renderer 仍未完成，不能声称用户可达 REST 或最终 Xray JSON；下一步先有界复核当前
 依赖图，选择一条不依赖现有产品裁决缺口的最小主线。当前继续完全不管 Zcode。
 
 截至 2026-08-13，Codex 的 C05-F03 产品 PR #294 与 PM03 closeout PR #295 已合入

@@ -5,7 +5,7 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
-- **ACTIVE DELIVERY（2026-08-13，Node create 内部 composition 已完成）**：当前正式
+- **ACTIVE DELIVERY（2026-08-13，Node create composition 与 transport validation 已完成）**：当前正式
   Supervisor Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已完成 handoff live gate，并以
   单条 PM00/Worker 链交付 `C02-F01 + C00-F04` correction。产品 PR #328 accepted head
   `80037b60605a1e99e3b39fb4225ba1b90afa0348` 已以 merge commit
@@ -17,10 +17,19 @@
   `TestBuildRouter`、`TestBuildController` 及 HTTP nodes/nodes/store/app focused tests fresh PASS，
   独立 Standards 0 / Spec 0。PM00 Session `019ffb50-c6f9-7a90-b556-893c7cc2c156` 与 Worker
   `019ffb53-96d0-79f3-b9fb-b01e1157016e` 均已归档，所属 worktrees 与本地/远端产品/closeout
-  branches 已安全回收；本 Codex 正式链当前只有 Supervisor active，无 Active Reviewer、PM 或
-  Worker。C00-F05/cmd/process/HTTP lifecycle 与 polling 仍未完成，不能声称用户可达 REST；下一步
-  先有界复核 live dependency graph，选择不依赖现有产品裁决缺口的最小主线。当前继续完全不管
-  Zcode。
+  branches 已安全回收。随后 PM06 `C14-F03 ValidateTransport(kind, config)` 产品 PR #338 accepted
+  head `3282bb765bee82a15713bfdee73cafa72257271c` 已以 merge commit
+  `f9a5faadc7c6e7af7a82b81236831d7405444a7c` 合入，Issue #337 closed；docs-only closeout PR #378
+  已以 merge commit `c3b64c131016033eb8239ce69698cdf32cfc066a` 合入，tracking #298 保持 open。
+  `ValidateTransport` 只验证 C14-F01 可表达的五种 transport config，冻结 exact XHTTP modes、Hysteria
+  v2/timeout 边界与稳定 code/path findings；没有 XMUX/type 扩张、renderer、IR 或外部副作用。
+  Supervisor Standards 0 / Spec 0，merged-main focused transport test fresh PASS。PM06 Session
+  `019ffb7b-b057-7e43-bd17-9e9e55610e5b` 与 Worker
+  `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 均已归档，所属 worktrees 与产品/closeout branches 已安全
+  回收；当前 `main == origin/main == c3b64c131016033eb8239ce69698cdf32cfc066a`，本 Codex 正式链只有
+  Supervisor active，无 Active Reviewer、PM 或 Worker。C00-F05/cmd/process/HTTP lifecycle 与 polling
+  仍未完成，不能声称用户可达 REST；C14-F04..F08 renderer 也仍未实现。下一步先有界复核 live
+  dependency graph，选择不依赖现有产品裁决缺口的最小主线。当前继续完全不管 Zcode。
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service、PR #123 PM02 Update Credential HTTP handler、PR #156 PM02 DeleteCredential service、PR #162 PM02 Delete Credential HTTP handler、PR #166 PM00 BuildRouter、PR #173 PM00 BuildController、PR #179 PM02 NodeRepo.List、PR #185 PM03 SSH Dial、PR #294 PM03 per-node SSH connection eviction 与 PR #300 PM06 CreateTransport 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
@@ -28,7 +37,7 @@
 - Role lifecycle：**ACTIVE DELIVERY / one Active Supervisor; no Active Reviewer, PM, or Worker**。
   当前正式 Supervisor Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已完成 C02-F09 handoff
   recovery、PM00 Node create internal composition、exact-head gate、产品/closeout merge 与全部本链
-  下级生命周期回收；当前 `main == origin/main == 1365cf828f4233fddcfac5cb11b4ad36b4c46724`，
+  下级生命周期回收；当前 `main == origin/main == c3b64c131016033eb8239ce69698cdf32cfc066a`，
   主 worktree clean。本 Codex 链没有 Active Reviewer、PM 或 Worker。
   前任 Supervisor `019ff9e7-bb51-7273-b7cd-73d0258d3fde` 当前为 `notLoaded` 且已停止调度，未与
   新 Supervisor 并行。用户要求继续先不管 Zcode；当前不得恢复 Zcode 执行链。
@@ -55,6 +64,12 @@
   已合入，Issue #320 closed，merged-main router/app 与 HTTP nodes/nodes/store/app focused tests fresh
   PASS。C02-F09 adapter 已通过 real BuildController/Services/BuildRouter composition 注册 exact
   `POST /api/v1/nodes`；C00-F05/cmd/process/HTTP lifecycle 仍未完成，不能声称用户可达 REST。
+- Codex newest accepted slice：PM06 `C14-F03` 产品 PR #338 与 closeout PR #378 已合入，Issue #337
+  closed；exact accepted head `3282bb765bee82a15713bfdee73cafa72257271c`，merged main
+  `c3b64c131016033eb8239ce69698cdf32cfc066a`。`ValidateTransport` 对 C14-F01 五种 typed arms 提供纯内存、
+  deterministic validation，direct callers 仍为 C14-F04..F08；Supervisor Standards 0 / Spec 0，
+  merged-main `go test -count=1 ./internal/xraymodel/transport` PASS。PM06/Worker Sessions、worktrees 与
+  branches 已归档或回收，无 Active PM/Worker；XMUX、renderer、compiler 与用户可达能力均未声称。
 - C14-F02 preflight：正式 PM06 Session `019ffa0a-dfbc-77f2-a08a-c123e2980368` 已完成只读核查并
   归档，未创建 Worker/Function Issue/分支或实现。真实 blocker 是缺 concrete typed Patch/字段集、
   omitted-vs-present clear/set 语义及 same-kind/kind-switch 规则；Raw/WS/gRPC 当前为空 settings，
@@ -195,13 +210,13 @@
 
 1. 当前 ACTIVE DELIVERY，本 Codex 链无 Active Reviewer、PM 或 Worker。Node create 已完成
    `BuildController -> real Node repository/NodeCreator -> Services -> BuildRouter -> C02-F09` 内部
-   composition；下一步只做一次有界 live dependency review，从当前代码、PM README、GitHub 与
+   composition；C14-F03 transport validation 也已完成并为 C14-F04..F08 提供真实 provider。下一步只做
+   一次有界 live dependency review，从当前代码、PM README、GitHub 与
    active dependency graph 选择一条能推进可运行主链、且不依赖现有产品裁决缺口的最小 Function/
    slice。若 ownership/共享契约真实冲突才创建临时 Reviewer；结论后立即归档。C00-F05/cmd/process
    仍受真实 lifecycle/polling 依赖阻塞，不得因 router 已接线就提前吞并 process 或声称用户可达 REST。
    当前继续完全不管 Zcode。
-   C14-F01 与
-   C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
+   C14-F01、C14-F03 与 C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
    字段/证书策略合同不足保持阻塞。`C15-F05 GenerateRealityKeyPair(nodeID)` 也不得机械启动：现有
    合同同时写目标节点、本地工具和通过节点 Xray 命令生成，执行位置/依赖 seam 尚不唯一。Reviewer
    仅从当前代码、PM README、
