@@ -1,0 +1,16 @@
+{
+  "commit": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "input": "git ls-tree tracked *_test.go files at frozen source-base commit",
+  "generator": "zcode_docs/tools/ZSB-B12",
+  "test_files": 68,
+  "total_rows": 408,
+  "kind_counts": {
+    "Test": 398,
+    "Benchmark": 0,
+    "Fuzz": 0,
+    "Example": 10
+  },
+  "parse_errors": [],
+  "csv": "test_inventory.csv",
+  "csv_sha256": "7226d6f5c99c8c853ad573509e703170308a5173ca37e26fa5bb967aa68a77aa"
+}
