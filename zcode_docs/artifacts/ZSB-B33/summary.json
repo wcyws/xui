@@ -1,0 +1,100 @@
+{
+  "by_form": {
+    "bare_sha": 2,
+    "md_link": 249,
+    "plain_url": 1
+  },
+  "by_kind": {
+    "commit": 2,
+    "issue": 153,
+    "pull": 97
+  },
+  "group_count": 113,
+  "mention_count": 252,
+  "note": "Reverse index of GitHub Issue/PR/commit references in docs. Inputs are Markdown links and plain GitHub URLs; bare 40-hex commit SHAs are indexed with repository=null (not inferred). Fenced code blocks and inline code are skipped. Live state is never queried.",
+  "scanned_md_count": 138,
+  "scanned_md_list_sha256": "32e89938822b2bd25bbcd0455ab31ab1076db22f16c5826957fa82e78a49e630",
+  "selftest": {
+    "commit_url_not_double_counted": true,
+    "expected_present": [
+      {
+        "form": "bare_sha",
+        "id": "fedcba9876543210fedcba9876543210fedcba98",
+        "kind": "commit",
+        "repository": null
+      },
+      {
+        "form": "md_link",
+        "id": "0123456789abcdef0123456789abcdef01234567",
+        "kind": "commit",
+        "repository": "wcyws/xui"
+      },
+      {
+        "form": "md_link",
+        "id": "128",
+        "kind": "issue",
+        "repository": "wcyws/xui"
+      },
+      {
+        "form": "plain_url",
+        "id": "200",
+        "kind": "issue",
+        "repository": "wcyws/xui"
+      },
+      {
+        "form": "md_link",
+        "id": "129",
+        "kind": "pull",
+        "repository": "wcyws/xui"
+      },
+      {
+        "form": "ref_def",
+        "id": "201",
+        "kind": "pull",
+        "repository": "wcyws/xui"
+      }
+    ],
+    "extracted": [
+      {
+        "form": "bare_sha",
+        "id": "fedcba9876543210fedcba9876543210fedcba98",
+        "kind": "commit",
+        "repository": null
+      },
+      {
+        "form": "md_link",
+        "id": "0123456789abcdef0123456789abcdef01234567",
+        "kind": "commit",
+        "repository": "wcyws/xui"
+      },
+      {
+        "form": "md_link",
+        "id": "128",
+        "kind": "issue",
+        "repository": "wcyws/xui"
+      },
+      {
+        "form": "plain_url",
+        "id": "200",
+        "kind": "issue",
+        "repository": "wcyws/xui"
+      },
+      {
+        "form": "md_link",
+        "id": "129",
+        "kind": "pull",
+        "repository": "wcyws/xui"
+      },
+      {
+        "form": "ref_def",
+        "id": "201",
+        "kind": "pull",
+        "repository": "wcyws/xui"
+      }
+    ],
+    "forbidden_clean": true,
+    "pass": true,
+    "present_match": true
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+}
