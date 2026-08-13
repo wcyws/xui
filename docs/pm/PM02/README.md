@@ -101,6 +101,37 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- C02-F09 `HandleCreateNode(w,r)` 已完成 PM preflight，并由唯一正式 Worker
+  Session `019ffab2-c7c4-7bd1-91dd-e945eae5f9c6` 接受启动；creator-side metadata
+  确认模型为 `gpt-5.6-luna`、reasoning `max`，Session 独立可见、可恢复且当前为
+  `active`。source PM Session 为 `019ffaaf-4ba6-74c1-b9a8-c502076ed88e`。
+  Worker 启动事实：uid `0`、`HOME=/root`、`CODEX_HOME=/root/.codex`，
+  filesystem unrestricted/full access、approval `never`，cwd/worktree 为
+  `/root/.codex/worktrees/dad9/xui`；Codex seed checkout 按约定为 detached HEAD，
+  branch ownership 仍唯一归属 `pm02/c02-f09-create-node`。startup baseline 为
+  `c9ef35206c03fc2a86cd4f015b7f37e76871bd79`，HEAD 为
+  `cf9a4d08ad3e5ccda49ecd8d05f9c582aea1b8b7`，`origin/main` 精确同为 baseline，
+  startup `git status` clean；GitHub auth 为 `wcyws` active、HTTPS、scopes
+  `gist/read:org/repo`。
+  Function Issue [#314](https://github.com/wcyws/xui/issues/314) 已创建并关联 tracking
+  [#38](https://github.com/wcyws/xui/issues/38)；实现分支为
+  `pm02/c02-f09-create-node`，baseline 为
+  `c9ef35206c03fc2a86cd4f015b7f37e76871bd79`。冻结边界仅消费现有 C03-F01 与 C02
+  common：body 精确四字段 `alias/host/port/credential`，无 path/query，传递 exact request
+  context，decode 成功后精确一次调用 C03-F01，并序列化 exact returned `Node`。任务说明见
+  [`workers/c02-f09-handle-create-node-314.md`](workers/c02-f09-handle-create-node-314.md)。
+  不注册 router/process，不实现其他 Node CRUD、SSH/deploy/probe/snapshot，不修改 shared
+  common/service/store/migration/catalog，不触碰 Zcode。
+  Worker implementation commit 为
+  `b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96`；唯一 PR
+  [#315](https://github.com/wcyws/xui/pull/315) 当前为 OPEN、Ready/unmerged，base 为
+  `main`，head 为 `pm02/c02-f09-create-node`，terminal review start exact
+  local/remote/PR head 为 `93007c841bc5f214bf90501a737c36bb5af2b2d3`，并包含
+  `Closes #314` / `Refs #38`。
+  focused handler tests 与最小真实 C03-F01 service chain 均 PASS；gofmt、git diff --check
+  与 exact allowed-path audit 均 PASS。Worker terminal self-review 为 Standards `0`、
+  Spec `0`；不 merge、不关闭 Issue、不启动相邻 Function。
+
 - C03-F01 `CreateNode(input)` 已完成 Supervisor final Spec P1 remediation、PM fixed-head
   acceptance 与 merged-main closeout。Issue [#311](https://github.com/wcyws/xui/issues/311)
   已 CLOSED，
