@@ -88,11 +88,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C14-F01 与 C15-F06 已合入 `main`；PM06 当前空闲，等待 Supervisor 后续调度
-- 当前任务：无；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放，C15-F06 Function Issue [#305](https://github.com/wcyws/xui/issues/305) 已关闭
-- PM Session：`019ffa15-3a8b-7fc0-bac3-39ba7aaa09ca`，`gpt-5.6-sol` / `medium`，root、`HOME=/root`、完全访问（danger-full-access / approval never），独立 worktree `/root/.codex/worktrees/69f8/xui`
-- 当前 main / closeout 分支：`origin/main@cd4c3b4fa1cb30adb719c31890c5d3f0f897d88d`；`codex/pm06-c15-f06-closeout`
-- Active Worker：无；Worker Session `019ffa1a-f369-74b0-8df3-fc4275f2c086`（`gpt-5.6-luna` / `max`）已完成、通过 PM fixed-head 验收并归档
+- 状态：C14-F01 与 C15-F06 已合入 `main`；C14-F03 正在唯一 Worker 分支实现与验证
+- 当前任务：C14-F03 `ValidateTransport(kind, config)`；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 与 Function Issue [#337](https://github.com/wcyws/xui/issues/337) 保持开放，C15-F06 Function Issue [#305](https://github.com/wcyws/xui/issues/305) 已关闭
+- PM Session：`019ffb7b-b057-7e43-bd17-9e9e55610e5b`
+- 当前 main / Worker 分支：`origin/main@f6f51dc66ed19dd08b32d64231741a7752e895d3`；`codex/worker-c14-f03-validate-transport-337`
+- Active Worker：C14-F03，Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee`（`gpt-5.6-luna` / `max`），独立 worktree `/home/wcyws/.codex/worktrees/ca0f/xui`
 - 已完成能力：C14-F01 package-owned transport constructor；C15-F06 无状态 `GenerateRealityShortID()` 使用 `crypto/rand.Reader` exact read 8 bytes 并返回 16-char lowercase hex，随机源失败返回空串与原 error
 - 阻塞/待协作：无
 - C15-F06 冻结边界：8 个 `crypto/rand` 字节编码为 16 个 lowercase hex 字符；成功非空，随机源失败返回空串与 error；public API 无输入，只允许 package-private reader test seam
