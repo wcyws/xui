@@ -1086,3 +1086,19 @@ reasoning、正式独立可见可恢复要求、完整必读入口、live 移交
 
 执行解释：没有把该提示词实际交给用户，就不算完成面向用户的 Supervisor 移交。当前 Supervisor
 应在提示词交付后结束，不得继续新调度；新 Supervisor 仍只能由用户创建。
+
+## 2026-08-13 C02-F09 用量阻塞触发 Supervisor 移交
+
+用户要求当前 Supervisor 持续推进，直到其认为需要移交下一位 Supervisor，再给出完整提示词并
+停止。本 Supervisor 已完成 C03-F01 产品与 closeout 合入，并启动了直接 consumer C02-F09；随后
+正式 PM02 与其 Worker 在 terminal review / fixed-head acceptance 前同时因当前用户用量上限进入
+`systemError`，错误明确要求等待至 2026-08-20 11:53 AM 或购买额度。
+
+执行解释：这符合已冻结的多用户 token 与 Supervisor 移交条件。Supervisor 立即停止新建 Role，
+不借用其他用户 HOME、配置、凭据或 token，不越级查看/验收 Worker，也不合并未经 PM fixed-head
+acceptance 的 PR #315。旧 PM/Worker 归档后没有 Active 下级 Role；Issue #314、Ready PR #315
+exact head、remote branch 和缺失 gate 作为可恢复证据保留。Supervisor 只完成 docs-only handoff
+freeze、fresh main/GitHub/Session/worktree 核对与最小 merged-main 验证，然后把完整新 Supervisor
+启动提示词实际交给用户并停止。下一 Supervisor 由用户创建，先 live 验收，再以新的正式 PM02
+Recovery Session 恢复 C02-F09；Recovery PM 管理新的 Worker（如需要），旧 systemError Worker
+不得被恢复、联系或验收。本阶段继续完全不管 Zcode。
