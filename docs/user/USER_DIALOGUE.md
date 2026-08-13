@@ -1148,3 +1148,15 @@ Supervisor 继续有界比较并选择 PM02 `C01-F09 NodeRepo.Delete(ctx,nodeID)
 现有 Node persistence 与精确 nodeID，返回 error，并冻结 not-found、重开库持久化与 error/cause 行为；
 无新 schema、policy、共享 contract或跨 PM provider，直接解除 C03-F03 DeleteNode 的 repository前置。
 C03-F05 仍缺 NodeSummary/最近 Snapshot合同，C01-F08 下游 patch/连接字段变化语义仍不足，因此本轮不选。
+
+`C01-F09` 已由正式 PM02/Worker 单链完成。产品 PR #413 accepted head
+`1dd96c647577eb6e228d83bdc50b7f282fc3afd5` 通过 Supervisor独立 fixed-head gate后，以 merge commit
+`b57c1b21c8af5377bf033f58552f66a8dbbee90d` 合入；Issue #407 closed，merged-main focused Delete
+test fresh PASS。Supervisor首轮 Standards发现 lifecycle文档仍误写 Active Worker，同一 Worker以
+docs-only返修关闭；terminal Standards/Spec均为0。PM02 closeout PR #421随后以 merge commit
+`995208b6cd9a94cb90fa1fbfdc3591441f3d753b` 合入。PM02与Worker Sessions均归档，精确 worktrees与
+产品/closeout branches经clean/ancestor检查后安全回收；当前只有Supervisor active。
+
+完成边界：仅新增`NodeRepo.Delete(ctx,nodeID)` repository leaf，闭合exact ID、一次TxRunner、一次参数化
+DELETE、not-found/cause、事务失败rollback/cause、安全diagnostics与target-only持久化；未来C03-F03仍
+负责Draft/Revision关联、用户选择与DeleteReport，HTTP/router/process均未完成，不得声称用户可达删除。
