@@ -1,0 +1,14 @@
+{
+  "FIXME": [],
+  "NOTE": [],
+  "TODO": [
+    {
+      "context": "这是一个耗时但规则明确的 Node install/bootstrap 完整切片。六个 Function 必须全部实现和验证，按顺序推进；不得用空 stub、TODO 或只写接口代替。",
+      "context_sha256": "f1d6df0f12cd83a85c7e12db2953687577718ecac26f2430b434a429d7ee375d",
+      "file": "docs/prompts/ZCODE_PM01_NODE_INSTALL_FOUNDATION.md",
+      "line": 14,
+      "marker": "TODO"
+    }
+  ],
+  "XXX": []
+}

@@ -1,0 +1,14 @@
+{
+  "json_parse_pass": true,
+  "path_allowlist_pass": true,
+  "task_written_files": [
+    "zcode_docs/artifacts/ZSB-B06/binary_excluded.json",
+    "zcode_docs/artifacts/ZSB-B06/occurrences.tsv",
+    "zcode_docs/artifacts/ZSB-B06/reverse_index.json",
+    "zcode_docs/artifacts/ZSB-B06/summary.json",
+    "zcode_docs/artifacts/ZSB-B06/verification.json",
+    "zcode_docs/receipts/ZSB-B06.md",
+    "zcode_docs/tools/ZSB-B06/build.py",
+    "zcode_docs/tools/ZSB-B06/fixtures/cases.txt"
+  ]
+}

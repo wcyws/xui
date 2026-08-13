@@ -1,0 +1,11 @@
+// Fixture cases for ZSB-B06 marker scanner self-test.
+// Each line below is engineered to prove one matching rule.
+// Annotations use [expect N] / [forbidden] and never spell a marker token.
+TODO: plain uppercase marker must match                    [expect 1]
+// TODO: leading-slash comment form must match             [expect 1]
+FIXME this is a fixme                                     [expect 1]
+XXX placeholder redaction XXX-123                         [expect 2]
+NOTE: an informational note                               [expect 1]
+function todoThing() { return TODOLIST; }                 [forbidden]
+This is NOTABLE and MAXNOTEdown.                          [forbidden]
+case sensitive: Todo and note must NOT match              [forbidden]

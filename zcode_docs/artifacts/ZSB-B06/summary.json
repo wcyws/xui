@@ -1,0 +1,82 @@
+{
+  "binary_detection": "NUL byte in file bytes (git heuristic)",
+  "context_hash_basis": "sha256 of the raw line text (utf-8), exactly as decoded/split on '\\n'",
+  "counts_by_marker": {
+    "FIXME": 0,
+    "NOTE": 0,
+    "TODO": 1,
+    "XXX": 0
+  },
+  "excluded_binary_file_list_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "excluded_binary_files": 0,
+  "marker_pattern": "\\b(TODO|FIXME|XXX|NOTE)\\b",
+  "markers": [
+    "TODO",
+    "FIXME",
+    "XXX",
+    "NOTE"
+  ],
+  "note": "Markers are recorded mechanically and never interpreted as defects.",
+  "scanned_text_files": 348,
+  "scope": "whole git-tracked tree at the frozen source base; binary files excluded",
+  "selftest": {
+    "counts_by_marker": {
+      "FIXME": 1,
+      "NOTE": 1,
+      "TODO": 2,
+      "XXX": 2
+    },
+    "counts_match": true,
+    "expected_counts": {
+      "FIXME": 1,
+      "NOTE": 1,
+      "TODO": 2,
+      "XXX": 2
+    },
+    "expected_present": [
+      "FIXME",
+      "NOTE",
+      "TODO",
+      "XXX"
+    ],
+    "fixture": "fixtures/cases.txt",
+    "forbidden_clean": true,
+    "hits": [
+      {
+        "line": 4,
+        "marker": "TODO"
+      },
+      {
+        "line": 5,
+        "marker": "TODO"
+      },
+      {
+        "line": 6,
+        "marker": "FIXME"
+      },
+      {
+        "line": 7,
+        "marker": "XXX"
+      },
+      {
+        "line": 7,
+        "marker": "XXX"
+      },
+      {
+        "line": 8,
+        "marker": "NOTE"
+      }
+    ],
+    "markers_present": [
+      "FIXME",
+      "NOTE",
+      "TODO",
+      "XXX"
+    ],
+    "pass": true,
+    "present_match": true
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "source_base_sha256": "06302e68f4317c0c9023910bad951c3815f59952139dee562f88257cffb310b1",
+  "total_occurrences": 1
+}
