@@ -125,7 +125,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   Worker implementation commit 为
   `b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96`；唯一 PR
   [#315](https://github.com/wcyws/xui/pull/315) 当前为 OPEN、Ready/unmerged，base 为
-  `main`，head 为 `pm02/c02-f09-create-node`，并包含 `Closes #314` / `Refs #38`。
+  `main`，head 为 `pm02/c02-f09-create-node`，terminal review start exact
+  local/remote/PR head 为 `93007c841bc5f214bf90501a737c36bb5af2b2d3`，并包含
+  `Closes #314` / `Refs #38`。
   focused handler tests 与最小真实 C03-F01 service chain 均 PASS；gofmt、git diff --check
   与 exact allowed-path audit 均 PASS。Worker terminal self-review 为 Standards `0`、
   Spec `0`；不 merge、不关闭 Issue、不启动相邻 Function。

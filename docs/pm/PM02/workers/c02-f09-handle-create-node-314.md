@@ -79,6 +79,8 @@ PM 自行 fixed-head review、必要返修与 Ready handoff。
 - Implementation commit: `b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96`.
 - Ready/unmerged PR: [#315](https://github.com/wcyws/xui/pull/315), base `main`, head
   `pm02/c02-f09-create-node`; PR body contains `Closes #314` and `Refs #38`.
+- Ready handoff exact local/remote/PR head at terminal review start:
+  `93007c841bc5f214bf90501a737c36bb5af2b2d3`.
 - Allowed paths changed exactly: `internal/controller/httpapi/nodes/**`,
   `docs/pm/PM02/README.md`, and this Worker note. No shared common/service/store/
   migration/router/process or adjacent Function changes.
