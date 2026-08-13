@@ -1,0 +1,2018 @@
+[
+  {
+    "form": "bare_sha",
+    "id": "66e709fab6cb96c0bfcc66a2bceb8793947bd087",
+    "kind": "commit",
+    "line": 201,
+    "repository": null,
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "form": "bare_sha",
+    "id": "66e709fab6cb96c0bfcc66a2bceb8793947bd087",
+    "kind": "commit",
+    "line": 20,
+    "repository": null,
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "form": "md_link",
+    "id": "101",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f71-list-credentials-101.md"
+  },
+  {
+    "form": "md_link",
+    "id": "104",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+  },
+  {
+    "form": "md_link",
+    "id": "104",
+    "kind": "issue",
+    "line": 82,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+  },
+  {
+    "form": "md_link",
+    "id": "106",
+    "kind": "issue",
+    "line": 3,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "form": "md_link",
+    "id": "106",
+    "kind": "issue",
+    "line": 31,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "form": "md_link",
+    "id": "109",
+    "kind": "issue",
+    "line": 256,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "109",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f72-handle-create-credential-109.md"
+  },
+  {
+    "form": "md_link",
+    "id": "112",
+    "kind": "issue",
+    "line": 6,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f59-credential-repo-update-112.md"
+  },
+  {
+    "form": "md_link",
+    "id": "115",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+  },
+  {
+    "form": "md_link",
+    "id": "115",
+    "kind": "issue",
+    "line": 89,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+  },
+  {
+    "form": "md_link",
+    "id": "117",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f02-update-credential-117.md"
+  },
+  {
+    "form": "md_link",
+    "id": "120",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+  },
+  {
+    "form": "md_link",
+    "id": "120",
+    "kind": "issue",
+    "line": 87,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+  },
+  {
+    "form": "md_link",
+    "id": "120",
+    "kind": "issue",
+    "line": 207,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "122",
+    "kind": "issue",
+    "line": 209,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "122",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f74-update-credential-122.md"
+  },
+  {
+    "form": "md_link",
+    "id": "125",
+    "kind": "issue",
+    "line": 205,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "125",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f61-credential-repo-delete-125.md"
+  },
+  {
+    "form": "md_link",
+    "id": "128",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+  },
+  {
+    "form": "md_link",
+    "id": "128",
+    "kind": "issue",
+    "line": 111,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+  },
+  {
+    "form": "md_link",
+    "id": "128",
+    "kind": "issue",
+    "line": 200,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "128",
+    "kind": "issue",
+    "line": 26,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "130",
+    "kind": "issue",
+    "line": 107,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "130",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "form": "md_link",
+    "id": "130",
+    "kind": "issue",
+    "line": 32,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "form": "md_link",
+    "id": "130",
+    "kind": "issue",
+    "line": 32,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "form": "md_link",
+    "id": "136",
+    "kind": "issue",
+    "line": 213,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "136",
+    "kind": "issue",
+    "line": 26,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "136",
+    "kind": "issue",
+    "line": 35,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "136",
+    "kind": "issue",
+    "line": 68,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "140",
+    "kind": "issue",
+    "line": 102,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "145",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "form": "md_link",
+    "id": "145",
+    "kind": "issue",
+    "line": 197,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "145",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f61-fk-conflict-145.md"
+  },
+  {
+    "form": "md_link",
+    "id": "150",
+    "kind": "issue",
+    "line": 71,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "form": "md_link",
+    "id": "155",
+    "kind": "issue",
+    "line": 214,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "155",
+    "kind": "issue",
+    "line": 3,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  },
+  {
+    "form": "md_link",
+    "id": "159",
+    "kind": "issue",
+    "line": 64,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md"
+  },
+  {
+    "form": "md_link",
+    "id": "159",
+    "kind": "issue",
+    "line": 204,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "159",
+    "kind": "issue",
+    "line": 215,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "161",
+    "kind": "issue",
+    "line": 198,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "161",
+    "kind": "issue",
+    "line": 215,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "161",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  },
+  {
+    "form": "md_link",
+    "id": "161",
+    "kind": "issue",
+    "line": 89,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  },
+  {
+    "form": "md_link",
+    "id": "165",
+    "kind": "issue",
+    "line": 119,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "165",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-build-router-165.md"
+  },
+  {
+    "form": "md_link",
+    "id": "165",
+    "kind": "issue",
+    "line": 58,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-build-router-165.md"
+  },
+  {
+    "form": "md_link",
+    "id": "169",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 108,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 140,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/c00-f02-open-controller-db-50.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 8,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 38,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c01-f01-migrate-45.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c01-f02-withtx-52.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 11,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c01-f05-health-48.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 7,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-build-router-165.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 13,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "form": "md_link",
+    "id": "17",
+    "kind": "issue",
+    "line": 114,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "form": "md_link",
+    "id": "172",
+    "kind": "issue",
+    "line": 133,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "172",
+    "kind": "issue",
+    "line": 9,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "form": "md_link",
+    "id": "172",
+    "kind": "issue",
+    "line": 53,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "form": "md_link",
+    "id": "176",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md"
+  },
+  {
+    "form": "md_link",
+    "id": "178",
+    "kind": "issue",
+    "line": 196,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "178",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f10-node-repo-list-178.md"
+  },
+  {
+    "form": "md_link",
+    "id": "181",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md"
+  },
+  {
+    "form": "md_link",
+    "id": "181",
+    "kind": "issue",
+    "line": 205,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "181",
+    "kind": "issue",
+    "line": 7,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "form": "md_link",
+    "id": "184",
+    "kind": "issue",
+    "line": 204,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "184",
+    "kind": "issue",
+    "line": 6,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "form": "md_link",
+    "id": "188",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md"
+  },
+  {
+    "form": "md_link",
+    "id": "188",
+    "kind": "issue",
+    "line": 189,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "190",
+    "kind": "issue",
+    "line": 169,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "190",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f07-node-repo-get-190.md"
+  },
+  {
+    "form": "md_link",
+    "id": "21",
+    "kind": "issue",
+    "line": 8,
+    "repository": "wcyws/xui",
+    "source": "pm/PM01/workers/n00-f01-init-node-contract.md"
+  },
+  {
+    "form": "md_link",
+    "id": "21",
+    "kind": "issue",
+    "line": 8,
+    "repository": "wcyws/xui",
+    "source": "pm/PM01/workers/n03-f05-set-meta.md"
+  },
+  {
+    "form": "md_link",
+    "id": "269",
+    "kind": "issue",
+    "line": 152,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "269",
+    "kind": "issue",
+    "line": 3,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md"
+  },
+  {
+    "form": "md_link",
+    "id": "270",
+    "kind": "issue",
+    "line": 145,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "270",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md"
+  },
+  {
+    "form": "md_link",
+    "id": "298",
+    "kind": "issue",
+    "line": 92,
+    "repository": "wcyws/xui",
+    "source": "pm/PM06/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "298",
+    "kind": "issue",
+    "line": 28,
+    "repository": "wcyws/xui",
+    "source": "pm/PM06/workers/c14-f01-create-transport-299.md"
+  },
+  {
+    "form": "md_link",
+    "id": "298",
+    "kind": "issue",
+    "line": 21,
+    "repository": "wcyws/xui",
+    "source": "pm/PM06/workers/c15-f06-generate-reality-short-id-305.md"
+  },
+  {
+    "form": "md_link",
+    "id": "299",
+    "kind": "issue",
+    "line": 28,
+    "repository": "wcyws/xui",
+    "source": "pm/PM06/workers/c14-f01-create-transport-299.md"
+  },
+  {
+    "form": "md_link",
+    "id": "305",
+    "kind": "issue",
+    "line": 92,
+    "repository": "wcyws/xui",
+    "source": "pm/PM06/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "305",
+    "kind": "issue",
+    "line": 21,
+    "repository": "wcyws/xui",
+    "source": "pm/PM06/workers/c15-f06-generate-reality-short-id-305.md"
+  },
+  {
+    "form": "md_link",
+    "id": "311",
+    "kind": "issue",
+    "line": 126,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "311",
+    "kind": "issue",
+    "line": 37,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "form": "md_link",
+    "id": "311",
+    "kind": "issue",
+    "line": 56,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "form": "md_link",
+    "id": "311",
+    "kind": "issue",
+    "line": 163,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "form": "md_link",
+    "id": "314",
+    "kind": "issue",
+    "line": 108,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "314",
+    "kind": "issue",
+    "line": 99,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  },
+  {
+    "form": "md_link",
+    "id": "320",
+    "kind": "issue",
+    "line": 140,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "320",
+    "kind": "issue",
+    "line": 12,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "form": "md_link",
+    "id": "320",
+    "kind": "issue",
+    "line": 113,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 109,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 128,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 196,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 214,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 26,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 68,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f07-node-repo-get-190.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f10-node-repo-list-178.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f57-credential-repo-create-75.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f58-credential-repo-get-81.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 7,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f59-credential-repo-update-112.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f60-list-94.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f61-credential-repo-delete-125.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 6,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f61-fk-conflict-145.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 100,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f71-list-credentials-101.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f72-handle-create-credential-109.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f73-get-credential-92.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f74-update-credential-122.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 38,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 55,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 164,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 3,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f02-update-credential-117.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 3,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 39,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f04-resolve-auth-84.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f05-mask-credential-87.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f08-get-credential-89.md"
+  },
+  {
+    "form": "md_link",
+    "id": "38",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "form": "md_link",
+    "id": "41",
+    "kind": "issue",
+    "line": 6,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/workers/N04-F01-test-config.md"
+  },
+  {
+    "form": "md_link",
+    "id": "41",
+    "kind": "issue",
+    "line": 6,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/workers/n08-f01-inspect-bundle.md"
+  },
+  {
+    "form": "md_link",
+    "id": "41",
+    "kind": "issue",
+    "line": 6,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/workers/n08-f02-validate-bundle-target.md"
+  },
+  {
+    "form": "md_link",
+    "id": "42",
+    "kind": "issue",
+    "line": 7,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/workers/N04-F01-test-config.md"
+  },
+  {
+    "form": "md_link",
+    "id": "45",
+    "kind": "issue",
+    "line": 39,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c01-f01-migrate-45.md"
+  },
+  {
+    "form": "md_link",
+    "id": "48",
+    "kind": "issue",
+    "line": 11,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c01-f05-health-48.md"
+  },
+  {
+    "form": "md_link",
+    "id": "50",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/c00-f02-open-controller-db-50.md"
+  },
+  {
+    "form": "md_link",
+    "id": "52",
+    "kind": "issue",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c01-f02-withtx-52.md"
+  },
+  {
+    "form": "md_link",
+    "id": "63",
+    "kind": "issue",
+    "line": 7,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/workers/n08-f02-validate-bundle-target.md"
+  },
+  {
+    "form": "md_link",
+    "id": "66",
+    "kind": "issue",
+    "line": 7,
+    "repository": "wcyws/xui",
+    "source": "pm/PM01/workers/n03-f05-set-meta.md"
+  },
+  {
+    "form": "md_link",
+    "id": "69",
+    "kind": "issue",
+    "line": 7,
+    "repository": "wcyws/xui",
+    "source": "pm/PM01/workers/n00-f01-init-node-contract.md"
+  },
+  {
+    "form": "md_link",
+    "id": "72",
+    "kind": "issue",
+    "line": 109,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "72",
+    "kind": "issue",
+    "line": 7,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/workers/n08-f01-inspect-bundle.md"
+  },
+  {
+    "form": "md_link",
+    "id": "75",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f57-credential-repo-create-75.md"
+  },
+  {
+    "form": "md_link",
+    "id": "78",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "form": "md_link",
+    "id": "81",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f58-credential-repo-get-81.md"
+  },
+  {
+    "form": "md_link",
+    "id": "84",
+    "kind": "issue",
+    "line": 39,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f04-resolve-auth-84.md"
+  },
+  {
+    "form": "md_link",
+    "id": "87",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f05-mask-credential-87.md"
+  },
+  {
+    "form": "md_link",
+    "id": "89",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f08-get-credential-89.md"
+  },
+  {
+    "form": "md_link",
+    "id": "92",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f73-get-credential-92.md"
+  },
+  {
+    "form": "md_link",
+    "id": "94",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f60-list-94.md"
+  },
+  {
+    "form": "md_link",
+    "id": "97",
+    "kind": "issue",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "form": "md_link",
+    "id": "102",
+    "kind": "pull",
+    "line": 6,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f71-list-credentials-101.md"
+  },
+  {
+    "form": "md_link",
+    "id": "105",
+    "kind": "pull",
+    "line": 83,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+  },
+  {
+    "form": "md_link",
+    "id": "107",
+    "kind": "pull",
+    "line": 9,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "form": "md_link",
+    "id": "107",
+    "kind": "pull",
+    "line": 31,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "form": "md_link",
+    "id": "110",
+    "kind": "pull",
+    "line": 256,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "110",
+    "kind": "pull",
+    "line": 6,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f72-handle-create-credential-109.md"
+  },
+  {
+    "form": "md_link",
+    "id": "113",
+    "kind": "pull",
+    "line": 11,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f59-credential-repo-update-112.md"
+  },
+  {
+    "form": "md_link",
+    "id": "116",
+    "kind": "pull",
+    "line": 90,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+  },
+  {
+    "form": "md_link",
+    "id": "118",
+    "kind": "pull",
+    "line": 211,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "118",
+    "kind": "pull",
+    "line": 9,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f02-update-credential-117.md"
+  },
+  {
+    "form": "md_link",
+    "id": "121",
+    "kind": "pull",
+    "line": 88,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+  },
+  {
+    "form": "md_link",
+    "id": "121",
+    "kind": "pull",
+    "line": 207,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "123",
+    "kind": "pull",
+    "line": 209,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "123",
+    "kind": "pull",
+    "line": 13,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f74-update-credential-122.md"
+  },
+  {
+    "form": "md_link",
+    "id": "126",
+    "kind": "pull",
+    "line": 205,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "126",
+    "kind": "pull",
+    "line": 14,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f61-credential-repo-delete-125.md"
+  },
+  {
+    "form": "md_link",
+    "id": "129",
+    "kind": "pull",
+    "line": 112,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+  },
+  {
+    "form": "md_link",
+    "id": "134",
+    "kind": "pull",
+    "line": 107,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "134",
+    "kind": "pull",
+    "line": 24,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "form": "md_link",
+    "id": "134",
+    "kind": "pull",
+    "line": 33,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "form": "md_link",
+    "id": "134",
+    "kind": "pull",
+    "line": 201,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "135",
+    "kind": "pull",
+    "line": 201,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "138",
+    "kind": "pull",
+    "line": 213,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "138",
+    "kind": "pull",
+    "line": 35,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "138",
+    "kind": "pull",
+    "line": 53,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "138",
+    "kind": "pull",
+    "line": 68,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "139",
+    "kind": "pull",
+    "line": 73,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "form": "md_link",
+    "id": "142",
+    "kind": "pull",
+    "line": 102,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "142",
+    "kind": "pull",
+    "line": 38,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f03-nodes-composition-140.md"
+  },
+  {
+    "form": "md_link",
+    "id": "151",
+    "kind": "pull",
+    "line": 11,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "form": "md_link",
+    "id": "151",
+    "kind": "pull",
+    "line": 72,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "form": "md_link",
+    "id": "152",
+    "kind": "pull",
+    "line": 197,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "152",
+    "kind": "pull",
+    "line": 260,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "152",
+    "kind": "pull",
+    "line": 32,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f61-fk-conflict-145.md"
+  },
+  {
+    "form": "md_link",
+    "id": "156",
+    "kind": "pull",
+    "line": 214,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "156",
+    "kind": "pull",
+    "line": 25,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  },
+  {
+    "form": "md_link",
+    "id": "156",
+    "kind": "pull",
+    "line": 34,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  },
+  {
+    "form": "md_link",
+    "id": "160",
+    "kind": "pull",
+    "line": 215,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "162",
+    "kind": "pull",
+    "line": 198,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "162",
+    "kind": "pull",
+    "line": 215,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "162",
+    "kind": "pull",
+    "line": 86,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  },
+  {
+    "form": "md_link",
+    "id": "166",
+    "kind": "pull",
+    "line": 119,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "166",
+    "kind": "pull",
+    "line": 58,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-build-router-165.md"
+  },
+  {
+    "form": "md_link",
+    "id": "170",
+    "kind": "pull",
+    "line": 4,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md"
+  },
+  {
+    "form": "md_link",
+    "id": "173",
+    "kind": "pull",
+    "line": 133,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "173",
+    "kind": "pull",
+    "line": 39,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "form": "md_link",
+    "id": "173",
+    "kind": "pull",
+    "line": 53,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "form": "md_link",
+    "id": "179",
+    "kind": "pull",
+    "line": 196,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "179",
+    "kind": "pull",
+    "line": 101,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f10-node-repo-list-178.md"
+  },
+  {
+    "form": "md_link",
+    "id": "185",
+    "kind": "pull",
+    "line": 206,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "185",
+    "kind": "pull",
+    "line": 25,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "form": "md_link",
+    "id": "185",
+    "kind": "pull",
+    "line": 79,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "form": "md_link",
+    "id": "185",
+    "kind": "pull",
+    "line": 111,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "form": "md_link",
+    "id": "186",
+    "kind": "pull",
+    "line": 89,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "form": "md_link",
+    "id": "189",
+    "kind": "pull",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md"
+  },
+  {
+    "form": "md_link",
+    "id": "191",
+    "kind": "pull",
+    "line": 170,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "294",
+    "kind": "pull",
+    "line": 143,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "294",
+    "kind": "pull",
+    "line": 177,
+    "repository": "wcyws/xui",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "300",
+    "kind": "pull",
+    "line": 36,
+    "repository": "wcyws/xui",
+    "source": "pm/PM06/workers/c14-f01-create-transport-299.md"
+  },
+  {
+    "form": "md_link",
+    "id": "306",
+    "kind": "pull",
+    "line": 101,
+    "repository": "wcyws/xui",
+    "source": "pm/PM06/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "306",
+    "kind": "pull",
+    "line": 31,
+    "repository": "wcyws/xui",
+    "source": "pm/PM06/workers/c15-f06-generate-reality-short-id-305.md"
+  },
+  {
+    "form": "md_link",
+    "id": "312",
+    "kind": "pull",
+    "line": 129,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "312",
+    "kind": "pull",
+    "line": 82,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "form": "md_link",
+    "id": "312",
+    "kind": "pull",
+    "line": 160,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "form": "md_link",
+    "id": "315",
+    "kind": "pull",
+    "line": 106,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "315",
+    "kind": "pull",
+    "line": 80,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  },
+  {
+    "form": "md_link",
+    "id": "315",
+    "kind": "pull",
+    "line": 97,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  },
+  {
+    "form": "md_link",
+    "id": "328",
+    "kind": "pull",
+    "line": 140,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "328",
+    "kind": "pull",
+    "line": 74,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "form": "md_link",
+    "id": "328",
+    "kind": "pull",
+    "line": 111,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "form": "md_link",
+    "id": "46",
+    "kind": "pull",
+    "line": 43,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c01-f01-migrate-45.md"
+  },
+  {
+    "form": "md_link",
+    "id": "49",
+    "kind": "pull",
+    "line": 21,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c01-f05-health-48.md"
+  },
+  {
+    "form": "md_link",
+    "id": "51",
+    "kind": "pull",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/c00-f02-open-controller-db-50.md"
+  },
+  {
+    "form": "md_link",
+    "id": "51",
+    "kind": "pull",
+    "line": 18,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/c00-f02-open-controller-db-50.md"
+  },
+  {
+    "form": "md_link",
+    "id": "53",
+    "kind": "pull",
+    "line": 5,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c01-f02-withtx-52.md"
+  },
+  {
+    "form": "md_link",
+    "id": "62",
+    "kind": "pull",
+    "line": 38,
+    "repository": "wcyws/xui",
+    "source": "pm/PM01/workers/n03-f01-root-portable-test.md"
+  },
+  {
+    "form": "md_link",
+    "id": "64",
+    "kind": "pull",
+    "line": 105,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/workers/n08-f02-validate-bundle-target.md"
+  },
+  {
+    "form": "md_link",
+    "id": "67",
+    "kind": "pull",
+    "line": 9,
+    "repository": "wcyws/xui",
+    "source": "pm/PM01/workers/n03-f05-set-meta.md"
+  },
+  {
+    "form": "md_link",
+    "id": "70",
+    "kind": "pull",
+    "line": 98,
+    "repository": "wcyws/xui",
+    "source": "pm/PM01/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "70",
+    "kind": "pull",
+    "line": 117,
+    "repository": "wcyws/xui",
+    "source": "pm/PM01/workers/n00-f01-init-node-contract.md"
+  },
+  {
+    "form": "md_link",
+    "id": "73",
+    "kind": "pull",
+    "line": 109,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/README.md"
+  },
+  {
+    "form": "md_link",
+    "id": "73",
+    "kind": "pull",
+    "line": 8,
+    "repository": "wcyws/xui",
+    "source": "pm/PM08/workers/n08-f01-inspect-bundle.md"
+  },
+  {
+    "form": "md_link",
+    "id": "76",
+    "kind": "pull",
+    "line": 9,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f57-credential-repo-create-75.md"
+  },
+  {
+    "form": "md_link",
+    "id": "79",
+    "kind": "pull",
+    "line": 27,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "form": "md_link",
+    "id": "79",
+    "kind": "pull",
+    "line": 27,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "form": "md_link",
+    "id": "79",
+    "kind": "pull",
+    "line": 35,
+    "repository": "wcyws/xui",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "form": "md_link",
+    "id": "82",
+    "kind": "pull",
+    "line": 9,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f58-credential-repo-get-81.md"
+  },
+  {
+    "form": "plain_url",
+    "id": "85",
+    "kind": "pull",
+    "line": 83,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f04-resolve-auth-84.md"
+  },
+  {
+    "form": "md_link",
+    "id": "88",
+    "kind": "pull",
+    "line": 70,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f05-mask-credential-87.md"
+  },
+  {
+    "form": "md_link",
+    "id": "90",
+    "kind": "pull",
+    "line": 94,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f08-get-credential-89.md"
+  },
+  {
+    "form": "md_link",
+    "id": "93",
+    "kind": "pull",
+    "line": 6,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c02-f73-get-credential-92.md"
+  },
+  {
+    "form": "md_link",
+    "id": "95",
+    "kind": "pull",
+    "line": 10,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c01-f60-list-94.md"
+  },
+  {
+    "form": "md_link",
+    "id": "96",
+    "kind": "pull",
+    "line": 78,
+    "repository": "wcyws/xui",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md"
+  },
+  {
+    "form": "md_link",
+    "id": "98",
+    "kind": "pull",
+    "line": 57,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "form": "md_link",
+    "id": "98",
+    "kind": "pull",
+    "line": 114,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "form": "md_link",
+    "id": "98",
+    "kind": "pull",
+    "line": 114,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "form": "md_link",
+    "id": "98",
+    "kind": "pull",
+    "line": 114,
+    "repository": "wcyws/xui",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  }
+]
