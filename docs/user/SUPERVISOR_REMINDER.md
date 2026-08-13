@@ -67,6 +67,12 @@ ownership、migration、共享 contract 与合并顺序；无 Active PM/Worker�
 host-key trust 与 pool/context/lifecycle 合同阻塞，C22-F02/F01、NodeSnapshot DAG、C00-F05
 与用户可访问 REST/process 仍未闭环。
 
+Zcode 五链 intake 已完成正式 Reviewer 审核：PM11 repository slice PASS；PM04 因 Client
+受控删除/Binding inbound 关联、PM17 因 Save 返回态与 revision 归属、PM15 因缺
+TemplateVersion append、PM12 因 Cloudflare token 明文存取/list projection 与 event contract
+不符而 RED。五链合成编译/测试/vet 通过，但 3001–3010 未接入 production migration
+composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE_STACKS.md`。
+
 ## 新增执行红线
 
 - 用户的重要新增和纠正必须由 Supervisor 在同一轮同步到完整对话、本摘要和真实状态，严禁依赖短期会话记忆。
