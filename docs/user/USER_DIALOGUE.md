@@ -1102,3 +1102,16 @@ freeze、fresh main/GitHub/Session/worktree 核对与最小 merged-main 验证�
 启动提示词实际交给用户并停止。下一 Supervisor 由用户创建，先 live 验收，再以新的正式 PM02
 Recovery Session 恢复 C02-F09；Recovery PM 管理新的 Worker（如需要），旧 systemError Worker
 不得被恢复、联系或验收。本阶段继续完全不管 Zcode。
+
+## 2026-08-13 Zcode 独立线、固定口令与最大有效库存
+
+用户重新划分当前职责：Codex 主线由另一位 Supervisor 处理；本线只负责 Zcode 独立 sidecar，
+不得介入、验收或调度当前 Codex PM/Worker/产品主线。用户要求以后每次只输入同一句固定提示词，
+Zcode 就能自行读取协议和 GitHub mailbox，先处理原 PR 返修，再连续清空全部 ready 任务，不再由
+用户转贴逐 Issue prompt。
+
+用户进一步纠正数量目标：此前每批约 8–15 项不是上限；应在不改变任何既有红线的前提下，按实际
+可拆边界把当前所有真实有用、低推理、非关键、互不 gating 的任务全部给满，能给多少给多少。
+不得为了数量重复拆分同一产物、制造 busywork，或放宽 schema、migration/composition、共享
+contract、production provider、架构裁决、主链前置和 critical-path 禁区。固定口令为
+`Zcode：开始工作。`，完整含义只由 `docs/core/ZCODE_COLLABORATION.md` 和 live mailbox 定义。
