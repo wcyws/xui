@@ -5,7 +5,7 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
-- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service、PR #123 PM02 Update Credential HTTP handler、PR #156 PM02 DeleteCredential service、PR #162 PM02 Delete Credential HTTP handler、PR #166 PM00 BuildRouter、PR #173 PM00 BuildController、PR #179 PM02 NodeRepo.List、PR #185 PM03 SSH Dial 与 PR #294 PM03 per-node SSH connection eviction 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
+- 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service、PR #123 PM02 Update Credential HTTP handler、PR #156 PM02 DeleteCredential service、PR #162 PM02 Delete Credential HTTP handler、PR #166 PM00 BuildRouter、PR #173 PM00 BuildController、PR #179 PM02 NodeRepo.List、PR #185 PM03 SSH Dial、PR #294 PM03 per-node SSH connection eviction 与 PR #300 PM06 CreateTransport 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
   `TestRepositoryGet` PASS（`0.043s`）。
@@ -18,7 +18,9 @@
   `019ff9c9-39a8-7d50-99b9-e206fb92468a` 已完成 C05-F03 产品/closeout 交接，Worker Session
   `019ff9cd-1f6a-7a21-a3fd-3faa8e8e425f` 已由 PM 停止并归档；两个任务分支和 PM/Worker
   worktree 已安全回收，PM Session 也已归档；新 Supervisor 的 live 验收已确认这些 branch/Issue
-  均不构成 Active Role。
+  均不构成 Active Role。PM06 Session `019ff9f3-df98-7161-bc66-b2f4ca09ff46` 已完成
+  C14-F01 产品/closeout 并归档；Worker `019ff9f9-35f7-7923-8b94-4ea1abd75227` 已由 PM 验收、
+  归档和回收，无 Active Worker。
 - Active PM：无。PM03 tracking #269 保持长期开放，但不代表 Active PM。
 - Active Reviewer：无。
 - Active Worker：无。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与
@@ -27,6 +29,12 @@
   `8979f8e0952d31efb235650496152ed2114d66f2` 合入，Issue #270 closed；docs-only closeout PR #295
   已以 merge commit `bd63492bff9fed88463a941d4a8b941822988318` 合入。Supervisor merged-main
   `go test -count=1 ./internal/controller/sshtransport` PASS（`ok ... 0.208s`）。
+- Codex current latest accepted slice：PM06 `C14-F01 CreateTransport(kind)` 产品 PR #300 已以
+  merge commit `d8a09a0941d3c89d000d8ca519688ad3fcfcb3e4` 合入，Issue #299 closed；closeout PR
+  #301 已以 merge commit `05166a2a53d01ebda4cbf68d91d3410592823a80` 合入。Supervisor
+  merged-main `go test -count=1 ./internal/xraymodel/transport` PASS（`ok ... 0.002s`）。五种
+  canonical kind、唯一 typed settings arm、XHTTP auto 与 Hysteria v2/60 默认已落地；
+  C14-F02/F03、render、capabilities、C15/C16 与 C17 compiler 均未开始。PM tracking #298 open。
 - Zcode lifecycle：当前未启动；用户要求本阶段先不管 Zcode，不审核、不等待、不补充 Reserve，
   现有 Batch/Issues/PR 只保留冻结事实且不进入 Codex 当前执行链。GitHub mailbox control 为 Issue #260；
   常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。只有用户未来再次明确启用时，才恢复
@@ -157,9 +165,12 @@
 ## 下一步
 
 1. 新 Supervisor 已完成 live 移交验收并恢复 Active Delivery。当前先不管 Zcode，只启动一条
-   真实可实施的 Codex PM/Worker 主线：PM06 从现有代码、PM README、Function catalog 与权威
-   Xray Reference 核对 `C14-F01 CreateTransport(kind)`，确认没有新的 contract blocker 后交付
-   最小实现；不得机械沿用旧会话建议或扩张相邻 Transport/Compiler Function。C05-F03 已完成。
+   真实可实施的 Codex PM/Worker 主线。C14-F01 已完成；下一候选是由新的 PM06 Session 从
+   当前 `transport.Config`、Function catalog 与固定 Xray Reference 核对 `C14-F02
+   UpdateTransport(config, patch)` 的最小 patch 字段与同-kind更新边界。合同充分才启动 Worker；
+   若需要尚未定义的共享 IR、UI draft cache、render/validation contract 或产品方向，PM 精确上报
+   blocker，Supervisor 立即选择另一条非阻塞主线，不得发明 patch/schema 或扩张相邻 Function。
+   C05-F03 已完成。
    C05-F02 仍必须先由用户裁决首次 host-key
    enrollment 与 key/endpoint 变化后的 re-accept 规则；C05-F04 继续受 C05-F02 阻塞。PM09
    C22-F02/C22-F01 与 PM00 C00-F05 继续按 Issue #176 DAG 阻塞，durable requirements 尚不足以
