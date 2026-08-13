@@ -30,9 +30,12 @@ Zcode 杂活，必须留在 Codex 正式 Role 链。逻辑上的“并行”指�
 
 Codex 与 Zcode 不要求同时运行，也不要求 Zcode 常驻轮询。GitHub mailbox 是离线交接面：
 
-1. Codex 运行期间持续推进自己的主线，并另行准备一批不在 critical path、互不 gating 的 frozen Issues。
-2. 用户需要分流时只启动一次 Zcode 会话，使用本文末尾的固定启动语句；无需逐任务转贴 prompt。
-3. Zcode 读取 `zcode-ready` 队列，按真实依赖顺序连续完成该批，回写 PR/证据；队列为空或遇到只剩复杂/未冻结任务时停止。
+1. Codex 运行期间持续推进自己的主线，并另行准备不在 critical path、互不 gating 的 frozen Issues。
+   库存没有固定数量上限：每次启动前应发布当前能证明真实有用且合格的全部任务；不得把重复工作
+   强拆成多项、降低边界或制造 busywork 来增加数量。
+2. 用户需要分流时只启动一次 Zcode 会话，使用本文末尾的固定启动口令；无需逐任务转贴 prompt。
+3. Zcode 先处理所有 open + `zcode-review` 的原分支返修，再读取 `zcode-ready` 队列并按真实依赖
+   顺序连续完成，回写 PR/证据；任务数量不是停止条件。
 4. 后续 Codex 会话从 `codex-review` 队列审核、返修或合并，再准备下一批。
 
 两边不会互等在线响应；Issue、PR、exact head 和状态回执是唯一交接事实。
@@ -58,14 +61,17 @@ zcode-ready -> zcode-claimed -> zcode-review -> codex-review -> done
 ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> blocked_by=<issue-or-none>
 ```
 
-Zcode 每次批次会话启动后查询 `repo:wcyws/xui is:issue is:open label:zcode-ready`，按
-Issue 更新时间和无依赖优先级领取；领取时先把标签改为 `zcode-claimed` 并发出状态行。
+Zcode 每次批次会话启动后先查询 `repo:wcyws/xui is:issue is:open label:zcode-review`，在原
+Issue/PR/branch 完成全部 Codex findings 并重新回到 `codex-review`；随后查询
+`repo:wcyws/xui is:issue is:open label:zcode-ready`，按无依赖优先、Issue 更新时间领取。
+领取时先把标签改为 `zcode-claimed` 并发出状态行。
 同一 Function 只允许一个 claim。完成自身 review 后改为 `codex-review` 并回写 PR、exact
 head、路径、验证和遗留项。Codex 在不暂停主线的前提下择机从 `codex-review` 队列取件；finding 继续写原 PR/Issue，
 Zcode 在原分支返修，不新开“修复版”分支。
 
 Zcode 不需要在 Codex 运行时在线，也不需要自动唤醒。每次需要分流时，用户只发送一次固定
-启动语句让它清空已经准备好的批次；任务内容、依赖、返修和验收全部通过 GitHub 完成。
+口令让它清空返修和 ready 队列；任务内容、依赖、返修和验收全部通过 GitHub 完成。只有 runtime
+not ready、队列清空，或只剩 blocker/Reserve 时才停止；单批任务很多或运行时间较长都不是停止理由。
 
 ## 并行与合并
 
@@ -113,15 +119,16 @@ PR 和历史提交，不能声称当前模型、权限、认证或依赖仍可�
 任一项无法确认时，本批状态为 `ZCODE_RUNTIME_NOT_READY`，不得 claim 产品任务，只在 Issue #260
 报告 blocker 后停止。历史 33 个 PR 仅证明过去曾可提交，不证明当前 runtime ready。
 
-## Zcode 固定启动语句
+## Zcode 固定启动口令
+
+用户每次只需原样发送下面这一句，不附带 Issue 列表，也不重复协议：
 
 ```text
-读取 wcyws/xui 的 GitHub Issue #260 和 main 上 docs/core/ZCODE_COLLABORATION.md。
-你是离线批次执行者，不与 Codex 同时运行。先完成协议规定的 Zcode runtime readiness 自验并
-回写 Issue #260；首次新批次先把 zcode/docs-mirror 的 zcode_docs 收敛成最小布局。通过后领取并
-连续完成所有 open + zcode-ready 任务；
-每项严格按 Issue 的 frozen base、允许路径、依赖和最小验证执行，在原 Issue/PR 回写标准
-ZCODE_STATUS。不要修改 main、docs 或 Codex 分支，不自行处理未标 zcode-ready、复杂推理、
-未冻结 contract、主线前置、critical-path provider 或跨 PM 冲突任务。Codex 不会等待你的输出；
-队列清空或只剩 blocker 后更新批次总结并停止。
+Zcode：开始工作。
 ```
+
+该口令的固定语义由本协议定义，而不是由用户当轮补充：读取 Issue #260、本协议和 live mailbox；
+完成 runtime readiness；先清空全部 `zcode-review` 返修，再连续清空全部 `zcode-ready`；每项严格按
+frozen base、允许路径、依赖和最小验证在原 Issue/PR 回写 `ZCODE_STATUS`。不得修改 `main`、
+`docs/**`、Codex 分支或领取 Reserve/unlabeled/复杂推理/未冻结 contract/主线前置任务。完成时更新
+批次总结；只有 readiness 失败、队列清空或只剩 blocker/Reserve 才停止。
