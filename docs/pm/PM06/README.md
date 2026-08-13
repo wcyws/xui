@@ -91,12 +91,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 状态：C14-F01 与 C15-F06 已合入 `main`；C14-F03 已在唯一 Worker 分支完成实现与 focused verification，Ready PR [#338](https://github.com/wcyws/xui/pull/338) 保持未合并待审阅
 - 当前任务：C14-F03 `ValidateTransport(kind, config)`；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 与 Function Issue [#337](https://github.com/wcyws/xui/issues/337) 保持开放且不启动下一 Function，C15-F06 Function Issue [#305](https://github.com/wcyws/xui/issues/305) 已关闭
 - PM Session：`019ffb7b-b057-7e43-bd17-9e9e55610e5b`
-- 当前 main / Worker 分支：`origin/main@f6f51dc66ed19dd08b32d64231741a7752e895d3`；`codex/worker-c14-f03-validate-transport-337`；Ready PR [#338](https://github.com/wcyws/xui/pull/338)
+- 当前 main / Worker 分支：`origin/main@02890a4d08721ce7aa4ccb42d940522c26b31ac2`；`codex/worker-c14-f03-validate-transport-337`；Ready PR [#338](https://github.com/wcyws/xui/pull/338)
 - Active Worker：C14-F03，Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee`（`gpt-5.6-luna` / `max`），独立 worktree `/home/wcyws/.codex/worktrees/ca0f/xui`，实现 commit `60e9cbc`
 - Worker startup acceptance：`status=active`（independently visible/resumable）；`uid=1001(wcyws)`；`HOME=/home/wcyws`；`CODEX_HOME=/home/wcyws/.codex`；`filesystem=unrestricted`；`sandbox=danger-full-access`；`approval=never`；`access=full`；`cwd=/home/wcyws/.codex/worktrees/ca0f/xui`；GitHub `account=wcyws active`、HTTPS、`gist/read:org/repo`。
 - C14-F03 交接：provider 为 package-owned C14-F01 `Kind` / `Config` 与 Raw/XHTTP/WS/GRPC/Hysteria arms/defaults；唯一 direct callers 为 C14-F04..F08，direct callee none；纯内存稳定 `ValidationReport`，不调用 IR/renderer/外部状态。
-- C14-F03 fixed-head review：旧 head `f44a1b8ee61138d648dac06f47c88cb916341879` 的 PM 结论为 Spec 0 findings；Standards 2 个 P2 documentation findings；product code、minimality、smells otherwise clean。本轮仅修正文档，等待 PM 对新 fixed head 复审。
+- C14-F03 terminal PM fixed-head review：在 head `8dc8b40515414cf511d4de59a0c549f28cc1c463`，Standards 0 findings、Spec 0 findings；旧 head 的 2 个 P2 documentation findings 均已修复；product code/tests unchanged。
+- C14-F03 fresh compatibility：fresh `git fetch origin` 后 live `origin/main@02890a4d08721ce7aa4ccb42d940522c26b31ac2` 与 PR head 兼容；PR #338 live state 为 `CLEAN / MERGEABLE`。
 - C14-F03 证明：`go test -count=1 ./internal/xraymodel/transport` PASS；touched Go `gofmt -l` 与 `git diff --check` 无输出。
+- C14-F03 路径/变更边界：四个 allowed paths 为 `internal/xraymodel/transport/validation.go`、`internal/xraymodel/transport/validation_test.go`、`docs/pm/PM06/README.md`、`docs/pm/PM06/workers/c14-f03-validate-transport-337.md`；本轮仅同步文档，产品代码/tests unchanged。
 - C14-F03 限制：XMUX 留给 C16；不扩 C14-F01 types，不做 aliases/额外字段/full/final compatibility、full suite、coverage 或 exact-Xray config tests；无产品代码 blocker/debt。
 - 已完成能力：C14-F01 package-owned transport constructor；C15-F06 无状态 `GenerateRealityShortID()` 使用 `crypto/rand.Reader` exact read 8 bytes 并返回 16-char lowercase hex，随机源失败返回空串与原 error
 - 阻塞/待协作：无

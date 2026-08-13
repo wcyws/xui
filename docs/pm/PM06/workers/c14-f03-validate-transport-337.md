@@ -69,10 +69,11 @@ C14-F02 patch/set/clear/kind-switch；C14-F04..F09；C15/C16/C17；PM05 IR；sec
 - Implementation commit：`60e9cbc`（`feat(pm06): implement transport validation`）。最终发布 head 以本分支推送后的 tip 与 PR 记录为准。
 - Changed paths：`internal/xraymodel/transport/validation.go`、`internal/xraymodel/transport/validation_test.go`、`docs/pm/PM06/README.md`、本 Worker note；未触及其他路径。
 - Focused proof：`go test -count=1 ./internal/xraymodel/transport` PASS；touched Go `gofmt -l` 无输出；`git diff --check` 无输出。
-- PM fixed-head review：在旧 head `f44a1b8ee61138d648dac06f47c88cb916341879`，Spec 为 0 findings；Standards 为 2 个 P2 documentation findings；product code、minimality、smells otherwise clean。以下 docs-only amendment 针对这 2 个文档 findings；等待 PM 对新 fixed head 复审，不把 Worker 自审写作 PM Standards acceptance。
-- Spec：PM fixed-head review 为 0 findings；所有 C14-F01 constructor results clean；结构 findings、精确 XHTTP mode 集合、Hysteria 版本/timeout 边界、code/path 排序均有 focused tests。
+- Terminal PM fixed-head review：在 `8dc8b40515414cf511d4de59a0c549f28cc1c463`，Standards 0 findings、Spec 0 findings；旧 fixed head 的 2 个 P2 documentation findings 均已修复；product code/tests unchanged。该结论由 PM 提供，不是 Worker 自审替代。
+- Fresh compatibility：本轮 fresh `git fetch origin` 后 live `origin/main@02890a4d08721ce7aa4ccb42d940522c26b31ac2`；当前分支/PR head `8dc8b40515414cf511d4de59a0c549f28cc1c463` 与新 main 兼容，PR live state 为 `CLEAN / MERGEABLE`。
+- Spec proof：PM terminal fixed-head review 为 0 findings；所有 C14-F01 constructor results clean；结构 findings、精确 XHTTP mode 集合、Hysteria 版本/timeout 边界、code/path 排序均有 focused tests。
 - Provider/callers：`Kind` / `Config` 与五个 settings arms/defaults 来自 C14-F01；C14-F04、F05、F06、F07、F08 是唯一声明的 direct callers；本实现没有 product direct callee、没有 renderer/IR/外部副作用。
 - Lifecycle：`ValidateTransport` 是纯内存、只读输入、返回稳定 `ValidationReport`；Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 在唯一分支完成，无 replacement session/branch；PM Session `019ffb7b-b057-7e43-bd17-9e9e55610e5b`。
 - Known limits/debt：XMUX 不可由当前 C14-F01 `Config` 表达，留给 C16；不包含 aliases/case normalization、C14-F01 之外字段、Xray JSON renderer、full/final compatibility、full suite、coverage 或 exact-Xray config tests。
-- Blocker/debt：无产品 ownership blocker；本轮仅修复 PM 指出的 2 个 P2 documentation findings，产品代码不变；PM 新 fixed-head 复审 pending。
+- Blocker/debt：无产品 ownership blocker；产品代码/tests unchanged，无新增 debt。
 - Delivery：唯一 Ready（非 draft）、unmerged PR 已创建：[PR #338](https://github.com/wcyws/xui/pull/338)。标题为 `[PM06][C14-F03] Implement ValidateTransport(kind, config)`，正文包含 `Closes #337`、`Refs #298`、final head、changed paths、tests、known limits 与 debt；本次文档 closeout 不改变产品代码。
