@@ -5,6 +5,16 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
+- **NEW SUPERVISOR LIVE GATE（2026-08-13）**：当前正式 Supervisor Session
+  `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` 已完成 fresh/live gate并判定 GREEN；使用当前 Linux 用户
+  `wcyws` 自己的 HOME/CODEX_HOME/Codex/GitHub/token 状态与 full access。fresh fetch 后主 worktree
+  clean 且 `HEAD == main == origin/main == 7c05d38bc69fc5c30bdf2370bc59b2f4db46b04e`；PR
+  #328/#334/#338/#378/#379 merged，Issue #320/#337 closed；PM00、PM06 与对应 Worker正式 Sessions
+  均 `notLoaded`，其已知 worktrees 与本地/远端任务 branches均已回收；Node composition 与 transport
+  focused tests fresh PASS。有界 dependency review 无跨 PM ownership/共享契约冲突，因此不创建
+  Reviewer；唯一下一候选为 PM06 `C14-F05` preflight，只允许在当前 C14-F01 typed XHTTP surface上
+  真实消费 C14-F03并形成 compiler renderer。若 side/signature 或当前可表达字段不足，PM必须不创建
+  Worker并返回 blocker。当前完全不读取、枚举、审核、等待、修改、归因或回收 Zcode。
 - **ACTIVE DELIVERY（2026-08-13，Node create composition 与 transport validation 已完成）**：当前正式
   Supervisor Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已完成 handoff live gate，并以
   单条 PM00/Worker 链交付 `C02-F01 + C00-F04` correction。产品 PR #328 accepted head
@@ -208,12 +218,15 @@
 
 ## 下一步
 
-1. 当前 ACTIVE DELIVERY，本 Codex 链无 Active Reviewer、PM 或 Worker。Node create 已完成
+1. 当前 ACTIVE DELIVERY，本 Codex 链仅新 Supervisor
+   `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` active，无 Active Reviewer、PM 或 Worker。Node create 已完成
    `BuildController -> real Node repository/NodeCreator -> Services -> BuildRouter -> C02-F09` 内部
    composition；C14-F03 transport validation 也已完成并为 C14-F04..F08 提供真实 provider。下一步只做
-   一次有界 live dependency review，从当前代码、PM README、GitHub 与
-   active dependency graph 选择一条能推进可运行主链、且不依赖现有产品裁决缺口的最小 Function/
-   slice。若 ownership/共享契约真实冲突才创建临时 Reviewer；结论后立即归档。C00-F05/cmd/process
+   有界 live dependency review 已完成：没有 ownership/共享契约冲突，不创建 Reviewer；排除仍被
+   lifecycle/polling DAG 阻塞的 C00-F05，以及当前 typed config 缺合同字段、会迫使 type 扩张或空
+   renderer 的 C14-F04/F06/F07/F08。下一正式 PM06 只 preflight `C14-F05`：验证能否仅凭现有
+   XHTTP `Mode`、C14-F03 和 exact bundled Xray 形成诚实的最小 renderer slice；若不能，PM不创建
+   Worker并返回 blocker。C00-F05/cmd/process
    仍受真实 lifecycle/polling 依赖阻塞，不得因 router 已接线就提前吞并 process 或声称用户可达 REST。
    当前继续完全不管 Zcode。
    C14-F01、C14-F03 与 C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
