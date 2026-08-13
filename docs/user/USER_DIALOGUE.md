@@ -1120,6 +1120,24 @@ contract、production provider、架构裁决、主链前置和 critical-path �
 Issue #260、`zcode-review` 与 `zcode-ready` 两条精确查询及先返修后新任务的顺序。提示仍保持每次
 完全相同且不列逐任务 Issue，但必须足够自定位、可直接执行，不依赖 Zcode 猜测上下文。
 
+## 2026-08-14 Zcode 弱模型角色隔离与治理完善
+
+用户明确本线 Supervisor 只负责 Zcode；Codex 已由另一位 Supervisor 接管，不得介入。Zcode 没有
+Codex 式模型区分且不能跨 Session 延续，只承接低复杂度简单任务，因此需要一套较少但完整的
+Zcode-only 角色划分，用 subagent实现上下文隔离、防漂移与高并发，并且不得写入 Codex 工作环境、
+正式 Role/Session 或对应规则。
+
+执行解释：一次 Zcode 批次只有父会话 Batch Controller、每任务全新 Task Worker subagent、每个
+fixed head全新只读Task Checker subagent。Controller只管理readiness、队列、冲突矩阵、claim、状态和
+交接；Worker一人一Issue/branch/worktree；Checker与Worker分离并按Standards/Spec复核。任务之间不得
+复用subagent或共享worktree；只有路径、合同、依赖和Git生命周期完全无交集才并发。详细准则只放
+`zcode/docs-mirror:zcode_docs/WORKING_RULES.md`，main只保留交互协议与固定prompt。
+
+用户同时要求按弱模型标准补全固定prompt、Zcode文档、Issue和合作规范，并检查项目红线、职责、
+停止条件、交接与主文档一致性。Zcode仍严格非critical-path、非前置、低复杂度；禁止schema、
+migration/composition、共享contract、production provider/consumer前置、架构/ownership裁决；保持
+最小实现/验证和最低功能安全边界，不建立第二产品事实源。库存无固定数量目标，不能制造busywork。
+
 ## 2026-08-13 新正式 Supervisor fresh/live 接手与当前执行边界
 
 用户创建新的正式 Supervisor Session `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5`，固定使用

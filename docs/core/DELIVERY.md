@@ -23,7 +23,7 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 | Worker | `gpt-5.6-luna` | `max` | 所属 PM |
 
 - 本表仅适用于 XUI；后续模型升级必须由用户明确通知。
-- Zcode 外部分流仅是截至 2026-08-07 的历史执行方式。用户已于 2026-08-08 明确停止 Zcode 参与；除非用户再次明确启用，不得新建 Zcode 任务。
+- 本表与本节只适用于 Codex 正式 Role。Zcode 已由用户重新启用为独立、非阻塞 sidecar；它不使用本表的模型/Session/Role 体系，专属边界只见 `ZCODE_COLLABORATION.md`。2026-08-08 的停止决定保留为历史，已被 2026-08-13/14 的重新启用取代。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。

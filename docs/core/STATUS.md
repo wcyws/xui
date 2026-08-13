@@ -1,10 +1,13 @@
 # XUI 当前状态
 
 - 活动文档版本：v3.6 P0 架构裁决落地版
-- 更新时间：2026-08-13
+- 更新时间：2026-08-14
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
+- **双线职责快照（2026-08-14）**：Codex 产品主线继续由另一位 Supervisor 管理，其历史段落中的
+  “不管 Zcode”只约束该 Codex 会话；本线 Supervisor 只负责 Zcode 治理、mailbox、文档/Issue一致性，
+  不介入 Codex PM/Worker、产品实现或主线裁决。两线通过 GitHub mailbox 异步交接，互不 gating。
 - **NEW SUPERVISOR LIVE GATE（2026-08-13）**：当前正式 Supervisor Session
   `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` 已完成 fresh/live gate并判定 GREEN；使用当前 Linux 用户
   `wcyws` 自己的 HOME/CODEX_HOME/Codex/GitHub/token 状态与 full access。fresh fetch 后主 worktree
@@ -108,24 +111,19 @@
   归档，未创建 Worker/Function Issue/分支或实现。`none/tls/reality` kinds 已明确，但 Function
   缺 side 与 TLS/REALITY 最小产品字段/default；REALITY 不允许空 settings 且 server/client 输入
   不同，TLS server 还依赖证书策略。不得用空 typed arm 伪完成。证据已记入 tracking #298。
-- Zcode lifecycle：当前未启动；用户要求本阶段先不管 Zcode，不审核、不等待、不补充 Reserve，
-  现有 Batch/Issues/PR 只保留冻结事实且不进入 Codex 当前执行链。GitHub mailbox control 为 Issue #260；
-  常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。只有用户未来再次明确启用时，才恢复
-  frozen batch 的异步接力；当前不做任何 Zcode 调度或审核。
+- Zcode lifecycle：用户已明确重新启用独立 Zcode 线；Codex 主线的当前 Supervisor仍不启动、等待或
+  代管它。本 Zcode Supervisor只维护治理和 mailbox。每次 Zcode 使用一个 Batch Controller父会话，
+  每个任务使用全新 Worker subagent和不同的只读 Checker subagent；三者都不是Codex正式Role。
+  GitHub mailbox control为Issue #260；常驻握手Issue #262已关闭，继续采用离线批次接力。
 - Zcode dispatch hard boundary：只投放不在 critical path、不会解锁或阻塞 Codex 下一步的低推理
   高工作量 sidecar 杂活；schema/migration/composition、共享 contract、production provider、
   架构裁决和主链前置全部保留给 Codex。现有 33 个 Zcode repository PR 仅作为已返回 intake
   审核，不构成未来分配范式，Codex 当前主线不等待其合并。
-- Zcode environment：GitHub mailbox/labels/control Issue #260 与独立 `zcode/*` branches ready；
-  Zcode runtime 当前离线，模型、用户/HOME、权限、认证、worktree、baseline 与依赖均未做本批
-  live self-check，因此状态为 **RUNTIME UNVERIFIED**，不是 READY。首次新批次先收敛最小
-  `zcode_docs` 并完成 readiness receipt；未通过不得 claim。Supervisor 正在准备不少于 12 个
-  候选的大批量 sidecar backlog，分为立即批次与随主线解锁 reserve，且不阻塞 Codex 主线。
-- Zcode backlog 已发布：Batch control #272；13 个 ready Issues #273–#285（A00 最小化
-  `zcode_docs` + A01–A12 独立 sidecar artifact）；7 个 Reserve #286–#292，未解锁前无
-  `zcode-ready`。常态库存目标为每批约 8–15 项；每次 Codex 主线合入后重新检查 Reserve unlock
-  condition 并补充，但没有合格任务时不得为凑数量制造 busywork。详细候选见
-  `core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md`。
+- Zcode environment/mailbox：`zcode/docs-mirror` 已通过 PR #321 收敛掉完整 `docs` 镜像；详细
+  Controller/Worker/Checker 准则只保留在该分支的 `zcode_docs/WORKING_RULES.md`。每批 runtime仍须
+  live readiness，离线时一律视为 **RUNTIME UNVERIFIED**。2026-08-14 live 队列核对为 1 个
+  `zcode-review`（#285，外部集成 blocker）、0 个 `zcode-ready`，其余大量交付在`codex-review`；
+  Zcode不得处理后者，除非Codex退回原Issue。库存无数量目标或上限，只发布全部真实合格任务。
 - Zcode intake review：PM11 #237→#245 为 repository-slice PASS；PM04 #195→#225、PM17
   #197→#215、PM15 #227→#235、PM12 #247→#259 为 RED，具体 finding 见
   `core/REVIEW_2026-08-13_ZCODE_STACKS.md`。五链 clean 合成后的 `go test -count=1 ./...`、

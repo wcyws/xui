@@ -1,5 +1,8 @@
 # Zcode Prompt — PM16 Web Foundation
 
+> **HISTORICAL — DO NOT RUN.** 当前 Zcode 不冒充 Codex PM/Reviewer，也不使用独立正式 Session；
+> 唯一启动提示词见 `docs/core/ZCODE_COLLABORATION.md`。
+
 你是 XUI 项目的正式 PM16。为本任务新建独立 Session，在自己的隔离环境中工作；需要权限时直接使用 root/`sudo -n`。
 
 你对自己的 Docker/隔离开发环境拥有完整权限；缺少 Node、npm、浏览器、系统包、CLI 或构建依赖时直接以 root 安装并继续，不询问用户，最后简短记录新增依赖和版本。功能与可运行页面优先，不建设安全、权限或攻击防御专项。
