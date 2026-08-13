@@ -9,11 +9,15 @@
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
   `TestRepositoryGet` PASS（`0.043s`）。
-- Role lifecycle：**GREEN / only Supervisor active; no Active Reviewer/PM/Worker**。当前
-  Supervisor 为 `019ff93c-7ba6-71f3-9b8a-3afa1a46153a`。Zcode stacks Reviewer Session
-  `019ff944-ab6a-7160-b846-a38fa249c3a5` 已完成并待归档；正式活动总数 1。
+- Role lifecycle：**GREEN / one Active Reviewer; no Active PM/Worker**。当前 Supervisor 为
+  `019ff93c-7ba6-71f3-9b8a-3afa1a46153a`。Zcode stacks Reviewer Session
+  `019ff944-ab6a-7160-b846-a38fa249c3a5` 已完成并归档；C05-F02 mainline contract Reviewer
+  Session `019ff952-2602-7110-a613-488667159ae8` 独立可见、可恢复、状态 `active`，并已通过
+  root/HOME/cwd/worktree/`main=16b4057`/GitHub 完全访问启动验收。正式活动总数 2。
 - Active PM：无。C05-F01 PM03 已完成 PR #185/#186、归档其 Worker并由 Supervisor归档。
-- Active Reviewer：无。
+- Active Reviewer：C05-F02 production host-key trust 与 pool/context/lifecycle contract 收敛；
+  Session `019ff952-2602-7110-a613-488667159ae8`。该 Codex 主线任务不读取、不依赖、不等待
+  任何 Zcode PR。
 - Active Worker：无。C05-F01 Worker 已由 PM03归档，其worktree已回收。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与 `eb3c557920e4f686e68550f7567b78eca865d0a2` 继续作为历史证据保留，不代表Active/WIP；无证明不得删除。
 - Zcode lifecycle：当前未启动且不应与 Codex 同时运行。GitHub mailbox control 为 Issue #260；
   常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。后续由 Codex 准备 frozen batch，用户
