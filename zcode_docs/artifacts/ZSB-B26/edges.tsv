@@ -168,10 +168,10 @@ node_modules/vite	vite	postcss	^8.4.43	dependencies	node_modules/postcss	8.5.26
 node_modules/vite	vite	rollup	^4.20.0	dependencies	node_modules/rollup	4.62.4
 node_modules/vite	vite	fsevents	~2.3.3	optionalDependencies	node_modules/fsevents	2.3.3
 node_modules/vite	vite	@types/node	^18.0.0 || >=20.0.0	peerDependencies	node_modules/@types/node	22.20.1
-node_modules/vite	vite	less	*	peerDependencies		
-node_modules/vite	vite	lightningcss	^1.21.0	peerDependencies		
-node_modules/vite	vite	sass	*	peerDependencies		
-node_modules/vite	vite	sass-embedded	*	peerDependencies		
-node_modules/vite	vite	stylus	*	peerDependencies		
-node_modules/vite	vite	sugarss	*	peerDependencies		
-node_modules/vite	vite	terser	^5.4.0	peerDependencies		
+node_modules/vite	vite	less	*	peerDependencies
+node_modules/vite	vite	lightningcss	^1.21.0	peerDependencies
+node_modules/vite	vite	sass	*	peerDependencies
+node_modules/vite	vite	sass-embedded	*	peerDependencies
+node_modules/vite	vite	stylus	*	peerDependencies
+node_modules/vite	vite	sugarss	*	peerDependencies
+node_modules/vite	vite	terser	^5.4.0	peerDependencies

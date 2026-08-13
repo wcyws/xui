@@ -177,6 +177,11 @@ def main() -> int:
                 "null resolved_path. No audit/licensing/vulnerability work.",
     }
 
+    def _tsv(*cells) -> str:
+        # Never emit trailing whitespace: join fields, then strip trailing
+        # tabs/spaces so empty trailing fields do not leave a dangling tab.
+        return "\t".join("" if c is None else str(c) for c in cells).rstrip(" \t")
+
     os.makedirs(ns.out, exist_ok=True)
     for name, obj in [("nodes.json", nodes), ("edges.json", edges),
                       ("summary.json", summary)]:
@@ -184,22 +189,23 @@ def main() -> int:
             json.dump(obj, fh, ensure_ascii=False, indent=2, sort_keys=True)
             fh.write("\n")
     with open(os.path.join(ns.out, "nodes.tsv"), "w", encoding="utf-8") as fh:
-        fh.write("path\tname\tversion\tdev\toptional\tdepth\tresolved\tintegrity\n")
+        fh.write(_tsv("path", "name", "version", "dev", "optional", "depth",
+                      "resolved", "integrity") + "\n")
         for n in nodes:
-            fh.write("\t".join(str(x) for x in [
+            fh.write(_tsv(
                 n["path"], n["name"], n.get("version") or "",
                 str(n["dev"]).lower(), str(n["optional"]).lower(), n["depth"],
                 n.get("resolved") or "", n.get("integrity") or "",
-            ]) + "\n")
+            ) + "\n")
     with open(os.path.join(ns.out, "edges.tsv"), "w", encoding="utf-8") as fh:
-        fh.write("from_path\tfrom_name\tdep_name\trequested_range\tdep_type\t"
-                 "resolved_path\tresolved_version\n")
+        fh.write(_tsv("from_path", "from_name", "dep_name", "requested_range",
+                      "dep_type", "resolved_path", "resolved_version") + "\n")
         for e in edges:
-            fh.write("\t".join(str(x) for x in [
+            fh.write(_tsv(
                 e["from_path"], e["from_name"], e["dep_name"],
                 e["requested_range"], e["dep_type"],
                 e["resolved_path"] or "", e["resolved_version"] or "",
-            ]) + "\n")
+            ) + "\n")
 
     hashes = {}
     for name in ["nodes.json", "edges.json", "nodes.tsv", "edges.tsv", "summary.json"]:

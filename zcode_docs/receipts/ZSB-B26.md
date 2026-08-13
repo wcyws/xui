@@ -26,8 +26,8 @@ vulnerability work.
 ## Artifacts
 | nodes.json | `bcc7779ace76972497a379bdf9fa23da82b69a244fbd92b1012a5678a06398f1` |
 | edges.json | `5d8c544a6fe2f989a201b71d72a57cefc3635e182d5be2b48fa54a431fdc505d` |
-| nodes.tsv | `b8dfb6f730972063874c7915bd488e9a2ed695325226d2bbf92a69a6bbbae783` |
-| edges.tsv | `52deee1d03fa068a4def3bab61fe284f7ed0191d604513dc2e86a6f12a3e3764` |
+| nodes.tsv | `c80397596054e4ccbd94ba0c73f6876019cd2b667facf5accb806ba2c345a189` |
+| edges.tsv | `cfeef51765a51cefbf8e65e05063b3972a6de2b68127e8045fbdcfaf6f33807e` |
 | summary.json | `c8a7dbf296f422cf39bd971f99fa401046b46723e20e1976123fc146db7fd58a` |
 
 ## Minimum proof
