@@ -1,0 +1,356 @@
+# ZSB-B07 file last-touch provenance
+# source_base=f6f51dc66ed19dd08b32d64231741a7752e895d3
+# generator=zcode_docs/tools/ZSB-B07/generate.py
+# method=git log -1 --format=%%H/%%aI/%%cI/%%s <source_base> -- <path> (anchored at source base)
+# columns=path	commit_sha	author_date	commit_date	subject
+.github/ISSUE_TEMPLATE/config.yml	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+.github/ISSUE_TEMPLATE/function-task.yml	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+.github/ISSUE_TEMPLATE/pm-tracking.yml	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+.github/pull_request_template.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+.gitignore	db1550126cb008ccfd11a1682f22fb0417dd1807	2026-08-07T23:12:33+08:00	2026-08-07T23:12:33+08:00	define branch lifecycle and cleanup rules
+cmd/xnode/bootstrap.go	7c14d93310f1679c993c2176cea0834df83becd2	2026-08-09T00:52:28+08:00	2026-08-09T00:52:28+08:00	fix(pm01): close N00-F01 review gaps
+cmd/xnode/cli_test.go	7c14d93310f1679c993c2176cea0834df83becd2	2026-08-09T00:52:28+08:00	2026-08-09T00:52:28+08:00	fix(pm01): close N00-F01 review gaps
+cmd/xnode/version.go	77bacca82d73b2db0921188d99d53ea31578aadd	2026-08-09T00:33:44+08:00	2026-08-09T00:33:44+08:00	feat(pm01): complete N00-F01 state identity lifecycle
+docs/README.md	dad1b233e40e7fadc8e6c12f32b2331180864c77	2026-08-13T14:28:23+08:00	2026-08-13T14:30:18+08:00	docs(reviewer): prepare zcode sidecar backlog
+docs/archive/README.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/catalog/active_call_edges.csv	2e956980da13b6857954322178b62891ecc72569	2026-08-11T19:21:23+08:00	2026-08-11T19:21:23+08:00	docs: freeze C05-F02 dependency seams
+docs/catalog/active_function_ownership.csv	8d075f899fcd61cb307e787203bb7af9235ab756	2026-08-11T19:23:48+08:00	2026-08-11T19:23:48+08:00	docs: preserve unrelated catalog line ending
+docs/catalog/active_module_map.yaml	d22481c19fc47eabeb215be87c8b04c70a7ac7b8	2026-08-07T21:21:42+08:00	2026-08-07T21:29:22+08:00	resolve p0 catalog and bundle boundaries
+docs/catalog/reference_manifest.yaml	82734536b87e343fd7306f439da8048aadd3b5dc	2026-08-08T14:03:23+08:00	2026-08-08T14:03:23+08:00	docs: select Wave 2 controller migration slice
+docs/catalog/source_planning_v2.0.sha256	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/core/ARCHITECTURE.md	0939d1a800945316004db4c50f9b301b7cd6bb1f	2026-08-11T09:38:34+08:00	2026-08-11T09:38:34+08:00	docs: strengthen delivery and anti-drift rules
+docs/core/DELIVERY.md	3d534750c3719e079338facbf174ce57a704846b	2026-08-11T12:12:39+08:00	2026-08-11T12:12:39+08:00	docs: define formal role lifecycle truth
+docs/core/GITHUB.md	3d534750c3719e079338facbf174ce57a704846b	2026-08-11T12:12:39+08:00	2026-08-11T12:12:39+08:00	docs: define formal role lifecycle truth
+docs/core/PRODUCT.md	0939d1a800945316004db4c50f9b301b7cd6bb1f	2026-08-11T09:38:34+08:00	2026-08-11T09:38:34+08:00	docs: strengthen delivery and anti-drift rules
+docs/core/READINESS.md	d22481c19fc47eabeb215be87c8b04c70a7ac7b8	2026-08-07T21:21:42+08:00	2026-08-07T21:29:22+08:00	resolve p0 catalog and bundle boundaries
+docs/core/REFERENCES.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/core/REVIEW_2026-08-07.md	d22481c19fc47eabeb215be87c8b04c70a7ac7b8	2026-08-07T21:21:42+08:00	2026-08-07T21:29:22+08:00	resolve p0 catalog and bundle boundaries
+docs/core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md	82734536b87e343fd7306f439da8048aadd3b5dc	2026-08-08T14:03:23+08:00	2026-08-08T14:03:23+08:00	docs: select Wave 2 controller migration slice
+docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F01.md	b51d5c23577cd2d265ca58bb51d7d50672b4db04	2026-08-08T20:52:42+08:00	2026-08-08T20:52:42+08:00	docs: select N03-F01 as next Wave 2 slice
+docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F05.md	7828960caede2453146e497bde72f405657ea540	2026-08-08T23:26:14+08:00	2026-08-08T23:26:14+08:00	docs(review): freeze N03-F05 next slice
+docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N08_F02.md	d463a1246093c6de11c5a87abf73732c686a9cb7	2026-08-08T22:02:02+08:00	2026-08-08T22:02:02+08:00	docs(review): select bundle target validation
+docs/core/REVIEW_2026-08-09_ROLE_SESSION_CONVERGENCE.md	41a0aad66e64fbdfaa9445cf8e084f882e133619	2026-08-09T16:38:56+08:00	2026-08-09T16:38:56+08:00	docs: correct reviewer PR evidence
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C00_F03.md	136351b7d6ed54d1cd574fdb540c8fd49e50f344	2026-08-09T03:48:45+08:00	2026-08-09T03:48:45+08:00	docs: freeze C00-F03 migration composition
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md	e8f5b29499624d27fa582c26c213c1969c50c69e	2026-08-09T20:44:05+08:00	2026-08-09T20:44:05+08:00	docs(reviewer): link C01-F06 ready handoff
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F57.md	6a2de3f00b790755645c54823e12ee78f0b70a78	2026-08-09T02:36:24+08:00	2026-08-09T02:43:15+08:00	docs: freeze C01-F57 as next wave 2 slice
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F58.md	81dc7e22305ac69c71eaa9400c5ddf8554e2cba2	2026-08-09T04:52:53+08:00	2026-08-09T04:52:53+08:00	docs: select credential repository get slice
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F73.md	aeb310e11135bc325d7d53cc925ecfb100662c39	2026-08-09T10:22:21+08:00	2026-08-09T10:22:21+08:00	docs: satisfy standard diff check
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md	667803fa3018b805f5a31b77fd8422cf8be321e7	2026-08-09T19:42:22+08:00	2026-08-09T19:42:22+08:00	docs(reviewer): record C02-F74 ready handoff
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md	b89d6d45d8d8e66c32f31a401b383f8ee168d006	2026-08-09T17:28:29+08:00	2026-08-09T17:28:29+08:00	docs: preserve active PM02 routing
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md	323a9c0a46d899dc608764ca03e48825f04096e9	2026-08-09T19:05:08+08:00	2026-08-09T19:05:08+08:00	docs: link C04-F02 reviewer handoff
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F04.md	c9ed30a1173289c77c333b7951fcfca2bd87bdcb	2026-08-09T06:28:19+08:00	2026-08-09T06:28:19+08:00	docs: record final C04-F04 re-review
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F05.md	50dff895f283abf8ec9eac88a8fe46fda3a90397	2026-08-09T08:00:04+08:00	2026-08-09T08:00:04+08:00	docs: record C04-F05 boundary review
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md	6df9dfdab59a13797564b1281417082019d86f6f	2026-08-09T13:11:30+08:00	2026-08-09T13:11:30+08:00	docs: minimize C04-F09 catalog byte diff
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md	86102ad88fd88367ae1b5ecc8726bb6f894c5b6e	2026-08-09T00:12:20+08:00	2026-08-09T00:12:20+08:00	docs(review): align N00-F01 stage date
+docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md	6725b0f9c6987da1cb63c535ca2cbc2bc1e1c53f	2026-08-09T01:39:24+08:00	2026-08-09T01:39:24+08:00	docs: freeze N08-F01 as next wave 2 slice
+docs/core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md	131a98798831254ef3e3530792658553aa241604	2026-08-11T16:28:18+08:00	2026-08-11T16:28:18+08:00	docs: record reviewer ready lifecycle
+docs/core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md	2b91ab9556a4307ae95fcf8a2a4218bc060a0d08	2026-08-11T18:07:29+08:00	2026-08-11T18:07:29+08:00	docs(pm03): freeze C05-F01 SSH dial contract
+docs/core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md	b77be711478776079507704572d4009e4a743ae8	2026-08-11T19:21:55+08:00	2026-08-11T19:21:55+08:00	docs: record C05-F02 reviewer PR
+docs/core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md	79ad23ee792e120c774ab6275ceb3cc01d27bfc3	2026-08-11T17:17:26+08:00	2026-08-11T17:17:26+08:00	review C22-F01 dependency seams
+docs/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md	cc41cca7ddc7907c92d3a9c8dd1adcd362c9025c	2026-08-11T12:41:22+08:00	2026-08-11T12:41:22+08:00	docs: keep reviewer handoff within contract scope
+docs/core/REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md	4447b3bde0102fd1b7f3dd4ec3935e32bb1dc50c	2026-08-11T14:52:38+08:00	2026-08-11T14:52:38+08:00	docs(pm02): freeze C02-F75 delete handler contract
+docs/core/REVIEW_2026-08-13_C05_F02_POST_C01_F07.md	ed34e19bae3c23943c2af91da4d014178de54f02	2026-08-13T12:18:51+08:00	2026-08-13T12:19:40+08:00	docs(reviewer): converge C05-F02 lifecycle seams
+docs/core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md	dad1b233e40e7fadc8e6c12f32b2331180864c77	2026-08-13T14:28:23+08:00	2026-08-13T14:30:18+08:00	docs(reviewer): prepare zcode sidecar backlog
+docs/core/REVIEW_2026-08-13_ZCODE_STACKS.md	2fa2c552fefe2c491a32d0797531ae8661d3e312	2026-08-13T12:08:09+08:00	2026-08-13T12:10:48+08:00	docs(reviewer): assess zcode stacked product PRs
+docs/core/STATUS.md	aa0e0d2430c04a216ec828c146b6f50d4c68adca	2026-08-13T22:10:36+08:00	2026-08-13T22:10:36+08:00	docs: record Node create composition milestone
+docs/core/ZCODE_COLLABORATION.md	3026fc8a7dea6d5917cda763be0d121aa91d129a	2026-08-13T14:23:41+08:00	2026-08-13T14:23:41+08:00	docs(supervisor): define Zcode workspace readiness
+docs/pm/PM00/README.md	ded8772e6016e9564bd39fdd49d1c77be918f186	2026-08-13T22:06:51+08:00	2026-08-13T22:06:51+08:00	[PM00][C02-F01+C00-F04] close merged Node composition
+docs/pm/PM00/c00-f02-open-controller-db-50.md	255a592225750334bca1196a11d432cd7b0d7975	2026-08-08T15:22:20+08:00	2026-08-08T15:22:20+08:00	docs(pm00): link C00-F02 ready PR (#50)
+docs/pm/PM00/workers/c00-f02-foreign-keys-correction-130.md	6ea81a73a1e7bd0dba10984436f299664586d5c0	2026-08-11T10:16:53+08:00	2026-08-11T10:16:53+08:00	docs(pm00): publish C00-F02 Ready handoff
+docs/pm/PM00/workers/c00-f03-nodes-composition-140.md	5561c542be2ef785273a7c84819d56072519c9a7	2026-08-11T11:33:00+08:00	2026-08-11T11:33:00+08:00	docs(pm00): close merged nodes composition lifecycle
+docs/pm/PM00/workers/c00-f03-run-controller-migrations-78.md	1291680ed32ea64355484d56466689f2fb45f19b	2026-08-09T04:33:39+08:00	2026-08-09T04:33:39+08:00	docs(pm00): finalize controller migration handoff
+docs/pm/PM00/workers/c00-f04-build-controller-172.md	9c3d225d916a3b3763414aab912000fe62b285e3	2026-08-11T17:04:37+08:00	2026-08-11T17:04:37+08:00	docs(pm00): close C00-F04 merge lifecycle
+docs/pm/PM00/workers/c01-f01-migrate-45.md	7afb950009a4ddc41b06152d6bdca2e0f35bcdd1	2026-08-08T14:32:14+08:00	2026-08-08T14:32:14+08:00	docs(pm00): link C01-F01 ready PR
+docs/pm/PM00/workers/c01-f02-withtx-52.md	6c8f88f516708ad7d695b033fe1ba7abe2ddae71	2026-08-08T15:59:22+08:00	2026-08-08T15:59:22+08:00	docs(pm00): link C01-F02 ready PR
+docs/pm/PM00/workers/c01-f05-health-48.md	1b2cce93cbc2bd242c49eed4d2862538ff986cfe	2026-08-08T15:06:24+08:00	2026-08-08T15:06:24+08:00	docs(pm00): link C01-F05 ready PR (#48)
+docs/pm/PM00/workers/c02-f01-build-router-165.md	f7be5bd5d0913a8327626aec0299d8ff089fb696	2026-08-11T16:17:33+08:00	2026-08-11T16:17:33+08:00	docs(pm00): close C02-F01 after merge
+docs/pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md	ded8772e6016e9564bd39fdd49d1c77be918f186	2026-08-13T22:06:51+08:00	2026-08-13T22:06:51+08:00	[PM00][C02-F01+C00-F04] close merged Node composition
+docs/pm/PM00/workers/common-result-error.md	3764346a40baeeae15a394c0d465a6ca90bc9c98	2026-08-07T23:07:39+08:00	2026-08-07T23:07:39+08:00	PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts
+docs/pm/PM00/workers/http-common-adapters.md	d04853a61169d1e744a624b62097ea92ddac1185	2026-08-08T08:53:28+08:00	2026-08-08T08:53:28+08:00	docs(pm00): record PR29 verification state
+docs/pm/PM01/README.md	fc09f6ab2d5a17d1ddbb258d1160a14cac9abac8	2026-08-09T01:05:12+08:00	2026-08-09T01:05:12+08:00	docs(pm01): record second N00-F01 review
+docs/pm/PM01/workers/n00-f01-init-node-contract.md	fc09f6ab2d5a17d1ddbb258d1160a14cac9abac8	2026-08-09T01:05:12+08:00	2026-08-09T01:05:12+08:00	docs(pm01): record second N00-F01 review
+docs/pm/PM01/workers/n03-f01-open-state-db.md	cb1c3d560fe110eae7a1321875ba7f3108ba2142	2026-08-08T21:09:55+08:00	2026-08-08T21:09:55+08:00	docs(pm01): link N03-F01 ready PR
+docs/pm/PM01/workers/n03-f01-root-portable-test.md	c99ce7f7b912a330e7b3bf77ae3564acbee03e51	2026-08-08T22:39:07+08:00	2026-08-08T22:39:07+08:00	docs(pm01): accept N03-F01 portability repair
+docs/pm/PM01/workers/n03-f02-migrate-state-db.md	5b6d0a2e65d010d229f2c6764ecb3ef482534095	2026-08-08T21:33:18+08:00	2026-08-08T21:33:18+08:00	docs(pm01): record node migration PR
+docs/pm/PM01/workers/n03-f04-get-meta.md	65a3651cdfbba95ac5fe0e32b34af7c9bd43ea20	2026-08-08T21:57:52+08:00	2026-08-08T21:57:52+08:00	docs(pm01): record meta repository PR
+docs/pm/PM01/workers/n03-f05-set-meta.md	a0aa8947601be70a7ac8ae7471087036b1f29611	2026-08-08T23:51:16+08:00	2026-08-08T23:51:16+08:00	docs(pm01): correct N03-F05 handoff status
+docs/pm/PM01/workers/node-install-foundation.md	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+docs/pm/PM02/README.md	6c818fbf0fb855dc83e8602e01df851249b7711a	2026-08-13T20:52:20+08:00	2026-08-13T20:52:20+08:00	docs(pm02): close C02-F09 merged delivery
+docs/pm/PM02/workers/C04-F06-F07-secret-codec.md	07a5822e6a51f1c4684d7d29eeb262cdad8b20d4	2026-08-08T13:13:15+08:00	2026-08-08T13:13:15+08:00	[PM02] close SecretCodec review findings
+docs/pm/PM02/workers/c01-f06-node-repo-create-136.md	8217b89d7125840846e820d84ce94eb35a579d2f	2026-08-11T11:11:52+08:00	2026-08-11T11:11:52+08:00	docs(pm02): publish C01-F06 closeout PR
+docs/pm/PM02/workers/c01-f07-node-repo-get-190.md	e67de0aa3771dc759367518125cfffb6ba054a37	2026-08-11T19:57:20+08:00	2026-08-11T19:57:20+08:00	docs(pm02): close C01-F07 after PM recovery
+docs/pm/PM02/workers/c01-f10-node-repo-list-178.md	7a43bd8e39b35a40d5a8167676dee5e842719e80	2026-08-11T17:59:23+08:00	2026-08-11T17:59:23+08:00	docs(pm02): close out C01-F10 merge
+docs/pm/PM02/workers/c01-f57-credential-repo-create-75.md	3d33bf7be162b8be903ab09ef7777cbb95ba36ca	2026-08-09T03:20:42+08:00	2026-08-09T03:20:42+08:00	docs(pm02): mark C01-F57 PM-reviewed ready
+docs/pm/PM02/workers/c01-f58-credential-repo-get-81.md	00ad5b805f9f0220165f901bf439740803976159	2026-08-09T05:43:10+08:00	2026-08-09T05:43:10+08:00	docs(pm02): correct final C01-F58 handoff status
+docs/pm/PM02/workers/c01-f59-credential-repo-update-112.md	7c1893313a567839eaa47f5c6b1cf33c33608dba	2026-08-09T18:40:23+08:00	2026-08-09T18:40:23+08:00	docs(pm02): record C01-F59 PM acceptance
+docs/pm/PM02/workers/c01-f60-list-94.md	4a914964c3c672eebb61876a31ecf68489ec8f33	2026-08-09T12:39:19+08:00	2026-08-09T12:39:19+08:00	docs(pm02): clarify supervisor remediation chronology
+docs/pm/PM02/workers/c01-f61-credential-repo-delete-125.md	5f501bc4e65eb0c5edd936ae35ebf0110707cb89	2026-08-09T20:30:58+08:00	2026-08-09T20:30:58+08:00	docs(pm02): record C01-F61 terminal acceptance
+docs/pm/PM02/workers/c01-f61-fk-conflict-145.md	411008719a4bef1b57c5134056a5a6e00b890dcb	2026-08-11T13:10:53+08:00	2026-08-11T13:10:53+08:00	docs(pm02): close out c01-f61 delivery
+docs/pm/PM02/workers/c02-f09-handle-create-node-314.md	6c818fbf0fb855dc83e8602e01df851249b7711a	2026-08-13T20:52:20+08:00	2026-08-13T20:52:20+08:00	docs(pm02): close C02-F09 merged delivery
+docs/pm/PM02/workers/c02-f71-list-credentials-101.md	31a03cbd5dedad8c1c7e7209cc2eb5fc49f8706e	2026-08-09T17:07:48+08:00	2026-08-09T17:07:48+08:00	docs(pm02): record c02-f71 terminal acceptance
+docs/pm/PM02/workers/c02-f72-handle-create-credential-109.md	9c2ba14a280cb44ef2b1eae0d495c5c89600b346	2026-08-09T18:16:36+08:00	2026-08-09T18:16:36+08:00	docs(pm02): record terminal credential create acceptance
+docs/pm/PM02/workers/c02-f73-get-credential-92.md	0a01c91937c876887126b6bf9322279f8aeabbb1	2026-08-09T11:15:53+08:00	2026-08-09T11:15:53+08:00	docs(pm02): record terminal P3 review
+docs/pm/PM02/workers/c02-f74-update-credential-122.md	6f8aefce0a9b21393b7d807bcaa4600a0b885967	2026-08-09T20:01:44+08:00	2026-08-09T20:01:44+08:00	docs(pm02): record C02-F74 terminal acceptance
+docs/pm/PM02/workers/c02-f75-delete-credential-161.md	fec23106188b1d7d1e2da08dae0b64fc6d3b019f	2026-08-11T15:40:29+08:00	2026-08-11T15:40:29+08:00	docs(pm02): close out C02-F75
+docs/pm/PM02/workers/c03-f01-create-node-311.md	8ea270fe001c1507a76b8f078bba1cefb1925df9	2026-08-13T18:30:33+08:00	2026-08-13T18:30:33+08:00	[PM02][C03-F01] close out merged delivery
+docs/pm/PM02/workers/c04-f01-create-credential-106.md	571909186c5b8b5fa7f0ab37936b4af3525491fc	2026-08-09T17:50:55+08:00	2026-08-09T17:50:55+08:00	docs(pm02): record C04-F01 terminal acceptance
+docs/pm/PM02/workers/c04-f02-update-credential-117.md	fa6806a74ae60d2d9a89ce70c916c7f6aacff508	2026-08-09T19:30:20+08:00	2026-08-09T19:30:20+08:00	docs(pm02): record C04-F02 terminal acceptance
+docs/pm/PM02/workers/c04-f03-delete-credential-155.md	f6946049e12d6e2f8ff8365501097063a8fb4955	2026-08-11T14:42:28+08:00	2026-08-11T14:42:28+08:00	docs(pm02): close out C04-F03
+docs/pm/PM02/workers/c04-f04-resolve-auth-84.md	fa68038f8b7641b8eae2d7f1d34222eddc517ed5	2026-08-09T07:23:19+08:00	2026-08-09T07:23:19+08:00	docs(pm02): close C04-F04 review chronology
+docs/pm/PM02/workers/c04-f05-mask-credential-87.md	6433e1862ff43eb4fe461ec296c36c5ac713761a	2026-08-09T08:43:46+08:00	2026-08-09T08:43:46+08:00	docs(pm02): record terminal review chronology
+docs/pm/PM02/workers/c04-f08-get-credential-89.md	cc8494c9dbe04962fdeed8c3af1ed7f2d30214e3	2026-08-09T09:29:44+08:00	2026-08-09T09:29:44+08:00	docs(pm02): record terminal C04-F08 acceptance
+docs/pm/PM02/workers/c04-f09-list-credentials-97.md	1092135f5248e8f7200519b65c00bd77d0dd3f13	2026-08-09T16:20:52+08:00	2026-08-09T16:20:52+08:00	docs(pm02): clarify C04-F09 remediation scope
+docs/pm/PM03/README.md	e8fcf566f761f32f7d5eb8d51a3792ea198fdf75	2026-08-13T14:48:28+08:00	2026-08-13T14:48:28+08:00	docs(pm03): close C05-F03 lifecycle
+docs/pm/PM03/workers/C05-F01-SSH-DIAL-184.md	eb277026fa0c656df1822515cc09bff311473169	2026-08-11T19:08:01+08:00	2026-08-11T19:08:01+08:00	docs(pm03): link C05-F01 closeout PR
+docs/pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md	bb41786a18321f42dbe77ab7e58b837139331c78	2026-08-13T14:39:34+08:00	2026-08-13T14:39:34+08:00	feat(sshtransport): evict cached connection by node ID
+docs/pm/PM04/README.md	ef51bf2baf686b2acd4e4bc3d5f7a591041ced5f	2026-08-07T21:44:08+08:00	2026-08-07T21:54:10+08:00	merge main into reviewer p0 resolution
+docs/pm/PM05/README.md	6a2de3f00b790755645c54823e12ee78f0b70a78	2026-08-09T02:36:24+08:00	2026-08-09T02:43:15+08:00	docs: freeze C01-F57 as next wave 2 slice
+docs/pm/PM05/workers/neutral-ir-foundation.md	3314dc950fbe7ca3717f374bf226104a1d051fff	2026-08-08T12:32:39+08:00	2026-08-08T12:32:39+08:00	[PM05] Correct full-suite package evidence
+docs/pm/PM06/README.md	913eaa9ebbb68dba53a1e8c375b2c84f81edfbff	2026-08-13T16:18:43+08:00	2026-08-13T16:18:43+08:00	docs(pm06): close out C15-F06 lifecycle
+docs/pm/PM06/workers/c14-f01-create-transport-299.md	81ae9c3bb042867a64f9cb036d030cbbcb16344c	2026-08-13T15:24:01+08:00	2026-08-13T15:24:20+08:00	docs(pm06): accept C14-F01 delivery
+docs/pm/PM06/workers/c15-f06-generate-reality-short-id-305.md	8e17f8622a4f186aaaec47bde59b66e5b832ff91	2026-08-13T16:15:48+08:00	2026-08-13T16:15:48+08:00	docs(pm06): record C15-F06 ready handoff
+docs/pm/PM07/README.md	19fde47fc024310aeb71dc36b9222d86c64deaa1	2026-08-07T22:22:51+08:00	2026-08-07T22:22:51+08:00	[PM07] minimal Bundle v1 contract (BUNDLE-CONTRACT)
+docs/pm/PM07/workers/bundle-contract.md	19fde47fc024310aeb71dc36b9222d86c64deaa1	2026-08-07T22:22:51+08:00	2026-08-07T22:22:51+08:00	[PM07] minimal Bundle v1 contract (BUNDLE-CONTRACT)
+docs/pm/PM08/README.md	6a2de3f00b790755645c54823e12ee78f0b70a78	2026-08-09T02:36:24+08:00	2026-08-09T02:43:15+08:00	docs: freeze C01-F57 as next wave 2 slice
+docs/pm/PM08/workers/N04-F01-test-config.md	cb9ceace006174c2c1528db3e4869f24fcc048ba	2026-08-08T13:53:42+08:00	2026-08-08T13:53:42+08:00	docs(pm08): accept N04-F01 TestConfig tracer
+docs/pm/PM08/workers/n08-f01-inspect-bundle.md	1bf321d7b63de07ced85f82632fcaeabfcea2b23	2026-08-09T02:11:54+08:00	2026-08-09T02:11:54+08:00	docs(pm08): fix reviewed head hash
+docs/pm/PM08/workers/n08-f02-validate-bundle-target.md	cefa7e88256258313a8c016021ba3b33849aa2c9	2026-08-08T23:12:03+08:00	2026-08-08T23:12:03+08:00	docs(pm08): accept N08-F02 validation
+docs/pm/PM09/README.md	79ad23ee792e120c774ab6275ceb3cc01d27bfc3	2026-08-11T17:17:26+08:00	2026-08-11T17:17:26+08:00	review C22-F01 dependency seams
+docs/pm/PM10/README.md	ef51bf2baf686b2acd4e4bc3d5f7a591041ced5f	2026-08-07T21:44:08+08:00	2026-08-07T21:54:10+08:00	merge main into reviewer p0 resolution
+docs/pm/PM11/README.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/pm/PM12/README.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/pm/PM13/README.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/pm/PM14/README.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/pm/PM15/README.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/pm/PM16/README.md	7776f2935b8e7fa19f45fb6faec836cf5ee4c850	2026-08-07T22:06:59+08:00	2026-08-07T22:06:59+08:00	[PM16] update README status and add WEB-SCAFFOLD worker brief
+docs/pm/PM16/workers/web-scaffold.md	2636841d0ed153a356583d2262bdbe2c8d1e6f39	2026-08-07T21:44:57+08:00	2026-08-07T21:44:57+08:00	[PM16] add WEB-SCAFFOLD worker task brief
+docs/pm/PM17/README.md	d22481c19fc47eabeb215be87c8b04c70a7ac7b8	2026-08-07T21:21:42+08:00	2026-08-07T21:29:22+08:00	resolve p0 catalog and bundle boundaries
+docs/prompts/ZCODE_BATCH_2026-08-07_LONG_RUNNING.md	d0822cef19b3fc4be739bf642d798b54f110aa64	2026-08-08T08:29:00+08:00	2026-08-08T08:29:00+08:00	docs: end Zcode mode and resume Codex roles
+docs/prompts/ZCODE_PM00_HTTP_COMMON_ADAPTERS.md	4604e6109fedcd78e94c381ca638e100dd34a0bc	2026-08-07T23:40:55+08:00	2026-08-07T23:40:55+08:00	reinforce root environment and functional priority
+docs/prompts/ZCODE_PM01_NODE_INSTALL_FOUNDATION.md	4604e6109fedcd78e94c381ca638e100dd34a0bc	2026-08-07T23:40:55+08:00	2026-08-07T23:40:55+08:00	reinforce root environment and functional priority
+docs/prompts/ZCODE_PM05_NEUTRAL_IR_FOUNDATION.md	4604e6109fedcd78e94c381ca638e100dd34a0bc	2026-08-07T23:40:55+08:00	2026-08-07T23:40:55+08:00	reinforce root environment and functional priority
+docs/prompts/ZCODE_PM07_BUNDLE_CONTRACT.md	4604e6109fedcd78e94c381ca638e100dd34a0bc	2026-08-07T23:40:55+08:00	2026-08-07T23:40:55+08:00	reinforce root environment and functional priority
+docs/prompts/ZCODE_PM16_WEB_FOUNDATION.md	4604e6109fedcd78e94c381ca638e100dd34a0bc	2026-08-07T23:40:55+08:00	2026-08-07T23:40:55+08:00	reinforce root environment and functional priority
+docs/prompts/ZCODE_REVIEW_PM00_COMMON_RESULT_ERROR.md	4604e6109fedcd78e94c381ca638e100dd34a0bc	2026-08-07T23:40:55+08:00	2026-08-07T23:40:55+08:00	reinforce root environment and functional priority
+docs/routes/PM_INDEX.md	3d534750c3719e079338facbf174ce57a704846b	2026-08-11T12:12:39+08:00	2026-08-11T12:12:39+08:00	docs: define formal role lifecycle truth
+docs/routes/REVIEWER.md	0939d1a800945316004db4c50f9b301b7cd6bb1f	2026-08-11T09:38:34+08:00	2026-08-11T09:38:34+08:00	docs: strengthen delivery and anti-drift rules
+docs/routes/SUPERVISOR.md	3d534750c3719e079338facbf174ce57a704846b	2026-08-11T12:12:39+08:00	2026-08-11T12:12:39+08:00	docs: define formal role lifecycle truth
+docs/skills/xui-multi-agent-delivery/SKILL.md	3d534750c3719e079338facbf174ce57a704846b	2026-08-11T12:12:39+08:00	2026-08-11T12:12:39+08:00	docs: define formal role lifecycle truth
+docs/source/README.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/05_CROSS_MODULE_CALL_GRAPH.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/06_CONTROL_STATE_SCHEMAS.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/07_DEBUG_TEST_AND_ACCEPTANCE.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/08_IMPLEMENTATION_WAVES.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/09_REVIEW_REPORT.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/10_API_AND_COMMAND_ADAPTER_CATALOG.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/11_AGENT_BOOTSTRAP_PROMPTS.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/AUDIT_RESULTS.txt	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/PROJECT_LAYOUT.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/README.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/call_edges.csv	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/function_catalog.csv	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/function_catalog.json	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/module_edges.csv	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/program_manifest.yaml	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/tools/audit_spec.py	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/source/planning_v2.0/worker_packages.yaml	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+docs/user/SUPERVISOR_REMINDER.md	aa0e0d2430c04a216ec828c146b6f50d4c68adca	2026-08-13T22:10:36+08:00	2026-08-13T22:10:36+08:00	docs: record Node create composition milestone
+docs/user/USER_DIALOGUE.md	79239bf501d6685a25006f472055ab5531f1336d	2026-08-13T18:56:12+08:00	2026-08-13T18:56:12+08:00	docs: freeze supervisor handoff at C02-F09
+go.mod	0cc4eab155ea133d3256ce5f60e8198803510aa7	2026-08-11T18:32:58+08:00	2026-08-11T18:32:58+08:00	feat(sshtransport): implement C05-F01 SSH Dial
+go.sum	0cc4eab155ea133d3256ce5f60e8198803510aa7	2026-08-11T18:32:58+08:00	2026-08-11T18:32:58+08:00	feat(sshtransport): implement C05-F01 SSH Dial
+internal/contracts/bundle/bundle.go	19fde47fc024310aeb71dc36b9222d86c64deaa1	2026-08-07T22:22:51+08:00	2026-08-07T22:22:51+08:00	[PM07] minimal Bundle v1 contract (BUNDLE-CONTRACT)
+internal/contracts/bundle/bundle_test.go	19fde47fc024310aeb71dc36b9222d86c64deaa1	2026-08-07T22:22:51+08:00	2026-08-07T22:22:51+08:00	[PM07] minimal Bundle v1 contract (BUNDLE-CONTRACT)
+internal/contracts/bundle/doc.go	19fde47fc024310aeb71dc36b9222d86c64deaa1	2026-08-07T22:22:51+08:00	2026-08-07T22:22:51+08:00	[PM07] minimal Bundle v1 contract (BUNDLE-CONTRACT)
+internal/contracts/errors/doc.go	3764346a40baeeae15a394c0d465a6ca90bc9c98	2026-08-07T23:07:39+08:00	2026-08-07T23:07:39+08:00	PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts
+internal/contracts/errors/errors.go	3764346a40baeeae15a394c0d465a6ca90bc9c98	2026-08-07T23:07:39+08:00	2026-08-07T23:07:39+08:00	PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts
+internal/contracts/errors/errors_test.go	3764346a40baeeae15a394c0d465a6ca90bc9c98	2026-08-07T23:07:39+08:00	2026-08-07T23:07:39+08:00	PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts
+internal/contracts/result/doc.go	3764346a40baeeae15a394c0d465a6ca90bc9c98	2026-08-07T23:07:39+08:00	2026-08-07T23:07:39+08:00	PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts
+internal/contracts/result/example_test.go	3764346a40baeeae15a394c0d465a6ca90bc9c98	2026-08-07T23:07:39+08:00	2026-08-07T23:07:39+08:00	PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts
+internal/contracts/result/result.go	3764346a40baeeae15a394c0d465a6ca90bc9c98	2026-08-07T23:07:39+08:00	2026-08-07T23:07:39+08:00	PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts
+internal/contracts/result/result_test.go	3764346a40baeeae15a394c0d465a6ca90bc9c98	2026-08-07T23:07:39+08:00	2026-08-07T23:07:39+08:00	PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts
+internal/controller/app/controller.go	711484610b42b13b421907bf107e87d2bfa5d43d	2026-08-13T21:54:38+08:00	2026-08-13T21:54:38+08:00	[PM00][C02-F01+C00-F04] compose Node create route and service
+internal/controller/app/controller_test.go	711484610b42b13b421907bf107e87d2bfa5d43d	2026-08-13T21:54:38+08:00	2026-08-13T21:54:38+08:00	[PM00][C02-F01+C00-F04] compose Node create route and service
+internal/controller/app/database.go	794474cd948e5f2c8ea69ced96297e9f1b0780ce	2026-08-11T10:01:58+08:00	2026-08-11T10:14:28+08:00	fix(app): enable sqlite foreign keys per connection
+internal/controller/app/database_integration_test.go	193fffbd3c2b7bfedf5a1fc5a122529b4b2ffe01	2026-08-08T15:15:51+08:00	2026-08-08T15:15:51+08:00	feat(app): open ready controller database (#50)
+internal/controller/app/database_test.go	9f967393986e2c35e18e9e8169d1b5a1bdaf562b	2026-08-11T10:00:38+08:00	2026-08-11T10:14:28+08:00	test(app): cover per-connection foreign keys
+internal/controller/app/migrations.go	f67ff57679b830f30a34894bed2c4c7175e050e3	2026-08-11T11:23:49+08:00	2026-08-11T11:23:49+08:00	fix(pm00): compose nodes migration
+internal/controller/app/migrations_test.go	f8cd30f4fcb3791c38d67625e34fd309198769b1	2026-08-11T11:27:00+08:00	2026-08-11T11:27:00+08:00	test(pm00): align nodes migration expectations
+internal/controller/credentials/codec.go	41ebdc4704832f0211beb6b3455ca32ab1ecc797	2026-08-08T12:56:37+08:00	2026-08-08T12:56:37+08:00	[PM02][C04-F06/C04-F07] implement SecretCodec
+internal/controller/credentials/codec_test.go	07a5822e6a51f1c4684d7d29eeb262cdad8b20d4	2026-08-08T13:13:15+08:00	2026-08-08T13:13:15+08:00	[PM02] close SecretCodec review findings
+internal/controller/credentials/create.go	fa8625ea0d6cbe20a9afefc9c6914e6594f016d1	2026-08-09T17:41:33+08:00	2026-08-09T17:41:33+08:00	feat(pm02): implement C04-F01 credential create
+internal/controller/credentials/create_test.go	fa8625ea0d6cbe20a9afefc9c6914e6594f016d1	2026-08-09T17:41:33+08:00	2026-08-09T17:41:33+08:00	feat(pm02): implement C04-F01 credential create
+internal/controller/credentials/delete.go	a4b46cd0920d8442d665b9b080e898ce0fa3b706	2026-08-11T14:22:46+08:00	2026-08-11T14:22:46+08:00	feat(credentials): add delete service
+internal/controller/credentials/delete_test.go	a4b46cd0920d8442d665b9b080e898ce0fa3b706	2026-08-11T14:22:46+08:00	2026-08-11T14:22:46+08:00	feat(credentials): add delete service
+internal/controller/credentials/doc.go	41ebdc4704832f0211beb6b3455ca32ab1ecc797	2026-08-08T12:56:37+08:00	2026-08-08T12:56:37+08:00	[PM02][C04-F06/C04-F07] implement SecretCodec
+internal/controller/credentials/get_test.go	66e38f8a711e69ec86fdcde7cb9558cafc4f3d20	2026-08-09T09:15:51+08:00	2026-08-09T09:15:51+08:00	test/docs(pm02): remediate C04-F08 review evidence
+internal/controller/credentials/list.go	b6ee786e5d04996c7549d0bdacbd5b6470debe65	2026-08-09T16:15:14+08:00	2026-08-09T16:15:14+08:00	refactor(credentials): share nil-like dependency check
+internal/controller/credentials/list_test.go	c4117385737d02bfb882d52111aa3fc986761c9b	2026-08-09T13:25:08+08:00	2026-08-09T13:25:08+08:00	test(credentials): define CredentialListReader contract
+internal/controller/credentials/nil_like.go	b6ee786e5d04996c7549d0bdacbd5b6470debe65	2026-08-09T16:15:14+08:00	2026-08-09T16:15:14+08:00	refactor(credentials): share nil-like dependency check
+internal/controller/credentials/reader.go	b6ee786e5d04996c7549d0bdacbd5b6470debe65	2026-08-09T16:15:14+08:00	2026-08-09T16:15:14+08:00	refactor(credentials): share nil-like dependency check
+internal/controller/credentials/resolve_auth.go	b6ee786e5d04996c7549d0bdacbd5b6470debe65	2026-08-09T16:15:14+08:00	2026-08-09T16:15:14+08:00	refactor(credentials): share nil-like dependency check
+internal/controller/credentials/resolve_auth_test.go	26076fdcc930942c418d29e4542532725c7f30f5	2026-08-09T06:45:58+08:00	2026-08-09T06:45:58+08:00	docs(pm02): record C04-F04 handoff evidence
+internal/controller/credentials/types.go	4b8d3023bae75f5fdb9f82a3dd423103e6e32cbd	2026-08-09T02:59:18+08:00	2026-08-09T03:00:05+08:00	feat(pm02): implement C01-F57 credential create
+internal/controller/credentials/types_test.go	8e583547773d6c2be337f62e2181d595c5374681	2026-08-09T02:56:43+08:00	2026-08-09T02:56:43+08:00	test(pm02): add C01-F57 credential repository RED contract
+internal/controller/credentials/update.go	96a60cd4bb8599d28e4bd55f33c1d6e1949ea1ad	2026-08-09T19:18:35+08:00	2026-08-09T19:18:35+08:00	feat(credentials): implement UpdateCredential service
+internal/controller/credentials/update_test.go	96a60cd4bb8599d28e4bd55f33c1d6e1949ea1ad	2026-08-09T19:18:35+08:00	2026-08-09T19:18:35+08:00	feat(credentials): implement UpdateCredential service
+internal/controller/credentials/view.go	227c72ee4ed2278c382eea5ac87ab1ac4cccec85	2026-08-09T08:11:45+08:00	2026-08-09T08:11:45+08:00	feat(credentials): add masked credential view
+internal/controller/credentials/view_test.go	f2020f7d6034c36683fea296d5763d9d8c86a7aa	2026-08-09T08:11:23+08:00	2026-08-09T08:11:23+08:00	test(credentials): define MaskCredential contract
+internal/controller/httpapi/common/decode.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/common/decode_test.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/common/doc.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/common/error.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/common/example_test.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/common/map.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/common/map_test.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/common/request_id.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/common/response.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/common/response_test.go	db06cb79ba473b242b11b83ca1dc271ba014433e	2026-08-08T08:49:25+08:00	2026-08-08T08:49:25+08:00	fix(pm00): address PR29 common adapter review
+internal/controller/httpapi/credentials/handler.go	cb89c9e94bf5424bf1e45cb05841282e945a6726	2026-08-11T15:21:29+08:00	2026-08-11T15:21:29+08:00	feat(pm02): add credential delete HTTP handler
+internal/controller/httpapi/credentials/handler_test.go	cb89c9e94bf5424bf1e45cb05841282e945a6726	2026-08-11T15:21:29+08:00	2026-08-11T15:21:29+08:00	feat(pm02): add credential delete HTTP handler
+internal/controller/httpapi/nodes/handler.go	b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96	2026-08-13T18:48:15+08:00	2026-08-13T18:48:15+08:00	[PM02][C02-F09] implement HandleCreateNode HTTP adapter
+internal/controller/httpapi/nodes/handler_integration_test.go	b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96	2026-08-13T18:48:15+08:00	2026-08-13T18:48:15+08:00	[PM02][C02-F09] implement HandleCreateNode HTTP adapter
+internal/controller/httpapi/nodes/handler_test.go	b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96	2026-08-13T18:48:15+08:00	2026-08-13T18:48:15+08:00	[PM02][C02-F09] implement HandleCreateNode HTTP adapter
+internal/controller/httpapi/router.go	711484610b42b13b421907bf107e87d2bfa5d43d	2026-08-13T21:54:38+08:00	2026-08-13T21:54:38+08:00	[PM00][C02-F01+C00-F04] compose Node create route and service
+internal/controller/httpapi/router_test.go	711484610b42b13b421907bf107e87d2bfa5d43d	2026-08-13T21:54:38+08:00	2026-08-13T21:54:38+08:00	[PM00][C02-F01+C00-F04] compose Node create route and service
+internal/controller/nodes/create.go	84d3655542256008ea3486a67d07425d2c91657d	2026-08-13T18:19:45+08:00	2026-08-13T18:19:45+08:00	[PM02][C03-F01] restore dependency stop guard
+internal/controller/nodes/create_integration_test.go	5ac33449c76105e8fb463cafec2af369d0c8b5d2	2026-08-13T17:14:14+08:00	2026-08-13T17:14:14+08:00	[PM02][C03-F01] implement CreateNode service
+internal/controller/nodes/create_test.go	84d3655542256008ea3486a67d07425d2c91657d	2026-08-13T18:19:45+08:00	2026-08-13T18:19:45+08:00	[PM02][C03-F01] restore dependency stop guard
+internal/controller/nodes/types.go	5703043ea6e60de31301055650ad593328a0cd68	2026-08-11T17:38:29+08:00	2026-08-11T17:38:29+08:00	feat(nodes): implement unfiltered NodeRepo.List
+internal/controller/sshtransport/dial.go	0cc4eab155ea133d3256ce5f60e8198803510aa7	2026-08-11T18:32:58+08:00	2026-08-11T18:32:58+08:00	feat(sshtransport): implement C05-F01 SSH Dial
+internal/controller/sshtransport/dial_external_test.go	be442d3dbf5e7d98ae9672130f056410f0587ef4	2026-08-11T18:42:20+08:00	2026-08-11T18:42:20+08:00	test(sshtransport): close C05-F01 review gaps
+internal/controller/sshtransport/dial_test.go	be442d3dbf5e7d98ae9672130f056410f0587ef4	2026-08-11T18:42:20+08:00	2026-08-11T18:42:20+08:00	test(sshtransport): close C05-F01 review gaps
+internal/controller/sshtransport/manager.go	bb41786a18321f42dbe77ab7e58b837139331c78	2026-08-13T14:39:34+08:00	2026-08-13T14:39:34+08:00	feat(sshtransport): evict cached connection by node ID
+internal/controller/sshtransport/manager_test.go	bb41786a18321f42dbe77ab7e58b837139331c78	2026-08-13T14:39:34+08:00	2026-08-13T14:39:34+08:00	feat(sshtransport): evict cached connection by node ID
+internal/controller/store/core/doc.go	7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb	2026-08-08T14:25:58+08:00	2026-08-08T14:29:37+08:00	[PM00][C01-F01] add Controller SQLite migration core
+internal/controller/store/core/health.go	01384d9103e7a129a7d2ec0450f82b94250b0ca6	2026-08-08T15:03:06+08:00	2026-08-08T15:03:37+08:00	fix(core): preserve health error code around domain causes (#48)
+internal/controller/store/core/health_test.go	01384d9103e7a129a7d2ec0450f82b94250b0ca6	2026-08-08T15:03:06+08:00	2026-08-08T15:03:37+08:00	fix(core): preserve health error code around domain causes (#48)
+internal/controller/store/core/migrate.go	7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb	2026-08-08T14:25:58+08:00	2026-08-08T14:29:37+08:00	[PM00][C01-F01] add Controller SQLite migration core
+internal/controller/store/core/migrate_test.go	7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb	2026-08-08T14:25:58+08:00	2026-08-08T14:29:37+08:00	[PM00][C01-F01] add Controller SQLite migration core
+internal/controller/store/core/transactor.go	d4b4654fa7f4462f325b65248fc59623278db5f4	2026-08-08T15:53:49+08:00	2026-08-08T15:57:41+08:00	feat(core): add transaction runner
+internal/controller/store/core/transactor_test.go	6a7358577d5d3c71dca9f73770d9d80564739734	2026-08-08T15:51:50+08:00	2026-08-08T15:57:41+08:00	test(core): specify transaction runner behavior
+internal/controller/store/credentials/delete.go	54082f6c4bbf2352ddc85f2733cc0293068e0151	2026-08-11T12:59:07+08:00	2026-08-11T12:59:07+08:00	fix(credentials): classify exact sqlite fk restrict conflict
+internal/controller/store/credentials/delete_test.go	54082f6c4bbf2352ddc85f2733cc0293068e0151	2026-08-11T12:59:07+08:00	2026-08-11T12:59:07+08:00	fix(credentials): classify exact sqlite fk restrict conflict
+internal/controller/store/credentials/get.go	0438e5bd70054b60ccb072faaf6a0e6249828ae7	2026-08-09T05:06:50+08:00	2026-08-09T05:06:50+08:00	feat(pm02): implement C01-F58 credential get
+internal/controller/store/credentials/get_test.go	5ff5f689a690efe72a3523c40cfd52e1a049bd60	2026-08-09T05:39:58+08:00	2026-08-09T05:39:58+08:00	test(pm02): cover nil credential repository receiver
+internal/controller/store/credentials/list.go	e410435430e6a15095ace1cd9b3a699ea0d8ea18	2026-08-09T11:48:17+08:00	2026-08-09T11:48:17+08:00	feat(credentials): implement C01-F60 list
+internal/controller/store/credentials/list_driver_test.go	ee46c0d9825c189144f69b15124351dfb2a3fcdf	2026-08-09T11:51:54+08:00	2026-08-09T11:51:54+08:00	test(credentials): cover list query and row iteration causes
+internal/controller/store/credentials/list_test.go	4066ad3c24ec7919990d0d0f8d5cb3a08bfaa842	2026-08-09T11:52:50+08:00	2026-08-09T11:52:50+08:00	test(credentials): prove list read-only lifecycle and UTC timestamps
+internal/controller/store/credentials/repository.go	97f0f1b609f51f36affd6fc5404388821afc7ea6	2026-08-09T03:19:11+08:00	2026-08-09T03:19:11+08:00	fix(pm02): close C01-F57 review evidence gaps
+internal/controller/store/credentials/repository_test.go	97f0f1b609f51f36affd6fc5404388821afc7ea6	2026-08-09T03:19:11+08:00	2026-08-09T03:19:11+08:00	fix(pm02): close C01-F57 review evidence gaps
+internal/controller/store/credentials/update.go	80369062d9664b913bf7c7e581e9ed9bc1c887f2	2026-08-09T18:32:57+08:00	2026-08-09T18:32:57+08:00	feat(credentials): add repository update
+internal/controller/store/credentials/update_test.go	80369062d9664b913bf7c7e581e9ed9bc1c887f2	2026-08-09T18:32:57+08:00	2026-08-09T18:32:57+08:00	feat(credentials): add repository update
+internal/controller/store/nodes/get.go	a8e7e922a003558a6a5f107cf8d0ebaaf6d56dac	2026-08-11T19:38:15+08:00	2026-08-11T19:41:01+08:00	[PM02][C01-F07] implement NodeRepo.Get
+internal/controller/store/nodes/get_test.go	4cd758008a7895539c53cfc66baef7d1b852a8c6	2026-08-11T19:45:34+08:00	2026-08-11T19:45:34+08:00	[PM02][C01-F07] remove speculative Get test driver mode
+internal/controller/store/nodes/list.go	5703043ea6e60de31301055650ad593328a0cd68	2026-08-11T17:38:29+08:00	2026-08-11T17:38:29+08:00	feat(nodes): implement unfiltered NodeRepo.List
+internal/controller/store/nodes/list_driver_test.go	5703043ea6e60de31301055650ad593328a0cd68	2026-08-11T17:38:29+08:00	2026-08-11T17:38:29+08:00	feat(nodes): implement unfiltered NodeRepo.List
+internal/controller/store/nodes/list_test.go	5703043ea6e60de31301055650ad593328a0cd68	2026-08-11T17:38:29+08:00	2026-08-11T17:38:29+08:00	feat(nodes): implement unfiltered NodeRepo.List
+internal/controller/store/nodes/repository.go	f316167af6fd22e5ea05f4489cd20ae07f609af4	2026-08-11T10:38:23+08:00	2026-08-11T10:38:23+08:00	fix(nodes): classify unreadable foreign keys as unavailable
+internal/controller/store/nodes/repository_test.go	92dd368e905dc63d6c46457fabc66a1222238113	2026-08-11T10:45:04+08:00	2026-08-11T10:45:04+08:00	test(nodes): characterize disabled foreign keys
+internal/node/deploy/bundle_target.go	ce3a6aed89ba6ba85eb022be81bbeb68139eced8	2026-08-08T23:08:09+08:00	2026-08-08T23:08:09+08:00	fix(pm08): reject typed nil bundle target readers
+internal/node/deploy/bundle_target_test.go	9c3064aedd5d241927d469a2a623682f85dfcdb3	2026-08-08T23:08:05+08:00	2026-08-08T23:08:05+08:00	test(pm08): cover typed nil reader and retained causes
+internal/node/deploy/inspect_bundle.go	134622a7a6519c8639a09235dc64850f4f902b90	2026-08-09T01:57:29+08:00	2026-08-09T01:57:29+08:00	feat(pm08): inspect local bundle wire files
+internal/node/deploy/inspect_bundle_test.go	134622a7a6519c8639a09235dc64850f4f902b90	2026-08-09T01:57:29+08:00	2026-08-09T01:57:29+08:00	feat(pm08): inspect local bundle wire files
+internal/node/install/agent_install.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/install/agent_install_test.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/install/bootstrap.go	aac8ff2277cdc961a255ac4e89134ffb2f6c0d6e	2026-08-09T00:37:01+08:00	2026-08-09T00:37:01+08:00	test(pm01): cover real N00-F01 CLI acceptance
+internal/node/install/bootstrap_test.go	750cf4d8c94bcb32dd589f6c14d7f7e3663b8a46	2026-08-09T01:02:43+08:00	2026-08-09T01:02:43+08:00	test(pm01): remove unused meta call history
+internal/node/install/directories.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/install/directories_test.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/install/doc.go	09d117b36ddcc3ea991cf513f077fe77e47903ec	2026-08-08T00:14:13+08:00	2026-08-08T00:14:13+08:00	[PM01][N00-F01..F06] Node install/bootstrap foundation
+internal/node/install/environment.go	09d117b36ddcc3ea991cf513f077fe77e47903ec	2026-08-08T00:14:13+08:00	2026-08-08T00:14:13+08:00	[PM01][N00-F01..F06] Node install/bootstrap foundation
+internal/node/install/environment_test.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/install/errors.go	77bacca82d73b2db0921188d99d53ea31578aadd	2026-08-09T00:33:44+08:00	2026-08-09T00:33:44+08:00	feat(pm01): complete N00-F01 state identity lifecycle
+internal/node/install/fakes_test.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/install/fs.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/install/layout.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/install/runner.go	09d117b36ddcc3ea991cf513f077fe77e47903ec	2026-08-08T00:14:13+08:00	2026-08-08T00:14:13+08:00	[PM01][N00-F01..F06] Node install/bootstrap foundation
+internal/node/install/templates.go	09d117b36ddcc3ea991cf513f077fe77e47903ec	2026-08-08T00:14:13+08:00	2026-08-08T00:14:13+08:00	[PM01][N00-F01..F06] Node install/bootstrap foundation
+internal/node/install/types.go	aac8ff2277cdc961a255ac4e89134ffb2f6c0d6e	2026-08-09T00:37:01+08:00	2026-08-09T00:37:01+08:00	test(pm01): cover real N00-F01 CLI acceptance
+internal/node/install/units.go	09d117b36ddcc3ea991cf513f077fe77e47903ec	2026-08-08T00:14:13+08:00	2026-08-08T00:14:13+08:00	[PM01][N00-F01..F06] Node install/bootstrap foundation
+internal/node/install/units_test.go	09d117b36ddcc3ea991cf513f077fe77e47903ec	2026-08-08T00:14:13+08:00	2026-08-08T00:14:13+08:00	[PM01][N00-F01..F06] Node install/bootstrap foundation
+internal/node/install/upgrade.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/install/upgrade_test.go	8e4f39a9ed5da0c742eb616fb279978cac9798da	2026-08-08T08:42:54+08:00	2026-08-08T08:42:54+08:00	[PM01][N00-F02/F04/F06] remediate PR31 review findings
+internal/node/state/core/meta.go	77bacca82d73b2db0921188d99d53ea31578aadd	2026-08-09T00:33:44+08:00	2026-08-09T00:33:44+08:00	feat(pm01): complete N00-F01 state identity lifecycle
+internal/node/state/core/meta_test.go	ca6ab85ca11465f94061af50c242f01ca4d9afe8	2026-08-08T23:50:12+08:00	2026-08-08T23:50:12+08:00	test(state): cover rejected meta insert atomicity
+internal/node/state/core/migrate.go	940222a72ef938083c18be58dcf69eb8760c5c5f	2026-08-08T21:27:54+08:00	2026-08-08T21:31:04+08:00	feat(node): migrate state db
+internal/node/state/core/migrate_test.go	9db8b659f4b6af1e06ef788cecd785c5fc308c06	2026-08-08T21:25:55+08:00	2026-08-08T21:31:04+08:00	test(node): specify state db migration
+internal/node/state/core/state.go	ce670437be3282bc59c965b12cd41dd710a3423b	2026-08-08T21:06:03+08:00	2026-08-08T21:07:27+08:00	feat(node): open state database
+internal/node/state/core/state_test.go	cc5ed9ef29ea752362e770e936e96ac995d28ed7	2026-08-08T22:34:02+08:00	2026-08-08T22:34:02+08:00	test(node): tighten OpenStateDB failure assertions
+internal/node/xray/test_config.go	0c9d47c974005689833c6223e84eb029b106d87c	2026-08-08T13:51:13+08:00	2026-08-08T13:51:55+08:00	feat(pm08): implement N04-F01 Xray config test
+internal/node/xray/test_config_test.go	0c9d47c974005689833c6223e84eb029b106d87c	2026-08-08T13:51:13+08:00	2026-08-08T13:51:55+08:00	feat(pm08): implement N04-F01 Xray config test
+internal/xraymodel/ir/doc.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/ir/errors.go	d52164602fb620fc34919b8265824436555f3383	2026-08-08T00:12:16+08:00	2026-08-08T00:12:16+08:00	[PM05][C11-F01/F02/F03/F05] Neutral IR foundation
+internal/xraymodel/ir/example_test.go	d52164602fb620fc34919b8265824436555f3383	2026-08-08T00:12:16+08:00	2026-08-08T00:12:16+08:00	[PM05][C11-F01/F02/F03/F05] Neutral IR foundation
+internal/xraymodel/ir/fingerprint.go	9430402afe8b9cc2f61df406e56885d02e82cd59	2026-08-08T12:20:32+08:00	2026-08-08T12:22:05+08:00	[PM05] Bound JSON exponent canonicalization
+internal/xraymodel/ir/fingerprint_test.go	9430402afe8b9cc2f61df406e56885d02e82cd59	2026-08-08T12:20:32+08:00	2026-08-08T12:22:05+08:00	[PM05] Bound JSON exponent canonicalization
+internal/xraymodel/ir/golden_test.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/ir/normalize.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/ir/normalize_test.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/ir/resolve.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/ir/resolve_test.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/ir/testdata/normalize_golden.json	d52164602fb620fc34919b8265824436555f3383	2026-08-08T00:12:16+08:00	2026-08-08T00:12:16+08:00	[PM05][C11-F01/F02/F03/F05] Neutral IR foundation
+internal/xraymodel/ir/testdata/normalize_input.json	d52164602fb620fc34919b8265824436555f3383	2026-08-08T00:12:16+08:00	2026-08-08T00:12:16+08:00	[PM05][C11-F01/F02/F03/F05] Neutral IR foundation
+internal/xraymodel/ir/testdata/validate_golden.json	d52164602fb620fc34919b8265824436555f3383	2026-08-08T00:12:16+08:00	2026-08-08T00:12:16+08:00	[PM05][C11-F01/F02/F03/F05] Neutral IR foundation
+internal/xraymodel/ir/types.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/ir/util.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/ir/validate.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/ir/validate_test.go	c1fee15276e5572e822e44d180b6c6779ffa6ca6	2026-08-08T08:41:45+08:00	2026-08-08T08:47:19+08:00	[PM05] Fix PR #30 reviewer findings
+internal/xraymodel/security/reality_short_id.go	c7710b81b22c3a1fbbc00b5890d568810879eab3	2026-08-13T15:56:29+08:00	2026-08-13T16:05:15+08:00	security: generate REALITY short IDs
+internal/xraymodel/security/reality_short_id_test.go	c7710b81b22c3a1fbbc00b5890d568810879eab3	2026-08-13T15:56:29+08:00	2026-08-13T16:05:15+08:00	security: generate REALITY short IDs
+internal/xraymodel/transport/transport.go	1fb27657557668f1f7e9d02cb64539299b175548	2026-08-13T15:20:15+08:00	2026-08-13T15:20:15+08:00	feat(pm06): add transport kind constructor
+internal/xraymodel/transport/transport_external_test.go	1fb27657557668f1f7e9d02cb64539299b175548	2026-08-13T15:20:15+08:00	2026-08-13T15:20:15+08:00	feat(pm06): add transport kind constructor
+internal/xraymodel/transport/transport_test.go	1fb27657557668f1f7e9d02cb64539299b175548	2026-08-13T15:20:15+08:00	2026-08-13T15:20:15+08:00	feat(pm06): add transport kind constructor
+migrations/controller/core/doc.go	7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb	2026-08-08T14:25:58+08:00	2026-08-08T14:29:37+08:00	[PM00][C01-F01] add Controller SQLite migration core
+migrations/controller/core/metadata.go	7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb	2026-08-08T14:25:58+08:00	2026-08-08T14:29:37+08:00	[PM00][C01-F01] add Controller SQLite migration core
+migrations/controller/credentials/migrations.go	4b8d3023bae75f5fdb9f82a3dd423103e6e32cbd	2026-08-09T02:59:18+08:00	2026-08-09T03:00:05+08:00	feat(pm02): implement C01-F57 credential create
+migrations/controller/credentials/migrations_test.go	97f0f1b609f51f36affd6fc5404388821afc7ea6	2026-08-09T03:19:11+08:00	2026-08-09T03:19:11+08:00	fix(pm02): close C01-F57 review evidence gaps
+migrations/controller/nodes/migrations.go	5f4a29bac8dc0e9c9226997b76b6898711985a79	2026-08-11T10:33:50+08:00	2026-08-11T10:33:50+08:00	feat(nodes): add create_nodes migration
+migrations/controller/nodes/migrations_test.go	3970e742af43bd110ef2cc7c6c2dee01bba14e78	2026-08-11T11:01:44+08:00	2026-08-11T11:01:44+08:00	test(nodes): use standard schema matching
+migrations/node/core/metadata.go	940222a72ef938083c18be58dcf69eb8760c5c5f	2026-08-08T21:27:54+08:00	2026-08-08T21:31:04+08:00	feat(node): migrate state db
+reference_projects/.gitkeep	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+tools/install_xui_codex_skill.sh	8d25ad1ba01f9a9e552193c00a0a43bfdab84972	2026-08-07T20:55:22+08:00	2026-08-07T20:55:49+08:00	establish xui planning baseline
+web/.gitignore	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/README.md	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/index.html	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/package-lock.json	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/package.json	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/public/favicon.svg	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/src/App.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/AppShell.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/api/ApiClient.ts	9d123e6a2e4e9ddff0f5e8fd3acbb0826d3eca4c	2026-08-07T21:57:33+08:00	2026-08-07T21:57:33+08:00	[PM16][WEB-SCAFFOLD] add ApiClient boundary, DTO types, and mock provider
+web/src/api/context.tsx	9d123e6a2e4e9ddff0f5e8fd3acbb0826d3eca4c	2026-08-07T21:57:33+08:00	2026-08-07T21:57:33+08:00	[PM16][WEB-SCAFFOLD] add ApiClient boundary, DTO types, and mock provider
+web/src/api/errors.ts	9d123e6a2e4e9ddff0f5e8fd3acbb0826d3eca4c	2026-08-07T21:57:33+08:00	2026-08-07T21:57:33+08:00	[PM16][WEB-SCAFFOLD] add ApiClient boundary, DTO types, and mock provider
+web/src/api/index.ts	9d123e6a2e4e9ddff0f5e8fd3acbb0826d3eca4c	2026-08-07T21:57:33+08:00	2026-08-07T21:57:33+08:00	[PM16][WEB-SCAFFOLD] add ApiClient boundary, DTO types, and mock provider
+web/src/api/mockApiClient.ts	9d123e6a2e4e9ddff0f5e8fd3acbb0826d3eca4c	2026-08-07T21:57:33+08:00	2026-08-07T21:57:33+08:00	[PM16][WEB-SCAFFOLD] add ApiClient boundary, DTO types, and mock provider
+web/src/api/mockData.ts	9d123e6a2e4e9ddff0f5e8fd3acbb0826d3eca4c	2026-08-07T21:57:33+08:00	2026-08-07T21:57:33+08:00	[PM16][WEB-SCAFFOLD] add ApiClient boundary, DTO types, and mock provider
+web/src/api/types.ts	9d123e6a2e4e9ddff0f5e8fd3acbb0826d3eca4c	2026-08-07T21:57:33+08:00	2026-08-07T21:57:33+08:00	[PM16][WEB-SCAFFOLD] add ApiClient boundary, DTO types, and mock provider
+web/src/components/Common.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/components/Errors.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/components/Logs.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/components/TaskCard.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/components/TaskPhases.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/components/index.ts	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/hooks/useApiData.ts	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/hooks/useAsync.ts	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/hooks/useWatchTask.ts	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/main.tsx	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/src/pages/DashboardPage.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/pages/NodesPage.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/pages/NotFoundPage.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/pages/PlaceholderPage.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/pages/XrayPage.tsx	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/pages/index.ts	f4c60284abf18cb9498e9278fc4a66953b8fa89b	2026-08-07T21:57:40+08:00	2026-08-07T21:57:40+08:00	[PM16][WEB-SCAFFOLD] add components, pages, and SPA router
+web/src/styles.css	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/tsconfig.app.json	6395cc0fac32f64bd49247627792bfc42e1f3abf	2026-08-07T22:05:57+08:00	2026-08-07T22:05:57+08:00	[PM16][WEB-SCAFFOLD] enable strict TypeScript in app tsconfig
+web/tsconfig.json	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/tsconfig.node.json	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+web/vite.config.ts	90cef3e02d3d8e791752229a8f79d3df599cd1d3	2026-08-07T21:57:24+08:00	2026-08-07T21:57:24+08:00	[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/
+# summary
+# path_count=348
+# distinct_last_touch_commits=163
