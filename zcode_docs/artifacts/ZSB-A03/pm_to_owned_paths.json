@@ -1,0 +1,154 @@
+{
+  "PM00": [
+    "cmd/xpanel-controller",
+    "go.mod",
+    "internal/contracts/errors",
+    "internal/contracts/result",
+    "internal/contracts/task",
+    "internal/controller/app",
+    "internal/controller/httpapi/common",
+    "internal/controller/httpapi/tasks",
+    "internal/controller/store/core",
+    "internal/controller/store/tasks",
+    "internal/controller/tasks",
+    "migrations/controller/core",
+    "migrations/controller/tasks"
+  ],
+  "PM01": [
+    "cmd/xnode",
+    "cmd/xnode-agent",
+    "internal/contracts/command",
+    "internal/node/agent",
+    "internal/node/install",
+    "internal/node/ipc/common",
+    "internal/node/state/core",
+    "migrations/node/core"
+  ],
+  "PM02": [
+    "internal/controller/credentials",
+    "internal/controller/httpapi/credentials",
+    "internal/controller/httpapi/nodes",
+    "internal/controller/nodes",
+    "internal/controller/store/credentials",
+    "internal/controller/store/nodes",
+    "migrations/controller/credentials",
+    "migrations/controller/nodes"
+  ],
+  "PM03": [
+    "internal/controller/bootstrap",
+    "internal/controller/httpapi/bootstrap",
+    "internal/controller/sshtransport"
+  ],
+  "PM04": [
+    "internal/controller/clients",
+    "internal/controller/httpapi/clients",
+    "internal/controller/store/clients",
+    "migrations/controller/clients"
+  ],
+  "PM05": [
+    "internal/xraymodel/inbound",
+    "internal/xraymodel/ir",
+    "internal/xraymodel/outbound"
+  ],
+  "PM06": [
+    "internal/xraymodel/advanced",
+    "internal/xraymodel/compiler",
+    "internal/xraymodel/security",
+    "internal/xraymodel/transport"
+  ],
+  "PM07": [
+    "internal/contracts/bundle",
+    "internal/controller/coreversions",
+    "internal/controller/deployment",
+    "internal/controller/httpapi/deployment",
+    "internal/controller/httpapi/slots"
+  ],
+  "PM08": [
+    "internal/node/deploy",
+    "internal/node/ipc/deployment",
+    "internal/node/slots",
+    "internal/node/state/slots",
+    "internal/node/xray",
+    "migrations/node/slots"
+  ],
+  "PM09": [
+    "internal/controller/dashboard",
+    "internal/controller/httpapi/dashboard",
+    "internal/controller/store/snapshots",
+    "internal/controller/telemetry",
+    "internal/node/events",
+    "internal/node/ipc/telemetry",
+    "internal/node/metrics",
+    "internal/node/state/events",
+    "migrations/controller/snapshots",
+    "migrations/node/events"
+  ],
+  "PM10": [
+    "internal/controller/httpapi/traffic",
+    "internal/controller/store/traffic",
+    "internal/controller/traffic",
+    "internal/node/ipc/traffic",
+    "internal/node/quota",
+    "internal/node/state/counters",
+    "internal/node/state/enforcement",
+    "internal/node/traffic",
+    "migrations/controller/traffic",
+    "migrations/node/traffic"
+  ],
+  "PM11": [
+    "internal/controller/httpapi/relay",
+    "internal/controller/relay",
+    "internal/controller/store/relay",
+    "migrations/controller/relay"
+  ],
+  "PM12": [
+    "internal/controller/certificates",
+    "internal/controller/httpapi/certificates",
+    "internal/controller/store/certificates",
+    "internal/controller/store/cloudflare",
+    "internal/node/cert",
+    "internal/node/ipc/certificates",
+    "migrations/controller/certificates"
+  ],
+  "PM13": [
+    "internal/controller/httpapi/systemops",
+    "internal/controller/systemops",
+    "internal/node/ipc/systemops",
+    "internal/node/systemops"
+  ],
+  "PM14": [
+    "internal/controller/backup",
+    "internal/controller/dd",
+    "internal/controller/httpapi/recovery"
+  ],
+  "PM15": [
+    "internal/controller/export",
+    "internal/controller/httpapi/export",
+    "internal/controller/httpapi/templates",
+    "internal/controller/store/templates",
+    "internal/controller/templates",
+    "migrations/controller/templates"
+  ],
+  "PM16": [
+    "web",
+    "web/src/api",
+    "web/src/app",
+    "web/src/features/certificates",
+    "web/src/features/clients",
+    "web/src/features/dashboard",
+    "web/src/features/dd",
+    "web/src/features/deployments",
+    "web/src/features/export",
+    "web/src/features/nodes",
+    "web/src/features/statistics",
+    "web/src/features/system",
+    "web/src/features/templates",
+    "web/src/features/xray"
+  ],
+  "PM17": [
+    "internal/controller/drafts",
+    "internal/controller/httpapi/drafts",
+    "internal/controller/store/drafts",
+    "migrations/controller/drafts"
+  ]
+}
