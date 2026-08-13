@@ -6,7 +6,10 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - **HANDOFF FREEZE（2026-08-13）**：本 Supervisor 已停止创建新的 Reviewer、PM 和 Worker。
-  live `main == origin/main == c9ef35206c03fc2a86cd4f015b7f37e76871bd79`，主 worktree clean，
+  handoff docs 合入前的 product/lifecycle baseline 为
+  `main == origin/main == c9ef35206c03fc2a86cd4f015b7f37e76871bd79`；docs-only handoff PR #316
+  此后已合入，故下一 Supervisor 必须 fresh fetch 并以实时 `git rev-parse` 取得当前 main，不得把
+  `c9ef352...` 当作当前 head。冻结时主 worktree clean，
   registry 仅剩主 worktree。正式任务列表中只有当前 Supervisor
   `019ffa4b-247c-7c53-9cfd-88c6769ca745` 为 `active`；没有 Active Reviewer、PM 或 Worker。
   PM02 `C03-F01 CreateNode(input)` 产品 PR #312 已以 merge commit
@@ -16,7 +19,7 @@
   PASS。该能力严格闭合 `C02-F09 -> C03-F01 -> C01-F06` 的 service/repository 下半链，不自动
   SSH、Probe、Snapshot 或部署。
   PM02 `C02-F09 HandleCreateNode` 当前是**未验收、不得合并**的可恢复在途结果：Issue #314 OPEN，
-  PR #315 OPEN/Ready/MERGEABLE，remote head
+  PR #315 OPEN/Ready，冻结核对时为 MERGEABLE，remote head
   `93007c841bc5f214bf90501a737c36bb5af2b2d3`，remote branch
   `pm02/c02-f09-create-node` 保留；旧 PM Session `019ffaaf-4ba6-74c1-b9a8-c502076ed88e`
   与 Worker Session `019ffab2-c7c4-7bd1-91dd-e945eae5f9c6` 均因本用户用量上限进入
