@@ -67,6 +67,11 @@ CODEX_HOME、GitHub auth、full access 与主 worktree均符合要求，fresh fe
 preflight，只允许消费当前 typed XHTTP surface 与 C14-F03。若 side/signature 或当前字段不足，PM 不得
 创建 Worker或伪造 renderer。当前仍完全不读取、枚举、审核、等待、修改、归因或回收 Zcode。
 
+`C14-F05` 正式 PM06 preflight 已返回 blocker：现有 XHTTP typed surface 与 exact Xray 无 side 差异，
+且 JSON return/failure type与空 mode canonical wire均未冻结；PM未创建Worker/Issue/branch/PR，Session与
+worktree已归档回收。下一唯一候选改为 PM02 `C01-F09 NodeRepo.Delete(ctx,nodeID)` repository leaf：
+依赖均已存在，无跨 PM/shared contract或产品裁决缺口，并直接解除 C03-F03 的 repository前置。
+
 **2026-08-13 ACTIVE DELIVERY（Node create composition 与 transport validation 已完成）**：当前正式 Supervisor
 Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已从 handoff freeze 完成 live gate，并交付
 PM00 `C02-F01 + C00-F04` 有界 correction。产品 PR #328 accepted head
