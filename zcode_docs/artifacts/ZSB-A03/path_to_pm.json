@@ -1,0 +1,350 @@
+{
+  "cmd/xnode": [
+    "PM01"
+  ],
+  "cmd/xnode-agent": [
+    "PM01"
+  ],
+  "cmd/xpanel-controller": [
+    "PM00"
+  ],
+  "go.mod": [
+    "PM00"
+  ],
+  "internal/contracts/bundle": [
+    "PM07"
+  ],
+  "internal/contracts/command": [
+    "PM01"
+  ],
+  "internal/contracts/errors": [
+    "PM00"
+  ],
+  "internal/contracts/result": [
+    "PM00"
+  ],
+  "internal/contracts/task": [
+    "PM00"
+  ],
+  "internal/controller/app": [
+    "PM00"
+  ],
+  "internal/controller/backup": [
+    "PM14"
+  ],
+  "internal/controller/bootstrap": [
+    "PM03"
+  ],
+  "internal/controller/certificates": [
+    "PM12"
+  ],
+  "internal/controller/clients": [
+    "PM04"
+  ],
+  "internal/controller/coreversions": [
+    "PM07"
+  ],
+  "internal/controller/credentials": [
+    "PM02"
+  ],
+  "internal/controller/dashboard": [
+    "PM09"
+  ],
+  "internal/controller/dd": [
+    "PM14"
+  ],
+  "internal/controller/deployment": [
+    "PM07"
+  ],
+  "internal/controller/drafts": [
+    "PM17"
+  ],
+  "internal/controller/export": [
+    "PM15"
+  ],
+  "internal/controller/httpapi/bootstrap": [
+    "PM03"
+  ],
+  "internal/controller/httpapi/certificates": [
+    "PM12"
+  ],
+  "internal/controller/httpapi/clients": [
+    "PM04"
+  ],
+  "internal/controller/httpapi/common": [
+    "PM00"
+  ],
+  "internal/controller/httpapi/credentials": [
+    "PM02"
+  ],
+  "internal/controller/httpapi/dashboard": [
+    "PM09"
+  ],
+  "internal/controller/httpapi/deployment": [
+    "PM07"
+  ],
+  "internal/controller/httpapi/drafts": [
+    "PM17"
+  ],
+  "internal/controller/httpapi/export": [
+    "PM15"
+  ],
+  "internal/controller/httpapi/nodes": [
+    "PM02"
+  ],
+  "internal/controller/httpapi/recovery": [
+    "PM14"
+  ],
+  "internal/controller/httpapi/relay": [
+    "PM11"
+  ],
+  "internal/controller/httpapi/slots": [
+    "PM07"
+  ],
+  "internal/controller/httpapi/systemops": [
+    "PM13"
+  ],
+  "internal/controller/httpapi/tasks": [
+    "PM00"
+  ],
+  "internal/controller/httpapi/templates": [
+    "PM15"
+  ],
+  "internal/controller/httpapi/traffic": [
+    "PM10"
+  ],
+  "internal/controller/nodes": [
+    "PM02"
+  ],
+  "internal/controller/relay": [
+    "PM11"
+  ],
+  "internal/controller/sshtransport": [
+    "PM03"
+  ],
+  "internal/controller/store/certificates": [
+    "PM12"
+  ],
+  "internal/controller/store/clients": [
+    "PM04"
+  ],
+  "internal/controller/store/cloudflare": [
+    "PM12"
+  ],
+  "internal/controller/store/core": [
+    "PM00"
+  ],
+  "internal/controller/store/credentials": [
+    "PM02"
+  ],
+  "internal/controller/store/drafts": [
+    "PM17"
+  ],
+  "internal/controller/store/nodes": [
+    "PM02"
+  ],
+  "internal/controller/store/relay": [
+    "PM11"
+  ],
+  "internal/controller/store/snapshots": [
+    "PM09"
+  ],
+  "internal/controller/store/tasks": [
+    "PM00"
+  ],
+  "internal/controller/store/templates": [
+    "PM15"
+  ],
+  "internal/controller/store/traffic": [
+    "PM10"
+  ],
+  "internal/controller/systemops": [
+    "PM13"
+  ],
+  "internal/controller/tasks": [
+    "PM00"
+  ],
+  "internal/controller/telemetry": [
+    "PM09"
+  ],
+  "internal/controller/templates": [
+    "PM15"
+  ],
+  "internal/controller/traffic": [
+    "PM10"
+  ],
+  "internal/node/agent": [
+    "PM01"
+  ],
+  "internal/node/cert": [
+    "PM12"
+  ],
+  "internal/node/deploy": [
+    "PM08"
+  ],
+  "internal/node/events": [
+    "PM09"
+  ],
+  "internal/node/install": [
+    "PM01"
+  ],
+  "internal/node/ipc/certificates": [
+    "PM12"
+  ],
+  "internal/node/ipc/common": [
+    "PM01"
+  ],
+  "internal/node/ipc/deployment": [
+    "PM08"
+  ],
+  "internal/node/ipc/systemops": [
+    "PM13"
+  ],
+  "internal/node/ipc/telemetry": [
+    "PM09"
+  ],
+  "internal/node/ipc/traffic": [
+    "PM10"
+  ],
+  "internal/node/metrics": [
+    "PM09"
+  ],
+  "internal/node/quota": [
+    "PM10"
+  ],
+  "internal/node/slots": [
+    "PM08"
+  ],
+  "internal/node/state/core": [
+    "PM01"
+  ],
+  "internal/node/state/counters": [
+    "PM10"
+  ],
+  "internal/node/state/enforcement": [
+    "PM10"
+  ],
+  "internal/node/state/events": [
+    "PM09"
+  ],
+  "internal/node/state/slots": [
+    "PM08"
+  ],
+  "internal/node/systemops": [
+    "PM13"
+  ],
+  "internal/node/traffic": [
+    "PM10"
+  ],
+  "internal/node/xray": [
+    "PM08"
+  ],
+  "internal/xraymodel/advanced": [
+    "PM06"
+  ],
+  "internal/xraymodel/compiler": [
+    "PM06"
+  ],
+  "internal/xraymodel/inbound": [
+    "PM05"
+  ],
+  "internal/xraymodel/ir": [
+    "PM05"
+  ],
+  "internal/xraymodel/outbound": [
+    "PM05"
+  ],
+  "internal/xraymodel/security": [
+    "PM06"
+  ],
+  "internal/xraymodel/transport": [
+    "PM06"
+  ],
+  "migrations/controller/certificates": [
+    "PM12"
+  ],
+  "migrations/controller/clients": [
+    "PM04"
+  ],
+  "migrations/controller/core": [
+    "PM00"
+  ],
+  "migrations/controller/credentials": [
+    "PM02"
+  ],
+  "migrations/controller/drafts": [
+    "PM17"
+  ],
+  "migrations/controller/nodes": [
+    "PM02"
+  ],
+  "migrations/controller/relay": [
+    "PM11"
+  ],
+  "migrations/controller/snapshots": [
+    "PM09"
+  ],
+  "migrations/controller/tasks": [
+    "PM00"
+  ],
+  "migrations/controller/templates": [
+    "PM15"
+  ],
+  "migrations/controller/traffic": [
+    "PM10"
+  ],
+  "migrations/node/core": [
+    "PM01"
+  ],
+  "migrations/node/events": [
+    "PM09"
+  ],
+  "migrations/node/slots": [
+    "PM08"
+  ],
+  "migrations/node/traffic": [
+    "PM10"
+  ],
+  "web": [
+    "PM16"
+  ],
+  "web/src/api": [
+    "PM16"
+  ],
+  "web/src/app": [
+    "PM16"
+  ],
+  "web/src/features/certificates": [
+    "PM16"
+  ],
+  "web/src/features/clients": [
+    "PM16"
+  ],
+  "web/src/features/dashboard": [
+    "PM16"
+  ],
+  "web/src/features/dd": [
+    "PM16"
+  ],
+  "web/src/features/deployments": [
+    "PM16"
+  ],
+  "web/src/features/export": [
+    "PM16"
+  ],
+  "web/src/features/nodes": [
+    "PM16"
+  ],
+  "web/src/features/statistics": [
+    "PM16"
+  ],
+  "web/src/features/system": [
+    "PM16"
+  ],
+  "web/src/features/templates": [
+    "PM16"
+  ],
+  "web/src/features/xray": [
+    "PM16"
+  ]
+}

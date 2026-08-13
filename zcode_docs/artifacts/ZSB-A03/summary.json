@@ -1,0 +1,12 @@
+{
+  "inputs": {
+    "docs/catalog/active_function_ownership.csv": "f8625ff43e34d3159b628c74368b00b3eb58bd49fc84cf8c1759fd748bfc0b2d",
+    "docs/catalog/active_module_map.yaml": "edab0213f536424da7c9210307804c4e1b01aa47bfe2d0fc56dbe87f7dfb904d"
+  },
+  "module_count": 43,
+  "overlap_path_count": 0,
+  "owned_path_count": 116,
+  "pm_count": 18,
+  "pm_represented": true,
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336"
+}
