@@ -1028,3 +1028,8 @@ Codex 用带状态标签的 Issue 发布 frozen task，Zcode 常驻轮询、clai
 exact head/验证，Codex 从 review 队列取件、返回 finding 或合并。`zcode_docs` 仅作为 Zcode
 mailbox 分支上的工作镜像，不进入 `main`、不替代 `docs/README.md` 唯一入口。详细协议见
 `docs/core/ZCODE_COLLABORATION.md`。
+
+用户随即澄清：Zcode 当前不会与 Codex 同时启动；分流的本意是让 Zcode 在另一个时间批量
+承担不重要工作，而不是建立常驻并发会话。自动交互因此采用异步批次接力：Codex 预先把一批
+互不 gating 的任务冻结到 GitHub；用户每次只需用一条固定启动语句开启 Zcode，由 Zcode
+连续清空该批并停止；后续 Codex 再从 PR/Issue 接手审核。不得要求 Zcode 常驻轮询或在线握手。

@@ -86,8 +86,10 @@ host-key trust 与 pool/context/lifecycle 合同阻塞，C22-F02/F01、NodeSnaps
 - PM 默认隔离；切不开的共享 contract 允许相关 PM 沟通和共同评审，但必须指定一个落盘负责人。
 - 角色按权属更新持久文档和 GitHub 状态：Reviewer 只改本次全局判断影响的 core/catalog/route/PM 边界，PM 维护自己的 README/Worker tracking，Worker 维护任务实现与交接；Supervisor 用 commit/PR、实际路径、Function IDs 和验证输出核验进度，不接受无证据的口头完成。
 - Zcode 分流已于 2026-08-13 由用户重新启用；优先投放低推理、纯代码、繁重但有效且不与
-  Codex 在途工作互相 gating 的任务。用户不转贴逐任务 prompt，双方按
-  [`../core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 使用 GitHub mailbox。
+  Codex 在途工作互相 gating 的任务。Codex 与 Zcode 不同时运行：Codex 先准备 frozen GitHub
+  批次，用户每次只用一条固定启动语句让 Zcode 连续清空队列并停止，之后 Codex 从 PR/Issue
+  审核；不要求 Zcode 常驻轮询或逐任务转贴 prompt。详见
+  [`../core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)。
 - Codex 侧仍使用正式 Role 链：Supervisor 新建 Reviewer/PM Session，PM 新建 Worker Session；
   Reviewer 只评审，PM/Worker 负责实现和修复，Supervisor 负责证据核验、合并与全局调度。
 - Supervisor 负责分支生命周期而不是逐行代码工作：一任务一分支一 PR，纯评审直接写目标 PR；每批并发任务前后检查孤儿分支，PR 合并/关闭后同轮回收远端 head、干净 worktree 和本地分支。脏 worktree 禁止强删，记录负责人和处理条件。
