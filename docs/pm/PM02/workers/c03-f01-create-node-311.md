@@ -154,3 +154,20 @@ head 对齐。Standards `0`、Spec `0`。Worker 在收到 PM STOP 前误将 acti
 fast-forward 到已 push head；未造成脏文件或数据丢失，PM 此后禁止其继续跨 worktree 操作并接管
 全部验收。PR #312 保持 Draft，Issue #311 与 tracking #38 保持 OPEN；docs-only sync 后不重复
 产品测试，PM 不 merge、不关闭 Issue、不启动 C02-F09、router/process、相邻 Function 或 Zcode。
+
+## Post-merge closeout
+
+Supervisor 已将 PR [#312](https://github.com/wcyws/xui/pull/312) exact head
+`e7f103687256e8c8367dcb35d43f1d45ad47be8d` 以 merge commit
+`35a39cb8a570004090377651dceddf6af734aacc` 合入 `main`；Issue
+[#311](https://github.com/wcyws/xui/issues/311) 已 CLOSED，tracking
+[#38](https://github.com/wcyws/xui/issues/38) 保持 OPEN。Supervisor 在 exact merged main 运行
+`go test -count=1 ./internal/controller/nodes ./internal/controller/store/nodes ./internal/controller/app`
+并 PASS，且 `main==origin/main==35a39cb8a570004090377651dceddf6af734aacc`。
+
+所有 C03-F01 formal Workers 均已归档，live task list 无 Active Worker；Worker worktree 已回收。
+远端产品分支 `pm02/c03-f01-create-node-311` 已由 GitHub 删除，旧本地产品分支在 clean、merged、
+无未提交内容的状态下安全删除；PM worktree 已从 current `origin/main` 切换到独立 docs-only
+closeout branch `pm02/c03-f01-create-node-311-closeout`。本 closeout 仅同步本 Worker note 与 PM02
+README，不修改或重跑产品代码；next consumer C02-F09 保持 unstarted，不启动其他 Function，
+不触碰 Zcode。

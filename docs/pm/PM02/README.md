@@ -101,10 +101,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- C03-F01 `CreateNode(input)` 已完成 Supervisor final Spec P1 remediation 与 PM fixed-head
-  acceptance，Ready for Supervisor。Issue [#311](https://github.com/wcyws/xui/issues/311)、
+- C03-F01 `CreateNode(input)` 已完成 Supervisor final Spec P1 remediation、PM fixed-head
+  acceptance 与 merged-main closeout。Issue [#311](https://github.com/wcyws/xui/issues/311)
+  已 CLOSED，
   tracking [#38](https://github.com/wcyws/xui/issues/38) 与唯一 PR
-  [#312](https://github.com/wcyws/xui/pull/312) 保持 OPEN/unmerged。Supervisor 在
+  [#312](https://github.com/wcyws/xui/pull/312) 分别保持 OPEN tracking / MERGED；产品 PR
+  exact head `e7f103687256e8c8367dcb35d43f1d45ad47be8d` 已由 Supervisor 以 merge commit
+  `35a39cb8a570004090377651dceddf6af734aacc` 合入 `main`。Supervisor 在
   `64ba638ac5abfd4e8398989d5484009febb4da2d` 判定 Spec `0`、Standards `1` P2：
   reflection typed-nil、nil receiver/private generator defenses、generated-ID fallback 与
   dependency-error string scanning/wrapping 属于无需求过度防御。唯一 remediation Worker
@@ -134,6 +137,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `git diff --check`、exact five allowed paths 与 local/remote/PR fixed-head alignment 均 PASS。
   本次仅再追加 README/Worker note acceptance docs sync；最终 delivery head 以 live PR metadata
   为准，PM 不 merge、不关闭 Issue、不启动相邻 Function。
+  Supervisor 已在 exact merged main 运行
+  `go test -count=1 ./internal/controller/nodes ./internal/controller/store/nodes ./internal/controller/app`
+  并 PASS；`main==origin/main==35a39cb8a570004090377651dceddf6af734aacc`。所有 C03-F01
+  formal Workers 均已归档且无 Active Worker；旧远端产品分支已删除，旧本地产品分支在确认
+  clean/merged 后安全删除，Worker worktree 已回收。本 closeout 只修改 PM02 README 与 Worker
+  note；next consumer C02-F09 保持 unstarted，不启动其他 Function，不触碰 Zcode。
 
 - C01-F07 `NodeRepo.Get(ctx,nodeID)` 已完成：Function Issue
   [#190](https://github.com/wcyws/xui/issues/190) 已关闭，产品 PR
