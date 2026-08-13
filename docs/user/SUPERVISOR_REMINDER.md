@@ -57,13 +57,13 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-截至 2026-08-13，Codex 的 C01-F07 产品 PR #191 与恢复 closeout PR #192 已合入
-`main`（最新 closeout merge `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e`），merged-main
-focused `TestRepositoryGet` PASS。Zcode 已提交 PR #193 与五条 repository stacked chains
+截至 2026-08-13，Codex 的 C05-F03 产品 PR #294 与 PM03 closeout PR #295 已合入
+`main`（最新 closeout merge `bd63492bff9fed88463a941d4a8b941822988318`），merged-main
+focused `go test -count=1 ./internal/controller/sshtransport` PASS。Zcode 已提交 PR #193 与五条 repository stacked chains
 （PM04、PM17、PM15、PM11、PM12，共 33 个 Function PR），全部仍待 Codex 审核，不算已完成
 能力。PR #193 复制整套 `docs/` 会形成第二入口，禁止直接合并；`zcode_docs` 只留在 mailbox
-分支，自动交互按 `core/ZCODE_COLLABORATION.md` 执行。当前正式 Codex Reviewer 正在核验五链
-ownership、migration、共享 contract 与合并顺序；无 Active PM/Worker。C05-F02 仍受 concrete
+分支，自动交互按 `core/ZCODE_COLLABORATION.md` 执行。当前处于 Supervisor 移交冻结点，
+无 Active Reviewer/PM/Worker；新 Supervisor 核验 live 状态前不得启动任务。C05-F02 仍受 concrete
 host-key trust 与 pool/context/lifecycle 合同阻塞，C22-F02/F01、NodeSnapshot DAG、C00-F05
 与用户可访问 REST/process 仍未闭环。
 
@@ -126,5 +126,9 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
 - Supervisor 负责 PM Session 的创建、保留、结束和重建；PM 继续负责自己唯一 Active Worker 的生命周期。Supervisor/PM 分别监督下一级防漂移，不越级接管日常实现。
 - Role Active 的唯一依据是正式 Session 独立可见、可恢复且状态为 `active`；worktree、dirty diff、进程、branch 或 Issue/PR 文本都不能替代。Supervisor 对 Worker 只做轻量、间接监控，只收所属 PM 的短证据包并管理 PM 生命周期，不查看 Worker 未提交 diff/测试进程，不联系、重启、替换或验收 Worker。PM 必须验收 Worker 启动、记录 exact Session/环境/baseline、bounded wait 并在 conflict/stopped/systemError 时保全 worktree、停止新 Worker、更新 tracking 后上报 blocker；若 PM 也停止汇报且正式 Session 停止或不可见，Supervisor 只能判 PM 链失联并恢复/替换 PM Session，不得下沉管理 Worker。
 - Supervisor 必须主动监控自身防漂移：历史内容明显过多并影响当前需求理解时，立即停止新调度，写全持久交接并主动结束当前 Session，请用户创建新 Supervisor；不得在受污染上下文中继续推进。
+- 当前用户已明确要求在本轮 PM 收口后移交：移交前必须 fixed-head 验收并合入或留下可复现 blocker、
+  完成 PM/Worker 生命周期回收、保持 main/GitHub/状态文档一致、确认没有悬空 Active Role；然后停止
+  新调度并给用户完整 prompt。新 Supervisor 仍只能由用户创建，必须先读 Supervisor 职责并核验
+  live 交接条件，不能把 prompt 或旧摘要当成已确认事实。
 - 所有 Role 必须严格沿唯一入口和角色路由执行，并阶段性整理自己的权属文档；可以分层、去重和压缩，但不得丢失用户要求、事实、裁决、边界、Function/接口、证据、状态、阻塞、技术债或交接。Supervisor 对全局入口、路由、摘要、状态与真实 Git/GitHub 一致性负首要责任，确保新 AI 可快速恢复且不漂移。
 - Supervisor 日常可以只读本摘要，但任何用户新增、纠正或否定都必须同轮归纳进完整 `USER_DIALOGUE.md`；摘要不得替代、删减或覆盖原始信息。

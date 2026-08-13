@@ -1049,3 +1049,17 @@ ready、是否遵守红线；同时希望每次给 Zcode 准备足够大的批�
 用户/HOME、cwd/worktree、baseline、GitHub auth、runtime 与红线，失败不 claim。Supervisor
 维护大批量可立即投放池和随主线进度解锁的 reserve 池，但所有任务继续满足非 critical-path、
 非前置、非 gating 红线，不为填满批次制造无价值工作。
+
+## 2026-08-13 本轮监控完成后移交新 Supervisor
+
+用户要求只再监控当前正式 PM 一轮；本轮 PM 完成后停止新调度，把项目移交给由用户创建的
+新 Supervisor，并提供可直接使用的完整启动 prompt。新 Supervisor 必须被明确要求先读取自己
+的职责、严格只承担 Supervisor 本职，不下沉实现、不直接管理 Worker、不让 Reviewer 成为常驻
+审批层，也不得从旧会话摘要直接推断 live 状态。
+
+执行解释：移交只有在当前 PM 产品结果已经由 Supervisor fixed-head 验收并合入 `main`，或留下
+明确可复现且无需当前 Supervisor继续等待的 blocker；PM 自己完成 Worker停止/归档和领域 closeout；
+Supervisor 完成 main/GitHub/核心状态/用户摘要的一致性核对；没有悬空 Active Reviewer/PM/Worker；
+仓库干净且可安全恢复时才成立。移交冻结后当前 Supervisor 不再启动新主线。新 Supervisor 由
+用户以 `gpt-5.6-sol / medium`、完全访问的新正式 Session 创建，从 `docs/README.md` 唯一入口和
+live Git/GitHub重新接手；先验证交接条件仍成立，再恢复调度。
