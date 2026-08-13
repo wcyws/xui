@@ -12,11 +12,25 @@
 - Zcode：只领取 `zcode-ready` 的低推理、纯代码、边界已冻结任务；实现和自身 PM review 后开 PR，不合并、不修改 `main`、Codex 分支或 `docs/`。
 - 用户只与 Codex Supervisor 交互，不转贴逐任务 prompt。
 
+## 非阻塞硬边界
+
+Zcode 是 sidecar 杂活通道，不是主线 provider。任何 Zcode 任务都必须满足：
+
+- 不在当前或下一条用户可见主链的 critical path；
+- 不是 schema、migration 编号/注册、共享 contract、composition、production provider、架构裁决或跨 PM 前置；
+- Codex 在任务未开始、未完成、失败或永远不返回时仍能继续自己的下一项主线工作；
+- 不用 Zcode 的交付作为 Codex PM/Worker 启动、测试、合并或 Wave 推进条件；
+- 适合低推理、低复杂度、机械重复、批量大且消耗 token 的工作，例如已冻结模式下的非关键样板、数据/文档索引整理、独立 fixtures、无主链依赖的薄适配或机械迁移。
+
+若候选任务会解锁 Codex 下一步、被主线 consumer 等待，或需要 Reviewer 先冻结关键合同，它就不是
+Zcode 杂活，必须留在 Codex 正式 Role 链。逻辑上的“并行”指两条工作流互不 gating；会话可以按
+不同时间运行。
+
 ## 异步批次接力
 
 Codex 与 Zcode 不要求同时运行，也不要求 Zcode 常驻轮询。GitHub mailbox 是离线交接面：
 
-1. Codex 运行期间完成自己的高推理/在途工作，并准备一批互不 gating 的 frozen Issues。
+1. Codex 运行期间持续推进自己的主线，并另行准备一批不在 critical path、互不 gating 的 frozen Issues。
 2. 用户需要分流时只启动一次 Zcode 会话，使用本文末尾的固定启动语句；无需逐任务转贴 prompt。
 3. Zcode 读取 `zcode-ready` 队列，按真实依赖顺序连续完成该批，回写 PR/证据；队列为空或遇到只剩复杂/未冻结任务时停止。
 4. 后续 Codex 会话从 `codex-review` 队列审核、返修或合并，再准备下一批。
@@ -47,7 +61,7 @@ ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head
 Zcode 每次批次会话启动后查询 `repo:wcyws/xui is:issue is:open label:zcode-ready`，按
 Issue 更新时间和无依赖优先级领取；领取时先把标签改为 `zcode-claimed` 并发出状态行。
 同一 Function 只允许一个 claim。完成自身 review 后改为 `codex-review` 并回写 PR、exact
-head、路径、验证和遗留项。Codex 只从 `codex-review` 队列取件；finding 继续写原 PR/Issue，
+head、路径、验证和遗留项。Codex 在不暂停主线的前提下择机从 `codex-review` 队列取件；finding 继续写原 PR/Issue，
 Zcode 在原分支返修，不新开“修复版”分支。
 
 Zcode 不需要在 Codex 运行时在线，也不需要自动唤醒。每次需要分流时，用户只发送一次固定
@@ -55,7 +69,7 @@ Zcode 不需要在 Codex 运行时在线，也不需要自动唤醒。每次需�
 
 ## 并行与合并
 
-- 不因 CRUD 顺序相邻就建立堆叠依赖；仅在代码、schema、migration、provider/consumer 或共享 contract 真正依赖时堆叠。
+- 未来 Zcode 新任务不得承担 schema、migration、provider/consumer 或共享 contract 前置；需要这些前置的任务留给 Codex。对已有 Zcode 提交只按真实 ancestry 审核，不把该历史做法继续扩张。
 - 独立 PM、独立目录和冻结 contract 的任务直接从同一 accepted base 分支并行。
 - 堆叠链以最底层 PR 到最顶层 PR 顺序审核和合并；底层 finding 只阻塞自己的真实 consumer，不阻塞无关链。
 - Zcode 的数量不替代端到端推进；Codex 优先完成已在途的 Codex 收尾，再审核 Zcode 队列。
@@ -74,5 +88,6 @@ Zcode 不需要在 Codex 运行时在线，也不需要自动唤醒。每次需�
 你是离线批次执行者，不与 Codex 同时运行。领取并连续完成所有 open + zcode-ready 任务；
 每项严格按 Issue 的 frozen base、允许路径、依赖和最小验证执行，在原 Issue/PR 回写标准
 ZCODE_STATUS。不要修改 main、docs 或 Codex 分支，不自行处理未标 zcode-ready、复杂推理、
-未冻结 contract 或跨 PM 冲突任务。队列清空或只剩 blocker 后更新批次总结并停止。
+未冻结 contract、主线前置、critical-path provider 或跨 PM 冲突任务。Codex 不会等待你的输出；
+队列清空或只剩 blocker 后更新批次总结并停止。
 ```

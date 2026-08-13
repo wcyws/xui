@@ -22,6 +22,10 @@
 - Zcode lifecycle：当前未启动且不应与 Codex 同时运行。GitHub mailbox control 为 Issue #260；
   常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。后续由 Codex 准备 frozen batch，用户
   每次只用一条固定启动语句让 Zcode 清空 `zcode-ready` 队列并停止，再由 Codex 异步审核。
+- Zcode dispatch hard boundary：只投放不在 critical path、不会解锁或阻塞 Codex 下一步的低推理
+  高工作量 sidecar 杂活；schema/migration/composition、共享 contract、production provider、
+  架构裁决和主链前置全部保留给 Codex。现有 33 个 Zcode repository PR 仅作为已返回 intake
+  审核，不构成未来分配范式，Codex 当前主线不等待其合并。
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 交付历史与持久证据
