@@ -9,15 +9,11 @@
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
   `TestRepositoryGet` PASS（`0.043s`）。
-- Role lifecycle：**GREEN / one Active Reviewer, no Active PM/Worker**。当前 Supervisor 为
-  `019ff93c-7ba6-71f3-9b8a-3afa1a46153a`；已创建阶段性 Reviewer 核验 Zcode 五条
-  repository stacked chains，Session `019ff944-ab6a-7160-b846-a38fa249c3a5` 已独立可见、
-  可恢复、状态 `active`，且 root/HOME/cwd/worktree/baseline/GitHub 完全访问启动验收通过。
-  正式总数 2；无 Active PM/Worker。
+- Role lifecycle：**GREEN / only Supervisor active; no Active Reviewer/PM/Worker**。当前
+  Supervisor 为 `019ff93c-7ba6-71f3-9b8a-3afa1a46153a`。Zcode stacks Reviewer Session
+  `019ff944-ab6a-7160-b846-a38fa249c3a5` 已完成并待归档；正式活动总数 1。
 - Active PM：无。C05-F01 PM03 已完成 PR #185/#186、归档其 Worker并由 Supervisor归档。
-- Active Reviewer：Zcode 五链 dependency/ownership/migration/merge-order review；只做全局边界与
-  审核批次判断，不实现或合并产品代码，Session
-  `019ff944-ab6a-7160-b846-a38fa249c3a5`。
+- Active Reviewer：无。
 - Active Worker：无。C05-F01 Worker 已由 PM03归档，其worktree已回收。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与 `eb3c557920e4f686e68550f7567b78eca865d0a2` 继续作为历史证据保留，不代表Active/WIP；无证明不得删除。
 - Zcode lifecycle：当前未启动且不应与 Codex 同时运行。GitHub mailbox control 为 Issue #260；
   常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。后续由 Codex 准备 frozen batch，用户
@@ -26,6 +22,11 @@
   高工作量 sidecar 杂活；schema/migration/composition、共享 contract、production provider、
   架构裁决和主链前置全部保留给 Codex。现有 33 个 Zcode repository PR 仅作为已返回 intake
   审核，不构成未来分配范式，Codex 当前主线不等待其合并。
+- Zcode intake review：PM11 #237→#245 为 repository-slice PASS；PM04 #195→#225、PM17
+  #197→#215、PM15 #227→#235、PM12 #247→#259 为 RED，具体 finding 见
+  `core/REVIEW_2026-08-13_ZCODE_STACKS.md`。五链 clean 合成后的 `go test -count=1 ./...`、
+  `go vet ./...`、`git diff --check` PASS，但 production migration composition 仍未注册
+  3001–3010。现有 intake 不阻塞 Codex 主线，也不触发 Zcode 返修等待。
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 交付历史与持久证据
