@@ -1,0 +1,7 @@
+# Zcode mailbox workspace — local scratch only. Tracked tools/artifacts/receipts
+# are committed explicitly and must never match these patterns.
+__pycache__/
+*.pyc
+.DS_Store
+*~
+.scratch/
