@@ -85,4 +85,4 @@ C14-F02 patch/set/clear/kind-switch；C14-F04..F09；C15/C16/C17；PM05 IR；sec
 - Merge：PR [#338](https://github.com/wcyws/xui/pull/338) 已于 accepted head 合并，merge commit / merged `main` 为 `f9a5faadc7c6e7af7a82b81236831d7405444a7c`；Function Issue [#337](https://github.com/wcyws/xui/issues/337) 已关闭/completed。
 - Supervisor post-merge proof：`go test -count=1 ./internal/xraymodel/transport` PASS；`main == origin/main@f9a5faadc7c6e7af7a82b81236831d7405444a7c`，worktree clean。PM closeout 不重复运行产品测试。
 - Worker lifecycle：同一 Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 已归档；归档前 worktree clean，Worker head 为 merged-main 祖先；独立 worktree `/home/wcyws/.codex/worktrees/ca0f/xui` 已安全移除，本地 Worker branch 已删除，远端 Worker branch 已不存在；无 replacement Worker。
-- PM closeout：唯一分支 `codex/pm06-c14-f03-closeout` 仅修改 `docs/pm/PM06/README.md` 与本 note；只运行 `git diff --check` 和 exact-path verification，不修改产品代码、不运行产品测试、不合并 closeout PR、不启动下一 Function。
+- PM closeout：唯一分支 `codex/pm06-c14-f03-closeout` 与 Ready docs-only PR [#378](https://github.com/wcyws/xui/pull/378) 仅修改 `docs/pm/PM06/README.md` 与本 note；只运行 `git diff --check` 和 exact-path verification，不修改产品代码、不运行产品测试、不合并 closeout PR、不启动下一 Function。
