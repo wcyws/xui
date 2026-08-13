@@ -88,11 +88,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C14-F01 与 C15-F06 已合入 `main`；C14-F03 已在唯一 Worker 分支完成实现与 focused verification，Ready PR [#338](https://github.com/wcyws/xui/pull/338) 保持未合并待审阅
-- 当前任务：C14-F03 `ValidateTransport(kind, config)`；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 与 Function Issue [#337](https://github.com/wcyws/xui/issues/337) 保持开放且不启动下一 Function，C15-F06 Function Issue [#305](https://github.com/wcyws/xui/issues/305) 已关闭
+- 状态：C14-F01、C14-F03 与 C15-F06 已合入 `main`；PM06 当前空闲，本 closeout 不启动下一 Function
+- 当前任务：无；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放，C14-F03 Function Issue [#337](https://github.com/wcyws/xui/issues/337) 已关闭/completed，C15-F06 Function Issue [#305](https://github.com/wcyws/xui/issues/305) 已关闭
 - PM Session：`019ffb7b-b057-7e43-bd17-9e9e55610e5b`
-- Worker 分支：`codex/worker-c14-f03-validate-transport-337`；Ready PR [#338](https://github.com/wcyws/xui/pull/338)
-- Active Worker：C14-F03，Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee`（`gpt-5.6-luna` / `max`），独立 worktree `/home/wcyws/.codex/worktrees/ca0f/xui`，实现 commit `60e9cbc`
+- 当前 main / closeout 分支：`main == origin/main@f9a5faadc7c6e7af7a82b81236831d7405444a7c`；`codex/pm06-c14-f03-closeout`
+- Active Worker：无；C14-F03 Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee`（`gpt-5.6-luna` / `max`）已归档，clean/ancestor checks 通过，独立 worktree `/home/wcyws/.codex/worktrees/ca0f/xui` 与本地/远端 Worker 分支已安全回收
 - Worker startup acceptance：`status=active`（independently visible/resumable）；`uid=1001(wcyws)`；`HOME=/home/wcyws`；`CODEX_HOME=/home/wcyws/.codex`；`filesystem=unrestricted`；`sandbox=danger-full-access`；`approval=never`；`access=full`；`cwd=/home/wcyws/.codex/worktrees/ca0f/xui`；GitHub `account=wcyws active`、HTTPS、`gist/read:org/repo`。
 - C14-F03 交接：provider 为 package-owned C14-F01 `Kind` / `Config` 与 Raw/XHTTP/WS/GRPC/Hysteria arms/defaults；唯一 direct callers 为 C14-F04..F08，direct callee none；纯内存稳定 `ValidationReport`，不调用 IR/renderer/外部状态。
 - C14-F03 terminal PM fixed-head review：在 head `8dc8b40515414cf511d4de59a0c549f28cc1c463`，Standards 0 findings、Spec 0 findings；旧 head 的 2 个 P2 documentation findings 均已修复；product code/tests unchanged。
@@ -100,6 +100,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - C14-F03 PM compatibility snapshot（`2026-08-13T23:04:09+08:00`）：该时点观察到 live `origin/main@90c87b67f244011f2f536a8679ee86deaa0cf014`、branch/PR tip `eb499d4ba3badc787562486634de811b6a67a99b`，PR #338 为 `CLEAN / MERGEABLE`；这是交接时点快照，不是 enduring current/new-main claim。
 - C14-F03 证明：`go test -count=1 ./internal/xraymodel/transport` PASS；touched Go `gofmt -l` 与 `git diff --check` 无输出。
 - C14-F03 路径/变更边界：四个 allowed paths 为 `internal/xraymodel/transport/validation.go`、`internal/xraymodel/transport/validation_test.go`、`docs/pm/PM06/README.md`、`docs/pm/PM06/workers/c14-f03-validate-transport-337.md`；本轮仅同步文档，产品代码/tests unchanged。
+- C14-F03 Supervisor acceptance：accepted product head `3282bb765bee82a15713bfdee73cafa72257271c` 已通过独立 Standards 0 / Spec 0；PR [#338](https://github.com/wcyws/xui/pull/338) 已以 merge commit `f9a5faadc7c6e7af7a82b81236831d7405444a7c` 合入 `main`，Issue #337 已关闭/completed；Supervisor post-merge `go test -count=1 ./internal/xraymodel/transport` PASS，`main == origin/main` clean。
+- C14-F03 closeout：唯一 Ready docs-only PR [#378](https://github.com/wcyws/xui/pull/378) 仅更新本 README 与既有 Worker note并保持未合并；未运行产品测试、未修改产品代码或 `docs/core/STATUS.md`，未启动下一 Function。
 - C14-F03 限制：XMUX 留给 C16；不扩 C14-F01 types，不做 aliases/额外字段/full/final compatibility、full suite、coverage 或 exact-Xray config tests；无产品代码 blocker/debt。
 - 已完成能力：C14-F01 package-owned transport constructor；C15-F06 无状态 `GenerateRealityShortID()` 使用 `crypto/rand.Reader` exact read 8 bytes 并返回 16-char lowercase hex，随机源失败返回空串与原 error
 - 阻塞/待协作：无
