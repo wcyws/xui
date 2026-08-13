@@ -1,0 +1,41 @@
+[
+  {
+    "artifact_verification": {
+      "computed": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+      "expected": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+      "match": true,
+      "method": "go.sum h1 dirhash (golang.org/x/mod sumdb/dirhash Hash1)"
+    },
+    "evidence_url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.53.0.zip",
+    "fetch_status": "ok",
+    "go_sum_locked": true,
+    "license_candidates": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "license_file_path": "LICENSE",
+    "license_sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "module": "golang.org/x/crypto",
+    "upstream": "golang.org/x/crypto",
+    "version": "v0.53.0"
+  },
+  {
+    "artifact_verification": {
+      "computed": "h1:JCxR4qwkJvOaqAoYcgDoO25Nc+ROg6EJ2LfBVzdrgog=",
+      "expected": "h1:JCxR4qwkJvOaqAoYcgDoO25Nc+ROg6EJ2LfBVzdrgog=",
+      "match": true,
+      "method": "go.sum h1 dirhash (golang.org/x/mod sumdb/dirhash Hash1)"
+    },
+    "evidence_url": "https://proxy.golang.org/modernc.org/sqlite/@v/v1.54.0.zip",
+    "fetch_status": "ok",
+    "go_sum_locked": true,
+    "license_candidates": [
+      "LICENSE"
+    ],
+    "license_file_path": "LICENSE",
+    "license_sha256": "c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822",
+    "module": "modernc.org/sqlite",
+    "upstream": "modernc.org/sqlite",
+    "version": "v1.54.0"
+  }
+]

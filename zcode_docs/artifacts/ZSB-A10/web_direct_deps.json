@@ -1,0 +1,65 @@
+[
+  {
+    "artifact_verification": {
+      "computed": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+      "expected": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+      "match": true,
+      "method": "package-lock.json integrity (sha512)"
+    },
+    "evidence_url": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+    "fetch_status": "ok",
+    "license_candidates": [
+      "LICENSE"
+    ],
+    "license_file_path": "LICENSE",
+    "license_metadata": "MIT",
+    "license_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+    "lock_integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+    "lock_version": "18.3.1",
+    "name": "react",
+    "package_json_range": "^18.3.1",
+    "resolved_url": "https://registry.npmjs.org/react/-/react-18.3.1.tgz"
+  },
+  {
+    "artifact_verification": {
+      "computed": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+      "expected": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+      "match": true,
+      "method": "package-lock.json integrity (sha512)"
+    },
+    "evidence_url": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+    "fetch_status": "ok",
+    "license_candidates": [
+      "LICENSE"
+    ],
+    "license_file_path": "LICENSE",
+    "license_metadata": "MIT",
+    "license_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+    "lock_integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+    "lock_version": "18.3.1",
+    "name": "react-dom",
+    "package_json_range": "^18.3.1",
+    "resolved_url": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz"
+  },
+  {
+    "artifact_verification": {
+      "computed": "sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==",
+      "expected": "sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==",
+      "match": true,
+      "method": "package-lock.json integrity (sha512)"
+    },
+    "evidence_url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-6.30.4.tgz",
+    "fetch_status": "ok",
+    "license_candidates": [
+      "LICENSE.md"
+    ],
+    "license_file_path": "LICENSE.md",
+    "license_metadata": "MIT",
+    "license_sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49",
+    "lock_integrity": "sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==",
+    "lock_version": "6.30.4",
+    "name": "react-router-dom",
+    "package_json_range": "^6.28.0",
+    "resolved_url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-6.30.4.tgz"
+  }
+]

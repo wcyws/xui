@@ -1,0 +1,22 @@
+{
+  "go_all_locked_in_sum": true,
+  "go_direct_count": 2,
+  "inputs": {
+    "go.mod": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+    "go.sum": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+    "web/package-lock.json": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88",
+    "web/package.json": "fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6"
+  },
+  "license_evidence_tuples": {
+    "go_full_tuple": 2,
+    "go_unknown_tuple": 0,
+    "total_full_tuple": 5,
+    "total_unknown_tuple": 0,
+    "web_full_tuple": 3,
+    "web_unknown_tuple": 0
+  },
+  "note": "Direct dependencies only (package.json dependencies, not devDependencies; go.mod non-indirect requires). License evidence is a per-field tuple {license_file_path, license_sha256, evidence_url} fetched at the exact locked version (verified Go module zip / verified npm tarball); on failure each field is the literal 'unknown'. Raw lockfile license metadata is kept separately and never used as inference. No audit/upgrade/production NOTICE, no legal classification.",
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336",
+  "web_all_locked": true,
+  "web_direct_count": 3
+}
