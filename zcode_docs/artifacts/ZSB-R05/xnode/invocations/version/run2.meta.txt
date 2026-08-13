@@ -1,0 +1,11 @@
+label=version
+run_index=2
+argv=version
+argv[0]=xnode
+argv[1]=version
+argc=1
+exit_code=0
+stdout_sha256=33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b
+stderr_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+stdout_bytes=16
+stderr_bytes=0

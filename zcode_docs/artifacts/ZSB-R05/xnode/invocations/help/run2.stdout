@@ -1,0 +1,9 @@
+usage: xnode <command> [flags]
+
+commands:
+  version                print the xnode version
+  detect                 detect and print the node environment (read-only)
+  init                   initialize the node and persist its exact identity
+  bootstrap              compatibility alias for init
+  upgrade                atomically upgrade the installed agent binary
+  help                   show this help

@@ -1,0 +1,11 @@
+label=short-h
+run_index=1
+argv=-h
+argv[0]=xnode
+argv[1]=-h
+argc=1
+exit_code=0
+stdout_sha256=0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c
+stderr_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+stdout_bytes=407
+stderr_bytes=0
