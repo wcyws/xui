@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
+	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 )
 
 func TestBuildRouter(t *testing.T) {
@@ -19,6 +20,7 @@ func TestBuildRouter(t *testing.T) {
 	t.Cleanup(func() { slog.SetDefault(previousLogger) })
 
 	services := routerTestServices{}
+	nodeCreator := &routerNodeCreator{}
 	spaCalls := 0
 	router := BuildRouter(Services{
 		CredentialReader:     &services.reader,
@@ -26,6 +28,7 @@ func TestBuildRouter(t *testing.T) {
 		CredentialCreator:    &services.creator,
 		CredentialUpdater:    &services.updater,
 		CredentialDeleter:    &services.deleter,
+		NodeCreator:          nodeCreator,
 		SPA: http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 			spaCalls++
 			_, _ = io.WriteString(w, "spa")
@@ -132,6 +135,19 @@ func TestBuildRouter(t *testing.T) {
 		})
 	}
 
+	nodeResponse := httptest.NewRecorder()
+	router.ServeHTTP(nodeResponse, httptest.NewRequest(
+		http.MethodPost,
+		"/api/v1/nodes",
+		strings.NewReader(`{"alias":"router-node","host":"router-node.example","port":22,"credential":"credential-123"}`),
+	))
+	if nodeResponse.Code != http.StatusOK {
+		t.Fatalf("node create status = %d, want %d; body=%s", nodeResponse.Code, http.StatusOK, nodeResponse.Body.String())
+	}
+	if nodeCreator.calls != 1 {
+		t.Fatalf("node creator calls = %d, want 1", nodeCreator.calls)
+	}
+
 	unknownAPI := httptest.NewRecorder()
 	router.ServeHTTP(unknownAPI, httptest.NewRequest(http.MethodGet, "/api/v1/unknown", nil))
 	if unknownAPI.Code != http.StatusNotFound {
@@ -153,7 +169,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=6") {
+	if !strings.Contains(logs.String(), "route_count=7") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -215,4 +231,13 @@ func (s *routerCredentialDeleter) DeleteCredential(_ context.Context, id string)
 	s.calls++
 	s.id = id
 	return domaincredentials.DeleteReport{ID: id}, nil
+}
+
+type routerNodeCreator struct {
+	calls int
+}
+
+func (s *routerNodeCreator) CreateNode(context.Context, domainnodes.CreateNodeInput) (domainnodes.Node, error) {
+	s.calls++
+	return domainnodes.Node{ID: "router-node-id"}, nil
 }
