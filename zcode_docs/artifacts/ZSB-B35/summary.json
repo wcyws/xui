@@ -1,0 +1,58 @@
+{
+  "by_kind": {},
+  "image_ref_count": 0,
+  "missing_targets": 0,
+  "note": "Image references (inline / full-reference / collapsed) in docs mapped to resolved repo paths with sha256 + pixel dimensions for existing tracked blobs. Fenced/inline code skipped. SVG reports null pixel dimensions (vector). Missing targets reported only, never fixed. Bare shortcut ![label] is out of scope.",
+  "scanned_md_count": 138,
+  "scanned_md_list_sha256": "32e89938822b2bd25bbcd0455ab31ab1076db22f16c5826957fa82e78a49e630",
+  "selftest": {
+    "expected": [
+      {
+        "alt": "colimg",
+        "raw": "img/collapsed.png"
+      },
+      {
+        "alt": "logo",
+        "raw": "https://example.com/logo.png"
+      },
+      {
+        "alt": "real",
+        "raw": "img/a.png"
+      },
+      {
+        "alt": "refimg",
+        "raw": "img/ref.png"
+      }
+    ],
+    "extracted": [
+      {
+        "alt": "colimg",
+        "raw": "img/collapsed.png"
+      },
+      {
+        "alt": "logo",
+        "raw": "https://example.com/logo.png"
+      },
+      {
+        "alt": "real",
+        "raw": "img/a.png"
+      },
+      {
+        "alt": "refimg",
+        "raw": "img/ref.png"
+      }
+    ],
+    "forbidden_clean": true,
+    "pass": true,
+    "png_dims": {
+      "format": "png",
+      "height": 1,
+      "ok": true,
+      "width": 1
+    },
+    "present_match": true,
+    "svg_format": "svg"
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "tracked_image_asset_count": 1
+}
