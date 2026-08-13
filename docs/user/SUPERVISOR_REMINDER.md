@@ -57,6 +57,19 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
+**2026-08-13 HANDOFF FREEZE**：当前 live
+`main == origin/main == c9ef35206c03fc2a86cd4f015b7f37e76871bd79`，主 worktree clean 且 registry 仅剩主 worktree；只有
+当前 Supervisor `019ffa4b-247c-7c53-9cfd-88c6769ca745` 为 active，没有 Active Reviewer、PM 或
+Worker。C03-F01 产品/closeout PR #312/#313 已合入，Issue #311 closed，merged-main nodes/store/app
+focused tests PASS。C02-F09 的 Issue #314 与 tracking #38 OPEN；PR #315 OPEN/Ready/MERGEABLE，
+exact head `93007c841bc5f214bf90501a737c36bb5af2b2d3`，但 terminal Worker review 与 PM fixed-head
+acceptance 因本用户 usage limit systemError 未完成，**不得合并**。旧 PM
+`019ffaaf-4ba6-74c1-b9a8-c502076ed88e`、旧 Worker
+`019ffab2-c7c4-7bd1-91dd-e945eae5f9c6` 已归档，不得恢复、联系或验收；remote product branch
+保留以便恢复。下一 Supervisor 先做 live gate，再新建正式 PM02 Recovery（sol/medium/完全访问）；
+由新 PM 负责新 Worker（如需要）和 fixed-head acceptance，Supervisor 不下沉。当前继续完全不管
+Zcode。精确状态、阻塞和恢复顺序以 STATUS 顶部 handoff block 为准。
+
 截至 2026-08-13，Codex 的 C05-F03 产品 PR #294 与 PM03 closeout PR #295 已合入
 `main`（最新 closeout merge `bd63492bff9fed88463a941d4a8b941822988318`），merged-main
 focused `go test -count=1 ./internal/controller/sshtransport` PASS。Zcode 已提交 PR #193 与五条 repository stacked chains
@@ -127,6 +140,9 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
 - 当前机器由多个 Linux 用户共同参与 XUI；所有用户均以 root 权限执行项目工作，但必须保留各自独立的 HOME、Codex 配置、认证凭据和 token 额度。当前用户额度耗尽时不改配置、不借用他人 token、不向用户请求 approval；用户会从另一用户环境创建新 Supervisor，新 Supervisor 直接按文档、Git/PR 和任务交接续接。
 - 用户于 2026-08-08 临时允许 Supervisor 接手两个卡在批准界面的 Reviewer 工作；仅用于解除本次阻塞。后续继续严守 Supervisor 本职，不把临时接管扩张为常态 Reviewer/PM 实现工作。
 - 当前 Supervisor 在本用户 token 额度允许期间持续推荐最高价值的下一项目并监控活动链；只在关键状态、风险、阻塞和验收节点汇报，不用无变化轮询刷屏。额度耗尽前必须留下真实 Git/GitHub、Role、验证、阻塞和下一推荐交接。
+- 本 Supervisor 已实际遇到本用户 usage limit；因此当前条目进入 HANDOFF FREEZE，不得创建新 Role。
+  多用户仍各自使用独立 HOME/Codex 配置/凭据/token；新 Supervisor 只能由用户在另一个可用环境
+  创建，不能借用 token 或由 Subagent/旧 Supervisor 代替。
 - 用户已明确要求当前先不管 Zcode：不得启动、审核、等待、补充 Reserve 或以任何方式让 Zcode
   进入当前执行链；现有 Batch/Issues/PR 只保留冻结事实。Supervisor 继续推进并监控 Codex 正式
   PM/Worker 主线，直到其基于上下文质量、token 额度、Role 生命周期和可恢复交接条件决定移交。
