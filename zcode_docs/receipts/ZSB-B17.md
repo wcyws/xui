@@ -29,14 +29,14 @@ The generator was verified against the working tree, which is byte-identical to
 
 | file | sha-256 |
 |---|---|
-| `artifacts/ZSB-B17/index.json` | `6c75a99433fbca8b11c98c02b540116749af9c0e738eaf2b3efecaf49ee37766` |
-| `artifacts/ZSB-B17/index.md`  | `bf373fb656d2510da56af736b458cc6f921d7a0604cedd2409be74eced2b8594` |
+| `artifacts/ZSB-B17/index.json` | `db6431fa72e9f55b3df669b773e3c12e5331d3e96cc63a4447df31b1ae0aa499` |
+| `artifacts/ZSB-B17/index.md`  | `9d922356ddf97390fa1214ad365719d967e5eed2dc640b884f8979d9b6a684de` |
 
 ## Tool sources
 
 | file | git blob sha1 |
 |---|---|
-| `tools/ZSB-B17/gen/main.go` | `fe88c3cd8b65f0af88d82a386d393fc29dc1fc78` |
+| `tools/ZSB-B17/gen/main.go` | `0a83575c1f7bfbe127ae931d6d86216f3ff02d47` |
 | `tools/ZSB-B17/run.sh`      | `8275503fda6b83dc4d757c108a74a6c2ca60779f` |
 
 ## Minimum proof
@@ -56,7 +56,7 @@ generated node IDs) is intentionally not indexed. No public contract is claimed.
 
 ## Validation
 
-- **Determinism:** two consecutive runs + a run from an unrelated temp cwd produce byte-identical `index.json`/`index.md` (`diff` empty → `DETERMINISTIC_FINAL_OK`). Output is sorted and contains no timestamps, absolute paths or environment data.
+- **Determinism:** two consecutive runs + a run from an unrelated temp cwd produce byte-identical `index.json`/`index.md` (`diff` empty → `DET_OK`). Output is sorted and contains no timestamps, absolute paths or environment data. Source-file line counts use a `wc -l`-accurate helper (bootstrap.go=150, version.go=83).
 - **Path allowlist:** all 4 committed files are under `zcode_docs/tools/ZSB-B17/**` or `zcode_docs/artifacts/ZSB-B17/**` (verified via `git status -uall`); no other paths touched.
 - **Artifact parse:** `index.json` is valid JSON (`json.load` ok).
 - **git diff --check:** clean.

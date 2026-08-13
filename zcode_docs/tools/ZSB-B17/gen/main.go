@@ -209,7 +209,7 @@ func build(srcDir, repoRoot, sourceBase string) (*index, error) {
 		if err != nil {
 			return nil, err
 		}
-		sf := sourceFile{Path: rel(fname), BlobSHA1: gitBlobSHA1(data), Lines: bytes.Count(data, []byte("\n")) + 1}
+		sf := sourceFile{Path: rel(fname), BlobSHA1: gitBlobSHA1(data), Lines: lineCount(data)}
 		idx.Meta.SourceFiles = append(idx.Meta.SourceFiles, sf)
 	}
 
@@ -604,6 +604,19 @@ func gitBlobSHA1(content []byte) string {
 	fmt.Fprintf(h, "blob %d\x00", len(content))
 	h.Write(content)
 	return hex.EncodeToString(h.Sum(nil))
+}
+
+// lineCount returns the number of lines, matching `wc -l` when the file ends
+// with a newline (the common Go case) and counting a final unterminated line.
+func lineCount(b []byte) int {
+	if len(b) == 0 {
+		return 0
+	}
+	n := bytes.Count(b, []byte("\n"))
+	if b[len(b)-1] != '\n' {
+		return n + 1
+	}
+	return n
 }
 
 func renderMarkdown(idx *index) string {

@@ -8,8 +8,8 @@
 
 | path | git blob sha1 | lines |
 |---|---|---|
-| `cmd/xnode/bootstrap.go` | `180818ca1d2b0ea0b50d0a914bb435a4e693e13e` | 151 |
-| `cmd/xnode/version.go` | `6000fa7a651145993ea9c7a48f61d8ccca783831` | 84 |
+| `cmd/xnode/bootstrap.go` | `180818ca1d2b0ea0b50d0a914bb435a4e693e13e` | 150 |
+| `cmd/xnode/version.go` | `6000fa7a651145993ea9c7a48f61d8ccca783831` | 83 |
 
 ## Dispatch table (`run()` switch)
 

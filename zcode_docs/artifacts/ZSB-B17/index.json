@@ -7,12 +7,12 @@
       {
         "path": "cmd/xnode/bootstrap.go",
         "blob_sha1": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
-        "lines": 151
+        "lines": 150
       },
       {
         "path": "cmd/xnode/version.go",
         "blob_sha1": "6000fa7a651145993ea9c7a48f61d8ccca783831",
-        "lines": 84
+        "lines": 83
       }
     ]
   },
