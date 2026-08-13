@@ -1033,3 +1033,10 @@ mailbox 分支上的工作镜像，不进入 `main`、不替代 `docs/README.md`
 承担不重要工作，而不是建立常驻并发会话。自动交互因此采用异步批次接力：Codex 预先把一批
 互不 gating 的任务冻结到 GitHub；用户每次只需用一条固定启动语句开启 Zcode，由 Zcode
 连续清空该批并停止；后续 Codex 再从 PR/Issue 接手审核。不得要求 Zcode 常驻轮询或在线握手。
+
+用户进一步冻结非阻塞边界：“并行”是主线与 Zcode 杂活在逻辑上完全脱离，而不是把重要工作或
+前置工作交给 Zcode 后由 Codex 等待。Zcode 只承担低推理、低复杂度、数量大且耗 token 的非关键
+sidecar 工作；即使 Zcode 不启动、不完成或不返回，Codex 仍必须持续推进自己的主线。schema、
+migration/composition、共享 contract、production provider、架构裁决、主链 consumer 前置和任何
+会解锁 Codex 下一步的任务都不得投给 Zcode。现有 Zcode 提交照常审核，但不得把历史分配方式
+扩张为未来规则。
