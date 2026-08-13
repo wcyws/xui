@@ -88,14 +88,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C14-F01 已合入 `main`；PM06 当前空闲，等待 Supervisor 后续调度
-- 当前任务：无；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放，Function Issue [#299](https://github.com/wcyws/xui/issues/299) 已关闭
-- PM Session：`019ff9f3-df98-7161-bc66-b2f4ca09ff46`，`gpt-5.6-sol` / `medium`，root、完全访问，独立 worktree `/root/.codex/worktrees/c4f8/xui`
-- 当前 main / closeout 分支：`origin/main@d8a09a0941d3c89d000d8ca519688ad3fcfcb3e4`；`codex/pm06-c14-f01-closeout`
-- Active Worker：无；Worker `019ff9f9-35f7-7923-8b94-4ea1abd75227`（`gpt-5.6-luna` / `max`）已完成、通过 PM 验收并归档
+- 状态：C15-F06 `GenerateRealityShortID()` 合同已冻结，正式生命周期启动中
+- 当前任务：[C15-F06 Function Issue #305](https://github.com/wcyws/xui/issues/305)；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放
+- PM Session：`019ffa15-3a8b-7fc0-bac3-39ba7aaa09ca`，`gpt-5.6-sol` / `medium`，root、`HOME=/root`、完全访问（danger-full-access / approval never），独立 worktree `/root/.codex/worktrees/69f8/xui`
+- 当前 baseline / seed 分支：`origin/main@783b01045a0cab8c28ecc9eeb418f3883c62a9a6`；`codex/pm06-c15-f06-seed`
+- Active Worker：待创建并完成启动验收；只允许一个 `gpt-5.6-luna` / `max` 正式 Worker
 - 已完成能力：C14-F01 package-owned `Kind`/`Config`/typed settings 与 `CreateTransport`；严格支持 raw/xhttp/ws/grpc/hysteria，默认 XHTTP auto、Hysteria v2/UDP idle 60，空/未知 kind 明确失败
 - 阻塞/待协作：无
-- C14-F01 冻结边界：只建立 PM06-owned transport kind/config value 与五类默认；不修改 PM05 IR/shared contract，不实现 C14-F02/F03、render、capabilities 或 compiler
-- Reference：Xray-core `v26.7.28` / `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；仅查看 `infra/conf/transport_internet.go`、`infra/conf/transport_method.go`
-- 合并与证明：PR [#300](https://github.com/wcyws/xui/pull/300) final head `81ae9c3bb042867a64f9cb036d030cbbcb16344c` 已以 merge commit `d8a09a0941d3c89d000d8ca519688ad3fcfcb3e4` 合入；Supervisor merged-main fresh `go test -count=1 ./internal/xraymodel/transport` PASS
-- 下游未开始：C14-F02/F03、C14-F04..F08 render、C14-F09 capabilities、C15/C16 与 C17 compiler；本 closeout 不启动下一 Function/Worker，不修改 PM05 IR、产品代码或全局状态
+- C15-F06 冻结边界：8 个 `crypto/rand` 字节编码为 16 个 lowercase hex 字符；成功非空，随机源失败返回空串与 error；public API 无输入，只允许 package-private reader test seam
+- Reference：Xray-core `v26.7.28` / `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；本任务只查看 `infra/conf/transport_security.go`，采用 8-byte 槽位、hex 与 16-char 上限，拒绝复制完整 REALITY config/build
+- 调用与依赖：active catalog owner 为 PM06、active call graph 无 C15-F06 边；无需 side、shared IR/schema、keypair/certificate provider 或产品裁决
+- 明确排除：C15-F01..F05/F07/F08、security config、keypair、certificate、UI/API/cache、IR/compiler、概率统计、安全专项和 broad tests；不得读取、修改或依赖任何 Zcode 资产
