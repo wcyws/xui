@@ -145,22 +145,36 @@ C05-F02 仍需用户先裁决首次 host-key enrollment 与 key/endpoint变化�
   `wcyws` admin/push 权限下完成启动自验。
 - 当前任务：C05-F03 `CloseConnection(nodeID)`；PM tracking [#269](https://github.com/wcyws/xui/issues/269)，
   Worker issue [#270](https://github.com/wcyws/xui/issues/270)，唯一任务分支
-  `pm03/c05-f03-close-connection-270`。正式 Worker 尚未通过启动验收，在 exact
-  Session/model/reasoning/user/HOME/cwd/worktree/baseline 独立可见、可恢复且为 `active`
-  前不记为 Active。
-- 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier, staged DomainErrors, caller-owned idempotent Close
+  `pm03/c05-f03-close-connection-270`，Draft PR
+  [#294](https://github.com/wcyws/xui/pull/294)。Worker product commit
+  `bb41786a18321f42dbe77ab7e58b837139331c78` 已通过 PM review/focused proof，PR
+  由 PM 标记 Ready 后交 Supervisor；不合并。
+- 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier,
+  staged DomainErrors, caller-owned idempotent Close，以及 C05-F03 exact per-Node atomic cache
+  eviction + lock-outside idempotent Close；missing/repeated/concurrent close no-op，close error
+  保留 cause 且 connection 永久保持 evicted。
 - 阻塞/待协作：C01-F07 已合入；C05-F02 仍缺用户对 host-key enrollment/re-accept 的产品裁决，其后再冻结 PM02 concrete trust contract 与 PM03 health/keepalive/context ownership/concurrency/whole-pool lifecycle最小合同；这些不阻塞 C05-F03
-- 生命周期：PM03 Active；Worker pending startup acceptance。C05-F03 frozen contract 仅允许 exact
-  per-Node atomic eviction、锁外幂等 Close、missing/repeated/concurrent no-op、close error cause
-  且不回池；不扩张到 C05-F02/C05-F04/Run/SFTP。
+- 生命周期：Worker Session `019ff9cd-1f6a-7a21-a3fd-3faa8e8e425f`
+  （`gpt-5.6-luna / max`）曾在 `uid=0(root)`、`HOME=/root`、`CODEX_HOME=/root/.codex`、
+  unrestricted/full access、approval `never`、独立 worktree
+  `/root/.codex/worktrees/b5eb/xui`、baseline
+  `430ac52483922bafd7517817308e2e9de83ad64b`（parent
+  `7b24f2dcbcf8d0be53bf8f8c57bc7beb985daeab`）下通过启动验收；完成后已 clean
+  detach 到 product commit 并停止。PM03 Ready handoff 后等待 Supervisor 合并与 lifecycle
+  回收，不启动下一 Worker。
 
 ## C05-F03 Worker handoff — Issue #270
 
 任务说明：[`workers/C05-F03-CLOSE-CONNECTION-270.md`](workers/C05-F03-CLOSE-CONNECTION-270.md)。
 Worker 只允许修改 `internal/controller/sshtransport/**` 与自己的任务说明/Issue/PR 证据；
-PM 维护本 README 与 tracking #269。启动验收完成后在此记录 exact Worker Session、
-`gpt-5.6-luna / max`、权限、cwd/worktree 与 baseline；完成时记录 commit/PR、实际 diff、
-focused proof、review/返修和 Ready handoff。
+PM 维护本 README 与 tracking #269。Worker product commit 是
+`bb41786a18321f42dbe77ab7e58b837139331c78`，唯一 Draft PR 是
+[#294](https://github.com/wcyws/xui/pull/294)。实际 Worker diff 仅新增
+`internal/controller/sshtransport/manager.go`、`manager_test.go` 并更新自己的 note；PM 启动/
+Ready 状态在本 README。PM fresh `go test -count=1 ./internal/controller/sshtransport` PASS
+（`ok ... 0.219s`），touched Go `gofmt -l` empty，`git diff --check` PASS；PR metadata 为
+OPEN/Draft、mergeable clean，accepted product head `bb41786...`，代码审查 0 findings。未实现
+C05-F02 trust/publish/keepalive/concurrent dial/whole-pool shutdown、C05-F04、Run 或 SFTP。
 
 ## C05-F01 Worker handoff — Issue #184
 
