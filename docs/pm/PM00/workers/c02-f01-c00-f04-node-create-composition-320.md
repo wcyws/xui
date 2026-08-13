@@ -103,3 +103,31 @@ C01-F06 prerequisite. No PM02 product or documentation path was changed.
 - Worker lifecycle status: `ready-for-archive`. PM00 owns archiving formal
   Session `019ffb53-96d0-79f3-b9fb-b01e1157016e`; no merge, Issue close, or
   next Function was started.
+
+## Post-merge closeout
+
+- Supervisor accepted final PR head
+  `80037b60605a1e99e3b39fb4225ba1b90afa0348` with independent Standards `0`
+  and Spec `0`, then merged [PR #328](https://github.com/wcyws/xui/pull/328)
+  as `5f24fc2cec4c09cb6507ebf47ffe017f06c5a439`. Issue
+  [#320](https://github.com/wcyws/xui/issues/320) is `CLOSED/completed`; PM
+  tracking [#17](https://github.com/wcyws/xui/issues/17) remains `OPEN`.
+- Fresh closeout verification confirmed
+  `main == origin/main == 5f24fc2cec4c09cb6507ebf47ffe017f06c5a439`.
+  Supervisor exact-head and merged-main `TestBuildRouter` and
+  `TestBuildController` focused commands PASS; merged main also PASSes
+  `go test -count=1 ./internal/controller/httpapi/nodes
+  ./internal/controller/nodes ./internal/controller/store/nodes
+  ./internal/controller/app`. This docs-only closeout does not rerun product
+  tests.
+- Formal Worker Session `019ffb53-96d0-79f3-b9fb-b01e1157016e` remains
+  archived. After clean-worktree and accepted-head ancestor checks, PM00
+  safely removed `/home/wcyws/.codex/worktrees/0cd1/xui`, deleted the merged
+  local product branch with non-force `git branch -d`, and confirmed GitHub
+  had deleted the remote product branch. No replacement Worker or next
+  Function was started.
+- The merged capability remains internal composition only:
+  `BuildController -> real Node repository/NodeCreator -> Services ->
+  BuildRouter -> C02-F09`. C00-F05/cmd/process and HTTP lifecycle are still
+  incomplete, so this delivery does not claim user-reachable REST. Existing
+  blockers remain unchanged and there is no new technical debt.
