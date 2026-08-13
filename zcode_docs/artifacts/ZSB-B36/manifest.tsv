@@ -1,0 +1,22 @@
+path	parser	sha256	bytes	parse_status	top_level_type	count
+.github/ISSUE_TEMPLATE/config.yml	yaml	13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a	27	ok	object	keys=1
+.github/ISSUE_TEMPLATE/function-task.yml	yaml	32feba4940d99f8a5c3753a1014635e0e48c83205f7a548718f9ad4e417d055f	921	ok	object	keys=5
+.github/ISSUE_TEMPLATE/pm-tracking.yml	yaml	127bf482cae2b617b53c6589c314511084bf7bdb8e85053d459587ab6ae78732	824	ok	object	keys=5
+docs/catalog/active_call_edges.csv	csv	3859b6c6063a9465e66b282b682640d8992fc79e7cfdc3eed9231621dfb26aaf	46560	ok	tabular	rows=649,cols=13
+docs/catalog/active_function_ownership.csv	csv	f8625ff43e34d3159b628c74368b00b3eb58bd49fc84cf8c1759fd748bfc0b2d	355276	ok	tabular	rows=542,cols=24
+docs/catalog/active_module_map.yaml	yaml	edab0213f536424da7c9210307804c4e1b01aa47bfe2d0fc56dbe87f7dfb904d	22914	ok	array	len=18
+docs/catalog/reference_manifest.yaml	yaml	933df496401b1b16c4b69423e41fdc4244fb3a3f479afc343850f9c3d923ba01	5980	ok	object	keys=5
+docs/source/planning_v2.0/call_edges.csv	csv	ebacf836dedee91b74cdb1fc19a4a4a0e1e08d1aa34046ccecbfeb7437464f09	29580	ok	tabular	rows=642,cols=8
+docs/source/planning_v2.0/function_catalog.csv	csv	652ee7fe01fde480655c77e26163fabf7994014660a9bc53f2b6c03384ab8966	139752	ok	tabular	rows=542,cols=15
+docs/source/planning_v2.0/function_catalog.json	json	b31b4c5652ed5be93358fccc6c102610b5413cdee0fab2cd95109fd813edc996	527706	ok	array	len=541
+docs/source/planning_v2.0/module_edges.csv	csv	f8ea8f6d17d3b460593200e95945f84fd3a55166dde20c2b25ce94d83ae42b0c	9264	ok	tabular	rows=114,cols=7
+docs/source/planning_v2.0/program_manifest.yaml	yaml	10948cf3217dffaad3ec4c43dab102365c021161a0ce97fd610ed6a194160fad	14202	ok	object	keys=11
+docs/source/planning_v2.0/worker_packages.yaml	yaml	54dcfb556bf1c3b0cee8ef8f4c43e9c5954b1e981112607047f68c41a4716e01	57169	ok	array	len=55
+internal/xraymodel/ir/testdata/normalize_golden.json	json	9fbe8e0c8bd2f58778b9c41aab7951ab107ab542372d44002643e05146d6c82c	855	ok	object	keys=4
+internal/xraymodel/ir/testdata/normalize_input.json	json	4d2c30cf0936d7dda97718ed5ad87a3a949174a237da8299c3b99a9eccaf2325	837	ok	object	keys=4
+internal/xraymodel/ir/testdata/validate_golden.json	json	40ee858441b516853ccd22bfc300f3a1d6f48c50e510f8cc7b3669f55ee76382	533	ok	object	keys=2
+web/package-lock.json	json	c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88	60806	ok	object	keys=5
+web/package.json	json	fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6	653	ok	object	keys=8
+web/tsconfig.app.json	json	acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16	643	error	None	
+web/tsconfig.json	json	770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808	119	ok	object	keys=2
+web/tsconfig.node.json	json	4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d	526	error	None	

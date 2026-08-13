@@ -1,0 +1,38 @@
+{
+  "by_parser": {
+    "csv": 5,
+    "json": 9,
+    "yaml": 7
+  },
+  "by_top_level_type": {
+    "array": 3,
+    "object": 11,
+    "tabular": 5
+  },
+  "file_count": 21,
+  "file_list_sha256": "31e21a2310218443588aba93b6897c989df20d0a7295b9abfb43b07388b3c65b",
+  "note": "Shape navigation for tracked JSON/YAML/CSV outside migrations. Records parser, sha256, byte size, top-level type and row/column or key/length counts. Parse failures are explicit. This is shape only; no schema or contract validity is claimed and document contents are not dumped.",
+  "parse_failures": 2,
+  "selftest": {
+    "array.json": {
+      "match": true
+    },
+    "data.csv": {
+      "match": true
+    },
+    "malformed_json_error_explicit": true,
+    "multi.yaml": {
+      "document_count": 2,
+      "match": true
+    },
+    "object.json": {
+      "match": true
+    },
+    "pass": true,
+    "scalar.json": {
+      "match": true
+    }
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "yaml_available": true
+}
