@@ -1,0 +1,11 @@
+{
+  "commit": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "input": "git ls-tree tracked *.go files at frozen source-base commit",
+  "generator": "zcode_docs/tools/ZSB-B13",
+  "go_files": 149,
+  "constrained_files": 0,
+  "distinct_constraints": {},
+  "parse_errors": [],
+  "csv": "build_constraints.csv",
+  "csv_sha256": "9591017e9b1a8dd72ed20c482bf4fa1a47c7e77406bc9129fda240632d5bc817"
+}
