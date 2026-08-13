@@ -1,0 +1,13 @@
+{
+  "asset_count": 1,
+  "asset_list_sha256": "357e0058396994b3c6e5cc31f79d167e9080c1dd5c9535918ba49fb980eb66b9",
+  "by_format": {
+    "svg": 1
+  },
+  "dimensions_unknown": 0,
+  "note": "Format by content magic (fallback extension); dimensions parsed without third-party libs (SVG/PNG/GIF/ICO/JPEG/WebP) and recorded as 'unknown' where undeterminable. Fonts/manifests have dimensions_source 'n/a'. Size+sha256 always recorded. No asset copied or edited; no branding/visual judgment.",
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "web_file_list_sha256": "ab39c760f0990db625a3cdf125af9e4e0a0664e277f62c2bfb48926736577bec",
+  "web_tracked_file_count": 36,
+  "with_dimensions": 1
+}
