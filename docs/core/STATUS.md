@@ -5,33 +5,31 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
-- **HANDOFF FREEZE（2026-08-13，C02-F09 完成后）**：本 Supervisor 已停止创建新的
-  Reviewer、PM 和 Worker。handoff docs 合入前的 product/lifecycle baseline 为
-  `main == origin/main == f31704f2f5dc0a83dadaeda0b861fc096cce5b39`；下一 Supervisor 必须
-  fresh fetch 并以实时 `git rev-parse` 取得当前 main，不得把该 baseline 当作永久 head。
-  冻结时主 worktree clean，registry 仅剩 `/work/xui` 主 worktree；正式任务列表中只有当前
-  Supervisor `019ffb19-933f-7012-b6cf-d9207626f352` 为 `active`，没有 Active Reviewer、PM
-  或 Worker。PM02 Recovery Session `019ffb1b-a90c-7650-b543-0de28636db3b` 与新 terminal-review
-  Worker `019ffb1d-fad8-7312-835a-fefa3a220740` 均已归档，worktree 与产品/closeout 本地、远端
-  branch 均安全回收；旧 usage-limit PM/Worker 保持未恢复、未联系、未验收。
-  PM02 `C02-F09 HandleCreateNode` accepted head
-  `b94ef966618b9783c168e54566ee0e39851cdf06` 已由 PR #315 以 merge commit
-  `e88d1aec3a999f09367e802212c1decad0fcf8bc` 合入，Issue #314 closed；docs-only closeout
-  PR #318 已以 merge commit `f31704f2f5dc0a83dadaeda0b861fc096cce5b39` 合入，tracking #38
-  因 PM02 remaining scope 保持 open。Supervisor merged-main
-  `go test -count=1 ./internal/controller/httpapi/nodes ./internal/controller/nodes
-  ./internal/controller/store/nodes ./internal/controller/app` PASS。该能力只闭合四字段 Node create
-  HTTP adapter 到既有 C03-F01/C01-F06 的链路；尚未注册 router/process，不能声称用户可达 REST，
-  不自动 SSH、部署、Probe 或 Snapshot。下一主线是有界评估 PM00 router/composition 如何消费该
-  handler；不得提前修改 process 或制造相邻 Node CRUD，当前继续完全不管 Zcode。
+- **ACTIVE DELIVERY（2026-08-13，Node create 内部 composition 已完成）**：当前正式
+  Supervisor Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已完成 handoff live gate，并以
+  单条 PM00/Worker 链交付 `C02-F01 + C00-F04` correction。产品 PR #328 accepted head
+  `80037b60605a1e99e3b39fb4225ba1b90afa0348` 已以 merge commit
+  `5f24fc2cec4c09cb6507ebf47ffe017f06c5a439` 合入，Issue #320 closed；PM00 docs-only closeout
+  PR #334 已以 merge commit `1365cf828f4233fddcfac5cb11b4ad36b4c46724` 合入，tracking #17
+  保持 open。真实链已闭合为 `BuildController -> real C01-F06 Node repository / C03-F01
+  NodeCreator -> httpapi.Services -> BuildRouter -> C02-F09`，exact `POST /api/v1/nodes` 已注册，
+  construction `route_count=7`；没有 nil/fake/no-op provider。Supervisor exact-head 与 merged-main
+  `TestBuildRouter`、`TestBuildController` 及 HTTP nodes/nodes/store/app focused tests fresh PASS，
+  独立 Standards 0 / Spec 0。PM00 Session `019ffb50-c6f9-7a90-b556-893c7cc2c156` 与 Worker
+  `019ffb53-96d0-79f3-b9fb-b01e1157016e` 均已归档，所属 worktrees 与本地/远端产品/closeout
+  branches 已安全回收；本 Codex 正式链当前只有 Supervisor active，无 Active Reviewer、PM 或
+  Worker。C00-F05/cmd/process/HTTP lifecycle 与 polling 仍未完成，不能声称用户可达 REST；下一步
+  先有界复核 live dependency graph，选择不依赖现有产品裁决缺口的最小主线。当前继续完全不管
+  Zcode。
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service、PR #123 PM02 Update Credential HTTP handler、PR #156 PM02 DeleteCredential service、PR #162 PM02 Delete Credential HTTP handler、PR #166 PM00 BuildRouter、PR #173 PM00 BuildController、PR #179 PM02 NodeRepo.List、PR #185 PM03 SSH Dial、PR #294 PM03 per-node SSH connection eviction 与 PR #300 PM06 CreateTransport 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
   `TestRepositoryGet` PASS（`0.043s`）。
-- Role lifecycle：**HANDOFF FREEZE / one Active Supervisor; no Active Reviewer, PM, or Worker**。
-  当前正式 Supervisor Session `019ffb19-933f-7012-b6cf-d9207626f352` 已完成 C02-F09 recovery、
-  exact-head gate、merge、docs closeout 与全部下级生命周期回收；冻结 baseline 为
-  `f31704f2f5dc0a83dadaeda0b861fc096cce5b39`，主 worktree clean 且 registry 仅剩主 worktree。
+- Role lifecycle：**ACTIVE DELIVERY / one Active Supervisor; no Active Reviewer, PM, or Worker**。
+  当前正式 Supervisor Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已完成 C02-F09 handoff
+  recovery、PM00 Node create internal composition、exact-head gate、产品/closeout merge 与全部本链
+  下级生命周期回收；当前 `main == origin/main == 1365cf828f4233fddcfac5cb11b4ad36b4c46724`，
+  主 worktree clean。本 Codex 链没有 Active Reviewer、PM 或 Worker。
   前任 Supervisor `019ff9e7-bb51-7273-b7cd-73d0258d3fde` 当前为 `notLoaded` 且已停止调度，未与
   新 Supervisor 并行。用户要求继续先不管 Zcode；当前不得恢复 Zcode 执行链。
   上一 Supervisor `019ff93c-7ba6-71f3-9b8a-3afa1a46153a` 已完成并归档。C05-F02 Reviewer
@@ -53,10 +51,10 @@
   `8979f8e0952d31efb235650496152ed2114d66f2` 合入，Issue #270 closed；docs-only closeout PR #295
   已以 merge commit `bd63492bff9fed88463a941d4a8b941822988318` 合入。Supervisor merged-main
   `go test -count=1 ./internal/controller/sshtransport` PASS（`ok ... 0.208s`）。
-- Codex current latest accepted slice：PM02 `C02-F09 HandleCreateNode` 产品/closeout PR #315/#318
-  已合入，Issue #314 closed，merged-main HTTP nodes/nodes/store/app focused tests fresh PASS。
-  adapter 仅接收 `alias/host/port/credential`、传递 exact request context、decode 后 exact-once 调用
-  C03-F01 并复用 C02 common serializer/error semantics；尚未进入 router/process composition。
+- Codex current latest accepted slice：PM00 `C02-F01 + C00-F04` 产品 PR #328 与 closeout PR #334
+  已合入，Issue #320 closed，merged-main router/app 与 HTTP nodes/nodes/store/app focused tests fresh
+  PASS。C02-F09 adapter 已通过 real BuildController/Services/BuildRouter composition 注册 exact
+  `POST /api/v1/nodes`；C00-F05/cmd/process/HTTP lifecycle 仍未完成，不能声称用户可达 REST。
 - C14-F02 preflight：正式 PM06 Session `019ffa0a-dfbc-77f2-a08a-c123e2980368` 已完成只读核查并
   归档，未创建 Worker/Function Issue/分支或实现。真实 blocker 是缺 concrete typed Patch/字段集、
   omitted-vs-present clear/set 语义及 same-kind/kind-switch 规则；Raw/WS/gRPC 当前为空 settings，
@@ -195,12 +193,13 @@
 
 ## 下一步
 
-1. 当前为 HANDOFF FREEZE，无 Active Reviewer、PM 或 Worker。下一 Supervisor 先 fresh 核对
-   `main/origin/main`、PR #315/#318、Issue #314、tracking #38、正式 Session、worktrees 与相关
-   branches；确认 C02-F09 lifecycle 仍闭合后，再做一个有界 PM00 router/composition preflight，
-   判断如何把已合入的 Node create handler 接入既有 `BuildRouter`/后续 process composition。
-   不得直接沿用 credential-only route count、提前修改 process、制造无调用方 helper，或声称用户可达
-   REST 已完成；若 ownership/契约跨 PM 冲突才创建临时 Reviewer。当前继续完全不管 Zcode。
+1. 当前 ACTIVE DELIVERY，本 Codex 链无 Active Reviewer、PM 或 Worker。Node create 已完成
+   `BuildController -> real Node repository/NodeCreator -> Services -> BuildRouter -> C02-F09` 内部
+   composition；下一步只做一次有界 live dependency review，从当前代码、PM README、GitHub 与
+   active dependency graph 选择一条能推进可运行主链、且不依赖现有产品裁决缺口的最小 Function/
+   slice。若 ownership/共享契约真实冲突才创建临时 Reviewer；结论后立即归档。C00-F05/cmd/process
+   仍受真实 lifecycle/polling 依赖阻塞，不得因 router 已接线就提前吞并 process 或声称用户可达 REST。
+   当前继续完全不管 Zcode。
    C14-F01 与
    C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
    字段/证书策略合同不足保持阻塞。`C15-F05 GenerateRealityKeyPair(nodeID)` 也不得机械启动：现有
@@ -219,7 +218,7 @@
 4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
 5. 活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。正式 Role 必须是独立可见、可恢复的新 Codex Session，Subagent 不得冒充 Role 或绕过总数、PM 数或 Active Worker 上限；
 6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
-7. C02-F01 已作为 injected router composition 消费五个既有 credential handler seams；后续 C00-F05/cmd composition 只负责构造真实依赖、SPA与HTTP lifecycle，不得重复 handler/repository/service/error分类、扩张SSH/event wiring或吞并相邻CRUD。
+7. C02-F01 已作为 injected router composition 消费五个既有 credential handler seams与 Node create seam；C00-F04 已构造 real Node repository/NodeCreator。后续 C00-F05/cmd composition 只负责真实 lifecycle、SPA与HTTP/polling消费，不得重复 handler/repository/service/error分类、扩张SSH/event wiring或吞并相邻CRUD。
 8. C01-F06 同时提供PM02 nodes `Definitions()`但不接管PM00 app composition；provider合入后由PM00 C00-F03显式追加到`RunControllerMigrations`，不得用全局registry/`init()`或只在测试中迁移来声称production table已接入。
 
 ## 真实未完成项
