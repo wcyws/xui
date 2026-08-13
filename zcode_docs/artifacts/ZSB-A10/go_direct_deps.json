@@ -1,0 +1,16 @@
+[
+  {
+    "go_sum_locked": true,
+    "license_evidence": "unknown",
+    "module": "golang.org/x/crypto",
+    "upstream": "golang.org/x/crypto",
+    "version": "v0.53.0"
+  },
+  {
+    "go_sum_locked": true,
+    "license_evidence": "unknown",
+    "module": "modernc.org/sqlite",
+    "upstream": "modernc.org/sqlite",
+    "version": "v1.54.0"
+  }
+]

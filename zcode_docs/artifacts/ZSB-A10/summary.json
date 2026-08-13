@@ -1,0 +1,14 @@
+{
+  "go_all_locked_in_sum": true,
+  "go_direct_count": 2,
+  "inputs": {
+    "go.mod": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+    "go.sum": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+    "web/package-lock.json": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88",
+    "web/package.json": "fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6"
+  },
+  "note": "Direct dependencies only (package.json dependencies, not devDependencies; go.mod non-indirect requires). License evidence is raw metadata/identifier; 'unknown' is never inferred. No audit/upgrade/production NOTICE.",
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336",
+  "web_all_locked": true,
+  "web_direct_count": 3
+}
