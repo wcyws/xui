@@ -1,0 +1,33 @@
+{
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336",
+  "key_rules": {
+    "functions": "keyed by function_id; common-named columns compared (points as int)",
+    "edges": "keyed by (caller_function, callee_function)",
+    "modules": "keyed by module id; immutable = module_edges source/destination union, active = active_module_map function_ids_by_module keys"
+  },
+  "inputs": {
+    "imm_functions": "652ee7fe01fde480655c77e26163fabf7994014660a9bc53f2b6c03384ab8966",
+    "act_functions": "f8625ff43e34d3159b628c74368b00b3eb58bd49fc84cf8c1759fd748bfc0b2d",
+    "imm_edges": "ebacf836dedee91b74cdb1fc19a4a4a0e1e08d1aa34046ccecbfeb7437464f09",
+    "act_edges": "3859b6c6063a9465e66b282b682640d8992fc79e7cfdc3eed9231621dfb26aaf",
+    "imm_module_edges": "f8ea8f6d17d3b460593200e95945f84fd3a55166dde20c2b25ce94d83ae42b0c",
+    "act_module_map": "edab0213f536424da7c9210307804c4e1b01aa47bfe2d0fc56dbe87f7dfb904d"
+  },
+  "counts": {
+    "immutable_functions": 541,
+    "active_functions": 541,
+    "functions_added_in_active": 0,
+    "functions_removed_from_active": 0,
+    "functions_common": 541,
+    "functions_with_field_differences": 541,
+    "immutable_edges": 641,
+    "active_edges": 648,
+    "edges_added_in_active": 14,
+    "edges_removed_from_active": 7,
+    "immutable_module_keys": 41,
+    "active_module_keys": 43,
+    "modules_added_in_active": 2,
+    "modules_removed_from_active": 0
+  },
+  "note": "Mechanical delta only; no PASS/RED labels; source/catalog files unchanged."
+}
