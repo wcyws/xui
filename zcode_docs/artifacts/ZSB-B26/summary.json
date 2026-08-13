@@ -1,0 +1,37 @@
+{
+  "direct_dependencies": [
+    "react",
+    "react-dom",
+    "react-router-dom"
+  ],
+  "direct_dev_dependencies": [
+    "@types/node",
+    "@types/react",
+    "@types/react-dom",
+    "@vitejs/plugin-react",
+    "typescript",
+    "vite"
+  ],
+  "edge_count": 176,
+  "edges_by_type": {
+    "dependencies": 101,
+    "devDependencies": 6,
+    "optionalDependencies": 51,
+    "peerDependencies": 18
+  },
+  "input_hashes": {
+    "web/package-lock.json": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88"
+  },
+  "lockfile_name": "xui-web",
+  "lockfile_version": 3,
+  "lockfile_version_field": "0.0.0",
+  "node_count": 121,
+  "nodes_by_depth": {
+    "0": 1,
+    "1": 120
+  },
+  "note": "Nodes/edges from lockfile packages only (lockfileVersion 3). Edges resolved via node_modules walk-up; unresolved edges keep null resolved_path. No audit/licensing/vulnerability work.",
+  "resolved_edge_count": 169,
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "unresolved_edge_count": 7
+}

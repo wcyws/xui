@@ -1,0 +1,1762 @@
+[
+  {
+    "dep_name": "react",
+    "dep_type": "dependencies",
+    "from_name": "xui-web",
+    "from_path": "",
+    "requested_range": "^18.3.1",
+    "resolved": true,
+    "resolved_path": "node_modules/react",
+    "resolved_version": "18.3.1"
+  },
+  {
+    "dep_name": "react-dom",
+    "dep_type": "dependencies",
+    "from_name": "xui-web",
+    "from_path": "",
+    "requested_range": "^18.3.1",
+    "resolved": true,
+    "resolved_path": "node_modules/react-dom",
+    "resolved_version": "18.3.1"
+  },
+  {
+    "dep_name": "react-router-dom",
+    "dep_type": "dependencies",
+    "from_name": "xui-web",
+    "from_path": "",
+    "requested_range": "^6.28.0",
+    "resolved": true,
+    "resolved_path": "node_modules/react-router-dom",
+    "resolved_version": "6.30.4"
+  },
+  {
+    "dep_name": "@types/node",
+    "dep_type": "devDependencies",
+    "from_name": "xui-web",
+    "from_path": "",
+    "requested_range": "^22.9.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/node",
+    "resolved_version": "22.20.1"
+  },
+  {
+    "dep_name": "@types/react",
+    "dep_type": "devDependencies",
+    "from_name": "xui-web",
+    "from_path": "",
+    "requested_range": "^18.3.12",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/react",
+    "resolved_version": "18.3.31"
+  },
+  {
+    "dep_name": "@types/react-dom",
+    "dep_type": "devDependencies",
+    "from_name": "xui-web",
+    "from_path": "",
+    "requested_range": "^18.3.1",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/react-dom",
+    "resolved_version": "18.3.7"
+  },
+  {
+    "dep_name": "@vitejs/plugin-react",
+    "dep_type": "devDependencies",
+    "from_name": "xui-web",
+    "from_path": "",
+    "requested_range": "^4.3.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@vitejs/plugin-react",
+    "resolved_version": "4.7.0"
+  },
+  {
+    "dep_name": "typescript",
+    "dep_type": "devDependencies",
+    "from_name": "xui-web",
+    "from_path": "",
+    "requested_range": "~5.6.3",
+    "resolved": true,
+    "resolved_path": "node_modules/typescript",
+    "resolved_version": "5.6.3"
+  },
+  {
+    "dep_name": "vite",
+    "dep_type": "devDependencies",
+    "from_name": "xui-web",
+    "from_path": "",
+    "requested_range": "^5.4.11",
+    "resolved": true,
+    "resolved_path": "node_modules/vite",
+    "resolved_version": "5.4.21"
+  },
+  {
+    "dep_name": "@babel/helper-validator-identifier",
+    "dep_type": "dependencies",
+    "from_name": "@babel/code-frame",
+    "from_path": "node_modules/@babel/code-frame",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-validator-identifier",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "js-tokens",
+    "dep_type": "dependencies",
+    "from_name": "@babel/code-frame",
+    "from_path": "node_modules/@babel/code-frame",
+    "requested_range": "^4.0.0",
+    "resolved": true,
+    "resolved_path": "node_modules/js-tokens",
+    "resolved_version": "4.0.0"
+  },
+  {
+    "dep_name": "picocolors",
+    "dep_type": "dependencies",
+    "from_name": "@babel/code-frame",
+    "from_path": "node_modules/@babel/code-frame",
+    "requested_range": "^1.1.1",
+    "resolved": true,
+    "resolved_path": "node_modules/picocolors",
+    "resolved_version": "1.1.1"
+  },
+  {
+    "dep_name": "@babel/code-frame",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/code-frame",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/generator",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/generator",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/helper-compilation-targets",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-compilation-targets",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/helper-module-transforms",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-module-transforms",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/helpers",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helpers",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/parser",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/parser",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/template",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/template",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/traverse",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/traverse",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@jridgewell/remapping",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^2.3.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@jridgewell/remapping",
+    "resolved_version": "2.3.5"
+  },
+  {
+    "dep_name": "convert-source-map",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^2.0.0",
+    "resolved": true,
+    "resolved_path": "node_modules/convert-source-map",
+    "resolved_version": "2.0.0"
+  },
+  {
+    "dep_name": "debug",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^4.1.0",
+    "resolved": true,
+    "resolved_path": "node_modules/debug",
+    "resolved_version": "4.4.3"
+  },
+  {
+    "dep_name": "gensync",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^1.0.0-beta.2",
+    "resolved": true,
+    "resolved_path": "node_modules/gensync",
+    "resolved_version": "1.0.0-beta.2"
+  },
+  {
+    "dep_name": "json5",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^2.2.3",
+    "resolved": true,
+    "resolved_path": "node_modules/json5",
+    "resolved_version": "2.2.3"
+  },
+  {
+    "dep_name": "semver",
+    "dep_type": "dependencies",
+    "from_name": "@babel/core",
+    "from_path": "node_modules/@babel/core",
+    "requested_range": "^6.3.1",
+    "resolved": true,
+    "resolved_path": "node_modules/semver",
+    "resolved_version": "6.3.1"
+  },
+  {
+    "dep_name": "@babel/parser",
+    "dep_type": "dependencies",
+    "from_name": "@babel/generator",
+    "from_path": "node_modules/@babel/generator",
+    "requested_range": "^7.29.8",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/parser",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@babel/generator",
+    "from_path": "node_modules/@babel/generator",
+    "requested_range": "^7.29.8",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@jridgewell/gen-mapping",
+    "dep_type": "dependencies",
+    "from_name": "@babel/generator",
+    "from_path": "node_modules/@babel/generator",
+    "requested_range": "^0.3.12",
+    "resolved": true,
+    "resolved_path": "node_modules/@jridgewell/gen-mapping",
+    "resolved_version": "0.3.13"
+  },
+  {
+    "dep_name": "@jridgewell/trace-mapping",
+    "dep_type": "dependencies",
+    "from_name": "@babel/generator",
+    "from_path": "node_modules/@babel/generator",
+    "requested_range": "^0.3.28",
+    "resolved": true,
+    "resolved_path": "node_modules/@jridgewell/trace-mapping",
+    "resolved_version": "0.3.31"
+  },
+  {
+    "dep_name": "jsesc",
+    "dep_type": "dependencies",
+    "from_name": "@babel/generator",
+    "from_path": "node_modules/@babel/generator",
+    "requested_range": "^3.0.2",
+    "resolved": true,
+    "resolved_path": "node_modules/jsesc",
+    "resolved_version": "3.1.0"
+  },
+  {
+    "dep_name": "@babel/compat-data",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-compilation-targets",
+    "from_path": "node_modules/@babel/helper-compilation-targets",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/compat-data",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/helper-validator-option",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-compilation-targets",
+    "from_path": "node_modules/@babel/helper-compilation-targets",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-validator-option",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "browserslist",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-compilation-targets",
+    "from_path": "node_modules/@babel/helper-compilation-targets",
+    "requested_range": "^4.24.0",
+    "resolved": true,
+    "resolved_path": "node_modules/browserslist",
+    "resolved_version": "4.28.7"
+  },
+  {
+    "dep_name": "lru-cache",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-compilation-targets",
+    "from_path": "node_modules/@babel/helper-compilation-targets",
+    "requested_range": "^5.1.1",
+    "resolved": true,
+    "resolved_path": "node_modules/lru-cache",
+    "resolved_version": "5.1.1"
+  },
+  {
+    "dep_name": "semver",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-compilation-targets",
+    "from_path": "node_modules/@babel/helper-compilation-targets",
+    "requested_range": "^6.3.1",
+    "resolved": true,
+    "resolved_path": "node_modules/semver",
+    "resolved_version": "6.3.1"
+  },
+  {
+    "dep_name": "@babel/traverse",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-module-imports",
+    "from_path": "node_modules/@babel/helper-module-imports",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/traverse",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-module-imports",
+    "from_path": "node_modules/@babel/helper-module-imports",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/helper-module-imports",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-module-transforms",
+    "from_path": "node_modules/@babel/helper-module-transforms",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-module-imports",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/helper-validator-identifier",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-module-transforms",
+    "from_path": "node_modules/@babel/helper-module-transforms",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-validator-identifier",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/traverse",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helper-module-transforms",
+    "from_path": "node_modules/@babel/helper-module-transforms",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/traverse",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/core",
+    "dep_type": "peerDependencies",
+    "from_name": "@babel/helper-module-transforms",
+    "from_path": "node_modules/@babel/helper-module-transforms",
+    "requested_range": "^7.0.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/core",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/template",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helpers",
+    "from_path": "node_modules/@babel/helpers",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/template",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@babel/helpers",
+    "from_path": "node_modules/@babel/helpers",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@babel/parser",
+    "from_path": "node_modules/@babel/parser",
+    "requested_range": "^7.29.8",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/helper-plugin-utils",
+    "dep_type": "dependencies",
+    "from_name": "@babel/plugin-transform-react-jsx-self",
+    "from_path": "node_modules/@babel/plugin-transform-react-jsx-self",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-plugin-utils",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/core",
+    "dep_type": "peerDependencies",
+    "from_name": "@babel/plugin-transform-react-jsx-self",
+    "from_path": "node_modules/@babel/plugin-transform-react-jsx-self",
+    "requested_range": "^7.0.0-0",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/core",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/helper-plugin-utils",
+    "dep_type": "dependencies",
+    "from_name": "@babel/plugin-transform-react-jsx-source",
+    "from_path": "node_modules/@babel/plugin-transform-react-jsx-source",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-plugin-utils",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/core",
+    "dep_type": "peerDependencies",
+    "from_name": "@babel/plugin-transform-react-jsx-source",
+    "from_path": "node_modules/@babel/plugin-transform-react-jsx-source",
+    "requested_range": "^7.0.0-0",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/core",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/code-frame",
+    "dep_type": "dependencies",
+    "from_name": "@babel/template",
+    "from_path": "node_modules/@babel/template",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/code-frame",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/parser",
+    "dep_type": "dependencies",
+    "from_name": "@babel/template",
+    "from_path": "node_modules/@babel/template",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/parser",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@babel/template",
+    "from_path": "node_modules/@babel/template",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/code-frame",
+    "dep_type": "dependencies",
+    "from_name": "@babel/traverse",
+    "from_path": "node_modules/@babel/traverse",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/code-frame",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/generator",
+    "dep_type": "dependencies",
+    "from_name": "@babel/traverse",
+    "from_path": "node_modules/@babel/traverse",
+    "requested_range": "^7.29.8",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/generator",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/helper-globals",
+    "dep_type": "dependencies",
+    "from_name": "@babel/traverse",
+    "from_path": "node_modules/@babel/traverse",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-globals",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/parser",
+    "dep_type": "dependencies",
+    "from_name": "@babel/traverse",
+    "from_path": "node_modules/@babel/traverse",
+    "requested_range": "^7.29.8",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/parser",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/template",
+    "dep_type": "dependencies",
+    "from_name": "@babel/traverse",
+    "from_path": "node_modules/@babel/traverse",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/template",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@babel/traverse",
+    "from_path": "node_modules/@babel/traverse",
+    "requested_range": "^7.29.8",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "debug",
+    "dep_type": "dependencies",
+    "from_name": "@babel/traverse",
+    "from_path": "node_modules/@babel/traverse",
+    "requested_range": "^4.3.1",
+    "resolved": true,
+    "resolved_path": "node_modules/debug",
+    "resolved_version": "4.4.3"
+  },
+  {
+    "dep_name": "@babel/helper-string-parser",
+    "dep_type": "dependencies",
+    "from_name": "@babel/types",
+    "from_path": "node_modules/@babel/types",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-string-parser",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/helper-validator-identifier",
+    "dep_type": "dependencies",
+    "from_name": "@babel/types",
+    "from_path": "node_modules/@babel/types",
+    "requested_range": "^7.29.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/helper-validator-identifier",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@jridgewell/sourcemap-codec",
+    "dep_type": "dependencies",
+    "from_name": "@jridgewell/gen-mapping",
+    "from_path": "node_modules/@jridgewell/gen-mapping",
+    "requested_range": "^1.5.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@jridgewell/sourcemap-codec",
+    "resolved_version": "1.5.5"
+  },
+  {
+    "dep_name": "@jridgewell/trace-mapping",
+    "dep_type": "dependencies",
+    "from_name": "@jridgewell/gen-mapping",
+    "from_path": "node_modules/@jridgewell/gen-mapping",
+    "requested_range": "^0.3.24",
+    "resolved": true,
+    "resolved_path": "node_modules/@jridgewell/trace-mapping",
+    "resolved_version": "0.3.31"
+  },
+  {
+    "dep_name": "@jridgewell/gen-mapping",
+    "dep_type": "dependencies",
+    "from_name": "@jridgewell/remapping",
+    "from_path": "node_modules/@jridgewell/remapping",
+    "requested_range": "^0.3.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@jridgewell/gen-mapping",
+    "resolved_version": "0.3.13"
+  },
+  {
+    "dep_name": "@jridgewell/trace-mapping",
+    "dep_type": "dependencies",
+    "from_name": "@jridgewell/remapping",
+    "from_path": "node_modules/@jridgewell/remapping",
+    "requested_range": "^0.3.24",
+    "resolved": true,
+    "resolved_path": "node_modules/@jridgewell/trace-mapping",
+    "resolved_version": "0.3.31"
+  },
+  {
+    "dep_name": "@jridgewell/resolve-uri",
+    "dep_type": "dependencies",
+    "from_name": "@jridgewell/trace-mapping",
+    "from_path": "node_modules/@jridgewell/trace-mapping",
+    "requested_range": "^3.1.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@jridgewell/resolve-uri",
+    "resolved_version": "3.1.2"
+  },
+  {
+    "dep_name": "@jridgewell/sourcemap-codec",
+    "dep_type": "dependencies",
+    "from_name": "@jridgewell/trace-mapping",
+    "from_path": "node_modules/@jridgewell/trace-mapping",
+    "requested_range": "^1.4.14",
+    "resolved": true,
+    "resolved_path": "node_modules/@jridgewell/sourcemap-codec",
+    "resolved_version": "1.5.5"
+  },
+  {
+    "dep_name": "@babel/parser",
+    "dep_type": "dependencies",
+    "from_name": "@types/babel__core",
+    "from_path": "node_modules/@types/babel__core",
+    "requested_range": "^7.20.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/parser",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@types/babel__core",
+    "from_path": "node_modules/@types/babel__core",
+    "requested_range": "^7.20.7",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@types/babel__generator",
+    "dep_type": "dependencies",
+    "from_name": "@types/babel__core",
+    "from_path": "node_modules/@types/babel__core",
+    "requested_range": "*",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/babel__generator",
+    "resolved_version": "7.27.0"
+  },
+  {
+    "dep_name": "@types/babel__template",
+    "dep_type": "dependencies",
+    "from_name": "@types/babel__core",
+    "from_path": "node_modules/@types/babel__core",
+    "requested_range": "*",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/babel__template",
+    "resolved_version": "7.4.4"
+  },
+  {
+    "dep_name": "@types/babel__traverse",
+    "dep_type": "dependencies",
+    "from_name": "@types/babel__core",
+    "from_path": "node_modules/@types/babel__core",
+    "requested_range": "*",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/babel__traverse",
+    "resolved_version": "7.28.0"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@types/babel__generator",
+    "from_path": "node_modules/@types/babel__generator",
+    "requested_range": "^7.0.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/parser",
+    "dep_type": "dependencies",
+    "from_name": "@types/babel__template",
+    "from_path": "node_modules/@types/babel__template",
+    "requested_range": "^7.1.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/parser",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@types/babel__template",
+    "from_path": "node_modules/@types/babel__template",
+    "requested_range": "^7.0.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "@babel/types",
+    "dep_type": "dependencies",
+    "from_name": "@types/babel__traverse",
+    "from_path": "node_modules/@types/babel__traverse",
+    "requested_range": "^7.28.2",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/types",
+    "resolved_version": "7.29.8"
+  },
+  {
+    "dep_name": "undici-types",
+    "dep_type": "dependencies",
+    "from_name": "@types/node",
+    "from_path": "node_modules/@types/node",
+    "requested_range": "~6.21.0",
+    "resolved": true,
+    "resolved_path": "node_modules/undici-types",
+    "resolved_version": "6.21.0"
+  },
+  {
+    "dep_name": "@types/prop-types",
+    "dep_type": "dependencies",
+    "from_name": "@types/react",
+    "from_path": "node_modules/@types/react",
+    "requested_range": "*",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/prop-types",
+    "resolved_version": "15.7.15"
+  },
+  {
+    "dep_name": "csstype",
+    "dep_type": "dependencies",
+    "from_name": "@types/react",
+    "from_path": "node_modules/@types/react",
+    "requested_range": "^3.2.2",
+    "resolved": true,
+    "resolved_path": "node_modules/csstype",
+    "resolved_version": "3.2.3"
+  },
+  {
+    "dep_name": "@types/react",
+    "dep_type": "peerDependencies",
+    "from_name": "@types/react-dom",
+    "from_path": "node_modules/@types/react-dom",
+    "requested_range": "^18.0.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/react",
+    "resolved_version": "18.3.31"
+  },
+  {
+    "dep_name": "@babel/core",
+    "dep_type": "dependencies",
+    "from_name": "@vitejs/plugin-react",
+    "from_path": "node_modules/@vitejs/plugin-react",
+    "requested_range": "^7.28.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/core",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/plugin-transform-react-jsx-self",
+    "dep_type": "dependencies",
+    "from_name": "@vitejs/plugin-react",
+    "from_path": "node_modules/@vitejs/plugin-react",
+    "requested_range": "^7.27.1",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/plugin-transform-react-jsx-self",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@babel/plugin-transform-react-jsx-source",
+    "dep_type": "dependencies",
+    "from_name": "@vitejs/plugin-react",
+    "from_path": "node_modules/@vitejs/plugin-react",
+    "requested_range": "^7.27.1",
+    "resolved": true,
+    "resolved_path": "node_modules/@babel/plugin-transform-react-jsx-source",
+    "resolved_version": "7.29.7"
+  },
+  {
+    "dep_name": "@rolldown/pluginutils",
+    "dep_type": "dependencies",
+    "from_name": "@vitejs/plugin-react",
+    "from_path": "node_modules/@vitejs/plugin-react",
+    "requested_range": "1.0.0-beta.27",
+    "resolved": true,
+    "resolved_path": "node_modules/@rolldown/pluginutils",
+    "resolved_version": "1.0.0-beta.27"
+  },
+  {
+    "dep_name": "@types/babel__core",
+    "dep_type": "dependencies",
+    "from_name": "@vitejs/plugin-react",
+    "from_path": "node_modules/@vitejs/plugin-react",
+    "requested_range": "^7.20.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/babel__core",
+    "resolved_version": "7.20.5"
+  },
+  {
+    "dep_name": "react-refresh",
+    "dep_type": "dependencies",
+    "from_name": "@vitejs/plugin-react",
+    "from_path": "node_modules/@vitejs/plugin-react",
+    "requested_range": "^0.17.0",
+    "resolved": true,
+    "resolved_path": "node_modules/react-refresh",
+    "resolved_version": "0.17.0"
+  },
+  {
+    "dep_name": "vite",
+    "dep_type": "peerDependencies",
+    "from_name": "@vitejs/plugin-react",
+    "from_path": "node_modules/@vitejs/plugin-react",
+    "requested_range": "^4.2.0 || ^5.0.0 || ^6.0.0 || ^7.0.0",
+    "resolved": true,
+    "resolved_path": "node_modules/vite",
+    "resolved_version": "5.4.21"
+  },
+  {
+    "dep_name": "baseline-browser-mapping",
+    "dep_type": "dependencies",
+    "from_name": "browserslist",
+    "from_path": "node_modules/browserslist",
+    "requested_range": "^2.10.44",
+    "resolved": true,
+    "resolved_path": "node_modules/baseline-browser-mapping",
+    "resolved_version": "2.11.12"
+  },
+  {
+    "dep_name": "caniuse-lite",
+    "dep_type": "dependencies",
+    "from_name": "browserslist",
+    "from_path": "node_modules/browserslist",
+    "requested_range": "^1.0.30001806",
+    "resolved": true,
+    "resolved_path": "node_modules/caniuse-lite",
+    "resolved_version": "1.0.30001809"
+  },
+  {
+    "dep_name": "electron-to-chromium",
+    "dep_type": "dependencies",
+    "from_name": "browserslist",
+    "from_path": "node_modules/browserslist",
+    "requested_range": "^1.5.393",
+    "resolved": true,
+    "resolved_path": "node_modules/electron-to-chromium",
+    "resolved_version": "1.5.402"
+  },
+  {
+    "dep_name": "node-releases",
+    "dep_type": "dependencies",
+    "from_name": "browserslist",
+    "from_path": "node_modules/browserslist",
+    "requested_range": "^2.0.51",
+    "resolved": true,
+    "resolved_path": "node_modules/node-releases",
+    "resolved_version": "2.0.53"
+  },
+  {
+    "dep_name": "update-browserslist-db",
+    "dep_type": "dependencies",
+    "from_name": "browserslist",
+    "from_path": "node_modules/browserslist",
+    "requested_range": "^1.2.3",
+    "resolved": true,
+    "resolved_path": "node_modules/update-browserslist-db",
+    "resolved_version": "1.3.0"
+  },
+  {
+    "dep_name": "ms",
+    "dep_type": "dependencies",
+    "from_name": "debug",
+    "from_path": "node_modules/debug",
+    "requested_range": "^2.1.3",
+    "resolved": true,
+    "resolved_path": "node_modules/ms",
+    "resolved_version": "2.1.3"
+  },
+  {
+    "dep_name": "@esbuild/aix-ppc64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/aix-ppc64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/android-arm",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/android-arm",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/android-arm64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/android-arm64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/android-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/android-x64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/darwin-arm64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/darwin-arm64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/darwin-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/darwin-x64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/freebsd-arm64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/freebsd-arm64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/freebsd-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/freebsd-x64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/linux-arm",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/linux-arm",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/linux-arm64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/linux-arm64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/linux-ia32",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/linux-ia32",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/linux-loong64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/linux-loong64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/linux-mips64el",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/linux-mips64el",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/linux-ppc64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/linux-ppc64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/linux-riscv64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/linux-riscv64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/linux-s390x",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/linux-s390x",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/linux-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/linux-x64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/netbsd-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/netbsd-x64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/openbsd-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/openbsd-x64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/sunos-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/sunos-x64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/win32-arm64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/win32-arm64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/win32-ia32",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/win32-ia32",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "@esbuild/win32-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "esbuild",
+    "from_path": "node_modules/esbuild",
+    "requested_range": "0.21.5",
+    "resolved": true,
+    "resolved_path": "node_modules/@esbuild/win32-x64",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "js-tokens",
+    "dep_type": "dependencies",
+    "from_name": "loose-envify",
+    "from_path": "node_modules/loose-envify",
+    "requested_range": "^3.0.0 || ^4.0.0",
+    "resolved": true,
+    "resolved_path": "node_modules/js-tokens",
+    "resolved_version": "4.0.0"
+  },
+  {
+    "dep_name": "yallist",
+    "dep_type": "dependencies",
+    "from_name": "lru-cache",
+    "from_path": "node_modules/lru-cache",
+    "requested_range": "^3.0.2",
+    "resolved": true,
+    "resolved_path": "node_modules/yallist",
+    "resolved_version": "3.1.1"
+  },
+  {
+    "dep_name": "nanoid",
+    "dep_type": "dependencies",
+    "from_name": "postcss",
+    "from_path": "node_modules/postcss",
+    "requested_range": "^3.3.17",
+    "resolved": true,
+    "resolved_path": "node_modules/nanoid",
+    "resolved_version": "3.3.17"
+  },
+  {
+    "dep_name": "picocolors",
+    "dep_type": "dependencies",
+    "from_name": "postcss",
+    "from_path": "node_modules/postcss",
+    "requested_range": "^1.1.1",
+    "resolved": true,
+    "resolved_path": "node_modules/picocolors",
+    "resolved_version": "1.1.1"
+  },
+  {
+    "dep_name": "source-map-js",
+    "dep_type": "dependencies",
+    "from_name": "postcss",
+    "from_path": "node_modules/postcss",
+    "requested_range": "^1.2.1",
+    "resolved": true,
+    "resolved_path": "node_modules/source-map-js",
+    "resolved_version": "1.2.1"
+  },
+  {
+    "dep_name": "loose-envify",
+    "dep_type": "dependencies",
+    "from_name": "react",
+    "from_path": "node_modules/react",
+    "requested_range": "^1.1.0",
+    "resolved": true,
+    "resolved_path": "node_modules/loose-envify",
+    "resolved_version": "1.4.0"
+  },
+  {
+    "dep_name": "loose-envify",
+    "dep_type": "dependencies",
+    "from_name": "react-dom",
+    "from_path": "node_modules/react-dom",
+    "requested_range": "^1.1.0",
+    "resolved": true,
+    "resolved_path": "node_modules/loose-envify",
+    "resolved_version": "1.4.0"
+  },
+  {
+    "dep_name": "scheduler",
+    "dep_type": "dependencies",
+    "from_name": "react-dom",
+    "from_path": "node_modules/react-dom",
+    "requested_range": "^0.23.2",
+    "resolved": true,
+    "resolved_path": "node_modules/scheduler",
+    "resolved_version": "0.23.2"
+  },
+  {
+    "dep_name": "react",
+    "dep_type": "peerDependencies",
+    "from_name": "react-dom",
+    "from_path": "node_modules/react-dom",
+    "requested_range": "^18.3.1",
+    "resolved": true,
+    "resolved_path": "node_modules/react",
+    "resolved_version": "18.3.1"
+  },
+  {
+    "dep_name": "@remix-run/router",
+    "dep_type": "dependencies",
+    "from_name": "react-router",
+    "from_path": "node_modules/react-router",
+    "requested_range": "1.23.3",
+    "resolved": true,
+    "resolved_path": "node_modules/@remix-run/router",
+    "resolved_version": "1.23.3"
+  },
+  {
+    "dep_name": "react",
+    "dep_type": "peerDependencies",
+    "from_name": "react-router",
+    "from_path": "node_modules/react-router",
+    "requested_range": ">=16.8",
+    "resolved": true,
+    "resolved_path": "node_modules/react",
+    "resolved_version": "18.3.1"
+  },
+  {
+    "dep_name": "@remix-run/router",
+    "dep_type": "dependencies",
+    "from_name": "react-router-dom",
+    "from_path": "node_modules/react-router-dom",
+    "requested_range": "1.23.3",
+    "resolved": true,
+    "resolved_path": "node_modules/@remix-run/router",
+    "resolved_version": "1.23.3"
+  },
+  {
+    "dep_name": "react-router",
+    "dep_type": "dependencies",
+    "from_name": "react-router-dom",
+    "from_path": "node_modules/react-router-dom",
+    "requested_range": "6.30.4",
+    "resolved": true,
+    "resolved_path": "node_modules/react-router",
+    "resolved_version": "6.30.4"
+  },
+  {
+    "dep_name": "react",
+    "dep_type": "peerDependencies",
+    "from_name": "react-router-dom",
+    "from_path": "node_modules/react-router-dom",
+    "requested_range": ">=16.8",
+    "resolved": true,
+    "resolved_path": "node_modules/react",
+    "resolved_version": "18.3.1"
+  },
+  {
+    "dep_name": "react-dom",
+    "dep_type": "peerDependencies",
+    "from_name": "react-router-dom",
+    "from_path": "node_modules/react-router-dom",
+    "requested_range": ">=16.8",
+    "resolved": true,
+    "resolved_path": "node_modules/react-dom",
+    "resolved_version": "18.3.1"
+  },
+  {
+    "dep_name": "@types/estree",
+    "dep_type": "dependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "1.0.9",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/estree",
+    "resolved_version": "1.0.9"
+  },
+  {
+    "dep_name": "@napi-rs/lzma-linux-x64-gnu",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "1.5.1",
+    "resolved": true,
+    "resolved_path": "node_modules/@napi-rs/lzma-linux-x64-gnu",
+    "resolved_version": "1.5.1"
+  },
+  {
+    "dep_name": "@rollup/rollup-android-arm-eabi",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-android-arm-eabi",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-android-arm64",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-android-arm64",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-darwin-arm64",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-darwin-arm64",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-darwin-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-darwin-x64",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-freebsd-arm64",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-freebsd-arm64",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-freebsd-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-freebsd-x64",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-arm-gnueabihf",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-arm-gnueabihf",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-arm-musleabihf",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-arm-musleabihf",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-arm64-gnu",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-arm64-gnu",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-arm64-musl",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-arm64-musl",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-loong64-gnu",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-loong64-gnu",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-loong64-musl",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-loong64-musl",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-ppc64-gnu",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-ppc64-gnu",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-ppc64-musl",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-ppc64-musl",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-riscv64-gnu",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-riscv64-gnu",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-riscv64-musl",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-riscv64-musl",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-s390x-gnu",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-s390x-gnu",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-x64-gnu",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-x64-gnu",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-linux-x64-musl",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-linux-x64-musl",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-openbsd-x64",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-openbsd-x64",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-openharmony-arm64",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-openharmony-arm64",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-win32-arm64-msvc",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-win32-arm64-msvc",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-win32-ia32-msvc",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-win32-ia32-msvc",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-win32-x64-gnu",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-win32-x64-gnu",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "@rollup/rollup-win32-x64-msvc",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "4.62.4",
+    "resolved": true,
+    "resolved_path": "node_modules/@rollup/rollup-win32-x64-msvc",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "fsevents",
+    "dep_type": "optionalDependencies",
+    "from_name": "rollup",
+    "from_path": "node_modules/rollup",
+    "requested_range": "~2.3.2",
+    "resolved": true,
+    "resolved_path": "node_modules/fsevents",
+    "resolved_version": "2.3.3"
+  },
+  {
+    "dep_name": "loose-envify",
+    "dep_type": "dependencies",
+    "from_name": "scheduler",
+    "from_path": "node_modules/scheduler",
+    "requested_range": "^1.1.0",
+    "resolved": true,
+    "resolved_path": "node_modules/loose-envify",
+    "resolved_version": "1.4.0"
+  },
+  {
+    "dep_name": "escalade",
+    "dep_type": "dependencies",
+    "from_name": "update-browserslist-db",
+    "from_path": "node_modules/update-browserslist-db",
+    "requested_range": "^3.2.0",
+    "resolved": true,
+    "resolved_path": "node_modules/escalade",
+    "resolved_version": "3.2.0"
+  },
+  {
+    "dep_name": "picocolors",
+    "dep_type": "dependencies",
+    "from_name": "update-browserslist-db",
+    "from_path": "node_modules/update-browserslist-db",
+    "requested_range": "^1.1.1",
+    "resolved": true,
+    "resolved_path": "node_modules/picocolors",
+    "resolved_version": "1.1.1"
+  },
+  {
+    "dep_name": "browserslist",
+    "dep_type": "peerDependencies",
+    "from_name": "update-browserslist-db",
+    "from_path": "node_modules/update-browserslist-db",
+    "requested_range": ">= 4.21.0",
+    "resolved": true,
+    "resolved_path": "node_modules/browserslist",
+    "resolved_version": "4.28.7"
+  },
+  {
+    "dep_name": "esbuild",
+    "dep_type": "dependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "^0.21.3",
+    "resolved": true,
+    "resolved_path": "node_modules/esbuild",
+    "resolved_version": "0.21.5"
+  },
+  {
+    "dep_name": "postcss",
+    "dep_type": "dependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "^8.4.43",
+    "resolved": true,
+    "resolved_path": "node_modules/postcss",
+    "resolved_version": "8.5.26"
+  },
+  {
+    "dep_name": "rollup",
+    "dep_type": "dependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "^4.20.0",
+    "resolved": true,
+    "resolved_path": "node_modules/rollup",
+    "resolved_version": "4.62.4"
+  },
+  {
+    "dep_name": "fsevents",
+    "dep_type": "optionalDependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "~2.3.3",
+    "resolved": true,
+    "resolved_path": "node_modules/fsevents",
+    "resolved_version": "2.3.3"
+  },
+  {
+    "dep_name": "@types/node",
+    "dep_type": "peerDependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "^18.0.0 || >=20.0.0",
+    "resolved": true,
+    "resolved_path": "node_modules/@types/node",
+    "resolved_version": "22.20.1"
+  },
+  {
+    "dep_name": "less",
+    "dep_type": "peerDependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "*",
+    "resolved": false,
+    "resolved_path": null,
+    "resolved_version": null
+  },
+  {
+    "dep_name": "lightningcss",
+    "dep_type": "peerDependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "^1.21.0",
+    "resolved": false,
+    "resolved_path": null,
+    "resolved_version": null
+  },
+  {
+    "dep_name": "sass",
+    "dep_type": "peerDependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "*",
+    "resolved": false,
+    "resolved_path": null,
+    "resolved_version": null
+  },
+  {
+    "dep_name": "sass-embedded",
+    "dep_type": "peerDependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "*",
+    "resolved": false,
+    "resolved_path": null,
+    "resolved_version": null
+  },
+  {
+    "dep_name": "stylus",
+    "dep_type": "peerDependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "*",
+    "resolved": false,
+    "resolved_path": null,
+    "resolved_version": null
+  },
+  {
+    "dep_name": "sugarss",
+    "dep_type": "peerDependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "*",
+    "resolved": false,
+    "resolved_path": null,
+    "resolved_version": null
+  },
+  {
+    "dep_name": "terser",
+    "dep_type": "peerDependencies",
+    "from_name": "vite",
+    "from_path": "node_modules/vite",
+    "requested_range": "^5.4.0",
+    "resolved": false,
+    "resolved_path": null,
+    "resolved_version": null
+  }
+]
