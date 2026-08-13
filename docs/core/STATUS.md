@@ -35,6 +35,11 @@
   merged-main `go test -count=1 ./internal/xraymodel/transport` PASS（`ok ... 0.002s`）。五种
   canonical kind、唯一 typed settings arm、XHTTP auto 与 Hysteria v2/60 默认已落地；
   C14-F02/F03、render、capabilities、C15/C16 与 C17 compiler 均未开始。PM tracking #298 open。
+- C14-F02 preflight：正式 PM06 Session `019ffa0a-dfbc-77f2-a08a-c123e2980368` 已完成只读核查并
+  归档，未创建 Worker/Function Issue/分支或实现。真实 blocker 是缺 concrete typed Patch/字段集、
+  omitted-vs-present clear/set 语义及 same-kind/kind-switch 规则；Raw/WS/gRPC 当前为空 settings，
+  不得以 fake/no-op update 伪完成。固定 Xray Reference 只证明 wire/default/validation，不定义产品
+  patch/merge 语义。证据已记入 PM tracking #298；当前 Codex 主线改选不依赖 C14-F02 的候选。
 - Zcode lifecycle：当前未启动；用户要求本阶段先不管 Zcode，不审核、不等待、不补充 Reserve，
   现有 Batch/Issues/PR 只保留冻结事实且不进入 Codex 当前执行链。GitHub mailbox control 为 Issue #260；
   常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。只有用户未来再次明确启用时，才恢复
@@ -165,12 +170,11 @@
 ## 下一步
 
 1. 新 Supervisor 已完成 live 移交验收并恢复 Active Delivery。当前先不管 Zcode，只启动一条
-   真实可实施的 Codex PM/Worker 主线。C14-F01 已完成；下一候选是由新的 PM06 Session 从
-   当前 `transport.Config`、Function catalog 与固定 Xray Reference 核对 `C14-F02
-   UpdateTransport(config, patch)` 的最小 patch 字段与同-kind更新边界。合同充分才启动 Worker；
-   若需要尚未定义的共享 IR、UI draft cache、render/validation contract 或产品方向，PM 精确上报
-   blocker，Supervisor 立即选择另一条非阻塞主线，不得发明 patch/schema 或扩张相邻 Function。
-   C05-F03 已完成。
+   真实可实施的 Codex PM/Worker 主线。C14-F01 已完成；C14-F02 因上述真实产品 patch 合同缺口
+   保持阻塞，不启动 fake/no-op update。下一候选是新的 PM06 Session 对 `C15-F01
+   CreateSecurity(kind)` 做同样的代码/catalog/固定 Xray Reference preflight；只有 canonical kind、
+   默认值与 package-local边界足够明确时才创建 Worker，禁止吞并 C15-F02/F03、render、IR 或
+   compiler。若同样缺产品合同则记录 blocker并改选另一条非阻塞主线。C05-F03 已完成。
    C05-F02 仍必须先由用户裁决首次 host-key
    enrollment 与 key/endpoint 变化后的 re-accept 规则；C05-F04 继续受 C05-F02 阻塞。PM09
    C22-F02/C22-F01 与 PM00 C00-F05 继续按 Issue #176 DAG 阻塞，durable requirements 尚不足以
