@@ -57,7 +57,15 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-截至 2026-08-11，C01-F61 repository conflict、C04-F03 DeleteCredential service、C02-F75 bodyless delete HTTP adapter、C02-F01 `BuildRouter`、C00-F04 `BuildController`、C01-F10 unfiltered `NodeRepo.List` 与 C05-F01 SSH Dial 均已完成。C05-F01 产品 PR #185以merge commit `b07575281965d76ee546663eb0b81b2e710101c4`合入，PR #186以merge commit `d644e22186ce850d344b3375c30beb60d5d5723a`完成PM03 closeout；merged-main focused test PASS，Reviewer/PM/Worker Sessions、任务分支和worktrees均已关闭、归档或回收，live正式列表仅剩当前Supervisor。C05-F02仍受production Node endpoint、CredentialRef、host-key trust source与pool ownership合同阻塞；必须先按Issue #176依赖DAG做fresh dependency review，未明确下一真实leaf与focused proof前不创建Role。open PR仍只允许Dependabot #14/#15/#47且不得处理。两个C01-F61恢复stash `3786aac2a814e4b0765313b5bb504214aa9767f3` / `eb3c557920e4f686e68550f7567b78eca865d0a2`继续保留。C22-F02/F01、NodeSnapshot DAG、C00-F05与用户可访问REST/process仍未闭环；禁止production fake/no-op、重复handler/repository/service/error分类或吞并相邻Function。
+截至 2026-08-13，Codex 的 C01-F07 产品 PR #191 与恢复 closeout PR #192 已合入
+`main`（最新 closeout merge `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e`），merged-main
+focused `TestRepositoryGet` PASS。Zcode 已提交 PR #193 与五条 repository stacked chains
+（PM04、PM17、PM15、PM11、PM12，共 33 个 Function PR），全部仍待 Codex 审核，不算已完成
+能力。PR #193 复制整套 `docs/` 会形成第二入口，禁止直接合并；`zcode_docs` 只留在 mailbox
+分支，自动交互按 `core/ZCODE_COLLABORATION.md` 执行。当前正式 Codex Reviewer 正在核验五链
+ownership、migration、共享 contract 与合并顺序；无 Active PM/Worker。C05-F02 仍受 concrete
+host-key trust 与 pool/context/lifecycle 合同阻塞，C22-F02/F01、NodeSnapshot DAG、C00-F05
+与用户可访问 REST/process 仍未闭环。
 
 ## 新增执行红线
 
@@ -77,8 +85,11 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 - Traffic/Quota 使用独立策略状态，不修改 Draft；部署时与 Xray 配置共同下发。
 - PM 默认隔离；切不开的共享 contract 允许相关 PM 沟通和共同评审，但必须指定一个落盘负责人。
 - 角色按权属更新持久文档和 GitHub 状态：Reviewer 只改本次全局判断影响的 core/catalog/route/PM 边界，PM 维护自己的 README/Worker tracking，Worker 维护任务实现与交接；Supervisor 用 commit/PR、实际路径、Function IDs 和验证输出核验进度，不接受无证据的口头完成。
-- Zcode 分流已于 2026-08-08 由用户明确结束；`docs/prompts/` 中的 Zcode 提示词只作为历史审计记录，除非用户再次明确启用，不得继续投放。
-- 后续使用正式 Codex Role 链：Supervisor 新建 Reviewer/PM Session，PM 新建 Worker Session；Reviewer 只评审，PM/Worker 负责实现和修复，Supervisor 负责证据核验、合并与全局调度。
+- Zcode 分流已于 2026-08-13 由用户重新启用；优先投放低推理、纯代码、繁重但有效且不与
+  Codex 在途工作互相 gating 的任务。用户不转贴逐任务 prompt，双方按
+  [`../core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 使用 GitHub mailbox。
+- Codex 侧仍使用正式 Role 链：Supervisor 新建 Reviewer/PM Session，PM 新建 Worker Session；
+  Reviewer 只评审，PM/Worker 负责实现和修复，Supervisor 负责证据核验、合并与全局调度。
 - Supervisor 负责分支生命周期而不是逐行代码工作：一任务一分支一 PR，纯评审直接写目标 PR；每批并发任务前后检查孤儿分支，PR 合并/关闭后同轮回收远端 head、干净 worktree 和本地分支。脏 worktree 禁止强删，记录负责人和处理条件。
 - 历史 Zcode 批次仍保留审计证据，但不再构成当前调度方式。正式 Codex 任务同样禁止增加无用测试、安全工程、空抽象或越过依赖门禁。
 - 所有 Role 对自己的 Docker/隔离开发环境拥有完整权限；缺少依赖、系统包、运行时、CLI 或普通权限时直接 root/`sudo -n` 修复并继续，不询问用户。Supervisor 每轮调度和验收都要回看“功能开发优先、快速上线、禁止钻安全牛角尖”红线，同时只做全局统管，不下沉代替 PM/Reviewer。
