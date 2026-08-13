@@ -1,0 +1,17 @@
+{
+  "by_program_kind": {
+    "binary": 5
+  },
+  "input_hashes": {
+    "web/package-lock.json": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88",
+    "web/package.json": "fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6"
+  },
+  "lockfile_bin_count": 14,
+  "lockfile_version": 3,
+  "note": "Binaries resolved against lockfile packages[*].bin only; no node_modules install or network resolution. Unknown programs are recorded explicitly. Cross-script refs resolve against this package.json script set.",
+  "package_name": "xui-web",
+  "package_version": "0.0.0",
+  "script_count": 4,
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "total_program_tokens": 5
+}

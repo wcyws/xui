@@ -1,0 +1,91 @@
+[
+  {
+    "all_resolved": true,
+    "binaries": [
+      "tsc",
+      "vite"
+    ],
+    "command": "tsc -b && vite build",
+    "cross_script_refs": [],
+    "name": "build",
+    "programs": [
+      {
+        "binary": "tsc",
+        "kind": "binary",
+        "package": "node_modules/typescript",
+        "resolved": true,
+        "segment": "tsc -b",
+        "token": "tsc"
+      },
+      {
+        "binary": "vite",
+        "kind": "binary",
+        "package": "node_modules/vite",
+        "resolved": true,
+        "segment": "vite build",
+        "token": "vite"
+      }
+    ],
+    "unknown_programs": []
+  },
+  {
+    "all_resolved": true,
+    "binaries": [
+      "vite"
+    ],
+    "command": "vite",
+    "cross_script_refs": [],
+    "name": "dev",
+    "programs": [
+      {
+        "binary": "vite",
+        "kind": "binary",
+        "package": "node_modules/vite",
+        "resolved": true,
+        "segment": "vite",
+        "token": "vite"
+      }
+    ],
+    "unknown_programs": []
+  },
+  {
+    "all_resolved": true,
+    "binaries": [
+      "vite"
+    ],
+    "command": "vite preview",
+    "cross_script_refs": [],
+    "name": "preview",
+    "programs": [
+      {
+        "binary": "vite",
+        "kind": "binary",
+        "package": "node_modules/vite",
+        "resolved": true,
+        "segment": "vite preview",
+        "token": "vite"
+      }
+    ],
+    "unknown_programs": []
+  },
+  {
+    "all_resolved": true,
+    "binaries": [
+      "tsc"
+    ],
+    "command": "tsc -b --noEmit",
+    "cross_script_refs": [],
+    "name": "typecheck",
+    "programs": [
+      {
+        "binary": "tsc",
+        "kind": "binary",
+        "package": "node_modules/typescript",
+        "resolved": true,
+        "segment": "tsc -b --noEmit",
+        "token": "tsc"
+      }
+    ],
+    "unknown_programs": []
+  }
+]
