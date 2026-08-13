@@ -1,0 +1,59 @@
+{
+  "by_column_count": {
+    "2": 548,
+    "3": 42,
+    "4": 83,
+    "5": 48,
+    "6": 77,
+    "7": 9,
+    "8": 1
+  },
+  "interpretation": "mechanical only: cell counts and verbatim hashes; cell contents and table meaning are not interpreted",
+  "parse_failure_rows": 0,
+  "scanned_md_count": 138,
+  "scanned_md_list_sha256": "32e89938822b2bd25bbcd0455ab31ab1076db22f16c5826957fa82e78a49e630",
+  "selftest": {
+    "cols_match": true,
+    "columns_and_data_rows": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "escaped_pipe_cell": true,
+    "expected_columns_and_data_rows": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "expected_failure_count": 2,
+    "expected_table_count": 3,
+    "failure_count": 2,
+    "failures_match": true,
+    "fenced_pseudo_table_skipped": true,
+    "pass": true,
+    "table_count": 3,
+    "table_count_match": true
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "table_count": 808,
+  "table_hash_scope": "sha256 over the verbatim table block (header through last data row, joined by newline)",
+  "total_data_rows": 10065
+}

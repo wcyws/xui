@@ -1,0 +1,809 @@
+source	start_line	end_line	column_count	data_row_count	total_row_count	table_sha256	header
+README.md	7	11	3	4	6	6a373e56bc98bb3ad8031dfe955a928c27bb1c140a3927ae64a241e2a7fd35d2	角色 | 下一份文档 | 主要职责
+core/DELIVERY.md	18	22	4	4	6	a9013099936916fe303ff641a4a0e11bac17542da8d4f6f650c5e1db18388f50	Role | 固定模型 | Reasoning | 新 Session 创建者
+core/DELIVERY.md	64	82	5	18	20	b768fb7863563496589de355a5bf62e94abc070cc59c1d726e8325bee65583a6	PM | 领域 | 函数 | 点数 | 建议波次
+core/DELIVERY.md	165	171	3	6	8	6e36e628f95b2ef4bec9bd5a3d5763ab735b79e72582dc628e2ca599b81ef2ac	用户能力 | 主要 PM 链路 | 边界说明
+core/REFERENCES.md	24	31	3	7	9	e2c0913131afbe1783e4c14e39eb7a4aa81ef959357515e0a0455babd12acfca	ID | 项目 | 用途
+core/REFERENCES.md	38	56	3	18	20	b365fe7719cf8281b700293cd294f1cbd2fb1d0711f0cf753cf668ab1188bb3d	PM | 主要功能 | Reference 提示
+core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F05.md	18	26	5	8	10	2fa2cfec1b62650a9c99526457dba015f58717828fc8979c7778fc2c8d93a2a6	候选 | 当前真实就绪度 | 主链/调用杠杆 | 冲突或伪完成风险 | 裁决
+core/REVIEW_2026-08-08_WAVE2_STAGE_N08_F02.md	11	17	5	6	8	9054e4029f32765e73bfdf478a1abe5b83d90c8856cd1fef4f95280166461e65	候选 | 就绪性 | 纵向价值 | 共享/接口风险 | 结论
+core/REVIEW_2026-08-09_WAVE2_STAGE_C00_F03.md	32	41	4	9	11	5698d564151bb979f5b1f001f873400f8e25e62e1c6be89773083eda6266de6f	候选 | 已有真实 provider | 当前缺口 / 价值 | 裁决
+core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F57.md	22	33	4	11	13	6d3ccc0a967ef31201cd482bda4fef065c685f7db35b68c710c906d79d28d8b0	候选 | 已有真实 provider | 当前缺口/价值 | 裁决
+core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F58.md	33	42	4	9	11	540006920934628caba59fe4489f07abab362111e93ac70db2c4aaa454a66e89	候选 | 已有真实 provider | 当前缺口 / 价值 | 裁决
+core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F04.md	50	60	4	10	12	f12ea4947f80ab8dd09483f5d3b0e353c1058ac108a5ad186b43bda47c618a87	候选 | 当前真实 provider | 单 Worker可交付性 / 下游价值 | 裁决
+core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F05.md	45	56	4	11	13	859f44084dc6a5978c5cf035f4160820d4d4adf1227cfbdacdb7b0c6b454cd94	候选 | 当前真实 provider / 缺口 | 单 Worker价值与风险 | 裁决
+core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md	20	25	5	5	7	abdee2876447022effcb9acfbfe47517686d3083f70b54aa15637d31099b5df8	候选 | 当前真实就绪度 | 主链价值 | 风险/缺口 | 裁决
+core/REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md	27	35	4	8	10	a82519e51e1f5e2df98acd536daac546b185f60eb359dbadcf0e4dad5f2c1e4f	候选 | 已落地 provider | 当前缺口 | 裁决
+core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md	131	134	2	3	5	38cc006b6479dfc6cbb78bc17cb6023ef717f1b945a438e0853b8b348b054ebf	Code / phase | 精确范围
+core/REVIEW_2026-08-13_ZCODE_STACKS.md	27	32	4	5	7	103d420e7e6c54fcaf416fea427bb90ed7ddad9244cd8fccf0050a0ad2fe5cbb	Chain | Function IDs | 裁决 | 主要证据与返修
+pm/PM00/README.md	54	58	3	4	6	5605179c8d270eda936770ef8ec9b915ad1d142dac1e0a723e27e9094fdc017e	模块 | 数量 | Function IDs
+pm/PM00/README.md	75	76	3	1	3	5c96a7f8100dc85eeb0b6651a784b272edab360c31fddac5b58e7f0394d2ca64	功能问题 | 项目 | 参考内容
+pm/PM01/README.md	50	54	3	4	6	261fad5a20295cf7687a6cf061dd0c237e5719e76798c44040fb618ab67c9dac	模块 | 数量 | Function IDs
+pm/PM01/README.md	72	73	3	1	3	112f78281dd4e8d1eeb031d6674451e69a5d04e9fd1dc01060ce3b2d2128d4b2	功能问题 | 项目 | 参考内容
+pm/PM01/workers/node-install-foundation.md	141	149	4	8	10	200b64f2714263dd7cc6af7e67d4ebd0aa5d3169864d105e26b2907684e65be5	名称 | 默认路径 | 权限 | 用途
+pm/PM02/README.md	51	55	3	4	6	d2fa7e78d2a2bc759ed322025ea63b5aa63907b4f9882cff9ac3313856804977	模块 | 数量 | Function IDs
+pm/PM02/README.md	80	81	3	1	3	68b18488fdb9127db50ecb350bd12328fc55ae48ed1bc7ca36a1c92055469b31	功能问题 | 项目 | 参考内容
+pm/PM03/README.md	46	49	3	3	5	4dce2441eff1370e26da534b32e794ec224e57b5f70658aa7c668feaf9f3a246	模块 | 数量 | Function IDs
+pm/PM03/README.md	75	76	3	1	3	1198f5ce1d10aa05aa5c915bee3c7a2b65477de7f28392629fb17b70f43bb4e7	功能问题 | 项目 | 参考内容
+pm/PM04/README.md	48	51	3	3	5	ca695fdcffa6a4b81a1a1b715db75e2dae9ea82770d9d2c3018cd2236660e03f	模块 | 数量 | Function IDs
+pm/PM04/README.md	70	72	3	2	4	c9440ffef48264756d30242749c6f12783be10ce8aa90ff0fc944ca05a2c19d4	功能问题 | 项目 | 参考内容
+pm/PM05/README.md	46	49	3	3	5	60c37ad22af9af27790bbe901bb3bacd866c0ca6f29090c0dcf7f972512ea4df	模块 | 数量 | Function IDs
+pm/PM05/README.md	65	67	3	2	4	b44aae476e6e875207a33ec7a5c0b3762edfab6aa3b19e0f95bc34e984052234	功能问题 | 项目 | 参考内容
+pm/PM06/README.md	46	50	3	4	6	150fa1599323c7b0376a54cb5f8b18c44a5e1553b602f2493b832612119bd3e1	模块 | 数量 | Function IDs
+pm/PM06/README.md	66	68	3	2	4	5b518ab1c3f0cfb9bce0421cff85d46fa295ff02075ba30cdb54a55e68f88598	功能问题 | 项目 | 参考内容
+pm/PM07/README.md	53	56	3	3	5	7b5dff352d9e414c02581ca9176674f3e18050484feea53a86912793bcbe7ea2	模块 | 数量 | Function IDs
+pm/PM07/README.md	79	81	3	2	4	f1a911e0ef6e5dce0436fcbe1d8b4b01e8eb09743c96489e642245d750d35c41	功能问题 | 项目 | 参考内容
+pm/PM08/README.md	53	58	3	5	7	01b36c74dfe00de3193eab451bce0e8e89d1e8436f43edc35955120acff1aee8	模块 | 数量 | Function IDs
+pm/PM08/README.md	83	85	3	2	4	608f928f044e894145bfda0bccdeceac9068f8c36d976ddaa6608bd0b35fc43c	功能问题 | 项目 | 参考内容
+pm/PM09/README.md	57	65	3	8	10	b6857ffb2ce602c87179f1d0dbb50c02e0584640eac57e05b23a152767eb0ed4	模块 | 数量 | Function IDs
+pm/PM09/README.md	87	89	3	2	4	45a27e59deb6732123a4f80bccc72a4f111d4e0157d6c18e008d971f9d73d514	功能问题 | 项目 | 参考内容
+pm/PM10/README.md	58	64	3	6	8	0565acb1d26cd5433d85924aad7592aa97758b00bcb96e07436438188441f1f5	模块 | 数量 | Function IDs
+pm/PM10/README.md	94	97	3	3	5	8a1e5d88e91790c83f056467e27538be237a9d25467a659127a2e0f785356a2f	功能问题 | 项目 | 参考内容
+pm/PM11/README.md	49	52	3	3	5	d2eb8e40800b44e889eca6c60b2932b214143d1638669248a531f448e939eebd	模块 | 数量 | Function IDs
+pm/PM11/README.md	72	74	3	2	4	b474e381e5cfbd47a45d9975ed12cc67244d536466d709e5d9209de8eb801e0d	功能问题 | 项目 | 参考内容
+pm/PM12/README.md	55	60	3	5	7	bdb398b8ac467a9cbbd16b0831bccf27f6908f3152dc7f8510072182de20ecfc	模块 | 数量 | Function IDs
+pm/PM12/README.md	84	86	3	2	4	597d26371d72e5dd0a24f2024d0d73e492b817a56848d407374981b6809f831e	功能问题 | 项目 | 参考内容
+pm/PM13/README.md	48	52	3	4	6	ba9559bffc8977b4a5cc6ddf3e629d0f2299806f89aa959fc0b193a7ce3ebf25	模块 | 数量 | Function IDs
+pm/PM14/README.md	48	51	3	3	5	bae51382d824d3889efb78e3a305e12883352baf703dfa90040ee12b5a75eef2	模块 | 数量 | Function IDs
+pm/PM14/README.md	71	73	3	2	4	0236f9307e97af9fd3c1258a1abf3cd43ebc2d7e6deeafc9ef62de26f8703371	功能问题 | 项目 | 参考内容
+pm/PM15/README.md	51	55	3	4	6	3f619306cdce2f7b2d64ecdfe535a5c45bfb6f713ac7a7fa3c4f921c6488b784	模块 | 数量 | Function IDs
+pm/PM15/README.md	74	76	3	2	4	dda0d99a7484b6c3888980f33104dea07a3a8043f5efd36722beee73798c42a6	功能问题 | 项目 | 参考内容
+pm/PM16/README.md	58	59	3	1	3	2c53d7a6d9b2ff5f6f7e88f23c394b36e5de25a5b73609451dfb8c7fae50f3ff	模块 | 数量 | Function IDs
+pm/PM16/README.md	76	80	3	4	6	7beb25486e77509b7b372de4644f55428932438ee2ca9021627148cc4eee2039	功能问题 | 项目 | 参考内容
+pm/PM17/README.md	47	50	3	3	5	7cb9f2ef634076027153fb963efc68fc9bc450b8deb210420e1bd68b391d6ee0	模块 | 数量 | Function IDs
+pm/PM17/README.md	74	76	3	2	4	9956368a735fef56be1b914848a27d4824e4efe9282f3b34eb62a403ca1480a8	功能问题 | 项目 | 参考内容
+prompts/ZCODE_BATCH_2026-08-07_LONG_RUNNING.md	21	24	3	3	5	924bf4c05296a26faa2c6e3bd0c19c7dc8d403ea7e89239d810e91202279abf6	任务 | Issue | 主要产品路径
+routes/PM_INDEX.md	13	31	6	18	20	a5c91efc2860908a8af9987f9aaecb1881efed42e0919a54cdd01f562485e673	PM | 领域范围 | 函数 | 点数 | 建议波次 | Reference
+source/planning_v2.0/00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md	20	78	3	58	60	11ab5b53349c4d6efeb6ee29b57132ebb1dc7b5acac504fb8233320fbf0697cb	ID | Requirement | Primary trace
+source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md	69	74	3	5	7	824783cac163567bb091e11f5d937aceb0d0d6c1880dd9362e04296b4e2cb8a1	Target | Writer | Content
+source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md	139	144	2	5	7	bb1e284a05c8611d6810bb36c221ea5ce9495dbfe3e99184fb80ac2c19a369e7	Type | Points
+source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md	159	189	6	30	32	c5b7fea49f70c8daf51e6f3195ad9d0b8efeb7c6912b152b497e6032557e5054	ID | Function | Input/intent | Output | Next/direct connection | Trigger
+source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md	194	225	6	31	33	dffee7837f84c30b993169d8193cfe52afd7a136462bde5f58f2534af66d4ab8	ID | Function | Input/intent | Output | Next/direct connection | Trigger
+source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md	230	245	6	15	17	36d55c4934b02e207967d85e99c27a3de62e4c9578ee0c3bf5ddd79485bad666	ID | Function | Input/intent | Output | Next/direct connection | Trigger
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	44	50	7	6	8	86fd647bf294328a90de5061b7570055c094c8981ba45630342fd46d356bbc99	Module | Name | Owned paths | Functions | Points | Producers/callers | Consumers/callees
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	57	162	6	105	107	66801bb4357bd5101ba22c13c0292f7912e7c2076d4e1e7a0d61cd6a63ff02f8	Function ID | Logical function | Module | Points | Frozen direct calls | Debug event
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	169	188	6	19	21	c1ccf39a56001924684353f0d772f3f629bb4448165b5be42ca0ff221ade8920	WP | Module | Points | Function IDs | Allowed paths | Package dependency
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	217	223	7	6	8	e28cda5906af08e05a8582fa86ca4bf83b39997084ed373007dfb3405663bd9c	Module | Name | Owned paths | Functions | Points | Producers/callers | Consumers/callees
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	230	266	6	36	38	85e724609b353b6c7725d2d47ada9eaa184137e2f738616ff161bcbc18e1b8da	Function ID | Logical function | Module | Points | Frozen direct calls | Debug event
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	273	279	6	6	8	913cb4a19d4540099f6148f8d9e2b04f0ecd796bde3a6b38050866103d15dd7d	WP | Module | Points | Function IDs | Allowed paths | Package dependency
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	308	317	7	9	11	18918e7d8c008e7647759861544f55d2e456c518f6c23080637bf8cd6cd20447	Module | Name | Owned paths | Functions | Points | Producers/callers | Consumers/callees
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	324	370	6	46	48	7e07786451d39b7a2c3d0659c85d3bd54da42bf8556ec6c3daf9834e02684a3e	Function ID | Logical function | Module | Points | Frozen direct calls | Debug event
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	377	389	6	12	14	03142e559639deb65f8d08ea390d105b7c7fe396cedb8712b3c568fc4728ed7b	WP | Module | Points | Function IDs | Allowed paths | Package dependency
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	418	423	7	5	7	1f86ef964359b6245360330ea0ec04f12454921b2c1e7788ba6ee0cdde6f23ea	Module | Name | Owned paths | Functions | Points | Producers/callers | Consumers/callees
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	430	456	6	26	28	926997a9e1a2faf8936ee414c1ee007d4d725319bb1c47a9a2a39c97c8f705f4	Function ID | Logical function | Module | Points | Frozen direct calls | Debug event
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	463	471	6	8	10	d6c422190294094c50f47c5d3b040d4727e3f76386b08ebf9291130ce0fcaa64	WP | Module | Points | Function IDs | Allowed paths | Package dependency
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	500	506	7	6	8	ad817354c509c8c9083737ba41598a3460bed7b94696a5762b48a082b55964f5	Module | Name | Owned paths | Functions | Points | Producers/callers | Consumers/callees
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	513	552	6	39	41	d176636fe830acf9354445e1adf8a5fb6531a86f594046c871223de2587018e3	Function ID | Logical function | Module | Points | Frozen direct calls | Debug event
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	559	564	6	5	7	89cb8b34e0baffeda8e434a5f495e6e7879c1dfde35c2684ea311be887abb2fe	WP | Module | Points | Function IDs | Allowed paths | Package dependency
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	593	596	7	3	5	616e3cee1c74ceb3aaf6b160f96ffd4937f0368a58863f22e74b5d6d0bdfadad	Module | Name | Owned paths | Functions | Points | Producers/callers | Consumers/callees
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	603	632	6	29	31	36632edd9fa19fd18ab5055094367d7e73e4fcb8cb4f85ea1f8805c769135fbe	Function ID | Logical function | Module | Points | Frozen direct calls | Debug event
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	639	641	6	2	4	3a04830cae0db252a891ed9c7ff561b9118159d081849a8b5cc4cd1a1595d242	WP | Module | Points | Function IDs | Allowed paths | Package dependency
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	670	674	7	4	6	25cd0eaf58cfa0489e8d3791f3b262fd3861c36f91f734c543e186fe0546446d	Module | Name | Owned paths | Functions | Points | Producers/callers | Consumers/callees
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	681	714	6	33	35	4757fd94575f2afb6def3468ba4fa85c97929200cb00734ef640177690fb02a2	Function ID | Logical function | Module | Points | Frozen direct calls | Debug event
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	721	723	6	2	4	334b81484ac8191a30409be8e7bfa7df48e0f0cf0b7061c9a8ab0e6418389476	WP | Module | Points | Function IDs | Allowed paths | Package dependency
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	752	756	7	4	6	47be9b3409d5141862f072033b7e4827a8caa5de78a710662db73b2d67c4658d	Module | Name | Owned paths | Functions | Points | Producers/callers | Consumers/callees
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	763	803	6	40	42	6e372bcec510425fbb57cc20cd763e363a727b2f4448080f73faab419f9da2e2	Function ID | Logical function | Module | Points | Frozen direct calls | Debug event
+source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md	810	811	6	1	3	c0083d391ddcd64ff2b5eaebbe6fddaf09cea393e2234f887cb473b17d5c203c	WP | Module | Points | Function IDs | Allowed paths | Package dependency
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	28	32	4	4	6	d591bd34998c3af868671c4afe165a0eea9aaf7b6fe6b3ec5c5ff58a0f33b450	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	38	53	2	15	17	dd2de5555c07fa36b32fe19dae85adaa72bec1197e0b07343cad7203803fb610	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	59	74	2	15	17	b223df950481050ba0ffb810de4146766c04cf40ce31dfe5d45421956f821b0c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	80	95	2	15	17	f8ea12be5e307e78016cc4abfcde8f41e26007fe8d861cd6edee592d5d5fbcb7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	101	116	2	15	17	e34648219cb821c7163c8a04b6d864a79f5f3f124b7b25c393b31461aa8531b3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	122	137	2	15	17	7cbfbf3cc1fe304f85ec2612cdf620eb5548ce3224f8f1072a7f3acc9cc50b81	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	143	158	2	15	17	71f967f6d426ea110d53396f8f77f0cb33919edfd0baecbf5f2511bf754d241c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	164	179	2	15	17	02d6e261da3acfc012573932a798c9119dd2c714cde8cf9f3900c21bf51261d2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	185	200	2	15	17	6bfa0bf71e70f57654769321dfbf25014de0c7e9f4f107c6e316cf0709e0f5df	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	217	233	4	16	18	eb29bad8b56b8d2a6a99c1be644047fd1272f247c53eb66f81cbe4becf7e164f	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	243	258	2	15	17	94d3291ae7910401f8835235edf1a0eb3ae593d4afdcfd5facb72b941742a03f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	264	279	2	15	17	875b953daf41071bd7884f903d3d3331793b72d9e15da22fc613fff33ded6b55	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	285	300	2	15	17	b3045518e7686e193d3ab8856e5096fbe8258976cd943952ef4931d499b70117	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	306	321	2	15	17	52e219a076f0ef301ec716228f4b63799895318af409eb0d15c63cfa602fcfee	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	327	342	2	15	17	0b52fede6b4e73482b7449179bf69e69c91817bd115caf6b567325bf2fb3b03b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	348	363	2	15	17	1e8355b4e926bf0153bd2d9c6d75fc02b5a241c18676a782aac84340670e3f60	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	369	384	2	15	17	fdb38c4d27bdae553ebb350cf8db2f3d157989045f1a77a408bc8dd74ed34f61	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	390	405	2	15	17	83397aeb862df590ae4326a81f98f92f9237dc3cc12d18165b02aff00fae122c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	411	426	2	15	17	1ac60efca479edaec57ecfaedc7cf09d59fdddc96c2b02a78e5ce55d71727f25	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	432	447	2	15	17	2256a4e592223984d2674af42c1d3731dddeae8eff04edf46c755ee3eb979ba3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	453	468	2	15	17	245bfd3ee0201f0a5ae72ff1e7c4455e094c0297126f3edbc83f1cde91e18d08	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	474	489	2	15	17	4fc388b9c7a85dcd2fb407fc53e8ce04a18151468935f525fbe2e4e11c7e9dfa	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	495	510	2	15	17	c2b3a0e441a5c175d59171f1de2e53303f76d963a9a218afa493cc113500ae34	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	516	531	2	15	17	5a3542f16892e5d59ebfd637400df168266cf0a05294c4fb3756e597b49c2ad4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	537	552	2	15	17	65f957ca9c4a01f17ccb0104811b43f623e321ae0ba4aa84c40cdaf8c9acd2f2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	558	573	2	15	17	52c954b8d636132715da81ccadda28b32d26957dc2935d427ff6ee8e98afbd84	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	579	594	2	15	17	2b1fea4471f67afbe323bc3501ff7f9d80a7ff0da31d8afbd251154edac93b9a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	600	615	2	15	17	65e29834db9352aba8ea510f14316af2863603d38effbf0311237577147d10f6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	621	636	2	15	17	bf3f3b946b67954aae0fcbaa9dede96011da60719fd7c26950e805357c84db36	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	642	657	2	15	17	2405ac7d886ebc188a6298e9cc4696bce565bea8583ee93044a1704ffd0beb42	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	663	678	2	15	17	4d367e0a92d5032f41f77790e4a7dd3254c7f294247294e37a1a519e1e4c1f46	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	684	699	2	15	17	96be59db3c77eebb2fd48755f720d5b0c96539e21c27b80bb6a8f151b74cff93	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	705	720	2	15	17	5f26183188d7cc7e769b5593112fce8d4089a40b0c3d88852c55d9d5efa64f3a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	726	741	2	15	17	202fe5918d8e221f0a87459c5cd2a3d27e906f38f5d4ecaadfb5ce40dedfce85	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	747	762	2	15	17	bc64be17647d7aee98eae6d3e1160677a3ff620925dee7fa95b248e6f6908379	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	768	783	2	15	17	174d5d56466b6c5e9f147ee8e05c0427b86740d4322bc040c36affe5ebc40ebb	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	789	804	2	15	17	3da972104fe3c3b51c15a17c3e15ca2a8e6fdb48ea8c2ee1dabe72318fe24c8a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	810	825	2	15	17	f6384c06d803fcb8557b421685d69bb6cee003453b73e23a6fb70308344abd35	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	831	846	2	15	17	0c85071270d5c3288298fcf39b4c421ccd0ba0a32adc9d8e265629fc6d97a580	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	852	867	2	15	17	bf3afd9e5dfb34633071317885653a673242904a00c70fd2e055f31becbea80f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	873	888	2	15	17	9a72a7135a78795f07f6c23736806a0bfe98f514ff1023b3d306b438dd0e2ac9	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	894	909	2	15	17	598754a5b00d8254acdac0168a44901dfa3321459e3ccf506e1d2ced5316039d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	915	930	2	15	17	85f89c18efa0a13eb8528cf56609e5dbdf0de4c1674af88363eb21862084cced	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	936	951	2	15	17	ebc7b8a372e9705f21ed20f73277d7b46ae319c4f1dc24b0bccf90db2f0ae4e9	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	957	972	2	15	17	8cb46a217c619320399a740bf65d9225dab0a668678c965fd873259fba91d4a2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	978	993	2	15	17	3d226446684f19aaf2a0821d08c3680be078d0423f30a45f2422900e8e27c122	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	999	1014	2	15	17	eac8a6201ffa5653f7e248216b557c96ea9c81fe6040dfc8adb4b5f098d202da	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1020	1035	2	15	17	7603df5d3f9253cf108653864a54093991a9d3a37bc4fc21585440343cfd5a04	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1041	1056	2	15	17	efd09c86dd7be3eca0c178fc2af2be91d15faa5d77f9e337d441a4d957dac89b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1062	1077	2	15	17	c146c03d6e2e7be46a849162803d13f0392f8b2ffa8b2e3f1d44ae39b07388fe	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1083	1098	2	15	17	6754ca70cb7bb36c55896a71e7e279a2438bc00f273659c52e11248013a99ce8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1104	1119	2	15	17	5dfd384cda8e74b4ddce63f24c504d1b6d48d75859738ff26143a12a2a79eeda	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1125	1140	2	15	17	a59fe4179ff5f7cb061a6ab22b194dbe21459e6082ddd590a8432d8148f6d9a4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1146	1161	2	15	17	290c762b834d9ba706382da92d05e5fe6a2f5dd38024e12c6662eca683e32e2d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1167	1182	2	15	17	edd049a211109d4b4d9939acbf5358daf3fc5ebb9d246a42928a130aadf0b28c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1188	1203	2	15	17	5377d29aed5bccd292e7e73596d1a23ced6ed1a68fefaa730c7452dbf6d2a37b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1209	1224	2	15	17	4993bc7e67bcb6b489d43a0139245b7143e8e6ddbfddca522a1f3ad482644112	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1230	1245	2	15	17	a88ed862a1c0dc494c1a68831d62c2b3cdef476d5a348917f58b6cb0400137ed	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1251	1266	2	15	17	77b5d58f3623bea5c2cb0aabdfdcf765e2847cc86cf98677c80827a6ccf8df59	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1272	1287	2	15	17	e50a67be68af94145c03b620989f7e0e034decb5ef1bd75a443d830e9aae196e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1293	1308	2	15	17	665505b2790fb8234963ba1ddb138077d6532a18c125050d93901dde225df50d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1314	1329	2	15	17	dd9acf07331d103e64659075aab91bc6ac6bad4cc6650905d1b877baf65d54fd	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1335	1350	2	15	17	9406562cbf7edad07039bfa198d2020852a61575c560cf69eb967b30cf421a4f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1356	1371	2	15	17	4e9a64fffab769be309d7f1ce7d135288019f6fac81a3976bb7795e73072892b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1377	1392	2	15	17	31397e33c34f224795e72c3b49634ad244e0dd11ed8c59e33d5362fcfd2d2337	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1398	1413	2	15	17	a8f945d8ae935efdb85651b8db8cd54907c35376eb643ce0b47196e05007d1c2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1419	1434	2	15	17	24c57f532c1966294fa9dc588d5bbc97ac866284ad26cabf765b3ac9691862d6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1440	1455	2	15	17	8a7f8ddc6402746183326b1a66ae7716936c9f66a1e76df5e9aa5de49f20dd74	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1461	1476	2	15	17	0e4dc0e3cf4b71692e75b2da9120059fccae211e75907ee8459ec174453f787e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1482	1497	2	15	17	bf965edf0b81fb5e402f65f4ca5883f8212d4095ad96dff990c611bee3551adf	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1503	1518	2	15	17	2e55c63e0ee7b03c4aef118402c0257609685d677d24dd6cbe393c06bd1b007e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1535	1536	4	1	3	45dd37af03835f3a0ab2350ccdf86a29011c8bf587480fef4ffb6103cb7ec98d	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1541	1558	4	17	19	74c1c5fe305737518ea84610f5569687e61872a8110325ee5faa1c4a562a10fa	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1564	1579	2	15	17	cd2e846e3bb9885180f56ea9065ab0dccd9c1975678459ef4e648d10fda9ef7b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1585	1600	2	15	17	03cecb56ab32b0196e0be5acbe2c63fbd1800149701fbd2d7fb9b8c09471dab3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1606	1621	2	15	17	674905f0601571b0309bf1de7fac95365be6d528ace2f9643a6cdf04568d3412	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1627	1642	2	15	17	09774da48cb8f0c61264ead59733dd9f91ef3d50f8f40d6b92a86718660bd97c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1648	1663	2	15	17	bfa8554f7338d2bed76a78f7e8dce4227b3a974e5d674b99b4b473ab4801b394	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1669	1684	2	15	17	4582b25b1e412719e813add7dc56faf8d8d1c716b076eabc75d95702487054c6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1690	1705	2	15	17	ea48ea2a7a2c8ae96d7fd99afc644359dd64074dce834552cb0be472ff3ff16d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1711	1726	2	15	17	d823409ad69f9ec792a889588028a7be964851202532d397cd6893ffaac52885	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1732	1747	2	15	17	eb05fc56736fbfdc99a108a81049bea334771f73017a90520c2458feb1a67df4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1753	1768	2	15	17	2a1d1626141da5adad9edbb9e7005e4b505b0e55ca49ec9203fc713fdea19025	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1774	1789	2	15	17	1b497d3eff4eff2cb3ebc3fd976531154cfc3a56236ea118fb5bc3ae2731be52	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1795	1810	2	15	17	4483bbf7517b88c350998e114b614fd3acfad46e72e2e429e6261aad2da36c06	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1816	1831	2	15	17	077a994ad5bca25920d99b36447be8b8d0abf849c6eb09c4ce94558328b2f1be	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1837	1852	2	15	17	0336af3e9eb753d3df0b9f972d8fd0f49cb86a5e6184314ed5f30ab7bf859b02	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1858	1873	2	15	17	df23826e5c328b26d87dda4fd30d12070481ecda6ffee1fc76537d903516d9e4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1879	1894	2	15	17	17cf6bad9f4aa52742d79f792e1e7d86139f5448a47dce13e7452e50e1d9d282	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1900	1915	2	15	17	dd0d47a15d55b042298436a66735caeb624bcd5a69dac899f2fc5fd028a9cdac	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1921	1936	2	15	17	b024c374bf827df06b20601a6b0ef69ee3fa6e49e0eb66771bab11e5fbfe58bf	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1942	1957	2	15	17	96345815a8aeb656e0dc960464db186295f71112978ed5ab8b6c2f6c9d63fb21	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1963	1978	2	15	17	3c487d306cf55fe9bcaaa48d007afa3714f5871b0d80eb2a0e07063a1f5bd0a2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	1984	1999	2	15	17	61265b92dcd3dc5be10cd44736919919b120c0898f01f2449e5e353d9f5f9aff	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2005	2020	2	15	17	2179f27c03b759621d565c146bbde359ed8ab44b940d1f874f3804557b51c8e8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2026	2041	2	15	17	dc4b7c4e236dd75d8f2c1c4bf5b30e5b0f586bd356f90cb83d8a7c245e4def80	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2047	2062	2	15	17	909adb642ba53f7c1b9037713cb4655825134afc6604de80a11b181209d7ba7d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2068	2083	2	15	17	c95b3ea7c058c00e47756afd6346aaa1975fbde16b3e9a65c14408538573733b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2089	2104	2	15	17	e3a918988c476c1ef3edd274121c62502ff080b5916f03e26dc0dc6bbab98d12	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2110	2125	2	15	17	256073232ff87329c7b6c15cc7461cb365427b686d9040f3812128480187fa13	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2131	2146	2	15	17	267c512d441263362bce32d3afc54b21bed5c2466d98d7e7f6d760aa9c42c29b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2152	2167	2	15	17	3fff1b0b6a8d22e329b1fd5ac9de9df5549b52b05dc2a5c6de1df631dfb68178	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2173	2188	2	15	17	861d2287ed96c19d0f3aef13a170b2662c1e61f5e853418fefb374140b75d9dc	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2194	2209	2	15	17	1b4dadde187979c0a2b5405ce0f7e75d84681acb01d86e449f22a3272e6acc6b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2215	2230	2	15	17	07d9907fbc1e27adc3b3481a8c31497df594e0f1e3687d8bbd112d2e3fd11581	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2236	2251	2	15	17	12354879d572fbf949022c6c2c34d9a7bd2b3572707394ef4c71bed523d3f41a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2257	2272	2	15	17	178718ef2856e82f06611b3687168c3f50267d971f8e1db2f39e0dae647009fa	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2278	2293	2	15	17	01096a3a463700a55eae6d57c64600261c5afd762380485ea5658d79ad8621e4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2299	2314	2	15	17	5a4af14de7a3de7fdaa900658d3abb0db57e38f2cb56f70e940c40c439c815d0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2320	2335	2	15	17	463562d6f1b5472c3066886f446ad86598fffb2c197845d7ab594539046bc1b5	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2341	2356	2	15	17	4613ac53b7b6ad9ae4a0a7145a6ab1fc7595957f1fe0e677b9c6d529e3775f65	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2362	2377	2	15	17	fe20c9a98505ae93b63dfafd1c24de8b7cc4a4fcefb280ad7aa20ccab94b4b6c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2383	2398	2	15	17	e41b4ac98600626c28dd685456041f5cbc29983d40399692919a7c1f5ec9c8b1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2404	2419	2	15	17	aef7e3ba91ced67208e06721a88d05dcae94d28a3907ba7a1ac2b9457b696b8b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2425	2440	2	15	17	d05c2c52b44dbcca1f351d4cb9ed13fa8a819132e5c25674427958e797485ceb	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2446	2461	2	15	17	793638860801470fe2b223c3bc6d8d9d863692922897fa72f75899a188b3fe3b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2467	2482	2	15	17	85cb6dbe6ee88166c9637c95181698ccdaa6dcd6f43b7239fb4228d0eeab5183	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2488	2503	2	15	17	9b7911a4a9c90232c52e5bf4a4eed913f2faeabf26cdf5c09bc8852eae266a88	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2509	2524	2	15	17	d419bd98580b0313a81efbf4d678cb5ca3b015beca32ebd33653462a0caac391	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2530	2545	2	15	17	630a3fb17b370acb0c2a406306dcf438f3f578b6c7c8a5331ff3bc2758b59222	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2551	2566	2	15	17	ee2fb0e147e83eea0b6677a01a40f09efa50c5de7d299ab9a7a54699028cb80c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2572	2587	2	15	17	0abf8cbd0ea4af48e2eab52cd638b0b4f0aa0f276b55d6cc88c4ef291c119dd0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2593	2608	2	15	17	d32c0e331d64fe246430221821fd2d02b5f0b6d91af244a03a9e1e20b095bd90	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2614	2629	2	15	17	92f4cf10fc9f5ec698aa8766c81b6a44ad60dfdd70ee32afeb66e0230306b9c0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2635	2650	2	15	17	f7c9a9d1ded35b01e26e58ec4b576f0f7cd8a230e9e053088b79122de9dcf9ab	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2656	2671	2	15	17	554498c99e47b483b2a96f23f0c4415091d7bec01be3627b65658a56d0290746	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2677	2692	2	15	17	a1fadae7ae3a66803cadfe6148699ab68e81e716618cebf2ccc76095b4ebab91	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2698	2713	2	15	17	726f54e54a4741248ef6ab445a3e32bd0e2ad6033271957e5938bc9cf5974671	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2719	2734	2	15	17	5094793fe8d05ee1c6398549ea27e9023dd9d823a46e1d47b4eb316b920b0dfa	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2740	2755	2	15	17	6536a1d1965efc675b4f063d9b63260d2661a95a1e8a40b83967f3c31a8b2970	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2761	2776	2	15	17	152d36ce5c5df8fb71ad144f162d96837c0f8e9e74c4ecf04f1279ea75ca997c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2782	2797	2	15	17	f7ec05c6de83db0a82368a3059fae6465cd4781023ac9c8b7fa66f61c931ea2b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2803	2818	2	15	17	361c8c4dbfd51a9d864711d788e940dedd3b7bb78880f4a74414cd94196682d2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2824	2839	2	15	17	5b02b95e8137007c953d86c75f4efbd1b9e0a009d5db71de57e7dd0e07715455	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2845	2860	2	15	17	ecd38cdc7bc0cd5e2940a43c14519f0971eb01a170be90b704a8b7369d50f5e6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2866	2881	2	15	17	ef361762dc0be767b5db5add56480426c53512de26989a4a33dbfbf5f2e8d696	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2887	2902	2	15	17	94179011a57b91d989675efcf5f7f33f3d5ed3cb4904293cf245d5eeadba3cb5	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2908	2923	2	15	17	fd901ed9898b45ad32730b1e5410315ada21688593a814356a4c40ab918ccf9d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2929	2944	2	15	17	732532ecb3b8116fda68ef7fe61490befd8f0d496699e816fbe9d818f46452e8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2950	2965	2	15	17	3a08a9c4536909fd0e3760483497c6c70cf6445f4f20f884cdbb82ac1527eb5d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2971	2986	2	15	17	df6f749fbf3843d70fa7fd0ae5519415e9fa840ee3df860cbee6ef4fa44fcbc9	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	2992	3007	2	15	17	fe41df35564f19be5b18346ed356bf09829a993ee87525716718a5203a33d28c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3013	3028	2	15	17	4921ff008131e1ec39bf318a954e7d1293460a303d54d8ced3e96abc2926b65d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3034	3049	2	15	17	6001cfc8622ea2ece5b02c4cf6e8b7bc8e2d173ecc2abb427e80f901dcf92ac5	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3055	3070	2	15	17	3539b38b830e651da94ad258c1dc24c037afe44237fe43244abe763f29f4c099	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3076	3091	2	15	17	f672b8dd8fac4d13aef73cba62b62e2128d2e0ba0d65d5cefd5c6d1fa0ccf141	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3097	3112	2	15	17	a9aab7236647bf201ed5d1b5bdcb7f996bc90209ba7272d5ad1c7e6ca9f1edaf	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3118	3133	2	15	17	1874c1b97fe874999d30a148618dcd0054e7c45176e70991eab0ade1d19efffe	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3150	3152	4	2	4	55af1c516e5f7f17e519b0b17e3fbd47622c2765daf2ba2f025cf247b922588e	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3157	3163	4	6	8	176d224be8326c5a8b788c57de648a38a076ad06e39ce2edfc27f63e43b993d1	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3169	3184	2	15	17	a2595a71e3dc2be0f5cb81bc08ba9d7f64ec908dad1368cda95674f97dda810b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3190	3205	2	15	17	b1914fefdef41e1332a2621c6f765091dd68fa64f79f1e5e7ababfda9c3f3295	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3211	3226	2	15	17	05d585821cf82263ce3a255513b708933c226913cef2d3f4f4f0a07fa2dc290d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3232	3247	2	15	17	8aaa1370a47dbd56fdc015744c447c8f5e0f72621e54b549a2f25443d09d0ab4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3253	3268	2	15	17	82bd04602190651c5605b778a29230fb99f6ffa938a8c69f7525c4f66d96f7b7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3274	3289	2	15	17	0ae330683de03dc38ad9c97222d5fed8e39868ce45a9fcadb37c90a27bcc535b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3295	3310	2	15	17	1e733acf95ebd8804d0ff9b739db12c4830c97441c6315279103d6508856f896	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3316	3331	2	15	17	97bca42602141ae3490b88b52b79b01261c336980f457e8d8157fa92fa52d73d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3337	3352	2	15	17	d19425f02b4293c2663d7145f625933bb64f69a0bafadcffc9ec618431cdd5bf	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3358	3373	2	15	17	4e6f129386903838fddc9f351c8b1e72e5f711d499cace3c58504e647be12913	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3390	3393	4	3	5	d996eb25e08c46f6214610f0dcb6dcb5595984cfe229a10e2ab9bcee2208b3cd	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3398	3399	4	1	3	8b76a1a813aa57b3074a371fbccd00297f69d061382bf04111bf6420de73fcc1	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3405	3420	2	15	17	9914dd6af05935fee69e3f4431d2d0feb6090f5e6b55541dfdf9dea44296f9e4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3426	3441	2	15	17	3d21bfbaa84131eaf27af53b8d9e37d07f800513a81c94d57ac4e6c066bd1b52	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3447	3462	2	15	17	a801e617c4074613ac6c696e5d3966960764f0812cc08574a780af9e7c72e6af	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3468	3483	2	15	17	9a6cc81349edfa550969470234923629f39cd4b580a8fb21958bc803d7ba147b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3489	3504	2	15	17	740653ebb215637317153344e54da29409a9b60772144663a83810127ebae01b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3510	3525	2	15	17	97c276c9f0eabd65e5f93e419406a239464d3b8c9cbbc8b6590a0ddaed564051	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3531	3546	2	15	17	9a23ad8be16a829dd030d2be6c164f31d5658563dbdc8d8b3f70d7a1bc863d4c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3552	3567	2	15	17	f3d024ed6744a0854cc6df59aeb842562258232bf0cb3c01432f56c8e01d66e3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3573	3588	2	15	17	85bd3253bf87579b5b14d7e8ceefda860a55dc0b76b24108096d474d06df47bd	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3605	3616	4	11	13	0d9cca00b7d6e40feadef428596f834dede718916e28a22f54b234f67312c742	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3621	3622	4	1	3	c46c70b87d8bbd1145748766ad74ad38bd66fbc79a4c2b69dde54ca4ce7a8198	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3628	3643	2	15	17	70ee9226b1a962db4989e9f71b1cffaceebb39c89324e2c5e71a66715d75cf7d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3649	3664	2	15	17	9aca8c37b90bc13838e25e291934288cfd454498cfd64ed53eec633ff86d855c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3670	3685	2	15	17	7b021b5db1df05cba6180afb97fc7846ddb75fbe59d2b02d8980b08fbcdd63fe	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3691	3706	2	15	17	48b7e1c6bddae2613a68290c3a38012192816ccd7f75a0447797570c45c22942	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3712	3727	2	15	17	0087bef7007036d6be872ff344a5c6d1cf80ce62a9e7c783518f5db07d1732d1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3733	3748	2	15	17	a3ea7ffec1aafa7063936166df396f349ddd3d486927b186a0c2818fab42e0a2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3754	3769	2	15	17	d39bb19e5bf974f10f6731e56110d56ddd0d56c148123b8d95d1e100fa27f533	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3775	3790	2	15	17	bcff569328260f223bbe791536d5a07279293ea3903b037a8bab8932d58abf92	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3796	3811	2	15	17	734e4c7ef9f598f68b9ec902742c4b352004d0e544422e4657cf3061813211e1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3817	3832	2	15	17	35cfca63eae5b2246e08be083ac8acd6786b46409fe2819b1140a88e0a747cf7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3849	3855	4	6	8	f5e3f00c48e9d043ddc9e8884578c57e69c0daf08112f6801a838f01eeaf5033	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3860	3861	4	1	3	cf910f665ff395add0deef6ae66dd3606c47030680cc4cd5c801fa592ae5ba0e	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3867	3882	2	15	17	7c8a036097655e6da9832e62290fe9bd860f0485b3acb3b05b0d6e98eb32cefa	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3888	3903	2	15	17	37f498faf6e356be0a0bcba62d38f6d47b5fc88431f095e064da278f9747ac37	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3909	3924	2	15	17	b904899023e386f93d812055d90634a70ddeafb8ef090453c1c0df9325e3c294	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3930	3945	2	15	17	00819176f106ec4336b4651b514a207fa037f8d90c766148fdc0c7bf34b96313	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3951	3966	2	15	17	2a79ef3e1ded7c4f1d68cce482cf2533419415f6e945b94458866249c8b0eab6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3972	3987	2	15	17	76acc025f322dd326458122a39575bd2b665b8d3bd0e859a8aefff22513970c0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	3993	4008	2	15	17	04e535d895be18454187aaa29eb446a2bb907af6d673193166558bce5f3ef33d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4014	4029	2	15	17	e1c416ee1f84f6423abad446a0984176ded5669a69ffd9a7321c068cef1faa78	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4035	4050	2	15	17	a315f2397be753f733aa1161ec45fec4950e321da6a2f93f4fd74f104b371ab1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4056	4071	2	15	17	8f1bada39182526a74e2db69df179c8526c16deba723dbddf99f75a0917fd7a4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4088	4090	4	2	4	23405c0bea9af60320061f044907c572283723e2bf71594cbc9dedc637877fb3	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4095	4097	4	2	4	5b7f96f178bd0ca8f19004662166289b960eb183836072da28f80686b3894377	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4103	4118	2	15	17	6756e3924099ad27a8dffa5afa40e37a1f9d72bd3a93e70d4e3a6450ce340a0f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4124	4139	2	15	17	f32216c6ab5e080d1db6039daf160a6dad1a7ad5d882273a7ba17c52ba12ad25	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4145	4160	2	15	17	551ad26e547e722b1dda321bf700527b8da1dbdfb25956db8795c1edb2846b0f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4166	4181	2	15	17	a189bb9d7e4efb054217ba00abc14724b86c1d14e67aba7e527190d87c165bfd	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4187	4202	2	15	17	b8afaaa45fba882a4adadedf40c28115d3e8e4baa5470f0ec14a68a2a77f6a68	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4208	4223	2	15	17	49ca2ac83a0ac8669c00c66b3b81eeee22b9c82fc40d97fc506e8fb7ea046083	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4229	4244	2	15	17	efd15f7675d8092f9f3d459b3baa3be61227727c42e5c5d41600d083e769a210	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4250	4265	2	15	17	291366cc02c5b46e85d75c8293c6f66dc22c6ebd6c4ba240599280fc8861b0ff	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4271	4286	2	15	17	17426083e99a2e6f2b6e03404ef17cae754e115a99a2da9a1c06c445fc901735	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4303	4304	4	1	3	7d5dcda6b951c9455e0094548b5861b0a66db360d36aa02a4efd9c4a15a6c4aa	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4309	4314	4	5	7	831444b2329e31c77221531ca356edea0914b51abbf6f888bc1b3085b7f99d2b	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4320	4335	2	15	17	52aa3a2c7281cc708dc3fbcc5ed9dbf1819e3312400a1ce2b083a482020b5173	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4341	4356	2	15	17	450d38cea471f11612088f8c52c08afa318422c5f582a45b00a91ff11e657af4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4362	4377	2	15	17	2245e6ef2439bc8b8f473dbd52aba03080ed43802ddbb3d1e7b76bfb1de709c6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4383	4398	2	15	17	b3907b1ba80ed8627c3d0209e2ba0020327c43b3a4208c27110bc3e09d9443f1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4404	4419	2	15	17	8b7b0e8946f135fe7934a4be16ad22ade19b0433a3a0670f2408248a4f3a3d46	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4425	4440	2	15	17	8667d1f1130994d3a81365e4a5bf99a63cb40c1027c474e867ba7a046d27e87a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4446	4461	2	15	17	adb60d548a8f1d390e4a9555ce7a4857613a07bee47b3d11a4ef89345e687881	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4467	4482	2	15	17	26402704860730f710969e755655a38610f378d4c3795cce0ea99452f892c117	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4488	4503	2	15	17	e61e646f850b6bfd98fc365d6c8c087a307aa475c8fb03cce0677f8154105a13	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4509	4524	2	15	17	079bf518bd8661d0272eab7c3702d684adde732f389b6e6cad5ec9d70d98ef39	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4530	4545	2	15	17	17251a084aee162bbce27ea6465babe147af487e0a63ce2eb7e35c294157051e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4562	4567	4	5	7	042047a1e3f7ee19c9fe92376b55af609c02344def6892dbb80c1731a442ca8b	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4572	4574	4	2	4	a443eef2367829e43e73758c8cf2e2f1e9ffea29e17ddd3fcbbff3a5c5ce91a5	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4580	4595	2	15	17	d20ab177a33595ca7bbea72a7ffa5dae6cfdf71fbe5908b7cb41f243a57cfd90	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4601	4616	2	15	17	1102184bc21ae6d0d3ccf0123ca087c8dfdfdc3db7310a1f956abce6248f201f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4622	4637	2	15	17	8e5b32c0725393f44a7cdde7205d0fa8a18be5bb0bf93110306090c2d03fdd4b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4643	4658	2	15	17	185fa11b49f41dded4615c871c6a03135eb9a869ba7645115a033ef09d0252d9	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4664	4679	2	15	17	afb4a2e4d66c8446272303bb4b81842234b245f624c7ed6d6712400dd1b13ba9	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4685	4700	2	15	17	ea91abb8db712a2a66021cc8cc76c1c58abb06c273221ae2e537889bd67e747e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4706	4721	2	15	17	1a3abaae4c9525508774725c49b471de625c8a44ffbd8b13aa988006390fdd24	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4727	4742	2	15	17	bd2903bbbb068a66c65aa62152bef714b23747b1c9f5c69d80e50c357d14bfe4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4748	4763	2	15	17	f35cd5d0d36f3174aa7ad87bf9f3ab25a5fe4cdac87c6855ccd9830086cbf082	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4769	4784	2	15	17	0e3747b5db0899082c2aa75626949227bc0aca54fa08f7e46053b1ea52cf367f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4790	4805	2	15	17	0ad3d897d8fbfd28cd57613151a1c076bbf79ca18d3116fca87c917bcab578c9	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4811	4826	2	15	17	bb482041244d2a9060700e8fcc3c040b3812783b301f1f1a6c0c5ee361332ee0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4843	4852	4	9	11	289514bb9f62aa9a7d4686c1521963568479b55385b32b194adeae048bc28d2c	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4857	4860	4	3	5	ee03996069d59214649b31f9a1c48b7ba505d73cf76cc2d11c1906ca3269ef6d	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4866	4881	2	15	17	ab17057678599e9ad41e02abc5e1d7164fbe0648984e196a09baed4c33bdbaa1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4887	4902	2	15	17	1ef405c8e8afec51f9864090c68b09e8ea0e32f23e8fcc41b7ed366ef2886b57	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4908	4923	2	15	17	10b3aeff6bcea8211be3b9eb9538dcfd5f02c08b378da45b04636d1c53b6c9ac	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4929	4944	2	15	17	2d8a28a3b36a5b8d8b8f8a875bfc16ee3e0193aca635fe5a6be81a30f1d08cdf	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4950	4965	2	15	17	a26b8b1eb53ad121c74f10532fc7485083af53fa7998b2ae92e816dc9657b6a4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4971	4986	2	15	17	4813bdc675b4ef416f399b30b922ef23e2aac32bdbbc8d5300744dcb9999143b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	4992	5007	2	15	17	fde19e2f59b45de77276028e1ee12e3a1169e0094474bdfec2c35a1ab0f27689	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5013	5028	2	15	17	a57be32bbbea88b47d1b388529476dedd1a1998d00d80466b5a6d807ebfea570	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5034	5049	2	15	17	7926a36eeb203a020c256079c9bc24cda4a5264698160bbf5b7269df81c44859	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5055	5070	2	15	17	71e2347ea6977d171fa3a1ca0d2ebd600b17d7b406645f68772a70c1369b1136	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5076	5091	2	15	17	3e2a82d371ace9c6145bf4eb4659dedf6ee49917f5a9d2a0779b5ba1050582d3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5108	5109	4	1	3	203a606894c5df53137a04861eeb16779abe41e2859296b5ea914c53a6ee789d	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5114	5116	4	2	4	cac154d05939b18cd12b395aa0d9551ddcaac977d7fd5804b4269c6b6eb09b15	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5122	5137	2	15	17	8b8ae86edda57060a7fa58dd3f1613be1ab5e8fb43d47c6c0f844c86fe5688eb	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5143	5158	2	15	17	2f9703e6bc8b6604ccac6de171a79f3ceb540fa2ac4e569f927f849acd519ae6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5164	5179	2	15	17	530fdaff685da93eacf1622098296cd3e1006a94f4f9d3253e9d739d9933491b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5185	5200	2	15	17	f8c1e8a35152aea7464bfe854bfd0cca061ba8cbe8ff5ce54c555568ac00ff4a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5206	5221	2	15	17	4ea9e2da1ed828ace7aefc3fefd7e2830feefad372c8ce6504428fad5d1f2af3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5227	5242	2	15	17	2bdc376cff43bd12dab9de572432bcedd287b87fc9b6c70dda5b801005b3168a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5248	5263	2	15	17	de953fdd8c771bb496151d7f778ebc664d475533217bbfeb546d37c7941fb283	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5280	5284	4	4	6	1f11f2065acdaaedd4edae830acb2e76e83a0cb4d43bd662d5d2d5c5e378011d	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5294	5309	2	15	17	b954a682afc788a69484286c50dcc4403d24123f2f435d9967ffc1cdec99ad7c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5315	5330	2	15	17	0494db57fcf135514ad7d37e3ae52a28cad4fc288b35317293b5654d9dc7448e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5336	5351	2	15	17	d9c2e35479f4e6f55727dfc93d704b3f5c6f925e435bd417986ea26f30c77939	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5357	5372	2	15	17	61744f02e288701e46045f8cf95fa98f9ec9a5efb5b4f17a0b0959b98e8c367e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5378	5393	2	15	17	ca180dee872289eeef2bcb36d503c22488d6a32fb1d081082dce46f6af4fef45	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5399	5414	2	15	17	02974deeccc1db2c49f99ff39f8c0166d0bd35a33cf3ac3ac1b8c6c081984b87	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5420	5435	2	15	17	635600a4274f3d8007ce6167a877872af7d1db3f581cb25eb397120e1cd4bb51	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5441	5456	2	15	17	12d325926bb27c7488f42abb8d1f1e18450ba979bd2a11d1b81710e96d48dcdc	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5462	5477	2	15	17	942ef7d86ba83b35ac68f7c1fea55b9bca0285585d5c0d207237afd9a0ec2906	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5483	5498	2	15	17	235c218d9d59696d41875e0050d04c1bc747c2a7b07b308566e923b654b867c6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5515	5518	4	3	5	fc4a60cd1b237829ae1e6cea681b039fa734851a6d8ed40a2167dcc8c3ed6153	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5528	5543	2	15	17	80badc55d496622be4a93ccc5f7335536bfd33e0bea7c339c96b661159581f4d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5549	5564	2	15	17	4223dda873eba5b03419aa5a1c8a5e1b3c7e867d35e100397aeebaf1d52f5da0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5570	5585	2	15	17	47ba0d653dfab62ab5d6634a68691bc12bf63b6a2bcdf3b3d1c29cf776b7f7b5	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5591	5606	2	15	17	7cb4c9c5f5f1bcace74cae3ccf0930d25ccd29b50bea8bb3c3e033316779e4ab	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5612	5627	2	15	17	b4349f488ccc843e0f2ea835e11d2ea64f7404b9d83a6abf0c7f70c47f43083d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5633	5648	2	15	17	02cebfd0bb7a6fdef5a63251936bb7071d0ea07575fd7156b2aa72a18397efc6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5654	5669	2	15	17	49c2fb5fa4f27cd0c4bd9544e87280a93f60354e64a4b88b0ba063e46ce72be4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5675	5690	2	15	17	bc8640b83cecde256b655faf1053a8c0b97c83916c442345e5402ac0d18f7639	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5696	5711	2	15	17	fa9266356aba30ab7dce131faa58f4c192d8b4291eaee4ccb750f544b99d5744	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5717	5732	2	15	17	6cc3fd587db6a4dd1bb44c51c0f1be39b66340df7d8f06c8136f017d6e515105	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5738	5753	2	15	17	56f2aeadd525e51bdb9a52b7e8c80a78b3caadd57264a4a6f980b0134a7c49d8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5759	5774	2	15	17	84c68edda54e0ab2341370e259fa91c3133a58265acde8f0ab6e8a05a6d0bd59	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5791	5792	4	1	3	391b2a19eded3d94f77f3c17a3ffef999f948cae572e27a372069ddcc730b800	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5802	5817	2	15	17	cc524b311f7ce9bba8f44a4066f5e70453a64987d9a67d8508615f26ed47a55f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5823	5838	2	15	17	f0457e930b3b2ceb06b1d211e5caf5b0ef3a18ff3f2bb725e76e33af66d900e0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5844	5859	2	15	17	305a63a4f5f51f1e85e897a72e68bc8d6fccb8ff43ae9e1efd2f201d3a7b17c4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5865	5880	2	15	17	c3e0065bd871245817277a5338d48d625c37f82dcc3c04c3c4cc3047e3585d44	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5886	5901	2	15	17	256549201bbbcee921e6466dc97443d9afdac0792ec2e9c27dc5367ab40ad4ac	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5907	5922	2	15	17	9b30a622d7d0361d3fe4d9ae38474d1c9a5e09978991f076a30ba2876599f9ac	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5928	5943	2	15	17	92fd2956693645c4fdc811ddd2bf616a40f2ec92122f467e469cebd19dd65db0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5949	5964	2	15	17	54ada89c84b119d01ff38c4ae8ee53fa77093f36ce54aa9c585dac421e196ad1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	5970	5985	2	15	17	6644ee99d8188d75e324b2fdefc8185f9f8b87fbece04a159524d041241d45e4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6002	6003	4	1	3	8c52c0c59a6ecc1b9cf2e8e7d75af7683735bbc2e41d289be2699e49aa17e82c	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6013	6028	2	15	17	b98908d0749edeff403e50d27067619c7d22c55af0b082f1e2c6dbb29c4920cc	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6034	6049	2	15	17	2001a35ece399f1bdb6116c6998aae42fb12dbceb957fde9392c52c13cee413a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6055	6070	2	15	17	bb25f9c9c750396c476a64a0a7d4f2c4d88059db1a59d9a06767c462912c245b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6076	6091	2	15	17	b71d6916a341623bdf3e0af5a689a5185f5b21c2e80d58071afa6d47521c0d2c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6097	6112	2	15	17	30bb2d4ce9711b49a2f4e8f0973c839d383d42de0e98cd042819a3c4e6583309	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6118	6133	2	15	17	f41545372dddcb44c366ffab38ca870371780d13c24f4edb4c02a4ac8cd3e8a7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6139	6154	2	15	17	1c441919a5251e8d14329a4806806c9c4d66ec55029bab42e77c3cdb856e4ce0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6160	6175	2	15	17	0cef3cd2a0c627e3fd7e3f4d3113802b5ea1668b72bc3a2dce6244d879510909	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6192	6193	4	1	3	405edc261c9da1dbbecf255f1764a7684f8fb6cf50b9cb12ecee8006aacc4402	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6203	6218	2	15	17	a7e2e1e5d21791aca33933bd000c35b62ac65dd1c9fbba53d52d35364cc00366	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6224	6239	2	15	17	1b3bcc0f7f2cb41a7ff9e93f5f2aa7c41125c65b7702e277514fb6e89cdef98c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6245	6260	2	15	17	16ca624df04ba091c7c3a4d2ba1109a631e96bc3b4f24a28868242de446a752c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6266	6281	2	15	17	daada722dbe1f4d744d8f93c610a3f13afdda80841befaa41372a3d675d6b300	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6287	6302	2	15	17	9022de66eb15db8800420075eb3f86e5864f86cc2f195b4d6885f49da209610e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6308	6323	2	15	17	bb8f3eeba01ea83de7276cd33d092cfc6c4485c3a8f11e2b9c0c4dd59e1dbf48	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6329	6344	2	15	17	e01d6a352203574a29057f6739b370d78b14043bb5be91434e4e394bd3a5eb10	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6350	6365	2	15	17	d4271a8cfe7a3a822e2579bed4137f1249bcffa5cbc2b87de5313573f9305e90	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6371	6386	2	15	17	49558fa6f5601c758a1d27c175004c7c32937ad6c24952f0cd2da79097beb8c1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6392	6407	2	15	17	4609db072889c1338d0694b14659a8c9baa74afb6392f5a8e62183b7dc7d08c6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6424	6426	4	2	4	c3f0446ebc709585aa25b713627b11094e4e4f97d34c312f99b00d4eeba25d82	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6431	6434	4	3	5	75dc476b0aa690e4c24487e7a47c6c92eed936fa4e0a6f2a8e4656b1f81be789	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6440	6455	2	15	17	6a55bf4ce028a91ba5ee48c321cc113d1e04c4acab64b3db514a8511fe2f125a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6461	6476	2	15	17	400156c140bc78cca50c1d9bf7c7d3672047be69d6aeb757ef8ffb94211224b5	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6482	6497	2	15	17	4355158bb4fe414d86c86081e4602f641ede525b1a93e9fd63cb7d4248edd892	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6503	6518	2	15	17	07a98155f821bb391d1d3d4e66f6d6780946480d1074b3b9489fd8ab639fd296	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6524	6539	2	15	17	57cf7a35e3136a67606c128653c6c90a6fb40f755180f5a6c55c7b5a56e79f85	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6545	6560	2	15	17	c2cb236ad2245357b68f98f689c65aafe1a009896053c1ba4fa6f6356a9c1526	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6566	6581	2	15	17	e2420f0c6c1ea36653f8417e66a1876daf55c18af3a4c05e9845281794e2b176	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6587	6602	2	15	17	93bdff2a63917807d5970470fedc83018f661afb972367b202f5488a05ccc2d5	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6608	6623	2	15	17	63576b201feef67be61c4e739f68a37bcada841e1a0e991d5affcdd4140f4e35	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6629	6644	2	15	17	004099df08e7491cfab0dc163015cbbd11d9434109843788e16a3be8669b6986	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6661	6662	4	1	3	1d85706ee8ea630d0d9565f84b4c4c5953a9ecf7f1bec3c0aff1593fd8591921	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6667	6669	4	2	4	6780738d84973248addf05ac42ea32f9f9b393c3568728297bb2fa76e7201c8e	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6675	6690	2	15	17	691293939fedcaaad7130170c6d176e91ab4abba116f65311b23e89b719af8a5	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6696	6711	2	15	17	be8766950538a775354c302d23a9de3c4d3ef3a8c04d8f73f9295ab5278e67d2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6717	6732	2	15	17	5b79a042fcacc303ca332cae5cc2cf43b3d4a5f81e0d1e01e0fc35b3bf96e1ef	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6738	6753	2	15	17	f9f3d4d371423602d397b2e0a70395db7b6593e3371c9adfd933ff87e40ddec3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6759	6774	2	15	17	6b63c0615a12a35ee0c4c2bc7d516644e617e18a3d7770acc933193095bfc9c2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6780	6795	2	15	17	de3f9708c76d29eb4bb3f485de03341e93bbb6db6aef8ced2f0cbb09c8c4a93b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6801	6816	2	15	17	b67cd2c515e54f503abf75eade961594d933602f8d5d18fa6544ab7496b71609	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6822	6837	2	15	17	27a7616c32ecb7b8b3e901ca166ff81f86f9d15f6941c2aeff8aa74318445116	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6854	6857	4	3	5	76c638cde9321488efc7146671a1ebcff112620f4c89aa7c562caa8f969a67bf	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6862	6866	4	4	6	ebac65773e1f2053777a01c53407ee677fe4a179c971e83b6531417cbee970aa	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6872	6887	2	15	17	0c235df36135b000d2c3afe77887184ad871d1c5733d64e2a7762236b897b513	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6893	6908	2	15	17	73694bff3f417591ce43c1a3bb313199fe9fb1ac61d62627af83adec1f7846a7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6914	6929	2	15	17	3c189dcfbefb1beba3d21369508292a12cee26379958688072219a1445dd246b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6935	6950	2	15	17	30b7a1cb8e6b76ec418634d12693aae813e8f6a24df9699d7677b2e3bbba574e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6956	6971	2	15	17	5044fa45b9c74077566c0d6d85d5882457ed0ea1863996150f7e53270ec0bd11	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6977	6992	2	15	17	c6c8be2cfd455dfc2176db1b6a18da4e26d38cb97c5afe4214a7e752ea4c08d7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	6998	7013	2	15	17	3022577f3ccebe2637db9eddbb8f1182f1f21b91dd4f0dd20ce9e679841e4521	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7019	7034	2	15	17	0222a15f4a6d5b2faa50269301171d838038895a7fabe4af871470ad55f58837	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7051	7052	4	1	3	1ec483967affa46277f97f6a6acba56aa725a75a26a8b504557d2bc03452d864	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7057	7063	4	6	8	b37d5fca90153955560ff475cbd8505e9384ab864e9d1fe76e61fe0a85c3057c	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7069	7084	2	15	17	48f53c410a615189df57b1032ed0ff809a4946210101a837e62c0c1aee73c56f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7090	7105	2	15	17	86eb2a4d24f9f741209c448bab05c89489fbb153d93e2e007abf4c7e511f1b81	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7111	7126	2	15	17	49c3d45dc3e89d25b4851e96cfdc26a36029af03ffdb4993512da5aed2ad0fcd	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7132	7147	2	15	17	38bf8de6844677d7b7996e3f04d7b4bf815777a393b3d1288c06c387844c6565	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7153	7168	2	15	17	832cc81c84c168c302f710046e8e9fb92ed024bf7f9d67a33000d45d425d2946	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7174	7189	2	15	17	1515b6f1b3583442ec428debb9670ae6aacb2892e6a75771ba9d27111e9964cd	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7195	7210	2	15	17	b01134dc1a808e41fdf3950ddcee206f369de482e13a5106abc1aca754310c16	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7216	7231	2	15	17	97881444fd4173f61914c1e518abc85ba836050200b3c1fd61c138e07698aeda	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7237	7252	2	15	17	6308da0d7e2562c8d50e29ba84563c1f63b67d36be74b6d4e55bc622150cce5d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7258	7273	2	15	17	ff6975b68795ca2d1f104084501f6bef5c377c409be407ba0ee2f62f4bfe2d52	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7279	7294	2	15	17	1a7448901bd08d1bb7a8780bb2ef1479c160990b05682162ebe424f78d0e20a8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7300	7315	2	15	17	f0f38c8ad2ef13c2dc12245e13ba9e5cc17f95663758ceaaca1b9acd25f8e9a4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7321	7336	2	15	17	c16a0fe37e594d5fbc3d3c839a4403186353e6eb06d7106fb5970b73bb138844	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7353	7354	4	1	3	cdd137bf15c8634d169a53af7e34cec857033312cef6154509e468b0fec30b88	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7359	7364	4	5	7	1f45a0fc1839c2d27a131759f2d130eca6588c4ab18bb18b2d808e99d26457da	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7370	7385	2	15	17	757964e970eafc165c01c5e0934d76aaeba08dc31e767332665003166bdb68fe	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7391	7406	2	15	17	b0b0200cc574111ddb20a5459e88708d723184bfa4ee30c8bec9d933991472c2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7412	7427	2	15	17	fa1794277de8b9d930387ba9509716ff784aa1ecc6747f0f8f13d8ae427fdf07	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7433	7448	2	15	17	c05a064666578659ae987adea2dddb72c54c629f0358544204a690269a354f5c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7454	7469	2	15	17	0fbd4b907c9bf6e8a6ab443889a04a7cfda910113b3b8cc426c739eed8d2719f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7475	7490	2	15	17	886e5efae49215ad0d4dc3fefa451b63c085a2e811192bc4448e42847acbfd10	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7496	7511	2	15	17	9dee319365b2ff0bf7fb2bddd4ab7cff4a9245d44211ecb81a98716ebcc58f57	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7517	7532	2	15	17	530896459a42ae6a4c1714788d330f77f1761ea6a553a032dce0cb02bbc8e253	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7538	7553	2	15	17	fed80fb48c5fce3c5c2e32b3e527943b7f6bc3e66801a2ee9f23ade04ef116af	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7559	7574	2	15	17	e05457f70f107750b529322e0de95dcc725c41ee70a89aeb2f001c809ddebac7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7580	7595	2	15	17	51ba9f701b0370db39b35d8b5269b71d8fba1650232674fdbc147ce06365a242	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7601	7616	2	15	17	e4ef0916513859cddd26499253d1800974d0ce413db231d0462d5696cb03c0c2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7622	7637	2	15	17	a79795bf8b7dad9e3c5fcf3201f08ca5732daac58bdac24514c6317552e58a4a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7643	7658	2	15	17	6b948555e192c263ece2faaccd331f1e8855ffce45ba2d1924998207308c8b83	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7675	7678	4	3	5	dc0fcdebc68ab127df249d16f0526ae3e1b534d2d646b4f671add7951c1fc96e	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7683	7686	4	3	5	6858a7bdb3d5812f23506e0c9a1ead04fca03d2734ec1946ecd986e6309eaf67	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7692	7707	2	15	17	9dd2b55b85275ded3d4b6fae99c8efdd9c28710b4a0199dd0ae07b0b2e994b04	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7713	7728	2	15	17	7faac4918abc538fcfabf1d6a51ad85dd12ec8d4de4842625951787a8b0d338b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7734	7749	2	15	17	bbc7f1fd97d13e49a8ced01d6330d73e66b477ead64bcdfc916d91206a7ed2ea	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7755	7770	2	15	17	df1efeb57d6a7416fda7098f6092062ee5fe9dd7fe304202f7b4c3d26fe04785	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7776	7791	2	15	17	763c5bbd56e637e50c91e2694eb06ce83ee5ac8a260b84ac3c5022e36da97903	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7797	7812	2	15	17	0dc570072d44c63239ef75ad5385dbfeae797733d49df2518fc188b167d23b0e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7818	7833	2	15	17	c06b0f108326b90c1a2e7c591069f02a9e01fccf0317de36b4c0888c65cd38f8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7839	7854	2	15	17	ceeb598d36f7bee304595fe7daf849c5ebf40cd25b2aca6acdaa784c5254fa51	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7871	7872	4	1	3	628344b0fb144aa0c7fa84443744ba9472287cca923929e7a5e75e7fa118b988	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7877	7881	4	4	6	5bf4cb755619d8c9696f525230ea40a4851b1d525c5180db8f267eb2a1af2ca9	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7887	7902	2	15	17	c6e16db76a4ac3bfe36d2d5bf3c58ebb0a97af74452b63d73192b7c065ca3924	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7908	7923	2	15	17	c141cab9335c45130ac6e7582aa69b3eb00145d508919ba3cba82c77942033bd	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7929	7944	2	15	17	4e70290e39be0ab184f63aa1d5a865f65baade4f280aac729462436de0335268	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7950	7965	2	15	17	a0f1dec71ee07699951525695a512a7d71a516322010072a04cf5ac3e197422e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7971	7986	2	15	17	69bcbcf093a91545cc6e3a3e1ff591bc9285a3af3acb2101b43e7800a77ab81b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	7992	8007	2	15	17	6f1f9377d271c6e2c5e63b340832a2cce455be8bf0e2fd78fc3c870a47025727	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8013	8028	2	15	17	a21f7aea31900f6e9def7245f0fd3d97d601730483de3589977cd84cd02668ea	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8034	8049	2	15	17	9cb51641a9241d8a42d647cb712129eb9d57c6596df219c8bbbcd4721fbe0385	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8055	8070	2	15	17	781f8fbf909a0f32077e759fc4799e41b29f603bbd33b99462acca3de5c737ba	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8076	8091	2	15	17	e7eac69b80ceb517f9b8638afff9ee0296bff185b0be38e70538b5524d6f7d9e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8108	8109	4	1	3	c4737435ed93c992454171e6108820ea4b1b2d88f158ab9316b176148078d927	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8114	8115	4	1	3	422339e64d80512391544bf7d20ffb0d4ba9d0d54a1e677ba21ebd56851d1ab2	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8121	8136	2	15	17	d72d35dbf3722fdeb19d378dc8a813c485ea815bdff3e39af0a69c18fb2c9fee	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8142	8157	2	15	17	56328bb314099cbc24f2de9318c06df41c934747bbf4596b98296a82ebe9cb56	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8163	8178	2	15	17	ea2d2a93f426025614a787190b8de21dccdf1056fa16632299bd93398f101a14	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8184	8199	2	15	17	8bfdcc920d27dd485c80ede79460de7c81803d0c2df1bed7d30e4f71c7700c72	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8205	8220	2	15	17	b8c11e104cbd755501640cd61e8d870c864041d9d3c578622af4051bf902a921	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8226	8241	2	15	17	bc9dcebf6794ff71e0ee5110b320aa88396d90b32a09ee0886b10e973c80bfed	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8247	8262	2	15	17	f505fe2d5b0b35552b318e26c63bb27626cccc46c8c52a756712ced51b3d5380	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8268	8283	2	15	17	7f1d4b901332459eeace7d3180d8546981391cd2b8d5d51838a1d162e01a5a7a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8289	8304	2	15	17	ca92426be5c8cb51b9fadfd50ec235d828200893603b7a8129fb88efa02e42a2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8321	8322	4	1	3	2bbd9de229afe065589bab8061f20b1168b656e44d68ed0ec903fe7a854ed6f7	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8327	8328	4	1	3	59f5cf7c471173309a318e914b33a9415fb723e973438439438b82e07d54e709	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8334	8349	2	15	17	406dfcc8b912e669dcc47f6eed8f8309aa33b793752dd5a857e6973075210262	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8355	8370	2	15	17	2231d4799f2c216b8edce5cf537996d6584244676c0250713d144fcb715125a0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8376	8391	2	15	17	e9d1e74dbaa0840ad0b632ce7b477365ed1bf404ece8c499218aa4c0ba0d2cb6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8397	8412	2	15	17	c960eb60d0a67b3be990e5d9c9b8989e8bc1f8ed0dfb7fa4dc920582d4516d06	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8418	8433	2	15	17	83f7a5e085dd7856930a634e4601834acf8c783aa035fb400057e7f0816fba23	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8439	8454	2	15	17	a7a51fdb1b0581c3a77c3633fe173f4f47fbdcc2a255371046a7b6d781d541a3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8460	8475	2	15	17	9661e8101fde64e34fdb8d685d049c298e70eb5c199ec664c2e90a0d6ce6607e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8481	8496	2	15	17	dc6d2d64dc888dd0c1bc007a0d11d34030d75dae240f96c7d0941e493cec3602	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8502	8517	2	15	17	ee21732a6f08b6f85c4d6c1e2fc43f76899adb80cd9787cf6e1bb8c89a9ca305	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8523	8538	2	15	17	b4c256eea8b0e53219a107e3cddf2ec6ed2fdf143b76ee5b7a2b105ab39fd483	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8544	8559	2	15	17	21c4d99165024e2a0f18868ae15c556940cb7de7ae7f140dcac7cbd29c0388bb	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8576	8577	4	1	3	1f6ff97ce7b1339cf303a6f03754bb75e099cdafc8f85892140bcc63d1e64c8c	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8582	8587	4	5	7	dc71967e6b23f232a9aa3c1a876deb167e03749f8c750ba01cf29de81273ebec	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8593	8608	2	15	17	9fd6f1362d1ef6a4031695583617e260a97ae42217c0a5904e961e88190298f1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8614	8629	2	15	17	3a09e7f5e491aac2324dff1d55ac51a2be6154692a91f3e2c03b65c941c2c4c6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8635	8650	2	15	17	920d836262ce85d1788806297a51c5f08f128675b324d471827f4fbeb34adbb6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8656	8671	2	15	17	f2bfb3f813e9fb363125b294d4c52d15cc3ab11be9185042870bb6d578ecc8d4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8677	8692	2	15	17	9d2aceb8ceef4c1af5bb03e775bad6b3f164ee49f81fb72ea51f690f863af48a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8698	8713	2	15	17	afd8ed34ac26b34fee6b89da2a1e5730046e79a1dc9785ab06c8d5b6b3ec8e0b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8719	8734	2	15	17	d980a5c35a71afcd5ec21c1a9b654b510d2b02549a14f54dd3f9a63ad333f814	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8740	8755	2	15	17	9c175241d6cab30f9cefc9fefff523e5dd069d3b10ec811d9cfdd059bc42c29c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8761	8776	2	15	17	f27da7943ca1d97eb856e2504e71dc632067d68dd87875173a4db961e745698c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8793	8794	4	1	3	a120ab0b71045dcb30a23e32ea00a281047758279d3ddc1b8fd7bb59b8bf7f68	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8799	8802	4	3	5	f5e56ff05806eeede2f8bc5bd5e8c98699cb6a4b32b3402a31583d3a5421e91a	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8808	8823	2	15	17	2e3d24312135ad751853b19a3f42120cdb4b8c17d2ba989d5dcbaa93c23e77a1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8829	8844	2	15	17	ef790f6853c15c45d599d29bf6952a99eeb5e311510e91bfb09732ea62339f98	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8850	8865	2	15	17	ea384f6119dae5aa99de09d004406646107499f0fc98a7bd39b3b7ee9acb9afc	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8871	8886	2	15	17	eb3e2cb8971eeb5bb12fb10f88429201cae760d9d71184040f76dff23772f1de	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8892	8907	2	15	17	2c7c341e614092f810b52f7b2b9bf58f06b64f3d114c7ea428580f064262097b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8913	8928	2	15	17	dc2ad0d60dc9f9f0255cff43a780681ff0d43114763aedab79f27861c6023705	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8945	8946	4	1	3	b575c01867fefcfb7052605bce903428f38a5140c69d7d8919c0fc0bd4b75cca	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8951	8954	4	3	5	0a6443034975b17126682f08073fa93fd8d8dae0ea6fed8a6e977f964a6c171a	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8960	8975	2	15	17	ac461e141c4554e761ed45ee70590d45dd4238656a28a5cc08a87c6bc327cacb	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	8981	8996	2	15	17	8f93abb64dbf077280a7b01d06ceea0d700a0ffe5746e76798677bd2165f9784	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9002	9017	2	15	17	6e644e3cbe4371cd684b9ac56db33929bfe11a1c1b29184d5e5b52ba00075359	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9023	9038	2	15	17	5d404595509dd1659025a0100a80c1cb319c8f2d498ebeeb70accdd72acb054c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9044	9059	2	15	17	8a52de9b580e6c8c53b3ee7573654d419a5734003ce097e4d96a0e4ef88c471d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9085	9100	2	15	17	7b0ff5816f0cbbc17d242e298c0385bea4341814a2902cee61175b27707afa58	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9106	9121	2	15	17	11011bb7dcfffd080bd657e0c197d97749c48f5b4bd5f2d68548d8ae36834245	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9127	9142	2	15	17	26efee61de258c52c8889f2ac38fd2ee49df5487e537613f7b3c89f27d10a55e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9148	9163	2	15	17	d312d18bfff5069514aeac435b5f0bae5e87cf72191099b189d10f205d925aa2	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9169	9184	2	15	17	1e2f131708420bb148f495864a5cfa7b532101c9a2ce680037beedd4535dfdfd	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9190	9205	2	15	17	c4d538cc69e08cc7c0673f4bb7ef3f36320c53e498d9da2d805a0fdc4287d43b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9211	9226	2	15	17	ba8e38d5d2237576a62f1ecb8f70a1b454ba942d17a40386d702a766bb50c20c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9232	9247	2	15	17	3fe4154c978151e34e935a6b1ba7e9480b1a66e18af3afa41e016f13429bfbfa	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9253	9268	2	15	17	486fe630306d11bbb0c3451b8d333d0d2a3c3a408f770829d037f9badd02d0d3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9274	9289	2	15	17	59a8b2b84e5fca5dccf566b40599de9785b822e2c085ba40cee5ad528a59875d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9295	9310	2	15	17	41cfbbffe0143174b3a229dba1c5bec480a60e6e352bba79ba01c31652c64902	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9316	9331	2	15	17	338e9eeeb7e44194386a1decb37882ef597509a73c2b9728ab7867ea1f3d4051	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9337	9352	2	15	17	7d27835eb45216fec1f50295b845e6f713a63116250334038ae3233bf9955df8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9358	9373	2	15	17	5c33c1b206d3d6fcd193e9aa427207ed7c89d3030409aea50fcf11cd3e585ad7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9379	9394	2	15	17	7aea3c38d349436cc7e24eb0cda4e21d8d00efbe5cbf23fa8a7ce9266e6ce723	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9400	9415	2	15	17	369635a786b95b871434ce055fd8882e386fe3188ee4b4dc459eac13ba9e6059	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9441	9456	2	15	17	c13104f99f97ad1d426694cf9bf290080a61412e2518e0575f75679217d04612	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9462	9477	2	15	17	a4314ee109121de47abcb2c0bb970d786d2b17b7dbf7161d36e39334a9350a51	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9483	9498	2	15	17	da2eea372fb352a846875baabced21264f5b0e45f0e2475b36d05c73fd9530f0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9504	9519	2	15	17	1303cbc2ee4cb98f24731e5579ff98712c5e64b5c75217108dd73be82e9282b8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9525	9540	2	15	17	0b7fcbb648f82c925be9e830958ec0f3b520a81ccfa1883d76eb6ef2ce846919	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9546	9561	2	15	17	bb89c9d3aad6a452a442a12de3f7af87d7986d4f983dc8c94d5125f05eaf353b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9582	9588	4	6	8	dc94d8c8caa296101a97bee81d6006466a7f4405662b491d18be917c2459c634	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9594	9609	2	15	17	21e34a5ca8b8ca23007ce5db5941c4739d84c6283825f15ac05e9a94a9af60cd	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9615	9630	2	15	17	cc8cb59af06970fbf22ca8c38cb567ab4961cd890e042ebf83ba38d1af3e4553	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9636	9651	2	15	17	349f196c42adb3a2bc6c08faa0630d24ada85fc0115c5208fb24391cba5d17b1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9657	9672	2	15	17	8148f359595f01f6a14bb828b65f21a27203de3a9de351d88d876bbb3fd61f46	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9678	9693	2	15	17	35498de53c1fac7610315754469eef9d0ad0eb8f0bb265726b383e80c4a93603	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9699	9714	2	15	17	13bc02486094420b8dee7ae80c11784c00801b83647f5faa29f33ac12a82ae36	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9731	9732	4	1	3	12bce962d74f76949401fdd8647adebe328bc5ff6903070cb809a8e9499a0eeb	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9737	9744	4	7	9	884be958fff138a2415bf1fc612878ce87fb476e6f5464e2ebcfb6bfe6a6685d	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9750	9765	2	15	17	369b869cc82f8dc98622c9fd6c51c12c16ac0f0ad95cb59d0b91b180dd73110a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9771	9786	2	15	17	7166ecffc5c717812e842ad1a999399cdc47d1dada4c297c1bb6051b633e283d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9792	9807	2	15	17	752d21a5e93ff2cc0eb8dce762dd42c7530914f92cb593eaa3e0b687bbbced39	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9813	9828	2	15	17	c8e340b3c5481c1646255555a590d6b0c832543d9a28785ac57b46d964429c2d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9834	9849	2	15	17	1747a02fe4758b34ab34d19c77ac45f374fa84ef880046888716ff32d72a7114	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9855	9870	2	15	17	e9154a1409bb5f1d651ad788e7d7821097cf129934e0d661d6214ce67f1f7dde	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9876	9891	2	15	17	d93a71dc61e29a454794884c00b7c3a3112ad850c1de8848b6d6689ba89f6262	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9897	9912	2	15	17	b25f7d758492ee9c03a8e7e3efaf04eecd825e4fb94c85cfbdc5a0dc6cc6ae39	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9918	9933	2	15	17	18f807d40dba6316033739721137a4784f18230ce0d8dbe6f2fa6cbf1065817f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9939	9954	2	15	17	c3e256eb240b54533b3bb33f93012689b9e312cc9bf9bd3fb9939c2bb498a713	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9960	9975	2	15	17	f98cf75fbf95c6e31171b7c342f5f709dc1e94095a1c1b7fd0020a4e6b66a1bb	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	9981	9996	2	15	17	ea8930c02d17e00d741fa964026b50a1646dd42068db4f58a197b9c5a91d6813	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10002	10017	2	15	17	2fb754a4732f967f59be4b3a61eebbf5b7855c552755b9a08f0f9fbea34d3532	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10023	10038	2	15	17	66158c3c59e794840146ee0d0e261ace945fe76b17669b34087417cd2ad30c8d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10044	10059	2	15	17	93bb58238ea8ae26e88c2e753fe9d14436eacacac455c1341b8c3d88daa718bc	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10065	10080	2	15	17	a3b216ce7fbfb28ec2e1904722c265e42ef6e95bb050d2e634b256c35bf0c21d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10086	10101	2	15	17	0283ca6c160d83b120986213585370e12501d772f9d1297f75c4c96df8ec643d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10107	10122	2	15	17	3b7c94e250d123c89e9f52c108e81799b0ce16f9f2956290a1068af1b03e3279	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10128	10143	2	15	17	62396b273fd234cbda8ec07994132d01223b58d69c63497829c23a41a62be826	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10149	10164	2	15	17	cc722a02e14f9a18b7bc88b9a61746820e7fcbaeb6a0d17218c78c02b179e487	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10170	10185	2	15	17	e74916136afe7639cb3d4c5fcedda55075df1c3b4899294dd0197468ad983b2b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10191	10206	2	15	17	20850c9f49a4da4cc3d96df2083b738cda34dd0548693a097bb033e4c5ef6ae3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10212	10227	2	15	17	9f0f3586ced9d043dad172151eb8ee3fbbdf1bf050ad05acfb18c7793172cfda	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10244	10251	4	7	9	25e13dbbd3839afefc77a77b7bd770d7a15444cfa67daff2a4e36975067d6560	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10261	10276	2	15	17	16a95e6402c4724f205e740ef22c83a8f36a8b07927af025410b1080aa3654e6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10282	10297	2	15	17	5924a09aa525a3d570d7065167fc15b582f89eb4c560cf027d7be186850335d1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10303	10318	2	15	17	b1bbc4db6f68f1c101cf631e15ec8a9cb760d1d8a0942a8f9cf236edcd9ac507	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10324	10339	2	15	17	a93db4ff2d450f657a07b35f7726bd20c3fbd326fd2999c2481d56e952548d2c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10345	10360	2	15	17	2336005aa3d973a8c1ba61c27ef144d2739510e0541d4887f46748485492d5e4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10366	10381	2	15	17	e9d4e4d94f5975df1d22671c3ffa36511e30a36ecf0cded7a78e2d273068b445	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10387	10402	2	15	17	67811cf9f8c18a25d475e8da14c9ca2eed74dad065557ee958410757c3987b63	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10408	10423	2	15	17	ac24590d47cd5269a985c4633ce91bd31473e29f56b387e514a397e2367d109e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10429	10444	2	15	17	ae92ea8d6df96cfbae885eef475d57e6bcfe2dce04145c58ccd34ef965a74a48	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10450	10465	2	15	17	d3c3b48a1b8f7f62082478327b664fdecf0bd107337176bb1b4d63eeb728ce6c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10471	10486	2	15	17	599f65abf8a54d5e5bb58ce6a90fb273de38f8cae249346121b2e22a1e121e8a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10492	10507	2	15	17	90f85ce014f97927fd380faae081d14443c70ec285f53ab6f7cff9e1b4e2e74b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10513	10528	2	15	17	b63a310012fae9c28d821a465a761016662250622387fabd5b09f528f9ab3fab	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10534	10549	2	15	17	96726f826b9a889bc5674614ce552f07ef3563089003d901ec19f910b2de0532	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10555	10570	2	15	17	3a45f9a725e8192def34d6640d32be654d8f43b0e4e02e5741bc67dda3f43121	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10576	10591	2	15	17	90532a24c4f3f2a7a1ab81218fad05240b87e796e8951e4371fd2c6a2e1f87f0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10597	10612	2	15	17	750601b3ab52cb877779d7b53ac2117efd1ad01b08a5897f3beba2847588914c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10618	10633	2	15	17	287b3f1b898b0b5a2988f745a958d9883ed4bae7594b4cecb2e2e0bb056e5c25	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10639	10654	2	15	17	d8430cafaa889fdaea45c7aa5aed95e5b4ce1f8e0f24a35656c4457e0b47e981	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10660	10675	2	15	17	7df94b322c4c68786f0149c1bd035eb32eba01c2d61a005dd13a54fcab1c1edd	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10681	10696	2	15	17	47eea92af2468d76ffdaf41cfb1a0498a405e28306a8c9263abee784a052eec6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10702	10717	2	15	17	7680e199daf43c867c91f780bf6f98d6680775348d0f7c02d1e0e830afeb4406	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10734	10739	4	5	7	e3606ee948ea074a258a392ac885bb254b7ecb284402e891a468bd8473985d8d	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10749	10764	2	15	17	ed9191f087eef0af6973c05def58244c47e1247b0baaca42dcbf5df164ee11aa	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10770	10785	2	15	17	c504f930d04a33202cbc40fec50f69f7a6d403762945d6eb85dba522b0a6ad23	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10791	10806	2	15	17	565480a4ef779f732db32654a6993acbeb289d9a3b8afffdda86ddfc2052a3e4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10812	10827	2	15	17	30086585b2ac7661703c46e96bfdccd799aed2e265f176db3e972ba3b158b5f7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10833	10848	2	15	17	c82ae66a3fe14c8d1a3ee325801e82f6880c7fe4b12569bc350c2c9cabf14de7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10854	10869	2	15	17	bb7830c91ab578989c5d9ecdb58631ef1c04c15d9de5170efad808b0c4f600c8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10875	10890	2	15	17	7819d013b879d9842bd453bbafaab3620c23b2c812b995f1a2d4e5b449f7e330	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10896	10911	2	15	17	f64d63dd468499f6c80a85841f7a58a8235071e0de7b596f9c7ec4b30d2a9818	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10917	10932	2	15	17	ff30e450126e51c33edc0ab2411242f43ed5c8280ad3c4e344e51ac077acc80d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10938	10953	2	15	17	a8c7e4b01ef1f49a02b037de3711aa6d2dfada77f186d0d373895e430ed3f4c8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10959	10974	2	15	17	4376435b216a9907e22d3d8e6d5ba0d37751d9a704a8cd58bcc3ef4cbb4fcc0e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10991	10994	4	3	5	ee17982e29ca13f69b9331e634934d913248f73b8447ef5ca2cc6860818cccd4	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	10999	11001	4	2	4	77bbfda3adbf8d7daee10eea08fde02affe4311088bb84a9544af15547111e89	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11007	11022	2	15	17	785f060fbef32c06248f1df3ac221dacdce185c3988ed83ce780421a3bc8d2c8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11028	11043	2	15	17	b96d7c7a569ad15c275394a66d242e96763813f6a502e2c30fd434d6cebb6f18	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11049	11064	2	15	17	07329c5cc9d1b54fb140207c074500da50adfd1f3bda8bd4fb3dc013f3b92f23	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11070	11085	2	15	17	e7ea2679aa6c899b968818069232f93f78ec2c01b286e8df9907f38479093c96	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11091	11106	2	15	17	32a69f4068e95bc6e729d5712640c03651c5d2eb1e204b9b5a476e5e9051154d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11112	11127	2	15	17	89974156d101756a1c0c4644d4c8854affc2eab8a5186c72cfb2ee9382cab5ba	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11133	11148	2	15	17	bb5cefe8eeefa18bab9572af5eb97bd2495a602afd5fbf0106b7987cbe90ef47	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11154	11169	2	15	17	479002ecb3bbe5e7ef193cb3e01b648443eb975cb5b8244ecc44345657cf42c1	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11186	11187	4	1	3	9f3467fc14ed7c7c061e092bee81977c498466231395e3e56b8ba32489e618d9	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11192	11194	4	2	4	dd9727d43ef73c346e5c0f8f2f020cd4c7851470c91db5ba1084b346837e104e	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11200	11215	2	15	17	dc56f0fea5221546326d69dad473eca4e604a7be01033002a9ecd216ab31580d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11221	11236	2	15	17	5c5baf70b2b13ca62d8ef5df1a22d683dfe8adccbc2eba255193d9fe956bddc9	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11242	11257	2	15	17	74c810e8b5a66cecf0952611661664348f6341d461e254fb4f6521a3f20904bb	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11263	11278	2	15	17	3d9885e275fc7613d8818abe8320c3736425bd5bd1b19824e492553f2939adb6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11284	11299	2	15	17	8d61330172a76099a448945e3acaaf778d68e319bdb7cbff3db2225c52df97f5	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11305	11320	2	15	17	07cadeff74c71c40fab9716116e04149344612407f91dd1a228fea365c8f03dc	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11326	11341	2	15	17	45e89c909352f9cb1bdde3a39fe64a2fc575a99012d4e86529614c06c31ac9fe	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11347	11362	2	15	17	85058cd49d2ba49878e22bf89c9fcf422a9810b33e1a0fdd2bd378838c81499f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11368	11383	2	15	17	0858f25f72aa4804978b35bcc9bf9fc7625a834631da99a5762fe491bd053976	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11389	11404	2	15	17	d306d9aad970414295b0b5a0be05ba851ec32469cf78205bb15f7816eb74516f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11410	11425	2	15	17	343d7d4f53a62106a6fa7f0eb52bc0fcc394bc0924faafe7deeac9c303e58e40	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11442	11445	4	3	5	ea77b62e07f39aff2de3e8a167aa88fecfe88508a752058f2faaba94696dc855	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11450	11452	4	2	4	ad5bd3b08527022dddd2b16d49324dd4590eb78a657ad7172be3756544be391d	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11458	11473	2	15	17	9015a7f75c407949516429429ee5e6976123d83fb931196c1bb77f7c71a513b3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11479	11494	2	15	17	e5702d178d2477806509d5aa07c057c5d08e689829a150b8e1c53cd9abd69bdc	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11500	11515	2	15	17	ea52aab2d300f6016915675f8672e19c0740e93732426133ff2a0168f4d0964a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11521	11536	2	15	17	d3eeb0043fc2913bce761b581d3f22efe2964498105c6eaf4f8f1d895ae1307f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11542	11557	2	15	17	0c3337bbac9c68a3696b5404124895399d814ca9b6dd373760e145e5e83c1323	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11563	11578	2	15	17	77e139737c765b74403fd98552840106db841258c3ced9692907f726e40eb735	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11584	11599	2	15	17	d59736346def1108e2dd67dd267eb94efe7ea0b183d5d345b79525d87fd8dae8	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11605	11620	2	15	17	aff0b8f92cc9c765f59a8f7b57ca35c3ab9df9ef6db63746b3c9c594ca624075	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11637	11638	4	1	3	779d1a6ee0289682bedece264fcd6d19a0af4bf12081eb41fd65130acbc53822	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11643	11645	4	2	4	30524345768f083803744b382b8f899846a741c6882145380dd53ebcc675778a	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11651	11666	2	15	17	4e60eba9fc397608a890af6100075b3ff585de12b1185ea2f82ab9111f0c9d4d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11672	11687	2	15	17	6beaa0cee9c3bdaf752519cda20c669c694a4dfbba98cecf47f74a83db406e69	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11693	11708	2	15	17	5c2f713118caa44c21ceaf5f845b8f00009cccf6d32b7e4a37a1acdd147be797	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11714	11729	2	15	17	cc31e6ff578c13f3fef172f56fd1d47f0c3e115301b5e7928eca88d22c8e3b1b	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11735	11750	2	15	17	d14085d374c0693d1fa493121c702dc7f92f170146e4ab60edb425f23d9912b6	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11756	11771	2	15	17	2cbfed40b3c566a461f33c20fb6a5210f0e9c3decef1b5d66378befcfa57ece4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11777	11792	2	15	17	dc342c85def93066f9905402c3240ad279fbf73e9fbde92747ec0f2729f71d76	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11798	11813	2	15	17	b614559ab57e1ad787b4bb08b2b317f2ba7bdd581f05d2c1b63b79f48ac75d13	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11830	11833	4	3	5	9a0bf9b2b4de5b34ca0cc7af950642989d1e279098477467be08d1e2d8052aed	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11838	11840	4	2	4	25a7d67906caef12e241986ac29988a700bdc202ad469a4db6981e6fde3b2ca9	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11846	11861	2	15	17	06b67413fc1c0677cda2048eedc026abe48dcd4034c1ff80d199922ae032ee6e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11867	11882	2	15	17	e70b981b59b3ed72b9e4fd92e18011587d7d7ede018c576b592ee6a4fd9d759a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11888	11903	2	15	17	68e7aaa96f6898b82512c9d04ecfd70207572adcfdf5b7f8f998c0994b31e573	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11909	11924	2	15	17	dd7af8fec64438ea65330da1dc4f869d439cb07dbcef85d6ea1a7f7e9d608b5c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11930	11945	2	15	17	3b2c5601f3061b234089c438fd70e92067fe6f35c7e74fb61cb8e1876d9f6a06	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11951	11966	2	15	17	77716378a440a95325f4954a7fedef6d69ef1e5348873fa21c1c71cf2bfbff6e	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	11972	11987	2	15	17	09b4555532965d7398899bad3cae2d6ec226f25a7f407412c8565bc8003d27cc	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12004	12005	4	1	3	a859832ee98ba7a968456fd99cd4c9375bf6509116961066bd574f47ddac657f	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12010	12014	4	4	6	5a11a39f3806e9a6fb27d271d662169a7f5d0056d1c201fe41552eddc0fd14e5	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12020	12035	2	15	17	8622983a00bd5f9bf5b242f5411a9730e233c789179578c4f8cae69d5199e4f5	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12041	12056	2	15	17	a5d59460837f1a1bfd5c14c7da80bd8ea10446a78a4e8c081747f07a738e0655	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12062	12077	2	15	17	0140f64fb8219823c5830e4c245a985556cf40767ad7dbfbc343b33415b8a78c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12083	12098	2	15	17	67c97c1763a9d04aae3c2f6293ba94c3a1f88bea2802c4c45e0bf0dea5ba52d3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12104	12119	2	15	17	4357edab324e0d657e5d50bc4ed75019b9d74d61a5ce7a0c9d5c3883643b1d4c	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12125	12140	2	15	17	12485807c16d964d3781a86201e4449483c805de3383ad0e6461c56ee7dea38f	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12146	12161	2	15	17	6f70baff857c6f618cb9c1beca79fb78dca3fa7508201a2237eb6d0c16132ee4	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12178	12179	4	1	3	c561c485f8cd6171329a6822b2e20d2f45e2b3a5c2aefa905559e7e10d6efdc7	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12184	12185	4	1	3	c8a3c4764015bcc4adab5bf9d9dff9495d4ff09936b9b9a4305770ec5c9ed50d	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12191	12206	2	15	17	adb4c60e8b9f5e5de4d992c634a19cc647779369031d4ed775fcbd4ba6711393	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12212	12227	2	15	17	fd0d5694adf1f0a9674c7ad504f0e98e4230f9cc19ee8ce486a5c6639a692962	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12233	12248	2	15	17	2245004d9ea2ff589620d1ae9c538ab0e6d9ced6022f61801bbf7e72f413ef54	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12254	12269	2	15	17	21ffd3d0bd9ccc2250630bc425c218c9497af0f2a795326791e7a7de2b8b6795	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12275	12290	2	15	17	112fb68dea6c028f5dbc0417a6143da5243ff8db8892d753a898b947eed6f7b3	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12296	12311	2	15	17	eb19eb556d979628a9bcf0b2db526bc62a11ef37aadd6849f4e9a964555ffea0	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12317	12332	2	15	17	cbd8c017ea5fd7ab7b32fc7b697bdc07382983921c9877d9817133dbf4523a24	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12338	12353	2	15	17	0d275d2931a541f819eb7ed6b23861068ebfbe5e641bab70f1e1254e6e30e94a	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12359	12374	2	15	17	fadfa0b8303a5f2bbd344a1cd13f46fac86c9b2d29bc1d313397660f1f57adf7	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12391	12394	4	3	5	9d3ce36c4eb33a611f345624fda63f161bd80eb6b1f3b806ae09c129ec46840b	Caller module | Caller PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12399	12400	4	1	3	21f22b12f5cf715d49872e5ce32eab5321f3722d238af6d5150caf765d129e41	Callee module | Provider PM | Function edges | Examples
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12406	12421	2	15	17	255c7b8d4e7999136fb8236dc1ee17b3543b9f093d1d5a0747f666a2a6fec79d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12427	12442	2	15	17	023f6b8f5bae6bcc0b15c1271e1d030bae491be296fbeeee8eddae78108b9071	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12448	12463	2	15	17	7494135aa3592b07743ae7cae56c440175a6c16dc32e3a7ed316949ae57dabc9	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12469	12484	2	15	17	65a0ff8712694be9cf96efffc87b1021688025760c562d2d6392b0cdb96f9c13	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12490	12505	2	15	17	9a984ff9effff276f10d6bca1478919715dc8a2c388ea8b25034976cf88d2a7d	Contract field | Value
+source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md	12511	12526	2	15	17	fa6ff01f08f2c3046884a4da8c7e8a46d4358044fa51566cbec64300ac04b170	Contract field | Value
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	31	35	6	4	6	c1e0f8ac643b56dc8d46238a75601ab5e6b115ddac82054df8df698cd6a81b6e	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	78	82	6	4	6	cfe39f8f84a83e50926189bde36976160219f13dda85b6dcb1026baf24633baf	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	125	131	6	6	8	177813e4076b3bf07fdba528f3caf1c0818b621337a32d8fd2375a425d764915	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	174	180	6	6	8	0ae94a8f527923fd871cf2dff9203d31465eec5fc54d53d4440dbcc0aa25fabf	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	223	229	6	6	8	8dbbb34a32ac29040a8b6e49191ffea638ffc5749f5f47279ffca4e4fd73dbae	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	272	278	6	6	8	907fc8332b783814411bdb2f535a391e474412ffc7e39386479cc765b49e510d	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	321	327	6	6	8	34c849691821c1dbb0ed249090bd937d7b50c204a15e0eb130e5e52dd5f5a2dd	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	370	376	6	6	8	26569afea11deb09b45d07e47c06d63db554ca880f10f06b421e04905e880725	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	419	425	6	6	8	751fe8c1fb9132dea518f97e14cdc36ed2590312ce8fea1a9f9f360a1c976443	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	468	474	6	6	8	2b4962fb3b9088d70e8a9a2f5d5f0fc08e2ed83554e471f6c7b16732e7817fee	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	517	523	6	6	8	f62d2c5d80e102c5bd597c1cc9985d9779be1e64fc7a74545663f3cbbe37e748	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	566	569	6	3	5	4c8a51fcc80b65ad10195abe0afca60f7c19ae219170628454220ff01dddb488	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	612	615	6	3	5	1aca3b4d0c678854af4a806ea00db2a6d43d47513d0e6d31a3845b63cb836138	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	658	660	6	2	4	8d35a30d1686a3a1a117cea8f48c17ae4619a3fe803b3d0506b0b6262bbe7929	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	703	705	6	2	4	4746630705ac857669e40254ab7bb552cc828a9f0198f68fe07c3c4a9234d709	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	748	749	6	1	3	513b1cbf89afd9072c722458d658ac89057617ac5ecd7264e8c6e6918875ced0	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	792	793	6	1	3	b25923e8917cad73fe414612466e74df1564921cd44ae81af75748e59a27ce57	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	836	842	6	6	8	67aa60a88d157a636783b7b0123e082c8bcd1576f7ae580c649d752ec7be3dcb	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	885	889	6	4	6	87ce60743028b28c6e7f9e0f3a3969243182497e9bb36e7b2d5cc4f091ae1134	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	932	936	6	4	6	ddd94c0f41babab4ddbc72a97acb76cc0cb1aeca0f0c118e3ac0125c724ea10c	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	979	984	6	5	7	d9e2266a7e33f49e86012ee7c255201eb4ba59807c42fdc70844f6fe8e2e1537	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1027	1031	6	4	6	5f7b4ba52ea0244dc2ea578188d9bfb11b7f35298affb9976f32242e4a10c567	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1074	1079	6	5	7	710c0fb4b9eddb9e9ebc6cbd6c44e6216dc705d2ad9a634583c028c2f935a803	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1122	1123	6	1	3	c7f31802b25489cd70c65b49ca87bd8f1ac8e6435be8bec7c946d0ed92e68b91	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1166	1172	6	6	8	56b9301543df7f29beb200f11361bcf9f6d42a0393b79dbd09603d910cf251b2	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1215	1216	6	1	3	6c2924d267e2354ac23294d7b96ed6220d260af6eb3a3de96fb98ceefa6eeba0	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1259	1262	6	3	5	d886d3c173ff089acdbbfe289fcd31a764edbea15d0ff2bc5ec9207c57413082	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1305	1308	6	3	5	4a0f66d4499faa983e5c4161117c9f2990fd26b80b21a74a5f958d23cf3289c4	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1351	1354	6	3	5	1374d9e4f542a8bf1c710c0af4fd3cfadf5bcda6740df07a7a408992967218b2	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1397	1398	6	1	3	20b4a614d990b50abe7c5684a68a10c79eb532ae08a9afea88c5643884ae7571	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1441	1444	6	3	5	eda6a3df102952c979233f36003104599ee4792c75458ddde9184912fd8dc109	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1487	1489	6	2	4	7c1f25ac46d81f94e8d239dab12e502b46d9961f6930d302f3d44a74db82b87f	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1532	1533	6	1	3	3f11505f82fd3f525a412770d1bb523f1607418d90ce33812c4dd854487eceda	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1576	1577	6	1	3	a181074264d8ce19650a78b5009471c059feb9136214dc87404e0074ba8ef9d9	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1620	1624	6	4	6	888cc499b0359acb399b96ed30255f273669cde7d0fd51b66b888a40dabce81a	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1667	1669	6	2	4	a880155197c1fd42da50a1c46b5cb5a25b72ef5b1a1b07283d67087049a1e383	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1712	1714	6	2	4	2effdbe62d2963fa4d1491fd55b5c8e597d2a5f73094e25f4d4ccd0f48e1cb17	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1757	1762	6	5	7	c0960c5a2fad5ad60393a1cc85bac8ec4644194130d2f1817352e6a7881a8707	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1805	1811	6	6	8	b4cc0dda6ee732b2b3cc0d5cec41076997111162aba5ead9ede8c17c638afb71	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1854	1859	6	5	7	e2b9bfb72decdec1931222acacc8bef3d1828a8f10541bc7ea002b96a9c30fcc	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1902	1906	6	4	6	6f5b705aa61f6fec5f1a7f3b844f7a72f08a0e6a72abfac1fa6f9d44efcf1806	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1949	1955	6	6	8	0ff0508e605659a964bc33457a70374863c63a7d3396d6abc2fe114eb2dbda12	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	1998	1999	6	1	3	56ed1fec45948bf25ba984b66fd1ee03ead79aedef101fb1b190976be8d83678	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2042	2046	6	4	6	e412854828a08bf26122a506c9f80badd22d8c957edbcccb901b6fe74b920b61	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2089	2092	6	3	5	69b80263f94c9584bacaa38fb4ac6b7a28468ec878fe152427b835af8a2d76f2	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2135	2136	6	1	3	f19fac02f19a33dcd5852604d46885b7a97e406a00abc14cf9da27f9a1295101	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2179	2182	6	3	5	edd07629f94ceab8a34311a10ea85246394fb95388508260663e0f738a19286a	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2225	2229	6	4	6	f1f80d84e70d796451068e476eff078fbae407fede4f4460282e5247dd23d2a6	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2272	2273	6	1	3	d2e7d472af6f60d647455cd45758a822eeba92d2f9bc35a632d18252f982f4f7	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2316	2317	6	1	3	00ef043f0ead82bf703dad84a311c1bc7706dbef3aa58a39b12808a9fd4851ec	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2360	2363	6	3	5	73448bef642ec1b8f50dbf258ac802e747beca452af7e17111da42c0af7b05b8	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2406	2407	6	1	3	6dcee7f2eefe2d07868345a28b0b9f82305576fe62acb55396079be09e82df06	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2450	2452	6	2	4	389ca93919464a068e12ad2268f4a4946c38ce0b9dae16e5fbf5f71d59da7e59	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2495	2496	6	1	3	b72250c16538bdf1b634c28e621fea5fbf7a767e2786236b46de8b8e52272306	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md	2539	2540	6	1	3	74e665f5975ca805ef463f8c5c373f0cff020e157fc3a9da46d268fab7d43b19	Function | Logical name | Points | Exact direct calls | Debug event | Verification
+source/planning_v2.0/05_CROSS_MODULE_CALL_GRAPH.md	13	126	7	113	115	d7865691a6b83a531bf82069b467edf201585906bb4f75cb3edf821c75a7d325	Source | Source PM | Destination | Provider PM | Interface owner | Edge count | Direct function edges
+source/planning_v2.0/05_CROSS_MODULE_CALL_GRAPH.md	341	350	4	9	11	b51ff9e2134db70ebde3bceb74e14b09073a38b172d8b38df35e013f5658cf00	Contract | Provider PM | Consumer PMs | Required test
+source/planning_v2.0/07_DEBUG_TEST_AND_ACCEPTANCE.md	72	80	2	8	10	7c7432dd05d99a803c41f7238398420275a0aade83b7561d6641b40cfc29b36d	Workflow | Artifact
+source/planning_v2.0/07_DEBUG_TEST_AND_ACCEPTANCE.md	109	118	2	9	11	e5ee172a26da15c89fdbaa3f3ab4d11042ec83975170b140afe86abd0ee92451	Module class | Minimum tests
+source/planning_v2.0/08_IMPLEMENTATION_WAVES.md	159	167	8	8	10	070564d6e7d5b17e86785ee0aa42854eb0bbd5b020de0498d78a65480e9aa8a1	Lane | Modules | Functions | Points | PM functions | Worker functions | Worker packages | Dependencies
+source/planning_v2.0/09_REVIEW_REPORT.md	26	36	2	10	12	bbf08fa95b73a75a31aee8cbbb4b6502e9f8429531106fd8c82cae618fc83247	Metric | Result
+source/planning_v2.0/09_REVIEW_REPORT.md	41	60	2	19	21	aa4ffed05d262d674da731fb30b09e56bfee58068a7e2bdc1ab8e9355c21a7a9	Check | Result
+source/planning_v2.0/09_REVIEW_REPORT.md	129	146	2	17	19	f150dee744613c9f814460f1a3cfc62fbd04460d0aab59defbc48eaffc2a369a	Constraint | Result
+source/planning_v2.0/10_API_AND_COMMAND_ADAPTER_CATALOG.md	14	82	6	68	70	0b7fd6a38b4af7cfde33232a85b9274b92b5f4fd471c47944dd7f65991890ee6	Method | Route | Handler function | Service target | Handler PM | Ownership rule
+source/planning_v2.0/10_API_AND_COMMAND_ADAPTER_CATALOG.md	95	112	6	17	19	a75aa6fd08f745a1bc69908a925250fffb072561945d3918544837da1218349b	Command | Handler function | Target | Mode | Purpose | Router PM
+source/planning_v2.0/11_AGENT_BOOTSTRAP_PROMPTS.md	174	183	5	9	11	3d051b1f1dfb875e6f8dc650cefdaa61fd813c91f8a7fcd02627cc38e7d45afb	Decision or operation | Global | PM | Worker | Reviewer/helper
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	406	413	5	7	9	e79cca461ef080c941226b86062a30a2a96d105127babffbffa5abc47386f9f4	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	434	444	5	10	12	4262328e1ef6031a9d3329fc29ed84281b3880901ec7c6623491a805f5623524	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	462	469	5	7	9	ca578ee2329e0b655127eb07ea749f59329f33f4f7c7225eee95fedd07bbc3c1	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	488	498	5	10	12	db6222b712e653414225d821d5c574e59f7997bd46388ae75fbc2d519dbc416d	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	519	525	5	6	8	7b5ac06c23fc4a0486ba75b9649ce592cc96582cbbbe9671d973ca6ce5973047	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	539	549	5	10	12	0814258b87ac7677923ad45fbb6dbf8fcd80c723a688cd03c76b1225670d5527	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	570	579	5	9	11	403bc2a023c8a7145589f80e547242ea87f59b3bc379da663cd7212908b35d1f	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	593	602	5	9	11	a1fdcbdcccd13ef2083b3f6a2c75136b8dd49b3a93da46d0563fcc417755c5e9	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	621	630	5	9	11	f3ff5d4bc0e5faf9c77843a182742c63aa12f38f851cfa19fbad8ae139d3f7dd	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	649	659	5	10	12	7d6ad6ad768136dc0ce66f0bba153e2617fb33e45aab292c25b7eb953ac7b665	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	678	688	5	10	12	8fdb48f29fb77ff2c71eee7eb69efe255273655ac18db118e772266a8bd64307	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	709	716	5	7	9	8a909e0167a67ffc62ae0e9634d0d9ae57a4faa9ca1bb08bab3da46a836711d8	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	732	742	5	10	12	c154e67fb57fb16c7f294ac8f579c24a1e82bf8f6a2d5638019e4865d717a893	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	756	768	5	12	14	34c005baadc8b54dabf0e095638f82f4cb847a3ad0c1007f44c3062b0c9eb28a	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	788	797	5	9	11	d3d9832edaa3a01e4a2c1f688787b7cb68c80b6b43dda1bd833d8b88e3c48e3a	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	828	836	5	8	10	e7dba427345d631c1ea38d4e2d4bf9d64fac8de054651eb3ca06841d21c809fe	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	850	860	5	10	12	a0357f6d95359e15d620c9fb7a333e1ffdff502c5da667361817ddbb8c8dbd46	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	907	917	5	10	12	2ecc20df4018b77d4cd0dd991352a615c3e5ba087f0af1d04c0ea74bfe4d0ab0	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	936	944	5	8	10	ff6585d8ab2370bfa1576040e5048e7f75a482f9ee03bc61e49bde8a0cd1f29d	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	960	968	5	8	10	274d76a59ed519d3e4143ae048cbe56966cf1567082df6a403f0318907652b5b	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	982	992	5	10	12	f99c1d9fa94b4d66a2712b857ee16dc83143037c0dbd3443a6572ac396025a99	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1034	1045	5	11	13	b34fee1de9556146a0e73368d6819cb21a683bd72b0fd6121559a42654b54017	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1059	1067	5	8	10	c683fb795d8a09f1010c5a1a545e6936c0f71a85e74c1d309b772227b2525245	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1086	1096	5	10	12	c352f9686e06188c18a1454ec64c53b845986c674e4fce0524ab43601bb9bf69	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1143	1151	5	8	10	f4ec14d73e21185a2d17851b13414e6bca0e11c68a4398efd6402df6ba63aca8	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1167	1178	5	11	13	6f9a96cf6581842ccce7f92421b2db8d41f3f82a8742ea1a7ecae153e401a9fa	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1194	1203	5	9	11	93a7731aee83280bd8a8cbf48566f2d9ac26cf4c2a97aad9807495f17384b665	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1217	1223	5	6	8	8b7495201e856d50f41fbe70758850218f7e35145133becf9c5d2b2811e46b57	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1237	1242	5	5	7	c765baf5c4bc84c976f3103fb1fed2628c9d9003ac950b28b25f8993fd51e44b	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1258	1274	5	16	18	030e8426ab9b75f085bc8139a93cbe5729c0b6d167f140e2a410a412c6d0096a	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1289	1295	5	6	8	2a03daffc18b2d4fda995ebd013508221879f4a88a4078895f8e6868f4642405	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1311	1317	5	6	8	7eb76fbf9c9240b1ff2fbe873f617449f13679668190dc0f1bca1b2633534a30	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1331	1337	5	6	8	b7bfbd28a6aa39b8373ce3ab55c6736ceae6a8b8ba04eccee4aa923243dc0a0d	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1351	1361	5	10	12	5a1d5a8cfde2f67662a68fd4377724668bdee32011e153e395fae95769a99a54	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1375	1386	5	11	13	43729342097e526ae4410cab99106e187784fd422c84b83ab88a57e220b20f5e	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1400	1408	5	8	10	bcae0b1816ed16190c43e680ee0e84316ee12a3bacdc5f519641d7192030df6c	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1427	1438	5	11	13	5129b3a6140531ed02aaf033adfa51f6e0592cde2d920fab1583ac4dfa3ef46b	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1457	1465	5	8	10	bc3959e87bc8bf9bd8fed164be45f0c6d036f03ad7161c8520150f11a3fe6755	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1479	1487	5	8	10	e5fe28d9018a9228d0a3406c7db72ea3d6c596af956700c10e553b63e7e74273	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1501	1508	5	7	9	ae2370188158cca89267cd105aea6ecf9ab57bdfb25c624242eaa08bf917a32f	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1522	1529	5	7	9	2b2c879b692626bca011ee256b59f642b3ae91c7746570c68f79dc7e3ed3e90a	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1543	1552	5	9	11	94379998dc91102c716523712fbfb5ed9b4131fe7e2edd9f3e414aee4e0498f8	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md	1566	1572	5	6	8	491a3b2bfa29678ae7e826ef40578b219d85649467eab834446ffa36ffe6c390	函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误
+user/USER_DIALOGUE.md	862	866	4	4	6	b8a5dcb681c669cb347672c0aebc9f81efee57d920c53c2ba087c2017696fd04	Role | 模型 | Reasoning | Session 创建者
