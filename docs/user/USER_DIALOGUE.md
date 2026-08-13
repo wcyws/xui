@@ -1113,5 +1113,9 @@ Zcode 就能自行读取协议和 GitHub mailbox，先处理原 PR 返修，再�
 用户进一步纠正数量目标：此前每批约 8–15 项不是上限；应在不改变任何既有红线的前提下，按实际
 可拆边界把当前所有真实有用、低推理、非关键、互不 gating 的任务全部给满，能给多少给多少。
 不得为了数量重复拆分同一产物、制造 busywork，或放宽 schema、migration/composition、共享
-contract、production provider、架构裁决、主链前置和 critical-path 禁区。固定口令为
-`Zcode：开始工作。`，完整含义只由 `docs/core/ZCODE_COLLABORATION.md` 和 live mailbox 定义。
+contract、production provider、架构裁决、主链前置和 critical-path 禁区。
+
+用户随即纠正固定启动设计：不能只写 `Zcode：开始工作。` 并假设 Zcode 会自行找到项目。每次固定
+提示至少必须明确 GitHub 仓库 `wcyws/xui`、main 上的 `docs/core/ZCODE_COLLABORATION.md`、控制
+Issue #260、`zcode-review` 与 `zcode-ready` 两条精确查询及先返修后新任务的顺序。提示仍保持每次
+完全相同且不列逐任务 Issue，但必须足够自定位、可直接执行，不依赖 Zcode 猜测上下文。

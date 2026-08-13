@@ -121,14 +121,20 @@ PR 和历史提交，不能声称当前模型、权限、认证或依赖仍可�
 
 ## Zcode 固定启动口令
 
-用户每次只需原样发送下面这一句，不附带 Issue 列表，也不重复协议：
+用户每次只需原样发送下面这段固定提示，不附带逐任务 Issue 列表。提示本身必须给出仓库、协议、
+控制 Issue、精确队列查询和处理顺序，不能假设 Zcode 会从“开始工作”自行猜到项目上下文：
 
 ```text
-Zcode：开始工作。
+在 GitHub 仓库 wcyws/xui 工作。先读取 main 分支的
+docs/core/ZCODE_COLLABORATION.md 和 GitHub Issue #260，严格按协议完成并回写 runtime readiness。
+不要只回复计划，直接使用 GitHub mailbox，按顺序查询并清空：
+1. repo:wcyws/xui is:issue is:open label:zcode-review
+2. repo:wcyws/xui is:issue is:open label:zcode-ready
+返修必须使用原 Issue、原 PR、原 branch；新任务严格按 Issue 的 frozen base、允许路径、依赖和
+最小验证执行，每项回写 ZCODE_STATUS。不要处理 Reserve 或未标 ready 的任务，不要修改 main、
+docs/** 或 Codex 分支。readiness 失败、两个队列都清空，或只剩 blocker/Reserve 时，更新批次总结并停止。
 ```
 
-该口令的固定语义由本协议定义，而不是由用户当轮补充：读取 Issue #260、本协议和 live mailbox；
-完成 runtime readiness；先清空全部 `zcode-review` 返修，再连续清空全部 `zcode-ready`；每项严格按
-frozen base、允许路径、依赖和最小验证在原 Issue/PR 回写 `ZCODE_STATUS`。不得修改 `main`、
-`docs/**`、Codex 分支或领取 Reserve/unlabeled/复杂推理/未冻结 contract/主线前置任务。完成时更新
-批次总结；只有 readiness 失败、队列清空或只剩 blocker/Reserve 才停止。
+固定提示负责让 Zcode 找到入口和 mailbox；本协议继续负责完整边界。即使提示未逐条复述，Zcode
+仍不得领取复杂推理、未冻结 contract、主线前置或 critical-path 任务，也不得因任务多或运行时间长
+提前停止。
