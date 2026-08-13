@@ -188,6 +188,18 @@ func TestRepositoryDeleteTransactionFailuresPreserveCauseAndOriginalRow(t *testi
 				wantCause = tc.cause
 			}
 			assertNodeDeleteError(t, err, storenodes.CodeNodeRepoDeleteFailed, tc.wantPhase, original.ID, wantCause)
+			if tc.name == "callback" || tc.name == "exec" {
+				if runner.callbackCause == nil {
+					t.Fatalf("%s callback cause = nil, want concrete cause", tc.name)
+				}
+				if !errors.Is(err, runner.callbackCause) {
+					t.Fatalf("%s Delete() error = %v, want captured callback cause %v", tc.name, err, runner.callbackCause)
+				}
+				var domainErr *derrors.DomainError
+				if !errors.As(err, &domainErr) || domainErr.Err == nil {
+					t.Fatalf("%s Delete() error = %v, want concrete wrapped cause", tc.name, err)
+				}
+			}
 			if runner.calls != 1 {
 				t.Fatalf("%s Delete() WithTx calls = %d, want 1", tc.name, runner.calls)
 			}
@@ -272,10 +284,11 @@ func assertNodeDeleteError(t *testing.T, err error, wantCode derrors.Code, wantP
 }
 
 type deleteFailureRunner struct {
-	db    *sql.DB
-	mode  string
-	cause error
-	calls int
+	db            *sql.DB
+	mode          string
+	cause         error
+	callbackCause error
+	calls         int
 }
 
 func (r *deleteFailureRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) error {
@@ -289,7 +302,8 @@ func (r *deleteFailureRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error
 	}
 	if r.mode == "nil_callback" {
 		_ = tx.Rollback()
-		return fn(nil)
+		r.callbackCause = fn(nil)
+		return r.callbackCause
 	}
 	if r.mode == "exec" {
 		if _, err := tx.ExecContext(ctx, `DROP TABLE nodes`); err != nil {
@@ -299,6 +313,7 @@ func (r *deleteFailureRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error
 	}
 	callbackErr := fn(tx)
 	if callbackErr != nil {
+		r.callbackCause = callbackErr
 		_ = tx.Rollback()
 		return callbackErr
 	}
