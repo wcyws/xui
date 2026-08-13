@@ -1,0 +1,164 @@
+{
+  "all_pass": true,
+  "cwd_independence_runs": [
+    {
+      "auto_repo": true,
+      "cwd_label": "repo-root",
+      "exit": 0,
+      "stderr": "",
+      "stdout_tail": "23/23 PASS (source-base eb893340322b, repo /work/xui)"
+    },
+    {
+      "auto_repo": false,
+      "cwd_label": "temp-cwd(outside-repo)",
+      "exit": 0,
+      "stderr": "",
+      "stdout_tail": "23/23 PASS (source-base eb893340322b, repo /work/xui)"
+    }
+  ],
+  "manifest": "docs/catalog/source_planning_v2.0.sha256",
+  "manifest_sha256": "7516f64267d19020bd5fe339279b0b0115cad5d4e25fdbe58ca8e28c8af044b7",
+  "passed": 23,
+  "per_file": [
+    {
+      "actual": "f40fb0fd57141d7e1120b3aa71c8cbf918879242763991a2b073be3e9cc8f368",
+      "expected": "f40fb0fd57141d7e1120b3aa71c8cbf918879242763991a2b073be3e9cc8f368",
+      "name": "00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "b9acd450b4e887723898857b6b2a059870efdd69b46c7c6939aba7b03074b976",
+      "expected": "b9acd450b4e887723898857b6b2a059870efdd69b46c7c6939aba7b03074b976",
+      "name": "01_THREE_ROLE_DELIVERY_SPEC.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "5148d4bf75cdc79eaada3f93ad8ab8cbcf4df0b8217f223acf9c21a442559d1f",
+      "expected": "5148d4bf75cdc79eaada3f93ad8ab8cbcf4df0b8217f223acf9c21a442559d1f",
+      "name": "02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "76d4d2d78a30d9cc729d1ebde70b20e11431821e624e74e8b1e70158239cdddd",
+      "expected": "76d4d2d78a30d9cc729d1ebde70b20e11431821e624e74e8b1e70158239cdddd",
+      "name": "03_FUNCTION_CONTRACT_CATALOG.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "b0d70ea461241c30582da5b1d8720337b6fc9e6f2ff931ef7df2c5938e6e2b3d",
+      "expected": "b0d70ea461241c30582da5b1d8720337b6fc9e6f2ff931ef7df2c5938e6e2b3d",
+      "name": "04_WORKER_PACKAGE_CATALOG.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "051d27fce42cc9606ca631429028f60279dc0de29dc5f1cfae4580cec7c52d26",
+      "expected": "051d27fce42cc9606ca631429028f60279dc0de29dc5f1cfae4580cec7c52d26",
+      "name": "05_CROSS_MODULE_CALL_GRAPH.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "1a0839c67b7227f3ca6a134a24024268d159a49a990ce3cac718392884a419ef",
+      "expected": "1a0839c67b7227f3ca6a134a24024268d159a49a990ce3cac718392884a419ef",
+      "name": "06_CONTROL_STATE_SCHEMAS.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "e4f0177459ffe4d7b3deccc56f68009e470e23ba911eed46b1e80b714b08e375",
+      "expected": "e4f0177459ffe4d7b3deccc56f68009e470e23ba911eed46b1e80b714b08e375",
+      "name": "07_DEBUG_TEST_AND_ACCEPTANCE.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "49df51858d89fb32d74042ac85bf167223232188fad8c4c9e87b8308688eb641",
+      "expected": "49df51858d89fb32d74042ac85bf167223232188fad8c4c9e87b8308688eb641",
+      "name": "08_IMPLEMENTATION_WAVES.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "c40e606cafdc1bedde1a923050171668cac2e93a289dc014ad56b8e878e5e4e5",
+      "expected": "c40e606cafdc1bedde1a923050171668cac2e93a289dc014ad56b8e878e5e4e5",
+      "name": "09_REVIEW_REPORT.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "4729b4ca1d1b7da73ab08ee07bc9208b68cbdde3ee509e4566fc2c696b8a5c42",
+      "expected": "4729b4ca1d1b7da73ab08ee07bc9208b68cbdde3ee509e4566fc2c696b8a5c42",
+      "name": "10_API_AND_COMMAND_ADAPTER_CATALOG.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "4446155608df4e2602e4059c841d857913faa736f054685a149bc772c2c93668",
+      "expected": "4446155608df4e2602e4059c841d857913faa736f054685a149bc772c2c93668",
+      "name": "11_AGENT_BOOTSTRAP_PROMPTS.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "758f15ef0e3b7e100d628d475cc18127589f7d7bea2dbdd3bff1f9f1a2a0e996",
+      "expected": "758f15ef0e3b7e100d628d475cc18127589f7d7bea2dbdd3bff1f9f1a2a0e996",
+      "name": "AUDIT_RESULTS.txt",
+      "status": "PASS"
+    },
+    {
+      "actual": "59e4120a4c84682cec13a416fb871d1f195c3d70a8338e36e9cadf55d9c9d27d",
+      "expected": "59e4120a4c84682cec13a416fb871d1f195c3d70a8338e36e9cadf55d9c9d27d",
+      "name": "PROJECT_LAYOUT.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "4cea3d8d676451fdc89be75a0bb840a2e9a4a9624d950d2939a4e5a746f11583",
+      "expected": "4cea3d8d676451fdc89be75a0bb840a2e9a4a9624d950d2939a4e5a746f11583",
+      "name": "README.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "f8799c087f21b5a037edeb4d27a2336bc3cc8def26493025805d2ee0ebcd6386",
+      "expected": "f8799c087f21b5a037edeb4d27a2336bc3cc8def26493025805d2ee0ebcd6386",
+      "name": "XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+      "status": "PASS"
+    },
+    {
+      "actual": "ebacf836dedee91b74cdb1fc19a4a4a0e1e08d1aa34046ccecbfeb7437464f09",
+      "expected": "ebacf836dedee91b74cdb1fc19a4a4a0e1e08d1aa34046ccecbfeb7437464f09",
+      "name": "call_edges.csv",
+      "status": "PASS"
+    },
+    {
+      "actual": "652ee7fe01fde480655c77e26163fabf7994014660a9bc53f2b6c03384ab8966",
+      "expected": "652ee7fe01fde480655c77e26163fabf7994014660a9bc53f2b6c03384ab8966",
+      "name": "function_catalog.csv",
+      "status": "PASS"
+    },
+    {
+      "actual": "b31b4c5652ed5be93358fccc6c102610b5413cdee0fab2cd95109fd813edc996",
+      "expected": "b31b4c5652ed5be93358fccc6c102610b5413cdee0fab2cd95109fd813edc996",
+      "name": "function_catalog.json",
+      "status": "PASS"
+    },
+    {
+      "actual": "f8ea8f6d17d3b460593200e95945f84fd3a55166dde20c2b25ce94d83ae42b0c",
+      "expected": "f8ea8f6d17d3b460593200e95945f84fd3a55166dde20c2b25ce94d83ae42b0c",
+      "name": "module_edges.csv",
+      "status": "PASS"
+    },
+    {
+      "actual": "10948cf3217dffaad3ec4c43dab102365c021161a0ce97fd610ed6a194160fad",
+      "expected": "10948cf3217dffaad3ec4c43dab102365c021161a0ce97fd610ed6a194160fad",
+      "name": "program_manifest.yaml",
+      "status": "PASS"
+    },
+    {
+      "actual": "8a1e4ebbef2ef6ae2723f234f0bcf61a05c419f95d6ca5bf057344e2cd2b3917",
+      "expected": "8a1e4ebbef2ef6ae2723f234f0bcf61a05c419f95d6ca5bf057344e2cd2b3917",
+      "name": "tools/audit_spec.py",
+      "status": "PASS"
+    },
+    {
+      "actual": "54dcfb556bf1c3b0cee8ef8f4c43e9c5954b1e981112607047f68c41a4716e01",
+      "expected": "54dcfb556bf1c3b0cee8ef8f4c43e9c5954b1e981112607047f68c41a4716e01",
+      "name": "worker_packages.yaml",
+      "status": "PASS"
+    }
+  ],
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336",
+  "total": 23
+}
