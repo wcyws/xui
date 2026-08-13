@@ -68,13 +68,21 @@ fixture used bare `sql.Open` without the production SQLite foreign-key policy;
 the fixture now reuses `OpenControllerDB` before migration, matching the real
 C01-F06 prerequisite. No PM02 product or documentation path was changed.
 
-## Remaining before Ready handoff
+## Ready handoff
 
-- run the final focused package checks, `gofmt`/`git diff --check`, and exact
-  allowed-path audit;
-- complete Standards/Spec self-review on the fixed diff;
-- commit and push this branch, then open one non-Draft Ready PR that closes
-  Issue #320 and references tracking #17;
-- return exact head, changed paths, provider chain, tests, self-review result,
-  unchanged blockers, and any debt to PM00. PM00/Supervisor owns merge and
-  issue lifecycle; no next Function starts here.
+- Implementation/evidence commit: `711484610b42b13b421907bf107e87d2bfa5d43d`.
+- Ready PR: [#328](https://github.com/wcyws/xui/pull/328), open,
+  non-Draft, clean/mergeable, base `main`, head
+  `pm00/c02-f01-c00-f04-node-create-composition`; it contains `Closes #320`
+  and `Refs #17`.
+- Final focused checks: `go test ./internal/controller/httpapi -run
+  '^TestBuildRouter$' -count=1` PASS; `go test ./internal/controller/app
+  -run '^TestBuildController$' -count=1` PASS; `gofmt` clean;
+  `git diff --check` clean; exact allowed-path audit clean.
+- Final self-review: Standards `0` hard findings; Spec `0` findings. One
+  low-confidence Shotgun Surgery smell was recorded as a non-actionable
+  judgement call because the requested provider-to-consumer chain necessarily
+  spans router, app, tests, and handoff docs.
+- Blockers/debt: existing C00-F05/C22-F01, C05-F02, C14-F02, and C15-F01/F05
+  blockers remain unchanged; no new technical debt. No merge, issue close, or
+  next Function was started. PM00/Supervisor owns PR merge and lifecycle.
