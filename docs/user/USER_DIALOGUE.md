@@ -1138,3 +1138,13 @@ PM00/PM06/Worker 生命周期与最小 focused tests 均已核验。随后有界
 typed-contract 缺口阻塞的 C00-F05、C14-F04/F06/F07/F08，选择 PM06 `C14-F05` 作为唯一 preflight
 候选：只允许在现有 C14-F01 typed XHTTP surface 上真实消费 C14-F03 并形成 compiler 所需 renderer；
 PM 若不能证明 side/signature 与当前可表达字段足以构成诚实最小 slice，必须不创建 Worker并返回 blocker。
+
+PM06 正式 Session `019ffbc4-acf1-7a10-8c80-e25444f5d23f` 完成 startup acceptance 后确认
+`C14-F05` 当前仍不可诚实实现：现有 typed XHTTP 只有 `Mode`，exact Xray 对 inbound/outbound没有
+side 差异；合同也未冻结 side 类型、JSON 返回/失败类型或空 mode 的 canonical wire 表示。PM 未创建
+Worker、Function Issue、branch、PR 或代码/文档改动，随后已归档并安全回收其干净 detached worktree。
+
+Supervisor 继续有界比较并选择 PM02 `C01-F09 NodeRepo.Delete(ctx,nodeID)`：该 repository leaf 只消费
+现有 Node persistence 与精确 nodeID，返回 error，并冻结 not-found、重开库持久化与 error/cause 行为；
+无新 schema、policy、共享 contract或跨 PM provider，直接解除 C03-F03 DeleteNode 的 repository前置。
+C03-F05 仍缺 NodeSummary/最近 Snapshot合同，C01-F08 下游 patch/连接字段变化语义仍不足，因此本轮不选。

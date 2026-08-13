@@ -15,6 +15,14 @@
   Reviewer；唯一下一候选为 PM06 `C14-F05` preflight，只允许在当前 C14-F01 typed XHTTP surface上
   真实消费 C14-F03并形成 compiler renderer。若 side/signature 或当前可表达字段不足，PM必须不创建
   Worker并返回 blocker。当前完全不读取、枚举、审核、等待、修改、归因或回收 Zcode。
+- **DEPENDENCY REVIEW CONTINUATION（2026-08-13）**：正式 PM06 Session
+  `019ffbc4-acf1-7a10-8c80-e25444f5d23f` startup GREEN 后确认 `C14-F05` blocked：当前 typed XHTTP
+  只有 `Mode`，exact Xray 对 inbound/outbound无 side差异，合同也未冻结 side type、JSON
+  return/failure type或 empty-mode canonical wire。PM未创建Worker/Function Issue/branch/PR或产品/文档
+  修改，Session已归档，clean detached worktree已安全回收。继续有界比较后，下一唯一候选为 PM02
+  `C01-F09 NodeRepo.Delete(ctx,nodeID)`：现有 Node repository leaf，无跨 PM/shared contract或产品裁决
+  缺口，直接解除 C03-F03 repository前置。C03-F05仍缺 NodeSummary/Snapshot合同，C01-F08下游 patch/
+  connection-change语义仍不足。
 - **ACTIVE DELIVERY（2026-08-13，Node create composition 与 transport validation 已完成）**：当前正式
   Supervisor Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已完成 handoff live gate，并以
   单条 PM00/Worker 链交付 `C02-F01 + C00-F04` correction。产品 PR #328 accepted head
@@ -224,9 +232,10 @@
    composition；C14-F03 transport validation 也已完成并为 C14-F04..F08 提供真实 provider。下一步只做
    有界 live dependency review 已完成：没有 ownership/共享契约冲突，不创建 Reviewer；排除仍被
    lifecycle/polling DAG 阻塞的 C00-F05，以及当前 typed config 缺合同字段、会迫使 type 扩张或空
-   renderer 的 C14-F04/F06/F07/F08。下一正式 PM06 只 preflight `C14-F05`：验证能否仅凭现有
-   XHTTP `Mode`、C14-F03 和 exact bundled Xray 形成诚实的最小 renderer slice；若不能，PM不创建
-   Worker并返回 blocker。C00-F05/cmd/process
+   renderer 的 C14-F04/F06/F07/F08。PM06 `C14-F05` preflight也已因 side/return/failure/empty-mode
+   wire合同不足返回 blocker，未创建Worker并已归档回收。下一正式链选择 PM02 `C01-F09
+   NodeRepo.Delete(ctx,nodeID)` repository leaf；它只依赖现有 Node persistence，不新增schema/policy/
+   shared contract，并解除 C03-F03前置。C00-F05/cmd/process
    仍受真实 lifecycle/polling 依赖阻塞，不得因 router 已接线就提前吞并 process 或声称用户可达 REST。
    当前继续完全不管 Zcode。
    C14-F01、C14-F03 与 C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
