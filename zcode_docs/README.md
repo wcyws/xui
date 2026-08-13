@@ -32,3 +32,8 @@ zcode_docs/
 Sibling sidecar tasks add their own `tools/<TASK>/**`, `artifacts/<TASK>/**` and
 `receipts/<TASK>.md` under this directory; they do not appear in this minimal
 bootstrap tree.
+
+Two legacy top-level files — `ZCODE_CHARTER.md` and `ZCODE_PM_STATUS.md` — are
+retained because they fall outside the frozen deletion allowlist for task
+`ZSB-A00` (#273). They are obsolete Zcode-PM working state and hold no authority
+here; Git history remains their recovery path.
