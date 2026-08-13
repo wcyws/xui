@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"log/slog"
+	"reflect"
 	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -58,6 +59,17 @@ func (c *NodeCreator) CreateNode(ctx context.Context, input CreateNodeInput) (No
 	if phase := createInputInvalidPhase(ctx, input); phase != "" {
 		return Node{}, nodeCreateError(derrors.CodeInvalid, "node create input is invalid", phase)
 	}
+	if c.repository == nil || c.generateID == nil {
+		return Node{}, nodeCreateError(derrors.CodeUnavailable, "node creator is unavailable", "dependencies")
+	}
+	repositoryValue := reflect.ValueOf(c.repository)
+	switch repositoryValue.Kind() {
+	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice:
+		if repositoryValue.IsNil() {
+			return Node{}, nodeCreateError(derrors.CodeUnavailable, "node creator is unavailable", "dependencies")
+		}
+	}
+
 	id, err := c.generateID()
 	if err != nil {
 		return Node{}, err

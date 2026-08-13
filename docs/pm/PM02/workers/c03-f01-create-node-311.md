@@ -114,3 +114,20 @@ machinery absence 与 local/remote alignment 均 PASS。修改链为 `CreateNode
 one opaque ID -> one Node -> exact-once C01-F06 Create -> exact returned Node -> safe
 NODE_CREATED`，无相邻 scope。本次只追加 README/Worker note acceptance docs sync；PR #312
 最终 delivery head 以 live metadata 为准，PM 不 merge、不关闭 Issue、不启动相邻 Function。
+
+## PM prompt correction recorded
+
+PM 已纠正 Worker prompt 中错误的 `docs/routes/WORKER_INDEX.md` 路径；该文件不在当前 checkout
+中，不构成 blocker，也未创建替代 route 文件。实际 Worker 路由遵循 `docs/README.md` 所引用的
+task note，PM/Worker 生命周期规则来自实际存在的 `docs/routes/PM_INDEX.md`。
+
+## Current remediation handoff
+
+This formal Worker started from exact fixed head
+`58ac3e72b0296e3d10e8199ef5eab10f05f2d8f1` in an independent clean detached worktree. It restored
+only the Issue-required dependency stop in `CreateNode`: nil/typed-nil repository and missing ID
+generator now return the existing unavailable/dependencies error before generator invocation. The
+nil receiver case, generated-ID content fallback, dependency error scanning/wrapping, and any new
+shared abstraction remain absent. Focused tests cover zero generator calls for nil/typed-nil
+repositories and zero repository calls for a missing generator; valid/error/success behavior remains
+covered by the existing suite.
