@@ -22,7 +22,10 @@ import tarfile
 import tempfile
 
 OWNERSHIP = "docs/catalog/active_function_ownership.csv"
-TOKEN_RE = re.compile(r"(?<![A-Za-z0-9])([CN]\d{2}-F\d{2})(?![A-Za-z0-9])")
+# Frozen Function-ID token grammar: ^[A-Z][0-9]{2}-F[0-9]{2}$ (any uppercase prefix).
+# Lookarounds delimit standalone tokens in surrounding text; catalog membership
+# (not the prefix class) separates valid IDs from unknown tokens.
+TOKEN_RE = re.compile(r"(?<![A-Za-z0-9])([A-Z][0-9]{2}-F[0-9]{2})(?![A-Za-z0-9])")
 TEXT_EXT = {".md", ".csv", ".yaml", ".yml", ".txt", ".tsv"}
 
 
@@ -152,7 +155,7 @@ def main() -> int:
         "valid_ids_unmentioned": len(valid_ids) - represented,
         "unknown_token_count": len(unknown),
         "total_mentions": len(mentions),
-        "token_shape": r"[CN]\d{2}-F\d{2}",
+        "token_shape": r"^[A-Z][0-9]{2}-F[0-9]{2}$",
         "scope": "docs/** text files + Go source comments (// and /* */)",
         "note": "Absence of a mention is not interpreted as incompleteness.",
     }
