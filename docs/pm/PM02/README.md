@@ -122,6 +122,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   [`workers/c02-f09-handle-create-node-314.md`](workers/c02-f09-handle-create-node-314.md)。
   不注册 router/process，不实现其他 Node CRUD、SSH/deploy/probe/snapshot，不修改 shared
   common/service/store/migration/catalog，不触碰 Zcode。
+  Worker implementation commit 为
+  `b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96`；唯一 PR
+  [#315](https://github.com/wcyws/xui/pull/315) 当前为 OPEN、Ready/unmerged，base 为
+  `main`，head 为 `pm02/c02-f09-create-node`，并包含 `Closes #314` / `Refs #38`。
+  focused handler tests 与最小真实 C03-F01 service chain 均 PASS；gofmt、git diff --check
+  与 exact allowed-path audit 均 PASS。Worker terminal self-review 为 Standards `0`、
+  Spec `0`；不 merge、不关闭 Issue、不启动相邻 Function。
 
 - C03-F01 `CreateNode(input)` 已完成 Supervisor final Spec P1 remediation、PM fixed-head
   acceptance 与 merged-main closeout。Issue [#311](https://github.com/wcyws/xui/issues/311)

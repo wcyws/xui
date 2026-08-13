@@ -73,3 +73,18 @@ Zcode、broad/race/coverage/security。
 交付：一个唯一 `pm02/c02-f09-create-node` 分支与 Ready/unmerged PR，PR `Closes #314`
 并 `Refs #38`。Worker 返回 exact head、paths、tests、Standards findings 与 Spec findings；
 PM 自行 fixed-head review、必要返修与 Ready handoff。
+
+## Worker delivery handoff
+
+- Implementation commit: `b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96`.
+- Ready/unmerged PR: [#315](https://github.com/wcyws/xui/pull/315), base `main`, head
+  `pm02/c02-f09-create-node`; PR body contains `Closes #314` and `Refs #38`.
+- Allowed paths changed exactly: `internal/controller/httpapi/nodes/**`,
+  `docs/pm/PM02/README.md`, and this Worker note. No shared common/service/store/
+  migration/router/process or adjacent Function changes.
+- Focused evidence: `go test -count=1 ./internal/controller/httpapi/nodes` PASS;
+  `go test -count=1 ./internal/controller/nodes -run
+  '^TestNodeCreatorRealPersistenceCloseReopenAndGet$'` PASS; touched Go `gofmt -l`
+  empty; `git diff --check` PASS; exact-path audit PASS.
+- Standards self-review: `0` findings. Spec self-review: `0` findings. The Worker does
+  not merge the PR, close Issue #314, or start an adjacent Function.
