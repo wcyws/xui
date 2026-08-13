@@ -83,3 +83,34 @@ local/remote/PR alignment PASS。唯一 PR [#312](https://github.com/wcyws/xui/p
 现 Ready for Supervisor，保持 OPEN/unmerged；本次只追加 README/Worker note acceptance docs
 sync，最终 delivery head 以 live PR metadata 为准。PM 不 merge、不关闭 Issue、不启动 C02-F09、
 router/process、相邻 Function 或 Zcode。
+
+## Supervisor P2 remediation
+
+Supervisor 在 exact head `64ba638ac5abfd4e8398989d5484009febb4da2d` 的独立 gate
+判定 Spec `0`、Standards `1` actionable P2：generic reflection typed-nil、nil receiver /
+missing private generator behavior、generated-ID whitespace fallback 与 dependency error
+string scanning/wrapping 均超出 Issue #311 的普通主链和 cause preservation 要求。
+
+PM 创建的唯一正式 remediation Worker Session
+`019ffa87-32c7-7433-bdd5-1e017265fb17` 使用 `gpt-5.6-luna` / reasoning `max`，
+启动时独立可见、可恢复、live `active`，`uid=0(root)`、`HOME=/root`、
+`CODEX_HOME=/root/.codex`、danger-full-access / unrestricted filesystem、permission
+profile disabled、approval never；独立 worktree `/root/.codex/worktrees/77ea/xui` clean
+detached `HEAD=64ba638ac5abfd4e8398989d5484009febb4da2d`，local/remote/PR head 同值，fresh
+`origin/main=d546eda0d19b8821c4e4643a4d93fd67bd71d2da`，GitHub auth 为 `wcyws`。
+
+same-PR remediation commit `f727182466e92d2fcd99ffcf8b0d5a013c90e2da` 只修改
+`create.go`、`create_test.go` 与本任务说明：删除四组 speculative machinery 及对应 excess
+tests，保留明确输入校验、一次 opaque ID、exact-once repository Create、exact returned entity、
+ID/repository ordinary exact cause、failure zero Node 与 safe success log。Worker focused 与
+combined nodes/store/app、gofmt、diff-check、exact five-path audit 全部 PASS，terminal
+Standards/Spec `0/0`；Worker 已由 PM 接受并归档，当前无 Active Worker。
+
+PM fixed-head acceptance fresh 证据：nodes `TestNodeCreator` PASS（`0.010s`），store
+`TestRepositoryCreate|TestRepositoryGet` PASS（`0.034s`），app migration reopen PASS
+（`0.018s`），同范围组合 PASS（nodes `0.010s` / store `0.073s` / app `0.013s`）；
+touched Go `gofmt -l` empty，baseline `git diff --check`、exact five paths、speculative
+machinery absence 与 local/remote alignment 均 PASS。修改链为 `CreateNodeInput -> validate ->
+one opaque ID -> one Node -> exact-once C01-F06 Create -> exact returned Node -> safe
+NODE_CREATED`，无相邻 scope。本次只追加 README/Worker note acceptance docs sync；PR #312
+最终 delivery head 以 live metadata 为准，PM 不 merge、不关闭 Issue、不启动相邻 Function。

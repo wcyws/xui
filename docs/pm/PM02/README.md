@@ -101,24 +101,26 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- C03-F01 `CreateNode(input)` 已完成 PM recovery fixed-head acceptance，Ready for
-  Supervisor。Issue [#311](https://github.com/wcyws/xui/issues/311)、tracking
-  [#38](https://github.com/wcyws/xui/issues/38) 与唯一 PR
-  [#312](https://github.com/wcyws/xui/pull/312) 保持 OPEN/unmerged；fixed
-  product-equivalent head `9777080ce32da3590efa206ed8f45f9f6106b854` 的 terminal
-  Standards `0` / Spec `0`。正式 recovery Worker Session
-  `019ffa7a-241f-7530-99cf-77ac1afc3f6e`（`gpt-5.6-luna` / `max`）在独立
-  worktree `/root/.codex/worktrees/1b5d/xui` 以完全访问启动并由 PM 验收，完成只读
-  terminal review 后未改文件、未新增 commit、未 push，现已归档且不再 Active；旧 Worker
-  `019ffa5c-3693-7061-aacb-e4f83e8fe0b1` 未被联系、恢复或验收。PM fresh acceptance：
-  `TestNodeCreator`、store `TestRepositoryCreate|TestRepositoryGet`、app migration reopen
-  focused commands 与同范围组合命令均 PASS；touched Go `gofmt -l` empty，baseline
-  `git diff --check` PASS，exact five allowed paths PASS，local/remote/PR head alignment
-  PASS。实现链保持 `CreateNodeInput -> validate -> one opaque ID -> exactly one C01-F06
-  Create -> exact returned Node -> safe NODE_CREATED`；不包含 C02-F09、router/process、
-  SSH/deploy/probe/snapshot、相邻 CRUD、shared ID、store/schema/migration/app 或 Zcode。
-  本次仅再追加 README/Worker note 的 PM acceptance docs sync；最终 delivery head 以 live PR
-  metadata 为准，PM 不 merge、不关闭 Issue、不启动相邻 Function。
+- C03-F01 `CreateNode(input)` 已完成 Supervisor P2 remediation 与 PM fixed-head
+  acceptance，Ready for Supervisor。Issue [#311](https://github.com/wcyws/xui/issues/311)、
+  tracking [#38](https://github.com/wcyws/xui/issues/38) 与唯一 PR
+  [#312](https://github.com/wcyws/xui/pull/312) 保持 OPEN/unmerged。Supervisor 在
+  `64ba638ac5abfd4e8398989d5484009febb4da2d` 判定 Spec `0`、Standards `1` P2：
+  reflection typed-nil、nil receiver/private generator defenses、generated-ID fallback 与
+  dependency-error string scanning/wrapping 属于无需求过度防御。唯一 remediation Worker
+  Session `019ffa87-32c7-7433-bdd5-1e017265fb17`（`gpt-5.6-luna` / `max`）在独立
+  worktree `/root/.codex/worktrees/77ea/xui` 以完全访问启动并由 PM 验收；same-PR
+  remediation head `f727182466e92d2fcd99ffcf8b0d5a013c90e2da` 删除上述 machinery 与 excess
+  tests，未扩大 scope，Worker terminal Standards/Spec `0/0`，现已归档且不再 Active。
+  PM 独立复核确认 ordinary exact cause、zero Node、输入校验、一次 opaque ID、exact-once
+  C01-F06 Create、exact returned Node 与 safe NODE_CREATED 主链闭环；fresh nodes/store/app
+  focused 分别 PASS（`0.010s` / `0.034s` / `0.018s`），同范围组合 PASS
+  （`0.010s` / `0.073s` / `0.013s`），touched Go `gofmt -l` empty、baseline
+  `git diff --check`、exact five allowed paths 与 local/remote/PR alignment 均 PASS。
+  不包含 C02-F09、router/process、SSH/deploy/probe/snapshot、相邻 CRUD、shared ID、
+  store/schema/migration/app 或 Zcode；本次仅再追加 README/Worker note acceptance docs
+  sync，最终 delivery head 以 live PR metadata 为准，PM 不 merge、不关闭 Issue、不启动相邻
+  Function。
 
 - C01-F07 `NodeRepo.Get(ctx,nodeID)` 已完成：Function Issue
   [#190](https://github.com/wcyws/xui/issues/190) 已关闭，产品 PR
