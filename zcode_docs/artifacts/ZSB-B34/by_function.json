@@ -1,0 +1,397 @@
+{
+  "C00-F01": [
+    "pm/PM00/workers/c00-f04-build-controller-172.md"
+  ],
+  "C00-F02": [
+    "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md",
+    "pm/PM00/workers/c01-f01-migrate-45.md",
+    "pm/PM00/workers/c01-f05-health-48.md"
+  ],
+  "C00-F03": [
+    "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md",
+    "pm/PM00/workers/c00-f03-nodes-composition-140.md",
+    "pm/PM00/workers/c00-f03-run-controller-migrations-78.md",
+    "pm/PM00/workers/c01-f01-migrate-45.md",
+    "pm/PM00/workers/c01-f02-withtx-52.md",
+    "pm/PM00/workers/c01-f05-health-48.md",
+    "pm/PM02/workers/c01-f06-node-repo-create-136.md",
+    "pm/PM02/workers/c01-f57-credential-repo-create-75.md"
+  ],
+  "C00-F04": [
+    "pm/PM00/workers/c00-f04-build-controller-172.md",
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  ],
+  "C00-F05": [
+    "pm/PM00/workers/c00-f04-build-controller-172.md",
+    "pm/PM00/workers/c02-f01-build-router-165.md",
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+    "pm/PM02/workers/c01-f10-node-repo-list-178.md"
+  ],
+  "C00-F08": [
+    "pm/PM02/workers/c02-f74-update-credential-122.md",
+    "pm/PM02/workers/c04-f02-update-credential-117.md"
+  ],
+  "C01-F01": [
+    "pm/PM00/workers/c01-f01-migrate-45.md",
+    "pm/PM00/workers/c01-f05-health-48.md"
+  ],
+  "C01-F02": [
+    "pm/PM00/workers/c01-f01-migrate-45.md",
+    "pm/PM00/workers/c01-f02-withtx-52.md",
+    "pm/PM00/workers/c01-f05-health-48.md"
+  ],
+  "C01-F05": [
+    "pm/PM00/workers/c01-f05-health-48.md"
+  ],
+  "C01-F06": [
+    "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md",
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+    "pm/PM02/workers/c01-f06-node-repo-create-136.md",
+    "pm/PM02/workers/c03-f01-create-node-311.md"
+  ],
+  "C01-F07": [
+    "pm/PM02/workers/c01-f07-node-repo-get-190.md",
+    "pm/PM02/workers/c03-f01-create-node-311.md"
+  ],
+  "C01-F10": [
+    "pm/PM02/workers/c01-f10-node-repo-list-178.md"
+  ],
+  "C01-F57": [
+    "pm/PM02/workers/c01-f57-credential-repo-create-75.md",
+    "pm/PM02/workers/c01-f58-credential-repo-get-81.md"
+  ],
+  "C01-F58": [
+    "pm/PM00/workers/c00-f03-run-controller-migrations-78.md",
+    "pm/PM02/workers/c01-f57-credential-repo-create-75.md",
+    "pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+    "pm/PM02/workers/c01-f60-list-94.md",
+    "pm/PM02/workers/c04-f02-update-credential-117.md",
+    "pm/PM02/workers/c04-f04-resolve-auth-84.md",
+    "pm/PM02/workers/c04-f08-get-credential-89.md"
+  ],
+  "C01-F59": [
+    "pm/PM02/workers/c01-f59-credential-repo-update-112.md",
+    "pm/PM02/workers/c04-f02-update-credential-117.md"
+  ],
+  "C01-F60": [
+    "pm/PM02/workers/c01-f60-list-94.md",
+    "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  ],
+  "C01-F61": [
+    "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md",
+    "pm/PM00/workers/c00-f03-nodes-composition-140.md",
+    "pm/PM02/workers/c01-f06-node-repo-create-136.md",
+    "pm/PM02/workers/c01-f61-credential-repo-delete-125.md",
+    "pm/PM02/workers/c01-f61-fk-conflict-145.md",
+    "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  ],
+  "C02-F01": [
+    "pm/PM00/workers/c02-f01-build-router-165.md",
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+    "pm/PM00/workers/http-common-adapters.md",
+    "pm/PM02/workers/c02-f73-get-credential-92.md",
+    "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  ],
+  "C02-F02": [
+    "pm/PM00/workers/http-common-adapters.md",
+    "pm/PM02/workers/c02-f09-handle-create-node-314.md",
+    "pm/PM02/workers/c02-f72-handle-create-credential-109.md"
+  ],
+  "C02-F03": [
+    "pm/PM00/workers/common-result-error.md",
+    "pm/PM00/workers/http-common-adapters.md",
+    "pm/PM02/workers/c02-f09-handle-create-node-314.md",
+    "pm/PM02/workers/c02-f72-handle-create-credential-109.md",
+    "pm/PM02/workers/c02-f73-get-credential-92.md",
+    "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  ],
+  "C02-F04": [
+    "pm/PM00/workers/common-result-error.md",
+    "pm/PM00/workers/http-common-adapters.md"
+  ],
+  "C02-F05": [
+    "pm/PM00/workers/http-common-adapters.md"
+  ],
+  "C02-F06": [
+    "pm/PM00/workers/http-common-adapters.md"
+  ],
+  "C02-F07": [
+    "pm/PM00/workers/http-common-adapters.md"
+  ],
+  "C02-F08": [
+    "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  ],
+  "C02-F09": [
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+    "pm/PM02/workers/c02-f09-handle-create-node-314.md",
+    "pm/PM02/workers/c03-f01-create-node-311.md"
+  ],
+  "C02-F10": [
+    "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  ],
+  "C02-F71": [
+    "pm/PM02/workers/c01-f60-list-94.md",
+    "pm/PM02/workers/c02-f71-list-credentials-101.md",
+    "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  ],
+  "C02-F72": [
+    "pm/PM02/workers/c02-f71-list-credentials-101.md",
+    "pm/PM02/workers/c02-f72-handle-create-credential-109.md"
+  ],
+  "C02-F73": [
+    "pm/PM02/workers/c02-f71-list-credentials-101.md",
+    "pm/PM02/workers/c02-f72-handle-create-credential-109.md",
+    "pm/PM02/workers/c02-f73-get-credential-92.md",
+    "pm/PM02/workers/c04-f05-mask-credential-87.md",
+    "pm/PM02/workers/c04-f08-get-credential-89.md"
+  ],
+  "C02-F74": [
+    "pm/PM02/workers/c01-f59-credential-repo-update-112.md",
+    "pm/PM02/workers/c01-f61-credential-repo-delete-125.md",
+    "pm/PM02/workers/c02-f74-update-credential-122.md",
+    "pm/PM02/workers/c04-f02-update-credential-117.md"
+  ],
+  "C02-F75": [
+    "pm/PM02/workers/c01-f61-credential-repo-delete-125.md",
+    "pm/PM02/workers/c02-f75-delete-credential-161.md",
+    "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  ],
+  "C03-F01": [
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+    "pm/PM02/workers/c01-f06-node-repo-create-136.md",
+    "pm/PM02/workers/c02-f09-handle-create-node-314.md",
+    "pm/PM02/workers/c03-f01-create-node-311.md"
+  ],
+  "C03-F06": [
+    "pm/PM02/workers/c04-f04-resolve-auth-84.md",
+    "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  ],
+  "C03-F09": [
+    "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  ],
+  "C04-F01": [
+    "pm/PM00/workers/c00-f03-run-controller-migrations-78.md",
+    "pm/PM02/workers/C04-F06-F07-secret-codec.md",
+    "pm/PM02/workers/c01-f57-credential-repo-create-75.md",
+    "pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+    "pm/PM02/workers/c02-f72-handle-create-credential-109.md",
+    "pm/PM02/workers/c04-f01-create-credential-106.md"
+  ],
+  "C04-F02": [
+    "pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+    "pm/PM02/workers/c01-f59-credential-repo-update-112.md",
+    "pm/PM02/workers/c02-f74-update-credential-122.md",
+    "pm/PM02/workers/c04-f02-update-credential-117.md"
+  ],
+  "C04-F03": [
+    "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md",
+    "pm/PM00/workers/c00-f03-nodes-composition-140.md",
+    "pm/PM02/workers/c01-f06-node-repo-create-136.md",
+    "pm/PM02/workers/c01-f61-credential-repo-delete-125.md",
+    "pm/PM02/workers/c01-f61-fk-conflict-145.md",
+    "pm/PM02/workers/c02-f75-delete-credential-161.md",
+    "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  ],
+  "C04-F04": [
+    "pm/PM00/workers/c00-f03-run-controller-migrations-78.md",
+    "pm/PM02/workers/C04-F06-F07-secret-codec.md",
+    "pm/PM02/workers/c01-f57-credential-repo-create-75.md",
+    "pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+    "pm/PM02/workers/c04-f04-resolve-auth-84.md",
+    "pm/PM02/workers/c04-f05-mask-credential-87.md",
+    "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  ],
+  "C04-F05": [
+    "pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+    "pm/PM02/workers/c04-f02-update-credential-117.md",
+    "pm/PM02/workers/c04-f05-mask-credential-87.md",
+    "pm/PM02/workers/c04-f08-get-credential-89.md",
+    "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  ],
+  "C04-F06": [
+    "pm/PM02/workers/C04-F06-F07-secret-codec.md",
+    "pm/PM02/workers/c04-f02-update-credential-117.md"
+  ],
+  "C04-F07": [
+    "pm/PM02/workers/C04-F06-F07-secret-codec.md",
+    "pm/PM02/workers/c04-f04-resolve-auth-84.md"
+  ],
+  "C04-F08": [
+    "pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+    "pm/PM02/workers/c02-f73-get-credential-92.md",
+    "pm/PM02/workers/c04-f05-mask-credential-87.md",
+    "pm/PM02/workers/c04-f08-get-credential-89.md",
+    "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  ],
+  "C04-F09": [
+    "pm/PM02/workers/c01-f60-list-94.md",
+    "pm/PM02/workers/c02-f71-list-credentials-101.md",
+    "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  ],
+  "C05-F01": [
+    "pm/PM02/workers/C04-F06-F07-secret-codec.md",
+    "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  ],
+  "C05-F02": [
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+    "pm/PM02/workers/C04-F06-F07-secret-codec.md",
+    "pm/PM02/workers/c01-f07-node-repo-get-190.md",
+    "pm/PM02/workers/c04-f04-resolve-auth-84.md",
+    "pm/PM03/workers/C05-F01-SSH-DIAL-184.md",
+    "pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md"
+  ],
+  "C05-F03": [
+    "pm/PM02/workers/c02-f74-update-credential-122.md",
+    "pm/PM02/workers/c04-f02-update-credential-117.md",
+    "pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md"
+  ],
+  "C05-F04": [
+    "pm/PM03/workers/C05-F01-SSH-DIAL-184.md",
+    "pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md"
+  ],
+  "C11-F01": [
+    "pm/PM05/workers/neutral-ir-foundation.md"
+  ],
+  "C11-F02": [
+    "pm/PM05/workers/neutral-ir-foundation.md"
+  ],
+  "C11-F03": [
+    "pm/PM05/workers/neutral-ir-foundation.md"
+  ],
+  "C11-F04": [
+    "pm/PM05/workers/neutral-ir-foundation.md"
+  ],
+  "C11-F05": [
+    "pm/PM05/workers/neutral-ir-foundation.md"
+  ],
+  "C11-F06": [
+    "pm/PM05/workers/neutral-ir-foundation.md"
+  ],
+  "C11-F07": [
+    "pm/PM05/workers/neutral-ir-foundation.md"
+  ],
+  "C14-F01": [
+    "pm/PM06/workers/c14-f01-create-transport-299.md"
+  ],
+  "C14-F02": [
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+    "pm/PM06/workers/c14-f01-create-transport-299.md"
+  ],
+  "C14-F03": [
+    "pm/PM06/workers/c14-f01-create-transport-299.md"
+  ],
+  "C14-F04": [
+    "pm/PM06/workers/c14-f01-create-transport-299.md"
+  ],
+  "C14-F09": [
+    "pm/PM06/workers/c14-f01-create-transport-299.md"
+  ],
+  "C15-F01": [
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+    "pm/PM06/workers/c15-f06-generate-reality-short-id-305.md"
+  ],
+  "C15-F06": [
+    "pm/PM06/workers/c15-f06-generate-reality-short-id-305.md"
+  ],
+  "C19-F01": [
+    "pm/PM07/workers/bundle-contract.md"
+  ],
+  "C19-F03": [
+    "pm/PM07/workers/bundle-contract.md"
+  ],
+  "C19-F06": [
+    "pm/PM07/workers/bundle-contract.md"
+  ],
+  "C22-F01": [
+    "pm/PM00/workers/c00-f04-build-controller-172.md",
+    "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+    "pm/PM02/workers/c01-f10-node-repo-list-178.md"
+  ],
+  "C29-F01": [
+    "pm/PM16/workers/web-scaffold.md"
+  ],
+  "N00-F01": [
+    "pm/PM01/workers/n00-f01-init-node-contract.md",
+    "pm/PM01/workers/n03-f05-set-meta.md",
+    "pm/PM01/workers/node-install-foundation.md"
+  ],
+  "N00-F02": [
+    "pm/PM01/workers/n00-f01-init-node-contract.md",
+    "pm/PM01/workers/node-install-foundation.md"
+  ],
+  "N00-F03": [
+    "pm/PM01/workers/node-install-foundation.md"
+  ],
+  "N00-F04": [
+    "pm/PM01/workers/node-install-foundation.md"
+  ],
+  "N00-F05": [
+    "pm/PM01/workers/node-install-foundation.md"
+  ],
+  "N00-F06": [
+    "pm/PM01/workers/node-install-foundation.md"
+  ],
+  "N02-F09": [
+    "pm/PM08/workers/n08-f01-inspect-bundle.md"
+  ],
+  "N03-F01": [
+    "pm/PM01/workers/n00-f01-init-node-contract.md",
+    "pm/PM01/workers/n03-f01-open-state-db.md",
+    "pm/PM01/workers/n03-f01-root-portable-test.md"
+  ],
+  "N03-F02": [
+    "pm/PM01/workers/n03-f01-open-state-db.md",
+    "pm/PM01/workers/n03-f02-migrate-state-db.md"
+  ],
+  "N03-F03": [
+    "pm/PM01/workers/n00-f01-init-node-contract.md",
+    "pm/PM01/workers/n03-f01-root-portable-test.md",
+    "pm/PM01/workers/n03-f02-migrate-state-db.md",
+    "pm/PM01/workers/n03-f04-get-meta.md",
+    "pm/PM01/workers/n03-f05-set-meta.md"
+  ],
+  "N03-F04": [
+    "pm/PM01/workers/n03-f02-migrate-state-db.md",
+    "pm/PM01/workers/n03-f04-get-meta.md"
+  ],
+  "N03-F05": [
+    "pm/PM01/workers/n00-f01-init-node-contract.md",
+    "pm/PM01/workers/n03-f02-migrate-state-db.md",
+    "pm/PM01/workers/n03-f05-set-meta.md"
+  ],
+  "N04-F01": [
+    "pm/PM08/workers/N04-F01-test-config.md"
+  ],
+  "N04-F09": [
+    "pm/PM08/workers/N04-F01-test-config.md"
+  ],
+  "N07-F03": [
+    "pm/PM08/workers/N04-F01-test-config.md"
+  ],
+  "N08-F01": [
+    "pm/PM07/workers/bundle-contract.md",
+    "pm/PM08/workers/n08-f01-inspect-bundle.md"
+  ],
+  "N08-F02": [
+    "pm/PM01/workers/n00-f01-init-node-contract.md",
+    "pm/PM07/workers/bundle-contract.md",
+    "pm/PM08/workers/n08-f01-inspect-bundle.md",
+    "pm/PM08/workers/n08-f02-validate-bundle-target.md"
+  ],
+  "N08-F03": [
+    "pm/PM07/workers/bundle-contract.md",
+    "pm/PM08/workers/n08-f01-inspect-bundle.md"
+  ],
+  "N08-F04": [
+    "pm/PM07/workers/bundle-contract.md"
+  ],
+  "N08-F05": [
+    "pm/PM07/workers/bundle-contract.md"
+  ],
+  "N08-F06": [
+    "pm/PM07/workers/bundle-contract.md"
+  ],
+  "N08-F07": [
+    "pm/PM07/workers/bundle-contract.md"
+  ]
+}
