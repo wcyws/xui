@@ -1,0 +1,5 @@
+name	command	binaries	cross_script_refs	unknown_programs	all_resolved
+build	tsc -b && vite build	tsc,vite			true
+dev	vite	vite			true
+preview	vite preview	vite			true
+typecheck	tsc -b --noEmit	tsc			true

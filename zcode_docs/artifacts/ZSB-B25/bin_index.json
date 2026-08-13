@@ -1,0 +1,58 @@
+[
+  {
+    "binary": "baseline-browser-mapping",
+    "package": "node_modules/baseline-browser-mapping"
+  },
+  {
+    "binary": "browserslist",
+    "package": "node_modules/browserslist"
+  },
+  {
+    "binary": "esbuild",
+    "package": "node_modules/esbuild"
+  },
+  {
+    "binary": "jsesc",
+    "package": "node_modules/jsesc"
+  },
+  {
+    "binary": "json5",
+    "package": "node_modules/json5"
+  },
+  {
+    "binary": "loose-envify",
+    "package": "node_modules/loose-envify"
+  },
+  {
+    "binary": "nanoid",
+    "package": "node_modules/nanoid"
+  },
+  {
+    "binary": "parser",
+    "package": "node_modules/@babel/parser"
+  },
+  {
+    "binary": "rollup",
+    "package": "node_modules/rollup"
+  },
+  {
+    "binary": "semver",
+    "package": "node_modules/semver"
+  },
+  {
+    "binary": "tsc",
+    "package": "node_modules/typescript"
+  },
+  {
+    "binary": "tsserver",
+    "package": "node_modules/typescript"
+  },
+  {
+    "binary": "update-browserslist-db",
+    "package": "node_modules/update-browserslist-db"
+  },
+  {
+    "binary": "vite",
+    "package": "node_modules/vite"
+  }
+]
