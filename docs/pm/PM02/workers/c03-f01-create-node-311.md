@@ -73,4 +73,8 @@ terminal Spec re-review PASS。唯一 Draft PR [#312](https://github.com/wcyws/x
 `85549b72c62d833952a6e60c6798d4cfdbe94204`。Worker Session 在等待 terminal Standards
 终态时以 `systemError` 结束，exact error 为 `Selected model is at capacity. Please try a
 different model.`；terminal Standards、PM fixed-head acceptance 与 Draft→Ready 尚未完成。
-按 lifecycle 规则保全现有 branch/worktree，不创建替代 Worker、不合并、不启动相邻 Function。
+Supervisor 随后授权的唯一有界同 Session 恢复 turn
+`019ffa74-1639-7a40-a0fc-62d4640812ab` 在约 4.5 秒后再次以完全相同的
+model-capacity `systemError` 失败，从未恢复为 live `active`；该恢复额度已用尽。
+按 lifecycle 规则继续保全现有 branch/worktree，不再恢复、不创建替代 Worker、不合并、
+不转 Ready、不启动相邻 Function。
