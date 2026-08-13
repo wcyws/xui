@@ -30,4 +30,4 @@ Worker lifecycle（启动验收已通过）：Session `019ffa1a-f369-74b0-8df3-f
 
 Completion / PM fixed-head closeout：PM review of PR head `70ae6c830d133c90c6626bac100068145ddcdc0d` passed with Standards `0` / Spec `0`; chain/data flow closed and no extra code. Fresh PM evidence: `go test -count=1 ./internal/xraymodel/security` PASS (`0.002s`); `gofmt -l` and `git diff --check` produced no output; worktree clean. Implementation head remains `c7710b81b22c3a1fbbc00b5890d568810879eab3`；Draft PR [#306](https://github.com/wcyws/xui/pull/306) remains open and unmerged.
 
-Handoff：public API 无输入；唯一 package-private reader seam 只服务 deterministic/error tests；无 UI/API/cache、持久化、日志、shared IR/schema 或其他 C15 Function 变更。C15-F06 已获 PM accepted；Ready handoff pending PM mark；保持 Draft，不标 Ready、不合并。
+Handoff：public API 无输入；唯一 package-private reader seam 只服务 deterministic/error tests；无 UI/API/cache、持久化、日志、shared IR/schema 或其他 C15 Function 变更。C15-F06 已获 PM accepted；PR #306 已由 PM 标记 Ready、保持未合并并交 Supervisor。
