@@ -1,0 +1,27 @@
+{
+  "distinct_prs": 142,
+  "input": "frozen first-parent git log anchored at the source-base commit",
+  "input_log_sha256": "682021dbb899bd1023475e63f630cc3184eaefc016d6b7224727ecf460b12c34",
+  "log_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "merge_commits": 153,
+  "non_merge_commits": 67,
+  "note_live_state": "Live GitHub API state (e.g. gh pr list) is intentionally NOT used; PR numbers are parsed mechanically from the frozen merge/squash subjects only.",
+  "order": "newest-first git log --first-parent order",
+  "parse_rules": [
+    "^Merge pull request #(\\d+)\\b  -> merge-pull-request",
+    "^Merge PR #(\\d+)\\b  -> merge-pr",
+    "\\(#(\\d+)\\)\\s*$  -> squash-trailer (trailing only)",
+    "otherwise -> null (explicit unknown)"
+  ],
+  "pr_parsed_commits": 142,
+  "pr_source_counts": {
+    "merge-pr": 4,
+    "merge-pull-request": 120,
+    "squash-trailer": 18,
+    "unknown": 78
+  },
+  "pr_unknown_commits": 78,
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "source_base_sha256": "06302e68f4317c0c9023910bad951c3815f59952139dee562f88257cffb310b1",
+  "total_commits": 220
+}
