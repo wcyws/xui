@@ -9,12 +9,13 @@
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
   `TestRepositoryGet` PASS（`0.043s`）。
-- Role lifecycle：**HANDOFF FREEZE / no Active Reviewer, PM, or Worker at this exact checkpoint**。
-  Supervisor `019ff9e7-bb51-7273-b7cd-73d0258d3fde` 已完成 live 移交验收、两项产品交付与两项
-  真实 blocker preflight；由于当前会话已发生上下文压缩并达到持久移交条件，现停止新调度，等待用户
-  创建下一正式 Supervisor。当前 Supervisor 必须先在最终回复向用户交付可直接复制、包含防漂移、
-  本职边界与再次移交条件的完整启动提示词；提示词未交付前不算完成移交。用户要求继续先不管
-  Zcode；新 Supervisor 接手前不得恢复 Zcode 执行链。
+- Role lifecycle：**ACTIVE DELIVERY / one Active Supervisor; no Active Reviewer, PM, or Worker**。
+  用户创建的正式 Supervisor Session `019ffa4b-247c-7c53-9cfd-88c6769ca745` 已完成 live 移交
+  验收并判定 GREEN：fetch 后 `HEAD/main/origin/main` 对齐交接基线
+  `e2c1cf4068495a6f0074baf3b1860c5cf0b993a9`，PR #306–#309、Issue #305/#298、正式 Session、
+  worktree registry 与 seed branch 均已核对；merged-main focused transport/security tests fresh PASS。
+  前任 Supervisor `019ff9e7-bb51-7273-b7cd-73d0258d3fde` 当前为 `notLoaded` 且已停止调度，未与
+  新 Supervisor 并行。用户要求继续先不管 Zcode；当前不得恢复 Zcode 执行链。
   上一 Supervisor `019ff93c-7ba6-71f3-9b8a-3afa1a46153a` 已完成并归档。C05-F02 Reviewer
   `019ff952-2602-7110-a613-488667159ae8` 与 Zcode backlog Reviewer
   `019ff9c8-1913-74c2-b20d-7cfe2c56a364` 均已完成并归档。PM03 Session
@@ -178,13 +179,13 @@
 
 ## 下一步
 
-1. 当前处于 HANDOFF FREEZE。新 Supervisor 必须先按 Supervisor route 完成 live 验收，核对
-   `main/origin/main`、PR #306/#307、Issue #305/#298、正式 Session 与 worktree/branch live 状态，
-   再恢复 Active Delivery；验收前不得创建 Reviewer、PM 或 Worker。当前先不管 Zcode。C14-F01 与
+1. 新 Supervisor 已完成 live 移交验收并恢复 Active Delivery，当前仍无 Active Reviewer、PM 或
+   Worker。下一步优先启动一次有界的正式 Stage Reviewer 全局依赖复核，在返回阶段性结论后立即
+   归档，再最多启动一条 PM/Worker 链。当前先不管 Zcode。C14-F01 与
    C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
    字段/证书策略合同不足保持阻塞。`C15-F05 GenerateRealityKeyPair(nodeID)` 也不得机械启动：现有
-   合同同时写目标节点、本地工具和通过节点 Xray 命令生成，执行位置/依赖 seam 尚不唯一。建议新
-   Supervisor 在 GREEN 后启动一次有界的阶段性全局依赖复核，目标仅是从当前代码、PM README、
+   合同同时写目标节点、本地工具和通过节点 Xray 命令生成，执行位置/依赖 seam 尚不唯一。Reviewer
+   仅从当前代码、PM README、
    GitHub 与 active dependency graph 选择一条能推进用户可运行主链的非阻塞 PM；Reviewer 完成裁决
    即归档，不作为常驻审批层。C05-F03 已完成。
    C05-F02 仍必须先由用户裁决首次 host-key

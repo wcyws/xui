@@ -62,11 +62,12 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 focused `go test -count=1 ./internal/controller/sshtransport` PASS。Zcode 已提交 PR #193 与五条 repository stacked chains
 （PM04、PM17、PM15、PM11、PM12，共 33 个 Function PR），全部仍待 Codex 审核，不算已完成
 能力。PR #193 复制整套 `docs/` 会形成第二入口，禁止直接合并；`zcode_docs` 只留在 mailbox
-分支，自动交互按 `core/ZCODE_COLLABORATION.md` 执行。新 Supervisor 已完成 live 移交验收并
-判定 GREEN；PM06 C14-F01 产品 PR #300/#301 与 C15-F06 产品/closeout PR #306/#307 已合入，
-对应 merged-main focused transport/security tests PASS；全部 PM06/Worker Session 已归档回收，
-当前无 Active Reviewer/PM/Worker。当前 Supervisor 已因上下文压缩进入 HANDOFF FREEZE，不再启动
-新任务，等待用户创建下一正式 Supervisor。C05-F02 仍受 concrete
+分支，自动交互按 `core/ZCODE_COLLABORATION.md` 执行。正式 Supervisor Session
+`019ffa4b-247c-7c53-9cfd-88c6769ca745` 已完成 live 移交验收并判定 GREEN；PM06 C14-F01 产品
+PR #300/#301 与 C15-F06 产品/closeout PR #306/#307 已合入，对应 merged-main focused
+transport/security tests fresh PASS；全部 PM06/Worker Session 已归档回收，当前只有 Supervisor
+Active，无 Active Reviewer/PM/Worker。前任 Supervisor 已停止调度且 live 状态为 `notLoaded`，
+当前已恢复 Active Delivery，下一步先做一次有界的阶段性全局依赖复核。C05-F02 仍受 concrete
 host-key trust 与 pool/context/lifecycle 合同阻塞，C22-F02/F01、NodeSnapshot DAG、C00-F05
 与用户可访问 REST/process 仍未闭环。
 
