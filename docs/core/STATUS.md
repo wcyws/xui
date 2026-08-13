@@ -9,9 +9,10 @@
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
   `TestRepositoryGet` PASS（`0.043s`）。
-- Role lifecycle：**ACTIVE DELIVERY / no Active Reviewer, PM, or Worker at this exact checkpoint**。
-  新 Supervisor `019ff9e7-bb51-7273-b7cd-73d0258d3fde` 已完成 live 移交验收并判定 GREEN；用户
-  要求当前先不管 Zcode，由本 Supervisor 继续推进和监控 Codex 正式主线，直到满足未来移交条件。
+- Role lifecycle：**HANDOFF FREEZE / no Active Reviewer, PM, or Worker at this exact checkpoint**。
+  Supervisor `019ff9e7-bb51-7273-b7cd-73d0258d3fde` 已完成 live 移交验收、两项产品交付与两项
+  真实 blocker preflight；由于当前会话已发生上下文压缩并达到持久移交条件，现停止新调度，等待用户
+  创建下一正式 Supervisor。用户要求继续先不管 Zcode；新 Supervisor 接手前不得恢复 Zcode 执行链。
   上一 Supervisor `019ff93c-7ba6-71f3-9b8a-3afa1a46153a` 已完成并归档。C05-F02 Reviewer
   `019ff952-2602-7110-a613-488667159ae8` 与 Zcode backlog Reviewer
   `019ff9c8-1913-74c2-b20d-7cfe2c56a364` 均已完成并归档。PM03 Session
@@ -20,7 +21,9 @@
   worktree 已安全回收，PM Session 也已归档；新 Supervisor 的 live 验收已确认这些 branch/Issue
   均不构成 Active Role。PM06 Session `019ff9f3-df98-7161-bc66-b2f4ca09ff46` 已完成
   C14-F01 产品/closeout 并归档；Worker `019ff9f9-35f7-7923-8b94-4ea1abd75227` 已由 PM 验收、
-  归档和回收，无 Active Worker。
+  归档和回收。PM06 Session `019ffa15-3a8b-7fc0-bac3-39ba7aaa09ca` 已完成 C15-F06
+  产品/closeout、最终 cleanup 并归档；Worker `019ffa1a-f369-74b0-8df3-fc4275f2c086` 已由 PM
+  验收、归档和回收，无 Active Worker。
 - Active PM：无。PM03 tracking #269 保持长期开放，但不代表 Active PM。
 - Active Reviewer：无。
 - Active Worker：无。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与
@@ -29,12 +32,12 @@
   `8979f8e0952d31efb235650496152ed2114d66f2` 合入，Issue #270 closed；docs-only closeout PR #295
   已以 merge commit `bd63492bff9fed88463a941d4a8b941822988318` 合入。Supervisor merged-main
   `go test -count=1 ./internal/controller/sshtransport` PASS（`ok ... 0.208s`）。
-- Codex current latest accepted slice：PM06 `C14-F01 CreateTransport(kind)` 产品 PR #300 已以
-  merge commit `d8a09a0941d3c89d000d8ca519688ad3fcfcb3e4` 合入，Issue #299 closed；closeout PR
-  #301 已以 merge commit `05166a2a53d01ebda4cbf68d91d3410592823a80` 合入。Supervisor
-  merged-main `go test -count=1 ./internal/xraymodel/transport` PASS（`ok ... 0.002s`）。五种
-  canonical kind、唯一 typed settings arm、XHTTP auto 与 Hysteria v2/60 默认已落地；
-  C14-F02/F03、render、capabilities、C15/C16 与 C17 compiler 均未开始。PM tracking #298 open。
+- Codex current latest accepted slice：PM06 `C15-F06 GenerateRealityShortID()` 产品 PR #306 已以
+  merge commit `cd4c3b4fa1cb30adb719c31890c5d3f0f897d88d` 合入，Issue #305 closed；closeout PR
+  #307 已以 merge commit `71a9b31f790d9343faf8a0231da7516ec4b6e56b` 合入。Supervisor merged-main
+  `go test -count=1 ./internal/xraymodel/security` PASS（`ok ... 0.003s`）。实现 exact 8-byte
+  `crypto/rand.Reader` 读取、16-char lowercase hex 与失败时 empty string + same cause；不包含
+  keypair、security config、UI/API/cache、IR/compiler 或相邻 Function。PM tracking #298 open。
 - C14-F02 preflight：正式 PM06 Session `019ffa0a-dfbc-77f2-a08a-c123e2980368` 已完成只读核查并
   归档，未创建 Worker/Function Issue/分支或实现。真实 blocker 是缺 concrete typed Patch/字段集、
   omitted-vs-present clear/set 语义及 same-kind/kind-switch 规则；Raw/WS/gRPC 当前为空 settings，
@@ -173,12 +176,15 @@
 
 ## 下一步
 
-1. 新 Supervisor 已完成 live 移交验收并恢复 Active Delivery。当前先不管 Zcode，只启动一条
-   真实可实施的 Codex PM/Worker 主线。C14-F01 已完成；C14-F02 因上述真实产品 patch 合同缺口
-   保持阻塞，不启动 fake/no-op update。C15-F01 同样因 security side/必填字段/证书策略合同不足
-   保持阻塞。下一候选改为独立叶子 `C15-F06 GenerateRealityShortID()`：新的 PM06 Session 先
-   核对 Xray shortId 格式、长度、随机源、输出编码和错误边界；合同充分才启动 Worker，不吞并
-   keypair、security config 或 UI。若仍缺产品合同则记录 blocker并改选另一条主线。C05-F03 已完成。
+1. 当前处于 HANDOFF FREEZE。新 Supervisor 必须先按 Supervisor route 完成 live 验收，核对
+   `main/origin/main`、PR #306/#307、Issue #305/#298、正式 Session 与 worktree/branch live 状态，
+   再恢复 Active Delivery；验收前不得创建 Reviewer、PM 或 Worker。当前先不管 Zcode。C14-F01 与
+   C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
+   字段/证书策略合同不足保持阻塞。`C15-F05 GenerateRealityKeyPair(nodeID)` 也不得机械启动：现有
+   合同同时写目标节点、本地工具和通过节点 Xray 命令生成，执行位置/依赖 seam 尚不唯一。建议新
+   Supervisor 在 GREEN 后启动一次有界的阶段性全局依赖复核，目标仅是从当前代码、PM README、
+   GitHub 与 active dependency graph 选择一条能推进用户可运行主链的非阻塞 PM；Reviewer 完成裁决
+   即归档，不作为常驻审批层。C05-F03 已完成。
    C05-F02 仍必须先由用户裁决首次 host-key
    enrollment 与 key/endpoint 变化后的 re-accept 规则；C05-F04 继续受 C05-F02 阻塞。PM09
    C22-F02/C22-F01 与 PM00 C00-F05 继续按 Issue #176 DAG 阻塞，durable requirements 尚不足以
