@@ -88,14 +88,15 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C15-F06 accepted；Ready PR #306 未合并，已交 Supervisor
-- 当前任务：[C15-F06 Function Issue #305](https://github.com/wcyws/xui/issues/305)；当前交付 Ready PR [#306](https://github.com/wcyws/xui/pull/306)；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放
+- 状态：C14-F01 与 C15-F06 已合入 `main`；PM06 当前空闲，等待 Supervisor 后续调度
+- 当前任务：无；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放，C15-F06 Function Issue [#305](https://github.com/wcyws/xui/issues/305) 已关闭
 - PM Session：`019ffa15-3a8b-7fc0-bac3-39ba7aaa09ca`，`gpt-5.6-sol` / `medium`，root、`HOME=/root`、完全访问（danger-full-access / approval never），独立 worktree `/root/.codex/worktrees/69f8/xui`
-- 当前 baseline / seed 分支：`origin/main@783b01045a0cab8c28ecc9eeb418f3883c62a9a6`；`codex/pm06-c15-f06-seed`
-- Active Worker：Session `019ffa1a-f369-74b0-8df3-fc4275f2c086` 已完成并获 PM accepted；runtime metadata `gpt-5.6-luna/max`；root、`HOME=/root`；`danger-full-access/approval never`；独立 worktree `/root/.codex/worktrees/4faf/xui`；clean detached seed `c7caf331ca8f1a22c8d1ea21ae59f9c5aaa1e39c`；status `idle`，无 active implementation；Worker branch `codex/worker-c15-f06-reality-short-id-305`
-- 已完成能力：C14-F01 package-owned `Kind`/`Config`/typed settings 与 `CreateTransport`；严格支持 raw/xhttp/ws/grpc/hysteria，默认 XHTTP auto、Hysteria v2/UDP idle 60，空/未知 kind 明确失败
+- 当前 main / closeout 分支：`origin/main@cd4c3b4fa1cb30adb719c31890c5d3f0f897d88d`；`codex/pm06-c15-f06-closeout`
+- Active Worker：无；Worker Session `019ffa1a-f369-74b0-8df3-fc4275f2c086`（`gpt-5.6-luna` / `max`）已完成、通过 PM fixed-head 验收并归档
+- 已完成能力：C14-F01 package-owned transport constructor；C15-F06 无状态 `GenerateRealityShortID()` 使用 `crypto/rand.Reader` exact read 8 bytes 并返回 16-char lowercase hex，随机源失败返回空串与原 error
 - 阻塞/待协作：无
 - C15-F06 冻结边界：8 个 `crypto/rand` 字节编码为 16 个 lowercase hex 字符；成功非空，随机源失败返回空串与 error；public API 无输入，只允许 package-private reader test seam
 - Reference：Xray-core `v26.7.28` / `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；本任务只查看 `infra/conf/transport_security.go`，采用 8-byte 槽位、hex 与 16-char 上限，拒绝复制完整 REALITY config/build
 - 调用与依赖：active catalog owner 为 PM06、active call graph 无 C15-F06 边；无需 side、shared IR/schema、keypair/certificate provider 或产品裁决
-- 明确排除：C15-F01..F05/F07/F08、security config、keypair、certificate、UI/API/cache、IR/compiler、概率统计、安全专项和 broad tests；不得读取、修改或依赖任何 Zcode 资产
+- 合并与证明：PR [#306](https://github.com/wcyws/xui/pull/306) product head `8e17f8622a4f186aaaec47bde59b66e5b832ff91` 已以 merge commit `cd4c3b4fa1cb30adb719c31890c5d3f0f897d88d` 合入；Supervisor merged-main fresh `go test -count=1 ./internal/xraymodel/security` PASS；Issue #305 已关闭
+- 相邻 C15 未开始：C15-F01..F05/F07/F08、security config、keypair、certificate、UI/API/cache 与 IR/compiler 均未启动；本 closeout 不启动下一 Function/Worker，不修改产品代码或 `docs/core/STATUS.md`
