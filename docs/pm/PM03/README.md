@@ -110,8 +110,8 @@ ownership 合同，不能用 insecure default、隐藏 map 或 fake provider 绕
 ### C05-F02 Reviewer handoff（Issue #188）
 
 [`REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md`](../../core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md)
-已确认缺失的 production edge 是 `C05-F02→C01-F07`；下一唯一 implementation leaf 是
-PM02 C01-F07，不是 PM03 C05-F02。C05-F02 后续必须消费 Node 的 exact endpoint和
+已确认缺失的 production edge 是 `C05-F02→C01-F07`；该 edge 与 PM02 C01-F07 现均已
+合入。C05-F02 后续必须消费 Node 的 exact endpoint和
 `CredentialRef`、C04-F04、C05-F01与 mandatory trust provider。PM03拥有 pool、
 keepalive、per-node C05-F03 eviction/Close和 connection ownership；`connect_count`
 只计成功纳入 pool 的新 authenticated connection，cache hit/failed attempt不计且不
@@ -119,6 +119,13 @@ keepalive、per-node C05-F03 eviction/Close和 connection ownership；`connect_c
 keepalive阈值、`GetConnection(nodeID)` context ownership、concurrent dial
 cancellation/coalescing、retry或 whole-pool shutdown API，
 因此不得启动 C05-F02 Worker或发明 map/goroutine/config/schema。
+
+post-C01-F07 收敛见
+[`REVIEW_2026-08-13_C05_F02_POST_C01_F07.md`](../../core/REVIEW_2026-08-13_C05_F02_POST_C01_F07.md)：
+下一唯一 implementation leaf 改为 PM03 `C05-F03 CloseConnection(nodeID)`，只实现 exact
+Node cached connection 的 atomic eviction、保护外幂等 Close 与 focused concurrent/error
+proof；不实现 publish/Dial/keepalive/health/connect_count/event wiring或 whole-pool shutdown。
+C05-F02 仍需用户先裁决首次 host-key enrollment 与 key/endpoint变化后的 re-accept规则。
 
 ## 完成定义
 
@@ -131,9 +138,9 @@ cancellation/coalescing、retry或 whole-pool shutdown API，
 ## 当前状态
 
 - 状态：C05-F01 已合并到 `main`；accepted head `030848e77fc27a710bf9627eccd5312198ff8890`，merge commit `b07575281965d76ee546663eb0b81b2e710101c4`，Issue #184 closed，Worker archived/no Active Worker，远端产品分支已删除，merged-main focused test PASS（`ok ... 0.241s`）
-- 当前任务：无 Active PM03 task/Worker；等待 Supervisor先调度 PM02 C01-F07
+- 当前任务：无 Active PM03 task/Worker；下一唯一 leaf 是 C05-F03，等待 Supervisor gate
 - 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier, staged DomainErrors, caller-owned idempotent Close
-- 阻塞/待协作：C05-F02 先缺 C01-F07；其后仍缺 PM02 concrete host-key trust contract 与 health/keepalive/context ownership/concurrency/whole-pool lifecycle最小合同
+- 阻塞/待协作：C01-F07 已合入；C05-F02 仍缺用户对 host-key enrollment/re-accept 的产品裁决，其后再冻结 PM02 concrete trust contract 与 PM03 health/keepalive/context ownership/concurrency/whole-pool lifecycle最小合同；这些不阻塞 C05-F03
 - 生命周期：PM03 无 Active Session/Worker；本 Reviewer只返回 contract handoff，不启动实现
 
 ## C05-F01 Worker handoff — Issue #184
