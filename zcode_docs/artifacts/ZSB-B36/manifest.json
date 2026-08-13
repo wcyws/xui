@@ -1,0 +1,376 @@
+[
+  {
+    "bytes": 27,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "yaml",
+    "path": ".github/ISSUE_TEMPLATE/config.yml",
+    "sha256": "13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a",
+    "top_level_key_count": 1,
+    "top_level_keys": [
+      "blank_issues_enabled"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 921,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "yaml",
+    "path": ".github/ISSUE_TEMPLATE/function-task.yml",
+    "sha256": "32feba4940d99f8a5c3753a1014635e0e48c83205f7a548718f9ad4e417d055f",
+    "top_level_key_count": 5,
+    "top_level_keys": [
+      "body",
+      "description",
+      "labels",
+      "name",
+      "title"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 824,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "yaml",
+    "path": ".github/ISSUE_TEMPLATE/pm-tracking.yml",
+    "sha256": "127bf482cae2b617b53c6589c314511084bf7bdb8e85053d459587ab6ae78732",
+    "top_level_key_count": 5,
+    "top_level_keys": [
+      "body",
+      "description",
+      "labels",
+      "name",
+      "title"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 46560,
+    "column_count": 13,
+    "column_count_max": 13,
+    "data_row_count": 648,
+    "error": null,
+    "first_row": [
+      "﻿caller_function",
+      "caller_module",
+      "caller_pm",
+      "callee_function",
+      "callee_module",
+      "callee_pm",
+      "cross_module",
+      "cross_pm",
+      "active_caller_pm",
+      "active_callee_pm",
+      "active_cross_pm",
+      "legacy_caller_pm",
+      "legacy_callee_pm"
+    ],
+    "parse_status": "ok",
+    "parser": "csv",
+    "path": "docs/catalog/active_call_edges.csv",
+    "row_count": 649,
+    "sha256": "3859b6c6063a9465e66b282b682640d8992fc79e7cfdc3eed9231621dfb26aaf",
+    "top_level_type": "tabular"
+  },
+  {
+    "bytes": 355276,
+    "column_count": 24,
+    "column_count_max": 24,
+    "data_row_count": 541,
+    "error": null,
+    "first_row": [
+      "﻿function_id",
+      "module",
+      "pm",
+      "name",
+      "kind",
+      "points",
+      "implementation_owner",
+      "worker_package",
+      "input",
+      "output",
+      "calls",
+      "called_by_or_actor",
+      "debug_event",
+      "test",
+      "paths",
+      "active_pm",
+      "active_pm_title",
+      "legacy_pm",
+      "legacy_implementation_owner",
+      "legacy_worker_package",
+      "worker_unit",
+      "implementation_rule",
+      "active_owned_paths",
+      "active_worker_task"
+    ],
+    "parse_status": "ok",
+    "parser": "csv",
+    "path": "docs/catalog/active_function_ownership.csv",
+    "row_count": 542,
+    "sha256": "f8625ff43e34d3159b628c74368b00b3eb58bd49fc84cf8c1759fd748bfc0b2d",
+    "top_level_type": "tabular"
+  },
+  {
+    "bytes": 22914,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "yaml",
+    "path": "docs/catalog/active_module_map.yaml",
+    "sha256": "edab0213f536424da7c9210307804c4e1b01aa47bfe2d0fc56dbe87f7dfb904d",
+    "top_level_length": 18,
+    "top_level_type": "array"
+  },
+  {
+    "bytes": 5980,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "yaml",
+    "path": "docs/catalog/reference_manifest.yaml",
+    "sha256": "933df496401b1b16c4b69423e41fdc4244fb3a3f479afc343850f9c3d923ba01",
+    "top_level_key_count": 5,
+    "top_level_keys": [
+      "checkout_root",
+      "managed_by",
+      "policy",
+      "repositories",
+      "version"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 29580,
+    "column_count": 8,
+    "column_count_max": 8,
+    "data_row_count": 641,
+    "error": null,
+    "first_row": [
+      "﻿caller_function",
+      "caller_module",
+      "caller_pm",
+      "callee_function",
+      "callee_module",
+      "callee_pm",
+      "cross_module",
+      "cross_pm"
+    ],
+    "parse_status": "ok",
+    "parser": "csv",
+    "path": "docs/source/planning_v2.0/call_edges.csv",
+    "row_count": 642,
+    "sha256": "ebacf836dedee91b74cdb1fc19a4a4a0e1e08d1aa34046ccecbfeb7437464f09",
+    "top_level_type": "tabular"
+  },
+  {
+    "bytes": 139752,
+    "column_count": 15,
+    "column_count_max": 15,
+    "data_row_count": 541,
+    "error": null,
+    "first_row": [
+      "﻿function_id",
+      "module",
+      "pm",
+      "name",
+      "kind",
+      "points",
+      "implementation_owner",
+      "worker_package",
+      "input",
+      "output",
+      "calls",
+      "called_by_or_actor",
+      "debug_event",
+      "test",
+      "paths"
+    ],
+    "parse_status": "ok",
+    "parser": "csv",
+    "path": "docs/source/planning_v2.0/function_catalog.csv",
+    "row_count": 542,
+    "sha256": "652ee7fe01fde480655c77e26163fabf7994014660a9bc53f2b6c03384ab8966",
+    "top_level_type": "tabular"
+  },
+  {
+    "bytes": 527706,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "json",
+    "path": "docs/source/planning_v2.0/function_catalog.json",
+    "sha256": "b31b4c5652ed5be93358fccc6c102610b5413cdee0fab2cd95109fd813edc996",
+    "top_level_length": 541,
+    "top_level_type": "array"
+  },
+  {
+    "bytes": 9264,
+    "column_count": 7,
+    "column_count_max": 7,
+    "data_row_count": 113,
+    "error": null,
+    "first_row": [
+      "﻿source_module",
+      "source_pm",
+      "destination_module",
+      "provider_pm",
+      "interface_owner",
+      "edge_count",
+      "function_edges"
+    ],
+    "parse_status": "ok",
+    "parser": "csv",
+    "path": "docs/source/planning_v2.0/module_edges.csv",
+    "row_count": 114,
+    "sha256": "f8ea8f6d17d3b460593200e95945f84fd3a55166dde20c2b25ce94d83ae42b0c",
+    "top_level_type": "tabular"
+  },
+  {
+    "bytes": 14202,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "yaml",
+    "path": "docs/source/planning_v2.0/program_manifest.yaml",
+    "sha256": "10948cf3217dffaad3ec4c43dab102365c021161a0ce97fd610ed6a194160fad",
+    "top_level_key_count": 11,
+    "top_level_keys": [
+      "authority_order",
+      "date",
+      "documents",
+      "metrics",
+      "pm_lanes",
+      "program_id",
+      "requirements",
+      "risk_appetite",
+      "roles",
+      "spec_version",
+      "status"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 57169,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "yaml",
+    "path": "docs/source/planning_v2.0/worker_packages.yaml",
+    "sha256": "54dcfb556bf1c3b0cee8ef8f4c43e9c5954b1e981112607047f68c41a4716e01",
+    "top_level_length": 55,
+    "top_level_type": "array"
+  },
+  {
+    "bytes": 855,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "json",
+    "path": "internal/xraymodel/ir/testdata/normalize_golden.json",
+    "sha256": "9fbe8e0c8bd2f58778b9c41aab7951ab107ab542372d44002643e05146d6c82c",
+    "top_level_key_count": 4,
+    "top_level_keys": [
+      "inbounds",
+      "node_id",
+      "outbounds",
+      "schema_version"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 837,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "json",
+    "path": "internal/xraymodel/ir/testdata/normalize_input.json",
+    "sha256": "4d2c30cf0936d7dda97718ed5ad87a3a949174a237da8299c3b99a9eccaf2325",
+    "top_level_key_count": 4,
+    "top_level_keys": [
+      "inbounds",
+      "node_id",
+      "outbounds",
+      "schema_version"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 533,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "json",
+    "path": "internal/xraymodel/ir/testdata/validate_golden.json",
+    "sha256": "40ee858441b516853ccd22bfc300f3a1d6f48c50e510f8cc7b3669f55ee76382",
+    "top_level_key_count": 2,
+    "top_level_keys": [
+      "findings",
+      "valid"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 60806,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "json",
+    "path": "web/package-lock.json",
+    "sha256": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88",
+    "top_level_key_count": 5,
+    "top_level_keys": [
+      "lockfileVersion",
+      "name",
+      "packages",
+      "requires",
+      "version"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 653,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "json",
+    "path": "web/package.json",
+    "sha256": "fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6",
+    "top_level_key_count": 8,
+    "top_level_keys": [
+      "dependencies",
+      "description",
+      "devDependencies",
+      "name",
+      "private",
+      "scripts",
+      "type",
+      "version"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 643,
+    "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 11 column 5 (char 273)",
+    "parse_status": "error",
+    "parser": "json",
+    "path": "web/tsconfig.app.json",
+    "sha256": "acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16",
+    "top_level_type": null
+  },
+  {
+    "bytes": 119,
+    "error": null,
+    "parse_status": "ok",
+    "parser": "json",
+    "path": "web/tsconfig.json",
+    "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+    "top_level_key_count": 2,
+    "top_level_keys": [
+      "files",
+      "references"
+    ],
+    "top_level_type": "object"
+  },
+  {
+    "bytes": 526,
+    "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 9 column 5 (char 198)",
+    "parse_status": "error",
+    "parser": "json",
+    "path": "web/tsconfig.node.json",
+    "sha256": "4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d",
+    "top_level_type": null
+  }
+]
