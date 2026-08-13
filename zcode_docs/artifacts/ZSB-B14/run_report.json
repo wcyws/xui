@@ -1,0 +1,11 @@
+{
+  "commit": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "input": "git ls-tree tracked *.go files at frozen source-base commit",
+  "generator": "zcode_docs/tools/ZSB-B14",
+  "go_files": 149,
+  "total_directives": 0,
+  "directive_counts": {},
+  "parse_errors": [],
+  "csv": "directives.csv",
+  "csv_sha256": "66c5abf1046b27a315efa82012a4b463ead5e29bab61dabed4d96a8a8142520c"
+}
