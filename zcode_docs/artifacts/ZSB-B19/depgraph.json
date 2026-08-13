@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "task": "ZSB-B19",
+    "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+  },
+  "root": {
+    "path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0"
+  },
+  "go_mod_blob_sha1": "76cdcbd3e4c3633ccb6d10cd93fea1f218666169",
+  "go_sum": {
+    "blob_sha1": "0aacdab14534f51600c6d4619ff12883706a9a44",
+    "line_count": 53,
+    "entry_count": 53
+  },
+  "direct": [
+    {
+      "path": "golang.org/x/crypto",
+      "version": "v0.53.0",
+      "indirect": false
+    },
+    {
+      "path": "modernc.org/sqlite",
+      "version": "v1.54.0",
+      "indirect": false
+    }
+  ],
+  "indirect": [
+    {
+      "path": "github.com/dustin/go-humanize",
+      "version": "v1.0.1",
+      "indirect": true
+    },
+    {
+      "path": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "indirect": true
+    },
+    {
+      "path": "github.com/mattn/go-isatty",
+      "version": "v0.0.20",
+      "indirect": true
+    },
+    {
+      "path": "github.com/ncruces/go-strftime",
+      "version": "v1.0.0",
+      "indirect": true
+    },
+    {
+      "path": "github.com/remyoudompheng/bigfft",
+      "version": "v0.0.0-20230129092748-24d4a6f8daec",
+      "indirect": true
+    },
+    {
+      "path": "golang.org/x/sys",
+      "version": "v0.46.0",
+      "indirect": true
+    },
+    {
+      "path": "modernc.org/libc",
+      "version": "v1.74.1",
+      "indirect": true
+    },
+    {
+      "path": "modernc.org/mathutil",
+      "version": "v1.7.1",
+      "indirect": true
+    },
+    {
+      "path": "modernc.org/memory",
+      "version": "v1.11.0",
+      "indirect": true
+    }
+  ],
+  "replace": null,
+  "exclude": null,
+  "all_modules": [
+    {
+      "path": "github.com/dustin/go-humanize",
+      "version": "v1.0.1",
+      "time": "2023-01-10T06:44:38Z",
+      "indirect": true,
+      "go_version": "1.16",
+      "sum": "h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY="
+    },
+    {
+      "path": "github.com/google/pprof",
+      "version": "v0.0.0-20250317173921-a4b03ec1a45e",
+      "time": "2025-03-17T17:39:21Z",
+      "indirect": true,
+      "go_version": "1.23",
+      "sum": "h1:ijClszYn+mADRFY17kjQEVQ1XRhq2/JR1M3sGqeJoxs="
+    },
+    {
+      "path": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "time": "2024-01-23T18:54:04Z",
+      "indirect": true,
+      "sum": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0="
+    },
+    {
+      "path": "github.com/hashicorp/golang-lru/v2",
+      "version": "v2.0.7",
+      "time": "2023-09-21T18:26:40Z",
+      "indirect": true,
+      "go_version": "1.18",
+      "sum": "h1:a+bsQ5rvGLjzHuww6tVxozPZFVghXaHOwFs4luLUK2k="
+    },
+    {
+      "path": "github.com/mattn/go-isatty",
+      "version": "v0.0.20",
+      "time": "2023-10-17T07:28:21Z",
+      "indirect": true,
+      "go_version": "1.15",
+      "sum": "h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY="
+    },
+    {
+      "path": "github.com/ncruces/go-strftime",
+      "version": "v1.0.0",
+      "time": "2025-10-08T11:45:18Z",
+      "indirect": true,
+      "go_version": "1.17",
+      "sum": "h1:HMFp8mLCTPp341M/ZnA4qaf7ZlsbTc+miZjCLOFAw7w="
+    },
+    {
+      "path": "github.com/remyoudompheng/bigfft",
+      "version": "v0.0.0-20230129092748-24d4a6f8daec",
+      "time": "2023-01-29T09:27:48Z",
+      "indirect": true,
+      "go_version": "1.12",
+      "sum": "h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE="
+    },
+    {
+      "path": "github.com/wcyws/xui",
+      "main": true,
+      "go_version": "1.25.0"
+    },
+    {
+      "path": "golang.org/x/crypto",
+      "version": "v0.53.0",
+      "time": "2026-06-08T15:52:49Z",
+      "go_version": "1.25.0",
+      "sum": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto="
+    },
+    {
+      "path": "golang.org/x/mod",
+      "version": "v0.37.0",
+      "time": "2026-06-08T15:10:58Z",
+      "indirect": true,
+      "go_version": "1.25.0",
+      "sum": "h1:vF1DjpVEshcIqoEaauuHebaLk1O1forxjxBaVn884JQ="
+    },
+    {
+      "path": "golang.org/x/net",
+      "version": "v0.55.0",
+      "time": "2026-05-22T01:45:50Z",
+      "indirect": true
+    },
+    {
+      "path": "golang.org/x/sync",
+      "version": "v0.21.0",
+      "time": "2026-06-04T16:57:53Z",
+      "indirect": true,
+      "go_version": "1.25.0",
+      "sum": "h1:HLII4xRRTtCRkxYp4HNFF0Js/Og6q2i++KXbg0gHCwM="
+    },
+    {
+      "path": "golang.org/x/sys",
+      "version": "v0.46.0",
+      "time": "2026-05-27T14:14:43Z",
+      "indirect": true,
+      "go_version": "1.25.0",
+      "sum": "h1:noSf2Fq6F8DBgS+LysIkx7rIExoNHJsxOAtPp4rthXw="
+    },
+    {
+      "path": "golang.org/x/term",
+      "version": "v0.44.0",
+      "time": "2026-06-08T15:10:55Z",
+      "indirect": true
+    },
+    {
+      "path": "golang.org/x/text",
+      "version": "v0.38.0",
+      "time": "2026-06-08T15:10:20Z",
+      "indirect": true
+    },
+    {
+      "path": "golang.org/x/tools",
+      "version": "v0.47.0",
+      "time": "2026-06-25T17:02:32Z",
+      "indirect": true,
+      "go_version": "1.25.0",
+      "sum": "h1:7Kn5x/d1svx/PzryTsqeoZN4TZwqeH5pGWjefhLi/1Q="
+    },
+    {
+      "path": "modernc.org/cc/v4",
+      "version": "v4.29.0",
+      "time": "2026-06-12T13:26:26Z",
+      "indirect": true,
+      "go_version": "1.25",
+      "sum": "h1:CXgwL8cvxmyzBQZzbSl/6xFtMCryb6u8IOqDci39cgc="
+    },
+    {
+      "path": "modernc.org/ccgo/v4",
+      "version": "v4.34.6",
+      "time": "2026-06-26T14:54:35Z",
+      "indirect": true,
+      "go_version": "1.25.0",
+      "sum": "h1:sBgfIwyN0TQ9C5hwIeuqyeAKyMWnbvj2fvpF4L11uzU="
+    },
+    {
+      "path": "modernc.org/fileutil",
+      "version": "v1.4.0",
+      "time": "2026-02-18T10:24:55Z",
+      "indirect": true,
+      "go_version": "1.24",
+      "sum": "h1:j6ZzNTftVS054gi281TyLjHPp6CPHr2KCxEXjEbD6SM="
+    },
+    {
+      "path": "modernc.org/gc/v2",
+      "version": "v2.6.5",
+      "time": "2025-03-12T16:49:23Z",
+      "indirect": true,
+      "go_version": "1.21",
+      "sum": "h1:nyqdV8q46KvTpZlsw66kWqwXRHdjIlJOhG6kxiV/9xI="
+    },
+    {
+      "path": "modernc.org/gc/v3",
+      "version": "v3.1.4",
+      "time": "2026-05-18T09:50:34Z",
+      "indirect": true,
+      "go_version": "1.23.0",
+      "sum": "h1:2g65LGVSmFQrXeITAw97x7hCRvZFcyE1uDP+7Vng7JI="
+    },
+    {
+      "path": "modernc.org/goabi0",
+      "version": "v0.2.0",
+      "time": "2025-07-02T15:46:44Z",
+      "indirect": true,
+      "go_version": "1.23.0",
+      "sum": "h1:HvEowk7LxcPd0eq6mVOAEMai46V+i7Jrj13t4AzuNks="
+    },
+    {
+      "path": "modernc.org/libc",
+      "version": "v1.74.1",
+      "time": "2026-07-08T13:46:53Z",
+      "indirect": true,
+      "go_version": "1.25.0",
+      "sum": "h1:bdR4VTKFMC4966QSNZ05XLGI/VwzVa2kTUX51Dm0riQ="
+    },
+    {
+      "path": "modernc.org/mathutil",
+      "version": "v1.7.1",
+      "time": "2024-12-26T12:13:25Z",
+      "indirect": true,
+      "go_version": "1.21",
+      "sum": "h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU="
+    },
+    {
+      "path": "modernc.org/memory",
+      "version": "v1.11.0",
+      "time": "2025-05-17T20:55:10Z",
+      "indirect": true,
+      "go_version": "1.23.0",
+      "sum": "h1:o4QC8aMQzmcwCK3t3Ux/ZHmwFPzE6hf2Y5LbkRs+hbI="
+    },
+    {
+      "path": "modernc.org/opt",
+      "version": "v0.2.0",
+      "time": "2026-03-24T16:14:02Z",
+      "indirect": true,
+      "go_version": "1.21",
+      "sum": "h1:tGyef5ApycA7FSEOMraay9SaTk5zmbx7Tu+cJs4QKZg="
+    },
+    {
+      "path": "modernc.org/sortutil",
+      "version": "v1.2.1",
+      "time": "2024-12-28T00:09:37Z",
+      "indirect": true,
+      "go_version": "1.21",
+      "sum": "h1:+xyoGf15mM3NMlPDnFqrteY07klSFxLElE2PVuWIJ7w="
+    },
+    {
+      "path": "modernc.org/sqlite",
+      "version": "v1.54.0",
+      "time": "2026-07-15T15:36:03Z",
+      "go_version": "1.25.0",
+      "sum": "h1:JCxR4qwkJvOaqAoYcgDoO25Nc+ROg6EJ2LfBVzdrgog="
+    },
+    {
+      "path": "modernc.org/strutil",
+      "version": "v1.2.1",
+      "time": "2024-12-27T20:23:31Z",
+      "indirect": true,
+      "go_version": "1.21",
+      "sum": "h1:UneZBkQA+DX2Rp35KcM69cSsNES9ly8mQWD71HKlOA0="
+    },
+    {
+      "path": "modernc.org/token",
+      "version": "v1.1.0",
+      "time": "2022-11-13T14:28:03Z",
+      "indirect": true,
+      "sum": "h1:Xl7Ap9dKaEs5kLoOQeQmPWevfnk/DM5qcLcYlA8ys6Y="
+    }
+  ],
+  "verification": {
+    "root_path_match": true,
+    "go_version_match": true,
+    "direct_match": true,
+    "gomod_indirect_covered": true,
+    "gomod_direct_count": 2,
+    "gomod_indirect_count": 9,
+    "golist_direct_count": 2,
+    "golist_indirect_count": 27
+  },
+  "env": {
+    "go_version": "go version go1.25.0 linux/amd64",
+    "go_env_go": "go1.25.0",
+    "command": "/usr/local/bin/go list -m -json all  (cwd: <src>; GOFLAGS=-mod=readonly; GOMODCACHE/GOCACHE=temp)"
+  }
+}
