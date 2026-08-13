@@ -44,4 +44,10 @@ Allowed documentation changes are this note and `docs/pm/PM02/README.md`. Do not
 
 ## Handoff
 
-The future caller chain is `C03-F03 DeleteNode(nodeID) -> C01-F09 NodeRepo.Delete(ctx,nodeID)`; this Worker supplies only the repository leaf. The repository does not choose Draft/Revision cascade/restrict/precheck policy and does not delete credentials. Final PR URL/state, pushed head, exact four-path audit, and PM fixed-head self-review will be appended after the documentation sync is pushed.
+The future caller chain is `C03-F03 DeleteNode(nodeID) -> C01-F09 NodeRepo.Delete(ctx,nodeID)`; this Worker supplies only the repository leaf. The repository does not choose Draft/Revision cascade/restrict/precheck policy and does not delete credentials.
+
+- PR: [#413](https://github.com/wcyws/xui/pull/413), Ready/open/non-draft/unmerged, `MERGEABLE`/`CLEAN`
+- accepted head: `a1bbbb4388b78ff281c757e792cf873720b12088`; local and `origin/pm02/c01-f09-node-repo-delete` match
+- exact changed paths: `docs/pm/PM02/README.md`, this Worker note, `internal/controller/store/nodes/delete.go`, and `internal/controller/store/nodes/delete_test.go`
+- PR contains `Closes #407` and `Refs #38`; no merge, issue close, or next Function was started.
+- self-review: implementation is limited to the existing Node repository seam, uses one injected TxRunner call and one parameterized delete for valid input, preserves concrete causes, keeps diagnostics opaque, and leaves DB/credential lifecycle and C03-F03 deletion policy to their owners.
