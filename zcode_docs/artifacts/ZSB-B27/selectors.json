@@ -1,0 +1,667 @@
+[
+  {
+    "col": 1,
+    "file": "src/styles.css",
+    "kind": "pseudo",
+    "line": 1,
+    "selector": ":root"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "universal",
+    "line": 17,
+    "selector": "*"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "type",
+    "line": 21,
+    "selector": "html"
+  },
+  {
+    "col": 6,
+    "file": "src/styles.css",
+    "kind": "type",
+    "line": 23,
+    "selector": "body"
+  },
+  {
+    "col": 6,
+    "file": "src/styles.css",
+    "kind": "id",
+    "line": 24,
+    "selector": "#root"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "type",
+    "line": 28,
+    "selector": "body"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "type",
+    "line": 36,
+    "selector": "a"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "type",
+    "line": 41,
+    "selector": "a:hover"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 44,
+    "selector": ".muted"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 48,
+    "selector": ".mono"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 52,
+    "selector": ".app"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 59,
+    "selector": ".app__sidebar"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 71,
+    "selector": ".app__brand"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 78,
+    "selector": ".app__nav"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 85,
+    "selector": ".app__nav-link"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 91,
+    "selector": ".app__nav-link:hover"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 96,
+    "selector": ".app__nav-link--active"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 101,
+    "selector": ".app__sidebar-footer"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 105,
+    "selector": ".app__main"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 111,
+    "selector": ".page"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 118,
+    "selector": ".page-header"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 124,
+    "selector": ".page-header__title"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 128,
+    "selector": ".page-header__subtitle"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 132,
+    "selector": ".panel"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 143,
+    "selector": ".panel__head"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 149,
+    "selector": ".panel__head h2"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 153,
+    "selector": ".panel__head h3"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 157,
+    "selector": ".panel__link"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 160,
+    "selector": ".stat-grid"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 167,
+    "selector": ".stat-card"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 173,
+    "selector": ".stat-card__value"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 177,
+    "selector": ".stat-card__label"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 184,
+    "selector": ".stat-card--good .stat-card__value"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 187,
+    "selector": ".stat-card--warn .stat-card__value"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 190,
+    "selector": ".stat-card--bad .stat-card__value"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 193,
+    "selector": ".pill"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 203,
+    "selector": ".pill--good"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 207,
+    "selector": ".pill--warn"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 211,
+    "selector": ".pill--bad"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 215,
+    "selector": ".node-table"
+  },
+  {
+    "col": 13,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 218,
+    "selector": ".config-table"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 226,
+    "selector": ".node-table th"
+  },
+  {
+    "col": 16,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 227,
+    "selector": ".node-table td"
+  },
+  {
+    "col": 16,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 228,
+    "selector": ".config-table th"
+  },
+  {
+    "col": 18,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 229,
+    "selector": ".config-table td"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 234,
+    "selector": ".node-table th"
+  },
+  {
+    "col": 16,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 235,
+    "selector": ".config-table th"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 242,
+    "selector": ".node-table tr:last-child td"
+  },
+  {
+    "col": 30,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 243,
+    "selector": ".config-table tr:last-child td"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 246,
+    "selector": ".link-button"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 253,
+    "selector": ".link-button:hover"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 257,
+    "selector": ".kv"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 265,
+    "selector": ".kv dt"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 268,
+    "selector": ".task-phases"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 273,
+    "selector": ".phase-list"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 281,
+    "selector": ".phase"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 287,
+    "selector": ".phase__dot"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 295,
+    "selector": ".phase--succeeded .phase__dot"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 299,
+    "selector": ".phase--running .phase__dot"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 304,
+    "selector": ".phase--failed .phase__dot"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 308,
+    "selector": ".phase--skipped .phase__dot"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 311,
+    "selector": ".phase__head"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 316,
+    "selector": ".phase__label"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 319,
+    "selector": ".phase__status"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 323,
+    "selector": ".phase__status--failed"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 326,
+    "selector": ".phase__status--running"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 329,
+    "selector": ".phase__status--succeeded"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 332,
+    "selector": ".phase__message"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 336,
+    "selector": ".phase__times"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 340,
+    "selector": ".task-grid"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 347,
+    "selector": ".task-card"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 356,
+    "selector": ".task-card__head"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 362,
+    "selector": ".task-card__kind"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 365,
+    "selector": ".task-card__target"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 369,
+    "selector": ".task-card__meta"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 376,
+    "selector": ".task-card__logs summary"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 380,
+    "selector": ".logs"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 394,
+    "selector": ".log"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 401,
+    "selector": ".log__seq"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 405,
+    "selector": ".log__time"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 408,
+    "selector": ".log__level"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 411,
+    "selector": ".log--info .log__level"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 414,
+    "selector": ".log--warn .log__level"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 417,
+    "selector": ".log--error"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 420,
+    "selector": ".log--error .log__level"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 423,
+    "selector": ".error-block"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 434,
+    "selector": ".error-block__title"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 438,
+    "selector": ".error-block__detail"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 442,
+    "selector": ".error-block__cause"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 445,
+    "selector": ".error-block__ref"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 450,
+    "selector": ".error-block__underlying pre"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 456,
+    "selector": ".error-list ul"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 465,
+    "selector": ".spinner"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 473,
+    "selector": ".spinner__dot"
+  },
+  {
+    "col": 2,
+    "file": "src/styles.css",
+    "kind": "class",
+    "line": 486,
+    "selector": ".empty-state"
+  }
+]

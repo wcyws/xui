@@ -1,0 +1,29 @@
+{
+  "animation_refs": 1,
+  "at_rule_count": 0,
+  "css_file_count": 1,
+  "css_files": [
+    "src/styles.css"
+  ],
+  "custom_property_def_count": 12,
+  "custom_property_use_count": 81,
+  "input_hashes": {
+    "src/styles.css": "884d93d3179e1461a88dae7412e2c106f216a13a35d939d01e2ae57aca825ee5"
+  },
+  "keyframe_count": 1,
+  "keyframe_names": [
+    "spin"
+  ],
+  "keyframe_stop_count": 1,
+  "note": "Fixed-rule CSS parse: comment-stripped (lines preserved), brace walker yields selectors / @keyframes / at-rules; declarations yield custom-property defs and var() uses; animation identifiers matching @keyframes names are keyframe refs. Parse is line/col aware. No visual/design judgment.",
+  "selector_count": 95,
+  "selectors_by_kind": {
+    "class": 87,
+    "id": 1,
+    "pseudo": 1,
+    "type": 5,
+    "universal": 1
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "undefined_custom_property_uses": []
+}

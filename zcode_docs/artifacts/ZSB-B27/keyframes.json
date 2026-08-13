@@ -1,0 +1,28 @@
+{
+  "animation_refs": [
+    {
+      "col": 1,
+      "file": "src/styles.css",
+      "keyframe": "spin",
+      "line": 480,
+      "resolved": true
+    }
+  ],
+  "keyframes": [
+    {
+      "col": 2,
+      "file": "src/styles.css",
+      "line": 481,
+      "name": "spin"
+    }
+  ],
+  "stops": [
+    {
+      "col": 18,
+      "file": "src/styles.css",
+      "keyframe": "spin",
+      "line": 482,
+      "stop": "to"
+    }
+  ]
+}
