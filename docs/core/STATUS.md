@@ -1,14 +1,23 @@
 # XUI 当前状态
 
 - 活动文档版本：v3.6 P0 架构裁决落地版
-- 更新时间：2026-08-11
+- 更新时间：2026-08-13
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service、PR #123 PM02 Update Credential HTTP handler、PR #156 PM02 DeleteCredential service、PR #162 PM02 Delete Credential HTTP handler、PR #166 PM00 BuildRouter、PR #173 PM00 BuildController、PR #179 PM02 NodeRepo.List 与 PR #185 PM03 SSH Dial 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
-- Role lifecycle：**GREEN / one Active Reviewer, no Active PM/Worker**。2026-08-11 live 正式 Session 为 Supervisor `019fefcb-b4c0-7001-bde2-bed28e975e65` 与本轮 C05-F02 Reviewer `019ff086-d9a9-72a0-bd73-3a2784620575`，均独立可见/可恢复且 `active`；正式总数 2。
+- Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
+  `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
+  `TestRepositoryGet` PASS（`0.043s`）。
+- Role lifecycle：**GREEN / one Active Reviewer, no Active PM/Worker**。当前 Supervisor 为
+  `019ff93c-7ba6-71f3-9b8a-3afa1a46153a`；已创建阶段性 Reviewer 核验 Zcode 五条
+  repository stacked chains，Session `019ff944-ab6a-7160-b846-a38fa249c3a5` 已独立可见、
+  可恢复、状态 `active`，且 root/HOME/cwd/worktree/baseline/GitHub 完全访问启动验收通过。
+  正式总数 2；无 Active PM/Worker。
 - Active PM：无。C05-F01 PM03 已完成 PR #185/#186、归档其 Worker并由 Supervisor归档。
-- Active Reviewer：C05-F02 dependency/ownership contract review，Session `019ff086-d9a9-72a0-bd73-3a2784620575`，Issue #188 / PR #189；只做 docs/catalog correction，Ready 后由 Supervisor gate/merge/archive，Reviewer不成为逐Function常设gate。
+- Active Reviewer：Zcode 五链 dependency/ownership/migration/merge-order review；只做全局边界与
+  审核批次判断，不实现或合并产品代码，Session
+  `019ff944-ab6a-7160-b846-a38fa249c3a5`。
 - Active Worker：无。C05-F01 Worker 已由 PM03归档，其worktree已回收。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与 `eb3c557920e4f686e68550f7567b78eca865d0a2` 继续作为历史证据保留，不代表Active/WIP；无证明不得删除。
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 

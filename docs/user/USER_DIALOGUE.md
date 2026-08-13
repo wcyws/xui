@@ -1011,3 +1011,20 @@ XUI 仍需维护自己的状态和恢复计划。
 用户对本次真实失效进一步冻结判定：Role 只有在正式 Session 列表中独立可见、可恢复且状态为 `active` 时才算 Active；worktree、dirty diff、进程、branch、Issue/PR 文本都不能替代。PM 创建 Worker 后必须自己完成启动验收并持久记录 exact task/session ID、模型/reasoning、完全访问、cwd/worktree 和 baseline；启动未 materialize、prompt conflict、`stopped` 或 `systemError` 都是启动失败。PM 等待 Worker 必须 bounded wait，timeout/错误后重查正式 Session 终态；停止或 conflict 时立即保全 worktree、停止创建新 Worker、更新 PM README/tracking 并向 Supervisor 返回 blocker。
 
 Supervisor 不得因 PM 未汇报而下沉接管 Worker。若 PM 本身未汇报且正式 PM Session 已停止或不可见，只能判定 PM 链失联，保全现状并恢复或替换 PM Session，再由 PM 处理 Worker。Reviewer 仍是阶段性全局角色，不成为每次 Role 启动 gate；本规则只用简明文档和 bounded wait 落实，不增加脚本硬 gate、轮询系统、审计专项或复杂治理。
+
+## 2026-08-13 Zcode 恢复、顺序与自动协作
+
+用户重新启用 Zcode 分流：Zcode 已承担部分纯代码、低复杂度工作并通过 GitHub 与
+`zcode_docs` 提交。Supervisor 必须先完成 Codex 自己尚未闭环的部分，再审核 Zcode
+提交；不能把两者混为同一条未经核验的完成链。
+
+用户要求把不重要、低推理但繁重或高 token 消耗的有效工作尽量拆出并行，且各切片不得
+互相形成虚假 gate。Supervisor 负责先核对 owned paths、schema/migration、共享 contract、
+直接依赖和 Git 生命周期；只有真实 provider/consumer 依赖才允许堆叠，无交集任务应从共同
+accepted base 独立推进。
+
+用户只与 Supervisor 交互，不应每次手工向 Zcode 转贴 prompt。双方采用 GitHub mailbox：
+Codex 用带状态标签的 Issue 发布 frozen task，Zcode 常驻轮询、claim、实现、自审并回写 PR/
+exact head/验证，Codex 从 review 队列取件、返回 finding 或合并。`zcode_docs` 仅作为 Zcode
+mailbox 分支上的工作镜像，不进入 `main`、不替代 `docs/README.md` 唯一入口。详细协议见
+`docs/core/ZCODE_COLLABORATION.md`。
