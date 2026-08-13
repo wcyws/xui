@@ -1,0 +1,14 @@
+{
+  "callee_functions": 332,
+  "caller_functions": 333,
+  "cross_pm_edges": 277,
+  "dangling_count": 0,
+  "dangling_ids": [],
+  "edge_rows": 648,
+  "inputs": {
+    "active_call_edges.csv": "3859b6c6063a9465e66b282b682640d8992fc79e7cfdc3eed9231621dfb26aaf",
+    "active_function_ownership.csv": "f8625ff43e34d3159b628c74368b00b3eb58bd49fc84cf8c1759fd748bfc0b2d"
+  },
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336",
+  "unique_pairs": 648
+}
