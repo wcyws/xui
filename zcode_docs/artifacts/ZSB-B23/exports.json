@@ -1,0 +1,993 @@
+{
+  "task": "ZSB-B23",
+  "kind": "web-exported-declaration-index",
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "input_scope": "export declarations in tracked web/** .ts/.tsx/.js/.jsx modules (parsed at source_base)",
+  "parser": {
+    "name": "comment-strip-statement-scan",
+    "runtime": "node dependency-free",
+    "supported_export_forms": [
+      "named_declaration: type, interface, enum, class, function, async_function, const, let, var (incl. multi-name and generator)",
+      "default: default, default_function, default_async_function, default_class",
+      "reexport: named_from, type_from, namespace_from (incl. type-only and `as` alias)",
+      "local_export_list: export { ... } (no from)"
+    ],
+    "notes": "comments stripped (length preserved); exports detected at line start; regex literals absent in base"
+  },
+  "counts": {
+    "total": 91,
+    "by_category": {
+      "named_declaration": 68,
+      "reexport": 22,
+      "default": 1
+    },
+    "by_kind": {
+      "interface": 21,
+      "const": 14,
+      "function": 25,
+      "type": 8,
+      "type_from": 8,
+      "named_from": 14,
+      "default": 1
+    }
+  },
+  "exports": [
+    {
+      "file": "web/src/api/ApiClient.ts",
+      "line": 27,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "TaskObserver"
+    },
+    {
+      "file": "web/src/api/ApiClient.ts",
+      "line": 34,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "ApiClient"
+    },
+    {
+      "file": "web/src/api/ApiClient.ts",
+      "line": 56,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "isOk",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/ApiClient.ts",
+      "line": 57,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "isErr",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/context.tsx",
+      "line": 15,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "ApiProviderProps"
+    },
+    {
+      "file": "web/src/api/context.tsx",
+      "line": 24,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "ApiProvider"
+    },
+    {
+      "file": "web/src/api/context.tsx",
+      "line": 29,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "useApiClient"
+    },
+    {
+      "file": "web/src/api/errors.ts",
+      "line": 11,
+      "category": "named_declaration",
+      "kind": "type",
+      "name": "ApiErrorPhase",
+      "type_only": true
+    },
+    {
+      "file": "web/src/api/errors.ts",
+      "line": 19,
+      "category": "named_declaration",
+      "kind": "type",
+      "name": "ApiErrorCause",
+      "type_only": true
+    },
+    {
+      "file": "web/src/api/errors.ts",
+      "line": 29,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "ApiError"
+    },
+    {
+      "file": "web/src/api/errors.ts",
+      "line": 41,
+      "category": "named_declaration",
+      "kind": "type",
+      "name": "Result",
+      "type_only": true
+    },
+    {
+      "file": "web/src/api/errors.ts",
+      "line": 46,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "ok",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/errors.ts",
+      "line": 48,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "err",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 5,
+      "category": "reexport",
+      "kind": "type_from",
+      "from": "./ApiClient",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiClient",
+          "exported_name": "ApiClient",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskObserver",
+          "exported_name": "TaskObserver",
+          "type_only": true
+        }
+      ]
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 9,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./ApiClient",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "isOk",
+          "exported_name": "isOk",
+          "type_only": false
+        },
+        {
+          "source_name": "isErr",
+          "exported_name": "isErr",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 10,
+      "category": "reexport",
+      "kind": "type_from",
+      "from": "./errors",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiError",
+          "exported_name": "ApiError",
+          "type_only": true
+        },
+        {
+          "source_name": "ApiErrorCause",
+          "exported_name": "ApiErrorCause",
+          "type_only": true
+        },
+        {
+          "source_name": "ApiErrorPhase",
+          "exported_name": "ApiErrorPhase",
+          "type_only": true
+        },
+        {
+          "source_name": "Result",
+          "exported_name": "Result",
+          "type_only": true
+        }
+      ]
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 16,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./errors",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "err",
+          "exported_name": "err",
+          "type_only": false
+        },
+        {
+          "source_name": "ok",
+          "exported_name": "ok",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 17,
+      "category": "reexport",
+      "kind": "type_from",
+      "from": "./types",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "DashboardSummary",
+          "exported_name": "DashboardSummary",
+          "type_only": true
+        },
+        {
+          "source_name": "InboundSummary",
+          "exported_name": "InboundSummary",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeDetail",
+          "exported_name": "NodeDetail",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeHealth",
+          "exported_name": "NodeHealth",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeSummary",
+          "exported_name": "NodeSummary",
+          "type_only": true
+        },
+        {
+          "source_name": "OutboundSummary",
+          "exported_name": "OutboundSummary",
+          "type_only": true
+        },
+        {
+          "source_name": "Task",
+          "exported_name": "Task",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskKind",
+          "exported_name": "TaskKind",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskLogEntry",
+          "exported_name": "TaskLogEntry",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskPhase",
+          "exported_name": "TaskPhase",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskPhaseStatus",
+          "exported_name": "TaskPhaseStatus",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskState",
+          "exported_name": "TaskState",
+          "type_only": true
+        },
+        {
+          "source_name": "XrayConfigSnapshot",
+          "exported_name": "XrayConfigSnapshot",
+          "type_only": true
+        }
+      ]
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 32,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./mockApiClient",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "mockApiClient",
+          "exported_name": "mockApiClient",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 33,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./context",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "ApiProvider",
+          "exported_name": "ApiProvider",
+          "type_only": false
+        },
+        {
+          "source_name": "useApiClient",
+          "exported_name": "useApiClient",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/api/mockApiClient.ts",
+      "line": 273,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "mockApiClient",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 18,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "MOCK_NOW",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 20,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "mockNodes",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 59,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "mockNodeDetails",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 77,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "mockXrayConfigs",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 129,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "mockRunningTask",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 164,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "mockSucceededTask",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 206,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "mockFailedTask",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 241,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "mockTasks",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 243,
+      "category": "named_declaration",
+      "kind": "const",
+      "name": "mockDashboardSummary",
+      "destructuring": false
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 15,
+      "category": "named_declaration",
+      "kind": "type",
+      "name": "TaskPhaseStatus",
+      "type_only": true
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 22,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "TaskPhase"
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 37,
+      "category": "named_declaration",
+      "kind": "type",
+      "name": "TaskKind",
+      "type_only": true
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 45,
+      "category": "named_declaration",
+      "kind": "type",
+      "name": "TaskState",
+      "type_only": true
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 47,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "TaskLogEntry"
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 56,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "Task"
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 71,
+      "category": "named_declaration",
+      "kind": "type",
+      "name": "NodeHealth",
+      "type_only": true
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 73,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "NodeSummary"
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 91,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "NodeDetail"
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 98,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "InboundSummary"
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 109,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "OutboundSummary"
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 120,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "XrayConfigSnapshot"
+    },
+    {
+      "file": "web/src/api/types.ts",
+      "line": 134,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "DashboardSummary"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 32,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "App"
+    },
+    {
+      "file": "web/src/AppShell.tsx",
+      "line": 26,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "AppShell"
+    },
+    {
+      "file": "web/src/components/Common.tsx",
+      "line": 5,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "Spinner"
+    },
+    {
+      "file": "web/src/components/Common.tsx",
+      "line": 14,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "EmptyState"
+    },
+    {
+      "file": "web/src/components/Common.tsx",
+      "line": 18,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "PageHeader"
+    },
+    {
+      "file": "web/src/components/Common.tsx",
+      "line": 38,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "Pill"
+    },
+    {
+      "file": "web/src/components/Errors.tsx",
+      "line": 30,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "ErrorBlockProps"
+    },
+    {
+      "file": "web/src/components/Errors.tsx",
+      "line": 36,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "ErrorBlock"
+    },
+    {
+      "file": "web/src/components/Errors.tsx",
+      "line": 57,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "ErrorListProps"
+    },
+    {
+      "file": "web/src/components/Errors.tsx",
+      "line": 62,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "ErrorList"
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 1,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./Errors",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "ErrorBlock",
+          "exported_name": "ErrorBlock",
+          "type_only": false
+        },
+        {
+          "source_name": "ErrorList",
+          "exported_name": "ErrorList",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 2,
+      "category": "reexport",
+      "kind": "type_from",
+      "from": "./Errors",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ErrorBlockProps",
+          "exported_name": "ErrorBlockProps",
+          "type_only": true
+        },
+        {
+          "source_name": "ErrorListProps",
+          "exported_name": "ErrorListProps",
+          "type_only": true
+        }
+      ]
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 3,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./Logs",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "Logs",
+          "exported_name": "Logs",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 4,
+      "category": "reexport",
+      "kind": "type_from",
+      "from": "./Logs",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "LogsProps",
+          "exported_name": "LogsProps",
+          "type_only": true
+        }
+      ]
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 5,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./TaskPhases",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "TaskPhases",
+          "exported_name": "TaskPhases",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 6,
+      "category": "reexport",
+      "kind": "type_from",
+      "from": "./TaskPhases",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "TaskPhasesProps",
+          "exported_name": "TaskPhasesProps",
+          "type_only": true
+        }
+      ]
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 7,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./TaskCard",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "TaskCard",
+          "exported_name": "TaskCard",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 8,
+      "category": "reexport",
+      "kind": "type_from",
+      "from": "./TaskCard",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "TaskCardProps",
+          "exported_name": "TaskCardProps",
+          "type_only": true
+        }
+      ]
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 9,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./Common",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "EmptyState",
+          "exported_name": "EmptyState",
+          "type_only": false
+        },
+        {
+          "source_name": "PageHeader",
+          "exported_name": "PageHeader",
+          "type_only": false
+        },
+        {
+          "source_name": "Pill",
+          "exported_name": "Pill",
+          "type_only": false
+        },
+        {
+          "source_name": "Spinner",
+          "exported_name": "Spinner",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/components/Logs.tsx",
+      "line": 15,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "LogsProps"
+    },
+    {
+      "file": "web/src/components/Logs.tsx",
+      "line": 22,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "Logs"
+    },
+    {
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 26,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "TaskCardProps"
+    },
+    {
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 32,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "TaskCard"
+    },
+    {
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 40,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "TaskPhasesProps"
+    },
+    {
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 44,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "TaskPhases"
+    },
+    {
+      "file": "web/src/hooks/useApiData.ts",
+      "line": 16,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "useDashboardSummary"
+    },
+    {
+      "file": "web/src/hooks/useApiData.ts",
+      "line": 21,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "useNodes"
+    },
+    {
+      "file": "web/src/hooks/useApiData.ts",
+      "line": 26,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "useNode"
+    },
+    {
+      "file": "web/src/hooks/useApiData.ts",
+      "line": 40,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "useXrayConfig"
+    },
+    {
+      "file": "web/src/hooks/useApiData.ts",
+      "line": 52,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "useTasks"
+    },
+    {
+      "file": "web/src/hooks/useAsync.ts",
+      "line": 11,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "AsyncState"
+    },
+    {
+      "file": "web/src/hooks/useAsync.ts",
+      "line": 17,
+      "category": "named_declaration",
+      "kind": "type",
+      "name": "AsyncFetcher",
+      "type_only": true
+    },
+    {
+      "file": "web/src/hooks/useAsync.ts",
+      "line": 24,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "useAsync"
+    },
+    {
+      "file": "web/src/hooks/useWatchTask.ts",
+      "line": 10,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "WatchTaskState"
+    },
+    {
+      "file": "web/src/hooks/useWatchTask.ts",
+      "line": 16,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "useWatchTask"
+    },
+    {
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 20,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "DashboardPage"
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 1,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./DashboardPage",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "DashboardPage",
+          "exported_name": "DashboardPage",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 2,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./NodesPage",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "NodesPage",
+          "exported_name": "NodesPage",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 3,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./XrayPage",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "XrayPage",
+          "exported_name": "XrayPage",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 4,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./NotFoundPage",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "NotFoundPage",
+          "exported_name": "NotFoundPage",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 5,
+      "category": "reexport",
+      "kind": "named_from",
+      "from": "./PlaceholderPage",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "PlaceholderPage",
+          "exported_name": "PlaceholderPage",
+          "type_only": false
+        }
+      ]
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 6,
+      "category": "reexport",
+      "kind": "type_from",
+      "from": "./PlaceholderPage",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "PlaceholderPageProps",
+          "exported_name": "PlaceholderPageProps",
+          "type_only": true
+        }
+      ]
+    },
+    {
+      "file": "web/src/pages/NodesPage.tsx",
+      "line": 17,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "NodesPage"
+    },
+    {
+      "file": "web/src/pages/NotFoundPage.tsx",
+      "line": 8,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "NotFoundPage"
+    },
+    {
+      "file": "web/src/pages/PlaceholderPage.tsx",
+      "line": 9,
+      "category": "named_declaration",
+      "kind": "interface",
+      "name": "PlaceholderPageProps"
+    },
+    {
+      "file": "web/src/pages/PlaceholderPage.tsx",
+      "line": 15,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "PlaceholderPage"
+    },
+    {
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 20,
+      "category": "named_declaration",
+      "kind": "function",
+      "name": "XrayPage"
+    },
+    {
+      "file": "web/vite.config.ts",
+      "line": 5,
+      "category": "default",
+      "kind": "default",
+      "name": null,
+      "expr_hint": "defineConfig"
+    }
+  ],
+  "parse_failures": []
+}
