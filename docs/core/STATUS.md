@@ -9,18 +9,17 @@
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
   `TestRepositoryGet` PASS（`0.043s`）。
-- Role lifecycle：**GREEN / one Active Reviewer + one Active PM; no accepted Active Worker yet**。
+- Role lifecycle：**GREEN / one Active PM; no Active Reviewer and no accepted Active Worker yet**。
   当前 Supervisor 为 `019ff93c-7ba6-71f3-9b8a-3afa1a46153a`。C05-F02 Reviewer Session
   `019ff952-2602-7110-a613-488667159ae8` 已完成、PR #267 已合入并归档。Zcode sidecar backlog
   Reviewer Session `019ff9c8-1913-74c2-b20d-7cfe2c56a364` 与 C05-F03 PM03 Session
   `019ff9c9-39a8-7d50-99b9-e206fb92468a` 均独立可见、可恢复、状态 `active`，且 root/HOME/
-  独立 worktree/main baseline/GitHub 完全访问启动验收通过。正式活动总数 3。
+  独立 worktree/main baseline/GitHub 完全访问启动验收通过。Zcode sidecar backlog Reviewer
+  Session `019ff9c8-1913-74c2-b20d-7cfe2c56a364` 已完成并待归档。正式活动总数 2。
 - Active PM：PM03 C05-F03 `CloseConnection(nodeID)`，Session
   `019ff9c9-39a8-7d50-99b9-e206fb92468a`；尚未返回正式 Worker startup receipt，因此当前不把
   任何 Worker 计为 Active。该主线不读取、不依赖、不等待 Zcode。
-- Active Reviewer：Zcode 大批量非 critical-path sidecar backlog 规划，Session
-  `019ff9c8-1913-74c2-b20d-7cfe2c56a364`；只写 Reviewer 候选池与 readiness/隔离结论，不实现
-  产品代码、不创建 Zcode 任务，不接触 PM03 worktree。
+- Active Reviewer：无。
 - Active Worker：无。C05-F01 Worker 已由 PM03归档，其worktree已回收。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与 `eb3c557920e4f686e68550f7567b78eca865d0a2` 继续作为历史证据保留，不代表Active/WIP；无证明不得删除。
 - Zcode lifecycle：当前未启动且不应与 Codex 同时运行。GitHub mailbox control 为 Issue #260；
   常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。后续由 Codex 准备 frozen batch，用户
@@ -34,6 +33,10 @@
   live self-check，因此状态为 **RUNTIME UNVERIFIED**，不是 READY。首次新批次先收敛最小
   `zcode_docs` 并完成 readiness receipt；未通过不得 claim。Supervisor 正在准备不少于 12 个
   候选的大批量 sidecar backlog，分为立即批次与随主线解锁 reserve，且不阻塞 Codex 主线。
+- Zcode backlog review 已完成：12 项立即 sidecar 候选 + 7 项 Reserve，另由 Supervisor 增加
+  A00 最小化 `zcode_docs` 空间。常态库存目标为每批约 8–15 项；每次 Codex 主线合入后重新检查
+  Reserve unlock condition 并补充，但没有合格任务时不得为凑数量制造 busywork。详细候选见
+  `core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md`。
 - Zcode intake review：PM11 #237→#245 为 repository-slice PASS；PM04 #195→#225、PM17
   #197→#215、PM15 #227→#235、PM12 #247→#259 为 RED，具体 finding 见
   `core/REVIEW_2026-08-13_ZCODE_STACKS.md`。五链 clean 合成后的 `go test -count=1 ./...`、

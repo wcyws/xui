@@ -105,6 +105,10 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
   ready；每批启动必须重新验模型、root/HOME、独立 worktree、baseline、GitHub auth、runtime
   与红线。Supervisor 应准备足量非关键 sidecar backlog，并随主线推进补充 reserve，但不能为
   凑数量制造无价值任务或把任何前置交给 Zcode。
+- Zcode sidecar 常态采用“大批次 + Reserve”：每次启动前尽量准备 8–15 项真实、有复用价值、
+  路径互斥的 ready 工作；每轮 Codex 主线合入后检查 Reserve 解锁条件并持续补充。库存目标不是
+  硬 gate，没有合格任务时允许不足，禁止制造 busywork。当前 Reviewer 已筛出 12 项立即候选和
+  7 项 Reserve，另有 A00 用于收敛最小 zcode_docs 空间。
 - Codex 侧仍使用正式 Role 链：Supervisor 新建 Reviewer/PM Session，PM 新建 Worker Session；
   Reviewer 只评审，PM/Worker 负责实现和修复，Supervisor 负责证据核验、合并与全局调度。
 - Supervisor 负责分支生命周期而不是逐行代码工作：一任务一分支一 PR，纯评审直接写目标 PR；每批并发任务前后检查孤儿分支，PR 合并/关闭后同轮回收远端 head、干净 worktree 和本地分支。脏 worktree 禁止强删，记录负责人和处理条件。
