@@ -70,7 +70,7 @@ C14-F02 patch/set/clear/kind-switch；C14-F04..F09；C15/C16/C17；PM05 IR；sec
 - Changed paths：`internal/xraymodel/transport/validation.go`、`internal/xraymodel/transport/validation_test.go`、`docs/pm/PM06/README.md`、本 Worker note；未触及其他路径。
 - Focused proof：`go test -count=1 ./internal/xraymodel/transport` PASS；touched Go `gofmt -l` 无输出；`git diff --check` 无输出。
 - Terminal PM fixed-head review：在 `8dc8b40515414cf511d4de59a0c549f28cc1c463`，Standards 0 findings、Spec 0 findings；旧 fixed head 的 2 个 P2 documentation findings 均已修复；product code/tests unchanged。该结论由 PM 提供，不是 Worker 自审替代。
-- Fresh compatibility：本轮 fresh `git fetch origin` 后 live `origin/main@02890a4d08721ce7aa4ccb42d940522c26b31ac2`；当前分支/PR head `8dc8b40515414cf511d4de59a0c549f28cc1c463` 与新 main 兼容，PR live state 为 `CLEAN / MERGEABLE`。
+- Fresh compatibility：本轮 fresh `git fetch origin` 后 live `origin/main@02890a4d08721ce7aa4ccb42d940522c26b31ac2`；reviewed head `8dc8b40515414cf511d4de59a0c549f28cc1c463` 及其后续 docs-only evidence sync 与新 main 兼容，PR live state 为 `CLEAN / MERGEABLE`。
 - Spec proof：PM terminal fixed-head review 为 0 findings；所有 C14-F01 constructor results clean；结构 findings、精确 XHTTP mode 集合、Hysteria 版本/timeout 边界、code/path 排序均有 focused tests。
 - Provider/callers：`Kind` / `Config` 与五个 settings arms/defaults 来自 C14-F01；C14-F04、F05、F06、F07、F08 是唯一声明的 direct callers；本实现没有 product direct callee、没有 renderer/IR/外部副作用。
 - Lifecycle：`ValidateTransport` 是纯内存、只读输入、返回稳定 `ValidationReport`；Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 在唯一分支完成，无 replacement session/branch；PM Session `019ffb7b-b057-7e43-bd17-9e9e55610e5b`。
