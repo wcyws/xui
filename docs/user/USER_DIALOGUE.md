@@ -1040,3 +1040,12 @@ sidecar 工作；即使 Zcode 不启动、不完成或不返回，Codex 仍必�
 migration/composition、共享 contract、production provider、架构裁决、主链 consumer 前置和任何
 会解锁 Codex 下一步的任务都不得投给 Zcode。现有 Zcode 提交照常审核，但不得把历史分配方式
 扩张为未来规则。
+
+用户补充要求 Zcode 仍应有自己的隔离工作空间，并要求 Supervisor 明确验证 Zcode 环境是否
+ready、是否遵守红线；同时希望每次给 Zcode 准备足够大的批次，后续随 Codex 进度持续补充，
+避免少量任务很快耗尽。执行解释：保留 Zcode 自己的 `zcode/docs-mirror` mailbox 分支，但把
+`zcode_docs` 从整套 `docs` 镜像收敛为章程、readiness、批次索引和回执的最小空间；产品事实
+始终链接 `main/docs`。Zcode 离线时不得声称 runtime ready，每次批次启动先验模型、权限、
+用户/HOME、cwd/worktree、baseline、GitHub auth、runtime 与红线，失败不 claim。Supervisor
+维护大批量可立即投放池和随主线进度解锁的 reserve 池，但所有任务继续满足非 critical-path、
+非前置、非 gating 红线，不为填满批次制造无价值工作。
