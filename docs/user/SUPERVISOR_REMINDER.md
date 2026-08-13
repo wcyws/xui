@@ -63,8 +63,10 @@ focused `go test -count=1 ./internal/controller/sshtransport` PASS。Zcode 已�
 （PM04、PM17、PM15、PM11、PM12，共 33 个 Function PR），全部仍待 Codex 审核，不算已完成
 能力。PR #193 复制整套 `docs/` 会形成第二入口，禁止直接合并；`zcode_docs` 只留在 mailbox
 分支，自动交互按 `core/ZCODE_COLLABORATION.md` 执行。新 Supervisor 已完成 live 移交验收并
-判定 GREEN；PM06 C14-F01 产品 PR #300 与 closeout PR #301 已合入，merged-main focused
-transport test PASS；PM06/Worker 已归档回收，当前无 Active Reviewer/PM/Worker。C05-F02 仍受 concrete
+判定 GREEN；PM06 C14-F01 产品 PR #300/#301 与 C15-F06 产品/closeout PR #306/#307 已合入，
+对应 merged-main focused transport/security tests PASS；全部 PM06/Worker Session 已归档回收，
+当前无 Active Reviewer/PM/Worker。当前 Supervisor 已因上下文压缩进入 HANDOFF FREEZE，不再启动
+新任务，等待用户创建下一正式 Supervisor。C05-F02 仍受 concrete
 host-key trust 与 pool/context/lifecycle 合同阻塞，C22-F02/F01、NodeSnapshot DAG、C00-F05
 与用户可访问 REST/process 仍未闭环。
 
