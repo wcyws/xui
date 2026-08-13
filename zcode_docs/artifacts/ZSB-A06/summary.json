@@ -1,0 +1,40 @@
+{
+  "by_kind": {
+    "external": 211,
+    "relative": 64
+  },
+  "link_count": 275,
+  "missing_relative_targets": 1,
+  "note": "Relative targets resolved against the extracted docs tree; anchor fragment validity is not checked. Reference-style [text][ref] links are out of scope.",
+  "scanned_md_count": 132,
+  "scanned_md_list_sha256": "fcfec44ff52b30fb12f40e46fbc19c3396bbb729d757ab0e6e2510e64b4dce8c",
+  "selftest": {
+    "expected_present": [
+      "#some-section",
+      "/abs/path.md",
+      "README.md",
+      "foo(bar).md",
+      "https://example.com/page",
+      "img/example.png",
+      "nope/missing.md"
+    ],
+    "extracted": [
+      "#some-section",
+      "/abs/path.md",
+      "README.md",
+      "foo(bar).md",
+      "https://example.com/page",
+      "img/example.png",
+      "nope/missing.md"
+    ],
+    "forbidden_absent": [
+      "fake-fenced.md",
+      "fake-inline.md",
+      "fake-inline2.md"
+    ],
+    "forbidden_clean": true,
+    "pass": true,
+    "present_match": true
+  },
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336"
+}
