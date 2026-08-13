@@ -1,0 +1,4097 @@
+[
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "SchemaVersionV1",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 15,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "Slot",
+    "kind": "type",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "SlotA",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 27,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "SlotB",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 29,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "String",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 33,
+    "is_method": true,
+    "receiver": "Slot"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "Kind",
+    "kind": "type",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 42,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "KindXrayConfig",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 47,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "KindTrafficPolicy",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 50,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "MediaTypeXrayConfig",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 57,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "MediaTypeTrafficPolicy",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 59,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "Manifest",
+    "kind": "type",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 69,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "ComponentDescriptor",
+    "kind": "type",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 92,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "Bundle",
+    "kind": "type",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 135,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "NewBundle",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 143,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "Manifest",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 150,
+    "is_method": true,
+    "receiver": "Bundle"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "AddComponent",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 161,
+    "is_method": true,
+    "receiver": "Bundle"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "Components",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 190,
+    "is_method": true,
+    "receiver": "Bundle"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "XrayJSON",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 198,
+    "is_method": true,
+    "receiver": "Bundle"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "TrafficPolicy",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 208,
+    "is_method": true,
+    "receiver": "Bundle"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "MarshalJSON",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 227,
+    "is_method": true,
+    "receiver": "Bundle"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "UnmarshalJSON",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 240,
+    "is_method": true,
+    "receiver": "Bundle"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StageName",
+    "kind": "type",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 259,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StageValidate",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 263,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StageExtract",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 265,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StageApplyPolicy",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 267,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StageStageSlot",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 269,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StageSwitch",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 271,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StageRecord",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 273,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "Status",
+    "kind": "type",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 277,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StatusPending",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 281,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StatusRunning",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 283,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StatusSucceeded",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 285,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StatusFailed",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 287,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StatusSkipped",
+    "kind": "const",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 289,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "StageResult",
+    "kind": "type",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 293,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "ApplyResult",
+    "kind": "type",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 307,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/bundle",
+    "name": "AddStage",
+    "kind": "func",
+    "file": "internal/contracts/bundle/bundle.go",
+    "line": 320,
+    "is_method": true,
+    "receiver": "ApplyResult"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "Code",
+    "kind": "type",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 22,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "CodeInternal",
+    "kind": "const",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 30,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "CodeNotFound",
+    "kind": "const",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 32,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "CodeInvalid",
+    "kind": "const",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 34,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "CodeConflict",
+    "kind": "const",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 36,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "CodeUnavailable",
+    "kind": "const",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "String",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 43,
+    "is_method": true,
+    "receiver": "Code"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "ErrInternal",
+    "kind": "var",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 55,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "ErrNotFound",
+    "kind": "var",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 57,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "ErrInvalid",
+    "kind": "var",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 59,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "ErrConflict",
+    "kind": "var",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 61,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "ErrUnavailable",
+    "kind": "var",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 63,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "DomainError",
+    "kind": "type",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 87,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "KeyValue",
+    "kind": "type",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 104,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "Error",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 113,
+    "is_method": true,
+    "receiver": "DomainError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "Unwrap",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 146,
+    "is_method": true,
+    "receiver": "DomainError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "Is",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 161,
+    "is_method": true,
+    "receiver": "DomainError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "WithOp",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 175,
+    "is_method": true,
+    "receiver": "DomainError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "WithContext",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 187,
+    "is_method": true,
+    "receiver": "DomainError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "WithWrap",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 200,
+    "is_method": true,
+    "receiver": "DomainError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "New",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 216,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "Errorf",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 229,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "Wrap",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 237,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "NotFound",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 257,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "Invalid",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 265,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "Conflict",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 273,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "Unavailable",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 281,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/errors",
+    "name": "CodeOf",
+    "kind": "func",
+    "file": "internal/contracts/errors/errors.go",
+    "line": 290,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Result",
+    "kind": "type",
+    "file": "internal/contracts/result/result.go",
+    "line": 22,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Ok",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 29,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Success",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 34,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Err",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Failure",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 44,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "From",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 49,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "IsOk",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 57,
+    "is_method": true,
+    "receiver": "Result"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "IsErr",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 60,
+    "is_method": true,
+    "receiver": "Result"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Value",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 64,
+    "is_method": true,
+    "receiver": "Result"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Err",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 70,
+    "is_method": true,
+    "receiver": "Result"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Get",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 82,
+    "is_method": true,
+    "receiver": "Result"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "MustGet",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 89,
+    "is_method": true,
+    "receiver": "Result"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Into",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 98,
+    "is_method": true,
+    "receiver": "Result"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "Map",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 108,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "MapErr",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 118,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/contracts/result",
+    "name": "AndThen",
+    "kind": "func",
+    "file": "internal/contracts/result/result.go",
+    "line": 128,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "EventAppBuildComponent",
+    "kind": "const",
+    "file": "internal/controller/app/controller.go",
+    "line": 22,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "CodeAppBuildFailed",
+    "kind": "const",
+    "file": "internal/controller/app/controller.go",
+    "line": 24,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "HTTPServer",
+    "kind": "type",
+    "file": "internal/controller/app/controller.go",
+    "line": 29,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "NodePollingScheduler",
+    "kind": "type",
+    "file": "internal/controller/app/controller.go",
+    "line": 35,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "Dependencies",
+    "kind": "type",
+    "file": "internal/controller/app/controller.go",
+    "line": 41,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "Controller",
+    "kind": "type",
+    "file": "internal/controller/app/controller.go",
+    "line": 52,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "BuildController",
+    "kind": "func",
+    "file": "internal/controller/app/controller.go",
+    "line": 62,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "EventAppDBOpen",
+    "kind": "const",
+    "file": "internal/controller/app/database.go",
+    "line": 22,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "CodeDBOpenFailed",
+    "kind": "const",
+    "file": "internal/controller/app/database.go",
+    "line": 25,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "ControllerConfig",
+    "kind": "type",
+    "file": "internal/controller/app/database.go",
+    "line": 30,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "OpenControllerDB",
+    "kind": "func",
+    "file": "internal/controller/app/database.go",
+    "line": 37,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "EventAppDBMigrationStart",
+    "kind": "const",
+    "file": "internal/controller/app/migrations.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "EventAppDBMigrationDone",
+    "kind": "const",
+    "file": "internal/controller/app/migrations.go",
+    "line": 19,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/app",
+    "name": "RunControllerMigrations",
+    "kind": "func",
+    "file": "internal/controller/app/migrations.go",
+    "line": 26,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CodeSecretCodecInvalidKey",
+    "kind": "const",
+    "file": "internal/controller/credentials/codec.go",
+    "line": 21,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CodeSecretEncode",
+    "kind": "const",
+    "file": "internal/controller/credentials/codec.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CodeSecretDecode",
+    "kind": "const",
+    "file": "internal/controller/credentials/codec.go",
+    "line": 26,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "SecretCodec",
+    "kind": "type",
+    "file": "internal/controller/credentials/codec.go",
+    "line": 31,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "NewSecretCodec",
+    "kind": "func",
+    "file": "internal/controller/credentials/codec.go",
+    "line": 38,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "Encode",
+    "kind": "func",
+    "file": "internal/controller/credentials/codec.go",
+    "line": 69,
+    "is_method": true,
+    "receiver": "SecretCodec"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "Decode",
+    "kind": "func",
+    "file": "internal/controller/credentials/codec.go",
+    "line": 104,
+    "is_method": true,
+    "receiver": "SecretCodec"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "EventCredentialCreate",
+    "kind": "const",
+    "file": "internal/controller/credentials/create.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CreateCredentialInput",
+    "kind": "type",
+    "file": "internal/controller/credentials/create.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialCreatorRepository",
+    "kind": "type",
+    "file": "internal/controller/credentials/create.go",
+    "line": 33,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialCreator",
+    "kind": "type",
+    "file": "internal/controller/credentials/create.go",
+    "line": 46,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "NewCredentialCreator",
+    "kind": "func",
+    "file": "internal/controller/credentials/create.go",
+    "line": 55,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CreateCredential",
+    "kind": "func",
+    "file": "internal/controller/credentials/create.go",
+    "line": 66,
+    "is_method": true,
+    "receiver": "CredentialCreator"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "Error",
+    "kind": "func",
+    "file": "internal/controller/credentials/create.go",
+    "line": 146,
+    "is_method": true,
+    "receiver": "credentialCreateCause"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "Unwrap",
+    "kind": "func",
+    "file": "internal/controller/credentials/create.go",
+    "line": 150,
+    "is_method": true,
+    "receiver": "credentialCreateCause"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "EventCredentialDelete",
+    "kind": "const",
+    "file": "internal/controller/credentials/delete.go",
+    "line": 11,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CodeCredentialInUse",
+    "kind": "const",
+    "file": "internal/controller/credentials/delete.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "DeleteReport",
+    "kind": "type",
+    "file": "internal/controller/credentials/delete.go",
+    "line": 20,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialDeleterRepository",
+    "kind": "type",
+    "file": "internal/controller/credentials/delete.go",
+    "line": 26,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialDeleter",
+    "kind": "type",
+    "file": "internal/controller/credentials/delete.go",
+    "line": 32,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "NewCredentialDeleter",
+    "kind": "func",
+    "file": "internal/controller/credentials/delete.go",
+    "line": 38,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "DeleteCredential",
+    "kind": "func",
+    "file": "internal/controller/credentials/delete.go",
+    "line": 46,
+    "is_method": true,
+    "receiver": "CredentialDeleter"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "EventCredentialList",
+    "kind": "const",
+    "file": "internal/controller/credentials/list.go",
+    "line": 12,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialLister",
+    "kind": "type",
+    "file": "internal/controller/credentials/list.go",
+    "line": 19,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialListReader",
+    "kind": "type",
+    "file": "internal/controller/credentials/list.go",
+    "line": 26,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "NewCredentialListReader",
+    "kind": "func",
+    "file": "internal/controller/credentials/list.go",
+    "line": 33,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "ListCredentials",
+    "kind": "func",
+    "file": "internal/controller/credentials/list.go",
+    "line": 40,
+    "is_method": true,
+    "receiver": "CredentialListReader"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "EventCredentialGet",
+    "kind": "const",
+    "file": "internal/controller/credentials/reader.go",
+    "line": 12,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialReader",
+    "kind": "type",
+    "file": "internal/controller/credentials/reader.go",
+    "line": 19,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "NewCredentialReader",
+    "kind": "func",
+    "file": "internal/controller/credentials/reader.go",
+    "line": 26,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "GetCredential",
+    "kind": "func",
+    "file": "internal/controller/credentials/reader.go",
+    "line": 33,
+    "is_method": true,
+    "receiver": "CredentialReader"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "EventCredentialAuthResolve",
+    "kind": "const",
+    "file": "internal/controller/credentials/resolve_auth.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CodeAuthMaterialInvalid",
+    "kind": "const",
+    "file": "internal/controller/credentials/resolve_auth.go",
+    "line": 17,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialGetter",
+    "kind": "type",
+    "file": "internal/controller/credentials/resolve_auth.go",
+    "line": 25,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "AuthResolver",
+    "kind": "type",
+    "file": "internal/controller/credentials/resolve_auth.go",
+    "line": 32,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "NewAuthResolver",
+    "kind": "func",
+    "file": "internal/controller/credentials/resolve_auth.go",
+    "line": 40,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "ResolveAuth",
+    "kind": "func",
+    "file": "internal/controller/credentials/resolve_auth.go",
+    "line": 49,
+    "is_method": true,
+    "receiver": "AuthResolver"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialKind",
+    "kind": "type",
+    "file": "internal/controller/credentials/types.go",
+    "line": 7,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialKindPassword",
+    "kind": "const",
+    "file": "internal/controller/credentials/types.go",
+    "line": 10,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialKindPrivateKey",
+    "kind": "const",
+    "file": "internal/controller/credentials/types.go",
+    "line": 11,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "SSHCredential",
+    "kind": "type",
+    "file": "internal/controller/credentials/types.go",
+    "line": 17,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialRef",
+    "kind": "type",
+    "file": "internal/controller/credentials/types.go",
+    "line": 30,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "AuthMaterial",
+    "kind": "type",
+    "file": "internal/controller/credentials/types.go",
+    "line": 41,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "EventCredentialUpdate",
+    "kind": "const",
+    "file": "internal/controller/credentials/update.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialUpdatePatch",
+    "kind": "type",
+    "file": "internal/controller/credentials/update.go",
+    "line": 21,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialUpdaterRepository",
+    "kind": "type",
+    "file": "internal/controller/credentials/update.go",
+    "line": 31,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialUpdater",
+    "kind": "type",
+    "file": "internal/controller/credentials/update.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "NewCredentialUpdater",
+    "kind": "func",
+    "file": "internal/controller/credentials/update.go",
+    "line": 46,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "UpdateCredential",
+    "kind": "func",
+    "file": "internal/controller/credentials/update.go",
+    "line": 58,
+    "is_method": true,
+    "receiver": "CredentialUpdater"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "Error",
+    "kind": "func",
+    "file": "internal/controller/credentials/update.go",
+    "line": 150,
+    "is_method": true,
+    "receiver": "credentialUpdateCause"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "Unwrap",
+    "kind": "func",
+    "file": "internal/controller/credentials/update.go",
+    "line": 154,
+    "is_method": true,
+    "receiver": "credentialUpdateCause"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "CredentialView",
+    "kind": "type",
+    "file": "internal/controller/credentials/view.go",
+    "line": 8,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/credentials",
+    "name": "MaskCredential",
+    "kind": "func",
+    "file": "internal/controller/credentials/view.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi",
+    "name": "EventRouterBuilt",
+    "kind": "const",
+    "file": "internal/controller/httpapi/router.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi",
+    "name": "Services",
+    "kind": "type",
+    "file": "internal/controller/httpapi/router.go",
+    "line": 22,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi",
+    "name": "BuildRouter",
+    "kind": "func",
+    "file": "internal/controller/httpapi/router.go",
+    "line": 35,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "MaxJSONBody",
+    "kind": "const",
+    "file": "internal/controller/httpapi/common/decode.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "Error",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/decode.go",
+    "line": 41,
+    "is_method": true,
+    "receiver": "badJSONError_"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "Unwrap",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/decode.go",
+    "line": 53,
+    "is_method": true,
+    "receiver": "badJSONError_"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "DecodeJSON",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/decode.go",
+    "line": 84,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "APICode",
+    "kind": "type",
+    "file": "internal/controller/httpapi/common/error.go",
+    "line": 17,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "APIInternalError",
+    "kind": "const",
+    "file": "internal/controller/httpapi/common/error.go",
+    "line": 31,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "APIInvalidArgument",
+    "kind": "const",
+    "file": "internal/controller/httpapi/common/error.go",
+    "line": 33,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "APINotFound",
+    "kind": "const",
+    "file": "internal/controller/httpapi/common/error.go",
+    "line": 35,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "APIConflict",
+    "kind": "const",
+    "file": "internal/controller/httpapi/common/error.go",
+    "line": 37,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "APIUnavailable",
+    "kind": "const",
+    "file": "internal/controller/httpapi/common/error.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "APIBadJSON",
+    "kind": "const",
+    "file": "internal/controller/httpapi/common/error.go",
+    "line": 43,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "APIError",
+    "kind": "type",
+    "file": "internal/controller/httpapi/common/error.go",
+    "line": 54,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "MappedError",
+    "kind": "type",
+    "file": "internal/controller/httpapi/common/map.go",
+    "line": 28,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "MapDomainError",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/map.go",
+    "line": 59,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "AsDomain",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/map.go",
+    "line": 116,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "RequestIDHeader",
+    "kind": "const",
+    "file": "internal/controller/httpapi/common/request_id.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "WithRequestID",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/request_id.go",
+    "line": 29,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "RequestIDFrom",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/request_id.go",
+    "line": 40,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "NewRequestID",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/request_id.go",
+    "line": 57,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "WriteAPIResult",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/response.go",
+    "line": 54,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "name": "WriteAPIResultContext",
+    "kind": "func",
+    "file": "internal/controller/httpapi/common/response.go",
+    "line": 62,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "CredentialReader",
+    "kind": "type",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 32,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "CredentialListReader",
+    "kind": "type",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "CredentialCreator",
+    "kind": "type",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 46,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "CredentialUpdater",
+    "kind": "type",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 53,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "CredentialDeleter",
+    "kind": "type",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 60,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "CreateCredentialRequest",
+    "kind": "type",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 66,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "UpdateCredentialRequest",
+    "kind": "type",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 77,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "Handler",
+    "kind": "type",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 89,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "NewHandler",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 103,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "NewListHandler",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 109,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "NewCreateHandler",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 115,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "NewUpdateHandler",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 121,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "NewDeleteHandler",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 127,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "ServeHTTP",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 135,
+    "is_method": true,
+    "receiver": "Handler"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "HandleGetCredential",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 162,
+    "is_method": true,
+    "receiver": "Handler"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "HandleListCredentials",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 197,
+    "is_method": true,
+    "receiver": "Handler"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "HandleCreateCredential",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 230,
+    "is_method": true,
+    "receiver": "Handler"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "HandleUpdateCredential",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 272,
+    "is_method": true,
+    "receiver": "Handler"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "name": "HandleDeleteCredential",
+    "kind": "func",
+    "file": "internal/controller/httpapi/credentials/handler.go",
+    "line": 319,
+    "is_method": true,
+    "receiver": "Handler"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "name": "NodeCreator",
+    "kind": "type",
+    "file": "internal/controller/httpapi/nodes/handler.go",
+    "line": 24,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "name": "CreateNodeRequest",
+    "kind": "type",
+    "file": "internal/controller/httpapi/nodes/handler.go",
+    "line": 30,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "name": "Handler",
+    "kind": "type",
+    "file": "internal/controller/httpapi/nodes/handler.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "name": "NewCreateHandler",
+    "kind": "func",
+    "file": "internal/controller/httpapi/nodes/handler.go",
+    "line": 45,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "name": "ServeHTTP",
+    "kind": "func",
+    "file": "internal/controller/httpapi/nodes/handler.go",
+    "line": 53,
+    "is_method": true,
+    "receiver": "Handler"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "name": "HandleCreateNode",
+    "kind": "func",
+    "file": "internal/controller/httpapi/nodes/handler.go",
+    "line": 64,
+    "is_method": true,
+    "receiver": "Handler"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/nodes",
+    "name": "EventNodeCreate",
+    "kind": "const",
+    "file": "internal/controller/nodes/create.go",
+    "line": 17,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/nodes",
+    "name": "CreateNodeInput",
+    "kind": "type",
+    "file": "internal/controller/nodes/create.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/nodes",
+    "name": "NodeCreatorRepository",
+    "kind": "type",
+    "file": "internal/controller/nodes/create.go",
+    "line": 32,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/nodes",
+    "name": "NodeCreator",
+    "kind": "type",
+    "file": "internal/controller/nodes/create.go",
+    "line": 41,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/nodes",
+    "name": "NewNodeCreator",
+    "kind": "func",
+    "file": "internal/controller/nodes/create.go",
+    "line": 47,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/nodes",
+    "name": "CreateNode",
+    "kind": "func",
+    "file": "internal/controller/nodes/create.go",
+    "line": 58,
+    "is_method": true,
+    "receiver": "NodeCreator"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/nodes",
+    "name": "Node",
+    "kind": "type",
+    "file": "internal/controller/nodes/types.go",
+    "line": 8,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/nodes",
+    "name": "NodeFilter",
+    "kind": "type",
+    "file": "internal/controller/nodes/types.go",
+    "line": 20,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "CodeSSHDNS",
+    "kind": "const",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 25,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "CodeSSHConnect",
+    "kind": "const",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 27,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "CodeSSHAuth",
+    "kind": "const",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 30,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "Endpoint",
+    "kind": "type",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 36,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "HostKeyVerifier",
+    "kind": "type",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 43,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "Dialer",
+    "kind": "type",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 55,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "NewDialer",
+    "kind": "func",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 61,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "SSHConnection",
+    "kind": "type",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 66,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "Close",
+    "kind": "func",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 74,
+    "is_method": true,
+    "receiver": "SSHConnection"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "Dial",
+    "kind": "func",
+    "file": "internal/controller/sshtransport/dial.go",
+    "line": 88,
+    "is_method": true,
+    "receiver": "Dialer"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "ConnectionManager",
+    "kind": "type",
+    "file": "internal/controller/sshtransport/manager.go",
+    "line": 18,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "NewConnectionManager",
+    "kind": "func",
+    "file": "internal/controller/sshtransport/manager.go",
+    "line": 24,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "name": "CloseConnection",
+    "kind": "func",
+    "file": "internal/controller/sshtransport/manager.go",
+    "line": 32,
+    "is_method": true,
+    "receiver": "ConnectionManager"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "CodeDBUnhealthy",
+    "kind": "const",
+    "file": "internal/controller/store/core/health.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "DBHealth",
+    "kind": "type",
+    "file": "internal/controller/store/core/health.go",
+    "line": 20,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "HealthChecker",
+    "kind": "type",
+    "file": "internal/controller/store/core/health.go",
+    "line": 27,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "NewHealthChecker",
+    "kind": "func",
+    "file": "internal/controller/store/core/health.go",
+    "line": 32,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "Health",
+    "kind": "func",
+    "file": "internal/controller/store/core/health.go",
+    "line": 38,
+    "is_method": true,
+    "receiver": "HealthChecker"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "CodeMigrationInvalid",
+    "kind": "const",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 18,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "CodeMigrationConflict",
+    "kind": "const",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 21,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "CodeMigrationFailed",
+    "kind": "const",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "CodeMigrationMetadata",
+    "kind": "const",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 26,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "Migration",
+    "kind": "type",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 32,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "AppliedMigration",
+    "kind": "type",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "MigrationReport",
+    "kind": "type",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 47,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "MigrationError",
+    "kind": "type",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 55,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "Error",
+    "kind": "func",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 62,
+    "is_method": true,
+    "receiver": "MigrationError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "Unwrap",
+    "kind": "func",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 70,
+    "is_method": true,
+    "receiver": "MigrationError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "Migrator",
+    "kind": "type",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 80,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "NewMigrator",
+    "kind": "func",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 88,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "Migrate",
+    "kind": "func",
+    "file": "internal/controller/store/core/migrate.go",
+    "line": 98,
+    "is_method": true,
+    "receiver": "Migrator"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "Transactor",
+    "kind": "type",
+    "file": "internal/controller/store/core/transactor.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "NewTransactor",
+    "kind": "func",
+    "file": "internal/controller/store/core/transactor.go",
+    "line": 21,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/core",
+    "name": "WithTx",
+    "kind": "func",
+    "file": "internal/controller/store/core/transactor.go",
+    "line": 30,
+    "is_method": true,
+    "receiver": "Transactor"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "EventCredentialRepoDelete",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/delete.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "CodeCredentialRepoDeleteFailed",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/delete.go",
+    "line": 19,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "Delete",
+    "kind": "func",
+    "file": "internal/controller/store/credentials/delete.go",
+    "line": 35,
+    "is_method": true,
+    "receiver": "Repository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "EventCredentialRepoGet",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/get.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "CodeCredentialRepoGetFailed",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/get.go",
+    "line": 19,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "Get",
+    "kind": "func",
+    "file": "internal/controller/store/credentials/get.go",
+    "line": 32,
+    "is_method": true,
+    "receiver": "Repository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "EventCredentialRepoList",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/list.go",
+    "line": 15,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "CodeCredentialRepoListFailed",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/list.go",
+    "line": 18,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "List",
+    "kind": "func",
+    "file": "internal/controller/store/credentials/list.go",
+    "line": 30,
+    "is_method": true,
+    "receiver": "Repository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "EventCredentialRepoCreate",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/repository.go",
+    "line": 21,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "CodeCredentialRepoCreateFailed",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/repository.go",
+    "line": 24,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "TxRunner",
+    "kind": "type",
+    "file": "internal/controller/store/credentials/repository.go",
+    "line": 37,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "Repository",
+    "kind": "type",
+    "file": "internal/controller/store/credentials/repository.go",
+    "line": 43,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "NewRepository",
+    "kind": "func",
+    "file": "internal/controller/store/credentials/repository.go",
+    "line": 50,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "Create",
+    "kind": "func",
+    "file": "internal/controller/store/credentials/repository.go",
+    "line": 57,
+    "is_method": true,
+    "receiver": "Repository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "EventCredentialRepoUpdate",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/update.go",
+    "line": 17,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "CodeCredentialRepoUpdateFailed",
+    "kind": "const",
+    "file": "internal/controller/store/credentials/update.go",
+    "line": 20,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "name": "Update",
+    "kind": "func",
+    "file": "internal/controller/store/credentials/update.go",
+    "line": 40,
+    "is_method": true,
+    "receiver": "Repository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "EventNodeRepoGet",
+    "kind": "const",
+    "file": "internal/controller/store/nodes/get.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "CodeNodeRepoGetFailed",
+    "kind": "const",
+    "file": "internal/controller/store/nodes/get.go",
+    "line": 19,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "Get",
+    "kind": "func",
+    "file": "internal/controller/store/nodes/get.go",
+    "line": 30,
+    "is_method": true,
+    "receiver": "Repository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "EventNodeRepoList",
+    "kind": "const",
+    "file": "internal/controller/store/nodes/list.go",
+    "line": 15,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "CodeNodeRepoListFailed",
+    "kind": "const",
+    "file": "internal/controller/store/nodes/list.go",
+    "line": 18,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "List",
+    "kind": "func",
+    "file": "internal/controller/store/nodes/list.go",
+    "line": 30,
+    "is_method": true,
+    "receiver": "Repository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "EventNodeRepoCreate",
+    "kind": "const",
+    "file": "internal/controller/store/nodes/repository.go",
+    "line": 20,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "CodeNodeRepoCreateFailed",
+    "kind": "const",
+    "file": "internal/controller/store/nodes/repository.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "TxRunner",
+    "kind": "type",
+    "file": "internal/controller/store/nodes/repository.go",
+    "line": 43,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "Repository",
+    "kind": "type",
+    "file": "internal/controller/store/nodes/repository.go",
+    "line": 49,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "NewRepository",
+    "kind": "func",
+    "file": "internal/controller/store/nodes/repository.go",
+    "line": 56,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "name": "Create",
+    "kind": "func",
+    "file": "internal/controller/store/nodes/repository.go",
+    "line": 63,
+    "is_method": true,
+    "receiver": "Repository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "NodeIDMetaKey",
+    "kind": "const",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 15,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "BundleTargetValidationDiagnostic",
+    "kind": "const",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 19,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleTargetSchemaUnsupported",
+    "kind": "const",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 27,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleTargetNodeIDBlank",
+    "kind": "const",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 30,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleTargetSlotInvalid",
+    "kind": "const",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 32,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleTargetMismatch",
+    "kind": "const",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 35,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleTargetValidatorUnavailable",
+    "kind": "const",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 37,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleTargetMetaReaderUnavailable",
+    "kind": "const",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleTargetMetaReadFailed",
+    "kind": "const",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 42,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "ErrBundleTargetSchemaUnsupported",
+    "kind": "var",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 47,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "ErrBundleTargetNodeIDBlank",
+    "kind": "var",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 54,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "ErrBundleTargetSlotInvalid",
+    "kind": "var",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 61,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "ErrBundleTargetMismatch",
+    "kind": "var",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 68,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "MetaReader",
+    "kind": "type",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 75,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "BundleTargetValidator",
+    "kind": "type",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 81,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "BundleTargetValidationError",
+    "kind": "type",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 87,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "NewBundleTargetValidator",
+    "kind": "func",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 92,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "ValidateBundleTarget",
+    "kind": "func",
+    "file": "internal/node/deploy/bundle_target.go",
+    "line": 99,
+    "is_method": true,
+    "receiver": "BundleTargetValidator"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "BundleInspectDiagnostic",
+    "kind": "const",
+    "file": "internal/node/deploy/inspect_bundle.go",
+    "line": 15,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleInspectPathInvalid",
+    "kind": "const",
+    "file": "internal/node/deploy/inspect_bundle.go",
+    "line": 22,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleInspectReadFailed",
+    "kind": "const",
+    "file": "internal/node/deploy/inspect_bundle.go",
+    "line": 24,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "CodeBundleInspectDecodeFailed",
+    "kind": "const",
+    "file": "internal/node/deploy/inspect_bundle.go",
+    "line": 27,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "ErrBundleInspectPathInvalid",
+    "kind": "var",
+    "file": "internal/node/deploy/inspect_bundle.go",
+    "line": 33,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "ErrBundleInspectReadFailed",
+    "kind": "var",
+    "file": "internal/node/deploy/inspect_bundle.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "ErrBundleInspectDecodeFailed",
+    "kind": "var",
+    "file": "internal/node/deploy/inspect_bundle.go",
+    "line": 45,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "BundleInspectError",
+    "kind": "type",
+    "file": "internal/node/deploy/inspect_bundle.go",
+    "line": 53,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/deploy",
+    "name": "InspectBundle",
+    "kind": "func",
+    "file": "internal/node/deploy/inspect_bundle.go",
+    "line": 60,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "AgentInstaller",
+    "kind": "type",
+    "file": "internal/node/install/agent_install.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "NewAgentInstaller",
+    "kind": "func",
+    "file": "internal/node/install/agent_install.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Install",
+    "kind": "func",
+    "file": "internal/node/install/agent_install.go",
+    "line": 42,
+    "is_method": true,
+    "receiver": "AgentInstaller"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "InitNodeConfig",
+    "kind": "type",
+    "file": "internal/node/install/bootstrap.go",
+    "line": 20,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Close",
+    "kind": "func",
+    "file": "internal/node/install/bootstrap.go",
+    "line": 68,
+    "is_method": true,
+    "receiver": "sqlStateHandle"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Bootstrapper",
+    "kind": "type",
+    "file": "internal/node/install/bootstrap.go",
+    "line": 111,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "NewBootstrapper",
+    "kind": "func",
+    "file": "internal/node/install/bootstrap.go",
+    "line": 131,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "InitNode",
+    "kind": "func",
+    "file": "internal/node/install/bootstrap.go",
+    "line": 146,
+    "is_method": true,
+    "receiver": "Bootstrapper"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "DirectoryCreator",
+    "kind": "type",
+    "file": "internal/node/install/directories.go",
+    "line": 13,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "NewDirectoryCreator",
+    "kind": "func",
+    "file": "internal/node/install/directories.go",
+    "line": 22,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Create",
+    "kind": "func",
+    "file": "internal/node/install/directories.go",
+    "line": 32,
+    "is_method": true,
+    "receiver": "DirectoryCreator"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "EnvironmentDetector",
+    "kind": "type",
+    "file": "internal/node/install/environment.go",
+    "line": 21,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "NewEnvironmentDetector",
+    "kind": "func",
+    "file": "internal/node/install/environment.go",
+    "line": 31,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Detect",
+    "kind": "func",
+    "file": "internal/node/install/environment.go",
+    "line": 43,
+    "is_method": true,
+    "receiver": "EnvironmentDetector"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Filesystem",
+    "kind": "type",
+    "file": "internal/node/install/fs.go",
+    "line": 15,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "FileInfo",
+    "kind": "type",
+    "file": "internal/node/install/fs.go",
+    "line": 45,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "OSFilesystem",
+    "kind": "type",
+    "file": "internal/node/install/fs.go",
+    "line": 52,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "MkdirAll",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 55,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Exists",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 60,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Stat",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 66,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Copy",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 75,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "WriteFile",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 94,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "ReadFile",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 99,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Chmod",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 104,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Rename",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 109,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "RemoveAll",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 114,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Remove",
+    "kind": "func",
+    "file": "internal/node/install/fs.go",
+    "line": 119,
+    "is_method": true,
+    "receiver": "OSFilesystem"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Layout",
+    "kind": "type",
+    "file": "internal/node/install/layout.go",
+    "line": 51,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Path",
+    "kind": "func",
+    "file": "internal/node/install/layout.go",
+    "line": 78,
+    "is_method": true,
+    "receiver": "Layout"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Paths",
+    "kind": "func",
+    "file": "internal/node/install/layout.go",
+    "line": 92,
+    "is_method": true,
+    "receiver": "Layout"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "AgentBinaryPath",
+    "kind": "func",
+    "file": "internal/node/install/layout.go",
+    "line": 102,
+    "is_method": true,
+    "receiver": "Layout"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "XnodeBinaryPath",
+    "kind": "func",
+    "file": "internal/node/install/layout.go",
+    "line": 105,
+    "is_method": true,
+    "receiver": "Layout"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "CommandRunner",
+    "kind": "type",
+    "file": "internal/node/install/runner.go",
+    "line": 13,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "ExecRunner",
+    "kind": "type",
+    "file": "internal/node/install/runner.go",
+    "line": 22,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Run",
+    "kind": "func",
+    "file": "internal/node/install/runner.go",
+    "line": 25,
+    "is_method": true,
+    "receiver": "ExecRunner"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Output",
+    "kind": "func",
+    "file": "internal/node/install/runner.go",
+    "line": 35,
+    "is_method": true,
+    "receiver": "ExecRunner"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Error",
+    "kind": "func",
+    "file": "internal/node/install/runner.go",
+    "line": 54,
+    "is_method": true,
+    "receiver": "execError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Unwrap",
+    "kind": "func",
+    "file": "internal/node/install/runner.go",
+    "line": 65,
+    "is_method": true,
+    "receiver": "execError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "VersionReader",
+    "kind": "type",
+    "file": "internal/node/install/runner.go",
+    "line": 72,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "ExecVersionReader",
+    "kind": "type",
+    "file": "internal/node/install/runner.go",
+    "line": 77,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Read",
+    "kind": "func",
+    "file": "internal/node/install/runner.go",
+    "line": 83,
+    "is_method": true,
+    "receiver": "ExecVersionReader"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Clock",
+    "kind": "type",
+    "file": "internal/node/install/runner.go",
+    "line": 119,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "RealClock",
+    "kind": "type",
+    "file": "internal/node/install/runner.go",
+    "line": 124,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Now",
+    "kind": "func",
+    "file": "internal/node/install/runner.go",
+    "line": 127,
+    "is_method": true,
+    "receiver": "RealClock"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "UnitTemplate",
+    "kind": "type",
+    "file": "internal/node/install/templates.go",
+    "line": 21,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "AgentUnitSpec",
+    "kind": "type",
+    "file": "internal/node/install/templates.go",
+    "line": 29,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "DefaultAgentUDSSocket",
+    "kind": "const",
+    "file": "internal/node/install/templates.go",
+    "line": 43,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "DefaultAgentUser",
+    "kind": "const",
+    "file": "internal/node/install/templates.go",
+    "line": 46,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "RenderAgentUnit",
+    "kind": "func",
+    "file": "internal/node/install/templates.go",
+    "line": 50,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "EnvironmentReport",
+    "kind": "type",
+    "file": "internal/node/install/types.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "SystemdInfo",
+    "kind": "type",
+    "file": "internal/node/install/types.go",
+    "line": 44,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "LayoutReport",
+    "kind": "type",
+    "file": "internal/node/install/types.go",
+    "line": 57,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "InstallResult",
+    "kind": "type",
+    "file": "internal/node/install/types.go",
+    "line": 73,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "InitResult",
+    "kind": "type",
+    "file": "internal/node/install/types.go",
+    "line": 92,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "UpgradeResult",
+    "kind": "type",
+    "file": "internal/node/install/types.go",
+    "line": 112,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "UnitInstaller",
+    "kind": "type",
+    "file": "internal/node/install/units.go",
+    "line": 11,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "NewUnitInstaller",
+    "kind": "func",
+    "file": "internal/node/install/units.go",
+    "line": 25,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Install",
+    "kind": "func",
+    "file": "internal/node/install/units.go",
+    "line": 35,
+    "is_method": true,
+    "receiver": "UnitInstaller"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Error",
+    "kind": "func",
+    "file": "internal/node/install/units.go",
+    "line": 78,
+    "is_method": true,
+    "receiver": "simpleErr"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Upgrader",
+    "kind": "type",
+    "file": "internal/node/install/upgrade.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "NewUpgrader",
+    "kind": "func",
+    "file": "internal/node/install/upgrade.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "name": "Upgrade",
+    "kind": "func",
+    "file": "internal/node/install/upgrade.go",
+    "line": 48,
+    "is_method": true,
+    "receiver": "Upgrader"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "NodeIDMetaKey",
+    "kind": "const",
+    "file": "internal/node/state/core/meta.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "MetaRepository",
+    "kind": "type",
+    "file": "internal/node/state/core/meta.go",
+    "line": 31,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "NewMetaRepository",
+    "kind": "func",
+    "file": "internal/node/state/core/meta.go",
+    "line": 37,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "GetMeta",
+    "kind": "func",
+    "file": "internal/node/state/core/meta.go",
+    "line": 44,
+    "is_method": true,
+    "receiver": "MetaRepository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "SetMeta",
+    "kind": "func",
+    "file": "internal/node/state/core/meta.go",
+    "line": 78,
+    "is_method": true,
+    "receiver": "MetaRepository"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "CodeMigrationInvalid",
+    "kind": "const",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 17,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "CodeMigrationConflict",
+    "kind": "const",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 20,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "CodeMigrationFailed",
+    "kind": "const",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "CodeMigrationMetadata",
+    "kind": "const",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 26,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "CodeDBMigrationUnavailable",
+    "kind": "const",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 28,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "AppliedMigration",
+    "kind": "type",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 33,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "MigrationReport",
+    "kind": "type",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 41,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "MigrationError",
+    "kind": "type",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 48,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "Error",
+    "kind": "func",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 55,
+    "is_method": true,
+    "receiver": "MigrationError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "Unwrap",
+    "kind": "func",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 63,
+    "is_method": true,
+    "receiver": "MigrationError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "MigrateStateDB",
+    "kind": "func",
+    "file": "internal/node/state/core/migrate.go",
+    "line": 74,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "EventNodeDBOpen",
+    "kind": "const",
+    "file": "internal/node/state/core/state.go",
+    "line": 21,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "CodeDBOpenFailed",
+    "kind": "const",
+    "file": "internal/node/state/core/state.go",
+    "line": 25,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/state/core",
+    "name": "OpenStateDB",
+    "kind": "func",
+    "file": "internal/node/state/core/state.go",
+    "line": 33,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/xray",
+    "name": "ErrBinaryNotFound",
+    "kind": "var",
+    "file": "internal/node/xray/test_config.go",
+    "line": 16,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/xray",
+    "name": "ErrConfigTestFailed",
+    "kind": "var",
+    "file": "internal/node/xray/test_config.go",
+    "line": 20,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/xray",
+    "name": "ErrConfigInvalid",
+    "kind": "var",
+    "file": "internal/node/xray/test_config.go",
+    "line": 25,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/xray",
+    "name": "TestResult",
+    "kind": "type",
+    "file": "internal/node/xray/test_config.go",
+    "line": 32,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/xray",
+    "name": "TestConfigError",
+    "kind": "type",
+    "file": "internal/node/xray/test_config.go",
+    "line": 44,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/xray",
+    "name": "Error",
+    "kind": "func",
+    "file": "internal/node/xray/test_config.go",
+    "line": 54,
+    "is_method": true,
+    "receiver": "TestConfigError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/xray",
+    "name": "Is",
+    "kind": "func",
+    "file": "internal/node/xray/test_config.go",
+    "line": 72,
+    "is_method": true,
+    "receiver": "TestConfigError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/xray",
+    "name": "Unwrap",
+    "kind": "func",
+    "file": "internal/node/xray/test_config.go",
+    "line": 80,
+    "is_method": true,
+    "receiver": "TestConfigError"
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/node/xray",
+    "name": "TestConfig",
+    "kind": "func",
+    "file": "internal/node/xray/test_config.go",
+    "line": 94,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "CodeValidationRefMissing",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/errors.go",
+    "line": 24,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "CodeValidationGraph",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/errors.go",
+    "line": 31,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "CodeValidationNormalize",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/errors.go",
+    "line": 36,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ErrValidationRefMissing",
+    "kind": "var",
+    "file": "internal/xraymodel/ir/errors.go",
+    "line": 45,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ErrValidationGraph",
+    "kind": "var",
+    "file": "internal/xraymodel/ir/errors.go",
+    "line": 48,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ErrValidationNormalize",
+    "kind": "var",
+    "file": "internal/xraymodel/ir/errors.go",
+    "line": 52,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ComputeIRFingerprint",
+    "kind": "func",
+    "file": "internal/xraymodel/ir/fingerprint.go",
+    "line": 42,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "NormalizeDraft",
+    "kind": "func",
+    "file": "internal/xraymodel/ir/normalize.go",
+    "line": 36,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ResolveReferences",
+    "kind": "func",
+    "file": "internal/xraymodel/ir/resolve.go",
+    "line": 33,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "SchemaVersionV1",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 30,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ProtocolKind",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 35,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ProtocolVLESS",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 39,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ProtocolHysteria2",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 41,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ProtocolFreedom",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 43,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ProtocolBlackhole",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 45,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ProtocolWireGuard",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 47,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ProtocolSocks",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 49,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ProtocolHTTP",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 51,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ClientRef",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 57,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ProfileRef",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 67,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "GlobalClient",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 76,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "Profile",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 91,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "InboundConfig",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 103,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "OutboundConfig",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 141,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "NodeDraft",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 165,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "NormalizedDraft",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 179,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "Warning",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 194,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ResolvedInbound",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 209,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ResolvedOutbound",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 226,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ResolvedIR",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 235,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "NodeIR",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 250,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "Severity",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 262,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "SeverityError",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 266,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "SeverityWarning",
+    "kind": "const",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 268,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "Validation",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 275,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ValidationReport",
+    "kind": "type",
+    "file": "internal/xraymodel/ir/types.go",
+    "line": 295,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "name": "ValidateGraph",
+    "kind": "func",
+    "file": "internal/xraymodel/ir/validate.go",
+    "line": 43,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/security",
+    "name": "GenerateRealityShortID",
+    "kind": "func",
+    "file": "internal/xraymodel/security/reality_short_id.go",
+    "line": 12,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "Kind",
+    "kind": "type",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 6,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "KindRaw",
+    "kind": "const",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 9,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "KindXHTTP",
+    "kind": "const",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 10,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "KindWS",
+    "kind": "const",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 11,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "KindGRPC",
+    "kind": "const",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 12,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "KindHysteria",
+    "kind": "const",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 13,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "ErrUnsupportedKind",
+    "kind": "var",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 17,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "RawSettings",
+    "kind": "type",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 20,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "XHTTPSettings",
+    "kind": "type",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 23,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "WSSettings",
+    "kind": "type",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 28,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "GRPCSettings",
+    "kind": "type",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 31,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "HysteriaSettings",
+    "kind": "type",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 34,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "Config",
+    "kind": "type",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 40,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "name": "CreateTransport",
+    "kind": "func",
+    "file": "internal/xraymodel/transport/transport.go",
+    "line": 50,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/core",
+    "name": "SchemaMigrationsTable",
+    "kind": "const",
+    "file": "migrations/controller/core/metadata.go",
+    "line": 5,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/core",
+    "name": "CreateSchemaMigrationsSQL",
+    "kind": "const",
+    "file": "migrations/controller/core/metadata.go",
+    "line": 9,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/credentials",
+    "name": "SSHCredentialsMigrationVersion",
+    "kind": "const",
+    "file": "migrations/controller/credentials/migrations.go",
+    "line": 15,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/credentials",
+    "name": "SSHCredentialsMigrationName",
+    "kind": "const",
+    "file": "migrations/controller/credentials/migrations.go",
+    "line": 18,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/credentials",
+    "name": "CreateSSHCredentialsSQL",
+    "kind": "const",
+    "file": "migrations/controller/credentials/migrations.go",
+    "line": 24,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/credentials",
+    "name": "Definitions",
+    "kind": "func",
+    "file": "migrations/controller/credentials/migrations.go",
+    "line": 37,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/nodes",
+    "name": "NodesMigrationVersion",
+    "kind": "const",
+    "file": "migrations/controller/nodes/migrations.go",
+    "line": 15,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/nodes",
+    "name": "NodesMigrationName",
+    "kind": "const",
+    "file": "migrations/controller/nodes/migrations.go",
+    "line": 18,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/nodes",
+    "name": "CreateNodesSQL",
+    "kind": "const",
+    "file": "migrations/controller/nodes/migrations.go",
+    "line": 24,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/controller/nodes",
+    "name": "Definitions",
+    "kind": "func",
+    "file": "migrations/controller/nodes/migrations.go",
+    "line": 42,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/node/core",
+    "name": "SchemaMigrationsTable",
+    "kind": "const",
+    "file": "migrations/node/core/metadata.go",
+    "line": 10,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/node/core",
+    "name": "NodeMetaTable",
+    "kind": "const",
+    "file": "migrations/node/core/metadata.go",
+    "line": 12,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/node/core",
+    "name": "CreateNodeMetaMigrationName",
+    "kind": "const",
+    "file": "migrations/node/core/metadata.go",
+    "line": 14,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/node/core",
+    "name": "CreateSchemaMigrationsSQL",
+    "kind": "const",
+    "file": "migrations/node/core/metadata.go",
+    "line": 18,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/node/core",
+    "name": "CreateNodeMetaSQL",
+    "kind": "const",
+    "file": "migrations/node/core/metadata.go",
+    "line": 27,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/node/core",
+    "name": "Migration",
+    "kind": "type",
+    "file": "migrations/node/core/metadata.go",
+    "line": 36,
+    "is_method": false,
+    "receiver": ""
+  },
+  {
+    "package": "github.com/wcyws/xui/migrations/node/core",
+    "name": "Definitions",
+    "kind": "func",
+    "file": "migrations/node/core/metadata.go",
+    "line": 45,
+    "is_method": false,
+    "receiver": ""
+  }
+]

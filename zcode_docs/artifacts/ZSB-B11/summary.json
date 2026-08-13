@@ -1,0 +1,63 @@
+{
+  "task_id": "ZSB-B11",
+  "issue": 349,
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "source_tree_sha": "d3677e864c5cd72f5dfe90991f3e3f1ca3dca829",
+  "module_path": "github.com/wcyws/xui",
+  "go_version": "go version go1.25.0 linux/amd64",
+  "tool": "go/parser AST over tracked production .go files",
+  "production_go_files": 81,
+  "packages_with_exports": 25,
+  "decl_total": 455,
+  "by_kind": {
+    "const": 130,
+    "func": 171,
+    "type": 135,
+    "var": 19
+  },
+  "by_kind_distinct_name": {
+    "const": 121,
+    "func": 141,
+    "type": 121,
+    "var": 19
+  },
+  "sample_ast_doc_agreement": {
+    "package": "github.com/wcyws/xui/internal/node/install",
+    "ast_exported_count": 60,
+    "doc_symbol_count": 126,
+    "common": 60,
+    "ast_subset_of_doc": true,
+    "doc_extra_samples": [
+      "_",
+      "agentInstaller",
+      "agentUnitTemplate",
+      "classifyFamily",
+      "cleanupStaging",
+      "codeBinaryCopyFailed",
+      "codeBinaryMissing",
+      "codeBootstrapFailed",
+      "codeConfigInvalid",
+      "codeDaemonReloadFailed",
+      "codeDirectoryCreateFailed",
+      "codeEnvironmentUnavailable"
+    ],
+    "sample_matches": [
+      "AgentBinaryPath",
+      "AgentInstaller",
+      "AgentUnitSpec",
+      "Bootstrapper",
+      "Chmod",
+      "Clock",
+      "Close",
+      "CommandRunner",
+      "Copy",
+      "Create",
+      "DefaultAgentUDSSocket",
+      "DefaultAgentUser"
+    ]
+  },
+  "artifacts": {
+    "exported_declarations.json": "6b0dddb72af30b4ae4913a45a54e0d6895105476ff824cd5ea69c3240fedf575",
+    "exported_declarations.tsv": "04fd30bf7b97354b6cff19c96e508fc6356b0583e9c86957ebb5a1166120b67e"
+  }
+}
