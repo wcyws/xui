@@ -40,6 +40,10 @@
   omitted-vs-present clear/set 语义及 same-kind/kind-switch 规则；Raw/WS/gRPC 当前为空 settings，
   不得以 fake/no-op update 伪完成。固定 Xray Reference 只证明 wire/default/validation，不定义产品
   patch/merge 语义。证据已记入 PM tracking #298；当前 Codex 主线改选不依赖 C14-F02 的候选。
+- C15-F01 preflight：正式 PM06 Session `019ffa0f-6bcb-7522-aa68-6be0efd6a27e` 已完成只读核查并
+  归档，未创建 Worker/Function Issue/分支或实现。`none/tls/reality` kinds 已明确，但 Function
+  缺 side 与 TLS/REALITY 最小产品字段/default；REALITY 不允许空 settings 且 server/client 输入
+  不同，TLS server 还依赖证书策略。不得用空 typed arm 伪完成。证据已记入 tracking #298。
 - Zcode lifecycle：当前未启动；用户要求本阶段先不管 Zcode，不审核、不等待、不补充 Reserve，
   现有 Batch/Issues/PR 只保留冻结事实且不进入 Codex 当前执行链。GitHub mailbox control 为 Issue #260；
   常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。只有用户未来再次明确启用时，才恢复
@@ -171,10 +175,10 @@
 
 1. 新 Supervisor 已完成 live 移交验收并恢复 Active Delivery。当前先不管 Zcode，只启动一条
    真实可实施的 Codex PM/Worker 主线。C14-F01 已完成；C14-F02 因上述真实产品 patch 合同缺口
-   保持阻塞，不启动 fake/no-op update。下一候选是新的 PM06 Session 对 `C15-F01
-   CreateSecurity(kind)` 做同样的代码/catalog/固定 Xray Reference preflight；只有 canonical kind、
-   默认值与 package-local边界足够明确时才创建 Worker，禁止吞并 C15-F02/F03、render、IR 或
-   compiler。若同样缺产品合同则记录 blocker并改选另一条非阻塞主线。C05-F03 已完成。
+   保持阻塞，不启动 fake/no-op update。C15-F01 同样因 security side/必填字段/证书策略合同不足
+   保持阻塞。下一候选改为独立叶子 `C15-F06 GenerateRealityShortID()`：新的 PM06 Session 先
+   核对 Xray shortId 格式、长度、随机源、输出编码和错误边界；合同充分才启动 Worker，不吞并
+   keypair、security config 或 UI。若仍缺产品合同则记录 blocker并改选另一条主线。C05-F03 已完成。
    C05-F02 仍必须先由用户裁决首次 host-key
    enrollment 与 key/endpoint 变化后的 re-accept 规则；C05-F04 继续受 C05-F02 阻塞。PM09
    C22-F02/C22-F01 与 PM00 C00-F05 继续按 Issue #176 DAG 阻塞，durable requirements 尚不足以
