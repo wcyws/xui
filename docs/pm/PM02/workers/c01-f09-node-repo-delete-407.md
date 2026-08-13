@@ -22,7 +22,7 @@ PM02 accepted the same queued request as GREEN. At startup, the formal Worker Se
 
 ## Terminal lifecycle
 
-The same Worker Session `019ffbcd-7e0f-70b1-a9fc-7c31fb5177a4` completed normally. PM02 archived it; its exact terminal state is `notLoaded`, and there is currently no Active Worker. This terminal state supersedes the historical startup `active` statement without changing the implementation or review chronology.
+The same Worker Session `019ffbcd-7e0f-70b1-a9fc-7c31fb5177a4` completed normally. PM02 archived it; its exact terminal state is `notLoaded`, and there is currently no Active Worker. After merge, PM02 verified its exact worktree was clean and the product head was an ancestor of `main`, then non-forcibly removed `/home/wcyws/.codex/worktrees/ace2/xui` and deleted the merged local product branch. GitHub deleted the remote product branch. This terminal state supersedes the historical startup `active` statement without changing the implementation or review chronology.
 
 ## Frozen scope
 
@@ -50,9 +50,12 @@ Allowed documentation changes are this note and `docs/pm/PM02/README.md`. Do not
 
 The future caller chain is `C03-F03 DeleteNode(nodeID) -> C01-F09 NodeRepo.Delete(ctx,nodeID)`; this Worker supplies only the repository leaf. The repository does not choose Draft/Revision cascade/restrict/precheck policy and does not delete credentials.
 
-- PR: [#413](https://github.com/wcyws/xui/pull/413), Ready/open/non-draft/unmerged, `MERGEABLE`/`CLEAN`
+- PR: [#413](https://github.com/wcyws/xui/pull/413), accepted head `1dd96c647577eb6e228d83bdc50b7f282fc3afd5`, MERGED as `b57c1b21c8af5377bf033f58552f66a8dbbee90d`
 - initial fixed-head review: `a78abaa338b02161a46d49e9fb481f6a2b40acdc`
-- final authoritative delivery head after this remediation sync: live PR metadata / `git rev-parse`
+- PM terminal review after same-Worker remediation: Standards `0` / Spec `0`; Supervisor terminal review: Standards `0` / Spec `0`
 - exact changed paths: `docs/pm/PM02/README.md`, this Worker note, `internal/controller/store/nodes/delete.go`, and `internal/controller/store/nodes/delete_test.go`
-- PR contains `Closes #407` and `Refs #38`; no merge, issue close, or next Function was started.
+- Supervisor exact-head focused `TestRepositoryDelete` PASS (`0.033s`); merged-main focused `TestRepositoryDelete` PASS (`0.041s`)
+- Function Issue [#407](https://github.com/wcyws/xui/issues/407) is CLOSED; tracking [#38](https://github.com/wcyws/xui/issues/38) remains OPEN
+- merged truth: `main == origin/main == b57c1b21c8af5377bf033f58552f66a8dbbee90d`, main worktree clean, remote product branch absent
+- no next Function was started; this closeout changes only the PM02 README and this Worker note
 - self-review: implementation is limited to the existing Node repository seam, uses one injected TxRunner call and one parameterized delete for valid input, preserves concrete causes, keeps diagnostics opaque, and leaves DB/credential lifecycle and C03-F03 deletion policy to their owners.
