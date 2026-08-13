@@ -2,6 +2,12 @@
 
 本文件供 Supervisor 日常读取。完整要求在 `USER_DIALOGUE.md`，不得为了缩短 Supervisor 上下文而删短完整文件。
 
+**当前职责分线（2026-08-14）**：本线 Supervisor 只负责 Zcode 治理、mailbox、固定 prompt、
+Zcode-only subagent准则和文档/Issue一致性；Codex产品主线由另一位Supervisor负责。本线不得介入
+Codex PM/Worker、产品实现或主线裁决。下文旧的“当前不管Zcode”只描述当时Codex Supervisor的
+会话边界，不得覆盖本条。Zcode采用Batch Controller父会话 + 每任务全新Task Worker + 不同的只读
+Task Checker；详细规则见`core/ZCODE_COLLABORATION.md`及mailbox分支`zcode_docs/WORKING_RULES.md`。
+
 ## 产品
 
 XUI 是局域网/NAS/Docker 中心 Controller，管理少量 Debian 12/13 Xray Node。Controller 使用 Go 模块化单体、React/TypeScript/Vite 和 SQLite，通过 SSH/SFTP 主动连接 Node。Node 运行 Xray、`xnode-agent`、`xnode` CLI 和本地 SQLite，通过 UDS 通信，不提供公网 Controller API，也不主动回连。
@@ -153,13 +159,12 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
   ready；每批启动必须重新验模型、root/HOME、独立 worktree、baseline、GitHub auth、runtime
   与红线。Supervisor 应准备足量非关键 sidecar backlog，并随主线推进补充 reserve，但不能为
   凑数量制造无价值任务或把任何前置交给 Zcode。
-- Zcode sidecar 常态采用“大批次 + Reserve”：每次启动前尽量准备 8–15 项真实、有复用价值、
-  路径互斥的 ready 工作；每轮 Codex 主线合入后检查 Reserve 解锁条件并持续补充。库存目标不是
-  硬 gate，没有合格任务时允许不足，禁止制造 busywork。当前 Reviewer 已筛出 12 项立即候选和
-  7 项 Reserve，另有 A00 用于收敛最小 zcode_docs 空间。
-- 当前已实际发布 Batch #272：ready #273–#285 共 13 项，Reserve #286–#292 共 7 项；Zcode
-  当前离线且 runtime unverified，启动后先验 readiness，再逐项 claim。所有 ready PR 只面向
-  `zcode/docs-mirror`，不会进入或阻塞 Codex 产品主线。
+- Zcode sidecar 采用“大批次 + Reserve”，但库存没有固定数量目标或上限；8–15 只是已被用户纠正的
+  历史建议。每轮只发布全部真实、有复用价值且路径/合同/依赖互斥的 ready 工作；没有合格任务时
+  允许为空，禁止制造 busywork。历史候选和 Reserve 只按 live label/Issue 判断当前状态。
+- 历史 Batch #272 曾发布 #273–#285 共13项和 Reserve #286–#292共7项；这些数量不得当作当前
+  队列。2026-08-14 live快照为0个`zcode-ready`、#285一个`zcode-review`外部集成blocker，其余交付
+  多数在`codex-review`等待Codex；以后每次都以两条live查询为准。Zcode离线时runtime unverified。
 - Codex 侧仍使用正式 Role 链：Supervisor 新建 Reviewer/PM Session，PM 新建 Worker Session；
   Reviewer 只评审，PM/Worker 负责实现和修复，Supervisor 负责证据核验、合并与全局调度。
 - Supervisor 负责分支生命周期而不是逐行代码工作：一任务一分支一 PR，纯评审直接写目标 PR；每批并发任务前后检查孤儿分支，PR 合并/关闭后同轮回收远端 head、干净 worktree 和本地分支。脏 worktree 禁止强删，记录负责人和处理条件。
