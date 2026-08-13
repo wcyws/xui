@@ -57,20 +57,18 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
-**2026-08-13 HANDOFF FREEZE**：handoff docs 合入前的 product/lifecycle baseline 为
-`main == origin/main == c9ef35206c03fc2a86cd4f015b7f37e76871bd79`；docs-only PR #316 此后已合入，
-下一 Supervisor 必须 fresh fetch 获取当前 main，不得把该 baseline 当作当前 head。冻结时主
-worktree clean 且 registry 仅剩主 worktree；只有
-当前 Supervisor `019ffa4b-247c-7c53-9cfd-88c6769ca745` 为 active，没有 Active Reviewer、PM 或
-Worker。C03-F01 产品/closeout PR #312/#313 已合入，Issue #311 closed，merged-main nodes/store/app
-focused tests PASS。C02-F09 的 Issue #314 与 tracking #38 OPEN；PR #315 OPEN/Ready，冻结核对时
-MERGEABLE，
-exact head `93007c841bc5f214bf90501a737c36bb5af2b2d3`，但 terminal Worker review 与 PM fixed-head
-acceptance 因本用户 usage limit systemError 未完成，**不得合并**。旧 PM
-`019ffaaf-4ba6-74c1-b9a8-c502076ed88e`、旧 Worker
-`019ffab2-c7c4-7bd1-91dd-e945eae5f9c6` 已归档，不得恢复、联系或验收；remote product branch
-保留以便恢复。下一 Supervisor 先做 live gate，再新建正式 PM02 Recovery（sol/medium/完全访问）；
-由新 PM 负责新 Worker（如需要）和 fixed-head acceptance，Supervisor 不下沉。当前继续完全不管
+**2026-08-13 HANDOFF FREEZE（C02-F09 完成后）**：handoff docs 合入前的
+product/lifecycle baseline 为 `main == origin/main == f31704f2f5dc0a83dadaeda0b861fc096cce5b39`；
+下一 Supervisor 必须 fresh fetch 获取当前 main，不得把该 baseline 当作永久 head。冻结时主
+worktree clean 且 registry 仅剩主 worktree；只有当前 Supervisor
+`019ffb19-933f-7012-b6cf-d9207626f352` 为 active，没有 Active Reviewer、PM 或 Worker。
+C02-F09 accepted head `b94ef966618b9783c168e54566ee0e39851cdf06` 已由 PR #315 以 merge commit
+`e88d1aec3a999f09367e802212c1decad0fcf8bc` 合入，Issue #314 closed；docs-only closeout PR #318
+已以 merge commit `f31704f2f5dc0a83dadaeda0b861fc096cce5b39` 合入，tracking #38 保持 open。
+merged-main HTTP nodes/nodes/store/app focused tests PASS。Recovery PM/Worker 已归档，worktrees 与
+产品/closeout branches 已回收；旧 usage-limit PM/Worker 未恢复、未联系、未验收。已合入 handler
+尚未注册 router/process，不能声称用户可达 REST。下一 Supervisor 先 live gate，再有界评估 PM00
+router/composition 如何消费该 handler；不机械启动相邻 CRUD 或提前改 process。当前继续完全不管
 Zcode。精确状态、阻塞和恢复顺序以 STATUS 顶部 handoff block 为准。
 
 截至 2026-08-13，Codex 的 C05-F03 产品 PR #294 与 PM03 closeout PR #295 已合入

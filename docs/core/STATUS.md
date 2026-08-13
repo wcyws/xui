@@ -5,40 +5,33 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
-- **HANDOFF FREEZE（2026-08-13）**：本 Supervisor 已停止创建新的 Reviewer、PM 和 Worker。
-  handoff docs 合入前的 product/lifecycle baseline 为
-  `main == origin/main == c9ef35206c03fc2a86cd4f015b7f37e76871bd79`；docs-only handoff PR #316
-  此后已合入，故下一 Supervisor 必须 fresh fetch 并以实时 `git rev-parse` 取得当前 main，不得把
-  `c9ef352...` 当作当前 head。冻结时主 worktree clean，
-  registry 仅剩主 worktree。正式任务列表中只有当前 Supervisor
-  `019ffa4b-247c-7c53-9cfd-88c6769ca745` 为 `active`；没有 Active Reviewer、PM 或 Worker。
-  PM02 `C03-F01 CreateNode(input)` 产品 PR #312 已以 merge commit
-  `35a39cb8a570004090377651dceddf6af734aacc` 合入，Issue #311 closed；closeout PR #313 已以
-  `c9ef35206c03fc2a86cd4f015b7f37e76871bd79` 合入。merged-main
-  `go test -count=1 ./internal/controller/nodes ./internal/controller/store/nodes ./internal/controller/app`
-  PASS。该能力严格闭合 `C02-F09 -> C03-F01 -> C01-F06` 的 service/repository 下半链，不自动
-  SSH、Probe、Snapshot 或部署。
-  PM02 `C02-F09 HandleCreateNode` 当前是**未验收、不得合并**的可恢复在途结果：Issue #314 OPEN，
-  PR #315 OPEN/Ready，冻结核对时为 MERGEABLE，remote head
-  `93007c841bc5f214bf90501a737c36bb5af2b2d3`，remote branch
-  `pm02/c02-f09-create-node` 保留；旧 PM Session `019ffaaf-4ba6-74c1-b9a8-c502076ed88e`
-  与 Worker Session `019ffab2-c7c4-7bd1-91dd-e945eae5f9c6` 均因本用户用量上限进入
-  `systemError` 后归档，终审与 PM fixed-head acceptance 未完成。exact blocker 为
-  `You've hit your usage limit ... try again at Aug 20th, 2026 11:53 AM.`；不得借用其他用户的
-  HOME、配置、凭据或 token。下一 Supervisor 应 fresh 验证上述事实后创建一个新的正式 PM02
-  Recovery Session（`gpt-5.6-sol`/`medium`/完全访问）；由 Recovery PM 决定是否创建一个新的
-  `gpt-5.6-luna`/`max` Worker 完成 fixed-head 终审/必要返修。不得联系、恢复或验收旧 Worker，
-  不得由 Supervisor 直接审查或实现。PM acceptance GREEN 后才允许 Supervisor exact-head gate、
-  merge #315、关闭 #314、执行最小 merged-main 验证并完成 PM closeout/lifecycle。
+- **HANDOFF FREEZE（2026-08-13，C02-F09 完成后）**：本 Supervisor 已停止创建新的
+  Reviewer、PM 和 Worker。handoff docs 合入前的 product/lifecycle baseline 为
+  `main == origin/main == f31704f2f5dc0a83dadaeda0b861fc096cce5b39`；下一 Supervisor 必须
+  fresh fetch 并以实时 `git rev-parse` 取得当前 main，不得把该 baseline 当作永久 head。
+  冻结时主 worktree clean，registry 仅剩 `/work/xui` 主 worktree；正式任务列表中只有当前
+  Supervisor `019ffb19-933f-7012-b6cf-d9207626f352` 为 `active`，没有 Active Reviewer、PM
+  或 Worker。PM02 Recovery Session `019ffb1b-a90c-7650-b543-0de28636db3b` 与新 terminal-review
+  Worker `019ffb1d-fad8-7312-835a-fefa3a220740` 均已归档，worktree 与产品/closeout 本地、远端
+  branch 均安全回收；旧 usage-limit PM/Worker 保持未恢复、未联系、未验收。
+  PM02 `C02-F09 HandleCreateNode` accepted head
+  `b94ef966618b9783c168e54566ee0e39851cdf06` 已由 PR #315 以 merge commit
+  `e88d1aec3a999f09367e802212c1decad0fcf8bc` 合入，Issue #314 closed；docs-only closeout
+  PR #318 已以 merge commit `f31704f2f5dc0a83dadaeda0b861fc096cce5b39` 合入，tracking #38
+  因 PM02 remaining scope 保持 open。Supervisor merged-main
+  `go test -count=1 ./internal/controller/httpapi/nodes ./internal/controller/nodes
+  ./internal/controller/store/nodes ./internal/controller/app` PASS。该能力只闭合四字段 Node create
+  HTTP adapter 到既有 C03-F01/C01-F06 的链路；尚未注册 router/process，不能声称用户可达 REST，
+  不自动 SSH、部署、Probe 或 Snapshot。下一主线是有界评估 PM00 router/composition 如何消费该
+  handler；不得提前修改 process 或制造相邻 Node CRUD，当前继续完全不管 Zcode。
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service、PR #123 PM02 Update Credential HTTP handler、PR #156 PM02 DeleteCredential service、PR #162 PM02 Delete Credential HTTP handler、PR #166 PM00 BuildRouter、PR #173 PM00 BuildController、PR #179 PM02 NodeRepo.List、PR #185 PM03 SSH Dial、PR #294 PM03 per-node SSH connection eviction 与 PR #300 PM06 CreateTransport 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
   `TestRepositoryGet` PASS（`0.043s`）。
 - Role lifecycle：**HANDOFF FREEZE / one Active Supervisor; no Active Reviewer, PM, or Worker**。
-  用户创建的正式 Supervisor Session `019ffa4b-247c-7c53-9cfd-88c6769ca745` 已完成 live 移交
-  验收并判定 GREEN：fetch 后 `HEAD/main/origin/main` 对齐交接基线
-  `e2c1cf4068495a6f0074baf3b1860c5cf0b993a9`，PR #306–#309、Issue #305/#298、正式 Session、
-  worktree registry 与 seed branch 均已核对；merged-main focused transport/security tests fresh PASS。
+  当前正式 Supervisor Session `019ffb19-933f-7012-b6cf-d9207626f352` 已完成 C02-F09 recovery、
+  exact-head gate、merge、docs closeout 与全部下级生命周期回收；冻结 baseline 为
+  `f31704f2f5dc0a83dadaeda0b861fc096cce5b39`，主 worktree clean 且 registry 仅剩主 worktree。
   前任 Supervisor `019ff9e7-bb51-7273-b7cd-73d0258d3fde` 当前为 `notLoaded` 且已停止调度，未与
   新 Supervisor 并行。用户要求继续先不管 Zcode；当前不得恢复 Zcode 执行链。
   上一 Supervisor `019ff93c-7ba6-71f3-9b8a-3afa1a46153a` 已完成并归档。C05-F02 Reviewer
@@ -52,7 +45,7 @@
   归档和回收。PM06 Session `019ffa15-3a8b-7fc0-bac3-39ba7aaa09ca` 已完成 C15-F06
   产品/closeout、最终 cleanup 并归档；Worker `019ffa1a-f369-74b0-8df3-fc4275f2c086` 已由 PM
   验收、归档和回收，无 Active Worker。
-- Active PM：无。PM03 tracking #269 保持长期开放，但不代表 Active PM。
+- Active PM：无。PM02 tracking #38 与 PM03 tracking #269 保持长期开放，但不代表 Active PM。
 - Active Reviewer：无。
 - Active Worker：无。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与
   `eb3c557920e4f686e68550f7567b78eca865d0a2` 继续保留，不代表 Active/WIP。
@@ -60,12 +53,10 @@
   `8979f8e0952d31efb235650496152ed2114d66f2` 合入，Issue #270 closed；docs-only closeout PR #295
   已以 merge commit `bd63492bff9fed88463a941d4a8b941822988318` 合入。Supervisor merged-main
   `go test -count=1 ./internal/controller/sshtransport` PASS（`ok ... 0.208s`）。
-- Codex current latest accepted slice：PM06 `C15-F06 GenerateRealityShortID()` 产品 PR #306 已以
-  merge commit `cd4c3b4fa1cb30adb719c31890c5d3f0f897d88d` 合入，Issue #305 closed；closeout PR
-  #307 已以 merge commit `71a9b31f790d9343faf8a0231da7516ec4b6e56b` 合入。Supervisor merged-main
-  `go test -count=1 ./internal/xraymodel/security` PASS（`ok ... 0.003s`）。实现 exact 8-byte
-  `crypto/rand.Reader` 读取、16-char lowercase hex 与失败时 empty string + same cause；不包含
-  keypair、security config、UI/API/cache、IR/compiler 或相邻 Function。PM tracking #298 open。
+- Codex current latest accepted slice：PM02 `C02-F09 HandleCreateNode` 产品/closeout PR #315/#318
+  已合入，Issue #314 closed，merged-main HTTP nodes/nodes/store/app focused tests fresh PASS。
+  adapter 仅接收 `alias/host/port/credential`、传递 exact request context、decode 后 exact-once 调用
+  C03-F01 并复用 C02 common serializer/error semantics；尚未进入 router/process composition。
 - C14-F02 preflight：正式 PM06 Session `019ffa0a-dfbc-77f2-a08a-c123e2980368` 已完成只读核查并
   归档，未创建 Worker/Function Issue/分支或实现。真实 blocker 是缺 concrete typed Patch/字段集、
   omitted-vs-present clear/set 语义及 same-kind/kind-switch 规则；Raw/WS/gRPC 当前为空 settings，
@@ -204,12 +195,12 @@
 
 ## 下一步
 
-1. 当前为 HANDOFF FREEZE，无 Active Reviewer、PM 或 Worker。下一 Supervisor 的唯一优先主线
-   是恢复 PM02 `C02-F09` 的已有 PR #315，而不是再做全局选题或启动相邻 helper：先 live 核对
-   main/PR/Issue/Session/worktree/branch，再创建全新的正式 PM02 Recovery；旧 systemError PM/Worker
-   只作为历史证据，不得恢复或冒充 Active Role。Recovery PM 完成 terminal review、fixed-head
-   acceptance 和 Ready handoff 后，Supervisor 才执行独立 exact-head gate/merge/Issue closeout。
-   合入后再评估 PM00 router/composition 如何消费新增 Node handler。当前继续完全不管 Zcode。
+1. 当前为 HANDOFF FREEZE，无 Active Reviewer、PM 或 Worker。下一 Supervisor 先 fresh 核对
+   `main/origin/main`、PR #315/#318、Issue #314、tracking #38、正式 Session、worktrees 与相关
+   branches；确认 C02-F09 lifecycle 仍闭合后，再做一个有界 PM00 router/composition preflight，
+   判断如何把已合入的 Node create handler 接入既有 `BuildRouter`/后续 process composition。
+   不得直接沿用 credential-only route count、提前修改 process、制造无调用方 helper，或声称用户可达
+   REST 已完成；若 ownership/契约跨 PM 冲突才创建临时 Reviewer。当前继续完全不管 Zcode。
    C14-F01 与
    C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
    字段/证书策略合同不足保持阻塞。`C15-F05 GenerateRealityKeyPair(nodeID)` 也不得机械启动：现有
