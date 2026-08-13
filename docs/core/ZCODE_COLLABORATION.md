@@ -76,16 +76,50 @@ Zcode 不需要在 Codex 运行时在线，也不需要自动唤醒。每次需�
 
 ## `zcode_docs` 边界
 
-- `zcode/docs-mirror` 是 Zcode 的可丢弃工作镜像和 mailbox 辅助索引，不是第二权威文档树。
+- Zcode 需要自己的工作空间，但只需要最小、隔离、可丢弃的 `zcode_docs/`，不需要整套
+  `docs/` 镜像。`zcode/docs-mirror` 是 mailbox 辅助分支，不是第二权威文档树。
 - Zcode 每次领取前以 Issue 的 frozen base 和当前 `docs/` 链接为准，不把镜像中的旧状态当成当前事实。
 - 可进入 `main` 的只有必要的产品代码、对应 `docs/pm/<PM>/` 交接和本协议；禁止复制整套 `docs/`。
-- PR #193 作为历史 bootstrap/mailbox 分支保留但不合并；后续状态提交可继续推到该分支，或在完成迁移后关闭 PR、保留分支。
+- PR #193 已关闭且不合并；`zcode/docs-mirror` 分支暂时保留，首次新批次必须把它收敛为以下
+  最小布局，删除镜像副本但保留历史 Git 可追溯性：
+
+```text
+zcode_docs/
+  README.md              # 只链接 main/docs、Issue #260 和本批次
+  CHARTER.md             # 红线摘要，不自称高于 main 权威
+  READINESS.md           # 本次环境/权限/baseline 自验回执
+  batches/<batch-id>.md  # 本批 Issue/PR/状态索引
+  receipts/<issue>.md    # 可选离线回执；GitHub Issue 仍是实时权威
+```
+
+- Zcode 只写 `zcode/docs-mirror` 上的 `zcode_docs/**` 或各任务自己的 `zcode/*` 分支；Codex
+  不在该分支写产品事实。任何产品 PR 不应依赖 `zcode/docs-mirror` ancestry。
+- 每个产品任务必须从 Issue 冻结的 `main` commit 创建独立 `zcode/<task>` worktree/分支；任务
+  间默认不堆叠。Zcode 不 checkout、不修改、不 rebase Codex/PM/Dependabot 分支。
+
+## Zcode 环境 readiness
+
+GitHub mailbox ready 不等于 Zcode runtime ready。Zcode 离线时，Codex 只能确认远端分支、Issue、
+PR 和历史提交，不能声称当前模型、权限、认证或依赖仍可用。每次批次启动必须先完成并回写：
+
+- 实际模型为 Zcode/GLM，角色只限 sidecar PM/Worker，不冒充 Codex Role；
+- `whoami`、`HOME`、cwd、独立 worktree、clean status 和 frozen `main` baseline；
+- GitHub 当前账号、repo read/write、branch/PR/Issue 权限；
+- 不共享或修改 Codex HOME、配置、凭据、token；
+- Go/Node 等本批必要 runtime 可用，缺依赖由自己的 root 环境修复；
+- `docs/README.md`、本协议、Issue #260 与本批 Issues 已读取；
+- 精确确认禁止 `main`、`docs/**`、Codex branches、critical-path work 和未标 `zcode-ready` 任务。
+
+任一项无法确认时，本批状态为 `ZCODE_RUNTIME_NOT_READY`，不得 claim 产品任务，只在 Issue #260
+报告 blocker 后停止。历史 33 个 PR 仅证明过去曾可提交，不证明当前 runtime ready。
 
 ## Zcode 固定启动语句
 
 ```text
 读取 wcyws/xui 的 GitHub Issue #260 和 main 上 docs/core/ZCODE_COLLABORATION.md。
-你是离线批次执行者，不与 Codex 同时运行。领取并连续完成所有 open + zcode-ready 任务；
+你是离线批次执行者，不与 Codex 同时运行。先完成协议规定的 Zcode runtime readiness 自验并
+回写 Issue #260；首次新批次先把 zcode/docs-mirror 的 zcode_docs 收敛成最小布局。通过后领取并
+连续完成所有 open + zcode-ready 任务；
 每项严格按 Issue 的 frozen base、允许路径、依赖和最小验证执行，在原 Issue/PR 回写标准
 ZCODE_STATUS。不要修改 main、docs 或 Codex 分支，不自行处理未标 zcode-ready、复杂推理、
 未冻结 contract、主线前置、critical-path provider 或跨 PM 冲突任务。Codex 不会等待你的输出；
