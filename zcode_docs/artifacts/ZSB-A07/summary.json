@@ -1,0 +1,12 @@
+{
+  "note": "Absence of a mention is not interpreted as incompleteness.",
+  "ownership_input_sha256": "f8625ff43e34d3159b628c74368b00b3eb58bd49fc84cf8c1759fd748bfc0b2d",
+  "scope": "docs/** text files + Go source comments (// and /* */)",
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336",
+  "token_shape": "[CN]\\d{2}-F\\d{2}",
+  "total_mentions": 17852,
+  "unknown_token_count": 0,
+  "valid_id_count": 541,
+  "valid_ids_represented": 541,
+  "valid_ids_unmentioned": 0
+}
