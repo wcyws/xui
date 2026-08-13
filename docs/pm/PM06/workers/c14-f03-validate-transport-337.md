@@ -73,4 +73,4 @@ C14-F02 patch/set/clear/kind-switch；C14-F04..F09；C15/C16/C17；PM05 IR；sec
 - Lifecycle：`ValidateTransport` 是纯内存、只读输入、返回稳定 `ValidationReport`；Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 在唯一分支完成，无 replacement session/branch；PM Session `019ffb7b-b057-7e43-bd17-9e9e55610e5b`。
 - Known limits/debt：XMUX 不可由当前 C14-F01 `Config` 表达，留给 C16；不包含 aliases/case normalization、C14-F01 之外字段、Xray JSON renderer、full/final compatibility、full suite、coverage 或 exact-Xray config tests。
 - Blocker/debt：无产品 ownership blocker；仅记录 Standards child bounded-review runtime stall，主 Worker 已完成人工同轴审查。
-- Delivery：本分支将推送并创建唯一 Ready（非 draft）、unmerged PR。标题为 `[PM06][C14-F03] Implement ValidateTransport(kind, config)`，正文包含 `Closes #337`、`Refs #298`、final head、changed paths、tests、known limits 与 debt。
+- Delivery：唯一 Ready（非 draft）、unmerged PR 已创建：[PR #338](https://github.com/wcyws/xui/pull/338)。标题为 `[PM06][C14-F03] Implement ValidateTransport(kind, config)`，正文包含 `Closes #337`、`Refs #298`、final head、changed paths、tests、known limits 与 debt；本次文档 closeout 不改变产品代码。
