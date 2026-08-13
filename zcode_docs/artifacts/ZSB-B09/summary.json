@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "package_inventory.json": "79203f33b5c18741ae34f5d16996273ea47968ec17970beab1f080eb70c1d6fb",
+    "package_inventory.tsv": "31b07e7b3436ff5463bee18550cb87e44aaff2d3aeba991df9d88abae1656be2"
+  },
+  "cgo_files_total": 0,
+  "go_files_total": 81,
+  "go_version": "go version go1.25.0 linux/amd64",
+  "ignored_go_files_total": 0,
+  "issue": 348,
+  "package_count": 26,
+  "packages_with_doc": 22,
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "source_tree_sha": "d3677e864c5cd72f5dfe90991f3e3f1ca3dca829",
+  "task_id": "ZSB-B09",
+  "test_go_files_total": 38,
+  "tool": "go list -json ./...",
+  "tool_flags": "GOPROXY=off; caches outside repo",
+  "xtest_go_files_total": 30
+}
