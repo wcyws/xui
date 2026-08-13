@@ -12,6 +12,17 @@
 - Zcode：只领取 `zcode-ready` 的低推理、纯代码、边界已冻结任务；实现和自身 PM review 后开 PR，不合并、不修改 `main`、Codex 分支或 `docs/`。
 - 用户只与 Codex Supervisor 交互，不转贴逐任务 prompt。
 
+## 异步批次接力
+
+Codex 与 Zcode 不要求同时运行，也不要求 Zcode 常驻轮询。GitHub mailbox 是离线交接面：
+
+1. Codex 运行期间完成自己的高推理/在途工作，并准备一批互不 gating 的 frozen Issues。
+2. 用户需要分流时只启动一次 Zcode 会话，使用本文末尾的固定启动语句；无需逐任务转贴 prompt。
+3. Zcode 读取 `zcode-ready` 队列，按真实依赖顺序连续完成该批，回写 PR/证据；队列为空或遇到只剩复杂/未冻结任务时停止。
+4. 后续 Codex 会话从 `codex-review` 队列审核、返修或合并，再准备下一批。
+
+两边不会互等在线响应；Issue、PR、exact head 和状态回执是唯一交接事实。
+
 ## GitHub mailbox
 
 每个可领取任务使用一个 GitHub Issue，正文必须包含：
@@ -33,14 +44,14 @@ zcode-ready -> zcode-claimed -> zcode-review -> codex-review -> done
 ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> blocked_by=<issue-or-none>
 ```
 
-Zcode 的常驻会话定时查询 `repo:wcyws/xui is:issue is:open label:zcode-ready`，按
+Zcode 每次批次会话启动后查询 `repo:wcyws/xui is:issue is:open label:zcode-ready`，按
 Issue 更新时间和无依赖优先级领取；领取时先把标签改为 `zcode-claimed` 并发出状态行。
 同一 Function 只允许一个 claim。完成自身 review 后改为 `codex-review` 并回写 PR、exact
 head、路径、验证和遗留项。Codex 只从 `codex-review` 队列取件；finding 继续写原 PR/Issue，
 Zcode 在原分支返修，不新开“修复版”分支。
 
-若 Zcode 运行环境不能定时轮询，则只需一次启动指令要求它常驻执行上述查询；之后任务内容、
-返修和验收全部通过 GitHub 完成，不再由用户手工转贴 prompt。
+Zcode 不需要在 Codex 运行时在线，也不需要自动唤醒。每次需要分流时，用户只发送一次固定
+启动语句让它清空已经准备好的批次；任务内容、依赖、返修和验收全部通过 GitHub 完成。
 
 ## 并行与合并
 
@@ -55,3 +66,13 @@ Zcode 在原分支返修，不新开“修复版”分支。
 - Zcode 每次领取前以 Issue 的 frozen base 和当前 `docs/` 链接为准，不把镜像中的旧状态当成当前事实。
 - 可进入 `main` 的只有必要的产品代码、对应 `docs/pm/<PM>/` 交接和本协议；禁止复制整套 `docs/`。
 - PR #193 作为历史 bootstrap/mailbox 分支保留但不合并；后续状态提交可继续推到该分支，或在完成迁移后关闭 PR、保留分支。
+
+## Zcode 固定启动语句
+
+```text
+读取 wcyws/xui 的 GitHub Issue #260 和 main 上 docs/core/ZCODE_COLLABORATION.md。
+你是离线批次执行者，不与 Codex 同时运行。领取并连续完成所有 open + zcode-ready 任务；
+每项严格按 Issue 的 frozen base、允许路径、依赖和最小验证执行，在原 Issue/PR 回写标准
+ZCODE_STATUS。不要修改 main、docs 或 Codex 分支，不自行处理未标 zcode-ready、复杂推理、
+未冻结 contract 或跨 PM 冲突任务。队列清空或只剩 blocker 后更新批次总结并停止。
+```

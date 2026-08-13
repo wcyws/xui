@@ -19,6 +19,9 @@
   审核批次判断，不实现或合并产品代码，Session
   `019ff944-ab6a-7160-b846-a38fa249c3a5`。
 - Active Worker：无。C05-F01 Worker 已由 PM03归档，其worktree已回收。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与 `eb3c557920e4f686e68550f7567b78eca865d0a2` 继续作为历史证据保留，不代表Active/WIP；无证明不得删除。
+- Zcode lifecycle：当前未启动且不应与 Codex 同时运行。GitHub mailbox control 为 Issue #260；
+  常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。后续由 Codex 准备 frozen batch，用户
+  每次只用一条固定启动语句让 Zcode 清空 `zcode-ready` 队列并停止，再由 Codex 异步审核。
 - Reference 源码：忽略目录中的 Xray-core 已固定到 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，同 commit 的 Xray 26.7.28 binary 已构建并完成 config-test smoke
 
 ## 交付历史与持久证据
