@@ -1,0 +1,3088 @@
+[
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "encoding/json",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "flag",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/bundle",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/node/deploy",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/node/install",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/node/state/core",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "os",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "os/exec",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "runtime",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/cmd/xnode",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/bundle",
+    "class": "stdlib",
+    "imported": "encoding/json",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/bundle",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/bundle",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/bundle",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/errors",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/errors",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/errors",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/errors",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/result",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/result",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/result",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/result",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/result",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/contracts/result",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/app",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/credentials",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/httpapi",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/nodes",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/core",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/core",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/credentials",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/nodes",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "log/slog",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "third_party",
+    "imported": "modernc.org/sqlite",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "net/http",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "net/url",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "os",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "runtime",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "strconv",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/app",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "crypto/aes",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "crypto/cipher",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "crypto/rand",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "encoding/hex",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "encoding/json",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/result",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/app",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/core",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "net/http",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "net/http/httptest",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "sort",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "strconv",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/credentials",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/credentials",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/nodes",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "stdlib",
+    "imported": "log/slog",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "stdlib",
+    "imported": "net/http",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "stdlib",
+    "imported": "net/http/httptest",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "crypto/rand",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "encoding/hex",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "encoding/json",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/result",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "net/http",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "net/http/httptest",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "encoding/json",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/result",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/app",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/credentials",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/core",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "net/http",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "net/http/httptest",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "sort",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "encoding/json",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/result",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/app",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/nodes",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/core",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "net/http",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "net/http/httptest",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "crypto/rand",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "encoding/hex",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/app",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/nodes",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/core",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "log/slog",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/nodes",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "crypto/ed25519",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "encoding/pem",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/credentials",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "third_party",
+    "imported": "golang.org/x/crypto/ssh",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "net",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "strconv",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "sync",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "sync/atomic",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "syscall",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "database/sql/driver",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/core",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "io/fs",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "log/slog",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "third_party",
+    "imported": "modernc.org/sqlite",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "os",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "sort",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "strconv",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "sync",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "sync/atomic",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/core",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "crypto/rand",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "database/sql/driver",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/app",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/credentials",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/core",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "log/slog",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "third_party",
+    "imported": "modernc.org/sqlite",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "sync",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "sync/atomic",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "database/sql/driver",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/app",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/nodes",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/core",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/nodes",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "log/slog",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "sync",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "stdlib",
+    "imported": "encoding/json",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/bundle",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/node/install",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/node/state/core",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "stdlib",
+    "imported": "os",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/deploy",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "crypto/sha256",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "encoding/hex",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/bundle",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/result",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/node/deploy",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/node/state/core",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "os",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "os/exec",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "runtime",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/install",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/node/core",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "log/slog",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "third_party",
+    "imported": "modernc.org/sqlite",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "net/url",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "os",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "runtime",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "sort",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "strconv",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/state/core",
+    "class": "stdlib",
+    "imported": "time",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "io/fs",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "os",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "os/exec",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/node/xray",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "crypto/sha256",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "encoding/hex",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "encoding/json",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "fmt",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "production",
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/result",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "math/big",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "os",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "reflect",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "sort",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "strconv",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/security",
+    "class": "stdlib",
+    "imported": "bytes",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/security",
+    "class": "stdlib",
+    "imported": "crypto/rand",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/security",
+    "class": "stdlib",
+    "imported": "encoding/hex",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/security",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/security",
+    "class": "stdlib",
+    "imported": "io",
+    "sources": [
+      "production"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/security",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "class": "stdlib",
+    "imported": "errors",
+    "sources": [
+      "production",
+      "test"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "test",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/credentials",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/credentials",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/contracts/errors",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/core",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/credentials",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/credentials",
+    "class": "third_party",
+    "imported": "modernc.org/sqlite",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/credentials",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/credentials",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/credentials",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/nodes",
+    "class": "stdlib",
+    "imported": "context",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/nodes",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/internal/controller/store/core",
+    "sources": [
+      "production",
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/credentials",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/nodes",
+    "class": "local",
+    "imported": "github.com/wcyws/xui/migrations/controller/nodes",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/nodes",
+    "class": "third_party",
+    "imported": "modernc.org/sqlite",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/nodes",
+    "class": "stdlib",
+    "imported": "path/filepath",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/nodes",
+    "class": "stdlib",
+    "imported": "strings",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/controller/nodes",
+    "class": "stdlib",
+    "imported": "testing",
+    "sources": [
+      "xtest"
+    ]
+  },
+  {
+    "caller": "github.com/wcyws/xui/migrations/node/core",
+    "class": "stdlib",
+    "imported": "database/sql",
+    "sources": [
+      "production"
+    ]
+  }
+]
