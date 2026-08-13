@@ -1,0 +1,4684 @@
+{
+  "meta": {
+    "task_id": "ZSB-B15",
+    "generator": "zsb-b15-gen (static Go AST error-surface index)",
+    "source_base_commit": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "input": {
+      "go_file_count": 149,
+      "go_files_sha256": "4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6e8b2f68654b33",
+      "exclusions": [
+        "none (no vendor/ at frozen base; reference_projects has no .go files)"
+      ],
+      "scope_rule": "all *.go under module root at frozen source base"
+    },
+    "detection_rules": {
+      "errors_new_rule": "CallExpr with SelectorExpr Fun named .New whose package identifier resolves (via file imports) to import path == \"errors\" or ending in \"/errors\"",
+      "fmt_errorf_rule": "CallExpr with SelectorExpr Fun named .Errorf whose package identifier resolves to import path == \"fmt\" or ending in \"/fmt\"; %w counted only when format arg is a string literal",
+      "unwrap_rule": "FuncDecl (function or method) whose name is exactly \"Unwrap\"",
+      "exported_type_rule": "exported type declarations where name has suffix \"Error\" OR type expression is exactly the builtin identifier \"error\" (named alias to error)",
+      "exported_var_rule": "exported var declarations where name starts with \"Err\" OR type text is exactly \"error\" or a plain (possibly qualified) identifier ending in \"Error\" OR initializer is a .New/.Errorf call on an errors/fmt-like package"
+    },
+    "note": "Static AST facts only; no error-contract judgment. Paths are repo-relative."
+  },
+  "errors_new_calls": [
+    {
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 163,
+      "package": "bundle",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"bundle: component JSON payload is nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 166,
+      "package": "bundle",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"bundle: component Kind is empty\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/errors/errors_test.go",
+      "line": 94,
+      "package": "errors",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"disk full\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/errors/errors_test.go",
+      "line": 128,
+      "package": "errors",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"connection reset\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/errors/errors_test.go",
+      "line": 155,
+      "package": "errors",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"io\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/errors/errors_test.go",
+      "line": 209,
+      "package": "errors",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"timeout\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/errors/errors_test.go",
+      "line": 267,
+      "package": "errors",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"root\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/errors/errors_test.go",
+      "line": 280,
+      "package": "errors",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"plain\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/errors/errors_test.go",
+      "line": 286,
+      "package": "errors",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"io\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/errors/errors_test.go",
+      "line": 304,
+      "package": "errors",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"no rows\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/result/result.go",
+      "line": 77,
+      "package": "result",
+      "callee": "errors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"uninitialized result\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/result/result_test.go",
+      "line": 76,
+      "package": "result",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"boom\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/result/result_test.go",
+      "line": 164,
+      "package": "result",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"should not be used\""
+        }
+      ]
+    },
+    {
+      "file": "internal/contracts/result/result_test.go",
+      "line": 169,
+      "package": "result",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"raw\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/controller.go",
+      "line": 89,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"db dependency must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/controller.go",
+      "line": 96,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"spa dependency must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/controller.go",
+      "line": 98,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"http server dependency must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/controller.go",
+      "line": 100,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node polling scheduler dependency must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/controller.go",
+      "line": 131,
+      "package": "app",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeAppBuildFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"controller build failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/controller_test.go",
+      "line": 19,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"HTTPServer.Start was called\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/controller_test.go",
+      "line": 20,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"NodePollingScheduler.ScheduleNodePolling was called\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/database.go",
+      "line": 39,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"context must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/database.go",
+      "line": 45,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"database path must not be empty\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/database.go",
+      "line": 48,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"database busy timeout must be at least one millisecond\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/database.go",
+      "line": 99,
+      "package": "app",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"unknown database open failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/database.go",
+      "line": 101,
+      "package": "app",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeDBOpenFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"controller database open failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/app/database_test.go",
+      "line": 299,
+      "package": "app",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/codec.go",
+      "line": 129,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/codec_test.go",
+      "line": 256,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"entropy source unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/create.go",
+      "line": 130,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/create_test.go",
+      "line": 99,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"generator sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/create_test.go",
+      "line": 110,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"codec sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/create_test.go",
+      "line": 121,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"repository sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/delete.go",
+      "line": 76,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/delete_test.go",
+      "line": 41,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"repository conflict cause\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/delete_test.go",
+      "line": 42,
+      "package": "credentials_test",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"repository credential conflict\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/delete_test.go",
+      "line": 66,
+      "package": "credentials_test",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"missing credential\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/delete_test.go",
+      "line": 67,
+      "package": "credentials_test",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"repository unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/delete_test.go",
+      "line": 68,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"repository failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/get_test.go",
+      "line": 160,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"reader getter sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/list.go",
+      "line": 58,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential list reader is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/list_test.go",
+      "line": 255,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"list returned partial rows\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/reader.go",
+      "line": 52,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/resolve_auth.go",
+      "line": 98,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/resolve_auth_test.go",
+      "line": 197,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"repository cause\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/update.go",
+      "line": 134,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/credentials/update_test.go",
+      "line": 276,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"getter dependency sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/common/map_test.go",
+      "line": 17,
+      "package": "common",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"disk i/o failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/common/map_test.go",
+      "line": 59,
+      "package": "common",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"secret internal details\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/common/map_test.go",
+      "line": 81,
+      "package": "common",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"something broke\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/common/map_test.go",
+      "line": 88,
+      "package": "common",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"inner\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/common/map_test.go",
+      "line": 156,
+      "package": "common",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"password=hunter2\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/common/response_test.go",
+      "line": 134,
+      "package": "common",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"db down\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 164,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP response writer is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 167,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP request is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 199,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP response writer is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 202,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP request is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 232,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP response writer is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 235,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP request is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 274,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP response writer is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 277,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP request is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 321,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP response writer is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 324,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential HTTP request is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 344,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 354,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential list HTTP handler is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 363,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential create HTTP handler is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 372,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential update HTTP handler is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 381,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential delete HTTP handler is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 117,
+      "package": "credentials_test",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"internal secret details\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 118,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"plain reader failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 169,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"reader sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 279,
+      "package": "credentials_test",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"secret-ciphertext-id-username-created_at\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 285,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"plain credential list failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 309,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential list service sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 475,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential create service sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 501,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential create service sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 597,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential update service sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 724,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential repository conflict cause\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 725,
+      "package": "credentials_test",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential is in use\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/credentials/handler_test.go",
+      "line": 746,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential delete service sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/nodes/handler.go",
+      "line": 66,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node HTTP response writer is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/nodes/handler.go",
+      "line": 69,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node HTTP request is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/nodes/handler.go",
+      "line": 99,
+      "package": "nodes",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "dynamic"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node create HTTP handler is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/nodes/handler_test.go",
+      "line": 115,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node create service sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/httpapi/nodes/handler_test.go",
+      "line": 172,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node create service sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/nodes/create.go",
+      "line": 130,
+      "package": "nodes",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/nodes/create_test.go",
+      "line": 156,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node id generator sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/nodes/create_test.go",
+      "line": 167,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node repository sentinel\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 100,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"host-key verifier is required\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 120,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"dial returned nil connection\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 136,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"server host key is missing\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 185,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"context is required\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 194,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"host is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 203,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"port is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 212,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"connect timeout is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 221,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"username is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 232,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"exactly one authentication material is required\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 47,
+      "package": "sshtransport_test",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"test password rejected\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 115,
+      "package": "sshtransport_test",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"test public-key username rejected\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 118,
+      "package": "sshtransport_test",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"test public key rejected\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 176,
+      "package": "sshtransport_test",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"fixed host-key rejection\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 190,
+      "package": "sshtransport_test",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"test server authentication rejected\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_test.go",
+      "line": 154,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"network should not be called\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_test.go",
+      "line": 183,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"fixture connect failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_test.go",
+      "line": 285,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"fixture close failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/manager.go",
+      "line": 37,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node ID must be non-empty and untrimmed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/manager.go",
+      "line": 46,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"connection manager is required\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/sshtransport/manager_test.go",
+      "line": 114,
+      "package": "sshtransport",
+      "callee": "stderrors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"fixture close failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/health.go",
+      "line": 42,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"context must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/health.go",
+      "line": 48,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"database must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/health.go",
+      "line": 131,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"unknown database health failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/health.go",
+      "line": 133,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeDBUnhealthy"
+        },
+        {
+          "kind": "literal",
+          "value": "\"controller database is unhealthy\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 245,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeMigrationInvalid"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 249,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeMigrationInvalid"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 255,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeMigrationConflict"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 261,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeMigrationFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"controller migration failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 273,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeMigrationMetadata"
+        },
+        {
+          "kind": "literal",
+          "value": "\"controller migration metadata operation failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/migrate_test.go",
+      "line": 71,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"migration boom\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 48,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"core.Transactor.WithTx: context must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 54,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"core.Transactor.WithTx: database must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 57,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"core.Transactor.WithTx: function must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 182,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"begin failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 202,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"commit failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 219,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"function failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 220,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"rollback failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 237,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"rollback failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 430,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"withtx controlled driver does not prepare statements\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/delete.go",
+      "line": 55,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"transaction callback received nil transaction\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/delete.go",
+      "line": 86,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"transaction callback did not complete\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/delete.go",
+      "line": 113,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 232,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"constraint failed: FOREIGN KEY constraint failed (1811)\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 359,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced begin failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 361,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced commit failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 415,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced rows affected failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 444,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced safe begin failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 597,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"delete test driver does not prepare statements\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/get.go",
+      "line": 94,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/list.go",
+      "line": 105,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/list_driver_test.go",
+      "line": 18,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"controlled list query failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/list_driver_test.go",
+      "line": 19,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"controlled list rows iteration failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/list_driver_test.go",
+      "line": 74,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"list test driver does not prepare statements\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/list_driver_test.go",
+      "line": 80,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"list test driver must not begin transactions\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 86,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"transaction callback received nil transaction\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 123,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"transaction callback did not complete\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 135,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential ID already exists\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 139,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential text is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 142,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential kind is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 145,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"credential ciphertext is empty\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 175,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository_test.go",
+      "line": 198,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced begin failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository_test.go",
+      "line": 199,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced commit failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository_test.go",
+      "line": 337,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced begin failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/repository_test.go",
+      "line": 339,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced commit failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/update.go",
+      "line": 69,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"transaction callback received nil transaction\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/update.go",
+      "line": 119,
+      "package": "credentials",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"transaction callback did not complete\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/update.go",
+      "line": 147,
+      "package": "credentials",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/update_test.go",
+      "line": 141,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced begin failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/update_test.go",
+      "line": 143,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced commit failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/credentials/update_test.go",
+      "line": 203,
+      "package": "credentials_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced safe begin failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/get.go",
+      "line": 84,
+      "package": "nodes",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/get_test.go",
+      "line": 240,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"controlled node get query failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/get_test.go",
+      "line": 272,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node get test driver does not prepare statements\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/get_test.go",
+      "line": 278,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node get test driver must not begin transactions\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/list.go",
+      "line": 95,
+      "package": "nodes",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/list_driver_test.go",
+      "line": 19,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"controlled node list query failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/list_driver_test.go",
+      "line": 20,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"controlled node list rows iteration failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/list_driver_test.go",
+      "line": 75,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node list test driver does not prepare statements\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/list_driver_test.go",
+      "line": 81,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node list test driver must not begin transactions\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 89,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"transaction callback received nil transaction\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 155,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"transaction callback did not complete\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 170,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"sqlite foreign-key enforcement is disabled\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 171,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node ID already exists\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 176,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node text is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 179,
+      "package": "nodes",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node SSH port is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 202,
+      "package": "nodes",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/repository_test.go",
+      "line": 216,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced begin failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/controller/store/nodes/repository_test.go",
+      "line": 218,
+      "package": "nodes_test",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"forced commit failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/deploy/bundle_target.go",
+      "line": 47,
+      "package": "deploy",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeBundleTargetSchemaUnsupported"
+        },
+        {
+          "kind": "literal",
+          "value": "\"bundle schema version is unsupported\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/deploy/bundle_target.go",
+      "line": 54,
+      "package": "deploy",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeBundleTargetNodeIDBlank"
+        },
+        {
+          "kind": "literal",
+          "value": "\"bundle target Node ID is blank\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/deploy/bundle_target.go",
+      "line": 61,
+      "package": "deploy",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeBundleTargetSlotInvalid"
+        },
+        {
+          "kind": "literal",
+          "value": "\"bundle target slot is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/deploy/bundle_target.go",
+      "line": 68,
+      "package": "deploy",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeBundleTargetMismatch"
+        },
+        {
+          "kind": "literal",
+          "value": "\"bundle target Node ID does not match local Node ID\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/deploy/bundle_target.go",
+      "line": 170,
+      "package": "deploy",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/node/deploy/inspect_bundle.go",
+      "line": 33,
+      "package": "deploy",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeBundleInspectPathInvalid"
+        },
+        {
+          "kind": "literal",
+          "value": "\"bundle path must not be blank\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/deploy/inspect_bundle.go",
+      "line": 39,
+      "package": "deploy",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeBundleInspectReadFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"bundle file read failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/deploy/inspect_bundle.go",
+      "line": 45,
+      "package": "deploy",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeBundleInspectDecodeFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"bundle wire decode failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/deploy/inspect_bundle.go",
+      "line": 97,
+      "package": "deploy",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "code"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/agent_install_test.go",
+      "line": 244,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"version boom\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap.go",
+      "line": 70,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node state database handle is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap.go",
+      "line": 86,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"node state database handle is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap.go",
+      "line": 242,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"state opener returned a nil handle\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap.go",
+      "line": 266,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"metadata repository is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 173,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeDirectoryCreateFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 202,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"systemd busy\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 216,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeDaemonReloadFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 236,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeBinaryMissing"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 266,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeConfigInvalid"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 329,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"state open failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 339,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeStateFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 362,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"state close failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 370,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeStateFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 449,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"migration failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 459,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"meta read failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 462,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"meta write failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 465,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"close failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 472,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeStateFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 508,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeIdentityConflict"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 626,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeIdentityConflict"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 693,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"daemon reload unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 702,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeDaemonReloadFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 723,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"injected migration failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 730,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"injected meta read failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 738,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"injected meta write failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/bootstrap_test.go",
+      "line": 752,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeStateFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/environment_test.go",
+      "line": 106,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"not found\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/environment_test.go",
+      "line": 139,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"not found\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 82,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeEnvironmentUnavailable"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 88,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeDirectoryCreateFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"failed to create node directory\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 96,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeBinaryMissing"
+        },
+        {
+          "kind": "literal",
+          "value": "\"input binary does not exist\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 103,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeBinaryCopyFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"failed to copy/replace binary\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 111,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeVersionUnreadable"
+        },
+        {
+          "kind": "literal",
+          "value": "\"failed to read binary version\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 119,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeUnitRenderFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"failed to render systemd unit\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 127,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeUnitWriteFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"failed to write systemd unit\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 135,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeDaemonReloadFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"systemctl daemon-reload failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 144,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeBootstrapFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node bootstrap failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 150,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeConfigInvalid"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node initialization configuration is invalid\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 156,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeStateFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node state initialization failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 166,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeIdentityConflict"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node identity conflicts with existing state\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/errors.go",
+      "line": 173,
+      "package": "install",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "codeUpgradeFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node package upgrade failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/units_test.go",
+      "line": 67,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"boom\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/install/upgrade_test.go",
+      "line": 145,
+      "package": "install",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"cannot read new version\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 52,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"database must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 86,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"database must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 105,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "metaInvalidCode"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 111,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "metaUnavailableCode"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node state database is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 118,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "metaGetFailedCode"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node metadata lookup failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 125,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "metaInvalidCode"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 131,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "metaUnavailableCode"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node state database is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 138,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "metaSetFailedCode"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node metadata write failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/migrate.go",
+      "line": 82,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"database must not be nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/migrate.go",
+      "line": 195,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeMigrationInvalid"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/migrate.go",
+      "line": 201,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeMigrationConflict"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/migrate.go",
+      "line": 207,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeMigrationFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node migration failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/migrate.go",
+      "line": 219,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeMigrationMetadata"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node migration metadata operation failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/migrate.go",
+      "line": 226,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeDBMigrationUnavailable"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node state database is unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/state.go",
+      "line": 35,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"database path must not be empty\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/state.go",
+      "line": 112,
+      "package": "core",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"unknown node database open failure\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/state/core/state.go",
+      "line": 114,
+      "package": "core",
+      "callee": "derrors.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeDBOpenFailed"
+        },
+        {
+          "kind": "literal",
+          "value": "\"node state database open failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/xray/test_config.go",
+      "line": 16,
+      "package": "xray",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"xray test binary not found\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/xray/test_config.go",
+      "line": 20,
+      "package": "xray",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"xray configuration test failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/node/xray/test_config.go",
+      "line": 25,
+      "package": "xray",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"xray configuration rejected\""
+        }
+      ]
+    },
+    {
+      "file": "internal/xraymodel/ir/errors.go",
+      "line": 45,
+      "package": "ir",
+      "callee": "derr.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeValidationRefMissing"
+        },
+        {
+          "kind": "literal",
+          "value": "\"neutral ir: referenced object is missing\""
+        }
+      ]
+    },
+    {
+      "file": "internal/xraymodel/ir/errors.go",
+      "line": 48,
+      "package": "ir",
+      "callee": "derr.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeValidationGraph"
+        },
+        {
+          "kind": "literal",
+          "value": "\"neutral ir: graph validation failed\""
+        }
+      ]
+    },
+    {
+      "file": "internal/xraymodel/ir/errors.go",
+      "line": 52,
+      "package": "ir",
+      "callee": "derr.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeValidationNormalize"
+        },
+        {
+          "kind": "literal",
+          "value": "\"neutral ir: draft cannot be normalized\""
+        }
+      ]
+    },
+    {
+      "file": "internal/xraymodel/ir/fingerprint.go",
+      "line": 399,
+      "package": "ir",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"unsupported value in canonical JSON\""
+        }
+      ]
+    },
+    {
+      "file": "internal/xraymodel/ir/normalize.go",
+      "line": 112,
+      "package": "ir",
+      "callee": "derr.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeValidationNormalize"
+        },
+        {
+          "kind": "literal",
+          "value": "\"neutral ir: draft is nil\""
+        }
+      ]
+    },
+    {
+      "file": "internal/xraymodel/ir/resolve.go",
+      "line": 141,
+      "package": "ir",
+      "callee": "derr.New",
+      "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "args": [
+        {
+          "kind": "ident",
+          "value": "CodeValidationRefMissing"
+        },
+        {
+          "kind": "ident",
+          "value": "message"
+        }
+      ]
+    },
+    {
+      "file": "internal/xraymodel/security/reality_short_id_test.go",
+      "line": 34,
+      "package": "security",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"random source unavailable\""
+        }
+      ]
+    },
+    {
+      "file": "internal/xraymodel/transport/transport.go",
+      "line": 17,
+      "package": "transport",
+      "callee": "errors.New",
+      "import_path": "errors",
+      "args": [
+        {
+          "kind": "literal",
+          "value": "\"unsupported transport kind\""
+        }
+      ]
+    }
+  ],
+  "fmt_errorf_calls": [
+    {
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 90,
+      "package": "main",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"upgrade requires -agent-binary\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 1
+    },
+    {
+      "file": "cmd/xnode/version.go",
+      "line": 69,
+      "package": "main",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unknown command %q (see `xnode help`)\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 169,
+      "package": "bundle",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"bundle: component %q JSON payload is not valid JSON\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/contracts/errors/errors_test.go",
+      "line": 304,
+      "package": "errors",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"lookup failed: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/app/database.go",
+      "line": 61,
+      "package": "app",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"close database after %s failure: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 3
+    },
+    {
+      "file": "internal/controller/credentials/create_test.go",
+      "line": 173,
+      "package": "credentials",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"repository entity id=%s username=%s secret=%s ciphertext=%s\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 5
+    },
+    {
+      "file": "internal/controller/credentials/update_test.go",
+      "line": 269,
+      "package": "credentials",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"lookup id=%s: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 3
+    },
+    {
+      "file": "internal/controller/credentials/update_test.go",
+      "line": 283,
+      "package": "credentials",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"codec rejected secret=%s\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/credentials/update_test.go",
+      "line": 291,
+      "package": "credentials",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"write id=%s username=%s ciphertext=%s created=%s secret=%s\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 6
+    },
+    {
+      "file": "internal/controller/httpapi/common/example_test.go",
+      "line": 194,
+      "package": "common_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"%s lookup: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 3
+    },
+    {
+      "file": "internal/controller/httpapi/common/map_test.go",
+      "line": 66,
+      "package": "common",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"apply: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/httpapi/common/map_test.go",
+      "line": 88,
+      "package": "common",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"outer: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/httpapi/common/map_test.go",
+      "line": 137,
+      "package": "common",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"db connect failed: %s\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 60,
+      "package": "sshtransport_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected host port\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 63,
+      "package": "sshtransport_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"missing remote address\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 66,
+      "package": "sshtransport_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected host-key algorithm\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 69,
+      "package": "sshtransport_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected host key\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 129,
+      "package": "sshtransport_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected host port\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 132,
+      "package": "sshtransport_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected host-key metadata\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/sshtransport/dial_external_test.go",
+      "line": 135,
+      "package": "sshtransport_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected host key\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/core/health.go",
+      "line": 68,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"journal_mode=%q, want wal\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/core/health.go",
+      "line": 78,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"busy_timeout=%d, want a positive timeout\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/core/health.go",
+      "line": 124,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"health probe user_version=%d, want %d\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 3
+    },
+    {
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 62,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"core.Transactor.WithTx: begin transaction: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 87,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"core.Transactor.WithTx: commit transaction: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 103,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"core.Transactor.WithTx: rollback transaction: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/credentials/list_driver_test.go",
+      "line": 88,
+      "package": "credentials_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"list query received %d parameters\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/credentials/list_driver_test.go",
+      "line": 91,
+      "package": "credentials_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected list query %q\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/credentials/list_driver_test.go",
+      "line": 99,
+      "package": "credentials_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unknown list test driver mode %q\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/nodes/get_test.go",
+      "line": 286,
+      "package": "nodes_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected node get query %q\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/nodes/get_test.go",
+      "line": 289,
+      "package": "nodes_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected node get arguments %#v\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/nodes/list_driver_test.go",
+      "line": 89,
+      "package": "nodes_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"node list query received %d parameters\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/nodes/list_driver_test.go",
+      "line": 92,
+      "package": "nodes_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unexpected node list query %q\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/nodes/list_driver_test.go",
+      "line": 100,
+      "package": "nodes_test",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unknown node list test driver mode %q\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/node/install/fakes_test.go",
+      "line": 46,
+      "package": "install",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"injected mkdir failure on %s\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/node/install/fakes_test.go",
+      "line": 60,
+      "package": "install",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"injected copy failure src=%s dst=%s\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 3
+    },
+    {
+      "file": "internal/node/install/fakes_test.go",
+      "line": 66,
+      "package": "install",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"injected write failure on %s\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/node/install/fakes_test.go",
+      "line": 73,
+      "package": "install",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"injected chmod failure on %s\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/node/install/fakes_test.go",
+      "line": 79,
+      "package": "install",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"injected rename failure old=%s new=%s\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 3
+    },
+    {
+      "file": "internal/node/install/fs.go",
+      "line": 138,
+      "package": "install",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"%w; failed to clean staging file %q: %v\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 4
+    },
+    {
+      "file": "internal/node/install/templates.go",
+      "line": 100,
+      "package": "install",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"empty unit name\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 1
+    },
+    {
+      "file": "internal/node/install/templates.go",
+      "line": 103,
+      "package": "install",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unit name must not contain a path separator: %q\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/node/install/templates.go",
+      "line": 110,
+      "package": "install",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"unit name %q lacks a recognized systemd suffix\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/node/state/core/state.go",
+      "line": 48,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"close database after %s failure: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 3
+    },
+    {
+      "file": "internal/node/state/core/state.go",
+      "line": 61,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"close connection after %s failure: %w\""
+      },
+      "has_wrap_percent_w": true,
+      "wrap_count_when_literal": 1,
+      "arg_count": 3
+    },
+    {
+      "file": "internal/node/state/core/state.go",
+      "line": 78,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"journal_mode=%q, want wal\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 2
+    },
+    {
+      "file": "internal/node/state/core/state.go",
+      "line": 89,
+      "package": "core",
+      "callee": "fmt.Errorf",
+      "import_path": "fmt",
+      "format": {
+        "kind": "literal",
+        "value": "\"busy_timeout=%d, want %d\""
+      },
+      "has_wrap_percent_w": false,
+      "wrap_count_when_literal": 0,
+      "arg_count": 3
+    }
+  ],
+  "unwrap_methods": [
+    {
+      "file": "internal/contracts/errors/errors.go",
+      "line": 146,
+      "package": "errors",
+      "name": "Unwrap",
+      "receiver": "*DomainError",
+      "signature": "func (*DomainError) Unwrap func() error"
+    },
+    {
+      "file": "internal/controller/credentials/create.go",
+      "line": 150,
+      "package": "credentials",
+      "name": "Unwrap",
+      "receiver": "*credentialCreateCause",
+      "signature": "func (*credentialCreateCause) Unwrap func() error"
+    },
+    {
+      "file": "internal/controller/credentials/update.go",
+      "line": 154,
+      "package": "credentials",
+      "name": "Unwrap",
+      "receiver": "*credentialUpdateCause",
+      "signature": "func (*credentialUpdateCause) Unwrap func() error"
+    },
+    {
+      "file": "internal/controller/httpapi/common/decode.go",
+      "line": 53,
+      "package": "common",
+      "name": "Unwrap",
+      "receiver": "*badJSONError_",
+      "signature": "func (*badJSONError_) Unwrap func() error"
+    },
+    {
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 70,
+      "package": "core",
+      "name": "Unwrap",
+      "receiver": "*MigrationError",
+      "signature": "func (*MigrationError) Unwrap func() error"
+    },
+    {
+      "file": "internal/node/deploy/bundle_target_test.go",
+      "line": 394,
+      "package": "deploy",
+      "name": "Unwrap",
+      "receiver": "*sqlLookupError",
+      "signature": "func (*sqlLookupError) Unwrap func() error"
+    },
+    {
+      "file": "internal/node/install/runner.go",
+      "line": 65,
+      "package": "install",
+      "name": "Unwrap",
+      "receiver": "*execError",
+      "signature": "func (*execError) Unwrap func() error"
+    },
+    {
+      "file": "internal/node/state/core/migrate.go",
+      "line": 63,
+      "package": "core",
+      "name": "Unwrap",
+      "receiver": "*MigrationError",
+      "signature": "func (*MigrationError) Unwrap func() error"
+    },
+    {
+      "file": "internal/node/xray/test_config.go",
+      "line": 80,
+      "package": "xray",
+      "name": "Unwrap",
+      "receiver": "*TestConfigError",
+      "signature": "func (*TestConfigError) Unwrap func() error"
+    }
+  ],
+  "exported_error_decls": {
+    "types": [
+      {
+        "name": "DomainError",
+        "file": "internal/contracts/errors/errors.go",
+        "line": 87,
+        "decl_kind": "struct",
+        "type_text": "struct {\n\t// Code is the stable machine error code; see the Code* constants. Required\n\t// for a well-formed DomainError; [New]/[Errorf] default it to CodeInternal.\n\tCode\tCode\t`json:\"code\"`\n\t// Message is a short human-readable description. Required.\n\tMessage\tstring\t`json:\"message\"`\n\t// Op optionally names the operation that failed (e.g. \"node.Bootstrap\").\n\tOp\tstring\t`json:\"op,omitempty\"`\n\t// Context is an optional ordered set of diagnostic key/value pairs. It must\n\t// not carry secrets. Use [DomainError.WithContext] to append pairs.\n\tContext\t[]KeyValue\t`json:\"context,omitempty\"`\n\t// Err is the optional underlying error this DomainError wraps. It is\n\t// returned by Unwrap so errors.Is/errors.As traverse it.\n\tErr\terror\t`json:\"-\"`\n}",
+        "name_has_error_suffix": true,
+        "type_is_builtin_error": false
+      },
+      {
+        "name": "APIError",
+        "file": "internal/controller/httpapi/common/error.go",
+        "line": 54,
+        "decl_kind": "struct",
+        "type_text": "struct {\n\t// Code is the stable transport error code (an [APICode] string).\n\tCode\tAPICode\t`json:\"code\"`\n\t// Message is a short human-readable description.\n\tMessage\tstring\t`json:\"message\"`\n\t// Details optionally carries structured, non-secret diagnostic payload.\n\tDetails\tany\t`json:\"details,omitempty\"`\n}",
+        "name_has_error_suffix": true,
+        "type_is_builtin_error": false
+      },
+      {
+        "name": "MappedError",
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 28,
+        "decl_kind": "struct",
+        "type_text": "struct {\n\t// Status is the HTTP status code to write with the response.\n\tStatus\tint\n\t// Error is the transport error payload for the JSON envelope.\n\tError\tAPIError\n}",
+        "name_has_error_suffix": true,
+        "type_is_builtin_error": false
+      },
+      {
+        "name": "MigrationError",
+        "file": "internal/controller/store/core/migrate.go",
+        "line": 55,
+        "decl_kind": "struct",
+        "type_text": "struct {\n\tVersion\tint\n\tName\tstring\n\tErr\terror\n}",
+        "name_has_error_suffix": true,
+        "type_is_builtin_error": false
+      },
+      {
+        "name": "BundleTargetValidationError",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 87,
+        "decl_kind": "named-qualified",
+        "type_text": "derrors.DomainError",
+        "name_has_error_suffix": true,
+        "type_is_builtin_error": false
+      },
+      {
+        "name": "BundleInspectError",
+        "file": "internal/node/deploy/inspect_bundle.go",
+        "line": 53,
+        "decl_kind": "named-qualified",
+        "type_text": "derrors.DomainError",
+        "name_has_error_suffix": true,
+        "type_is_builtin_error": false
+      },
+      {
+        "name": "MigrationError",
+        "file": "internal/node/state/core/migrate.go",
+        "line": 48,
+        "decl_kind": "struct",
+        "type_text": "struct {\n\tVersion\tint\n\tName\tstring\n\tErr\terror\n}",
+        "name_has_error_suffix": true,
+        "type_is_builtin_error": false
+      },
+      {
+        "name": "TestConfigError",
+        "file": "internal/node/xray/test_config.go",
+        "line": 44,
+        "decl_kind": "struct",
+        "type_text": "struct {\n\tBinary\t\tstring\n\tConfigPath\tstring\n\tResult\t\tTestResult\n\n\tkind\terror\n\tcause\terror\n}",
+        "name_has_error_suffix": true,
+        "type_is_builtin_error": false
+      }
+    ],
+    "vars": [
+      {
+        "name": "ErrInternal",
+        "file": "internal/contracts/errors/errors.go",
+        "line": 55,
+        "init_text": "\u0026DomainError{Code: CodeInternal, Message: \"internal error\"}",
+        "reason": "name_prefix_Err"
+      },
+      {
+        "name": "ErrNotFound",
+        "file": "internal/contracts/errors/errors.go",
+        "line": 57,
+        "init_text": "\u0026DomainError{Code: CodeNotFound, Message: \"not found\"}",
+        "reason": "name_prefix_Err"
+      },
+      {
+        "name": "ErrInvalid",
+        "file": "internal/contracts/errors/errors.go",
+        "line": 59,
+        "init_text": "\u0026DomainError{Code: CodeInvalid, Message: \"invalid\"}",
+        "reason": "name_prefix_Err"
+      },
+      {
+        "name": "ErrConflict",
+        "file": "internal/contracts/errors/errors.go",
+        "line": 61,
+        "init_text": "\u0026DomainError{Code: CodeConflict, Message: \"conflict\"}",
+        "reason": "name_prefix_Err"
+      },
+      {
+        "name": "ErrUnavailable",
+        "file": "internal/contracts/errors/errors.go",
+        "line": 63,
+        "init_text": "\u0026DomainError{Code: CodeUnavailable, Message: \"unavailable\"}",
+        "reason": "name_prefix_Err"
+      },
+      {
+        "name": "ErrBundleTargetSchemaUnsupported",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 47,
+        "init_text": "derrors.New(\n\tCodeBundleTargetSchemaUnsupported,\n\t\"bundle schema version is unsupported\",\n)",
+        "init_callee": "derrors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrBundleTargetNodeIDBlank",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 54,
+        "init_text": "derrors.New(\n\tCodeBundleTargetNodeIDBlank,\n\t\"bundle target Node ID is blank\",\n)",
+        "init_callee": "derrors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrBundleTargetSlotInvalid",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 61,
+        "init_text": "derrors.New(\n\tCodeBundleTargetSlotInvalid,\n\t\"bundle target slot is invalid\",\n)",
+        "init_callee": "derrors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrBundleTargetMismatch",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 68,
+        "init_text": "derrors.New(\n\tCodeBundleTargetMismatch,\n\t\"bundle target Node ID does not match local Node ID\",\n)",
+        "init_callee": "derrors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrBundleInspectPathInvalid",
+        "file": "internal/node/deploy/inspect_bundle.go",
+        "line": 33,
+        "init_text": "derrors.New(\n\tCodeBundleInspectPathInvalid,\n\t\"bundle path must not be blank\",\n)",
+        "init_callee": "derrors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrBundleInspectReadFailed",
+        "file": "internal/node/deploy/inspect_bundle.go",
+        "line": 39,
+        "init_text": "derrors.New(\n\tCodeBundleInspectReadFailed,\n\t\"bundle file read failed\",\n)",
+        "init_callee": "derrors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrBundleInspectDecodeFailed",
+        "file": "internal/node/deploy/inspect_bundle.go",
+        "line": 45,
+        "init_text": "derrors.New(\n\tCodeBundleInspectDecodeFailed,\n\t\"bundle wire decode failed\",\n)",
+        "init_callee": "derrors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrBinaryNotFound",
+        "file": "internal/node/xray/test_config.go",
+        "line": 16,
+        "init_text": "errors.New(\"xray test binary not found\")",
+        "init_callee": "errors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrConfigTestFailed",
+        "file": "internal/node/xray/test_config.go",
+        "line": 20,
+        "init_text": "errors.New(\"xray configuration test failed\")",
+        "init_callee": "errors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrConfigInvalid",
+        "file": "internal/node/xray/test_config.go",
+        "line": 25,
+        "init_text": "errors.New(\"xray configuration rejected\")",
+        "init_callee": "errors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      },
+      {
+        "name": "ErrValidationRefMissing",
+        "file": "internal/xraymodel/ir/errors.go",
+        "line": 45,
+        "init_text": "derr.New(CodeValidationRefMissing, \"neutral ir: referenced object is missing\")",
+        "init_callee": "derr.New",
+        "reason": "name_prefix_Err"
+      },
+      {
+        "name": "ErrValidationGraph",
+        "file": "internal/xraymodel/ir/errors.go",
+        "line": 48,
+        "init_text": "derr.New(CodeValidationGraph, \"neutral ir: graph validation failed\")",
+        "init_callee": "derr.New",
+        "reason": "name_prefix_Err"
+      },
+      {
+        "name": "ErrValidationNormalize",
+        "file": "internal/xraymodel/ir/errors.go",
+        "line": 52,
+        "init_text": "derr.New(CodeValidationNormalize, \"neutral ir: draft cannot be normalized\")",
+        "init_callee": "derr.New",
+        "reason": "name_prefix_Err"
+      },
+      {
+        "name": "ErrUnsupportedKind",
+        "file": "internal/xraymodel/transport/transport.go",
+        "line": 17,
+        "init_text": "errors.New(\"unsupported transport kind\")",
+        "init_callee": "errors.New",
+        "reason": "name_prefix_Err;init_is_error_constructor"
+      }
+    ]
+  }
+}
