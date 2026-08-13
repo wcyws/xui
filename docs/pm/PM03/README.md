@@ -137,11 +137,30 @@ C05-F02 仍需用户先裁决首次 host-key enrollment 与 key/endpoint变化�
 
 ## 当前状态
 
-- 状态：C05-F01 已合并到 `main`；accepted head `030848e77fc27a710bf9627eccd5312198ff8890`，merge commit `b07575281965d76ee546663eb0b81b2e710101c4`，Issue #184 closed，Worker archived/no Active Worker，远端产品分支已删除，merged-main focused test PASS（`ok ... 0.241s`）
-- 当前任务：无 Active PM03 task/Worker；下一唯一 leaf 是 C05-F03，等待 Supervisor gate
+- 状态：C05-F01 已合并到 `main`；C05-F03 已由 Supervisor gate 启动。PM03 Session
+  `019ff9c9-39a8-7d50-99b9-e206fb92468a`（`gpt-5.6-sol / medium`）已在
+  `uid=0(root)`、`HOME=/root`、独立 worktree
+  `/root/.codex/worktrees/ee15/xui`、baseline
+  `HEAD == main == origin/main == 7b24f2dcbcf8d0be53bf8f8c57bc7beb985daeab`、GitHub
+  `wcyws` admin/push 权限下完成启动自验。
+- 当前任务：C05-F03 `CloseConnection(nodeID)`；PM tracking [#269](https://github.com/wcyws/xui/issues/269)，
+  Worker issue [#270](https://github.com/wcyws/xui/issues/270)，唯一任务分支
+  `pm03/c05-f03-close-connection-270`。正式 Worker 尚未通过启动验收，在 exact
+  Session/model/reasoning/user/HOME/cwd/worktree/baseline 独立可见、可恢复且为 `active`
+  前不记为 Active。
 - 已完成能力：context-aware SSH Dial, password/private-key auth, mandatory host-key verifier, staged DomainErrors, caller-owned idempotent Close
 - 阻塞/待协作：C01-F07 已合入；C05-F02 仍缺用户对 host-key enrollment/re-accept 的产品裁决，其后再冻结 PM02 concrete trust contract 与 PM03 health/keepalive/context ownership/concurrency/whole-pool lifecycle最小合同；这些不阻塞 C05-F03
-- 生命周期：PM03 无 Active Session/Worker；本 Reviewer只返回 contract handoff，不启动实现
+- 生命周期：PM03 Active；Worker pending startup acceptance。C05-F03 frozen contract 仅允许 exact
+  per-Node atomic eviction、锁外幂等 Close、missing/repeated/concurrent no-op、close error cause
+  且不回池；不扩张到 C05-F02/C05-F04/Run/SFTP。
+
+## C05-F03 Worker handoff — Issue #270
+
+任务说明：[`workers/C05-F03-CLOSE-CONNECTION-270.md`](workers/C05-F03-CLOSE-CONNECTION-270.md)。
+Worker 只允许修改 `internal/controller/sshtransport/**` 与自己的任务说明/Issue/PR 证据；
+PM 维护本 README 与 tracking #269。启动验收完成后在此记录 exact Worker Session、
+`gpt-5.6-luna / max`、权限、cwd/worktree 与 baseline；完成时记录 commit/PR、实际 diff、
+focused proof、review/返修和 Ready handoff。
 
 ## C05-F01 Worker handoff — Issue #184
 
