@@ -101,7 +101,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- Active Worker：C03-F01 `CreateNode(input)`，Issue [#311](https://github.com/wcyws/xui/issues/311)，tracking [#38](https://github.com/wcyws/xui/issues/38)；正式 Worker Session `019ffa5c-3693-7061-aacb-e4f83e8fe0b1`（`gpt-5.6-luna` / `max`，live `active`），唯一分支 `pm02/c03-f01-create-node-311`，worktree `/root/.codex/worktrees/ca75/xui`，baseline `d546eda0d19b8821c4e4643a4d93fd67bd71d2da`。范围冻结为 `C02-F09 -> C03-F01 -> C01-F06`、service 与 focused evidence；不启动相邻 Function，Draft PR/Ready head 待 Worker 交付。
+- Active Worker：C03-F01 `CreateNode(input)`，Issue [#311](https://github.com/wcyws/xui/issues/311)，tracking [#38](https://github.com/wcyws/xui/issues/38)；正式 Worker Session `019ffa5c-3693-7061-aacb-e4f83e8fe0b1`（`gpt-5.6-luna` / `max`，live `active`），唯一分支 `pm02/c03-f01-create-node-311`，worktree `/root/.codex/worktrees/ca75/xui`，baseline `d546eda0d19b8821c4e4643a4d93fd67bd71d2da`。范围冻结为 `C02-F09 -> C03-F01 -> C01-F06`、service 与 focused evidence；不启动相邻 Function。Draft PR [#312](https://github.com/wcyws/xui/pull/312) 已创建，当前 head `5ac33449c76105e8fb463cafec2af369d0c8b5d2`，focused terminal verification 后转 Ready。
 
 - C01-F07 `NodeRepo.Get(ctx,nodeID)` 已完成：Function Issue
   [#190](https://github.com/wcyws/xui/issues/190) 已关闭，产品 PR

@@ -65,5 +65,7 @@ PM/Worker 启动证据：
 - root/uid 0，`HOME=/root`，`CODEX_HOME=/root/.codex`，filesystem
   unrestricted。
 
-当前状态：实现与 focused tests 已 GREEN；随后创建唯一 Draft PR，focused
-terminal verification 后转 Ready。不得合并、启动相邻 Function 或修改允许路径外文件。
+当前状态：实现与 focused tests 已 GREEN；唯一 Draft PR [#312](https://github.com/wcyws/xui/pull/312)
+已创建，product head `5ac33449c76105e8fb463cafec2af369d0c8b5d2`，分支已推送
+`origin/pm02/c03-f01-create-node-311`。完成 terminal verification 后转 Ready；不得合并、
+启动相邻 Function 或修改允许路径外文件。
