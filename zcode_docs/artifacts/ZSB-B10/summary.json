@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "import_graph.csv": "45a75918e132f486519d8eae42db4250d356844ba42c7117ecab751bd86d6ac3",
+    "import_graph.json": "46a47c0d84c28ec035191fd0bcbf3ae067830e7d5476bd2c9f271cd14b07fdc6"
+  },
+  "by_class": {
+    "local": 97,
+    "stdlib": 259,
+    "third_party": 7
+  },
+  "dangling_local": [],
+  "dangling_local_count": 0,
+  "distinct_imported_by_class": {
+    "local": 23,
+    "stdlib": 36,
+    "third_party": 2
+  },
+  "go_list_failures": 0,
+  "go_version": "go version go1.25.0 linux/amd64",
+  "issue": 350,
+  "known_packages": 26,
+  "module_path": "github.com/wcyws/xui",
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "source_tree_sha": "d3677e864c5cd72f5dfe90991f3e3f1ca3dca829",
+  "task_id": "ZSB-B10",
+  "tool": "go list -json ./...",
+  "tool_flags": "GOPROXY=off; caches outside repo",
+  "unique_edges": 363
+}
