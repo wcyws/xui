@@ -1,5 +1,20 @@
 # C02-F09 — HandleCreateNode HTTP adapter
 
+## Worker startup acceptance
+
+- Formal Worker Session: `019ffab2-c7c4-7bd1-91dd-e945eae5f9c6`; source PM Session:
+  `019ffaaf-4ba6-74c1-b9a8-c502076ed88e`.
+- Creator-side metadata: model `gpt-5.6-luna`, reasoning `max`; independently visible,
+  resumable, and `active`.
+- Access: uid `0`, `HOME=/root`, `CODEX_HOME=/root/.codex`, unrestricted/full-access
+  filesystem, approval `never`.
+- cwd/worktree: `/root/.codex/worktrees/dad9/xui`; normal seed checkout is detached HEAD;
+  sole branch ownership remains `pm02/c02-f09-create-node`.
+- Startup Git facts: baseline/origin/main
+  `c9ef35206c03fc2a86cd4f015b7f37e76871bd79`, HEAD
+  `cf9a4d08ad3e5ccda49ecd8d05f9c582aea1b8b7`, clean status.
+- GitHub auth: `wcyws` active over HTTPS with `gist`, `read:org`, and `repo` scopes.
+
 任务：实现 `C02-F09 HandleCreateNode(w,r)` 的最小独立 HTTP adapter。
 
 目标：消费已合入的 `C03-F01 CreateNode(input)`，把一个 Node create JSON request

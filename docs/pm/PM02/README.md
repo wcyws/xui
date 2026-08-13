@@ -101,7 +101,18 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- C02-F09 `HandleCreateNode(w,r)` 已完成 PM preflight 并进入唯一 Worker 启动阶段。
+- C02-F09 `HandleCreateNode(w,r)` 已完成 PM preflight，并由唯一正式 Worker
+  Session `019ffab2-c7c4-7bd1-91dd-e945eae5f9c6` 接受启动；creator-side metadata
+  确认模型为 `gpt-5.6-luna`、reasoning `max`，Session 独立可见、可恢复且当前为
+  `active`。source PM Session 为 `019ffaaf-4ba6-74c1-b9a8-c502076ed88e`。
+  Worker 启动事实：uid `0`、`HOME=/root`、`CODEX_HOME=/root/.codex`，
+  filesystem unrestricted/full access、approval `never`，cwd/worktree 为
+  `/root/.codex/worktrees/dad9/xui`；Codex seed checkout 按约定为 detached HEAD，
+  branch ownership 仍唯一归属 `pm02/c02-f09-create-node`。startup baseline 为
+  `c9ef35206c03fc2a86cd4f015b7f37e76871bd79`，HEAD 为
+  `cf9a4d08ad3e5ccda49ecd8d05f9c582aea1b8b7`，`origin/main` 精确同为 baseline，
+  startup `git status` clean；GitHub auth 为 `wcyws` active、HTTPS、scopes
+  `gist/read:org/repo`。
   Function Issue [#314](https://github.com/wcyws/xui/issues/314) 已创建并关联 tracking
   [#38](https://github.com/wcyws/xui/issues/38)；实现分支为
   `pm02/c02-f09-create-node`，baseline 为
