@@ -72,6 +72,13 @@ preflight，只允许消费当前 typed XHTTP surface 与 C14-F03。若 side/sig
 worktree已归档回收。下一唯一候选改为 PM02 `C01-F09 NodeRepo.Delete(ctx,nodeID)` repository leaf：
 依赖均已存在，无跨 PM/shared contract或产品裁决缺口，并直接解除 C03-F03 的 repository前置。
 
+**2026-08-14 C01-F09 COMPLETE**：产品 PR #413 accepted head `1dd96c647577eb6e228d83bdc50b7f282fc3afd5`
+已以 merge commit `b57c1b21c8af5377bf033f58552f66a8dbbee90d` 合入，Issue #407 closed；Supervisor
+terminal Standards/Spec `0/0`，merged-main focused Delete test fresh PASS。PM02 closeout PR #421已以
+merge commit `995208b6cd9a94cb90fa1fbfdc3591441f3d753b` 合入。PM02/Worker Sessions、worktrees与
+产品/closeout branches均已归档或回收，当前仅Supervisor active。该能力只完成repository leaf；
+C03-F03产品删除语义与HTTP/router/process仍未完成。
+
 **2026-08-13 ACTIVE DELIVERY（Node create composition 与 transport validation 已完成）**：当前正式 Supervisor
 Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已从 handoff freeze 完成 live gate，并交付
 PM00 `C02-F01 + C00-F04` 有界 correction。产品 PR #328 accepted head

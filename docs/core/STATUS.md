@@ -23,6 +23,17 @@
   `C01-F09 NodeRepo.Delete(ctx,nodeID)`：现有 Node repository leaf，无跨 PM/shared contract或产品裁决
   缺口，直接解除 C03-F03 repository前置。C03-F05仍缺 NodeSummary/Snapshot合同，C01-F08下游 patch/
   connection-change语义仍不足。
+- **C01-F09 COMPLETE（2026-08-14）**：产品 PR #413 accepted head
+  `1dd96c647577eb6e228d83bdc50b7f282fc3afd5` 经 Supervisor独立 fixed-head Standards/Spec terminal
+  `0/0` 后，以 merge commit `b57c1b21c8af5377bf033f58552f66a8dbbee90d` 合入；Issue #407 closed。
+  merged-main `go test ./internal/controller/store/nodes -run '^TestRepositoryDelete' -count=1` fresh PASS
+  (`0.041s`)。PM02 closeout PR #421 已以 merge commit `995208b6cd9a94cb90fa1fbfdc3591441f3d753b`
+  合入。PM02 Session `019ffbca-b426-78b0-82d0-c8eaca5c2fe3` 与Worker
+  `019ffbcd-7e0f-70b1-a9fc-7c31fb5177a4` 均归档；精确 worktrees与产品/closeout branches经
+  clean/ancestor检查后安全回收。当前 `main == origin/main == 995208b6cd9a94cb90fa1fbfdc3591441f3d753b`
+  且主 worktree clean，本 Codex正式链仅Supervisor active。已完成能力只关闭未来
+  `C03-F03 -> C01-F09` repository leaf；Draft/Revision关联、用户选择、DeleteReport与HTTP/router/process
+  均未完成。
 - **ACTIVE DELIVERY（2026-08-13，Node create composition 与 transport validation 已完成）**：当前正式
   Supervisor Session `019ffb4d-7c41-7043-9da9-704dac482b89` 已完成 handoff live gate，并以
   单条 PM00/Worker 链交付 `C02-F01 + C00-F04` correction。产品 PR #328 accepted head
@@ -233,9 +244,10 @@
    有界 live dependency review 已完成：没有 ownership/共享契约冲突，不创建 Reviewer；排除仍被
    lifecycle/polling DAG 阻塞的 C00-F05，以及当前 typed config 缺合同字段、会迫使 type 扩张或空
    renderer 的 C14-F04/F06/F07/F08。PM06 `C14-F05` preflight也已因 side/return/failure/empty-mode
-   wire合同不足返回 blocker，未创建Worker并已归档回收。下一正式链选择 PM02 `C01-F09
-   NodeRepo.Delete(ctx,nodeID)` repository leaf；它只依赖现有 Node persistence，不新增schema/policy/
-   shared contract，并解除 C03-F03前置。C00-F05/cmd/process
+   wire合同不足返回 blocker，未创建Worker并已归档回收。PM02 `C01-F09 NodeRepo.Delete(ctx,nodeID)`
+   repository leaf现已完成产品/closeout合入与全部下级生命周期回收；它解除C03-F03 repository前置，
+   但不冻结C03-F03产品删除语义。下一步重新做一次有界live dependency review后再创建唯一PM；
+   C00-F05/cmd/process
    仍受真实 lifecycle/polling 依赖阻塞，不得因 router 已接线就提前吞并 process 或声称用户可达 REST。
    当前继续完全不管 Zcode。
    C14-F01、C14-F03 与 C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
