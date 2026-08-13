@@ -1,0 +1,68 @@
+{
+  "aggregate_mentions": {
+    "bare_hash_refs": 159,
+    "commits": 182,
+    "function_ids": 217,
+    "issues": 81,
+    "pulls": 41,
+    "short_shas": 84
+  },
+  "distinct_function_ids_indexed": 89,
+  "note": "Per-brief manifest of Function/Issue/PR/commit mentions in docs/pm/**/workers/*.md. issues/pulls come only from issues/<n> and pull/<n> URLs (kind is not inferred for bare #<n>). commits = commit URLs + bare 40-hex SHAs; short_shas are 7-39 hex candidates with UUIDs masked. Full text is scanned (commit refs appear in command examples). Lifecycle/completion is never inferred.",
+  "selftest": {
+    "expected": {
+      "bare_hash_refs": [
+        38,
+        136,
+        138,
+        200
+      ],
+      "commits": [
+        "620722025ec77ce9ef2b13c0b5e2e76963208ac8"
+      ],
+      "function_ids": [
+        "C01-F06",
+        "C03-F09"
+      ],
+      "issues": [
+        136
+      ],
+      "pulls": [
+        138
+      ],
+      "short_shas": [
+        "92dd368"
+      ]
+    },
+    "extracted": {
+      "bare_hash_refs": [
+        38,
+        136,
+        138,
+        200
+      ],
+      "commits": [
+        "620722025ec77ce9ef2b13c0b5e2e76963208ac8"
+      ],
+      "function_ids": [
+        "C01-F06",
+        "C03-F09"
+      ],
+      "issues": [
+        136
+      ],
+      "pulls": [
+        138
+      ],
+      "short_shas": [
+        "92dd368"
+      ]
+    },
+    "match": true,
+    "pass": true,
+    "uuid_not_sha": true
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "worker_doc_count": 52,
+  "worker_doc_list_sha256": "27d00f91dee2971144f4cb64b00e3e529f01fdc30fcb3f6eb462bdaba3cb2d33"
+}
