@@ -131,3 +131,26 @@ nil receiver case, generated-ID content fallback, dependency error scanning/wrap
 shared abstraction remain absent. Focused tests cover zero generator calls for nil/typed-nil
 repositories and zero repository calls for a missing generator; valid/error/success behavior remains
 covered by the existing suite.
+
+## Final Spec P1 remediation acceptance
+
+Supervisor 在 exact head `58ac3e72b0296e3d10e8199ef5eab10f05f2d8f1` 的 final re-review
+判定 Standards `0`、Spec `1` P1：前一轮 remediation 误删了 Issue #311 明确要求的
+nil/typed-nil repository 与 missing ID generator controlled stop。唯一 formal remediation
+Worker Session `019ffa97-e421-7251-8cc0-fba95295ddf6` 使用 `gpt-5.6-luna` / reasoning
+`max` / full access，从独立 clean detached worktree `/root/.codex/worktrees/2f22/xui` 的该
+exact head 启动。same-PR commit `84d3655542256008ea3486a67d07425d2c91657d` 只在 generator
+调用前恢复 repository nil/typed-nil 与 missing generator guard，并补充 generator/repository
+zero-call focused assertions；nil receiver、generated-ID whitespace/content fallback、dependency
+error-string scanning/wrapping 与 shared abstraction 保持不存在，普通 generator/repository error
+继续 exact identity passthrough。Worker terminal Standards/Spec `0/0`，已归档。
+
+PM fixed-head acceptance 在 product-equivalent head `84d3655542256008ea3486a67d07425d2c91657d`
+独立完成：nodes `TestNodeCreator` PASS（`0.020s`），store
+`TestRepositoryCreate|TestRepositoryGet` PASS（`0.033s`），app migration reopen PASS
+（`0.016s`），同范围组合 PASS（nodes `0.019s` / store `0.038s` / app `0.019s`）；touched
+Go `gofmt -d` empty，baseline `git diff --check` PASS，allowed paths 仍 exact five，local/remote/PR
+head 对齐。Standards `0`、Spec `0`。Worker 在收到 PM STOP 前误将 active clean PM worktree
+fast-forward 到已 push head；未造成脏文件或数据丢失，PM 此后禁止其继续跨 worktree 操作并接管
+全部验收。PR #312 保持 Draft，Issue #311 与 tracking #38 保持 OPEN；docs-only sync 后不重复
+产品测试，PM 不 merge、不关闭 Issue、不启动 C02-F09、router/process、相邻 Function 或 Zcode。

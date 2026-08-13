@@ -101,7 +101,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- C03-F01 `CreateNode(input)` 已完成 Supervisor P2 remediation 与 PM fixed-head
+- C03-F01 `CreateNode(input)` 已完成 Supervisor final Spec P1 remediation 与 PM fixed-head
   acceptance，Ready for Supervisor。Issue [#311](https://github.com/wcyws/xui/issues/311)、
   tracking [#38](https://github.com/wcyws/xui/issues/38) 与唯一 PR
   [#312](https://github.com/wcyws/xui/pull/312) 保持 OPEN/unmerged。Supervisor 在
@@ -118,9 +118,22 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   （`0.010s` / `0.073s` / `0.013s`），touched Go `gofmt -l` empty、baseline
   `git diff --check`、exact five allowed paths 与 local/remote/PR alignment 均 PASS。
   不包含 C02-F09、router/process、SSH/deploy/probe/snapshot、相邻 CRUD、shared ID、
-  store/schema/migration/app 或 Zcode；本次仅再追加 README/Worker note acceptance docs
-  sync，最终 delivery head 以 live PR metadata 为准，PM 不 merge、不关闭 Issue、不启动相邻
-  Function。
+  store/schema/migration/app 或 Zcode。Supervisor 随后在 exact head
+  `58ac3e72b0296e3d10e8199ef5eab10f05f2d8f1` 判定 Standards `0`、Spec `1` P1：
+  Issue #311 明确要求 nil/typed-nil repository 或 missing ID generator 在 ID generation /
+  persistence 前 controlled stop。唯一 formal remediation Worker Session
+  `019ffa97-e421-7251-8cc0-fba95295ddf6`（`gpt-5.6-luna` / `max` / full access）从该 exact
+  head 的独立 clean detached worktree `/root/.codex/worktrees/2f22/xui` 启动；commit
+  `84d3655542256008ea3486a67d07425d2c91657d` 仅恢复该有界 dependency guard 与 focused
+  zero-call tests，未恢复 nil receiver、generated-ID content fallback、dependency error-string
+  scanning/wrapping 或 shared abstraction。Worker terminal Standards/Spec `0/0`，已归档。
+  Worker 在 PM STOP 到达前误将 active clean PM worktree fast-forward 到该已 push commit；无脏
+  文件或数据丢失，PM 随即收回 worktree 控制并独立完成 acceptance。PM fresh nodes/store/app
+  focused 分别 PASS（`0.020s` / `0.033s` / `0.016s`），同范围组合 PASS
+  （`0.019s` / `0.038s` / `0.019s`）；touched Go `gofmt -d` empty、baseline
+  `git diff --check`、exact five allowed paths 与 local/remote/PR fixed-head alignment 均 PASS。
+  本次仅再追加 README/Worker note acceptance docs sync；最终 delivery head 以 live PR metadata
+  为准，PM 不 merge、不关闭 Issue、不启动相邻 Function。
 
 - C01-F07 `NodeRepo.Get(ctx,nodeID)` 已完成：Function Issue
   [#190](https://github.com/wcyws/xui/issues/190) 已关闭，产品 PR
