@@ -1,0 +1,122 @@
+{
+  "manifest_input_sha256": "933df496401b1b16c4b69423e41fdc4244fb3a3f479afc343850f9c3d923ba01",
+  "note": "Raw evidence only: file path, git blob SHA, URL, and SPDX tag if literally present. No license inference or legal conclusion.",
+  "query_time": "2026-08-13T14:00:11Z",
+  "reference_count": 7,
+  "references_with_explicit_spdx": 0,
+  "references_with_license_file": 7,
+  "rows": [
+    {
+      "default_branch": "main",
+      "error": null,
+      "exact_commit": "7d214f8b094f75322fa3990f8aadad1c912f24f5",
+      "files": [
+        {
+          "blob_sha": "a612ad9813b006ce81d1ee438dd784da99a54007",
+          "path": "LICENSE",
+          "spdx": null,
+          "url": "https://github.com/XTLS/Xray-core/blob/7d214f8b094f75322fa3990f8aadad1c912f24f5/LICENSE"
+        }
+      ],
+      "repository": "XTLS/Xray-core",
+      "source_url": "https://github.com/XTLS/Xray-core"
+    },
+    {
+      "default_branch": "main",
+      "error": null,
+      "exact_commit": "0a30a03cb754c89a1b5af381abc2975939286634",
+      "files": [
+        {
+          "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "path": "LICENSE",
+          "spdx": null,
+          "url": "https://github.com/MHSanaei/3x-ui/blob/0a30a03cb754c89a1b5af381abc2975939286634/LICENSE"
+        },
+        {
+          "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "path": "docs/LICENSE",
+          "spdx": null,
+          "url": "https://github.com/MHSanaei/3x-ui/blob/0a30a03cb754c89a1b5af381abc2975939286634/docs/LICENSE"
+        }
+      ],
+      "repository": "MHSanaei/3x-ui",
+      "source_url": "https://github.com/MHSanaei/3x-ui"
+    },
+    {
+      "default_branch": "main",
+      "error": null,
+      "exact_commit": "a39e153c663cccd9b11357fd171016f778429cb9",
+      "files": [
+        {
+          "blob_sha": "a6821bcea356907e2fc0ee9116194fe7c5fc0be9",
+          "path": "LICENCE",
+          "spdx": null,
+          "url": "https://github.com/remnawave/panel/blob/a39e153c663cccd9b11357fd171016f778429cb9/LICENCE"
+        }
+      ],
+      "repository": "remnawave/panel",
+      "source_url": "https://github.com/remnawave/panel"
+    },
+    {
+      "default_branch": "main",
+      "error": null,
+      "exact_commit": "2448d1bcbe2056e3014a6fef38ad095755fd1dd2",
+      "files": [
+        {
+          "blob_sha": "34fe9f0d8e7662b16af7a75fcb8b875d13621be0",
+          "path": "LICENSE",
+          "spdx": null,
+          "url": "https://github.com/xeefei/X-Panel/blob/2448d1bcbe2056e3014a6fef38ad095755fd1dd2/LICENSE"
+        }
+      ],
+      "repository": "xeefei/X-Panel",
+      "source_url": "https://github.com/xeefei/X-Panel"
+    },
+    {
+      "default_branch": "main",
+      "error": null,
+      "exact_commit": "e741a4f56d368afbb9e5be3361b40c4552d3710d",
+      "files": [
+        {
+          "blob_sha": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+          "path": "LICENSE",
+          "spdx": null,
+          "url": "https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/LICENSE"
+        }
+      ],
+      "repository": "XTLS/Xray-install",
+      "source_url": "https://github.com/XTLS/Xray-install"
+    },
+    {
+      "default_branch": "main",
+      "error": null,
+      "exact_commit": "2a58c3522708e4c7393a67be691bd0c3a16d8441",
+      "files": [
+        {
+          "blob_sha": "d8eaf915df73777f2207abe11d9373373fe72b95",
+          "path": "LICENSE",
+          "spdx": null,
+          "url": "https://github.com/go-acme/lego/blob/2a58c3522708e4c7393a67be691bd0c3a16d8441/LICENSE"
+        }
+      ],
+      "repository": "go-acme/lego",
+      "source_url": "https://github.com/go-acme/lego"
+    },
+    {
+      "default_branch": "main",
+      "error": null,
+      "exact_commit": "73fa468c42b4482ec3faa2f7a6483f4f83c39a72",
+      "files": [
+        {
+          "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "path": "LICENSE",
+          "spdx": null,
+          "url": "https://github.com/bin456789/reinstall/blob/73fa468c42b4482ec3faa2f7a6483f4f83c39a72/LICENSE"
+        }
+      ],
+      "repository": "bin456789/reinstall",
+      "source_url": "https://github.com/bin456789/reinstall"
+    }
+  ],
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336"
+}
