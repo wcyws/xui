@@ -88,8 +88,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
+- 状态：Active — `C14-F01 CreateTransport(kind)` 已冻结，等待唯一正式 Worker 启动验收
+- 当前任务：`C14-F01`；PM tracking [#298](https://github.com/wcyws/xui/issues/298)，Function Issue [#299](https://github.com/wcyws/xui/issues/299)
+- PM Session：`019ff9f3-df98-7161-bc66-b2f4ca09ff46`，`gpt-5.6-sol` / `medium`，root、完全访问，独立 worktree `/root/.codex/worktrees/c4f8/xui`
+- 基线/分支：`origin/main@8278a5b7d99d62dd092bdc14d25f5d94d509d2c4`；`codex/pm06-c14-f01`
+- Active Worker：无；只有正式 Worker 独立可见、可恢复且启动验收通过后才记录 Active
 - 已完成能力：无
 - 阻塞/待协作：无
-- 建议第一项：`C14-F01`
+- C14-F01 冻结边界：只建立 PM06-owned transport kind/config value 与五类默认；不修改 PM05 IR/shared contract，不实现 C14-F02/F03、render、capabilities 或 compiler
+- Reference：Xray-core `v26.7.28` / `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；仅查看 `infra/conf/transport_internet.go`、`infra/conf/transport_method.go`
