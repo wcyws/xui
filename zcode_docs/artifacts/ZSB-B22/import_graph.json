@@ -1,0 +1,2169 @@
+{
+  "task": "ZSB-B22",
+  "kind": "web-import-graph",
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "input_scope": "import and export-from declarations in tracked web/** .ts/.tsx/.js/.jsx modules (parsed at source_base)",
+  "parser": {
+    "name": "comment-strip-statement-scan",
+    "runtime": "node dependency-free",
+    "declaration_forms": "import (default/named/namespace/side-effect/type-only/mixed) and export-from (named/type/namespace)",
+    "notes": "comments stripped (length preserved); statements detected at line start; regex literals absent in base"
+  },
+  "resolution": {
+    "local_strategy": "TS-style module resolution: <path>+ext then <path>/index+ext over [ts,tsx,js,jsx,mjs,cjs,json]",
+    "tracked_modules": 26
+  },
+  "counts": {
+    "edges": 73,
+    "imports": 51,
+    "reexports": 22,
+    "local": 60,
+    "package": 13,
+    "builtin": 0,
+    "type_only": 23,
+    "resolved": 59,
+    "dangling": 1,
+    "by_form": {
+      "import_named": 49,
+      "reexport_type": 8,
+      "reexport_named": 14,
+      "import_side_effect": 1,
+      "import_default": 1
+    }
+  },
+  "edges": [
+    {
+      "file": "web/src/api/ApiClient.ts",
+      "line": 16,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./errors",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "Result",
+          "exported_name": "Result",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/errors.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/ApiClient.ts",
+      "line": 17,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./types",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "DashboardSummary",
+          "exported_name": "DashboardSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeDetail",
+          "exported_name": "NodeDetail",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeSummary",
+          "exported_name": "NodeSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "Task",
+          "exported_name": "Task",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskLogEntry",
+          "exported_name": "TaskLogEntry",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "XrayConfigSnapshot",
+          "exported_name": "XrayConfigSnapshot",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/types.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/context.tsx",
+      "line": 9,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "createContext",
+          "exported_name": "createContext",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "useContext",
+          "exported_name": "useContext",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "useMemo",
+          "exported_name": "useMemo",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "ReactNode",
+          "exported_name": "ReactNode",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/api/context.tsx",
+      "line": 10,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./ApiClient",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiClient",
+          "exported_name": "ApiClient",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/ApiClient.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/context.tsx",
+      "line": 11,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./mockApiClient",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "mockApiClient",
+          "exported_name": "mockApiClient",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/mockApiClient.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 5,
+      "form": "reexport_type",
+      "statement_type": "reexport",
+      "specifier": "./ApiClient",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiClient",
+          "exported_name": "ApiClient",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskObserver",
+          "exported_name": "TaskObserver",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/ApiClient.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 9,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./ApiClient",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "isOk",
+          "exported_name": "isOk",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "isErr",
+          "exported_name": "isErr",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/ApiClient.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 10,
+      "form": "reexport_type",
+      "statement_type": "reexport",
+      "specifier": "./errors",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiError",
+          "exported_name": "ApiError",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "ApiErrorCause",
+          "exported_name": "ApiErrorCause",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "ApiErrorPhase",
+          "exported_name": "ApiErrorPhase",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "Result",
+          "exported_name": "Result",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/errors.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 16,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./errors",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "err",
+          "exported_name": "err",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "ok",
+          "exported_name": "ok",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/errors.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 17,
+      "form": "reexport_type",
+      "statement_type": "reexport",
+      "specifier": "./types",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "DashboardSummary",
+          "exported_name": "DashboardSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "InboundSummary",
+          "exported_name": "InboundSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeDetail",
+          "exported_name": "NodeDetail",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeHealth",
+          "exported_name": "NodeHealth",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeSummary",
+          "exported_name": "NodeSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "OutboundSummary",
+          "exported_name": "OutboundSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "Task",
+          "exported_name": "Task",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskKind",
+          "exported_name": "TaskKind",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskLogEntry",
+          "exported_name": "TaskLogEntry",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskPhase",
+          "exported_name": "TaskPhase",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskPhaseStatus",
+          "exported_name": "TaskPhaseStatus",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskState",
+          "exported_name": "TaskState",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "XrayConfigSnapshot",
+          "exported_name": "XrayConfigSnapshot",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/types.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 32,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./mockApiClient",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "mockApiClient",
+          "exported_name": "mockApiClient",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/mockApiClient.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/index.ts",
+      "line": 33,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./context",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "ApiProvider",
+          "exported_name": "ApiProvider",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "useApiClient",
+          "exported_name": "useApiClient",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/context.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/mockApiClient.ts",
+      "line": 17,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./ApiClient",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiClient",
+          "exported_name": "ApiClient",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskObserver",
+          "exported_name": "TaskObserver",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/ApiClient.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/mockApiClient.ts",
+      "line": 18,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./errors",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "err",
+          "exported_name": "err",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "ok",
+          "exported_name": "ok",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "ApiError",
+          "exported_name": "ApiError",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "Result",
+          "exported_name": "Result",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/errors.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/mockApiClient.ts",
+      "line": 19,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./mockData",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "mockDashboardSummary",
+          "exported_name": "mockDashboardSummary",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "mockNodeDetails",
+          "exported_name": "mockNodeDetails",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "mockNodes",
+          "exported_name": "mockNodes",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "mockRunningTask",
+          "exported_name": "mockRunningTask",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "mockTasks",
+          "exported_name": "mockTasks",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "mockXrayConfigs",
+          "exported_name": "mockXrayConfigs",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/mockData.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/mockApiClient.ts",
+      "line": 27,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./types",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "DashboardSummary",
+          "exported_name": "DashboardSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeDetail",
+          "exported_name": "NodeDetail",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeSummary",
+          "exported_name": "NodeSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "Task",
+          "exported_name": "Task",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskLogEntry",
+          "exported_name": "TaskLogEntry",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "XrayConfigSnapshot",
+          "exported_name": "XrayConfigSnapshot",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/types.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/api/mockData.ts",
+      "line": 8,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./types",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "DashboardSummary",
+          "exported_name": "DashboardSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeDetail",
+          "exported_name": "NodeDetail",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeSummary",
+          "exported_name": "NodeSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "Task",
+          "exported_name": "Task",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskLogEntry",
+          "exported_name": "TaskLogEntry",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "XrayConfigSnapshot",
+          "exported_name": "XrayConfigSnapshot",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/types.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 6,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react-router-dom",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "createBrowserRouter",
+          "exported_name": "createBrowserRouter",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "RouterProvider",
+          "exported_name": "RouterProvider",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 7,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./AppShell",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "AppShell",
+          "exported_name": "AppShell",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/AppShell.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 8,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./pages",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "DashboardPage",
+          "exported_name": "DashboardPage",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "NodesPage",
+          "exported_name": "NodesPage",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "XrayPage",
+          "exported_name": "XrayPage",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "NotFoundPage",
+          "exported_name": "NotFoundPage",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "PlaceholderPage",
+          "exported_name": "PlaceholderPage",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/pages/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/AppShell.tsx",
+      "line": 9,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react-router-dom",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "NavLink",
+          "exported_name": "NavLink",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "Outlet",
+          "exported_name": "Outlet",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/AppShell.tsx",
+      "line": 10,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./api",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "ApiProvider",
+          "exported_name": "ApiProvider",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/Errors.tsx",
+      "line": 9,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiError",
+          "exported_name": "ApiError",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "ApiErrorCause",
+          "exported_name": "ApiErrorCause",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "ApiErrorPhase",
+          "exported_name": "ApiErrorPhase",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 1,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./Errors",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "ErrorBlock",
+          "exported_name": "ErrorBlock",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "ErrorList",
+          "exported_name": "ErrorList",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/Errors.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 2,
+      "form": "reexport_type",
+      "statement_type": "reexport",
+      "specifier": "./Errors",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ErrorBlockProps",
+          "exported_name": "ErrorBlockProps",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "ErrorListProps",
+          "exported_name": "ErrorListProps",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/Errors.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 3,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./Logs",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "Logs",
+          "exported_name": "Logs",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/Logs.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 4,
+      "form": "reexport_type",
+      "statement_type": "reexport",
+      "specifier": "./Logs",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "LogsProps",
+          "exported_name": "LogsProps",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/Logs.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 5,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./TaskPhases",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "TaskPhases",
+          "exported_name": "TaskPhases",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/TaskPhases.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 6,
+      "form": "reexport_type",
+      "statement_type": "reexport",
+      "specifier": "./TaskPhases",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "TaskPhasesProps",
+          "exported_name": "TaskPhasesProps",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/TaskPhases.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 7,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./TaskCard",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "TaskCard",
+          "exported_name": "TaskCard",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/TaskCard.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 8,
+      "form": "reexport_type",
+      "statement_type": "reexport",
+      "specifier": "./TaskCard",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "TaskCardProps",
+          "exported_name": "TaskCardProps",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/TaskCard.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/index.ts",
+      "line": 9,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./Common",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "EmptyState",
+          "exported_name": "EmptyState",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "PageHeader",
+          "exported_name": "PageHeader",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "Pill",
+          "exported_name": "Pill",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "Spinner",
+          "exported_name": "Spinner",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/Common.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/Logs.tsx",
+      "line": 6,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "TaskLogEntry",
+          "exported_name": "TaskLogEntry",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 6,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "Task",
+          "exported_name": "Task",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskState",
+          "exported_name": "TaskState",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 7,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./Common",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "Pill",
+          "exported_name": "Pill",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/Common.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 8,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./TaskPhases",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "TaskPhases",
+          "exported_name": "TaskPhases",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/TaskPhases.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 6,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "Task",
+          "exported_name": "Task",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskPhase",
+          "exported_name": "TaskPhase",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "TaskPhaseStatus",
+          "exported_name": "TaskPhaseStatus",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/hooks/useApiData.ts",
+      "line": 6,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useApiClient",
+          "exported_name": "useApiClient",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/hooks/useApiData.ts",
+      "line": 7,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "DashboardSummary",
+          "exported_name": "DashboardSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeDetail",
+          "exported_name": "NodeDetail",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "NodeSummary",
+          "exported_name": "NodeSummary",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "Task",
+          "exported_name": "Task",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "XrayConfigSnapshot",
+          "exported_name": "XrayConfigSnapshot",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/hooks/useApiData.ts",
+      "line": 14,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./useAsync",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useAsync",
+          "exported_name": "useAsync",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/hooks/useAsync.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/hooks/useAsync.ts",
+      "line": 7,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useEffect",
+          "exported_name": "useEffect",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "useState",
+          "exported_name": "useState",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "DependencyList",
+          "exported_name": "DependencyList",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/hooks/useAsync.ts",
+      "line": 8,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiClient",
+          "exported_name": "ApiClient",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/hooks/useAsync.ts",
+      "line": 9,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiError",
+          "exported_name": "ApiError",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "Result",
+          "exported_name": "Result",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/hooks/useWatchTask.ts",
+      "line": 6,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useEffect",
+          "exported_name": "useEffect",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "useState",
+          "exported_name": "useState",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/hooks/useWatchTask.ts",
+      "line": 7,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useApiClient",
+          "exported_name": "useApiClient",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/hooks/useWatchTask.ts",
+      "line": 8,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "ApiError",
+          "exported_name": "ApiError",
+          "kind": "named",
+          "type_only": true
+        },
+        {
+          "source_name": "Task",
+          "exported_name": "Task",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/main.tsx",
+      "line": 1,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "StrictMode",
+          "exported_name": "StrictMode",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/main.tsx",
+      "line": 2,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react-dom/client",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "createRoot",
+          "exported_name": "createRoot",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/main.tsx",
+      "line": 3,
+      "form": "import_side_effect",
+      "statement_type": "import",
+      "specifier": "./styles.css",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [],
+      "resolution": {
+        "resolved": false,
+        "target": null,
+        "reason": "non_module_asset",
+        "attempted": "web/src/styles.css"
+      }
+    },
+    {
+      "file": "web/src/main.tsx",
+      "line": 4,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "./App",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "App",
+          "exported_name": "App",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/App.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 7,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react-router-dom",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "Link",
+          "exported_name": "Link",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 8,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../hooks/useApiData",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useDashboardSummary",
+          "exported_name": "useDashboardSummary",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "useTasks",
+          "exported_name": "useTasks",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/hooks/useApiData.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 9,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../components",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "ErrorBlock",
+          "exported_name": "ErrorBlock",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "PageHeader",
+          "exported_name": "PageHeader",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "Spinner",
+          "exported_name": "Spinner",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "TaskCard",
+          "exported_name": "TaskCard",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 1,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./DashboardPage",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "DashboardPage",
+          "exported_name": "DashboardPage",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/pages/DashboardPage.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 2,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./NodesPage",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "NodesPage",
+          "exported_name": "NodesPage",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/pages/NodesPage.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 3,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./XrayPage",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "XrayPage",
+          "exported_name": "XrayPage",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/pages/XrayPage.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 4,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./NotFoundPage",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "NotFoundPage",
+          "exported_name": "NotFoundPage",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/pages/NotFoundPage.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 5,
+      "form": "reexport_named",
+      "statement_type": "reexport",
+      "specifier": "./PlaceholderPage",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "PlaceholderPage",
+          "exported_name": "PlaceholderPage",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/pages/PlaceholderPage.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/index.ts",
+      "line": 6,
+      "form": "reexport_type",
+      "statement_type": "reexport",
+      "specifier": "./PlaceholderPage",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "PlaceholderPageProps",
+          "exported_name": "PlaceholderPageProps",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/pages/PlaceholderPage.tsx",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/NodesPage.tsx",
+      "line": 6,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react-router-dom",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "Link",
+          "exported_name": "Link",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/pages/NodesPage.tsx",
+      "line": 7,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../hooks/useApiData",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useNodes",
+          "exported_name": "useNodes",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/hooks/useApiData.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/NodesPage.tsx",
+      "line": 8,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../api",
+      "specifier_kind": "local",
+      "type_only": true,
+      "bindings": [
+        {
+          "source_name": "NodeHealth",
+          "exported_name": "NodeHealth",
+          "kind": "named",
+          "type_only": true
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/api/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/NodesPage.tsx",
+      "line": 9,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../components",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "ErrorBlock",
+          "exported_name": "ErrorBlock",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "EmptyState",
+          "exported_name": "EmptyState",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "PageHeader",
+          "exported_name": "PageHeader",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "Pill",
+          "exported_name": "Pill",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "Spinner",
+          "exported_name": "Spinner",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/NotFoundPage.tsx",
+      "line": 5,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react-router-dom",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "Link",
+          "exported_name": "Link",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/pages/NotFoundPage.tsx",
+      "line": 6,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../components",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "PageHeader",
+          "exported_name": "PageHeader",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/PlaceholderPage.tsx",
+      "line": 7,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../components",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "PageHeader",
+          "exported_name": "PageHeader",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 10,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "react-router-dom",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "Link",
+          "exported_name": "Link",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "useParams",
+          "exported_name": "useParams",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 11,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../hooks/useApiData",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useNode",
+          "exported_name": "useNode",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "useXrayConfig",
+          "exported_name": "useXrayConfig",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/hooks/useApiData.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 12,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../hooks/useWatchTask",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useWatchTask",
+          "exported_name": "useWatchTask",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/hooks/useWatchTask.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 13,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../hooks/useApiData",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "useTasks",
+          "exported_name": "useTasks",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/hooks/useApiData.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 14,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "../components",
+      "specifier_kind": "local",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "ErrorBlock",
+          "exported_name": "ErrorBlock",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "EmptyState",
+          "exported_name": "EmptyState",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "Logs",
+          "exported_name": "Logs",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "PageHeader",
+          "exported_name": "PageHeader",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "Pill",
+          "exported_name": "Pill",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "Spinner",
+          "exported_name": "Spinner",
+          "kind": "named",
+          "type_only": false
+        },
+        {
+          "source_name": "TaskPhases",
+          "exported_name": "TaskPhases",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": true,
+        "target": "web/src/components/index.ts",
+        "reason": "ok"
+      }
+    },
+    {
+      "file": "web/vite.config.ts",
+      "line": 1,
+      "form": "import_named",
+      "statement_type": "import",
+      "specifier": "vite",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "defineConfig",
+          "exported_name": "defineConfig",
+          "kind": "named",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    },
+    {
+      "file": "web/vite.config.ts",
+      "line": 2,
+      "form": "import_default",
+      "statement_type": "import",
+      "specifier": "@vitejs/plugin-react",
+      "specifier_kind": "package",
+      "type_only": false,
+      "bindings": [
+        {
+          "source_name": "react",
+          "exported_name": "react",
+          "kind": "default",
+          "type_only": false
+        }
+      ],
+      "resolution": {
+        "resolved": null,
+        "target": null,
+        "reason": "not_applicable"
+      }
+    }
+  ],
+  "dangling_edges": [
+    {
+      "file": "web/src/main.tsx",
+      "line": 3,
+      "form": "import_side_effect",
+      "specifier": "./styles.css",
+      "reason": "non_module_asset",
+      "attempted": "web/src/styles.css"
+    }
+  ],
+  "parse_failures": []
+}
