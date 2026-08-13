@@ -90,3 +90,27 @@ PM 自行 fixed-head review、必要返修与 Ready handoff。
   empty; `git diff --check` PASS; exact-path audit PASS.
 - Standards self-review: `0` findings. Spec self-review: `0` findings. The Worker does
   not merge the PR, close Issue #314, or start an adjacent Function.
+
+## Post-merge closeout
+
+- Supervisor accepted product head `b94ef966618b9783c168e54566ee0e39851cdf06` and
+  merged PR [#315](https://github.com/wcyws/xui/pull/315) as
+  `e88d1aec3a999f09367e802212c1decad0fcf8bc`; Issue
+  [#314](https://github.com/wcyws/xui/issues/314) is CLOSED. PM tracking
+  [#38](https://github.com/wcyws/xui/issues/38) remains OPEN for PM02 remaining scope.
+- Fresh merged truth: `HEAD=main=origin/main=e88d1aec3a999f09367e802212c1decad0fcf8bc`,
+  main worktree clean, remote `pm02/c02-f09-create-node` deleted by GitHub.
+- Supervisor merged-main evidence:
+  `go test -count=1 ./internal/controller/httpapi/nodes ./internal/controller/nodes
+  ./internal/controller/store/nodes ./internal/controller/app` PASS.
+- Recovery terminal-review Worker Session `019ffb1d-fad8-7312-835a-fefa3a220740`
+  closed its sole Standards docs-evidence finding with the same-PR docs-only accepted head;
+  terminal Standards/Spec are `0/0`, and the Session is archived. The old usage-limit Worker
+  was not contacted, recovered, or accepted.
+- Downstream handoff: the merged package exposes `NewCreateHandler(NodeCreator)` and
+  `HandleCreateNode(http.ResponseWriter,*http.Request) error`. It consumes only the exact
+  four-field body `alias/host/port/credential`, passes exact request context, calls C03-F01
+  exactly once after successful decode, and returns the exact service `Node` through C02 common.
+  A future independently owned router/process composition slice must explicitly register it;
+  this delivery does not claim user-reachable routing or any adjacent Node CRUD/SSH/deploy/probe/
+  snapshot capability.
