@@ -1,0 +1,122 @@
+{
+  "anchor_algorithm": "github-slugger reference: lower-case, delete specials [\\u2000-\\u206F\\u2E00-\\u2E7F\\'!\"#$%&()*+,./:;<=>?@[\\]^`{|}~], replace each whitespace with one '-' (no collapse); per-file numeric dedup (first bare, then -1, -2, ...).",
+  "by_level": {
+    "1": 331,
+    "2": 1806,
+    "3": 265,
+    "4": 7
+  },
+  "distinct_anchors_total": 2026,
+  "heading_count": 2409,
+  "scanned_md_count": 138,
+  "scanned_md_list_sha256": "32e89938822b2bd25bbcd0455ab31ab1076db22f16c5826957fa82e78a49e630",
+  "selftest": {
+    "anchor_match": true,
+    "expected_anchors": [
+      [
+        "zsb-b29-headinganchor-fixture",
+        0
+      ],
+      [
+        "plain-ascii-heading",
+        0
+      ],
+      [
+        "cjk-标题-二",
+        0
+      ],
+      [
+        "punctuation-dashes--and-parens",
+        0
+      ],
+      [
+        "has-inline-code-here",
+        0
+      ],
+      [
+        "link-text-kept",
+        0
+      ],
+      [
+        "emphasis-bold-and-under",
+        0
+      ],
+      [
+        "duplicate",
+        0
+      ],
+      [
+        "duplicate-1",
+        1
+      ],
+      [
+        "duplicate-2",
+        2
+      ],
+      [
+        "trailing-hashes",
+        0
+      ],
+      [
+        "picture-a-logo-end",
+        0
+      ]
+    ],
+    "fenced_code_heading_skipped": true,
+    "no_space_after_hash_skipped": true,
+    "parsed_anchors": [
+      [
+        "zsb-b29-headinganchor-fixture",
+        0
+      ],
+      [
+        "plain-ascii-heading",
+        0
+      ],
+      [
+        "cjk-标题-二",
+        0
+      ],
+      [
+        "punctuation-dashes--and-parens",
+        0
+      ],
+      [
+        "has-inline-code-here",
+        0
+      ],
+      [
+        "link-text-kept",
+        0
+      ],
+      [
+        "emphasis-bold-and-under",
+        0
+      ],
+      [
+        "duplicate",
+        0
+      ],
+      [
+        "duplicate-1",
+        1
+      ],
+      [
+        "duplicate-2",
+        2
+      ],
+      [
+        "trailing-hashes",
+        0
+      ],
+      [
+        "picture-a-logo-end",
+        0
+      ]
+    ],
+    "pass": true
+  },
+  "setext_support": "not enabled; corpus scanned with ATX-only parsing (no Setext underlines present in docs/**/*.md)",
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "within_file_duplicate_anchors": 397
+}

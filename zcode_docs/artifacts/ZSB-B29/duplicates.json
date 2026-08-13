@@ -1,0 +1,3575 @@
+[
+  {
+    "anchor": "reviewer-判断-1",
+    "dup_index": 1,
+    "level": 3,
+    "line": 99,
+    "raw": "### Reviewer 判断",
+    "source": "core/READINESS.md",
+    "text": "Reviewer 判断"
+  },
+  {
+    "anchor": "reviewer-判断-2",
+    "dup_index": 2,
+    "level": 3,
+    "line": 124,
+    "raw": "### Reviewer 判断",
+    "source": "core/READINESS.md",
+    "text": "Reviewer 判断"
+  },
+  {
+    "anchor": "supervisor-1",
+    "dup_index": 1,
+    "level": 3,
+    "line": 132,
+    "raw": "### Supervisor",
+    "source": "core/READINESS.md",
+    "text": "Supervisor"
+  },
+  {
+    "anchor": "reviewer-1",
+    "dup_index": 1,
+    "level": 3,
+    "line": 136,
+    "raw": "### Reviewer",
+    "source": "core/READINESS.md",
+    "text": "Reviewer"
+  },
+  {
+    "anchor": "pm-1",
+    "dup_index": 1,
+    "level": 3,
+    "line": 140,
+    "raw": "### PM",
+    "source": "core/READINESS.md",
+    "text": "PM"
+  },
+  {
+    "anchor": "worker-1",
+    "dup_index": 1,
+    "level": 3,
+    "line": 144,
+    "raw": "### Worker",
+    "source": "core/READINESS.md",
+    "text": "Worker"
+  },
+  {
+    "anchor": "reviewer-判断-3",
+    "dup_index": 3,
+    "level": 3,
+    "line": 148,
+    "raw": "### Reviewer 判断",
+    "source": "core/READINESS.md",
+    "text": "Reviewer 判断"
+  },
+  {
+    "anchor": "reviewer-判断-4",
+    "dup_index": 4,
+    "level": 3,
+    "line": 184,
+    "raw": "### Reviewer 判断",
+    "source": "core/READINESS.md",
+    "text": "Reviewer 判断"
+  },
+  {
+    "anchor": "reviewer-判断-5",
+    "dup_index": 5,
+    "level": 3,
+    "line": 242,
+    "raw": "### Reviewer 判断",
+    "source": "core/READINESS.md",
+    "text": "Reviewer 判断"
+  },
+  {
+    "anchor": "reviewer-判断-6",
+    "dup_index": 6,
+    "level": 3,
+    "line": 302,
+    "raw": "### Reviewer 判断",
+    "source": "core/READINESS.md",
+    "text": "Reviewer 判断"
+  },
+  {
+    "anchor": "reviewer-判断-7",
+    "dup_index": 7,
+    "level": 3,
+    "line": 340,
+    "raw": "### Reviewer 判断",
+    "source": "core/READINESS.md",
+    "text": "Reviewer 判断"
+  },
+  {
+    "anchor": "reviewer-判断-8",
+    "dup_index": 8,
+    "level": 3,
+    "line": 357,
+    "raw": "### Reviewer 判断",
+    "source": "core/READINESS.md",
+    "text": "Reviewer 判断"
+  },
+  {
+    "anchor": "reviewer-判断-9",
+    "dup_index": 9,
+    "level": 3,
+    "line": 374,
+    "raw": "### Reviewer 判断",
+    "source": "core/READINESS.md",
+    "text": "Reviewer 判断"
+  },
+  {
+    "anchor": "module-ownership-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 215,
+    "raw": "## Module ownership",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Module ownership"
+  },
+  {
+    "anchor": "pm-owned-function-work-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 226,
+    "raw": "## PM-owned function work",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM-owned function work"
+  },
+  {
+    "anchor": "worker-packages-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 269,
+    "raw": "## Worker packages",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Worker packages"
+  },
+  {
+    "anchor": "pm-lane-acceptance-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 282,
+    "raw": "## PM lane acceptance",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM lane acceptance"
+  },
+  {
+    "anchor": "module-ownership-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 306,
+    "raw": "## Module ownership",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Module ownership"
+  },
+  {
+    "anchor": "pm-owned-function-work-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 320,
+    "raw": "## PM-owned function work",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM-owned function work"
+  },
+  {
+    "anchor": "worker-packages-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 373,
+    "raw": "## Worker packages",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Worker packages"
+  },
+  {
+    "anchor": "pm-lane-acceptance-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 392,
+    "raw": "## PM lane acceptance",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM lane acceptance"
+  },
+  {
+    "anchor": "module-ownership-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 416,
+    "raw": "## Module ownership",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Module ownership"
+  },
+  {
+    "anchor": "pm-owned-function-work-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 426,
+    "raw": "## PM-owned function work",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM-owned function work"
+  },
+  {
+    "anchor": "worker-packages-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 459,
+    "raw": "## Worker packages",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Worker packages"
+  },
+  {
+    "anchor": "pm-lane-acceptance-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 474,
+    "raw": "## PM lane acceptance",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM lane acceptance"
+  },
+  {
+    "anchor": "module-ownership-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 498,
+    "raw": "## Module ownership",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Module ownership"
+  },
+  {
+    "anchor": "pm-owned-function-work-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 509,
+    "raw": "## PM-owned function work",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM-owned function work"
+  },
+  {
+    "anchor": "worker-packages-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 555,
+    "raw": "## Worker packages",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Worker packages"
+  },
+  {
+    "anchor": "pm-lane-acceptance-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 567,
+    "raw": "## PM lane acceptance",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM lane acceptance"
+  },
+  {
+    "anchor": "module-ownership-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 591,
+    "raw": "## Module ownership",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Module ownership"
+  },
+  {
+    "anchor": "pm-owned-function-work-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 599,
+    "raw": "## PM-owned function work",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM-owned function work"
+  },
+  {
+    "anchor": "worker-packages-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 635,
+    "raw": "## Worker packages",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Worker packages"
+  },
+  {
+    "anchor": "pm-lane-acceptance-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 644,
+    "raw": "## PM lane acceptance",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM lane acceptance"
+  },
+  {
+    "anchor": "module-ownership-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 668,
+    "raw": "## Module ownership",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Module ownership"
+  },
+  {
+    "anchor": "pm-owned-function-work-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 677,
+    "raw": "## PM-owned function work",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM-owned function work"
+  },
+  {
+    "anchor": "worker-packages-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 717,
+    "raw": "## Worker packages",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Worker packages"
+  },
+  {
+    "anchor": "pm-lane-acceptance-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 726,
+    "raw": "## PM lane acceptance",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM lane acceptance"
+  },
+  {
+    "anchor": "module-ownership-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 750,
+    "raw": "## Module ownership",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Module ownership"
+  },
+  {
+    "anchor": "pm-owned-function-work-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 759,
+    "raw": "## PM-owned function work",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM-owned function work"
+  },
+  {
+    "anchor": "worker-packages-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 806,
+    "raw": "## Worker packages",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "Worker packages"
+  },
+  {
+    "anchor": "pm-lane-acceptance-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 814,
+    "raw": "## PM lane acceptance",
+    "source": "source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+    "text": "PM lane acceptance"
+  },
+  {
+    "anchor": "incoming-module-connections-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 215,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 236,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 1533,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 1539,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 3148,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 3155,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 3388,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 3396,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 3603,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 3619,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 3847,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 3858,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 4086,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 4093,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-8",
+    "dup_index": 8,
+    "level": 2,
+    "line": 4301,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-8",
+    "dup_index": 8,
+    "level": 2,
+    "line": 4307,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-9",
+    "dup_index": 9,
+    "level": 2,
+    "line": 4560,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-9",
+    "dup_index": 9,
+    "level": 2,
+    "line": 4570,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-10",
+    "dup_index": 10,
+    "level": 2,
+    "line": 4841,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-10",
+    "dup_index": 10,
+    "level": 2,
+    "line": 4855,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-11",
+    "dup_index": 11,
+    "level": 2,
+    "line": 5106,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-11",
+    "dup_index": 11,
+    "level": 2,
+    "line": 5112,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-12",
+    "dup_index": 12,
+    "level": 2,
+    "line": 5278,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-12",
+    "dup_index": 12,
+    "level": 2,
+    "line": 5287,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-13",
+    "dup_index": 13,
+    "level": 2,
+    "line": 5513,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-13",
+    "dup_index": 13,
+    "level": 2,
+    "line": 5521,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-14",
+    "dup_index": 14,
+    "level": 2,
+    "line": 5789,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-14",
+    "dup_index": 14,
+    "level": 2,
+    "line": 5795,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-15",
+    "dup_index": 15,
+    "level": 2,
+    "line": 6000,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-15",
+    "dup_index": 15,
+    "level": 2,
+    "line": 6006,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-16",
+    "dup_index": 16,
+    "level": 2,
+    "line": 6190,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-16",
+    "dup_index": 16,
+    "level": 2,
+    "line": 6196,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-17",
+    "dup_index": 17,
+    "level": 2,
+    "line": 6422,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-17",
+    "dup_index": 17,
+    "level": 2,
+    "line": 6429,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-18",
+    "dup_index": 18,
+    "level": 2,
+    "line": 6659,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-18",
+    "dup_index": 18,
+    "level": 2,
+    "line": 6665,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-19",
+    "dup_index": 19,
+    "level": 2,
+    "line": 6852,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-19",
+    "dup_index": 19,
+    "level": 2,
+    "line": 6860,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-20",
+    "dup_index": 20,
+    "level": 2,
+    "line": 7049,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-20",
+    "dup_index": 20,
+    "level": 2,
+    "line": 7055,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-21",
+    "dup_index": 21,
+    "level": 2,
+    "line": 7351,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-21",
+    "dup_index": 21,
+    "level": 2,
+    "line": 7357,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-22",
+    "dup_index": 22,
+    "level": 2,
+    "line": 7673,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-22",
+    "dup_index": 22,
+    "level": 2,
+    "line": 7681,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-23",
+    "dup_index": 23,
+    "level": 2,
+    "line": 7869,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-23",
+    "dup_index": 23,
+    "level": 2,
+    "line": 7875,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-24",
+    "dup_index": 24,
+    "level": 2,
+    "line": 8106,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-24",
+    "dup_index": 24,
+    "level": 2,
+    "line": 8112,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-25",
+    "dup_index": 25,
+    "level": 2,
+    "line": 8319,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-25",
+    "dup_index": 25,
+    "level": 2,
+    "line": 8325,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-26",
+    "dup_index": 26,
+    "level": 2,
+    "line": 8574,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-26",
+    "dup_index": 26,
+    "level": 2,
+    "line": 8580,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-27",
+    "dup_index": 27,
+    "level": 2,
+    "line": 8791,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-27",
+    "dup_index": 27,
+    "level": 2,
+    "line": 8797,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-28",
+    "dup_index": 28,
+    "level": 2,
+    "line": 8943,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-28",
+    "dup_index": 28,
+    "level": 2,
+    "line": 8949,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-29",
+    "dup_index": 29,
+    "level": 2,
+    "line": 9074,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-29",
+    "dup_index": 29,
+    "level": 2,
+    "line": 9078,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-30",
+    "dup_index": 30,
+    "level": 2,
+    "line": 9430,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-30",
+    "dup_index": 30,
+    "level": 2,
+    "line": 9434,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-31",
+    "dup_index": 31,
+    "level": 2,
+    "line": 9576,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-31",
+    "dup_index": 31,
+    "level": 2,
+    "line": 9580,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-32",
+    "dup_index": 32,
+    "level": 2,
+    "line": 9729,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-32",
+    "dup_index": 32,
+    "level": 2,
+    "line": 9735,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-33",
+    "dup_index": 33,
+    "level": 2,
+    "line": 10242,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-33",
+    "dup_index": 33,
+    "level": 2,
+    "line": 10254,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-34",
+    "dup_index": 34,
+    "level": 2,
+    "line": 10732,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-34",
+    "dup_index": 34,
+    "level": 2,
+    "line": 10742,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-35",
+    "dup_index": 35,
+    "level": 2,
+    "line": 10989,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-35",
+    "dup_index": 35,
+    "level": 2,
+    "line": 10997,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-36",
+    "dup_index": 36,
+    "level": 2,
+    "line": 11184,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-36",
+    "dup_index": 36,
+    "level": 2,
+    "line": 11190,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-37",
+    "dup_index": 37,
+    "level": 2,
+    "line": 11440,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-37",
+    "dup_index": 37,
+    "level": 2,
+    "line": 11448,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-38",
+    "dup_index": 38,
+    "level": 2,
+    "line": 11635,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-38",
+    "dup_index": 38,
+    "level": 2,
+    "line": 11641,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-39",
+    "dup_index": 39,
+    "level": 2,
+    "line": 11828,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-39",
+    "dup_index": 39,
+    "level": 2,
+    "line": 11836,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-40",
+    "dup_index": 40,
+    "level": 2,
+    "line": 12002,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-40",
+    "dup_index": 40,
+    "level": 2,
+    "line": 12008,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-41",
+    "dup_index": 41,
+    "level": 2,
+    "line": 12176,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-41",
+    "dup_index": 41,
+    "level": 2,
+    "line": 12182,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "incoming-module-connections-42",
+    "dup_index": 42,
+    "level": 2,
+    "line": 12389,
+    "raw": "## Incoming module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Incoming module connections"
+  },
+  {
+    "anchor": "outgoing-module-connections-42",
+    "dup_index": 42,
+    "level": 2,
+    "line": 12397,
+    "raw": "## Outgoing module connections",
+    "source": "source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+    "text": "Outgoing module connections"
+  },
+  {
+    "anchor": "assigned-function-contracts-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 76,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 85,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 93,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-1",
+    "dup_index": 1,
+    "level": 2,
+    "line": 102,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 123,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 134,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 142,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-2",
+    "dup_index": 2,
+    "level": 2,
+    "line": 151,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 172,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 183,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 191,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-3",
+    "dup_index": 3,
+    "level": 2,
+    "line": 200,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 221,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 232,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 240,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-4",
+    "dup_index": 4,
+    "level": 2,
+    "line": 249,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 270,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 281,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 289,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-5",
+    "dup_index": 5,
+    "level": 2,
+    "line": 298,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 319,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 330,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 338,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-6",
+    "dup_index": 6,
+    "level": 2,
+    "line": 347,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 368,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 379,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 387,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-7",
+    "dup_index": 7,
+    "level": 2,
+    "line": 396,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-8",
+    "dup_index": 8,
+    "level": 2,
+    "line": 417,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-8",
+    "dup_index": 8,
+    "level": 2,
+    "line": 428,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-8",
+    "dup_index": 8,
+    "level": 2,
+    "line": 436,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-8",
+    "dup_index": 8,
+    "level": 2,
+    "line": 445,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-9",
+    "dup_index": 9,
+    "level": 2,
+    "line": 466,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-9",
+    "dup_index": 9,
+    "level": 2,
+    "line": 477,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-9",
+    "dup_index": 9,
+    "level": 2,
+    "line": 485,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-9",
+    "dup_index": 9,
+    "level": 2,
+    "line": 494,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-10",
+    "dup_index": 10,
+    "level": 2,
+    "line": 515,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-10",
+    "dup_index": 10,
+    "level": 2,
+    "line": 526,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-10",
+    "dup_index": 10,
+    "level": 2,
+    "line": 534,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-10",
+    "dup_index": 10,
+    "level": 2,
+    "line": 543,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-11",
+    "dup_index": 11,
+    "level": 2,
+    "line": 564,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-11",
+    "dup_index": 11,
+    "level": 2,
+    "line": 572,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-11",
+    "dup_index": 11,
+    "level": 2,
+    "line": 580,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-11",
+    "dup_index": 11,
+    "level": 2,
+    "line": 589,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-12",
+    "dup_index": 12,
+    "level": 2,
+    "line": 610,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-12",
+    "dup_index": 12,
+    "level": 2,
+    "line": 618,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-12",
+    "dup_index": 12,
+    "level": 2,
+    "line": 626,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-12",
+    "dup_index": 12,
+    "level": 2,
+    "line": 635,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-13",
+    "dup_index": 13,
+    "level": 2,
+    "line": 656,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-13",
+    "dup_index": 13,
+    "level": 2,
+    "line": 663,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-13",
+    "dup_index": 13,
+    "level": 2,
+    "line": 671,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-13",
+    "dup_index": 13,
+    "level": 2,
+    "line": 680,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-14",
+    "dup_index": 14,
+    "level": 2,
+    "line": 701,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-14",
+    "dup_index": 14,
+    "level": 2,
+    "line": 708,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-14",
+    "dup_index": 14,
+    "level": 2,
+    "line": 716,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-14",
+    "dup_index": 14,
+    "level": 2,
+    "line": 725,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-15",
+    "dup_index": 15,
+    "level": 2,
+    "line": 746,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-15",
+    "dup_index": 15,
+    "level": 2,
+    "line": 752,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-15",
+    "dup_index": 15,
+    "level": 2,
+    "line": 760,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-15",
+    "dup_index": 15,
+    "level": 2,
+    "line": 769,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-16",
+    "dup_index": 16,
+    "level": 2,
+    "line": 790,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-16",
+    "dup_index": 16,
+    "level": 2,
+    "line": 796,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-16",
+    "dup_index": 16,
+    "level": 2,
+    "line": 804,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-16",
+    "dup_index": 16,
+    "level": 2,
+    "line": 813,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-17",
+    "dup_index": 17,
+    "level": 2,
+    "line": 834,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-17",
+    "dup_index": 17,
+    "level": 2,
+    "line": 845,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-17",
+    "dup_index": 17,
+    "level": 2,
+    "line": 853,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-17",
+    "dup_index": 17,
+    "level": 2,
+    "line": 862,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-18",
+    "dup_index": 18,
+    "level": 2,
+    "line": 883,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-18",
+    "dup_index": 18,
+    "level": 2,
+    "line": 892,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-18",
+    "dup_index": 18,
+    "level": 2,
+    "line": 900,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-18",
+    "dup_index": 18,
+    "level": 2,
+    "line": 909,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-19",
+    "dup_index": 19,
+    "level": 2,
+    "line": 930,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-19",
+    "dup_index": 19,
+    "level": 2,
+    "line": 939,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-19",
+    "dup_index": 19,
+    "level": 2,
+    "line": 947,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-19",
+    "dup_index": 19,
+    "level": 2,
+    "line": 956,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-20",
+    "dup_index": 20,
+    "level": 2,
+    "line": 977,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-20",
+    "dup_index": 20,
+    "level": 2,
+    "line": 987,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-20",
+    "dup_index": 20,
+    "level": 2,
+    "line": 995,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-20",
+    "dup_index": 20,
+    "level": 2,
+    "line": 1004,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-21",
+    "dup_index": 21,
+    "level": 2,
+    "line": 1025,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-21",
+    "dup_index": 21,
+    "level": 2,
+    "line": 1034,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-21",
+    "dup_index": 21,
+    "level": 2,
+    "line": 1042,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-21",
+    "dup_index": 21,
+    "level": 2,
+    "line": 1051,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-22",
+    "dup_index": 22,
+    "level": 2,
+    "line": 1072,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-22",
+    "dup_index": 22,
+    "level": 2,
+    "line": 1082,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-22",
+    "dup_index": 22,
+    "level": 2,
+    "line": 1090,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-22",
+    "dup_index": 22,
+    "level": 2,
+    "line": 1099,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-23",
+    "dup_index": 23,
+    "level": 2,
+    "line": 1120,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-23",
+    "dup_index": 23,
+    "level": 2,
+    "line": 1126,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-23",
+    "dup_index": 23,
+    "level": 2,
+    "line": 1134,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-23",
+    "dup_index": 23,
+    "level": 2,
+    "line": 1143,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-24",
+    "dup_index": 24,
+    "level": 2,
+    "line": 1164,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-24",
+    "dup_index": 24,
+    "level": 2,
+    "line": 1175,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-24",
+    "dup_index": 24,
+    "level": 2,
+    "line": 1183,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-24",
+    "dup_index": 24,
+    "level": 2,
+    "line": 1192,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-25",
+    "dup_index": 25,
+    "level": 2,
+    "line": 1213,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-25",
+    "dup_index": 25,
+    "level": 2,
+    "line": 1219,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-25",
+    "dup_index": 25,
+    "level": 2,
+    "line": 1227,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-25",
+    "dup_index": 25,
+    "level": 2,
+    "line": 1236,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-26",
+    "dup_index": 26,
+    "level": 2,
+    "line": 1257,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-26",
+    "dup_index": 26,
+    "level": 2,
+    "line": 1265,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-26",
+    "dup_index": 26,
+    "level": 2,
+    "line": 1273,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-26",
+    "dup_index": 26,
+    "level": 2,
+    "line": 1282,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-27",
+    "dup_index": 27,
+    "level": 2,
+    "line": 1303,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-27",
+    "dup_index": 27,
+    "level": 2,
+    "line": 1311,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-27",
+    "dup_index": 27,
+    "level": 2,
+    "line": 1319,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-27",
+    "dup_index": 27,
+    "level": 2,
+    "line": 1328,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-28",
+    "dup_index": 28,
+    "level": 2,
+    "line": 1349,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-28",
+    "dup_index": 28,
+    "level": 2,
+    "line": 1357,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-28",
+    "dup_index": 28,
+    "level": 2,
+    "line": 1365,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-28",
+    "dup_index": 28,
+    "level": 2,
+    "line": 1374,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-29",
+    "dup_index": 29,
+    "level": 2,
+    "line": 1395,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-29",
+    "dup_index": 29,
+    "level": 2,
+    "line": 1401,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-29",
+    "dup_index": 29,
+    "level": 2,
+    "line": 1409,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-29",
+    "dup_index": 29,
+    "level": 2,
+    "line": 1418,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-30",
+    "dup_index": 30,
+    "level": 2,
+    "line": 1439,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-30",
+    "dup_index": 30,
+    "level": 2,
+    "line": 1447,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-30",
+    "dup_index": 30,
+    "level": 2,
+    "line": 1455,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-30",
+    "dup_index": 30,
+    "level": 2,
+    "line": 1464,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-31",
+    "dup_index": 31,
+    "level": 2,
+    "line": 1485,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-31",
+    "dup_index": 31,
+    "level": 2,
+    "line": 1492,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-31",
+    "dup_index": 31,
+    "level": 2,
+    "line": 1500,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-31",
+    "dup_index": 31,
+    "level": 2,
+    "line": 1509,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-32",
+    "dup_index": 32,
+    "level": 2,
+    "line": 1530,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-32",
+    "dup_index": 32,
+    "level": 2,
+    "line": 1536,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-32",
+    "dup_index": 32,
+    "level": 2,
+    "line": 1544,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-32",
+    "dup_index": 32,
+    "level": 2,
+    "line": 1553,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-33",
+    "dup_index": 33,
+    "level": 2,
+    "line": 1574,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-33",
+    "dup_index": 33,
+    "level": 2,
+    "line": 1580,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-33",
+    "dup_index": 33,
+    "level": 2,
+    "line": 1588,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-33",
+    "dup_index": 33,
+    "level": 2,
+    "line": 1597,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-34",
+    "dup_index": 34,
+    "level": 2,
+    "line": 1618,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-34",
+    "dup_index": 34,
+    "level": 2,
+    "line": 1627,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-34",
+    "dup_index": 34,
+    "level": 2,
+    "line": 1635,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-34",
+    "dup_index": 34,
+    "level": 2,
+    "line": 1644,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-35",
+    "dup_index": 35,
+    "level": 2,
+    "line": 1665,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-35",
+    "dup_index": 35,
+    "level": 2,
+    "line": 1672,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-35",
+    "dup_index": 35,
+    "level": 2,
+    "line": 1680,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-35",
+    "dup_index": 35,
+    "level": 2,
+    "line": 1689,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-36",
+    "dup_index": 36,
+    "level": 2,
+    "line": 1710,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-36",
+    "dup_index": 36,
+    "level": 2,
+    "line": 1717,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-36",
+    "dup_index": 36,
+    "level": 2,
+    "line": 1725,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-36",
+    "dup_index": 36,
+    "level": 2,
+    "line": 1734,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-37",
+    "dup_index": 37,
+    "level": 2,
+    "line": 1755,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-37",
+    "dup_index": 37,
+    "level": 2,
+    "line": 1765,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-37",
+    "dup_index": 37,
+    "level": 2,
+    "line": 1773,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-37",
+    "dup_index": 37,
+    "level": 2,
+    "line": 1782,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-38",
+    "dup_index": 38,
+    "level": 2,
+    "line": 1803,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-38",
+    "dup_index": 38,
+    "level": 2,
+    "line": 1814,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-38",
+    "dup_index": 38,
+    "level": 2,
+    "line": 1822,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-38",
+    "dup_index": 38,
+    "level": 2,
+    "line": 1831,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-39",
+    "dup_index": 39,
+    "level": 2,
+    "line": 1852,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-39",
+    "dup_index": 39,
+    "level": 2,
+    "line": 1862,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-39",
+    "dup_index": 39,
+    "level": 2,
+    "line": 1870,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-39",
+    "dup_index": 39,
+    "level": 2,
+    "line": 1879,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-40",
+    "dup_index": 40,
+    "level": 2,
+    "line": 1900,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-40",
+    "dup_index": 40,
+    "level": 2,
+    "line": 1909,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-40",
+    "dup_index": 40,
+    "level": 2,
+    "line": 1917,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-40",
+    "dup_index": 40,
+    "level": 2,
+    "line": 1926,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-41",
+    "dup_index": 41,
+    "level": 2,
+    "line": 1947,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-41",
+    "dup_index": 41,
+    "level": 2,
+    "line": 1958,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-41",
+    "dup_index": 41,
+    "level": 2,
+    "line": 1966,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-41",
+    "dup_index": 41,
+    "level": 2,
+    "line": 1975,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-42",
+    "dup_index": 42,
+    "level": 2,
+    "line": 1996,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-42",
+    "dup_index": 42,
+    "level": 2,
+    "line": 2002,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-42",
+    "dup_index": 42,
+    "level": 2,
+    "line": 2010,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-42",
+    "dup_index": 42,
+    "level": 2,
+    "line": 2019,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-43",
+    "dup_index": 43,
+    "level": 2,
+    "line": 2040,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-43",
+    "dup_index": 43,
+    "level": 2,
+    "line": 2049,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-43",
+    "dup_index": 43,
+    "level": 2,
+    "line": 2057,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-43",
+    "dup_index": 43,
+    "level": 2,
+    "line": 2066,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-44",
+    "dup_index": 44,
+    "level": 2,
+    "line": 2087,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-44",
+    "dup_index": 44,
+    "level": 2,
+    "line": 2095,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-44",
+    "dup_index": 44,
+    "level": 2,
+    "line": 2103,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-44",
+    "dup_index": 44,
+    "level": 2,
+    "line": 2112,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-45",
+    "dup_index": 45,
+    "level": 2,
+    "line": 2133,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-45",
+    "dup_index": 45,
+    "level": 2,
+    "line": 2139,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-45",
+    "dup_index": 45,
+    "level": 2,
+    "line": 2147,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-45",
+    "dup_index": 45,
+    "level": 2,
+    "line": 2156,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-46",
+    "dup_index": 46,
+    "level": 2,
+    "line": 2177,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-46",
+    "dup_index": 46,
+    "level": 2,
+    "line": 2185,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-46",
+    "dup_index": 46,
+    "level": 2,
+    "line": 2193,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-46",
+    "dup_index": 46,
+    "level": 2,
+    "line": 2202,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-47",
+    "dup_index": 47,
+    "level": 2,
+    "line": 2223,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-47",
+    "dup_index": 47,
+    "level": 2,
+    "line": 2232,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-47",
+    "dup_index": 47,
+    "level": 2,
+    "line": 2240,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-47",
+    "dup_index": 47,
+    "level": 2,
+    "line": 2249,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-48",
+    "dup_index": 48,
+    "level": 2,
+    "line": 2270,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-48",
+    "dup_index": 48,
+    "level": 2,
+    "line": 2276,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-48",
+    "dup_index": 48,
+    "level": 2,
+    "line": 2284,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-48",
+    "dup_index": 48,
+    "level": 2,
+    "line": 2293,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-49",
+    "dup_index": 49,
+    "level": 2,
+    "line": 2314,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-49",
+    "dup_index": 49,
+    "level": 2,
+    "line": 2320,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-49",
+    "dup_index": 49,
+    "level": 2,
+    "line": 2328,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-49",
+    "dup_index": 49,
+    "level": 2,
+    "line": 2337,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-50",
+    "dup_index": 50,
+    "level": 2,
+    "line": 2358,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-50",
+    "dup_index": 50,
+    "level": 2,
+    "line": 2366,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-50",
+    "dup_index": 50,
+    "level": 2,
+    "line": 2374,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-50",
+    "dup_index": 50,
+    "level": 2,
+    "line": 2383,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-51",
+    "dup_index": 51,
+    "level": 2,
+    "line": 2404,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-51",
+    "dup_index": 51,
+    "level": 2,
+    "line": 2410,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-51",
+    "dup_index": 51,
+    "level": 2,
+    "line": 2418,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-51",
+    "dup_index": 51,
+    "level": 2,
+    "line": 2427,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-52",
+    "dup_index": 52,
+    "level": 2,
+    "line": 2448,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-52",
+    "dup_index": 52,
+    "level": 2,
+    "line": 2455,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-52",
+    "dup_index": 52,
+    "level": 2,
+    "line": 2463,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-52",
+    "dup_index": 52,
+    "level": 2,
+    "line": 2472,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-53",
+    "dup_index": 53,
+    "level": 2,
+    "line": 2493,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-53",
+    "dup_index": 53,
+    "level": 2,
+    "line": 2499,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-53",
+    "dup_index": 53,
+    "level": 2,
+    "line": 2507,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-53",
+    "dup_index": 53,
+    "level": 2,
+    "line": 2516,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "assigned-function-contracts-54",
+    "dup_index": 54,
+    "level": 2,
+    "line": 2537,
+    "raw": "## Assigned function contracts",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Assigned function contracts"
+  },
+  {
+    "anchor": "forbidden-scope-54",
+    "dup_index": 54,
+    "level": 2,
+    "line": 2543,
+    "raw": "## Forbidden scope",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Forbidden scope"
+  },
+  {
+    "anchor": "required-handback-54",
+    "dup_index": 54,
+    "level": 2,
+    "line": 2551,
+    "raw": "## Required handback",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Required handback"
+  },
+  {
+    "anchor": "stop-conditions-54",
+    "dup_index": 54,
+    "level": 2,
+    "line": 2560,
+    "raw": "## Stop conditions",
+    "source": "source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+    "text": "Stop conditions"
+  },
+  {
+    "anchor": "函数级切分-1",
+    "dup_index": 1,
+    "level": 3,
+    "line": 432,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-1",
+    "dup_index": 1,
+    "level": 3,
+    "line": 447,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-2",
+    "dup_index": 2,
+    "level": 3,
+    "line": 460,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-2",
+    "dup_index": 2,
+    "level": 3,
+    "line": 472,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-3",
+    "dup_index": 3,
+    "level": 3,
+    "line": 486,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-3",
+    "dup_index": 3,
+    "level": 3,
+    "line": 501,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-4",
+    "dup_index": 4,
+    "level": 3,
+    "line": 517,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-5",
+    "dup_index": 5,
+    "level": 3,
+    "line": 537,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-4",
+    "dup_index": 4,
+    "level": 3,
+    "line": 552,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-6",
+    "dup_index": 6,
+    "level": 3,
+    "line": 568,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-7",
+    "dup_index": 7,
+    "level": 3,
+    "line": 591,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-5",
+    "dup_index": 5,
+    "level": 3,
+    "line": 605,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-8",
+    "dup_index": 8,
+    "level": 3,
+    "line": 619,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-6",
+    "dup_index": 6,
+    "level": 3,
+    "line": 633,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-9",
+    "dup_index": 9,
+    "level": 3,
+    "line": 647,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-7",
+    "dup_index": 7,
+    "level": 3,
+    "line": 662,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-10",
+    "dup_index": 10,
+    "level": 3,
+    "line": 676,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-8",
+    "dup_index": 8,
+    "level": 3,
+    "line": 691,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-11",
+    "dup_index": 11,
+    "level": 3,
+    "line": 707,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-12",
+    "dup_index": 12,
+    "level": 3,
+    "line": 730,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-13",
+    "dup_index": 13,
+    "level": 3,
+    "line": 754,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-9",
+    "dup_index": 9,
+    "level": 3,
+    "line": 771,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-14",
+    "dup_index": 14,
+    "level": 3,
+    "line": 786,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-15",
+    "dup_index": 15,
+    "level": 3,
+    "line": 826,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-16",
+    "dup_index": 16,
+    "level": 3,
+    "line": 848,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-17",
+    "dup_index": 17,
+    "level": 3,
+    "line": 905,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-10",
+    "dup_index": 10,
+    "level": 3,
+    "line": 920,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-18",
+    "dup_index": 18,
+    "level": 3,
+    "line": 934,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-19",
+    "dup_index": 19,
+    "level": 3,
+    "line": 958,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-20",
+    "dup_index": 20,
+    "level": 3,
+    "line": 980,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-11",
+    "dup_index": 11,
+    "level": 3,
+    "line": 995,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-21",
+    "dup_index": 21,
+    "level": 3,
+    "line": 1032,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-22",
+    "dup_index": 22,
+    "level": 3,
+    "line": 1057,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-12",
+    "dup_index": 12,
+    "level": 3,
+    "line": 1070,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-23",
+    "dup_index": 23,
+    "level": 3,
+    "line": 1084,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-24",
+    "dup_index": 24,
+    "level": 3,
+    "line": 1141,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-25",
+    "dup_index": 25,
+    "level": 3,
+    "line": 1165,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-26",
+    "dup_index": 26,
+    "level": 3,
+    "line": 1192,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-27",
+    "dup_index": 27,
+    "level": 3,
+    "line": 1215,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-28",
+    "dup_index": 28,
+    "level": 3,
+    "line": 1235,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-29",
+    "dup_index": 29,
+    "level": 3,
+    "line": 1256,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-30",
+    "dup_index": 30,
+    "level": 3,
+    "line": 1287,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-31",
+    "dup_index": 31,
+    "level": 3,
+    "line": 1309,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-32",
+    "dup_index": 32,
+    "level": 3,
+    "line": 1329,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-33",
+    "dup_index": 33,
+    "level": 3,
+    "line": 1349,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-34",
+    "dup_index": 34,
+    "level": 3,
+    "line": 1373,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-35",
+    "dup_index": 35,
+    "level": 3,
+    "line": 1398,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-13",
+    "dup_index": 13,
+    "level": 3,
+    "line": 1411,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-36",
+    "dup_index": 36,
+    "level": 3,
+    "line": 1425,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "模块验收-14",
+    "dup_index": 14,
+    "level": 3,
+    "line": 1441,
+    "raw": "### 模块验收",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "模块验收"
+  },
+  {
+    "anchor": "函数级切分-37",
+    "dup_index": 37,
+    "level": 3,
+    "line": 1455,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-38",
+    "dup_index": 38,
+    "level": 3,
+    "line": 1477,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-39",
+    "dup_index": 39,
+    "level": 3,
+    "line": 1499,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-40",
+    "dup_index": 40,
+    "level": 3,
+    "line": 1520,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-41",
+    "dup_index": 41,
+    "level": 3,
+    "line": 1541,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  },
+  {
+    "anchor": "函数级切分-42",
+    "dup_index": 42,
+    "level": 3,
+    "line": 1564,
+    "raw": "### 函数级切分",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+    "text": "函数级切分"
+  }
+]
