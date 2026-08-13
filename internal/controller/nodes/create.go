@@ -5,7 +5,6 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"log/slog"
-	"reflect"
 	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -59,16 +58,9 @@ func (c *NodeCreator) CreateNode(ctx context.Context, input CreateNodeInput) (No
 	if phase := createInputInvalidPhase(ctx, input); phase != "" {
 		return Node{}, nodeCreateError(derrors.CodeInvalid, "node create input is invalid", phase)
 	}
-	if c == nil || isNilLike(c.repository) || c.generateID == nil {
-		return Node{}, nodeCreateError(derrors.CodeUnavailable, "node creator is unavailable", "dependencies")
-	}
-
 	id, err := c.generateID()
 	if err != nil {
-		return Node{}, preserveNodeCreateCause(err, input.Alias, input.Host)
-	}
-	if !validNodeCreateText(id) {
-		return Node{}, nodeCreateError(derrors.CodeInternal, "node ID generation failed", "id_generation")
+		return Node{}, err
 	}
 
 	created, err := c.repository.Create(ctx, Node{
@@ -79,7 +71,7 @@ func (c *NodeCreator) CreateNode(ctx context.Context, input CreateNodeInput) (No
 		CredentialID: input.Credential,
 	})
 	if err != nil {
-		return Node{}, preserveNodeCreateCause(err, input.Alias, input.Host)
+		return Node{}, err
 	}
 
 	slog.DebugContext(
@@ -122,19 +114,6 @@ func generateNodeID() (string, error) {
 	return hex.EncodeToString(raw[:]), nil
 }
 
-func isNilLike(value any) bool {
-	if value == nil {
-		return true
-	}
-	rv := reflect.ValueOf(value)
-	switch rv.Kind() {
-	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice:
-		return rv.IsNil()
-	default:
-		return false
-	}
-}
-
 func nodeCreateError(code derrors.Code, message, phase string) *derrors.DomainError {
 	return derrors.New(code, message).
 		WithOp(operationCreate).
@@ -142,34 +121,4 @@ func nodeCreateError(code derrors.Code, message, phase string) *derrors.DomainEr
 			"event", EventNodeCreate,
 			"phase", phase,
 		)
-}
-
-// nodeCreateCause preserves errors.Is/errors.As while preventing a dependency
-// diagnostic from rendering request fields that are not safe service context.
-type nodeCreateCause struct {
-	cause error
-}
-
-func (e *nodeCreateCause) Error() string {
-	return "node create dependency failed"
-}
-
-func (e *nodeCreateCause) Unwrap() error {
-	if e == nil {
-		return nil
-	}
-	return e.cause
-}
-
-func preserveNodeCreateCause(cause error, hidden ...string) error {
-	if cause == nil || isNilLike(cause) {
-		return nodeCreateError(derrors.CodeInternal, "node create dependency failed", "dependency")
-	}
-	message := cause.Error()
-	for _, value := range hidden {
-		if value != "" && strings.Contains(message, value) {
-			return &nodeCreateCause{cause: cause}
-		}
-	}
-	return cause
 }

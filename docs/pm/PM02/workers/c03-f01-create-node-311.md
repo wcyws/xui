@@ -25,8 +25,8 @@ Node repository exactly once，并原样返回 repository 返回的 `Node`。
 需要保持的错误/日志行为：
 
 - nil context、空/首尾空白 alias/host/credential、port 非 `1..65535` 在
-  ID/repository 前停止；nil/typed-nil repository 与缺失 ID generator 也在
-  ID 前停止。
+  ID/repository 前停止；public constructor 提供 repository 与 ID generator，不为
+  nil receiver 或缺失私有 generator 注入状态增加运行时行为。
 - valid path 只生成一次 opaque ID、只调用一次 repository；ID/repository
   failure 返回 zero `Node` 并保留 cause。
 - 成功返回 repository 的 exact `Node`；`NODE_CREATED` 仅记录 opaque

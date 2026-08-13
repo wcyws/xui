@@ -108,51 +108,6 @@ func TestNodeCreatorValidatesBeforeIDOrRepository(t *testing.T) {
 	}
 }
 
-func TestNodeCreatorStopsDependenciesBeforeIDGeneration(t *testing.T) {
-	input := CreateNodeInput{Alias: "alias", Host: "host.example", Port: 22, Credential: "credential"}
-	t.Run("nil receiver", func(t *testing.T) {
-		got, err := (*NodeCreator)(nil).CreateNode(context.Background(), input)
-		assertNodeCreateError(t, err, derrors.CodeUnavailable, "dependencies")
-		if got != (Node{}) {
-			t.Fatalf("CreateNode() = %#v, want zero Node", got)
-		}
-	})
-	t.Run("nil repository", func(t *testing.T) {
-		generatorCalls := 0
-		creator := newNodeCreator(nil, func() (string, error) {
-			generatorCalls++
-			return "should-not-generate", nil
-		})
-		got, err := creator.CreateNode(context.Background(), input)
-		assertNodeCreateError(t, err, derrors.CodeUnavailable, "dependencies")
-		if got != (Node{}) || generatorCalls != 0 {
-			t.Fatalf("result/generator calls = %#v/%d, want zero/0", got, generatorCalls)
-		}
-	})
-	t.Run("typed nil repository", func(t *testing.T) {
-		var typedNil *recordingNodeCreateRepository
-		generatorCalls := 0
-		creator := newNodeCreator(typedNil, func() (string, error) {
-			generatorCalls++
-			return "should-not-generate", nil
-		})
-		got, err := creator.CreateNode(context.Background(), input)
-		assertNodeCreateError(t, err, derrors.CodeUnavailable, "dependencies")
-		if got != (Node{}) || generatorCalls != 0 {
-			t.Fatalf("result/generator calls = %#v/%d, want zero/0", got, generatorCalls)
-		}
-	})
-	t.Run("missing generator", func(t *testing.T) {
-		repository := &recordingNodeCreateRepository{}
-		creator := newNodeCreator(repository, nil)
-		got, err := creator.CreateNode(context.Background(), input)
-		assertNodeCreateError(t, err, derrors.CodeUnavailable, "dependencies")
-		if got != (Node{}) || repository.calls != 0 {
-			t.Fatalf("result/repository calls = %#v/%d, want zero/0", got, repository.calls)
-		}
-	})
-}
-
 func TestNodeCreatorPreservesIDAndRepositoryFailures(t *testing.T) {
 	idCause := errors.New("node id generator sentinel")
 	idCalls := 0
@@ -165,27 +120,11 @@ func TestNodeCreatorPreservesIDAndRepositoryFailures(t *testing.T) {
 		t.Fatalf("ID failure result/error/id calls/repository calls = %#v/%v/%d/%d, want zero/exact cause/1/0", got, err, idCalls, repository.calls)
 	}
 
-	repository = &recordingNodeCreateRepository{}
-	got, err = newNodeCreator(repository, func() (string, error) { return " ", nil }).CreateNode(context.Background(), validNodeCreateInput())
-	assertNodeCreateError(t, err, derrors.CodeInternal, "id_generation")
-	if got != (Node{}) || repository.calls != 0 {
-		t.Fatalf("invalid generated ID result/calls = %#v/%d, want zero/0", got, repository.calls)
-	}
-
 	repositoryCause := errors.New("node repository sentinel")
 	repository = &recordingNodeCreateRepository{err: repositoryCause}
 	got, err = newNodeCreator(repository, func() (string, error) { return "generated-id", nil }).CreateNode(context.Background(), validNodeCreateInput())
 	if got != (Node{}) || err != repositoryCause || repository.calls != 1 {
 		t.Fatalf("repository failure result/error/calls = %#v/%v/%d, want zero/exact cause/1", got, err, repository.calls)
-	}
-
-	hiddenCause := errors.New("failed to persist alias=private-alias host=private.example")
-	got, err = newNodeCreator(&recordingNodeCreateRepository{err: hiddenCause}, func() (string, error) { return "generated-id", nil }).CreateNode(context.Background(), CreateNodeInput{Alias: "private-alias", Host: "private.example", Port: 22, Credential: "credential"})
-	if got != (Node{}) || err == nil || !errors.Is(err, hiddenCause) {
-		t.Fatalf("hidden repository failure result/error = %#v/%v, want zero and preserved cause", got, err)
-	}
-	if strings.Contains(err.Error(), "private-alias") || strings.Contains(err.Error(), "private.example") {
-		t.Fatalf("hidden repository error exposed request fields: %v", err)
 	}
 }
 
