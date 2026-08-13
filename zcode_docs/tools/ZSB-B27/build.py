@@ -350,16 +350,21 @@ def main() -> int:
         with open(os.path.join(ns.out, name), "w", encoding="utf-8") as fh:
             json.dump(obj, fh, ensure_ascii=False, indent=2, sort_keys=True)
             fh.write("\n")
+    def _tsv(*cells) -> str:
+        # Never emit trailing whitespace: join fields, then strip trailing
+        # tabs/spaces so empty trailing fields do not leave a dangling tab.
+        return "\t".join("" if c is None else str(c) for c in cells).rstrip(" \t")
+
     with open(os.path.join(ns.out, "selectors.tsv"), "w", encoding="utf-8") as fh:
-        fh.write("file\tline\tcol\tkind\tselector\n")
+        fh.write(_tsv("file", "line", "col", "kind", "selector") + "\n")
         for s in agg["selectors"]:
-            fh.write(f"{s['file']}\t{s['line']}\t{s['col']}\t{s['kind']}\t{s['selector']}\n")
+            fh.write(_tsv(s["file"], s["line"], s["col"], s["kind"], s["selector"]) + "\n")
     with open(os.path.join(ns.out, "custom_properties.tsv"), "w", encoding="utf-8") as fh:
-        fh.write("kind\tname\tfile\tline\tcol\tvalue\n")
+        fh.write(_tsv("kind", "name", "file", "line", "col", "value") + "\n")
         for d in agg["custom_property_defs"]:
-            fh.write(f"def\t{d['name']}\t{d['file']}\t{d['line']}\t{d['col']}\t{d['value']}\n")
+            fh.write(_tsv("def", d["name"], d["file"], d["line"], d["col"], d["value"]) + "\n")
         for u in agg["custom_property_uses"]:
-            fh.write(f"use\t{u['name']}\t{u['file']}\t{u['line']}\t{u['col']}\t\n")
+            fh.write(_tsv("use", u["name"], u["file"], u["line"], u["col"], "") + "\n")
 
     hashes = {}
     for name in list(out_files) + ["selectors.tsv", "custom_properties.tsv"]:

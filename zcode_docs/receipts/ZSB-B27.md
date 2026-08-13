@@ -31,7 +31,7 @@ under the keyframe, not as page selectors.
 | at_rules.json | `37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570` |
 | summary.json | `3c3b79aca7fdc923fcb4afddef5d0cef805a3ff0075a473cfcfa29e245b9e0d6` |
 | selectors.tsv | `b665c77fb5d46874f34378c0312d528a99baee356478fde7f3db377a6a88f679` |
-| custom_properties.tsv | `76a8c7470fc6534b17cfbd4d4d7a2ec9ef5798954427d1de1fc97cb0486403f3` |
+| custom_properties.tsv | `817f43c5e6fbeb998c48db048e8ec53268d2b9ea19316562ab02e6efa7e261e6` |
 
 ## Minimum proof
 - Records selector/custom-property/keyframe definition+use with file/line/col.
