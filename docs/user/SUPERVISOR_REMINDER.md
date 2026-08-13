@@ -135,5 +135,9 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
 - 上一 Supervisor 的“一轮后移交”要求已完成；当前用户已授权新 Supervisor 持续推进。未来移交前
   仍须 fixed-head 验收并合入或留下可复现 blocker、完成 PM/Worker 生命周期回收、保持
   main/GitHub/状态文档一致并确认没有悬空 Active Role；新 Supervisor 仍只能由用户创建。
+- Supervisor 决定移交后，必须在最终回复向用户提供可直接复制的完整新 Supervisor 启动提示词；
+  提示词必须覆盖固定模型/正式 Session、必读入口、live gate、防漂移、本职边界、当前状态与阻塞、
+  下一主线选择原则和再次移交条件。只写仓库状态或临时 handoff 文件而未把提示词交给用户，不算
+  完成移交。
 - 所有 Role 必须严格沿唯一入口和角色路由执行，并阶段性整理自己的权属文档；可以分层、去重和压缩，但不得丢失用户要求、事实、裁决、边界、Function/接口、证据、状态、阻塞、技术债或交接。Supervisor 对全局入口、路由、摘要、状态与真实 Git/GitHub 一致性负首要责任，确保新 AI 可快速恢复且不漂移。
 - Supervisor 日常可以只读本摘要，但任何用户新增、纠正或否定都必须同轮归纳进完整 `USER_DIALOGUE.md`；摘要不得替代、删减或覆盖原始信息。

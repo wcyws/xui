@@ -1076,3 +1076,13 @@ Supervisor 继续推进和监控 Codex 正式主线，直到 Supervisor 根据�
 Supervisor 继续严守本职，只启动真实依赖允许的一条正式 PM/Worker 主线，监控 PM Session 并
 消费 PM 短证据包，不越级联系、管理、检查或验收 Worker。需要再次移交时，先停止新调度，完成
 main/GitHub/权威文档/Active Roles/阻塞/下一主线的 live 收口，再请用户创建新的正式 Supervisor。
+
+## 2026-08-13 移交必须向用户提供完整启动提示词
+
+用户纠正：Supervisor 不能只冻结状态或写内部 handoff 文档；决定移交后，必须在最终回复中向
+用户提供一份可直接复制的新 Supervisor 启动提示词。提示词必须明确新 Session 的固定模型与
+reasoning、正式独立可见可恢复要求、完整必读入口、live 移交验收、防漂移与 Supervisor 本职
+边界、当前真实状态/阻塞/建议下一主线，以及下一 Supervisor 何时必须再次停止调度并移交。
+
+执行解释：没有把该提示词实际交给用户，就不算完成面向用户的 Supervisor 移交。当前 Supervisor
+应在提示词交付后结束，不得继续新调度；新 Supervisor 仍只能由用户创建。

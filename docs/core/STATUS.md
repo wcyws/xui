@@ -12,7 +12,9 @@
 - Role lifecycle：**HANDOFF FREEZE / no Active Reviewer, PM, or Worker at this exact checkpoint**。
   Supervisor `019ff9e7-bb51-7273-b7cd-73d0258d3fde` 已完成 live 移交验收、两项产品交付与两项
   真实 blocker preflight；由于当前会话已发生上下文压缩并达到持久移交条件，现停止新调度，等待用户
-  创建下一正式 Supervisor。用户要求继续先不管 Zcode；新 Supervisor 接手前不得恢复 Zcode 执行链。
+  创建下一正式 Supervisor。当前 Supervisor 必须先在最终回复向用户交付可直接复制、包含防漂移、
+  本职边界与再次移交条件的完整启动提示词；提示词未交付前不算完成移交。用户要求继续先不管
+  Zcode；新 Supervisor 接手前不得恢复 Zcode 执行链。
   上一 Supervisor `019ff93c-7ba6-71f3-9b8a-3afa1a46153a` 已完成并归档。C05-F02 Reviewer
   `019ff952-2602-7110-a613-488667159ae8` 与 Zcode backlog Reviewer
   `019ff9c8-1913-74c2-b20d-7cfe2c56a364` 均已完成并归档。PM03 Session
