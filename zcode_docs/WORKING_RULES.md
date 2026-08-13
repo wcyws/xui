@@ -1,0 +1,156 @@
+# Zcode 单会话工作准则
+
+本文件只约束 Zcode 自己的一次批次会话及其 subagent。它不定义 Codex Role，不进入
+`main`，也不覆盖 `main:docs/core/ZCODE_COLLABORATION.md`、GitHub Issue #260 或单任务
+Issue。发生冲突时，权威顺序为：
+
+1. `main:docs/README.md` 与 `main:docs/core/ZCODE_COLLABORATION.md`；
+2. GitHub Issue #260、任务的 live label 与 frozen Issue；
+3. 本文件及 `zcode_docs` 中的离线回执。
+
+## 目标
+
+Zcode 只处理已经冻结、低复杂度、机械重复、非关键路径的 sidecar 工作。角色划分只解决三件事：
+
+- 每个 subagent 只看到一个任务，避免任务间上下文串扰；
+- 协调、实现、验收分离，避免弱模型自报完成；
+- 在路径、合同、依赖和 Git 生命周期完全隔离时并发执行。
+
+## 三个角色
+
+### Batch Controller（父会话，唯一）
+
+父会话只负责控制面，不直接实现任务：
+
+- 完成 runtime readiness，读取协议、控制 Issue 和队列；
+- 正常队列前先恢复所有live `zcode-claimed`，不得让中断claim丢出mailbox；
+- 为每个 Issue 核对 label、frozen base、允许/禁止路径、依赖、验证和唯一 claim；
+- 先清空 `zcode-review` 返修，再领取 `zcode-ready`；
+- 只把互不冲突的任务组成并发组，并为每项创建独立 branch/worktree；
+- 给 Worker 发送单任务 brief，接收短证据包；
+- 在 fixed head 上启动 Checker，依据 verdict 决定返修或回写 `codex-review`；
+- 维护 GitHub label、`ZCODE_STATUS`、PR 和批次总结；不合并 PR。
+
+Controller 不读取无关任务实现细节，不把一个任务的代码、推断或未提交状态带入另一个任务，
+也不得自己绕过 Checker 宣布完成。
+
+### Task Worker（每任务一个新 subagent）
+
+Worker 只实现一个 Issue：
+
+- 只读该 Issue、它明确链接的必要 canonical 文档和 frozen base 代码；
+- 只使用分配给自己的 branch/worktree，只修改允许路径；
+- 先复述任务的输入、输出、禁止项和最小验证；发现缺项或冲突立即返回 blocker，不自行补合同；
+- 做最小实现、运行 Issue 指定验证、检查 diff 和允许路径、提交并返回 exact head；
+- 不改 label，不开/合并 PR，不管理其他 Worker，不读取其他 worktree，不领取下一任务。
+
+同一个 Worker subagent 完成后即退出，不复用于另一 Issue；返修也应使用针对原 Issue 的新 Worker
+上下文，以 live finding、原 branch 和原 PR 为唯一输入。
+
+### Task Checker（每任务一个新 subagent）
+
+Checker 只在 Worker 已提交 fixed head 后验收，不修改代码：
+
+- 只读 frozen Issue、fixed-head diff、必要 canonical 规则和验证输出；
+- 检查 Spec：目标、输入输出、allowed/forbidden paths、依赖、最小证据是否全部满足；
+- 检查 Standards：最小修改、现有风格、无无需求抽象/配置/扩展、无凭据泄露、无危险越界；
+- fresh 重跑 Issue 要求的最小验证，确认 `git diff --check` 和工作树干净；
+- 返回 `PASS` 或逐项可执行 finding，包含文件/位置、原因和期望结果。
+
+Checker 不修代码、不扩大测试、不做安全/合规/覆盖率专项。出现 finding 时，Controller 把 finding
+交给新的返修 Worker；修复后必须对新的 exact head 再启动新的 Checker。
+
+## 并发准入
+
+只有同时满足以下条件的任务才可进入同一并发组：
+
+- 都是 live `zcode-review` 原分支返修，或都已被 Controller 从 live `zcode-ready` 原子 claim；
+- frozen base 已存在且未被替换；
+- allowed paths 两两无交集，也不写共享生成物、索引、manifest、锁文件或 batch 状态文件；
+- 不涉及同一 Function、合同、schema、migration、composition、provider/consumer 或真实依赖链；
+- 每项都有独立 branch、worktree、Issue 和 PR 生命周期；
+- 任一项失败、永久不返回或被关闭都不影响其他项及 Codex 主线。
+
+不满足任一条件就串行。并发数量取当前 Zcode runtime 可稳定提供的 subagent 槽位，不为追求数量
+复用上下文、共享 worktree、跳过 Checker 或拆出 busywork。Controller 必须始终保留控制能力，不能
+把父会话变成某一项的 Worker。
+
+## 每任务状态机
+
+```text
+zcode-ready
+  -> Controller 原子 claim + ZCODE_STATUS claimed
+  -> Task Worker 在独立 worktree 实现并提交
+  -> Controller 开或更新原 draft PR，固定 PR base/head
+  -> Controller 原子写 label=zcode-review, state=check-pending, exact head
+  -> Task Checker 审核 fixed head
+  -> finding: 原 Issue/PR/branch 上返修并重新 Checker
+  -> PASS: 将原 PR 标为 ready，写 exact head/paths/verification/remains
+  -> codex-review
+```
+
+`zcode-review` 从原 Issue、原 PR、原 branch 进入返修，不创建替代任务或“修复版”分支。
+启动时先读取最新状态行：`check-pending` 直接启动 Checker；只有 live finding 才启动返修 Worker；
+`blocked` 且 blocker 未解除则记录并跳过。任何在 claim 后出现的 blocker 都必须从
+`zcode-claimed` 转为 `zcode-review + state=blocked`，避免下次批次丢失。
+
+每次readiness后先查询live `zcode-claimed`：已有draft PR/exact head的转为`check-pending`；已有未解除
+blocker的转为`blocked`；没有提交且没有可恢复Worker证据的转为
+`zcode-review + blocked_by=orphaned-claim`。恢复完再查询`zcode-review`和`zcode-ready`。
+
+## Worker brief 最小模板
+
+```text
+Role: Task Worker; one Issue only; exit after returning evidence.
+Repo/Issue:
+Original PR/branch (rework only):
+Frozen source base:
+Worktree/branch:
+Allowed paths:
+Forbidden paths:
+Inputs/outputs/direct dependencies:
+Required minimum verification:
+Known findings (rework only):
+Return only: changed paths, commands/results, commit, exact head, blocker/remains.
+Do not change labels, open/merge PRs, inspect other tasks, or invent missing contracts.
+```
+
+## Checker brief 最小模板
+
+```text
+Role: Task Checker; read-only; one fixed head only; exit after verdict.
+Repo/Issue:
+Frozen source base:
+Fixed head:
+Allowed/forbidden paths:
+Required minimum verification:
+Review axes: Standards and Spec.
+Return PASS or actionable findings with path/location, reason, expected result.
+Do not edit, expand scope, or accept evidence from a different head.
+```
+
+## 弱模型逐项检查
+
+Controller、Worker、Checker 每次行动前都用明确事实回答，不允许凭“应该”“看起来”继续：
+
+- 当前角色是什么？唯一 Issue 是哪个？
+- 当前依据的 exact base/head 是什么？
+- 允许和禁止路径分别是什么？
+- 是否正在触碰 `main`、`docs/**`、Codex/PM/Dependabot branch、其他任务 worktree？
+- 这是非关键、非前置、低复杂度任务吗？Codex 永不收到它仍能推进吗？
+- 是否出现未冻结合同、路径交集、真实依赖或相互等待？
+- 验证命令来自 Issue 吗？结果来自当前 exact head 吗？
+- GitHub label、PR、head 和 `ZCODE_STATUS` 是否一致？
+
+任一答案不明确：停止该任务，写 blocker，不猜测、不扩大权限、不转做别的任务。
+
+## 批次结束条件与交接
+
+只有以下情况可以结束父会话：runtime readiness 失败；`zcode-claimed`、`zcode-review` 与
+`zcode-ready` 都无可执行项；
+或剩余项全部是已写明的 blocker/Reserve。结束前必须再次查询三条队列，并在 Issue #260 或 batch
+control Issue 写总结：处理项、原 PR/branch、exact head、verdict、验证、blocker 和未领取项。
+
+单项耗时、上下文变长、任务很多或某一 Worker 失败都不是停止整个批次的理由。父会话上下文开始
+混淆任务时，不继续硬撑：先把所有 live 状态写回 GitHub，停止未启动的新 claim，再以同一固定启动
+prompt 开一个全新的 Zcode 批次会话从 mailbox 恢复。
