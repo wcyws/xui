@@ -1,7 +1,9 @@
 {
   "rows": [
     {
-      "clone_command": "git clone --depth 1 https://github.com/XTLS/Xray-core reference_projects/Xray-core",
+      "chosen_commit": "5ca6f4b7d4dc20a881d4330e498892697627ec0c",
+      "chosen_commit_source": "pinned_commit",
+      "clone_command": "git clone --no-checkout https://github.com/XTLS/Xray-core reference_projects/Xray-core && git -C reference_projects/Xray-core checkout -q 5ca6f4b7d4dc20a881d4330e498892697627ec0c",
       "detached": true,
       "dirty": false,
       "exact_pin": true,
@@ -16,7 +18,9 @@
       "state": "present"
     },
     {
-      "clone_command": "git clone --depth 1 https://github.com/MHSanaei/3x-ui reference_projects/MHSanaei__3x-ui",
+      "chosen_commit": "3883882726b708e8b3984b14152db8595d628c01",
+      "chosen_commit_source": "latest_seen_commit",
+      "clone_command": "git clone --no-checkout https://github.com/MHSanaei/3x-ui reference_projects/MHSanaei__3x-ui && git -C reference_projects/MHSanaei__3x-ui checkout -q 3883882726b708e8b3984b14152db8595d628c01",
       "detached": null,
       "dirty": null,
       "exact_pin": null,
@@ -25,13 +29,15 @@
       "local_path": "reference_projects/MHSanaei__3x-ui",
       "manifest_latest_seen": "3883882726b708e8b3984b14152db8595d628c01",
       "manifest_pinned_commit": null,
-      "note": "Absent: clone command only; not cloned.",
+      "note": "Absent: copyable command clones and detaches HEAD at the latest_seen_commit commit; not cloned by this tool.",
       "repository": "MHSanaei/3x-ui",
       "source_url": "https://github.com/MHSanaei/3x-ui",
       "state": "absent"
     },
     {
-      "clone_command": "git clone --depth 1 https://github.com/remnawave/panel reference_projects/remnawave__panel",
+      "chosen_commit": "01ac1ca58fd21705ec50932a9f2478d4a652d540",
+      "chosen_commit_source": "latest_seen_commit",
+      "clone_command": "git clone --no-checkout https://github.com/remnawave/panel reference_projects/remnawave__panel && git -C reference_projects/remnawave__panel checkout -q 01ac1ca58fd21705ec50932a9f2478d4a652d540",
       "detached": null,
       "dirty": null,
       "exact_pin": null,
@@ -40,13 +46,15 @@
       "local_path": "reference_projects/remnawave__panel",
       "manifest_latest_seen": "01ac1ca58fd21705ec50932a9f2478d4a652d540",
       "manifest_pinned_commit": null,
-      "note": "Absent: clone command only; not cloned.",
+      "note": "Absent: copyable command clones and detaches HEAD at the latest_seen_commit commit; not cloned by this tool.",
       "repository": "remnawave/panel",
       "source_url": "https://github.com/remnawave/panel",
       "state": "absent"
     },
     {
-      "clone_command": "git clone --depth 1 https://github.com/xeefei/X-Panel reference_projects/xeefei__X-Panel",
+      "chosen_commit": "2448d1bcbe2056e3014a6fef38ad095755fd1dd2",
+      "chosen_commit_source": "latest_seen_commit",
+      "clone_command": "git clone --no-checkout https://github.com/xeefei/X-Panel reference_projects/xeefei__X-Panel && git -C reference_projects/xeefei__X-Panel checkout -q 2448d1bcbe2056e3014a6fef38ad095755fd1dd2",
       "detached": null,
       "dirty": null,
       "exact_pin": null,
@@ -55,13 +63,15 @@
       "local_path": "reference_projects/xeefei__X-Panel",
       "manifest_latest_seen": "2448d1bcbe2056e3014a6fef38ad095755fd1dd2",
       "manifest_pinned_commit": null,
-      "note": "Absent: clone command only; not cloned.",
+      "note": "Absent: copyable command clones and detaches HEAD at the latest_seen_commit commit; not cloned by this tool.",
       "repository": "xeefei/X-Panel",
       "source_url": "https://github.com/xeefei/X-Panel",
       "state": "absent"
     },
     {
-      "clone_command": "git clone --depth 1 https://github.com/XTLS/Xray-install reference_projects/XTLS__Xray-install",
+      "chosen_commit": "e741a4f56d368afbb9e5be3361b40c4552d3710d",
+      "chosen_commit_source": "latest_seen_commit",
+      "clone_command": "git clone --no-checkout https://github.com/XTLS/Xray-install reference_projects/XTLS__Xray-install && git -C reference_projects/XTLS__Xray-install checkout -q e741a4f56d368afbb9e5be3361b40c4552d3710d",
       "detached": null,
       "dirty": null,
       "exact_pin": null,
@@ -70,13 +80,15 @@
       "local_path": "reference_projects/XTLS__Xray-install",
       "manifest_latest_seen": "e741a4f56d368afbb9e5be3361b40c4552d3710d",
       "manifest_pinned_commit": null,
-      "note": "Absent: clone command only; not cloned.",
+      "note": "Absent: copyable command clones and detaches HEAD at the latest_seen_commit commit; not cloned by this tool.",
       "repository": "XTLS/Xray-install",
       "source_url": "https://github.com/XTLS/Xray-install",
       "state": "absent"
     },
     {
-      "clone_command": "git clone --depth 1 https://github.com/go-acme/lego reference_projects/go-acme__lego",
+      "chosen_commit": "2a58c3522708e4c7393a67be691bd0c3a16d8441",
+      "chosen_commit_source": "latest_seen_commit",
+      "clone_command": "git clone --no-checkout https://github.com/go-acme/lego reference_projects/go-acme__lego && git -C reference_projects/go-acme__lego checkout -q 2a58c3522708e4c7393a67be691bd0c3a16d8441",
       "detached": null,
       "dirty": null,
       "exact_pin": null,
@@ -85,13 +97,15 @@
       "local_path": "reference_projects/go-acme__lego",
       "manifest_latest_seen": "2a58c3522708e4c7393a67be691bd0c3a16d8441",
       "manifest_pinned_commit": null,
-      "note": "Absent: clone command only; not cloned.",
+      "note": "Absent: copyable command clones and detaches HEAD at the latest_seen_commit commit; not cloned by this tool.",
       "repository": "go-acme/lego",
       "source_url": "https://github.com/go-acme/lego",
       "state": "absent"
     },
     {
-      "clone_command": "git clone --depth 1 https://github.com/bin456789/reinstall reference_projects/bin456789__reinstall",
+      "chosen_commit": "27dd00c0784bc39fbc91f6fd6cfec500a4903bd4",
+      "chosen_commit_source": "latest_seen_commit",
+      "clone_command": "git clone --no-checkout https://github.com/bin456789/reinstall reference_projects/bin456789__reinstall && git -C reference_projects/bin456789__reinstall checkout -q 27dd00c0784bc39fbc91f6fd6cfec500a4903bd4",
       "detached": null,
       "dirty": null,
       "exact_pin": null,
@@ -100,7 +114,7 @@
       "local_path": "reference_projects/bin456789__reinstall",
       "manifest_latest_seen": "27dd00c0784bc39fbc91f6fd6cfec500a4903bd4",
       "manifest_pinned_commit": null,
-      "note": "Absent: clone command only; not cloned.",
+      "note": "Absent: copyable command clones and detaches HEAD at the latest_seen_commit commit; not cloned by this tool.",
       "repository": "bin456789/reinstall",
       "source_url": "https://github.com/bin456789/reinstall",
       "state": "absent"
@@ -111,9 +125,14 @@
     "dirty": 0,
     "exact_pin_matches": 1,
     "manifest_input_sha256": "933df496401b1b16c4b69423e41fdc4244fb3a3f479afc343850f9c3d923ba01",
-    "note": "Read-only inventory; absent checkouts emit a clone command and are not cloned.",
+    "note": "Read-only inventory; absent checkouts emit a copyable command that clones and detaches HEAD at the exact recorded commit and are not cloned.",
     "present": 1,
     "reference_count": 7,
+    "reproduction_commit_sources": {
+      "latest_seen_commit": 6,
+      "none": 0,
+      "pinned_commit": 1
+    },
     "source_base": "eb893340322bcb089e250127e8ab1869efc83336"
   }
 }
