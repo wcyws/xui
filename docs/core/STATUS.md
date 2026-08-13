@@ -9,14 +9,16 @@
 - Codex latest closeout：C01-F07 产品 PR #191 已合入；PM02 recovery closeout PR #192 已以
   `b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e` 合入，merged-main focused
   `TestRepositoryGet` PASS（`0.043s`）。
-- Role lifecycle：**HANDOFF FREEZE / no Active Reviewer, PM, or Worker**。当前 Supervisor
-  `019ff93c-7ba6-71f3-9b8a-3afa1a46153a` 已按用户要求停止新调度并准备移交。C05-F02 Reviewer
+- Role lifecycle：**ACTIVE DELIVERY / no Active Reviewer, PM, or Worker at this exact checkpoint**。
+  新 Supervisor `019ff9e7-bb51-7273-b7cd-73d0258d3fde` 已完成 live 移交验收并判定 GREEN；用户
+  要求当前先不管 Zcode，由本 Supervisor 继续推进和监控 Codex 正式主线，直到满足未来移交条件。
+  上一 Supervisor `019ff93c-7ba6-71f3-9b8a-3afa1a46153a` 已完成并归档。C05-F02 Reviewer
   `019ff952-2602-7110-a613-488667159ae8` 与 Zcode backlog Reviewer
   `019ff9c8-1913-74c2-b20d-7cfe2c56a364` 均已完成并归档。PM03 Session
   `019ff9c9-39a8-7d50-99b9-e206fb92468a` 已完成 C05-F03 产品/closeout 交接，Worker Session
   `019ff9cd-1f6a-7a21-a3fd-3faa8e8e425f` 已由 PM 停止并归档；两个任务分支和 PM/Worker
-  worktree 已安全回收，PM Session 也已归档。新 Supervisor 接手前不得把 branch/Issue 当作
-  Active Role。
+  worktree 已安全回收，PM Session 也已归档；新 Supervisor 的 live 验收已确认这些 branch/Issue
+  均不构成 Active Role。
 - Active PM：无。PM03 tracking #269 保持长期开放，但不代表 Active PM。
 - Active Reviewer：无。
 - Active Worker：无。C01-F61 恢复 stash `3786aac2a814e4b0765313b5bb504214aa9767f3` 与
@@ -25,9 +27,10 @@
   `8979f8e0952d31efb235650496152ed2114d66f2` 合入，Issue #270 closed；docs-only closeout PR #295
   已以 merge commit `bd63492bff9fed88463a941d4a8b941822988318` 合入。Supervisor merged-main
   `go test -count=1 ./internal/controller/sshtransport` PASS（`ok ... 0.208s`）。
-- Zcode lifecycle：当前未启动且不应与 Codex 同时运行。GitHub mailbox control 为 Issue #260；
-  常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。后续由 Codex 准备 frozen batch，用户
-  每次只用一条固定启动语句让 Zcode 清空 `zcode-ready` 队列并停止，再由 Codex 异步审核。
+- Zcode lifecycle：当前未启动；用户要求本阶段先不管 Zcode，不审核、不等待、不补充 Reserve，
+  现有 Batch/Issues/PR 只保留冻结事实且不进入 Codex 当前执行链。GitHub mailbox control 为 Issue #260；
+  常驻握手 Issue #262 已按用户纠正以 `not planned` 关闭。只有用户未来再次明确启用时，才恢复
+  frozen batch 的异步接力；当前不做任何 Zcode 调度或审核。
 - Zcode dispatch hard boundary：只投放不在 critical path、不会解锁或阻塞 Codex 下一步的低推理
   高工作量 sidecar 杂活；schema/migration/composition、共享 contract、production provider、
   架构裁决和主链前置全部保留给 Codex。现有 33 个 Zcode repository PR 仅作为已返回 intake
@@ -153,9 +156,11 @@
 
 ## 下一步
 
-1. 当前是 Supervisor 移交冻结点，不启动新 Reviewer/PM/Worker。新 Supervisor 先从唯一入口核对
-   `main == origin/main`、GitHub、正式 Session 和本文件，再选择下一条真实可实施且不依赖 Zcode 的
-   主线；不得机械沿用旧会话建议。C05-F03 已完成。C05-F02 仍必须先由用户裁决首次 host-key
+1. 新 Supervisor 已完成 live 移交验收并恢复 Active Delivery。当前先不管 Zcode，只启动一条
+   真实可实施的 Codex PM/Worker 主线：PM06 从现有代码、PM README、Function catalog 与权威
+   Xray Reference 核对 `C14-F01 CreateTransport(kind)`，确认没有新的 contract blocker 后交付
+   最小实现；不得机械沿用旧会话建议或扩张相邻 Transport/Compiler Function。C05-F03 已完成。
+   C05-F02 仍必须先由用户裁决首次 host-key
    enrollment 与 key/endpoint 变化后的 re-accept 规则；C05-F04 继续受 C05-F02 阻塞。PM09
    C22-F02/C22-F01 与 PM00 C00-F05 继续按 Issue #176 DAG 阻塞，durable requirements 尚不足以
    冻结 concrete NodeSnapshot schema。禁止 fake/no-op provider/schema/policy invention或用户可访问

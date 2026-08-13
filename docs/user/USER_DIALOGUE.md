@@ -1063,3 +1063,16 @@ Supervisor 完成 main/GitHub/核心状态/用户摘要的一致性核对；没�
 仓库干净且可安全恢复时才成立。移交冻结后当前 Supervisor 不再启动新主线。新 Supervisor 由
 用户以 `gpt-5.6-sol / medium`、完全访问的新正式 Session 创建，从 `docs/README.md` 唯一入口和
 live Git/GitHub重新接手；先验证交接条件仍成立，再恢复调度。
+
+## 2026-08-13 新 Supervisor 接手后继续 Codex 主线
+
+用户在新 Supervisor 完成 live 移交验收并判定 GREEN 后明确纠正：当前先不管 Zcode，由本
+Supervisor 继续推进和监控 Codex 正式主线，直到 Supervisor 根据上下文质量、token 额度、Role
+生命周期和可恢复交接条件判断应移交给下一位 Supervisor。
+
+执行解释：本要求取代上一节“移交冻结后停止新调度”的当前效力，但保留其未来移交验收标准。
+当前不审核、不启动、不等待 Zcode，也不检查或补充 Zcode Reserve；GitHub Batch #272、ready
+#273–#285、Reserve #286–#292 与历史 Zcode PR 仅保留为冻结事实，不构成 Codex 当前任务。
+Supervisor 继续严守本职，只启动真实依赖允许的一条正式 PM/Worker 主线，监控 PM Session 并
+消费 PM 短证据包，不越级联系、管理、检查或验收 Worker。需要再次移交时，先停止新调度，完成
+main/GitHub/权威文档/Active Roles/阻塞/下一主线的 live 收口，再请用户创建新的正式 Supervisor。
