@@ -77,4 +77,12 @@ C14-F02 patch/set/clear/kind-switch；C14-F04..F09；C15/C16/C17；PM05 IR；sec
 - Lifecycle：`ValidateTransport` 是纯内存、只读输入、返回稳定 `ValidationReport`；Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 在唯一分支完成，无 replacement session/branch；PM Session `019ffb7b-b057-7e43-bd17-9e9e55610e5b`。
 - Known limits/debt：XMUX 不可由当前 C14-F01 `Config` 表达，留给 C16；不包含 aliases/case normalization、C14-F01 之外字段、Xray JSON renderer、full/final compatibility、full suite、coverage 或 exact-Xray config tests。
 - Blocker/debt：无产品 ownership blocker；产品代码/tests unchanged，无新增 debt。
-- Delivery：唯一 Ready（非 draft）、unmerged PR 已创建：[PR #338](https://github.com/wcyws/xui/pull/338)。标题为 `[PM06][C14-F03] Implement ValidateTransport(kind, config)`，正文包含 `Closes #337`、`Refs #298`、final head、changed paths、tests、known limits 与 debt；本次文档 closeout 不改变产品代码。
+- Delivery：唯一产品 PR [#338](https://github.com/wcyws/xui/pull/338) 标题为 `[PM06][C14-F03] Implement ValidateTransport(kind, config)`，正文包含 `Closes #337`、`Refs #298`、final head、changed paths、tests、known limits 与 debt；该 PR 已按下方 Supervisor acceptance 合并，本次 docs-only closeout 不改变产品代码。
+
+## Supervisor acceptance 与 lifecycle closeout
+
+- Supervisor accepted head：`3282bb765bee82a15713bfdee73cafa72257271c`；独立 fixed-head review 为 Standards 0 / Spec 0。
+- Merge：PR [#338](https://github.com/wcyws/xui/pull/338) 已于 accepted head 合并，merge commit / merged `main` 为 `f9a5faadc7c6e7af7a82b81236831d7405444a7c`；Function Issue [#337](https://github.com/wcyws/xui/issues/337) 已关闭/completed。
+- Supervisor post-merge proof：`go test -count=1 ./internal/xraymodel/transport` PASS；`main == origin/main@f9a5faadc7c6e7af7a82b81236831d7405444a7c`，worktree clean。PM closeout 不重复运行产品测试。
+- Worker lifecycle：同一 Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 已归档；归档前 worktree clean，Worker head 为 merged-main 祖先；独立 worktree `/home/wcyws/.codex/worktrees/ca0f/xui` 已安全移除，本地 Worker branch 已删除，远端 Worker branch 已不存在；无 replacement Worker。
+- PM closeout：唯一分支 `codex/pm06-c14-f03-closeout` 仅修改 `docs/pm/PM06/README.md` 与本 note；只运行 `git diff --check` 和 exact-path verification，不修改产品代码、不运行产品测试、不合并 closeout PR、不启动下一 Function。
