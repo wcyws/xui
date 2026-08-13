@@ -62,6 +62,15 @@ C14-F02 patch/set/clear/kind-switch；C14-F04..F09；C15/C16/C17；PM05 IR；sec
 - Startup：fresh fetch 后 `HEAD`、`main`、`origin/main` 均为上述 baseline；GitHub account `wcyws` active，HTTPS，repo scope；worktree clean 后开始本任务。
 - Recovery：PM correction 已授权本 Worker 在唯一 allowed path 创建此 note；不创建 replacement session/branch。
 
-## 完成时交接
+## 交付结果
 
-完成时更新本节与 PM06 README，记录 final head、changed paths、focused tests、gofmt/diff evidence、Standards/Spec 自审、provider/caller/lifecycle 结论、known limits、blocker/debt，以及唯一 Ready（非 draft）且 unmerged PR。PR 标题为 `[PM06][C14-F03] Implement ValidateTransport(kind, config)`，正文包含 `Closes #337` 与 `Refs #298`。
+- Implementation commit：`60e9cbc`（`feat(pm06): implement transport validation`）。最终发布 head 以本分支推送后的 tip 与 PR 记录为准。
+- Changed paths：`internal/xraymodel/transport/validation.go`、`internal/xraymodel/transport/validation_test.go`、`docs/pm/PM06/README.md`、本 Worker note；未触及其他路径。
+- Focused proof：`go test -count=1 ./internal/xraymodel/transport` PASS；touched Go `gofmt -l` 无输出；`git diff --check` 无输出。
+- Standards：主 Worker 手审 PASS；实现保持 package-local、无 shared abstraction、无无关路径/测试。按 PM bounded-wait 指令，Standards child 在多次等待后仍为 `running`，已关闭；未产生可执行 review finding。
+- Spec：Issue #337 / frozen contract review PASS；所有 C14-F01 constructor results clean；结构 findings、精确 XHTTP mode 集合、Hysteria 版本/timeout 边界、code/path 排序均有 focused tests。
+- Provider/callers：`Kind` / `Config` 与五个 settings arms/defaults 来自 C14-F01；C14-F04、F05、F06、F07、F08 是唯一声明的 direct callers；本实现没有 product direct callee、没有 renderer/IR/外部副作用。
+- Lifecycle：`ValidateTransport` 是纯内存、只读输入、返回稳定 `ValidationReport`；Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 在唯一分支完成，无 replacement session/branch；PM Session `019ffb7b-b057-7e43-bd17-9e9e55610e5b`。
+- Known limits/debt：XMUX 不可由当前 C14-F01 `Config` 表达，留给 C16；不包含 aliases/case normalization、C14-F01 之外字段、Xray JSON renderer、full/final compatibility、full suite、coverage 或 exact-Xray config tests。
+- Blocker/debt：无产品 ownership blocker；仅记录 Standards child bounded-review runtime stall，主 Worker 已完成人工同轴审查。
+- Delivery：本分支将推送并创建唯一 Ready（非 draft）、unmerged PR。标题为 `[PM06][C14-F03] Implement ValidateTransport(kind, config)`，正文包含 `Closes #337`、`Refs #298`、final head、changed paths、tests、known limits 与 debt。
