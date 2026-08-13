@@ -10,25 +10,53 @@
 - `web/package.json` `fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6`
 - `web/package-lock.json` `c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88`
 
+## License-evidence collection (per-field tuples, exact locked versions)
+- Go module zips fetched from `proxy.golang.org` at the pinned version and
+  verified against the frozen `go.sum` `h1:` dirhash before reading any file.
+- Web tarballs fetched at the lockfile `resolved` URL and verified against the
+  lockfile `integrity` (sha512) before reading any file.
+- License file selected mechanically (alphabetically first license/copying/
+  copyright/notice/patents file at the archive root). No legal or
+  license-classification inference; on failure each field of
+  {license_file_path, license_sha256, evidence_url} is the literal `unknown`.
+- Full tuples: **5** of 5 rows;
+  explicit-unknown rows: **0**.
+
 ## Direct dependencies
 - Go (non-indirect requires): **2** — all locked in `go.sum`: **True**.
-  - `golang.org/x/crypto v0.53.0` go_sum_locked=True license_evidence=unknown
-  - `modernc.org/sqlite v1.54.0` go_sum_locked=True license_evidence=unknown
+  - `golang.org/x/crypto v0.53.0` go_sum_locked=True
+    license_file_path=LICENSE license_sha256=911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad evidence_url=https://proxy.golang.org/golang.org/x/crypto/@v/v0.53.0.zip
+    fetch_status=ok verification={"computed": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=", "expected": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=", "match": true, "method": "go.sum h1 dirhash (golang.org/x/mod sumdb/dirhash Hash1)"}
+  - `modernc.org/sqlite v1.54.0` go_sum_locked=True
+    license_file_path=LICENSE license_sha256=c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822 evidence_url=https://proxy.golang.org/modernc.org/sqlite/@v/v1.54.0.zip
+    fetch_status=ok verification={"computed": "h1:JCxR4qwkJvOaqAoYcgDoO25Nc+ROg6EJ2LfBVzdrgog=", "expected": "h1:JCxR4qwkJvOaqAoYcgDoO25Nc+ROg6EJ2LfBVzdrgog=", "match": true, "method": "go.sum h1 dirhash (golang.org/x/mod sumdb/dirhash Hash1)"}
 - Web (package.json dependencies): **3** — all resolved in lock: **True**.
-  - `react` range `^18.3.1` -> lock `18.3.1`; license_metadata=MIT
-  - `react-dom` range `^18.3.1` -> lock `18.3.1`; license_metadata=MIT
-  - `react-router-dom` range `^6.28.0` -> lock `6.30.4`; license_metadata=MIT
+  - `react` lock `18.3.1` (range `^18.3.1`)
+    license_file_path=LICENSE license_sha256=52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85 evidence_url=https://registry.npmjs.org/react/-/react-18.3.1.tgz
+    fetch_status=ok verification={"computed": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==", "expected": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==", "match": true, "method": "package-lock.json integrity (sha512)"} lockfile_license_metadata=MIT
+  - `react-dom` lock `18.3.1` (range `^18.3.1`)
+    license_file_path=LICENSE license_sha256=52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85 evidence_url=https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz
+    fetch_status=ok verification={"computed": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==", "expected": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==", "match": true, "method": "package-lock.json integrity (sha512)"} lockfile_license_metadata=MIT
+  - `react-router-dom` lock `6.30.4` (range `^6.28.0`)
+    license_file_path=LICENSE.md license_sha256=77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49 evidence_url=https://registry.npmjs.org/react-router-dom/-/react-router-dom-6.30.4.tgz
+    fetch_status=ok verification={"computed": "sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==", "expected": "sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==", "match": true, "method": "package-lock.json integrity (sha512)"} lockfile_license_metadata=MIT
 
 ## Artifacts
-| go_direct_deps.json | `fa182499235c85c0eb737bac63ca89ef462918261f694b78ea686d8c7030583f` |
-| web_direct_deps.json | `0611624285216fa41003e789d62fb7694049f9d15104973da9223880094ece3f` |
-| summary.json | `e04977a2a7c22a7400704a6f845b483eda68e144a1b0255354c6be5baac6db15` |
+| go_direct_deps.json | `1465797771249863a3810072ea7417d84d4e7d5def3124fa363952c9b95fb1f9` |
+| web_direct_deps.json | `463fa22c7ed1b6648beed105dcb9592fad4d27df7efe7dcea03d4dcd2eee92c0` |
+| summary.json | `a526b3aa3a24dd7c41833622f794821788839f89e7eabc6a6adaf33d4a0f062a` |
 
 ## Minimum proof
 - Direct dependencies only; versions read from / verified against lock files.
-- License is raw metadata or `unknown` (never inferred); no audit/upgrade/production NOTICE.
-- Repeated run does not alter source. Deterministic (all inputs frozen).
+- Every row carries a license-evidence tuple; each field is real fetched
+  evidence at the exact locked version or the literal `unknown` (per-field,
+  never one generic unknown). No legal inference; no audit/upgrade/production
+  NOTICE.
+- `collect` runs once (networked) and commits raw evidence + manifest under
+  `zcode_docs/artifacts/ZSB-A10/license_evidence/`; `build` is offline and
+  deterministic. Repeated `build` does not alter source (frozen inputs only)
+  and byte-identically regenerates artifacts.
 
 ```
-ZCODE_STATUS state=codex-review issue=283 branch=zcode/ZSB-A10-dep-notice-evidence pr=<pending> head=<pending> blocked_by=none
+ZCODE_STATUS state=codex-review issue=283 branch=zcode/ZSB-A10-dep-notice-evidence pr=332 head=<pending> blocked_by=none
 ```

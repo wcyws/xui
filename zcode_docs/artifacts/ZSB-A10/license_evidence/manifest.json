@@ -1,0 +1,130 @@
+{
+  "collection": "One-time networked fetch of raw license evidence at each direct dependency's exact locked version (Go module zip from proxy.golang.org verified against frozen go.sum h1; npm tarball at lockfile resolved URL verified against lockfile integrity). Mechanical license-family file selection only; no legal or license-classification inference.",
+  "go": [
+    {
+      "artifact_verification": {
+        "computed": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+        "expected": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+        "match": true,
+        "method": "go.sum h1 dirhash (golang.org/x/mod sumdb/dirhash Hash1)"
+      },
+      "computed_h1": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+      "evidence_url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.53.0.zip",
+      "expected_go_sum_h1": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+      "failure_reason": null,
+      "fetch_status": "ok",
+      "license_candidates": [
+        "LICENSE",
+        "PATENTS"
+      ],
+      "license_file_path": "LICENSE",
+      "license_sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "module": "golang.org/x/crypto",
+      "raw_file": "raw/go/golang.org_x_crypto@v0.53.0/LICENSE",
+      "version": "v0.53.0",
+      "zip_sha256": "90ef99675e16b3e5105a80d93007faaf5de989c21fa5a47339b5062e72320c9e",
+      "zip_url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.53.0.zip",
+      "zip_verified_against_go_sum": true
+    },
+    {
+      "artifact_verification": {
+        "computed": "h1:JCxR4qwkJvOaqAoYcgDoO25Nc+ROg6EJ2LfBVzdrgog=",
+        "expected": "h1:JCxR4qwkJvOaqAoYcgDoO25Nc+ROg6EJ2LfBVzdrgog=",
+        "match": true,
+        "method": "go.sum h1 dirhash (golang.org/x/mod sumdb/dirhash Hash1)"
+      },
+      "computed_h1": "h1:JCxR4qwkJvOaqAoYcgDoO25Nc+ROg6EJ2LfBVzdrgog=",
+      "evidence_url": "https://proxy.golang.org/modernc.org/sqlite/@v/v1.54.0.zip",
+      "expected_go_sum_h1": "h1:JCxR4qwkJvOaqAoYcgDoO25Nc+ROg6EJ2LfBVzdrgog=",
+      "failure_reason": null,
+      "fetch_status": "ok",
+      "license_candidates": [
+        "LICENSE"
+      ],
+      "license_file_path": "LICENSE",
+      "license_sha256": "c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822",
+      "module": "modernc.org/sqlite",
+      "raw_file": "raw/go/modernc.org_sqlite@v1.54.0/LICENSE",
+      "version": "v1.54.0",
+      "zip_sha256": "786483c170f5df3fde377f9a62bb3dc36d654e0d4dd2bc24386343d20a0dd507",
+      "zip_url": "https://proxy.golang.org/modernc.org/sqlite/@v/v1.54.0.zip",
+      "zip_verified_against_go_sum": true
+    }
+  ],
+  "schema": "zsb-a10-license-evidence/2",
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336",
+  "web": [
+    {
+      "artifact_verification": {
+        "computed": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+        "expected": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+        "match": true,
+        "method": "package-lock.json integrity (sha512)"
+      },
+      "computed_integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+      "evidence_url": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+      "expected_integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+      "failure_reason": null,
+      "fetch_status": "ok",
+      "license_candidates": [
+        "LICENSE"
+      ],
+      "license_file_path": "LICENSE",
+      "license_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "lock_version": "18.3.1",
+      "name": "react",
+      "raw_file": "raw/web/react@18.3.1/LICENSE",
+      "tarball_sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+      "tarball_url": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+      "tarball_verified_against_lockfile": true
+    },
+    {
+      "artifact_verification": {
+        "computed": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+        "expected": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+        "match": true,
+        "method": "package-lock.json integrity (sha512)"
+      },
+      "computed_integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+      "evidence_url": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+      "expected_integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+      "failure_reason": null,
+      "fetch_status": "ok",
+      "license_candidates": [
+        "LICENSE"
+      ],
+      "license_file_path": "LICENSE",
+      "license_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "lock_version": "18.3.1",
+      "name": "react-dom",
+      "raw_file": "raw/web/react-dom@18.3.1/LICENSE",
+      "tarball_sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+      "tarball_url": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+      "tarball_verified_against_lockfile": true
+    },
+    {
+      "artifact_verification": {
+        "computed": "sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==",
+        "expected": "sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==",
+        "match": true,
+        "method": "package-lock.json integrity (sha512)"
+      },
+      "computed_integrity": "sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==",
+      "evidence_url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-6.30.4.tgz",
+      "expected_integrity": "sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==",
+      "failure_reason": null,
+      "fetch_status": "ok",
+      "license_candidates": [
+        "LICENSE.md"
+      ],
+      "license_file_path": "LICENSE.md",
+      "license_sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49",
+      "lock_version": "6.30.4",
+      "name": "react-router-dom",
+      "raw_file": "raw/web/react-router-dom@6.30.4/LICENSE.md",
+      "tarball_sha256": "9c6cf58002f84b0d2187a5f4fdd55322f767f71885bdb2c71d8b3223ee9fd144",
+      "tarball_url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-6.30.4.tgz",
+      "tarball_verified_against_lockfile": true
+    }
+  ]
+}
