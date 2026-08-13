@@ -31,4 +31,4 @@ GitHub PM issue / Worker issue：[#298](https://github.com/wcyws/xui/issues/298)
 
 不在本任务处理：alias/case normalization、C14-F02 update、C14-F03 validation、C14-F04..F08 render/JSON、C14-F09 capabilities/version、compiler、security、advanced、PM05 IR/shared contract、schema/migration、registry/extension、UI、全量测试；不得读取、修改或依赖任何 Zcode 资产。
 
-Worker lifecycle：尚未创建。PM 验收 exact Session/model/reasoning/user/HOME/cwd/worktree/baseline/权限和 `active` 状态后再更新。
+Worker lifecycle：正式 Session `019ff9f9-35f7-7923-8b94-4ea1abd75227`；可信 dispatch `gpt-5.6-luna` / `max`；root，`HOME=/root`、`CODEX_HOME=/root/.codex`；完全访问、approval=`never`；独立 worktree `/root/.codex/worktrees/a048/xui`；启动 status=`active`，clean detached HEAD `3d01702a43de7d05a7a161df217217f5df375c23`，其 parent 与 `origin/main` 均为 `8278a5b7d99d62dd092bdc14d25f5d94d509d2c4`；GitHub account `wcyws`，scopes `gist/read:org/repo`，repository permission `admin`。PM 于实现前验收通过并记为唯一 Active Worker。
