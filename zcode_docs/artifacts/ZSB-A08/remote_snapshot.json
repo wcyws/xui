@@ -1,0 +1,74 @@
+{
+  "manifest_input_sha256": "933df496401b1b16c4b69423e41fdc4244fb3a3f479afc343850f9c3d923ba01",
+  "note": "Point-in-time read-only snapshot via GitHub API; no pin or checkout mutation.",
+  "query_time": "2026-08-13T13:58:46Z",
+  "reference_count": 7,
+  "rows": [
+    {
+      "commit_date": "2026-08-12T08:38:01Z",
+      "default_branch": "main",
+      "error": null,
+      "method": "github-api",
+      "repository": "XTLS/Xray-core",
+      "resolved_commit": "7d214f8b094f75322fa3990f8aadad1c912f24f5",
+      "source_url": "https://github.com/XTLS/Xray-core"
+    },
+    {
+      "commit_date": "2026-08-13T10:46:00Z",
+      "default_branch": "main",
+      "error": null,
+      "method": "github-api",
+      "repository": "MHSanaei/3x-ui",
+      "resolved_commit": "0a30a03cb754c89a1b5af381abc2975939286634",
+      "source_url": "https://github.com/MHSanaei/3x-ui"
+    },
+    {
+      "commit_date": "2026-08-10T21:06:49Z",
+      "default_branch": "main",
+      "error": null,
+      "method": "github-api",
+      "repository": "remnawave/panel",
+      "resolved_commit": "a39e153c663cccd9b11357fd171016f778429cb9",
+      "source_url": "https://github.com/remnawave/panel"
+    },
+    {
+      "commit_date": "2026-06-18T15:15:13Z",
+      "default_branch": "main",
+      "error": null,
+      "method": "github-api",
+      "repository": "xeefei/X-Panel",
+      "resolved_commit": "2448d1bcbe2056e3014a6fef38ad095755fd1dd2",
+      "source_url": "https://github.com/xeefei/X-Panel"
+    },
+    {
+      "commit_date": "2026-01-18T22:07:49Z",
+      "default_branch": "main",
+      "error": null,
+      "method": "github-api",
+      "repository": "XTLS/Xray-install",
+      "resolved_commit": "e741a4f56d368afbb9e5be3361b40c4552d3710d",
+      "source_url": "https://github.com/XTLS/Xray-install"
+    },
+    {
+      "commit_date": "2026-08-03T10:16:16Z",
+      "default_branch": "main",
+      "error": null,
+      "method": "github-api",
+      "repository": "go-acme/lego",
+      "resolved_commit": "2a58c3522708e4c7393a67be691bd0c3a16d8441",
+      "source_url": "https://github.com/go-acme/lego"
+    },
+    {
+      "commit_date": "2026-08-06T14:13:07Z",
+      "default_branch": "main",
+      "error": null,
+      "method": "github-api",
+      "repository": "bin456789/reinstall",
+      "resolved_commit": "73fa468c42b4482ec3faa2f7a6483f4f83c39a72",
+      "source_url": "https://github.com/bin456789/reinstall"
+    }
+  ],
+  "rows_complete": 7,
+  "rows_unknown": 0,
+  "source_base": "eb893340322bcb089e250127e8ab1869efc83336"
+}
