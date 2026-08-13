@@ -1,0 +1,547 @@
+[
+  {
+    "cgo_files": [],
+    "dir": "cmd/xnode",
+    "doc": "Package main implements the xnode bootstrap CLI (cmd/xnode).",
+    "go_files": [
+      "bootstrap.go",
+      "version.go"
+    ],
+    "go_files_count": 2,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/cmd/xnode",
+    "module_path": "github.com/wcyws/xui",
+    "name": "main",
+    "test_go_files": [
+      "cli_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/contracts/bundle",
+    "doc": "Package bundle defines the minimal, stable shared contract for moving a compiled deployment between the Controller (PM07) and the Node (PM08).",
+    "go_files": [
+      "bundle.go",
+      "doc.go"
+    ],
+    "go_files_count": 2,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/contracts/bundle",
+    "module_path": "github.com/wcyws/xui",
+    "name": "bundle",
+    "test_go_files": [
+      "bundle_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/contracts/errors",
+    "doc": "Package errors defines the minimal, stable structured Domain Error contract shared across the XUI Controller and Node domains.",
+    "go_files": [
+      "doc.go",
+      "errors.go"
+    ],
+    "go_files_count": 2,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/contracts/errors",
+    "module_path": "github.com/wcyws/xui",
+    "name": "errors",
+    "test_go_files": [
+      "errors_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/contracts/result",
+    "doc": "Package result defines the minimal, stable shared Result contract for XUI domain operations that want to carry a value-or-error outcome explicitly rather than via Go's multiple return values.",
+    "go_files": [
+      "doc.go",
+      "result.go"
+    ],
+    "go_files_count": 2,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/contracts/result",
+    "module_path": "github.com/wcyws/xui",
+    "name": "result",
+    "test_go_files": [
+      "result_test.go"
+    ],
+    "xtest_go_files": [
+      "example_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/app",
+    "doc": "Package app owns Controller process composition and lifecycle seams.",
+    "go_files": [
+      "controller.go",
+      "database.go",
+      "migrations.go"
+    ],
+    "go_files_count": 3,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/app",
+    "module_path": "github.com/wcyws/xui",
+    "name": "app",
+    "test_go_files": [
+      "controller_test.go",
+      "database_test.go"
+    ],
+    "xtest_go_files": [
+      "database_integration_test.go",
+      "migrations_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/credentials",
+    "doc": "Package credentials contains the PM02 credential/auth boundary.",
+    "go_files": [
+      "codec.go",
+      "create.go",
+      "delete.go",
+      "doc.go",
+      "list.go",
+      "nil_like.go",
+      "reader.go",
+      "resolve_auth.go",
+      "types.go",
+      "update.go",
+      "view.go"
+    ],
+    "go_files_count": 11,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/credentials",
+    "module_path": "github.com/wcyws/xui",
+    "name": "credentials",
+    "test_go_files": [
+      "create_test.go",
+      "update_test.go"
+    ],
+    "xtest_go_files": [
+      "codec_test.go",
+      "delete_test.go",
+      "get_test.go",
+      "list_test.go",
+      "resolve_auth_test.go",
+      "types_test.go",
+      "view_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/httpapi",
+    "doc": "Package httpapi composes the Controller HTTP API and SPA fallback.",
+    "go_files": [
+      "router.go"
+    ],
+    "go_files_count": 1,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/httpapi",
+    "module_path": "github.com/wcyws/xui",
+    "name": "httpapi",
+    "test_go_files": [
+      "router_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/httpapi/common",
+    "doc": "Package common holds the minimal HTTP adapter helpers shared by every C02 API handler: request JSON decoding, the unified JSON response envelope, and the domain-error → HTTP mapping.",
+    "go_files": [
+      "decode.go",
+      "doc.go",
+      "error.go",
+      "map.go",
+      "request_id.go",
+      "response.go"
+    ],
+    "go_files_count": 6,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+    "module_path": "github.com/wcyws/xui",
+    "name": "common",
+    "test_go_files": [
+      "decode_test.go",
+      "map_test.go",
+      "response_test.go"
+    ],
+    "xtest_go_files": [
+      "example_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/httpapi/credentials",
+    "doc": "Package credentials contains the PM02 credential HTTP adapters.",
+    "go_files": [
+      "handler.go"
+    ],
+    "go_files_count": 1,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+    "module_path": "github.com/wcyws/xui",
+    "name": "credentials",
+    "test_go_files": [],
+    "xtest_go_files": [
+      "handler_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/httpapi/nodes",
+    "doc": "Package nodes contains the PM02 Node HTTP adapters.",
+    "go_files": [
+      "handler.go"
+    ],
+    "go_files_count": 1,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+    "module_path": "github.com/wcyws/xui",
+    "name": "nodes",
+    "test_go_files": [],
+    "xtest_go_files": [
+      "handler_integration_test.go",
+      "handler_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/nodes",
+    "doc": "",
+    "go_files": [
+      "create.go",
+      "types.go"
+    ],
+    "go_files_count": 2,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/nodes",
+    "module_path": "github.com/wcyws/xui",
+    "name": "nodes",
+    "test_go_files": [
+      "create_test.go"
+    ],
+    "xtest_go_files": [
+      "create_integration_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/sshtransport",
+    "doc": "",
+    "go_files": [
+      "dial.go",
+      "manager.go"
+    ],
+    "go_files_count": 2,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+    "module_path": "github.com/wcyws/xui",
+    "name": "sshtransport",
+    "test_go_files": [
+      "dial_test.go",
+      "manager_test.go"
+    ],
+    "xtest_go_files": [
+      "dial_external_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/store/core",
+    "doc": "Package core provides the shared Controller SQLite migration seam.",
+    "go_files": [
+      "doc.go",
+      "health.go",
+      "migrate.go",
+      "transactor.go"
+    ],
+    "go_files_count": 4,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/store/core",
+    "module_path": "github.com/wcyws/xui",
+    "name": "core",
+    "test_go_files": [
+      "health_test.go",
+      "migrate_test.go",
+      "transactor_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/store/credentials",
+    "doc": "Package credentials provides the PM02 SSH credential persistence seam.",
+    "go_files": [
+      "delete.go",
+      "get.go",
+      "list.go",
+      "repository.go",
+      "update.go"
+    ],
+    "go_files_count": 5,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+    "module_path": "github.com/wcyws/xui",
+    "name": "credentials",
+    "test_go_files": [],
+    "xtest_go_files": [
+      "delete_test.go",
+      "get_test.go",
+      "list_driver_test.go",
+      "list_test.go",
+      "repository_test.go",
+      "update_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/controller/store/nodes",
+    "doc": "Package nodes provides the PM02 Node persistence seam.",
+    "go_files": [
+      "get.go",
+      "list.go",
+      "repository.go"
+    ],
+    "go_files_count": 3,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+    "module_path": "github.com/wcyws/xui",
+    "name": "nodes",
+    "test_go_files": [],
+    "xtest_go_files": [
+      "get_test.go",
+      "list_driver_test.go",
+      "list_test.go",
+      "repository_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/node/deploy",
+    "doc": "Package deploy contains Node-local deployment validation and apply seams.",
+    "go_files": [
+      "bundle_target.go",
+      "inspect_bundle.go"
+    ],
+    "go_files_count": 2,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/node/deploy",
+    "module_path": "github.com/wcyws/xui",
+    "name": "deploy",
+    "test_go_files": [
+      "bundle_target_test.go",
+      "inspect_bundle_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/node/install",
+    "doc": "Package install implements the PM01 Node Layout & Installer slice (module N00, Function IDs N00-F01..N00-F06).",
+    "go_files": [
+      "agent_install.go",
+      "bootstrap.go",
+      "directories.go",
+      "doc.go",
+      "environment.go",
+      "errors.go",
+      "fs.go",
+      "layout.go",
+      "runner.go",
+      "templates.go",
+      "types.go",
+      "units.go",
+      "upgrade.go"
+    ],
+    "go_files_count": 13,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/node/install",
+    "module_path": "github.com/wcyws/xui",
+    "name": "install",
+    "test_go_files": [
+      "agent_install_test.go",
+      "bootstrap_test.go",
+      "directories_test.go",
+      "environment_test.go",
+      "fakes_test.go",
+      "units_test.go",
+      "upgrade_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/node/state/core",
+    "doc": "Package core owns the Node-local state database boundary.",
+    "go_files": [
+      "meta.go",
+      "migrate.go",
+      "state.go"
+    ],
+    "go_files_count": 3,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/node/state/core",
+    "module_path": "github.com/wcyws/xui",
+    "name": "core",
+    "test_go_files": [
+      "meta_test.go",
+      "migrate_test.go",
+      "state_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/node/xray",
+    "doc": "Package xray contains the node-local boundary for the Xray runtime.",
+    "go_files": [
+      "test_config.go"
+    ],
+    "go_files_count": 1,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/node/xray",
+    "module_path": "github.com/wcyws/xui",
+    "name": "xray",
+    "test_go_files": [
+      "test_config_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/xraymodel/ir",
+    "doc": "Package ir defines the XUI Neutral IR: the protocol- and version-stable intermediate representation that sits between the UI/Draft objects and the final Xray JSON compiled by PM06.",
+    "go_files": [
+      "doc.go",
+      "errors.go",
+      "fingerprint.go",
+      "normalize.go",
+      "resolve.go",
+      "types.go",
+      "util.go",
+      "validate.go"
+    ],
+    "go_files_count": 8,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+    "module_path": "github.com/wcyws/xui",
+    "name": "ir",
+    "test_go_files": [
+      "fingerprint_test.go",
+      "golden_test.go",
+      "normalize_test.go",
+      "resolve_test.go",
+      "validate_test.go"
+    ],
+    "xtest_go_files": [
+      "example_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/xraymodel/security",
+    "doc": "",
+    "go_files": [
+      "reality_short_id.go"
+    ],
+    "go_files_count": 1,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/xraymodel/security",
+    "module_path": "github.com/wcyws/xui",
+    "name": "security",
+    "test_go_files": [
+      "reality_short_id_test.go"
+    ],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "internal/xraymodel/transport",
+    "doc": "",
+    "go_files": [
+      "transport.go"
+    ],
+    "go_files_count": 1,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+    "module_path": "github.com/wcyws/xui",
+    "name": "transport",
+    "test_go_files": [
+      "transport_test.go"
+    ],
+    "xtest_go_files": [
+      "transport_external_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "migrations/controller/core",
+    "doc": "Package core contains the Controller-owned migration metadata schema.",
+    "go_files": [
+      "doc.go",
+      "metadata.go"
+    ],
+    "go_files_count": 2,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/migrations/controller/core",
+    "module_path": "github.com/wcyws/xui",
+    "name": "core",
+    "test_go_files": [],
+    "xtest_go_files": []
+  },
+  {
+    "cgo_files": [],
+    "dir": "migrations/controller/credentials",
+    "doc": "Package credentials owns the Controller persistence schema for SSH credentials.",
+    "go_files": [
+      "migrations.go"
+    ],
+    "go_files_count": 1,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/migrations/controller/credentials",
+    "module_path": "github.com/wcyws/xui",
+    "name": "credentials",
+    "test_go_files": [],
+    "xtest_go_files": [
+      "migrations_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "migrations/controller/nodes",
+    "doc": "Package nodes owns the Controller persistence schema for Nodes.",
+    "go_files": [
+      "migrations.go"
+    ],
+    "go_files_count": 1,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/migrations/controller/nodes",
+    "module_path": "github.com/wcyws/xui",
+    "name": "nodes",
+    "test_go_files": [],
+    "xtest_go_files": [
+      "migrations_test.go"
+    ]
+  },
+  {
+    "cgo_files": [],
+    "dir": "migrations/node/core",
+    "doc": "Package core owns the metadata schema and explicit definitions for the Node-local state database.",
+    "go_files": [
+      "metadata.go"
+    ],
+    "go_files_count": 1,
+    "ignored_go_files": [],
+    "import_path": "github.com/wcyws/xui/migrations/node/core",
+    "module_path": "github.com/wcyws/xui",
+    "name": "core",
+    "test_go_files": [],
+    "xtest_go_files": []
+  }
+]

@@ -1,0 +1,27 @@
+import_path	dir	name	doc_first_line	go_files_count	test_go_files_count	xtest_go_files_count
+github.com/wcyws/xui/cmd/xnode	cmd/xnode	main	Package main implements the xnode bootstrap CLI (cmd/xnode).	2	1	0
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle	bundle	Package bundle defines the minimal, stable shared contract for moving a compiled deployment between the Controller (PM07) and the Node (PM08).	2	1	0
+github.com/wcyws/xui/internal/contracts/errors	internal/contracts/errors	errors	Package errors defines the minimal, stable structured Domain Error contract shared across the XUI Controller and Node domains.	2	1	0
+github.com/wcyws/xui/internal/contracts/result	internal/contracts/result	result	Package result defines the minimal, stable shared Result contract for XUI domain operations that want to carry a value-or-error outcome explicitly rather than via Go's multiple return values.	2	1	1
+github.com/wcyws/xui/internal/controller/app	internal/controller/app	app	Package app owns Controller process composition and lifecycle seams.	3	2	2
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials	credentials	Package credentials contains the PM02 credential/auth boundary.	11	2	7
+github.com/wcyws/xui/internal/controller/httpapi	internal/controller/httpapi	httpapi	Package httpapi composes the Controller HTTP API and SPA fallback.	1	1	0
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common	common	Package common holds the minimal HTTP adapter helpers shared by every C02 API handler: request JSON decoding, the unified JSON response envelope, and the domain-error → HTTP mapping.	6	3	1
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials	credentials	Package credentials contains the PM02 credential HTTP adapters.	1	0	1
+github.com/wcyws/xui/internal/controller/httpapi/nodes	internal/controller/httpapi/nodes	nodes	Package nodes contains the PM02 Node HTTP adapters.	1	0	2
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes	nodes		2	1	1
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport	sshtransport		2	2	1
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core	core	Package core provides the shared Controller SQLite migration seam.	4	3	0
+github.com/wcyws/xui/internal/controller/store/credentials	internal/controller/store/credentials	credentials	Package credentials provides the PM02 SSH credential persistence seam.	5	0	6
+github.com/wcyws/xui/internal/controller/store/nodes	internal/controller/store/nodes	nodes	Package nodes provides the PM02 Node persistence seam.	3	0	4
+github.com/wcyws/xui/internal/node/deploy	internal/node/deploy	deploy	Package deploy contains Node-local deployment validation and apply seams.	2	2	0
+github.com/wcyws/xui/internal/node/install	internal/node/install	install	Package install implements the PM01 Node Layout & Installer slice (module N00, Function IDs N00-F01..N00-F06).	13	7	0
+github.com/wcyws/xui/internal/node/state/core	internal/node/state/core	core	Package core owns the Node-local state database boundary.	3	3	0
+github.com/wcyws/xui/internal/node/xray	internal/node/xray	xray	Package xray contains the node-local boundary for the Xray runtime.	1	1	0
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir	ir	Package ir defines the XUI Neutral IR: the protocol- and version-stable intermediate representation that sits between the UI/Draft objects and the final Xray JSON compiled by PM06.	8	5	1
+github.com/wcyws/xui/internal/xraymodel/security	internal/xraymodel/security	security		1	1	0
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport	transport		1	1	1
+github.com/wcyws/xui/migrations/controller/core	migrations/controller/core	core	Package core contains the Controller-owned migration metadata schema.	2	0	0
+github.com/wcyws/xui/migrations/controller/credentials	migrations/controller/credentials	credentials	Package credentials owns the Controller persistence schema for SSH credentials.	1	0	1
+github.com/wcyws/xui/migrations/controller/nodes	migrations/controller/nodes	nodes	Package nodes owns the Controller persistence schema for Nodes.	1	0	1
+github.com/wcyws/xui/migrations/node/core	migrations/node/core	core	Package core owns the metadata schema and explicit definitions for the Node-local state database.	1	0	0
