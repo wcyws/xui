@@ -1,0 +1,13 @@
+{
+  "json_parse_pass": true,
+  "path_allowlist_pass": true,
+  "task_written_files": [
+    "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+    "zcode_docs/artifacts/ZSB-B08/commit_pr_map.tsv",
+    "zcode_docs/artifacts/ZSB-B08/pr_to_commits.json",
+    "zcode_docs/artifacts/ZSB-B08/summary.json",
+    "zcode_docs/artifacts/ZSB-B08/verification.json",
+    "zcode_docs/receipts/ZSB-B08.md",
+    "zcode_docs/tools/ZSB-B08/build.py"
+  ]
+}

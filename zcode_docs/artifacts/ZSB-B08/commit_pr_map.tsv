@@ -1,0 +1,221 @@
+sha	parent_count	merge	date	pr	pr_source	subject
+f6f51dc66ed19dd08b32d64231741a7752e895d3	2	True	2026-08-13T22:11:06+08:00	336	merge-pull-request	Merge pull request #336 from wcyws/agent/supervisor-status-node-composition
+1365cf828f4233fddcfac5cb11b4ad36b4c46724	2	True	2026-08-13T22:08:05+08:00	334	merge-pull-request	Merge pull request #334 from wcyws/pm00/c02-f01-c00-f04-node-create-composition-closeout
+5f24fc2cec4c09cb6507ebf47ffe017f06c5a439	2	True	2026-08-13T22:04:48+08:00	328	merge-pull-request	Merge pull request #328 from wcyws/pm00/c02-f01-c00-f04-node-create-composition
+9994d5b60f21a6f79e407ec190e9051eff32cf80	2	True	2026-08-13T20:57:44+08:00	319	merge-pull-request	Merge pull request #319 from wcyws/agent/supervisor-handoff-c02-f09-complete
+f31704f2f5dc0a83dadaeda0b861fc096cce5b39	2	True	2026-08-13T20:53:53+08:00	318	merge-pull-request	Merge pull request #318 from wcyws/codex/pm02-c02-f09-closeout
+e88d1aec3a999f09367e802212c1decad0fcf8bc	2	True	2026-08-13T20:50:33+08:00	315	merge-pull-request	Merge pull request #315 from wcyws/pm02/c02-f09-create-node
+c860f479af8af8fc20f86ebaacc9e3362ceb4663	2	True	2026-08-13T18:57:54+08:00	317	merge-pull-request	Merge pull request #317 from wcyws/codex/supervisor-handoff-baseline-truth-20260813
+0dbdde8b7e4e20c2e43157cc3c92ac66aeb348e6	2	True	2026-08-13T18:56:36+08:00	316	merge-pull-request	Merge pull request #316 from wcyws/codex/supervisor-handoff-c02-f09-20260813
+c9ef35206c03fc2a86cd4f015b7f37e76871bd79	2	True	2026-08-13T18:32:03+08:00	313	merge-pull-request	Merge pull request #313 from wcyws/pm02/c03-f01-create-node-311-closeout
+35a39cb8a570004090377651dceddf6af734aacc	2	True	2026-08-13T18:28:52+08:00	312	merge-pull-request	Merge pull request #312 from wcyws/pm02/c03-f01-create-node-311
+d546eda0d19b8821c4e4643a4d93fd67bd71d2da	2	True	2026-08-13T16:48:19+08:00	310	merge-pull-request	Merge pull request #310 from wcyws/codex/supervisor-live-handoff-20260813
+e2c1cf4068495a6f0074baf3b1860c5cf0b993a9	2	True	2026-08-13T16:29:47+08:00	309	merge-pull-request	Merge pull request #309 from wcyws/codex/supervisor-handoff-prompt
+13e81ff2cdcba374ce4525a67db8fe4200e8056f	2	True	2026-08-13T16:26:02+08:00	308	merge-pull-request	Merge pull request #308 from wcyws/codex/supervisor-handoff-20260813
+71a9b31f790d9343faf8a0231da7516ec4b6e56b	2	True	2026-08-13T16:20:40+08:00	307	merge-pull-request	Merge pull request #307 from wcyws/codex/pm06-c15-f06-closeout
+cd4c3b4fa1cb30adb719c31890c5d3f0f897d88d	2	True	2026-08-13T16:17:07+08:00	306	merge-pull-request	Merge pull request #306 from wcyws/codex/worker-c15-f06-reality-short-id-305
+783b01045a0cab8c28ecc9eeb418f3883c62a9a6	2	True	2026-08-13T15:45:02+08:00	304	merge-pull-request	Merge pull request #304 from wcyws/codex/supervisor-c15-f01-blocker-304
+8346f7c9781f835993a4a533f8268adcdca36745	2	True	2026-08-13T15:38:41+08:00	303	merge-pull-request	Merge pull request #303 from wcyws/codex/supervisor-c14-f02-blocker-303
+5a310c69656e5ba25490aefaddaa5666a8f64e9b	2	True	2026-08-13T15:33:38+08:00	302	merge-pull-request	Merge pull request #302 from wcyws/codex/supervisor-c14-f01-status-302
+05166a2a53d01ebda4cbf68d91d3410592823a80	2	True	2026-08-13T15:29:52+08:00	301	merge-pull-request	Merge pull request #301 from wcyws/codex/pm06-c14-f01-closeout
+d8a09a0941d3c89d000d8ca519688ad3fcfcb3e4	2	True	2026-08-13T15:26:56+08:00	300	merge-pull-request	Merge pull request #300 from wcyws/codex/worker-c14-f01-create-transport-299
+8278a5b7d99d62dd092bdc14d25f5d94d509d2c4	2	True	2026-08-13T15:08:15+08:00	297	merge-pull-request	Merge pull request #297 from wcyws/codex/supervisor-resume-mainline-297
+04a94313313865ee4b78b694379838c9dc8b6c35	2	True	2026-08-13T14:54:15+08:00	296	merge-pull-request	Merge pull request #296 from wcyws/codex/supervisor-handoff-freeze-296
+bd63492bff9fed88463a941d4a8b941822988318	2	True	2026-08-13T14:50:37+08:00	295	merge-pull-request	Merge pull request #295 from wcyws/pm03/c05-f03-post-merge-closeout-269
+8979f8e0952d31efb235650496152ed2114d66f2	2	True	2026-08-13T14:46:26+08:00	294	merge-pull-request	Merge pull request #294 from wcyws/pm03/c05-f03-close-connection-270
+eb47cca551f6554e857b0a133a49a9a0f5a3ffda	2	True	2026-08-13T14:34:47+08:00	293	merge-pull-request	Merge pull request #293 from wcyws/codex/supervisor-zcode-batch-published
+eb893340322bcb089e250127e8ab1869efc83336	2	True	2026-08-13T14:30:33+08:00	271	merge-pull-request	Merge pull request #271 from wcyws/codex/reviewer-zcode-sidecar-backlog-closeout
+4602220ad96908faae64e70a8cb656abf21863d9	2	True	2026-08-13T14:23:55+08:00	268	merge-pull-request	Merge pull request #268 from wcyws/codex/supervisor-zcode-space-readiness
+7b24f2dcbcf8d0be53bf8f8c57bc7beb985daeab	2	True	2026-08-13T14:21:52+08:00	267	merge-pull-request	Merge pull request #267 from wcyws/codex/reviewer-c05-f02-lifecycle
+c3622c3c4c25eb0ffcf9274144210f0f49786c72	2	True	2026-08-13T12:13:24+08:00	266	merge-pull-request	Merge pull request #266 from wcyws/codex/supervisor-c05-f02-review-start
+16b4057d453c9b35dd74c303d8ecd28e405a7605	2	True	2026-08-13T12:11:12+08:00	265	merge-pull-request	Merge pull request #265 from wcyws/codex/reviewer-zcode-intake-closeout
+64218b4af8f4dc0a6849f13fd80458306a2b1301	2	True	2026-08-13T12:08:58+08:00	264	merge-pull-request	Merge pull request #264 from wcyws/codex/supervisor-zcode-sidecar-boundary
+f26ec5d3a03448a0b0ab6ef4281d9d48f9140e83	2	True	2026-08-13T12:06:39+08:00	263	merge-pull-request	Merge pull request #263 from wcyws/codex/supervisor-zcode-batch-handoff
+aff9a72120782f5668d3fc0dd8e433abd5557e8e	2	True	2026-08-13T12:01:30+08:00	261	merge-pull-request	Merge pull request #261 from wcyws/codex/supervisor-zcode-collaboration
+b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e	2	True	2026-08-13T11:55:19+08:00	192	merge-pull-request	Merge pull request #192 from wcyws/supervisor/c01-f07-pm-recovery-closeout
+1cc65e013ecc4d1de98a4582ffd9a4c346c13cee	2	True	2026-08-11T19:56:29+08:00	191	merge-pull-request	Merge pull request #191 from wcyws/pm02/c01-f07-node-repo-get
+a74f5fe65c99681d6318874ab8177da46062ef3d	2	True	2026-08-11T19:25:01+08:00	189	merge-pull-request	Merge pull request #189 from wcyws/codex/reviewer-c05-f02-contract-seams
+1c63c0cd581a4d0549362ab2dc48a092172a2cee	2	True	2026-08-11T19:12:11+08:00	187	merge-pull-request	Merge pull request #187 from wcyws/supervisor/c05-f01-global-closeout
+d644e22186ce850d344b3375c30beb60d5d5723a	2	True	2026-08-11T19:09:57+08:00	186	merge-pull-request	Merge pull request #186 from wcyws/pm03/c05-f01-closeout
+b07575281965d76ee546663eb0b81b2e710101c4	2	True	2026-08-11T19:05:39+08:00	185	merge-pull-request	Merge pull request #185 from wcyws/pm03/c05-f01-ssh-dial-184
+66e709fab6cb96c0bfcc66a2bceb8793947bd087	2	True	2026-08-11T18:11:11+08:00	183	merge-pull-request	Merge pull request #183 from wcyws/codex/supervisor-c01-f10-closeout
+5d46a12f21136439efca1868211b8181b262fb63	2	True	2026-08-11T18:08:48+08:00	182	merge-pull-request	Merge pull request #182 from wcyws/codex/reviewer-c05-f01-transport-contract
+1586796cd3728c2f5b1da2afbb0c590a2fec029c	2	True	2026-08-11T18:00:51+08:00	180	merge-pull-request	Merge pull request #180 from wcyws/pm02/c01-f10-post-merge-closeout
+1ed1cb8d81fee7e0c7086650214498411d265900	2	True	2026-08-11T17:57:28+08:00	179	merge-pull-request	Merge pull request #179 from wcyws/pm02/c01-f10-node-repo-list
+775de645181ee46dce5a5371c4668fba1ff3b1ff	2	True	2026-08-11T17:19:49+08:00	177	merge-pull-request	Merge pull request #177 from wcyws/codex/reviewer-c22-f01-dependency-seams
+d8d6506e6724f118e9292c538289303f55a51d3a	2	True	2026-08-11T17:09:46+08:00	175	merge-pull-request	Merge pull request #175 from wcyws/codex/supervisor-c00-f04-closeout
+42249c76532291e0731ef9989f3f207ecca13093	2	True	2026-08-11T17:07:44+08:00	174	merge-pull-request	Merge pull request #174 from wcyws/pm00/c00-f04-post-merge-closeout
+3c082ee6f30def67a11634566a33f0375f5a8a24	2	True	2026-08-11T17:02:41+08:00	173	merge-pull-request	Merge pull request #173 from wcyws/pm00/c00-f04-build-controller
+b17163d134e0dabc77d721b9c86c35a76f329499	2	True	2026-08-11T16:31:33+08:00	171	merge-pull-request	Merge pull request #171 from wcyws/codex/supervisor-c00-f04-contract-closeout
+c0764c8fa32b0c7133f0a9ae194f9bdbcccbeee3	2	True	2026-08-11T16:30:02+08:00	170	merge-pull-request	Merge pull request #170 from wcyws/codex/reviewer-c00-f04-f05-startup-seam
+0e9070bae464e7bdcaede90e383e3739e7705f18	2	True	2026-08-11T16:21:11+08:00	168	merge-pull-request	Merge pull request #168 from wcyws/codex/supervisor-c02-f01-closeout
+e30b435456cfd1a9df4172c04682a4ace0c9349f	2	True	2026-08-11T16:18:47+08:00	167	merge-pull-request	Merge pull request #167 from wcyws/pm00/c02-f01-post-merge-closeout
+a8cfd342bc1d49b437b570297ddf486ecc36aa96	2	True	2026-08-11T16:15:22+08:00	166	merge-pull-request	Merge pull request #166 from wcyws/pm00/c02-f01-build-router
+8f2b1b65ed11a5cd92c460767249f118ca055377	2	True	2026-08-11T15:45:16+08:00	164	merge-pull-request	Merge pull request #164 from wcyws/codex/supervisor-c02-f75-closeout
+55bf4435039ab9cb448fb3c6cd485fdc6432b1ba	2	True	2026-08-11T15:41:59+08:00	163	merge-pull-request	Merge pull request #163 from wcyws/pm02/c02-f75-closeout
+d4555de64bea562e2d150562bd86273a5a7edd02	2	True	2026-08-11T15:37:51+08:00	162	merge-pull-request	Merge pull request #162 from wcyws/pm02/c02-f75-delete-credential
+e2146a6cd98337fb79f89425885897a98ac60339	2	True	2026-08-11T15:04:07+08:00	160	merge-pull-request	Merge pull request #160 from wcyws/codex/reviewer-c02-f75-contract
+9d76cc7479d403601049b95c1d8c7ff8c759b3c7	2	True	2026-08-11T14:46:02+08:00	158	merge-pull-request	Merge pull request #158 from wcyws/codex/supervisor-c04-f03-closeout
+8d112e6b4d344b52ec9eebbdc80f32c8f542c950	2	True	2026-08-11T14:43:35+08:00	157	merge-pull-request	Merge pull request #157 from wcyws/pm02/c04-f03-closeout
+bbe16648066c3ddc1bd55420f216a2766a12edb9	2	True	2026-08-11T14:40:59+08:00	156	merge-pull-request	Merge pull request #156 from wcyws/pm02/c04-f03-delete-credential
+0f6c8c3021829911b373ea6d71cef8f3072b30b6	2	True	2026-08-11T13:18:34+08:00	154	merge-pull-request	Merge pull request #154 from wcyws/codex/supervisor-c01-f61-final-handoff
+5f778c5daabfcf18339bc156ef7238a4693c70b0	2	True	2026-08-11T13:12:18+08:00	153	merge-pull-request	Merge pull request #153 from wcyws/pm02/c01-f61-closeout
+37bf804d4cfe468c81653469777be4d4d3732d5e	2	True	2026-08-11T13:08:55+08:00	152	merge-pull-request	Merge pull request #152 from wcyws/pm02/c01-f61-fk-conflict
+518af63e7e2a57bd58f4fdead4cbbe79f7856f4c	2	True	2026-08-11T12:43:26+08:00	151	merge-pull-request	Merge pull request #151 from wcyws/codex/reviewer-c01-f61-sqlite-restrict-contract
+5f3554ab4c6193e3ec7a30ab6820f34b66b31697	2	True	2026-08-11T12:15:33+08:00	149	merge-pull-request	Merge pull request #149 from wcyws/codex/reviewer-role-lifecycle-truth
+ab68475d8cc9fe340340b5293af061f5a4978861	2	True	2026-08-11T12:06:37+08:00	147	merge-pull-request	Merge pull request #147 from wcyws/codex/supervisor-monitoring-correction
+c97a0c0c9818cc3176b8cf29f6dd60adf0853cd4	2	True	2026-08-11T11:36:29+08:00	144	merge-pull-request	Merge pull request #144 from wcyws/codex/supervisor-handoff-after-c00-f03
+fa04df52616ce5782306463de52094c768497876	2	True	2026-08-11T11:34:08+08:00	143	merge-pull-request	Merge pull request #143 from wcyws/pm00/c00-f03-closeout
+3a553cfd50896a9ed83e5bfca789408a1e98584c	2	True	2026-08-11T11:31:30+08:00	142	merge-pull-request	Merge pull request #142 from wcyws/pm00/c00-f03-nodes-composition
+0e65d4c8ad5c197715a93a058a0b7b758e9a10fe	2	True	2026-08-11T11:19:13+08:00	141	merge-pull-request	Merge pull request #141 from wcyws/codex/supervisor-c00-f03-active-status
+7d69a50f48e658a0d0da041d11700f7a04c5260b	2	True	2026-08-11T11:12:37+08:00	139	merge-pull-request	Merge pull request #139 from wcyws/pm02/c01-f06-closeout
+85be43117c034f80844aed949eea9ad09fd40b9c	2	True	2026-08-11T11:08:55+08:00	138	merge-pull-request	Merge pull request #138 from wcyws/pm02/c01-f06-node-create
+b64e79b71d8a1964323c6f4cbbc420723c40ece7	2	True	2026-08-11T10:31:58+08:00	137	merge-pull-request	Merge pull request #137 from wcyws/codex/supervisor-c01-f06-active-status
+a250e33a4aaf4721e42643b94406b2030735ab04	2	True	2026-08-11T10:23:32+08:00	135	merge-pull-request	Merge pull request #135 from wcyws/codex/pm00-c00-f02-closeout-130
+41c6a80202b609fb563722e3dde14788efa570a8	2	True	2026-08-11T10:19:48+08:00	134	merge-pull-request	Merge pull request #134 from wcyws/codex/pm00-c00-f02-foreign-keys
+6e4253f8f6f61d7155c39f24be2a7916d20391da	2	True	2026-08-11T10:02:10+08:00	133	merge-pull-request	Merge pull request #133 from wcyws/codex/supervisor-c00-f02-active-130
+08e261ea48b08360c20b7602ed9e2828db338ed4	2	True	2026-08-11T09:55:28+08:00	132	merge-pull-request	Merge pull request #132 from wcyws/codex/supervisor-framework-closeout-131
+4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7	2	True	2026-08-11T09:53:16+08:00	131	merge-pull-request	Merge pull request #131 from wcyws/codex/supervisor-framework-redlines
+376ddba6b026b7f9fed503ec2afe43a04f97ef04	1	False	2026-08-09T20:47:50+08:00			docs: hand off C00-F02 after quota stop
+f4a36a11aba182ba18f4f88bf4af4710d3ab0c5c	1	False	2026-08-09T20:46:21+08:00			docs: route C00-F02 foreign-key prerequisite
+cd72def0dcef0a927649efedb01cb13670ea6794	2	True	2026-08-09T20:45:39+08:00	129	squash-trailer	docs: freeze C01-F06 node persistence contract (#129)
+2910408fa00077bda74632257cf105433f271c7c	1	False	2026-08-09T20:36:29+08:00			docs: close C01-F61 and route Node persistence
+5f8f1d8e4b61270ea44aa7602fc63e8e0020b31c	2	True	2026-08-09T20:35:29+08:00	127	squash-trailer	docs(pm02): close C01-F61 lifecycle (#127)
+5b7f571219143f7dc7d93d1cd9d8b40508b90025	2	True	2026-08-09T20:32:53+08:00	126	squash-trailer	feat(credentials): implement C01-F61 repository delete (#126)
+306f584dc016b664a89249b44f6700fd534399ff	1	False	2026-08-09T20:10:38+08:00			docs: close C02-F74 supervisor lifecycle
+5fd45daea4e7e850d4b965e906340050b613084d	2	True	2026-08-09T20:09:21+08:00	124	squash-trailer	docs(pm02): close C02-F74 lifecycle (#124)
+12c259102ccb52a552f9e5f48a92c3e48a55f870	2	True	2026-08-09T20:06:33+08:00	123	squash-trailer	feat(credentials): implement C02-F74 update handler (#123)
+8e25b9224d250bf95b0bcd4e715440b308da1347	1	False	2026-08-09T20:05:12+08:00			docs: record C02-F74 ready state and user audit request
+a7cb841804eaddb24b5e2b6fd16742897a5ccf25	2	True	2026-08-09T19:43:13+08:00	121	squash-trailer	docs: freeze C02-F74 update handler contract (#121)
+c333053ef0ca1ec7314480d75f3f6552e93c5850	1	False	2026-08-09T19:36:14+08:00			docs: close C04-F02 supervisor lifecycle
+825c4f2054fc12e6d56c3a1ceb9b00b71de8cbf0	2	True	2026-08-09T19:34:47+08:00	119	squash-trailer	docs(pm02): close C04-F02 lifecycle (#119)
+dc3458227f1b641f70db88d54c5451aebe92433f	2	True	2026-08-09T19:31:56+08:00	118	squash-trailer	feat(credentials): implement C04-F02 update service (#118)
+23c91ca3f4df56354c2f1d7dfd628d5c6c567218	2	True	2026-08-09T19:06:21+08:00	116	squash-trailer	docs: freeze C04-F02 update contract (#116)
+8c4aa44f7787fb854229cded8e46e430b8ddcef2	1	False	2026-08-09T18:55:51+08:00			docs: record C04-F02 contract blocker
+243895f9725a5728f2a8bb33c879c30b48d4a0e4	1	False	2026-08-09T18:45:04+08:00			docs: close C01-F59 lifecycle
+aa5ac07d7a075b673580be679e7381683a847812	2	True	2026-08-09T18:44:18+08:00	114	squash-trailer	docs(pm02): close C01-F59 lifecycle (#114)
+613a39b24411d4547847b10e9d9bde53074a0263	2	True	2026-08-09T18:42:06+08:00	113	squash-trailer	feat(credentials): add repository update (#113)
+839c7f888156757d28aec381a6f35a8e589816b7	1	False	2026-08-09T18:21:04+08:00			docs: close C02-F72 lifecycle
+c4caa64cd20525f6ac4ebba471942b6e7eeba943	2	True	2026-08-09T18:20:16+08:00	111	squash-trailer	docs(pm02): close C02-F72 lifecycle (#111)
+8b8c65ab428db44e27804933e5d0d543725563ad	2	True	2026-08-09T18:18:25+08:00	110	squash-trailer	feat(credentials): add create credential HTTP handler (#110)
+89f963b2d3917801cc4e508a72e6af3d4ebf515c	1	False	2026-08-09T17:56:30+08:00			docs: close C04-F01 lifecycle
+2b193a201478591b735b95886848279dbaaeae56	2	True	2026-08-09T17:55:40+08:00	108	squash-trailer	docs(pm02): close C04-F01 lifecycle (#108)
+d7fb6d4b58ae96c99dd52090bf2ada2e11ed1c40	2	True	2026-08-09T17:53:12+08:00	107	squash-trailer	feat(credentials): create credential service (#107)
+a3203d840ab1dffbe877b192b9e9ac6cd4b16b97	2	True	2026-08-09T17:29:28+08:00	105	squash-trailer	docs: freeze C04-F01 create credential contract (#105)
+0f7904cee9302e9bcf169cfd5adf2a8ed239d1ca	1	False	2026-08-09T17:13:47+08:00			docs: close C02-F71 lifecycle
+55a2c1f915febfb737aa36bbb1e7176b24c1ce29	2	True	2026-08-09T17:12:37+08:00	103	squash-trailer	docs(pm02): close C02-F71 lifecycle (#103)
+a7c3bc55e318dbaf0575b1d3b18eed3c336941a6	2	True	2026-08-09T17:10:11+08:00	102	squash-trailer	feat(credentials): add list credentials HTTP handler (#102)
+cd58d716c02cfebe650699d096796fa54ec9e101	1	False	2026-08-09T16:48:22+08:00			docs: close C04-F09 lifecycle
+1b38d702ac73e17c411ce937b90c4bdf30752dd6	2	True	2026-08-09T16:46:39+08:00	100	merge-pull-request	Merge pull request #100 from wcyws/codex/pm02-c04-f09-post-merge-closeout
+f8c992df567f6ab6e2a53656cb59f7fe6e3fe62c	2	True	2026-08-09T16:41:32+08:00	98	merge-pull-request	Merge pull request #98 from wcyws/codex/pm02-c04-f09-list-credentials
+2594af91b403d447d2a41c163a11ec8feca8b8dc	2	True	2026-08-09T16:39:34+08:00	99	merge-pull-request	Merge pull request #99 from wcyws/codex/reviewer-role-session-convergence
+af56fae29223647d5e6fa7824134bd7d45c888fe	1	False	2026-08-09T16:32:35+08:00			docs: prioritize function delivery
+0a997a58f32701643d642e0dbacd72312fc383b3	1	False	2026-08-09T16:31:06+08:00			docs: enforce formal role sessions
+2b6e44368ae92950d591d89633f3ec524789aa2d	1	False	2026-08-09T16:23:05+08:00			docs: require lossless role documentation
+30c81999674cc945dc5032b2b88c64d8fda65a4a	1	False	2026-08-09T16:05:26+08:00			docs: record continuous supervisor handoff
+0a0b4ca4312008be7498d31095e4c89bdd75d264	1	False	2026-08-09T13:21:14+08:00			docs: mark C04-F09 delivery active
+5c1904f8b3ca1de494fbca23cf5fa13d2702a137	2	True	2026-08-09T13:14:31+08:00	96	merge-pull-request	Merge pull request #96 from wcyws/codex/stage-review-c04-f09-mask-edge
+ecf0b4fa98b294a94325c0faaf1ce4202038ee2c	1	False	2026-08-09T12:45:04+08:00			docs: record C01-F60 list merge
+328d53954f519cbcfb84cb96778ff626386e5180	2	True	2026-08-09T12:43:55+08:00	95	merge-pull-request	Merge pull request #95 from wcyws/codex/pm02-c01-f60-list-94
+6ff262860315d33ab5a414f99c8a027baa883859	1	False	2026-08-09T11:45:23+08:00			docs: mark C01-F60 delivery active
+0ef0f325b9fed082fde61fc402a53896c5fb29d5	1	False	2026-08-09T11:21:01+08:00			docs: record C02-F73 handler merge
+5757fb55b7e2d9ad250b21535f3687f8405ba931	2	True	2026-08-09T11:19:44+08:00	93	merge-pull-request	Merge pull request #93 from wcyws/codex/pm02-c02-f73-get-credential
+6ea2ec316ab4f669a2d1be08244972431c00980d	1	False	2026-08-09T10:33:10+08:00			docs: mark C02-F73 delivery active
+e292dfd58f6569b877e374131675dc8ab38c706a	1	False	2026-08-09T10:28:00+08:00			docs: record C02-F73 stage review merge
+61b308cb6bd48f1be602ff89b772860f5de49d0c	2	True	2026-08-09T10:27:08+08:00	91	merge-pull-request	Merge pull request #91 from wcyws/codex/stage-review-c02-f73
+38e3b55ca00d3279e4c386a70f5aba94dad4d977	1	False	2026-08-09T09:47:07+08:00			docs: correct C02-F73 ownership gate
+a3d5c91620411238e93e12eb30918d1a0c9ff6f3	1	False	2026-08-09T09:44:07+08:00			docs: record C04-F08 delivery merge
+051066a522bf2e4bd5f6bc62b52e1702b326679e	2	True	2026-08-09T09:42:43+08:00	90	merge-pull-request	Merge pull request #90 from wcyws/codex/pm02-c04-f08-get-credential
+b0bcd4b92e787345664c3572465eec6d70daf320	1	False	2026-08-09T09:01:55+08:00			docs: mark C04-F08 delivery active
+c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32	1	False	2026-08-09T08:49:32+08:00			docs: record C04-F05 delivery merge
+01474d4d0e353b2572e54e7d67d3a093aff25675	2	True	2026-08-09T08:48:05+08:00	88	merge-pull-request	Merge pull request #88 from wcyws/codex/pm02-c04-f05-mask-credential
+158b9f32ac47a4b67c52a3c90361ae269666702b	1	False	2026-08-09T08:17:43+08:00			docs: mark C04-F05 delivery active
+2a1f6d336b2273cfb43ddb5c445144fde60b94ed	1	False	2026-08-09T08:04:52+08:00			docs: record C04-F05 stage review merge
+34dfc2ec7afb9fe7740d731b64481a93929ebec5	2	True	2026-08-09T08:03:46+08:00	86	merge-pull-request	Merge pull request #86 from wcyws/codex/stage-review-wave2-next-6-c04-f05
+90101cfc32d69b94c78357ba02bacf729c1f6e33	1	False	2026-08-09T07:28:01+08:00			docs: record C04-F04 delivery merge
+04cd6b62937d9d51c631c5b6b8e9827814068666	2	True	2026-08-09T07:26:47+08:00	85	merge-pull-request	Merge pull request #85 from wcyws/codex/pm02-c04-f04-resolve-auth
+00a6f137f9559562c4ba608784ef28904ceef615	1	False	2026-08-09T06:40:26+08:00			docs: mark C04-F04 delivery active
+1c6230a7b591bb950ba1098ea9ac3384c5139e9d	1	False	2026-08-09T06:31:43+08:00			docs: record C04-F04 stage review merge
+bb61800001a5d0953fc8e15eb96c9b6d91b429b2	2	True	2026-08-09T06:30:37+08:00	83	merge-pull-request	Merge pull request #83 from wcyws/reviewer/wave2-next-slice-5
+0439fcd196ccb4fe83eb4d7b979ad5f4a0eaf00b	1	False	2026-08-09T05:48:32+08:00			docs: record C01-F58 delivery merge
+f0138b803b913f20ba3df30d99afcb97b079b52f	2	True	2026-08-09T05:47:13+08:00	82	merge-pull-request	Merge pull request #82 from wcyws/codex/pm02-c01-f58-credential-get
+b58b8f14a3b58c80ab3aeefa18512690cafa8ad8	1	False	2026-08-09T05:01:32+08:00			docs: mark C01-F58 delivery active
+2b263a2d4bd0543339eeaf6f47bfb3aebe136ee5	1	False	2026-08-09T04:57:03+08:00			docs: record C01-F58 stage review merge
+c87a1ebbd3b2457fbb67de6e409dafa844d981d8	2	True	2026-08-09T04:56:23+08:00	80	merge-pull-request	Merge pull request #80 from wcyws/reviewer/wave2-next-slice-4
+2fb5f14810e96244ad86f3bf8b7c621e37da0c10	1	False	2026-08-09T04:42:23+08:00			docs: mark post-composition stage review active
+25e40547e0625fd7366967da74ed96823376bee5	1	False	2026-08-09T04:41:27+08:00			docs: sync C00-F03 completion
+27106135e5d35571d786e136e0edfd056bb1b34f	2	True	2026-08-09T04:40:21+08:00	79	merge-pull-request	Merge pull request #79 from wcyws/pm00/c00-f03-run-controller-migrations
+0995889f262a023cd339e17f5bad8f2a2288d356	1	False	2026-08-09T03:59:21+08:00			docs: mark C00-F03 delivery active
+83d86e4f5567a4b83f9ee536fbb00aa550824142	1	False	2026-08-09T03:53:19+08:00			docs: sync C00-F03 stage decision
+454a37ec4b6777570dac15134da83cadf8920679	2	True	2026-08-09T03:52:23+08:00	77	merge-pull-request	Merge pull request #77 from wcyws/reviewer/wave2-next-slice-3
+550ecd9b40ee5db910ff1f011183aa75d1803772	1	False	2026-08-09T03:32:13+08:00			docs: mark post-credential stage review active
+d153286d2627d1c4e1d072d8bb635c0e546bfbbe	1	False	2026-08-09T03:31:22+08:00			docs: sync C01-F57 completion
+cf39c098341700cd9be4ef6cc508f43ab9ad39d0	2	True	2026-08-09T03:30:22+08:00	76	merge-pull-request	Merge pull request #76 from wcyws/codex/pm02-c01-f57-75
+514d2e6a352070143deb2d4d618c8f0f446194b4	1	False	2026-08-09T02:51:24+08:00			docs: mark C01-F57 delivery active
+f5e425e1dbb35d86b6eae3ef0b49e7c21f59a408	1	False	2026-08-09T02:45:45+08:00			docs: sync C01-F57 stage decision
+2b09c5bc5dd95aee7340be529162286f5ae0369f	2	True	2026-08-09T02:44:47+08:00	74	merge-pull-request	Merge pull request #74 from wcyws/reviewer/wave2-next-slice-2
+7866266ae6d7cfcfed439b2879bc3f1075318d9b	1	False	2026-08-09T02:20:36+08:00			docs: mark post-inspection stage review active
+5abd92e36113ed550d5b00d34d028c0841e7410f	1	False	2026-08-09T02:19:09+08:00			docs: sync N08-F01 completion
+b10cf6776377da874e8fd1a2b56685e9de50943c	2	True	2026-08-09T02:18:09+08:00	73	merge-pull-request	Merge pull request #73 from wcyws/pm08/n08-f01-inspect-bundle-72
+5d5ffb3ebc0bf4974e38b59c158aeb088edb5576	1	False	2026-08-09T01:49:23+08:00			docs: mark N08-F01 delivery active
+8151a1eacb01ad56791bc6fd3663b1da4084c9db	1	False	2026-08-09T01:44:22+08:00			docs: sync N08-F01 stage decision
+3ea88a5dd452b9360a1929ccb072843415d1b1c7	2	True	2026-08-09T01:43:31+08:00	71	merge-pull-request	Merge pull request #71 from wcyws/reviewer/wave2-next-slice
+2ef4800b01ce33ebfac439308a84c719ec2678f2	1	False	2026-08-09T01:24:41+08:00			docs: mark next stage review active
+39f9101bfcf6b87aecd48e8b92ab396261eeb2aa	1	False	2026-08-09T01:21:05+08:00			docs: sync N00-F01 contract correction
+918106fe9e65fe53576392e7bb887e9984932343	2	True	2026-08-09T01:19:51+08:00	70	merge-pull-request	Merge pull request #70 from wcyws/pm01/n00-f01-init-node-contract
+932119fafb76002daa2d2341c423bf46b3e085eb	2	True	2026-08-09T00:13:53+08:00	68	merge-pull-request	Merge pull request #68 from wcyws/codex/review-wave2-n00-f01
+46d348f064fc24ff32bd69ae97c874aa77e0a9bd	1	False	2026-08-08T23:57:24+08:00			docs(status): record meta write merge
+b2155b048ea09c50d48cff214127b64edbaeda15	2	True	2026-08-08T23:56:20+08:00	67	merge-pull-request	Merge pull request #67 from wcyws/pm01/n03-f05-set-meta-66
+9c6c631c0643a38512224de980112a23f203c79c	1	False	2026-08-08T23:29:45+08:00			docs(status): freeze N03-F05 next slice
+934b725441aaf9b8e6c0c6dcdd1336dbdefec3a4	2	True	2026-08-08T23:28:10+08:00	65	merge-pull-request	Merge pull request #65 from wcyws/codex/review-wave2-stage-n03-f05
+95db5298f1b5d26a83bf3920f9408f284d5ef8d2	1	False	2026-08-08T23:17:58+08:00			docs(status): record bundle target validation merge
+cab5c675a78d23414abf3e7a2efc3ef41183232b	2	True	2026-08-08T23:16:50+08:00	64	merge-pull-request	Merge pull request #64 from wcyws/pm08/n08-f02-validate-bundle-target-63
+fbccf84153c54fea2c806df34148049f90a37b23	1	False	2026-08-08T22:43:44+08:00			docs(status): record root-portable DB test repair
+0cae142645ca614fe9a629f166780a06d3380f0a	2	True	2026-08-08T22:42:40+08:00	62	merge-pull-request	Merge pull request #62 from wcyws/pm01/n03-f01-root-portable-test
+d463a1246093c6de11c5a87abf73732c686a9cb7	1	False	2026-08-08T22:02:02+08:00			docs(review): select bundle target validation
+4f2324c16bee985eca89522ddbfc2fabbe9c4ed3	1	False	2026-08-08T21:59:29+08:00			docs(status): record meta repository merge
+392b075e02e72aa8937d195734fa44fcb8c12b98	2	True	2026-08-08T21:58:43+08:00	60	merge-pull-request	Merge pull request #60 from wcyws/codex/pm01-n03-f04
+b4b7b728221aca7ca514b4ab53b15c6cd0d55548	1	False	2026-08-08T21:36:15+08:00			docs(status): record node migration merge
+a22a47d7fad1dc45ecd698f4d80d0b4b5f8ac111	2	True	2026-08-08T21:34:39+08:00	58	merge-pull-request	Merge pull request #58 from wcyws/codex/pm01-n03-f02
+18b1cae9022f650b59bbd0722810507151049b72	1	False	2026-08-08T21:11:36+08:00			docs: record Node state DB open merge
+b32ecccd2cf06007066bcf8ef9fb9a3229dbf968	2	True	2026-08-08T21:10:57+08:00	56	merge-pull-request	Merge pull request #56 from wcyws/codex/pm01-n03-f01
+939b65932a6341d57e4f294667bd23d8b029c110	2	True	2026-08-08T20:53:35+08:00	54	merge-pull-request	Merge pull request #54 from wcyws/codex/reviewer-wave2-n03-f01-docs
+19214f3b743d7f9981a04d379e2d774f39574267	1	False	2026-08-08T16:04:03+08:00			docs: record transaction runner merge
+9f94a44d398b297ddd9320cff4c585d924875ba1	2	True	2026-08-08T16:03:31+08:00	53	merge-pull-request	Merge pull request #53 from wcyws/codex/pm00-c01-f02-withtx-pm
+54029a9c569118aa27d8888436db2d8c4293dda7	1	False	2026-08-08T15:42:31+08:00			docs: record Controller DB open merge
+632f94a7e05e7292ad2f903dbbb619882636737a	2	True	2026-08-08T15:41:50+08:00	51	merge-pull-request	Merge pull request #51 from wcyws/codex/pm00-c00-f02-open-controller-db
+69594d01d47a711efa55eb49fd04275704d9a221	1	False	2026-08-08T15:08:34+08:00			docs: record controller DB health merge
+fb16e66aff3188754cfd055d964385019079ed98	2	True	2026-08-08T15:07:56+08:00	49	merge-pull-request	Merge pull request #49 from wcyws/codex/pm00-c01-f05-health
+2055c81b8906781fc6ef0505dfd19b27df48bd1b	1	False	2026-08-08T14:36:27+08:00			docs: record controller migration merge
+4d1e4489b53fb7f2a125068023df8ae221fe84ec	2	True	2026-08-08T14:34:13+08:00	46	merge-pull-request	Merge pull request #46 from wcyws/codex/pm00-c01-f01-migrate-45
+e3767170860b50ec5eb643b4d72a02562a9eef88	2	True	2026-08-08T14:04:54+08:00	44	merge-pull-request	Merge pull request #44 from wcyws/codex/reviewer-wave2-next-slice
+371433c413880a9b70495630c59b44bce70253f5	1	False	2026-08-08T13:57:50+08:00			docs: record PM08 TestConfig merge
+e25b107d415155d9fe8247f0ae610b992ca6669e	2	True	2026-08-08T13:56:06+08:00	43	merge-pull-request	Merge pull request #43 from wcyws/pm08/n04-f01-test-config-42
+45d98e9518f2b77c2773947f97ca00f81c921dd1	1	False	2026-08-08T13:29:46+08:00			docs: prepare PM08 TestConfig tracer
+76f74fc25ebb2ae45ec64f1b23ed2142dee5f51c	1	False	2026-08-08T13:23:04+08:00			docs: record PM02 SecretCodec merge
+7219e64c67e9e46cb5e14117d850eee84104076d	2	True	2026-08-08T13:21:11+08:00	40	merge-pr	Merge PR #40: PM02 SecretCodec provider
+e71fdfbf991fc0c1b10d539a1d879bd3ba9d9141	2	True	2026-08-08T12:43:06+08:00	37	merge-pr	Merge PR #37: record Wave 2 first-slice review
+5efcab0d41a519220b4e4d5d4fb6443941843571	1	False	2026-08-08T12:36:49+08:00			docs: record PR30 merge completion
+71f45f8731d3bbcfd07ee27e34cf4e47623149f0	2	True	2026-08-08T12:35:08+08:00	30	merge-pr	Merge PR #30: PM05 Neutral IR foundation
+72c9a05c0b3979b2c58cce0cfdfcb47ac892ad72	1	False	2026-08-08T12:06:09+08:00			docs: record multi-user supervisor handoff
+3e72cf46a2395ad03b0b832018a84872d6cc92db	1	False	2026-08-08T12:03:32+08:00			docs: require full-access role sessions
+8b5e0f3c8a283e15f9aaf26d7d2c668fe0a7b25c	2	True	2026-08-08T11:57:20+08:00	36	merge-pull-request	Merge pull request #36 from wcyws/codex/supervisor-approval-routing
+b57d4ea86d84860be3385b70ba3dfa9f4b05a7f9	2	True	2026-08-08T11:56:29+08:00	35	merge-pull-request	Merge pull request #35 from wcyws/codex/status-after-pr29-pr31
+b83cca105b1ce461f6319d812b83d1891b193e6d	2	True	2026-08-08T11:55:04+08:00	31	merge-pull-request	Merge pull request #31 from wcyws/pm01/node-install-foundation
+5b1e6539dfab5e506e68ea4c5b4fd3e813be901b	2	True	2026-08-08T11:54:58+08:00	29	merge-pull-request	Merge pull request #29 from wcyws/pm00/http-common-adapters
+80e6a5adda3b0315bef7f796070ba104216d0329	2	True	2026-08-08T11:52:14+08:00	34	merge-pull-request	Merge pull request #34 from wcyws/codex/supervisor-approval-boundary
+b33147eae056f80bad194a38ea127be993eb3409	2	True	2026-08-08T08:34:43+08:00	33	merge-pull-request	Merge pull request #33 from wcyws/codex/local-session-cap
+4b8745f477ce15a024b03c06b5e9f59ddb2e616c	2	True	2026-08-08T08:29:17+08:00	32	merge-pull-request	Merge pull request #32 from wcyws/codex/end-zcode-mode
+c914ec85d61a21933380f51388fb443d68c730b0	2	True	2026-08-07T23:51:00+08:00			Merge PR19 completion status
+abc704705c5f97ab5fef32fdab552492870ef154	2	True	2026-08-07T23:49:26+08:00			Merge PM00 shared result and domain error contracts
+5f1b65550b8f472e4e8b8ec9c842e694e6fead76	2	True	2026-08-07T23:41:31+08:00			Merge root environment and functional priority rules
+c799322fa729ae6658c656b4ed6187e98ce1c93c	2	True	2026-08-07T23:34:44+08:00			Merge long-running Zcode batch prompts
+9339086a12777960fac497d26365fb3e3b302e52	2	True	2026-08-07T23:13:03+08:00			Merge branch lifecycle and cleanup framework
+cbdf923a130695ba789dce08e54ebcb75103fbe1	2	True	2026-08-07T22:54:22+08:00			Merge continuous Zcode execution mode
+4d77d59729fe2d785dfea2d463fd1a08f046c17e	2	True	2026-08-07T22:51:19+08:00			Merge PM16 Web Foundation
+15bc653d504244322e01adf967e69354c1aabea4	2	True	2026-08-07T22:50:58+08:00			Merge PM07 minimal Bundle v1 contract
+d6ba6e41e4ae6d961034a42e701646c994c6b927	2	True	2026-08-07T22:30:18+08:00			Merge Zcode return status and review routing
+706091252dd98579736e51b9f4cd34371f6e4171	2	True	2026-08-07T22:08:42+08:00			Merge Zcode GLM prompt correction
+b6cb124263b044db4f95df88844c06fd7be1bd5f	2	True	2026-08-07T22:02:55+08:00			Merge Reviewer P0 catalog and bundle boundary corrections
+38128bb29bab26426349c9cf928f58ea15932ca2	2	True	2026-08-07T21:34:28+08:00	4	merge-pr	Merge PR #4: record P0 decisions and role governance
+8d25ad1ba01f9a9e552193c00a0a43bfdab84972	0	False	2026-08-07T20:55:49+08:00			establish xui planning baseline
