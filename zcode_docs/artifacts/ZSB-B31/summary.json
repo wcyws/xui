@@ -1,0 +1,48 @@
+{
+  "by_fence_char": {
+    "`": 197
+  },
+  "by_language": {
+    "(none)": 1,
+    "bash": 5,
+    "go": 43,
+    "json": 2,
+    "sql": 5,
+    "text": 130,
+    "yaml": 11
+  },
+  "content_hash_scope": "sha256 over verbatim fenced content (lines between fences, joined by newline; opening indent not stripped)",
+  "fenced_block_count": 197,
+  "inline_span_count": 12710,
+  "scanned_md_count": 138,
+  "scanned_md_list_sha256": "32e89938822b2bd25bbcd0455ab31ab1076db22f16c5826957fa82e78a49e630",
+  "selftest": {
+    "expected_fenced_langs": [
+      "python",
+      "bash",
+      "",
+      "js",
+      "",
+      "sql",
+      "text"
+    ],
+    "expected_inline_span_count": 2,
+    "fenced_lang_match": true,
+    "fenced_langs": [
+      "python",
+      "bash",
+      "",
+      "js",
+      "",
+      "sql",
+      "text"
+    ],
+    "four_backtick_swallowed_three_backticks": true,
+    "inline_match": true,
+    "inline_span_count": 2,
+    "pass": true,
+    "unterminated_to_eof": true
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "unterminated_fenced_blocks": 0
+}
