@@ -1,0 +1,27 @@
+# ZSB-B05 fixture/golden/testdata manifest
+# source_base=f6f51dc66ed19dd08b32d64231741a7752e895d3
+# generator=zcode_docs/tools/ZSB-B05/generate.py
+# rules=fixture data = under testdata/fixtures/ component OR *.golden/*_golden/golden_/*fixture*/*testdata* basename, excluding *_test.* / test_*.py source; references are literal-substring matches (uninterpreted)
+# fixture_data columns=path	git_blob	size	sha256	category
+# fixture_data
+internal/xraymodel/ir/testdata/normalize_golden.json	863a4e48bd0041734a0f4f3a0eb5b55e47b6ae8f	855	9fbe8e0c8bd2f58778b9c41aab7951ab107ab542372d44002643e05146d6c82c	golden,testdata
+internal/xraymodel/ir/testdata/normalize_input.json	ced61eca5fa787510283c6629813b9596bea37f6	837	4d2c30cf0936d7dda97718ed5ad87a3a949174a237da8299c3b99a9eccaf2325	testdata
+internal/xraymodel/ir/testdata/validate_golden.json	c8fe3b5b2db2bc521ef84ccbdbec17b8a438e5bd	533	40ee858441b516853ccd22bfc300f3a1d6f48c50e510f8cc7b3669f55ee76382	golden,testdata
+# reference_map
+fixture=normalize_golden.json	reference=docs/pm/PM05/workers/neutral-ir-foundation.md
+fixture=normalize_golden.json	reference=internal/xraymodel/ir/golden_test.go
+fixture=normalize_input.json	reference=docs/pm/PM05/workers/neutral-ir-foundation.md
+fixture=normalize_input.json	reference=internal/xraymodel/ir/golden_test.go
+fixture=validate_golden.json	reference=docs/pm/PM05/workers/neutral-ir-foundation.md
+fixture=validate_golden.json	reference=internal/xraymodel/ir/golden_test.go
+# testdata_token_references
+testdata_token_reference=docs/core/ARCHITECTURE.md
+testdata_token_reference=docs/core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md
+testdata_token_reference=docs/pm/PM05/workers/neutral-ir-foundation.md
+testdata_token_reference=docs/source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md
+testdata_token_reference=internal/xraymodel/ir/golden_test.go
+# summary
+# fixture_data_count=3
+# reference_files_total=2
+# zero_reference_fixtures=0
+# testdata_token_reference_count=5
