@@ -86,3 +86,20 @@ C01-F06 prerequisite. No PM02 product or documentation path was changed.
 - Blockers/debt: existing C00-F05/C22-F01, C05-F02, C14-F02, and C15-F01/F05
   blockers remain unchanged; no new technical debt. No merge, issue close, or
   next Function was started. PM00/Supervisor owns PR merge and lifecycle.
+
+## PM fixed-head acceptance and archive readiness
+
+- PM00 accepted fixed head `67168df3bd9aa75e21073972395d18ff83c6cd4a` as GREEN
+  after a fresh fetch. Local HEAD, the remote task branch, and PR #328 head
+  matched exactly.
+- PM fresh evidence: PR #328 is OPEN, Ready (`draft=false`), CLEAN/mergeable,
+  and unmerged; Issue #320 remains OPEN. `TestBuildRouter` and
+  `TestBuildController` focused commands both PASS; gofmt, `git diff --check`,
+  and exact allowed-path audit PASS. Standards has 0 actionable findings and
+  Spec has 0 findings.
+- This final handoff adds documentation only in the PM00 README and this
+  existing Worker note. Product code and tests are unchanged; the provider
+  chain, blockers, and no-new-debt statement remain as recorded above.
+- Worker lifecycle status: `ready-for-archive`. PM00 owns archiving formal
+  Session `019ffb53-96d0-79f3-b9fb-b01e1157016e`; no merge, Issue close, or
+  next Function was started.
