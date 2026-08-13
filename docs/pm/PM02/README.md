@@ -101,6 +101,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- C01-F09 `NodeRepo.Delete(ctx,nodeID)` 已完成，当前无 Active Worker。Function Issue [#407](https://github.com/wcyws/xui/issues/407)、tracking [#38](https://github.com/wcyws/xui/issues/38)、唯一分支 `pm02/c01-f09-node-repo-delete` 与 Worker Session `019ffbcd-7e0f-70b1-a9fc-7c31fb5177a4` 均保留为历史交付记录；该 Session 已正常完成并由 PM02 归档，精确 terminal 状态为 `notLoaded`。Startup 的 GREEN/active 仅是历史启动验收，不代表当前活动状态。其余 accepted startup identity/access/baseline、冻结范围、产品实现 commit `9aba03b847e5accb66eebefad1c30f747cf88c58`、focused evidence 与 review chronology 见 [`workers/c01-f09-node-repo-delete-407.md`](workers/c01-f09-node-repo-delete-407.md)；唯一 PR [#413](https://github.com/wcyws/xui/pull/413) 的最终权威 delivery head 以 live PR metadata / `git rev-parse` 为准。
+
 - C02-F09 `HandleCreateNode(w,r)` post-merge closeout：accepted product head
   `b94ef966618b9783c168e54566ee0e39851cdf06` 已由 PR
   [#315](https://github.com/wcyws/xui/pull/315) 以 merge commit
