@@ -17,6 +17,6 @@ internal/xraymodel/ir/testdata/normalize_input.json	json	4d2c30cf0936d7dda97718e
 internal/xraymodel/ir/testdata/validate_golden.json	json	40ee858441b516853ccd22bfc300f3a1d6f48c50e510f8cc7b3669f55ee76382	533	ok	object	keys=2
 web/package-lock.json	json	c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88	60806	ok	object	keys=5
 web/package.json	json	fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6	653	ok	object	keys=8
-web/tsconfig.app.json	json	acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16	643	error	None	
+web/tsconfig.app.json	json	acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16	643	error	None
 web/tsconfig.json	json	770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808	119	ok	object	keys=2
-web/tsconfig.node.json	json	4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d	526	error	None	
+web/tsconfig.node.json	json	4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d	526	error	None

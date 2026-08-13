@@ -256,8 +256,11 @@ def main() -> int:
                 cnt = f"docs={e.get('document_count')}"
             else:
                 cnt = ""
-            fh.write("\t".join([e["path"], e["parser"], e["sha256"], str(e["bytes"]),
-                                e["parse_status"], str(e.get("top_level_type")), cnt]) + "\n")
+            # rstrip trailing tabs/spaces so an empty trailing count field
+            # (parse-error / scalar rows) never leaves trailing whitespace.
+            line = "\t".join([e["path"], e["parser"], e["sha256"], str(e["bytes"]),
+                              e["parse_status"], str(e.get("top_level_type")), cnt])
+            fh.write(line.rstrip("\t ") + "\n")
 
     hashes = {}
     for name in ["manifest.json", "summary.json", "manifest.tsv"]:
