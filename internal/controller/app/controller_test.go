@@ -7,9 +7,11 @@ import (
 	"net/http"
 	"path/filepath"
 	"testing"
+	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
+	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	_ "modernc.org/sqlite"
 )
 
@@ -137,9 +139,12 @@ func TestBuildController(t *testing.T) {
 func buildControllerTestDependencies(t *testing.T) (Dependencies, *sql.DB, *buildControllerSPA, *buildControllerServer, *buildControllerScheduler) {
 	t.Helper()
 
-	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "controller.db"))
+	db, err := OpenControllerDB(context.Background(), ControllerConfig{
+		DatabasePath:        filepath.Join(t.TempDir(), "controller.db"),
+		DatabaseBusyTimeout: time.Second,
+	})
 	if err != nil {
-		t.Fatalf("sql.Open() error = %v", err)
+		t.Fatalf("OpenControllerDB() error = %v", err)
 	}
 	t.Cleanup(func() { _ = db.Close() })
 	if _, err := RunControllerMigrations(context.Background(), db); err != nil {
@@ -170,8 +175,9 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.CredentialListReader == nil ||
 		controller.Services.CredentialCreator == nil ||
 		controller.Services.CredentialUpdater == nil ||
-		controller.Services.CredentialDeleter == nil {
-		t.Fatal("Controller.Services has a nil credential seam")
+		controller.Services.CredentialDeleter == nil ||
+		controller.Services.NodeCreator == nil {
+		t.Fatal("Controller.Services has a nil credential or Node seam")
 	}
 	if controller.Services.SPA != deps.SPA {
 		t.Fatal("Controller.Services.SPA is not the injected SPA")
@@ -200,6 +206,42 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 	var credentialID string
 	if err := db.QueryRowContext(ctx, "SELECT id FROM ssh_credentials WHERE name = ?", "initial").Scan(&credentialID); err != nil {
 		t.Fatalf("query created credential ID: %v", err)
+	}
+
+	createdNode, err := controller.Services.NodeCreator.CreateNode(ctx, domainnodes.CreateNodeInput{
+		Alias:      "initial-node",
+		Host:       "initial-node.example",
+		Port:       2222,
+		Credential: credentialID,
+	})
+	if err != nil {
+		t.Fatalf("CreateNode() error = %v", err)
+	}
+	if createdNode.ID == "" || createdNode.Alias != "initial-node" || createdNode.Host != "initial-node.example" || createdNode.SSHPort != 2222 || createdNode.CredentialID != credentialID {
+		t.Fatalf("created node = %#v, want real Node composition fields", createdNode)
+	}
+	if createdNode.CreatedAt.IsZero() || !createdNode.CreatedAt.Equal(createdNode.UpdatedAt) {
+		t.Fatalf("created node timestamps = %#v/%#v, want one repository-owned timestamp", createdNode.CreatedAt, createdNode.UpdatedAt)
+	}
+	var persistedNode struct {
+		Alias        string
+		Host         string
+		SSHPort      int
+		CredentialID string
+	}
+	if err := db.QueryRowContext(ctx, `
+SELECT alias, host, ssh_port, credential_id
+FROM nodes
+WHERE id = ?`, createdNode.ID).Scan(
+		&persistedNode.Alias,
+		&persistedNode.Host,
+		&persistedNode.SSHPort,
+		&persistedNode.CredentialID,
+	); err != nil {
+		t.Fatalf("query created node: %v", err)
+	}
+	if persistedNode.Alias != createdNode.Alias || persistedNode.Host != createdNode.Host || persistedNode.SSHPort != createdNode.SSHPort || persistedNode.CredentialID != createdNode.CredentialID {
+		t.Fatalf("persisted node = %#v, want returned Node fields", persistedNode)
 	}
 	got, err := controller.Services.CredentialReader.GetCredential(ctx, credentialID)
 	if err != nil {
@@ -230,6 +272,9 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		t.Fatalf("updated view = %#v, want updated/password", updated)
 	}
 
+	if _, err := db.ExecContext(ctx, "DELETE FROM nodes WHERE id = ?", createdNode.ID); err != nil {
+		t.Fatalf("delete test node: %v", err)
+	}
 	deleted, err := controller.Services.CredentialDeleter.DeleteCredential(ctx, credentialID)
 	if err != nil {
 		t.Fatalf("DeleteCredential() error = %v", err)

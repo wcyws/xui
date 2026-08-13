@@ -10,8 +10,10 @@ import (
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/httpapi"
+	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
+	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 )
 
 const (
@@ -44,9 +46,9 @@ type Dependencies struct {
 	NodePollingScheduler NodePollingScheduler
 }
 
-// Controller retains the five real credential service seams, the caller-owned
-// SPA handler, and the caller-owned server and polling consumer seams. It
-// owns none of their lifecycle.
+// Controller retains the five real credential service seams, the real Node
+// creator, the caller-owned SPA handler, and the caller-owned server and
+// polling consumer seams. It owns none of their lifecycle.
 type Controller struct {
 	Services             httpapi.Services
 	HTTPServer           HTTPServer
@@ -54,8 +56,9 @@ type Controller struct {
 }
 
 // BuildController composes one real credential repository and its five
-// services over the caller-owned, already-migrated database. It opens,
-// migrates, or closes no resource and starts no consumer.
+// services plus the real Node repository and creator over the caller-owned,
+// already-migrated database. It opens, migrates, or closes no resource and
+// starts no consumer.
 func BuildController(deps Dependencies) (*Controller, error) {
 	if dependency, cause := invalidBuildDependency(deps); cause != nil {
 		return nil, buildControllerError(dependency, cause)
@@ -63,12 +66,14 @@ func BuildController(deps Dependencies) (*Controller, error) {
 
 	transactor := storecore.NewTransactor(deps.DB)
 	repository := storecredentials.NewRepository(deps.DB, transactor)
+	nodeRepository := storenodes.NewRepository(deps.DB, transactor)
 	services := httpapi.Services{
 		CredentialReader:     domaincredentials.NewCredentialReader(repository),
 		CredentialListReader: domaincredentials.NewCredentialListReader(repository),
 		CredentialCreator:    domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),
 		CredentialUpdater:    domaincredentials.NewCredentialUpdater(repository, deps.SecretCodec),
 		CredentialDeleter:    domaincredentials.NewCredentialDeleter(repository),
+		NodeCreator:          domainnodes.NewNodeCreator(nodeRepository),
 		SPA:                  deps.SPA,
 	}
 
