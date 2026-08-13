@@ -55,26 +55,31 @@ caller-owned DB/TxRunner 与 persistence；C01-F07 仅用于 close/reopen read p
 GitHub PM issue / Worker issue：tracking [#38](https://github.com/wcyws/xui/issues/38)；
 Worker [#311](https://github.com/wcyws/xui/issues/311)。
 
-PM/Worker 启动证据：
+PM/Worker 启动与 recovery 证据：
 
-- Worker Session `019ffa5c-3693-7061-aacb-e4f83e8fe0b1`，`gpt-5.6-luna` /
-  reasoning `max`，启动时 live `active` 且完全访问；terminal Standards 等待阶段
-  以 `systemError` 结束，当前不再是 Active Worker；
-- worktree `/root/.codex/worktrees/ca75/xui`，唯一分支
-  `pm02/c03-f01-create-node-311`，baseline
-  `d546eda0d19b8821c4e4643a4d93fd67bd71d2da`，fresh `origin/main` 同值；
-- root/uid 0，`HOME=/root`，`CODEX_HOME=/root/.codex`，filesystem
-  unrestricted。
+- 原 Worker Session `019ffa5c-3693-7061-aacb-e4f83e8fe0b1` 在 terminal Standards
+  阶段两次以相同 model-capacity `systemError` 终止；recovery PM 未联系、恢复或验收该
+  Worker。
+- 新正式 recovery Worker Session `019ffa7a-241f-7530-99cf-77ac1afc3f6e`，
+  `gpt-5.6-luna` / reasoning `max`，启动时独立可见、可恢复、live `active` 且完全访问；
+  `uid=0(root)`、`HOME=/root`、`CODEX_HOME=/root/.codex`、danger-full-access /
+  unrestricted filesystem、permission profile disabled、approval never。
+- recovery worktree `/root/.codex/worktrees/1b5d/xui` 启动时 clean detached
+  `HEAD=9777080ce32da3590efa206ed8f45f9f6106b854`；唯一分支
+  `pm02/c03-f01-create-node-311` 的 local/remote/PR head 同值，fresh `origin/main` 为
+  baseline `d546eda0d19b8821c4e4643a4d93fd67bd71d2da`；GitHub auth 为 `wcyws`。
+- recovery Worker 只读 terminal review 结论：fixed product-equivalent head
+  `9777080ce32da3590efa206ed8f45f9f6106b854` 的 Standards `0` concrete actionable
+  findings、Spec `0`；未改文件、未新增 commit、未 push、未重复 product tests。PM 已接受并
+  归档该 Worker，当前无 Active Worker。
 
-当前状态：Worker lifecycle blocker / RED。实现与 focused nodes/store/app tests、gofmt、
-diff/path audit 已 GREEN；首轮 Spec review 的唯一 call-count evidence gap 已在同一 PR 修复，
-terminal Spec re-review PASS。唯一 Draft PR [#312](https://github.com/wcyws/xui/pull/312)
-与 `origin/pm02/c03-f01-create-node-311` 保持 OPEN，clean local/remote/PR head 均为
-`85549b72c62d833952a6e60c6798d4cfdbe94204`。Worker Session 在等待 terminal Standards
-终态时以 `systemError` 结束，exact error 为 `Selected model is at capacity. Please try a
-different model.`；terminal Standards、PM fixed-head acceptance 与 Draft→Ready 尚未完成。
-Supervisor 随后授权的唯一有界同 Session 恢复 turn
-`019ffa74-1639-7a40-a0fc-62d4640812ab` 在约 4.5 秒后再次以完全相同的
-model-capacity `systemError` 失败，从未恢复为 live `active`；该恢复额度已用尽。
-按 lifecycle 规则继续保全现有 branch/worktree，不再恢复、不创建替代 Worker、不合并、
-不转 Ready、不启动相邻 Function。
+PM fixed-head acceptance：完整 diff、调用关系与数据流闭环通过；exact five paths 为本任务
+说明、PM02 README、`create.go`、`create_test.go`、`create_integration_test.go`。
+PM fresh `TestNodeCreator` PASS（`0.010s`），store
+`TestRepositoryCreate|TestRepositoryGet` PASS（`0.044s`），app migration reopen PASS
+（`0.011s`），同范围组合命令 PASS（nodes `0.010s` / store `0.094s` / app `0.015s`）；
+touched Go `gofmt -l` empty、baseline `git diff --check` PASS、allowed-path 与
+local/remote/PR alignment PASS。唯一 PR [#312](https://github.com/wcyws/xui/pull/312)
+现 Ready for Supervisor，保持 OPEN/unmerged；本次只追加 README/Worker note acceptance docs
+sync，最终 delivery head 以 live PR metadata 为准。PM 不 merge、不关闭 Issue、不启动 C02-F09、
+router/process、相邻 Function 或 Zcode。

@@ -101,7 +101,24 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- C03-F01 `CreateNode(input)` 当前为 **Worker lifecycle blocker / RED**，不是 Active Worker。Issue [#311](https://github.com/wcyws/xui/issues/311)、tracking [#38](https://github.com/wcyws/xui/issues/38) 与唯一 Draft PR [#312](https://github.com/wcyws/xui/pull/312) 保持 OPEN；正式 Worker Session `019ffa5c-3693-7061-aacb-e4f83e8fe0b1`（`gpt-5.6-luna` / `max`）在 terminal Standards 等待阶段以 `systemError` 结束，exact error 为 `Selected model is at capacity. Please try a different model.`。Supervisor 授权的唯一有界同 Session 恢复 turn `019ffa74-1639-7a40-a0fc-62d4640812ab` 在约 4.5 秒后再次以相同 error 失败，从未恢复为 live `active`；恢复额度已用尽且不得再次尝试。唯一分支 `pm02/c03-f01-create-node-311` 与 worktree `/root/.codex/worktrees/ca75/xui` 已保全且 clean；恢复失败前 local/remote/PR head 均为 blocker-sync `f9a2cb420f994ee58a57fe804ef8d37520bbc5f6`，baseline 为 `d546eda0d19b8821c4e4643a4d93fd67bd71d2da`。实现、focused nodes/store/app 组合、gofmt、diff/path audit 与 terminal Spec re-review 已 GREEN；此前唯一 call-count evidence finding 已在同一 PR 修复。terminal Standards 终态、PM fixed-head acceptance 与 Draft→Ready 尚未完成；不得据现有代码/PR/worktree反向宣称 Role Active，不创建替代 Worker，不启动相邻 Function。
+- C03-F01 `CreateNode(input)` 已完成 PM recovery fixed-head acceptance，Ready for
+  Supervisor。Issue [#311](https://github.com/wcyws/xui/issues/311)、tracking
+  [#38](https://github.com/wcyws/xui/issues/38) 与唯一 PR
+  [#312](https://github.com/wcyws/xui/pull/312) 保持 OPEN/unmerged；fixed
+  product-equivalent head `9777080ce32da3590efa206ed8f45f9f6106b854` 的 terminal
+  Standards `0` / Spec `0`。正式 recovery Worker Session
+  `019ffa7a-241f-7530-99cf-77ac1afc3f6e`（`gpt-5.6-luna` / `max`）在独立
+  worktree `/root/.codex/worktrees/1b5d/xui` 以完全访问启动并由 PM 验收，完成只读
+  terminal review 后未改文件、未新增 commit、未 push，现已归档且不再 Active；旧 Worker
+  `019ffa5c-3693-7061-aacb-e4f83e8fe0b1` 未被联系、恢复或验收。PM fresh acceptance：
+  `TestNodeCreator`、store `TestRepositoryCreate|TestRepositoryGet`、app migration reopen
+  focused commands 与同范围组合命令均 PASS；touched Go `gofmt -l` empty，baseline
+  `git diff --check` PASS，exact five allowed paths PASS，local/remote/PR head alignment
+  PASS。实现链保持 `CreateNodeInput -> validate -> one opaque ID -> exactly one C01-F06
+  Create -> exact returned Node -> safe NODE_CREATED`；不包含 C02-F09、router/process、
+  SSH/deploy/probe/snapshot、相邻 CRUD、shared ID、store/schema/migration/app 或 Zcode。
+  本次仅再追加 README/Worker note 的 PM acceptance docs sync；最终 delivery head 以 live PR
+  metadata 为准，PM 不 merge、不关闭 Issue、不启动相邻 Function。
 
 - C01-F07 `NodeRepo.Get(ctx,nodeID)` 已完成：Function Issue
   [#190](https://github.com/wcyws/xui/issues/190) 已关闭，产品 PR
