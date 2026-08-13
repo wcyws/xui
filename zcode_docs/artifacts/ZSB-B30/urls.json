@@ -1,0 +1,2333 @@
+[
+  {
+    "col": 114,
+    "host": "pkg.go.dev",
+    "kind": "link",
+    "line": 17,
+    "raw": "https://pkg.go.dev/database/sql",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md"
+  },
+  {
+    "col": 166,
+    "host": "pkg.go.dev",
+    "kind": "link",
+    "line": 17,
+    "raw": "https://pkg.go.dev/modernc.org/sqlite@v1.54.0",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md"
+  },
+  {
+    "col": 122,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+  },
+  {
+    "col": 183,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/128",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+  },
+  {
+    "col": 156,
+    "host": "www.sqlite.org",
+    "kind": "link",
+    "line": 9,
+    "raw": "https://www.sqlite.org/foreignkeys.html#fk_enable",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "link",
+    "line": 111,
+    "raw": "https://github.com/wcyws/xui/issues/128",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+  },
+  {
+    "col": 17,
+    "host": "github.com",
+    "kind": "link",
+    "line": 112,
+    "raw": "https://github.com/wcyws/xui/pull/129",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+  },
+  {
+    "col": 124,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+  },
+  {
+    "col": 185,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/120",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "link",
+    "line": 87,
+    "raw": "https://github.com/wcyws/xui/issues/120",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+  },
+  {
+    "col": 17,
+    "host": "github.com",
+    "kind": "link",
+    "line": 88,
+    "raw": "https://github.com/wcyws/xui/pull/121",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+  },
+  {
+    "col": 161,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38#issuecomment-5230760645",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+  },
+  {
+    "col": 246,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/104",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "link",
+    "line": 82,
+    "raw": "https://github.com/wcyws/xui/issues/104",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+  },
+  {
+    "col": 17,
+    "host": "github.com",
+    "kind": "link",
+    "line": 83,
+    "raw": "https://github.com/wcyws/xui/pull/105",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+  },
+  {
+    "col": 124,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38#issuecomment-5231154692",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+  },
+  {
+    "col": 209,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/115",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "link",
+    "line": 89,
+    "raw": "https://github.com/wcyws/xui/issues/115",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+  },
+  {
+    "col": 17,
+    "host": "github.com",
+    "kind": "link",
+    "line": 90,
+    "raw": "https://github.com/wcyws/xui/pull/116",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 78,
+    "raw": "https://github.com/wcyws/xui/pull/96",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md"
+  },
+  {
+    "col": 9,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/169",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md"
+  },
+  {
+    "col": 65,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/pull/170",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md"
+  },
+  {
+    "col": 10,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/181",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md"
+  },
+  {
+    "col": 0,
+    "host": "pkg.go.dev",
+    "kind": "link",
+    "line": 15,
+    "raw": "https://pkg.go.dev/golang.org/x/crypto/ssh",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md"
+  },
+  {
+    "col": 10,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/188",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/pull/189",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md"
+  },
+  {
+    "col": 10,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/176",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md"
+  },
+  {
+    "col": 282,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/145",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "col": 341,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "col": 49,
+    "host": "github.com",
+    "kind": "link",
+    "line": 11,
+    "raw": "https://github.com/wcyws/xui/pull/151",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "col": 17,
+    "host": "github.com",
+    "kind": "link",
+    "line": 71,
+    "raw": "https://github.com/wcyws/xui/issues/150",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 72,
+    "raw": "https://github.com/wcyws/xui/pull/151",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "link",
+    "line": 64,
+    "raw": "https://github.com/wcyws/xui/issues/159",
+    "scheme": "https",
+    "source": "core/REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md"
+  },
+  {
+    "col": 70,
+    "host": "github.com",
+    "kind": "link",
+    "line": 102,
+    "raw": "https://github.com/wcyws/xui/pull/142",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 200,
+    "host": "github.com",
+    "kind": "link",
+    "line": 102,
+    "raw": "https://github.com/wcyws/xui/issues/140",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 64,
+    "host": "github.com",
+    "kind": "link",
+    "line": 107,
+    "raw": "https://github.com/wcyws/xui/pull/134",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 165,
+    "host": "github.com",
+    "kind": "link",
+    "line": 107,
+    "raw": "https://github.com/wcyws/xui/issues/130",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 132,
+    "host": "github.com",
+    "kind": "link",
+    "line": 108,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 117,
+    "host": "github.com",
+    "kind": "link",
+    "line": 119,
+    "raw": "https://github.com/wcyws/xui/pull/166",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 234,
+    "host": "github.com",
+    "kind": "link",
+    "line": 119,
+    "raw": "https://github.com/wcyws/xui/issues/165",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 164,
+    "host": "github.com",
+    "kind": "link",
+    "line": 133,
+    "raw": "https://github.com/wcyws/xui/pull/173",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 287,
+    "host": "github.com",
+    "kind": "link",
+    "line": 133,
+    "raw": "https://github.com/wcyws/xui/issues/172",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 237,
+    "host": "github.com",
+    "kind": "link",
+    "line": 140,
+    "raw": "https://github.com/wcyws/xui/pull/328",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 354,
+    "host": "github.com",
+    "kind": "link",
+    "line": 140,
+    "raw": "https://github.com/wcyws/xui/issues/320",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 438,
+    "host": "github.com",
+    "kind": "link",
+    "line": 140,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/README.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/c00-f02-open-controller-db-50.md"
+  },
+  {
+    "col": 76,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/50",
+    "scheme": "https",
+    "source": "pm/PM00/c00-f02-open-controller-db-50.md"
+  },
+  {
+    "col": 131,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/pull/51",
+    "scheme": "https",
+    "source": "pm/PM00/c00-f02-open-controller-db-50.md"
+  },
+  {
+    "col": 35,
+    "host": "github.com",
+    "kind": "link",
+    "line": 18,
+    "raw": "https://github.com/wcyws/xui/pull/51",
+    "scheme": "https",
+    "source": "pm/PM00/c00-f02-open-controller-db-50.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "col": 84,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/130",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "col": 28,
+    "host": "github.com",
+    "kind": "link",
+    "line": 24,
+    "raw": "https://github.com/wcyws/xui/pull/134",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 32,
+    "raw": "https://github.com/wcyws/xui/issues/130#issuecomment-5248211994",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "col": 121,
+    "host": "github.com",
+    "kind": "link",
+    "line": 32,
+    "raw": "https://github.com/wcyws/xui/issues/130#issuecomment-5248213568",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "col": 11,
+    "host": "github.com",
+    "kind": "link",
+    "line": 33,
+    "raw": "https://github.com/wcyws/xui/pull/134",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+  },
+  {
+    "col": 23,
+    "host": "github.com",
+    "kind": "link",
+    "line": 38,
+    "raw": "https://github.com/wcyws/xui/pull/142",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f03-nodes-composition-140.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "col": 80,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/78",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "col": 106,
+    "host": "github.com",
+    "kind": "link",
+    "line": 27,
+    "raw": "https://github.com/wcyws/xui/pull/79",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "col": 238,
+    "host": "github.com",
+    "kind": "link",
+    "line": 27,
+    "raw": "https://github.com/wcyws/xui/pull/79#pullrequestreview-4889655661",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "col": 8,
+    "host": "github.com",
+    "kind": "link",
+    "line": 35,
+    "raw": "https://github.com/wcyws/xui/pull/79",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+  },
+  {
+    "col": 19,
+    "host": "github.com",
+    "kind": "link",
+    "line": 8,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "link",
+    "line": 9,
+    "raw": "https://github.com/wcyws/xui/issues/172",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "col": 6,
+    "host": "github.com",
+    "kind": "link",
+    "line": 39,
+    "raw": "https://github.com/wcyws/xui/pull/173",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "col": 20,
+    "host": "github.com",
+    "kind": "link",
+    "line": 53,
+    "raw": "https://github.com/wcyws/xui/pull/173",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "col": 135,
+    "host": "github.com",
+    "kind": "link",
+    "line": 53,
+    "raw": "https://github.com/wcyws/xui/issues/172",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c00-f04-build-controller-172.md"
+  },
+  {
+    "col": 27,
+    "host": "github.com",
+    "kind": "link",
+    "line": 38,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c01-f01-migrate-45.md"
+  },
+  {
+    "col": 13,
+    "host": "github.com",
+    "kind": "link",
+    "line": 39,
+    "raw": "https://github.com/wcyws/xui/issues/45",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c01-f01-migrate-45.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 43,
+    "raw": "https://github.com/wcyws/xui/pull/46",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c01-f01-migrate-45.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c01-f02-withtx-52.md"
+  },
+  {
+    "col": 80,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/52",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c01-f02-withtx-52.md"
+  },
+  {
+    "col": 135,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/pull/53",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c01-f02-withtx-52.md"
+  },
+  {
+    "col": 33,
+    "host": "github.com",
+    "kind": "link",
+    "line": 11,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c01-f05-health-48.md"
+  },
+  {
+    "col": 81,
+    "host": "github.com",
+    "kind": "link",
+    "line": 11,
+    "raw": "https://github.com/wcyws/xui/issues/48",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c01-f05-health-48.md"
+  },
+  {
+    "col": 11,
+    "host": "github.com",
+    "kind": "link",
+    "line": 21,
+    "raw": "https://github.com/wcyws/xui/pull/49",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c01-f05-health-48.md"
+  },
+  {
+    "col": 9,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/165",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-build-router-165.md"
+  },
+  {
+    "col": 19,
+    "host": "github.com",
+    "kind": "link",
+    "line": 7,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-build-router-165.md"
+  },
+  {
+    "col": 11,
+    "host": "github.com",
+    "kind": "link",
+    "line": 58,
+    "raw": "https://github.com/wcyws/xui/pull/166",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-build-router-165.md"
+  },
+  {
+    "col": 186,
+    "host": "github.com",
+    "kind": "link",
+    "line": 58,
+    "raw": "https://github.com/wcyws/xui/issues/165",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-build-router-165.md"
+  },
+  {
+    "col": 9,
+    "host": "github.com",
+    "kind": "link",
+    "line": 12,
+    "raw": "https://github.com/wcyws/xui/issues/320",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 13,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "col": 12,
+    "host": "github.com",
+    "kind": "link",
+    "line": 74,
+    "raw": "https://github.com/wcyws/xui/pull/328",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "col": 28,
+    "host": "github.com",
+    "kind": "link",
+    "line": 111,
+    "raw": "https://github.com/wcyws/xui/pull/328",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 113,
+    "raw": "https://github.com/wcyws/xui/issues/320",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "col": 11,
+    "host": "github.com",
+    "kind": "link",
+    "line": 114,
+    "raw": "https://github.com/wcyws/xui/issues/17",
+    "scheme": "https",
+    "source": "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+  },
+  {
+    "col": 143,
+    "host": "github.com",
+    "kind": "link",
+    "line": 98,
+    "raw": "https://github.com/wcyws/xui/pull/70",
+    "scheme": "https",
+    "source": "pm/PM01/README.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 7,
+    "raw": "https://github.com/wcyws/xui/issues/69",
+    "scheme": "https",
+    "source": "pm/PM01/workers/n00-f01-init-node-contract.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 8,
+    "raw": "https://github.com/wcyws/xui/issues/21",
+    "scheme": "https",
+    "source": "pm/PM01/workers/n00-f01-init-node-contract.md"
+  },
+  {
+    "col": 12,
+    "host": "github.com",
+    "kind": "link",
+    "line": 117,
+    "raw": "https://github.com/wcyws/xui/pull/70",
+    "scheme": "https",
+    "source": "pm/PM01/workers/n00-f01-init-node-contract.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 38,
+    "raw": "https://github.com/wcyws/xui/pull/62",
+    "scheme": "https",
+    "source": "pm/PM01/workers/n03-f01-root-portable-test.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 7,
+    "raw": "https://github.com/wcyws/xui/issues/66",
+    "scheme": "https",
+    "source": "pm/PM01/workers/n03-f05-set-meta.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 8,
+    "raw": "https://github.com/wcyws/xui/issues/21",
+    "scheme": "https",
+    "source": "pm/PM01/workers/n03-f05-set-meta.md"
+  },
+  {
+    "col": 11,
+    "host": "github.com",
+    "kind": "link",
+    "line": 9,
+    "raw": "https://github.com/wcyws/xui/pull/67",
+    "scheme": "https",
+    "source": "pm/PM01/workers/n03-f05-set-meta.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 106,
+    "raw": "https://github.com/wcyws/xui/pull/315",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 108,
+    "raw": "https://github.com/wcyws/xui/issues/314",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 109,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 42,
+    "host": "github.com",
+    "kind": "link",
+    "line": 126,
+    "raw": "https://github.com/wcyws/xui/issues/311",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 11,
+    "host": "github.com",
+    "kind": "link",
+    "line": 128,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 129,
+    "raw": "https://github.com/wcyws/xui/pull/312",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 169,
+    "raw": "https://github.com/wcyws/xui/issues/190",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 170,
+    "raw": "https://github.com/wcyws/xui/pull/191",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 34,
+    "host": "github.com",
+    "kind": "link",
+    "line": 189,
+    "raw": "https://github.com/wcyws/xui/issues/188",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 65,
+    "host": "github.com",
+    "kind": "link",
+    "line": 196,
+    "raw": "https://github.com/wcyws/xui/pull/179",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 266,
+    "host": "github.com",
+    "kind": "link",
+    "line": 196,
+    "raw": "https://github.com/wcyws/xui/issues/178",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 342,
+    "host": "github.com",
+    "kind": "link",
+    "line": 196,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 38,
+    "host": "github.com",
+    "kind": "link",
+    "line": 197,
+    "raw": "https://github.com/wcyws/xui/issues/145",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 109,
+    "host": "github.com",
+    "kind": "link",
+    "line": 197,
+    "raw": "https://github.com/wcyws/xui/pull/152",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 48,
+    "host": "github.com",
+    "kind": "link",
+    "line": 198,
+    "raw": "https://github.com/wcyws/xui/pull/162",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 230,
+    "host": "github.com",
+    "kind": "link",
+    "line": 198,
+    "raw": "https://github.com/wcyws/xui/issues/161",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 35,
+    "host": "github.com",
+    "kind": "link",
+    "line": 200,
+    "raw": "https://github.com/wcyws/xui/issues/128",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 70,
+    "host": "github.com",
+    "kind": "link",
+    "line": 201,
+    "raw": "https://github.com/wcyws/xui/pull/134",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 193,
+    "host": "github.com",
+    "kind": "link",
+    "line": 201,
+    "raw": "https://github.com/wcyws/xui/pull/135",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 29,
+    "host": "github.com",
+    "kind": "link",
+    "line": 204,
+    "raw": "https://github.com/wcyws/xui/issues/159",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 60,
+    "host": "github.com",
+    "kind": "link",
+    "line": 205,
+    "raw": "https://github.com/wcyws/xui/pull/126",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 352,
+    "host": "github.com",
+    "kind": "link",
+    "line": 205,
+    "raw": "https://github.com/wcyws/xui/issues/125",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 37,
+    "host": "github.com",
+    "kind": "link",
+    "line": 207,
+    "raw": "https://github.com/wcyws/xui/pull/121",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 510,
+    "host": "github.com",
+    "kind": "link",
+    "line": 207,
+    "raw": "https://github.com/wcyws/xui/issues/120",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 46,
+    "host": "github.com",
+    "kind": "link",
+    "line": 209,
+    "raw": "https://github.com/wcyws/xui/pull/123",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 339,
+    "host": "github.com",
+    "kind": "link",
+    "line": 209,
+    "raw": "https://github.com/wcyws/xui/issues/122",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 17,
+    "host": "github.com",
+    "kind": "link",
+    "line": 211,
+    "raw": "https://github.com/wcyws/xui/pull/118",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 182,
+    "host": "github.com",
+    "kind": "link",
+    "line": 213,
+    "raw": "https://github.com/wcyws/xui/pull/138",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 302,
+    "host": "github.com",
+    "kind": "link",
+    "line": 213,
+    "raw": "https://github.com/wcyws/xui/issues/136",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 214,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 86,
+    "host": "github.com",
+    "kind": "link",
+    "line": 214,
+    "raw": "https://github.com/wcyws/xui/issues/155",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 156,
+    "host": "github.com",
+    "kind": "link",
+    "line": 214,
+    "raw": "https://github.com/wcyws/xui/pull/156",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 30,
+    "host": "github.com",
+    "kind": "link",
+    "line": 215,
+    "raw": "https://github.com/wcyws/xui/issues/159",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 85,
+    "host": "github.com",
+    "kind": "link",
+    "line": 215,
+    "raw": "https://github.com/wcyws/xui/pull/160",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 148,
+    "host": "github.com",
+    "kind": "link",
+    "line": 215,
+    "raw": "https://github.com/wcyws/xui/issues/161",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 209,
+    "host": "github.com",
+    "kind": "link",
+    "line": 215,
+    "raw": "https://github.com/wcyws/xui/pull/162",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 229,
+    "host": "github.com",
+    "kind": "link",
+    "line": 256,
+    "raw": "https://github.com/wcyws/xui/pull/110",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 350,
+    "host": "github.com",
+    "kind": "link",
+    "line": 256,
+    "raw": "https://github.com/wcyws/xui/issues/109",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 102,
+    "host": "github.com",
+    "kind": "link",
+    "line": 260,
+    "raw": "https://github.com/wcyws/xui/pull/152",
+    "scheme": "https",
+    "source": "pm/PM02/README.md"
+  },
+  {
+    "col": 40,
+    "host": "github.com",
+    "kind": "link",
+    "line": 26,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 93,
+    "host": "github.com",
+    "kind": "link",
+    "line": 26,
+    "raw": "https://github.com/wcyws/xui/issues/136",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 153,
+    "host": "github.com",
+    "kind": "link",
+    "line": 26,
+    "raw": "https://github.com/wcyws/xui/issues/128",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 183,
+    "host": "github.com",
+    "kind": "link",
+    "line": 35,
+    "raw": "https://github.com/wcyws/xui/pull/138",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 304,
+    "host": "github.com",
+    "kind": "link",
+    "line": 35,
+    "raw": "https://github.com/wcyws/xui/issues/136",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 53,
+    "raw": "https://github.com/wcyws/xui/pull/138",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 68,
+    "raw": "https://github.com/wcyws/xui/pull/138",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 129,
+    "host": "github.com",
+    "kind": "link",
+    "line": 68,
+    "raw": "https://github.com/wcyws/xui/issues/136",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 193,
+    "host": "github.com",
+    "kind": "link",
+    "line": 68,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 73,
+    "raw": "https://github.com/wcyws/xui/pull/139",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f06-node-repo-create-136.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/190",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f07-node-repo-get-190.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f07-node-repo-get-190.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/178",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f10-node-repo-list-178.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f10-node-repo-list-178.md"
+  },
+  {
+    "col": 22,
+    "host": "github.com",
+    "kind": "link",
+    "line": 101,
+    "raw": "https://github.com/wcyws/xui/pull/179",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f10-node-repo-list-178.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/75",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f57-credential-repo-create-75.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f57-credential-repo-create-75.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 9,
+    "raw": "https://github.com/wcyws/xui/pull/76",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f57-credential-repo-create-75.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/81",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f58-credential-repo-get-81.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f58-credential-repo-get-81.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 9,
+    "raw": "https://github.com/wcyws/xui/pull/82",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f58-credential-repo-get-81.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 6,
+    "raw": "https://github.com/wcyws/xui/issues/112",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f59-credential-repo-update-112.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 7,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f59-credential-repo-update-112.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 11,
+    "raw": "https://github.com/wcyws/xui/pull/113",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f59-credential-repo-update-112.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/94",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f60-list-94.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f60-list-94.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 10,
+    "raw": "https://github.com/wcyws/xui/pull/95",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f60-list-94.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/125",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f61-credential-repo-delete-125.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f61-credential-repo-delete-125.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 14,
+    "raw": "https://github.com/wcyws/xui/pull/126",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f61-credential-repo-delete-125.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/145",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f61-fk-conflict-145.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 6,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f61-fk-conflict-145.md"
+  },
+  {
+    "col": 175,
+    "host": "github.com",
+    "kind": "link",
+    "line": 32,
+    "raw": "https://github.com/wcyws/xui/pull/152",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c01-f61-fk-conflict-145.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 80,
+    "raw": "https://github.com/wcyws/xui/pull/315",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  },
+  {
+    "col": 12,
+    "host": "github.com",
+    "kind": "link",
+    "line": 97,
+    "raw": "https://github.com/wcyws/xui/pull/315",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 99,
+    "raw": "https://github.com/wcyws/xui/issues/314",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 100,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f09-handle-create-node-314.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/101",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f71-list-credentials-101.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f71-list-credentials-101.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 6,
+    "raw": "https://github.com/wcyws/xui/pull/102",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f71-list-credentials-101.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/109",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f72-handle-create-credential-109.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f72-handle-create-credential-109.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 6,
+    "raw": "https://github.com/wcyws/xui/pull/110",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f72-handle-create-credential-109.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/92",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f73-get-credential-92.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f73-get-credential-92.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 6,
+    "raw": "https://github.com/wcyws/xui/pull/93",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f73-get-credential-92.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/122",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f74-update-credential-122.md"
+  },
+  {
+    "col": 78,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f74-update-credential-122.md"
+  },
+  {
+    "col": 12,
+    "host": "github.com",
+    "kind": "link",
+    "line": 13,
+    "raw": "https://github.com/wcyws/xui/pull/123",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f74-update-credential-122.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/161",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  },
+  {
+    "col": 13,
+    "host": "github.com",
+    "kind": "link",
+    "line": 86,
+    "raw": "https://github.com/wcyws/xui/pull/162",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 89,
+    "raw": "https://github.com/wcyws/xui/issues/161",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c02-f75-delete-credential-161.md"
+  },
+  {
+    "col": 23,
+    "host": "github.com",
+    "kind": "link",
+    "line": 37,
+    "raw": "https://github.com/wcyws/xui/issues/311",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "col": 12,
+    "host": "github.com",
+    "kind": "link",
+    "line": 38,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "col": 40,
+    "host": "github.com",
+    "kind": "link",
+    "line": 55,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "col": 7,
+    "host": "github.com",
+    "kind": "link",
+    "line": 56,
+    "raw": "https://github.com/wcyws/xui/issues/311",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "col": 37,
+    "host": "github.com",
+    "kind": "link",
+    "line": 82,
+    "raw": "https://github.com/wcyws/xui/pull/312",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "col": 17,
+    "host": "github.com",
+    "kind": "link",
+    "line": 160,
+    "raw": "https://github.com/wcyws/xui/pull/312",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "col": 0,
+    "host": "github.com",
+    "kind": "link",
+    "line": 163,
+    "raw": "https://github.com/wcyws/xui/issues/311",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "col": 0,
+    "host": "github.com",
+    "kind": "link",
+    "line": 164,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c03-f01-create-node-311.md"
+  },
+  {
+    "col": 58,
+    "host": "github.com",
+    "kind": "link",
+    "line": 3,
+    "raw": "https://github.com/wcyws/xui/issues/106",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "col": 118,
+    "host": "github.com",
+    "kind": "link",
+    "line": 3,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "col": 11,
+    "host": "github.com",
+    "kind": "link",
+    "line": 9,
+    "raw": "https://github.com/wcyws/xui/pull/107",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 31,
+    "raw": "https://github.com/wcyws/xui/pull/107",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "col": 101,
+    "host": "github.com",
+    "kind": "link",
+    "line": 31,
+    "raw": "https://github.com/wcyws/xui/issues/106",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f01-create-credential-106.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/117",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f02-update-credential-117.md"
+  },
+  {
+    "col": 77,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f02-update-credential-117.md"
+  },
+  {
+    "col": 12,
+    "host": "github.com",
+    "kind": "link",
+    "line": 9,
+    "raw": "https://github.com/wcyws/xui/pull/118",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f02-update-credential-117.md"
+  },
+  {
+    "col": 65,
+    "host": "github.com",
+    "kind": "link",
+    "line": 3,
+    "raw": "https://github.com/wcyws/xui/issues/155",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  },
+  {
+    "col": 125,
+    "host": "github.com",
+    "kind": "link",
+    "line": 3,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  },
+  {
+    "col": 71,
+    "host": "github.com",
+    "kind": "link",
+    "line": 25,
+    "raw": "https://github.com/wcyws/xui/pull/156",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  },
+  {
+    "col": 5,
+    "host": "github.com",
+    "kind": "link",
+    "line": 34,
+    "raw": "https://github.com/wcyws/xui/pull/156",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f03-delete-credential-155.md"
+  },
+  {
+    "col": 31,
+    "host": "github.com",
+    "kind": "link",
+    "line": 39,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f04-resolve-auth-84.md"
+  },
+  {
+    "col": 79,
+    "host": "github.com",
+    "kind": "link",
+    "line": 39,
+    "raw": "https://github.com/wcyws/xui/issues/84",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f04-resolve-auth-84.md"
+  },
+  {
+    "col": 8,
+    "host": "github.com",
+    "kind": "bare",
+    "line": 83,
+    "raw": "https://github.com/wcyws/xui/pull/85；当前为",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f04-resolve-auth-84.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/87",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f05-mask-credential-87.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f05-mask-credential-87.md"
+  },
+  {
+    "col": 3,
+    "host": "github.com",
+    "kind": "link",
+    "line": 70,
+    "raw": "https://github.com/wcyws/xui/pull/88",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f05-mask-credential-87.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/89",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f08-get-credential-89.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f08-get-credential-89.md"
+  },
+  {
+    "col": 9,
+    "host": "github.com",
+    "kind": "link",
+    "line": 94,
+    "raw": "https://github.com/wcyws/xui/pull/90",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f08-get-credential-89.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/97",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "col": 14,
+    "host": "github.com",
+    "kind": "link",
+    "line": 5,
+    "raw": "https://github.com/wcyws/xui/issues/38",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "col": 0,
+    "host": "github.com",
+    "kind": "link",
+    "line": 57,
+    "raw": "https://github.com/wcyws/xui/pull/98#discussion_r3743123216",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "col": 9,
+    "host": "github.com",
+    "kind": "link",
+    "line": 114,
+    "raw": "https://github.com/wcyws/xui/pull/98",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "col": 349,
+    "host": "github.com",
+    "kind": "link",
+    "line": 114,
+    "raw": "https://github.com/wcyws/xui/pull/98#discussion_r3743123216",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "col": 451,
+    "host": "github.com",
+    "kind": "link",
+    "line": 114,
+    "raw": "https://github.com/wcyws/xui/pull/98#discussion_r3743141876",
+    "scheme": "https",
+    "source": "pm/PM02/workers/c04-f09-list-credentials-97.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 143,
+    "raw": "https://github.com/wcyws/xui/pull/294",
+    "scheme": "https",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 145,
+    "raw": "https://github.com/wcyws/xui/issues/270",
+    "scheme": "https",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "col": 2,
+    "host": "github.com",
+    "kind": "link",
+    "line": 152,
+    "raw": "https://github.com/wcyws/xui/issues/269",
+    "scheme": "https",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "col": 0,
+    "host": "github.com",
+    "kind": "link",
+    "line": 177,
+    "raw": "https://github.com/wcyws/xui/pull/294",
+    "scheme": "https",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "col": 0,
+    "host": "github.com",
+    "kind": "link",
+    "line": 204,
+    "raw": "https://github.com/wcyws/xui/issues/184",
+    "scheme": "https",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "col": 0,
+    "host": "github.com",
+    "kind": "link",
+    "line": 205,
+    "raw": "https://github.com/wcyws/xui/issues/181",
+    "scheme": "https",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "col": 0,
+    "host": "github.com",
+    "kind": "link",
+    "line": 206,
+    "raw": "https://github.com/wcyws/xui/pull/185",
+    "scheme": "https",
+    "source": "pm/PM03/README.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "link",
+    "line": 6,
+    "raw": "https://github.com/wcyws/xui/issues/184",
+    "scheme": "https",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "col": 28,
+    "host": "github.com",
+    "kind": "link",
+    "line": 7,
+    "raw": "https://github.com/wcyws/xui/issues/181",
+    "scheme": "https",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "col": 6,
+    "host": "github.com",
+    "kind": "link",
+    "line": 25,
+    "raw": "https://github.com/wcyws/xui/pull/185",
+    "scheme": "https",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "link",
+    "line": 79,
+    "raw": "https://github.com/wcyws/xui/pull/185",
+    "scheme": "https",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "col": 0,
+    "host": "github.com",
+    "kind": "link",
+    "line": 89,
+    "raw": "https://github.com/wcyws/xui/pull/186",
+    "scheme": "https",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "col": 23,
+    "host": "github.com",
+    "kind": "link",
+    "line": 111,
+    "raw": "https://github.com/wcyws/xui/pull/185",
+    "scheme": "https",
+    "source": "pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+  },
+  {
+    "col": 15,
+    "host": "github.com",
+    "kind": "link",
+    "line": 3,
+    "raw": "https://github.com/wcyws/xui/issues/269",
+    "scheme": "https",
+    "source": "pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 4,
+    "raw": "https://github.com/wcyws/xui/issues/270",
+    "scheme": "https",
+    "source": "pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 92,
+    "raw": "https://github.com/wcyws/xui/issues/298",
+    "scheme": "https",
+    "source": "pm/PM06/README.md"
+  },
+  {
+    "col": 97,
+    "host": "github.com",
+    "kind": "link",
+    "line": 92,
+    "raw": "https://github.com/wcyws/xui/issues/305",
+    "scheme": "https",
+    "source": "pm/PM06/README.md"
+  },
+  {
+    "col": 11,
+    "host": "github.com",
+    "kind": "link",
+    "line": 101,
+    "raw": "https://github.com/wcyws/xui/pull/306",
+    "scheme": "https",
+    "source": "pm/PM06/README.md"
+  },
+  {
+    "col": 31,
+    "host": "github.com",
+    "kind": "link",
+    "line": 28,
+    "raw": "https://github.com/wcyws/xui/issues/298",
+    "scheme": "https",
+    "source": "pm/PM06/workers/c14-f01-create-transport-299.md"
+  },
+  {
+    "col": 81,
+    "host": "github.com",
+    "kind": "link",
+    "line": 28,
+    "raw": "https://github.com/wcyws/xui/issues/299",
+    "scheme": "https",
+    "source": "pm/PM06/workers/c14-f01-create-transport-299.md"
+  },
+  {
+    "col": 145,
+    "host": "github.com",
+    "kind": "link",
+    "line": 36,
+    "raw": "https://github.com/wcyws/xui/pull/300",
+    "scheme": "https",
+    "source": "pm/PM06/workers/c14-f01-create-transport-299.md"
+  },
+  {
+    "col": 31,
+    "host": "github.com",
+    "kind": "link",
+    "line": 21,
+    "raw": "https://github.com/wcyws/xui/issues/298",
+    "scheme": "https",
+    "source": "pm/PM06/workers/c15-f06-generate-reality-short-id-305.md"
+  },
+  {
+    "col": 81,
+    "host": "github.com",
+    "kind": "link",
+    "line": 21,
+    "raw": "https://github.com/wcyws/xui/issues/305",
+    "scheme": "https",
+    "source": "pm/PM06/workers/c15-f06-generate-reality-short-id-305.md"
+  },
+  {
+    "col": 415,
+    "host": "github.com",
+    "kind": "link",
+    "line": 31,
+    "raw": "https://github.com/wcyws/xui/pull/306",
+    "scheme": "https",
+    "source": "pm/PM06/workers/c15-f06-generate-reality-short-id-305.md"
+  },
+  {
+    "col": 22,
+    "host": "github.com",
+    "kind": "link",
+    "line": 109,
+    "raw": "https://github.com/wcyws/xui/issues/72",
+    "scheme": "https",
+    "source": "pm/PM08/README.md"
+  },
+  {
+    "col": 74,
+    "host": "github.com",
+    "kind": "link",
+    "line": 109,
+    "raw": "https://github.com/wcyws/xui/pull/73",
+    "scheme": "https",
+    "source": "pm/PM08/README.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 6,
+    "raw": "https://github.com/wcyws/xui/issues/41",
+    "scheme": "https",
+    "source": "pm/PM08/workers/N04-F01-test-config.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 7,
+    "raw": "https://github.com/wcyws/xui/issues/42",
+    "scheme": "https",
+    "source": "pm/PM08/workers/N04-F01-test-config.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 6,
+    "raw": "https://github.com/wcyws/xui/issues/41",
+    "scheme": "https",
+    "source": "pm/PM08/workers/n08-f01-inspect-bundle.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 7,
+    "raw": "https://github.com/wcyws/xui/issues/72",
+    "scheme": "https",
+    "source": "pm/PM08/workers/n08-f01-inspect-bundle.md"
+  },
+  {
+    "col": 6,
+    "host": "github.com",
+    "kind": "link",
+    "line": 8,
+    "raw": "https://github.com/wcyws/xui/pull/73",
+    "scheme": "https",
+    "source": "pm/PM08/workers/n08-f01-inspect-bundle.md"
+  },
+  {
+    "col": 21,
+    "host": "github.com",
+    "kind": "link",
+    "line": 6,
+    "raw": "https://github.com/wcyws/xui/issues/41",
+    "scheme": "https",
+    "source": "pm/PM08/workers/n08-f02-validate-bundle-target.md"
+  },
+  {
+    "col": 16,
+    "host": "github.com",
+    "kind": "link",
+    "line": 7,
+    "raw": "https://github.com/wcyws/xui/issues/63",
+    "scheme": "https",
+    "source": "pm/PM08/workers/n08-f02-validate-bundle-target.md"
+  },
+  {
+    "col": 6,
+    "host": "github.com",
+    "kind": "link",
+    "line": 105,
+    "raw": "https://github.com/wcyws/xui/pull/64",
+    "scheme": "https",
+    "source": "pm/PM08/workers/n08-f02-validate-bundle-target.md"
+  },
+  {
+    "col": 31,
+    "host": "xtls.github.io",
+    "kind": "bare",
+    "line": 2094,
+    "raw": "https://xtls.github.io/config/",
+    "scheme": "https",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "bare",
+    "line": 2096,
+    "raw": "https://github.com/XTLS/Xray-core",
+    "scheme": "https",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md"
+  },
+  {
+    "col": 18,
+    "host": "github.com",
+    "kind": "bare",
+    "line": 2097,
+    "raw": "https://github.com/MHSanaei/3x-ui",
+    "scheme": "https",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md"
+  },
+  {
+    "col": 27,
+    "host": "github.com",
+    "kind": "bare",
+    "line": 2098,
+    "raw": "https://github.com/XTLS/Xray-install",
+    "scheme": "https",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md"
+  },
+  {
+    "col": 23,
+    "host": "github.com",
+    "kind": "bare",
+    "line": 2099,
+    "raw": "https://github.com/bin456789/reinstall",
+    "scheme": "https",
+    "source": "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md"
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "file_count": 61,
+    "files": [
+      "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md",
+      "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md",
+      "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md",
+      "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md",
+      "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md",
+      "core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md",
+      "core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md",
+      "core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md",
+      "core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md",
+      "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+      "core/REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md",
+      "pm/PM00/README.md",
+      "pm/PM00/c00-f02-open-controller-db-50.md",
+      "pm/PM00/workers/c00-f02-foreign-keys-correction-130.md",
+      "pm/PM00/workers/c00-f03-nodes-composition-140.md",
+      "pm/PM00/workers/c00-f03-run-controller-migrations-78.md",
+      "pm/PM00/workers/c00-f04-build-controller-172.md",
+      "pm/PM00/workers/c01-f01-migrate-45.md",
+      "pm/PM00/workers/c01-f02-withtx-52.md",
+      "pm/PM00/workers/c01-f05-health-48.md",
+      "pm/PM00/workers/c02-f01-build-router-165.md",
+      "pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+      "pm/PM01/README.md",
+      "pm/PM01/workers/n00-f01-init-node-contract.md",
+      "pm/PM01/workers/n03-f01-root-portable-test.md",
+      "pm/PM01/workers/n03-f05-set-meta.md",
+      "pm/PM02/README.md",
+      "pm/PM02/workers/c01-f06-node-repo-create-136.md",
+      "pm/PM02/workers/c01-f07-node-repo-get-190.md",
+      "pm/PM02/workers/c01-f10-node-repo-list-178.md",
+      "pm/PM02/workers/c01-f57-credential-repo-create-75.md",
+      "pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+      "pm/PM02/workers/c01-f59-credential-repo-update-112.md",
+      "pm/PM02/workers/c01-f60-list-94.md",
+      "pm/PM02/workers/c01-f61-credential-repo-delete-125.md",
+      "pm/PM02/workers/c01-f61-fk-conflict-145.md",
+      "pm/PM02/workers/c02-f09-handle-create-node-314.md",
+      "pm/PM02/workers/c02-f71-list-credentials-101.md",
+      "pm/PM02/workers/c02-f72-handle-create-credential-109.md",
+      "pm/PM02/workers/c02-f73-get-credential-92.md",
+      "pm/PM02/workers/c02-f74-update-credential-122.md",
+      "pm/PM02/workers/c02-f75-delete-credential-161.md",
+      "pm/PM02/workers/c03-f01-create-node-311.md",
+      "pm/PM02/workers/c04-f01-create-credential-106.md",
+      "pm/PM02/workers/c04-f02-update-credential-117.md",
+      "pm/PM02/workers/c04-f03-delete-credential-155.md",
+      "pm/PM02/workers/c04-f04-resolve-auth-84.md",
+      "pm/PM02/workers/c04-f05-mask-credential-87.md",
+      "pm/PM02/workers/c04-f08-get-credential-89.md",
+      "pm/PM02/workers/c04-f09-list-credentials-97.md",
+      "pm/PM03/README.md",
+      "pm/PM03/workers/C05-F01-SSH-DIAL-184.md",
+      "pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md",
+      "pm/PM06/README.md",
+      "pm/PM06/workers/c14-f01-create-transport-299.md",
+      "pm/PM06/workers/c15-f06-generate-reality-short-id-305.md",
+      "pm/PM08/README.md",
+      "pm/PM08/workers/N04-F01-test-config.md",
+      "pm/PM08/workers/n08-f01-inspect-bundle.md",
+      "pm/PM08/workers/n08-f02-validate-bundle-target.md",
+      "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md"
+    ],
+    "host": "github.com",
+    "occurrences": 254,
+    "schemes": [
+      "https"
+    ]
+  },
+  {
+    "file_count": 2,
+    "files": [
+      "core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md",
+      "core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md"
+    ],
+    "host": "pkg.go.dev",
+    "occurrences": 3,
+    "schemes": [
+      "https"
+    ]
+  },
+  {
+    "file_count": 1,
+    "files": [
+      "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+    ],
+    "host": "www.sqlite.org",
+    "occurrences": 1,
+    "schemes": [
+      "https"
+    ]
+  },
+  {
+    "file_count": 1,
+    "files": [
+      "source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md"
+    ],
+    "host": "xtls.github.io",
+    "occurrences": 1,
+    "schemes": [
+      "https"
+    ]
+  }
+]

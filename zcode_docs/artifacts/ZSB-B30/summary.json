@@ -1,0 +1,60 @@
+{
+  "by_kind": {
+    "bare": 6,
+    "link": 253
+  },
+  "by_scheme": {
+    "https": 259
+  },
+  "distinct_hosts": 4,
+  "host_scope": "urlsplit(raw).hostname lowercased; no IDNA/punycode conversion, no DNS or liveness checks",
+  "scanned_md_count": 138,
+  "scanned_md_list_sha256": "32e89938822b2bd25bbcd0455ab31ab1076db22f16c5826957fa82e78a49e630",
+  "selftest": {
+    "example_com_occurrences": 2,
+    "expected_example_com": 2,
+    "expected_kinds": [
+      "autolink",
+      "bare",
+      "bare",
+      "link",
+      "link"
+    ],
+    "expected_record_count": 5,
+    "fenced_code_skipped": true,
+    "inline_code_skipped": true,
+    "kinds": [
+      "autolink",
+      "bare",
+      "bare",
+      "link",
+      "link"
+    ],
+    "kinds_match": true,
+    "mailto_ftp_excluded": true,
+    "pass": true,
+    "record_count": 5,
+    "record_match": true,
+    "trailing_punct_stripped": true
+  },
+  "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+  "top_hosts": [
+    [
+      "github.com",
+      254
+    ],
+    [
+      "pkg.go.dev",
+      3
+    ],
+    [
+      "www.sqlite.org",
+      1
+    ],
+    [
+      "xtls.github.io",
+      1
+    ]
+  ],
+  "url_count": 259
+}
