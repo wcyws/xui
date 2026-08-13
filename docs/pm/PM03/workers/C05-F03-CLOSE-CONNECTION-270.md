@@ -47,3 +47,15 @@ C05-F02 trust/cache publish/Dial/NodeRepo/ResolveAuth/keepalive/health/concurren
 connect_count、credential mapping/event wiring、whole-pool shutdown、production-only insertion API、
 C05-F04、Run、SFTP、bootstrap、shared catalogs 或相邻 PM 路径。
 
+## Implementation evidence
+
+- Added the minimal `ConnectionManager` cache shape under `internal/controller/sshtransport/**`.
+- `CloseConnection` validates exact non-empty/untrimmed Node IDs, atomically evicts under the
+  cache mutex, and calls the existing idempotent `SSHConnection.Close` after unlocking.
+- Same-package tests seed the private cache directly and cover exact target eviction, adjacent
+  Node isolation, missing/repeated/concurrent idempotence, close-error cause with permanent
+  eviction, invalid input, nil manager, and nil cached entry.
+- Verification: `go test -count=1 ./internal/controller/sshtransport` passed; touched Go
+  `gofmt -l` produced no output; `git diff --check` passed.
+- No C05-F02/Dial/publish/trust/health/keepalive/retry/shutdown or production-only insertion API
+  was added.
