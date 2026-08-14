@@ -26,7 +26,7 @@
 
 - Tool: `zcode_docs/tools/ZSB-B07/generate.py`
 - Artifact: `zcode_docs/artifacts/ZSB-B07/file_last_touch_provenance.tsv`
-  - artifact sha256: `da7835b6dde31be89fe15a6d9eb8de8c9f665168250ad6b3`
+  - artifact sha256: `da7835b6dde31be89fe15a6d9eb8de8c9f665168250755ed9e466826550ad6b3`
 
 ## Result facts for source base f6f51dc
 
@@ -53,10 +53,10 @@ output). No host-specific default remains.
     — old failure mode reproduced once, then gone.
   - Run 1: `python3 $REPO/zcode_docs/tools/ZSB-B07/generate.py --repo $REPO --output /tmp/run1.tsv`
     -> `path_count=348 distinct_last_touch_commits=163`,
-    `artifact_sha256=da7835b6dde31be89fe15a6d9eb8de8c9f665168250ad6b3`.
+    `artifact_sha256=da7835b6dde31be89fe15a6d9eb8de8c9f665168250755ed9e466826550ad6b3`.
   - Run 2 (same command, `--output /tmp/run2.tsv`) -> identical stdout.
   - `sha256sum run1.tsv run2.tsv $REPO/zcode_docs/artifacts/ZSB-B07/file_last_touch_provenance.tsv`
-    -> all three `da7835b6dde31be89fe15a6d9eb8de8c9f665168250ad6b3`;
+    -> all three `da7835b6dde31be89fe15a6d9eb8de8c9f665168250755ed9e466826550ad6b3`;
     `cmp` of run1 vs run2 and run1 vs committed artifact: byte-identical.
   - No-args default form also run from `/tmp` (repo derived from script
     location): reproduced the committed artifact byte-identically.
