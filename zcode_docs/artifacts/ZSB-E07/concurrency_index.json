@@ -1,0 +1,500 @@
+{
+  "atomic_calls": [
+    {
+      "call_kind": "method",
+      "callee": "sync/atomic.Uint64.Add",
+      "enclosing": {
+        "kind": "func",
+        "name": "nextTransactorID",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "receiver": ""
+      },
+      "inner_func_lit": null,
+      "operation": "Add",
+      "position": {
+        "column": 43,
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 93
+      },
+      "primitive": "atomic.Uint64",
+      "receiver": {
+        "expr": "ident",
+        "object": "github.com/wcyws/xui/internal/controller/store/core.transactorID",
+        "scope": "package",
+        "type": "sync/atomic.Uint64"
+      }
+    }
+  ],
+  "chan_closes": [
+    {
+      "channel": {
+        "expr": "ident",
+        "object": "stopWatcher",
+        "scope": "local",
+        "type": "chan struct{}"
+      },
+      "deferred": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Dial",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "inner_func_lit": null,
+      "position": {
+        "column": 2,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 149
+      }
+    },
+    {
+      "channel": {
+        "expr": "ident",
+        "object": "stopped",
+        "scope": "local",
+        "type": "chan<- struct{}"
+      },
+      "deferred": true,
+      "enclosing": {
+        "kind": "func",
+        "name": "watchHandshakeContext",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "inner_func_lit": null,
+      "position": {
+        "column": 8,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 292
+      }
+    }
+  ],
+  "chan_makes": [
+    {
+      "capacity": "absent",
+      "chan_type": "chan struct{}",
+      "enclosing": {
+        "kind": "method",
+        "name": "Dial",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "inner_func_lit": null,
+      "position": {
+        "column": 17,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 144
+      }
+    },
+    {
+      "capacity": "absent",
+      "chan_type": "chan struct{}",
+      "enclosing": {
+        "kind": "method",
+        "name": "Dial",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "inner_func_lit": null,
+      "position": {
+        "column": 20,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 145
+      }
+    }
+  ],
+  "chan_receives": [
+    {
+      "channel": {
+        "expr": "ident",
+        "object": "watcherStopped",
+        "scope": "local",
+        "type": "chan struct{}"
+      },
+      "enclosing": {
+        "kind": "method",
+        "name": "Dial",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "form": "statement",
+      "inner_func_lit": null,
+      "position": {
+        "column": 2,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 150
+      }
+    },
+    {
+      "channel": {
+        "expr": "other",
+        "object": null,
+        "scope": "unresolved_expr",
+        "type": "<-chan struct{}"
+      },
+      "enclosing": {
+        "kind": "func",
+        "name": "watchHandshakeContext",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "form": "select_case",
+      "inner_func_lit": null,
+      "position": {
+        "column": 7,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 294
+      }
+    },
+    {
+      "channel": {
+        "expr": "ident",
+        "object": "stop",
+        "scope": "local",
+        "type": "<-chan struct{}"
+      },
+      "enclosing": {
+        "kind": "func",
+        "name": "watchHandshakeContext",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "form": "select_case",
+      "inner_func_lit": null,
+      "position": {
+        "column": 7,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 296
+      }
+    }
+  ],
+  "chan_sends": [],
+  "chan_type_sites": [
+    {
+      "chan_type": "chan struct{}",
+      "context": "make_arg",
+      "direction": "bidir",
+      "enclosing": {
+        "kind": "method",
+        "name": "Dial",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "position": {
+        "column": 22,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 144
+      }
+    },
+    {
+      "chan_type": "chan struct{}",
+      "context": "make_arg",
+      "direction": "bidir",
+      "enclosing": {
+        "kind": "method",
+        "name": "Dial",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "position": {
+        "column": 25,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 145
+      }
+    },
+    {
+      "chan_type": "<-chan struct{}",
+      "context": "param",
+      "direction": "recv_only",
+      "enclosing": {
+        "kind": "func",
+        "name": "watchHandshakeContext",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "position": {
+        "column": 68,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 291
+      }
+    },
+    {
+      "chan_type": "chan<- struct{}",
+      "context": "param",
+      "direction": "send_only",
+      "enclosing": {
+        "kind": "func",
+        "name": "watchHandshakeContext",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "position": {
+        "column": 93,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 291
+      }
+    }
+  ],
+  "goroutines": [
+    {
+      "callee": "github.com/wcyws/xui/internal/controller/sshtransport.watchHandshakeContext",
+      "callee_kind": "function",
+      "enclosing": {
+        "kind": "method",
+        "name": "Dial",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "inner_func_lit": null,
+      "position": {
+        "column": 2,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 146
+      },
+      "recv_type": ""
+    }
+  ],
+  "goroutines_dynamic": [],
+  "meta": {
+    "ast_reconcile": {
+      "chan_close_calls": {
+        "ast": 2,
+        "match": true,
+        "type_resolved": 2
+      },
+      "chan_make_calls": {
+        "ast": 2,
+        "match": true,
+        "type_resolved": 2
+      },
+      "chan_receive_exprs": {
+        "ast": 3,
+        "match": true,
+        "type_resolved": 3
+      },
+      "chan_send_stmts": {
+        "ast": 0,
+        "match": true,
+        "type_resolved": 0
+      },
+      "go_statements": {
+        "ast": 1,
+        "match": true,
+        "type_resolved": 1
+      },
+      "select_cases": {
+        "ast": 2,
+        "match": true,
+        "type_resolved": 2
+      },
+      "select_statements": {
+        "ast": 1,
+        "match": true,
+        "type_resolved": 1
+      }
+    },
+    "counts": {
+      "atomic_call_count": 1,
+      "chan_close_count": 2,
+      "chan_make_count": 2,
+      "chan_receive_count": 3,
+      "chan_send_count": 0,
+      "chan_type_site_count": 4,
+      "go_statement_count": 1,
+      "goroutine_dynamic_count": 0,
+      "goroutine_resolved_count": 1,
+      "select_case_count": 2,
+      "select_statement_count": 1,
+      "sync_call_count": 3
+    },
+    "dynamic_model": "goroutines_dynamic lists every go statement whose callee is dynamic or unresolved to a named object: func_literal, function_variable, method_value, interface_method, function_field, package_var_function, indirect; resolved + dynamic always equals the total go statement count",
+    "exclusions": {
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)",
+      "sidecar": "zcode_docs/",
+      "test_files": "*_test.go",
+      "vendor": "vendor/"
+    },
+    "fact_model": "mechanical navigation facts only: go statements and resolved callees, channel type/make/send/receive/close sites, select statements and cases, and sync WaitGroup/Mutex/RWMutex/Once/Cond plus sync/atomic call sites, each with its enclosing top-level declaration; no race, deadlock, ordering, correctness or performance judgments",
+    "generator": "zcode_docs/tools/ZSB-E07",
+    "go_directive": "1.25.0",
+    "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+    "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+    "module_path": "github.com/wcyws/xui",
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+    "resolution_model": "all resolution is by go/types object identity (Info.Uses for identifiers, Info.Selections for fields/methods, Info.Defs for declarations); goroutine callees that do not resolve to a named function object or a concrete method selection are recorded in goroutines_dynamic with their mechanical callee_kind and never guessed",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "sync_types_indexed": {
+      "sync": [
+        "WaitGroup",
+        "Mutex",
+        "RWMutex",
+        "Once",
+        "Cond"
+      ],
+      "sync/atomic": [
+        "Int32",
+        "Int64",
+        "Uint32",
+        "Uint64",
+        "Uintptr",
+        "Bool",
+        "Pointer",
+        "Value"
+      ]
+    },
+    "task_id": "ZSB-E07"
+  },
+  "selects": [
+    {
+      "case_count": 2,
+      "cases": [
+        {
+          "channel": {
+            "expr": "other",
+            "object": null,
+            "scope": "unresolved_expr",
+            "type": "<-chan struct{}"
+          },
+          "index": 0,
+          "kind": "receive",
+          "position": {
+            "column": 2,
+            "file": "internal/controller/sshtransport/dial.go",
+            "line": 294
+          }
+        },
+        {
+          "channel": {
+            "expr": "ident",
+            "object": "stop",
+            "scope": "local",
+            "type": "<-chan struct{}"
+          },
+          "index": 1,
+          "kind": "receive",
+          "position": {
+            "column": 2,
+            "file": "internal/controller/sshtransport/dial.go",
+            "line": 296
+          }
+        }
+      ],
+      "enclosing": {
+        "kind": "func",
+        "name": "watchHandshakeContext",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "inner_func_lit": null,
+      "position": {
+        "column": 2,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 293
+      }
+    }
+  ],
+  "sync_calls": [
+    {
+      "call_kind": "method",
+      "callee": "sync.Once.Do",
+      "enclosing": {
+        "kind": "method",
+        "name": "Close",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "SSHConnection"
+      },
+      "inner_func_lit": null,
+      "operation": "Do",
+      "position": {
+        "column": 14,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 78
+      },
+      "primitive": "Once",
+      "receiver": {
+        "expr": "selector",
+        "object": "github.com/wcyws/xui/internal/controller/sshtransport.SSHConnection.closeOnce",
+        "scope": "field",
+        "type": "sync.Once"
+      }
+    },
+    {
+      "call_kind": "method",
+      "callee": "sync.Mutex.Lock",
+      "enclosing": {
+        "kind": "method",
+        "name": "CloseConnection",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "ConnectionManager"
+      },
+      "inner_func_lit": null,
+      "operation": "Lock",
+      "position": {
+        "column": 7,
+        "file": "internal/controller/sshtransport/manager.go",
+        "line": 52
+      },
+      "primitive": "Mutex",
+      "receiver": {
+        "expr": "selector",
+        "object": "github.com/wcyws/xui/internal/controller/sshtransport.ConnectionManager.mu",
+        "scope": "field",
+        "type": "sync.Mutex"
+      }
+    },
+    {
+      "call_kind": "method",
+      "callee": "sync.Mutex.Unlock",
+      "enclosing": {
+        "kind": "method",
+        "name": "CloseConnection",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "ConnectionManager"
+      },
+      "inner_func_lit": null,
+      "operation": "Unlock",
+      "position": {
+        "column": 7,
+        "file": "internal/controller/sshtransport/manager.go",
+        "line": 55
+      },
+      "primitive": "Mutex",
+      "receiver": {
+        "expr": "selector",
+        "object": "github.com/wcyws/xui/internal/controller/sshtransport.ConnectionManager.mu",
+        "scope": "field",
+        "type": "sync.Mutex"
+      }
+    }
+  ]
+}
