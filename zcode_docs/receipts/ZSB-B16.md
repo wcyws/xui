@@ -27,7 +27,7 @@ Generator gate (`main.go` `verifyProvenance`):
 
 ## Hashes
 
-- Input `go_files_sha256`: `4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6a8b2f68654b33`
+- Input `go_files_sha256`: `4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6e8b2f68654b33`
 - Artifact `zcode_docs/artifacts/ZSB-B16/log_calls.json` sha256:
   `67dc613638d3f82718f4c7c4aecb112ef85b64dbd36bcbd1016fbb48a734c874`
 
