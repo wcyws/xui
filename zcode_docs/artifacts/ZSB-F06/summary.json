@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "task_id": "ZSB-F06",
+    "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "generator": "zcode_docs/tools/ZSB-F06",
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "inputs": [
+      {
+        "path": "cmd/xnode/bootstrap.go",
+        "sha256": "bf78b9adf3ab6785454b22cc9e6c578c60759da8ebf5107cc4edb6997d4f9bd7"
+      },
+      {
+        "path": "cmd/xnode/version.go",
+        "sha256": "1f5afc212656fdea55e29e26254ec627d400c7ffc1eb82117bfd60032cbe6d0d"
+      },
+      {
+        "path": "go.mod",
+        "sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf"
+      },
+      {
+        "path": "go.sum",
+        "sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076"
+      },
+      {
+        "path": "internal/contracts/bundle/bundle.go",
+        "sha256": "2688b6c78236e9024d542f2523593604173a24c27ab94c28915b645e7dafce08"
+      },
+      {
+        "path": "internal/contracts/bundle/doc.go",
+        "sha256": "8e984344b9b455e9ab031a3b177262da5f9f7425b4a6d10769114587bf3b0e77"
+      },
+      {
+        "path": "internal/contracts/errors/doc.go",
+        "sha256": "d3755f7e81f7662caf8370101fd4add9374e4f7e8ba12956c1741810cef254b0"
+      },
+      {
+        "path": "internal/contracts/errors/errors.go",
+        "sha256": "f93f830373c69e19c3ad135e9666896ad4765937f8a3e60e21003b6f968bbf20"
+      },
+      {
+        "path": "internal/contracts/result/doc.go",
+        "sha256": "790aa95ebb460ef2eab826eacafbffcd8ebcdab2852a3fae6be6ff71f5d29a94"
+      },
+      {
+        "path": "internal/contracts/result/result.go",
+        "sha256": "f37e918dea20281c576ca5dae352615550546636c370f7eff272329a0ac97225"
+      },
+      {
+        "path": "internal/controller/app/controller.go",
+        "sha256": "55dadc9f0b70f4ee35a3bfe91883429f1b7e75efbcfb50231fc10f3ebd85dc7f"
+      },
+      {
+        "path": "internal/controller/app/database.go",
+        "sha256": "88115e8808d0a9db691fd30179e57b65c84750a11c7e850e9a054d6427aee8ce"
+      },
+      {
+        "path": "internal/controller/app/migrations.go",
+        "sha256": "d73755e4c3db7e581aca8d9f432132c7a1ea2c7c26797ec41ca6d736b0cbc0cf"
+      },
+      {
+        "path": "internal/controller/credentials/codec.go",
+        "sha256": "451e03a4d20dc0ad3849db02e4833e21a3296646289d1cc317dc6b23c737316b"
+      },
+      {
+        "path": "internal/controller/credentials/create.go",
+        "sha256": "fbc9284af512b2ac2646f259e69924c2ed1c74dfe743a181893dc2835a80632d"
+      },
+      {
+        "path": "internal/controller/credentials/delete.go",
+        "sha256": "d7d9fdbe40d0b8338042c3a87b7abac38a2b9c25bbb32f7a9b158090fe78e2e7"
+      },
+      {
+        "path": "internal/controller/credentials/doc.go",
+        "sha256": "848532b7a477d1e99a10dce26f635dd623b5c72e3760e8314815e37e36b78f13"
+      },
+      {
+        "path": "internal/controller/credentials/list.go",
+        "sha256": "1eeffa8f385f1069ad3bcefa48ebd148f05908bdbb50120ee91863ccf27d2781"
+      },
+      {
+        "path": "internal/controller/credentials/nil_like.go",
+        "sha256": "a1caca19a1ba6abf7aa91e09e03c88d4673d5ef4636517470ac934e050560431"
+      },
+      {
+        "path": "internal/controller/credentials/reader.go",
+        "sha256": "b44e4be2cbe7edda4b33a2a1fface108c47d3020ae5a9663a436e25237ddc614"
+      },
+      {
+        "path": "internal/controller/credentials/resolve_auth.go",
+        "sha256": "fac23b863caef4254eea4bc07985d7ffde7c9371cb5d3c7f3b35597250553e12"
+      },
+      {
+        "path": "internal/controller/credentials/types.go",
+        "sha256": "af40e82127864378f1c4ac6f8a4201494e43c13bb77764d9f156f6f40966882b"
+      },
+      {
+        "path": "internal/controller/credentials/update.go",
+        "sha256": "285f7beb8d4dd42cf3490be090b7664c472fcfd3c93a98de2bc284584b338102"
+      },
+      {
+        "path": "internal/controller/credentials/view.go",
+        "sha256": "e40cece61c01cd060d20c167a5ba8af86bb4d6c5d5e822c58a27d341aac4b692"
+      },
+      {
+        "path": "internal/controller/httpapi/common/decode.go",
+        "sha256": "a403ef1f3a1262fd6db6f57ab57075cd8c0bba834166fa716ce6eba1535a67e1"
+      },
+      {
+        "path": "internal/controller/httpapi/common/doc.go",
+        "sha256": "0f293c46d805fb70f3f56f82ba19d36cbe29f12b81b9ab031c2954267d101a2e"
+      },
+      {
+        "path": "internal/controller/httpapi/common/error.go",
+        "sha256": "ad7649058fa5072ee3b70195717892398b91c4a9fa72ce6219969cf5059a077e"
+      },
+      {
+        "path": "internal/controller/httpapi/common/map.go",
+        "sha256": "fc30ee05509f0f53284c685a59615b0767986f4090feffe844a5b302de2071ca"
+      },
+      {
+        "path": "internal/controller/httpapi/common/request_id.go",
+        "sha256": "08dbc8f75f6967c57ef501f4da7155de945876559484ef7846f5e84d3fa55fc1"
+      },
+      {
+        "path": "internal/controller/httpapi/common/response.go",
+        "sha256": "fba8241160137ad14a88ddf65e9c0441eab04145073b9938f718e54f1e7bb126"
+      },
+      {
+        "path": "internal/controller/httpapi/credentials/handler.go",
+        "sha256": "a216fd6b3286ea8892df44162d3fcb0ab6c9bb88b2a4c1a6169972ba76b10705"
+      },
+      {
+        "path": "internal/controller/httpapi/nodes/handler.go",
+        "sha256": "28456aa5bfbfc610414346563fbdf23a90fce1efb64555038a80a1cd39a25e89"
+      },
+      {
+        "path": "internal/controller/httpapi/router.go",
+        "sha256": "76ccd0e94c2aae477bad0d7a9404ac85837ff5c0e1214ce39ff3165db68d1e95"
+      },
+      {
+        "path": "internal/controller/nodes/create.go",
+        "sha256": "020831057f0d58782ea431e99dc7ce65b22deb0986952d3ab0f84b705ef47803"
+      },
+      {
+        "path": "internal/controller/nodes/types.go",
+        "sha256": "e4ecba7041327c50a01acb44ece9d6f6ea3efc275dd1cb27db95572aa4bcb1f1"
+      },
+      {
+        "path": "internal/controller/sshtransport/dial.go",
+        "sha256": "6ffe964fd3ae03905913a8e8bebc1df647fe03e3cd9daaeacea3e87bcbad3be3"
+      },
+      {
+        "path": "internal/controller/sshtransport/manager.go",
+        "sha256": "2bebec1a8dea2ca768db7af2ed456be2cd9d6ef101bca11e61951c93720004b8"
+      },
+      {
+        "path": "internal/controller/store/core/doc.go",
+        "sha256": "8fbfbdfc350fd0f15de0b92410e9e97374a7ba2592af86fc7811586c0f366fc5"
+      },
+      {
+        "path": "internal/controller/store/core/health.go",
+        "sha256": "3dedac41d454346eb52b4b4ec2c753bb81f69d287b9e93ad1702c2a611bd02b9"
+      },
+      {
+        "path": "internal/controller/store/core/migrate.go",
+        "sha256": "2fd8cedeb0246bf8efd8642b97a4141bb227fba0d428851c8c53ad27370781b1"
+      },
+      {
+        "path": "internal/controller/store/core/transactor.go",
+        "sha256": "71b76074b5de23ff3c8154ef5aacdd6a18a3570fb074cbb7315b05f314dc491d"
+      },
+      {
+        "path": "internal/controller/store/credentials/delete.go",
+        "sha256": "fef412672d876ec8adfb4ccd0250e7d9b6fa1a0dfda3c9fe90476f280c131f1f"
+      },
+      {
+        "path": "internal/controller/store/credentials/get.go",
+        "sha256": "8fdd43401d8fe078fa4634aaf52f5a740886b1b7126d7fabc85b288ac085a95d"
+      },
+      {
+        "path": "internal/controller/store/credentials/list.go",
+        "sha256": "1a6b1d4e1e71d800dcc9cc3498702282cc1f032ccb4a70fb0d107c836a058461"
+      },
+      {
+        "path": "internal/controller/store/credentials/repository.go",
+        "sha256": "c6ae3117ecd1367a7913f20a901a34a3af83d3fcab33f6a928caf7596bdd5f69"
+      },
+      {
+        "path": "internal/controller/store/credentials/update.go",
+        "sha256": "06cf2cc429d03381f306dc63e2c29eaa49fb99505de14e49932ab34c7d744460"
+      },
+      {
+        "path": "internal/controller/store/nodes/delete.go",
+        "sha256": "4b6ee311998f9954f7506990264acaaa340218b0c7501ff7ad211544d8d4e713"
+      },
+      {
+        "path": "internal/controller/store/nodes/get.go",
+        "sha256": "77205f6cc39479539cbba26c74678d35f2be211cde599e759b13de9190a9e109"
+      },
+      {
+        "path": "internal/controller/store/nodes/list.go",
+        "sha256": "ec959ac8105731b4d76045a7001a71b7289f67a5581d3a8d4d9d9ebd21812bbb"
+      },
+      {
+        "path": "internal/controller/store/nodes/repository.go",
+        "sha256": "7978b4fb6b3af5ff9e9e49cc2d75e8a90fb6fd3abc57664826efa5d74d346969"
+      },
+      {
+        "path": "internal/node/deploy/bundle_target.go",
+        "sha256": "7b81dbb84df1a0f48a99bc9b9805859cb9a4477732977a24c898e55f38dc3527"
+      },
+      {
+        "path": "internal/node/deploy/inspect_bundle.go",
+        "sha256": "21fa5304bcd7ce8babb567dd2bb7edfee914be7a2cac577de4a27d595571ecef"
+      },
+      {
+        "path": "internal/node/install/agent_install.go",
+        "sha256": "fe5538d89c5c89ea3cabb21262d7fedd820a295fe81a0af2fe169920f5792c2b"
+      },
+      {
+        "path": "internal/node/install/bootstrap.go",
+        "sha256": "5606a1b58649e131e1a35131c0fac2531f989b784ba28b2ca92d2a6f22bbb167"
+      },
+      {
+        "path": "internal/node/install/directories.go",
+        "sha256": "a213cb1e02dfcacfd0cc53797ebc9143a67c2eb7e95240a415c139d5bd5c4f4a"
+      },
+      {
+        "path": "internal/node/install/doc.go",
+        "sha256": "9e15b5cc7f5e8999aa1b7c2c9aa0ac6578c8659cc421d130d42c3b47cd5bce3f"
+      },
+      {
+        "path": "internal/node/install/environment.go",
+        "sha256": "5928b8486e93a407b08399306d7ad9b3becaf54d99a98cb73c3ab989427a4b41"
+      },
+      {
+        "path": "internal/node/install/errors.go",
+        "sha256": "5431e19264ed46c7608841ec65b45d1227c6d01fba5cd89ea89ab37255fcbc97"
+      },
+      {
+        "path": "internal/node/install/fs.go",
+        "sha256": "7bdc8447cf0d32fe4f2f5876a0a63527c0d7306eacec5d005027b4efa7320ea5"
+      },
+      {
+        "path": "internal/node/install/layout.go",
+        "sha256": "5f354194e8bb47daca86d553566b0162018d7133ea2a83cdccaadd17424c98bf"
+      },
+      {
+        "path": "internal/node/install/runner.go",
+        "sha256": "ee56f24b1f40c564aff9bc10d42b0a55b8bbc5cd6a0f166c041da4d012a0cefa"
+      },
+      {
+        "path": "internal/node/install/templates.go",
+        "sha256": "aec00d61ebaf1912a8a3ab8ba5efd9ac9c374f32697c0fbbe7519e3c9880e99e"
+      },
+      {
+        "path": "internal/node/install/types.go",
+        "sha256": "5f880dcd218fe864341229986385d34e2f1622b6688c9a7c9147d10c6dc420c2"
+      },
+      {
+        "path": "internal/node/install/units.go",
+        "sha256": "740bea9d7427c24fdcdcf1177fb4223030dcddffde5082371297bffc3c4b5808"
+      },
+      {
+        "path": "internal/node/install/upgrade.go",
+        "sha256": "b632aeb9aac6d2b8618bef30a74145401c9dbe70b58047bb856be9131782f1da"
+      },
+      {
+        "path": "internal/node/state/core/meta.go",
+        "sha256": "4e2ec7a99bfe9811c573324ca2debed79f993dee5a58937968b10f8bc557b726"
+      },
+      {
+        "path": "internal/node/state/core/migrate.go",
+        "sha256": "059fde13e642d0c8b5c25f08df1f4ad605afa226e58b2e944d1c24507e04539f"
+      },
+      {
+        "path": "internal/node/state/core/state.go",
+        "sha256": "8e41f68d96fc0eec5311bdfa013405190facbc7563a92256e070bf6a5b3ff5c1"
+      },
+      {
+        "path": "internal/node/xray/test_config.go",
+        "sha256": "ba5a1dc49ffed9b0914fd3cd569f11be050e7d8a73f57b90d8d1bd7ed7572dd1"
+      },
+      {
+        "path": "internal/xraymodel/ir/doc.go",
+        "sha256": "64c7a23a36288c5bbe344b2a66865775fa43c325f98854b797c07b6c1b2c4d44"
+      },
+      {
+        "path": "internal/xraymodel/ir/errors.go",
+        "sha256": "95480eb0583b29c4aedfa47301c19feafec4f05e6fd7d0c7394231bfd0dcb4cb"
+      },
+      {
+        "path": "internal/xraymodel/ir/fingerprint.go",
+        "sha256": "2ffa0efd16b4fe6b50cbc57065cb93cba989e991b707653000b5d6a05fcb1f27"
+      },
+      {
+        "path": "internal/xraymodel/ir/normalize.go",
+        "sha256": "bd55f7da4b306c6a05798dd8ac04227df12e5892d49a74525843b51063db4091"
+      },
+      {
+        "path": "internal/xraymodel/ir/resolve.go",
+        "sha256": "b72939432113fa854b55072e6e21307de07e4238a16886077fc64ac50a5cbdc3"
+      },
+      {
+        "path": "internal/xraymodel/ir/types.go",
+        "sha256": "c32c49c87d7c880d29f7243f4e0ca5472f660afad8aae2421b0719898fa7184f"
+      },
+      {
+        "path": "internal/xraymodel/ir/util.go",
+        "sha256": "1dcd04879b89fd83828d590693a09e9d29099c5fc0d1a62abb2f1a5b64bb710a"
+      },
+      {
+        "path": "internal/xraymodel/ir/validate.go",
+        "sha256": "84451e0274ed69a8df2943c5e2e8a179d268adfa0a61deb9e47a30f1cbfcae71"
+      },
+      {
+        "path": "internal/xraymodel/security/reality_short_id.go",
+        "sha256": "002cdfa0a5b4a75468292809deb947d957074e9a5d135c09f66be5cc78b386e6"
+      },
+      {
+        "path": "internal/xraymodel/transport/transport.go",
+        "sha256": "c00fa475cdebdcc3c5ee0ce52054b108681663b2c32ca17aa6f7bbbf2ab0df0c"
+      },
+      {
+        "path": "internal/xraymodel/transport/validation.go",
+        "sha256": "42dcf4bbe158e68267b03bad584914168648c277b51b6dd6ed99a52c605caa18"
+      },
+      {
+        "path": "migrations/controller/core/doc.go",
+        "sha256": "3c4ed3371cb12da22af82ed964f7b1752ca77cf591fd6daa0686b16ba56c8215"
+      },
+      {
+        "path": "migrations/controller/core/metadata.go",
+        "sha256": "6a538177c6279f1bd5d907aee84ffc56e674ed44312434747657cdca4a313dcf"
+      },
+      {
+        "path": "migrations/controller/credentials/migrations.go",
+        "sha256": "8d3f3c25ec2e3cc267fe026eb946c6f54794f640bf9e24dd71f46b05cf6a53a7"
+      },
+      {
+        "path": "migrations/controller/nodes/migrations.go",
+        "sha256": "959bc6d943aa947e91365ddf5bfedc018331a586740efc436401b774cb5cefab"
+      },
+      {
+        "path": "migrations/node/core/metadata.go",
+        "sha256": "67f21a6fb05221c0f769b429fb3fe6bdef27347e3296ddcc97cb588fdfc40aea"
+      }
+    ],
+    "declaration_model": "production function/method declarations (top-level FuncDecl): package-level funcs and concrete methods declared with a receiver, exported AND unexported (complete production catalog). Interface methods are part of their interface type declaration and are NOT indexed as callable declarations (same convention as ZSB-E01/ZSB-C01). Blank declarations 'func _' are not callables and are excluded by documented rule (counted in counts.blank_func_decls_excluded).",
+    "canonical_key": "single string: <package_path>.<Name> for funcs; <package_path>.(<RecvBase>).<Name> for value-receiver methods; <package_path>.(*<RecvBase>).<Name> for pointer-receiver methods (i.e. package.Symbol / (T).Method / (*T).Method). <RecvBase> is the base receiver type name with pointer and type-argument syntax stripped, matching the receiver field of the ZSB-E01/ZSB-C01 declaration key (package_path + receiver + name + kind); the flattened fields receiver/kind/name reproduce that composite key exactly, so joins stay exact. Duplicate canonical keys are a hard stop.",
+    "signature_model": "the signature string is rendered from the go/types *types.Signature of the declaration (Info.Defs[FuncDecl.Name]): 'func' [receiver '(name *pkg.Type)' | '(pkg.Type)'] Name[TypeParams](params) results. Every named type is qualified by its FULL PACKAGE PATH (types.TypeString with a full-path qualifier); the receiver name is omitted when absent/blank; the variadic last parameter is rendered '...T'; single unnamed results are rendered unparenthesized, everything else parenthesized; unnamed parameters/results render as the bare type. Structured params[]/results[] fields carry the same facts (name empty string = unnamed) without parsing the string.",
+    "receiver_model": "receiver form is none|value|pointer from the declared receiver syntax (*ast.StarExpr on the receiver type = pointer); receiver_type is the full go/types receiver type string; receiver_type_params lists the receiver type-parameter names (empty for non-generic receivers). Every receiver resolves via go/types: a declaration whose receiver or object does not resolve is a hard stop (unresolved_receivers must be empty in the final output).",
+    "exclusions": {
+      "test_files": "*_test.go",
+      "vendor": "vendor/",
+      "sidecar": "zcode_docs/",
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)",
+      "blank_decls": "top-level 'func _' declarations (not callables; counted in counts.blank_func_decls_excluded)"
+    },
+    "stop_conditions": "any production package type-check failure; any receiver/type not resolving via go/types (unresolved_receivers non-empty); any duplicate canonical key; any production file not analyzed. On any stop condition the generator exits 1 and writes NO artifact."
+  },
+  "counts": {
+    "callable_count": 422,
+    "function_count": 305,
+    "method_count": 117,
+    "receiver_form_counts": {
+      "pointer": 73,
+      "value": 44
+    },
+    "exported_count": 173,
+    "unexported_count": 249,
+    "variadic_count": 14,
+    "generic_count": 17,
+    "generic_function_count": 10,
+    "generic_method_count": 7,
+    "own_type_param_callable_count": 10,
+    "generic_receiver_callable_count": 7,
+    "unnamed_param_count": 0,
+    "unnamed_result_count": 458,
+    "blank_func_decls_excluded": 0,
+    "unresolved_receivers": [],
+    "duplicate_keys": []
+  }
+}
