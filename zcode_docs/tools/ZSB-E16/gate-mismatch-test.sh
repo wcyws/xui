@@ -3,8 +3,11 @@
 # run (exit 1) and must write NO artifact when
 #   (1) the checkout HEAD differs from the declared source commit,
 #   (2) the checkout working tree is dirty,
-#   (3) the -source path is not a git repository at all.
-# All fixtures live in /tmp and are removed afterwards.
+#   (3) the -source path is not a git repository at all,
+#   (4) provenance is valid but the frozen real TS/TSX parser is not provided
+#       (the syntax gate must never silently degrade to a weaker check).
+# Cases (1)-(3) need no typescript install: the provenance gate runs BEFORE
+# the parser is loaded. All fixtures live in /tmp and are removed afterwards.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -26,7 +29,8 @@ expect_reject() {
   local out="$TMP_BASE/out-$(echo "$desc" | tr ' /' '__')"
   rm -rf "$out"
   echo ">> case: $desc"
-  if node "$TOOL" "$src" "$commit" "$out" > "$TMP_BASE/stdout.txt" 2> "$TMP_BASE/stderr.txt"; then
+  # always run WITHOUT the parser env var so each case exercises its own gate
+  if env -u ZSB_E16_TYPESCRIPT node "$TOOL" "$src" "$commit" "$out" > "$TMP_BASE/stdout.txt" 2> "$TMP_BASE/stderr.txt"; then
     echo "   FAIL: analyzer exited 0 (expected 1)" >&2
     fail=1
   else
@@ -58,6 +62,12 @@ expect_reject "dirty working tree (untracked file)" "$DIRTY" "$COMMIT"
 NOTGIT="$TMP_BASE/notgit"
 mkdir -p "$NOTGIT"
 expect_reject "source is not a git repository" "$NOTGIT" "$COMMIT"
+
+# (4) valid provenance but no frozen TS parser provided (3 args, no env)
+VALID="$TMP_BASE/valid"
+git clone --quiet --shared --no-checkout "$SOURCE" "$VALID"
+git -C "$VALID" checkout --quiet --detach "$COMMIT"
+expect_reject "valid provenance, frozen TS parser not provided" "$VALID" "$COMMIT"
 
 if [[ "$fail" -ne 0 ]]; then
   echo "GATE MISMATCH TEST: FAILURES PRESENT" >&2

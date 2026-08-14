@@ -23,6 +23,20 @@
  *     are CSS parse failures -> exit 1, no artifact (stop condition).
  *
  * TS side (per tracked web/src *.ts|.tsx file):
+ *   - FIRST, before any extraction, every .ts/.tsx input is syntax-checked
+ *     with the REAL frozen TypeScript parser: `typescript` 5.6.3 — exactly the
+ *     version pinned by `web/package-lock.json`
+ *     (packages["node_modules/typescript"].version) at the source base
+ *     commit. A `ts.Program` is built over the exact git-object-store texts
+ *     through a custom CompilerHost (noResolve/noLib; nothing is read from
+ *     disk) and queried with `program.getSyntacticDiagnostics(sourceFile)`
+ *     per file. ANY syntactic diagnostic — e.g. the lexically balanced but
+ *     syntactically invalid statement `const = ;` (TS1134 "Variable
+ *     declaration expected.") — is a TS(X) parse failure -> exit 1, NO
+ *     artifact written (stop condition `Stop on CSS/TSX parse failure`).
+ *     The parser version is verified at load time; the run refuses any other
+ *     version. The package is never committed (installed into scratch space
+ *     outside the repository by run.sh / the proof scripts).
  *   - comments, string literals, template literals (with their `${...}`
  *     interpolation sub-expressions) and regex literals are masked (regex
  *     detection is conservative: a `/` starts a regex only after an
@@ -54,7 +68,9 @@
  *     recorded as sites with zero tokens;
  *   - `${...}` interpolation expressions are dynamic_expressions facts;
  *   - unterminated comment/string/template/interpolation/regex is a TS(X)
- *     parse failure -> exit 1, no artifact (stop condition).
+ *     parse failure -> exit 1, no artifact (stop condition); this lexical
+ *     fast-fail is IN ADDITION to (and never a substitute for) the real
+ *     TypeScript parser syntax gate above.
  *
  * Matching is exact class-name string equality between a CSS class selector
  * occurrence and a literal token. Unmatched names appear ONLY in factual
@@ -75,38 +91,62 @@
  * commit + per-file and aggregate sha-256 hashes recorded. No timestamps,
  * host paths or environment-derived ordering.
  *
- * Dependencies: none (pure Node built-ins; git used read-only).
+ * Dependencies: Node built-ins + read-only `git` + the frozen `typescript`
+ * 5.6.3 parser package (loaded from an absolute path given as the optional
+ * 4th CLI argument or the env ZSB_E16_TYPESCRIPT — a typescript package dir,
+ * its lib/typescript.js file, or a node_modules root). The loaded version is
+ * verified to equal the frozen pin or the run refuses to start. The package
+ * is installed into scratch space outside the repository (see ts-parser.sh)
+ * and is NEVER committed; no product dependency is added.
  *
  * Usage:
- *   node analyze.mjs <source-checkout> <source-commit> <out-dir>
+ *   node analyze.mjs <source-checkout> <source-commit> <out-dir> [typescript-path]
  */
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 
 const TASK_ID = 'ZSB-E16';
 const INPUT_ROOT = 'web/src'; // repo-relative frozen input tree
 
+// The frozen real TS/TSX parser: `typescript` 5.6.3, exactly as pinned by
+// web/package-lock.json (packages["node_modules/typescript"].version,
+// lockfileVersion 3) at the source base commit. The analyzer refuses to run
+// with any other version, so the syntax gate and artifact metadata are
+// deterministic. The package itself is never committed.
+const FROZEN_TS_PARSER = Object.freeze({
+  name: 'typescript',
+  version: '5.6.3',
+  pinned_by: 'web/package-lock.json packages["node_modules/typescript"].version at the source base commit',
+});
+
 // ---------------------------------------------------------------------------
 // CLI + small helpers
 // ---------------------------------------------------------------------------
-const [sourceArg, commitArg, outDirArg] = process.argv.slice(2);
+const [sourceArg, commitArg, outDirArg, tsPathArg] = process.argv.slice(2);
 function die(msg) {
   process.stderr.write(`${TASK_ID} ERROR: ${msg}\n`);
   process.exit(1);
 }
 if (!sourceArg || !commitArg || !outDirArg) {
   die(
-    'usage: node analyze.mjs <source-checkout> <source-commit> <out-dir>\n' +
+    'usage: node analyze.mjs <source-checkout> <source-commit> <out-dir> [typescript-path]\n' +
       '  <source-checkout>  read-only frozen git checkout to analyze\n' +
       '  <source-commit>    declared commit SHA the checkout must be at\n' +
-      '  <out-dir>          output directory (created; nothing else is written)'
+      '  <out-dir>          output directory (created; nothing else is written)\n' +
+      '  [typescript-path]  frozen typescript parser (version pinned by\n' +
+      '                     web/package-lock.json at the source base commit):\n' +
+      '                     a typescript package dir, its lib/typescript.js\n' +
+      '                     file, or a node_modules root. Env ZSB_E16_TYPESCRIPT\n' +
+      '                     is honored when the argument is omitted'
   );
 }
 const SOURCE = path.resolve(sourceArg);
 const OUT_DIR = path.resolve(outDirArg);
+const TS_PATH = tsPathArg || process.env.ZSB_E16_TYPESCRIPT || '';
 
 function gitText(args) {
   return execFileSync('git', ['-C', SOURCE].concat(args), {
@@ -158,6 +198,57 @@ function provenanceGate() {
 const COMMIT = provenanceGate();
 
 // ---------------------------------------------------------------------------
+// frozen real TS/TSX parser: load the typescript package and verify it is
+// EXACTLY the version pinned by the frozen web/package-lock.json.
+// ---------------------------------------------------------------------------
+const requireCjs = createRequire(import.meta.url);
+
+function loadFrozenTsParser(spec) {
+  const candidates = [];
+  if (spec) {
+    const p = path.resolve(spec);
+    candidates.push(
+      path.join(p, 'node_modules', 'typescript', 'lib', 'typescript.js'), // scratch prefix dir
+      path.join(p, 'typescript', 'lib', 'typescript.js'), // node_modules root
+      path.join(p, 'lib', 'typescript.js'), // typescript package dir
+      path.join(p, 'typescript.js'),
+      p // the lib file itself
+    );
+  }
+  const tried = [];
+  for (const file of candidates) {
+    tried.push(file);
+    let mod;
+    try {
+      mod = requireCjs(file);
+    } catch {
+      continue; // wrong shape or not present: try the next candidate
+    }
+    const okShape =
+      mod &&
+      mod.version &&
+      typeof mod.createProgram === 'function' &&
+      typeof mod.createSourceFile === 'function';
+    if (okShape && mod.version === FROZEN_TS_PARSER.version) return mod;
+    if (okShape) {
+      die(
+        `frozen TS parser: ${file} is typescript ${mod.version}, expected exactly ` +
+          `${FROZEN_TS_PARSER.version} (${FROZEN_TS_PARSER.pinned_by})`
+      );
+    }
+    die(`frozen TS parser: ${file} is not a usable typescript package`);
+  }
+  die(
+    'frozen TS parser not provided/loadable. Pass the typescript package dir, ' +
+      'its lib/typescript.js file, or a node_modules root as the 4th argument ' +
+      '(or env ZSB_E16_TYPESCRIPT); it must be typescript ' +
+      `${FROZEN_TS_PARSER.version} (${FROZEN_TS_PARSER.pinned_by}).` +
+      (tried.length ? ` Tried: ${tried.join(', ')}` : '')
+  );
+}
+const ts = loadFrozenTsParser(TS_PATH);
+
+// ---------------------------------------------------------------------------
 // frozen input enumeration + hashing (from the git object store at COMMIT)
 // ---------------------------------------------------------------------------
 function listInputs() {
@@ -173,6 +264,74 @@ function hashInputs(files) {
   const records = files.map((p) => ({ path: p, sha256: sha256(gitBlob(p)) }));
   const payload = records.map((r) => `${r.path}\n${r.sha256}\n`).join('');
   return { records, aggregate: sha256(Buffer.from(payload, 'utf8')) };
+}
+
+// ---------------------------------------------------------------------------
+// REAL-parser TS/TSX syntax gate (runs FIRST, before CSS and before any TS
+// extraction; on any syntactic diagnostic it exits 1 and writes NO artifact).
+//
+// A ts.Program is created over the exact git-object-store texts at COMMIT via
+// a custom CompilerHost: noResolve + noLib, so nothing is resolved, nothing is
+// read from disk, and no semantic (type) diagnostics are produced — the gate
+// is purely SYNTACTIC validity, which is exactly the stop condition
+// `Stop on CSS/TSX parse failure`. For example the lexically balanced but
+// syntactically invalid statement `const = ;` yields TS1134 and is rejected.
+// ---------------------------------------------------------------------------
+function tsSyntaxGate(tsFilesAll) {
+  const scriptKindOf = (p) => (p.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const texts = new Map();
+  for (const p of tsFilesAll) {
+    const buf = gitBlob(p);
+    const text = buf.toString('utf8');
+    if (!buf.equals(Buffer.from(text, 'utf8'))) die(`${p}: invalid UTF-8 (TSX parse failure)`);
+    texts.set(p, text);
+  }
+  const compilerOptions = {
+    noResolve: true,
+    noLib: true,
+    allowNonTsExtensions: true,
+    target: ts.ScriptTarget.ESNext,
+    jsx: ts.JsxEmit.Preserve,
+  };
+  const host = {
+    getSourceFile: (fileName, languageVersion) =>
+      texts.has(fileName)
+        ? ts.createSourceFile(fileName, texts.get(fileName), languageVersion, false, scriptKindOf(fileName))
+        : undefined,
+    getDefaultLibFileName: () => 'lib.d.ts',
+    writeFile: () => {},
+    getCurrentDirectory: () => SOURCE,
+    getCanonicalFileName: (f) => f,
+    useCaseSensitiveFileNames: () => true,
+    getNewLine: () => '\n',
+    fileExists: (f) => texts.has(f),
+    readFile: (f) => texts.get(f),
+    directoryExists: () => true,
+    getDirectories: () => [],
+    readDirectory: () => [],
+  };
+  const program = ts.createProgram(tsFilesAll, compilerOptions, host);
+  const failures = [];
+  for (const p of tsFilesAll) {
+    const sourceFile = program.getSourceFile(p);
+    for (const d of program.getSyntacticDiagnostics(sourceFile)) {
+      const pos = d.file
+        ? d.file.getLineAndCharacterOfPosition(d.start ?? 0)
+        : { line: 0, character: 0 };
+      failures.push(
+        `${p}:${pos.line + 1}:${pos.character + 1} - TS${d.code}: ` +
+          `${ts.flattenDiagnosticMessageText(d.messageText, ' ')}`
+      );
+    }
+  }
+  if (failures.length > 0) {
+    die(
+      `TSX parse failure, stopping (no artifact written): frozen TypeScript ` +
+        `${ts.version} parser reported ${failures.length} syntactic diagnostic(s):\n  ` +
+        failures.slice(0, 20).join('\n  ') +
+        (failures.length > 20 ? `\n  ... +${failures.length - 20} more` : '')
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -949,6 +1108,10 @@ function main() {
   const tsxFiles = files.filter((p) => p.endsWith('.tsx'));
   const { records, aggregate } = hashInputs(files);
 
+  // ---- TS/TSX real-parser syntax gate (FIRST gate; any syntactic
+  //      diagnostic on any input exits 1 with NO artifact written) ----
+  tsSyntaxGate(tsFiles.concat(tsxFiles));
+
   // ---- CSS ----
   const cssClassDefs = [];
   const cssRules = [];
@@ -1133,7 +1296,8 @@ function main() {
       source_base_commit: COMMIT,
       input_scope:
         'git-tracked web/src files with extensions .css/.ts/.tsx at the source base (git ls-tree)',
-      analyzer: 'zcode_docs/tools/ZSB-E16/analyze.mjs (dependency-free Node scanner)',
+      analyzer:
+        'zcode_docs/tools/ZSB-E16/analyze.mjs (Node scanner; TS/TSX inputs syntax-gated by the frozen real TypeScript parser before extraction)',
       matching_model:
         'exact class-name string equality between CSS class selector occurrences and literal className tokens',
       recognition_model: {
@@ -1159,6 +1323,13 @@ function main() {
         css_parse_failures: 0,
         ts_tsx_files_parsed: tsParsed,
         ts_tsx_parse_failures: 0,
+      },
+      ts_tsx_syntax_gate: {
+        parser: FROZEN_TS_PARSER.name,
+        version: FROZEN_TS_PARSER.version,
+        pinned_by: FROZEN_TS_PARSER.pinned_by,
+        check: 'ts.Program created over the git-object-store input texts with a custom CompilerHost (noResolve/noLib); program.getSyntacticDiagnostics(sourceFile) queried per .ts/.tsx input (syntactic validity only, no semantic diagnostics)',
+        on_any_diagnostic: 'TS/TSX parse failure: exit 1, no artifact written',
       },
       counts: {
         css_selector_rules: sortedRules.length,

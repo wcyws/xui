@@ -31,7 +31,7 @@ and no architecture/ownership/schema/migration/contract conclusion is drawn.
 | total input files | `26` |
 | input_sha256 (aggregate over sorted `relpath\n<file-sha256>\n`) | `44984375e0421cfdd66d232d10db0333d85b2e86155f5c556d4caa53920cf941` |
 | `web/src/styles.css` sha-256 | `884d93d3179e1461a88dae7412e2c106f216a13a35d939d01e2ae57aca825ee5` |
-| dependencies | **none** (pure Node built-ins + read-only `git`; no node_modules, no package.json) |
+| dependencies | Node built-ins + read-only `git` + the **frozen real TypeScript parser** (`typescript` 5.6.3, exactly the version+registry sha512 pinned by `web/package-lock.json` at the source base commit; installed into a scratch cache outside the repository and **never committed**; no product dependency added) |
 
 The aggregate hash was independently recomputed with shell
 (`git ls-tree` + `git show | sha256sum`) and matches the artifact exactly
@@ -40,19 +40,29 @@ The aggregate hash was independently recomputed with shell
 
 ## Tool
 
-`zcode_docs/tools/ZSB-E16/` — `analyze.mjs` (dependency-free Node scanner:
-CSS comment/string masking + rule-tree walk; JS/TS comment/string/template/
-regex masking + `className` attribute extraction), `run.sh` (two-run
-byte-identical determinism proof against the frozen checkout and an
-independent fresh clone of the same commit, `cmp`, then copy to the final
-out-dir), `gate-mismatch-test.sh` (provenance rejection proof), `README.md`.
+`zcode_docs/tools/ZSB-E16/` — `analyze.mjs` (Node scanner; **every `.ts`/
+`.tsx` input is syntax-gated FIRST by the frozen real TypeScript parser**
+`typescript@5.6.3` — a `ts.Program` built over the git-object-store texts
+with a custom CompilerHost (`noResolve`/`noLib`, nothing read from disk),
+queried with `program.getSyntacticDiagnostics(sourceFile)` per file; any
+syntactic diagnostic exits `1` with no artifact — then CSS comment/string
+masking + rule-tree walk and JS/TS comment/string/template/regex masking +
+`className` attribute extraction), `run.sh` (two-run byte-identical
+determinism proof against the frozen checkout and an independent fresh clone
+of the same commit, `cmp`, then copy to the final out-dir),
+`gate-mismatch-test.sh` (provenance + parser-availability rejection proof),
+`invalid-syntax-reject.sh` (balanced-invalid-syntax rejection proof),
+`ts-parser.sh` (shared helper providing the frozen parser in a scratch cache
+outside the repo, version+sha512 verified against the frozen lockfile),
+`README.md`.
 
 ```
 ./run.sh <source-checkout> <source-commit> <out-dir>
 # defaults: /work/zcode-wt/src-E 772d0bb93401e62d52b9eaa272c89b810f413de6
 #           <repo>/zcode_docs/artifacts/ZSB-E16
-node analyze.mjs <source-checkout> <source-commit> <out-dir>   # single run
+node analyze.mjs <source-checkout> <source-commit> <out-dir> [typescript-path]
 ./gate-mismatch-test.sh                                        # gate proof
+./invalid-syntax-reject.sh                          # invalid-syntax proof
 ```
 
 Recognition model (mechanical, recorded in `meta.recognition_model`):
@@ -64,17 +74,25 @@ non-literal values) stays in the dynamic/factual separate lists.
 
 | tool file | sha-256 |
 |---|---|
-| `tools/ZSB-E16/analyze.mjs` | `76eb41dbd8e029b70684bf989d5e34c982fdae3f6e19b9a947b1ed10b5c65b9e` |
-| `tools/ZSB-E16/run.sh` | `883d8cccfca7c2cbe7e24424fed0ea0201e5a1768aed27c9056debe115f8017a` |
-| `tools/ZSB-E16/gate-mismatch-test.sh` | `8c424768e241a66057b6cf0ef3d1b1ff9a6fa0d0bd4dd79571790437837667b1` |
-| `tools/ZSB-E16/README.md` | `04a15a4b2059612f49bbeee1f871a6145bf30607244b1e509075e04932ed6768` |
+| `tools/ZSB-E16/analyze.mjs` | `ed0781dff71e777b3cdb9dfb237bea55f3829c098de14e4cd18318e9113e81fc` |
+| `tools/ZSB-E16/run.sh` | `cb12b3dff6ad7fbdba925a2a3a96c4123ed7c8f00dfa6c73ac6cb1e52069aaad` |
+| `tools/ZSB-E16/gate-mismatch-test.sh` | `42e93d9053a308fb820057dcfdd87fe1f0fac1ca02a376fe99b1b5a59bde72d7` |
+| `tools/ZSB-E16/invalid-syntax-reject.sh` | `6f47bd617a56d46e6ff2140242fe1294e37955f3866152268130e1ef9954c370` |
+| `tools/ZSB-E16/ts-parser.sh` | `bdf9a36366af7170ff80c35636c54a56c5e5b3d0c5db2832679a04c6fa82c286` |
+| `tools/ZSB-E16/README.md` | `3bb50eb141e53681e1d342066acce40efef3ff3e9af9cb4e060f328d7f1695ce` |
 
 ## Artifact
 
 | file | bytes | sha-256 |
 |---|---|---|
-| `artifacts/ZSB-E16/css-class-crossindex.json` | 100226 | `9d8aac0f5a101e65505fc2bfd01769eb084c6d3a93b1d7ec3cf8720de0404c2a` |
+| `artifacts/ZSB-E16/css-class-crossindex.json` | 100822 | `0f6fa14d587105c2636f1ee97a8cb46dbb06a30de7a831b02c63e5cc50ebd88e` |
 | `artifacts/ZSB-E16/css-class-crossindex.md` | 13878 | `5f77d165155c36251f021687b29e1204c7cc28d667cdaa436d6f913496fd6216` |
+
+Schema note (repair): compared to the previous audited artifact, the JSON
+differs ONLY in factual parser metadata — `meta.analyzer` now states the
+real-parser syntax gate, and the new `meta.ts_tsx_syntax_gate` block records
+parser name/version/pin/check/on-diagnostic — verified by direct diff; every
+count, list and the `.md` view are byte-identical.
 
 JSON shape: stable `meta` block (task id, source base commit, input scope,
 recognition + matching model, determinism note, input counts, `input_sha256`,
@@ -159,8 +177,11 @@ The analyzer takes `<source-checkout> <source-commit> <out-dir>` and, before
 any analysis or output, verifies (1) inside a git work tree; (2)
 `git rev-parse HEAD` == declared commit (exact, resolved via the same object
 database); (3) `git status --porcelain` empty. On any failure it exits `1`
-and writes **no artifact**. Verified before generation:
-`git -C /work/zcode-wt/src-E rev-parse HEAD` == `772d0bb…` and
+and writes **no artifact**. Immediately after the provenance gate (still
+before any analysis or output) the frozen real TypeScript parser is loaded
+and its version verified against the frozen lockfile pin — a missing parser
+or a different version also exits `1` with no artifact. Verified before
+generation: `git -C /work/zcode-wt/src-E rev-parse HEAD` == `772d0bb…` and
 `git status --porcelain` empty. Mismatch cases (fresh temp clones, `./gate-mismatch-test.sh`):
 
 | case | result |
@@ -168,6 +189,24 @@ and writes **no artifact**. Verified before generation:
 | wrong HEAD (parent `7eb22808…` checked out, declared `772d0bb…`) | exit 1, `provenance gate: HEAD … != declared …`, no artifact |
 | dirty tree (untracked `DIRTY_MARKER`) | exit 1, `working tree not clean`, no artifact |
 | not a git repository | exit 1, no artifact |
+| valid provenance, frozen TS parser not provided | exit 1, `frozen TS parser not provided/loadable`, no artifact |
+
+## Balanced-invalid-syntax rejection proof (repair)
+
+Codex review found (P1) that the original tokenizer-only gate accepted the
+lexically balanced but syntactically invalid statement `const = ;`
+(analyzer rc=0, `ts_tsx_parse_failures=0`). Repaired by gating every `.ts`/
+`.tsx` input with the frozen real TypeScript parser (see Tool). Focused
+repeatable proof `./invalid-syntax-reject.sh` (scratch clones under `/tmp`,
+injection committed so the provenance gate passes; victims chosen
+deterministically: first sorted `.tsx` = `web/src/App.tsx`, first sorted
+`.ts` = `web/src/api/ApiClient.ts`):
+
+| case | result |
+|---|---|
+| baseline clone at untouched `772d0bb…` | exit 0, artifact written |
+| `const = ;` appended to `web/src/App.tsx` (committed) | exit 1, `TSX parse failure` + `TS1134 Variable declaration expected.`, no artifact |
+| `const = ;` appended to `web/src/api/ApiClient.ts` (committed) | exit 1, `TSX parse failure` + `TS1134 Variable declaration expected.`, no artifact |
 
 ## Determinism / byte-identical proof
 
@@ -177,8 +216,8 @@ checkout `/work/zcode-wt/src-E`, run B against an independent fresh
 
 | run | source | json sha-256 | md sha-256 |
 |---|---|---|---|
-| A | `/work/zcode-wt/src-E` (HEAD `772d0bb…`, clean) | `9d8aac0f5a101e65505fc2bfd01769eb084c6d3a93b1d7ec3cf8720de0404c2a` | `5f77d165155c36251f021687b29e1204c7cc28d667cdaa436d6f913496fd6216` |
-| B | fresh clone (HEAD `772d0bb…`) | `9d8aac0f5a101e65505fc2bfd01769eb084c6d3a93b1d7ec3cf8720de0404c2a` | `5f77d165155c36251f021687b29e1204c7cc28d667cdaa436d6f913496fd6216` |
+| A | `/work/zcode-wt/src-E` (HEAD `772d0bb…`, clean) | `0f6fa14d587105c2636f1ee97a8cb46dbb06a30de7a831b02c63e5cc50ebd88e` | `5f77d165155c36251f021687b29e1204c7cc28d667cdaa436d6f913496fd6216` |
+| B | fresh clone (HEAD `772d0bb…`) | `0f6fa14d587105c2636f1ee97a8cb46dbb06a30de7a831b02c63e5cc50ebd88e` | `5f77d165155c36251f021687b29e1204c7cc28d667cdaa436d6f913496fd6216` |
 
 `cmp` of both json and md outputs: **identical** (also across different
 checkout paths, proving no host-path leakage). All arrays explicitly sorted;
@@ -189,9 +228,11 @@ declared commit; no timestamps.
 
 All 26 inputs parsed cleanly (`meta.parse_status`: css_files_parsed `1`,
 css_parse_failures `0`, ts_tsx_files_parsed `25`, ts_tsx_parse_failures
-`0`); UTF-8 round-trip validated. Any CSS/TSX parse failure would exit `1`
-with no artifact. Unmatched entries are only in factual separate lists —
-never labeled unused, dead or erroneous.
+`0`); UTF-8 round-trip validated; all 25 TS/TSX inputs pass the frozen real
+TypeScript `5.6.3` parser with **zero syntactic diagnostics**. Any CSS parse
+failure or any TS/TSX syntactic diagnostic exits `1` with no artifact.
+Unmatched entries are only in factual separate lists — never labeled unused,
+dead or erroneous.
 
 ## Changed paths (allowlist only)
 
@@ -199,11 +240,19 @@ never labeled unused, dead or erroneous.
 zcode_docs/tools/ZSB-E16/analyze.mjs
 zcode_docs/tools/ZSB-E16/run.sh
 zcode_docs/tools/ZSB-E16/gate-mismatch-test.sh
+zcode_docs/tools/ZSB-E16/invalid-syntax-reject.sh
+zcode_docs/tools/ZSB-E16/ts-parser.sh
 zcode_docs/tools/ZSB-E16/README.md
 zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json
 zcode_docs/artifacts/ZSB-E16/css-class-crossindex.md
 zcode_docs/receipts/ZSB-E16.md
 ```
+
+Note: this rework commit (built on the audited review head `a4fce4f…` in the
+repair worktree `/work/zcode-wt/E16fix`) changes only
+`tools/ZSB-E16/*` + `artifacts/ZSB-E16/css-class-crossindex.json`
+(+ the receipt); `css-class-crossindex.md` is byte-identical to the audited
+version (its renderer does not print the changed meta fields).
 
 `git diff --name-only fd5eacae…..HEAD` ⊆ allowlist
 (`zcode_docs/tools/ZSB-E16/**`, `zcode_docs/artifacts/ZSB-E16/**`,
@@ -216,11 +265,13 @@ the read-only source checkout `/work/zcode-wt/src-E` was never written to.
 
 ```
 jq -e . zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json   # parses
-sha256sum zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json # 9d8aac0f…
+sha256sum zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json # 0f6fa14d…
 git diff --check                                                 # clean
 git diff --name-only fd5eacae5c1bae9cd1002fca32a75e4f70656ef1..HEAD
 zcode_docs/tools/ZSB-E16/run.sh                                  # two-run cmp
-zcode_docs/tools/ZSB-E16/gate-mismatch-test.sh                   # 3x exit 1
+zcode_docs/tools/ZSB-E16/gate-mismatch-test.sh                   # 4x exit 1
+zcode_docs/tools/ZSB-E16/invalid-syntax-reject.sh   # baseline ok + 2x exit 1,
+                                                   # TS1134, no artifact
 # independent input-hash recompute (matches meta.input_sha256):
 git -C /work/zcode-wt/src-E ls-tree -r --name-only \
   772d0bb93401e62d52b9eaa272c89b810f413de6 -- web/src \

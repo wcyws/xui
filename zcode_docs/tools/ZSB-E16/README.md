@@ -6,8 +6,14 @@ attributes in the tracked `web/src` `.ts`/`.tsx` files, at the frozen
 read-only source base `772d0bb93401e62d52b9eaa272c89b810f413de6`
 (issue wcyws/xui #453, task ZSB-E16).
 
-Dependency-free: pure Node built-ins + read-only `git`. No `node_modules`, no
-npm install, no package.json.
+Dependencies: Node built-ins + read-only `git` + the **frozen real TypeScript
+parser** (`typescript` 5.6.3 — exactly the version+integrity pinned by
+`web/package-lock.json` at the frozen source base commit). The parser package
+is installed into a scratch cache **outside** the repository by
+`ts-parser.sh` (tarball sha512 verified against the frozen lockfile) and is
+**never committed**; no `package.json`/`node_modules` is added to the repo and
+no product dependency is introduced. The analyzer verifies the loaded version
+at startup and refuses to run with anything else.
 
 ## What it does
 
@@ -17,9 +23,15 @@ npm install, no package.json.
   (compound selectors like `.a.b .c` contribute each class; functional
   pseudo arguments such as `:not(.x)` count; `@keyframes` preludes are
   recorded as `keyframes_selector` rules).
-- TS/TSX: masks comments/strings/templates/regex, finds `className`
-  attributes (identifier not preceded by `.`, followed by `=`), and extracts
-  literal consumers:
+- TS/TSX: **first, every `.ts`/`.tsx` input is syntax-gated with the frozen
+  real TypeScript parser** (`typescript` 5.6.3): a `ts.Program` is built over
+  the git-object-store texts with a custom CompilerHost (`noResolve`/`noLib`,
+  nothing read from disk) and `program.getSyntacticDiagnostics(sourceFile)` is
+  queried per file — any syntactic diagnostic (e.g. the lexically balanced
+  but syntactically invalid statement `const = ;` → TS1134) is a parse
+  failure: exit 1, no artifact. Then comments/strings/templates/regex are
+  masked, `className` attributes are found (identifier not preceded by `.`,
+  followed by `=`), and literal consumers are extracted:
   - `className="a b"` → `string_literal` tokens;
   - `` className={`a ${x}`} `` → `template_static_token` for static chunks
     delimited by template edges or whitespace; chunks glued to an
@@ -52,24 +64,42 @@ any input or writing anything:
    the same object database);
 3. `git -C <source> status --porcelain` is empty.
 
-On any failure it exits `1` and writes **no** artifact.
+On any failure it exits `1` and writes **no** artifact. Immediately after the
+provenance gate (and still before any input analysis or output) the frozen
+real TypeScript parser is loaded and its version verified against the frozen
+lockfile pin — a missing parser or a different version also exits `1` with no
+artifact, so the syntax gate never silently degrades.
 
 ## Stop conditions honored
 
-An unterminated CSS comment/string, CSS brace underflow/leftover braces, or
-an unterminated TS comment/string/template/interpolation/regex makes the
-analyzer exit `1` with **no artifact written**. Unmatched entries are never
-labeled unused, dead or erroneous.
+Any syntactic diagnostic from the frozen real TypeScript parser on a
+`.ts`/`.tsx` input (stop: TSX parse failure), an unterminated CSS
+comment/string, CSS brace underflow/leftover braces, or an unterminated TS
+comment/string/template/interpolation/regex makes the analyzer exit `1` with
+**no artifact written**. Unmatched entries are never labeled unused, dead or
+erroneous.
 
 ## Files
 
 - `analyze.mjs` — the analyzer (also renders the deterministic markdown view).
-- `run.sh` — runs the analyzer twice (once against the read-only frozen
-  checkout `/work/zcode-wt/src-E`, once against an independent fresh
-  `git clone` of the same commit) into two fresh temp out-dirs, `cmp`s both
-  outputs byte-for-byte, and only then copies them into the final out-dir.
+  TS/TSX inputs are syntax-gated with the frozen real TypeScript parser
+  before any extraction.
+- `ts-parser.sh` — shared helper: provides the frozen `typescript` parser
+  (version+sha512 verified against the frozen `web/package-lock.json`) in a
+  scratch cache outside the repository; never committed.
+- `run.sh` — sets up the frozen parser, then runs the analyzer twice (once
+  against the read-only frozen checkout `/work/zcode-wt/src-E`, once against
+  an independent fresh `git clone` of the same commit) into two fresh temp
+  out-dirs, `cmp`s both outputs byte-for-byte, and only then copies them into
+  the final out-dir.
 - `gate-mismatch-test.sh` — provenance mismatch-rejection proof (wrong HEAD,
-  dirty tree, non-git dir; each must exit 1 and write no artifact).
+  dirty tree, non-git dir, valid-provenance-but-no-parser; each must exit 1
+  and write no artifact).
+- `invalid-syntax-reject.sh` — focused real-parser rejection proof: on a
+  scratch clone of the frozen base with the balanced-invalid statement
+  `const = ;` injected (committed, so provenance passes) into a `.ts` and a
+  `.tsx` file, the analyzer must exit nonzero with the TS diagnostic
+  reported and write no artifact; a pre-injection baseline run must succeed.
 
 ## Usage
 
@@ -77,9 +107,13 @@ labeled unused, dead or erroneous.
 ./run.sh [<source-checkout> [<source-commit> [<out-dir>]]]
 # defaults: /work/zcode-wt/src-E  772d0bb…  ../../artifacts/ZSB-E16
 
-./gate-mismatch-test.sh        # provenance rejection proof
+./gate-mismatch-test.sh        # provenance rejection proof (4 cases)
 
-node analyze.mjs <source> <source-commit> <out-dir>   # direct single run
+./invalid-syntax-reject.sh     # balanced-invalid-syntax rejection proof
+
+node analyze.mjs <source> <source-commit> <out-dir> [typescript-path]
+# direct single run; typescript-path: the frozen typescript package dir, its
+# lib/typescript.js, or a node_modules root (or env ZSB_E16_TYPESCRIPT)
 ```
 
 ## Output shape (`css-class-crossindex.json`)

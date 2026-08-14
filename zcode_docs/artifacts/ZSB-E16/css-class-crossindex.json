@@ -2244,7 +2244,7 @@
     }
   ],
   "meta": {
-    "analyzer": "zcode_docs/tools/ZSB-E16/analyze.mjs (dependency-free Node scanner)",
+    "analyzer": "zcode_docs/tools/ZSB-E16/analyze.mjs (Node scanner; TS/TSX inputs syntax-gated by the frozen real TypeScript parser before extraction)",
     "counts": {
       "attributes_by_value_form": {
         "arrow_function": 1,
@@ -2408,7 +2408,14 @@
       "tsx": "identifier className (not preceded by \".\") followed by \"=\"; string-literal values; template-literal static chunks delimited by template edges or whitespace; ternary/logical branches that are exactly one string/template literal (recursively, including interpolations)"
     },
     "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
-    "task_id": "ZSB-E16"
+    "task_id": "ZSB-E16",
+    "ts_tsx_syntax_gate": {
+      "check": "ts.Program created over the git-object-store input texts with a custom CompilerHost (noResolve/noLib); program.getSyntacticDiagnostics(sourceFile) queried per .ts/.tsx input (syntactic validity only, no semantic diagnostics)",
+      "on_any_diagnostic": "TS/TSX parse failure: exit 1, no artifact written",
+      "parser": "typescript",
+      "pinned_by": "web/package-lock.json packages[\"node_modules/typescript\"].version at the source base commit",
+      "version": "5.6.3"
+    }
   },
   "non_attribute_classname_identifiers": [],
   "non_literal_values": [],
