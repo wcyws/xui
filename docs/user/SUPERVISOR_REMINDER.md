@@ -162,6 +162,14 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
 - Zcode sidecar 采用“大批次 + Reserve”，但库存没有固定数量目标或上限；8–15 只是已被用户纠正的
   历史建议。每轮只发布全部真实、有复用价值且路径/合同/依赖互斥的 ready 工作；没有合格任务时
   允许为空，禁止制造 busywork。历史候选和 Reserve 只按 live label/Issue 判断当前状态。
+- 当前会话是独立的 Zcode-only Supervisor；历史“先不管 Zcode”只约束另一条 Codex 产品主线，不能
+  用来冻结本线。用户于 2026-08-14 再次要求：Zcode 返回后先真实验收，再把全部合格任务给满，任务
+  数量不设上限，但上述 sidecar 红线一项也不能放宽。
+- 最新 live handoff 以 Batch #431 为准：mailbox
+  `2da78db4712b14041600a23247e79417f6281da1`；`zcode-claimed=0`、`zcode-review=6`、
+  `zcode-ready=4`、`codex-review=0`。六项 review 是原 PR #401/#408/#411/#404/#386/#396 的
+  receipt-only 返修；四项 ready 是 #430/#427/#428/#429。#287/#288/#289/#291/#292 仍是未解锁
+  Reserve。以后必须重新执行 live 查询，不把本快照当常量。
 - 历史 Batch #272 曾发布 #273–#285 共13项和 Reserve #286–#292共7项；这些数量不得当作当前
   队列。2026-08-14 live快照为0个`zcode-ready`、#285一个`zcode-review`外部集成blocker，其余交付
   多数在`codex-review`等待Codex；以后每次都以两条live查询为准。Zcode离线时runtime unverified。
