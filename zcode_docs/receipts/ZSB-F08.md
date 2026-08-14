@@ -183,8 +183,10 @@ package path is `errors` (name in Is/As/Join/Unwrap) or `fmt` (Errorf). This
 resolves through the import graph, so **aliased imports work**: the frozen base
 uses `stderrors "errors"` in `internal/controller/sshtransport/{dial.go,
 manager.go, dial_test.go, dial_external_test.go, manager_test.go}` and
-`internal/xraymodel/ir/example_test.go`; those files contribute 18
-observations that a plain text grep for `errors\.` would miss, e.g.
+`internal/xraymodel/ir/example_test.go`; those files contribute 19
+observations, 12 of them invoked through the `stderrors` alias — those 12
+are what a plain text grep for `errors\.` would miss (the other 7 are plain
+`fmt.Errorf` calls a text grep sees), e.g.
 `internal/controller/sshtransport/dial_test.go:208` `stderrors.Is(err,
 syscall.ECONNREFUSED)` — emitted with
 `target_resolved_object: syscall.ECONNREFUSED` (kind const, type
