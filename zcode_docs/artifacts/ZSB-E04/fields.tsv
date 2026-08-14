@@ -1,0 +1,354 @@
+package_path	struct_file	struct_line	struct_name	struct_kind	field_name	field_line	type	exported	embedded	tag_keys	tag_literal	tag_present
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	69	Manifest	named	SchemaVersion	72	string	true	false	json	`json:"schemaVersion"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	69	Manifest	named	NodeID	74	string	true	false	json	`json:"nodeId"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	69	Manifest	named	Slot	76	Slot	true	false	json	`json:"slot"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	69	Manifest	named	SwitchAfterApply	79	bool	true	false	json	`json:"switchAfterApply"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	69	Manifest	named	Components	82	[]ComponentDescriptor	true	false	json	`json:"components"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	92	ComponentDescriptor	named	Name	95	string	true	false	json	`json:"name"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	92	ComponentDescriptor	named	Kind	98	Kind	true	false	json	`json:"kind"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	92	ComponentDescriptor	named	MediaType	100	string	true	false	json	`json:"mediaType,omitempty"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	92	ComponentDescriptor	named	Digest	104	string	true	false	json	`json:"digest,omitempty"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	92	ComponentDescriptor	named	JSON	106	json.RawMessage	true	false	json	`json:"json"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	117	wireBundle	named	Manifest	118	Manifest	true	false	json	`json:"manifest"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	117	wireBundle	named	Components	119	[]ComponentDescriptor	true	false	json	`json:"components"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	135	Bundle	named	manifest	136	Manifest	false	false			false
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	135	Bundle	named	components	137	[]ComponentDescriptor	false	false			false
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	293	StageResult	named	Name	295	StageName	true	false	json	`json:"name"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	293	StageResult	named	Status	297	Status	true	false	json	`json:"status"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	293	StageResult	named	Error	299	string	true	false	json	`json:"error,omitempty"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	293	StageResult	named	Detail	301	map[string]string	true	false	json	`json:"detail,omitempty"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	307	ApplyResult	named	NodeID	309	string	true	false	json	`json:"nodeId"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	307	ApplyResult	named	Slot	311	Slot	true	false	json	`json:"slot"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	307	ApplyResult	named	Status	313	Status	true	false	json	`json:"status"`	true
+github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	307	ApplyResult	named	Stages	315	[]StageResult	true	false	json	`json:"stages"`	true
+github.com/wcyws/xui/internal/contracts/errors	internal/contracts/errors/errors.go	87	DomainError	named	Code	90	Code	true	false	json	`json:"code"`	true
+github.com/wcyws/xui/internal/contracts/errors	internal/contracts/errors/errors.go	87	DomainError	named	Message	92	string	true	false	json	`json:"message"`	true
+github.com/wcyws/xui/internal/contracts/errors	internal/contracts/errors/errors.go	87	DomainError	named	Op	94	string	true	false	json	`json:"op,omitempty"`	true
+github.com/wcyws/xui/internal/contracts/errors	internal/contracts/errors/errors.go	87	DomainError	named	Context	97	[]KeyValue	true	false	json	`json:"context,omitempty"`	true
+github.com/wcyws/xui/internal/contracts/errors	internal/contracts/errors/errors.go	87	DomainError	named	Err	100	error	true	false	json	`json:"-"`	true
+github.com/wcyws/xui/internal/contracts/errors	internal/contracts/errors/errors.go	104	KeyValue	named	Key	105	string	true	false	json	`json:"key"`	true
+github.com/wcyws/xui/internal/contracts/errors	internal/contracts/errors/errors.go	104	KeyValue	named	Value	106	string	true	false	json	`json:"value"`	true
+github.com/wcyws/xui/internal/contracts/result	internal/contracts/result/result.go	22	Result	named	value	23	T	false	false			false
+github.com/wcyws/xui/internal/contracts/result	internal/contracts/result/result.go	22	Result	named	err	24	error	false	false			false
+github.com/wcyws/xui/internal/contracts/result	internal/contracts/result/result.go	22	Result	named	ok	25	bool	false	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/controller.go	41	Dependencies	named	DB	42	*sql.DB	true	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/controller.go	41	Dependencies	named	SecretCodec	43	domaincredentials.SecretCodec	true	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/controller.go	41	Dependencies	named	SPA	44	http.Handler	true	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/controller.go	41	Dependencies	named	HTTPServer	45	HTTPServer	true	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/controller.go	41	Dependencies	named	NodePollingScheduler	46	NodePollingScheduler	true	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/controller.go	52	Controller	named	Services	53	httpapi.Services	true	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/controller.go	52	Controller	named	HTTPServer	54	HTTPServer	true	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/controller.go	52	Controller	named	NodePollingScheduler	55	NodePollingScheduler	true	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/database.go	30	ControllerConfig	named	DatabasePath	31	string	true	false			false
+github.com/wcyws/xui/internal/controller/app	internal/controller/app/database.go	30	ControllerConfig	named	DatabaseBusyTimeout	32	time.Duration	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/codec.go	31	SecretCodec	named	aead	32	cipher.AEAD	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/create.go	23	CreateCredentialInput	named	Name	24	string	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/create.go	23	CreateCredentialInput	named	Type	25	CredentialKind	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/create.go	23	CreateCredentialInput	named	Username	26	string	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/create.go	23	CreateCredentialInput	named	Secret	27	[]byte	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/create.go	46	CredentialCreator	named	repository	47	CredentialCreatorRepository	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/create.go	46	CredentialCreator	named	codec	48	secretEncoder	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/create.go	46	CredentialCreator	named	generateID	49	credentialIDGenerator	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/create.go	142	credentialCreateCause	named	cause	143	error	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/delete.go	20	DeleteReport	named	ID	21	string	true	false	json	`json:"id"`	true
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/delete.go	32	CredentialDeleter	named	repository	33	CredentialDeleterRepository	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/list.go	26	CredentialListReader	named	lister	27	CredentialLister	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/reader.go	19	CredentialReader	named	getter	20	CredentialGetter	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/resolve_auth.go	32	AuthResolver	named	getter	33	CredentialGetter	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/resolve_auth.go	32	AuthResolver	named	codec	34	SecretCodec	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	17	SSHCredential	named	ID	18	string	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	17	SSHCredential	named	Name	19	string	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	17	SSHCredential	named	Kind	20	CredentialKind	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	17	SSHCredential	named	Username	21	string	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	17	SSHCredential	named	EncryptedSecret	22	[]byte	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	17	SSHCredential	named	CreatedAt	23	time.Time	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	17	SSHCredential	named	UpdatedAt	24	time.Time	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	30	CredentialRef	named	ID	31	string	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	41	AuthMaterial	named	Username	42	string	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	41	AuthMaterial	named	Password	43	[]byte	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/types.go	41	AuthMaterial	named	PrivateKey	44	[]byte	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/update.go	21	CredentialUpdatePatch	named	Name	22	*string	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/update.go	21	CredentialUpdatePatch	named	Type	23	*CredentialKind	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/update.go	21	CredentialUpdatePatch	named	Username	24	*string	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/update.go	21	CredentialUpdatePatch	named	Secret	25	*[]byte	true	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/update.go	39	CredentialUpdater	named	repository	40	CredentialUpdaterRepository	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/update.go	39	CredentialUpdater	named	codec	41	secretEncoder	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/update.go	146	credentialUpdateCause	named	cause	147	error	false	false			false
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/view.go	8	CredentialView	named	Name	9	string	true	false	json	`json:"name"`	true
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/view.go	8	CredentialView	named	Type	10	CredentialKind	true	false	json	`json:"type"`	true
+github.com/wcyws/xui/internal/controller/credentials	internal/controller/credentials/view.go	8	CredentialView	named	UpdatedAt	11	time.Time	true	false	json	`json:"updated_at"`	true
+github.com/wcyws/xui/internal/controller/httpapi	internal/controller/httpapi/router.go	22	Services	named	CredentialReader	23	credentialhttp.CredentialReader	true	false			false
+github.com/wcyws/xui/internal/controller/httpapi	internal/controller/httpapi/router.go	22	Services	named	CredentialListReader	24	credentialhttp.CredentialListReader	true	false			false
+github.com/wcyws/xui/internal/controller/httpapi	internal/controller/httpapi/router.go	22	Services	named	CredentialCreator	25	credentialhttp.CredentialCreator	true	false			false
+github.com/wcyws/xui/internal/controller/httpapi	internal/controller/httpapi/router.go	22	Services	named	CredentialUpdater	26	credentialhttp.CredentialUpdater	true	false			false
+github.com/wcyws/xui/internal/controller/httpapi	internal/controller/httpapi/router.go	22	Services	named	CredentialDeleter	27	credentialhttp.CredentialDeleter	true	false			false
+github.com/wcyws/xui/internal/controller/httpapi	internal/controller/httpapi/router.go	22	Services	named	NodeCreator	28	nodehttp.NodeCreator	true	false			false
+github.com/wcyws/xui/internal/controller/httpapi	internal/controller/httpapi/router.go	22	Services	named	SPA	29	http.Handler	true	false			false
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/decode.go	34	badJSONError_	named	api	35	APIError	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/decode.go	34	badJSONError_	named	cause	36	error	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/error.go	54	APIError	named	Code	56	APICode	true	false	json	`json:"code"`	true
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/error.go	54	APIError	named	Message	58	string	true	false	json	`json:"message"`	true
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/error.go	54	APIError	named	Details	60	any	true	false	json	`json:"details,omitempty"`	true
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/map.go	28	MappedError	named	Status	30	int	true	false			false
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/map.go	28	MappedError	named	Error	32	APIError	true	false			false
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/response.go	25	envelope	named	OK	26	bool	true	false	json	`json:"ok"`	true
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/response.go	25	envelope	named	RequestID	27	string	true	false	json	`json:"request_id"`	true
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/response.go	25	envelope	named	Data	28	any	true	false	json	`json:"data,omitempty"`	true
+github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/response.go	25	envelope	named	Error	29	*APIError	true	false	json	`json:"error,omitempty"`	true
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	66	CreateCredentialRequest	named	Name	67	string	true	false	json	`json:"name"`	true
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	66	CreateCredentialRequest	named	Type	68	domaincredentials.CredentialKind	true	false	json	`json:"type"`	true
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	66	CreateCredentialRequest	named	Username	69	string	true	false	json	`json:"username"`	true
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	66	CreateCredentialRequest	named	Secret	70	string	true	false	json	`json:"secret"`	true
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	77	UpdateCredentialRequest	named	Name	78	*string	true	false	json	`json:"name"`	true
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	77	UpdateCredentialRequest	named	Type	79	*domaincredentials.CredentialKind	true	false	json	`json:"type"`	true
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	77	UpdateCredentialRequest	named	Username	80	*string	true	false	json	`json:"username"`	true
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	77	UpdateCredentialRequest	named	Secret	81	*string	true	false	json	`json:"secret"`	true
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	89	Handler	named	reader	90	CredentialReader	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	89	Handler	named	listReader	91	CredentialListReader	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	89	Handler	named	creator	92	CredentialCreator	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	89	Handler	named	updater	93	CredentialUpdater	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	89	Handler	named	deleter	94	CredentialDeleter	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	89	Handler	named	serveList	95	bool	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	89	Handler	named	serveCreate	96	bool	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	89	Handler	named	serveUpdate	97	bool	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/credentials	internal/controller/httpapi/credentials/handler.go	89	Handler	named	serveDelete	98	bool	false	false			false
+github.com/wcyws/xui/internal/controller/httpapi/nodes	internal/controller/httpapi/nodes/handler.go	30	CreateNodeRequest	named	Alias	31	string	true	false	json	`json:"alias"`	true
+github.com/wcyws/xui/internal/controller/httpapi/nodes	internal/controller/httpapi/nodes/handler.go	30	CreateNodeRequest	named	Host	32	string	true	false	json	`json:"host"`	true
+github.com/wcyws/xui/internal/controller/httpapi/nodes	internal/controller/httpapi/nodes/handler.go	30	CreateNodeRequest	named	Port	33	int	true	false	json	`json:"port"`	true
+github.com/wcyws/xui/internal/controller/httpapi/nodes	internal/controller/httpapi/nodes/handler.go	30	CreateNodeRequest	named	Credential	34	string	true	false	json	`json:"credential"`	true
+github.com/wcyws/xui/internal/controller/httpapi/nodes	internal/controller/httpapi/nodes/handler.go	39	Handler	named	creator	40	NodeCreator	false	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/create.go	23	CreateNodeInput	named	Alias	24	string	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/create.go	23	CreateNodeInput	named	Host	25	string	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/create.go	23	CreateNodeInput	named	Port	26	int	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/create.go	23	CreateNodeInput	named	Credential	27	string	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/create.go	41	NodeCreator	named	repository	42	NodeCreatorRepository	false	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/create.go	41	NodeCreator	named	generateID	43	nodeIDGenerator	false	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/types.go	8	Node	named	ID	9	string	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/types.go	8	Node	named	Alias	10	string	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/types.go	8	Node	named	Host	11	string	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/types.go	8	Node	named	SSHPort	12	int	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/types.go	8	Node	named	CredentialID	13	string	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/types.go	8	Node	named	CreatedAt	14	time.Time	true	false			false
+github.com/wcyws/xui/internal/controller/nodes	internal/controller/nodes/types.go	8	Node	named	UpdatedAt	15	time.Time	true	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/dial.go	36	Endpoint	named	Host	37	string	true	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/dial.go	36	Endpoint	named	Port	38	int	true	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/dial.go	36	Endpoint	named	ConnectTimeout	39	time.Duration	true	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/dial.go	55	Dialer	named	verifier	56	HostKeyVerifier	false	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/dial.go	55	Dialer	named	dialContext	57	dialContextFunc	false	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/dial.go	66	SSHConnection	named	client	67	*ssh.Client	false	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/dial.go	66	SSHConnection	named	closeOnce	68	sync.Once	false	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/dial.go	66	SSHConnection	named	closeErr	69	error	false	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/manager.go	18	ConnectionManager	named	mu	19	sync.Mutex	false	false			false
+github.com/wcyws/xui/internal/controller/sshtransport	internal/controller/sshtransport/manager.go	18	ConnectionManager	named	cache	20	map[string]*SSHConnection	false	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/health.go	20	DBHealth	named	Ready	21	bool	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/health.go	20	DBHealth	named	JournalMode	22	string	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/health.go	20	DBHealth	named	BusyTimeoutMS	23	int	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/health.go	27	HealthChecker	named	db	28	*sql.DB	false	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	32	Migration	named	Version	33	int	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	32	Migration	named	Name	34	string	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	32	Migration	named	Up	35	func(*sql.Tx) error	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	39	AppliedMigration	named	Version	40	int	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	39	AppliedMigration	named	Name	41	string	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	47	MigrationReport	named	Applied	48	[]AppliedMigration	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	47	MigrationReport	named	CurrentVersion	49	int	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	55	MigrationError	named	Version	56	int	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	55	MigrationError	named	Name	57	string	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	55	MigrationError	named	Err	58	error	true	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	80	Migrator	named	db	81	*sql.DB	false	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/migrate.go	80	Migrator	named	migrations	82	[]Migration	false	false			false
+github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/transactor.go	16	Transactor	named	db	17	*sql.DB	false	false			false
+github.com/wcyws/xui/internal/controller/store/credentials	internal/controller/store/credentials/repository.go	43	Repository	named	db	44	*sql.DB	false	false			false
+github.com/wcyws/xui/internal/controller/store/credentials	internal/controller/store/credentials/repository.go	43	Repository	named	tx	45	TxRunner	false	false			false
+github.com/wcyws/xui/internal/controller/store/nodes	internal/controller/store/nodes/repository.go	49	Repository	named	db	50	*sql.DB	false	false			false
+github.com/wcyws/xui/internal/controller/store/nodes	internal/controller/store/nodes/repository.go	49	Repository	named	tx	51	TxRunner	false	false			false
+github.com/wcyws/xui/internal/node/deploy	internal/node/deploy/bundle_target.go	81	BundleTargetValidator	named	meta	82	MetaReader	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/agent_install.go	14	AgentInstaller	named	fs	15	Filesystem	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/agent_install.go	14	AgentInstaller	named	version	16	VersionReader	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/agent_install.go	14	AgentInstaller	named	clock	17	Clock	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/agent_install.go	14	AgentInstaller	named	Layout	19	Layout	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	20	InitNodeConfig	named	AgentBinary	23	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	20	InitNodeConfig	named	ServiceUser	25	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	20	InitNodeConfig	named	UDSSocket	27	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	20	InitNodeConfig	named	DryRun	31	bool	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	20	InitNodeConfig	named	StateDBPath	34	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	20	InitNodeConfig	named	Root	38	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	20	InitNodeConfig	named	NodeID	42	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	66	sqlStateHandle	named	db	66	*sql.DB	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	fs	112	Filesystem	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	runner	113	CommandRunner	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	version	114	VersionReader	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	clock	115	Clock	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	isRoot	117	func() int	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	lookPath	118	func(string) (string, error)	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	Layout	120	Layout	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	openStateDB	124	stateDBOpener	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	migrateStateDB	125	stateDBMigrator	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/bootstrap.go	111	Bootstrapper	named	newMetaRepository	126	stateMetaFactory	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/directories.go	13	DirectoryCreator	named	fs	14	Filesystem	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/directories.go	13	DirectoryCreator	named	Layout	17	Layout	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/environment.go	21	EnvironmentDetector	named	fs	22	Filesystem	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/environment.go	21	EnvironmentDetector	named	runner	23	CommandRunner	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/environment.go	21	EnvironmentDetector	named	clock	24	Clock	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/environment.go	21	EnvironmentDetector	named	isRoot	25	func() int	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/environment.go	21	EnvironmentDetector	named	lookPath	26	func(string) (string, error)	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/fs.go	45	FileInfo	named	Mode	46	os.FileMode	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/fs.go	45	FileInfo	named	Size	47	int64	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/fs.go	45	FileInfo	named	Dir	48	bool	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/layout.go	18	dirSpec	named	name	20	string	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/layout.go	18	dirSpec	named	rel	24	string	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/layout.go	18	dirSpec	named	perm	26	uint32	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/layout.go	51	Layout	named	Root	53	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/runner.go	48	execError	named	cmd	49	[]string	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/runner.go	48	execError	named	out	50	[]byte	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/runner.go	48	execError	named	err	51	error	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/runner.go	77	ExecVersionReader	named	Runner	78	CommandRunner	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/templates.go	21	UnitTemplate	named	Name	23	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/templates.go	21	UnitTemplate	named	Content	25	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/templates.go	29	AgentUnitSpec	named	User	32	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/templates.go	29	AgentUnitSpec	named	AgentBinary	34	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/templates.go	29	AgentUnitSpec	named	UDSSocket	37	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/templates.go	29	AgentUnitSpec	named	Description	39	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	14	EnvironmentReport	named	OS	17	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	14	EnvironmentReport	named	OSVersion	20	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	14	EnvironmentReport	named	OSFamily	23	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	14	EnvironmentReport	named	Kernel	25	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	14	EnvironmentReport	named	Arch	28	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	14	EnvironmentReport	named	Systemd	30	SystemdInfo	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	14	EnvironmentReport	named	Paths	33	map[string]string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	14	EnvironmentReport	named	IsRoot	35	bool	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	14	EnvironmentReport	named	DetectedAt	37	time.Time	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	44	SystemdInfo	named	Available	46	bool	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	44	SystemdInfo	named	Reason	49	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	44	SystemdInfo	named	UnitDir	51	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	57	LayoutReport	named	Root	60	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	57	LayoutReport	named	Created	64	[]string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	57	LayoutReport	named	Paths	68	map[string]string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	73	InstallResult	named	Binary	75	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	73	InstallResult	named	Version	78	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	73	InstallResult	named	SourceHash	81	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	73	InstallResult	named	Replaced	84	bool	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	73	InstallResult	named	InstalledAt	86	time.Time	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	92	InitResult	named	Environment	94	EnvironmentReport	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	92	InitResult	named	Layout	96	LayoutReport	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	92	InitResult	named	Agent	98	InstallResult	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	92	InitResult	named	Steps	102	[]string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	92	InitResult	named	NodeID	104	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	92	InitResult	named	StateDBPath	107	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	112	UpgradeResult	named	Binary	114	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	112	UpgradeResult	named	OldVersion	117	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	112	UpgradeResult	named	NewVersion	119	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	112	UpgradeResult	named	Replaced	121	bool	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	112	UpgradeResult	named	UpgradedAt	123	time.Time	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/types.go	112	UpgradeResult	named	RolledBack	126	bool	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/units.go	11	UnitInstaller	named	fs	12	Filesystem	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/units.go	11	UnitInstaller	named	runner	13	CommandRunner	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/units.go	11	UnitInstaller	named	Layout	15	Layout	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/units.go	11	UnitInstaller	named	DryRun	18	bool	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/units.go	11	UnitInstaller	named	UnitDir	21	string	true	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/units.go	76	simpleErr	named	msg	76	string	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/upgrade.go	14	Upgrader	named	fs	15	Filesystem	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/upgrade.go	14	Upgrader	named	version	16	VersionReader	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/upgrade.go	14	Upgrader	named	clock	17	Clock	false	false			false
+github.com/wcyws/xui/internal/node/install	internal/node/install/upgrade.go	14	Upgrader	named	Layout	19	Layout	true	false			false
+github.com/wcyws/xui/internal/node/state/core	internal/node/state/core/meta.go	31	MetaRepository	named	db	32	*sql.DB	false	false			false
+github.com/wcyws/xui/internal/node/state/core	internal/node/state/core/migrate.go	33	AppliedMigration	named	Version	34	int	true	false			false
+github.com/wcyws/xui/internal/node/state/core	internal/node/state/core/migrate.go	33	AppliedMigration	named	Name	35	string	true	false			false
+github.com/wcyws/xui/internal/node/state/core	internal/node/state/core/migrate.go	41	MigrationReport	named	Applied	42	[]AppliedMigration	true	false			false
+github.com/wcyws/xui/internal/node/state/core	internal/node/state/core/migrate.go	41	MigrationReport	named	CurrentVersion	43	int	true	false			false
+github.com/wcyws/xui/internal/node/state/core	internal/node/state/core/migrate.go	48	MigrationError	named	Version	49	int	true	false			false
+github.com/wcyws/xui/internal/node/state/core	internal/node/state/core/migrate.go	48	MigrationError	named	Name	50	string	true	false			false
+github.com/wcyws/xui/internal/node/state/core	internal/node/state/core/migrate.go	48	MigrationError	named	Err	51	error	true	false			false
+github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	32	TestResult	named	Started	33	bool	true	false			false
+github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	32	TestResult	named	ExitCode	34	int	true	false			false
+github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	32	TestResult	named	Stdout	35	string	true	false			false
+github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	32	TestResult	named	Stderr	36	string	true	false			false
+github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	44	TestConfigError	named	Binary	45	string	true	false			false
+github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	44	TestConfigError	named	ConfigPath	46	string	true	false			false
+github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	44	TestConfigError	named	Result	47	TestResult	true	false			false
+github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	44	TestConfigError	named	kind	49	error	false	false			false
+github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	44	TestConfigError	named	cause	50	error	false	false			false
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/fingerprint.go	174	canonicalWriter	named	h	175	hashWriter	false	false			false
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/fingerprint.go	345	encodeBuf	named	data	345	[]byte	false	false			false
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	57	ClientRef	named	ClientID	59	string	true	false	json	`json:"client_id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	57	ClientRef	named	Email	62	string	true	false	json	`json:"email,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	67	ProfileRef	named	ProfileID	69	string	true	false	json	`json:"profile_id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	76	GlobalClient	named	ID	79	string	true	false	json	`json:"id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	76	GlobalClient	named	Name	81	string	true	false	json	`json:"name,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	76	GlobalClient	named	Identity	85	json.RawMessage	true	false	json	`json:"identity,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	91	Profile	named	ID	93	string	true	false	json	`json:"id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	91	Profile	named	Name	95	string	true	false	json	`json:"name,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	91	Profile	named	Config	97	json.RawMessage	true	false	json	`json:"config,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	ID	106	string	true	false	json	`json:"id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	Tag	109	string	true	false	json	`json:"tag"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	Protocol	111	ProtocolKind	true	false	json	`json:"protocol"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	Listen	113	string	true	false	json	`json:"listen,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	Port	116	int	true	false	json	`json:"port"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	ClientRefs	118	[]ClientRef	true	false	json	`json:"client_refs,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	ProfileRefs	122	[]ProfileRef	true	false	json	`json:"profile_refs,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	DefaultOutboundID	126	string	true	false	json	`json:"default_outbound_id,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	TrafficPolicyRef	130	string	true	false	json	`json:"traffic_policy_ref,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	ProtocolConfig	133	json.RawMessage	true	false	json	`json:"protocol_config,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	103	InboundConfig	named	UIOnlyFields	136	map[string]string	true	false	json	`json:"ui_only_fields,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	141	OutboundConfig	named	ID	143	string	true	false	json	`json:"id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	141	OutboundConfig	named	Tag	145	string	true	false	json	`json:"tag"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	141	OutboundConfig	named	Protocol	147	ProtocolKind	true	false	json	`json:"protocol"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	141	OutboundConfig	named	SendThrough	149	string	true	false	json	`json:"send_through,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	141	OutboundConfig	named	DependencyOutboundID	153	string	true	false	json	`json:"dependency_outbound_id,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	141	OutboundConfig	named	ProtocolConfig	156	json.RawMessage	true	false	json	`json:"protocol_config,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	141	OutboundConfig	named	UIOnlyFields	159	map[string]string	true	false	json	`json:"ui_only_fields,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	165	NodeDraft	named	NodeID	167	string	true	false	json	`json:"node_id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	165	NodeDraft	named	SchemaVersion	169	string	true	false	json	`json:"schema_version"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	165	NodeDraft	named	Inbounds	171	[]InboundConfig	true	false	json	`json:"inbounds"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	165	NodeDraft	named	Outbounds	173	[]OutboundConfig	true	false	json	`json:"outbounds"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	179	NormalizedDraft	named	SchemaVersion	181	string	true	false	json	`json:"schema_version"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	179	NormalizedDraft	named	NodeID	183	string	true	false	json	`json:"node_id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	179	NormalizedDraft	named	Inbounds	185	[]InboundConfig	true	false	json	`json:"inbounds"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	179	NormalizedDraft	named	Outbounds	187	[]OutboundConfig	true	false	json	`json:"outbounds"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	179	NormalizedDraft	named	Warnings	189	[]Warning	true	false	json	`json:"warnings,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	194	Warning	named	Code	197	string	true	false	json	`json:"code"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	194	Warning	named	Message	199	string	true	false	json	`json:"message"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	194	Warning	named	ObjectID	201	string	true	false	json	`json:"object_id,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	194	Warning	named	Path	203	string	true	false	json	`json:"path,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	209	ResolvedInbound	named	InboundConfig	211	InboundConfig	true	true	json	`json:",inline"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	209	ResolvedInbound	named	Clients	214	[]GlobalClient	true	false	json	`json:"clients,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	209	ResolvedInbound	named	ResolvedProfiles	217	[]Profile	true	false	json	`json:"resolved_profiles,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	209	ResolvedInbound	named	ResolvedOutboundID	220	string	true	false	json	`json:"resolved_outbound_id,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	226	ResolvedOutbound	named	OutboundConfig	228	OutboundConfig	true	true	json	`json:",inline"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	235	ResolvedIR	named	SchemaVersion	237	string	true	false	json	`json:"schema_version"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	235	ResolvedIR	named	NodeID	239	string	true	false	json	`json:"node_id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	235	ResolvedIR	named	Inbounds	241	[]ResolvedInbound	true	false	json	`json:"inbounds"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	235	ResolvedIR	named	Outbounds	243	[]ResolvedOutbound	true	false	json	`json:"outbounds"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	250	NodeIR	named	SchemaVersion	252	string	true	false	json	`json:"schema_version"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	250	NodeIR	named	NodeID	254	string	true	false	json	`json:"node_id"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	250	NodeIR	named	Inbounds	256	[]ResolvedInbound	true	false	json	`json:"inbounds"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	250	NodeIR	named	Outbounds	258	[]ResolvedOutbound	true	false	json	`json:"outbounds"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	275	Validation	named	Severity	277	Severity	true	false	json	`json:"severity"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	275	Validation	named	Code	281	string	true	false	json	`json:"code"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	275	Validation	named	Message	283	string	true	false	json	`json:"message"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	275	Validation	named	ObjectID	285	string	true	false	json	`json:"object_id,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	275	Validation	named	ObjectType	287	string	true	false	json	`json:"object_type,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	275	Validation	named	Path	289	string	true	false	json	`json:"path,omitempty"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	295	ValidationReport	named	Valid	297	bool	true	false	json	`json:"valid"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	295	ValidationReport	named	Findings	299	[]Validation	true	false	json	`json:"findings"`	true
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	305	resolveInput	named	draft	306	NormalizedDraft	false	false			false
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	305	resolveInput	named	clients	307	map[string]GlobalClient	false	false			false
+github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	305	resolveInput	named	profiles	308	map[string]Profile	false	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/transport.go	23	XHTTPSettings	named	Mode	24	string	true	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/transport.go	34	HysteriaSettings	named	Version	35	uint32	true	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/transport.go	34	HysteriaSettings	named	UDPIdleTimeout	36	uint32	true	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/transport.go	40	Config	named	Kind	41	Kind	true	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/transport.go	40	Config	named	Raw	42	*RawSettings	true	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/transport.go	40	Config	named	XHTTP	43	*XHTTPSettings	true	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/transport.go	40	Config	named	WS	44	*WSSettings	true	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/transport.go	40	Config	named	GRPC	45	*GRPCSettings	true	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/transport.go	40	Config	named	Hysteria	46	*HysteriaSettings	true	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/validation.go	25	Validation	named	Code	26	string	true	false	json	`json:"code"`	true
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/validation.go	25	Validation	named	Path	27	string	true	false	json	`json:"path"`	true
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/validation.go	31	ValidationReport	named	Valid	32	bool	true	false	json	`json:"valid"`	true
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/validation.go	31	ValidationReport	named	Findings	33	[]Validation	true	false	json	`json:"findings"`	true
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/validation.go	121	settingsArm	named	kind	122	Kind	false	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/validation.go	121	settingsArm	named	path	123	string	false	false			false
+github.com/wcyws/xui/internal/xraymodel/transport	internal/xraymodel/transport/validation.go	121	settingsArm	named	active	124	bool	false	false			false
+github.com/wcyws/xui/migrations/node/core	migrations/node/core/metadata.go	36	Migration	named	Version	37	int	true	false			false
+github.com/wcyws/xui/migrations/node/core	migrations/node/core/metadata.go	36	Migration	named	Name	38	string	true	false			false
+github.com/wcyws/xui/migrations/node/core	migrations/node/core/metadata.go	36	Migration	named	Up	39	func(*sql.Tx) error	true	false			false
