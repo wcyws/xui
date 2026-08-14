@@ -1,0 +1,659 @@
+{
+  "meta": {
+    "argument_capture_model": "each argument is captured by position and resolved parameter name; string-literal arguments record their verbatim value; every other argument is marked dynamic with its verbatim source text (byte-range substring of the file, never interpreted); arguments bound to a command/path parameter name are flagged path_or_command",
+    "callee_resolution_model": "every resolved call site is resolved by go/types object identity (Info.Uses) to exactly one standard-library target *types.Func object obtained from the loaded os/os-exec packages' package scopes (pointer comparison); never text/name matching",
+    "dynamic_facts_model": "selector/direct calls whose callee NAME matches a target callee name but whose resolved object is NOT the standard-library target (wrapping-interface dispatch, unrelated same-named methods) are recorded as unresolved candidates with their exact resolved callee identity and are NEVER asserted to be mutations; nothing is guessed",
+    "exclusions": {
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)",
+      "sidecar": "zcode_docs/",
+      "test_files": "*_test.go",
+      "vendor": "vendor/"
+    },
+    "filepath_note": "path/filepath is in scope per the issue; the Go standard-library path/filepath package defines no functions that create, write, rename, remove, chmod, chown, mkdir or truncate (all are pure path operations or read-only traversal such as Walk/WalkDir/Glob), hence 0 resolved sites - a fact about the standard-library API surface, not a name match",
+    "generator": "zcode_docs/tools/ZSB-E09",
+    "go_directive": "1.25.0",
+    "module_path": "github.com/wcyws/xui",
+    "mutation_kinds": {
+      "os.Chmod": [
+        "chmod"
+      ],
+      "os.Chown": [
+        "chown"
+      ],
+      "os.Create": [
+        "create",
+        "write",
+        "truncate"
+      ],
+      "os.Lchown": [
+        "chown"
+      ],
+      "os.Mkdir": [
+        "mkdir"
+      ],
+      "os.MkdirAll": [
+        "mkdir"
+      ],
+      "os.MkdirTemp": [
+        "mkdir",
+        "create"
+      ],
+      "os.OpenFile": [
+        "open_file"
+      ],
+      "os.Remove": [
+        "remove"
+      ],
+      "os.RemoveAll": [
+        "remove"
+      ],
+      "os.Rename": [
+        "rename"
+      ],
+      "os.Symlink": [
+        "create"
+      ],
+      "os.Truncate": [
+        "truncate"
+      ],
+      "os.WriteFile": [
+        "create",
+        "write",
+        "truncate"
+      ],
+      "os/exec.Command": [
+        "exec"
+      ],
+      "os/exec.CommandContext": [
+        "exec"
+      ]
+    },
+    "openfile_note": "os.OpenFile can create/write/truncate depending on the flags argument; the flags argument is captured verbatim and not interpreted, so the actual capability of each OpenFile site is observable without judgment",
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "053b0c1019f02ed6c62f1b008c0e1f01008d9a5b4235c45d136c1d2f0247e2a8",
+    "resolved_call_site_count": 10,
+    "resolved_calls_by_callee": {
+      "os.Chmod": 1,
+      "os.MkdirAll": 1,
+      "os.OpenFile": 1,
+      "os.Remove": 1,
+      "os.RemoveAll": 1,
+      "os.Rename": 1,
+      "os.WriteFile": 1,
+      "os/exec.Command": 2,
+      "os/exec.CommandContext": 1
+    },
+    "resolved_calls_by_mutation_kind": {
+      "chmod": 1,
+      "create": 1,
+      "exec": 3,
+      "mkdir": 1,
+      "open_file": 1,
+      "remove": 2,
+      "rename": 1,
+      "truncate": 1,
+      "write": 1
+    },
+    "resolved_calls_by_package": {
+      "github.com/wcyws/xui/internal/node/install": 9,
+      "github.com/wcyws/xui/internal/node/xray": 1
+    },
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "target_callees": {
+      "os": [
+        "Create",
+        "Mkdir",
+        "MkdirAll",
+        "MkdirTemp",
+        "Rename",
+        "Remove",
+        "RemoveAll",
+        "Symlink",
+        "Chmod",
+        "Chown",
+        "Lchown",
+        "Truncate",
+        "WriteFile",
+        "OpenFile"
+      ],
+      "os/exec": [
+        "Command",
+        "CommandContext"
+      ],
+      "path/filepath": []
+    },
+    "target_packages": [
+      "os/exec",
+      "os",
+      "path/filepath"
+    ],
+    "task_id": "ZSB-E09",
+    "unresolved_candidate_count": 11
+  },
+  "resolved_calls": [
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "path",
+          "path_or_command": true,
+          "position": 1,
+          "source_text": "path"
+        },
+        {
+          "kind": "dynamic",
+          "param": "perm",
+          "path_or_command": false,
+          "position": 2,
+          "source_text": "perm"
+        }
+      ],
+      "callee": "MkdirAll",
+      "callee_package": "os",
+      "column": 12,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "path",
+      "enclosing_function": {
+        "file": "internal/node/install/fs.go",
+        "line": 55,
+        "name": "MkdirAll",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "OSFilesystem"
+      },
+      "file": "internal/node/install/fs.go",
+      "line": 56,
+      "mutation_kinds": [
+        "mkdir"
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "name",
+          "path_or_command": true,
+          "position": 1,
+          "source_text": "dst"
+        },
+        {
+          "kind": "dynamic",
+          "param": "flag",
+          "path_or_command": false,
+          "position": 2,
+          "source_text": "os.O_CREATE|os.O_WRONLY|os.O_TRUNC"
+        },
+        {
+          "kind": "dynamic",
+          "param": "perm",
+          "path_or_command": false,
+          "position": 3,
+          "source_text": "perm"
+        }
+      ],
+      "callee": "OpenFile",
+      "callee_package": "os",
+      "column": 17,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "name",
+      "enclosing_function": {
+        "file": "internal/node/install/fs.go",
+        "line": 75,
+        "name": "Copy",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "OSFilesystem"
+      },
+      "file": "internal/node/install/fs.go",
+      "line": 82,
+      "mutation_kinds": [
+        "open_file"
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "name",
+          "path_or_command": true,
+          "position": 1,
+          "source_text": "path"
+        },
+        {
+          "kind": "dynamic",
+          "param": "data",
+          "path_or_command": false,
+          "position": 2,
+          "source_text": "data"
+        },
+        {
+          "kind": "dynamic",
+          "param": "perm",
+          "path_or_command": false,
+          "position": 3,
+          "source_text": "perm"
+        }
+      ],
+      "callee": "WriteFile",
+      "callee_package": "os",
+      "column": 12,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "name",
+      "enclosing_function": {
+        "file": "internal/node/install/fs.go",
+        "line": 94,
+        "name": "WriteFile",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "OSFilesystem"
+      },
+      "file": "internal/node/install/fs.go",
+      "line": 95,
+      "mutation_kinds": [
+        "create",
+        "write",
+        "truncate"
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "name",
+          "path_or_command": true,
+          "position": 1,
+          "source_text": "path"
+        },
+        {
+          "kind": "dynamic",
+          "param": "mode",
+          "path_or_command": false,
+          "position": 2,
+          "source_text": "perm"
+        }
+      ],
+      "callee": "Chmod",
+      "callee_package": "os",
+      "column": 12,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "name",
+      "enclosing_function": {
+        "file": "internal/node/install/fs.go",
+        "line": 104,
+        "name": "Chmod",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "OSFilesystem"
+      },
+      "file": "internal/node/install/fs.go",
+      "line": 105,
+      "mutation_kinds": [
+        "chmod"
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "oldpath",
+          "path_or_command": true,
+          "position": 1,
+          "source_text": "old"
+        },
+        {
+          "kind": "dynamic",
+          "param": "newpath",
+          "path_or_command": true,
+          "position": 2,
+          "source_text": "new"
+        }
+      ],
+      "callee": "Rename",
+      "callee_package": "os",
+      "column": 12,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "oldpath",
+      "enclosing_function": {
+        "file": "internal/node/install/fs.go",
+        "line": 109,
+        "name": "Rename",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "OSFilesystem"
+      },
+      "file": "internal/node/install/fs.go",
+      "line": 110,
+      "mutation_kinds": [
+        "rename"
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "path",
+          "path_or_command": true,
+          "position": 1,
+          "source_text": "path"
+        }
+      ],
+      "callee": "RemoveAll",
+      "callee_package": "os",
+      "column": 12,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "path",
+      "enclosing_function": {
+        "file": "internal/node/install/fs.go",
+        "line": 114,
+        "name": "RemoveAll",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "OSFilesystem"
+      },
+      "file": "internal/node/install/fs.go",
+      "line": 115,
+      "mutation_kinds": [
+        "remove"
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "name",
+          "path_or_command": true,
+          "position": 1,
+          "source_text": "path"
+        }
+      ],
+      "callee": "Remove",
+      "callee_package": "os",
+      "column": 12,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "name",
+      "enclosing_function": {
+        "file": "internal/node/install/fs.go",
+        "line": 119,
+        "name": "Remove",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "OSFilesystem"
+      },
+      "file": "internal/node/install/fs.go",
+      "line": 120,
+      "mutation_kinds": [
+        "remove"
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "name",
+          "path_or_command": true,
+          "position": 1,
+          "source_text": "name"
+        },
+        {
+          "kind": "dynamic",
+          "param": "arg",
+          "path_or_command": false,
+          "position": 2,
+          "source_text": "args...",
+          "variadic_spread": true
+        }
+      ],
+      "callee": "Command",
+      "callee_package": "os/exec",
+      "column": 14,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "name",
+      "enclosing_function": {
+        "file": "internal/node/install/runner.go",
+        "line": 25,
+        "name": "Run",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "ExecRunner"
+      },
+      "file": "internal/node/install/runner.go",
+      "line": 26,
+      "mutation_kinds": [
+        "exec"
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "name",
+          "path_or_command": true,
+          "position": 1,
+          "source_text": "name"
+        },
+        {
+          "kind": "dynamic",
+          "param": "arg",
+          "path_or_command": false,
+          "position": 2,
+          "source_text": "args...",
+          "variadic_spread": true
+        }
+      ],
+      "callee": "Command",
+      "callee_package": "os/exec",
+      "column": 14,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "name",
+      "enclosing_function": {
+        "file": "internal/node/install/runner.go",
+        "line": 35,
+        "name": "Output",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "ExecRunner"
+      },
+      "file": "internal/node/install/runner.go",
+      "line": 36,
+      "mutation_kinds": [
+        "exec"
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "kind": "dynamic",
+          "param": "ctx",
+          "path_or_command": false,
+          "position": 1,
+          "source_text": "context.Background()"
+        },
+        {
+          "kind": "dynamic",
+          "param": "name",
+          "path_or_command": true,
+          "position": 2,
+          "source_text": "binary"
+        },
+        {
+          "kind": "dynamic",
+          "param": "arg",
+          "path_or_command": false,
+          "position": 3,
+          "source_text": "args...",
+          "variadic_spread": true
+        }
+      ],
+      "callee": "CommandContext",
+      "callee_package": "os/exec",
+      "column": 14,
+      "command_or_path_kind": "dynamic",
+      "command_or_path_param": "name",
+      "enclosing_function": {
+        "file": "internal/node/xray/test_config.go",
+        "line": 94,
+        "name": "TestConfig",
+        "package_path": "github.com/wcyws/xui/internal/node/xray"
+      },
+      "file": "internal/node/xray/test_config.go",
+      "line": 96,
+      "mutation_kinds": [
+        "exec"
+      ]
+    }
+  ],
+  "unresolved_candidates": [
+    {
+      "callee_name": "Create",
+      "column": 31,
+      "file": "internal/controller/credentials/create.go",
+      "line": 87,
+      "note": "callee name matches indexed target 'Create' but resolves by object identity to method github.com/wcyws/xui/internal/controller/credentials.CredentialCreatorRepository.Create, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "Create",
+      "resolved_package": "github.com/wcyws/xui/internal/controller/credentials",
+      "resolved_receiver": "CredentialCreatorRepository",
+      "selector": "c.repository.Create"
+    },
+    {
+      "callee_name": "Create",
+      "column": 31,
+      "file": "internal/controller/nodes/create.go",
+      "line": 78,
+      "note": "callee name matches indexed target 'Create' but resolves by object identity to method github.com/wcyws/xui/internal/controller/nodes.NodeCreatorRepository.Create, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "Create",
+      "resolved_package": "github.com/wcyws/xui/internal/controller/nodes",
+      "resolved_receiver": "NodeCreatorRepository",
+      "selector": "c.repository.Create"
+    },
+    {
+      "callee_name": "Chmod",
+      "column": 15,
+      "file": "internal/node/install/agent_install.go",
+      "line": 73,
+      "note": "callee name matches indexed target 'Chmod' but resolves by object identity to method github.com/wcyws/xui/internal/node/install.Filesystem.Chmod, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "Chmod",
+      "resolved_package": "github.com/wcyws/xui/internal/node/install",
+      "resolved_receiver": "Filesystem",
+      "selector": "fs.Chmod"
+    },
+    {
+      "callee_name": "Rename",
+      "column": 15,
+      "file": "internal/node/install/agent_install.go",
+      "line": 83,
+      "note": "callee name matches indexed target 'Rename' but resolves by object identity to method github.com/wcyws/xui/internal/node/install.Filesystem.Rename, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "Rename",
+      "resolved_package": "github.com/wcyws/xui/internal/node/install",
+      "resolved_receiver": "Filesystem",
+      "selector": "fs.Rename"
+    },
+    {
+      "callee_name": "Create",
+      "column": 25,
+      "file": "internal/node/install/bootstrap.go",
+      "line": 167,
+      "note": "callee name matches indexed target 'Create' but resolves by object identity to method github.com/wcyws/xui/internal/node/install.DirectoryCreator.Create, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "Create",
+      "resolved_package": "github.com/wcyws/xui/internal/node/install",
+      "resolved_receiver": "DirectoryCreator",
+      "selector": "creator.Create"
+    },
+    {
+      "callee_name": "MkdirAll",
+      "column": 15,
+      "file": "internal/node/install/bootstrap.go",
+      "line": 321,
+      "note": "callee name matches indexed target 'MkdirAll' but resolves by object identity to method github.com/wcyws/xui/internal/node/install.Filesystem.MkdirAll, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "MkdirAll",
+      "resolved_package": "github.com/wcyws/xui/internal/node/install",
+      "resolved_receiver": "Filesystem",
+      "selector": "fs.MkdirAll"
+    },
+    {
+      "callee_name": "MkdirAll",
+      "column": 16,
+      "file": "internal/node/install/directories.go",
+      "line": 50,
+      "note": "callee name matches indexed target 'MkdirAll' but resolves by object identity to method github.com/wcyws/xui/internal/node/install.Filesystem.MkdirAll, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "MkdirAll",
+      "resolved_package": "github.com/wcyws/xui/internal/node/install",
+      "resolved_receiver": "Filesystem",
+      "selector": "fs.MkdirAll"
+    },
+    {
+      "callee_name": "Remove",
+      "column": 12,
+      "file": "internal/node/install/fs.go",
+      "line": 131,
+      "note": "callee name matches indexed target 'Remove' but resolves by object identity to method github.com/wcyws/xui/internal/node/install.Filesystem.Remove, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "Remove",
+      "resolved_package": "github.com/wcyws/xui/internal/node/install",
+      "resolved_receiver": "Filesystem",
+      "selector": "fs.Remove"
+    },
+    {
+      "callee_name": "WriteFile",
+      "column": 16,
+      "file": "internal/node/install/units.go",
+      "line": 59,
+      "note": "callee name matches indexed target 'WriteFile' but resolves by object identity to method github.com/wcyws/xui/internal/node/install.Filesystem.WriteFile, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "WriteFile",
+      "resolved_package": "github.com/wcyws/xui/internal/node/install",
+      "resolved_receiver": "Filesystem",
+      "selector": "fs.WriteFile"
+    },
+    {
+      "callee_name": "Chmod",
+      "column": 15,
+      "file": "internal/node/install/upgrade.go",
+      "line": 84,
+      "note": "callee name matches indexed target 'Chmod' but resolves by object identity to method github.com/wcyws/xui/internal/node/install.Filesystem.Chmod, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "Chmod",
+      "resolved_package": "github.com/wcyws/xui/internal/node/install",
+      "resolved_receiver": "Filesystem",
+      "selector": "fs.Chmod"
+    },
+    {
+      "callee_name": "Rename",
+      "column": 15,
+      "file": "internal/node/install/upgrade.go",
+      "line": 99,
+      "note": "callee name matches indexed target 'Rename' but resolves by object identity to method github.com/wcyws/xui/internal/node/install.Filesystem.Rename, not the os/os-exec standard-library target; not asserted to be a mutation",
+      "resolved_kind": "method",
+      "resolved_name": "Rename",
+      "resolved_package": "github.com/wcyws/xui/internal/node/install",
+      "resolved_receiver": "Filesystem",
+      "selector": "fs.Rename"
+    }
+  ]
+}

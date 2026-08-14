@@ -1,0 +1,11 @@
+callee_package	callee	mutation_kinds	file	line	column	enclosing_package	enclosing_func	command_or_path_value	command_or_path_kind
+os	MkdirAll	mkdir	internal/node/install/fs.go	56	12	github.com/wcyws/xui/internal/node/install	MkdirAll		dynamic
+os	OpenFile	open_file	internal/node/install/fs.go	82	17	github.com/wcyws/xui/internal/node/install	Copy		dynamic
+os	WriteFile	create,write,truncate	internal/node/install/fs.go	95	12	github.com/wcyws/xui/internal/node/install	WriteFile		dynamic
+os	Chmod	chmod	internal/node/install/fs.go	105	12	github.com/wcyws/xui/internal/node/install	Chmod		dynamic
+os	Rename	rename	internal/node/install/fs.go	110	12	github.com/wcyws/xui/internal/node/install	Rename		dynamic
+os	RemoveAll	remove	internal/node/install/fs.go	115	12	github.com/wcyws/xui/internal/node/install	RemoveAll		dynamic
+os	Remove	remove	internal/node/install/fs.go	120	12	github.com/wcyws/xui/internal/node/install	Remove		dynamic
+os/exec	Command	exec	internal/node/install/runner.go	26	14	github.com/wcyws/xui/internal/node/install	Run		dynamic
+os/exec	Command	exec	internal/node/install/runner.go	36	14	github.com/wcyws/xui/internal/node/install	Output		dynamic
+os/exec	CommandContext	exec	internal/node/xray/test_config.go	96	14	github.com/wcyws/xui/internal/node/xray	TestConfig		dynamic
