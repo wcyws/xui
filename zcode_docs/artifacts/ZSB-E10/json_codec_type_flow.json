@@ -1,0 +1,740 @@
+{
+  "codec_sites": [
+    {
+      "arguments": [
+        {
+          "expr": "w",
+          "index": 0,
+          "interface": true,
+          "is_operand": false,
+          "pointer_form": "value",
+          "status": "dynamic",
+          "type": "io.Writer"
+        }
+      ],
+      "column": 14,
+      "enclosing": {
+        "column": 6,
+        "file": "cmd/xnode/bootstrap.go",
+        "kind": "func",
+        "line": 127,
+        "name": "printInitResultJSON",
+        "package_path": "github.com/wcyws/xui/cmd/xnode"
+      },
+      "file": "cmd/xnode/bootstrap.go",
+      "function": "encoding/json.NewEncoder",
+      "kind": "new_encoder",
+      "line": 128,
+      "linked_calls": [
+        "cmd/xnode/bootstrap.go:128:28"
+      ],
+      "operand_index": -1,
+      "package_path": "github.com/wcyws/xui/cmd/xnode"
+    },
+    {
+      "arguments": [
+        {
+          "expr": "r",
+          "index": 0,
+          "interface": false,
+          "is_operand": true,
+          "pointer_form": "value",
+          "status": "resolved",
+          "type": "github.com/wcyws/xui/internal/node/install.InitResult"
+        }
+      ],
+      "column": 28,
+      "enclosing": {
+        "column": 6,
+        "file": "cmd/xnode/bootstrap.go",
+        "kind": "func",
+        "line": 127,
+        "name": "printInitResultJSON",
+        "package_path": "github.com/wcyws/xui/cmd/xnode"
+      },
+      "file": "cmd/xnode/bootstrap.go",
+      "function": "(*encoding/json.Encoder).Encode",
+      "kind": "encoder_encode",
+      "line": 128,
+      "link": {
+        "constructors": [
+          {
+            "assignment_count": 0,
+            "column": 14,
+            "file": "cmd/xnode/bootstrap.go",
+            "kind": "new_encoder",
+            "line": 128
+          }
+        ],
+        "form": "inline",
+        "status": "resolved"
+      },
+      "operand_index": 0,
+      "package_path": "github.com/wcyws/xui/cmd/xnode"
+    },
+    {
+      "arguments": [
+        {
+          "expr": "w",
+          "index": 0,
+          "interface": false,
+          "is_operand": true,
+          "pointer_form": "value",
+          "status": "resolved",
+          "type": "github.com/wcyws/xui/internal/contracts/bundle.wireBundle"
+        }
+      ],
+      "column": 14,
+      "enclosing": {
+        "column": 18,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "method",
+        "line": 227,
+        "name": "MarshalJSON",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "receiver": "Bundle"
+      },
+      "file": "internal/contracts/bundle/bundle.go",
+      "function": "encoding/json.Marshal",
+      "kind": "marshal",
+      "line": 235,
+      "operand_index": 0,
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle"
+    },
+    {
+      "arguments": [
+        {
+          "expr": "data",
+          "index": 0,
+          "interface": false,
+          "is_operand": false,
+          "pointer_form": "value",
+          "status": "resolved",
+          "type": "[]byte"
+        },
+        {
+          "element_type": "github.com/wcyws/xui/internal/contracts/bundle.wireBundle",
+          "expr": "\u0026w",
+          "index": 1,
+          "interface": false,
+          "is_operand": true,
+          "pointer_form": "pointer",
+          "status": "resolved",
+          "type": "*github.com/wcyws/xui/internal/contracts/bundle.wireBundle"
+        }
+      ],
+      "column": 17,
+      "enclosing": {
+        "column": 18,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "method",
+        "line": 240,
+        "name": "UnmarshalJSON",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "receiver": "Bundle"
+      },
+      "file": "internal/contracts/bundle/bundle.go",
+      "function": "encoding/json.Unmarshal",
+      "kind": "unmarshal",
+      "line": 242,
+      "operand_index": 1,
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle"
+    },
+    {
+      "arguments": [
+        {
+          "expr": "body",
+          "index": 0,
+          "interface": true,
+          "is_operand": false,
+          "pointer_form": "value",
+          "status": "dynamic",
+          "type": "io.ReadCloser"
+        }
+      ],
+      "column": 14,
+      "enclosing": {
+        "column": 6,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "kind": "func",
+        "line": 84,
+        "name": "DecodeJSON",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+      },
+      "file": "internal/controller/httpapi/common/decode.go",
+      "function": "encoding/json.NewDecoder",
+      "kind": "new_decoder",
+      "line": 93,
+      "linked_calls": [
+        "internal/controller/httpapi/common/decode.go:105:16",
+        "internal/controller/httpapi/common/decode.go:96:16"
+      ],
+      "operand_index": -1,
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+    },
+    {
+      "arguments": [
+        {
+          "expr": "dst",
+          "index": 0,
+          "interface": true,
+          "is_operand": true,
+          "pointer_form": "value",
+          "status": "dynamic",
+          "type": "any"
+        }
+      ],
+      "column": 16,
+      "enclosing": {
+        "column": 6,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "kind": "func",
+        "line": 84,
+        "name": "DecodeJSON",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+      },
+      "file": "internal/controller/httpapi/common/decode.go",
+      "function": "(*encoding/json.Decoder).Decode",
+      "kind": "decoder_decode",
+      "line": 96,
+      "link": {
+        "constructors": [
+          {
+            "assignment_count": 1,
+            "column": 14,
+            "file": "internal/controller/httpapi/common/decode.go",
+            "kind": "new_decoder",
+            "line": 93
+          }
+        ],
+        "form": "variable",
+        "status": "resolved"
+      },
+      "operand_index": 0,
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+    },
+    {
+      "arguments": [
+        {
+          "element_type": "struct{}",
+          "expr": "\u0026struct{}{}",
+          "index": 0,
+          "interface": false,
+          "is_operand": true,
+          "pointer_form": "pointer",
+          "status": "resolved",
+          "type": "*struct{}"
+        }
+      ],
+      "column": 16,
+      "enclosing": {
+        "column": 6,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "kind": "func",
+        "line": 84,
+        "name": "DecodeJSON",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+      },
+      "file": "internal/controller/httpapi/common/decode.go",
+      "function": "(*encoding/json.Decoder).Decode",
+      "kind": "decoder_decode",
+      "line": 105,
+      "link": {
+        "constructors": [
+          {
+            "assignment_count": 1,
+            "column": 14,
+            "file": "internal/controller/httpapi/common/decode.go",
+            "kind": "new_decoder",
+            "line": 93
+          }
+        ],
+        "form": "variable",
+        "status": "resolved"
+      },
+      "operand_index": 0,
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+    },
+    {
+      "arguments": [
+        {
+          "expr": "env",
+          "index": 0,
+          "interface": false,
+          "is_operand": true,
+          "pointer_form": "value",
+          "status": "resolved",
+          "type": "github.com/wcyws/xui/internal/controller/httpapi/common.envelope"
+        }
+      ],
+      "column": 20,
+      "enclosing": {
+        "column": 6,
+        "file": "internal/controller/httpapi/common/response.go",
+        "kind": "func",
+        "line": 96,
+        "name": "writeJSON",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+      },
+      "file": "internal/controller/httpapi/common/response.go",
+      "function": "encoding/json.Marshal",
+      "kind": "marshal",
+      "line": 97,
+      "operand_index": 0,
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+    },
+    {
+      "arguments": [
+        {
+          "expr": "fallback",
+          "index": 0,
+          "interface": false,
+          "is_operand": true,
+          "pointer_form": "value",
+          "status": "resolved",
+          "type": "github.com/wcyws/xui/internal/controller/httpapi/common.envelope"
+        }
+      ],
+      "column": 18,
+      "enclosing": {
+        "column": 6,
+        "file": "internal/controller/httpapi/common/response.go",
+        "kind": "func",
+        "line": 96,
+        "name": "writeJSON",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+      },
+      "file": "internal/controller/httpapi/common/response.go",
+      "function": "encoding/json.Marshal",
+      "kind": "marshal",
+      "line": 107,
+      "operand_index": 0,
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common"
+    },
+    {
+      "arguments": [
+        {
+          "expr": "data",
+          "index": 0,
+          "interface": false,
+          "is_operand": false,
+          "pointer_form": "value",
+          "status": "resolved",
+          "type": "[]byte"
+        },
+        {
+          "element_type": "github.com/wcyws/xui/internal/contracts/bundle.Bundle",
+          "expr": "\u0026decoded",
+          "index": 1,
+          "interface": false,
+          "is_operand": true,
+          "pointer_form": "pointer",
+          "status": "resolved",
+          "type": "*github.com/wcyws/xui/internal/contracts/bundle.Bundle"
+        }
+      ],
+      "column": 17,
+      "enclosing": {
+        "column": 6,
+        "file": "internal/node/deploy/inspect_bundle.go",
+        "kind": "func",
+        "line": 60,
+        "name": "InspectBundle",
+        "package_path": "github.com/wcyws/xui/internal/node/deploy"
+      },
+      "file": "internal/node/deploy/inspect_bundle.go",
+      "function": "encoding/json.Unmarshal",
+      "kind": "unmarshal",
+      "line": 83,
+      "operand_index": 1,
+      "package_path": "github.com/wcyws/xui/internal/node/deploy"
+    },
+    {
+      "arguments": [
+        {
+          "element_type": "bytes.Reader",
+          "expr": "bytes.NewReader(raw)",
+          "index": 0,
+          "interface": false,
+          "is_operand": false,
+          "pointer_form": "pointer",
+          "status": "resolved",
+          "type": "*bytes.Reader"
+        }
+      ],
+      "column": 18,
+      "enclosing": {
+        "column": 6,
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "kind": "func",
+        "line": 308,
+        "name": "canonicalizeJSON",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+      },
+      "file": "internal/xraymodel/ir/fingerprint.go",
+      "function": "encoding/json.NewDecoder",
+      "kind": "new_decoder",
+      "line": 312,
+      "linked_calls": [
+        "internal/xraymodel/ir/fingerprint.go:315:20",
+        "internal/xraymodel/ir/fingerprint.go:321:20"
+      ],
+      "operand_index": -1,
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+    },
+    {
+      "arguments": [
+        {
+          "element_type": "any",
+          "expr": "\u0026v",
+          "index": 0,
+          "interface": true,
+          "is_operand": true,
+          "pointer_form": "pointer",
+          "status": "dynamic",
+          "type": "*any"
+        }
+      ],
+      "column": 20,
+      "enclosing": {
+        "column": 6,
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "kind": "func",
+        "line": 308,
+        "name": "canonicalizeJSON",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+      },
+      "file": "internal/xraymodel/ir/fingerprint.go",
+      "function": "(*encoding/json.Decoder).Decode",
+      "kind": "decoder_decode",
+      "line": 315,
+      "link": {
+        "constructors": [
+          {
+            "assignment_count": 1,
+            "column": 18,
+            "file": "internal/xraymodel/ir/fingerprint.go",
+            "kind": "new_decoder",
+            "line": 312
+          }
+        ],
+        "form": "variable",
+        "status": "resolved"
+      },
+      "operand_index": 0,
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+    },
+    {
+      "arguments": [
+        {
+          "element_type": "any",
+          "expr": "\u0026extra",
+          "index": 0,
+          "interface": true,
+          "is_operand": true,
+          "pointer_form": "pointer",
+          "status": "dynamic",
+          "type": "*any"
+        }
+      ],
+      "column": 20,
+      "enclosing": {
+        "column": 6,
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "kind": "func",
+        "line": 308,
+        "name": "canonicalizeJSON",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+      },
+      "file": "internal/xraymodel/ir/fingerprint.go",
+      "function": "(*encoding/json.Decoder).Decode",
+      "kind": "decoder_decode",
+      "line": 321,
+      "link": {
+        "constructors": [
+          {
+            "assignment_count": 1,
+            "column": 18,
+            "file": "internal/xraymodel/ir/fingerprint.go",
+            "kind": "new_decoder",
+            "line": 312
+          }
+        ],
+        "form": "variable",
+        "status": "resolved"
+      },
+      "operand_index": 0,
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+    }
+  ],
+  "meta": {
+    "codec_site_count": 13,
+    "context_tags": {
+      "composite_literal": "json.RawMessage is the type of a composite literal",
+      "conversion": "json.RawMessage(...) type conversion callee",
+      "nested_type": "json.RawMessage appears inside another type expression (element/key/chan)",
+      "param_type": "json.RawMessage is the type of a function/method parameter",
+      "result_type": "json.RawMessage is the type of a function/method result",
+      "struct_field": "json.RawMessage is the type of a struct field (field_name recorded)",
+      "type_reference": "any other json.RawMessage type reference",
+      "type_switch_case": "json.RawMessage is a type-switch case type",
+      "var_type": "json.RawMessage is the type of a var/const specification"
+    },
+    "counts_by_kind": {
+      "decoder_decode": 4,
+      "encoder_encode": 1,
+      "marshal": 3,
+      "new_decoder": 2,
+      "new_encoder": 1,
+      "unmarshal": 2
+    },
+    "dynamic_unresolved_model": "operand status is derived mechanically from the static go/types type: 'dynamic' when the codec-relevant static type (the pointed-to type for pointer-form decode targets, otherwise the type itself) is an interface type including any/empty interface — the runtime value decides; 'unresolved' when go/types recorded no type for the expression; 'resolved' otherwise (concrete static type). Dynamic and unresolved facts are recorded as-is and never guessed into concrete types",
+    "exclusions": {
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)",
+      "sidecar": "zcode_docs/",
+      "test_files": "*_test.go",
+      "vendor": "vendor/"
+    },
+    "generator": "zcode_docs/tools/ZSB-E10",
+    "go_directive": "1.25.0",
+    "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+    "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+    "inputs_sha256": "053b0c1019f02ed6c62f1b008c0e1f01008d9a5b4235c45d136c1d2f0247e2a8",
+    "linkage_model": "encoder_encode/decoder_decode receiver linkage is mechanical: 'inline' when the receiver is the NewEncoder/NewDecoder call expression; 'variable' when the receiver identifier resolves by object identity to a variable (Defs for :=/var, Uses for =) whose assignments include NewEncoder/NewDecoder calls (single assignment links to the constructor site; multiple assignments are recorded as ambiguous); 'other_expression' otherwise (dynamic, no linkage guessed). Constructor sites list the encode/decode call sites linked to them",
+    "linkage_status_counts": {
+      "resolved": 5
+    },
+    "module_path": "github.com/wcyws/xui",
+    "operand_status_counts": {
+      "dynamic": 3,
+      "resolved": 7
+    },
+    "other_encoding_json_call_count": 2,
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "pointer_form_model": "pointer_form is 'pointer' iff the argument's static type is *U (element_type records U); every other type (value, slice, map, unnamed) is 'value' with its full static type recorded verbatim",
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+    "raw_message_context_counts": {
+      "result_type": 2,
+      "struct_field": 5,
+      "type_switch_case": 1
+    },
+    "raw_message_site_count": 8,
+    "resolution_model": "every site is resolved by go/types OBJECT IDENTITY: call sites match Info.Uses of the callee identifier against the canonical encoding/json objects looked up once from the imported package scope (functions) and from the Encoder/Decoder named types' method lists (Encode/Decode/UseNumber); RawMessage sites match Info.Uses against the canonical RawMessage TypeName object. No identifier/name/text matching. Uses in test/generated/vendor/sidecar files are excluded by construction",
+    "site_model": "encoding/json codec call sites (json.Marshal, json.MarshalIndent, json.Unmarshal, json.NewEncoder, json.NewDecoder, (*json.Encoder).Encode, (*json.Decoder).Decode) plus every use of the encoding/json.RawMessage type name, in git-tracked production Go files; each site records its enclosing declaration, argument expression static types, the codec operand's pointer/value form and its resolved/dynamic/unresolved status",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "task_id": "ZSB-E10"
+  },
+  "other_encoding_json_calls": [
+    {
+      "arguments": [
+        {
+          "expr": "d.JSON",
+          "index": 0,
+          "interface": false,
+          "is_operand": false,
+          "pointer_form": "value",
+          "status": "resolved",
+          "type": "encoding/json.RawMessage"
+        }
+      ],
+      "column": 11,
+      "context": "call",
+      "enclosing": {
+        "column": 18,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "method",
+        "line": 161,
+        "name": "AddComponent",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "receiver": "Bundle"
+      },
+      "file": "internal/contracts/bundle/bundle.go",
+      "function": "encoding/json.Valid",
+      "line": 168,
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle"
+    },
+    {
+      "arguments": [],
+      "column": 10,
+      "context": "call",
+      "enclosing": {
+        "column": 6,
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "kind": "func",
+        "line": 308,
+        "name": "canonicalizeJSON",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+      },
+      "file": "internal/xraymodel/ir/fingerprint.go",
+      "function": "(*encoding/json.Decoder).UseNumber",
+      "line": 313,
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+    }
+  ],
+  "raw_message_sites": [
+    {
+      "column": 12,
+      "context": "struct_field",
+      "enclosing": {
+        "column": 6,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "type",
+        "line": 92,
+        "name": "ComponentDescriptor",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle"
+      },
+      "field_name": "JSON",
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 106,
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+      "parent_node": "*ast.Field"
+    },
+    {
+      "column": 34,
+      "context": "result_type",
+      "enclosing": {
+        "column": 18,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "method",
+        "line": 198,
+        "name": "XrayJSON",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "receiver": "Bundle"
+      },
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 198,
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+      "parent_node": "*ast.Field"
+    },
+    {
+      "column": 39,
+      "context": "result_type",
+      "enclosing": {
+        "column": 18,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "method",
+        "line": 208,
+        "name": "TrafficPolicy",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "receiver": "Bundle"
+      },
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 208,
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+      "parent_node": "*ast.Field"
+    },
+    {
+      "column": 12,
+      "context": "type_switch_case",
+      "enclosing": {
+        "column": 6,
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "kind": "func",
+        "line": 353,
+        "name": "appendCanonical",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+      },
+      "file": "internal/xraymodel/ir/fingerprint.go",
+      "line": 365,
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "parent_node": "*ast.CaseClause"
+    },
+    {
+      "column": 16,
+      "context": "struct_field",
+      "enclosing": {
+        "column": 6,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "type",
+        "line": 76,
+        "name": "GlobalClient",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+      },
+      "field_name": "Identity",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 85,
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "parent_node": "*ast.Field"
+    },
+    {
+      "column": 14,
+      "context": "struct_field",
+      "enclosing": {
+        "column": 6,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "type",
+        "line": 91,
+        "name": "Profile",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+      },
+      "field_name": "Config",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 97,
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "parent_node": "*ast.Field"
+    },
+    {
+      "column": 22,
+      "context": "struct_field",
+      "enclosing": {
+        "column": 6,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "type",
+        "line": 103,
+        "name": "InboundConfig",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+      },
+      "field_name": "ProtocolConfig",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 133,
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "parent_node": "*ast.Field"
+    },
+    {
+      "column": 22,
+      "context": "struct_field",
+      "enclosing": {
+        "column": 6,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "type",
+        "line": 141,
+        "name": "OutboundConfig",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir"
+      },
+      "field_name": "ProtocolConfig",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 156,
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "parent_node": "*ast.Field"
+    }
+  ]
+}

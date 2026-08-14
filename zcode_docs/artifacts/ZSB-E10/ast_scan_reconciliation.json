@@ -1,0 +1,105 @@
+{
+  "artifact_meta_matches": {
+    "go_mod_sha256": true,
+    "go_sum_sha256": true,
+    "inputs_sha256": true,
+    "prod_go_file_count": true,
+    "prod_go_files_sha256": true,
+    "source_base_commit": true
+  },
+  "ast_scan": {
+    "importer_files": [
+      "cmd/xnode/bootstrap.go",
+      "internal/contracts/bundle/bundle.go",
+      "internal/controller/httpapi/common/decode.go",
+      "internal/controller/httpapi/common/response.go",
+      "internal/node/deploy/inspect_bundle.go",
+      "internal/xraymodel/ir/fingerprint.go",
+      "internal/xraymodel/ir/types.go"
+    ],
+    "method_call_candidate_counts": {
+      "Decode": 4,
+      "Encode": 1,
+      "UseNumber": 1
+    },
+    "package_selector_call_counts": {
+      "Marshal": 3,
+      "NewDecoder": 2,
+      "NewEncoder": 1,
+      "Unmarshal": 2,
+      "Valid": 1
+    },
+    "package_selector_reference_counts": {
+      "Marshaler": 1,
+      "Number": 1,
+      "RawMessage": 8,
+      "SyntaxError": 1,
+      "UnmarshalTypeError": 1,
+      "Unmarshaler": 1
+    }
+  },
+  "independent_input_hashes": {
+    "generated_excluded": 0,
+    "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+    "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+    "inputs_sha256": "053b0c1019f02ed6c62f1b008c0e1f01008d9a5b4235c45d136c1d2f0247e2a8",
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8"
+  },
+  "method": "independent import-aware AST scan (go/parser, no go/types) + independent shell hash recomputation (git show + sha256sum)",
+  "pass": true,
+  "reconciliation": {
+    "Decoder_Decode_method_calls": {
+      "ast_scan": 4,
+      "generator": 4,
+      "match": true
+    },
+    "Decoder_UseNumber": {
+      "ast_scan": 1,
+      "generator": 1,
+      "match": true
+    },
+    "Encoder_Encode_method_calls": {
+      "ast_scan": 1,
+      "generator": 1,
+      "match": true
+    },
+    "RawMessage_selector_references": {
+      "ast_scan": 8,
+      "generator": 8,
+      "match": true
+    },
+    "encoding_json_Marshal": {
+      "ast_scan": 3,
+      "generator": 3,
+      "match": true
+    },
+    "encoding_json_MarshalIndent": {
+      "ast_scan": 0,
+      "generator": 0,
+      "match": true
+    },
+    "encoding_json_NewDecoder": {
+      "ast_scan": 2,
+      "generator": 2,
+      "match": true
+    },
+    "encoding_json_NewEncoder": {
+      "ast_scan": 1,
+      "generator": 1,
+      "match": true
+    },
+    "encoding_json_Unmarshal": {
+      "ast_scan": 2,
+      "generator": 2,
+      "match": true
+    },
+    "encoding_json_Valid": {
+      "ast_scan": 1,
+      "generator": 1,
+      "match": true
+    }
+  },
+  "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+  "task_id": "ZSB-E10"
+}

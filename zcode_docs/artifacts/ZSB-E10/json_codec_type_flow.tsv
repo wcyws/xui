@@ -1,0 +1,24 @@
+category	kind	function	package	file	line	column	enclosing_kind	enclosing_receiver	enclosing_name	operand_index	operand_expr	operand_type	pointer_form	element_type	status	link_form	link_status	context	field_name
+codec	new_encoder	encoding/json.NewEncoder	github.com/wcyws/xui/cmd/xnode	cmd/xnode/bootstrap.go	128	14	func		printInitResultJSON	-1
+codec	encoder_encode	(*encoding/json.Encoder).Encode	github.com/wcyws/xui/cmd/xnode	cmd/xnode/bootstrap.go	128	28	func		printInitResultJSON	0	r	github.com/wcyws/xui/internal/node/install.InitResult	value		resolved	inline	resolved
+codec	marshal	encoding/json.Marshal	github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	235	14	method	Bundle	MarshalJSON	0	w	github.com/wcyws/xui/internal/contracts/bundle.wireBundle	value		resolved
+codec	unmarshal	encoding/json.Unmarshal	github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	242	17	method	Bundle	UnmarshalJSON	1	&w	*github.com/wcyws/xui/internal/contracts/bundle.wireBundle	pointer	github.com/wcyws/xui/internal/contracts/bundle.wireBundle	resolved
+codec	new_decoder	encoding/json.NewDecoder	github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/decode.go	93	14	func		DecodeJSON	-1
+codec	decoder_decode	(*encoding/json.Decoder).Decode	github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/decode.go	96	16	func		DecodeJSON	0	dst	any	value		dynamic	variable	resolved
+codec	decoder_decode	(*encoding/json.Decoder).Decode	github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/decode.go	105	16	func		DecodeJSON	0	&struct{}{}	*struct{}	pointer	struct{}	resolved	variable	resolved
+codec	marshal	encoding/json.Marshal	github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/response.go	97	20	func		writeJSON	0	env	github.com/wcyws/xui/internal/controller/httpapi/common.envelope	value		resolved
+codec	marshal	encoding/json.Marshal	github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/response.go	107	18	func		writeJSON	0	fallback	github.com/wcyws/xui/internal/controller/httpapi/common.envelope	value		resolved
+codec	unmarshal	encoding/json.Unmarshal	github.com/wcyws/xui/internal/node/deploy	internal/node/deploy/inspect_bundle.go	83	17	func		InspectBundle	1	&decoded	*github.com/wcyws/xui/internal/contracts/bundle.Bundle	pointer	github.com/wcyws/xui/internal/contracts/bundle.Bundle	resolved
+codec	new_decoder	encoding/json.NewDecoder	github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/fingerprint.go	312	18	func		canonicalizeJSON	-1
+codec	decoder_decode	(*encoding/json.Decoder).Decode	github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/fingerprint.go	315	20	func		canonicalizeJSON	0	&v	*any	pointer	any	dynamic	variable	resolved
+codec	decoder_decode	(*encoding/json.Decoder).Decode	github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/fingerprint.go	321	20	func		canonicalizeJSON	0	&extra	*any	pointer	any	dynamic	variable	resolved
+raw_message	raw_message	encoding/json.RawMessage	github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	106	12	type		ComponentDescriptor	-1								struct_field	JSON
+raw_message	raw_message	encoding/json.RawMessage	github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	198	34	method	Bundle	XrayJSON	-1								result_type
+raw_message	raw_message	encoding/json.RawMessage	github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	208	39	method	Bundle	TrafficPolicy	-1								result_type
+raw_message	raw_message	encoding/json.RawMessage	github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/fingerprint.go	365	12	func		appendCanonical	-1								type_switch_case
+raw_message	raw_message	encoding/json.RawMessage	github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	85	16	type		GlobalClient	-1								struct_field	Identity
+raw_message	raw_message	encoding/json.RawMessage	github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	97	14	type		Profile	-1								struct_field	Config
+raw_message	raw_message	encoding/json.RawMessage	github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	133	22	type		InboundConfig	-1								struct_field	ProtocolConfig
+raw_message	raw_message	encoding/json.RawMessage	github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/types.go	156	22	type		OutboundConfig	-1								struct_field	ProtocolConfig
+other_call	other_call	encoding/json.Valid	github.com/wcyws/xui/internal/contracts/bundle	internal/contracts/bundle/bundle.go	168	11	method	Bundle	AddComponent	-1								call
+other_call	other_call	(*encoding/json.Decoder).UseNumber	github.com/wcyws/xui/internal/xraymodel/ir	internal/xraymodel/ir/fingerprint.go	313	10	func		canonicalizeJSON	-1								call
