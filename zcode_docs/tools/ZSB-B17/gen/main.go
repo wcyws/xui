@@ -130,6 +130,12 @@ func main() {
 		fmt.Fprintln(os.Stderr, "gen: -src and -out are required")
 		os.Exit(2)
 	}
+	if sourceBase == "" {
+		// Provenance must be bound: refuse to emit an artifact whose source
+		// commit is unknown. run.sh verifies HEAD == frozen base and passes it.
+		fmt.Fprintln(os.Stderr, "gen: -source-base is required (provenance must be bound to the scanned tree)")
+		os.Exit(2)
+	}
 
 	idx, err := build(srcDir, repoRoot, sourceBase)
 	if err != nil {
