@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "task_id": "ZSB-E02",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "generator": "zcode_docs/tools/ZSB-E02",
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+    "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+    "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "node_model": "nodes are (a) every package-level named type declaration in a production XUI file — structs, interfaces, aliases, named function-signature types, and any other named type (map/slice/array/pointer/chan/basic underlying) — and (b) every package-level function SIGNATURE (funcs and concrete methods with a receiver). Interface methods are part of their interface type declaration and are NOT separate nodes; references inside their signatures are attributed to the interface type node.",
+    "node_key": "package_path + receiver (base receiver type name for methods, empty otherwise) + name + kind; named-type kind in {alias, struct, interface, signature, map, slice, array, pointer, chan, basic}; signature kind in {func, method}; plus repo-relative file/line/column so nodes sharing a stable key stay unambiguous",
+    "edge_model": "an edge is one reference, inside a node's declaration-level type structure, to an XUI-owned package-level named type, carrying the exact reference site (file/line/column of the referenced type identifier) and a ROLE. Walked positions: TypeSpec type-parameter constraints (role constraint) and RHS (initial role underlying); FuncDecl receiver (receiver), type-parameter constraints (constraint), parameters (parameter) and results (result). Function bodies, package-level var/const declarations and struct tags are NOT walked (they are not structural type dependencies; see zcode_docs/tools/ZSB-C01 and ZSB-E01).",
+    "role_model": "role = the immediate structural relationship at the reference site, assigned mechanically from the enclosing type constructors: field (struct field type), embedded (struct or interface embedded element), parameter / result (innermost func signature parameter / result, including func-typed fields, named function-signature types and interface methods), receiver (method receiver base type), constraint (type-parameter constraint expression, including union terms), element (go/types Elem() of slice/array/chan/pointer/map-value), key (go/types Map.Key()), underlying (TypeSpec RHS used directly as the definition/alias target). Transparent constructs keep the outer role: ParenExpr, Ellipsis (variadic parameter), pointer in the two pointer-permitted positions (embedded field and method receiver), and generic instantiation (the instantiated type and its type arguments all inherit the surrounding role).",
+    "resolution_model": "nodes come from Info.Defs[TypeSpec.Name] (*types.TypeName) and Info.Defs[FuncDecl.Name] (*types.Func); referenced types come from Info.Uses[Ident] and Info.Uses[SelectorExpr.Sel], matched against the node registry by POINTER IDENTENTITY (never text/name). Every emitted edge endpoint is verified against the registry; an XUI-owned TypeName outside the registry, or a nil resolution, is a hard stop with NO artifact (incomplete resolution is never guessed and never name-matched). References to non-XUI-owned named types (external/stdlib packages, predeclared universe types, type parameters) are recorded SEPARATELY in non_xui_type_references.json, never as edges.",
+    "cycle_model": "cycles are FACTS only: the graph records exactly the direct structural references observed, makes no acyclicity assumption, performs no transitive closure or reduction, and draws no layering/architecture conclusion. Self edges (a named type referencing itself, e.g. a linked node) are counted in summary.counts.",
+    "exclusions": {
+      "test_files": "*_test.go",
+      "vendor": "vendor/",
+      "sidecar": "zcode_docs/",
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)",
+      "not_walked": "function bodies, package-level var/const declarations and struct tags (not structural type-dependency positions); non-TypeName identifiers appearing in walked expressions (e.g. array-length constants) are skipped mechanically"
+    }
+  },
+  "counts": {
+    "named_type_count": 162,
+    "named_type_kind_counts": {
+      "alias": 2,
+      "basic": 10,
+      "interface": 26,
+      "signature": 7,
+      "struct": 117
+    },
+    "function_signature_count": 422,
+    "function_count": 305,
+    "method_count": 117,
+    "node_count": 584,
+    "node_with_outgoing_count": 388,
+    "referenced_type_count": 154,
+    "edge_site_count": 609,
+    "distinct_edge_count": 602,
+    "distinct_node_pair_count": 582,
+    "role_site_counts": {
+      "constraint": 0,
+      "element": 157,
+      "embedded": 3,
+      "field": 88,
+      "key": 0,
+      "parameter": 158,
+      "receiver": 117,
+      "result": 84,
+      "underlying": 2
+    },
+    "self_edge_site_count": 0,
+    "non_xui_reference_count": 1110,
+    "non_xui_category_counts": {
+      "external": 147,
+      "predeclared": 931,
+      "type_param": 32
+    },
+    "total_type_reference_count": 1719
+  },
+  "reconciliation": {
+    "forward_edge_site_sum": 609,
+    "reverse_edge_site_sum": 609,
+    "forward_equals_reverse": true,
+    "role_counts_sum": 609,
+    "role_counts_sum_equals_edge_sites": true,
+    "total_equals_edges_plus_non_xui": true,
+    "all_endpoints_resolved": true
+  }
+}
