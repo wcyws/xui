@@ -55,6 +55,29 @@ python3 zcode_docs/tools/ZSB-A12/build.py \
 - `zcode_docs/artifacts/ZSB-A12/provenance.json` (generated)
 - `zcode_docs/receipts/ZSB-A12.md` (this file)
 
+## Accepted delivery head (recorded by ZSB-C00; receipt-only correction)
+The original ZSB-A12 delivery was accepted and merged (Issue #285, PR #335) with
+correct tools and artifacts, but the merged receipt omitted the accepted delivery
+head. ZSB-C00 records it here without altering any tool or artifact blob.
+
+- **Accepted identifiers**
+  - **Issue:** #285
+  - **PR:** #335 (accepted/merged)
+  - **Accepted delivery head (merged functional A12 content):** `c28af56bacb24fe3e12e7a7d024999b7d4407aa8`
+  - **Mailbox merge commit:** `bf338010954fccd93a0c8f347c4fff76573cd1d7`
+- **Accepted delivery head vs this corrective receipt commit**
+  - `c28af56bacb24fe3e12e7a7d024999b7d4407aa8` is the accepted/merged functional
+    A12 content delivered by PR #335 and carried onto the mailbox by merge commit
+    `bf338010954fccd93a0c8f347c4fff76573cd1d7`. It is the content this receipt
+    attests to.
+  - This corrective receipt commit (ZSB-C00, Issue #430) is a distinct,
+    receipt-only change confined to this single file. It changes no tool or
+    artifact blob — the `tools/ZSB-A12` + `artifacts/ZSB-A12` tree hash is
+    byte-identical before and after this commit — and regenerates nothing under
+    `tools/ZSB-A12` or `artifacts/ZSB-A12`. Its own commit SHA (not
+    `c28af56bacb24fe3e12e7a7d024999b7d4407aa8`) is reported in the Issue #430
+    `ZCODE_STATUS state=check-pending` line.
+
 ```
-ZCODE_STATUS state=codex-review issue=285 branch=zcode/ZSB-A12-artifact-provenance pr=335 blocked_by=none
+ZCODE_STATUS state=check-pending issue=430 branch=zcode/ZSB-C00-a12-receipt-head pr=none blocked_by=none
 ```
