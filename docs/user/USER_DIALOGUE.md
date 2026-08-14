@@ -1198,3 +1198,19 @@ composition、共享 contract、production provider/consumer 前置、架构/own
 source 冻结 16 个互不依赖、写路径互斥的机械静态导航任务 #438–#453，集中记录在 Batch #437。
 一次异步创建回执造成 #454/#455 重复，发现后未 claim、未建 branch/worktree/PR 即关闭，保留先创建的
 #452/#453 作为唯一任务，继续遵守“一任务一 Issue”。
+
+Zcode 随后完成并返回 Batch E。Supervisor 未按回执口头接受，而是对 16 个 exact head 分别核对
+frozen Issue、PR base/head、allowlist、`git diff --check`、工具格式/静态检查、fresh 生成与 artifact
+byte-identical 结果，并按 Standards/Spec 两轴复核。#438–#449、#451–#452 共 14 项为 `0/0`，已通过
+PR #457–#468、#470–#471 合入 mailbox `3ec596f13d83687e4157691b767dabb9d5fd3dee`，关闭 Issue 并删除
+远端任务 branch。#450/PR #469 的执行 wrapper 硬编码已回收 Zcode worktree 且 proof mode 锁死旧 base，
+#453/PR #472 未使用真实 TS/TSX parser、会接受词法平衡但语法非法的输入；两项均保留原
+Issue/PR/branch，转 draft 并退回 `zcode-review/finding`，等待新的 Worker 与不同 Checker。
+
+Supervisor 再次按“全部合格任务给满、没有数量上限但不得放宽边界”盘点 accepted source/mailbox。
+五个 Reserve #287/#288/#289/#291/#292 因 Reference、DTO、asset brief、compiler、formatter 条件仍未
+满足而保持锁定；依赖尚未接受 E13/E16 的 Web aggregate 也没有提前发布。Batch F 控制 Issue #473
+冻结当前全部 14 个合格 sidecar #474–#487，包含 12 个独立机械索引/联结工具和 2 个只消费已接受
+artifact 的 Go 导航 bundle；每项 task-owned allowlist 与 Git 生命周期互斥，均非 Codex 主线前置。
+live 队列为 `zcode-claimed=0 / zcode-review=2 / zcode-ready=14 / codex-review=0`，Zcode 下一批必须先
+返修 #450/#453，再清空 #474–#487；任务多和运行时间长仍不是停止条件。

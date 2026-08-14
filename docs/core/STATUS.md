@@ -8,18 +8,19 @@
 - **双线职责快照（2026-08-14）**：Codex 产品主线继续由另一位 Supervisor 管理，其历史段落中的
   “不管 Zcode”只约束该 Codex 会话；本线 Supervisor 只负责 Zcode 治理、mailbox、文档/Issue一致性，
   不介入 Codex PM/Worker、产品实现或主线裁决。两线通过 GitHub mailbox 异步交接，互不 gating。
-- **ZCODE BATCH E READY（2026-08-14）**：本线 Supervisor 已真实验收最新 Zcode 返回。B15/B16/B18、
-  B20/B17/B19 的 receipt-only final commit 均只修改各自 receipt；C00 只修正 accepted A12 receipt；
-  C01/C02/C03 fresh 双运行 byte-identical、与提交 artifact 一致，来源错配在输出前失败。10 项 exact
-  head 已分别通过 PR #401/#408/#411/#404/#386/#396/#433/#434/#435/#436 合入
-  `zcode/docs-mirror=fd5eacae5c1bae9cd1002fca32a75e4f70656ef1`，对应 Issue 已关闭、任务 branch 已回收，
-  `main` 产品路径未改变。Batch E 控制 Issue #437 已按当前 accepted
-  `main=772d0bb93401e62d52b9eaa272c89b810f413de6` 冻结全部 16 个合格 sidecar #438–#453：11 个 Go
-  静态导航/复现工具和 5 个 Web/TypeScript 静态索引；各项只共享只读 source base，task-owned 写路径、
-  branch/worktree/PR 生命周期互斥，且不解锁或阻塞 Codex 主线。live 队列为
-  `zcode-claimed=0 / zcode-review=0 / zcode-ready=16 / codex-review=0`。重复发布的 #454/#455 未 claim、
-  未建 branch/worktree/PR 并已关闭。Reserve #287/#288/#289/#291/#292 经 live 复核仍未解锁；Reference
-  无新增，DTO/asset brief/compiler/formatter 均未达到条件，禁止冒充 ready 或为数量放宽边界。
+- **ZCODE BATCH F READY（2026-08-14）**：本线 Supervisor 已对 Batch E #438–#453 / PR #457–#472
+  做 fixed-head Standards/Spec 与 fresh 复现验收。14 项 #438–#449、#451–#452 为 `0/0`，生成器对
+  clean source `772d0bb93401e62d52b9eaa272c89b810f413de6` 的输出与 committed artifact byte-identical，已
+  合入 `zcode/docs-mirror=3ec596f13d83687e4157691b767dabb9d5fd3dee` 并关闭 Issue、删除远端任务
+  branch。#450/PR #469 因 wrapper 硬编码已回收 worktree 且 proof 锁死旧 mailbox base，#453/PR #472
+  因未使用真实 TS/TSX parser、无法拒绝词法平衡的语法错误，均已转为 draft 并原路退回
+  `zcode-review/finding`。Batch F #473 以 accepted
+  `main=147231777d3e84e2519df8f27f4166bd506cc8be` 和上述 mailbox base 冻结当前全部 14 个合格
+  sidecar #474–#487：12 个独立机械索引/联结工具与 2 个只消费已接受 artifact 的 Go 导航 bundle。
+  live 队列为 `zcode-claimed=0 / zcode-review=2 / zcode-ready=14 / codex-review=0`；Zcode 必须先返修
+  #450/#453，再清空 #474–#487。Reserve #287/#288/#289/#291/#292 仍未解锁；依赖未接受 E13/E16 的
+  Web aggregate 未冒充 ready。任务数量无上限，但 schema/migration/composition、共享 contract、
+  production provider/consumer 前置、架构裁决、critical path 和 busywork 禁区均未放宽。
 - **NEW SUPERVISOR LIVE GATE（2026-08-13）**：当前正式 Supervisor Session
   `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` 已完成 fresh/live gate并判定 GREEN；使用当前 Linux 用户
   `wcyws` 自己的 HOME/CODEX_HOME/Codex/GitHub/token 状态与 full access。fresh fetch 后主 worktree
