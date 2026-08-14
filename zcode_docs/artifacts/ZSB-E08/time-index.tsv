@@ -1,0 +1,60 @@
+section	file	line	column	kind	callee_or_name	target	how	enclosing	evaluation_kind	constant_value	text
+time_call	cmd/xnode/bootstrap.go	114	51	call	(time.Time).Format		other	github.com/wcyws/xui/cmd/xnode.printEnvironmentReport			r.DetectedAt.Format(time.RFC3339)
+time_call	internal/controller/app/database.go	47	29	call	(time.Duration).Milliseconds		other	github.com/wcyws/xui/internal/controller/app.OpenControllerDB			cfg.DatabaseBusyTimeout.Milliseconds()
+time_call	internal/controller/app/database.go	51	84	call	(time.Duration).Milliseconds		other	github.com/wcyws/xui/internal/controller/app.OpenControllerDB			cfg.DatabaseBusyTimeout.Milliseconds()
+time_call	internal/controller/credentials/update.go	105	22	call	(time.Time).Format		other	github.com/wcyws/xui/internal/controller/credentials.CredentialUpdater.UpdateCredential			current.CreatedAt.Format(time.RFC3339Nano)
+time_call	internal/controller/credentials/update.go	106	22	call	(time.Time).Format		other	github.com/wcyws/xui/internal/controller/credentials.CredentialUpdater.UpdateCredential			current.UpdatedAt.Format(time.RFC3339Nano)
+time_call	internal/controller/credentials/update.go	107	21	call	(time.Time).Format		other	github.com/wcyws/xui/internal/controller/credentials.CredentialUpdater.UpdateCredential			merged.CreatedAt.Format(time.RFC3339Nano)
+time_call	internal/controller/credentials/update.go	108	21	call	(time.Time).Format		other	github.com/wcyws/xui/internal/controller/credentials.CredentialUpdater.UpdateCredential			merged.UpdatedAt.Format(time.RFC3339Nano)
+time_call	internal/controller/store/core/transactor.go	31	18	call	time.Now		clock	github.com/wcyws/xui/internal/controller/store/core.Transactor.WithTx			time.Now()
+time_call	internal/controller/store/core/transactor.go	43	35	call	time.Since	duration_typed	clock	github.com/wcyws/xui/internal/controller/store/core.Transactor.WithTx			time.Since(started)
+time_call	internal/controller/store/credentials/get.go	66	25	call	time.Parse		parse	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Get			time.Parse(time.RFC3339Nano, createdAtRaw)
+time_call	internal/controller/store/credentials/get.go	70	25	call	time.Parse		parse	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Get			time.Parse(time.RFC3339Nano, updatedAtRaw)
+time_call	internal/controller/store/credentials/get.go	81	30	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Get			createdAt.UTC()
+time_call	internal/controller/store/credentials/get.go	82	30	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Get			updatedAt.UTC()
+time_call	internal/controller/store/credentials/list.go	66	26	call	time.Parse		parse	github.com/wcyws/xui/internal/controller/store/credentials.Repository.List			time.Parse(time.RFC3339Nano, createdAtRaw)
+time_call	internal/controller/store/credentials/list.go	71	26	call	time.Parse		parse	github.com/wcyws/xui/internal/controller/store/credentials.Repository.List			time.Parse(time.RFC3339Nano, updatedAtRaw)
+time_call	internal/controller/store/credentials/list.go	83	31	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.List			createdAt.UTC()
+time_call	internal/controller/store/credentials/list.go	84	31	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.List			updatedAt.UTC()
+time_call	internal/controller/store/credentials/repository.go	74	14	call	time.Now		clock	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Create			time.Now()
+time_call	internal/controller/store/credentials/repository.go	74	20	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Create			time.Now().UTC()
+time_call	internal/controller/store/credentials/repository.go	97	8	call	(time.Time).Format		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Create			now.Format(time.RFC3339Nano)
+time_call	internal/controller/store/credentials/repository.go	98	8	call	(time.Time).Format		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Create			now.Format(time.RFC3339Nano)
+time_call	internal/controller/store/credentials/update.go	57	14	call	time.Now		clock	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Update			time.Now()
+time_call	internal/controller/store/credentials/update.go	57	20	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Update			time.Now().UTC()
+time_call	internal/controller/store/credentials/update.go	78	26	call	time.Parse		parse	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Update			time.Parse(time.RFC3339Nano, createdAtRaw)
+time_call	internal/controller/store/credentials/update.go	91	8	call	(time.Time).Format		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Update			now.Format(time.RFC3339Nano)
+time_call	internal/controller/store/credentials/update.go	108	33	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/credentials.Repository.Update			createdAt.UTC()
+time_call	internal/controller/store/nodes/get.go	63	25	call	time.Parse		parse	github.com/wcyws/xui/internal/controller/store/nodes.Repository.Get			time.Parse(time.RFC3339Nano, createdAtRaw)
+time_call	internal/controller/store/nodes/get.go	67	25	call	time.Parse		parse	github.com/wcyws/xui/internal/controller/store/nodes.Repository.Get			time.Parse(time.RFC3339Nano, updatedAtRaw)
+time_call	internal/controller/store/nodes/get.go	71	28	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/nodes.Repository.Get			createdAt.UTC()
+time_call	internal/controller/store/nodes/get.go	72	28	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/nodes.Repository.Get			updatedAt.UTC()
+time_call	internal/controller/store/nodes/list.go	57	26	call	time.Parse		parse	github.com/wcyws/xui/internal/controller/store/nodes.Repository.List			time.Parse(time.RFC3339Nano, createdAtRaw)
+time_call	internal/controller/store/nodes/list.go	62	26	call	time.Parse		parse	github.com/wcyws/xui/internal/controller/store/nodes.Repository.List			time.Parse(time.RFC3339Nano, updatedAtRaw)
+time_call	internal/controller/store/nodes/list.go	73	28	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/nodes.Repository.List			createdAt.UTC()
+time_call	internal/controller/store/nodes/list.go	74	28	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/nodes.Repository.List			updatedAt.UTC()
+time_call	internal/controller/store/nodes/repository.go	77	14	call	time.Now		clock	github.com/wcyws/xui/internal/controller/store/nodes.Repository.Create			time.Now()
+time_call	internal/controller/store/nodes/repository.go	77	20	call	(time.Time).UTC		other	github.com/wcyws/xui/internal/controller/store/nodes.Repository.Create			time.Now().UTC()
+time_call	internal/controller/store/nodes/repository.go	120	8	call	(time.Time).Format		other	github.com/wcyws/xui/internal/controller/store/nodes.Repository.Create			now.Format(time.RFC3339Nano)
+time_call	internal/controller/store/nodes/repository.go	121	8	call	(time.Time).Format		other	github.com/wcyws/xui/internal/controller/store/nodes.Repository.Create			now.Format(time.RFC3339Nano)
+time_call	internal/node/install/runner.go	127	48	call	time.Now		clock	github.com/wcyws/xui/internal/node/install.RealClock.Now			time.Now()
+duration_declaration	internal/controller/app/database.go	32	2	field	DatabaseBusyTimeout	github.com/wcyws/xui/internal/controller/app		github.com/wcyws/xui/internal/controller/app.ControllerConfig	dynamic
+duration_declaration	internal/controller/sshtransport/dial.go	39	2	field	ConnectTimeout	github.com/wcyws/xui/internal/controller/sshtransport		github.com/wcyws/xui/internal/controller/sshtransport.Endpoint	dynamic
+duration_declaration	internal/node/state/core/state.go	27	2	const	stateDBBusyTimeout	github.com/wcyws/xui/internal/node/state/core		github.com/wcyws/xui/internal/node/state/core	constant	5000000000	5 * time.Second
+duration_use	internal/controller/app/database.go	32	27	type_ref		time.Duration	type	github.com/wcyws/xui/internal/controller/app.ControllerConfig	dynamic		time.Duration
+duration_use	internal/controller/app/database.go	47	5	value		github.com/wcyws/xui/internal/controller/app.<field>.DatabaseBusyTimeout	selector_base	github.com/wcyws/xui/internal/controller/app.OpenControllerDB	dynamic		cfg.DatabaseBusyTimeout
+duration_use	internal/controller/app/database.go	47	9	object_use		github.com/wcyws/xui/internal/controller/app.<field>.DatabaseBusyTimeout	selector_sel	github.com/wcyws/xui/internal/controller/app.OpenControllerDB	dynamic		cfg.DatabaseBusyTimeout
+duration_use	internal/controller/app/database.go	51	60	value		github.com/wcyws/xui/internal/controller/app.<field>.DatabaseBusyTimeout	selector_base	github.com/wcyws/xui/internal/controller/app.OpenControllerDB	dynamic		cfg.DatabaseBusyTimeout
+duration_use	internal/controller/app/database.go	51	64	object_use		github.com/wcyws/xui/internal/controller/app.<field>.DatabaseBusyTimeout	selector_sel	github.com/wcyws/xui/internal/controller/app.OpenControllerDB	dynamic		cfg.DatabaseBusyTimeout
+duration_use	internal/controller/sshtransport/dial.go	39	22	type_ref		time.Duration	type	github.com/wcyws/xui/internal/controller/sshtransport.Endpoint	dynamic		time.Duration
+duration_use	internal/controller/sshtransport/dial.go	208	5	value		github.com/wcyws/xui/internal/controller/sshtransport.<field>.ConnectTimeout	operand	github.com/wcyws/xui/internal/controller/sshtransport.validateInput	dynamic		endpoint.ConnectTimeout
+duration_use	internal/controller/sshtransport/dial.go	208	14	object_use		github.com/wcyws/xui/internal/controller/sshtransport.<field>.ConnectTimeout	selector_sel	github.com/wcyws/xui/internal/controller/sshtransport.validateInput	dynamic		endpoint.ConnectTimeout
+duration_use	internal/controller/sshtransport/dial.go	208	32	value			operand	github.com/wcyws/xui/internal/controller/sshtransport.validateInput	constant	0	0
+duration_use	internal/controller/sshtransport/dial.go	255	26	object_use		net.<field>.Timeout	field_key	github.com/wcyws/xui/internal/controller/sshtransport.Dialer.dialRaw	dynamic		Timeout
+duration_use	internal/controller/sshtransport/dial.go	255	35	value		github.com/wcyws/xui/internal/controller/sshtransport.<field>.ConnectTimeout	field_value	github.com/wcyws/xui/internal/controller/sshtransport.Dialer.dialRaw	dynamic		endpoint.ConnectTimeout
+duration_use	internal/controller/sshtransport/dial.go	255	44	object_use		github.com/wcyws/xui/internal/controller/sshtransport.<field>.ConnectTimeout	selector_sel	github.com/wcyws/xui/internal/controller/sshtransport.Dialer.dialRaw	dynamic		endpoint.ConnectTimeout
+duration_use	internal/node/state/core/state.go	27	25	value			decl_value	github.com/wcyws/xui/internal/node/state/core	constant	5000000000	5 * time.Second
+duration_use	internal/node/state/core/state.go	27	34	object_use		time.Second	selector_sel	github.com/wcyws/xui/internal/node/state/core	constant	1000000000	time.Second
+duration_use	internal/node/state/core/state.go	28	31	object_use		github.com/wcyws/xui/internal/node/state/core.stateDBBusyTimeout	operand	github.com/wcyws/xui/internal/node/state/core	constant	5000000000	stateDBBusyTimeout
+duration_use	internal/node/state/core/state.go	28	31	value			argument	github.com/wcyws/xui/internal/node/state/core	constant	5000	stateDBBusyTimeout / time.Millisecond
+duration_use	internal/node/state/core/state.go	28	57	object_use		time.Millisecond	selector_sel	github.com/wcyws/xui/internal/node/state/core	constant	1000000	time.Millisecond

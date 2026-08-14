@@ -1,0 +1,1621 @@
+{
+  "duration_declarations": [
+    {
+      "column": 2,
+      "enclosing": {
+        "kind": "type",
+        "name": "ControllerConfig",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "no value expression"
+      },
+      "file": "internal/controller/app/database.go",
+      "kind": "field",
+      "line": 32,
+      "name": "DatabaseBusyTimeout",
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "value_expr_text": ""
+    },
+    {
+      "column": 2,
+      "enclosing": {
+        "kind": "type",
+        "name": "Endpoint",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "no value expression"
+      },
+      "file": "internal/controller/sshtransport/dial.go",
+      "kind": "field",
+      "line": 39,
+      "name": "ConnectTimeout",
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "value_expr_text": ""
+    },
+    {
+      "column": 2,
+      "enclosing": {
+        "kind": "package",
+        "name": "",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "receiver": ""
+      },
+      "evaluation": {
+        "duration": "5s",
+        "exact": "5000000000",
+        "int64": 5000000000,
+        "kind": "constant",
+        "value_kind": "Int"
+      },
+      "file": "internal/node/state/core/state.go",
+      "kind": "const",
+      "line": 27,
+      "name": "stateDBBusyTimeout",
+      "package_path": "github.com/wcyws/xui/internal/node/state/core",
+      "value_expr_text": "5 * time.Second"
+    }
+  ],
+  "duration_uses": [
+    {
+      "column": 27,
+      "enclosing": {
+        "kind": "type",
+        "name": "ControllerConfig",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "type reference"
+      },
+      "file": "internal/controller/app/database.go",
+      "how": "type",
+      "kind": "type_ref",
+      "line": 32,
+      "target": "time.Duration",
+      "target_kind": "time_type",
+      "text": "time.Duration"
+    },
+    {
+      "column": 5,
+      "enclosing": {
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "expression has no go/constant value"
+      },
+      "file": "internal/controller/app/database.go",
+      "how": "selector_base",
+      "kind": "value",
+      "line": 47,
+      "target": "github.com/wcyws/xui/internal/controller/app.<field>.DatabaseBusyTimeout",
+      "target_kind": "field",
+      "text": "cfg.DatabaseBusyTimeout"
+    },
+    {
+      "column": 9,
+      "enclosing": {
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "expression has no go/constant value"
+      },
+      "file": "internal/controller/app/database.go",
+      "how": "selector_sel",
+      "kind": "object_use",
+      "line": 47,
+      "target": "github.com/wcyws/xui/internal/controller/app.<field>.DatabaseBusyTimeout",
+      "target_kind": "field",
+      "text": "cfg.DatabaseBusyTimeout"
+    },
+    {
+      "column": 60,
+      "enclosing": {
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "expression has no go/constant value"
+      },
+      "file": "internal/controller/app/database.go",
+      "how": "selector_base",
+      "kind": "value",
+      "line": 51,
+      "target": "github.com/wcyws/xui/internal/controller/app.<field>.DatabaseBusyTimeout",
+      "target_kind": "field",
+      "text": "cfg.DatabaseBusyTimeout"
+    },
+    {
+      "column": 64,
+      "enclosing": {
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "expression has no go/constant value"
+      },
+      "file": "internal/controller/app/database.go",
+      "how": "selector_sel",
+      "kind": "object_use",
+      "line": 51,
+      "target": "github.com/wcyws/xui/internal/controller/app.<field>.DatabaseBusyTimeout",
+      "target_kind": "field",
+      "text": "cfg.DatabaseBusyTimeout"
+    },
+    {
+      "column": 22,
+      "enclosing": {
+        "kind": "type",
+        "name": "Endpoint",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "type reference"
+      },
+      "file": "internal/controller/sshtransport/dial.go",
+      "how": "type",
+      "kind": "type_ref",
+      "line": 39,
+      "target": "time.Duration",
+      "target_kind": "time_type",
+      "text": "time.Duration"
+    },
+    {
+      "column": 5,
+      "enclosing": {
+        "kind": "func",
+        "name": "validateInput",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "expression has no go/constant value"
+      },
+      "file": "internal/controller/sshtransport/dial.go",
+      "how": "operand",
+      "kind": "value",
+      "line": 208,
+      "target": "github.com/wcyws/xui/internal/controller/sshtransport.<field>.ConnectTimeout",
+      "target_kind": "field",
+      "text": "endpoint.ConnectTimeout"
+    },
+    {
+      "column": 14,
+      "enclosing": {
+        "kind": "func",
+        "name": "validateInput",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "expression has no go/constant value"
+      },
+      "file": "internal/controller/sshtransport/dial.go",
+      "how": "selector_sel",
+      "kind": "object_use",
+      "line": 208,
+      "target": "github.com/wcyws/xui/internal/controller/sshtransport.<field>.ConnectTimeout",
+      "target_kind": "field",
+      "text": "endpoint.ConnectTimeout"
+    },
+    {
+      "column": 32,
+      "enclosing": {
+        "kind": "func",
+        "name": "validateInput",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": ""
+      },
+      "evaluation": {
+        "duration": "0s",
+        "exact": "0",
+        "int64": 0,
+        "kind": "constant",
+        "value_kind": "Int"
+      },
+      "file": "internal/controller/sshtransport/dial.go",
+      "how": "operand",
+      "kind": "value",
+      "line": 208,
+      "target": "",
+      "target_kind": "expression",
+      "text": "0"
+    },
+    {
+      "column": 26,
+      "enclosing": {
+        "kind": "method",
+        "name": "dialRaw",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "expression has no go/constant value"
+      },
+      "file": "internal/controller/sshtransport/dial.go",
+      "how": "field_key",
+      "kind": "object_use",
+      "line": 255,
+      "target": "net.<field>.Timeout",
+      "target_kind": "field",
+      "text": "Timeout"
+    },
+    {
+      "column": 35,
+      "enclosing": {
+        "kind": "method",
+        "name": "dialRaw",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "expression has no go/constant value"
+      },
+      "file": "internal/controller/sshtransport/dial.go",
+      "how": "field_value",
+      "kind": "value",
+      "line": 255,
+      "target": "github.com/wcyws/xui/internal/controller/sshtransport.<field>.ConnectTimeout",
+      "target_kind": "field",
+      "text": "endpoint.ConnectTimeout"
+    },
+    {
+      "column": 44,
+      "enclosing": {
+        "kind": "method",
+        "name": "dialRaw",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "receiver": "Dialer"
+      },
+      "evaluation": {
+        "kind": "dynamic",
+        "reason": "expression has no go/constant value"
+      },
+      "file": "internal/controller/sshtransport/dial.go",
+      "how": "selector_sel",
+      "kind": "object_use",
+      "line": 255,
+      "target": "github.com/wcyws/xui/internal/controller/sshtransport.<field>.ConnectTimeout",
+      "target_kind": "field",
+      "text": "endpoint.ConnectTimeout"
+    },
+    {
+      "column": 25,
+      "enclosing": {
+        "kind": "package",
+        "name": "",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "receiver": ""
+      },
+      "evaluation": {
+        "duration": "5s",
+        "exact": "5000000000",
+        "int64": 5000000000,
+        "kind": "constant",
+        "value_kind": "Int"
+      },
+      "file": "internal/node/state/core/state.go",
+      "how": "decl_value",
+      "kind": "value",
+      "line": 27,
+      "target": "",
+      "target_kind": "expression",
+      "text": "5 * time.Second"
+    },
+    {
+      "column": 34,
+      "enclosing": {
+        "kind": "package",
+        "name": "",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "receiver": ""
+      },
+      "evaluation": {
+        "duration": "1s",
+        "exact": "1000000000",
+        "int64": 1000000000,
+        "kind": "constant",
+        "value_kind": "Int"
+      },
+      "file": "internal/node/state/core/state.go",
+      "how": "selector_sel",
+      "kind": "object_use",
+      "line": 27,
+      "target": "time.Second",
+      "target_kind": "time_const",
+      "text": "time.Second"
+    },
+    {
+      "column": 31,
+      "enclosing": {
+        "kind": "package",
+        "name": "",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "receiver": ""
+      },
+      "evaluation": {
+        "duration": "5s",
+        "exact": "5000000000",
+        "int64": 5000000000,
+        "kind": "constant",
+        "value_kind": "Int"
+      },
+      "file": "internal/node/state/core/state.go",
+      "how": "operand",
+      "kind": "object_use",
+      "line": 28,
+      "target": "github.com/wcyws/xui/internal/node/state/core.stateDBBusyTimeout",
+      "target_kind": "const",
+      "text": "stateDBBusyTimeout"
+    },
+    {
+      "column": 31,
+      "enclosing": {
+        "kind": "package",
+        "name": "",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "receiver": ""
+      },
+      "evaluation": {
+        "duration": "5µs",
+        "exact": "5000",
+        "int64": 5000,
+        "kind": "constant",
+        "value_kind": "Int"
+      },
+      "file": "internal/node/state/core/state.go",
+      "how": "argument",
+      "kind": "value",
+      "line": 28,
+      "target": "",
+      "target_kind": "expression",
+      "text": "stateDBBusyTimeout / time.Millisecond"
+    },
+    {
+      "column": 57,
+      "enclosing": {
+        "kind": "package",
+        "name": "",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "receiver": ""
+      },
+      "evaluation": {
+        "duration": "1ms",
+        "exact": "1000000",
+        "int64": 1000000,
+        "kind": "constant",
+        "value_kind": "Int"
+      },
+      "file": "internal/node/state/core/state.go",
+      "how": "selector_sel",
+      "kind": "object_use",
+      "line": 28,
+      "target": "time.Millisecond",
+      "target_kind": "time_const",
+      "text": "time.Millisecond"
+    }
+  ],
+  "meta": {
+    "behavior_model": "behavior is a mechanical label derived from the already-resolved callee object name (see behavior_tags); it carries no suitability or correctness judgment",
+    "behavior_tags": {
+      "clock": "time.Now / time.Since / time.Until",
+      "construct": "constructs a time value (time.Date, time.Unix, ...)",
+      "duration_conversion": "conversion to time.Duration",
+      "duration_parse": "time.ParseDuration",
+      "format": "formats a time value to text",
+      "other": "any other resolved time-package call",
+      "parse": "parses a time value from text",
+      "sleep": "time.Sleep",
+      "ticker": "time.NewTicker / time.Tick (+ resolved Ticker methods)",
+      "timer": "time.NewTimer / time.AfterFunc (+ resolved Timer methods)"
+    },
+    "constant_value_model": "constant values are taken from go/constant only (Info.Types[expr].Value for expressions, the authoritative *types.Const.Val() for const declarations); expressions without a constant value are recorded as kind=dynamic and are never evaluated by guessing",
+    "duration_decl_kind_counts": {
+      "const": 1,
+      "field": 2
+    },
+    "duration_decl_kinds": {
+      "const": "package-level or local const declared with type time.Duration",
+      "field": "struct field of type time.Duration",
+      "param": "function/method parameter of type time.Duration",
+      "result": "function/method result of type time.Duration",
+      "var": "package-level or local var declared with type time.Duration"
+    },
+    "duration_declaration_count": 3,
+    "duration_resolution_model": "a declaration or use is a Duration fact iff its go/types type is types.Identical to the canonical time.Duration object obtained from timePkg.Scope().Lookup(\"Duration\").Type(); named types defined FROM time.Duration are distinct types and are therefore not Duration facts",
+    "duration_use_count": 17,
+    "duration_use_kind_counts": {
+      "object_use": 8,
+      "type_ref": 2,
+      "value": 7
+    },
+    "duration_use_kinds": {
+      "object_use": "identifier/selector resolves by object identity (Info.Uses) to a declared object whose type is exactly time.Duration, or to a time-package constant of type time.Duration",
+      "type_ref": "identifier resolves by object identity to the canonical time.Duration TypeName (a reference to the type itself)",
+      "value": "maximal expression site of static type exactly time.Duration, i.e. one whose immediate AST parent is not itself an expression of type time.Duration"
+    },
+    "enclosing_model": "enclosing_decl is the innermost enclosing *ast.FuncDecl or *ast.TypeSpec by AST position, falling back to package scope",
+    "exclusions": {
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)",
+      "sidecar": "zcode_docs/",
+      "test_files": "*_test.go",
+      "vendor": "vendor/"
+    },
+    "generator": "zcode_docs/tools/ZSB-E08",
+    "go_directive": "1.25.0",
+    "input_hashes": {
+      "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+      "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+      "model": "sha256 of go.mod and go.sum as tracked at the source base, plus the sha256 over the concatenation of \"relpath\\n<file-content-sha256>\\n\" for every production .go file (sorted)",
+      "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8"
+    },
+    "module_path": "github.com/wcyws/xui",
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "prod_go_file_count": 83,
+    "reconciliation": "maximal Duration-typed expression sites (8) == duration_use kind=value (7) + time calls whose result type is time.Duration (1)",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "task_id": "ZSB-E08",
+    "time_call_behavior_counts": {
+      "clock": 6,
+      "other": 24,
+      "parse": 9
+    },
+    "time_call_callee_counts": {
+      "(time.Duration).Milliseconds": 2,
+      "(time.Time).Format": 10,
+      "(time.Time).UTC": 12,
+      "time.Now": 5,
+      "time.Parse": 9,
+      "time.Since": 1
+    },
+    "time_call_count": 39,
+    "time_resolution_model": "the canonical *types.Package instance for stdlib \"time\" is located once from the same packages.Load call that type-checks the module (exactly one instance is asserted); a call site is a time call iff Info.Uses binds the callee identifier to an object whose Pkg() is that exact package instance (pointer equality) — never text or name matching",
+    "unresolved_count": 0
+  },
+  "time_calls": [
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 51,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "func",
+        "name": "printEnvironmentReport",
+        "package_path": "github.com/wcyws/xui/cmd/xnode",
+        "receiver": ""
+      },
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 114,
+      "result_types": [
+        "string"
+      ],
+      "text": "r.DetectedAt.Format(time.RFC3339)"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Duration).Milliseconds",
+      "column": 29,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "receiver": ""
+      },
+      "file": "internal/controller/app/database.go",
+      "line": 47,
+      "result_types": [
+        "int64"
+      ],
+      "text": "cfg.DatabaseBusyTimeout.Milliseconds()"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Duration).Milliseconds",
+      "column": 84,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "receiver": ""
+      },
+      "file": "internal/controller/app/database.go",
+      "line": 51,
+      "result_types": [
+        "int64"
+      ],
+      "text": "cfg.DatabaseBusyTimeout.Milliseconds()"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 22,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "UpdateCredential",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "receiver": "CredentialUpdater"
+      },
+      "file": "internal/controller/credentials/update.go",
+      "line": 105,
+      "result_types": [
+        "string"
+      ],
+      "text": "current.CreatedAt.Format(time.RFC3339Nano)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 22,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "UpdateCredential",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "receiver": "CredentialUpdater"
+      },
+      "file": "internal/controller/credentials/update.go",
+      "line": 106,
+      "result_types": [
+        "string"
+      ],
+      "text": "current.UpdatedAt.Format(time.RFC3339Nano)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 21,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "UpdateCredential",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "receiver": "CredentialUpdater"
+      },
+      "file": "internal/controller/credentials/update.go",
+      "line": 107,
+      "result_types": [
+        "string"
+      ],
+      "text": "merged.CreatedAt.Format(time.RFC3339Nano)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 21,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "UpdateCredential",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "receiver": "CredentialUpdater"
+      },
+      "file": "internal/controller/credentials/update.go",
+      "line": 108,
+      "result_types": [
+        "string"
+      ],
+      "text": "merged.UpdatedAt.Format(time.RFC3339Nano)"
+    },
+    {
+      "args": [],
+      "behavior": "clock",
+      "call_kind": "call",
+      "callee": "time.Now",
+      "column": 18,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "WithTx",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "receiver": "Transactor"
+      },
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 31,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "time.Now()"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 0,
+          "text": "started",
+          "type": "time.Time"
+        }
+      ],
+      "behavior": "clock",
+      "call_kind": "call",
+      "callee": "time.Since",
+      "column": 35,
+      "duration_typed": true,
+      "enclosing": {
+        "kind": "method",
+        "name": "WithTx",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "receiver": "Transactor"
+      },
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 43,
+      "result_types": [
+        "time.Duration"
+      ],
+      "text": "time.Since(started)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        },
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 1,
+          "text": "createdAtRaw",
+          "type": "string"
+        }
+      ],
+      "behavior": "parse",
+      "call_kind": "call",
+      "callee": "time.Parse",
+      "column": 25,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/get.go",
+      "line": 66,
+      "result_types": [
+        "time.Time",
+        "error"
+      ],
+      "text": "time.Parse(time.RFC3339Nano, createdAtRaw)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        },
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 1,
+          "text": "updatedAtRaw",
+          "type": "string"
+        }
+      ],
+      "behavior": "parse",
+      "call_kind": "call",
+      "callee": "time.Parse",
+      "column": 25,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/get.go",
+      "line": 70,
+      "result_types": [
+        "time.Time",
+        "error"
+      ],
+      "text": "time.Parse(time.RFC3339Nano, updatedAtRaw)"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 30,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/get.go",
+      "line": 81,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "createdAt.UTC()"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 30,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/get.go",
+      "line": 82,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "updatedAt.UTC()"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        },
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 1,
+          "text": "createdAtRaw",
+          "type": "string"
+        }
+      ],
+      "behavior": "parse",
+      "call_kind": "call",
+      "callee": "time.Parse",
+      "column": 26,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "List",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/list.go",
+      "line": 66,
+      "result_types": [
+        "time.Time",
+        "error"
+      ],
+      "text": "time.Parse(time.RFC3339Nano, createdAtRaw)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        },
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 1,
+          "text": "updatedAtRaw",
+          "type": "string"
+        }
+      ],
+      "behavior": "parse",
+      "call_kind": "call",
+      "callee": "time.Parse",
+      "column": 26,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "List",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/list.go",
+      "line": 71,
+      "result_types": [
+        "time.Time",
+        "error"
+      ],
+      "text": "time.Parse(time.RFC3339Nano, updatedAtRaw)"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 31,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "List",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/list.go",
+      "line": 83,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "createdAt.UTC()"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 31,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "List",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/list.go",
+      "line": 84,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "updatedAt.UTC()"
+    },
+    {
+      "args": [],
+      "behavior": "clock",
+      "call_kind": "call",
+      "callee": "time.Now",
+      "column": 14,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 74,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "time.Now()"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 20,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 74,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "time.Now().UTC()"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 8,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 97,
+      "result_types": [
+        "string"
+      ],
+      "text": "now.Format(time.RFC3339Nano)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 8,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 98,
+      "result_types": [
+        "string"
+      ],
+      "text": "now.Format(time.RFC3339Nano)"
+    },
+    {
+      "args": [],
+      "behavior": "clock",
+      "call_kind": "call",
+      "callee": "time.Now",
+      "column": 14,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Update",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/update.go",
+      "line": 57,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "time.Now()"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 20,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Update",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/update.go",
+      "line": 57,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "time.Now().UTC()"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        },
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 1,
+          "text": "createdAtRaw",
+          "type": "string"
+        }
+      ],
+      "behavior": "parse",
+      "call_kind": "call",
+      "callee": "time.Parse",
+      "column": 26,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Update",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/update.go",
+      "line": 78,
+      "result_types": [
+        "time.Time",
+        "error"
+      ],
+      "text": "time.Parse(time.RFC3339Nano, createdAtRaw)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 8,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Update",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/update.go",
+      "line": 91,
+      "result_types": [
+        "string"
+      ],
+      "text": "now.Format(time.RFC3339Nano)"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 33,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Update",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/credentials/update.go",
+      "line": 108,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "createdAt.UTC()"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        },
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 1,
+          "text": "createdAtRaw",
+          "type": "string"
+        }
+      ],
+      "behavior": "parse",
+      "call_kind": "call",
+      "callee": "time.Parse",
+      "column": 25,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/get.go",
+      "line": 63,
+      "result_types": [
+        "time.Time",
+        "error"
+      ],
+      "text": "time.Parse(time.RFC3339Nano, createdAtRaw)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        },
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 1,
+          "text": "updatedAtRaw",
+          "type": "string"
+        }
+      ],
+      "behavior": "parse",
+      "call_kind": "call",
+      "callee": "time.Parse",
+      "column": 25,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/get.go",
+      "line": 67,
+      "result_types": [
+        "time.Time",
+        "error"
+      ],
+      "text": "time.Parse(time.RFC3339Nano, updatedAtRaw)"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 28,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/get.go",
+      "line": 71,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "createdAt.UTC()"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 28,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/get.go",
+      "line": 72,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "updatedAt.UTC()"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        },
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 1,
+          "text": "createdAtRaw",
+          "type": "string"
+        }
+      ],
+      "behavior": "parse",
+      "call_kind": "call",
+      "callee": "time.Parse",
+      "column": 26,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "List",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/list.go",
+      "line": 57,
+      "result_types": [
+        "time.Time",
+        "error"
+      ],
+      "text": "time.Parse(time.RFC3339Nano, createdAtRaw)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        },
+        {
+          "evaluation": {
+            "kind": "dynamic",
+            "reason": "expression has no go/constant value"
+          },
+          "index": 1,
+          "text": "updatedAtRaw",
+          "type": "string"
+        }
+      ],
+      "behavior": "parse",
+      "call_kind": "call",
+      "callee": "time.Parse",
+      "column": 26,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "List",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/list.go",
+      "line": 62,
+      "result_types": [
+        "time.Time",
+        "error"
+      ],
+      "text": "time.Parse(time.RFC3339Nano, updatedAtRaw)"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 28,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "List",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/list.go",
+      "line": 73,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "createdAt.UTC()"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 28,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "List",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/list.go",
+      "line": 74,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "updatedAt.UTC()"
+    },
+    {
+      "args": [],
+      "behavior": "clock",
+      "call_kind": "call",
+      "callee": "time.Now",
+      "column": 14,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 77,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "time.Now()"
+    },
+    {
+      "args": [],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).UTC",
+      "column": 20,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 77,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "time.Now().UTC()"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 8,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 120,
+      "result_types": [
+        "string"
+      ],
+      "text": "now.Format(time.RFC3339Nano)"
+    },
+    {
+      "args": [
+        {
+          "evaluation": {
+            "exact": "\"2006-01-02T15:04:05.999999999Z07:00\"",
+            "kind": "constant",
+            "value_kind": "String"
+          },
+          "index": 0,
+          "text": "time.RFC3339Nano",
+          "type": "string"
+        }
+      ],
+      "behavior": "other",
+      "call_kind": "call",
+      "callee": "(time.Time).Format",
+      "column": 8,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "receiver": "Repository"
+      },
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 121,
+      "result_types": [
+        "string"
+      ],
+      "text": "now.Format(time.RFC3339Nano)"
+    },
+    {
+      "args": [],
+      "behavior": "clock",
+      "call_kind": "call",
+      "callee": "time.Now",
+      "column": 48,
+      "duration_typed": false,
+      "enclosing": {
+        "kind": "method",
+        "name": "Now",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "receiver": "RealClock"
+      },
+      "file": "internal/node/install/runner.go",
+      "line": 127,
+      "result_types": [
+        "time.Time"
+      ],
+      "text": "time.Now()"
+    }
+  ],
+  "unresolved": null
+}
