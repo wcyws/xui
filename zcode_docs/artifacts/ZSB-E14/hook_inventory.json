@@ -1,0 +1,1133 @@
+{
+  "diagnostics": [],
+  "external_package_use_calls": [
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "call_name": "useParams",
+      "column": 22,
+      "hook_kind": "external_package",
+      "line": 21,
+      "module": "src/pages/XrayPage.tsx",
+      "resolved": {
+        "name": "useParams",
+        "package": "react-router"
+      }
+    }
+  ],
+  "hook_calls": [
+    {
+      "argument_count": 2,
+      "argument_kinds": [
+        "ArrowFunction",
+        "ArrayLiteralExpression"
+      ],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "value"
+      },
+      "call_name": "useMemo",
+      "column": 17,
+      "deps": {
+        "argument_index": 1,
+        "element_count": 1,
+        "elements": [
+          {
+            "kind": "identifier",
+            "resolved": {
+              "declaration_kind": "BindingElement",
+              "line": 24,
+              "module": "src/api/context.tsx",
+              "name": "client"
+            },
+            "text": "client"
+          }
+        ],
+        "status": "array_literal"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 24,
+        "module": "src/api/context.tsx",
+        "name": "ApiProvider"
+      },
+      "hook_kind": "react_builtin",
+      "line": 25,
+      "module": "src/api/context.tsx",
+      "resolved": {
+        "name": "useMemo",
+        "package": "@types/react"
+      }
+    },
+    {
+      "argument_count": 1,
+      "argument_kinds": [
+        "Identifier"
+      ],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "client"
+      },
+      "call_name": "useContext",
+      "column": 18,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 29,
+        "module": "src/api/context.tsx",
+        "name": "useApiClient"
+      },
+      "hook_kind": "react_builtin",
+      "line": 30,
+      "module": "src/api/context.tsx",
+      "resolved": {
+        "name": "useContext",
+        "package": "@types/react"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "client"
+      },
+      "call_name": "useApiClient",
+      "column": 18,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 16,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useDashboardSummary"
+      },
+      "hook_kind": "local_custom",
+      "line": 17,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 29,
+        "key": "src/api/context.tsx::useApiClient",
+        "module": "src/api/context.tsx",
+        "name": "useApiClient"
+      }
+    },
+    {
+      "argument_count": 3,
+      "argument_kinds": [
+        "Identifier",
+        "ArrowFunction",
+        "ArrayLiteralExpression"
+      ],
+      "binding": {
+        "kind": "other",
+        "parent_kind": "ReturnStatement"
+      },
+      "call_name": "useAsync",
+      "column": 10,
+      "deps": {
+        "argument_index": 2,
+        "element_count": 0,
+        "elements": [],
+        "status": "array_literal"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 16,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useDashboardSummary"
+      },
+      "hook_kind": "local_custom",
+      "line": 18,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 24,
+        "key": "src/hooks/useAsync.ts::useAsync",
+        "module": "src/hooks/useAsync.ts",
+        "name": "useAsync"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "client"
+      },
+      "call_name": "useApiClient",
+      "column": 18,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 21,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useNodes"
+      },
+      "hook_kind": "local_custom",
+      "line": 22,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 29,
+        "key": "src/api/context.tsx::useApiClient",
+        "module": "src/api/context.tsx",
+        "name": "useApiClient"
+      }
+    },
+    {
+      "argument_count": 3,
+      "argument_kinds": [
+        "Identifier",
+        "ArrowFunction",
+        "ArrayLiteralExpression"
+      ],
+      "binding": {
+        "kind": "other",
+        "parent_kind": "ReturnStatement"
+      },
+      "call_name": "useAsync",
+      "column": 10,
+      "deps": {
+        "argument_index": 2,
+        "element_count": 0,
+        "elements": [],
+        "status": "array_literal"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 21,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useNodes"
+      },
+      "hook_kind": "local_custom",
+      "line": 23,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 24,
+        "key": "src/hooks/useAsync.ts::useAsync",
+        "module": "src/hooks/useAsync.ts",
+        "name": "useAsync"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "client"
+      },
+      "call_name": "useApiClient",
+      "column": 18,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 26,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useNode"
+      },
+      "hook_kind": "local_custom",
+      "line": 27,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 29,
+        "key": "src/api/context.tsx::useApiClient",
+        "module": "src/api/context.tsx",
+        "name": "useApiClient"
+      }
+    },
+    {
+      "argument_count": 3,
+      "argument_kinds": [
+        "Identifier",
+        "ArrowFunction",
+        "ArrayLiteralExpression"
+      ],
+      "binding": {
+        "kind": "other",
+        "parent_kind": "ReturnStatement"
+      },
+      "call_name": "useAsync",
+      "column": 10,
+      "deps": {
+        "argument_index": 2,
+        "element_count": 1,
+        "elements": [
+          {
+            "kind": "identifier",
+            "resolved": {
+              "declaration_kind": "parameter",
+              "line": 26,
+              "module": "src/hooks/useApiData.ts",
+              "name": "id"
+            },
+            "text": "id"
+          }
+        ],
+        "status": "array_literal"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 26,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useNode"
+      },
+      "hook_kind": "local_custom",
+      "line": 28,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 24,
+        "key": "src/hooks/useAsync.ts::useAsync",
+        "module": "src/hooks/useAsync.ts",
+        "name": "useAsync"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "client"
+      },
+      "call_name": "useApiClient",
+      "column": 18,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 40,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useXrayConfig"
+      },
+      "hook_kind": "local_custom",
+      "line": 41,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 29,
+        "key": "src/api/context.tsx::useApiClient",
+        "module": "src/api/context.tsx",
+        "name": "useApiClient"
+      }
+    },
+    {
+      "argument_count": 3,
+      "argument_kinds": [
+        "Identifier",
+        "ArrowFunction",
+        "ArrayLiteralExpression"
+      ],
+      "binding": {
+        "kind": "other",
+        "parent_kind": "ReturnStatement"
+      },
+      "call_name": "useAsync",
+      "column": 10,
+      "deps": {
+        "argument_index": 2,
+        "element_count": 1,
+        "elements": [
+          {
+            "kind": "identifier",
+            "resolved": {
+              "declaration_kind": "parameter",
+              "line": 40,
+              "module": "src/hooks/useApiData.ts",
+              "name": "nodeId"
+            },
+            "text": "nodeId"
+          }
+        ],
+        "status": "array_literal"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 40,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useXrayConfig"
+      },
+      "hook_kind": "local_custom",
+      "line": 42,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 24,
+        "key": "src/hooks/useAsync.ts::useAsync",
+        "module": "src/hooks/useAsync.ts",
+        "name": "useAsync"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "client"
+      },
+      "call_name": "useApiClient",
+      "column": 18,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 52,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useTasks"
+      },
+      "hook_kind": "local_custom",
+      "line": 53,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 29,
+        "key": "src/api/context.tsx::useApiClient",
+        "module": "src/api/context.tsx",
+        "name": "useApiClient"
+      }
+    },
+    {
+      "argument_count": 3,
+      "argument_kinds": [
+        "Identifier",
+        "ArrowFunction",
+        "ArrayLiteralExpression"
+      ],
+      "binding": {
+        "kind": "other",
+        "parent_kind": "ReturnStatement"
+      },
+      "call_name": "useAsync",
+      "column": 10,
+      "deps": {
+        "argument_index": 2,
+        "element_count": 0,
+        "elements": [],
+        "status": "array_literal"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 52,
+        "module": "src/hooks/useApiData.ts",
+        "name": "useTasks"
+      },
+      "hook_kind": "local_custom",
+      "line": 54,
+      "module": "src/hooks/useApiData.ts",
+      "resolved": {
+        "declaration_line": 24,
+        "key": "src/hooks/useAsync.ts::useAsync",
+        "module": "src/hooks/useAsync.ts",
+        "name": "useAsync"
+      }
+    },
+    {
+      "argument_count": 1,
+      "argument_kinds": [
+        "ObjectLiteralExpression"
+      ],
+      "binding": {
+        "declaration": "const",
+        "elements": [
+          {
+            "name": "state"
+          },
+          {
+            "name": "setState"
+          }
+        ],
+        "kind": "array_pattern"
+      },
+      "call_name": "useState",
+      "column": 29,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 24,
+        "module": "src/hooks/useAsync.ts",
+        "name": "useAsync"
+      },
+      "hook_kind": "react_builtin",
+      "line": 29,
+      "module": "src/hooks/useAsync.ts",
+      "resolved": {
+        "name": "useState",
+        "package": "@types/react"
+      }
+    },
+    {
+      "argument_count": 2,
+      "argument_kinds": [
+        "ArrowFunction",
+        "Identifier"
+      ],
+      "binding": {
+        "kind": "statement"
+      },
+      "call_name": "useEffect",
+      "column": 3,
+      "deps": {
+        "argument_index": 1,
+        "expression_kind": "Identifier",
+        "status": "dynamic",
+        "text": "deps"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 24,
+        "module": "src/hooks/useAsync.ts",
+        "name": "useAsync"
+      },
+      "hook_kind": "react_builtin",
+      "line": 36,
+      "module": "src/hooks/useAsync.ts",
+      "resolved": {
+        "name": "useEffect",
+        "package": "@types/react"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "client"
+      },
+      "call_name": "useApiClient",
+      "column": 18,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 16,
+        "module": "src/hooks/useWatchTask.ts",
+        "name": "useWatchTask"
+      },
+      "hook_kind": "local_custom",
+      "line": 17,
+      "module": "src/hooks/useWatchTask.ts",
+      "resolved": {
+        "declaration_line": 29,
+        "key": "src/api/context.tsx::useApiClient",
+        "module": "src/api/context.tsx",
+        "name": "useApiClient"
+      }
+    },
+    {
+      "argument_count": 1,
+      "argument_kinds": [
+        "ObjectLiteralExpression"
+      ],
+      "binding": {
+        "declaration": "const",
+        "elements": [
+          {
+            "name": "state"
+          },
+          {
+            "name": "setState"
+          }
+        ],
+        "kind": "array_pattern"
+      },
+      "call_name": "useState",
+      "column": 29,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 16,
+        "module": "src/hooks/useWatchTask.ts",
+        "name": "useWatchTask"
+      },
+      "hook_kind": "react_builtin",
+      "line": 18,
+      "module": "src/hooks/useWatchTask.ts",
+      "resolved": {
+        "name": "useState",
+        "package": "@types/react"
+      }
+    },
+    {
+      "argument_count": 2,
+      "argument_kinds": [
+        "ArrowFunction",
+        "ArrayLiteralExpression"
+      ],
+      "binding": {
+        "kind": "statement"
+      },
+      "call_name": "useEffect",
+      "column": 3,
+      "deps": {
+        "argument_index": 1,
+        "element_count": 2,
+        "elements": [
+          {
+            "kind": "identifier",
+            "resolved": {
+              "declaration_kind": "const",
+              "line": 17,
+              "module": "src/hooks/useWatchTask.ts",
+              "name": "client"
+            },
+            "text": "client"
+          },
+          {
+            "kind": "identifier",
+            "resolved": {
+              "declaration_kind": "parameter",
+              "line": 16,
+              "module": "src/hooks/useWatchTask.ts",
+              "name": "taskId"
+            },
+            "text": "taskId"
+          }
+        ],
+        "status": "array_literal"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 16,
+        "module": "src/hooks/useWatchTask.ts",
+        "name": "useWatchTask"
+      },
+      "hook_kind": "react_builtin",
+      "line": 24,
+      "module": "src/hooks/useWatchTask.ts",
+      "resolved": {
+        "name": "useEffect",
+        "package": "@types/react"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "summary"
+      },
+      "call_name": "useDashboardSummary",
+      "column": 19,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 20,
+        "module": "src/pages/DashboardPage.tsx",
+        "name": "DashboardPage"
+      },
+      "hook_kind": "local_custom",
+      "line": 21,
+      "module": "src/pages/DashboardPage.tsx",
+      "resolved": {
+        "declaration_line": 16,
+        "key": "src/hooks/useApiData.ts::useDashboardSummary",
+        "module": "src/hooks/useApiData.ts",
+        "name": "useDashboardSummary"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "tasks"
+      },
+      "call_name": "useTasks",
+      "column": 17,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 20,
+        "module": "src/pages/DashboardPage.tsx",
+        "name": "DashboardPage"
+      },
+      "hook_kind": "local_custom",
+      "line": 22,
+      "module": "src/pages/DashboardPage.tsx",
+      "resolved": {
+        "declaration_line": 52,
+        "key": "src/hooks/useApiData.ts::useTasks",
+        "module": "src/hooks/useApiData.ts",
+        "name": "useTasks"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "object_pattern",
+        "properties": [
+          {
+            "name": "loading",
+            "property": null
+          },
+          {
+            "name": "error",
+            "property": null
+          },
+          {
+            "name": "data",
+            "property": null
+          }
+        ]
+      },
+      "call_name": "useNodes",
+      "column": 36,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 17,
+        "module": "src/pages/NodesPage.tsx",
+        "name": "NodesPage"
+      },
+      "hook_kind": "local_custom",
+      "line": 18,
+      "module": "src/pages/NodesPage.tsx",
+      "resolved": {
+        "declaration_line": 21,
+        "key": "src/hooks/useApiData.ts::useNodes",
+        "module": "src/hooks/useApiData.ts",
+        "name": "useNodes"
+      }
+    },
+    {
+      "argument_count": 1,
+      "argument_kinds": [
+        "Identifier"
+      ],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "node"
+      },
+      "call_name": "useNode",
+      "column": 16,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 20,
+        "module": "src/pages/XrayPage.tsx",
+        "name": "XrayPage"
+      },
+      "hook_kind": "local_custom",
+      "line": 22,
+      "module": "src/pages/XrayPage.tsx",
+      "resolved": {
+        "declaration_line": 26,
+        "key": "src/hooks/useApiData.ts::useNode",
+        "module": "src/hooks/useApiData.ts",
+        "name": "useNode"
+      }
+    },
+    {
+      "argument_count": 1,
+      "argument_kinds": [
+        "Identifier"
+      ],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "xray"
+      },
+      "call_name": "useXrayConfig",
+      "column": 16,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 20,
+        "module": "src/pages/XrayPage.tsx",
+        "name": "XrayPage"
+      },
+      "hook_kind": "local_custom",
+      "line": 23,
+      "module": "src/pages/XrayPage.tsx",
+      "resolved": {
+        "declaration_line": 40,
+        "key": "src/hooks/useApiData.ts::useXrayConfig",
+        "module": "src/hooks/useApiData.ts",
+        "name": "useXrayConfig"
+      }
+    },
+    {
+      "argument_count": 0,
+      "argument_kinds": [],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "tasks"
+      },
+      "call_name": "useTasks",
+      "column": 17,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 20,
+        "module": "src/pages/XrayPage.tsx",
+        "name": "XrayPage"
+      },
+      "hook_kind": "local_custom",
+      "line": 24,
+      "module": "src/pages/XrayPage.tsx",
+      "resolved": {
+        "declaration_line": 52,
+        "key": "src/hooks/useApiData.ts::useTasks",
+        "module": "src/hooks/useApiData.ts",
+        "name": "useTasks"
+      }
+    },
+    {
+      "argument_count": 1,
+      "argument_kinds": [
+        "Identifier"
+      ],
+      "binding": {
+        "declaration": "const",
+        "kind": "identifier",
+        "name": "watched"
+      },
+      "call_name": "useWatchTask",
+      "column": 19,
+      "deps": {
+        "status": "not_present"
+      },
+      "enclosing": {
+        "exported": true,
+        "kind": "FunctionDeclaration",
+        "line": 20,
+        "module": "src/pages/XrayPage.tsx",
+        "name": "XrayPage"
+      },
+      "hook_kind": "local_custom",
+      "line": 26,
+      "module": "src/pages/XrayPage.tsx",
+      "resolved": {
+        "declaration_line": 16,
+        "key": "src/hooks/useWatchTask.ts::useWatchTask",
+        "module": "src/hooks/useWatchTask.ts",
+        "name": "useWatchTask"
+      }
+    }
+  ],
+  "local_hook_definitions": [
+    {
+      "call_count": 6,
+      "declaration_kind": "function",
+      "exported": true,
+      "key": "src/api/context.tsx::useApiClient",
+      "line": 29,
+      "module": "src/api/context.tsx",
+      "name": "useApiClient"
+    },
+    {
+      "call_count": 1,
+      "declaration_kind": "function",
+      "exported": true,
+      "key": "src/hooks/useApiData.ts::useDashboardSummary",
+      "line": 16,
+      "module": "src/hooks/useApiData.ts",
+      "name": "useDashboardSummary"
+    },
+    {
+      "call_count": 1,
+      "declaration_kind": "function",
+      "exported": true,
+      "key": "src/hooks/useApiData.ts::useNodes",
+      "line": 21,
+      "module": "src/hooks/useApiData.ts",
+      "name": "useNodes"
+    },
+    {
+      "call_count": 1,
+      "declaration_kind": "function",
+      "exported": true,
+      "key": "src/hooks/useApiData.ts::useNode",
+      "line": 26,
+      "module": "src/hooks/useApiData.ts",
+      "name": "useNode"
+    },
+    {
+      "call_count": 1,
+      "declaration_kind": "function",
+      "exported": true,
+      "key": "src/hooks/useApiData.ts::useXrayConfig",
+      "line": 40,
+      "module": "src/hooks/useApiData.ts",
+      "name": "useXrayConfig"
+    },
+    {
+      "call_count": 2,
+      "declaration_kind": "function",
+      "exported": true,
+      "key": "src/hooks/useApiData.ts::useTasks",
+      "line": 52,
+      "module": "src/hooks/useApiData.ts",
+      "name": "useTasks"
+    },
+    {
+      "call_count": 5,
+      "declaration_kind": "function",
+      "exported": true,
+      "key": "src/hooks/useAsync.ts::useAsync",
+      "line": 24,
+      "module": "src/hooks/useAsync.ts",
+      "name": "useAsync"
+    },
+    {
+      "call_count": 1,
+      "declaration_kind": "function",
+      "exported": true,
+      "key": "src/hooks/useWatchTask.ts::useWatchTask",
+      "line": 16,
+      "module": "src/hooks/useWatchTask.ts",
+      "name": "useWatchTask"
+    }
+  ],
+  "meta": {
+    "candidate_rule": "CallExpression with an Identifier callee matching /^use[A-Z0-9]/ in web/src (candidate filter only; classification is by resolved symbol identity)",
+    "counts": {
+      "by_kind": {
+        "external_package": 1,
+        "local_custom": 18,
+        "react_builtin": 6,
+        "unresolved": 0
+      },
+      "deps_elements": {
+        "by_kind": {
+          "identifier": 5
+        },
+        "identifier_resolved": 5,
+        "identifier_unresolved": 0,
+        "total": 5
+      },
+      "deps_status": {
+        "array_literal": 7,
+        "dynamic": 1,
+        "not_present": 16
+      },
+      "diagnostics": 0,
+      "external_by_name": {
+        "useParams": 1
+      },
+      "hook_calls_total": 24,
+      "local_by_name": {
+        "useApiClient": 6,
+        "useAsync": 5,
+        "useDashboardSummary": 1,
+        "useNode": 1,
+        "useNodes": 1,
+        "useTasks": 2,
+        "useWatchTask": 1,
+        "useXrayConfig": 1
+      },
+      "local_calls_mapped_to_definitions": 18,
+      "local_hook_definitions": 8,
+      "react_builtin_by_name": {
+        "useContext": 1,
+        "useEffect": 2,
+        "useMemo": 1,
+        "useState": 2
+      }
+    },
+    "deps_rule": "first ArrayLiteralExpression argument recorded as the dependency array (elements classified mechanically); for useEffect/useLayoutEffect/useMemo/useCallback a present non-literal argument at index 1 is recorded as dynamic; otherwise not_present. No completeness judgment.",
+    "input_counts": {
+      "package_json": 2,
+      "src_ts": 11,
+      "src_tsx": 14,
+      "total_inputs": 30,
+      "tsconfig_json": 3
+    },
+    "input_files": [
+      {
+        "sha": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88",
+        "webRel": "package-lock.json"
+      },
+      {
+        "sha": "fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6",
+        "webRel": "package.json"
+      },
+      {
+        "sha": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+        "webRel": "src/App.tsx"
+      },
+      {
+        "sha": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+        "webRel": "src/AppShell.tsx"
+      },
+      {
+        "sha": "8fba3381549d0c9d08e7c61cec4d91079da889ffaf56272ff2e26827d2a2efe2",
+        "webRel": "src/api/ApiClient.ts"
+      },
+      {
+        "sha": "dc7828bac8436e1cc5908616f0075053e0d6923812f55bda407b710cae0a8d8c",
+        "webRel": "src/api/context.tsx"
+      },
+      {
+        "sha": "0c5a4ff7036683e412a80f8294962748e8102263ec9488fcbe28944878a3578e",
+        "webRel": "src/api/errors.ts"
+      },
+      {
+        "sha": "59a2462f4de983af094f17f0554d74a97989ff9bab413cc0e1db986d1abe6f45",
+        "webRel": "src/api/index.ts"
+      },
+      {
+        "sha": "cc74e76e4dd552101127f7a882231e8c970db870338111a2a46349f3193b7c96",
+        "webRel": "src/api/mockApiClient.ts"
+      },
+      {
+        "sha": "60ba2ea56af3adfa13683c1644d11ec00c65bd287d6232aa4f8c869110998c91",
+        "webRel": "src/api/mockData.ts"
+      },
+      {
+        "sha": "d475a0e747f5c6e3f199d7550158e2687f87ac559209bc0bf0e874f33e5ee830",
+        "webRel": "src/api/types.ts"
+      },
+      {
+        "sha": "6d55c6f46e8032aa549ac3e06b49cc2c1269aa5a45b5b4504a04e8bfb503b7e1",
+        "webRel": "src/components/Common.tsx"
+      },
+      {
+        "sha": "2b1df91cbcd6a944e1f7ae4ea5c7f30b712b4b805758fadd2f47e247c3823db8",
+        "webRel": "src/components/Errors.tsx"
+      },
+      {
+        "sha": "587c3475dc7c8f7be132da8ab38a4490b1af684322d85a24354205269c0611c4",
+        "webRel": "src/components/Logs.tsx"
+      },
+      {
+        "sha": "7c80a8715c9677e3275c9f9cb22b2e61c07842615953edb1ab2bf4fca9c2ed71",
+        "webRel": "src/components/TaskCard.tsx"
+      },
+      {
+        "sha": "7602e5b1041998bbc0aa1d4e4b1444d623b2b7bada445396d4c0fe40552c6d02",
+        "webRel": "src/components/TaskPhases.tsx"
+      },
+      {
+        "sha": "7a1f2421ab47d1915bab1c941728bd36595cc8fae65ac6f75dd6a50987490297",
+        "webRel": "src/components/index.ts"
+      },
+      {
+        "sha": "61a6c81dd13d1178b75f070b8e97dd9789714ab4a68130c3c1035ab23fc2c742",
+        "webRel": "src/hooks/useApiData.ts"
+      },
+      {
+        "sha": "8736c64aec0000fca165e5b916a989fdd1e26f4ed2e7d85294be99672c4ee86f",
+        "webRel": "src/hooks/useAsync.ts"
+      },
+      {
+        "sha": "4c9f131c14d12ed4c9f04e3bd03a9afc63884b2ee8a7bb8dc2bb65fb94934ac4",
+        "webRel": "src/hooks/useWatchTask.ts"
+      },
+      {
+        "sha": "740033ebc1d9ef2ff958a2c0cfdb314b824020526e243c8e8b021e344c907c7d",
+        "webRel": "src/main.tsx"
+      },
+      {
+        "sha": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+        "webRel": "src/pages/DashboardPage.tsx"
+      },
+      {
+        "sha": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+        "webRel": "src/pages/NodesPage.tsx"
+      },
+      {
+        "sha": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+        "webRel": "src/pages/NotFoundPage.tsx"
+      },
+      {
+        "sha": "827923128241356e2e77f8721f42baf67003dcad0d94a79405cde810e5aecf9a",
+        "webRel": "src/pages/PlaceholderPage.tsx"
+      },
+      {
+        "sha": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+        "webRel": "src/pages/XrayPage.tsx"
+      },
+      {
+        "sha": "3880e045f742e7807393a4da30d2b090f709e04fc2d97ddb452f3681ddfc61bb",
+        "webRel": "src/pages/index.ts"
+      },
+      {
+        "sha": "acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16",
+        "webRel": "tsconfig.app.json"
+      },
+      {
+        "sha": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+        "webRel": "tsconfig.json"
+      },
+      {
+        "sha": "4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d",
+        "webRel": "tsconfig.node.json"
+      }
+    ],
+    "input_sha256": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+    "react_builtin_hook_list": [
+      "useCallback",
+      "useContext",
+      "useEffect",
+      "useLayoutEffect",
+      "useMemo",
+      "useReducer",
+      "useRef",
+      "useState"
+    ],
+    "resolution_model": "TypeChecker symbol identity: getSymbolAtLocation(callee) -> getAliasedSymbol chain -> canonical declaration; react built-ins classified by declaration in the react/@types/react package and membership in the frozen built-in list; local hooks by declaration under web/src; never name matching",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "task_id": "ZSB-E14",
+    "tsconfig_used": "web/tsconfig.app.json",
+    "typescript_version": "5.6.3"
+  },
+  "unresolved_use_calls": []
+}
