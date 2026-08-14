@@ -2,6 +2,7 @@
   "meta": {
     "task": "ZSB-B20",
     "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+    "provenance": "Bound to source_base: verified -src is a clean git work tree with HEAD == f6f51dc66ed19dd08b32d64231741a7752e895d3 before compilation (fails fast on missing/dirty/mismatched provenance).",
     "note": "Point-in-time compile-only receipt: go test -run '^$' per package (no tests executed). Failures recorded raw; never gate Codex."
   },
   "go_version": "go version go1.25.0 linux/amd64",
@@ -34,10 +35,10 @@
       "result": "pass",
       "stdout_bytes": 77,
       "stderr_bytes": 0,
-      "stdout_sha256": "49895674a8fe0b7cc173b3a4fecae247a86c265616274f14fe1b73101884df83",
+      "stdout_sha256": "4ba513583378c8869429111832c4ab037d46d0f2c7f8a3f8e04b773e96a2666c",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "91ff8db3007538ab550ff24913cbbd7b3770afbe46c16eacd6e7fef589ff5c2b",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/contracts/bundle\t0.002s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/contracts/bundle\t0.003s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/contracts/errors",
@@ -46,10 +47,10 @@
       "result": "pass",
       "stdout_bytes": 77,
       "stderr_bytes": 0,
-      "stdout_sha256": "a7710f6fabd672e90fe65f8c457b93a54db509fed9362dbf6b07db13daeb918b",
+      "stdout_sha256": "7e496353ae04d3f7f2d2fab64851464ff0715b48f2ae096820225dc38ae5f446",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "eeaf8396f6c332bc9a9f14e8f292554b458443fe05aa26639c6ccb3dd5bb2483",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/contracts/errors\t0.003s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/contracts/errors\t0.002s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/contracts/result",
@@ -58,10 +59,10 @@
       "result": "pass",
       "stdout_bytes": 77,
       "stderr_bytes": 0,
-      "stdout_sha256": "29a9d694054e8056958979b959ad8cac4bb11c6e4339ded313d6ac7db5389df6",
+      "stdout_sha256": "4e5b055c7d48b952ed769d2774d4cb51a0fb7f57b492dc361e790e8e6b21a57d",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "5c56844be46fd89e9d823f9ab7e7b4d45799c34e08708fc6a4b0a2f69ce0c590",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/contracts/result\t0.004s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/contracts/result\t0.002s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/controller/app",
@@ -82,10 +83,10 @@
       "result": "pass",
       "stdout_bytes": 83,
       "stderr_bytes": 0,
-      "stdout_sha256": "f8a03528848e522837517ce9fa1a74b9cb630e061475dbfd805bac0228d4417b",
+      "stdout_sha256": "4971a570e98d824463809e8b7a378b5e7b34783d848377834cbdd672514c3b4f",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "48dff6147a569c001901393061e8afaf352f463ec239a055e1a23f0faa12e36f",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/credentials\t0.003s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/credentials\t0.004s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/controller/httpapi",
@@ -106,10 +107,10 @@
       "result": "pass",
       "stdout_bytes": 86,
       "stderr_bytes": 0,
-      "stdout_sha256": "1a3929c55053274f77b2343d5e184cbce5f421a0151aa4eb5c2f924b5919d524",
+      "stdout_sha256": "534f2a16d51a95571d18d3ddfaa9fa45cbfd263a673ee3ba3b95b4c88f238dc1",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "bec3b1058cf207d91c56a1cb71612369c7e3fc69a4d8a4f7644c1841aa7883e7",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/httpapi/common\t0.003s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/httpapi/common\t0.004s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
@@ -130,10 +131,10 @@
       "result": "pass",
       "stdout_bytes": 85,
       "stderr_bytes": 0,
-      "stdout_sha256": "93816c4ce175e57da44451b9a44a4bca00e25c5c76bee8f57870b8b2e3ad7624",
+      "stdout_sha256": "533f8a97cad31b88c42bf7a4dbb72f5bb8713e9bea651e82c1a8228fbe03b24d",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "b8b14e9efeb32cda76926e78029a68a00fe3f4eb864a8d52877dd36a56aa1df8",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/httpapi/nodes\t0.005s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/httpapi/nodes\t0.003s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/controller/nodes",
@@ -154,10 +155,10 @@
       "result": "pass",
       "stdout_bytes": 84,
       "stderr_bytes": 0,
-      "stdout_sha256": "a522cff6abd541d923e98375febafb27e9724d8ef541d5cd63af75f285e56904",
+      "stdout_sha256": "d1657a3dfe9649d18f56b722ce3f59ba57bf84f46bd9a7d1b3bd79e71f203047",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "5fc782ad6b20481bc8c5a3baa1b4c2c0935fe572bfba6312fa9684e96d967d71",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/sshtransport\t0.004s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/sshtransport\t0.003s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/controller/store/core",
@@ -178,10 +179,10 @@
       "result": "pass",
       "stdout_bytes": 89,
       "stderr_bytes": 0,
-      "stdout_sha256": "58f1da572f13f7a4adf31ee73879a2888cc89cfbb369d78428b97a350362ccc0",
+      "stdout_sha256": "c4f6b930d28b756e28f71931f1d9526f45c1c408afc2e7f5391d26c29bc71c06",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "eec1855f0c8045ac98ce1c8a9a03dc945eab5cb66ab49b03df75b4bf420854e3",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/store/credentials\t0.005s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/store/credentials\t0.003s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/controller/store/nodes",
@@ -190,10 +191,10 @@
       "result": "pass",
       "stdout_bytes": 83,
       "stderr_bytes": 0,
-      "stdout_sha256": "8f9cc610d6e3408e06c375a26d08fd6392792b1d1bbd1872bb8cae36fab4becf",
+      "stdout_sha256": "4f395582dd15cd0d9bcbb57977684ae162f472f1e0b3c90669db5bbb43f444aa",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "ac2aee44d5ab5e11c25273c9e1ad1ba89c506c28b9ced648eccf1711628d8956",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/store/nodes\t0.005s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/controller/store/nodes\t0.003s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/node/deploy",
@@ -202,10 +203,10 @@
       "result": "pass",
       "stdout_bytes": 72,
       "stderr_bytes": 0,
-      "stdout_sha256": "fa373f350327a5869f29f036e21aa0e10f5e431ec0580b85c666c2900e2ecc06",
+      "stdout_sha256": "bb52ad960ea52295cf4298aea1c9636e4da61fe377f6a05316b86fe5ab141da7",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "950289047eb488812b5570cc3988c73e518c8db591f6db82c5195ee6edb5084d",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/node/deploy\t0.003s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/node/deploy\t0.004s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/node/install",
@@ -226,10 +227,10 @@
       "result": "pass",
       "stdout_bytes": 76,
       "stderr_bytes": 0,
-      "stdout_sha256": "92bcea7dddd4134e44041869d697d54da790ee82ffc5225fef54f7c4516a1031",
+      "stdout_sha256": "be943233ddf66f09128ade5420ca993715ee79b07797448a08a2c84d4124c8f0",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "f297440709e09738472f5537bf13cbef630583b6885e6952eb28a1191c40079a",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/node/state/core\t0.003s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/node/state/core\t0.004s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/node/xray",
@@ -238,10 +239,10 @@
       "result": "pass",
       "stdout_bytes": 70,
       "stderr_bytes": 0,
-      "stdout_sha256": "4efa438314814bcf4557f3af61ba9f1855d34007f6131e63119bdd0cbe731d47",
+      "stdout_sha256": "dcba0e8efd2ab43c82625bf75b17c5a35e7f2e8ca0d61dc9c2d29601193d6b1c",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "cf93cfc813a0122347bcc5c1056957c20e80577c8910149a8ee24fc2d0dcdabb",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/node/xray\t0.003s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/node/xray\t0.002s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/xraymodel/ir",
@@ -262,10 +263,10 @@
       "result": "pass",
       "stdout_bytes": 79,
       "stderr_bytes": 0,
-      "stdout_sha256": "f19551038bfc3ae2902da296e0cc9ff3c9683180b84c786fffc5dfa89bd557f8",
+      "stdout_sha256": "1b10ceeb9a1b648f62519b1d0559d2ab353b42664c8103885206d53818a544c8",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "9547bcca41bdada87fbcd13cd10c2b774afa124e1500873958d33c9f4b5a87db",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/xraymodel/security\t0.002s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/xraymodel/security\t0.003s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/internal/xraymodel/transport",
@@ -274,10 +275,10 @@
       "result": "pass",
       "stdout_bytes": 80,
       "stderr_bytes": 0,
-      "stdout_sha256": "c5e0f6e0f23a760e6aba923571ffc0b4736751cecfc5b5a2fc7cdb64c545826b",
+      "stdout_sha256": "c47420126a0d82f6d500aece3f6bbd4c2410023aee875c68820356ffad3ad3f1",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "90ec67e696faa41527055be467b1665274ccf8aceae6f974be1d9b8f79cf372a",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/xraymodel/transport\t0.002s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/internal/xraymodel/transport\t0.003s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/migrations/controller/core",
@@ -298,10 +299,10 @@
       "result": "pass",
       "stdout_bytes": 85,
       "stderr_bytes": 0,
-      "stdout_sha256": "c994ab9c84e10486244deecf681b44820b78493dd63f628aaae37cbf21f8f2c8",
+      "stdout_sha256": "8b8c7a3d0843965a2333be832efdb14d5e862b662811749a50e614b0c808c7a3",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "a4d3d2a17bbda38b17836d3d61a025d42abcbfda11757427f4641decdefe1950",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/migrations/controller/credentials\t0.004s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/migrations/controller/credentials\t0.003s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/migrations/controller/nodes",
@@ -310,10 +311,10 @@
       "result": "pass",
       "stdout_bytes": 79,
       "stderr_bytes": 0,
-      "stdout_sha256": "49cca11dafca2025670fed41ffb586e2af19a7b18cf02890f8b89e47689a7853",
+      "stdout_sha256": "e3faaa752efdc20019f3537be5e6c4857c0e20ff0941d537beda84a7ef1346dd",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_norm_sha256": "fa00469580b233e36eb2020aeecccf5888047997d406bf611eb2cdf59f0841a1",
-      "stdout_raw": "ok  \tgithub.com/wcyws/xui/migrations/controller/nodes\t0.003s [no tests to run]"
+      "stdout_raw": "ok  \tgithub.com/wcyws/xui/migrations/controller/nodes\t0.005s [no tests to run]"
     },
     {
       "import_path": "github.com/wcyws/xui/migrations/node/core",

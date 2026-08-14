@@ -1,5 +1,11 @@
 // Command gen builds the ZSB-B20 Go compile-only package matrix.
 //
+// Provenance is bound to the frozen source base: before any compilation, the
+// generator verifies that -src is a clean git work tree whose HEAD is exactly
+// the declared -source-base (full commit SHA). This makes it impossible to
+// record source-base while scanning a different tree: a missing, dirty, or
+// HEAD-mismatched source dir fails fast with a clear error, before `go` runs.
+//
 // It is a point-in-time environment receipt: for each package resolved by
 // `go list ./...` it runs `go test -run '^$'` with caches kept in a temp dir
 // outside the repo (-mod=readonly, so go.mod/go.sum are never modified) and
@@ -14,7 +20,7 @@
 //
 // Usage:
 //
-//	gen -src <repo root> -out <artifacts dir> -source-base <sha>
+//	gen -src <clean git checkout at source-base> -out <artifacts dir> -source-base <sha>
 package main
 
 import (
@@ -51,6 +57,7 @@ type matrix struct {
 	Meta struct {
 		Task       string `json:"task"`
 		SourceBase string `json:"source_base"`
+		Provenance string `json:"provenance"`
 		Note       string `json:"note"`
 	} `json:"meta"`
 	GoVersion string `json:"go_version"`
@@ -79,7 +86,7 @@ func main() {
 	var src, outDir, sourceBase string
 	flag.StringVar(&src, "src", "", "repository root (read-only)")
 	flag.StringVar(&outDir, "out", "", "artifacts output directory")
-	flag.StringVar(&sourceBase, "source-base", "", "frozen source base commit (recorded verbatim)")
+	flag.StringVar(&sourceBase, "source-base", "", "frozen source base commit; -src must be a clean git checkout at exactly this commit")
 	flag.Parse()
 	if src == "" || outDir == "" {
 		fmt.Fprintln(os.Stderr, "gen: -src and -out are required")
@@ -115,6 +122,13 @@ func main() {
 }
 
 func build(src, sourceBase string) (*matrix, error) {
+	// Bind provenance to the actual input: verify -src is a clean git work tree
+	// whose HEAD is exactly the declared -source-base BEFORE any compilation.
+	// This prevents recording source-base while scanning a different tree.
+	if err := verifyProvenance(src, sourceBase); err != nil {
+		return nil, err
+	}
+
 	goTool, err := exec.LookPath("go")
 	if err != nil {
 		return nil, err
@@ -134,6 +148,7 @@ func build(src, sourceBase string) (*matrix, error) {
 	m := &matrix{}
 	m.Meta.Task = "ZSB-B20"
 	m.Meta.SourceBase = sourceBase
+	m.Meta.Provenance = fmt.Sprintf("Bound to source_base: verified -src is a clean git work tree with HEAD == %s before compilation (fails fast on missing/dirty/mismatched provenance).", sourceBase)
 	m.Meta.Note = "Point-in-time compile-only receipt: go test -run '^$' per package (no tests executed). Failures recorded raw; never gate Codex."
 	m.GoVersion = strings.TrimSpace(string(verOut))
 	m.GoEnvGo = strings.TrimSpace(string(envGoOut))
@@ -226,6 +241,52 @@ func build(src, sourceBase string) (*matrix, error) {
 	return m, nil
 }
 
+// verifyProvenance binds the recorded source commit to the actual compiled
+// tree. It requires -src to be a clean git working tree whose HEAD is exactly
+// the declared -source-base, verified BEFORE any compilation. A missing,
+// dirty, or HEAD-mismatched source dir fails fast with a clear error, so the
+// artifact can never claim source-base while a different tree was scanned.
+func verifyProvenance(src, sourceBase string) error {
+	if sourceBase == "" {
+		return fmt.Errorf("provenance: -source-base is required (missing provenance)")
+	}
+	gitTool, err := exec.LookPath("git")
+	if err != nil {
+		return fmt.Errorf("provenance: git not found in PATH: %w", err)
+	}
+	// -src must be inside a git work tree.
+	if err := exec.Command(gitTool, "-C", src, "rev-parse", "--is-inside-work-tree").Run(); err != nil {
+		return fmt.Errorf("provenance: %s is not a git work tree: %w", src, err)
+	}
+	// Resolve the declared source-base to a full commit SHA; fails if the
+	// object is absent (missing provenance).
+	declaredOut, err := exec.Command(gitTool, "-C", src, "rev-parse", "--verify", "--quiet", sourceBase+"^{commit}").Output()
+	if err != nil || strings.TrimSpace(string(declaredOut)) == "" {
+		return fmt.Errorf("provenance: source-base %q does not resolve to a commit in %s (missing provenance)", sourceBase, src)
+	}
+	declared := strings.TrimSpace(string(declaredOut))
+	// HEAD of the working tree must equal the declared commit.
+	headOut, err := exec.Command(gitTool, "-C", src, "rev-parse", "HEAD").Output()
+	if err != nil {
+		return fmt.Errorf("provenance: cannot read HEAD of %s: %w", src, err)
+	}
+	head := strings.TrimSpace(string(headOut))
+	if head != declared {
+		return fmt.Errorf("provenance: HEAD %s != source-base %s (resolved %s): working tree is not the frozen commit", head, sourceBase, declared)
+	}
+	// Working tree must be clean so the compiled files == HEAD == source-base.
+	var st bytes.Buffer
+	dirty := exec.Command(gitTool, "-C", src, "status", "--porcelain")
+	dirty.Stdout = &st
+	if err := dirty.Run(); err != nil {
+		return fmt.Errorf("provenance: cannot check status of %s: %w", src, err)
+	}
+	if strings.TrimSpace(st.String()) != "" {
+		return fmt.Errorf("provenance: working tree %s is dirty; require a clean checkout at %s", src, sourceBase)
+	}
+	return nil
+}
+
 func splitNonEmpty(s string) []string {
 	var out []string
 	for _, line := range strings.Split(s, "\n") {
@@ -254,6 +315,7 @@ func renderMarkdown(m *matrix) string {
 	fmt.Fprintf(&b, "# ZSB-B20 — Go compile-only package matrix\n\n")
 	fmt.Fprintf(&b, "- **Task:** `ZSB-B20` (Issue #357)\n")
 	fmt.Fprintf(&b, "- **Read-only source base:** `%s`\n", m.Meta.SourceBase)
+	fmt.Fprintf(&b, "- **Provenance:** %s\n", m.Meta.Provenance)
 	fmt.Fprintf(&b, "- **Point-in-time receipt.** Per package: `go test -run '^$'` (no tests executed).\n\n")
 
 	fmt.Fprintf(&b, "## Environment\n\n")

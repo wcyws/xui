@@ -2,6 +2,7 @@
 
 - **Task:** `ZSB-B20` (Issue #357)
 - **Read-only source base:** `f6f51dc66ed19dd08b32d64231741a7752e895d3`
+- **Provenance:** Bound to source_base: verified -src is a clean git work tree with HEAD == f6f51dc66ed19dd08b32d64231741a7752e895d3 before compilation (fails fast on missing/dirty/mismatched provenance).
 - **Point-in-time receipt.** Per package: `go test -run '^$'` (no tests executed).
 
 ## Environment
