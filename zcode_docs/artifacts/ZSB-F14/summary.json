@@ -1,0 +1,218 @@
+{
+  "counts": {
+    "by_kind": {
+      "alias": 2,
+      "basic": 10,
+      "interface": 27,
+      "signature": 7,
+      "struct": 117
+    },
+    "canonical_type_count": 163,
+    "interfaces_with_e05_methods": 27,
+    "present_in_counts": {
+      "zsb_c02_implemented_by": 27,
+      "zsb_c02_implements": 45,
+      "zsb_e02": 162,
+      "zsb_e04_struct_fields": 117,
+      "zsb_e05_interface_methods": 27
+    },
+    "reconciliation": {
+      "zsb_c02_pairs": {
+        "joined_both_sides": 63,
+        "total": 126,
+        "unmatched_interface_side": 0,
+        "unmatched_type_side": 63
+      },
+      "zsb_e02_named_types": {
+        "keyed": 162,
+        "total": 162,
+        "unmatched": 0
+      },
+      "zsb_e02_signature_nodes": {
+        "classified_not_a_named_type": 422,
+        "keyed": 0,
+        "total": 422
+      },
+      "zsb_e04_anonymous_structs": {
+        "classified_no_named_identity": 13,
+        "keyed": 0,
+        "total": 13
+      },
+      "zsb_e04_named_structs": {
+        "joined": 117,
+        "total": 117,
+        "unmatched": 0
+      },
+      "zsb_e05_interfaces": {
+        "joined_to_e02": 26,
+        "keyed_from_e05_alone": 1,
+        "total": 27,
+        "unmatched_to_e02": 1
+      }
+    },
+    "structs_with_fields": 117,
+    "types_with_dependencies": 161,
+    "types_with_methods": 48
+  },
+  "meta": {
+    "declared_batch_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "determinism": "output depends only on the frozen input bytes: JSON with sorted keys, explicit stable sort rules for every array, no timestamps, no host paths, no environment data",
+    "edge_identity_model": "dependency edges and non-XUI references attach to a canonical key only when the producer's own node identity tuple (package_path, receiver, name, kind, file, line, column) equals the registry node's tuple exactly; incoming-edge source_key is package_path.Name for func/type nodes and package_path.(Receiver).Name for method nodes",
+    "generator": "zcode_docs/tools/ZSB-F14",
+    "input_compatibility": {
+      "distinct_scope_facts": [
+        {
+          "input_go_file_count": 153,
+          "producer": "ZSB-E05",
+          "scope": "git-tracked production and *_test.go files"
+        },
+        {
+          "prod_go_file_count": 83,
+          "producer": "ZSB-C02",
+          "scope": "production files only"
+        }
+      ],
+      "equal_scope_checks": [
+        {
+          "declared_by": [
+            "ZSB-C02",
+            "ZSB-E02",
+            "ZSB-E04"
+          ],
+          "equal": true,
+          "field": "prod_go_files_sha256",
+          "value": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8"
+        },
+        {
+          "declared_by": [
+            "ZSB-C02",
+            "ZSB-E02",
+            "ZSB-E04"
+          ],
+          "equal": true,
+          "field": "prod_go_file_count",
+          "value": 83
+        },
+        {
+          "declared_by": [
+            "ZSB-E02",
+            "ZSB-E05"
+          ],
+          "equal": true,
+          "field": "go_mod_sha256",
+          "value": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf"
+        },
+        {
+          "declared_by": [
+            "ZSB-E02",
+            "ZSB-E05"
+          ],
+          "equal": true,
+          "field": "go_sum_sha256",
+          "value": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076"
+        },
+        {
+          "declared_by": [
+            "ZSB-E02",
+            "ZSB-E04"
+          ],
+          "equal": true,
+          "field": "packages (production-scope group only)",
+          "value": 26
+        }
+      ],
+      "go_directive": "1.25.0",
+      "module_path": "github.com/wcyws/xui",
+      "production_scope_group": [
+        "ZSB-C02",
+        "ZSB-E02",
+        "ZSB-E04"
+      ],
+      "source_base_commits": {
+        "ZSB-C02": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+        "ZSB-E02": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "ZSB-E04": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "ZSB-E05": "772d0bb93401e62d52b9eaa272c89b810f413de6"
+      },
+      "source_base_note": "producers declare their own frozen source bases; ZSB-E02, ZSB-E04 and ZSB-C02 declare the identical production Go input hash (prod_go_files_sha256), proving the three production-scoped artifacts analyzed byte-identical production input; ZSB-E05 declares the same go.mod/go.sum hashes as ZSB-E02 over its wider production+test scope",
+      "verdict": "compatible"
+    },
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-E02/nodes.json",
+        "producer_generator": "zcode_docs/tools/ZSB-E02",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "sha256": "c4686ad0dcabc9816b66f76709421a68adedc50074e6253f0b233281edc51720",
+        "task_id": "ZSB-E02"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E02/type_to_referenced.json",
+        "producer_generator": "zcode_docs/tools/ZSB-E02",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "sha256": "3b3ba95fe7b60ea235818ab32dc5f4f655445349f4b3431fd5881832533116a3",
+        "task_id": "ZSB-E02"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E02/referenced_to_type.json",
+        "producer_generator": "zcode_docs/tools/ZSB-E02",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "sha256": "e1c4f7a0fde684e8af3f5d0c204c284bc6accbe664f5e92c1acad894f2b401e0",
+        "task_id": "ZSB-E02"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E02/non_xui_type_references.json",
+        "producer_generator": "zcode_docs/tools/ZSB-E02",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "sha256": "5076cfa3c0b5045c0a69455878949e6ca671f0c1da5c0c3f7e6eb1d447e9fe09",
+        "task_id": "ZSB-E02"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E02/summary.json",
+        "producer_generator": "zcode_docs/tools/ZSB-E02",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "sha256": "0ea83f0be4ae8d509318092abdfdc81fef9a934f3413353e8ed217aa635dc83b",
+        "task_id": "ZSB-E02"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E04/structs.json",
+        "producer_generator": "zcode_docs/tools/ZSB-E04",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "sha256": "57f25adde3cc9872a76e77977c15f211ad877c60aa13d23027c4a4df844812bf",
+        "task_id": "ZSB-E04"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E04/fields.tsv",
+        "producer_generator": "zcode_docs/tools/ZSB-E04",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "sha256": "fa78cdfab5da431069adccaaf91ba3490b502a4b893862761d5446df27147084",
+        "task_id": "ZSB-E04"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E05/interfaces.json",
+        "producer_generator": "zcode_docs/tools/ZSB-E05",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "sha256": "80280561ac1f5a5b1e0cf999356d194380d2433117149c0824aeea511db113a6",
+        "task_id": "ZSB-E05"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E05/interfaces.tsv",
+        "producer_generator": "zcode_docs/tools/ZSB-E05",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "sha256": "5762133342f3b22f52c27d162331806399b8db3427aed0329ad231d58bfa6d34",
+        "task_id": "ZSB-E05"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-C02/interface_satisfaction.json",
+        "producer_generator": "zcode_docs/tools/ZSB-C02",
+        "producer_source_base_commit": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+        "sha256": "d2173f5dc1db147347cf9c9264bbc3487de7d3a5e12e9cc613b7d0874bf20337",
+        "task_id": "ZSB-C02"
+      }
+    ],
+    "join_model": "pure mechanical join of frozen producer facts; canonical key = package_path + '.' + name, valid only because each producer's joinable set is verified duplicate-free at that key and every join additionally requires exact position agreement: ZSB-E04 kind=named structs join ZSB-E02 struct nodes on package_path, name, file, line; ZSB-E05 interfaces join ZSB-E02 interface nodes on package_path, name, declaration_file, declaration_line; ZSB-C02 sides join on package, name, file, line (type side against the ZSB-E02 named-type registry, interface side against the ZSB-E02 interface nodes or ZSB-E05 declarations); no join is ever made by name alone, and any identity or kind disagreement is a hard stop",
+    "mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+    "not_recorded": "no ownership, contract, provider, consumer, layering or architecture conclusions are drawn; the bundle only re-joins producer facts",
+    "provenance_model": "every fact container in a dossier carries its producer artifact path, the frozen sha256 of that artifact and the producer's own declared frozen source base commit; producer declaration order is preserved where the producer declares source order as a fact (ZSB-E04 fields, ZSB-E05 method lists)",
+    "task_id": "ZSB-F14"
+  }
+}
