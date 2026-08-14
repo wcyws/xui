@@ -85,6 +85,8 @@ Module graph at source base `f6f51dc`:
 
 No writes to `main`, `docs/**`, product code, `cmd/**`, `internal/**`, `migrations/**`, `web/**`, `go.mod`/`go.sum`, `.github/**`, Codex/PM branches, or another task directory. No architecture/ownership/schema/contract/readiness/security/coverage/mainline conclusions. Never a Codex prerequisite.
 
+The `head=` recorded below is the reviewed delivery head `fff635dfcb33f1f11ff5123dc70f831e120721a8` — the functional content Codex reviewed. This commit is a receipt-only correction; its own SHA (the final receipt head) is reported in the Issue `ZCODE_STATUS state=check-pending` line, and it changes no tool or artifact blob.
+
 ```
-ZCODE_STATUS state=codex-review issue=359 branch=zcode/ZSB-B19-go-module-dependency-graph pr=<pending> head=<pending> blocked_by=none
+ZCODE_STATUS state=codex-review issue=359 branch=zcode/ZSB-B19-go-module-dependency-graph pr=396 head=fff635dfcb33f1f11ff5123dc70f831e120721a8 blocked_by=none
 ```
