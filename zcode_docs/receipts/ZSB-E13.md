@@ -46,17 +46,25 @@ symlink is placed only inside the throwaway clone, after the gate.
 
 ```
 ./run.sh <source-checkout> <source-commit> <out-dir>   # single run
-./run.sh                                               # two-run byte-identical proof + artifact
-./analyze-mismatch-test.sh                             # gate rejection proof
+./run.sh proof <source> 772d0bb9…                      # two-run byte-identical proof + artifact
+./analyze-mismatch-test.sh <source>                    # gate rejection proof
 ```
+
+Rework (review fix on this branch): tool and artifact paths are derived from
+the script's own location (`BASH_SOURCE`), so both scripts run from any
+checkout of this repository at any HEAD; the proof mode takes an explicit
+`<source> <commit> [<artifact-out>]` instead of asserting the hosting
+worktree's HEAD equals the historical mailbox base; the nonexistent
+`./run.sh install` doc line was removed. The analyzer, artifact schema and
+the frozen source gate are unchanged.
 
 | tool file | sha-256 |
 |---|---|
 | `tools/ZSB-E13/analyze.js` | `a2c129bf255ed9c645fc6cddc3924335dcb0fd52230a076f78cea9d7571cf1b9` |
 | `tools/ZSB-E13/package.json` | `e34805755eb99d96162202600ccd2f9828223e0fb9e6d60258caabfb115df8d3` |
-| `tools/ZSB-E13/run.sh` | `19b63fb42cd14087c1fd54df332f017eb6f7ce8f6ca4d5e2a9596d64bba35be7` |
-| `tools/ZSB-E13/analyze-mismatch-test.sh` | `98c488b3b4887e5bcea8297b5d9bbcbfa562c573e6b96b42c7c6699632430132` |
-| `tools/ZSB-E13/README.md` | `c2ad12e3ec7b60abe342f9185bcc85bfcc34320db0fbcac0b91518e20b2ee6e8` |
+| `tools/ZSB-E13/run.sh` | `a498377acea1779657647155424af23ee68e74cb81167f993fd6465505fb3856` |
+| `tools/ZSB-E13/analyze-mismatch-test.sh` | `4982c860165a2b8ffd0ad6bd847b15c215207e57c22e8f855e15f6730a5bc7b0` |
+| `tools/ZSB-E13/README.md` | `0a88d273643eb6e07243112e5ed9c335792d29d7d40be19c4cc2144183a84218` |
 
 ## Artifact
 
@@ -184,15 +192,15 @@ directories or Codex/PM/Dependabot branches touched; no product dependencies
 added (analyzer deps live under `zcode_docs/tools/ZSB-E13/` + external
 `/tmp/e13-deps` from the frozen lock).
 
-## Verification commands (re-runnable)
+## Verification commands (re-runnable from any checkout of this branch)
 
 ```
-node -e "require('/work/zcode-wt/E13/zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json')"  # parses
-git -C /work/zcode-wt/E13 diff --check                                    # clean
-git -C /work/zcode-wt/E13 diff --name-only fd5eacae..HEAD                 # allowlist only
-sha256sum /work/zcode-wt/E13/zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json  # 1783fd83…
-zcode_docs/tools/ZSB-E13/run.sh                                           # two-run proof (rewrites identical artifact)
-zcode_docs/tools/ZSB-E13/analyze-mismatch-test.sh                         # gate rejections
+node -e "require('./zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json')"  # parses
+git diff --check                                                          # clean
+git diff --name-only fd5eacae..HEAD                                       # allowlist only
+sha256sum zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json            # 1783fd83…
+zcode_docs/tools/ZSB-E13/run.sh proof <source-containing-772d0bb> 772d0bb93401e62d52b9eaa272c89b810f413de6  # two-run proof (rewrites identical artifact)
+zcode_docs/tools/ZSB-E13/analyze-mismatch-test.sh <source-containing-772d0bb-and-fd5eaca>                  # gate rejections
 ```
 
 ## Permanent exclusions honored

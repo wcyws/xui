@@ -60,29 +60,38 @@ On any failure it exits `1` and writes **no** artifact.
   Dependencies are NOT installed here; `run.sh` installs the frozen
   `web/package-lock.json` into an external temp dir instead.
 - `run.sh` — orchestrator. `./run.sh <source-checkout> <source-commit>
-  <out-dir>` runs the analyzer once; `./run.sh` (no args) performs the full
-  two-run byte-identical proof on two independent fresh clones of the frozen
-  source base `772d0bb9…` and then writes
-  `zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json`.
+  <out-dir>` runs the analyzer once; `./run.sh proof <source> <commit>
+  [<artifact-out>]` performs the full two-run byte-identical proof on two
+  independent fresh clones of `<source>` at `<commit>` (normally the frozen
+  source base `772d0bb9…`) and then writes the artifact (default:
+  `zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json` relative to this
+  script's repository root). All repo-relative paths are derived from the
+  script's own location (`BASH_SOURCE`), so it runs from any checkout at any
+  HEAD; there is no `install` subcommand — external deps are installed
+  automatically on first use.
 - `analyze-mismatch-test.sh` — provenance mismatch-rejection proof (wrong
   HEAD, dirty tree, non-git dir each rejected with exit 1 and no artifact).
+  Takes the clone source explicitly: `./analyze-mismatch-test.sh
+  <source-remote-or-checkout>` (must contain both the frozen source base
+  commit and the mailbox-base commit).
 
 ## Usage
 
 ```sh
-# external deps install (typescript 5.6.3 + the frozen lockfile):
-./run.sh install 2>/dev/null || true   # deps are installed on first run; or:
-ZSB_E13_DEPS_DIR=/tmp/e13-deps ./run.sh   # first invocation installs them
-
 # single-run mode:
 ./run.sh <source-checkout> <source-commit> <out-dir>
 
 # two-run byte-identical proof + write artifact:
-./run.sh
+./run.sh proof <source-containing-772d0bb> 772d0bb93401e62d52b9eaa272c89b810f413de6
 
 # provenance mismatch rejection proof:
-./analyze-mismatch-test.sh
+./analyze-mismatch-test.sh <source-containing-772d0bb-and-fd5eaca>
 ```
+
+External deps (typescript 5.6.3 + the frozen lockfile) are installed
+automatically into the **external** temp dir on the first invocation
+(`ZSB_E13_DEPS_DIR`, default `/tmp/e13-deps`); there is no separate install
+step.
 
 The `typescript` compiler and all `web` dependencies are installed into an
 **external** temp dir (`/tmp/e13-deps` by default) via `npm ci` against the

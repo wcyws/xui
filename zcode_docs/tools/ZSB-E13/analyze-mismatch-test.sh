@@ -5,20 +5,32 @@
 # artifact when: (1) the checkout HEAD differs from the declared
 # -source-commit, (2) the working tree is dirty, (3) -source is not a git
 # work tree.
+#
+# The analyzer location is derived from this script's own location
+# (BASH_SOURCE), so the test runs from ANY checkout of this repository; the
+# clone source is passed explicitly (argument 1, or $ZSB_E13_SOURCE) and
+# must contain both the frozen source base commit and the other commit.
+#
+# Usage: ./analyze-mismatch-test.sh <source-remote-or-checkout>
 set -euo pipefail
 
-REPO=/work/zcode-wt/E13
+TOOL_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 FROZEN_COMMIT=772d0bb93401e62d52b9eaa272c89b810f413de6
 OTHER_COMMIT=fd5eacae5c1bae9cd1002fca32a75e4f70656ef1   # mailbox base
-DEFAULT_SOURCE=${ZSB_E13_SOURCE:-/work/zcode-wt/src-E}
+SOURCE_REPO=${1:-${ZSB_E13_SOURCE:-}}
 DEPS_DIR=${ZSB_E13_DEPS_DIR:-/tmp/e13-deps}
 NODE_MODULES="$DEPS_DIR/node_modules"
-TOOL="$REPO/zcode_docs/tools/ZSB-E13/analyze.js"
+TOOL="$TOOL_DIR/analyze.js"
 OUT=/tmp/e13-mismatch-out.json
+
+[[ -n "$SOURCE_REPO" ]] || {
+  echo "usage: $0 <source-remote-or-checkout containing $FROZEN_COMMIT and $OTHER_COMMIT>" >&2
+  exit 1
+}
 
 fresh_clone() { # fresh_clone <dir> <commit>
   rm -rf "$1"
-  git clone -q "$DEFAULT_SOURCE" "$1"
+  git clone -q "$SOURCE_REPO" "$1"
   git -C "$1" checkout -q --detach "$2"
 }
 
