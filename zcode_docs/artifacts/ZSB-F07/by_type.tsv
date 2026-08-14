@@ -1,0 +1,118 @@
+class	type_class	type_kind	static_type	named_type_package_path	named_type_name	named_type_kind	named_type_decl	external_type_package_path	external_type_name	literal_count	keyed_literals	positional_literals	mixed_literals	empty_literals	keyed_elements	positional_elements	distinct_callables
+anonymous_map	anonymous	map	map[common.APICode]int							1	1	0	0	0	6	0	1
+anonymous_map	anonymous	map	map[int]string							1	0	0	0	1	0	0	1
+anonymous_map	anonymous	map	map[string]bool							1	0	0	0	1	0	0	1
+anonymous_map	anonymous	map	map[string]int							6	0	0	0	6	0	0	2
+anonymous_map	anonymous	map	map[string]string							1	0	0	0	1	0	0	1
+anonymous_map	anonymous	map	map[string]struct{}							1	0	0	0	1	0	0	1
+anonymous_slice	anonymous	slice	[]bundle.ComponentDescriptor							1	0	0	0	1	0	0	1
+anonymous_slice	anonymous	slice	[]core.Migration							3	0	3	0	0	0	3	3
+anonymous_slice	anonymous	slice	[]errors.KeyValue							2	0	2	0	0	0	7	2
+anonymous_slice	anonymous	slice	[]install.UnitTemplate							1	0	1	0	0	0	1	1
+anonymous_slice	anonymous	slice	[]install.dirSpec							1	0	1	0	0	0	7	1
+anonymous_slice	anonymous	slice	[]ir.ClientRef							1	0	0	0	1	0	0	1
+anonymous_slice	anonymous	slice	[]ir.ProfileRef							1	0	0	0	1	0	0	1
+anonymous_slice	anonymous	slice	[]ir.Validation							1	0	0	0	1	0	0	1
+anonymous_slice	anonymous	slice	[]ssh.AuthMethod							1	0	1	0	0	0	1	1
+anonymous_slice	anonymous	slice	[]string							6	0	6	0	0	0	22	6
+anonymous_slice	anonymous	slice	[]transport.settingsArm							1	0	1	0	0	0	5	1
+anonymous_struct	anonymous	struct	struct{}							5	0	0	0	5	0	0	5
+named_external_struct	named_external	struct	bytes.Buffer					bytes	Buffer	1	0	0	0	1	0	0	1
+named_external_struct	named_external	struct	net.Dialer					net	Dialer	1	1	0	0	0	1	0	1
+named_external_struct	named_external	struct	ssh.ClientConfig					golang.org/x/crypto/ssh	ClientConfig	1	1	0	0	0	3	0	1
+named_xui_struct	named_xui	struct	app.Controller	github.com/wcyws/xui/internal/controller/app	Controller	struct	internal/controller/app/controller.go:52:6			1	1	0	0	0	3	0	1
+named_xui_struct	named_xui	struct	bundle.Bundle	github.com/wcyws/xui/internal/contracts/bundle	Bundle	struct	internal/contracts/bundle/bundle.go:135:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	bundle.Manifest	github.com/wcyws/xui/internal/contracts/bundle	Manifest	struct	internal/contracts/bundle/bundle.go:69:6			4	0	0	0	4	0	0	2
+named_xui_struct	named_xui	struct	bundle.wireBundle	github.com/wcyws/xui/internal/contracts/bundle	wireBundle	struct	internal/contracts/bundle/bundle.go:117:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	common.APIError	github.com/wcyws/xui/internal/controller/httpapi/common	APIError	struct	internal/controller/httpapi/common/error.go:54:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	common.MappedError	github.com/wcyws/xui/internal/controller/httpapi/common	MappedError	struct	internal/controller/httpapi/common/map.go:28:6			3	3	0	0	0	6	0	1
+named_xui_struct	named_xui	struct	common.badJSONError_	github.com/wcyws/xui/internal/controller/httpapi/common	badJSONError_	struct	internal/controller/httpapi/common/decode.go:34:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	common.envelope	github.com/wcyws/xui/internal/controller/httpapi/common	envelope	struct	internal/controller/httpapi/common/response.go:25:6			1	1	0	0	0	3	0	1
+named_xui_struct	named_xui	struct	common.requestIDKey	github.com/wcyws/xui/internal/controller/httpapi/common	requestIDKey	struct	internal/controller/httpapi/common/request_id.go:19:6			2	0	0	0	2	0	0	2
+named_xui_struct	named_xui	struct	core.AppliedMigration	github.com/wcyws/xui/internal/controller/store/core	AppliedMigration	struct	internal/controller/store/core/migrate.go:39:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	core.AppliedMigration	github.com/wcyws/xui/internal/node/state/core	AppliedMigration	struct	internal/node/state/core/migrate.go:33:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	core.HealthChecker	github.com/wcyws/xui/internal/controller/store/core	HealthChecker	struct	internal/controller/store/core/health.go:27:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	core.MetaRepository	github.com/wcyws/xui/internal/node/state/core	MetaRepository	struct	internal/node/state/core/meta.go:31:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	core.Migration	github.com/wcyws/xui/internal/controller/store/core	Migration	struct	internal/controller/store/core/migrate.go:32:6			2	2	0	0	0	6	0	2
+named_xui_struct	named_xui	struct	core.Migration	github.com/wcyws/xui/migrations/node/core	Migration	struct	migrations/node/core/metadata.go:36:6			1	1	0	0	0	3	0	1
+named_xui_struct	named_xui	struct	core.MigrationError	github.com/wcyws/xui/internal/controller/store/core	MigrationError	struct	internal/controller/store/core/migrate.go:55:6			1	1	0	0	0	3	0	1
+named_xui_struct	named_xui	struct	core.MigrationError	github.com/wcyws/xui/internal/node/state/core	MigrationError	struct	internal/node/state/core/migrate.go:48:6			1	1	0	0	0	3	0	1
+named_xui_struct	named_xui	struct	core.Migrator	github.com/wcyws/xui/internal/controller/store/core	Migrator	struct	internal/controller/store/core/migrate.go:80:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	core.Transactor	github.com/wcyws/xui/internal/controller/store/core	Transactor	struct	internal/controller/store/core/transactor.go:16:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	credentials.AuthMaterial	github.com/wcyws/xui/internal/controller/credentials	AuthMaterial	struct	internal/controller/credentials/types.go:41:6			8	1	0	0	7	1	0	1
+named_xui_struct	named_xui	struct	credentials.AuthResolver	github.com/wcyws/xui/internal/controller/credentials	AuthResolver	struct	internal/controller/credentials/resolve_auth.go:32:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	credentials.CreateCredentialInput	github.com/wcyws/xui/internal/controller/credentials	CreateCredentialInput	struct	internal/controller/credentials/create.go:23:6			1	1	0	0	0	4	0	1
+named_xui_struct	named_xui	struct	credentials.CredentialCreator	github.com/wcyws/xui/internal/controller/credentials	CredentialCreator	struct	internal/controller/credentials/create.go:46:6			1	1	0	0	0	3	0	1
+named_xui_struct	named_xui	struct	credentials.CredentialDeleter	github.com/wcyws/xui/internal/controller/credentials	CredentialDeleter	struct	internal/controller/credentials/delete.go:32:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	credentials.CredentialListReader	github.com/wcyws/xui/internal/controller/credentials	CredentialListReader	struct	internal/controller/credentials/list.go:26:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	credentials.CredentialReader	github.com/wcyws/xui/internal/controller/credentials	CredentialReader	struct	internal/controller/credentials/reader.go:19:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	credentials.CredentialRef	github.com/wcyws/xui/internal/controller/credentials	CredentialRef	struct	internal/controller/credentials/types.go:30:6			3	3	0	0	0	3	0	3
+named_xui_struct	named_xui	struct	credentials.CredentialUpdatePatch	github.com/wcyws/xui/internal/controller/credentials	CredentialUpdatePatch	struct	internal/controller/credentials/update.go:21:6			1	1	0	0	0	3	0	1
+named_xui_struct	named_xui	struct	credentials.CredentialUpdater	github.com/wcyws/xui/internal/controller/credentials	CredentialUpdater	struct	internal/controller/credentials/update.go:39:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	credentials.CredentialView	github.com/wcyws/xui/internal/controller/credentials	CredentialView	struct	internal/controller/credentials/view.go:8:6			17	1	0	0	16	3	0	4
+named_xui_struct	named_xui	struct	credentials.DeleteReport	github.com/wcyws/xui/internal/controller/credentials	DeleteReport	struct	internal/controller/credentials/delete.go:20:6			5	1	0	0	4	1	0	1
+named_xui_struct	named_xui	struct	credentials.Handler	github.com/wcyws/xui/internal/controller/httpapi/credentials	Handler	struct	internal/controller/httpapi/credentials/handler.go:89:6			5	5	0	0	0	9	0	5
+named_xui_struct	named_xui	struct	credentials.Repository	github.com/wcyws/xui/internal/controller/store/credentials	Repository	struct	internal/controller/store/credentials/repository.go:43:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	credentials.SSHCredential	github.com/wcyws/xui/internal/controller/credentials	SSHCredential	struct	internal/controller/credentials/types.go:17:6			25	3	0	0	22	19	0	5
+named_xui_struct	named_xui	struct	credentials.SecretCodec	github.com/wcyws/xui/internal/controller/credentials	SecretCodec	struct	internal/controller/credentials/codec.go:31:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	credentials.credentialCreateCause	github.com/wcyws/xui/internal/controller/credentials	credentialCreateCause	struct	internal/controller/credentials/create.go:142:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	credentials.credentialUpdateCause	github.com/wcyws/xui/internal/controller/credentials	credentialUpdateCause	struct	internal/controller/credentials/update.go:146:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	deploy.BundleTargetValidator	github.com/wcyws/xui/internal/node/deploy	BundleTargetValidator	struct	internal/node/deploy/bundle_target.go:81:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	errors.DomainError	github.com/wcyws/xui/internal/contracts/errors	DomainError	struct	internal/contracts/errors/errors.go:87:6			14	14	0	0	0	43	0	14
+named_xui_struct	named_xui	struct	errors.KeyValue	github.com/wcyws/xui/internal/contracts/errors	KeyValue	struct	internal/contracts/errors/errors.go:104:6			9	9	0	0	0	18	0	3
+named_xui_struct	named_xui	struct	httpapi.Services	github.com/wcyws/xui/internal/controller/httpapi	Services	struct	internal/controller/httpapi/router.go:22:6			1	1	0	0	0	7	0	1
+named_xui_struct	named_xui	struct	install.AgentInstaller	github.com/wcyws/xui/internal/node/install	AgentInstaller	struct	internal/node/install/agent_install.go:14:6			2	2	0	0	0	8	0	2
+named_xui_struct	named_xui	struct	install.AgentUnitSpec	github.com/wcyws/xui/internal/node/install	AgentUnitSpec	struct	internal/node/install/templates.go:29:6			1	1	0	0	0	3	0	1
+named_xui_struct	named_xui	struct	install.Bootstrapper	github.com/wcyws/xui/internal/node/install	Bootstrapper	struct	internal/node/install/bootstrap.go:111:6			1	1	0	0	0	7	0	1
+named_xui_struct	named_xui	struct	install.DirectoryCreator	github.com/wcyws/xui/internal/node/install	DirectoryCreator	struct	internal/node/install/directories.go:13:6			2	2	0	0	0	4	0	2
+named_xui_struct	named_xui	struct	install.EnvironmentDetector	github.com/wcyws/xui/internal/node/install	EnvironmentDetector	struct	internal/node/install/environment.go:21:6			2	2	0	0	0	10	0	2
+named_xui_struct	named_xui	struct	install.EnvironmentReport	github.com/wcyws/xui/internal/node/install	EnvironmentReport	struct	internal/node/install/types.go:14:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	install.ExecRunner	github.com/wcyws/xui/internal/node/install	ExecRunner	struct	internal/node/install/runner.go:22:6			10	0	0	0	10	0	0	9
+named_xui_struct	named_xui	struct	install.ExecVersionReader	github.com/wcyws/xui/internal/node/install	ExecVersionReader	struct	internal/node/install/runner.go:77:6			5	5	0	0	0	5	0	5
+named_xui_struct	named_xui	struct	install.FileInfo	github.com/wcyws/xui/internal/node/install	FileInfo	struct	internal/node/install/fs.go:45:6			2	1	0	0	1	3	0	1
+named_xui_struct	named_xui	struct	install.InitNodeConfig	github.com/wcyws/xui/internal/node/install	InitNodeConfig	struct	internal/node/install/bootstrap.go:20:6			2	1	0	0	1	7	0	1
+named_xui_struct	named_xui	struct	install.InitResult	github.com/wcyws/xui/internal/node/install	InitResult	struct	internal/node/install/types.go:92:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	install.InstallResult	github.com/wcyws/xui/internal/node/install	InstallResult	struct	internal/node/install/types.go:73:6			1	1	0	0	0	4	0	1
+named_xui_struct	named_xui	struct	install.Layout	github.com/wcyws/xui/internal/node/install	Layout	struct	internal/node/install/layout.go:51:6			7	0	0	0	7	0	0	7
+named_xui_struct	named_xui	struct	install.LayoutReport	github.com/wcyws/xui/internal/node/install	LayoutReport	struct	internal/node/install/types.go:57:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	install.OSFilesystem	github.com/wcyws/xui/internal/node/install	OSFilesystem	struct	internal/node/install/fs.go:52:6			12	0	0	0	12	0	0	12
+named_xui_struct	named_xui	struct	install.RealClock	github.com/wcyws/xui/internal/node/install	RealClock	struct	internal/node/install/runner.go:124:6			7	0	0	0	7	0	0	7
+named_xui_struct	named_xui	struct	install.SystemdInfo	github.com/wcyws/xui/internal/node/install	SystemdInfo	struct	internal/node/install/types.go:44:6			3	3	0	0	0	9	0	1
+named_xui_struct	named_xui	struct	install.UnitInstaller	github.com/wcyws/xui/internal/node/install	UnitInstaller	struct	internal/node/install/units.go:11:6			2	2	0	0	0	8	0	2
+named_xui_struct	named_xui	struct	install.UnitTemplate	github.com/wcyws/xui/internal/node/install	UnitTemplate	struct	internal/node/install/templates.go:21:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	install.UpgradeResult	github.com/wcyws/xui/internal/node/install	UpgradeResult	struct	internal/node/install/types.go:112:6			2	2	0	0	0	11	0	1
+named_xui_struct	named_xui	struct	install.Upgrader	github.com/wcyws/xui/internal/node/install	Upgrader	struct	internal/node/install/upgrade.go:14:6			1	1	0	0	0	4	0	1
+named_xui_struct	named_xui	struct	install.dirSpec	github.com/wcyws/xui/internal/node/install	dirSpec	struct	internal/node/install/layout.go:18:6			7	7	0	0	0	21	0	1
+named_xui_struct	named_xui	struct	install.execError	github.com/wcyws/xui/internal/node/install	execError	struct	internal/node/install/runner.go:48:6			2	2	0	0	0	5	0	2
+named_xui_struct	named_xui	struct	install.simpleErr	github.com/wcyws/xui/internal/node/install	simpleErr	struct	internal/node/install/units.go:76:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	install.sqlStateHandle	github.com/wcyws/xui/internal/node/install	sqlStateHandle	struct	internal/node/install/bootstrap.go:66:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	ir.InboundConfig	github.com/wcyws/xui/internal/xraymodel/ir	InboundConfig	struct	internal/xraymodel/ir/types.go:103:6			1	1	0	0	0	9	0	1
+named_xui_struct	named_xui	struct	ir.NormalizedDraft	github.com/wcyws/xui/internal/xraymodel/ir	NormalizedDraft	struct	internal/xraymodel/ir/types.go:179:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	ir.OutboundConfig	github.com/wcyws/xui/internal/xraymodel/ir	OutboundConfig	struct	internal/xraymodel/ir/types.go:141:6			1	1	0	0	0	6	0	1
+named_xui_struct	named_xui	struct	ir.ResolvedIR	github.com/wcyws/xui/internal/xraymodel/ir	ResolvedIR	struct	internal/xraymodel/ir/types.go:235:6			1	1	0	0	0	4	0	1
+named_xui_struct	named_xui	struct	ir.ResolvedInbound	github.com/wcyws/xui/internal/xraymodel/ir	ResolvedInbound	struct	internal/xraymodel/ir/types.go:209:6			1	1	0	0	0	4	0	1
+named_xui_struct	named_xui	struct	ir.ResolvedOutbound	github.com/wcyws/xui/internal/xraymodel/ir	ResolvedOutbound	struct	internal/xraymodel/ir/types.go:226:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	ir.Validation	github.com/wcyws/xui/internal/xraymodel/ir	Validation	struct	internal/xraymodel/ir/types.go:275:6			11	11	0	0	0	66	0	2
+named_xui_struct	named_xui	struct	ir.ValidationReport	github.com/wcyws/xui/internal/xraymodel/ir	ValidationReport	struct	internal/xraymodel/ir/types.go:295:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	ir.Warning	github.com/wcyws/xui/internal/xraymodel/ir	Warning	struct	internal/xraymodel/ir/types.go:194:6			7	7	0	0	0	26	0	3
+named_xui_struct	named_xui	struct	ir.canonicalWriter	github.com/wcyws/xui/internal/xraymodel/ir	canonicalWriter	struct	internal/xraymodel/ir/fingerprint.go:174:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	nodes.CreateNodeInput	github.com/wcyws/xui/internal/controller/nodes	CreateNodeInput	struct	internal/controller/nodes/create.go:23:6			1	1	0	0	0	4	0	1
+named_xui_struct	named_xui	struct	nodes.Handler	github.com/wcyws/xui/internal/controller/httpapi/nodes	Handler	struct	internal/controller/httpapi/nodes/handler.go:39:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	nodes.Node	github.com/wcyws/xui/internal/controller/nodes	Node	struct	internal/controller/nodes/types.go:8:6			25	2	0	0	23	12	0	4
+named_xui_struct	named_xui	struct	nodes.NodeCreator	github.com/wcyws/xui/internal/controller/nodes	NodeCreator	struct	internal/controller/nodes/create.go:41:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	nodes.Repository	github.com/wcyws/xui/internal/controller/store/nodes	Repository	struct	internal/controller/store/nodes/repository.go:49:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	result.Result[T]	github.com/wcyws/xui/internal/contracts/result	Result	struct	internal/contracts/result/result.go:22:6			2	2	0	0	0	4	0	2
+named_xui_struct	named_xui	struct	sshtransport.ConnectionManager	github.com/wcyws/xui/internal/controller/sshtransport	ConnectionManager	struct	internal/controller/sshtransport/manager.go:18:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	sshtransport.Dialer	github.com/wcyws/xui/internal/controller/sshtransport	Dialer	struct	internal/controller/sshtransport/dial.go:55:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	sshtransport.SSHConnection	github.com/wcyws/xui/internal/controller/sshtransport	SSHConnection	struct	internal/controller/sshtransport/dial.go:66:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	transport.Config	github.com/wcyws/xui/internal/xraymodel/transport	Config	struct	internal/xraymodel/transport/transport.go:40:6			6	5	0	0	1	10	0	1
+named_xui_struct	named_xui	struct	transport.GRPCSettings	github.com/wcyws/xui/internal/xraymodel/transport	GRPCSettings	struct	internal/xraymodel/transport/transport.go:31:6			1	0	0	0	1	0	0	1
+named_xui_struct	named_xui	struct	transport.HysteriaSettings	github.com/wcyws/xui/internal/xraymodel/transport	HysteriaSettings	struct	internal/xraymodel/transport/transport.go:34:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	transport.RawSettings	github.com/wcyws/xui/internal/xraymodel/transport	RawSettings	struct	internal/xraymodel/transport/transport.go:20:6			1	0	0	0	1	0	0	1
+named_xui_struct	named_xui	struct	transport.Validation	github.com/wcyws/xui/internal/xraymodel/transport	Validation	struct	internal/xraymodel/transport/validation.go:25:6			8	8	0	0	0	16	0	1
+named_xui_struct	named_xui	struct	transport.ValidationReport	github.com/wcyws/xui/internal/xraymodel/transport	ValidationReport	struct	internal/xraymodel/transport/validation.go:31:6			1	1	0	0	0	2	0	1
+named_xui_struct	named_xui	struct	transport.WSSettings	github.com/wcyws/xui/internal/xraymodel/transport	WSSettings	struct	internal/xraymodel/transport/transport.go:28:6			1	0	0	0	1	0	0	1
+named_xui_struct	named_xui	struct	transport.XHTTPSettings	github.com/wcyws/xui/internal/xraymodel/transport	XHTTPSettings	struct	internal/xraymodel/transport/transport.go:23:6			1	1	0	0	0	1	0	1
+named_xui_struct	named_xui	struct	transport.settingsArm	github.com/wcyws/xui/internal/xraymodel/transport	settingsArm	struct	internal/xraymodel/transport/validation.go:121:6			6	5	0	0	1	15	0	2
+named_xui_struct	named_xui	struct	xray.TestConfigError	github.com/wcyws/xui/internal/node/xray	TestConfigError	struct	internal/node/xray/test_config.go:44:6			1	1	0	0	0	5	0	1
+named_xui_struct	named_xui	struct	xray.TestResult	github.com/wcyws/xui/internal/node/xray	TestResult	struct	internal/node/xray/test_config.go:32:6			1	1	0	0	0	2	0	1
