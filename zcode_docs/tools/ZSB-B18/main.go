@@ -10,12 +10,18 @@
 // Determinism: input .go files walked in sorted order; all maps/slices sorted
 // before marshalling; no timestamps or absolute paths are written.
 //
+// Provenance: before scanning, the source root must be a clean git checkout
+// whose HEAD exactly equals -source-commit. The declared commit and the scanned
+// tree are therefore never independent; any mismatch, dirty tree, or missing
+// commit is a hard error and no artifact is produced.
+//
 // Usage:
 //
 //	zsb-b18-gen -source <source-root> -out <artifact.json> -source-commit <sha>
 package main
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -26,6 +32,7 @@ import (
 	"go/printer"
 	"go/token"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -109,6 +116,12 @@ func main() {
 		fmt.Fprintln(os.Stderr, "usage: zsb-b18-gen -source <root> -out <json> -source-commit <sha>")
 		os.Exit(2)
 	}
+
+	// Provenance binding: the scanned tree MUST be a clean git checkout whose
+	// HEAD exactly equals the declared frozen source commit, so the .go files
+	// read from disk are identical to the declared source base. The declared
+	// commit and the scanned tree are never independent. Fail hard otherwise.
+	verifyProvenance(sourceRoot, sourceCommit)
 
 	modulePath, goDirective := readGoMod(filepath.Join(sourceRoot, "go.mod"))
 
@@ -395,6 +408,51 @@ func renderType(fset *token.FileSet, node ast.Node) string {
 		return ""
 	}
 	return b.String()
+}
+
+// verifyProvenance binds the artifact's declared source commit to the actual
+// scanned tree. The source root must be a git work tree whose HEAD equals the
+// declared commit exactly and whose working tree is clean, which guarantees the
+// on-disk files equal the declared source base. Any missing or mismatched
+// provenance is a hard error (exit 1); it never silently scans a different tree.
+func verifyProvenance(sourceRoot, declaredCommit string) {
+	if declaredCommit == "" {
+		die("provenance binding requires -source-commit (the frozen source commit)")
+	}
+	if out, err := gitOutput(sourceRoot, "rev-parse", "--is-inside-work-tree"); err != nil || strings.TrimSpace(out) != "true" {
+		die("provenance: source %q is not a git work tree", sourceRoot)
+	}
+	head, err := gitOutput(sourceRoot, "rev-parse", "HEAD")
+	if err != nil {
+		die("provenance: cannot resolve HEAD in %q: %v", sourceRoot, err)
+	}
+	head = strings.TrimSpace(head)
+	if head != declaredCommit {
+		die("provenance mismatch: source HEAD %s != declared source-commit %s", head, declaredCommit)
+	}
+	st, err := gitOutput(sourceRoot, "status", "--porcelain")
+	if err != nil {
+		die("provenance: git status failed in %q: %v", sourceRoot, err)
+	}
+	if strings.TrimSpace(st) != "" {
+		die("provenance: source tree is not clean (checkout %s cleanly before scanning)", declaredCommit)
+	}
+}
+
+func gitOutput(sourceRoot string, args ...string) (string, error) {
+	cmd := exec.Command("git", append([]string{"-C", sourceRoot}, args...)...)
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	out, err := cmd.Output()
+	if err != nil {
+		return "", fmt.Errorf("%s", strings.TrimSpace(stderr.String()))
+	}
+	return string(out), nil
+}
+
+func die(format string, a ...any) {
+	fmt.Fprintf(os.Stderr, "zsb-b18-gen: "+format+"\n", a...)
+	os.Exit(1)
 }
 
 func readGoMod(path string) (modulePath, goDirective string) {
