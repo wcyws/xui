@@ -181,9 +181,9 @@ Over `zcode_docs/artifacts/ZSB-R01/site/**` and `zcode_docs/tools/ZSB-R01/**`:
 ## Commit / push
 
 - Commit: `docs(zcode): ZSB-R01 offline catalog browser` (single commit)
-- Head after push: see `ZCODE_STATUS` line below
+- Site-delivery head (after push): `70c557175b01ff0c23006084168ad4bb14e565f9`
 - `git push origin HEAD:zcode/ZSB-R01-offline-catalog-browser` (normal push, no force)
 
 ```
-ZCODE_STATUS state=worker-done issue=286 task=ZSB-R01 branch=zcode/ZSB-R01-offline-catalog-browser pr=none head=<filled-after-push> blocked_by=none
+ZCODE_STATUS state=worker-done issue=286 task=ZSB-R01 branch=zcode/ZSB-R01-offline-catalog-browser pr=none head=70c557175b01ff0c23006084168ad4bb14e565f9 blocked_by=none
 ```
