@@ -1,0 +1,16 @@
+{
+  "name": "zsb-e12-type-graph-analyzer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "ZSB-E12: TypeScript named-type dependency graph analyzer. Pins the frozen compiler (typescript 5.6.3, from web/package-lock.json at the source base); the compiler and all web deps are installed OUTSIDE the repo by run.sh (npm ci against the frozen web lockfile into a temp dir).",
+  "bin": {
+    "zsb-e12-analyze": "analyze.mjs"
+  },
+  "scripts": {
+    "analyze": "node analyze.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}
