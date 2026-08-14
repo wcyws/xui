@@ -6,12 +6,18 @@
 // Determinism: input .go files are walked in sorted order; output slices are
 // sorted before marshalling; no timestamps or absolute paths are written.
 //
+// Provenance: -source must be a clean git checkout whose HEAD exactly equals
+// -source-commit; the tool verifies this before scanning and fails hard on any
+// mismatch, so the recorded source_base_commit is always the tree that was
+// scanned.
+//
 // Usage:
 //
 //	zsb-b16-gen -source <source-root> -out <artifact.json> -source-commit <sha>
 package main
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -22,6 +28,7 @@ import (
 	"go/printer"
 	"go/token"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -119,6 +126,13 @@ func main() {
 		fmt.Fprintln(os.Stderr, "usage: zsb-b16-gen -source <root> -out <json> -source-commit <sha>")
 		os.Exit(2)
 	}
+
+	// Bind provenance to the actual input: the declared -source-commit MUST
+	// describe the exact tree being scanned. Require -source to be a clean git
+	// checkout whose HEAD equals the declared commit, so the on-disk tree can
+	// never differ from the recorded source_base_commit. Fail hard on any
+	// missing or mismatched provenance before scanning.
+	verifyProvenance(sourceRoot, sourceCommit)
 
 	modulePath, goDirective := readGoMod(filepath.Join(sourceRoot, "go.mod"))
 
@@ -375,4 +389,51 @@ func readGoMod(path string) (modulePath, goDirective string) {
 		}
 	}
 	return modulePath, goDirective
+}
+
+// fail prints a message to stderr and exits non-zero. Used for provenance and
+// other hard failures.
+func fail(format string, args ...interface{}) {
+	fmt.Fprintf(os.Stderr, format+"\n", args...)
+	os.Exit(1)
+}
+
+// gitOutput runs git -C dir with the given args and returns trimmed stdout.
+func gitOutput(dir string, args ...string) (string, error) {
+	cmd := exec.Command("git", append([]string{"-C", dir}, args...)...)
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	out, err := cmd.Output()
+	if err != nil {
+		return "", fmt.Errorf("%v: %s", err, strings.TrimSpace(stderr.String()))
+	}
+	return string(out), nil
+}
+
+// verifyProvenance binds the declared source commit to the tree on disk. The
+// source root must be a git repository, its HEAD must equal the declared
+// commit, and its working tree must be clean. This guarantees the files about
+// to be scanned are exactly the declared commit's tree (the recorded
+// source_base_commit can never be independent of the scanned input).
+func verifyProvenance(sourceRoot, declaredCommit string) {
+	if declaredCommit == "" {
+		fail("provenance: -source-commit is required and must exactly match the scanned tree")
+	}
+	head, err := gitOutput(sourceRoot, "rev-parse", "--verify", "HEAD^{commit}")
+	if err != nil {
+		fail("provenance: %s is not a git repository with a HEAD commit: %v", sourceRoot, err)
+	}
+	head = strings.TrimSpace(head)
+	if head != declaredCommit {
+		fail("provenance: source HEAD %s does not match declared -source-commit %s", head, declaredCommit)
+	}
+	// A clean working tree (no staged, unstaged, or untracked changes) means the
+	// on-disk files equal the committed tree == declared commit.
+	status, err := gitOutput(sourceRoot, "status", "--porcelain")
+	if err != nil {
+		fail("provenance: git status failed: %v", err)
+	}
+	if strings.TrimSpace(status) != "" {
+		fail("provenance: source working tree is not clean; refusing to scan a tree that differs from %s", declaredCommit)
+	}
 }

@@ -40,6 +40,15 @@ loggers, no stdlib `log.*` calls), so detection is unambiguous and free of
   `(file, line)`; no timestamps, absolute paths, host, or env data.
 - A rerun produces a byte-identical artifact (verified: `cmp` identical).
 
+## Provenance
+
+The recorded `source_base_commit` is bound to the actual input, never
+independent: `-source` must be a clean git checkout whose `HEAD` exactly
+equals `-source-commit`. The tool verifies this before scanning and fails hard
+on any mismatch or missing commit, so a caller cannot scan a different tree
+while the artifact claims the frozen source. The clean working tree guarantees
+the on-disk files equal the declared commit's tree.
+
 ## Run
 
 ```
@@ -49,5 +58,9 @@ go run . \
   -out ../../artifacts/ZSB-B16/log_calls.json \
   -source-commit f6f51dc66ed19dd08b32d64231741a7752e895d3
 ```
+
+`<frozen-source-checkout>` must be a clean checkout at exactly
+`f6f51dc66ed19dd08b32d64231741a7752e895d3`, e.g.
+`git worktree add --detach <path> f6f51dc66ed19dd08b32d64231741a7752e895d3`.
 
 Output: `zcode_docs/artifacts/ZSB-B16/log_calls.json`.
