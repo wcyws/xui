@@ -1,0 +1,1606 @@
+{
+  "diagnostics": [],
+  "dynamic_facts": [
+    {
+      "api": "NavLink",
+      "expression": "item.to",
+      "expression_kind": "PropertyAccessExpression",
+      "line": 34,
+      "module": "src/AppShell.tsx",
+      "nav_key": "src/AppShell.tsx:34:15",
+      "what": "navigation.to"
+    },
+    {
+      "api": "Link",
+      "expression": "`/nodes/${node.id}/xray`",
+      "expression_kind": "TemplateExpression",
+      "line": 49,
+      "module": "src/pages/NodesPage.tsx",
+      "nav_key": "src/pages/NodesPage.tsx:49:19",
+      "what": "navigation.to"
+    },
+    {
+      "api": "Link",
+      "expression": "`/nodes/${node.id}/xray`",
+      "expression_kind": "TemplateExpression",
+      "line": 62,
+      "module": "src/pages/NodesPage.tsx",
+      "nav_key": "src/pages/NodesPage.tsx:62:19",
+      "what": "navigation.to"
+    }
+  ],
+  "meta": {
+    "counts": {
+      "blocking_diagnostics": 0,
+      "diagnostics": 0,
+      "link_sites": 5,
+      "navigate_calls": 0,
+      "navigation_dynamic": 3,
+      "navigation_literal": 3,
+      "navigation_missing": 0,
+      "navigation_sites": 6,
+      "navlink_sites": 1,
+      "other_router_module_imports": 0,
+      "path_params_total": 1,
+      "route_declarations": 13,
+      "route_declarations_jsx": 0,
+      "route_elements_dynamic": 0,
+      "route_elements_jsx": 13,
+      "route_tables": 1,
+      "router_import_bindings": 9,
+      "router_import_bindings_unresolved": 0,
+      "router_import_statements": 6,
+      "router_symbol_usage_sites": 16,
+      "routes_index": 1,
+      "routes_no_path": 0,
+      "routes_path_dynamic": 0,
+      "routes_path_literal": 12,
+      "routes_splat": 1,
+      "routes_with_params": 1,
+      "use_navigate_bindings": 0
+    },
+    "dynamic_fact_model": "Non-literal path/to/target expressions and non-JSX elements are recorded as dynamic facts (kind + verbatim source text); params (:seg) and splat (*) are marked mechanically on literal paths only. Nothing is guessed or resolved through data flow.",
+    "input_counts": {
+      "package_lock_json": 1,
+      "src_ts": 11,
+      "src_tsx": 14,
+      "total_inputs": 29,
+      "tsconfig_json": 3
+    },
+    "input_files": [
+      {
+        "sha": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88",
+        "webRel": "package-lock.json"
+      },
+      {
+        "sha": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+        "webRel": "src/App.tsx"
+      },
+      {
+        "sha": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+        "webRel": "src/AppShell.tsx"
+      },
+      {
+        "sha": "8fba3381549d0c9d08e7c61cec4d91079da889ffaf56272ff2e26827d2a2efe2",
+        "webRel": "src/api/ApiClient.ts"
+      },
+      {
+        "sha": "dc7828bac8436e1cc5908616f0075053e0d6923812f55bda407b710cae0a8d8c",
+        "webRel": "src/api/context.tsx"
+      },
+      {
+        "sha": "0c5a4ff7036683e412a80f8294962748e8102263ec9488fcbe28944878a3578e",
+        "webRel": "src/api/errors.ts"
+      },
+      {
+        "sha": "59a2462f4de983af094f17f0554d74a97989ff9bab413cc0e1db986d1abe6f45",
+        "webRel": "src/api/index.ts"
+      },
+      {
+        "sha": "cc74e76e4dd552101127f7a882231e8c970db870338111a2a46349f3193b7c96",
+        "webRel": "src/api/mockApiClient.ts"
+      },
+      {
+        "sha": "60ba2ea56af3adfa13683c1644d11ec00c65bd287d6232aa4f8c869110998c91",
+        "webRel": "src/api/mockData.ts"
+      },
+      {
+        "sha": "d475a0e747f5c6e3f199d7550158e2687f87ac559209bc0bf0e874f33e5ee830",
+        "webRel": "src/api/types.ts"
+      },
+      {
+        "sha": "6d55c6f46e8032aa549ac3e06b49cc2c1269aa5a45b5b4504a04e8bfb503b7e1",
+        "webRel": "src/components/Common.tsx"
+      },
+      {
+        "sha": "2b1df91cbcd6a944e1f7ae4ea5c7f30b712b4b805758fadd2f47e247c3823db8",
+        "webRel": "src/components/Errors.tsx"
+      },
+      {
+        "sha": "587c3475dc7c8f7be132da8ab38a4490b1af684322d85a24354205269c0611c4",
+        "webRel": "src/components/Logs.tsx"
+      },
+      {
+        "sha": "7c80a8715c9677e3275c9f9cb22b2e61c07842615953edb1ab2bf4fca9c2ed71",
+        "webRel": "src/components/TaskCard.tsx"
+      },
+      {
+        "sha": "7602e5b1041998bbc0aa1d4e4b1444d623b2b7bada445396d4c0fe40552c6d02",
+        "webRel": "src/components/TaskPhases.tsx"
+      },
+      {
+        "sha": "7a1f2421ab47d1915bab1c941728bd36595cc8fae65ac6f75dd6a50987490297",
+        "webRel": "src/components/index.ts"
+      },
+      {
+        "sha": "61a6c81dd13d1178b75f070b8e97dd9789714ab4a68130c3c1035ab23fc2c742",
+        "webRel": "src/hooks/useApiData.ts"
+      },
+      {
+        "sha": "8736c64aec0000fca165e5b916a989fdd1e26f4ed2e7d85294be99672c4ee86f",
+        "webRel": "src/hooks/useAsync.ts"
+      },
+      {
+        "sha": "4c9f131c14d12ed4c9f04e3bd03a9afc63884b2ee8a7bb8dc2bb65fb94934ac4",
+        "webRel": "src/hooks/useWatchTask.ts"
+      },
+      {
+        "sha": "740033ebc1d9ef2ff958a2c0cfdb314b824020526e243c8e8b021e344c907c7d",
+        "webRel": "src/main.tsx"
+      },
+      {
+        "sha": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+        "webRel": "src/pages/DashboardPage.tsx"
+      },
+      {
+        "sha": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+        "webRel": "src/pages/NodesPage.tsx"
+      },
+      {
+        "sha": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+        "webRel": "src/pages/NotFoundPage.tsx"
+      },
+      {
+        "sha": "827923128241356e2e77f8721f42baf67003dcad0d94a79405cde810e5aecf9a",
+        "webRel": "src/pages/PlaceholderPage.tsx"
+      },
+      {
+        "sha": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+        "webRel": "src/pages/XrayPage.tsx"
+      },
+      {
+        "sha": "3880e045f742e7807393a4da30d2b090f709e04fc2d97ddb452f3681ddfc61bb",
+        "webRel": "src/pages/index.ts"
+      },
+      {
+        "sha": "acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16",
+        "webRel": "tsconfig.app.json"
+      },
+      {
+        "sha": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+        "webRel": "tsconfig.json"
+      },
+      {
+        "sha": "4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d",
+        "webRel": "tsconfig.node.json"
+      }
+    ],
+    "input_hash_model": "sha256 over sorted 'webRel\\n<file-sha256>\\n' records",
+    "input_sha256": "56a1ff4462ed76cdd7048a32db84af5d19f00451d72ac9e2bed57c341f3f9d5c",
+    "path_convention": "web-relative (e.g. src/App.tsx)",
+    "react_router_dom_version_lock": "6.30.4",
+    "recognized_apis": {
+      "navigate_hook": "useNavigate",
+      "navigation_jsx_elements": [
+        "Link",
+        "NavLink"
+      ],
+      "route_jsx_elements": [
+        "Route"
+      ],
+      "route_table_calls": [
+        "createBrowserRouter",
+        "createHashRouter",
+        "createMemoryRouter",
+        "useRoutes"
+      ]
+    },
+    "resolution_model": "TypeChecker symbol identity: a router API usage counts only when the checker resolves it (getSymbolAtLocation -> getAliasedSymbol alias chain -> canonical declaration identity: source file + node start) to the exact export symbol of the react-router-dom module. No text matching. Element/component symbols are resolved the same way to their canonical declaration under web/src.",
+    "router_module": "react-router-dom",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "task_id": "ZSB-E15",
+    "tsconfig_used": "web/tsconfig.app.json",
+    "typescript_version": "5.6.3",
+    "typescript_version_lock": "5.6.3"
+  },
+  "navigate_bindings": [],
+  "navigate_calls": [],
+  "navigation_link_navlink": [
+    {
+      "api": "NavLink",
+      "attribute_names": [
+        "className",
+        "end",
+        "key",
+        "to"
+      ],
+      "column": 15,
+      "line": 34,
+      "module": "src/AppShell.tsx",
+      "nav_key": "src/AppShell.tsx:34:15",
+      "to": null,
+      "to_expression": "item.to",
+      "to_expression_kind": "PropertyAccessExpression",
+      "to_kind": "dynamic"
+    },
+    {
+      "api": "Link",
+      "attribute_names": [
+        "className",
+        "to"
+      ],
+      "column": 11,
+      "line": 49,
+      "module": "src/pages/DashboardPage.tsx",
+      "nav_key": "src/pages/DashboardPage.tsx:49:11",
+      "to": "/nodes",
+      "to_expression": null,
+      "to_expression_kind": null,
+      "to_kind": "literal"
+    },
+    {
+      "api": "Link",
+      "attribute_names": [
+        "to"
+      ],
+      "column": 19,
+      "line": 49,
+      "module": "src/pages/NodesPage.tsx",
+      "nav_key": "src/pages/NodesPage.tsx:49:19",
+      "to": null,
+      "to_expression": "`/nodes/${node.id}/xray`",
+      "to_expression_kind": "TemplateExpression",
+      "to_kind": "dynamic"
+    },
+    {
+      "api": "Link",
+      "attribute_names": [
+        "className",
+        "to"
+      ],
+      "column": 19,
+      "line": 62,
+      "module": "src/pages/NodesPage.tsx",
+      "nav_key": "src/pages/NodesPage.tsx:62:19",
+      "to": null,
+      "to_expression": "`/nodes/${node.id}/xray`",
+      "to_expression_kind": "TemplateExpression",
+      "to_kind": "dynamic"
+    },
+    {
+      "api": "Link",
+      "attribute_names": [
+        "to"
+      ],
+      "column": 9,
+      "line": 13,
+      "module": "src/pages/NotFoundPage.tsx",
+      "nav_key": "src/pages/NotFoundPage.tsx:13:9",
+      "to": "/",
+      "to_expression": null,
+      "to_expression_kind": null,
+      "to_kind": "literal"
+    },
+    {
+      "api": "Link",
+      "attribute_names": [
+        "className",
+        "to"
+      ],
+      "column": 11,
+      "line": 34,
+      "module": "src/pages/XrayPage.tsx",
+      "nav_key": "src/pages/XrayPage.tsx:34:11",
+      "to": "/nodes",
+      "to_expression": null,
+      "to_expression_kind": null,
+      "to_kind": "literal"
+    }
+  ],
+  "other_router_module_imports": [],
+  "route_declarations": [
+    {
+      "api": "createBrowserRouter",
+      "column": 3,
+      "depth": 0,
+      "element": {
+        "attributes": [],
+        "component": "AppShell",
+        "component_declaration": "local",
+        "component_line": 26,
+        "component_module": "src/AppShell.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 11,
+      "module": "src/App.tsx",
+      "parent_route_key": null,
+      "path": "/",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "children",
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:11:3",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [],
+        "component": "DashboardPage",
+        "component_declaration": "local",
+        "component_line": 20,
+        "component_module": "src/pages/DashboardPage.tsx",
+        "kind": "jsx"
+      },
+      "index": true,
+      "line": 15,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": null,
+      "path_kind": "none",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "index"
+      ],
+      "route_key": "src/App.tsx:15:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [],
+        "component": "NodesPage",
+        "component_declaration": "local",
+        "component_line": 17,
+        "component_module": "src/pages/NodesPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 16,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "nodes",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:16:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [],
+        "component": "XrayPage",
+        "component_declaration": "local",
+        "component_line": 20,
+        "component_module": "src/pages/XrayPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 17,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "nodes/:nodeId/xray",
+      "path_kind": "literal",
+      "path_params": [
+        "nodeId"
+      ],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:17:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [],
+        "component": "XrayPage",
+        "component_declaration": "local",
+        "component_line": 20,
+        "component_module": "src/pages/XrayPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 18,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "xray",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:18:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [
+          {
+            "kind": "literal",
+            "name": "title",
+            "value": "Clients"
+          },
+          {
+            "kind": "literal",
+            "name": "wave",
+            "value": "Wave 3"
+          }
+        ],
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 20,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "clients",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:20:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [
+          {
+            "kind": "literal",
+            "name": "title",
+            "value": "Templates"
+          },
+          {
+            "kind": "literal",
+            "name": "wave",
+            "value": "Wave 3"
+          }
+        ],
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 21,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "templates",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:21:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [
+          {
+            "kind": "literal",
+            "name": "title",
+            "value": "Export"
+          },
+          {
+            "kind": "literal",
+            "name": "wave",
+            "value": "Wave 4"
+          }
+        ],
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 22,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "export",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:22:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [
+          {
+            "kind": "literal",
+            "name": "title",
+            "value": "Deployments"
+          },
+          {
+            "kind": "literal",
+            "name": "wave",
+            "value": "Wave 4"
+          }
+        ],
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 23,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "deployments",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:23:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [
+          {
+            "kind": "literal",
+            "name": "title",
+            "value": "Statistics"
+          },
+          {
+            "kind": "literal",
+            "name": "wave",
+            "value": "Wave 4"
+          }
+        ],
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 24,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "statistics",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:24:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [
+          {
+            "kind": "literal",
+            "name": "title",
+            "value": "Certificates"
+          },
+          {
+            "kind": "literal",
+            "name": "wave",
+            "value": "Wave 5"
+          }
+        ],
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 25,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "certificates",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:25:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [
+          {
+            "kind": "literal",
+            "name": "title",
+            "value": "System"
+          },
+          {
+            "kind": "literal",
+            "name": "wave",
+            "value": "Wave 5"
+          }
+        ],
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 26,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "system",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": false,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:26:7",
+      "route_table": "src/App.tsx:10:16"
+    },
+    {
+      "api": "createBrowserRouter",
+      "column": 7,
+      "depth": 1,
+      "element": {
+        "attributes": [],
+        "component": "NotFoundPage",
+        "component_declaration": "local",
+        "component_line": 8,
+        "component_module": "src/pages/NotFoundPage.tsx",
+        "kind": "jsx"
+      },
+      "index": false,
+      "line": 27,
+      "module": "src/App.tsx",
+      "parent_route_key": "src/App.tsx:11:3",
+      "path": "*",
+      "path_kind": "literal",
+      "path_params": [],
+      "path_splat": true,
+      "property_names": [
+        "element",
+        "path"
+      ],
+      "route_key": "src/App.tsx:27:7",
+      "route_table": "src/App.tsx:10:16"
+    }
+  ],
+  "route_tables": [
+    {
+      "api": "createBrowserRouter",
+      "assigned_to": "router",
+      "column": 16,
+      "line": 10,
+      "module": "src/App.tsx",
+      "route_count_direct": 1,
+      "table_key": "src/App.tsx:10:16"
+    }
+  ],
+  "router_exports": [
+    {
+      "decl_key_resolved": true,
+      "name": "AbortedDeferredError"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "ActionFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "ActionFunctionArgs"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Await"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "AwaitProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Blocker"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "BlockerFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "BrowserRouter"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "BrowserRouterProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "DataRouteMatch"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "DataRouteObject"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "DataStrategyFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "DataStrategyFunctionArgs"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "DataStrategyMatch"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "DataStrategyResult"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "ErrorResponse"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Fetcher"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "FetcherFormProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "FetcherSubmitFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "FetcherWithComponents"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Form"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "FormEncType"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "FormMethod"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "FormProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "FutureConfig"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "GetScrollRestorationKeyFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Hash"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "HashRouter"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "HashRouterProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "HistoryRouterProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "IndexRouteObject"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "IndexRouteProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "JsonFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "LayoutRouteProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "LazyRouteFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Link"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "LinkProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "LoaderFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "LoaderFunctionArgs"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Location"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "MemoryRouter"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "MemoryRouterProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "NavLink"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "NavLinkProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "NavLinkRenderProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Navigate"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "NavigateFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "NavigateOptions"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "NavigateProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Navigation"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "NavigationType"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Navigator"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "NonIndexRouteObject"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Outlet"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "OutletProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "ParamKeyValuePair"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "ParamParseKey"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Params"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "PatchRoutesOnNavigationFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "PatchRoutesOnNavigationFunctionArgs"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Path"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "PathMatch"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "PathParam"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "PathPattern"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "PathRouteProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Pathname"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "RedirectFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "RelativeRoutingType"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Route"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "RouteMatch"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "RouteObject"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "RouteProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Router"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "RouterProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "RouterProvider"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "RouterProviderProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Routes"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "RoutesProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "ScrollRestoration"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "ScrollRestorationProps"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "Search"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "SetURLSearchParams"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "ShouldRevalidateFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "ShouldRevalidateFunctionArgs"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "SubmitFunction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "SubmitOptions"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "To"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UIMatch"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_DataRouterContext"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_DataRouterStateContext"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_ErrorResponseImpl"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_FetchersContext"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_LocationContext"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_NavigationContext"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_RouteContext"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_ViewTransitionContext"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_useRouteId"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "UNSAFE_useScrollRestoration"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "URLSearchParamsInit"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "V7_FormMethod"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "createBrowserRouter"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "createHashRouter"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "createMemoryRouter"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "createPath"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "createRoutesFromChildren"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "createRoutesFromElements"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "createSearchParams"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "defer"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "generatePath"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "isRouteErrorResponse"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "json"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "matchPath"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "matchRoutes"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "parsePath"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "redirect"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "redirectDocument"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "renderMatches"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "replace"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "resolvePath"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "unstable_HistoryRouter"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "unstable_usePrompt"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useActionData"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useAsyncError"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useAsyncValue"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useBeforeUnload"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useBlocker"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useFetcher"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useFetchers"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useFormAction"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useHref"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useInRouterContext"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useLinkClickHandler"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useLoaderData"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useLocation"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useMatch"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useMatches"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useNavigate"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useNavigation"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useNavigationType"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useOutlet"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useOutletContext"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useParams"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useResolvedPath"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useRevalidator"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useRouteError"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useRouteLoaderData"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useRoutes"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useSearchParams"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useSubmit"
+    },
+    {
+      "decl_key_resolved": true,
+      "name": "useViewTransitionState"
+    }
+  ],
+  "router_import_statements": [
+    {
+      "line": 6,
+      "module": "src/App.tsx",
+      "module_symbol_resolved": true,
+      "specifier": "react-router-dom"
+    },
+    {
+      "line": 9,
+      "module": "src/AppShell.tsx",
+      "module_symbol_resolved": true,
+      "specifier": "react-router-dom"
+    },
+    {
+      "line": 7,
+      "module": "src/pages/DashboardPage.tsx",
+      "module_symbol_resolved": true,
+      "specifier": "react-router-dom"
+    },
+    {
+      "line": 6,
+      "module": "src/pages/NodesPage.tsx",
+      "module_symbol_resolved": true,
+      "specifier": "react-router-dom"
+    },
+    {
+      "line": 5,
+      "module": "src/pages/NotFoundPage.tsx",
+      "module_symbol_resolved": true,
+      "specifier": "react-router-dom"
+    },
+    {
+      "line": 10,
+      "module": "src/pages/XrayPage.tsx",
+      "module_symbol_resolved": true,
+      "specifier": "react-router-dom"
+    }
+  ],
+  "router_imports": [
+    {
+      "clause": "named",
+      "imported": "RouterProvider",
+      "line": 6,
+      "local": "RouterProvider",
+      "module": "src/App.tsx",
+      "resolved_identity": true,
+      "resolved_to": "react-router-dom::RouterProvider",
+      "type_only": false
+    },
+    {
+      "clause": "named",
+      "imported": "createBrowserRouter",
+      "line": 6,
+      "local": "createBrowserRouter",
+      "module": "src/App.tsx",
+      "resolved_identity": true,
+      "resolved_to": "react-router-dom::createBrowserRouter",
+      "type_only": false
+    },
+    {
+      "clause": "named",
+      "imported": "NavLink",
+      "line": 9,
+      "local": "NavLink",
+      "module": "src/AppShell.tsx",
+      "resolved_identity": true,
+      "resolved_to": "react-router-dom::NavLink",
+      "type_only": false
+    },
+    {
+      "clause": "named",
+      "imported": "Outlet",
+      "line": 9,
+      "local": "Outlet",
+      "module": "src/AppShell.tsx",
+      "resolved_identity": true,
+      "resolved_to": "react-router-dom::Outlet",
+      "type_only": false
+    },
+    {
+      "clause": "named",
+      "imported": "Link",
+      "line": 7,
+      "local": "Link",
+      "module": "src/pages/DashboardPage.tsx",
+      "resolved_identity": true,
+      "resolved_to": "react-router-dom::Link",
+      "type_only": false
+    },
+    {
+      "clause": "named",
+      "imported": "Link",
+      "line": 6,
+      "local": "Link",
+      "module": "src/pages/NodesPage.tsx",
+      "resolved_identity": true,
+      "resolved_to": "react-router-dom::Link",
+      "type_only": false
+    },
+    {
+      "clause": "named",
+      "imported": "Link",
+      "line": 5,
+      "local": "Link",
+      "module": "src/pages/NotFoundPage.tsx",
+      "resolved_identity": true,
+      "resolved_to": "react-router-dom::Link",
+      "type_only": false
+    },
+    {
+      "clause": "named",
+      "imported": "Link",
+      "line": 10,
+      "local": "Link",
+      "module": "src/pages/XrayPage.tsx",
+      "resolved_identity": true,
+      "resolved_to": "react-router-dom::Link",
+      "type_only": false
+    },
+    {
+      "clause": "named",
+      "imported": "useParams",
+      "line": 10,
+      "local": "useParams",
+      "module": "src/pages/XrayPage.tsx",
+      "resolved_identity": true,
+      "resolved_to": "react-router-dom::useParams",
+      "type_only": false
+    }
+  ],
+  "router_symbol_usage": [
+    {
+      "name": "Link",
+      "site_count": 10,
+      "sites": [
+        {
+          "column": 12,
+          "line": 49,
+          "module": "src/pages/DashboardPage.tsx"
+        },
+        {
+          "column": 72,
+          "line": 49,
+          "module": "src/pages/DashboardPage.tsx"
+        },
+        {
+          "column": 20,
+          "line": 49,
+          "module": "src/pages/NodesPage.tsx"
+        },
+        {
+          "column": 68,
+          "line": 49,
+          "module": "src/pages/NodesPage.tsx"
+        },
+        {
+          "column": 20,
+          "line": 62,
+          "module": "src/pages/NodesPage.tsx"
+        },
+        {
+          "column": 21,
+          "line": 64,
+          "module": "src/pages/NodesPage.tsx"
+        },
+        {
+          "column": 10,
+          "line": 13,
+          "module": "src/pages/NotFoundPage.tsx"
+        },
+        {
+          "column": 43,
+          "line": 13,
+          "module": "src/pages/NotFoundPage.tsx"
+        },
+        {
+          "column": 12,
+          "line": 34,
+          "module": "src/pages/XrayPage.tsx"
+        },
+        {
+          "column": 13,
+          "line": 36,
+          "module": "src/pages/XrayPage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "NavLink",
+      "site_count": 2,
+      "sites": [
+        {
+          "column": 16,
+          "line": 34,
+          "module": "src/AppShell.tsx"
+        },
+        {
+          "column": 17,
+          "line": 43,
+          "module": "src/AppShell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "Outlet",
+      "site_count": 1,
+      "sites": [
+        {
+          "column": 12,
+          "line": 51,
+          "module": "src/AppShell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "RouterProvider",
+      "site_count": 1,
+      "sites": [
+        {
+          "column": 11,
+          "line": 33,
+          "module": "src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "createBrowserRouter",
+      "site_count": 1,
+      "sites": [
+        {
+          "column": 16,
+          "line": 10,
+          "module": "src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "useParams",
+      "site_count": 1,
+      "sites": [
+        {
+          "column": 22,
+          "line": 21,
+          "module": "src/pages/XrayPage.tsx"
+        }
+      ]
+    }
+  ],
+  "unresolved_facts": []
+}
