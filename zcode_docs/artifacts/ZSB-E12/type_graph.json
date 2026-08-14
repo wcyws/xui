@@ -1,0 +1,1902 @@
+{
+  "declarations": [
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/App.tsx",
+      "in_edges": 0,
+      "key": "src/App.tsx::App",
+      "kind": "function",
+      "line": 32,
+      "name": "App",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/AppShell.tsx",
+      "in_edges": 0,
+      "key": "src/AppShell.tsx::AppShell",
+      "kind": "function",
+      "line": 26,
+      "name": "AppShell",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "in_edges": 5,
+      "key": "src/api/ApiClient.ts::ApiClient",
+      "kind": "interface",
+      "line": 34,
+      "name": "ApiClient",
+      "out_edges": 7
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "in_edges": 2,
+      "key": "src/api/ApiClient.ts::TaskObserver",
+      "kind": "interface",
+      "line": 27,
+      "name": "TaskObserver",
+      "out_edges": 2
+    },
+    {
+      "column": 14,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "in_edges": 0,
+      "key": "src/api/ApiClient.ts::isErr",
+      "kind": "function",
+      "line": 57,
+      "name": "isErr",
+      "out_edges": 2
+    },
+    {
+      "column": 14,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "in_edges": 0,
+      "key": "src/api/ApiClient.ts::isOk",
+      "kind": "function",
+      "line": 56,
+      "name": "isOk",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/context.tsx",
+      "in_edges": 0,
+      "key": "src/api/context.tsx::ApiProvider",
+      "kind": "function",
+      "line": 24,
+      "name": "ApiProvider",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/context.tsx",
+      "in_edges": 1,
+      "key": "src/api/context.tsx::ApiProviderProps",
+      "kind": "interface",
+      "line": 15,
+      "name": "ApiProviderProps",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/context.tsx",
+      "in_edges": 0,
+      "key": "src/api/context.tsx::useApiClient",
+      "kind": "function",
+      "line": 29,
+      "name": "useApiClient",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/errors.ts",
+      "in_edges": 7,
+      "key": "src/api/errors.ts::ApiError",
+      "kind": "interface",
+      "line": 29,
+      "name": "ApiError",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/errors.ts",
+      "in_edges": 2,
+      "key": "src/api/errors.ts::ApiErrorCause",
+      "kind": "type_alias",
+      "line": 19,
+      "name": "ApiErrorCause",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/errors.ts",
+      "in_edges": 2,
+      "key": "src/api/errors.ts::ApiErrorPhase",
+      "kind": "type_alias",
+      "line": 11,
+      "name": "ApiErrorPhase",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/errors.ts",
+      "in_edges": 7,
+      "key": "src/api/errors.ts::Result",
+      "kind": "type_alias",
+      "line": 41,
+      "name": "Result",
+      "out_edges": 1
+    },
+    {
+      "column": 14,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/errors.ts",
+      "in_edges": 0,
+      "key": "src/api/errors.ts::err",
+      "kind": "function",
+      "line": 48,
+      "name": "err",
+      "out_edges": 4
+    },
+    {
+      "column": 14,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/errors.ts",
+      "in_edges": 0,
+      "key": "src/api/errors.ts::ok",
+      "kind": "function",
+      "line": 46,
+      "name": "ok",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::MockApiClient",
+      "kind": "class",
+      "line": 136,
+      "name": "MockApiClient",
+      "out_edges": 8
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::RunningTaskScript",
+      "kind": "interface",
+      "line": 53,
+      "name": "RunningTaskScript",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 2,
+      "key": "src/api/types.ts::DashboardSummary",
+      "kind": "interface",
+      "line": 134,
+      "name": "DashboardSummary",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 1,
+      "key": "src/api/types.ts::InboundSummary",
+      "kind": "interface",
+      "line": 98,
+      "name": "InboundSummary",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 2,
+      "key": "src/api/types.ts::NodeDetail",
+      "kind": "interface",
+      "line": 91,
+      "name": "NodeDetail",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 1,
+      "key": "src/api/types.ts::NodeHealth",
+      "kind": "type_alias",
+      "line": 71,
+      "name": "NodeHealth",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 3,
+      "key": "src/api/types.ts::NodeSummary",
+      "kind": "interface",
+      "line": 73,
+      "name": "NodeSummary",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 1,
+      "key": "src/api/types.ts::OutboundSummary",
+      "kind": "interface",
+      "line": 109,
+      "name": "OutboundSummary",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 7,
+      "key": "src/api/types.ts::Task",
+      "kind": "interface",
+      "line": 56,
+      "name": "Task",
+      "out_edges": 4
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 1,
+      "key": "src/api/types.ts::TaskKind",
+      "kind": "type_alias",
+      "line": 37,
+      "name": "TaskKind",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 4,
+      "key": "src/api/types.ts::TaskLogEntry",
+      "kind": "interface",
+      "line": 47,
+      "name": "TaskLogEntry",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 1,
+      "key": "src/api/types.ts::TaskPhase",
+      "kind": "interface",
+      "line": 22,
+      "name": "TaskPhase",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 1,
+      "key": "src/api/types.ts::TaskPhaseStatus",
+      "kind": "type_alias",
+      "line": 15,
+      "name": "TaskPhaseStatus",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 1,
+      "key": "src/api/types.ts::TaskState",
+      "kind": "type_alias",
+      "line": 45,
+      "name": "TaskState",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/api/types.ts",
+      "in_edges": 2,
+      "key": "src/api/types.ts::XrayConfigSnapshot",
+      "kind": "interface",
+      "line": 120,
+      "name": "XrayConfigSnapshot",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Common.tsx",
+      "in_edges": 0,
+      "key": "src/components/Common.tsx::EmptyState",
+      "kind": "function",
+      "line": 14,
+      "name": "EmptyState",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Common.tsx",
+      "in_edges": 0,
+      "key": "src/components/Common.tsx::PageHeader",
+      "kind": "function",
+      "line": 18,
+      "name": "PageHeader",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Common.tsx",
+      "in_edges": 0,
+      "key": "src/components/Common.tsx::Pill",
+      "kind": "function",
+      "line": 38,
+      "name": "Pill",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Common.tsx",
+      "in_edges": 0,
+      "key": "src/components/Common.tsx::Spinner",
+      "kind": "function",
+      "line": 5,
+      "name": "Spinner",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Errors.tsx",
+      "in_edges": 0,
+      "key": "src/components/Errors.tsx::ErrorBlock",
+      "kind": "function",
+      "line": 36,
+      "name": "ErrorBlock",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Errors.tsx",
+      "in_edges": 1,
+      "key": "src/components/Errors.tsx::ErrorBlockProps",
+      "kind": "interface",
+      "line": 30,
+      "name": "ErrorBlockProps",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Errors.tsx",
+      "in_edges": 0,
+      "key": "src/components/Errors.tsx::ErrorList",
+      "kind": "function",
+      "line": 62,
+      "name": "ErrorList",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Errors.tsx",
+      "in_edges": 1,
+      "key": "src/components/Errors.tsx::ErrorListProps",
+      "kind": "interface",
+      "line": 57,
+      "name": "ErrorListProps",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Logs.tsx",
+      "in_edges": 0,
+      "key": "src/components/Logs.tsx::Logs",
+      "kind": "function",
+      "line": 22,
+      "name": "Logs",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/Logs.tsx",
+      "in_edges": 1,
+      "key": "src/components/Logs.tsx::LogsProps",
+      "kind": "interface",
+      "line": 15,
+      "name": "LogsProps",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/TaskCard.tsx",
+      "in_edges": 0,
+      "key": "src/components/TaskCard.tsx::TaskCard",
+      "kind": "function",
+      "line": 32,
+      "name": "TaskCard",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/TaskCard.tsx",
+      "in_edges": 1,
+      "key": "src/components/TaskCard.tsx::TaskCardProps",
+      "kind": "interface",
+      "line": 26,
+      "name": "TaskCardProps",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/TaskPhases.tsx",
+      "in_edges": 0,
+      "key": "src/components/TaskPhases.tsx::TaskPhases",
+      "kind": "function",
+      "line": 44,
+      "name": "TaskPhases",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/components/TaskPhases.tsx",
+      "in_edges": 1,
+      "key": "src/components/TaskPhases.tsx::TaskPhasesProps",
+      "kind": "interface",
+      "line": 40,
+      "name": "TaskPhasesProps",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::useDashboardSummary",
+      "kind": "function",
+      "line": 16,
+      "name": "useDashboardSummary",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::useNode",
+      "kind": "function",
+      "line": 26,
+      "name": "useNode",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::useNodes",
+      "kind": "function",
+      "line": 21,
+      "name": "useNodes",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::useTasks",
+      "kind": "function",
+      "line": 52,
+      "name": "useTasks",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::useXrayConfig",
+      "kind": "function",
+      "line": 40,
+      "name": "useXrayConfig",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useAsync.ts",
+      "in_edges": 1,
+      "key": "src/hooks/useAsync.ts::AsyncFetcher",
+      "kind": "type_alias",
+      "line": 17,
+      "name": "AsyncFetcher",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useAsync.ts",
+      "in_edges": 1,
+      "key": "src/hooks/useAsync.ts::AsyncState",
+      "kind": "interface",
+      "line": 11,
+      "name": "AsyncState",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useAsync.ts",
+      "in_edges": 0,
+      "key": "src/hooks/useAsync.ts::useAsync",
+      "kind": "function",
+      "line": 24,
+      "name": "useAsync",
+      "out_edges": 3
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useWatchTask.ts",
+      "in_edges": 1,
+      "key": "src/hooks/useWatchTask.ts::WatchTaskState",
+      "kind": "interface",
+      "line": 10,
+      "name": "WatchTaskState",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/hooks/useWatchTask.ts",
+      "in_edges": 0,
+      "key": "src/hooks/useWatchTask.ts::useWatchTask",
+      "kind": "function",
+      "line": 16,
+      "name": "useWatchTask",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/pages/DashboardPage.tsx",
+      "in_edges": 0,
+      "key": "src/pages/DashboardPage.tsx::DashboardPage",
+      "kind": "function",
+      "line": 20,
+      "name": "DashboardPage",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/pages/NodesPage.tsx",
+      "in_edges": 0,
+      "key": "src/pages/NodesPage.tsx::NodesPage",
+      "kind": "function",
+      "line": 17,
+      "name": "NodesPage",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/pages/NotFoundPage.tsx",
+      "in_edges": 0,
+      "key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+      "kind": "function",
+      "line": 8,
+      "name": "NotFoundPage",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/pages/PlaceholderPage.tsx",
+      "in_edges": 0,
+      "key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "kind": "function",
+      "line": 15,
+      "name": "PlaceholderPage",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/pages/PlaceholderPage.tsx",
+      "in_edges": 1,
+      "key": "src/pages/PlaceholderPage.tsx::PlaceholderPageProps",
+      "kind": "interface",
+      "line": 9,
+      "name": "PlaceholderPageProps",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "default_export": false,
+      "exported": true,
+      "file": "src/pages/XrayPage.tsx",
+      "in_edges": 0,
+      "key": "src/pages/XrayPage.tsx::XrayPage",
+      "kind": "function",
+      "line": 20,
+      "name": "XrayPage",
+      "out_edges": 0
+    }
+  ],
+  "diagnostics": [],
+  "dynamic_facts": [
+    {
+      "column": 66,
+      "detail": "type-position import()",
+      "file": "src/api/ApiClient.ts",
+      "kind": "import_type",
+      "line": 57
+    }
+  ],
+  "edges": [
+    {
+      "from_key": "src/api/ApiClient.ts::ApiClient",
+      "occurrences": [
+        {
+          "column": 35,
+          "file": "src/api/ApiClient.ts",
+          "line": 49
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/ApiClient.ts::TaskObserver"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::ApiClient",
+      "occurrences": [
+        {
+          "column": 34,
+          "file": "src/api/ApiClient.ts",
+          "line": 38
+        },
+        {
+          "column": 24,
+          "file": "src/api/ApiClient.ts",
+          "line": 41
+        },
+        {
+          "column": 32,
+          "file": "src/api/ApiClient.ts",
+          "line": 42
+        },
+        {
+          "column": 42,
+          "file": "src/api/ApiClient.ts",
+          "line": 43
+        },
+        {
+          "column": 24,
+          "file": "src/api/ApiClient.ts",
+          "line": 46
+        },
+        {
+          "column": 32,
+          "file": "src/api/ApiClient.ts",
+          "line": 47
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/errors.ts::Result"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::ApiClient",
+      "occurrences": [
+        {
+          "column": 41,
+          "file": "src/api/ApiClient.ts",
+          "line": 38
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::DashboardSummary"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::ApiClient",
+      "occurrences": [
+        {
+          "column": 39,
+          "file": "src/api/ApiClient.ts",
+          "line": 42
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::NodeDetail"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::ApiClient",
+      "occurrences": [
+        {
+          "column": 31,
+          "file": "src/api/ApiClient.ts",
+          "line": 41
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::NodeSummary"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::ApiClient",
+      "occurrences": [
+        {
+          "column": 31,
+          "file": "src/api/ApiClient.ts",
+          "line": 46
+        },
+        {
+          "column": 39,
+          "file": "src/api/ApiClient.ts",
+          "line": 47
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::Task"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::ApiClient",
+      "occurrences": [
+        {
+          "column": 49,
+          "file": "src/api/ApiClient.ts",
+          "line": 43
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::XrayConfigSnapshot"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::TaskObserver",
+      "occurrences": [
+        {
+          "column": 18,
+          "file": "src/api/ApiClient.ts",
+          "line": 29
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/types.ts::Task"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::TaskObserver",
+      "occurrences": [
+        {
+          "column": 19,
+          "file": "src/api/ApiClient.ts",
+          "line": 31
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/types.ts::TaskLogEntry"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::isErr",
+      "occurrences": [
+        {
+          "column": 85,
+          "file": "src/api/ApiClient.ts",
+          "line": 57
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/errors.ts::ApiError"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::isErr",
+      "occurrences": [
+        {
+          "column": 29,
+          "file": "src/api/ApiClient.ts",
+          "line": 57
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/errors.ts::Result"
+    },
+    {
+      "from_key": "src/api/ApiClient.ts::isOk",
+      "occurrences": [
+        {
+          "column": 28,
+          "file": "src/api/ApiClient.ts",
+          "line": 56
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/errors.ts::Result"
+    },
+    {
+      "from_key": "src/api/context.tsx::ApiProvider",
+      "occurrences": [
+        {
+          "column": 67,
+          "file": "src/api/context.tsx",
+          "line": 24
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/context.tsx::ApiProviderProps"
+    },
+    {
+      "from_key": "src/api/context.tsx::ApiProviderProps",
+      "occurrences": [
+        {
+          "column": 12,
+          "file": "src/api/context.tsx",
+          "line": 21
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/ApiClient.ts::ApiClient"
+    },
+    {
+      "from_key": "src/api/context.tsx::useApiClient",
+      "occurrences": [
+        {
+          "column": 33,
+          "file": "src/api/context.tsx",
+          "line": 29
+        }
+      ],
+      "role": "result",
+      "to_key": "src/api/ApiClient.ts::ApiClient"
+    },
+    {
+      "from_key": "src/api/errors.ts::ApiError",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/api/errors.ts",
+          "line": 31
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/errors.ts::ApiErrorCause"
+    },
+    {
+      "from_key": "src/api/errors.ts::ApiError",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/api/errors.ts",
+          "line": 30
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/errors.ts::ApiErrorPhase"
+    },
+    {
+      "from_key": "src/api/errors.ts::Result",
+      "occurrences": [
+        {
+          "column": 25,
+          "file": "src/api/errors.ts",
+          "line": 43
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/errors.ts::ApiError"
+    },
+    {
+      "from_key": "src/api/errors.ts::err",
+      "occurrences": [
+        {
+          "column": 16,
+          "file": "src/api/errors.ts",
+          "line": 52
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/errors.ts::ApiError"
+    },
+    {
+      "from_key": "src/api/errors.ts::err",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/api/errors.ts",
+          "line": 50
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/errors.ts::ApiErrorCause"
+    },
+    {
+      "from_key": "src/api/errors.ts::err",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/api/errors.ts",
+          "line": 49
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/errors.ts::ApiErrorPhase"
+    },
+    {
+      "from_key": "src/api/errors.ts::err",
+      "occurrences": [
+        {
+          "column": 4,
+          "file": "src/api/errors.ts",
+          "line": 53
+        }
+      ],
+      "role": "result",
+      "to_key": "src/api/errors.ts::Result"
+    },
+    {
+      "from_key": "src/api/errors.ts::ok",
+      "occurrences": [
+        {
+          "column": 34,
+          "file": "src/api/errors.ts",
+          "line": 46
+        }
+      ],
+      "role": "result",
+      "to_key": "src/api/errors.ts::Result"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::MockApiClient",
+      "occurrences": [
+        {
+          "column": 32,
+          "file": "src/api/mockApiClient.ts",
+          "line": 136
+        }
+      ],
+      "role": "implements",
+      "to_key": "src/api/ApiClient.ts::ApiClient"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::MockApiClient",
+      "occurrences": [
+        {
+          "column": 35,
+          "file": "src/api/mockApiClient.ts",
+          "line": 194
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/ApiClient.ts::TaskObserver"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::MockApiClient",
+      "occurrences": [
+        {
+          "column": 40,
+          "file": "src/api/mockApiClient.ts",
+          "line": 145
+        },
+        {
+          "column": 30,
+          "file": "src/api/mockApiClient.ts",
+          "line": 158
+        },
+        {
+          "column": 38,
+          "file": "src/api/mockApiClient.ts",
+          "line": 163
+        },
+        {
+          "column": 48,
+          "file": "src/api/mockApiClient.ts",
+          "line": 170
+        },
+        {
+          "column": 30,
+          "file": "src/api/mockApiClient.ts",
+          "line": 177
+        },
+        {
+          "column": 38,
+          "file": "src/api/mockApiClient.ts",
+          "line": 182
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/errors.ts::Result"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::MockApiClient",
+      "occurrences": [
+        {
+          "column": 47,
+          "file": "src/api/mockApiClient.ts",
+          "line": 145
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::DashboardSummary"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::MockApiClient",
+      "occurrences": [
+        {
+          "column": 45,
+          "file": "src/api/mockApiClient.ts",
+          "line": 163
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::NodeDetail"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::MockApiClient",
+      "occurrences": [
+        {
+          "column": 37,
+          "file": "src/api/mockApiClient.ts",
+          "line": 158
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::NodeSummary"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::MockApiClient",
+      "occurrences": [
+        {
+          "column": 30,
+          "file": "src/api/mockApiClient.ts",
+          "line": 140
+        },
+        {
+          "column": 37,
+          "file": "src/api/mockApiClient.ts",
+          "line": 177
+        },
+        {
+          "column": 45,
+          "file": "src/api/mockApiClient.ts",
+          "line": 182
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::Task"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::MockApiClient",
+      "occurrences": [
+        {
+          "column": 55,
+          "file": "src/api/mockApiClient.ts",
+          "line": 170
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/types.ts::XrayConfigSnapshot"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::RunningTaskScript",
+      "occurrences": [
+        {
+          "column": 9,
+          "file": "src/api/mockApiClient.ts",
+          "line": 55
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::Task"
+    },
+    {
+      "from_key": "src/api/mockApiClient.ts::RunningTaskScript",
+      "occurrences": [
+        {
+          "column": 17,
+          "file": "src/api/mockApiClient.ts",
+          "line": 57
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::TaskLogEntry"
+    },
+    {
+      "from_key": "src/api/types.ts::NodeDetail",
+      "occurrences": [
+        {
+          "column": 37,
+          "file": "src/api/types.ts",
+          "line": 91
+        }
+      ],
+      "role": "extends",
+      "to_key": "src/api/types.ts::NodeSummary"
+    },
+    {
+      "from_key": "src/api/types.ts::NodeSummary",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/api/types.ts",
+          "line": 80
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::NodeHealth"
+    },
+    {
+      "from_key": "src/api/types.ts::Task",
+      "occurrences": [
+        {
+          "column": 9,
+          "file": "src/api/types.ts",
+          "line": 58
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::TaskKind"
+    },
+    {
+      "from_key": "src/api/types.ts::Task",
+      "occurrences": [
+        {
+          "column": 9,
+          "file": "src/api/types.ts",
+          "line": 67
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::TaskLogEntry"
+    },
+    {
+      "from_key": "src/api/types.ts::Task",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/api/types.ts",
+          "line": 62
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::TaskPhase"
+    },
+    {
+      "from_key": "src/api/types.ts::Task",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/api/types.ts",
+          "line": 61
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::TaskState"
+    },
+    {
+      "from_key": "src/api/types.ts::TaskPhase",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/api/types.ts",
+          "line": 27
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::TaskPhaseStatus"
+    },
+    {
+      "from_key": "src/api/types.ts::XrayConfigSnapshot",
+      "occurrences": [
+        {
+          "column": 13,
+          "file": "src/api/types.ts",
+          "line": 123
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::InboundSummary"
+    },
+    {
+      "from_key": "src/api/types.ts::XrayConfigSnapshot",
+      "occurrences": [
+        {
+          "column": 14,
+          "file": "src/api/types.ts",
+          "line": 124
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::OutboundSummary"
+    },
+    {
+      "from_key": "src/components/Errors.tsx::ErrorBlock",
+      "occurrences": [
+        {
+          "column": 46,
+          "file": "src/components/Errors.tsx",
+          "line": 36
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/components/Errors.tsx::ErrorBlockProps"
+    },
+    {
+      "from_key": "src/components/Errors.tsx::ErrorBlockProps",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/components/Errors.tsx",
+          "line": 31
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/errors.ts::ApiError"
+    },
+    {
+      "from_key": "src/components/Errors.tsx::ErrorList",
+      "occurrences": [
+        {
+          "column": 46,
+          "file": "src/components/Errors.tsx",
+          "line": 62
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/components/Errors.tsx::ErrorListProps"
+    },
+    {
+      "from_key": "src/components/Errors.tsx::ErrorListProps",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/components/Errors.tsx",
+          "line": 58
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/errors.ts::ApiError"
+    },
+    {
+      "from_key": "src/components/Logs.tsx::Logs",
+      "occurrences": [
+        {
+          "column": 71,
+          "file": "src/components/Logs.tsx",
+          "line": 22
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/components/Logs.tsx::LogsProps"
+    },
+    {
+      "from_key": "src/components/Logs.tsx::LogsProps",
+      "occurrences": [
+        {
+          "column": 9,
+          "file": "src/components/Logs.tsx",
+          "line": 16
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::TaskLogEntry"
+    },
+    {
+      "from_key": "src/components/TaskCard.tsx::TaskCard",
+      "occurrences": [
+        {
+          "column": 54,
+          "file": "src/components/TaskCard.tsx",
+          "line": 32
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/components/TaskCard.tsx::TaskCardProps"
+    },
+    {
+      "from_key": "src/components/TaskCard.tsx::TaskCardProps",
+      "occurrences": [
+        {
+          "column": 9,
+          "file": "src/components/TaskCard.tsx",
+          "line": 27
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::Task"
+    },
+    {
+      "from_key": "src/components/TaskPhases.tsx::TaskPhases",
+      "occurrences": [
+        {
+          "column": 38,
+          "file": "src/components/TaskPhases.tsx",
+          "line": 44
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/components/TaskPhases.tsx::TaskPhasesProps"
+    },
+    {
+      "from_key": "src/components/TaskPhases.tsx::TaskPhasesProps",
+      "occurrences": [
+        {
+          "column": 9,
+          "file": "src/components/TaskPhases.tsx",
+          "line": 41
+        }
+      ],
+      "role": "field",
+      "to_key": "src/api/types.ts::Task"
+    },
+    {
+      "from_key": "src/hooks/useAsync.ts::AsyncFetcher",
+      "occurrences": [
+        {
+          "column": 40,
+          "file": "src/hooks/useAsync.ts",
+          "line": 17
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/ApiClient.ts::ApiClient"
+    },
+    {
+      "from_key": "src/hooks/useAsync.ts::AsyncFetcher",
+      "occurrences": [
+        {
+          "column": 62,
+          "file": "src/hooks/useAsync.ts",
+          "line": 17
+        }
+      ],
+      "role": "generic_argument",
+      "to_key": "src/api/errors.ts::Result"
+    },
+    {
+      "from_key": "src/hooks/useAsync.ts::AsyncState",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/hooks/useAsync.ts",
+          "line": 13
+        }
+      ],
+      "role": "union",
+      "to_key": "src/api/errors.ts::ApiError"
+    },
+    {
+      "from_key": "src/hooks/useAsync.ts::useAsync",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/hooks/useAsync.ts",
+          "line": 25
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/api/ApiClient.ts::ApiClient"
+    },
+    {
+      "from_key": "src/hooks/useAsync.ts::useAsync",
+      "occurrences": [
+        {
+          "column": 12,
+          "file": "src/hooks/useAsync.ts",
+          "line": 26
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/hooks/useAsync.ts::AsyncFetcher"
+    },
+    {
+      "from_key": "src/hooks/useAsync.ts::useAsync",
+      "occurrences": [
+        {
+          "column": 4,
+          "file": "src/hooks/useAsync.ts",
+          "line": 28
+        }
+      ],
+      "role": "result",
+      "to_key": "src/hooks/useAsync.ts::AsyncState"
+    },
+    {
+      "from_key": "src/hooks/useWatchTask.ts::WatchTaskState",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/hooks/useWatchTask.ts",
+          "line": 12
+        }
+      ],
+      "role": "union",
+      "to_key": "src/api/errors.ts::ApiError"
+    },
+    {
+      "from_key": "src/hooks/useWatchTask.ts::WatchTaskState",
+      "occurrences": [
+        {
+          "column": 9,
+          "file": "src/hooks/useWatchTask.ts",
+          "line": 13
+        }
+      ],
+      "role": "union",
+      "to_key": "src/api/types.ts::Task"
+    },
+    {
+      "from_key": "src/hooks/useWatchTask.ts::useWatchTask",
+      "occurrences": [
+        {
+          "column": 59,
+          "file": "src/hooks/useWatchTask.ts",
+          "line": 16
+        }
+      ],
+      "role": "result",
+      "to_key": "src/hooks/useWatchTask.ts::WatchTaskState"
+    },
+    {
+      "from_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "occurrences": [
+        {
+          "column": 50,
+          "file": "src/pages/PlaceholderPage.tsx",
+          "line": 15
+        }
+      ],
+      "role": "parameter",
+      "to_key": "src/pages/PlaceholderPage.tsx::PlaceholderPageProps"
+    }
+  ],
+  "external_references": [
+    {
+      "column": 9,
+      "file": "src/hooks/useAsync.ts",
+      "line": 27,
+      "module": "@types/react",
+      "name": "DependencyList",
+      "role": "parameter"
+    },
+    {
+      "column": 13,
+      "file": "src/api/context.tsx",
+      "line": 16,
+      "module": "@types/react",
+      "name": "ReactNode",
+      "role": "field"
+    },
+    {
+      "column": 60,
+      "file": "src/components/Common.tsx",
+      "line": 14,
+      "module": "@types/react",
+      "name": "ReactNode",
+      "role": "field"
+    },
+    {
+      "column": 19,
+      "file": "src/components/Common.tsx",
+      "line": 25,
+      "module": "@types/react",
+      "name": "ReactNode",
+      "role": "field"
+    },
+    {
+      "column": 19,
+      "file": "src/components/Common.tsx",
+      "line": 43,
+      "module": "@types/react",
+      "name": "ReactNode",
+      "role": "field"
+    },
+    {
+      "column": 18,
+      "file": "src/api/mockApiClient.ts",
+      "line": 140,
+      "module": "typescript:lib",
+      "name": "Map",
+      "role": "field"
+    },
+    {
+      "column": 11,
+      "file": "src/api/errors.ts",
+      "line": 52,
+      "module": "typescript:lib",
+      "name": "Pick",
+      "role": "parameter"
+    },
+    {
+      "column": 26,
+      "file": "src/api/ApiClient.ts",
+      "line": 38,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 16,
+      "file": "src/api/ApiClient.ts",
+      "line": 41,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 24,
+      "file": "src/api/ApiClient.ts",
+      "line": 42,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 34,
+      "file": "src/api/ApiClient.ts",
+      "line": 43,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 16,
+      "file": "src/api/ApiClient.ts",
+      "line": 46,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 24,
+      "file": "src/api/ApiClient.ts",
+      "line": 47,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 32,
+      "file": "src/api/mockApiClient.ts",
+      "line": 145,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 22,
+      "file": "src/api/mockApiClient.ts",
+      "line": 158,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 30,
+      "file": "src/api/mockApiClient.ts",
+      "line": 163,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 40,
+      "file": "src/api/mockApiClient.ts",
+      "line": 170,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 22,
+      "file": "src/api/mockApiClient.ts",
+      "line": 177,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 30,
+      "file": "src/api/mockApiClient.ts",
+      "line": 182,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 40,
+      "file": "src/api/mockApiClient.ts",
+      "line": 246,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    },
+    {
+      "column": 54,
+      "file": "src/hooks/useAsync.ts",
+      "line": 17,
+      "module": "typescript:lib",
+      "name": "Promise",
+      "role": "result"
+    }
+  ],
+  "meta": {
+    "artifact_kind": "typescript-named-type-dependency-graph",
+    "counts": {
+      "declarations": 60,
+      "declarations_by_kind": {
+        "class": 1,
+        "function": 29,
+        "interface": 22,
+        "type_alias": 8
+      },
+      "diagnostics": 0,
+      "dynamic_facts": 1,
+      "edge_occurrences": 75,
+      "edges": 62,
+      "edges_by_role": {
+        "alias_target": 0,
+        "extends": 1,
+        "field": 20,
+        "generic_argument": 14,
+        "implements": 1,
+        "intersection": 0,
+        "parameter": 18,
+        "result": 5,
+        "union": 3
+      },
+      "external_references": 21,
+      "external_references_by_module": {
+        "@types/react": 5,
+        "typescript:lib": 16
+      },
+      "forward_total": 62,
+      "reconciled": true,
+      "reverse_total": 62,
+      "unclassified_type_references": 0,
+      "unresolved_references": 0
+    },
+    "exclusions": "function/method BODIES (locals, call-site type arguments, casts); non-exported function declarations; type parameters; external types recorded separately; web/vite.config.ts (tsconfig.node scope, outside web/src inputs)",
+    "input_counts": {
+      "package_json": 2,
+      "src_ts": 11,
+      "src_tsx": 14,
+      "total_inputs": 30,
+      "tsconfig_json": 3
+    },
+    "input_files": [
+      {
+        "path": "package-lock.json",
+        "sha256": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88"
+      },
+      {
+        "path": "package.json",
+        "sha256": "fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6"
+      },
+      {
+        "path": "src/App.tsx",
+        "sha256": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a"
+      },
+      {
+        "path": "src/AppShell.tsx",
+        "sha256": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af"
+      },
+      {
+        "path": "src/api/ApiClient.ts",
+        "sha256": "8fba3381549d0c9d08e7c61cec4d91079da889ffaf56272ff2e26827d2a2efe2"
+      },
+      {
+        "path": "src/api/context.tsx",
+        "sha256": "dc7828bac8436e1cc5908616f0075053e0d6923812f55bda407b710cae0a8d8c"
+      },
+      {
+        "path": "src/api/errors.ts",
+        "sha256": "0c5a4ff7036683e412a80f8294962748e8102263ec9488fcbe28944878a3578e"
+      },
+      {
+        "path": "src/api/index.ts",
+        "sha256": "59a2462f4de983af094f17f0554d74a97989ff9bab413cc0e1db986d1abe6f45"
+      },
+      {
+        "path": "src/api/mockApiClient.ts",
+        "sha256": "cc74e76e4dd552101127f7a882231e8c970db870338111a2a46349f3193b7c96"
+      },
+      {
+        "path": "src/api/mockData.ts",
+        "sha256": "60ba2ea56af3adfa13683c1644d11ec00c65bd287d6232aa4f8c869110998c91"
+      },
+      {
+        "path": "src/api/types.ts",
+        "sha256": "d475a0e747f5c6e3f199d7550158e2687f87ac559209bc0bf0e874f33e5ee830"
+      },
+      {
+        "path": "src/components/Common.tsx",
+        "sha256": "6d55c6f46e8032aa549ac3e06b49cc2c1269aa5a45b5b4504a04e8bfb503b7e1"
+      },
+      {
+        "path": "src/components/Errors.tsx",
+        "sha256": "2b1df91cbcd6a944e1f7ae4ea5c7f30b712b4b805758fadd2f47e247c3823db8"
+      },
+      {
+        "path": "src/components/Logs.tsx",
+        "sha256": "587c3475dc7c8f7be132da8ab38a4490b1af684322d85a24354205269c0611c4"
+      },
+      {
+        "path": "src/components/TaskCard.tsx",
+        "sha256": "7c80a8715c9677e3275c9f9cb22b2e61c07842615953edb1ab2bf4fca9c2ed71"
+      },
+      {
+        "path": "src/components/TaskPhases.tsx",
+        "sha256": "7602e5b1041998bbc0aa1d4e4b1444d623b2b7bada445396d4c0fe40552c6d02"
+      },
+      {
+        "path": "src/components/index.ts",
+        "sha256": "7a1f2421ab47d1915bab1c941728bd36595cc8fae65ac6f75dd6a50987490297"
+      },
+      {
+        "path": "src/hooks/useApiData.ts",
+        "sha256": "61a6c81dd13d1178b75f070b8e97dd9789714ab4a68130c3c1035ab23fc2c742"
+      },
+      {
+        "path": "src/hooks/useAsync.ts",
+        "sha256": "8736c64aec0000fca165e5b916a989fdd1e26f4ed2e7d85294be99672c4ee86f"
+      },
+      {
+        "path": "src/hooks/useWatchTask.ts",
+        "sha256": "4c9f131c14d12ed4c9f04e3bd03a9afc63884b2ee8a7bb8dc2bb65fb94934ac4"
+      },
+      {
+        "path": "src/main.tsx",
+        "sha256": "740033ebc1d9ef2ff958a2c0cfdb314b824020526e243c8e8b021e344c907c7d"
+      },
+      {
+        "path": "src/pages/DashboardPage.tsx",
+        "sha256": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199"
+      },
+      {
+        "path": "src/pages/NodesPage.tsx",
+        "sha256": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab"
+      },
+      {
+        "path": "src/pages/NotFoundPage.tsx",
+        "sha256": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042"
+      },
+      {
+        "path": "src/pages/PlaceholderPage.tsx",
+        "sha256": "827923128241356e2e77f8721f42baf67003dcad0d94a79405cde810e5aecf9a"
+      },
+      {
+        "path": "src/pages/XrayPage.tsx",
+        "sha256": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad"
+      },
+      {
+        "path": "src/pages/index.ts",
+        "sha256": "3880e045f742e7807393a4da30d2b090f709e04fc2d97ddb452f3681ddfc61bb"
+      },
+      {
+        "path": "tsconfig.app.json",
+        "sha256": "acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16"
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+      },
+      {
+        "path": "tsconfig.node.json",
+        "sha256": "4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d"
+      }
+    ],
+    "input_sha256": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+    "node_model": "module-top-level named type declarations under web/src (interface/type_alias/class/enum, exported or not) + exported function signatures (exported function declarations and exported const function expressions); declaration bodies limited to signature-level type positions (members/heritage/alias RHS/params/return)",
+    "program_source_files": 25,
+    "resolution_model": "ts.createProgram from web/tsconfig.app.json with the compiler pinned by web/package-lock.json; references resolved via TypeChecker getSymbolAtLocation -> getAliasedSymbol to canonical declaration symbols matched by SYMBOL OBJECT IDENTITY against enumerated declaration symbols; never name/text matching",
+    "role_model": "nearest role-bearing syntactic ancestor: alias_target|extends|implements|union|intersection|generic_argument|field|parameter|result; array/tuple/paren/type-operator/indexed-access/conditional containers are transparent; union/intersection members take the union/intersection role over the enclosing container role; references with no contract role are recorded unclassified, never guessed",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "syntax_facts": {
+      "conditional_types": 0,
+      "import_types": 1,
+      "keyof_operators": 0,
+      "mapped_types": 0,
+      "template_literal_types": 0,
+      "type_parameter_refs": 10,
+      "typeof_queries": 0
+    },
+    "task_id": "ZSB-E12",
+    "tsconfig_used": "web/tsconfig.app.json",
+    "typescript_version": "5.6.3"
+  },
+  "unclassified_type_references": [],
+  "unresolved_references": []
+}
