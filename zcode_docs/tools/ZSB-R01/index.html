@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZSB-R01 offline catalog browser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ZSB-R01 offline catalog browser</h1>
+  <p class="tagline">Static, serverless view of the accepted ZSB-A01..ZSB-A04 mailbox artifacts.
+  All data is embedded locally; no network calls, no external assets, opens directly over file://.</p>
+  <div id="status-chips" class="chips"></div>
+</header>
+
+<nav id="tabs" class="tabs" role="tablist">
+  <button id="tab-functions" class="tab active" role="tab">Functions (A01)</button>
+  <button id="tab-edges" class="tab" role="tab">Call edges (A02)</button>
+  <button id="tab-projections" class="tab" role="tab">PM projections (A03)</button>
+  <button id="tab-deltas" class="tab" role="tab">Deltas (A04)</button>
+  <button id="tab-provenance" class="tab" role="tab">Provenance</button>
+</nav>
+
+<main>
+  <section id="panel-provenance" class="panel" hidden>
+    <h2>Provenance</h2>
+    <div id="provenance-body"></div>
+  </section>
+
+  <section id="panel-functions" class="panel">
+    <h2>ZSB-A01 function inventory</h2>
+    <div class="bar">
+      <label for="fn-search">Search</label>
+      <input id="fn-search" type="search" placeholder="function id, name, module, PM, kind (e.g. C00-F01)" autocomplete="off">
+      <span id="fn-count" class="count"></span>
+    </div>
+    <div id="fn-unavailable" class="unavailable" hidden></div>
+    <div id="fn-body"></div>
+  </section>
+
+  <section id="panel-edges" class="panel" hidden>
+    <h2>ZSB-A02 call edges</h2>
+    <div class="bar">
+      <label for="edge-search">Search</label>
+      <input id="edge-search" type="search" placeholder="caller or callee id / substring (e.g. C00-F02)" autocomplete="off">
+      <span id="edge-count" class="count"></span>
+    </div>
+    <div id="edge-lookup" class="lookup"></div>
+    <div id="edge-unavailable" class="unavailable" hidden></div>
+    <h3>Callers to callees (unique pairs)</h3>
+    <div id="edge-body"></div>
+    <h3>Cross-PM edges (as delivered by ZSB-A02)</h3>
+    <div id="crosspm-body"></div>
+  </section>
+
+  <section id="panel-projections" class="panel" hidden>
+    <h2>ZSB-A03 PM projections</h2>
+    <div class="bar">
+      <label for="proj-search">Search</label>
+      <input id="proj-search" type="search" placeholder="PM id, module id or path (e.g. PM00, C01, cmd/xnode)" autocomplete="off">
+      <span id="proj-count" class="count"></span>
+    </div>
+    <div id="proj-unavailable" class="unavailable" hidden></div>
+    <div id="proj-body"></div>
+  </section>
+
+  <section id="panel-deltas" class="panel" hidden>
+    <h2>ZSB-A04 source/catalog deltas</h2>
+    <div class="bar">
+      <label for="delta-search">Search</label>
+      <input id="delta-search" type="search" placeholder="function id (e.g. C00-F01)" autocomplete="off">
+      <span id="delta-count" class="count"></span>
+    </div>
+    <div id="delta-unavailable" class="unavailable" hidden></div>
+    <div id="delta-summary"></div>
+    <h3>Module delta (key: module_id)</h3>
+    <div id="delta-modules"></div>
+    <h3>Edge delta (key: caller_function, callee_function)</h3>
+    <div id="delta-edges"></div>
+    <h3>Function field differences (key: function_id)</h3>
+    <div id="delta-functions"></div>
+  </section>
+</main>
+
+<footer>
+  <p id="footer-note"></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
