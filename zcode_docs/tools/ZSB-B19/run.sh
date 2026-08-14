@@ -8,13 +8,26 @@
 # modified. Only environment-independent module fields are recorded, so reruns
 # are byte-identical.
 #
+# Provenance is bound to the scanned tree: <repo-root> must be a clean git
+# checkout whose HEAD is exactly the frozen source base below. The generator
+# verifies HEAD and the working tree before generating anything and fails hard
+# on mismatch or missing provenance, so the recorded source_base is always the
+# commit that was actually scanned.
+#
 # Usage: ./run.sh <repo-root> <artifacts-dir>
-#   repo-root     repository root containing go.mod (read-only, source base f6f51dc)
+#   repo-root     clean checkout of f6f51dc66ed19dd08b32d64231741a7752e895d3
+#                 containing go.mod (read-only, verified before generation)
 #   artifacts-dir output directory (default: ../artifacts/ZSB-B19)
 set -euo pipefail
 
-REPO_ROOT="${1:-/work/xui}"
 SOURCE_BASE="f6f51dc66ed19dd08b32d64231741a7752e895d3"
+
+if [ $# -lt 1 ] || [ -z "${1:-}" ]; then
+	echo "usage: $0 <repo-root> [artifacts-dir]" >&2
+	echo "  repo-root: clean checkout of $SOURCE_BASE (HEAD verified before generation)" >&2
+	exit 2
+fi
+REPO_ROOT="$1"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ARTIFACTS="${2:-$(cd "$SCRIPT_DIR/../../artifacts/ZSB-B19" && pwd)}"

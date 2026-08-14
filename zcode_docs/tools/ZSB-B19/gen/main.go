@@ -11,9 +11,14 @@
 // Output is deterministic: sorted, no timestamps, no absolute paths, no cache
 // paths. Two runs produce byte-identical artifacts.
 //
+// Provenance is bound to the scanned tree: -src must be a clean git checkout
+// whose HEAD is exactly -source-base. This is verified before anything is read
+// or generated, so a missing -source-base or a mismatched/dirty tree fails
+// hard instead of recording an unrelated commit.
+//
 // Usage:
 //
-//	gen -src <repo root with go.mod> -out <artifacts dir> -source-base <sha>
+//	gen -src <clean checkout of the frozen commit> -out <artifacts dir> -source-base <sha>
 package main
 
 import (
@@ -105,10 +110,10 @@ func main() {
 	var src, outDir, sourceBase string
 	flag.StringVar(&src, "src", "", "repository root containing go.mod (read-only)")
 	flag.StringVar(&outDir, "out", "", "artifacts output directory")
-	flag.StringVar(&sourceBase, "source-base", "", "frozen source base commit (recorded verbatim)")
+	flag.StringVar(&sourceBase, "source-base", "", "frozen source base commit (verified against HEAD of -src)")
 	flag.Parse()
-	if src == "" || outDir == "" {
-		fmt.Fprintln(os.Stderr, "gen: -src and -out are required")
+	if src == "" || outDir == "" || sourceBase == "" {
+		fmt.Fprintln(os.Stderr, "gen: -src, -out and -source-base are required")
 		os.Exit(2)
 	}
 
@@ -142,6 +147,9 @@ func main() {
 }
 
 func build(src, sourceBase string) (*graph, error) {
+	if err := verifyProvenance(src, sourceBase); err != nil {
+		return nil, err
+	}
 	gomodPath := filepath.Join(src, "go.mod")
 	gosumPath := filepath.Join(src, "go.sum")
 	gomodBytes, err := os.ReadFile(gomodPath)
@@ -187,6 +195,36 @@ func build(src, sourceBase string) (*graph, error) {
 
 	g.Verify = verify(root, directs, indirects, mods)
 	return g, nil
+}
+
+// verifyProvenance binds the recorded source commit to the tree that is
+// actually scanned: src must be a clean git checkout whose HEAD is exactly the
+// declared frozen source base. Called before anything is read or generated so
+// missing or mismatched provenance always fails hard.
+func verifyProvenance(src, sourceBase string) error {
+	if sourceBase == "" {
+		return fmt.Errorf("missing provenance: -source-base is required")
+	}
+	git, err := exec.LookPath("git")
+	if err != nil {
+		return fmt.Errorf("provenance check requires git: %w", err)
+	}
+	headOut, err := exec.Command(git, "-C", src, "rev-parse", "HEAD").Output()
+	if err != nil {
+		return fmt.Errorf("provenance check failed for %s: %w", src, err)
+	}
+	head := strings.TrimSpace(string(headOut))
+	if head != sourceBase {
+		return fmt.Errorf("provenance mismatch: HEAD of %s is %s, declared source base %s", src, head, sourceBase)
+	}
+	stOut, err := exec.Command(git, "-C", src, "status", "--porcelain").Output()
+	if err != nil {
+		return fmt.Errorf("provenance check failed for %s: %w", src, err)
+	}
+	if len(strings.TrimSpace(string(stOut))) != 0 {
+		return fmt.Errorf("provenance mismatch: %s is not a clean checkout of %s", src, sourceBase)
+	}
+	return nil
 }
 
 type goModRoot struct {
