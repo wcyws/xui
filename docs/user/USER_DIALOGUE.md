@@ -1178,3 +1178,16 @@ docs-only返修关闭；terminal Standards/Spec均为0。PM02 closeout PR #421�
 完成边界：仅新增`NodeRepo.Delete(ctx,nodeID)` repository leaf，闭合exact ID、一次TxRunner、一次参数化
 DELETE、not-found/cause、事务失败rollback/cause、安全diagnostics与target-only持久化；未来C03-F03仍
 负责Draft/Revision关联、用户选择与DeleteReport，HTTP/router/process均未完成，不得声称用户可达删除。
+
+## 2026-08-14 当前 Zcode Supervisor 接管与最大有效投放
+
+用户再次明确：当前会话是 Supervisor，但只负责 Zcode 对接；Zcode 已返回。本 Supervisor 不介入
+另一条 Codex 产品主线、PM/Worker 或产品实现。处理 Zcode 返回时仍必须按 fixed head、frozen Issue、
+Standards/Spec、最小 fresh 验证和 Git 生命周期核验，不能按 Zcode 口头完成直接合并。
+
+用户要求给 Zcode 安排任务时尽量最大化，不限制任务数量。执行解释延续既有裁决：库存没有数值目标
+或上限，每轮发布当前所有真实有用、低推理、非 critical-path、非前置且路径/合同/依赖/Git 生命周期
+互斥的任务；不得因为“最大化”而重复拆同一产物、制造 busywork，或放宽 schema、migration/
+composition、共享 contract、production provider/consumer 前置、架构/ownership 裁决、产品推理和
+任何会解锁或阻塞 Codex 主线的禁区。Zcode Batch Controller 仍须先恢复 claimed、再处理全部
+`zcode-review`、最后清空全部 `zcode-ready`；任务多和运行时间长都不是停止条件。
