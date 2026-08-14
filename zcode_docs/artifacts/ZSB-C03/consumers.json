@@ -1,0 +1,3072 @@
+{
+  "meta": {
+    "task_id": "ZSB-C03",
+    "source_base_commit": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+    "typescript_version": "5.6.3",
+    "tsconfig_used": "web/tsconfig.app.json",
+    "input_counts": {
+      "src_ts": 11,
+      "src_tsx": 14,
+      "tsconfig_json": 3,
+      "package_json": 2,
+      "total_inputs": 30
+    },
+    "input_sha256": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+    "input_files": [
+      {
+        "webRel": "package-lock.json",
+        "sha": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88"
+      },
+      {
+        "webRel": "package.json",
+        "sha": "fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6"
+      },
+      {
+        "webRel": "src/App.tsx",
+        "sha": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a"
+      },
+      {
+        "webRel": "src/AppShell.tsx",
+        "sha": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af"
+      },
+      {
+        "webRel": "src/api/ApiClient.ts",
+        "sha": "8fba3381549d0c9d08e7c61cec4d91079da889ffaf56272ff2e26827d2a2efe2"
+      },
+      {
+        "webRel": "src/api/context.tsx",
+        "sha": "dc7828bac8436e1cc5908616f0075053e0d6923812f55bda407b710cae0a8d8c"
+      },
+      {
+        "webRel": "src/api/errors.ts",
+        "sha": "0c5a4ff7036683e412a80f8294962748e8102263ec9488fcbe28944878a3578e"
+      },
+      {
+        "webRel": "src/api/index.ts",
+        "sha": "59a2462f4de983af094f17f0554d74a97989ff9bab413cc0e1db986d1abe6f45"
+      },
+      {
+        "webRel": "src/api/mockApiClient.ts",
+        "sha": "cc74e76e4dd552101127f7a882231e8c970db870338111a2a46349f3193b7c96"
+      },
+      {
+        "webRel": "src/api/mockData.ts",
+        "sha": "60ba2ea56af3adfa13683c1644d11ec00c65bd287d6232aa4f8c869110998c91"
+      },
+      {
+        "webRel": "src/api/types.ts",
+        "sha": "d475a0e747f5c6e3f199d7550158e2687f87ac559209bc0bf0e874f33e5ee830"
+      },
+      {
+        "webRel": "src/components/Common.tsx",
+        "sha": "6d55c6f46e8032aa549ac3e06b49cc2c1269aa5a45b5b4504a04e8bfb503b7e1"
+      },
+      {
+        "webRel": "src/components/Errors.tsx",
+        "sha": "2b1df91cbcd6a944e1f7ae4ea5c7f30b712b4b805758fadd2f47e247c3823db8"
+      },
+      {
+        "webRel": "src/components/Logs.tsx",
+        "sha": "587c3475dc7c8f7be132da8ab38a4490b1af684322d85a24354205269c0611c4"
+      },
+      {
+        "webRel": "src/components/TaskCard.tsx",
+        "sha": "7c80a8715c9677e3275c9f9cb22b2e61c07842615953edb1ab2bf4fca9c2ed71"
+      },
+      {
+        "webRel": "src/components/TaskPhases.tsx",
+        "sha": "7602e5b1041998bbc0aa1d4e4b1444d623b2b7bada445396d4c0fe40552c6d02"
+      },
+      {
+        "webRel": "src/components/index.ts",
+        "sha": "7a1f2421ab47d1915bab1c941728bd36595cc8fae65ac6f75dd6a50987490297"
+      },
+      {
+        "webRel": "src/hooks/useApiData.ts",
+        "sha": "61a6c81dd13d1178b75f070b8e97dd9789714ab4a68130c3c1035ab23fc2c742"
+      },
+      {
+        "webRel": "src/hooks/useAsync.ts",
+        "sha": "8736c64aec0000fca165e5b916a989fdd1e26f4ed2e7d85294be99672c4ee86f"
+      },
+      {
+        "webRel": "src/hooks/useWatchTask.ts",
+        "sha": "4c9f131c14d12ed4c9f04e3bd03a9afc63884b2ee8a7bb8dc2bb65fb94934ac4"
+      },
+      {
+        "webRel": "src/main.tsx",
+        "sha": "740033ebc1d9ef2ff958a2c0cfdb314b824020526e243c8e8b021e344c907c7d"
+      },
+      {
+        "webRel": "src/pages/DashboardPage.tsx",
+        "sha": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199"
+      },
+      {
+        "webRel": "src/pages/NodesPage.tsx",
+        "sha": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab"
+      },
+      {
+        "webRel": "src/pages/NotFoundPage.tsx",
+        "sha": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042"
+      },
+      {
+        "webRel": "src/pages/PlaceholderPage.tsx",
+        "sha": "827923128241356e2e77f8721f42baf67003dcad0d94a79405cde810e5aecf9a"
+      },
+      {
+        "webRel": "src/pages/XrayPage.tsx",
+        "sha": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad"
+      },
+      {
+        "webRel": "src/pages/index.ts",
+        "sha": "3880e045f742e7807393a4da30d2b090f709e04fc2d97ddb452f3681ddfc61bb"
+      },
+      {
+        "webRel": "tsconfig.app.json",
+        "sha": "acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16"
+      },
+      {
+        "webRel": "tsconfig.json",
+        "sha": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+      },
+      {
+        "webRel": "tsconfig.node.json",
+        "sha": "4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d"
+      }
+    ],
+    "counts": {
+      "exports": 114,
+      "local_exports": 68,
+      "reexport_records": 46,
+      "value_consumers": 47,
+      "type_consumers": 44,
+      "reexport_consumers": 46,
+      "external_imports": 20,
+      "unresolved_imports": 0,
+      "dynamic_imports": 0,
+      "wildcard_reexports": 0,
+      "namespace_imports": 0,
+      "diagnostics": 0
+    }
+  },
+  "exports": [
+    {
+      "export_key": "src/App.tsx::function::App",
+      "module": "src/App.tsx",
+      "name": "App",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/App.tsx::App",
+      "canonical_module": "src/App.tsx",
+      "canonical_name": "App",
+      "line": 32,
+      "consumers": [
+        {
+          "module": "src/main.tsx",
+          "name": "App",
+          "usage": "value",
+          "type_only": false,
+          "line": 4,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/AppShell.tsx::function::AppShell",
+      "module": "src/AppShell.tsx",
+      "name": "AppShell",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/AppShell.tsx::AppShell",
+      "canonical_module": "src/AppShell.tsx",
+      "canonical_name": "AppShell",
+      "line": 26,
+      "consumers": [
+        {
+          "module": "src/App.tsx",
+          "name": "AppShell",
+          "usage": "value",
+          "type_only": false,
+          "line": 7,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/ApiClient.ts::const::isErr",
+      "module": "src/api/ApiClient.ts",
+      "name": "isErr",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/ApiClient.ts::isErr",
+      "canonical_module": "src/api/ApiClient.ts",
+      "canonical_name": "isErr",
+      "line": 57,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "isErr",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 9,
+          "column": 16
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/ApiClient.ts::const::isOk",
+      "module": "src/api/ApiClient.ts",
+      "name": "isOk",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/ApiClient.ts::isOk",
+      "canonical_module": "src/api/ApiClient.ts",
+      "canonical_name": "isOk",
+      "line": 56,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "isOk",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 9,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/ApiClient.ts::interface::ApiClient",
+      "module": "src/api/ApiClient.ts",
+      "name": "ApiClient",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/ApiClient.ts::ApiClient",
+      "canonical_module": "src/api/ApiClient.ts",
+      "canonical_name": "ApiClient",
+      "line": 34,
+      "consumers": [
+        {
+          "module": "src/api/context.tsx",
+          "name": "ApiClient",
+          "usage": "type",
+          "type_only": true,
+          "line": 10,
+          "column": 15
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "ApiClient",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 6,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "ApiClient",
+          "usage": "type",
+          "type_only": true,
+          "line": 17,
+          "column": 15
+        },
+        {
+          "module": "src/hooks/useAsync.ts",
+          "name": "ApiClient",
+          "usage": "type",
+          "type_only": true,
+          "line": 8,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/ApiClient.ts::interface::TaskObserver",
+      "module": "src/api/ApiClient.ts",
+      "name": "TaskObserver",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/ApiClient.ts::TaskObserver",
+      "canonical_module": "src/api/ApiClient.ts",
+      "canonical_name": "TaskObserver",
+      "line": 27,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "TaskObserver",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 7,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "TaskObserver",
+          "usage": "type",
+          "type_only": true,
+          "line": 17,
+          "column": 26
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/context.tsx::function::ApiProvider",
+      "module": "src/api/context.tsx",
+      "name": "ApiProvider",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/context.tsx::ApiProvider",
+      "canonical_module": "src/api/context.tsx",
+      "canonical_name": "ApiProvider",
+      "line": 24,
+      "consumers": [
+        {
+          "module": "src/AppShell.tsx",
+          "name": "ApiProvider",
+          "usage": "value",
+          "type_only": false,
+          "line": 10,
+          "column": 10
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "ApiProvider",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 33,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/context.tsx::function::useApiClient",
+      "module": "src/api/context.tsx",
+      "name": "useApiClient",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/context.tsx::useApiClient",
+      "canonical_module": "src/api/context.tsx",
+      "canonical_name": "useApiClient",
+      "line": 29,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "useApiClient",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 33,
+          "column": 23
+        },
+        {
+          "module": "src/hooks/useApiData.ts",
+          "name": "useApiClient",
+          "usage": "value",
+          "type_only": false,
+          "line": 6,
+          "column": 10
+        },
+        {
+          "module": "src/hooks/useWatchTask.ts",
+          "name": "useApiClient",
+          "usage": "value",
+          "type_only": false,
+          "line": 7,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/context.tsx::interface::ApiProviderProps",
+      "module": "src/api/context.tsx",
+      "name": "ApiProviderProps",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/context.tsx::ApiProviderProps",
+      "canonical_module": "src/api/context.tsx",
+      "canonical_name": "ApiProviderProps",
+      "line": 15,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/errors.ts::const::err",
+      "module": "src/api/errors.ts",
+      "name": "err",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/errors.ts::err",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "err",
+      "line": 48,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "err",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 16,
+          "column": 10
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "err",
+          "usage": "value",
+          "type_only": false,
+          "line": 18,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/errors.ts::const::ok",
+      "module": "src/api/errors.ts",
+      "name": "ok",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/errors.ts::ok",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "ok",
+      "line": 46,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "ok",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 16,
+          "column": 15
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "ok",
+          "usage": "value",
+          "type_only": false,
+          "line": 18,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/errors.ts::interface::ApiError",
+      "module": "src/api/errors.ts",
+      "name": "ApiError",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/errors.ts::ApiError",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "ApiError",
+      "line": 29,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "ApiError",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 11,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "ApiError",
+          "usage": "type",
+          "type_only": true,
+          "line": 18,
+          "column": 24
+        },
+        {
+          "module": "src/components/Errors.tsx",
+          "name": "ApiError",
+          "usage": "type",
+          "type_only": true,
+          "line": 9,
+          "column": 15
+        },
+        {
+          "module": "src/hooks/useAsync.ts",
+          "name": "ApiError",
+          "usage": "type",
+          "type_only": true,
+          "line": 9,
+          "column": 15
+        },
+        {
+          "module": "src/hooks/useWatchTask.ts",
+          "name": "ApiError",
+          "usage": "type",
+          "type_only": true,
+          "line": 8,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/errors.ts::type_alias::ApiErrorCause",
+      "module": "src/api/errors.ts",
+      "name": "ApiErrorCause",
+      "kind": "type_alias",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/errors.ts::ApiErrorCause",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "ApiErrorCause",
+      "line": 19,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "ApiErrorCause",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 12,
+          "column": 3
+        },
+        {
+          "module": "src/components/Errors.tsx",
+          "name": "ApiErrorCause",
+          "usage": "type",
+          "type_only": true,
+          "line": 9,
+          "column": 25
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/errors.ts::type_alias::ApiErrorPhase",
+      "module": "src/api/errors.ts",
+      "name": "ApiErrorPhase",
+      "kind": "type_alias",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/errors.ts::ApiErrorPhase",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "ApiErrorPhase",
+      "line": 11,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "ApiErrorPhase",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 13,
+          "column": 3
+        },
+        {
+          "module": "src/components/Errors.tsx",
+          "name": "ApiErrorPhase",
+          "usage": "type",
+          "type_only": true,
+          "line": 9,
+          "column": 40
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/errors.ts::type_alias::Result",
+      "module": "src/api/errors.ts",
+      "name": "Result",
+      "kind": "type_alias",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/errors.ts::Result",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "Result",
+      "line": 41,
+      "consumers": [
+        {
+          "module": "src/api/ApiClient.ts",
+          "name": "Result",
+          "usage": "type",
+          "type_only": true,
+          "line": 16,
+          "column": 15
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "Result",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 14,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "Result",
+          "usage": "type",
+          "type_only": true,
+          "line": 18,
+          "column": 39
+        },
+        {
+          "module": "src/hooks/useAsync.ts",
+          "name": "Result",
+          "usage": "type",
+          "type_only": true,
+          "line": 9,
+          "column": 25
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::ApiClient",
+      "module": "src/api/index.ts",
+      "name": "ApiClient",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/ApiClient.ts::ApiClient",
+      "canonical_module": "src/api/ApiClient.ts",
+      "canonical_name": "ApiClient",
+      "from_module": "./ApiClient",
+      "external": false,
+      "line": 6,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::ApiError",
+      "module": "src/api/index.ts",
+      "name": "ApiError",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/errors.ts::ApiError",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "ApiError",
+      "from_module": "./errors",
+      "external": false,
+      "line": 11,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::ApiErrorCause",
+      "module": "src/api/index.ts",
+      "name": "ApiErrorCause",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/errors.ts::ApiErrorCause",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "ApiErrorCause",
+      "from_module": "./errors",
+      "external": false,
+      "line": 12,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::ApiErrorPhase",
+      "module": "src/api/index.ts",
+      "name": "ApiErrorPhase",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/errors.ts::ApiErrorPhase",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "ApiErrorPhase",
+      "from_module": "./errors",
+      "external": false,
+      "line": 13,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::DashboardSummary",
+      "module": "src/api/index.ts",
+      "name": "DashboardSummary",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::DashboardSummary",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "DashboardSummary",
+      "from_module": "./types",
+      "external": false,
+      "line": 18,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::InboundSummary",
+      "module": "src/api/index.ts",
+      "name": "InboundSummary",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::InboundSummary",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "InboundSummary",
+      "from_module": "./types",
+      "external": false,
+      "line": 19,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::NodeDetail",
+      "module": "src/api/index.ts",
+      "name": "NodeDetail",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::NodeDetail",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "NodeDetail",
+      "from_module": "./types",
+      "external": false,
+      "line": 20,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::NodeHealth",
+      "module": "src/api/index.ts",
+      "name": "NodeHealth",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::NodeHealth",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "NodeHealth",
+      "from_module": "./types",
+      "external": false,
+      "line": 21,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::NodeSummary",
+      "module": "src/api/index.ts",
+      "name": "NodeSummary",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::NodeSummary",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "NodeSummary",
+      "from_module": "./types",
+      "external": false,
+      "line": 22,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::OutboundSummary",
+      "module": "src/api/index.ts",
+      "name": "OutboundSummary",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::OutboundSummary",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "OutboundSummary",
+      "from_module": "./types",
+      "external": false,
+      "line": 23,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::Result",
+      "module": "src/api/index.ts",
+      "name": "Result",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/errors.ts::Result",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "Result",
+      "from_module": "./errors",
+      "external": false,
+      "line": 14,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::Task",
+      "module": "src/api/index.ts",
+      "name": "Task",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::Task",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "Task",
+      "from_module": "./types",
+      "external": false,
+      "line": 24,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::TaskKind",
+      "module": "src/api/index.ts",
+      "name": "TaskKind",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskKind",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskKind",
+      "from_module": "./types",
+      "external": false,
+      "line": 25,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::TaskLogEntry",
+      "module": "src/api/index.ts",
+      "name": "TaskLogEntry",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskLogEntry",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskLogEntry",
+      "from_module": "./types",
+      "external": false,
+      "line": 26,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::TaskObserver",
+      "module": "src/api/index.ts",
+      "name": "TaskObserver",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/ApiClient.ts::TaskObserver",
+      "canonical_module": "src/api/ApiClient.ts",
+      "canonical_name": "TaskObserver",
+      "from_module": "./ApiClient",
+      "external": false,
+      "line": 7,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::TaskPhase",
+      "module": "src/api/index.ts",
+      "name": "TaskPhase",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskPhase",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskPhase",
+      "from_module": "./types",
+      "external": false,
+      "line": 27,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::TaskPhaseStatus",
+      "module": "src/api/index.ts",
+      "name": "TaskPhaseStatus",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskPhaseStatus",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskPhaseStatus",
+      "from_module": "./types",
+      "external": false,
+      "line": 28,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::TaskState",
+      "module": "src/api/index.ts",
+      "name": "TaskState",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskState",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskState",
+      "from_module": "./types",
+      "external": false,
+      "line": 29,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_type::XrayConfigSnapshot",
+      "module": "src/api/index.ts",
+      "name": "XrayConfigSnapshot",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::XrayConfigSnapshot",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "XrayConfigSnapshot",
+      "from_module": "./types",
+      "external": false,
+      "line": 30,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_value::ApiProvider",
+      "module": "src/api/index.ts",
+      "name": "ApiProvider",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/api/context.tsx::ApiProvider",
+      "canonical_module": "src/api/context.tsx",
+      "canonical_name": "ApiProvider",
+      "from_module": "./context",
+      "external": false,
+      "line": 33,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_value::err",
+      "module": "src/api/index.ts",
+      "name": "err",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/api/errors.ts::err",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "err",
+      "from_module": "./errors",
+      "external": false,
+      "line": 16,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_value::isErr",
+      "module": "src/api/index.ts",
+      "name": "isErr",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/api/ApiClient.ts::isErr",
+      "canonical_module": "src/api/ApiClient.ts",
+      "canonical_name": "isErr",
+      "from_module": "./ApiClient",
+      "external": false,
+      "line": 9,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_value::isOk",
+      "module": "src/api/index.ts",
+      "name": "isOk",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/api/ApiClient.ts::isOk",
+      "canonical_module": "src/api/ApiClient.ts",
+      "canonical_name": "isOk",
+      "from_module": "./ApiClient",
+      "external": false,
+      "line": 9,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_value::mockApiClient",
+      "module": "src/api/index.ts",
+      "name": "mockApiClient",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/api/mockApiClient.ts::mockApiClient",
+      "canonical_module": "src/api/mockApiClient.ts",
+      "canonical_name": "mockApiClient",
+      "from_module": "./mockApiClient",
+      "external": false,
+      "line": 32,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_value::ok",
+      "module": "src/api/index.ts",
+      "name": "ok",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/api/errors.ts::ok",
+      "canonical_module": "src/api/errors.ts",
+      "canonical_name": "ok",
+      "from_module": "./errors",
+      "external": false,
+      "line": 16,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/index.ts::reexport_value::useApiClient",
+      "module": "src/api/index.ts",
+      "name": "useApiClient",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/api/context.tsx::useApiClient",
+      "canonical_module": "src/api/context.tsx",
+      "canonical_name": "useApiClient",
+      "from_module": "./context",
+      "external": false,
+      "line": 33,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/mockApiClient.ts::const::mockApiClient",
+      "module": "src/api/mockApiClient.ts",
+      "name": "mockApiClient",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockApiClient.ts::mockApiClient",
+      "canonical_module": "src/api/mockApiClient.ts",
+      "canonical_name": "mockApiClient",
+      "line": 273,
+      "consumers": [
+        {
+          "module": "src/api/context.tsx",
+          "name": "mockApiClient",
+          "usage": "value",
+          "type_only": false,
+          "line": 11,
+          "column": 10
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "mockApiClient",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 32,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/mockData.ts::const::MOCK_NOW",
+      "module": "src/api/mockData.ts",
+      "name": "MOCK_NOW",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockData.ts::MOCK_NOW",
+      "canonical_module": "src/api/mockData.ts",
+      "canonical_name": "MOCK_NOW",
+      "line": 18,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/mockData.ts::const::mockDashboardSummary",
+      "module": "src/api/mockData.ts",
+      "name": "mockDashboardSummary",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockData.ts::mockDashboardSummary",
+      "canonical_module": "src/api/mockData.ts",
+      "canonical_name": "mockDashboardSummary",
+      "line": 243,
+      "consumers": [
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "mockDashboardSummary",
+          "usage": "value",
+          "type_only": false,
+          "line": 20,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/mockData.ts::const::mockFailedTask",
+      "module": "src/api/mockData.ts",
+      "name": "mockFailedTask",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockData.ts::mockFailedTask",
+      "canonical_module": "src/api/mockData.ts",
+      "canonical_name": "mockFailedTask",
+      "line": 206,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/mockData.ts::const::mockNodeDetails",
+      "module": "src/api/mockData.ts",
+      "name": "mockNodeDetails",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockData.ts::mockNodeDetails",
+      "canonical_module": "src/api/mockData.ts",
+      "canonical_name": "mockNodeDetails",
+      "line": 59,
+      "consumers": [
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "mockNodeDetails",
+          "usage": "value",
+          "type_only": false,
+          "line": 21,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/mockData.ts::const::mockNodes",
+      "module": "src/api/mockData.ts",
+      "name": "mockNodes",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockData.ts::mockNodes",
+      "canonical_module": "src/api/mockData.ts",
+      "canonical_name": "mockNodes",
+      "line": 20,
+      "consumers": [
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "mockNodes",
+          "usage": "value",
+          "type_only": false,
+          "line": 22,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/mockData.ts::const::mockRunningTask",
+      "module": "src/api/mockData.ts",
+      "name": "mockRunningTask",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockData.ts::mockRunningTask",
+      "canonical_module": "src/api/mockData.ts",
+      "canonical_name": "mockRunningTask",
+      "line": 129,
+      "consumers": [
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "mockRunningTask",
+          "usage": "value",
+          "type_only": false,
+          "line": 23,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/mockData.ts::const::mockSucceededTask",
+      "module": "src/api/mockData.ts",
+      "name": "mockSucceededTask",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockData.ts::mockSucceededTask",
+      "canonical_module": "src/api/mockData.ts",
+      "canonical_name": "mockSucceededTask",
+      "line": 164,
+      "consumers": []
+    },
+    {
+      "export_key": "src/api/mockData.ts::const::mockTasks",
+      "module": "src/api/mockData.ts",
+      "name": "mockTasks",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockData.ts::mockTasks",
+      "canonical_module": "src/api/mockData.ts",
+      "canonical_name": "mockTasks",
+      "line": 241,
+      "consumers": [
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "mockTasks",
+          "usage": "value",
+          "type_only": false,
+          "line": 24,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/mockData.ts::const::mockXrayConfigs",
+      "module": "src/api/mockData.ts",
+      "name": "mockXrayConfigs",
+      "kind": "const",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/api/mockData.ts::mockXrayConfigs",
+      "canonical_module": "src/api/mockData.ts",
+      "canonical_name": "mockXrayConfigs",
+      "line": 77,
+      "consumers": [
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "mockXrayConfigs",
+          "usage": "value",
+          "type_only": false,
+          "line": 25,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::interface::DashboardSummary",
+      "module": "src/api/types.ts",
+      "name": "DashboardSummary",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::DashboardSummary",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "DashboardSummary",
+      "line": 134,
+      "consumers": [
+        {
+          "module": "src/api/ApiClient.ts",
+          "name": "DashboardSummary",
+          "usage": "type",
+          "type_only": true,
+          "line": 18,
+          "column": 3
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "DashboardSummary",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 18,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "DashboardSummary",
+          "usage": "type",
+          "type_only": true,
+          "line": 28,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockData.ts",
+          "name": "DashboardSummary",
+          "usage": "type",
+          "type_only": true,
+          "line": 9,
+          "column": 3
+        },
+        {
+          "module": "src/hooks/useApiData.ts",
+          "name": "DashboardSummary",
+          "usage": "type",
+          "type_only": true,
+          "line": 8,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::interface::InboundSummary",
+      "module": "src/api/types.ts",
+      "name": "InboundSummary",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::InboundSummary",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "InboundSummary",
+      "line": 98,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "InboundSummary",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 19,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::interface::NodeDetail",
+      "module": "src/api/types.ts",
+      "name": "NodeDetail",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::NodeDetail",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "NodeDetail",
+      "line": 91,
+      "consumers": [
+        {
+          "module": "src/api/ApiClient.ts",
+          "name": "NodeDetail",
+          "usage": "type",
+          "type_only": true,
+          "line": 19,
+          "column": 3
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "NodeDetail",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 20,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "NodeDetail",
+          "usage": "type",
+          "type_only": true,
+          "line": 29,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockData.ts",
+          "name": "NodeDetail",
+          "usage": "type",
+          "type_only": true,
+          "line": 10,
+          "column": 3
+        },
+        {
+          "module": "src/hooks/useApiData.ts",
+          "name": "NodeDetail",
+          "usage": "type",
+          "type_only": true,
+          "line": 9,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::interface::NodeSummary",
+      "module": "src/api/types.ts",
+      "name": "NodeSummary",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::NodeSummary",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "NodeSummary",
+      "line": 73,
+      "consumers": [
+        {
+          "module": "src/api/ApiClient.ts",
+          "name": "NodeSummary",
+          "usage": "type",
+          "type_only": true,
+          "line": 20,
+          "column": 3
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "NodeSummary",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 22,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "NodeSummary",
+          "usage": "type",
+          "type_only": true,
+          "line": 30,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockData.ts",
+          "name": "NodeSummary",
+          "usage": "type",
+          "type_only": true,
+          "line": 11,
+          "column": 3
+        },
+        {
+          "module": "src/hooks/useApiData.ts",
+          "name": "NodeSummary",
+          "usage": "type",
+          "type_only": true,
+          "line": 10,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::interface::OutboundSummary",
+      "module": "src/api/types.ts",
+      "name": "OutboundSummary",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::OutboundSummary",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "OutboundSummary",
+      "line": 109,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "OutboundSummary",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 23,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::interface::Task",
+      "module": "src/api/types.ts",
+      "name": "Task",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::Task",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "Task",
+      "line": 56,
+      "consumers": [
+        {
+          "module": "src/api/ApiClient.ts",
+          "name": "Task",
+          "usage": "type",
+          "type_only": true,
+          "line": 21,
+          "column": 3
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "Task",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 24,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "Task",
+          "usage": "type",
+          "type_only": true,
+          "line": 31,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockData.ts",
+          "name": "Task",
+          "usage": "type",
+          "type_only": true,
+          "line": 12,
+          "column": 3
+        },
+        {
+          "module": "src/components/TaskCard.tsx",
+          "name": "Task",
+          "usage": "type",
+          "type_only": true,
+          "line": 6,
+          "column": 15
+        },
+        {
+          "module": "src/components/TaskPhases.tsx",
+          "name": "Task",
+          "usage": "type",
+          "type_only": true,
+          "line": 6,
+          "column": 15
+        },
+        {
+          "module": "src/hooks/useApiData.ts",
+          "name": "Task",
+          "usage": "type",
+          "type_only": true,
+          "line": 11,
+          "column": 3
+        },
+        {
+          "module": "src/hooks/useWatchTask.ts",
+          "name": "Task",
+          "usage": "type",
+          "type_only": true,
+          "line": 8,
+          "column": 25
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::interface::TaskLogEntry",
+      "module": "src/api/types.ts",
+      "name": "TaskLogEntry",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskLogEntry",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskLogEntry",
+      "line": 47,
+      "consumers": [
+        {
+          "module": "src/api/ApiClient.ts",
+          "name": "TaskLogEntry",
+          "usage": "type",
+          "type_only": true,
+          "line": 22,
+          "column": 3
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "TaskLogEntry",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 26,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "TaskLogEntry",
+          "usage": "type",
+          "type_only": true,
+          "line": 32,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockData.ts",
+          "name": "TaskLogEntry",
+          "usage": "type",
+          "type_only": true,
+          "line": 13,
+          "column": 3
+        },
+        {
+          "module": "src/components/Logs.tsx",
+          "name": "TaskLogEntry",
+          "usage": "type",
+          "type_only": true,
+          "line": 6,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::interface::TaskPhase",
+      "module": "src/api/types.ts",
+      "name": "TaskPhase",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskPhase",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskPhase",
+      "line": 22,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "TaskPhase",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 27,
+          "column": 3
+        },
+        {
+          "module": "src/components/TaskPhases.tsx",
+          "name": "TaskPhase",
+          "usage": "type",
+          "type_only": true,
+          "line": 6,
+          "column": 21
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::interface::XrayConfigSnapshot",
+      "module": "src/api/types.ts",
+      "name": "XrayConfigSnapshot",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::XrayConfigSnapshot",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "XrayConfigSnapshot",
+      "line": 120,
+      "consumers": [
+        {
+          "module": "src/api/ApiClient.ts",
+          "name": "XrayConfigSnapshot",
+          "usage": "type",
+          "type_only": true,
+          "line": 23,
+          "column": 3
+        },
+        {
+          "module": "src/api/index.ts",
+          "name": "XrayConfigSnapshot",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 30,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockApiClient.ts",
+          "name": "XrayConfigSnapshot",
+          "usage": "type",
+          "type_only": true,
+          "line": 33,
+          "column": 3
+        },
+        {
+          "module": "src/api/mockData.ts",
+          "name": "XrayConfigSnapshot",
+          "usage": "type",
+          "type_only": true,
+          "line": 14,
+          "column": 3
+        },
+        {
+          "module": "src/hooks/useApiData.ts",
+          "name": "XrayConfigSnapshot",
+          "usage": "type",
+          "type_only": true,
+          "line": 12,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::type_alias::NodeHealth",
+      "module": "src/api/types.ts",
+      "name": "NodeHealth",
+      "kind": "type_alias",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::NodeHealth",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "NodeHealth",
+      "line": 71,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "NodeHealth",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 21,
+          "column": 3
+        },
+        {
+          "module": "src/pages/NodesPage.tsx",
+          "name": "NodeHealth",
+          "usage": "type",
+          "type_only": true,
+          "line": 8,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::type_alias::TaskKind",
+      "module": "src/api/types.ts",
+      "name": "TaskKind",
+      "kind": "type_alias",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskKind",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskKind",
+      "line": 37,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "TaskKind",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 25,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::type_alias::TaskPhaseStatus",
+      "module": "src/api/types.ts",
+      "name": "TaskPhaseStatus",
+      "kind": "type_alias",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskPhaseStatus",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskPhaseStatus",
+      "line": 15,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "TaskPhaseStatus",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 28,
+          "column": 3
+        },
+        {
+          "module": "src/components/TaskPhases.tsx",
+          "name": "TaskPhaseStatus",
+          "usage": "type",
+          "type_only": true,
+          "line": 6,
+          "column": 32
+        }
+      ]
+    },
+    {
+      "export_key": "src/api/types.ts::type_alias::TaskState",
+      "module": "src/api/types.ts",
+      "name": "TaskState",
+      "kind": "type_alias",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/api/types.ts::TaskState",
+      "canonical_module": "src/api/types.ts",
+      "canonical_name": "TaskState",
+      "line": 45,
+      "consumers": [
+        {
+          "module": "src/api/index.ts",
+          "name": "TaskState",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 29,
+          "column": 3
+        },
+        {
+          "module": "src/components/TaskCard.tsx",
+          "name": "TaskState",
+          "usage": "type",
+          "type_only": true,
+          "line": 6,
+          "column": 21
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Common.tsx::function::EmptyState",
+      "module": "src/components/Common.tsx",
+      "name": "EmptyState",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/components/Common.tsx::EmptyState",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "EmptyState",
+      "line": 14,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "EmptyState",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 9,
+          "column": 10
+        },
+        {
+          "module": "src/pages/NodesPage.tsx",
+          "name": "EmptyState",
+          "usage": "value",
+          "type_only": false,
+          "line": 9,
+          "column": 22
+        },
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "EmptyState",
+          "usage": "value",
+          "type_only": false,
+          "line": 14,
+          "column": 22
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Common.tsx::function::PageHeader",
+      "module": "src/components/Common.tsx",
+      "name": "PageHeader",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/components/Common.tsx::PageHeader",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "PageHeader",
+      "line": 18,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "PageHeader",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 9,
+          "column": 22
+        },
+        {
+          "module": "src/pages/DashboardPage.tsx",
+          "name": "PageHeader",
+          "usage": "value",
+          "type_only": false,
+          "line": 9,
+          "column": 22
+        },
+        {
+          "module": "src/pages/NodesPage.tsx",
+          "name": "PageHeader",
+          "usage": "value",
+          "type_only": false,
+          "line": 9,
+          "column": 34
+        },
+        {
+          "module": "src/pages/NotFoundPage.tsx",
+          "name": "PageHeader",
+          "usage": "value",
+          "type_only": false,
+          "line": 6,
+          "column": 10
+        },
+        {
+          "module": "src/pages/PlaceholderPage.tsx",
+          "name": "PageHeader",
+          "usage": "value",
+          "type_only": false,
+          "line": 7,
+          "column": 10
+        },
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "PageHeader",
+          "usage": "value",
+          "type_only": false,
+          "line": 14,
+          "column": 40
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Common.tsx::function::Pill",
+      "module": "src/components/Common.tsx",
+      "name": "Pill",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/components/Common.tsx::Pill",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Pill",
+      "line": 38,
+      "consumers": [
+        {
+          "module": "src/components/TaskCard.tsx",
+          "name": "Pill",
+          "usage": "value",
+          "type_only": false,
+          "line": 7,
+          "column": 10
+        },
+        {
+          "module": "src/components/index.ts",
+          "name": "Pill",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 9,
+          "column": 34
+        },
+        {
+          "module": "src/pages/NodesPage.tsx",
+          "name": "Pill",
+          "usage": "value",
+          "type_only": false,
+          "line": 9,
+          "column": 46
+        },
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "Pill",
+          "usage": "value",
+          "type_only": false,
+          "line": 14,
+          "column": 52
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Common.tsx::function::Spinner",
+      "module": "src/components/Common.tsx",
+      "name": "Spinner",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/components/Common.tsx::Spinner",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Spinner",
+      "line": 5,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "Spinner",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 9,
+          "column": 40
+        },
+        {
+          "module": "src/pages/DashboardPage.tsx",
+          "name": "Spinner",
+          "usage": "value",
+          "type_only": false,
+          "line": 9,
+          "column": 34
+        },
+        {
+          "module": "src/pages/NodesPage.tsx",
+          "name": "Spinner",
+          "usage": "value",
+          "type_only": false,
+          "line": 9,
+          "column": 52
+        },
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "Spinner",
+          "usage": "value",
+          "type_only": false,
+          "line": 14,
+          "column": 58
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Errors.tsx::function::ErrorBlock",
+      "module": "src/components/Errors.tsx",
+      "name": "ErrorBlock",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/components/Errors.tsx::ErrorBlock",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlock",
+      "line": 36,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "ErrorBlock",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 1,
+          "column": 10
+        },
+        {
+          "module": "src/pages/DashboardPage.tsx",
+          "name": "ErrorBlock",
+          "usage": "value",
+          "type_only": false,
+          "line": 9,
+          "column": 10
+        },
+        {
+          "module": "src/pages/NodesPage.tsx",
+          "name": "ErrorBlock",
+          "usage": "value",
+          "type_only": false,
+          "line": 9,
+          "column": 10
+        },
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "ErrorBlock",
+          "usage": "value",
+          "type_only": false,
+          "line": 14,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Errors.tsx::function::ErrorList",
+      "module": "src/components/Errors.tsx",
+      "name": "ErrorList",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/components/Errors.tsx::ErrorList",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorList",
+      "line": 62,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "ErrorList",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 1,
+          "column": 22
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Errors.tsx::interface::ErrorBlockProps",
+      "module": "src/components/Errors.tsx",
+      "name": "ErrorBlockProps",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/components/Errors.tsx::ErrorBlockProps",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlockProps",
+      "line": 30,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "ErrorBlockProps",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 2,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Errors.tsx::interface::ErrorListProps",
+      "module": "src/components/Errors.tsx",
+      "name": "ErrorListProps",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/components/Errors.tsx::ErrorListProps",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorListProps",
+      "line": 57,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "ErrorListProps",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 2,
+          "column": 32
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Logs.tsx::function::Logs",
+      "module": "src/components/Logs.tsx",
+      "name": "Logs",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/components/Logs.tsx::Logs",
+      "canonical_module": "src/components/Logs.tsx",
+      "canonical_name": "Logs",
+      "line": 22,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "Logs",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 3,
+          "column": 10
+        },
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "Logs",
+          "usage": "value",
+          "type_only": false,
+          "line": 14,
+          "column": 34
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/Logs.tsx::interface::LogsProps",
+      "module": "src/components/Logs.tsx",
+      "name": "LogsProps",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/components/Logs.tsx::LogsProps",
+      "canonical_module": "src/components/Logs.tsx",
+      "canonical_name": "LogsProps",
+      "line": 15,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "LogsProps",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 4,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/TaskCard.tsx::function::TaskCard",
+      "module": "src/components/TaskCard.tsx",
+      "name": "TaskCard",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/components/TaskCard.tsx::TaskCard",
+      "canonical_module": "src/components/TaskCard.tsx",
+      "canonical_name": "TaskCard",
+      "line": 32,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "TaskCard",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 7,
+          "column": 10
+        },
+        {
+          "module": "src/pages/DashboardPage.tsx",
+          "name": "TaskCard",
+          "usage": "value",
+          "type_only": false,
+          "line": 9,
+          "column": 43
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/TaskCard.tsx::interface::TaskCardProps",
+      "module": "src/components/TaskCard.tsx",
+      "name": "TaskCardProps",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/components/TaskCard.tsx::TaskCardProps",
+      "canonical_module": "src/components/TaskCard.tsx",
+      "canonical_name": "TaskCardProps",
+      "line": 26,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "TaskCardProps",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 8,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/TaskPhases.tsx::function::TaskPhases",
+      "module": "src/components/TaskPhases.tsx",
+      "name": "TaskPhases",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/components/TaskPhases.tsx::TaskPhases",
+      "canonical_module": "src/components/TaskPhases.tsx",
+      "canonical_name": "TaskPhases",
+      "line": 44,
+      "consumers": [
+        {
+          "module": "src/components/TaskCard.tsx",
+          "name": "TaskPhases",
+          "usage": "value",
+          "type_only": false,
+          "line": 8,
+          "column": 10
+        },
+        {
+          "module": "src/components/index.ts",
+          "name": "TaskPhases",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 5,
+          "column": 10
+        },
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "TaskPhases",
+          "usage": "value",
+          "type_only": false,
+          "line": 14,
+          "column": 67
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/TaskPhases.tsx::interface::TaskPhasesProps",
+      "module": "src/components/TaskPhases.tsx",
+      "name": "TaskPhasesProps",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/components/TaskPhases.tsx::TaskPhasesProps",
+      "canonical_module": "src/components/TaskPhases.tsx",
+      "canonical_name": "TaskPhasesProps",
+      "line": 40,
+      "consumers": [
+        {
+          "module": "src/components/index.ts",
+          "name": "TaskPhasesProps",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 6,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_type::ErrorBlockProps",
+      "module": "src/components/index.ts",
+      "name": "ErrorBlockProps",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/components/Errors.tsx::ErrorBlockProps",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlockProps",
+      "from_module": "./Errors",
+      "external": false,
+      "line": 2,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_type::ErrorListProps",
+      "module": "src/components/index.ts",
+      "name": "ErrorListProps",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/components/Errors.tsx::ErrorListProps",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorListProps",
+      "from_module": "./Errors",
+      "external": false,
+      "line": 2,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_type::LogsProps",
+      "module": "src/components/index.ts",
+      "name": "LogsProps",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/components/Logs.tsx::LogsProps",
+      "canonical_module": "src/components/Logs.tsx",
+      "canonical_name": "LogsProps",
+      "from_module": "./Logs",
+      "external": false,
+      "line": 4,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_type::TaskCardProps",
+      "module": "src/components/index.ts",
+      "name": "TaskCardProps",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/components/TaskCard.tsx::TaskCardProps",
+      "canonical_module": "src/components/TaskCard.tsx",
+      "canonical_name": "TaskCardProps",
+      "from_module": "./TaskCard",
+      "external": false,
+      "line": 8,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_type::TaskPhasesProps",
+      "module": "src/components/index.ts",
+      "name": "TaskPhasesProps",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/components/TaskPhases.tsx::TaskPhasesProps",
+      "canonical_module": "src/components/TaskPhases.tsx",
+      "canonical_name": "TaskPhasesProps",
+      "from_module": "./TaskPhases",
+      "external": false,
+      "line": 6,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_value::EmptyState",
+      "module": "src/components/index.ts",
+      "name": "EmptyState",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/components/Common.tsx::EmptyState",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "EmptyState",
+      "from_module": "./Common",
+      "external": false,
+      "line": 9,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_value::ErrorBlock",
+      "module": "src/components/index.ts",
+      "name": "ErrorBlock",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/components/Errors.tsx::ErrorBlock",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlock",
+      "from_module": "./Errors",
+      "external": false,
+      "line": 1,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_value::ErrorList",
+      "module": "src/components/index.ts",
+      "name": "ErrorList",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/components/Errors.tsx::ErrorList",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorList",
+      "from_module": "./Errors",
+      "external": false,
+      "line": 1,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_value::Logs",
+      "module": "src/components/index.ts",
+      "name": "Logs",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/components/Logs.tsx::Logs",
+      "canonical_module": "src/components/Logs.tsx",
+      "canonical_name": "Logs",
+      "from_module": "./Logs",
+      "external": false,
+      "line": 3,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_value::PageHeader",
+      "module": "src/components/index.ts",
+      "name": "PageHeader",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/components/Common.tsx::PageHeader",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "PageHeader",
+      "from_module": "./Common",
+      "external": false,
+      "line": 9,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_value::Pill",
+      "module": "src/components/index.ts",
+      "name": "Pill",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/components/Common.tsx::Pill",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Pill",
+      "from_module": "./Common",
+      "external": false,
+      "line": 9,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_value::Spinner",
+      "module": "src/components/index.ts",
+      "name": "Spinner",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/components/Common.tsx::Spinner",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Spinner",
+      "from_module": "./Common",
+      "external": false,
+      "line": 9,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_value::TaskCard",
+      "module": "src/components/index.ts",
+      "name": "TaskCard",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/components/TaskCard.tsx::TaskCard",
+      "canonical_module": "src/components/TaskCard.tsx",
+      "canonical_name": "TaskCard",
+      "from_module": "./TaskCard",
+      "external": false,
+      "line": 7,
+      "consumers": []
+    },
+    {
+      "export_key": "src/components/index.ts::reexport_value::TaskPhases",
+      "module": "src/components/index.ts",
+      "name": "TaskPhases",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/components/TaskPhases.tsx::TaskPhases",
+      "canonical_module": "src/components/TaskPhases.tsx",
+      "canonical_name": "TaskPhases",
+      "from_module": "./TaskPhases",
+      "external": false,
+      "line": 5,
+      "consumers": []
+    },
+    {
+      "export_key": "src/hooks/useApiData.ts::function::useDashboardSummary",
+      "module": "src/hooks/useApiData.ts",
+      "name": "useDashboardSummary",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/hooks/useApiData.ts::useDashboardSummary",
+      "canonical_module": "src/hooks/useApiData.ts",
+      "canonical_name": "useDashboardSummary",
+      "line": 16,
+      "consumers": [
+        {
+          "module": "src/pages/DashboardPage.tsx",
+          "name": "useDashboardSummary",
+          "usage": "value",
+          "type_only": false,
+          "line": 8,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/hooks/useApiData.ts::function::useNode",
+      "module": "src/hooks/useApiData.ts",
+      "name": "useNode",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/hooks/useApiData.ts::useNode",
+      "canonical_module": "src/hooks/useApiData.ts",
+      "canonical_name": "useNode",
+      "line": 26,
+      "consumers": [
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "useNode",
+          "usage": "value",
+          "type_only": false,
+          "line": 11,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/hooks/useApiData.ts::function::useNodes",
+      "module": "src/hooks/useApiData.ts",
+      "name": "useNodes",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/hooks/useApiData.ts::useNodes",
+      "canonical_module": "src/hooks/useApiData.ts",
+      "canonical_name": "useNodes",
+      "line": 21,
+      "consumers": [
+        {
+          "module": "src/pages/NodesPage.tsx",
+          "name": "useNodes",
+          "usage": "value",
+          "type_only": false,
+          "line": 7,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/hooks/useApiData.ts::function::useTasks",
+      "module": "src/hooks/useApiData.ts",
+      "name": "useTasks",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/hooks/useApiData.ts::useTasks",
+      "canonical_module": "src/hooks/useApiData.ts",
+      "canonical_name": "useTasks",
+      "line": 52,
+      "consumers": [
+        {
+          "module": "src/pages/DashboardPage.tsx",
+          "name": "useTasks",
+          "usage": "value",
+          "type_only": false,
+          "line": 8,
+          "column": 31
+        },
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "useTasks",
+          "usage": "value",
+          "type_only": false,
+          "line": 13,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/hooks/useApiData.ts::function::useXrayConfig",
+      "module": "src/hooks/useApiData.ts",
+      "name": "useXrayConfig",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/hooks/useApiData.ts::useXrayConfig",
+      "canonical_module": "src/hooks/useApiData.ts",
+      "canonical_name": "useXrayConfig",
+      "line": 40,
+      "consumers": [
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "useXrayConfig",
+          "usage": "value",
+          "type_only": false,
+          "line": 11,
+          "column": 19
+        }
+      ]
+    },
+    {
+      "export_key": "src/hooks/useAsync.ts::function::useAsync",
+      "module": "src/hooks/useAsync.ts",
+      "name": "useAsync",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/hooks/useAsync.ts::useAsync",
+      "canonical_module": "src/hooks/useAsync.ts",
+      "canonical_name": "useAsync",
+      "line": 24,
+      "consumers": [
+        {
+          "module": "src/hooks/useApiData.ts",
+          "name": "useAsync",
+          "usage": "value",
+          "type_only": false,
+          "line": 14,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/hooks/useAsync.ts::interface::AsyncState",
+      "module": "src/hooks/useAsync.ts",
+      "name": "AsyncState",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/hooks/useAsync.ts::AsyncState",
+      "canonical_module": "src/hooks/useAsync.ts",
+      "canonical_name": "AsyncState",
+      "line": 11,
+      "consumers": []
+    },
+    {
+      "export_key": "src/hooks/useAsync.ts::type_alias::AsyncFetcher",
+      "module": "src/hooks/useAsync.ts",
+      "name": "AsyncFetcher",
+      "kind": "type_alias",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/hooks/useAsync.ts::AsyncFetcher",
+      "canonical_module": "src/hooks/useAsync.ts",
+      "canonical_name": "AsyncFetcher",
+      "line": 17,
+      "consumers": []
+    },
+    {
+      "export_key": "src/hooks/useWatchTask.ts::function::useWatchTask",
+      "module": "src/hooks/useWatchTask.ts",
+      "name": "useWatchTask",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/hooks/useWatchTask.ts::useWatchTask",
+      "canonical_module": "src/hooks/useWatchTask.ts",
+      "canonical_name": "useWatchTask",
+      "line": 16,
+      "consumers": [
+        {
+          "module": "src/pages/XrayPage.tsx",
+          "name": "useWatchTask",
+          "usage": "value",
+          "type_only": false,
+          "line": 12,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/hooks/useWatchTask.ts::interface::WatchTaskState",
+      "module": "src/hooks/useWatchTask.ts",
+      "name": "WatchTaskState",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/hooks/useWatchTask.ts::WatchTaskState",
+      "canonical_module": "src/hooks/useWatchTask.ts",
+      "canonical_name": "WatchTaskState",
+      "line": 10,
+      "consumers": []
+    },
+    {
+      "export_key": "src/pages/DashboardPage.tsx::function::DashboardPage",
+      "module": "src/pages/DashboardPage.tsx",
+      "name": "DashboardPage",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/pages/DashboardPage.tsx::DashboardPage",
+      "canonical_module": "src/pages/DashboardPage.tsx",
+      "canonical_name": "DashboardPage",
+      "line": 20,
+      "consumers": [
+        {
+          "module": "src/App.tsx",
+          "name": "DashboardPage",
+          "usage": "value",
+          "type_only": false,
+          "line": 8,
+          "column": 10
+        },
+        {
+          "module": "src/pages/index.ts",
+          "name": "DashboardPage",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 1,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/pages/NodesPage.tsx::function::NodesPage",
+      "module": "src/pages/NodesPage.tsx",
+      "name": "NodesPage",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/pages/NodesPage.tsx::NodesPage",
+      "canonical_module": "src/pages/NodesPage.tsx",
+      "canonical_name": "NodesPage",
+      "line": 17,
+      "consumers": [
+        {
+          "module": "src/App.tsx",
+          "name": "NodesPage",
+          "usage": "value",
+          "type_only": false,
+          "line": 8,
+          "column": 25
+        },
+        {
+          "module": "src/pages/index.ts",
+          "name": "NodesPage",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 2,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/pages/NotFoundPage.tsx::function::NotFoundPage",
+      "module": "src/pages/NotFoundPage.tsx",
+      "name": "NotFoundPage",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+      "canonical_module": "src/pages/NotFoundPage.tsx",
+      "canonical_name": "NotFoundPage",
+      "line": 8,
+      "consumers": [
+        {
+          "module": "src/App.tsx",
+          "name": "NotFoundPage",
+          "usage": "value",
+          "type_only": false,
+          "line": 8,
+          "column": 46
+        },
+        {
+          "module": "src/pages/index.ts",
+          "name": "NotFoundPage",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 4,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/pages/PlaceholderPage.tsx::function::PlaceholderPage",
+      "module": "src/pages/PlaceholderPage.tsx",
+      "name": "PlaceholderPage",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPage",
+      "line": 15,
+      "consumers": [
+        {
+          "module": "src/App.tsx",
+          "name": "PlaceholderPage",
+          "usage": "value",
+          "type_only": false,
+          "line": 8,
+          "column": 60
+        },
+        {
+          "module": "src/pages/index.ts",
+          "name": "PlaceholderPage",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 5,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/pages/PlaceholderPage.tsx::interface::PlaceholderPageProps",
+      "module": "src/pages/PlaceholderPage.tsx",
+      "name": "PlaceholderPageProps",
+      "kind": "interface",
+      "declaration": "local",
+      "type_only": true,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPageProps",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPageProps",
+      "line": 9,
+      "consumers": [
+        {
+          "module": "src/pages/index.ts",
+          "name": "PlaceholderPageProps",
+          "usage": "reexport",
+          "type_only": true,
+          "line": 6,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "export_key": "src/pages/XrayPage.tsx::function::XrayPage",
+      "module": "src/pages/XrayPage.tsx",
+      "name": "XrayPage",
+      "kind": "function",
+      "declaration": "local",
+      "type_only": false,
+      "canonical_key": "src/pages/XrayPage.tsx::XrayPage",
+      "canonical_module": "src/pages/XrayPage.tsx",
+      "canonical_name": "XrayPage",
+      "line": 20,
+      "consumers": [
+        {
+          "module": "src/App.tsx",
+          "name": "XrayPage",
+          "usage": "value",
+          "type_only": false,
+          "line": 8,
+          "column": 36
+        },
+        {
+          "module": "src/pages/index.ts",
+          "name": "XrayPage",
+          "usage": "reexport",
+          "type_only": false,
+          "line": 3,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "export_key": "src/pages/index.ts::reexport_type::PlaceholderPageProps",
+      "module": "src/pages/index.ts",
+      "name": "PlaceholderPageProps",
+      "kind": "reexport_type",
+      "declaration": "reexport",
+      "type_only": true,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPageProps",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPageProps",
+      "from_module": "./PlaceholderPage",
+      "external": false,
+      "line": 6,
+      "consumers": []
+    },
+    {
+      "export_key": "src/pages/index.ts::reexport_value::DashboardPage",
+      "module": "src/pages/index.ts",
+      "name": "DashboardPage",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/pages/DashboardPage.tsx::DashboardPage",
+      "canonical_module": "src/pages/DashboardPage.tsx",
+      "canonical_name": "DashboardPage",
+      "from_module": "./DashboardPage",
+      "external": false,
+      "line": 1,
+      "consumers": []
+    },
+    {
+      "export_key": "src/pages/index.ts::reexport_value::NodesPage",
+      "module": "src/pages/index.ts",
+      "name": "NodesPage",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/pages/NodesPage.tsx::NodesPage",
+      "canonical_module": "src/pages/NodesPage.tsx",
+      "canonical_name": "NodesPage",
+      "from_module": "./NodesPage",
+      "external": false,
+      "line": 2,
+      "consumers": []
+    },
+    {
+      "export_key": "src/pages/index.ts::reexport_value::NotFoundPage",
+      "module": "src/pages/index.ts",
+      "name": "NotFoundPage",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+      "canonical_module": "src/pages/NotFoundPage.tsx",
+      "canonical_name": "NotFoundPage",
+      "from_module": "./NotFoundPage",
+      "external": false,
+      "line": 4,
+      "consumers": []
+    },
+    {
+      "export_key": "src/pages/index.ts::reexport_value::PlaceholderPage",
+      "module": "src/pages/index.ts",
+      "name": "PlaceholderPage",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPage",
+      "from_module": "./PlaceholderPage",
+      "external": false,
+      "line": 5,
+      "consumers": []
+    },
+    {
+      "export_key": "src/pages/index.ts::reexport_value::XrayPage",
+      "module": "src/pages/index.ts",
+      "name": "XrayPage",
+      "kind": "reexport_value",
+      "declaration": "reexport",
+      "type_only": false,
+      "canonical_key": "src/pages/XrayPage.tsx::XrayPage",
+      "canonical_module": "src/pages/XrayPage.tsx",
+      "canonical_name": "XrayPage",
+      "from_module": "./XrayPage",
+      "external": false,
+      "line": 3,
+      "consumers": []
+    }
+  ],
+  "external_imports": [
+    {
+      "module": "src/App.tsx",
+      "specifier": "react-router-dom",
+      "names": [
+        "createBrowserRouter"
+      ],
+      "type_only": false,
+      "line": 6
+    },
+    {
+      "module": "src/App.tsx",
+      "specifier": "react-router-dom",
+      "names": [
+        "RouterProvider"
+      ],
+      "type_only": false,
+      "line": 6
+    },
+    {
+      "module": "src/AppShell.tsx",
+      "specifier": "react-router-dom",
+      "names": [
+        "NavLink"
+      ],
+      "type_only": false,
+      "line": 9
+    },
+    {
+      "module": "src/AppShell.tsx",
+      "specifier": "react-router-dom",
+      "names": [
+        "Outlet"
+      ],
+      "type_only": false,
+      "line": 9
+    },
+    {
+      "module": "src/api/context.tsx",
+      "specifier": "react",
+      "names": [
+        "createContext"
+      ],
+      "type_only": false,
+      "line": 9
+    },
+    {
+      "module": "src/api/context.tsx",
+      "specifier": "react",
+      "names": [
+        "useContext"
+      ],
+      "type_only": false,
+      "line": 9
+    },
+    {
+      "module": "src/api/context.tsx",
+      "specifier": "react",
+      "names": [
+        "useMemo"
+      ],
+      "type_only": false,
+      "line": 9
+    },
+    {
+      "module": "src/api/context.tsx",
+      "specifier": "react",
+      "names": [
+        "ReactNode"
+      ],
+      "type_only": true,
+      "line": 9
+    },
+    {
+      "module": "src/hooks/useAsync.ts",
+      "specifier": "react",
+      "names": [
+        "useEffect"
+      ],
+      "type_only": false,
+      "line": 7
+    },
+    {
+      "module": "src/hooks/useAsync.ts",
+      "specifier": "react",
+      "names": [
+        "useState"
+      ],
+      "type_only": false,
+      "line": 7
+    },
+    {
+      "module": "src/hooks/useAsync.ts",
+      "specifier": "react",
+      "names": [
+        "DependencyList"
+      ],
+      "type_only": true,
+      "line": 7
+    },
+    {
+      "module": "src/hooks/useWatchTask.ts",
+      "specifier": "react",
+      "names": [
+        "useEffect"
+      ],
+      "type_only": false,
+      "line": 6
+    },
+    {
+      "module": "src/hooks/useWatchTask.ts",
+      "specifier": "react",
+      "names": [
+        "useState"
+      ],
+      "type_only": false,
+      "line": 6
+    },
+    {
+      "module": "src/main.tsx",
+      "specifier": "react",
+      "names": [
+        "StrictMode"
+      ],
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "module": "src/main.tsx",
+      "specifier": "react-dom/client",
+      "names": [
+        "createRoot"
+      ],
+      "type_only": false,
+      "line": 2
+    },
+    {
+      "module": "src/pages/DashboardPage.tsx",
+      "specifier": "react-router-dom",
+      "names": [
+        "Link"
+      ],
+      "type_only": false,
+      "line": 7
+    },
+    {
+      "module": "src/pages/NodesPage.tsx",
+      "specifier": "react-router-dom",
+      "names": [
+        "Link"
+      ],
+      "type_only": false,
+      "line": 6
+    },
+    {
+      "module": "src/pages/NotFoundPage.tsx",
+      "specifier": "react-router-dom",
+      "names": [
+        "Link"
+      ],
+      "type_only": false,
+      "line": 5
+    },
+    {
+      "module": "src/pages/XrayPage.tsx",
+      "specifier": "react-router-dom",
+      "names": [
+        "Link"
+      ],
+      "type_only": false,
+      "line": 10
+    },
+    {
+      "module": "src/pages/XrayPage.tsx",
+      "specifier": "react-router-dom",
+      "names": [
+        "useParams"
+      ],
+      "type_only": false,
+      "line": 10
+    }
+  ],
+  "unresolved_imports": [],
+  "dynamic_imports": [],
+  "wildcard_reexports": [],
+  "namespace_imports": [],
+  "diagnostics": []
+}
