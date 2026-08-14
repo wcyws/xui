@@ -1,0 +1,4582 @@
+{
+  "meta": {
+    "task_id": "ZSB-C02",
+    "source_base_commit": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "generator": "zcode_docs/tools/ZSB-C02",
+    "inputs": {
+      "prod_go_file_count": 83,
+      "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+      "named_interface_count": 26
+    }
+  },
+  "records": [
+    {
+      "interface": {
+        "name": "HTTPServer",
+        "package": "github.com/wcyws/xui/internal/controller/app",
+        "file": "internal/controller/app/controller.go",
+        "line": 29,
+        "test_only": false
+      },
+      "type": {
+        "name": "HTTPServer",
+        "package": "github.com/wcyws/xui/internal/controller/app",
+        "file": "internal/controller/app/controller.go",
+        "line": 29,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Start",
+          "signature": "(github.com/wcyws/xui/internal/controller/app.HTTPServer).Start(context.Context, net/http.Handler) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Start",
+          "signature": "(github.com/wcyws/xui/internal/controller/app.HTTPServer).Start(context.Context, net/http.Handler) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "HTTPServer",
+        "package": "github.com/wcyws/xui/internal/controller/app",
+        "file": "internal/controller/app/controller.go",
+        "line": 29,
+        "test_only": false
+      },
+      "type": {
+        "name": "buildControllerServer",
+        "package": "github.com/wcyws/xui/internal/controller/app",
+        "file": "internal/controller/app/controller_test.go",
+        "line": 347,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Start",
+          "signature": "(github.com/wcyws/xui/internal/controller/app.HTTPServer).Start(context.Context, net/http.Handler) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Start",
+          "signature": "(*github.com/wcyws/xui/internal/controller/app.buildControllerServer).Start(context.Context, net/http.Handler) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "NodePollingScheduler",
+        "package": "github.com/wcyws/xui/internal/controller/app",
+        "file": "internal/controller/app/controller.go",
+        "line": 35,
+        "test_only": false
+      },
+      "type": {
+        "name": "NodePollingScheduler",
+        "package": "github.com/wcyws/xui/internal/controller/app",
+        "file": "internal/controller/app/controller.go",
+        "line": 35,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "ScheduleNodePolling",
+          "signature": "(github.com/wcyws/xui/internal/controller/app.NodePollingScheduler).ScheduleNodePolling(context.Context) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "ScheduleNodePolling",
+          "signature": "(github.com/wcyws/xui/internal/controller/app.NodePollingScheduler).ScheduleNodePolling(context.Context) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "NodePollingScheduler",
+        "package": "github.com/wcyws/xui/internal/controller/app",
+        "file": "internal/controller/app/controller.go",
+        "line": 35,
+        "test_only": false
+      },
+      "type": {
+        "name": "buildControllerScheduler",
+        "package": "github.com/wcyws/xui/internal/controller/app",
+        "file": "internal/controller/app/controller_test.go",
+        "line": 356,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "ScheduleNodePolling",
+          "signature": "(github.com/wcyws/xui/internal/controller/app.NodePollingScheduler).ScheduleNodePolling(context.Context) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "ScheduleNodePolling",
+          "signature": "(*github.com/wcyws/xui/internal/controller/app.buildControllerScheduler).ScheduleNodePolling(context.Context) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialCreatorRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 33,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialCreatorRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 33,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Create",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialCreatorRepository).Create(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Create",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialCreatorRepository).Create(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialCreatorRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 33,
+        "test_only": false
+      },
+      "type": {
+        "name": "Repository",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 43,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Create",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialCreatorRepository).Create(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Create",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Create(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Delete",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Delete(ctx context.Context, credentialID string) error"
+        },
+        {
+          "name": "Get",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Get(ctx context.Context, credentialID string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "List",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).List(ctx context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Update",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Update(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "secretEncoder",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "SecretCodec",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/codec.go",
+        "line": 31,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Encode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.secretEncoder).Encode([]byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Decode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.SecretCodec).Decode(stored []byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        },
+        {
+          "name": "Encode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.SecretCodec).Encode(plain []byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "secretEncoder",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "SecretCodec",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/codec.go",
+        "line": 31,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Encode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.secretEncoder).Encode([]byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Decode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.SecretCodec).Decode(stored []byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        },
+        {
+          "name": "Encode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.SecretCodec).Encode(plain []byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "secretEncoder",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "secretEncoder",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 37,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Encode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.secretEncoder).Encode([]byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Encode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.secretEncoder).Encode([]byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "secretEncoder",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingCreateEncoder",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create_test.go",
+        "line": 309,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Encode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.secretEncoder).Encode([]byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Encode",
+          "signature": "(*github.com/wcyws/xui/internal/controller/credentials.recordingCreateEncoder).Encode(_ []byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "secretEncoder",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingUpdateEncoder",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/update_test.go",
+        "line": 441,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Encode",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.secretEncoder).Encode([]byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Encode",
+          "signature": "(*github.com/wcyws/xui/internal/controller/credentials.recordingUpdateEncoder).Encode(input []byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialDeleterRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/delete.go",
+        "line": 26,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialDeleterRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/delete.go",
+        "line": 26,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Delete",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialDeleterRepository).Delete(context.Context, string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Delete",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialDeleterRepository).Delete(context.Context, string) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialDeleterRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/delete.go",
+        "line": 26,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingCredentialDeleter",
+        "package": "github.com/wcyws/xui/internal/controller/credentials_test",
+        "file": "internal/controller/credentials/delete_test.go",
+        "line": 245,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Delete",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialDeleterRepository).Delete(context.Context, string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Delete",
+          "signature": "(*github.com/wcyws/xui/internal/controller/credentials_test.recordingCredentialDeleter).Delete(ctx context.Context, credentialID string) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialDeleterRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/delete.go",
+        "line": 26,
+        "test_only": false
+      },
+      "type": {
+        "name": "Repository",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 43,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Delete",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialDeleterRepository).Delete(context.Context, string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Create",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Create(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Delete",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Delete(ctx context.Context, credentialID string) error"
+        },
+        {
+          "name": "Get",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Get(ctx context.Context, credentialID string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "List",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).List(ctx context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Update",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Update(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialDeleterRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/delete.go",
+        "line": 26,
+        "test_only": false
+      },
+      "type": {
+        "name": "Repository",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 49,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Delete",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialDeleterRepository).Delete(context.Context, string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Create",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes.Repository).Create(ctx context.Context, input github.com/wcyws/xui/internal/controller/nodes.Node) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        },
+        {
+          "name": "Delete",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes.Repository).Delete(ctx context.Context, nodeID string) error"
+        },
+        {
+          "name": "Get",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes.Repository).Get(ctx context.Context, nodeID string) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        },
+        {
+          "name": "List",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes.Repository).List(ctx context.Context, filter github.com/wcyws/xui/internal/controller/nodes.NodeFilter) ([]github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialLister",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/list.go",
+        "line": 19,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialLister",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/list.go",
+        "line": 19,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "List",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialLister).List(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "List",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialLister).List(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialLister",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/list.go",
+        "line": 19,
+        "test_only": false
+      },
+      "type": {
+        "name": "Repository",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 43,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "List",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialLister).List(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Create",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Create(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Delete",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Delete(ctx context.Context, credentialID string) error"
+        },
+        {
+          "name": "Get",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Get(ctx context.Context, credentialID string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "List",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).List(ctx context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Update",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Update(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialGetter",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/resolve_auth.go",
+        "line": 25,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialGetter",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/resolve_auth.go",
+        "line": 25,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Get",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialGetter).Get(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Get",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialGetter).Get(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialGetter",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/resolve_auth.go",
+        "line": 25,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialUpdaterRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/update.go",
+        "line": 31,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Get",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialGetter).Get(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Get",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialGetter).Get(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Update",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialUpdaterRepository).Update(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialGetter",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/resolve_auth.go",
+        "line": 25,
+        "test_only": false
+      },
+      "type": {
+        "name": "Repository",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 43,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Get",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialGetter).Get(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Create",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Create(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Delete",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Delete(ctx context.Context, credentialID string) error"
+        },
+        {
+          "name": "Get",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Get(ctx context.Context, credentialID string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "List",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).List(ctx context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Update",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Update(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialUpdaterRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/update.go",
+        "line": 31,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialUpdaterRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/update.go",
+        "line": 31,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Get",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialGetter).Get(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Update",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialUpdaterRepository).Update(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Get",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialGetter).Get(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Update",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialUpdaterRepository).Update(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialUpdaterRepository",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/update.go",
+        "line": 31,
+        "test_only": false
+      },
+      "type": {
+        "name": "Repository",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 43,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Get",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialGetter).Get(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Update",
+          "signature": "(github.com/wcyws/xui/internal/controller/credentials.CredentialUpdaterRepository).Update(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Create",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Create(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Delete",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Delete(ctx context.Context, credentialID string) error"
+        },
+        {
+          "name": "Get",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Get(ctx context.Context, credentialID string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "List",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).List(ctx context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        },
+        {
+          "name": "Update",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials.Repository).Update(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 32,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialReader",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/reader.go",
+        "line": 19,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "GetCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialReader).GetCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/credentials.CredentialReader).GetCredential(ctx context.Context, credentialID string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 32,
+        "test_only": false
+      },
+      "type": {
+        "name": "routerCredentialReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi",
+        "file": "internal/controller/httpapi/router_test.go",
+        "line": 185,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "GetCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialReader).GetCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi.routerCredentialReader).GetCredential(_ context.Context, id string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 32,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 32,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "GetCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialReader).GetCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialReader).GetCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 32,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingCredentialReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "file": "internal/controller/httpapi/credentials/handler_test.go",
+        "line": 760,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "GetCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialReader).GetCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.recordingCredentialReader).GetCredential(ctx context.Context, id string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialListReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 39,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialListReader",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/list.go",
+        "line": 26,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "ListCredentials",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialListReader).ListCredentials(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "ListCredentials",
+          "signature": "(*github.com/wcyws/xui/internal/controller/credentials.CredentialListReader).ListCredentials(ctx context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialListReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 39,
+        "test_only": false
+      },
+      "type": {
+        "name": "routerCredentialListReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi",
+        "file": "internal/controller/httpapi/router_test.go",
+        "line": 196,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "ListCredentials",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialListReader).ListCredentials(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "ListCredentials",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi.routerCredentialListReader).ListCredentials(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialListReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 39,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialListReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 39,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "ListCredentials",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialListReader).ListCredentials(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "ListCredentials",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialListReader).ListCredentials(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialListReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 39,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingCredentialListReader",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "file": "internal/controller/httpapi/credentials/handler_test.go",
+        "line": 778,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "ListCredentials",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialListReader).ListCredentials(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "ListCredentials",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.recordingCredentialListReader).ListCredentials(ctx context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 46,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialCreator",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/create.go",
+        "line": 46,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "CreateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialCreator).CreateCredential(context.Context, github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "CreateCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/credentials.CredentialCreator).CreateCredential(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 46,
+        "test_only": false
+      },
+      "type": {
+        "name": "routerCredentialCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi",
+        "file": "internal/controller/httpapi/router_test.go",
+        "line": 205,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "CreateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialCreator).CreateCredential(context.Context, github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "CreateCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi.routerCredentialCreator).CreateCredential(context.Context, github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 46,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 46,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "CreateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialCreator).CreateCredential(context.Context, github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "CreateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialCreator).CreateCredential(context.Context, github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 46,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingCredentialCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "file": "internal/controller/httpapi/credentials/handler_test.go",
+        "line": 794,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "CreateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialCreator).CreateCredential(context.Context, github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "CreateCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.recordingCredentialCreator).CreateCredential(ctx context.Context, input github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialUpdater",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 53,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialUpdater",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/update.go",
+        "line": 39,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "UpdateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialUpdater).UpdateCredential(context.Context, string, github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "UpdateCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/credentials.CredentialUpdater).UpdateCredential(ctx context.Context, credentialID string, patch github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialUpdater",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 53,
+        "test_only": false
+      },
+      "type": {
+        "name": "routerCredentialUpdater",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi",
+        "file": "internal/controller/httpapi/router_test.go",
+        "line": 214,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "UpdateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialUpdater).UpdateCredential(context.Context, string, github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "UpdateCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi.routerCredentialUpdater).UpdateCredential(_ context.Context, id string, _ github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialUpdater",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 53,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialUpdater",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 53,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "UpdateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialUpdater).UpdateCredential(context.Context, string, github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "UpdateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialUpdater).UpdateCredential(context.Context, string, github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialUpdater",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 53,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingCredentialUpdater",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "file": "internal/controller/httpapi/credentials/handler_test.go",
+        "line": 812,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "UpdateCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialUpdater).UpdateCredential(context.Context, string, github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "UpdateCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.recordingCredentialUpdater).UpdateCredential(ctx context.Context, id string, patch github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialDeleter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 60,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialDeleter",
+        "package": "github.com/wcyws/xui/internal/controller/credentials",
+        "file": "internal/controller/credentials/delete.go",
+        "line": 32,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "DeleteCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialDeleter).DeleteCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "DeleteCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/credentials.CredentialDeleter).DeleteCredential(ctx context.Context, credentialID string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialDeleter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 60,
+        "test_only": false
+      },
+      "type": {
+        "name": "routerCredentialDeleter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi",
+        "file": "internal/controller/httpapi/router_test.go",
+        "line": 225,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "DeleteCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialDeleter).DeleteCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "DeleteCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi.routerCredentialDeleter).DeleteCredential(_ context.Context, id string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialDeleter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 60,
+        "test_only": false
+      },
+      "type": {
+        "name": "CredentialDeleter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 60,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "DeleteCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialDeleter).DeleteCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "DeleteCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialDeleter).DeleteCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CredentialDeleter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 60,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingCredentialDeleter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "file": "internal/controller/httpapi/credentials/handler_test.go",
+        "line": 832,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "DeleteCredential",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialDeleter).DeleteCredential(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "DeleteCredential",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.recordingCredentialDeleter).DeleteCredential(ctx context.Context, id string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "NodeCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 24,
+        "test_only": false
+      },
+      "type": {
+        "name": "routerNodeCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi",
+        "file": "internal/controller/httpapi/router_test.go",
+        "line": 236,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "CreateNode",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/nodes.NodeCreator).CreateNode(context.Context, github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "CreateNode",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi.routerNodeCreator).CreateNode(context.Context, github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "NodeCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 24,
+        "test_only": false
+      },
+      "type": {
+        "name": "NodeCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 24,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "CreateNode",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/nodes.NodeCreator).CreateNode(context.Context, github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "CreateNode",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/nodes.NodeCreator).CreateNode(context.Context, github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "NodeCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 24,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingNodeCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes_test",
+        "file": "internal/controller/httpapi/nodes/handler_test.go",
+        "line": 212,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "CreateNode",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/nodes.NodeCreator).CreateNode(context.Context, github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "CreateNode",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/nodes_test.recordingNodeCreator).CreateNode(ctx context.Context, input github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "NodeCreator",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 24,
+        "test_only": false
+      },
+      "type": {
+        "name": "NodeCreator",
+        "package": "github.com/wcyws/xui/internal/controller/nodes",
+        "file": "internal/controller/nodes/create.go",
+        "line": 41,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "CreateNode",
+          "signature": "(github.com/wcyws/xui/internal/controller/httpapi/nodes.NodeCreator).CreateNode(context.Context, github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "CreateNode",
+          "signature": "(*github.com/wcyws/xui/internal/controller/nodes.NodeCreator).CreateNode(ctx context.Context, input github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "NodeCreatorRepository",
+        "package": "github.com/wcyws/xui/internal/controller/nodes",
+        "file": "internal/controller/nodes/create.go",
+        "line": 32,
+        "test_only": false
+      },
+      "type": {
+        "name": "NodeCreatorRepository",
+        "package": "github.com/wcyws/xui/internal/controller/nodes",
+        "file": "internal/controller/nodes/create.go",
+        "line": 32,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Create",
+          "signature": "(github.com/wcyws/xui/internal/controller/nodes.NodeCreatorRepository).Create(context.Context, github.com/wcyws/xui/internal/controller/nodes.Node) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Create",
+          "signature": "(github.com/wcyws/xui/internal/controller/nodes.NodeCreatorRepository).Create(context.Context, github.com/wcyws/xui/internal/controller/nodes.Node) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "NodeCreatorRepository",
+        "package": "github.com/wcyws/xui/internal/controller/nodes",
+        "file": "internal/controller/nodes/create.go",
+        "line": 32,
+        "test_only": false
+      },
+      "type": {
+        "name": "Repository",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 49,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Create",
+          "signature": "(github.com/wcyws/xui/internal/controller/nodes.NodeCreatorRepository).Create(context.Context, github.com/wcyws/xui/internal/controller/nodes.Node) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Create",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes.Repository).Create(ctx context.Context, input github.com/wcyws/xui/internal/controller/nodes.Node) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        },
+        {
+          "name": "Delete",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes.Repository).Delete(ctx context.Context, nodeID string) error"
+        },
+        {
+          "name": "Get",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes.Repository).Get(ctx context.Context, nodeID string) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        },
+        {
+          "name": "List",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes.Repository).List(ctx context.Context, filter github.com/wcyws/xui/internal/controller/nodes.NodeFilter) ([]github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "Transactor",
+        "package": "github.com/wcyws/xui/internal/controller/store/core",
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 16,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/core.Transactor).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) (err error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "realDeleteRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/delete_test.go",
+        "line": 671,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.realDeleteRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "panicGetTxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/get_test.go",
+        "line": 382,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.panicGetTxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "panicListTxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/list_test.go",
+        "line": 462,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.panicListTxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/repository_test.go",
+        "line": 406,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.recordingRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "deleteFailureRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/delete_test.go",
+        "line": 286,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.deleteFailureRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "panicNodeListTxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/list_test.go",
+        "line": 305,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.panicNodeListTxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "countingRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/repository_test.go",
+        "line": 359,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.countingRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "closedTransactionRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/repository_test.go",
+        "line": 369,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.closedTransactionRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "failureRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/repository_test.go",
+        "line": 386,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.failureRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "test_only": false
+      },
+      "type": {
+        "name": "connectionRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/repository_test.go",
+        "line": 420,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.connectionRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "Transactor",
+        "package": "github.com/wcyws/xui/internal/controller/store/core",
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 16,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/core.Transactor).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) (err error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 37,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/credentials.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "realDeleteRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/delete_test.go",
+        "line": 671,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.realDeleteRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "panicGetTxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/get_test.go",
+        "line": 382,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.panicGetTxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "panicListTxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/list_test.go",
+        "line": 462,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.panicListTxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/repository_test.go",
+        "line": 406,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.recordingRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "deleteFailureRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/delete_test.go",
+        "line": 286,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.deleteFailureRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "panicNodeListTxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/list_test.go",
+        "line": 305,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.panicNodeListTxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "countingRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/repository_test.go",
+        "line": 359,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.countingRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "closedTransactionRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/repository_test.go",
+        "line": 369,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.closedTransactionRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "failureRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/repository_test.go",
+        "line": 386,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.failureRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "TxRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 43,
+        "test_only": false
+      },
+      "type": {
+        "name": "connectionRunner",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/repository_test.go",
+        "line": 420,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "WithTx",
+          "signature": "(github.com/wcyws/xui/internal/controller/store/nodes.TxRunner).WithTx(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "WithTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.connectionRunner).WithTx(ctx context.Context, fn func(*database/sql.Tx) error) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "MetaReader",
+        "package": "github.com/wcyws/xui/internal/node/deploy",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 75,
+        "test_only": false
+      },
+      "type": {
+        "name": "MetaReader",
+        "package": "github.com/wcyws/xui/internal/node/deploy",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 75,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/deploy.MetaReader).GetMeta(key string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/deploy.MetaReader).GetMeta(key string) (string, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "MetaReader",
+        "package": "github.com/wcyws/xui/internal/node/deploy",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 75,
+        "test_only": false
+      },
+      "type": {
+        "name": "recordingMetaReader",
+        "package": "github.com/wcyws/xui/internal/node/deploy",
+        "file": "internal/node/deploy/bundle_target_test.go",
+        "line": 366,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/deploy.MetaReader).GetMeta(key string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/deploy.recordingMetaReader).GetMeta(key string) (string, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "MetaReader",
+        "package": "github.com/wcyws/xui/internal/node/deploy",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 75,
+        "test_only": false
+      },
+      "type": {
+        "name": "typedNilPanickingMetaReader",
+        "package": "github.com/wcyws/xui/internal/node/deploy",
+        "file": "internal/node/deploy/bundle_target_test.go",
+        "line": 373,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/deploy.MetaReader).GetMeta(key string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/deploy.typedNilPanickingMetaReader).GetMeta(string) (string, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "MetaReader",
+        "package": "github.com/wcyws/xui/internal/node/deploy",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 75,
+        "test_only": false
+      },
+      "type": {
+        "name": "nodeMetaRepository",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 56,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/deploy.MetaReader).GetMeta(key string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).GetMeta(key string) (string, error)"
+        },
+        {
+          "name": "SetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).SetMeta(key string, value string) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "MetaReader",
+        "package": "github.com/wcyws/xui/internal/node/deploy",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 75,
+        "test_only": false
+      },
+      "type": {
+        "name": "stateTestMeta",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap_test.go",
+        "line": 531,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/deploy.MetaReader).GetMeta(key string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.stateTestMeta).GetMeta(key string) (string, error)"
+        },
+        {
+          "name": "SetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.stateTestMeta).SetMeta(key string, value string) error"
+        },
+        {
+          "name": "hasExact",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.stateTestMeta).hasExact(key string, value string) bool"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "MetaReader",
+        "package": "github.com/wcyws/xui/internal/node/deploy",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 75,
+        "test_only": false
+      },
+      "type": {
+        "name": "MetaRepository",
+        "package": "github.com/wcyws/xui/internal/node/state/core",
+        "file": "internal/node/state/core/meta.go",
+        "line": 31,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/deploy.MetaReader).GetMeta(key string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/state/core.MetaRepository).GetMeta(key string) (string, error)"
+        },
+        {
+          "name": "SetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/state/core.MetaRepository).SetMeta(key string, value string) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "panicBody",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "file": "internal/controller/httpapi/credentials/handler_test.go",
+        "line": 853,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.panicBody).Close() error"
+        },
+        {
+          "name": "Read",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.panicBody).Read([]byte) (int, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "SSHConnection",
+        "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 66,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.SSHConnection).Close() error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "countingConn",
+        "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "file": "internal/controller/sshtransport/dial_test.go",
+        "line": 355,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.countingConn).Close() error"
+        },
+        {
+          "name": "LocalAddr",
+          "signature": "(net.Conn).LocalAddr() net.Addr"
+        },
+        {
+          "name": "Read",
+          "signature": "(net.Conn).Read(b []byte) (n int, err error)"
+        },
+        {
+          "name": "RemoteAddr",
+          "signature": "(net.Conn).RemoteAddr() net.Addr"
+        },
+        {
+          "name": "SetDeadline",
+          "signature": "(net.Conn).SetDeadline(t time.Time) error"
+        },
+        {
+          "name": "SetReadDeadline",
+          "signature": "(net.Conn).SetReadDeadline(t time.Time) error"
+        },
+        {
+          "name": "SetWriteDeadline",
+          "signature": "(net.Conn).SetWriteDeadline(t time.Time) error"
+        },
+        {
+          "name": "Write",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.countingConn).Write(payload []byte) (int, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "fakeSSHConn",
+        "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "file": "internal/controller/sshtransport/dial_test.go",
+        "line": 374,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "ClientVersion",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).ClientVersion() []byte"
+        },
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).Close() error"
+        },
+        {
+          "name": "LocalAddr",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).LocalAddr() net.Addr"
+        },
+        {
+          "name": "OpenChannel",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).OpenChannel(string, []byte) (golang.org/x/crypto/ssh.Channel, <-chan *golang.org/x/crypto/ssh.Request, error)"
+        },
+        {
+          "name": "RemoteAddr",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).RemoteAddr() net.Addr"
+        },
+        {
+          "name": "SendRequest",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).SendRequest(string, bool, []byte) (bool, []byte, error)"
+        },
+        {
+          "name": "ServerVersion",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).ServerVersion() []byte"
+        },
+        {
+          "name": "SessionID",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).SessionID() []byte"
+        },
+        {
+          "name": "User",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).User() string"
+        },
+        {
+          "name": "Wait",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.fakeSSHConn).Wait() error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "withTxDriverConn",
+        "package": "github.com/wcyws/xui/internal/controller/store/core",
+        "file": "internal/controller/store/core/transactor_test.go",
+        "line": 425,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Begin",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/core.withTxDriverConn).Begin() (database/sql/driver.Tx, error)"
+        },
+        {
+          "name": "BeginTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/core.withTxDriverConn).BeginTx(ctx context.Context, _ database/sql/driver.TxOptions) (database/sql/driver.Tx, error)"
+        },
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/core.withTxDriverConn).Close() error"
+        },
+        {
+          "name": "Prepare",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/core.withTxDriverConn).Prepare(string) (database/sql/driver.Stmt, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "deleteDriverConn",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/delete_test.go",
+        "line": 592,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Begin",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.deleteDriverConn).Begin() (database/sql/driver.Tx, error)"
+        },
+        {
+          "name": "BeginTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.deleteDriverConn).BeginTx(ctx context.Context, _ database/sql/driver.TxOptions) (database/sql/driver.Tx, error)"
+        },
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.deleteDriverConn).Close() error"
+        },
+        {
+          "name": "ExecContext",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.deleteDriverConn).ExecContext(ctx context.Context, query string, args []database/sql/driver.NamedValue) (database/sql/driver.Result, error)"
+        },
+        {
+          "name": "Prepare",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.deleteDriverConn).Prepare(string) (database/sql/driver.Stmt, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "listDriverConn",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/list_driver_test.go",
+        "line": 69,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Begin",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.listDriverConn).Begin() (database/sql/driver.Tx, error)"
+        },
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.listDriverConn).Close() error"
+        },
+        {
+          "name": "Prepare",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.listDriverConn).Prepare(string) (database/sql/driver.Stmt, error)"
+        },
+        {
+          "name": "QueryContext",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.listDriverConn).QueryContext(ctx context.Context, query string, args []database/sql/driver.NamedValue) (database/sql/driver.Rows, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "listDriverRows",
+        "package": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "file": "internal/controller/store/credentials/list_driver_test.go",
+        "line": 103,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.listDriverRows).Close() error"
+        },
+        {
+          "name": "Columns",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.listDriverRows).Columns() []string"
+        },
+        {
+          "name": "Next",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/credentials_test.listDriverRows).Next(dest []database/sql/driver.Value) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "nodeDeleteDriverConn",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/delete_test.go",
+        "line": 369,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Begin",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeDeleteDriverConn).Begin() (database/sql/driver.Tx, error)"
+        },
+        {
+          "name": "BeginTx",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeDeleteDriverConn).BeginTx(ctx context.Context, _ database/sql/driver.TxOptions) (database/sql/driver.Tx, error)"
+        },
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeDeleteDriverConn).Close() error"
+        },
+        {
+          "name": "ExecContext",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeDeleteDriverConn).ExecContext(ctx context.Context, query string, args []database/sql/driver.NamedValue) (database/sql/driver.Result, error)"
+        },
+        {
+          "name": "Prepare",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeDeleteDriverConn).Prepare(string) (database/sql/driver.Stmt, error)"
+        },
+        {
+          "name": "begin",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeDeleteDriverConn).begin(ctx context.Context) (database/sql/driver.Tx, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "nodeGetDriverConn",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/get_test.go",
+        "line": 269,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Begin",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeGetDriverConn).Begin() (database/sql/driver.Tx, error)"
+        },
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeGetDriverConn).Close() error"
+        },
+        {
+          "name": "Prepare",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeGetDriverConn).Prepare(string) (database/sql/driver.Stmt, error)"
+        },
+        {
+          "name": "QueryContext",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeGetDriverConn).QueryContext(ctx context.Context, query string, args []database/sql/driver.NamedValue) (database/sql/driver.Rows, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "nodeListDriverConn",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/list_driver_test.go",
+        "line": 70,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Begin",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeListDriverConn).Begin() (database/sql/driver.Tx, error)"
+        },
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeListDriverConn).Close() error"
+        },
+        {
+          "name": "Prepare",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeListDriverConn).Prepare(string) (database/sql/driver.Stmt, error)"
+        },
+        {
+          "name": "QueryContext",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeListDriverConn).QueryContext(ctx context.Context, query string, args []database/sql/driver.NamedValue) (database/sql/driver.Rows, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "nodeListRows",
+        "package": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "file": "internal/controller/store/nodes/list_driver_test.go",
+        "line": 104,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeListRows).Close() error"
+        },
+        {
+          "name": "Columns",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeListRows).Columns() []string"
+        },
+        {
+          "name": "Next",
+          "signature": "(*github.com/wcyws/xui/internal/controller/store/nodes_test.nodeListRows).Next(dest []database/sql/driver.Value) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "sqlStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 66,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.sqlStateHandle).Close() error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeStateHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 49,
+        "test_only": false
+      },
+      "type": {
+        "name": "stateTestHandle",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap_test.go",
+        "line": 519,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Close",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeStateHandle).Close() error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.stateTestHandle).Close() error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeMetaRepository",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 56,
+        "test_only": false
+      },
+      "type": {
+        "name": "nodeMetaRepository",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 56,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).GetMeta(key string) (string, error)"
+        },
+        {
+          "name": "SetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).SetMeta(key string, value string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).GetMeta(key string) (string, error)"
+        },
+        {
+          "name": "SetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).SetMeta(key string, value string) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeMetaRepository",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 56,
+        "test_only": false
+      },
+      "type": {
+        "name": "stateTestMeta",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap_test.go",
+        "line": 531,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).GetMeta(key string) (string, error)"
+        },
+        {
+          "name": "SetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).SetMeta(key string, value string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.stateTestMeta).GetMeta(key string) (string, error)"
+        },
+        {
+          "name": "SetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.stateTestMeta).SetMeta(key string, value string) error"
+        },
+        {
+          "name": "hasExact",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.stateTestMeta).hasExact(key string, value string) bool"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "nodeMetaRepository",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/bootstrap.go",
+        "line": 56,
+        "test_only": false
+      },
+      "type": {
+        "name": "MetaRepository",
+        "package": "github.com/wcyws/xui/internal/node/state/core",
+        "file": "internal/node/state/core/meta.go",
+        "line": 31,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "GetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).GetMeta(key string) (string, error)"
+        },
+        {
+          "name": "SetMeta",
+          "signature": "(github.com/wcyws/xui/internal/node/install.nodeMetaRepository).SetMeta(key string, value string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "GetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/state/core.MetaRepository).GetMeta(key string) (string, error)"
+        },
+        {
+          "name": "SetMeta",
+          "signature": "(*github.com/wcyws/xui/internal/node/state/core.MetaRepository).SetMeta(key string, value string) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "testingT",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fakes_test.go",
+        "line": 145,
+        "test_only": true
+      },
+      "type": {
+        "name": "testingT",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fakes_test.go",
+        "line": 145,
+        "kind": "interface",
+        "test_only": true
+      },
+      "form": "value",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Fatalf",
+          "signature": "(github.com/wcyws/xui/internal/node/install.testingT).Fatalf(format string, args ...any)"
+        },
+        {
+          "name": "Helper",
+          "signature": "(github.com/wcyws/xui/internal/node/install.testingT).Helper()"
+        },
+        {
+          "name": "TempDir",
+          "signature": "(github.com/wcyws/xui/internal/node/install.testingT).TempDir() string"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Fatalf",
+          "signature": "(github.com/wcyws/xui/internal/node/install.testingT).Fatalf(format string, args ...any)"
+        },
+        {
+          "name": "Helper",
+          "signature": "(github.com/wcyws/xui/internal/node/install.testingT).Helper()"
+        },
+        {
+          "name": "TempDir",
+          "signature": "(github.com/wcyws/xui/internal/node/install.testingT).TempDir() string"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "Filesystem",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fs.go",
+        "line": 15,
+        "test_only": false
+      },
+      "type": {
+        "name": "Filesystem",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fs.go",
+        "line": 15,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Chmod",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Chmod(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "Copy",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Copy(src string, dst string, perm os.FileMode) error"
+        },
+        {
+          "name": "Exists",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Exists(path string) bool"
+        },
+        {
+          "name": "MkdirAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).MkdirAll(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "ReadFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).ReadFile(path string) ([]byte, error)"
+        },
+        {
+          "name": "Remove",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Remove(path string) error"
+        },
+        {
+          "name": "RemoveAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).RemoveAll(path string) error"
+        },
+        {
+          "name": "Rename",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Rename(old string, new string) error"
+        },
+        {
+          "name": "Stat",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Stat(path string) (github.com/wcyws/xui/internal/node/install.FileInfo, error)"
+        },
+        {
+          "name": "WriteFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).WriteFile(path string, data []byte, perm os.FileMode) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Chmod",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Chmod(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "Copy",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Copy(src string, dst string, perm os.FileMode) error"
+        },
+        {
+          "name": "Exists",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Exists(path string) bool"
+        },
+        {
+          "name": "MkdirAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).MkdirAll(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "ReadFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).ReadFile(path string) ([]byte, error)"
+        },
+        {
+          "name": "Remove",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Remove(path string) error"
+        },
+        {
+          "name": "RemoveAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).RemoveAll(path string) error"
+        },
+        {
+          "name": "Rename",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Rename(old string, new string) error"
+        },
+        {
+          "name": "Stat",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Stat(path string) (github.com/wcyws/xui/internal/node/install.FileInfo, error)"
+        },
+        {
+          "name": "WriteFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).WriteFile(path string, data []byte, perm os.FileMode) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "Filesystem",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fs.go",
+        "line": 15,
+        "test_only": false
+      },
+      "type": {
+        "name": "OSFilesystem",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fs.go",
+        "line": 52,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Chmod",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Chmod(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "Copy",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Copy(src string, dst string, perm os.FileMode) error"
+        },
+        {
+          "name": "Exists",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Exists(path string) bool"
+        },
+        {
+          "name": "MkdirAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).MkdirAll(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "ReadFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).ReadFile(path string) ([]byte, error)"
+        },
+        {
+          "name": "Remove",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Remove(path string) error"
+        },
+        {
+          "name": "RemoveAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).RemoveAll(path string) error"
+        },
+        {
+          "name": "Rename",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Rename(old string, new string) error"
+        },
+        {
+          "name": "Stat",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Stat(path string) (github.com/wcyws/xui/internal/node/install.FileInfo, error)"
+        },
+        {
+          "name": "WriteFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).WriteFile(path string, data []byte, perm os.FileMode) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Chmod",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Chmod(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "Copy",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Copy(src string, dst string, perm os.FileMode) error"
+        },
+        {
+          "name": "Exists",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Exists(path string) bool"
+        },
+        {
+          "name": "MkdirAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).MkdirAll(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "ReadFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).ReadFile(path string) ([]byte, error)"
+        },
+        {
+          "name": "Remove",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Remove(path string) error"
+        },
+        {
+          "name": "RemoveAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).RemoveAll(path string) error"
+        },
+        {
+          "name": "Rename",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Rename(old string, new string) error"
+        },
+        {
+          "name": "Stat",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Stat(path string) (github.com/wcyws/xui/internal/node/install.FileInfo, error)"
+        },
+        {
+          "name": "WriteFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).WriteFile(path string, data []byte, perm os.FileMode) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "Filesystem",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fs.go",
+        "line": 15,
+        "test_only": false
+      },
+      "type": {
+        "name": "OSFilesystem",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fs.go",
+        "line": 52,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Chmod",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Chmod(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "Copy",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Copy(src string, dst string, perm os.FileMode) error"
+        },
+        {
+          "name": "Exists",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Exists(path string) bool"
+        },
+        {
+          "name": "MkdirAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).MkdirAll(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "ReadFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).ReadFile(path string) ([]byte, error)"
+        },
+        {
+          "name": "Remove",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Remove(path string) error"
+        },
+        {
+          "name": "RemoveAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).RemoveAll(path string) error"
+        },
+        {
+          "name": "Rename",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Rename(old string, new string) error"
+        },
+        {
+          "name": "Stat",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).Stat(path string) (github.com/wcyws/xui/internal/node/install.FileInfo, error)"
+        },
+        {
+          "name": "WriteFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Filesystem).WriteFile(path string, data []byte, perm os.FileMode) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Chmod",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Chmod(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "Copy",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Copy(src string, dst string, perm os.FileMode) error"
+        },
+        {
+          "name": "Exists",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Exists(path string) bool"
+        },
+        {
+          "name": "MkdirAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).MkdirAll(path string, perm os.FileMode) error"
+        },
+        {
+          "name": "ReadFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).ReadFile(path string) ([]byte, error)"
+        },
+        {
+          "name": "Remove",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Remove(path string) error"
+        },
+        {
+          "name": "RemoveAll",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).RemoveAll(path string) error"
+        },
+        {
+          "name": "Rename",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Rename(old string, new string) error"
+        },
+        {
+          "name": "Stat",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).Stat(path string) (github.com/wcyws/xui/internal/node/install.FileInfo, error)"
+        },
+        {
+          "name": "WriteFile",
+          "signature": "(github.com/wcyws/xui/internal/node/install.OSFilesystem).WriteFile(path string, data []byte, perm os.FileMode) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CommandRunner",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 13,
+        "test_only": false
+      },
+      "type": {
+        "name": "fakeRunner",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fakes_test.go",
+        "line": 89,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Output",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Output(name string, args ...string) ([]byte, error)"
+        },
+        {
+          "name": "Run",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Run(name string, args ...string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Output",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.fakeRunner).Output(name string, args ...string) ([]byte, error)"
+        },
+        {
+          "name": "Run",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.fakeRunner).Run(name string, args ...string) error"
+        },
+        {
+          "name": "callsContaining",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.fakeRunner).callsContaining(substr string) bool"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CommandRunner",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 13,
+        "test_only": false
+      },
+      "type": {
+        "name": "CommandRunner",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 13,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Output",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Output(name string, args ...string) ([]byte, error)"
+        },
+        {
+          "name": "Run",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Run(name string, args ...string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Output",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Output(name string, args ...string) ([]byte, error)"
+        },
+        {
+          "name": "Run",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Run(name string, args ...string) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CommandRunner",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 13,
+        "test_only": false
+      },
+      "type": {
+        "name": "ExecRunner",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 22,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Output",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Output(name string, args ...string) ([]byte, error)"
+        },
+        {
+          "name": "Run",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Run(name string, args ...string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Output",
+          "signature": "(github.com/wcyws/xui/internal/node/install.ExecRunner).Output(name string, args ...string) ([]byte, error)"
+        },
+        {
+          "name": "Run",
+          "signature": "(github.com/wcyws/xui/internal/node/install.ExecRunner).Run(name string, args ...string) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "CommandRunner",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 13,
+        "test_only": false
+      },
+      "type": {
+        "name": "ExecRunner",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 22,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Output",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Output(name string, args ...string) ([]byte, error)"
+        },
+        {
+          "name": "Run",
+          "signature": "(github.com/wcyws/xui/internal/node/install.CommandRunner).Run(name string, args ...string) error"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Output",
+          "signature": "(github.com/wcyws/xui/internal/node/install.ExecRunner).Output(name string, args ...string) ([]byte, error)"
+        },
+        {
+          "name": "Run",
+          "signature": "(github.com/wcyws/xui/internal/node/install.ExecRunner).Run(name string, args ...string) error"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "VersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 72,
+        "test_only": false
+      },
+      "type": {
+        "name": "fakeVersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/agent_install_test.go",
+        "line": 12,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Read",
+          "signature": "(github.com/wcyws/xui/internal/node/install.VersionReader).Read(binaryPath string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Read",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.fakeVersionReader).Read(string) (string, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "VersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 72,
+        "test_only": false
+      },
+      "type": {
+        "name": "VersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 72,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Read",
+          "signature": "(github.com/wcyws/xui/internal/node/install.VersionReader).Read(binaryPath string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Read",
+          "signature": "(github.com/wcyws/xui/internal/node/install.VersionReader).Read(binaryPath string) (string, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "VersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 72,
+        "test_only": false
+      },
+      "type": {
+        "name": "ExecVersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 77,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Read",
+          "signature": "(github.com/wcyws/xui/internal/node/install.VersionReader).Read(binaryPath string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Read",
+          "signature": "(github.com/wcyws/xui/internal/node/install.ExecVersionReader).Read(binaryPath string) (string, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "VersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 72,
+        "test_only": false
+      },
+      "type": {
+        "name": "ExecVersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 77,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Read",
+          "signature": "(github.com/wcyws/xui/internal/node/install.VersionReader).Read(binaryPath string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Read",
+          "signature": "(github.com/wcyws/xui/internal/node/install.ExecVersionReader).Read(binaryPath string) (string, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "VersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 72,
+        "test_only": false
+      },
+      "type": {
+        "name": "pathVersionReader",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/upgrade_test.go",
+        "line": 13,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Read",
+          "signature": "(github.com/wcyws/xui/internal/node/install.VersionReader).Read(binaryPath string) (string, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Read",
+          "signature": "(*github.com/wcyws/xui/internal/node/install.pathVersionReader).Read(path string) (string, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "Clock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 119,
+        "test_only": false
+      },
+      "type": {
+        "name": "fixedClock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fakes_test.go",
+        "line": 139,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Clock).Now() time.Time"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.fixedClock).Now() time.Time"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "Clock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 119,
+        "test_only": false
+      },
+      "type": {
+        "name": "fixedClock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/fakes_test.go",
+        "line": 139,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "value",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Clock).Now() time.Time"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.fixedClock).Now() time.Time"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "Clock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 119,
+        "test_only": false
+      },
+      "type": {
+        "name": "Clock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 119,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Clock).Now() time.Time"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Clock).Now() time.Time"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "Clock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 119,
+        "test_only": false
+      },
+      "type": {
+        "name": "RealClock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 124,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Clock).Now() time.Time"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.RealClock).Now() time.Time"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "Clock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 119,
+        "test_only": false
+      },
+      "type": {
+        "name": "RealClock",
+        "package": "github.com/wcyws/xui/internal/node/install",
+        "file": "internal/node/install/runner.go",
+        "line": 124,
+        "kind": "struct",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.Clock).Now() time.Time"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Now",
+          "signature": "(github.com/wcyws/xui/internal/node/install.RealClock).Now() time.Time"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "hashWriter",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "line": 179,
+        "test_only": false
+      },
+      "type": {
+        "name": "writeErrorResponseWriter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "file": "internal/controller/httpapi/common/response_test.go",
+        "line": 323,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Write",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.hashWriter).Write([]byte) (int, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Header",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/common.writeErrorResponseWriter).Header() net/http.Header"
+        },
+        {
+          "name": "Write",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/common.writeErrorResponseWriter).Write([]byte) (int, error)"
+        },
+        {
+          "name": "WriteHeader",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/common.writeErrorResponseWriter).WriteHeader(int)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "hashWriter",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "line": 179,
+        "test_only": false
+      },
+      "type": {
+        "name": "brokenResponseWriter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "file": "internal/controller/httpapi/credentials/handler_test.go",
+        "line": 858,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Write",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.hashWriter).Write([]byte) (int, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Header",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.brokenResponseWriter).Header() net/http.Header"
+        },
+        {
+          "name": "Write",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.brokenResponseWriter).Write([]byte) (int, error)"
+        },
+        {
+          "name": "WriteHeader",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/credentials_test.brokenResponseWriter).WriteHeader(int)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "hashWriter",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "line": 179,
+        "test_only": false
+      },
+      "type": {
+        "name": "brokenResponseWriter",
+        "package": "github.com/wcyws/xui/internal/controller/httpapi/nodes_test",
+        "file": "internal/controller/httpapi/nodes/handler_test.go",
+        "line": 230,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Write",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.hashWriter).Write([]byte) (int, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Header",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/nodes_test.brokenResponseWriter).Header() net/http.Header"
+        },
+        {
+          "name": "Write",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/nodes_test.brokenResponseWriter).Write([]byte) (int, error)"
+        },
+        {
+          "name": "WriteHeader",
+          "signature": "(*github.com/wcyws/xui/internal/controller/httpapi/nodes_test.brokenResponseWriter).WriteHeader(int)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "hashWriter",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "line": 179,
+        "test_only": false
+      },
+      "type": {
+        "name": "countingConn",
+        "package": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "file": "internal/controller/sshtransport/dial_test.go",
+        "line": 355,
+        "kind": "struct",
+        "test_only": true
+      },
+      "form": "pointer",
+      "test_only": true,
+      "required": [
+        {
+          "name": "Write",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.hashWriter).Write([]byte) (int, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Close",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.countingConn).Close() error"
+        },
+        {
+          "name": "LocalAddr",
+          "signature": "(net.Conn).LocalAddr() net.Addr"
+        },
+        {
+          "name": "Read",
+          "signature": "(net.Conn).Read(b []byte) (n int, err error)"
+        },
+        {
+          "name": "RemoteAddr",
+          "signature": "(net.Conn).RemoteAddr() net.Addr"
+        },
+        {
+          "name": "SetDeadline",
+          "signature": "(net.Conn).SetDeadline(t time.Time) error"
+        },
+        {
+          "name": "SetReadDeadline",
+          "signature": "(net.Conn).SetReadDeadline(t time.Time) error"
+        },
+        {
+          "name": "SetWriteDeadline",
+          "signature": "(net.Conn).SetWriteDeadline(t time.Time) error"
+        },
+        {
+          "name": "Write",
+          "signature": "(*github.com/wcyws/xui/internal/controller/sshtransport.countingConn).Write(payload []byte) (int, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "hashWriter",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "line": 179,
+        "test_only": false
+      },
+      "type": {
+        "name": "hashWriter",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "line": 179,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "Write",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.hashWriter).Write([]byte) (int, error)"
+        }
+      ],
+      "provided": [
+        {
+          "name": "Write",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.hashWriter).Write([]byte) (int, error)"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "fmtStringer",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/util.go",
+        "line": 141,
+        "test_only": false
+      },
+      "type": {
+        "name": "Slot",
+        "package": "github.com/wcyws/xui/internal/contracts/bundle",
+        "file": "internal/contracts/bundle/bundle.go",
+        "line": 23,
+        "kind": "basic",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.fmtStringer).String() string"
+        }
+      ],
+      "provided": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/contracts/bundle.Slot).String() string"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "fmtStringer",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/util.go",
+        "line": 141,
+        "test_only": false
+      },
+      "type": {
+        "name": "Slot",
+        "package": "github.com/wcyws/xui/internal/contracts/bundle",
+        "file": "internal/contracts/bundle/bundle.go",
+        "line": 23,
+        "kind": "basic",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.fmtStringer).String() string"
+        }
+      ],
+      "provided": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/contracts/bundle.Slot).String() string"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "fmtStringer",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/util.go",
+        "line": 141,
+        "test_only": false
+      },
+      "type": {
+        "name": "Code",
+        "package": "github.com/wcyws/xui/internal/contracts/errors",
+        "file": "internal/contracts/errors/errors.go",
+        "line": 22,
+        "kind": "basic",
+        "test_only": false
+      },
+      "form": "pointer",
+      "test_only": false,
+      "required": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.fmtStringer).String() string"
+        }
+      ],
+      "provided": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/contracts/errors.Code).String() string"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "fmtStringer",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/util.go",
+        "line": 141,
+        "test_only": false
+      },
+      "type": {
+        "name": "Code",
+        "package": "github.com/wcyws/xui/internal/contracts/errors",
+        "file": "internal/contracts/errors/errors.go",
+        "line": 22,
+        "kind": "basic",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.fmtStringer).String() string"
+        }
+      ],
+      "provided": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/contracts/errors.Code).String() string"
+        }
+      ]
+    },
+    {
+      "interface": {
+        "name": "fmtStringer",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/util.go",
+        "line": 141,
+        "test_only": false
+      },
+      "type": {
+        "name": "fmtStringer",
+        "package": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "file": "internal/xraymodel/ir/util.go",
+        "line": 141,
+        "kind": "interface",
+        "test_only": false
+      },
+      "form": "value",
+      "test_only": false,
+      "required": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.fmtStringer).String() string"
+        }
+      ],
+      "provided": [
+        {
+          "name": "String",
+          "signature": "(github.com/wcyws/xui/internal/xraymodel/ir.fmtStringer).String() string"
+        }
+      ]
+    }
+  ]
+}
