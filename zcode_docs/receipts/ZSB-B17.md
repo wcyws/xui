@@ -132,6 +132,12 @@ timestamps, absolute paths or environment data; source-file line counts use a
 
 No writes to `main`, `docs/**`, product code, `cmd/**`, `internal/**`, `migrations/**`, `web/**`, `go.mod`/`go.sum`, `.github/**`, Codex/PM branches, or another task directory. No architecture/ownership/schema/contract/readiness/security/coverage/mainline conclusions. Never a Codex prerequisite.
 
+The `head=` recorded below is the **reviewed delivery head**
+`c32ff20590a430170870c2ca2c51889a90930c31` — the functional content Codex
+reviewed. This commit is a receipt-only correction (it changes no tool or
+artifact blob); its own SHA, the **final receipt head**, is reported in the
+Issue `ZCODE_STATUS state=check-pending` line.
+
 ```
-ZCODE_STATUS state=codex-review issue=358 branch=zcode/ZSB-B17-xnode-command-flag-index pr=<pending> head=<pending> blocked_by=none
+ZCODE_STATUS state=codex-review issue=358 branch=zcode/ZSB-B17-xnode-command-flag-index pr=386 head=c32ff20590a430170870c2ca2c51889a90930c31 blocked_by=none
 ```
