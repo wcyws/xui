@@ -25,27 +25,34 @@ newline.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
+import os
 import re
 import subprocess
 import sys
 
 SOURCE_BASE = "f6f51dc66ed19dd08b32d64231741a7752e895d3"
-WORKTREE = "/root/zcode-wt/ZSB-B05"
+
+# Default repo / output are derived from this script's own location (never a
+# host-specific absolute path): generate.py lives at
+# <repo>/zcode_docs/tools/ZSB-B05/generate.py, so the repo root is three levels up.
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_DEFAULT_REPO = os.path.dirname(os.path.dirname(os.path.dirname(_SCRIPT_DIR)))
 
 TEST_SOURCE_RE = re.compile(
     r"(_test\.go|_test\.ts|_test\.tsx|_test\.js|_test\.py|test_.*\.py)$"
 )
 
 
-def git(args: list[str]) -> bytes:
+def git(args: list[str], repo: str) -> bytes:
     return subprocess.run(
-        ["git", "-C", WORKTREE] + args, check=True, capture_output=True
+        ["git", "-C", repo] + args, check=True, capture_output=True
     ).stdout
 
 
-def ls_tree() -> list[tuple[str, str, int]]:
-    out = git(["ls-tree", "-rl", SOURCE_BASE]).decode("utf-8", "surrogateescape")
+def ls_tree(repo: str) -> list[tuple[str, str, int]]:
+    out = git(["ls-tree", "-rl", SOURCE_BASE], repo).decode("utf-8", "surrogateescape")
     rows: list[tuple[str, str, int]] = []
     for line in out.splitlines():
         meta, _, path = line.partition("\t")
@@ -61,8 +68,8 @@ def ls_tree() -> list[tuple[str, str, int]]:
     return rows
 
 
-def blob_bytes(blob_sha: str) -> bytes:
-    return git(["cat-file", "-p", blob_sha])
+def blob_bytes(blob_sha: str, repo: str) -> bytes:
+    return git(["cat-file", "-p", blob_sha], repo)
 
 
 def is_test_source(path: str) -> bool:
@@ -107,12 +114,34 @@ def is_fixture_data(path: str) -> bool:
     return bool((under or name_hit))
 
 
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--repo",
+        default=_DEFAULT_REPO,
+        help="Git repository path for read-only plumbing "
+        "(default: derived from this script's location).",
+    )
+    p.add_argument(
+        "--out",
+        default=None,
+        help="Output manifest path "
+        "(default: <repo>/zcode_docs/artifacts/ZSB-B05/fixture_golden_testdata_manifest.tsv).",
+    )
+    return p.parse_args()
+
+
 def main() -> int:
-    rows = ls_tree()
+    args = parse_args()
+    repo = args.repo
+    out_path = args.out or os.path.join(
+        repo, "zcode_docs", "artifacts", "ZSB-B05", "fixture_golden_testdata_manifest.tsv"
+    )
+    rows = ls_tree(repo)
     # cache decoded content for reference scanning
     content: dict[str, bytes] = {}
     for path, blob, _ in rows:
-        content[path] = blob_bytes(blob)
+        content[path] = blob_bytes(blob, repo)
 
     fixture_paths = [p for (p, _, _) in rows if is_fixture_data(p) and not is_test_source(p)]
     fixture_paths.sort()
@@ -169,7 +198,6 @@ def main() -> int:
     lines.append(f"# testdata_token_reference_count={len(tok_refs)}")
 
     body = "".join(line.rstrip() + "\n" for line in lines)
-    out_path = WORKTREE + "/zcode_docs/artifacts/ZSB-B05/fixture_golden_testdata_manifest.tsv"
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(body)
     print(f"fixture_data_count={len(fixture_paths)} zero_reference_fixtures={len(zero_ref)} testdata_token_refs={len(tok_refs)}")

@@ -30,6 +30,10 @@
 ## Outputs
 
 - Tool: `zcode_docs/tools/ZSB-B05/generate.py`
+  - repo/output location taken from explicit CLI args (`--repo`, `--out`) with
+    sensible defaults derived from the script's own location (repo root three
+    levels above `zcode_docs/tools/ZSB-B05/generate.py`); no host-specific
+    absolute path is embedded.
 - Artifact: `zcode_docs/artifacts/ZSB-B05/fixture_golden_testdata_manifest.tsv`
   - artifact sha256: `2382fcc2bf1b2ee714a34a4293360fe930dbc645631414dbe009e2979a8f8032`
 
@@ -46,14 +50,25 @@
 
 ## Minimum proof
 
-- Two consecutive runs byte-identical (deterministic; depends only on source
-  base SHA; no timestamps / absolute paths / env data).
-- Every emitted line rstripped; no trailing whitespace.
+- Deterministic; depends only on source base SHA — no timestamps / absolute
+  paths / env data in the emitted artifact; every line rstripped; one trailing
+  newline.
+- Fresh verification from an unrelated cwd (`/root/zcode-wt/ZSB-B05` absent on
+  this host):
+  - prior head `ce4ea1d5` failed: `git -C /root/zcode-wt/ZSB-B05 ls-tree ...`
+    -> exit status 128 (`No such file or directory`); this change resolves it.
+  - `cd /tmp && python3 <worktree>/zcode_docs/tools/ZSB-B05/generate.py`
+    (repo/out defaulted from the script location), run twice, both yield
+    artifact sha256 `2382fcc2bf1b2ee714a34a4293360fe930dbc645631414dbe009e2979a8f8032`;
+    byte-identical to the committed artifact.
+  - `--repo <worktree> --out /tmp/x.tsv` reproduces the same sha256.
 - Path allowlist: every changed path within `zcode_docs/tools/ZSB-B05/**`,
   `zcode_docs/artifacts/ZSB-B05/**`, `zcode_docs/receipts/ZSB-B05.md`.
-- `git diff --check 40728969...HEAD` empty.
-- Sample: manifest sha256 for `validate_golden.json` ==
-  `git cat-file -p f6f51dc:...validate_golden.json | sha256sum` ==
+- `git diff --check HEAD` clean; no host-specific absolute paths / secrets in
+  committed files.
+- Source-tree cross-check: for each fixture, manifest sha256 ==
+  `git cat-file -p f6f51dc:<path> | sha256sum`, e.g.
+  `validate_golden.json` ==
   `40ee858441b516853ccd22bfc300f3a1d6f48c50e510f8cc7b3669f55ee76382`.
 
 ## Exclusions honored
