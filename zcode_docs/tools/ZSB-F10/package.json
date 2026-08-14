@@ -1,0 +1,18 @@
+{
+  "name": "zsb-f10-call-graph-analyzer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "ZSB-F10: TypeScript direct static call graph analyzer. Pins the frozen compiler (typescript 5.6.3, from web/package-lock.json at the source base); the compiler and all web deps are installed OUTSIDE the repo by run.sh (npm ci against the frozen web lockfile into a temp dir).",
+  "bin": {
+    "zsb-f10-analyze": "analyze.mjs",
+    "zsb-f10-verify": "verify.mjs"
+  },
+  "scripts": {
+    "analyze": "node analyze.mjs",
+    "verify": "node verify.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}
