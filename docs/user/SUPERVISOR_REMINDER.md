@@ -165,13 +165,14 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
 - 当前会话是独立的 Zcode-only Supervisor；历史“先不管 Zcode”只约束另一条 Codex 产品主线，不能
   用来冻结本线。用户于 2026-08-14 再次要求：Zcode 返回后先真实验收，再把全部合格任务给满，任务
   数量不设上限，但上述 sidecar 红线一项也不能放宽。
-- 最新 live handoff 以 Batch #437 为准：上一批 10 项已在 fixed-head fresh 验收后通过
-  PR #401/#408/#411/#404/#386/#396/#433/#434/#435/#436 合入 mailbox
-  `fd5eacae5c1bae9cd1002fca32a75e4f70656ef1` 并关闭 Issue。当前 source base 为
-  `772d0bb93401e62d52b9eaa272c89b810f413de6`；`zcode-claimed=0`、`zcode-review=0`、
-  `zcode-ready=16`、`codex-review=0`，ready 为 #438–#453。重复 #454/#455 未 claim/branch/PR 并已
-  关闭。#287/#288/#289/#291/#292 仍是未解锁 Reserve。以后必须重新执行 live 查询，不把本快照
-  当常量。
+- 最新 live handoff 以 Batch #473 为准：Batch E 的 14 项 #438–#449、#451–#452 已通过 Codex
+  fixed-head Standards/Spec 与 fresh artifact 复现，并经 PR #457–#468、#470–#471 合入 mailbox
+  `3ec596f13d83687e4157691b767dabb9d5fd3dee`；#450/PR #469 和 #453/PR #472 各有一个可复现 finding，
+  已转 draft 并退回 `zcode-review`。当前 source base 为
+  `147231777d3e84e2519df8f27f4166bd506cc8be`；`zcode-claimed=0`、`zcode-review=2`、
+  `zcode-ready=14`、`codex-review=0`，ready 为 #474–#487。Zcode 必须先修复 #450/#453，再清空全部
+  ready。#287/#288/#289/#291/#292 仍是未解锁 Reserve；依赖未接受 E13/E16 的 Web aggregate 也未
+  发布。以后必须重新执行 live 查询，不把本快照当常量。
 - 历史 Batch #272 曾发布 #273–#285 共13项和 Reserve #286–#292共7项；这些数量不得当作当前
   队列。2026-08-14 live快照为0个`zcode-ready`、#285一个`zcode-review`外部集成blocker，其余交付
   多数在`codex-review`等待Codex；以后每次都以两条live查询为准。Zcode离线时runtime unverified。
