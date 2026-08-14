@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZSB-F04 offline symbol explorer</title>
+<link rel="stylesheet" href="explorer.css">
+</head>
+<body id="zsb-f04-root">
+<header>
+  <h1>ZSB-F04 offline symbol explorer</h1>
+  <p class="sub">
+    Self-contained static page: open via file://, no server, no network, no
+    analytics, no external fonts. Three factual query classes over accepted
+    frozen artifacts (ZSB-C01 Go declaration/reference, ZSB-C03 TS
+    export/consumer, ZSB-C02 interface satisfaction). Lookups only &mdash;
+    nothing is inferred.
+  </p>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Query classes">
+  <button type="button" class="tab active" data-tab="go">Go declarations &amp; references</button>
+  <button type="button" class="tab" data-tab="ts">TS exports &amp; consumers</button>
+  <button type="button" class="tab" data-tab="iface">Interface satisfaction</button>
+</nav>
+
+<section class="controls">
+  <input id="query" type="search" placeholder="Filter (substring, case-insensitive: name / package / file)"
+         autocomplete="off" spellcheck="false" aria-label="Filter symbols">
+  <select id="kind-select" aria-label="Kind filter"></select>
+  <button id="clear" type="button">Clear</button>
+</section>
+
+<p id="count-line" class="count" aria-live="polite"></p>
+<div id="results"></div>
+
+<footer id="provenance"></footer>
+
+<script src="data.js"></script>
+<script src="explorer.js"></script>
+</body>
+</html>

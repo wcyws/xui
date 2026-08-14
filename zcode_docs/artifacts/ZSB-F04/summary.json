@@ -1,0 +1,87 @@
+{
+  "task_id": "ZSB-F04",
+  "explorer_version": 1,
+  "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+  "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+  "upstream_source_base_commits": {
+    "ZSB-C01": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+    "ZSB-C02": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+    "ZSB-C03": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf"
+  },
+  "inputs": [
+    {
+      "artifact": "ZSB-C01",
+      "path": "zcode_docs/artifacts/ZSB-C01/references.json",
+      "sha256": "58d3b3f554c32440e2a9de8857d08ff2c05e26450a2e43c9be0f076f616b7162"
+    },
+    {
+      "artifact": "ZSB-C01",
+      "path": "zcode_docs/artifacts/ZSB-C01/references.tsv",
+      "sha256": "863e0600da9828e7db1bd2c70c7120a882639fe36837eacd2989e425d9adf154"
+    },
+    {
+      "artifact": "ZSB-C02",
+      "path": "zcode_docs/artifacts/ZSB-C02/interface_satisfaction.json",
+      "sha256": "d2173f5dc1db147347cf9c9264bbc3487de7d3a5e12e9cc613b7d0874bf20337"
+    },
+    {
+      "artifact": "ZSB-C03",
+      "path": "zcode_docs/artifacts/ZSB-C03/consumers.json",
+      "sha256": "5ed52a7d5024695534df1952e9ff1634f0d141c92ef1c59d644f8146a8d675cc"
+    }
+  ],
+  "counts": {
+    "go_declarations": 835,
+    "go_reference_sites": 2522,
+    "go_declarations_by_kind": {
+      "const": 219,
+      "func": 305,
+      "method": 117,
+      "type": 162,
+      "var": 32
+    },
+    "go_reference_how": {
+      "call": 940,
+      "conversion": 2,
+      "read": 370,
+      "selector": 398,
+      "type": 812
+    },
+    "ts_exports": 114,
+    "ts_consumer_sites": 137,
+    "ts_exports_by_kind": {
+      "const": 14,
+      "function": 25,
+      "interface": 21,
+      "reexport_type": 25,
+      "reexport_value": 21,
+      "type_alias": 8
+    },
+    "ts_consumer_usage": {
+      "reexport": 46,
+      "type": 44,
+      "value": 47
+    },
+    "interface_satisfaction_records": 126,
+    "interface_satisfaction_forms": {
+      "pointer": 87,
+      "value": 39
+    },
+    "interface_satisfaction_type_kinds": {
+      "basic": 4,
+      "interface": 31,
+      "struct": 91
+    },
+    "distinct_interfaces": 27
+  },
+  "notes": [
+    "Factual lookup only: every record is a verbatim pass-through of one declaration/export/satisfaction record from the listed input artifacts; nothing is inferred.",
+    "Repo-relative paths are stable repo paths; no timestamps, host paths or environment-dependent ordering are present."
+  ],
+  "outputs": [
+    "data.js",
+    "explorer.js",
+    "explorer.css",
+    "index.html"
+  ]
+}
