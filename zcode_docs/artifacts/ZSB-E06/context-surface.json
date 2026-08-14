@@ -1,0 +1,1168 @@
+{
+  "meta": {
+    "task_id": "ZSB-E06",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "generator": "zcode_docs/tools/ZSB-E06",
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "signature_count": 51,
+    "context_param_count": 51,
+    "context_result_count": 1,
+    "constructor_call_count": 6,
+    "cancel_binding_count": 0,
+    "cancel_call_count": 0,
+    "value_producer_count": 1,
+    "value_consumer_count": 1,
+    "context_resolution_model": "context.Context is resolved by exact type identity to the standard-library context.Context named interface (the *types.Named object from the `context` package, compared by TypeName object identity); the package-level functions Background/TODO/WithCancel/WithTimeout/WithDeadline/WithoutCancel/AfterFunc and WithValue and the Value method are resolved by *types.Func object identity (Info.Uses / Info.Selections) to the `context` package objects. Never name/text matching.",
+    "constructor_set": [
+      "Background",
+      "TODO",
+      "WithCancel",
+      "WithTimeout",
+      "WithDeadline",
+      "WithoutCancel",
+      "AfterFunc"
+    ],
+    "resolution_scope": "exact type identity only: a parameter/result is context-bearing iff its type IS context.Context; a higher-order type such as func(context.Context) is NOT counted as accepting context.Context. ctx.Value consumer sites resolve through Info.Selections to the context.Context.Value method on any value whose method set provides it.",
+    "signature_model": "package-level functions (kind=func), concrete methods declared with a receiver (kind=method), and methods explicitly declared inside an interface type (kind=interface_method); only signatures whose parameter or result list contains a value of type context.Context are recorded. Embedded interface methods (inherited method sets) are NOT recorded — only explicitly written signatures.",
+    "cancel_model": "a cancel-function binding is the assignment target of the CancelFunc returned by WithCancel/WithTimeout/WithDeadline (recorded with binding_kind {assign|discarded}); a cancel call is a direct call site of the bound local identifier resolved by Info.Uses to that binding object. Escaped cancel funcs (stored in fields, passed to other scopes) are not statically resolvable and are not guessed.",
+    "value_model": "a value producer is a context.WithValue call (its key argument's resolved type identity is recorded); a value consumer is a ctx.Value(key) call resolved through Info.Selections to the context.Context.Value method (its key argument's resolved type identity is recorded). Sites whose key type cannot be resolved are excluded, not guessed.",
+    "out_of_scope": "context.Done/Err/Deadline method reads and any readiness/leak/cancellation-correctness judgment are out of scope and not recorded.",
+    "exclusions": {
+      "test_files": "*_test.go",
+      "vendor": "vendor/",
+      "sidecar": "zcode_docs/",
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)"
+    }
+  },
+  "signatures": [
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "OpenControllerDB",
+      "declaration_file": "internal/controller/app/database.go",
+      "declaration_line": 37,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/app/database.go",
+          "line": 37,
+          "column": 23
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "RunControllerMigrations",
+      "declaration_file": "internal/controller/app/migrations.go",
+      "declaration_line": 26,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/app/migrations.go",
+          "line": 26,
+          "column": 30
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "HTTPServer",
+      "name": "Start",
+      "declaration_file": "internal/controller/app/controller.go",
+      "declaration_line": 30,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/app/controller.go",
+          "line": 30,
+          "column": 8
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "NodePollingScheduler",
+      "name": "ScheduleNodePolling",
+      "declaration_file": "internal/controller/app/controller.go",
+      "declaration_line": 36,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/app/controller.go",
+          "line": 36,
+          "column": 22
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "createInputInvalidPhase",
+      "declaration_file": "internal/controller/credentials/create.go",
+      "declaration_line": 100,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/credentials/create.go",
+          "line": 100,
+          "column": 30
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "credentialDeleteInvalidPhase",
+      "declaration_file": "internal/controller/credentials/delete.go",
+      "declaration_line": 64,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/credentials/delete.go",
+          "line": 64,
+          "column": 35
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "credentialUpdateInvalidPhase",
+      "declaration_file": "internal/controller/credentials/update.go",
+      "declaration_line": 114,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/credentials/update.go",
+          "line": 114,
+          "column": 35
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialCreatorRepository",
+      "name": "Create",
+      "declaration_file": "internal/controller/credentials/create.go",
+      "declaration_line": 34,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/credentials/create.go",
+          "line": 34,
+          "column": 9
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialDeleterRepository",
+      "name": "Delete",
+      "declaration_file": "internal/controller/credentials/delete.go",
+      "declaration_line": 27,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/credentials/delete.go",
+          "line": 27,
+          "column": 9
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialGetter",
+      "name": "Get",
+      "declaration_file": "internal/controller/credentials/resolve_auth.go",
+      "declaration_line": 26,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/credentials/resolve_auth.go",
+          "line": 26,
+          "column": 6
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialLister",
+      "name": "List",
+      "declaration_file": "internal/controller/credentials/list.go",
+      "declaration_line": 20,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/credentials/list.go",
+          "line": 20,
+          "column": 7
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialUpdaterRepository",
+      "name": "Update",
+      "declaration_file": "internal/controller/credentials/update.go",
+      "declaration_line": 33,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/credentials/update.go",
+          "line": 33,
+          "column": 9
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "method",
+      "receiver": "AuthResolver",
+      "interface_type": "",
+      "name": "ResolveAuth",
+      "declaration_file": "internal/controller/credentials/resolve_auth.go",
+      "declaration_line": 49,
+      "declaration_column": 24,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/credentials/resolve_auth.go",
+          "line": 49,
+          "column": 36
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "method",
+      "receiver": "CredentialCreator",
+      "interface_type": "",
+      "name": "CreateCredential",
+      "declaration_file": "internal/controller/credentials/create.go",
+      "declaration_line": 66,
+      "declaration_column": 29,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/credentials/create.go",
+          "line": 66,
+          "column": 46
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "method",
+      "receiver": "CredentialDeleter",
+      "interface_type": "",
+      "name": "DeleteCredential",
+      "declaration_file": "internal/controller/credentials/delete.go",
+      "declaration_line": 46,
+      "declaration_column": 29,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/credentials/delete.go",
+          "line": 46,
+          "column": 46
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "method",
+      "receiver": "CredentialListReader",
+      "interface_type": "",
+      "name": "ListCredentials",
+      "declaration_file": "internal/controller/credentials/list.go",
+      "declaration_line": 40,
+      "declaration_column": 32,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/credentials/list.go",
+          "line": 40,
+          "column": 48
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "method",
+      "receiver": "CredentialReader",
+      "interface_type": "",
+      "name": "GetCredential",
+      "declaration_file": "internal/controller/credentials/reader.go",
+      "declaration_line": 33,
+      "declaration_column": 28,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/credentials/reader.go",
+          "line": 33,
+          "column": 42
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "kind": "method",
+      "receiver": "CredentialUpdater",
+      "interface_type": "",
+      "name": "UpdateCredential",
+      "declaration_file": "internal/controller/credentials/update.go",
+      "declaration_line": 58,
+      "declaration_column": 29,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/credentials/update.go",
+          "line": 58,
+          "column": 46
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "RequestIDFrom",
+      "declaration_file": "internal/controller/httpapi/common/request_id.go",
+      "declaration_line": 40,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/httpapi/common/request_id.go",
+          "line": 40,
+          "column": 20
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "WithRequestID",
+      "declaration_file": "internal/controller/httpapi/common/request_id.go",
+      "declaration_line": 29,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/httpapi/common/request_id.go",
+          "line": 29,
+          "column": 20
+        }
+      ],
+      "context_results": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/httpapi/common/request_id.go",
+          "line": 29,
+          "column": 52
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "WriteAPIResultContext",
+      "declaration_file": "internal/controller/httpapi/common/response.go",
+      "declaration_line": 62,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 1,
+          "name": "ctx",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 62,
+          "column": 58
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialCreator",
+      "name": "CreateCredential",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 47,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 47,
+          "column": 19
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialDeleter",
+      "name": "DeleteCredential",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 61,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 61,
+          "column": 19
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialListReader",
+      "name": "ListCredentials",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 40,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 40,
+          "column": 18
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialReader",
+      "name": "GetCredential",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 33,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 33,
+          "column": 16
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "CredentialUpdater",
+      "name": "UpdateCredential",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 54,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 54,
+          "column": 19
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "NodeCreator",
+      "name": "CreateNode",
+      "declaration_file": "internal/controller/httpapi/nodes/handler.go",
+      "declaration_line": 25,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 25,
+          "column": 13
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "createInputInvalidPhase",
+      "declaration_file": "internal/controller/nodes/create.go",
+      "declaration_line": 100,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/nodes/create.go",
+          "line": 100,
+          "column": 30
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "NodeCreatorRepository",
+      "name": "Create",
+      "declaration_file": "internal/controller/nodes/create.go",
+      "declaration_line": 33,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/nodes/create.go",
+          "line": 33,
+          "column": 9
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "kind": "method",
+      "receiver": "NodeCreator",
+      "interface_type": "",
+      "name": "CreateNode",
+      "declaration_file": "internal/controller/nodes/create.go",
+      "declaration_line": 58,
+      "declaration_column": 23,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/nodes/create.go",
+          "line": 58,
+          "column": 34
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "classifyDialError",
+      "declaration_file": "internal/controller/sshtransport/dial.go",
+      "declaration_line": 259,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 259,
+          "column": 24
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "validateInput",
+      "declaration_file": "internal/controller/sshtransport/dial.go",
+      "declaration_line": 176,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 177,
+          "column": 2
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "watchHandshakeContext",
+      "declaration_file": "internal/controller/sshtransport/dial.go",
+      "declaration_line": 291,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 291,
+          "column": 28
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "kind": "method",
+      "receiver": "Dialer",
+      "interface_type": "",
+      "name": "Dial",
+      "declaration_file": "internal/controller/sshtransport/dial.go",
+      "declaration_line": 88,
+      "declaration_column": 18,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 89,
+          "column": 2
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "kind": "method",
+      "receiver": "Dialer",
+      "interface_type": "",
+      "name": "dialRaw",
+      "declaration_file": "internal/controller/sshtransport/dial.go",
+      "declaration_line": 251,
+      "declaration_column": 18,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 251,
+          "column": 26
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "healthReadWriteProbe",
+      "declaration_file": "internal/controller/store/core/health.go",
+      "declaration_line": 90,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/core/health.go",
+          "line": 90,
+          "column": 27
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "kind": "func",
+      "receiver": "",
+      "interface_type": "",
+      "name": "loadApplied",
+      "declaration_file": "internal/controller/store/core/migrate.go",
+      "declaration_line": 216,
+      "declaration_column": 6,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 216,
+          "column": 18
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "kind": "method",
+      "receiver": "HealthChecker",
+      "interface_type": "",
+      "name": "Health",
+      "declaration_file": "internal/controller/store/core/health.go",
+      "declaration_line": 38,
+      "declaration_column": 25,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/core/health.go",
+          "line": 38,
+          "column": 32
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "kind": "method",
+      "receiver": "Migrator",
+      "interface_type": "",
+      "name": "Migrate",
+      "declaration_file": "internal/controller/store/core/migrate.go",
+      "declaration_line": 98,
+      "declaration_column": 20,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 98,
+          "column": 28
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "kind": "method",
+      "receiver": "Transactor",
+      "interface_type": "",
+      "name": "WithTx",
+      "declaration_file": "internal/controller/store/core/transactor.go",
+      "declaration_line": 30,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 30,
+          "column": 29
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "TxRunner",
+      "name": "WithTx",
+      "declaration_file": "internal/controller/store/credentials/repository.go",
+      "declaration_line": 38,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 38,
+          "column": 9
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "kind": "method",
+      "receiver": "Repository",
+      "interface_type": "",
+      "name": "Create",
+      "declaration_file": "internal/controller/store/credentials/repository.go",
+      "declaration_line": 57,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 57,
+          "column": 29
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "kind": "method",
+      "receiver": "Repository",
+      "interface_type": "",
+      "name": "Delete",
+      "declaration_file": "internal/controller/store/credentials/delete.go",
+      "declaration_line": 35,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 35,
+          "column": 29
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "kind": "method",
+      "receiver": "Repository",
+      "interface_type": "",
+      "name": "Get",
+      "declaration_file": "internal/controller/store/credentials/get.go",
+      "declaration_line": 32,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/credentials/get.go",
+          "line": 32,
+          "column": 26
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "kind": "method",
+      "receiver": "Repository",
+      "interface_type": "",
+      "name": "List",
+      "declaration_file": "internal/controller/store/credentials/list.go",
+      "declaration_line": 30,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/credentials/list.go",
+          "line": 30,
+          "column": 27
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "kind": "method",
+      "receiver": "Repository",
+      "interface_type": "",
+      "name": "Update",
+      "declaration_file": "internal/controller/store/credentials/update.go",
+      "declaration_line": 40,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 40,
+          "column": 29
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "kind": "interface_method",
+      "receiver": "",
+      "interface_type": "TxRunner",
+      "name": "WithTx",
+      "declaration_file": "internal/controller/store/nodes/repository.go",
+      "declaration_line": 44,
+      "declaration_column": 2,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 44,
+          "column": 9
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "kind": "method",
+      "receiver": "Repository",
+      "interface_type": "",
+      "name": "Create",
+      "declaration_file": "internal/controller/store/nodes/repository.go",
+      "declaration_line": 63,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63,
+          "column": 29
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "kind": "method",
+      "receiver": "Repository",
+      "interface_type": "",
+      "name": "Delete",
+      "declaration_file": "internal/controller/store/nodes/delete.go",
+      "declaration_line": 29,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 29,
+          "column": 29
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "kind": "method",
+      "receiver": "Repository",
+      "interface_type": "",
+      "name": "Get",
+      "declaration_file": "internal/controller/store/nodes/get.go",
+      "declaration_line": 30,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/nodes/get.go",
+          "line": 30,
+          "column": 26
+        }
+      ],
+      "context_results": null
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "kind": "method",
+      "receiver": "Repository",
+      "interface_type": "",
+      "name": "List",
+      "declaration_file": "internal/controller/store/nodes/list.go",
+      "declaration_line": 30,
+      "declaration_column": 22,
+      "context_params": [
+        {
+          "index": 0,
+          "name": "ctx",
+          "file": "internal/controller/store/nodes/list.go",
+          "line": 30,
+          "column": 27
+        }
+      ],
+      "context_results": null
+    }
+  ],
+  "constructor_calls": [
+    {
+      "function": "Background",
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "file": "internal/controller/app/migrations.go",
+      "line": 29,
+      "column": 19
+    },
+    {
+      "function": "Background",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/request_id.go",
+      "line": 31,
+      "column": 9
+    },
+    {
+      "function": "Background",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/response.go",
+      "line": 55,
+      "column": 31
+    },
+    {
+      "function": "Background",
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 35,
+      "column": 16
+    },
+    {
+      "function": "Background",
+      "package_path": "github.com/wcyws/xui/internal/node/state/core",
+      "file": "internal/node/state/core/state.go",
+      "line": 53,
+      "column": 9
+    },
+    {
+      "function": "Background",
+      "package_path": "github.com/wcyws/xui/internal/node/xray",
+      "file": "internal/node/xray/test_config.go",
+      "line": 96,
+      "column": 29
+    }
+  ],
+  "cancel_functions": [],
+  "value_sites": [
+    {
+      "role": "consumer",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/request_id.go",
+      "line": 44,
+      "column": 10,
+      "key_type": "github.com/wcyws/xui/internal/controller/httpapi/common.requestIDKey",
+      "key_file": "internal/controller/httpapi/common/request_id.go",
+      "key_line": 44,
+      "key_column": 20
+    },
+    {
+      "role": "producer",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/request_id.go",
+      "line": 33,
+      "column": 9,
+      "key_type": "github.com/wcyws/xui/internal/controller/httpapi/common.requestIDKey",
+      "key_file": "internal/controller/httpapi/common/request_id.go",
+      "key_line": 33,
+      "key_column": 32
+    }
+  ]
+}
