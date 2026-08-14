@@ -1,0 +1,238 @@
+{
+  "counts": {
+    "async_callables": 9,
+    "async_callables_by_kind": {
+      "async_arrow": 2,
+      "async_constructor": 0,
+      "async_function": 0,
+      "async_function_expression": 0,
+      "async_get_accessor": 0,
+      "async_method": 7,
+      "async_method_signature": 0,
+      "async_set_accessor": 0
+    },
+    "await_expressions": 7,
+    "diagnostics": 0,
+    "local_lookalike_declarations": 0,
+    "lookalike_exclusions": 0,
+    "promise_ops": 1,
+    "promise_ops_by_kind": {
+      "all": 0,
+      "allSettled": 0,
+      "any": 0,
+      "new": 1,
+      "race": 0,
+      "reject": 0,
+      "resolve": 0
+    },
+    "promise_type_references": 14,
+    "timer_delay_classification": {
+      "dynamic": 1,
+      "literal": 0,
+      "missing": 0
+    },
+    "timer_handle_classification": {
+      "dynamic": 0,
+      "literal": 0,
+      "missing": 0
+    },
+    "timers": 1,
+    "timers_by_kind": {
+      "clearInterval": 0,
+      "clearTimeout": 0,
+      "setInterval": 0,
+      "setTimeout": 1
+    },
+    "unresolved_identity_sites": 0
+  },
+  "input_counts": {
+    "package_json": 2,
+    "src_ts": 11,
+    "src_tsx": 14,
+    "total_inputs": 30,
+    "tsconfig_json": 3
+  },
+  "input_sha256": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+  "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+  "per_module": {
+    "src/App.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/AppShell.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/api/ApiClient.ts": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 6,
+      "timers": 0
+    },
+    "src/api/context.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/api/errors.ts": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/api/index.ts": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/api/mockApiClient.ts": {
+      "async_callables": 7,
+      "awaits": 7,
+      "promise_ops": 1,
+      "promise_type_references": 7,
+      "timers": 1
+    },
+    "src/api/mockData.ts": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/api/types.ts": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/components/Common.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/components/Errors.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/components/Logs.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/components/TaskCard.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/components/TaskPhases.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/components/index.ts": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/hooks/useApiData.ts": {
+      "async_callables": 2,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/hooks/useAsync.ts": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 1,
+      "timers": 0
+    },
+    "src/hooks/useWatchTask.ts": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/main.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/pages/DashboardPage.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/pages/NodesPage.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/pages/NotFoundPage.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/pages/PlaceholderPage.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/pages/XrayPage.tsx": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    },
+    "src/pages/index.ts": {
+      "async_callables": 0,
+      "awaits": 0,
+      "promise_ops": 0,
+      "promise_type_references": 0,
+      "timers": 0
+    }
+  },
+  "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+  "task_id": "ZSB-F11",
+  "tsconfig_used": "web/tsconfig.app.json",
+  "typescript_version": "5.6.3"
+}
