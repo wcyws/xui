@@ -36,7 +36,7 @@ written, so a rejected scan produces no artifact.
 ## Hashes
 
 - Input `go_files_sha256` (sha256 over sorted `relpath\n<file-sha256>\n`):
-  `4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6a8b2f68654b33`
+  `4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6e8b2f68654b33`
 - Artifact `zcode_docs/artifacts/ZSB-B15/error_surface.json` sha256:
   `52afd97a12d93b15d1604f871b14168aceffb1ddd57866154c592b213c92c38d`
 
@@ -56,7 +56,7 @@ for `f6f51dc` stand.
 - `exported_error_decls.vars`: 19 (sentinel `Err*` error vars)
 
 Stdout: `ZSB-B15 files=149 errors_new=258 fmt_errorf=47 unwrap=9 types=8
-vars=19 input_sha256=4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6a8b2f68654b33`
+vars=19 input_sha256=4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6e8b2f68654b33`
 
 ## Detection rules (mechanical, documented in artifact `meta.detection_rules`)
 
