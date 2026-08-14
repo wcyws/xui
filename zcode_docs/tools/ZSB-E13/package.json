@@ -1,0 +1,14 @@
+{
+  "name": "zsb-e13-jsx-consumer-graph",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ZSB-E13 sidecar analyzer: maps web/src React component declarations to JSX usage sites via TypeScript checker symbol identity.",
+  "type": "commonjs",
+  "main": "analyze.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "typescript": "5.6.3"
+  }
+}
