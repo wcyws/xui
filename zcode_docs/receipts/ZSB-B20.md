@@ -132,6 +132,11 @@ No writes to `main`, `docs/**`, product code, `cmd/**`, `internal/**`, `migratio
 architecture/ownership/schema/contract/readiness/security/coverage/mainline conclusions.
 Failures (none here) would never gate Codex. Never a Codex prerequisite.
 
+The `head=` below is the **reviewed delivery head** `9578d2c950556756f00cac5e46489285b614c136`
+(the functional content Codex reviewed). This commit is a receipt-only correction: it changes no
+tool or artifact blob, and its own SHA (the **final receipt head**) is reported in the Issue
+`ZCODE_STATUS state=check-pending` line.
+
 ```
-ZCODE_STATUS state=codex-review issue=357 branch=zcode/ZSB-B20-go-compile-package-matrix pr=<pending> head=<pending> blocked_by=none
+ZCODE_STATUS state=codex-review issue=357 branch=zcode/ZSB-B20-go-compile-package-matrix pr=404 head=9578d2c950556756f00cac5e46489285b614c136 blocked_by=none
 ```
