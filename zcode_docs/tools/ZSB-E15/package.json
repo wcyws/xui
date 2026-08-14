@@ -1,0 +1,16 @@
+{
+  "name": "zsb-e15-web-route-navigation-surface-index",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZSB-E15 sidecar analyzer: react-router-dom route declarations and navigation consumers under web/src, resolved by TypeScript TypeChecker symbol identity (no text matching). Dependencies are NEVER installed here; run.sh installs the frozen lockfile deps into an external temp dir.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "analyze": "node analyze.js"
+  },
+  "dependencies": {
+    "typescript": "5.6.3"
+  }
+}
