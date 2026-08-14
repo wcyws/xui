@@ -26,7 +26,7 @@ run; the source repository itself was never modified).
 
 ## Hashes
 
-- Input `go_files_sha256`: `4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6a8b2f68654b33`
+- Input `go_files_sha256`: `4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6e8b2f68654b33`
 - Artifact `zcode_docs/artifacts/ZSB-B18/source_test_pairing.json` sha256:
   `e775c588e62d93394850265ec1e44b9c34d0ba1ba8eed78146162ff64a78f5cb`
 
@@ -61,7 +61,7 @@ git -C <xui-repo> worktree add --detach <frozen-checkout> f6f51dc66ed19dd08b32d6
 Both runs stdout identical:
 `ZSB-B18 files=149 packages=26 prod=81 test=68 symbols=808 referenced=398
 prod_no_tests=3 test_only=0
-input_sha256=4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6a8b2f68654b33`
+input_sha256=4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6e8b2f68654b33`
 
 Two-run byte-identical proof:
 
