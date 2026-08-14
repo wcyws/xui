@@ -1,0 +1,1092 @@
+{
+  "interfaces": [
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/app/controller.go",
+      "declaration_line": 29,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/app.HTTPServer",
+          "name": "Start",
+          "origin": "explicit",
+          "signature": "func(context.Context, net/http.Handler) error",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/app/controller.go",
+          "line": 30,
+          "name": "Start",
+          "signature": "func(context.Context, net/http.Handler) error"
+        }
+      ],
+      "name": "HTTPServer",
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/app/controller.go",
+      "declaration_line": 35,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/app.NodePollingScheduler",
+          "name": "ScheduleNodePolling",
+          "origin": "explicit",
+          "signature": "func(context.Context) error",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/app/controller.go",
+          "line": 36,
+          "name": "ScheduleNodePolling",
+          "signature": "func(context.Context) error"
+        }
+      ],
+      "name": "NodePollingScheduler",
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/credentials/create.go",
+      "declaration_line": 33,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/credentials.CredentialCreatorRepository",
+          "name": "Create",
+          "origin": "explicit",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/credentials/create.go",
+          "line": 34,
+          "name": "Create",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "name": "CredentialCreatorRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/credentials/delete.go",
+      "declaration_line": 26,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/credentials.CredentialDeleterRepository",
+          "name": "Delete",
+          "origin": "explicit",
+          "signature": "func(context.Context, string) error",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/credentials/delete.go",
+          "line": 27,
+          "name": "Delete",
+          "signature": "func(context.Context, string) error"
+        }
+      ],
+      "name": "CredentialDeleterRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/credentials/resolve_auth.go",
+      "declaration_line": 25,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/credentials.CredentialGetter",
+          "name": "Get",
+          "origin": "explicit",
+          "signature": "func(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/credentials/resolve_auth.go",
+          "line": 26,
+          "name": "Get",
+          "signature": "func(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "name": "CredentialGetter",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/credentials/list.go",
+      "declaration_line": 19,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/credentials.CredentialLister",
+          "name": "List",
+          "origin": "explicit",
+          "signature": "func(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/credentials/list.go",
+          "line": 20,
+          "name": "List",
+          "signature": "func(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "name": "CredentialLister",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/credentials/update.go",
+      "declaration_line": 31,
+      "embedded_element_count": 1,
+      "embedded_elements": [
+        {
+          "column": 2,
+          "element_kind": "interface",
+          "file": "internal/controller/credentials/update.go",
+          "line": 32,
+          "target_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialGetter",
+          "target_name": "CredentialGetter",
+          "target_package": "github.com/wcyws/xui/internal/controller/credentials",
+          "tilde": false,
+          "xui_owned": true
+        }
+      ],
+      "expanded_method_count": 2,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/credentials.CredentialGetter",
+          "name": "Get",
+          "origin": "embedded",
+          "signature": "func(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)",
+          "via": [
+            "github.com/wcyws/xui/internal/controller/credentials.CredentialGetter"
+          ]
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/credentials.CredentialUpdaterRepository",
+          "name": "Update",
+          "origin": "explicit",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/credentials/update.go",
+          "line": 33,
+          "name": "Update",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/credentials.SSHCredential) (github.com/wcyws/xui/internal/controller/credentials.SSHCredential, error)"
+        }
+      ],
+      "name": "CredentialUpdaterRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/credentials/create.go",
+      "declaration_line": 37,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/credentials.secretEncoder",
+          "name": "Encode",
+          "origin": "explicit",
+          "signature": "func([]byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/credentials/create.go",
+          "line": 38,
+          "name": "Encode",
+          "signature": "func([]byte) github.com/wcyws/xui/internal/contracts/result.Result[[]byte]"
+        }
+      ],
+      "name": "secretEncoder",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 46,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialCreator",
+          "name": "CreateCredential",
+          "origin": "explicit",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 47,
+          "name": "CreateCredential",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "name": "CredentialCreator",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 60,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialDeleter",
+          "name": "DeleteCredential",
+          "origin": "explicit",
+          "signature": "func(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 61,
+          "name": "DeleteCredential",
+          "signature": "func(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.DeleteReport, error)"
+        }
+      ],
+      "name": "CredentialDeleter",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 39,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialListReader",
+          "name": "ListCredentials",
+          "origin": "explicit",
+          "signature": "func(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 40,
+          "name": "ListCredentials",
+          "signature": "func(context.Context) ([]github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "name": "CredentialListReader",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 32,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialReader",
+          "name": "GetCredential",
+          "origin": "explicit",
+          "signature": "func(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 33,
+          "name": "GetCredential",
+          "signature": "func(context.Context, string) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "name": "CredentialReader",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 53,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialUpdater",
+          "name": "UpdateCredential",
+          "origin": "explicit",
+          "signature": "func(context.Context, string, github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 54,
+          "name": "UpdateCredential",
+          "signature": "func(context.Context, string, github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch) (github.com/wcyws/xui/internal/controller/credentials.CredentialView, error)"
+        }
+      ],
+      "name": "CredentialUpdater",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/httpapi/nodes/handler.go",
+      "declaration_line": 24,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/httpapi/nodes.NodeCreator",
+          "name": "CreateNode",
+          "origin": "explicit",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 25,
+          "name": "CreateNode",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ],
+      "name": "NodeCreator",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/nodes/create.go",
+      "declaration_line": 32,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/nodes.NodeCreatorRepository",
+          "name": "Create",
+          "origin": "explicit",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/nodes.Node) (github.com/wcyws/xui/internal/controller/nodes.Node, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/nodes/create.go",
+          "line": 33,
+          "name": "Create",
+          "signature": "func(context.Context, github.com/wcyws/xui/internal/controller/nodes.Node) (github.com/wcyws/xui/internal/controller/nodes.Node, error)"
+        }
+      ],
+      "name": "NodeCreatorRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/store/credentials/repository.go",
+      "declaration_line": 37,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/store/credentials.TxRunner",
+          "name": "WithTx",
+          "origin": "explicit",
+          "signature": "func(context.Context, func(*database/sql.Tx) error) error",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 38,
+          "name": "WithTx",
+          "signature": "func(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "name": "TxRunner",
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/controller/store/nodes/repository.go",
+      "declaration_line": 43,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/controller/store/nodes.TxRunner",
+          "name": "WithTx",
+          "origin": "explicit",
+          "signature": "func(context.Context, func(*database/sql.Tx) error) error",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 44,
+          "name": "WithTx",
+          "signature": "func(context.Context, func(*database/sql.Tx) error) error"
+        }
+      ],
+      "name": "TxRunner",
+      "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/node/deploy/bundle_target.go",
+      "declaration_line": 75,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/deploy.MetaReader",
+          "name": "GetMeta",
+          "origin": "explicit",
+          "signature": "func(key string) (string, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 76,
+          "name": "GetMeta",
+          "signature": "func(key string) (string, error)"
+        }
+      ],
+      "name": "MetaReader",
+      "package_path": "github.com/wcyws/xui/internal/node/deploy",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/node/install/runner.go",
+      "declaration_line": 119,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Clock",
+          "name": "Now",
+          "origin": "explicit",
+          "signature": "func() time.Time",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/node/install/runner.go",
+          "line": 120,
+          "name": "Now",
+          "signature": "func() time.Time"
+        }
+      ],
+      "name": "Clock",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/node/install/runner.go",
+      "declaration_line": 13,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 2,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.CommandRunner",
+          "name": "Output",
+          "origin": "explicit",
+          "signature": "func(name string, args ...string) ([]byte, error)",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.CommandRunner",
+          "name": "Run",
+          "origin": "explicit",
+          "signature": "func(name string, args ...string) error",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 2,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/node/install/runner.go",
+          "line": 16,
+          "name": "Run",
+          "signature": "func(name string, args ...string) error"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/runner.go",
+          "line": 18,
+          "name": "Output",
+          "signature": "func(name string, args ...string) ([]byte, error)"
+        }
+      ],
+      "name": "CommandRunner",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/node/install/fs.go",
+      "declaration_line": 15,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 10,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "Chmod",
+          "origin": "explicit",
+          "signature": "func(path string, perm os.FileMode) error",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "Copy",
+          "origin": "explicit",
+          "signature": "func(src string, dst string, perm os.FileMode) error",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "Exists",
+          "origin": "explicit",
+          "signature": "func(path string) bool",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "MkdirAll",
+          "origin": "explicit",
+          "signature": "func(path string, perm os.FileMode) error",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "ReadFile",
+          "origin": "explicit",
+          "signature": "func(path string) ([]byte, error)",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "Remove",
+          "origin": "explicit",
+          "signature": "func(path string) error",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "RemoveAll",
+          "origin": "explicit",
+          "signature": "func(path string) error",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "Rename",
+          "origin": "explicit",
+          "signature": "func(old string, new string) error",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "Stat",
+          "origin": "explicit",
+          "signature": "func(path string) (github.com/wcyws/xui/internal/node/install.FileInfo, error)",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.Filesystem",
+          "name": "WriteFile",
+          "origin": "explicit",
+          "signature": "func(path string, data []byte, perm os.FileMode) error",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 10,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 18,
+          "name": "MkdirAll",
+          "signature": "func(path string, perm os.FileMode) error"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 21,
+          "name": "Exists",
+          "signature": "func(path string) bool"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 23,
+          "name": "Stat",
+          "signature": "func(path string) (github.com/wcyws/xui/internal/node/install.FileInfo, error)"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 27,
+          "name": "Copy",
+          "signature": "func(src string, dst string, perm os.FileMode) error"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 29,
+          "name": "WriteFile",
+          "signature": "func(path string, data []byte, perm os.FileMode) error"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 31,
+          "name": "ReadFile",
+          "signature": "func(path string) ([]byte, error)"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 33,
+          "name": "Chmod",
+          "signature": "func(path string, perm os.FileMode) error"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 36,
+          "name": "Rename",
+          "signature": "func(old string, new string) error"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 38,
+          "name": "RemoveAll",
+          "signature": "func(path string) error"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fs.go",
+          "line": 41,
+          "name": "Remove",
+          "signature": "func(path string) error"
+        }
+      ],
+      "name": "Filesystem",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/node/install/runner.go",
+      "declaration_line": 72,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.VersionReader",
+          "name": "Read",
+          "origin": "explicit",
+          "signature": "func(binaryPath string) (string, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/node/install/runner.go",
+          "line": 73,
+          "name": "Read",
+          "signature": "func(binaryPath string) (string, error)"
+        }
+      ],
+      "name": "VersionReader",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/node/install/bootstrap.go",
+      "declaration_line": 56,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 2,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.nodeMetaRepository",
+          "name": "GetMeta",
+          "origin": "explicit",
+          "signature": "func(key string) (string, error)",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.nodeMetaRepository",
+          "name": "SetMeta",
+          "origin": "explicit",
+          "signature": "func(key string, value string) error",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 2,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/node/install/bootstrap.go",
+          "line": 57,
+          "name": "GetMeta",
+          "signature": "func(key string) (string, error)"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/bootstrap.go",
+          "line": 58,
+          "name": "SetMeta",
+          "signature": "func(key string, value string) error"
+        }
+      ],
+      "name": "nodeMetaRepository",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/node/install/bootstrap.go",
+      "declaration_line": 49,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.nodeStateHandle",
+          "name": "Close",
+          "origin": "explicit",
+          "signature": "func() error",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/node/install/bootstrap.go",
+          "line": 50,
+          "name": "Close",
+          "signature": "func() error"
+        }
+      ],
+      "name": "nodeStateHandle",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/node/install/fakes_test.go",
+      "declaration_line": 145,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 3,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.testingT",
+          "name": "Fatalf",
+          "origin": "explicit",
+          "signature": "func(format string, args ...any)",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.testingT",
+          "name": "Helper",
+          "origin": "explicit",
+          "signature": "func()",
+          "via": []
+        },
+        {
+          "declared_by": "github.com/wcyws/xui/internal/node/install.testingT",
+          "name": "TempDir",
+          "origin": "explicit",
+          "signature": "func() string",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 3,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/node/install/fakes_test.go",
+          "line": 146,
+          "name": "Helper",
+          "signature": "func()"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fakes_test.go",
+          "line": 147,
+          "name": "TempDir",
+          "signature": "func() string"
+        },
+        {
+          "column": 2,
+          "file": "internal/node/install/fakes_test.go",
+          "line": 148,
+          "name": "Fatalf",
+          "signature": "func(format string, args ...any)"
+        }
+      ],
+      "name": "testingT",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": true
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/xraymodel/ir/util.go",
+      "declaration_line": 141,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/xraymodel/ir.fmtStringer",
+          "name": "String",
+          "origin": "explicit",
+          "signature": "func() string",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/xraymodel/ir/util.go",
+          "line": 142,
+          "name": "String",
+          "signature": "func() string"
+        }
+      ],
+      "name": "fmtStringer",
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "test_only": false
+    },
+    {
+      "declaration_column": 6,
+      "declaration_file": "internal/xraymodel/ir/fingerprint.go",
+      "declaration_line": 179,
+      "embedded_element_count": 0,
+      "embedded_elements": [],
+      "expanded_method_count": 1,
+      "expanded_method_set": [
+        {
+          "declared_by": "github.com/wcyws/xui/internal/xraymodel/ir.hashWriter",
+          "name": "Write",
+          "origin": "explicit",
+          "signature": "func([]byte) (int, error)",
+          "via": []
+        }
+      ],
+      "explicit_method_count": 1,
+      "explicit_methods": [
+        {
+          "column": 2,
+          "file": "internal/xraymodel/ir/fingerprint.go",
+          "line": 180,
+          "name": "Write",
+          "signature": "func([]byte) (int, error)"
+        }
+      ],
+      "name": "hashWriter",
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "test_only": false
+    }
+  ],
+  "meta": {
+    "embedded_element_count": 1,
+    "exclusions": {
+      "aliases": "type aliases (`type X = ...`) are not named interface declarations and are not cataloged",
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)",
+      "sidecar": "zcode_docs/",
+      "untracked": "files not git-tracked at the source base",
+      "vendor": "vendor/"
+    },
+    "expanded_method_count": 41,
+    "explicit_method_count": 40,
+    "generated_files_excluded": 0,
+    "generator": "zcode_docs/tools/ZSB-E05",
+    "go_directive": "1.25.0",
+    "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+    "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+    "identity_model": "all resolution is go/types object identity: interface TypeName objects from Info.Defs, embedded element TypeName objects from Info.Uses, and expanded-method origin/declarer attribution by *types.Func object identity — never text or name matching",
+    "input_go_file_count": 153,
+    "input_go_files_sha256": "8cbe57031e660d5a64602d89fa61978b7e2a9096e08ec7ad4d9e5f392fab3b30",
+    "interface_count": 27,
+    "interface_model": "named, non-alias interface type declarations (ast.TypeSpec with *ast.InterfaceType underlying, no `=` alias) in git-tracked input files (production and *_test.go) whose package import path is rooted at the module path; keyed by package_path + name so duplicate interface names in different packages remain distinct",
+    "method_set_model": "expanded method sets computed with types.NewMethodSet on the named interface type and cross-checked against types.Interface.Complete().NumMethods(); every expanded method records origin (explicit on this interface | embedded) and the declaring interface found by deterministic depth-first traversal of embedded elements in declaration order",
+    "module_path": "github.com/wcyws/xui",
+    "not_recorded": "implementers, usage sites, ownership and providers are intentionally not recorded; the catalog is complete on its own, including interfaces with zero discovered implementers",
+    "package_count": 40,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/contracts/result_test",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/app_test",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/credentials_test",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/common_test",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes_test",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes_test",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/sshtransport_test",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/credentials_test",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/controller/store/nodes_test",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/ir_test",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/internal/xraymodel/transport_test",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/credentials_test",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/controller/nodes_test",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "production_go_file_count": 83,
+    "production_interface_count": 26,
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "task_id": "ZSB-E05",
+    "test_go_file_count": 70,
+    "test_only_interface_count": 1,
+    "test_only_model": "test_only is true iff the interface's declaring file ends in _test.go; production and test-declared interfaces are keyed in the same catalog"
+  }
+}
