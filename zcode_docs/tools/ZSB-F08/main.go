@@ -1549,13 +1549,17 @@ func writeTSV(path string, observations []observation) error {
 			exprs = append(exprs, w.Expr)
 			objects = append(objects, w.ResolvedObject)
 		}
-		fmt.Fprintf(&buf, "%s\t%s\t%s\t%d\t%d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%d\t%s\t%s\t%s\n",
+		// Ragged rows: trailing empty fields are trimmed so the TSV carries
+		// no trailing whitespace (same rule as ZSB-E10).
+		row := fmt.Sprintf("%s\t%s\t%s\t%d\t%d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%d\t%s\t%s\t%s",
 			o.Operation, o.Wrap, o.File, o.Line, o.Column, o.FileClass, o.TestKind, o.CompiledPackage,
 			o.PackageUnderTest, o.EnclosingDeclaration, o.EnclosingDeclarationKind, o.EnclosingTestFunction,
 			o.ErrExpr, o.TargetExpr, o.TargetStatus, o.TargetResolvedObject, o.TargetObjectKind, o.TargetScope,
 			o.AsBaseType, o.AsBaseKind, o.AsResolvedTypeObject, o.AsTypeOwner,
 			oneLine(o.Format), o.WrappedCount,
 			strings.Join(statuses, ","), strings.Join(exprs, ","), strings.Join(objects, ","))
+		buf.WriteString(strings.TrimRight(row, "\t"))
+		buf.WriteByte('\n')
 	}
 	return os.WriteFile(path, buf.Bytes(), 0o644)
 }

@@ -70,7 +70,7 @@ offline (`GOPROXY=off`, `GOFLAGS=-mod=readonly`).
 
 | tool file | sha-256 |
 |---|---|
-| `tools/ZSB-F08/main.go` | `0a782479fba87c44fc2c564c4150e602e274bea150376657ebfe7edb107b8332` |
+| `tools/ZSB-F08/main.go` | `2d06e65fb921949ed8ae5df10e1f81364a1b79f1d283d5274045a14912fd58c9` |
 | `tools/ZSB-F08/go.mod` | `8f1b2f93f04259ca24c22795d81d98e9573104711ec2c401b80337aa6abe038a` |
 | `tools/ZSB-F08/go.sum` | `9040aa480724e94028d020708ab9d7e289a33976f1f1c3a4c9872cdabb1458d3` |
 | `tools/ZSB-F08/README.md` | `eddb59ebd0e5b79b5545a69b32e56e090b029241d4fcd18636906666a2c3ab94` |
@@ -83,7 +83,7 @@ offline (`GOPROXY=off`, `GOFLAGS=-mod=readonly`).
 | file | bytes | sha-256 |
 |---|---|---|
 | `artifacts/ZSB-F08/error_observations.json` | 374740 | `35636cc93fbd938eab1536429defbd77be7e9304612ab1d30658a9425eb57d00` |
-| `artifacts/ZSB-F08/error_observations.tsv` | 125486 | `71e315e1db8662452b12735f2cff87fed2e65db6db269cdfff84ea5ec94df410` |
+| `artifacts/ZSB-F08/error_observations.tsv` | 124558 | `c2cd08be3e08e0955016c5015d627b3b7d8147898c78e469cdaf8e0fd0e0d2d2` |
 | `artifacts/ZSB-F08/summary.json` | 1670 | `d1db06c9a8a377eb872fcae6b8c1305c282f2d7865242663d2106213b134ad75` |
 
 JSON shape: stable `meta` block (task_id, source_base_commit, module_path,
@@ -125,8 +125,10 @@ statically resolved facts:
   `arg_missing` (0 occur).
 
 TSV: flat view, 338 rows + header, same fields comma-joined for wrapped
-expressions. `summary.json`: counts (per operation, per file class, resolution
-status breakdowns) for quick auditing.
+expressions; trailing empty fields are trimmed per row (ragged rows, same rule
+as ZSB-E10) so the artifact carries no trailing whitespace. `summary.json`:
+counts (per operation, per file class, resolution status breakdowns) for quick
+auditing.
 
 ## Counts
 
@@ -270,7 +272,9 @@ population (`GOPROXY=off`, `-mod=readonly`):
 | B | `/tmp/f08-src` | fresh `/tmp/f08-cache-run2` | `35636cc93fbd938eab1536429defbd77be7e9304612ab1d30658a9425eb57d00` |
 
 `cmp` of both runs → **identical** for `error_observations.json`,
-`error_observations.tsv` (`71e315e1…`) and `summary.json` (`d1db06c9…`). All
+`error_observations.tsv` (`c2cd08be…`) and `summary.json` (`d1db06c9…`). The
+TSV equals the pre-repair TSV modulo per-row trailing-tab stripping
+(`sed 's/\t*$//' old.tsv` == new TSV byte-for-byte; 339 lines both). All
 sorting is explicit (observations by `file, line, column, operation, wrap,
 err_expr`; files by `file`). No timestamps, host paths, absolute paths or map
 iteration order in any artifact (grep for `/tmp|/work|/root` over all three
