@@ -1,0 +1,64 @@
+kind	package_path	receiver	interface_type	name	declaration_file	declaration_line	declaration_column	slot_role	slot_index	slot_name	slot_file	slot_line	slot_column
+signature	func	github.com/wcyws/xui/internal/controller/app			OpenControllerDB	internal/controller/app/database.go	37	6	param	0	ctx	internal/controller/app/database.go	37	23
+signature	func	github.com/wcyws/xui/internal/controller/app			RunControllerMigrations	internal/controller/app/migrations.go	26	6	param	0	ctx	internal/controller/app/migrations.go	26	30
+signature	interface_method	github.com/wcyws/xui/internal/controller/app		HTTPServer	Start	internal/controller/app/controller.go	30	2	param	0		internal/controller/app/controller.go	30	8
+signature	interface_method	github.com/wcyws/xui/internal/controller/app		NodePollingScheduler	ScheduleNodePolling	internal/controller/app/controller.go	36	2	param	0		internal/controller/app/controller.go	36	22
+signature	func	github.com/wcyws/xui/internal/controller/credentials			createInputInvalidPhase	internal/controller/credentials/create.go	100	6	param	0	ctx	internal/controller/credentials/create.go	100	30
+signature	func	github.com/wcyws/xui/internal/controller/credentials			credentialDeleteInvalidPhase	internal/controller/credentials/delete.go	64	6	param	0	ctx	internal/controller/credentials/delete.go	64	35
+signature	func	github.com/wcyws/xui/internal/controller/credentials			credentialUpdateInvalidPhase	internal/controller/credentials/update.go	114	6	param	0	ctx	internal/controller/credentials/update.go	114	35
+signature	interface_method	github.com/wcyws/xui/internal/controller/credentials		CredentialCreatorRepository	Create	internal/controller/credentials/create.go	34	2	param	0		internal/controller/credentials/create.go	34	9
+signature	interface_method	github.com/wcyws/xui/internal/controller/credentials		CredentialDeleterRepository	Delete	internal/controller/credentials/delete.go	27	2	param	0		internal/controller/credentials/delete.go	27	9
+signature	interface_method	github.com/wcyws/xui/internal/controller/credentials		CredentialGetter	Get	internal/controller/credentials/resolve_auth.go	26	2	param	0		internal/controller/credentials/resolve_auth.go	26	6
+signature	interface_method	github.com/wcyws/xui/internal/controller/credentials		CredentialLister	List	internal/controller/credentials/list.go	20	2	param	0		internal/controller/credentials/list.go	20	7
+signature	interface_method	github.com/wcyws/xui/internal/controller/credentials		CredentialUpdaterRepository	Update	internal/controller/credentials/update.go	33	2	param	0		internal/controller/credentials/update.go	33	9
+signature	method	github.com/wcyws/xui/internal/controller/credentials	AuthResolver		ResolveAuth	internal/controller/credentials/resolve_auth.go	49	24	param	0	ctx	internal/controller/credentials/resolve_auth.go	49	36
+signature	method	github.com/wcyws/xui/internal/controller/credentials	CredentialCreator		CreateCredential	internal/controller/credentials/create.go	66	29	param	0	ctx	internal/controller/credentials/create.go	66	46
+signature	method	github.com/wcyws/xui/internal/controller/credentials	CredentialDeleter		DeleteCredential	internal/controller/credentials/delete.go	46	29	param	0	ctx	internal/controller/credentials/delete.go	46	46
+signature	method	github.com/wcyws/xui/internal/controller/credentials	CredentialListReader		ListCredentials	internal/controller/credentials/list.go	40	32	param	0	ctx	internal/controller/credentials/list.go	40	48
+signature	method	github.com/wcyws/xui/internal/controller/credentials	CredentialReader		GetCredential	internal/controller/credentials/reader.go	33	28	param	0	ctx	internal/controller/credentials/reader.go	33	42
+signature	method	github.com/wcyws/xui/internal/controller/credentials	CredentialUpdater		UpdateCredential	internal/controller/credentials/update.go	58	29	param	0	ctx	internal/controller/credentials/update.go	58	46
+signature	func	github.com/wcyws/xui/internal/controller/httpapi/common			RequestIDFrom	internal/controller/httpapi/common/request_id.go	40	6	param	0	ctx	internal/controller/httpapi/common/request_id.go	40	20
+signature	func	github.com/wcyws/xui/internal/controller/httpapi/common			WithRequestID	internal/controller/httpapi/common/request_id.go	29	6	param	0	ctx	internal/controller/httpapi/common/request_id.go	29	20
+signature	func	github.com/wcyws/xui/internal/controller/httpapi/common			WithRequestID	internal/controller/httpapi/common/request_id.go	29	6	result	0		internal/controller/httpapi/common/request_id.go	29	52
+signature	func	github.com/wcyws/xui/internal/controller/httpapi/common			WriteAPIResultContext	internal/controller/httpapi/common/response.go	62	6	param	1	ctx	internal/controller/httpapi/common/response.go	62	58
+signature	interface_method	github.com/wcyws/xui/internal/controller/httpapi/credentials		CredentialCreator	CreateCredential	internal/controller/httpapi/credentials/handler.go	47	2	param	0		internal/controller/httpapi/credentials/handler.go	47	19
+signature	interface_method	github.com/wcyws/xui/internal/controller/httpapi/credentials		CredentialDeleter	DeleteCredential	internal/controller/httpapi/credentials/handler.go	61	2	param	0		internal/controller/httpapi/credentials/handler.go	61	19
+signature	interface_method	github.com/wcyws/xui/internal/controller/httpapi/credentials		CredentialListReader	ListCredentials	internal/controller/httpapi/credentials/handler.go	40	2	param	0		internal/controller/httpapi/credentials/handler.go	40	18
+signature	interface_method	github.com/wcyws/xui/internal/controller/httpapi/credentials		CredentialReader	GetCredential	internal/controller/httpapi/credentials/handler.go	33	2	param	0		internal/controller/httpapi/credentials/handler.go	33	16
+signature	interface_method	github.com/wcyws/xui/internal/controller/httpapi/credentials		CredentialUpdater	UpdateCredential	internal/controller/httpapi/credentials/handler.go	54	2	param	0		internal/controller/httpapi/credentials/handler.go	54	19
+signature	interface_method	github.com/wcyws/xui/internal/controller/httpapi/nodes		NodeCreator	CreateNode	internal/controller/httpapi/nodes/handler.go	25	2	param	0		internal/controller/httpapi/nodes/handler.go	25	13
+signature	func	github.com/wcyws/xui/internal/controller/nodes			createInputInvalidPhase	internal/controller/nodes/create.go	100	6	param	0	ctx	internal/controller/nodes/create.go	100	30
+signature	interface_method	github.com/wcyws/xui/internal/controller/nodes		NodeCreatorRepository	Create	internal/controller/nodes/create.go	33	2	param	0		internal/controller/nodes/create.go	33	9
+signature	method	github.com/wcyws/xui/internal/controller/nodes	NodeCreator		CreateNode	internal/controller/nodes/create.go	58	23	param	0	ctx	internal/controller/nodes/create.go	58	34
+signature	func	github.com/wcyws/xui/internal/controller/sshtransport			classifyDialError	internal/controller/sshtransport/dial.go	259	6	param	0	ctx	internal/controller/sshtransport/dial.go	259	24
+signature	func	github.com/wcyws/xui/internal/controller/sshtransport			validateInput	internal/controller/sshtransport/dial.go	176	6	param	0	ctx	internal/controller/sshtransport/dial.go	177	2
+signature	func	github.com/wcyws/xui/internal/controller/sshtransport			watchHandshakeContext	internal/controller/sshtransport/dial.go	291	6	param	0	ctx	internal/controller/sshtransport/dial.go	291	28
+signature	method	github.com/wcyws/xui/internal/controller/sshtransport	Dialer		Dial	internal/controller/sshtransport/dial.go	88	18	param	0	ctx	internal/controller/sshtransport/dial.go	89	2
+signature	method	github.com/wcyws/xui/internal/controller/sshtransport	Dialer		dialRaw	internal/controller/sshtransport/dial.go	251	18	param	0	ctx	internal/controller/sshtransport/dial.go	251	26
+signature	func	github.com/wcyws/xui/internal/controller/store/core			healthReadWriteProbe	internal/controller/store/core/health.go	90	6	param	0	ctx	internal/controller/store/core/health.go	90	27
+signature	func	github.com/wcyws/xui/internal/controller/store/core			loadApplied	internal/controller/store/core/migrate.go	216	6	param	0	ctx	internal/controller/store/core/migrate.go	216	18
+signature	method	github.com/wcyws/xui/internal/controller/store/core	HealthChecker		Health	internal/controller/store/core/health.go	38	25	param	0	ctx	internal/controller/store/core/health.go	38	32
+signature	method	github.com/wcyws/xui/internal/controller/store/core	Migrator		Migrate	internal/controller/store/core/migrate.go	98	20	param	0	ctx	internal/controller/store/core/migrate.go	98	28
+signature	method	github.com/wcyws/xui/internal/controller/store/core	Transactor		WithTx	internal/controller/store/core/transactor.go	30	22	param	0	ctx	internal/controller/store/core/transactor.go	30	29
+signature	interface_method	github.com/wcyws/xui/internal/controller/store/credentials		TxRunner	WithTx	internal/controller/store/credentials/repository.go	38	2	param	0		internal/controller/store/credentials/repository.go	38	9
+signature	method	github.com/wcyws/xui/internal/controller/store/credentials	Repository		Create	internal/controller/store/credentials/repository.go	57	22	param	0	ctx	internal/controller/store/credentials/repository.go	57	29
+signature	method	github.com/wcyws/xui/internal/controller/store/credentials	Repository		Delete	internal/controller/store/credentials/delete.go	35	22	param	0	ctx	internal/controller/store/credentials/delete.go	35	29
+signature	method	github.com/wcyws/xui/internal/controller/store/credentials	Repository		Get	internal/controller/store/credentials/get.go	32	22	param	0	ctx	internal/controller/store/credentials/get.go	32	26
+signature	method	github.com/wcyws/xui/internal/controller/store/credentials	Repository		List	internal/controller/store/credentials/list.go	30	22	param	0	ctx	internal/controller/store/credentials/list.go	30	27
+signature	method	github.com/wcyws/xui/internal/controller/store/credentials	Repository		Update	internal/controller/store/credentials/update.go	40	22	param	0	ctx	internal/controller/store/credentials/update.go	40	29
+signature	interface_method	github.com/wcyws/xui/internal/controller/store/nodes		TxRunner	WithTx	internal/controller/store/nodes/repository.go	44	2	param	0		internal/controller/store/nodes/repository.go	44	9
+signature	method	github.com/wcyws/xui/internal/controller/store/nodes	Repository		Create	internal/controller/store/nodes/repository.go	63	22	param	0	ctx	internal/controller/store/nodes/repository.go	63	29
+signature	method	github.com/wcyws/xui/internal/controller/store/nodes	Repository		Delete	internal/controller/store/nodes/delete.go	29	22	param	0	ctx	internal/controller/store/nodes/delete.go	29	29
+signature	method	github.com/wcyws/xui/internal/controller/store/nodes	Repository		Get	internal/controller/store/nodes/get.go	30	22	param	0	ctx	internal/controller/store/nodes/get.go	30	26
+signature	method	github.com/wcyws/xui/internal/controller/store/nodes	Repository		List	internal/controller/store/nodes/list.go	30	22	param	0	ctx	internal/controller/store/nodes/list.go	30	27
+constructor_call	function	package_path	file	line	column
+constructor_call	Background	github.com/wcyws/xui/internal/controller/app	internal/controller/app/migrations.go	29	19
+constructor_call	Background	github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/request_id.go	31	9
+constructor_call	Background	github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/response.go	55	31
+constructor_call	Background	github.com/wcyws/xui/internal/controller/store/core	internal/controller/store/core/transactor.go	35	16
+constructor_call	Background	github.com/wcyws/xui/internal/node/state/core	internal/node/state/core/state.go	53	9
+constructor_call	Background	github.com/wcyws/xui/internal/node/xray	internal/node/xray/test_config.go	96	29
+cancel_function	source_constructor	binding_kind	binding_name	package_path	binding_file	binding_line	binding_column	call_file	call_line	call_column
+value_site	role	package_path	file	line	column	key_type	key_file	key_line	key_column
+value_site	consumer	github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/request_id.go	44	10	github.com/wcyws/xui/internal/controller/httpapi/common.requestIDKey	internal/controller/httpapi/common/request_id.go	44	20
+value_site	producer	github.com/wcyws/xui/internal/controller/httpapi/common	internal/controller/httpapi/common/request_id.go	33	9	github.com/wcyws/xui/internal/controller/httpapi/common.requestIDKey	internal/controller/httpapi/common/request_id.go	33	32
