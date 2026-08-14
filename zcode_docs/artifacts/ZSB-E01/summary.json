@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "task_id": "ZSB-E01",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "generator": "zcode_docs/tools/ZSB-E01",
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "declaration_count": 422,
+    "declaration_model": "production function/method declarations (FuncDecl): package-level funcs and concrete methods declared with a receiver; interface methods are part of their interface type declaration and are NOT indexed as declarations (calls to them are recorded as interface_dispatch in the unresolved/dynamic artifact)",
+    "declaration_key": "package_path + receiver + name + kind; receiver is the base receiver type name (pointer and type-argument syntax stripped) for methods, empty for funcs; kind in {func, method}",
+    "resolution_model": "each direct CallExpr is resolved by go/types object identity: the callee is Info.Uses[Ident] or Info.Selections[SelectorExpr].Obj(), matched against the declared set by POINTER IDENTITY (never text/name). A resolved edge requires the callee to be a concrete (non-interface) XUI-owned function/method present in the declared set. Calls to interface methods (dynamic dispatch), builtins, external/stdlib funcs, function-typed values, and complex expressions are NOT resolvable to a single declared callee and are recorded SEPARATELY in unresolved_dynamic.json; they are never guessed. Type conversions (CallExpr.Fun resolves to a *types.TypeName) are not calls and are excluded (counted in summary only).",
+    "exclusions": {
+      "test_files": "*_test.go",
+      "vendor": "vendor/",
+      "sidecar": "zcode_docs/",
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)"
+    },
+    "caller_model": "the caller of a call site is its nearest enclosing top-level FuncDecl (function or method); calls inside function literals are attributed to the enclosing named function. A call with no enclosing top-level FuncDecl (package-level var/const initializer, or a top-level func literal) is attributed to a synthetic per-package caller named \"<package-init>\" with kind \"init\" (not counted in declaration_count).",
+    "callee_kind_model": "resolved XUI edges are classified into exactly one of: function (package-level func, no receiver), method (concrete method with receiver), generic_instantiation (callee is a generic func/method instantiated at the site, signalled by Info.Instances or explicit type arguments; takes precedence over function/method).",
+    "unresolved_model": "unresolved/dynamic calls are categorized mechanically: builtin (Info.Uses/Selection.Obj is *types.Builtin), external (callee *types.Func not XUI-owned), interface_dispatch (callee is a method whose declared receiver type is an interface), func_value (callee is a *types.Var of function type or a complex/indirect expression), other (anything not matching). Categories are disjoint and exhaustive over non-resolved CallExprs."
+  },
+  "counts": {
+    "declaration_count": 422,
+    "function_declaration_count": 305,
+    "method_declaration_count": 117,
+    "caller_count": 239,
+    "callee_count": 307,
+    "resolved_call_site_count": 984,
+    "resolved_distinct_edge_count": 676,
+    "resolved_kind_counts": {
+      "function": 639,
+      "generic_instantiation": 82,
+      "method": 263
+    },
+    "unresolved_dynamic_count": 1037,
+    "unresolved_category_counts": {
+      "builtin": 251,
+      "external": 630,
+      "func_value": 34,
+      "interface_dispatch": 122,
+      "other": 0
+    },
+    "conversion_count": 108,
+    "total_callexpr_count": 2129
+  }
+}
