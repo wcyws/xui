@@ -472,34 +472,34 @@ type structRec struct {
 	Line        int        `json:"line"`
 	Column      int        `json:"column"`
 	Name        string     `json:"name"`
-	Kind        string     `json:"kind"`             // "named" | "anonymous"
-	Context     string     `json:"context"`          // where the struct appears (parent AST type); "type_declaration" for named
-	Alias       bool       `json:"is_alias"`         // named via a type alias (type T = struct{...})
+	Kind        string     `json:"kind"`     // "named" | "anonymous"
+	Context     string     `json:"context"`  // where the struct appears (parent AST type); "type_declaration" for named
+	Alias       bool       `json:"is_alias"` // named via a type alias (type T = struct{...})
 	FieldCount  int        `json:"field_count"`
 	Fields      []fieldRec `json:"fields"`
 }
 
 type fieldRec struct {
-	Name      string    `json:"name"`
-	File      string    `json:"file"`
-	Line      int       `json:"line"`
-	Column    int       `json:"column"`
-	Type      string    `json:"type"`
-	Exported  bool      `json:"exported"`
-	Embedded  bool      `json:"embedded"`
-	TagPresent bool      `json:"tag_present"`
-	TagLiteral string    `json:"tag_literal,omitempty"` // raw source incl. backticks
-	TagString  string    `json:"tag_string,omitempty"`  // strconv.Unquote form
-	TagKeys    []string  `json:"tag_keys,omitempty"`    // sorted distinct keys present
+	Name       string     `json:"name"`
+	File       string     `json:"file"`
+	Line       int        `json:"line"`
+	Column     int        `json:"column"`
+	Type       string     `json:"type"`
+	Exported   bool       `json:"exported"`
+	Embedded   bool       `json:"embedded"`
+	TagPresent bool       `json:"tag_present"`
+	TagLiteral string     `json:"tag_literal,omitempty"` // raw source incl. backticks
+	TagString  string     `json:"tag_string,omitempty"`  // strconv.Unquote form
+	TagKeys    []string   `json:"tag_keys,omitempty"`    // sorted distinct keys present
 	Tags       []tagEntry `json:"tags,omitempty"`        // mechanical key-by-key breakdown
 }
 
 type tagEntry struct {
 	Key       string   `json:"key"`
-	Value     string   `json:"value"`      // exact content between quotes (incl. options)
-	Name      string   `json:"name"`       // part of value before the first comma
-	Options   []string `json:"options"`    // parts of value after the first comma
-	Raw       string   `json:"raw"`        // the exact key:"value" segment
+	Value     string   `json:"value"`               // exact content between quotes (incl. options)
+	Name      string   `json:"name"`                // part of value before the first comma
+	Options   []string `json:"options"`             // parts of value after the first comma
+	Raw       string   `json:"raw"`                 // the exact key:"value" segment
 	Malformed []string `json:"malformed,omitempty"` // raw chunks that were not well-formed
 }
 
@@ -663,7 +663,7 @@ type structOccurrence struct {
 // parentWalker walks an AST maintaining an ancestor stack and collects every
 // *ast.StructType node together with its immediate parent node.
 type parentWalker struct {
-	stack      []ast.Node
+	stack       []ast.Node
 	occurrences []structOccurrence
 }
 

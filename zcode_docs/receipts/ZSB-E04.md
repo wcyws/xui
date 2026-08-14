@@ -60,7 +60,7 @@ OUTSIDE the repository (temp dir, or `$ZSB_E04_CACHE_DIR`).
 
 | tool file | sha-256 |
 |---|---|
-| `tools/ZSB-E04/main.go` | `41f8b7b6b64ac80a890e0bc1f160929f02ed77c5223603bf521552f3b8f01049` |
+| `tools/ZSB-E04/main.go` | `ba61158f1d138a36bf7fc812a869e8f23b07674b1ff94082c07953f0be6c68b9` |
 | `tools/ZSB-E04/go.mod` | `a1bda72aef544149e69699765d70bc8b25999713f589eb81718a0de98cecc28e` |
 | `tools/ZSB-E04/go.sum` | `9040aa480724e94028d020708ab9d7e289a33976f1f1c3a4c9872cdabb1458d3` |
 | `tools/ZSB-E04/README.md` | `816ff1dd4905ad6ac0aab27d7292805aec9ec9cef9efd747827d00ad326657b6` |
