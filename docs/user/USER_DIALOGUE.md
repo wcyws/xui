@@ -1191,3 +1191,10 @@ Standards/Spec、最小 fresh 验证和 Git 生命周期核验，不能按 Zcode
 composition、共享 contract、production provider/consumer 前置、架构/ownership 裁决、产品推理和
 任何会解锁或阻塞 Codex 主线的禁区。Zcode Batch Controller 仍须先恢复 claimed、再处理全部
 `zcode-review`、最后清空全部 `zcode-ready`；任务多和运行时间长都不是停止条件。
+
+本轮执行事实：Supervisor 对 Zcode 返回的 10 项做了 exact-head、allowlist、receipt-only diff 与 fresh
+双运行复验，全部通过后合入 `zcode/docs-mirror` 并关闭 Issue。随后重新核对五个 Reserve，因 Reference
+无新增且 DTO、asset brief、compiler、formatter 条件均未满足，未将其冒充 ready；另从当前 accepted
+source 冻结 16 个互不依赖、写路径互斥的机械静态导航任务 #438–#453，集中记录在 Batch #437。
+一次异步创建回执造成 #454/#455 重复，发现后未 claim、未建 branch/worktree/PR 即关闭，保留先创建的
+#452/#453 作为唯一任务，继续遵守“一任务一 Issue”。
