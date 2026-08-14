@@ -1,0 +1,20 @@
+{
+  "name": "zsb-e14-hook-inventory",
+  "private": true,
+  "description": "ZSB-E14 React hook and dependency-array inventory analyzer (typescript compiler pinned to the frozen web lockfile version; installed EXTERNALLY by run.sh, never inside the repo)",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "main": "analyze.js",
+  "scripts": {
+    "analyze": "node analyze.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "typescript": "5.6.3"
+  },
+  "comments": {
+    "note": "This package.json only pins the frozen compiler version. run.sh installs the FULL frozen web/package-lock.json (which locks typescript 5.6.3 plus @types/react and the other type inputs) into an EXTERNAL temp dir via npm ci; node_modules is never created in this directory or anywhere inside the repository. analyze.js hard-verifies require('typescript').version === 5.6.3 before doing anything."
+  }
+}

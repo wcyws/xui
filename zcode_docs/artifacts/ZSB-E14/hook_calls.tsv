@@ -1,0 +1,26 @@
+module	line	column	call_name	hook_kind	resolved_package	resolved_module	resolved_name	enclosing_kind	enclosing_name	enclosing_line	enclosing_exported	binding_kind	binding_detail	deps_status	deps_detail
+src/api/context.tsx	25	17	useMemo	react_builtin	@types/react		useMemo	FunctionDeclaration	ApiProvider	24	true	identifier	value:const	array_literal	client@src/api/context.tsx:24(BindingElement)
+src/api/context.tsx	30	18	useContext	react_builtin	@types/react		useContext	FunctionDeclaration	useApiClient	29	true	identifier	client:const	not_present
+src/hooks/useApiData.ts	17	18	useApiClient	local_custom		src/api/context.tsx	useApiClient	FunctionDeclaration	useDashboardSummary	16	true	identifier	client:const	not_present
+src/hooks/useApiData.ts	18	10	useAsync	local_custom		src/hooks/useAsync.ts	useAsync	FunctionDeclaration	useDashboardSummary	16	true	other		array_literal
+src/hooks/useApiData.ts	22	18	useApiClient	local_custom		src/api/context.tsx	useApiClient	FunctionDeclaration	useNodes	21	true	identifier	client:const	not_present
+src/hooks/useApiData.ts	23	10	useAsync	local_custom		src/hooks/useAsync.ts	useAsync	FunctionDeclaration	useNodes	21	true	other		array_literal
+src/hooks/useApiData.ts	27	18	useApiClient	local_custom		src/api/context.tsx	useApiClient	FunctionDeclaration	useNode	26	true	identifier	client:const	not_present
+src/hooks/useApiData.ts	28	10	useAsync	local_custom		src/hooks/useAsync.ts	useAsync	FunctionDeclaration	useNode	26	true	other		array_literal	id@src/hooks/useApiData.ts:26(parameter)
+src/hooks/useApiData.ts	41	18	useApiClient	local_custom		src/api/context.tsx	useApiClient	FunctionDeclaration	useXrayConfig	40	true	identifier	client:const	not_present
+src/hooks/useApiData.ts	42	10	useAsync	local_custom		src/hooks/useAsync.ts	useAsync	FunctionDeclaration	useXrayConfig	40	true	other		array_literal	nodeId@src/hooks/useApiData.ts:40(parameter)
+src/hooks/useApiData.ts	53	18	useApiClient	local_custom		src/api/context.tsx	useApiClient	FunctionDeclaration	useTasks	52	true	identifier	client:const	not_present
+src/hooks/useApiData.ts	54	10	useAsync	local_custom		src/hooks/useAsync.ts	useAsync	FunctionDeclaration	useTasks	52	true	other		array_literal
+src/hooks/useAsync.ts	29	29	useState	react_builtin	@types/react		useState	FunctionDeclaration	useAsync	24	true	array_pattern	state,setState	not_present
+src/hooks/useAsync.ts	36	3	useEffect	react_builtin	@types/react		useEffect	FunctionDeclaration	useAsync	24	true	statement		dynamic	Identifier:deps
+src/hooks/useWatchTask.ts	17	18	useApiClient	local_custom		src/api/context.tsx	useApiClient	FunctionDeclaration	useWatchTask	16	true	identifier	client:const	not_present
+src/hooks/useWatchTask.ts	18	29	useState	react_builtin	@types/react		useState	FunctionDeclaration	useWatchTask	16	true	array_pattern	state,setState	not_present
+src/hooks/useWatchTask.ts	24	3	useEffect	react_builtin	@types/react		useEffect	FunctionDeclaration	useWatchTask	16	true	statement		array_literal	client@src/hooks/useWatchTask.ts:17(const);taskId@src/hooks/useWatchTask.ts:16(parameter)
+src/pages/DashboardPage.tsx	21	19	useDashboardSummary	local_custom		src/hooks/useApiData.ts	useDashboardSummary	FunctionDeclaration	DashboardPage	20	true	identifier	summary:const	not_present
+src/pages/DashboardPage.tsx	22	17	useTasks	local_custom		src/hooks/useApiData.ts	useTasks	FunctionDeclaration	DashboardPage	20	true	identifier	tasks:const	not_present
+src/pages/NodesPage.tsx	18	36	useNodes	local_custom		src/hooks/useApiData.ts	useNodes	FunctionDeclaration	NodesPage	17	true	object_pattern	loading,error,data	not_present
+src/pages/XrayPage.tsx	22	16	useNode	local_custom		src/hooks/useApiData.ts	useNode	FunctionDeclaration	XrayPage	20	true	identifier	node:const	not_present
+src/pages/XrayPage.tsx	23	16	useXrayConfig	local_custom		src/hooks/useApiData.ts	useXrayConfig	FunctionDeclaration	XrayPage	20	true	identifier	xray:const	not_present
+src/pages/XrayPage.tsx	24	17	useTasks	local_custom		src/hooks/useApiData.ts	useTasks	FunctionDeclaration	XrayPage	20	true	identifier	tasks:const	not_present
+src/pages/XrayPage.tsx	26	19	useWatchTask	local_custom		src/hooks/useWatchTask.ts	useWatchTask	FunctionDeclaration	XrayPage	20	true	identifier	watched:const	not_present
+src/pages/XrayPage.tsx	21	22	useParams	external_package	react-router		useParams
