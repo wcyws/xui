@@ -1,0 +1,6944 @@
+{
+  "meta": {
+    "task_id": "ZSB-E04",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "generator": "zcode_docs/tools/ZSB-E04",
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "struct_count": 130,
+    "field_count": 353,
+    "tagged_field_count": 115,
+    "struct_model": "every *ast.StructType node in a production file, whether named (declared via a type spec: 'type T struct{...}') or anonymous (a struct literal appearing inline, e.g. as a field/param/map/array/chan type, a composite-literal type, or a conversion/type-assertion operand); interface types are not structs and are not recorded",
+    "struct_key": "repo-relative file + line + column of the StructType node (unique within a file); structs are sorted by package_path, file, line, column",
+    "field_model": "each struct field expanded to one record per declared name ('A, B int' yields two field records sharing type and tag); a field with no names is an embedded field and yields one record whose name is the embedded type's right-most identifier; records preserve source declaration order",
+    "field_key": "repo-relative file + line + column of the field's first token; fields are sorted by line then column (source declaration order)",
+    "tag_model": "the field's *ast.Field.Tag literal is recorded verbatim (tag_literal, with surrounding backticks) and its strconv.Unquote form (tag_string); the tag_string is split mechanically into key:\"value\" entries preserving the exact quoted value and the comma-separated options (the part before the first comma as name, the parts after as options); chunks that are not well-formed key:\"value\" pairs are recorded raw in the entry's malformed list — no value is interpreted, normalised or corrected",
+    "tag_key_stats": {
+      "json": 115
+    },
+    "tag_keys": [
+      "json"
+    ],
+    "resolution_model": "structs and fields are enumerated directly from the parsed production AST (packages.Syntax) — never from text matching; the AST is the authoritative source for positions and tag literals. A separate independent go/parser.ParseFile pass recounts every StructType node and every expanded field and must reconcile exactly with the enumeration (hard gate, else stop and write no artifact)",
+    "exclusions": {
+      "test_files": "*_test.go",
+      "vendor": "vendor/",
+      "sidecar": "zcode_docs/",
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)"
+    }
+  },
+  "structs": [
+    {
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 69,
+      "column": 15,
+      "name": "Manifest",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "SchemaVersion",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 72,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"schemaVersion\"`",
+          "tag_string": "json:\"schemaVersion\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "schemaVersion",
+              "name": "schemaVersion",
+              "options": [],
+              "raw": "json:\"schemaVersion\""
+            }
+          ]
+        },
+        {
+          "name": "NodeID",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 74,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"nodeId\"`",
+          "tag_string": "json:\"nodeId\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "nodeId",
+              "name": "nodeId",
+              "options": [],
+              "raw": "json:\"nodeId\""
+            }
+          ]
+        },
+        {
+          "name": "Slot",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 76,
+          "column": 2,
+          "type": "Slot",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"slot\"`",
+          "tag_string": "json:\"slot\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "slot",
+              "name": "slot",
+              "options": [],
+              "raw": "json:\"slot\""
+            }
+          ]
+        },
+        {
+          "name": "SwitchAfterApply",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 79,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"switchAfterApply\"`",
+          "tag_string": "json:\"switchAfterApply\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "switchAfterApply",
+              "name": "switchAfterApply",
+              "options": [],
+              "raw": "json:\"switchAfterApply\""
+            }
+          ]
+        },
+        {
+          "name": "Components",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 82,
+          "column": 2,
+          "type": "[]ComponentDescriptor",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"components\"`",
+          "tag_string": "json:\"components\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "components",
+              "name": "components",
+              "options": [],
+              "raw": "json:\"components\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 92,
+      "column": 26,
+      "name": "ComponentDescriptor",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "Name",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 95,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"name\"`",
+          "tag_string": "json:\"name\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "name",
+              "name": "name",
+              "options": [],
+              "raw": "json:\"name\""
+            }
+          ]
+        },
+        {
+          "name": "Kind",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 98,
+          "column": 2,
+          "type": "Kind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"kind\"`",
+          "tag_string": "json:\"kind\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "kind",
+              "name": "kind",
+              "options": [],
+              "raw": "json:\"kind\""
+            }
+          ]
+        },
+        {
+          "name": "MediaType",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 100,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"mediaType,omitempty\"`",
+          "tag_string": "json:\"mediaType,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "mediaType,omitempty",
+              "name": "mediaType",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"mediaType,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Digest",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 104,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"digest,omitempty\"`",
+          "tag_string": "json:\"digest,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "digest,omitempty",
+              "name": "digest",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"digest,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "JSON",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 106,
+          "column": 2,
+          "type": "json.RawMessage",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"json\"`",
+          "tag_string": "json:\"json\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "json",
+              "name": "json",
+              "options": [],
+              "raw": "json:\"json\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 117,
+      "column": 17,
+      "name": "wireBundle",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Manifest",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 118,
+          "column": 2,
+          "type": "Manifest",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"manifest\"`",
+          "tag_string": "json:\"manifest\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "manifest",
+              "name": "manifest",
+              "options": [],
+              "raw": "json:\"manifest\""
+            }
+          ]
+        },
+        {
+          "name": "Components",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 119,
+          "column": 2,
+          "type": "[]ComponentDescriptor",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"components\"`",
+          "tag_string": "json:\"components\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "components",
+              "name": "components",
+              "options": [],
+              "raw": "json:\"components\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 135,
+      "column": 13,
+      "name": "Bundle",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "manifest",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 136,
+          "column": 2,
+          "type": "Manifest",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "components",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 137,
+          "column": 2,
+          "type": "[]ComponentDescriptor",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 293,
+      "column": 18,
+      "name": "StageResult",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "Name",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 295,
+          "column": 2,
+          "type": "StageName",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"name\"`",
+          "tag_string": "json:\"name\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "name",
+              "name": "name",
+              "options": [],
+              "raw": "json:\"name\""
+            }
+          ]
+        },
+        {
+          "name": "Status",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 297,
+          "column": 2,
+          "type": "Status",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"status\"`",
+          "tag_string": "json:\"status\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "status",
+              "name": "status",
+              "options": [],
+              "raw": "json:\"status\""
+            }
+          ]
+        },
+        {
+          "name": "Error",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 299,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"error,omitempty\"`",
+          "tag_string": "json:\"error,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "error,omitempty",
+              "name": "error",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"error,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Detail",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 301,
+          "column": 2,
+          "type": "map[string]string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"detail,omitempty\"`",
+          "tag_string": "json:\"detail,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "detail,omitempty",
+              "name": "detail",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"detail,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+      "file": "internal/contracts/bundle/bundle.go",
+      "line": 307,
+      "column": 18,
+      "name": "ApplyResult",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "NodeID",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 309,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"nodeId\"`",
+          "tag_string": "json:\"nodeId\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "nodeId",
+              "name": "nodeId",
+              "options": [],
+              "raw": "json:\"nodeId\""
+            }
+          ]
+        },
+        {
+          "name": "Slot",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 311,
+          "column": 2,
+          "type": "Slot",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"slot\"`",
+          "tag_string": "json:\"slot\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "slot",
+              "name": "slot",
+              "options": [],
+              "raw": "json:\"slot\""
+            }
+          ]
+        },
+        {
+          "name": "Status",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 313,
+          "column": 2,
+          "type": "Status",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"status\"`",
+          "tag_string": "json:\"status\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "status",
+              "name": "status",
+              "options": [],
+              "raw": "json:\"status\""
+            }
+          ]
+        },
+        {
+          "name": "Stages",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 315,
+          "column": 2,
+          "type": "[]StageResult",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"stages\"`",
+          "tag_string": "json:\"stages\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "stages",
+              "name": "stages",
+              "options": [],
+              "raw": "json:\"stages\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "file": "internal/contracts/errors/errors.go",
+      "line": 87,
+      "column": 18,
+      "name": "DomainError",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "Code",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 90,
+          "column": 2,
+          "type": "Code",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"code\"`",
+          "tag_string": "json:\"code\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "code",
+              "name": "code",
+              "options": [],
+              "raw": "json:\"code\""
+            }
+          ]
+        },
+        {
+          "name": "Message",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 92,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"message\"`",
+          "tag_string": "json:\"message\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "message",
+              "name": "message",
+              "options": [],
+              "raw": "json:\"message\""
+            }
+          ]
+        },
+        {
+          "name": "Op",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 94,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"op,omitempty\"`",
+          "tag_string": "json:\"op,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "op,omitempty",
+              "name": "op",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"op,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Context",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 97,
+          "column": 2,
+          "type": "[]KeyValue",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"context,omitempty\"`",
+          "tag_string": "json:\"context,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "context,omitempty",
+              "name": "context",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"context,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Err",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 100,
+          "column": 2,
+          "type": "error",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"-\"`",
+          "tag_string": "json:\"-\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "-",
+              "name": "-",
+              "options": [],
+              "raw": "json:\"-\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+      "file": "internal/contracts/errors/errors.go",
+      "line": 104,
+      "column": 15,
+      "name": "KeyValue",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Key",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 105,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"key\"`",
+          "tag_string": "json:\"key\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "key",
+              "name": "key",
+              "options": [],
+              "raw": "json:\"key\""
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 106,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"value\"`",
+          "tag_string": "json:\"value\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "value",
+              "name": "value",
+              "options": [],
+              "raw": "json:\"value\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/contracts/result",
+      "file": "internal/contracts/result/result.go",
+      "line": 22,
+      "column": 20,
+      "name": "Result",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "value",
+          "file": "internal/contracts/result/result.go",
+          "line": 23,
+          "column": 2,
+          "type": "T",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "err",
+          "file": "internal/contracts/result/result.go",
+          "line": 24,
+          "column": 2,
+          "type": "error",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "ok",
+          "file": "internal/contracts/result/result.go",
+          "line": 25,
+          "column": 2,
+          "type": "bool",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "file": "internal/controller/app/controller.go",
+      "line": 41,
+      "column": 19,
+      "name": "Dependencies",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "DB",
+          "file": "internal/controller/app/controller.go",
+          "line": 42,
+          "column": 2,
+          "type": "*sql.DB",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "SecretCodec",
+          "file": "internal/controller/app/controller.go",
+          "line": 43,
+          "column": 2,
+          "type": "domaincredentials.SecretCodec",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "SPA",
+          "file": "internal/controller/app/controller.go",
+          "line": 44,
+          "column": 2,
+          "type": "http.Handler",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "HTTPServer",
+          "file": "internal/controller/app/controller.go",
+          "line": 45,
+          "column": 2,
+          "type": "HTTPServer",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "NodePollingScheduler",
+          "file": "internal/controller/app/controller.go",
+          "line": 46,
+          "column": 2,
+          "type": "NodePollingScheduler",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "file": "internal/controller/app/controller.go",
+      "line": 52,
+      "column": 17,
+      "name": "Controller",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Services",
+          "file": "internal/controller/app/controller.go",
+          "line": 53,
+          "column": 2,
+          "type": "httpapi.Services",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "HTTPServer",
+          "file": "internal/controller/app/controller.go",
+          "line": 54,
+          "column": 2,
+          "type": "HTTPServer",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "NodePollingScheduler",
+          "file": "internal/controller/app/controller.go",
+          "line": 55,
+          "column": 2,
+          "type": "NodePollingScheduler",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "file": "internal/controller/app/database.go",
+      "line": 30,
+      "column": 23,
+      "name": "ControllerConfig",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "DatabasePath",
+          "file": "internal/controller/app/database.go",
+          "line": 31,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "DatabaseBusyTimeout",
+          "file": "internal/controller/app/database.go",
+          "line": 32,
+          "column": 2,
+          "type": "time.Duration",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/codec.go",
+      "line": 31,
+      "column": 18,
+      "name": "SecretCodec",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "aead",
+          "file": "internal/controller/credentials/codec.go",
+          "line": 32,
+          "column": 2,
+          "type": "cipher.AEAD",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/create.go",
+      "line": 23,
+      "column": 28,
+      "name": "CreateCredentialInput",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "Name",
+          "file": "internal/controller/credentials/create.go",
+          "line": 24,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Type",
+          "file": "internal/controller/credentials/create.go",
+          "line": 25,
+          "column": 2,
+          "type": "CredentialKind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Username",
+          "file": "internal/controller/credentials/create.go",
+          "line": 26,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Secret",
+          "file": "internal/controller/credentials/create.go",
+          "line": 27,
+          "column": 2,
+          "type": "[]byte",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/create.go",
+      "line": 46,
+      "column": 24,
+      "name": "CredentialCreator",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "repository",
+          "file": "internal/controller/credentials/create.go",
+          "line": 47,
+          "column": 2,
+          "type": "CredentialCreatorRepository",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "codec",
+          "file": "internal/controller/credentials/create.go",
+          "line": 48,
+          "column": 2,
+          "type": "secretEncoder",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "generateID",
+          "file": "internal/controller/credentials/create.go",
+          "line": 49,
+          "column": 2,
+          "type": "credentialIDGenerator",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/create.go",
+      "line": 142,
+      "column": 28,
+      "name": "credentialCreateCause",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "cause",
+          "file": "internal/controller/credentials/create.go",
+          "line": 143,
+          "column": 2,
+          "type": "error",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/delete.go",
+      "line": 20,
+      "column": 19,
+      "name": "DeleteReport",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "ID",
+          "file": "internal/controller/credentials/delete.go",
+          "line": 21,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"id\"`",
+          "tag_string": "json:\"id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "id",
+              "name": "id",
+              "options": [],
+              "raw": "json:\"id\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/delete.go",
+      "line": 32,
+      "column": 24,
+      "name": "CredentialDeleter",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "repository",
+          "file": "internal/controller/credentials/delete.go",
+          "line": 33,
+          "column": 2,
+          "type": "CredentialDeleterRepository",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/list.go",
+      "line": 26,
+      "column": 27,
+      "name": "CredentialListReader",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "lister",
+          "file": "internal/controller/credentials/list.go",
+          "line": 27,
+          "column": 2,
+          "type": "CredentialLister",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/reader.go",
+      "line": 19,
+      "column": 23,
+      "name": "CredentialReader",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "getter",
+          "file": "internal/controller/credentials/reader.go",
+          "line": 20,
+          "column": 2,
+          "type": "CredentialGetter",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/resolve_auth.go",
+      "line": 32,
+      "column": 19,
+      "name": "AuthResolver",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "getter",
+          "file": "internal/controller/credentials/resolve_auth.go",
+          "line": 33,
+          "column": 2,
+          "type": "CredentialGetter",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "codec",
+          "file": "internal/controller/credentials/resolve_auth.go",
+          "line": 34,
+          "column": 2,
+          "type": "SecretCodec",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/types.go",
+      "line": 17,
+      "column": 20,
+      "name": "SSHCredential",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 7,
+      "fields": [
+        {
+          "name": "ID",
+          "file": "internal/controller/credentials/types.go",
+          "line": 18,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Name",
+          "file": "internal/controller/credentials/types.go",
+          "line": 19,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Kind",
+          "file": "internal/controller/credentials/types.go",
+          "line": 20,
+          "column": 2,
+          "type": "CredentialKind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Username",
+          "file": "internal/controller/credentials/types.go",
+          "line": 21,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "EncryptedSecret",
+          "file": "internal/controller/credentials/types.go",
+          "line": 22,
+          "column": 2,
+          "type": "[]byte",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "CreatedAt",
+          "file": "internal/controller/credentials/types.go",
+          "line": 23,
+          "column": 2,
+          "type": "time.Time",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "UpdatedAt",
+          "file": "internal/controller/credentials/types.go",
+          "line": 24,
+          "column": 2,
+          "type": "time.Time",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/types.go",
+      "line": 30,
+      "column": 20,
+      "name": "CredentialRef",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "ID",
+          "file": "internal/controller/credentials/types.go",
+          "line": 31,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/types.go",
+      "line": 41,
+      "column": 19,
+      "name": "AuthMaterial",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Username",
+          "file": "internal/controller/credentials/types.go",
+          "line": 42,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Password",
+          "file": "internal/controller/credentials/types.go",
+          "line": 43,
+          "column": 2,
+          "type": "[]byte",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "PrivateKey",
+          "file": "internal/controller/credentials/types.go",
+          "line": 44,
+          "column": 2,
+          "type": "[]byte",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/update.go",
+      "line": 21,
+      "column": 28,
+      "name": "CredentialUpdatePatch",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "Name",
+          "file": "internal/controller/credentials/update.go",
+          "line": 22,
+          "column": 2,
+          "type": "*string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Type",
+          "file": "internal/controller/credentials/update.go",
+          "line": 23,
+          "column": 2,
+          "type": "*CredentialKind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Username",
+          "file": "internal/controller/credentials/update.go",
+          "line": 24,
+          "column": 2,
+          "type": "*string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Secret",
+          "file": "internal/controller/credentials/update.go",
+          "line": 25,
+          "column": 2,
+          "type": "*[]byte",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/update.go",
+      "line": 39,
+      "column": 24,
+      "name": "CredentialUpdater",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "repository",
+          "file": "internal/controller/credentials/update.go",
+          "line": 40,
+          "column": 2,
+          "type": "CredentialUpdaterRepository",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "codec",
+          "file": "internal/controller/credentials/update.go",
+          "line": 41,
+          "column": 2,
+          "type": "secretEncoder",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/update.go",
+      "line": 146,
+      "column": 28,
+      "name": "credentialUpdateCause",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "cause",
+          "file": "internal/controller/credentials/update.go",
+          "line": 147,
+          "column": 2,
+          "type": "error",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "file": "internal/controller/credentials/view.go",
+      "line": 8,
+      "column": 21,
+      "name": "CredentialView",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Name",
+          "file": "internal/controller/credentials/view.go",
+          "line": 9,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"name\"`",
+          "tag_string": "json:\"name\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "name",
+              "name": "name",
+              "options": [],
+              "raw": "json:\"name\""
+            }
+          ]
+        },
+        {
+          "name": "Type",
+          "file": "internal/controller/credentials/view.go",
+          "line": 10,
+          "column": 2,
+          "type": "CredentialKind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"type\"`",
+          "tag_string": "json:\"type\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "type",
+              "name": "type",
+              "options": [],
+              "raw": "json:\"type\""
+            }
+          ]
+        },
+        {
+          "name": "UpdatedAt",
+          "file": "internal/controller/credentials/view.go",
+          "line": 11,
+          "column": 2,
+          "type": "time.Time",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"updated_at\"`",
+          "tag_string": "json:\"updated_at\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "updated_at",
+              "name": "updated_at",
+              "options": [],
+              "raw": "json:\"updated_at\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi",
+      "file": "internal/controller/httpapi/router.go",
+      "line": 22,
+      "column": 15,
+      "name": "Services",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 7,
+      "fields": [
+        {
+          "name": "CredentialReader",
+          "file": "internal/controller/httpapi/router.go",
+          "line": 23,
+          "column": 2,
+          "type": "credentialhttp.CredentialReader",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "CredentialListReader",
+          "file": "internal/controller/httpapi/router.go",
+          "line": 24,
+          "column": 2,
+          "type": "credentialhttp.CredentialListReader",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "CredentialCreator",
+          "file": "internal/controller/httpapi/router.go",
+          "line": 25,
+          "column": 2,
+          "type": "credentialhttp.CredentialCreator",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "CredentialUpdater",
+          "file": "internal/controller/httpapi/router.go",
+          "line": 26,
+          "column": 2,
+          "type": "credentialhttp.CredentialUpdater",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "CredentialDeleter",
+          "file": "internal/controller/httpapi/router.go",
+          "line": 27,
+          "column": 2,
+          "type": "credentialhttp.CredentialDeleter",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "NodeCreator",
+          "file": "internal/controller/httpapi/router.go",
+          "line": 28,
+          "column": 2,
+          "type": "nodehttp.NodeCreator",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "SPA",
+          "file": "internal/controller/httpapi/router.go",
+          "line": 29,
+          "column": 2,
+          "type": "http.Handler",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/decode.go",
+      "line": 34,
+      "column": 20,
+      "name": "badJSONError_",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "api",
+          "file": "internal/controller/httpapi/common/decode.go",
+          "line": 35,
+          "column": 2,
+          "type": "APIError",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "cause",
+          "file": "internal/controller/httpapi/common/decode.go",
+          "line": 36,
+          "column": 2,
+          "type": "error",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/decode.go",
+      "line": 105,
+      "column": 24,
+      "name": "",
+      "kind": "anonymous",
+      "context": "composite_literal",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/error.go",
+      "line": 54,
+      "column": 15,
+      "name": "APIError",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Code",
+          "file": "internal/controller/httpapi/common/error.go",
+          "line": 56,
+          "column": 2,
+          "type": "APICode",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"code\"`",
+          "tag_string": "json:\"code\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "code",
+              "name": "code",
+              "options": [],
+              "raw": "json:\"code\""
+            }
+          ]
+        },
+        {
+          "name": "Message",
+          "file": "internal/controller/httpapi/common/error.go",
+          "line": 58,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"message\"`",
+          "tag_string": "json:\"message\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "message",
+              "name": "message",
+              "options": [],
+              "raw": "json:\"message\""
+            }
+          ]
+        },
+        {
+          "name": "Details",
+          "file": "internal/controller/httpapi/common/error.go",
+          "line": 60,
+          "column": 2,
+          "type": "any",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"details,omitempty\"`",
+          "tag_string": "json:\"details,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "details,omitempty",
+              "name": "details",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"details,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/map.go",
+      "line": 28,
+      "column": 18,
+      "name": "MappedError",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Status",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 30,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Error",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 32,
+          "column": 2,
+          "type": "APIError",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/request_id.go",
+      "line": 19,
+      "column": 19,
+      "name": "requestIDKey",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "file": "internal/controller/httpapi/common/response.go",
+      "line": 25,
+      "column": 15,
+      "name": "envelope",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "OK",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 26,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"ok\"`",
+          "tag_string": "json:\"ok\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "ok",
+              "name": "ok",
+              "options": [],
+              "raw": "json:\"ok\""
+            }
+          ]
+        },
+        {
+          "name": "RequestID",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 27,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"request_id\"`",
+          "tag_string": "json:\"request_id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "request_id",
+              "name": "request_id",
+              "options": [],
+              "raw": "json:\"request_id\""
+            }
+          ]
+        },
+        {
+          "name": "Data",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 28,
+          "column": 2,
+          "type": "any",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"data,omitempty\"`",
+          "tag_string": "json:\"data,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "data,omitempty",
+              "name": "data",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"data,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Error",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 29,
+          "column": 2,
+          "type": "*APIError",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"error,omitempty\"`",
+          "tag_string": "json:\"error,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "error,omitempty",
+              "name": "error",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"error,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 66,
+      "column": 30,
+      "name": "CreateCredentialRequest",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "Name",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 67,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"name\"`",
+          "tag_string": "json:\"name\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "name",
+              "name": "name",
+              "options": [],
+              "raw": "json:\"name\""
+            }
+          ]
+        },
+        {
+          "name": "Type",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 68,
+          "column": 2,
+          "type": "domaincredentials.CredentialKind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"type\"`",
+          "tag_string": "json:\"type\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "type",
+              "name": "type",
+              "options": [],
+              "raw": "json:\"type\""
+            }
+          ]
+        },
+        {
+          "name": "Username",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 69,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"username\"`",
+          "tag_string": "json:\"username\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "username",
+              "name": "username",
+              "options": [],
+              "raw": "json:\"username\""
+            }
+          ]
+        },
+        {
+          "name": "Secret",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 70,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"secret\"`",
+          "tag_string": "json:\"secret\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "secret",
+              "name": "secret",
+              "options": [],
+              "raw": "json:\"secret\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 77,
+      "column": 30,
+      "name": "UpdateCredentialRequest",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "Name",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 78,
+          "column": 2,
+          "type": "*string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"name\"`",
+          "tag_string": "json:\"name\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "name",
+              "name": "name",
+              "options": [],
+              "raw": "json:\"name\""
+            }
+          ]
+        },
+        {
+          "name": "Type",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 79,
+          "column": 2,
+          "type": "*domaincredentials.CredentialKind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"type\"`",
+          "tag_string": "json:\"type\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "type",
+              "name": "type",
+              "options": [],
+              "raw": "json:\"type\""
+            }
+          ]
+        },
+        {
+          "name": "Username",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 80,
+          "column": 2,
+          "type": "*string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"username\"`",
+          "tag_string": "json:\"username\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "username",
+              "name": "username",
+              "options": [],
+              "raw": "json:\"username\""
+            }
+          ]
+        },
+        {
+          "name": "Secret",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 81,
+          "column": 2,
+          "type": "*string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"secret\"`",
+          "tag_string": "json:\"secret\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "secret",
+              "name": "secret",
+              "options": [],
+              "raw": "json:\"secret\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "file": "internal/controller/httpapi/credentials/handler.go",
+      "line": 89,
+      "column": 14,
+      "name": "Handler",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 9,
+      "fields": [
+        {
+          "name": "reader",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 90,
+          "column": 2,
+          "type": "CredentialReader",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "listReader",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 91,
+          "column": 2,
+          "type": "CredentialListReader",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "creator",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 92,
+          "column": 2,
+          "type": "CredentialCreator",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "updater",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 93,
+          "column": 2,
+          "type": "CredentialUpdater",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "deleter",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 94,
+          "column": 2,
+          "type": "CredentialDeleter",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "serveList",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 95,
+          "column": 2,
+          "type": "bool",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "serveCreate",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 96,
+          "column": 2,
+          "type": "bool",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "serveUpdate",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 97,
+          "column": 2,
+          "type": "bool",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "serveDelete",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 98,
+          "column": 2,
+          "type": "bool",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "file": "internal/controller/httpapi/nodes/handler.go",
+      "line": 30,
+      "column": 24,
+      "name": "CreateNodeRequest",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "Alias",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 31,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"alias\"`",
+          "tag_string": "json:\"alias\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "alias",
+              "name": "alias",
+              "options": [],
+              "raw": "json:\"alias\""
+            }
+          ]
+        },
+        {
+          "name": "Host",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 32,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"host\"`",
+          "tag_string": "json:\"host\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "host",
+              "name": "host",
+              "options": [],
+              "raw": "json:\"host\""
+            }
+          ]
+        },
+        {
+          "name": "Port",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 33,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"port\"`",
+          "tag_string": "json:\"port\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "port",
+              "name": "port",
+              "options": [],
+              "raw": "json:\"port\""
+            }
+          ]
+        },
+        {
+          "name": "Credential",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 34,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"credential\"`",
+          "tag_string": "json:\"credential\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "credential",
+              "name": "credential",
+              "options": [],
+              "raw": "json:\"credential\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "file": "internal/controller/httpapi/nodes/handler.go",
+      "line": 39,
+      "column": 14,
+      "name": "Handler",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "creator",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 40,
+          "column": 2,
+          "type": "NodeCreator",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "file": "internal/controller/nodes/create.go",
+      "line": 23,
+      "column": 22,
+      "name": "CreateNodeInput",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "Alias",
+          "file": "internal/controller/nodes/create.go",
+          "line": 24,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Host",
+          "file": "internal/controller/nodes/create.go",
+          "line": 25,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Port",
+          "file": "internal/controller/nodes/create.go",
+          "line": 26,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Credential",
+          "file": "internal/controller/nodes/create.go",
+          "line": 27,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "file": "internal/controller/nodes/create.go",
+      "line": 41,
+      "column": 18,
+      "name": "NodeCreator",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "repository",
+          "file": "internal/controller/nodes/create.go",
+          "line": 42,
+          "column": 2,
+          "type": "NodeCreatorRepository",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "generateID",
+          "file": "internal/controller/nodes/create.go",
+          "line": 43,
+          "column": 2,
+          "type": "nodeIDGenerator",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "file": "internal/controller/nodes/types.go",
+      "line": 8,
+      "column": 11,
+      "name": "Node",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 7,
+      "fields": [
+        {
+          "name": "ID",
+          "file": "internal/controller/nodes/types.go",
+          "line": 9,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Alias",
+          "file": "internal/controller/nodes/types.go",
+          "line": 10,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Host",
+          "file": "internal/controller/nodes/types.go",
+          "line": 11,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "SSHPort",
+          "file": "internal/controller/nodes/types.go",
+          "line": 12,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "CredentialID",
+          "file": "internal/controller/nodes/types.go",
+          "line": 13,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "CreatedAt",
+          "file": "internal/controller/nodes/types.go",
+          "line": 14,
+          "column": 2,
+          "type": "time.Time",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "UpdatedAt",
+          "file": "internal/controller/nodes/types.go",
+          "line": 15,
+          "column": 2,
+          "type": "time.Time",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "file": "internal/controller/nodes/types.go",
+      "line": 20,
+      "column": 17,
+      "name": "NodeFilter",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 36,
+      "column": 15,
+      "name": "Endpoint",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Host",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 37,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Port",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 38,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "ConnectTimeout",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 39,
+          "column": 2,
+          "type": "time.Duration",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 55,
+      "column": 13,
+      "name": "Dialer",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "verifier",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 56,
+          "column": 2,
+          "type": "HostKeyVerifier",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "dialContext",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 57,
+          "column": 2,
+          "type": "dialContextFunc",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 66,
+      "column": 20,
+      "name": "SSHConnection",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "client",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 67,
+          "column": 2,
+          "type": "*ssh.Client",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "closeOnce",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 68,
+          "column": 2,
+          "type": "sync.Once",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "closeErr",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 69,
+          "column": 2,
+          "type": "error",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 144,
+      "column": 27,
+      "name": "",
+      "kind": "anonymous",
+      "context": "chan_value",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 145,
+      "column": 30,
+      "name": "",
+      "kind": "anonymous",
+      "context": "chan_value",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 291,
+      "column": 75,
+      "name": "",
+      "kind": "anonymous",
+      "context": "chan_value",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "file": "internal/controller/sshtransport/dial.go",
+      "line": 291,
+      "column": 100,
+      "name": "",
+      "kind": "anonymous",
+      "context": "chan_value",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "file": "internal/controller/sshtransport/manager.go",
+      "line": 18,
+      "column": 24,
+      "name": "ConnectionManager",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "mu",
+          "file": "internal/controller/sshtransport/manager.go",
+          "line": 19,
+          "column": 2,
+          "type": "sync.Mutex",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "cache",
+          "file": "internal/controller/sshtransport/manager.go",
+          "line": 20,
+          "column": 2,
+          "type": "map[string]*SSHConnection",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/health.go",
+      "line": 20,
+      "column": 15,
+      "name": "DBHealth",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Ready",
+          "file": "internal/controller/store/core/health.go",
+          "line": 21,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "JournalMode",
+          "file": "internal/controller/store/core/health.go",
+          "line": 22,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "BusyTimeoutMS",
+          "file": "internal/controller/store/core/health.go",
+          "line": 23,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/health.go",
+      "line": 27,
+      "column": 20,
+      "name": "HealthChecker",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "db",
+          "file": "internal/controller/store/core/health.go",
+          "line": 28,
+          "column": 2,
+          "type": "*sql.DB",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 32,
+      "column": 16,
+      "name": "Migration",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Version",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 33,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Name",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 34,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Up",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 35,
+          "column": 2,
+          "type": "func(*sql.Tx) error",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 39,
+      "column": 23,
+      "name": "AppliedMigration",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Version",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 40,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Name",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 41,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 47,
+      "column": 22,
+      "name": "MigrationReport",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Applied",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 48,
+          "column": 2,
+          "type": "[]AppliedMigration",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "CurrentVersion",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 49,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 55,
+      "column": 21,
+      "name": "MigrationError",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Version",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 56,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Name",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 57,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Err",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 58,
+          "column": 2,
+          "type": "error",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 80,
+      "column": 15,
+      "name": "Migrator",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "db",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 81,
+          "column": 2,
+          "type": "*sql.DB",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "migrations",
+          "file": "internal/controller/store/core/migrate.go",
+          "line": 82,
+          "column": 2,
+          "type": "[]Migration",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 191,
+      "column": 23,
+      "name": "",
+      "kind": "anonymous",
+      "context": "map_value",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/migrate.go",
+      "line": 208,
+      "column": 29,
+      "name": "",
+      "kind": "anonymous",
+      "context": "composite_literal",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 16,
+      "column": 17,
+      "name": "Transactor",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "db",
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 17,
+          "column": 2,
+          "type": "*sql.DB",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 43,
+      "column": 17,
+      "name": "Repository",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "db",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 44,
+          "column": 2,
+          "type": "*sql.DB",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "tx",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 45,
+          "column": 2,
+          "type": "TxRunner",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 49,
+      "column": 17,
+      "name": "Repository",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "db",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 50,
+          "column": 2,
+          "type": "*sql.DB",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "tx",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 51,
+          "column": 2,
+          "type": "TxRunner",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/deploy",
+      "file": "internal/node/deploy/bundle_target.go",
+      "line": 81,
+      "column": 28,
+      "name": "BundleTargetValidator",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "meta",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 82,
+          "column": 2,
+          "type": "MetaReader",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/agent_install.go",
+      "line": 14,
+      "column": 21,
+      "name": "AgentInstaller",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "fs",
+          "file": "internal/node/install/agent_install.go",
+          "line": 15,
+          "column": 2,
+          "type": "Filesystem",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "version",
+          "file": "internal/node/install/agent_install.go",
+          "line": 16,
+          "column": 2,
+          "type": "VersionReader",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "clock",
+          "file": "internal/node/install/agent_install.go",
+          "line": 17,
+          "column": 2,
+          "type": "Clock",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Layout",
+          "file": "internal/node/install/agent_install.go",
+          "line": 19,
+          "column": 2,
+          "type": "Layout",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/bootstrap.go",
+      "line": 20,
+      "column": 21,
+      "name": "InitNodeConfig",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 7,
+      "fields": [
+        {
+          "name": "AgentBinary",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 23,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "ServiceUser",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 25,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "UDSSocket",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 27,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "DryRun",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 31,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "StateDBPath",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 34,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Root",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 38,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "NodeID",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 42,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/bootstrap.go",
+      "line": 66,
+      "column": 21,
+      "name": "sqlStateHandle",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "db",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 66,
+          "column": 29,
+          "type": "*sql.DB",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/bootstrap.go",
+      "line": 111,
+      "column": 19,
+      "name": "Bootstrapper",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 10,
+      "fields": [
+        {
+          "name": "fs",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 112,
+          "column": 2,
+          "type": "Filesystem",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "runner",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 113,
+          "column": 2,
+          "type": "CommandRunner",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "version",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 114,
+          "column": 2,
+          "type": "VersionReader",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "clock",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 115,
+          "column": 2,
+          "type": "Clock",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "isRoot",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 117,
+          "column": 2,
+          "type": "func() int",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "lookPath",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 118,
+          "column": 2,
+          "type": "func(string) (string, error)",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Layout",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 120,
+          "column": 2,
+          "type": "Layout",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "openStateDB",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 124,
+          "column": 2,
+          "type": "stateDBOpener",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "migrateStateDB",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 125,
+          "column": 2,
+          "type": "stateDBMigrator",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "newMetaRepository",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 126,
+          "column": 2,
+          "type": "stateMetaFactory",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/directories.go",
+      "line": 13,
+      "column": 23,
+      "name": "DirectoryCreator",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "fs",
+          "file": "internal/node/install/directories.go",
+          "line": 14,
+          "column": 2,
+          "type": "Filesystem",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Layout",
+          "file": "internal/node/install/directories.go",
+          "line": 17,
+          "column": 2,
+          "type": "Layout",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/environment.go",
+      "line": 21,
+      "column": 26,
+      "name": "EnvironmentDetector",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "fs",
+          "file": "internal/node/install/environment.go",
+          "line": 22,
+          "column": 2,
+          "type": "Filesystem",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "runner",
+          "file": "internal/node/install/environment.go",
+          "line": 23,
+          "column": 2,
+          "type": "CommandRunner",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "clock",
+          "file": "internal/node/install/environment.go",
+          "line": 24,
+          "column": 2,
+          "type": "Clock",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "isRoot",
+          "file": "internal/node/install/environment.go",
+          "line": 25,
+          "column": 2,
+          "type": "func() int",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "lookPath",
+          "file": "internal/node/install/environment.go",
+          "line": 26,
+          "column": 2,
+          "type": "func(string) (string, error)",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/fs.go",
+      "line": 45,
+      "column": 15,
+      "name": "FileInfo",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Mode",
+          "file": "internal/node/install/fs.go",
+          "line": 46,
+          "column": 2,
+          "type": "os.FileMode",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Size",
+          "file": "internal/node/install/fs.go",
+          "line": 47,
+          "column": 2,
+          "type": "int64",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Dir",
+          "file": "internal/node/install/fs.go",
+          "line": 48,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/fs.go",
+      "line": 52,
+      "column": 19,
+      "name": "OSFilesystem",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/layout.go",
+      "line": 18,
+      "column": 14,
+      "name": "dirSpec",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "name",
+          "file": "internal/node/install/layout.go",
+          "line": 20,
+          "column": 2,
+          "type": "string",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "rel",
+          "file": "internal/node/install/layout.go",
+          "line": 24,
+          "column": 2,
+          "type": "string",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "perm",
+          "file": "internal/node/install/layout.go",
+          "line": 26,
+          "column": 2,
+          "type": "uint32",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/layout.go",
+      "line": 51,
+      "column": 13,
+      "name": "Layout",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "Root",
+          "file": "internal/node/install/layout.go",
+          "line": 53,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/runner.go",
+      "line": 22,
+      "column": 17,
+      "name": "ExecRunner",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/runner.go",
+      "line": 48,
+      "column": 16,
+      "name": "execError",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "cmd",
+          "file": "internal/node/install/runner.go",
+          "line": 49,
+          "column": 2,
+          "type": "[]string",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "out",
+          "file": "internal/node/install/runner.go",
+          "line": 50,
+          "column": 2,
+          "type": "[]byte",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "err",
+          "file": "internal/node/install/runner.go",
+          "line": 51,
+          "column": 2,
+          "type": "error",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/runner.go",
+      "line": 77,
+      "column": 24,
+      "name": "ExecVersionReader",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "Runner",
+          "file": "internal/node/install/runner.go",
+          "line": 78,
+          "column": 2,
+          "type": "CommandRunner",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/runner.go",
+      "line": 124,
+      "column": 16,
+      "name": "RealClock",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/templates.go",
+      "line": 21,
+      "column": 19,
+      "name": "UnitTemplate",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Name",
+          "file": "internal/node/install/templates.go",
+          "line": 23,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Content",
+          "file": "internal/node/install/templates.go",
+          "line": 25,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/templates.go",
+      "line": 29,
+      "column": 20,
+      "name": "AgentUnitSpec",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "User",
+          "file": "internal/node/install/templates.go",
+          "line": 32,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "AgentBinary",
+          "file": "internal/node/install/templates.go",
+          "line": 34,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "UDSSocket",
+          "file": "internal/node/install/templates.go",
+          "line": 37,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Description",
+          "file": "internal/node/install/templates.go",
+          "line": 39,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/types.go",
+      "line": 14,
+      "column": 24,
+      "name": "EnvironmentReport",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 9,
+      "fields": [
+        {
+          "name": "OS",
+          "file": "internal/node/install/types.go",
+          "line": 17,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "OSVersion",
+          "file": "internal/node/install/types.go",
+          "line": 20,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "OSFamily",
+          "file": "internal/node/install/types.go",
+          "line": 23,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Kernel",
+          "file": "internal/node/install/types.go",
+          "line": 25,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Arch",
+          "file": "internal/node/install/types.go",
+          "line": 28,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Systemd",
+          "file": "internal/node/install/types.go",
+          "line": 30,
+          "column": 2,
+          "type": "SystemdInfo",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Paths",
+          "file": "internal/node/install/types.go",
+          "line": 33,
+          "column": 2,
+          "type": "map[string]string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "IsRoot",
+          "file": "internal/node/install/types.go",
+          "line": 35,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "DetectedAt",
+          "file": "internal/node/install/types.go",
+          "line": 37,
+          "column": 2,
+          "type": "time.Time",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/types.go",
+      "line": 44,
+      "column": 18,
+      "name": "SystemdInfo",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Available",
+          "file": "internal/node/install/types.go",
+          "line": 46,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Reason",
+          "file": "internal/node/install/types.go",
+          "line": 49,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "UnitDir",
+          "file": "internal/node/install/types.go",
+          "line": 51,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/types.go",
+      "line": 57,
+      "column": 19,
+      "name": "LayoutReport",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Root",
+          "file": "internal/node/install/types.go",
+          "line": 60,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Created",
+          "file": "internal/node/install/types.go",
+          "line": 64,
+          "column": 2,
+          "type": "[]string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Paths",
+          "file": "internal/node/install/types.go",
+          "line": 68,
+          "column": 2,
+          "type": "map[string]string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/types.go",
+      "line": 73,
+      "column": 20,
+      "name": "InstallResult",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "Binary",
+          "file": "internal/node/install/types.go",
+          "line": 75,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Version",
+          "file": "internal/node/install/types.go",
+          "line": 78,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "SourceHash",
+          "file": "internal/node/install/types.go",
+          "line": 81,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Replaced",
+          "file": "internal/node/install/types.go",
+          "line": 84,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "InstalledAt",
+          "file": "internal/node/install/types.go",
+          "line": 86,
+          "column": 2,
+          "type": "time.Time",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/types.go",
+      "line": 92,
+      "column": 17,
+      "name": "InitResult",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "Environment",
+          "file": "internal/node/install/types.go",
+          "line": 94,
+          "column": 2,
+          "type": "EnvironmentReport",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Layout",
+          "file": "internal/node/install/types.go",
+          "line": 96,
+          "column": 2,
+          "type": "LayoutReport",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Agent",
+          "file": "internal/node/install/types.go",
+          "line": 98,
+          "column": 2,
+          "type": "InstallResult",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Steps",
+          "file": "internal/node/install/types.go",
+          "line": 102,
+          "column": 2,
+          "type": "[]string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "NodeID",
+          "file": "internal/node/install/types.go",
+          "line": 104,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "StateDBPath",
+          "file": "internal/node/install/types.go",
+          "line": 107,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/types.go",
+      "line": 112,
+      "column": 20,
+      "name": "UpgradeResult",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "Binary",
+          "file": "internal/node/install/types.go",
+          "line": 114,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "OldVersion",
+          "file": "internal/node/install/types.go",
+          "line": 117,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "NewVersion",
+          "file": "internal/node/install/types.go",
+          "line": 119,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Replaced",
+          "file": "internal/node/install/types.go",
+          "line": 121,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "UpgradedAt",
+          "file": "internal/node/install/types.go",
+          "line": 123,
+          "column": 2,
+          "type": "time.Time",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "RolledBack",
+          "file": "internal/node/install/types.go",
+          "line": 126,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/units.go",
+      "line": 11,
+      "column": 20,
+      "name": "UnitInstaller",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "fs",
+          "file": "internal/node/install/units.go",
+          "line": 12,
+          "column": 2,
+          "type": "Filesystem",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "runner",
+          "file": "internal/node/install/units.go",
+          "line": 13,
+          "column": 2,
+          "type": "CommandRunner",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Layout",
+          "file": "internal/node/install/units.go",
+          "line": 15,
+          "column": 2,
+          "type": "Layout",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "DryRun",
+          "file": "internal/node/install/units.go",
+          "line": 18,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "UnitDir",
+          "file": "internal/node/install/units.go",
+          "line": 21,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/units.go",
+      "line": 76,
+      "column": 16,
+      "name": "simpleErr",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "msg",
+          "file": "internal/node/install/units.go",
+          "line": 76,
+          "column": 24,
+          "type": "string",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "file": "internal/node/install/upgrade.go",
+      "line": 14,
+      "column": 15,
+      "name": "Upgrader",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "fs",
+          "file": "internal/node/install/upgrade.go",
+          "line": 15,
+          "column": 2,
+          "type": "Filesystem",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "version",
+          "file": "internal/node/install/upgrade.go",
+          "line": 16,
+          "column": 2,
+          "type": "VersionReader",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "clock",
+          "file": "internal/node/install/upgrade.go",
+          "line": 17,
+          "column": 2,
+          "type": "Clock",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Layout",
+          "file": "internal/node/install/upgrade.go",
+          "line": 19,
+          "column": 2,
+          "type": "Layout",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/state/core",
+      "file": "internal/node/state/core/meta.go",
+      "line": 31,
+      "column": 21,
+      "name": "MetaRepository",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "db",
+          "file": "internal/node/state/core/meta.go",
+          "line": 32,
+          "column": 2,
+          "type": "*sql.DB",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/state/core",
+      "file": "internal/node/state/core/migrate.go",
+      "line": 33,
+      "column": 23,
+      "name": "AppliedMigration",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Version",
+          "file": "internal/node/state/core/migrate.go",
+          "line": 34,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Name",
+          "file": "internal/node/state/core/migrate.go",
+          "line": 35,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/state/core",
+      "file": "internal/node/state/core/migrate.go",
+      "line": 41,
+      "column": 22,
+      "name": "MigrationReport",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Applied",
+          "file": "internal/node/state/core/migrate.go",
+          "line": 42,
+          "column": 2,
+          "type": "[]AppliedMigration",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "CurrentVersion",
+          "file": "internal/node/state/core/migrate.go",
+          "line": 43,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/state/core",
+      "file": "internal/node/state/core/migrate.go",
+      "line": 48,
+      "column": 21,
+      "name": "MigrationError",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Version",
+          "file": "internal/node/state/core/migrate.go",
+          "line": 49,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Name",
+          "file": "internal/node/state/core/migrate.go",
+          "line": 50,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Err",
+          "file": "internal/node/state/core/migrate.go",
+          "line": 51,
+          "column": 2,
+          "type": "error",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/state/core",
+      "file": "internal/node/state/core/migrate.go",
+      "line": 142,
+      "column": 23,
+      "name": "",
+      "kind": "anonymous",
+      "context": "map_value",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/state/core",
+      "file": "internal/node/state/core/migrate.go",
+      "line": 159,
+      "column": 29,
+      "name": "",
+      "kind": "anonymous",
+      "context": "composite_literal",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/xray",
+      "file": "internal/node/xray/test_config.go",
+      "line": 32,
+      "column": 17,
+      "name": "TestResult",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "Started",
+          "file": "internal/node/xray/test_config.go",
+          "line": 33,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "ExitCode",
+          "file": "internal/node/xray/test_config.go",
+          "line": 34,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Stdout",
+          "file": "internal/node/xray/test_config.go",
+          "line": 35,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Stderr",
+          "file": "internal/node/xray/test_config.go",
+          "line": 36,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/node/xray",
+      "file": "internal/node/xray/test_config.go",
+      "line": 44,
+      "column": 22,
+      "name": "TestConfigError",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "Binary",
+          "file": "internal/node/xray/test_config.go",
+          "line": 45,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "ConfigPath",
+          "file": "internal/node/xray/test_config.go",
+          "line": 46,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Result",
+          "file": "internal/node/xray/test_config.go",
+          "line": 47,
+          "column": 2,
+          "type": "TestResult",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "kind",
+          "file": "internal/node/xray/test_config.go",
+          "line": 49,
+          "column": 2,
+          "type": "error",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "cause",
+          "file": "internal/node/xray/test_config.go",
+          "line": 50,
+          "column": 2,
+          "type": "error",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/fingerprint.go",
+      "line": 174,
+      "column": 22,
+      "name": "canonicalWriter",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "h",
+          "file": "internal/xraymodel/ir/fingerprint.go",
+          "line": 175,
+          "column": 2,
+          "type": "hashWriter",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/fingerprint.go",
+      "line": 345,
+      "column": 16,
+      "name": "encodeBuf",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "data",
+          "file": "internal/xraymodel/ir/fingerprint.go",
+          "line": 345,
+          "column": 24,
+          "type": "[]byte",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 57,
+      "column": 16,
+      "name": "ClientRef",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "ClientID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 59,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"client_id\"`",
+          "tag_string": "json:\"client_id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "client_id",
+              "name": "client_id",
+              "options": [],
+              "raw": "json:\"client_id\""
+            }
+          ]
+        },
+        {
+          "name": "Email",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 62,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"email,omitempty\"`",
+          "tag_string": "json:\"email,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "email,omitempty",
+              "name": "email",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"email,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 67,
+      "column": 17,
+      "name": "ProfileRef",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "ProfileID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 69,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"profile_id\"`",
+          "tag_string": "json:\"profile_id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "profile_id",
+              "name": "profile_id",
+              "options": [],
+              "raw": "json:\"profile_id\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 76,
+      "column": 19,
+      "name": "GlobalClient",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "ID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 79,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"id\"`",
+          "tag_string": "json:\"id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "id",
+              "name": "id",
+              "options": [],
+              "raw": "json:\"id\""
+            }
+          ]
+        },
+        {
+          "name": "Name",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 81,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"name,omitempty\"`",
+          "tag_string": "json:\"name,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "name,omitempty",
+              "name": "name",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"name,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Identity",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 85,
+          "column": 2,
+          "type": "json.RawMessage",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"identity,omitempty\"`",
+          "tag_string": "json:\"identity,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "identity,omitempty",
+              "name": "identity",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"identity,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 91,
+      "column": 14,
+      "name": "Profile",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "ID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 93,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"id\"`",
+          "tag_string": "json:\"id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "id",
+              "name": "id",
+              "options": [],
+              "raw": "json:\"id\""
+            }
+          ]
+        },
+        {
+          "name": "Name",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 95,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"name,omitempty\"`",
+          "tag_string": "json:\"name,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "name,omitempty",
+              "name": "name",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"name,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Config",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 97,
+          "column": 2,
+          "type": "json.RawMessage",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"config,omitempty\"`",
+          "tag_string": "json:\"config,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "config,omitempty",
+              "name": "config",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"config,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 103,
+      "column": 20,
+      "name": "InboundConfig",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 11,
+      "fields": [
+        {
+          "name": "ID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 106,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"id\"`",
+          "tag_string": "json:\"id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "id",
+              "name": "id",
+              "options": [],
+              "raw": "json:\"id\""
+            }
+          ]
+        },
+        {
+          "name": "Tag",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 109,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"tag\"`",
+          "tag_string": "json:\"tag\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "tag",
+              "name": "tag",
+              "options": [],
+              "raw": "json:\"tag\""
+            }
+          ]
+        },
+        {
+          "name": "Protocol",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 111,
+          "column": 2,
+          "type": "ProtocolKind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"protocol\"`",
+          "tag_string": "json:\"protocol\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "protocol",
+              "name": "protocol",
+              "options": [],
+              "raw": "json:\"protocol\""
+            }
+          ]
+        },
+        {
+          "name": "Listen",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 113,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"listen,omitempty\"`",
+          "tag_string": "json:\"listen,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "listen,omitempty",
+              "name": "listen",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"listen,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Port",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 116,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"port\"`",
+          "tag_string": "json:\"port\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "port",
+              "name": "port",
+              "options": [],
+              "raw": "json:\"port\""
+            }
+          ]
+        },
+        {
+          "name": "ClientRefs",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 118,
+          "column": 2,
+          "type": "[]ClientRef",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"client_refs,omitempty\"`",
+          "tag_string": "json:\"client_refs,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "client_refs,omitempty",
+              "name": "client_refs",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"client_refs,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "ProfileRefs",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 122,
+          "column": 2,
+          "type": "[]ProfileRef",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"profile_refs,omitempty\"`",
+          "tag_string": "json:\"profile_refs,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "profile_refs,omitempty",
+              "name": "profile_refs",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"profile_refs,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "DefaultOutboundID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 126,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"default_outbound_id,omitempty\"`",
+          "tag_string": "json:\"default_outbound_id,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "default_outbound_id,omitempty",
+              "name": "default_outbound_id",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"default_outbound_id,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "TrafficPolicyRef",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 130,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"traffic_policy_ref,omitempty\"`",
+          "tag_string": "json:\"traffic_policy_ref,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "traffic_policy_ref,omitempty",
+              "name": "traffic_policy_ref",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"traffic_policy_ref,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "ProtocolConfig",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 133,
+          "column": 2,
+          "type": "json.RawMessage",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"protocol_config,omitempty\"`",
+          "tag_string": "json:\"protocol_config,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "protocol_config,omitempty",
+              "name": "protocol_config",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"protocol_config,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "UIOnlyFields",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 136,
+          "column": 2,
+          "type": "map[string]string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"ui_only_fields,omitempty\"`",
+          "tag_string": "json:\"ui_only_fields,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "ui_only_fields,omitempty",
+              "name": "ui_only_fields",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"ui_only_fields,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 141,
+      "column": 21,
+      "name": "OutboundConfig",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 7,
+      "fields": [
+        {
+          "name": "ID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 143,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"id\"`",
+          "tag_string": "json:\"id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "id",
+              "name": "id",
+              "options": [],
+              "raw": "json:\"id\""
+            }
+          ]
+        },
+        {
+          "name": "Tag",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 145,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"tag\"`",
+          "tag_string": "json:\"tag\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "tag",
+              "name": "tag",
+              "options": [],
+              "raw": "json:\"tag\""
+            }
+          ]
+        },
+        {
+          "name": "Protocol",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 147,
+          "column": 2,
+          "type": "ProtocolKind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"protocol\"`",
+          "tag_string": "json:\"protocol\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "protocol",
+              "name": "protocol",
+              "options": [],
+              "raw": "json:\"protocol\""
+            }
+          ]
+        },
+        {
+          "name": "SendThrough",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 149,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"send_through,omitempty\"`",
+          "tag_string": "json:\"send_through,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "send_through,omitempty",
+              "name": "send_through",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"send_through,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "DependencyOutboundID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 153,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"dependency_outbound_id,omitempty\"`",
+          "tag_string": "json:\"dependency_outbound_id,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "dependency_outbound_id,omitempty",
+              "name": "dependency_outbound_id",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"dependency_outbound_id,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "ProtocolConfig",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 156,
+          "column": 2,
+          "type": "json.RawMessage",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"protocol_config,omitempty\"`",
+          "tag_string": "json:\"protocol_config,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "protocol_config,omitempty",
+              "name": "protocol_config",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"protocol_config,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "UIOnlyFields",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 159,
+          "column": 2,
+          "type": "map[string]string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"ui_only_fields,omitempty\"`",
+          "tag_string": "json:\"ui_only_fields,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "ui_only_fields,omitempty",
+              "name": "ui_only_fields",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"ui_only_fields,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 165,
+      "column": 16,
+      "name": "NodeDraft",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "NodeID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 167,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"node_id\"`",
+          "tag_string": "json:\"node_id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "node_id",
+              "name": "node_id",
+              "options": [],
+              "raw": "json:\"node_id\""
+            }
+          ]
+        },
+        {
+          "name": "SchemaVersion",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 169,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"schema_version\"`",
+          "tag_string": "json:\"schema_version\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "schema_version",
+              "name": "schema_version",
+              "options": [],
+              "raw": "json:\"schema_version\""
+            }
+          ]
+        },
+        {
+          "name": "Inbounds",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 171,
+          "column": 2,
+          "type": "[]InboundConfig",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"inbounds\"`",
+          "tag_string": "json:\"inbounds\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "inbounds",
+              "name": "inbounds",
+              "options": [],
+              "raw": "json:\"inbounds\""
+            }
+          ]
+        },
+        {
+          "name": "Outbounds",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 173,
+          "column": 2,
+          "type": "[]OutboundConfig",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"outbounds\"`",
+          "tag_string": "json:\"outbounds\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "outbounds",
+              "name": "outbounds",
+              "options": [],
+              "raw": "json:\"outbounds\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 179,
+      "column": 22,
+      "name": "NormalizedDraft",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "SchemaVersion",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 181,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"schema_version\"`",
+          "tag_string": "json:\"schema_version\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "schema_version",
+              "name": "schema_version",
+              "options": [],
+              "raw": "json:\"schema_version\""
+            }
+          ]
+        },
+        {
+          "name": "NodeID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 183,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"node_id\"`",
+          "tag_string": "json:\"node_id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "node_id",
+              "name": "node_id",
+              "options": [],
+              "raw": "json:\"node_id\""
+            }
+          ]
+        },
+        {
+          "name": "Inbounds",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 185,
+          "column": 2,
+          "type": "[]InboundConfig",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"inbounds\"`",
+          "tag_string": "json:\"inbounds\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "inbounds",
+              "name": "inbounds",
+              "options": [],
+              "raw": "json:\"inbounds\""
+            }
+          ]
+        },
+        {
+          "name": "Outbounds",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 187,
+          "column": 2,
+          "type": "[]OutboundConfig",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"outbounds\"`",
+          "tag_string": "json:\"outbounds\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "outbounds",
+              "name": "outbounds",
+              "options": [],
+              "raw": "json:\"outbounds\""
+            }
+          ]
+        },
+        {
+          "name": "Warnings",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 189,
+          "column": 2,
+          "type": "[]Warning",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"warnings,omitempty\"`",
+          "tag_string": "json:\"warnings,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "warnings,omitempty",
+              "name": "warnings",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"warnings,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 194,
+      "column": 14,
+      "name": "Warning",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "Code",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 197,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"code\"`",
+          "tag_string": "json:\"code\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "code",
+              "name": "code",
+              "options": [],
+              "raw": "json:\"code\""
+            }
+          ]
+        },
+        {
+          "name": "Message",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 199,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"message\"`",
+          "tag_string": "json:\"message\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "message",
+              "name": "message",
+              "options": [],
+              "raw": "json:\"message\""
+            }
+          ]
+        },
+        {
+          "name": "ObjectID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 201,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"object_id,omitempty\"`",
+          "tag_string": "json:\"object_id,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "object_id,omitempty",
+              "name": "object_id",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"object_id,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Path",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 203,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"path,omitempty\"`",
+          "tag_string": "json:\"path,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "path,omitempty",
+              "name": "path",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"path,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 209,
+      "column": 22,
+      "name": "ResolvedInbound",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "InboundConfig",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 211,
+          "column": 2,
+          "type": "InboundConfig",
+          "exported": true,
+          "embedded": true,
+          "tag_present": true,
+          "tag_literal": "`json:\",inline\"`",
+          "tag_string": "json:\",inline\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": ",inline",
+              "name": "",
+              "options": [
+                "inline"
+              ],
+              "raw": "json:\",inline\""
+            }
+          ]
+        },
+        {
+          "name": "Clients",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 214,
+          "column": 2,
+          "type": "[]GlobalClient",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"clients,omitempty\"`",
+          "tag_string": "json:\"clients,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "clients,omitempty",
+              "name": "clients",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"clients,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "ResolvedProfiles",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 217,
+          "column": 2,
+          "type": "[]Profile",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"resolved_profiles,omitempty\"`",
+          "tag_string": "json:\"resolved_profiles,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "resolved_profiles,omitempty",
+              "name": "resolved_profiles",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"resolved_profiles,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "ResolvedOutboundID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 220,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"resolved_outbound_id,omitempty\"`",
+          "tag_string": "json:\"resolved_outbound_id,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "resolved_outbound_id,omitempty",
+              "name": "resolved_outbound_id",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"resolved_outbound_id,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 226,
+      "column": 23,
+      "name": "ResolvedOutbound",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "OutboundConfig",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 228,
+          "column": 2,
+          "type": "OutboundConfig",
+          "exported": true,
+          "embedded": true,
+          "tag_present": true,
+          "tag_literal": "`json:\",inline\"`",
+          "tag_string": "json:\",inline\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": ",inline",
+              "name": "",
+              "options": [
+                "inline"
+              ],
+              "raw": "json:\",inline\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 235,
+      "column": 17,
+      "name": "ResolvedIR",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "SchemaVersion",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 237,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"schema_version\"`",
+          "tag_string": "json:\"schema_version\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "schema_version",
+              "name": "schema_version",
+              "options": [],
+              "raw": "json:\"schema_version\""
+            }
+          ]
+        },
+        {
+          "name": "NodeID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 239,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"node_id\"`",
+          "tag_string": "json:\"node_id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "node_id",
+              "name": "node_id",
+              "options": [],
+              "raw": "json:\"node_id\""
+            }
+          ]
+        },
+        {
+          "name": "Inbounds",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 241,
+          "column": 2,
+          "type": "[]ResolvedInbound",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"inbounds\"`",
+          "tag_string": "json:\"inbounds\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "inbounds",
+              "name": "inbounds",
+              "options": [],
+              "raw": "json:\"inbounds\""
+            }
+          ]
+        },
+        {
+          "name": "Outbounds",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 243,
+          "column": 2,
+          "type": "[]ResolvedOutbound",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"outbounds\"`",
+          "tag_string": "json:\"outbounds\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "outbounds",
+              "name": "outbounds",
+              "options": [],
+              "raw": "json:\"outbounds\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 250,
+      "column": 13,
+      "name": "NodeIR",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "SchemaVersion",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 252,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"schema_version\"`",
+          "tag_string": "json:\"schema_version\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "schema_version",
+              "name": "schema_version",
+              "options": [],
+              "raw": "json:\"schema_version\""
+            }
+          ]
+        },
+        {
+          "name": "NodeID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 254,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"node_id\"`",
+          "tag_string": "json:\"node_id\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "node_id",
+              "name": "node_id",
+              "options": [],
+              "raw": "json:\"node_id\""
+            }
+          ]
+        },
+        {
+          "name": "Inbounds",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 256,
+          "column": 2,
+          "type": "[]ResolvedInbound",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"inbounds\"`",
+          "tag_string": "json:\"inbounds\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "inbounds",
+              "name": "inbounds",
+              "options": [],
+              "raw": "json:\"inbounds\""
+            }
+          ]
+        },
+        {
+          "name": "Outbounds",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 258,
+          "column": 2,
+          "type": "[]ResolvedOutbound",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"outbounds\"`",
+          "tag_string": "json:\"outbounds\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "outbounds",
+              "name": "outbounds",
+              "options": [],
+              "raw": "json:\"outbounds\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 275,
+      "column": 17,
+      "name": "Validation",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "Severity",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 277,
+          "column": 2,
+          "type": "Severity",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"severity\"`",
+          "tag_string": "json:\"severity\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "severity",
+              "name": "severity",
+              "options": [],
+              "raw": "json:\"severity\""
+            }
+          ]
+        },
+        {
+          "name": "Code",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 281,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"code\"`",
+          "tag_string": "json:\"code\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "code",
+              "name": "code",
+              "options": [],
+              "raw": "json:\"code\""
+            }
+          ]
+        },
+        {
+          "name": "Message",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 283,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"message\"`",
+          "tag_string": "json:\"message\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "message",
+              "name": "message",
+              "options": [],
+              "raw": "json:\"message\""
+            }
+          ]
+        },
+        {
+          "name": "ObjectID",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 285,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"object_id,omitempty\"`",
+          "tag_string": "json:\"object_id,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "object_id,omitempty",
+              "name": "object_id",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"object_id,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "ObjectType",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 287,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"object_type,omitempty\"`",
+          "tag_string": "json:\"object_type,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "object_type,omitempty",
+              "name": "object_type",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"object_type,omitempty\""
+            }
+          ]
+        },
+        {
+          "name": "Path",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 289,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"path,omitempty\"`",
+          "tag_string": "json:\"path,omitempty\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "path,omitempty",
+              "name": "path",
+              "options": [
+                "omitempty"
+              ],
+              "raw": "json:\"path,omitempty\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 295,
+      "column": 23,
+      "name": "ValidationReport",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Valid",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 297,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"valid\"`",
+          "tag_string": "json:\"valid\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "valid",
+              "name": "valid",
+              "options": [],
+              "raw": "json:\"valid\""
+            }
+          ]
+        },
+        {
+          "name": "Findings",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 299,
+          "column": 2,
+          "type": "[]Validation",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"findings\"`",
+          "tag_string": "json:\"findings\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "findings",
+              "name": "findings",
+              "options": [],
+              "raw": "json:\"findings\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/types.go",
+      "line": 305,
+      "column": 19,
+      "name": "resolveInput",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "draft",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 306,
+          "column": 2,
+          "type": "NormalizedDraft",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "clients",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 307,
+          "column": 2,
+          "type": "map[string]GlobalClient",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "profiles",
+          "file": "internal/xraymodel/ir/types.go",
+          "line": 308,
+          "column": 2,
+          "type": "map[string]Profile",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/validate.go",
+      "line": 265,
+      "column": 33,
+      "name": "",
+      "kind": "anonymous",
+      "context": "map_value",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/validate.go",
+      "line": 272,
+      "column": 24,
+      "name": "",
+      "kind": "anonymous",
+      "context": "composite_literal",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/validate.go",
+      "line": 297,
+      "column": 25,
+      "name": "",
+      "kind": "anonymous",
+      "context": "map_value",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "file": "internal/xraymodel/ir/validate.go",
+      "line": 308,
+      "column": 27,
+      "name": "",
+      "kind": "anonymous",
+      "context": "composite_literal",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+      "file": "internal/xraymodel/transport/transport.go",
+      "line": 20,
+      "column": 18,
+      "name": "RawSettings",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+      "file": "internal/xraymodel/transport/transport.go",
+      "line": 23,
+      "column": 20,
+      "name": "XHTTPSettings",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 1,
+      "fields": [
+        {
+          "name": "Mode",
+          "file": "internal/xraymodel/transport/transport.go",
+          "line": 24,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+      "file": "internal/xraymodel/transport/transport.go",
+      "line": 28,
+      "column": 17,
+      "name": "WSSettings",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+      "file": "internal/xraymodel/transport/transport.go",
+      "line": 31,
+      "column": 19,
+      "name": "GRPCSettings",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+      "file": "internal/xraymodel/transport/transport.go",
+      "line": 34,
+      "column": 23,
+      "name": "HysteriaSettings",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Version",
+          "file": "internal/xraymodel/transport/transport.go",
+          "line": 35,
+          "column": 2,
+          "type": "uint32",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "UDPIdleTimeout",
+          "file": "internal/xraymodel/transport/transport.go",
+          "line": 36,
+          "column": 2,
+          "type": "uint32",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+      "file": "internal/xraymodel/transport/transport.go",
+      "line": 40,
+      "column": 13,
+      "name": "Config",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "Kind",
+          "file": "internal/xraymodel/transport/transport.go",
+          "line": 41,
+          "column": 2,
+          "type": "Kind",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Raw",
+          "file": "internal/xraymodel/transport/transport.go",
+          "line": 42,
+          "column": 2,
+          "type": "*RawSettings",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "XHTTP",
+          "file": "internal/xraymodel/transport/transport.go",
+          "line": 43,
+          "column": 2,
+          "type": "*XHTTPSettings",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "WS",
+          "file": "internal/xraymodel/transport/transport.go",
+          "line": 44,
+          "column": 2,
+          "type": "*WSSettings",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "GRPC",
+          "file": "internal/xraymodel/transport/transport.go",
+          "line": 45,
+          "column": 2,
+          "type": "*GRPCSettings",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Hysteria",
+          "file": "internal/xraymodel/transport/transport.go",
+          "line": 46,
+          "column": 2,
+          "type": "*HysteriaSettings",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+      "file": "internal/xraymodel/transport/validation.go",
+      "line": 25,
+      "column": 17,
+      "name": "Validation",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Code",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 26,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"code\"`",
+          "tag_string": "json:\"code\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "code",
+              "name": "code",
+              "options": [],
+              "raw": "json:\"code\""
+            }
+          ]
+        },
+        {
+          "name": "Path",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 27,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"path\"`",
+          "tag_string": "json:\"path\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "path",
+              "name": "path",
+              "options": [],
+              "raw": "json:\"path\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+      "file": "internal/xraymodel/transport/validation.go",
+      "line": 31,
+      "column": 23,
+      "name": "ValidationReport",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "Valid",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 32,
+          "column": 2,
+          "type": "bool",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"valid\"`",
+          "tag_string": "json:\"valid\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "valid",
+              "name": "valid",
+              "options": [],
+              "raw": "json:\"valid\""
+            }
+          ]
+        },
+        {
+          "name": "Findings",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 33,
+          "column": 2,
+          "type": "[]Validation",
+          "exported": true,
+          "embedded": false,
+          "tag_present": true,
+          "tag_literal": "`json:\"findings\"`",
+          "tag_string": "json:\"findings\"",
+          "tag_keys": [
+            "json"
+          ],
+          "tags": [
+            {
+              "key": "json",
+              "value": "findings",
+              "name": "findings",
+              "options": [],
+              "raw": "json:\"findings\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+      "file": "internal/xraymodel/transport/validation.go",
+      "line": 121,
+      "column": 18,
+      "name": "settingsArm",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "kind",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 122,
+          "column": 2,
+          "type": "Kind",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "path",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 123,
+          "column": 2,
+          "type": "string",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "active",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 124,
+          "column": 2,
+          "type": "bool",
+          "exported": false,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    },
+    {
+      "package_path": "github.com/wcyws/xui/migrations/node/core",
+      "file": "migrations/node/core/metadata.go",
+      "line": 36,
+      "column": 16,
+      "name": "Migration",
+      "kind": "named",
+      "context": "type_declaration",
+      "is_alias": false,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Version",
+          "file": "migrations/node/core/metadata.go",
+          "line": 37,
+          "column": 2,
+          "type": "int",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Name",
+          "file": "migrations/node/core/metadata.go",
+          "line": 38,
+          "column": 2,
+          "type": "string",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        },
+        {
+          "name": "Up",
+          "file": "migrations/node/core/metadata.go",
+          "line": 39,
+          "column": 2,
+          "type": "func(*sql.Tx) error",
+          "exported": true,
+          "embedded": false,
+          "tag_present": false
+        }
+      ]
+    }
+  ]
+}
