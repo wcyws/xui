@@ -1,0 +1,1682 @@
+{
+  "artifact_count": 233,
+  "entries": [
+    {
+      "path": "artifacts/ZSB-A01/function_inventory.json",
+      "producer": "ZSB-A01",
+      "sha256": "f86bb3be8cf427d6887fee537a50264a0b6a62866adffb33e6df8d93c0d05c10",
+      "size": 269094,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A01/function_inventory.tsv",
+      "producer": "ZSB-A01",
+      "sha256": "c2a0bf48ff61b1b388206f9dc47ddf952783cefcdba222525c27e3817ab4230d",
+      "size": 162073,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A01/summary.json",
+      "producer": "ZSB-A01",
+      "sha256": "6f34d14043156f45e29f9818ae77716d820e48aaf70ef76b9469062db0f71c33",
+      "size": 7119,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A02/callee_to_caller.json",
+      "producer": "ZSB-A02",
+      "sha256": "9193ef8fac93c6e4e41dec73027826594d8cff566890ea9830376c18e101c9e7",
+      "size": 30275,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A02/caller_to_callee.json",
+      "producer": "ZSB-A02",
+      "sha256": "bff9c4f47224b73285e95aebf41418d4fc8396872f2e7c6ed87564de4bb20e47",
+      "size": 30333,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A02/cross_pm_edges.json",
+      "producer": "ZSB-A02",
+      "sha256": "1c715cefe422166b545a892232b144f3578e967355d0f47a87efb29bbf91adab",
+      "size": 38783,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A02/summary.json",
+      "producer": "ZSB-A02",
+      "sha256": "b4eec58d1596b89f75a534d5fc65bcc788df98e480a522228b36053aeed8130e",
+      "size": 451,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A02/unique_pairs.tsv",
+      "producer": "ZSB-A02",
+      "sha256": "321d785f120c22de9168104b7153a1cd97d94c075f1cf6d8fc41827e4cdb2ffc",
+      "size": 10400,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A03/module_to_pm.json",
+      "producer": "ZSB-A03",
+      "sha256": "8e93ee8615b40a80ea880eebc5f8fae79f00a8f3256eb28dcf1724931ef543cc",
+      "size": 734,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A03/path_overlaps.json",
+      "producer": "ZSB-A03",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A03/path_to_pm.json",
+      "producer": "ZSB-A03",
+      "sha256": "07cb5fd26d9599e7d90c564dea36ecbac33dce3591ee57c592d413b9d2d49d6a",
+      "size": 5921,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A03/pm_to_modules.json",
+      "producer": "ZSB-A03",
+      "sha256": "d45681598c6675c4fc3b973edee2c04f7e6b601c8413688491b5247390f4dd1a",
+      "size": 1061,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A03/pm_to_owned_paths.json",
+      "producer": "ZSB-A03",
+      "sha256": "cf54af06da70210d180ac20f5a93a8acd1c1b6120485a5031e92e92ab05f7674",
+      "size": 4353,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A03/summary.json",
+      "producer": "ZSB-A03",
+      "sha256": "764af876aac0783cdfd0075b702895cc9886a1a6b2d6903c16b00d4d0c8c46b2",
+      "size": 431,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A04/edge_delta.json",
+      "producer": "ZSB-A04",
+      "sha256": "2fa06fe1e23394d362cad8a80ffe02140b75e3d5ef135d26865542b9860c8e82",
+      "size": 30270,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A04/function_delta.json",
+      "producer": "ZSB-A04",
+      "sha256": "a4b1198789f369d0c95cf1f2551ec332bec1024c95bc2909d7d9e3644fa3d7a8",
+      "size": 225100,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A04/module_delta.json",
+      "producer": "ZSB-A04",
+      "sha256": "c052ad5397d055758bda748343baac7910ea9c932c127b69d2249817a0592483",
+      "size": 572,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A04/summary.json",
+      "producer": "ZSB-A04",
+      "sha256": "f47541886c2f99b3d6cdb85ee15e3ba46322739b8a5e16c51cc94e061259e85f",
+      "size": 1499,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A05/run_report.json",
+      "producer": "ZSB-A05",
+      "sha256": "bfb991d2e442e1b127e7ed519b046761ee3ada7c2887bb396319f92e3d56ab23",
+      "size": 6426,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A06/ambiguous.json",
+      "producer": "ZSB-A06",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A06/links.json",
+      "producer": "ZSB-A06",
+      "sha256": "2d12d9e43b996e7f5d06cb6faefaa5b03286b22fa4ff8ab397ba870d2f8104b3",
+      "size": 107786,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A06/links.tsv",
+      "producer": "ZSB-A06",
+      "sha256": "d4a81a3e4ba454ffd4b8e2043e7a355ec33352a6047dcf1689e6a806c342c7b8",
+      "size": 30946,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A06/missing.json",
+      "producer": "ZSB-A06",
+      "sha256": "24c0edb6322b6481ee8613d52bd7ad4f675320f71c13e14491069cd70b99418d",
+      "size": 542,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A06/summary.json",
+      "producer": "ZSB-A06",
+      "sha256": "e66786f8c9bdc0f1c3b9808d803c8ea26cca4754aac818852c0614f53ba7ba94",
+      "size": 2268,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A07/reverse_index.json",
+      "producer": "ZSB-A07",
+      "sha256": "95389475b7c5cf39a36cbad7f446d138020cd26111da64a9c88397d1a73d4069",
+      "size": 2030348,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A07/reverse_index.tsv",
+      "producer": "ZSB-A07",
+      "sha256": "40870a3192a82189f410397186a014c51f1cc1f3f47b7e0039051c614e263ab1",
+      "size": 1038235,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A07/summary.json",
+      "producer": "ZSB-A07",
+      "sha256": "a2dfee72d4a6c22fb75d442e1437dd31a9f29702f4224662f44454652c6812e9",
+      "size": 489,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A07/unknown_tokens.json",
+      "producer": "ZSB-A07",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A08/remote_snapshot.json",
+      "producer": "ZSB-A08",
+      "sha256": "da550e427649b93c274cf861921083d698e9b14206320e2d8b9bfab0e312c28a",
+      "size": 2515,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A08/remote_snapshot.tsv",
+      "producer": "ZSB-A08",
+      "sha256": "372eaa83023523471a69f42ca76a75cde75a55b7149dd655db4ba891da74fab6",
+      "size": 635,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A09/license_evidence.json",
+      "producer": "ZSB-A09",
+      "sha256": "42579a9d56e21e0b7ed74ce56ac151331924869af70e5a383f8c6b217b87100c",
+      "size": 4217,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A10/go_direct_deps.json",
+      "producer": "ZSB-A10",
+      "sha256": "1465797771249863a3810072ea7417d84d4e7d5def3124fa363952c9b95fb1f9",
+      "size": 1407,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A10/license_evidence/manifest.json",
+      "producer": "ZSB-A10",
+      "sha256": "5a2918bca73616e0344615458757c1bfa10873d12a919735e8d067d17b16c2f0",
+      "size": 6654,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A10/license_evidence/raw/go/golang.org_x_crypto@v0.53.0/LICENSE",
+      "producer": "ZSB-A10",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "size": 1453,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A10/license_evidence/raw/go/modernc.org_sqlite@v1.54.0/LICENSE",
+      "producer": "ZSB-A10",
+      "sha256": "c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822",
+      "size": 1489,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A10/license_evidence/raw/web/react-dom@18.3.1/LICENSE",
+      "producer": "ZSB-A10",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "size": 1086,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A10/license_evidence/raw/web/react-router-dom@6.30.4/LICENSE.md",
+      "producer": "ZSB-A10",
+      "sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49",
+      "size": 1161,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A10/license_evidence/raw/web/react@18.3.1/LICENSE",
+      "producer": "ZSB-A10",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "size": 1086,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A10/summary.json",
+      "producer": "ZSB-A10",
+      "sha256": "a526b3aa3a24dd7c41833622f794821788839f89e7eabc6a6adaf33d4a0f062a",
+      "size": 1216,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A10/web_direct_deps.json",
+      "producer": "ZSB-A10",
+      "sha256": "463fa22c7ed1b6648beed105dcb9592fad4d27df7efe7dcea03d4dcd2eee92c0",
+      "size": 2931,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A11/checkout_readiness.json",
+      "producer": "ZSB-A11",
+      "sha256": "c53f4488f9a00c4510446e70cec486152801cb97029d9ddef7524c6308ad3b76",
+      "size": 6730,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-A11/clone_commands.sh",
+      "producer": "ZSB-A11",
+      "sha256": "57f6152727833f1e0bcd568edc9fbbe14c58be46bdc1aadcc9c2202ce8ced770",
+      "size": 1474,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B01/tracked-tree-manifest.tsv",
+      "producer": "ZSB-B01",
+      "sha256": "c1400c53e1267294adcb6ec4331fecef6d9fa367334cee326e09d99172a249e5",
+      "size": 34411,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B02/binary-excluded.tsv",
+      "producer": "ZSB-B02",
+      "sha256": "b4c28d3e73bd596b9d2844122a058c47612ded6c456ae9a2fd29e5490a9fb2c2",
+      "size": 18,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B02/extension-summary.tsv",
+      "producer": "ZSB-B02",
+      "sha256": "fddc04018507e7e647d07ff1d1ee12659898d01f8bbe915546bc0f324e547875",
+      "size": 308,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B02/text-metrics.tsv",
+      "producer": "ZSB-B02",
+      "sha256": "2af79b4faaaa6daf53c4366f008cf12247887d5ff3028e111f19e3bc4b37acbd",
+      "size": 18295,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B03/executable-files.tsv",
+      "producer": "ZSB-B03",
+      "sha256": "5a883f9beef007e0cb7922c344ff8fbbb21d3e625fb62ed1d856550f2f3c6493",
+      "size": 111,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B03/shebang-files.tsv",
+      "producer": "ZSB-B03",
+      "sha256": "006e23c36955bdfb3045691af39a0178fc848a79fb1ea5ea4add65165afaab19",
+      "size": 247,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B06/binary_excluded.json",
+      "producer": "ZSB-B06",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B06/occurrences.tsv",
+      "producer": "ZSB-B06",
+      "sha256": "fb42a8e1d2202a81ea2ea6616bd96bc47cd6c421e41ea65045fc72da12b90622",
+      "size": 76,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B06/reverse_index.json",
+      "producer": "ZSB-B06",
+      "sha256": "588919779cbf92ae9da101a74fa56dde98be8f508b312521c9788e1282936e70",
+      "size": 484,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B06/summary.json",
+      "producer": "ZSB-B06",
+      "sha256": "7421217ebbbca49cee8cc94f2a3c8a97c6d743e70ce52a0e35bbc17f05a4a4b2",
+      "size": 1798,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B06/verification.json",
+      "producer": "ZSB-B06",
+      "sha256": "a591d80a2bbdbe433d976473d397994e4cff1e4ac6fa1b3d8dc066429a2d1012",
+      "size": 488,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B08/commit_pr_map.json",
+      "producer": "ZSB-B08",
+      "sha256": "550fe2bf527ee36832ebb40f9adf695cbf559109285be829d5457bd46140f44c",
+      "size": 88972,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B08/commit_pr_map.tsv",
+      "producer": "ZSB-B08",
+      "sha256": "6bdb72bd9a28f0464f6e158f79ee8dbacafe7cd6374cc1efdb34feb7c263a16a",
+      "size": 31894,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B08/pr_to_commits.json",
+      "producer": "ZSB-B08",
+      "sha256": "66d8e9b2d3511ef0dfe3929fb834a7c95cb05a9a62d9c3c7d333cfc55d00b782",
+      "size": 22392,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B08/summary.json",
+      "producer": "ZSB-B08",
+      "sha256": "18558d2d52aa58016f6943e53da800a2490757a5c5c695c5804f3ab947f859ce",
+      "size": 1116,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B08/verification.json",
+      "producer": "ZSB-B08",
+      "sha256": "511f653eaa894600d2f3761f4edd64ba436437faf38c7b628159e82306daeee3",
+      "size": 437,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B09/package_inventory.json",
+      "producer": "ZSB-B09",
+      "sha256": "79203f33b5c18741ae34f5d16996273ea47968ec17970beab1f080eb70c1d6fb",
+      "size": 14601,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B09/package_inventory.tsv",
+      "producer": "ZSB-B09",
+      "sha256": "31b07e7b3436ff5463bee18550cb87e44aaff2d3aeba991df9d88abae1656be2",
+      "size": 4447,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B09/summary.json",
+      "producer": "ZSB-B09",
+      "sha256": "f1afcd305ede0418440be493b01c77b5a36a70645c76f3a8db7fcb6f55f7a60c",
+      "size": 709,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B10/import_graph.csv",
+      "producer": "ZSB-B10",
+      "sha256": "45a75918e132f486519d8eae42db4250d356844ba42c7117ecab751bd86d6ac3",
+      "size": 32464,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B10/import_graph.json",
+      "producer": "ZSB-B10",
+      "sha256": "46a47c0d84c28ec035191fd0bcbf3ae067830e7d5476bd2c9f271cd14b07fdc6",
+      "size": 66729,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B10/summary.json",
+      "producer": "ZSB-B10",
+      "sha256": "32a5caee3c0b9989d3f445c64bacd4beaa5f5f359d063fcd4000a7d910420d5c",
+      "size": 850,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B11/exported_declarations.json",
+      "producer": "ZSB-B11",
+      "sha256": "6b0dddb72af30b4ae4913a45a54e0d6895105476ff824cd5ea69c3240fedf575",
+      "size": 109419,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B11/exported_declarations.tsv",
+      "producer": "ZSB-B11",
+      "sha256": "04fd30bf7b97354b6cff19c96e508fc6356b0583e9c86957ebb5a1166120b67e",
+      "size": 50225,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B11/summary.json",
+      "producer": "ZSB-B11",
+      "sha256": "446cc1009b63bd16bc6dc1db952664ea0537d4686cbe6a792ae4835de992ebfe",
+      "size": 1656,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B12/run_report.json",
+      "producer": "ZSB-B12",
+      "sha256": "c29f2eacedbdcfe9c7a47a5ae746df079e1ab3c1ca7f9c27b38cb91b18ea48e7",
+      "size": 453,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B12/test_inventory.csv",
+      "producer": "ZSB-B12",
+      "sha256": "7226d6f5c99c8c853ad573509e703170308a5173ca37e26fa5bb967aa68a77aa",
+      "size": 41770,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B13/build_constraints.csv",
+      "producer": "ZSB-B13",
+      "sha256": "9591017e9b1a8dd72ed20c482bf4fa1a47c7e77406bc9129fda240632d5bc817",
+      "size": 6381,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B13/run_report.json",
+      "producer": "ZSB-B13",
+      "sha256": "c93a4ce7c91b89a616d0d8b2932917a80e63ae68e861eaf9169c99d4148a88aa",
+      "size": 391,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B14/directives.csv",
+      "producer": "ZSB-B14",
+      "sha256": "66c5abf1046b27a315efa82012a4b463ead5e29bab61dabed4d96a8a8142520c",
+      "size": 30,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B14/run_report.json",
+      "producer": "ZSB-B14",
+      "sha256": "9abb635258326b86c42c61480491cf70c3c70ee19b62041da414b0ee229c6075",
+      "size": 379,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B21/module_inventory.json",
+      "producer": "ZSB-B21",
+      "sha256": "aec8cc190d16bb33187fcfa3c75727c64bcfc2f85eb952686a5870460d6f711c",
+      "size": 6202,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B21/module_inventory.md",
+      "producer": "ZSB-B21",
+      "sha256": "9ee7b42dd7f17b184707d89beb4ffb34256ec9acd60ea5fed60cd27a1019bc0c",
+      "size": 3930,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B22/import_graph.json",
+      "producer": "ZSB-B22",
+      "sha256": "09d54830d5d564c30e57bb2a134a85332a1b32e122917bea775498aba6d63e4f",
+      "size": 54218,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B22/import_graph.md",
+      "producer": "ZSB-B22",
+      "sha256": "76d5c8b08be292771f5165967756a6d0b5b6bf8da7beff1b0769cb230515672a",
+      "size": 9531,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B23/exports.json",
+      "producer": "ZSB-B23",
+      "sha256": "24e8cf1aab04443bb13fb85c0b72c8f221e6b7b9ce2ce9c4ae77a012efe75f34",
+      "size": 23894,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B23/exports.md",
+      "producer": "ZSB-B23",
+      "sha256": "e778ef68477437ed185e05d0971efdb7901bbd117918bd4529250e7443052681",
+      "size": 8844,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B24/files.json",
+      "producer": "ZSB-B24",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B24/files.tsv",
+      "producer": "ZSB-B24",
+      "sha256": "6128dc57b3374f7fa7691ad5fb59af9241605f7668e6e19db3f53640980d8fc2",
+      "size": 39,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B24/suites.json",
+      "producer": "ZSB-B24",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B24/summary.json",
+      "producer": "ZSB-B24",
+      "sha256": "e92563af01dfeb5df73e52cfd65e1bf4a1ef9f4f5eb6bb325de4ed76d45afc47",
+      "size": 1461,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B24/tests.json",
+      "producer": "ZSB-B24",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B24/tests.tsv",
+      "producer": "ZSB-B24",
+      "sha256": "fe56d12ee245c814173dfa7fb297590f9e1856b21ee3366c2a77cc8785495643",
+      "size": 40,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B25/bin_index.json",
+      "producer": "ZSB-B25",
+      "sha256": "8266d44b58f1cff7b9ac6fdaf2ad66adfa598e979f0fcad85a364a0a4cb52ad4",
+      "size": 1083,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B25/scripts.json",
+      "producer": "ZSB-B25",
+      "sha256": "223470c2904cba86a34d2b333a6edcb965560a78713e89f8a440a0a1cea315ed",
+      "size": 1807,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B25/scripts.tsv",
+      "producer": "ZSB-B25",
+      "sha256": "4b38bf8e6e98c66dec0e439b6b7893cae15ee97b47eb140e8ec7fce248a6b7d3",
+      "size": 204,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B25/summary.json",
+      "producer": "ZSB-B25",
+      "sha256": "797a5e0ef3712bb9df9fbb17f43528fed62ada1a4478152c22411c3f89460e3e",
+      "size": 706,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B26/edges.json",
+      "producer": "ZSB-B26",
+      "sha256": "5d8c544a6fe2f989a201b71d72a57cefc3635e182d5be2b48fa54a431fdc505d",
+      "size": 53545,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B26/edges.tsv",
+      "producer": "ZSB-B26",
+      "sha256": "cfeef51765a51cefbf8e65e05063b3972a6de2b68127e8045fbdcfaf6f33807e",
+      "size": 21018,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B26/nodes.json",
+      "producer": "ZSB-B26",
+      "sha256": "bcc7779ace76972497a379bdf9fa23da82b69a244fbd92b1012a5678a06398f1",
+      "size": 48347,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B26/nodes.tsv",
+      "producer": "ZSB-B26",
+      "sha256": "c80397596054e4ccbd94ba0c73f6876019cd2b667facf5accb806ba2c345a189",
+      "size": 29518,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B26/summary.json",
+      "producer": "ZSB-B26",
+      "sha256": "c8a7dbf296f422cf39bd971f99fa401046b46723e20e1976123fc146db7fd58a",
+      "size": 1004,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B27/at_rules.json",
+      "producer": "ZSB-B27",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B27/custom_properties.json",
+      "producer": "ZSB-B27",
+      "sha256": "e5f275b8e2a46246e84ea82b7510f3cb63bded429830f61791e405da72c8a082",
+      "size": 10109,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B27/custom_properties.tsv",
+      "producer": "ZSB-B27",
+      "sha256": "817f43c5e6fbeb998c48db048e8ec53268d2b9ea19316562ab02e6efa7e261e6",
+      "size": 3285,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B27/keyframes.json",
+      "producer": "ZSB-B27",
+      "sha256": "a05911e87bf39053b07ad72630738d9c070edde28c2803fe0b780f3b04f5614e",
+      "size": 423,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B27/selectors.json",
+      "producer": "ZSB-B27",
+      "sha256": "b46d08c3ca0c8d8000f5f58f111110e8bafc6733b39749303f369f36d59b56a0",
+      "size": 11799,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B27/selectors.tsv",
+      "producer": "ZSB-B27",
+      "sha256": "b665c77fb5d46874f34378c0312d528a99baee356478fde7f3db377a6a88f679",
+      "size": 4034,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B27/summary.json",
+      "producer": "ZSB-B27",
+      "sha256": "3c3b79aca7fdc923fcb4afddef5d0cef805a3ff0075a473cfcfa29e245b9e0d6",
+      "size": 924,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B28/assets.json",
+      "producer": "ZSB-B28",
+      "sha256": "723d5922f787178607c69aeff50c5fb08e3046987022b0bf4845b74714b7a0a7",
+      "size": 264,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B28/assets.tsv",
+      "producer": "ZSB-B28",
+      "sha256": "579e11f4557160b9eca5d82e6fdcf1da91ea02d6636d126c8f1832bfbfc3e91c",
+      "size": 179,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B28/summary.json",
+      "producer": "ZSB-B28",
+      "sha256": "cf1febfee3a21e904f98c6246c00211ad0d50bd29efd1060a4ba40efe64305ad",
+      "size": 696,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B29/duplicates.json",
+      "producer": "ZSB-B29",
+      "sha256": "8705a569bac4d1df3becf41a38958955b706743a5b3cbb8fc8bd52405d7db8e5",
+      "size": 96878,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B29/headings.json",
+      "producer": "ZSB-B29",
+      "sha256": "bc84e43427c2e524e1383deddfadca907d546aa6e394d931f1725381d4fb23b5",
+      "size": 620064,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B29/headings.tsv",
+      "producer": "ZSB-B29",
+      "sha256": "05f4078c121be76e3fdfbec2726fe73d9e21c9750d3e440cc37d316968c301f5",
+      "size": 262726,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B29/summary.json",
+      "producer": "ZSB-B29",
+      "sha256": "1b9c169a582a3e0f54b24b22b07a8d664028d1416723e4602b292f79e24678e4",
+      "size": 2305,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B30/domains.json",
+      "producer": "ZSB-B30",
+      "sha256": "97d1f726d7707255018382618c5d3c6b86e2b50a3bf14b6dc50fd77b70b491bb",
+      "size": 4056,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B30/summary.json",
+      "producer": "ZSB-B30",
+      "sha256": "ab8d4c0b328f3503e91be48f3d372b49e95cadaa0191d8a37ddf1c68e1fb8780",
+      "size": 1168,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B30/urls.json",
+      "producer": "ZSB-B30",
+      "sha256": "0796a751c717d4adc692d19de08177e9c39f9284ecbd2b26b6fb35837fd60640",
+      "size": 56753,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B30/urls.tsv",
+      "producer": "ZSB-B30",
+      "sha256": "ef2d161ffd990f77730f6f1fc32918037e834fb031cbf2172709268e8cb179fd",
+      "size": 28038,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B31/fenced.json",
+      "producer": "ZSB-B31",
+      "sha256": "3af2d4c5b11a360ee4aed50b1e55112f55a0092c95a6d11e93005a0f522c0917",
+      "size": 63892,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B31/fenced.tsv",
+      "producer": "ZSB-B31",
+      "sha256": "f78609fa2b73ef4d23e733bd950376a6cf5befb6e1b721a804e0e16d71cd889a",
+      "size": 25649,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B31/inline.json",
+      "producer": "ZSB-B31",
+      "sha256": "0752e81b417249db24f95ea553991f117e92163580fdbb00b9696b734f2ada90",
+      "size": 1520998,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B31/summary.json",
+      "producer": "ZSB-B31",
+      "sha256": "5235219e73b405ef37bbef22d0fa732eff7911c9ab6b895e4176b1199bb3ee38",
+      "size": 1074,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B32/failures.json",
+      "producer": "ZSB-B32",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B32/summary.json",
+      "producer": "ZSB-B32",
+      "sha256": "42956030ed177dfecb1f12d93574e925ae1e950d9b532ac20fae2173e47cf0b6",
+      "size": 1232,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B32/tables.json",
+      "producer": "ZSB-B32",
+      "sha256": "9c9cc42471812a9b22b7d138a1c15b003ee776d6d384c1c72fb92b12ddafa28e",
+      "size": 318093,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B32/tables.tsv",
+      "producer": "ZSB-B32",
+      "sha256": "2fdc14252eb82c4dee43e1d58d9bfb137f442b4cdbc91c987c6b861f1adf05d4",
+      "size": 137060,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B33/refs.json",
+      "producer": "ZSB-B33",
+      "sha256": "511ddbf5aa71e37a89db1f6f9a3b3b8c78ac7a1b08ca13ab472e7d18125c7d2b",
+      "size": 43434,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B33/refs.tsv",
+      "producer": "ZSB-B33",
+      "sha256": "5c16eaa7c466a6ed10ad8ebcb359c0c9fbb5fea44045cf464fbba4f14ff9dd95",
+      "size": 17759,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B33/reverse_index.json",
+      "producer": "ZSB-B33",
+      "sha256": "8820e410a18ea59b8ce8c4daa4e2f492c5e5bccfd5cbaacc6a7255410003b60e",
+      "size": 49059,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B33/summary.json",
+      "producer": "ZSB-B33",
+      "sha256": "21af98aeb6b6969970d3a37654eaa122e21520f5ddc35e6cb3430ccbcc4ea268",
+      "size": 2475,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B34/by_function.json",
+      "producer": "ZSB-B34",
+      "sha256": "23856231115dfc5838368e13a9ea7f6c807d80dea16873c0b9abf42596cf4839",
+      "size": 13228,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B34/manifest.json",
+      "producer": "ZSB-B34",
+      "sha256": "33ab9c62824fdb9cf1f331c08170f2e4f6f57a2938fa1aea5be9fcc082b5778f",
+      "size": 32533,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B34/manifest.tsv",
+      "producer": "ZSB-B34",
+      "sha256": "5b7a3b15c0086974aa3d7c16d4033097ced543b9b7ac9dfbe0cd912215e19eca",
+      "size": 16698,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B34/summary.json",
+      "producer": "ZSB-B34",
+      "sha256": "074e0f3c1819acbeee2583ff38e45885fab9338e6373431b7003cdfb7a56fd4f",
+      "size": 1627,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B35/assets.json",
+      "producer": "ZSB-B35",
+      "sha256": "814cf620fc5d068470c642101f6090747a4242e04809b9a2b1439f86d21dc4f8",
+      "size": 209,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B35/images.json",
+      "producer": "ZSB-B35",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B35/images.tsv",
+      "producer": "ZSB-B35",
+      "sha256": "9344796f1eaa674a78d1651687385fe9ca62aafdbb75d9242cbc3e0d6b35e7fc",
+      "size": 72,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B35/missing.json",
+      "producer": "ZSB-B35",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B35/summary.json",
+      "producer": "ZSB-B35",
+      "sha256": "0d42193f3c5698ba4a59d4f96f143526ebf4d6226978f4db1769e938238e4336",
+      "size": 1479,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B36/manifest.json",
+      "producer": "ZSB-B36",
+      "sha256": "f908095b506cb66866af485d27e2bceb22778cab886960282039caa39f7ec8ce",
+      "size": 9430,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B36/manifest.tsv",
+      "producer": "ZSB-B36",
+      "sha256": "6f8de72fd0ce1b038ed6301afd1f43640987dde33cc153d4c26f774eee895e83",
+      "size": 2825,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-B36/summary.json",
+      "producer": "ZSB-B36",
+      "sha256": "8e39cb788b9bca42fd9ec4f3c5143974d37cfc9c687129ed5f539ce174760df1",
+      "size": 1004,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/README.md",
+      "producer": "ZSB-R05",
+      "sha256": "0472b20608a0045a7622933d7fab3d1cebf55ac5390f0843958718a3079d5a3b",
+      "size": 2611,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/determinism.md",
+      "producer": "ZSB-R05",
+      "sha256": "aa87caae972792cd559f68b76e11d83c713b076f487fdee8a348de49c022ef3a",
+      "size": 1521,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/help/run1.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "733bfc96d5dac7b77d23d607091c712e230152e3e3490e1f6bf21dc18449a9bb",
+      "size": 269,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/help/run1.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/help/run1.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c",
+      "size": 407,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/help/run2.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "96b457c5ad44010b26199e48ec0df81fb9e35bf0d7f5670956293a40c8cfb1d7",
+      "size": 269,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/help/run2.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/help/run2.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c",
+      "size": 407,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-help/run1.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "9ec95cba25ba4129bd636853bcfb253673c4ffe028f62c86d9f971a9eefb3f85",
+      "size": 278,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-help/run1.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-help/run1.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c",
+      "size": 407,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-help/run2.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "0e5c6a7984aa7b7e8f3c80ea3c18291620d065ae9dc381008059cc261336923c",
+      "size": 278,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-help/run2.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-help/run2.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c",
+      "size": 407,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-version/run1.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "eb62f00f52623fa8ff29bcbd64d046fb3eaedb67e71eeac9d4719140ff9ab258",
+      "size": 286,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-version/run1.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-version/run1.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b",
+      "size": 16,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-version/run2.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "3517479bc389b5780c9a7b54178e389226fc79e33239ad5b838824370a86327a",
+      "size": 286,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-version/run2.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/long-version/run2.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b",
+      "size": 16,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-h/run1.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "cda8c0cf3492eb4faea032c40b2d97848510e04867028de7880a472b788a4224",
+      "size": 268,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-h/run1.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-h/run1.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c",
+      "size": 407,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-h/run2.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "a293c9aa68a1823218d04c4b6afefe1d8a4ff89c8381c6df35ec44714743831f",
+      "size": 268,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-h/run2.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-h/run2.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c",
+      "size": 407,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-v/run1.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "9de7457cf14e9ee89ec58688e28e89dd8d14c59e59ce9990eb55ce43ff7794f9",
+      "size": 267,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-v/run1.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-v/run1.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b",
+      "size": 16,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-v/run2.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "2e5966189e068c4f16d37c9cfc996890cd72c8d969ace80e66a16636c452d3eb",
+      "size": 267,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-v/run2.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/short-v/run2.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b",
+      "size": 16,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/version/run1.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "f907b522d6c3d3f1b747d6b090311b20cc8a57a260eda2297c2632c26d7628ba",
+      "size": 277,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/version/run1.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/version/run1.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b",
+      "size": 16,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/version/run2.meta.txt",
+      "producer": "ZSB-R05",
+      "sha256": "31c006856b7d50ff9745d8fbd3b518f89a0d20360ad9bc136b8ed768b597647e",
+      "size": 277,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/version/run2.stderr",
+      "producer": "ZSB-R05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/invocations/version/run2.stdout",
+      "producer": "ZSB-R05",
+      "sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b",
+      "size": 16,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/manifest.json",
+      "producer": "ZSB-R05",
+      "sha256": "34a3fa8bb2ada53f24f7544b98ca7eb90a28b18507eb42ccdea2dbac3887372a",
+      "size": 2388,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "artifacts/ZSB-R05/xnode/run_snapshots.sh",
+      "producer": "ZSB-R05",
+      "sha256": "a19f71cdf3c327a841624b27ac117de50fda64a5ae651dcc6973ee55bd9f5550",
+      "size": 5438,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A01/build.py",
+      "producer": "ZSB-A01",
+      "sha256": "fea9030fa67a4dd0038eda61ce3d9ab41eac1aadf07379eab159e25879703d8b",
+      "size": 3798,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A02/build.py",
+      "producer": "ZSB-A02",
+      "sha256": "123206cf69a730a618499ff57c295936c0ec58086b32501b097997c2048ffd6c",
+      "size": 3790,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A03/build.py",
+      "producer": "ZSB-A03",
+      "sha256": "7edecaf4b47023f5ae9af0e329f84274e82f3fc43d4192f296fd0e5e32702e66",
+      "size": 5199,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A04/build.py",
+      "producer": "ZSB-A04",
+      "sha256": "e432a7ba919135629f8a8cf29de4bc45826e5a30d3c396ace009d24915784815",
+      "size": 8647,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A05/.gitignore",
+      "producer": "ZSB-A05",
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+      "size": 19,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A05/build.py",
+      "producer": "ZSB-A05",
+      "sha256": "16c934a554cece13f4bd86d1acb7ea581f43845242e28072ac47ecf706d32bd7",
+      "size": 4646,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A05/checksum_runner.py",
+      "producer": "ZSB-A05",
+      "sha256": "358944da2ae7fb79bacad1b4579be92a1d8e187b50c9f3985fa675fbc17ac2f1",
+      "size": 3343,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A06/build.py",
+      "producer": "ZSB-A06",
+      "sha256": "dcda98939e768a2a640a6896b02504f4a2822ac0470546bc5945945f510f0274",
+      "size": 29589,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A06/fixtures/cases.md",
+      "producer": "ZSB-A06",
+      "sha256": "e975f21a63b3aa60a891402371ed27f7b9283e2d64c424f7506b29bc0269a1f3",
+      "size": 1274,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A07/build.py",
+      "producer": "ZSB-A07",
+      "sha256": "471d52c3f631252993a744b938b6546a2a7f4f086ff4c9eb9925299151a62e90",
+      "size": 8507,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A08/build.py",
+      "producer": "ZSB-A08",
+      "sha256": "a58f04194e3f4723304f81424160cec659d7117e53b9ae2f669494a423fda231",
+      "size": 5539,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A09/build.py",
+      "producer": "ZSB-A09",
+      "sha256": "60d43054fd02992218908861b49a9c2c082f7f512c7c29846d8eaf62b54ec21b",
+      "size": 6405,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A10/build.py",
+      "producer": "ZSB-A10",
+      "sha256": "ca06477260596d987f6dabc0a2491e15d9512c4cb2edb8ac8d4488c39b2efe3b",
+      "size": 24032,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-A11/build.py",
+      "producer": "ZSB-A11",
+      "sha256": "1fcd553628a8945fa3131ea623244379dcc99d42e569f6ec011139c6390efd95",
+      "size": 9323,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B01/generate.py",
+      "producer": "ZSB-B01",
+      "sha256": "3be4e1cb62eb49ebe5f1356486b2387d3535740b510c5155ce1cd90a594b2d05",
+      "size": 3817,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B02/generate.py",
+      "producer": "ZSB-B02",
+      "sha256": "2a596661048f697e4c855c50e79a7f9da1f0cb1f83d88d6c173bab72ed3fe4bb",
+      "size": 5738,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B03/generate.py",
+      "producer": "ZSB-B03",
+      "sha256": "5424dd18fe82191d75c7c59804a6f731a4b313a6c93892a28bf58301946f4dde",
+      "size": 4721,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B06/build.py",
+      "producer": "ZSB-B06",
+      "sha256": "9d95d4f57ff91905aa210bedf2bdcd34dfc097896f9c89c92eeca9d9c441bce5",
+      "size": 12110,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B06/fixtures/cases.txt",
+      "producer": "ZSB-B06",
+      "sha256": "a0c89f685e9d0df569e442b21d19edeafd1143b9fc11c482b606ea57c05e733e",
+      "size": 749,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B08/build.py",
+      "producer": "ZSB-B08",
+      "sha256": "f118e54e713a9d560f724ee26fbed41fd18ae22d88afe9b2aeaef30cc169438f",
+      "size": 11647,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B09/build.py",
+      "producer": "ZSB-B09",
+      "sha256": "a75194840c4484fcd6346bdecd7d36eefa4b68356ec50b631acde2e9d1ed085c",
+      "size": 8336,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B10/build.py",
+      "producer": "ZSB-B10",
+      "sha256": "8e7137cc74e4cad87aa620c515ddc51804b8c0940569d29fe91d1d326b1efaa7",
+      "size": 7644,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B11/build.go",
+      "producer": "ZSB-B11",
+      "sha256": "0036c38d9f22a40691a7096dec2cf33eb788d388d2dd82aa15c49c7e3816e3ce",
+      "size": 13860,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B11/go.mod",
+      "producer": "ZSB-B11",
+      "sha256": "2901c4b034414d95de4e38c640bc1d97a5c194cf0f75276f46eb15eb1e3552ed",
+      "size": 24,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B12/README.md",
+      "producer": "ZSB-B12",
+      "sha256": "7f64b3d2bc9d1ea71c5ed1af08b2a69ca18dba4bbdf3ac7e9e6176e5c68eb374",
+      "size": 1732,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B12/go.mod",
+      "producer": "ZSB-B12",
+      "sha256": "d9edb70d4ad581ff7fa2605e2e69d5abf1f57fd6bc9415b1a6b556ffac287e9d",
+      "size": 24,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B12/main.go",
+      "producer": "ZSB-B12",
+      "sha256": "bb8163c68a2b21db571f26fe7cc280ee8ba86acd272a8db17cb495bb1fc2163d",
+      "size": 9436,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B13/README.md",
+      "producer": "ZSB-B13",
+      "sha256": "b537e16c06f4af59971def8c7eedf99a8eead1b800abb28e535c74d74771addd",
+      "size": 1814,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B13/go.mod",
+      "producer": "ZSB-B13",
+      "sha256": "303118877b0845394e9d71e36c73784eb228e2cd95ac5e76f7a6de15b71292ee",
+      "size": 24,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B13/main.go",
+      "producer": "ZSB-B13",
+      "sha256": "43552b030c8e0b4e299e5ea74cf1cff9ae23f535f75f096384e70098866913fe",
+      "size": 8351,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B14/README.md",
+      "producer": "ZSB-B14",
+      "sha256": "106b74571167d79f002b5a2a8ccff17f54f2198d7279e3ce9f986715dd360d4a",
+      "size": 1697,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B14/go.mod",
+      "producer": "ZSB-B14",
+      "sha256": "355b8be1c17fa0d95ae3f282b74a5206c91ca79a0ae6747d84f3072dd96b4d60",
+      "size": 24,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B14/main.go",
+      "producer": "ZSB-B14",
+      "sha256": "29cdf4abb76796d7ca6cd923eae313b29ee59441728d71432207d450b4dbfc27",
+      "size": 8140,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B21/generate.mjs",
+      "producer": "ZSB-B21",
+      "sha256": "1c36d9a33719709abd0ec12e7ebbed7984943ecfae8696d6e47c9ee887aa7b06",
+      "size": 8849,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B22/generate.mjs",
+      "producer": "ZSB-B22",
+      "sha256": "7eda5a4ffc9b16b2c335bea8a6598de1b7c8d2fba22d65b4c3e0bbe6dd2d0abc",
+      "size": 23749,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B23/generate.mjs",
+      "producer": "ZSB-B23",
+      "sha256": "48face288e01c2d455942f38c867d87354dc5081c7652b3352d653005f4b6ed5",
+      "size": 20536,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B24/build.py",
+      "producer": "ZSB-B24",
+      "sha256": "f7ea99163640f12524152a1e1b22c351519cf485c9fb648dbb5d6e85ff502fef",
+      "size": 12687,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B24/fixtures/sample.test.ts",
+      "producer": "ZSB-B24",
+      "sha256": "47c47cb7bd16c0f7654f3df15cd8c081452e516c02a5cf44e8b50001c7d1e201",
+      "size": 534,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B25/build.py",
+      "producer": "ZSB-B25",
+      "sha256": "d74993dd190a6659e3701d35265e78c6cb12a930082f7e06b3d465590f459c9f",
+      "size": 10336,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B26/build.py",
+      "producer": "ZSB-B26",
+      "sha256": "ba64def43829790e69940484600fe9bf34e5fda224b1e6f56bcf7416e73cec35",
+      "size": 9944,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B27/build.py",
+      "producer": "ZSB-B27",
+      "sha256": "eef6b31de97c578b4bf0f18635c82653e3dd2b7103ee06bd12e48be5af301fe9",
+      "size": 17388,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B28/build.py",
+      "producer": "ZSB-B28",
+      "sha256": "4817b5713ee70273a6fe4fc744962ca263a9b05173509d9eab92bc6806b26089",
+      "size": 12373,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B29/build.py",
+      "producer": "ZSB-B29",
+      "sha256": "72ab66d8b324f70e216880b25048978227c237f7d727c752a1e1fe00980cc71a",
+      "size": 13260,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B29/fixtures/cases.md",
+      "producer": "ZSB-B29",
+      "sha256": "59abc022fe6521638f288816a3c30248ac8e834bcc605a2dae5586d12518084a",
+      "size": 645,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B30/build.py",
+      "producer": "ZSB-B30",
+      "sha256": "5f0dbbafba4c31a8f5574b2d2ce07f86f344cf13a7c2e7ff06583ce003b3509f",
+      "size": 13932,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B30/fixtures/cases.md",
+      "producer": "ZSB-B30",
+      "sha256": "1c6899b837e0c7890b28a82a788a9eb0e40ee19578ebdbabd31c4ae60a177f72",
+      "size": 746,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B31/build.py",
+      "producer": "ZSB-B31",
+      "sha256": "765fdd516f6be9af59dcb2c6e7fb1242e9493ee3e8988d962663a512df473e80",
+      "size": 12180,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B31/fixtures/cases.md",
+      "producer": "ZSB-B31",
+      "sha256": "3d9c70bffb825321abb84886c2b40831126f09b7d68ad1576b500fa1ab7eb684",
+      "size": 792,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B32/build.py",
+      "producer": "ZSB-B32",
+      "sha256": "614cea54489ae3dab27e53328e6dc1270eab12c454d34b3e16cb6fc4600a7ccd",
+      "size": 13241,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B32/fixtures/cases.md",
+      "producer": "ZSB-B32",
+      "sha256": "57a35962557970e8c10c47ac29d4fdec66c477b27f45bfc0b0ecf9a5661c6520",
+      "size": 785,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B33/build.py",
+      "producer": "ZSB-B33",
+      "sha256": "ebe472d48003011b744d8b06f3532299f0094f1086e4abdb5244532edcccab08",
+      "size": 12559,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B33/fixtures/cases.md",
+      "producer": "ZSB-B33",
+      "sha256": "87ba5c378ac0ae126ec0f44ea62f54e3a222e7d591db693b564ab1d9fe576460",
+      "size": 953,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B34/build.py",
+      "producer": "ZSB-B34",
+      "sha256": "c29858eb8ccfa889c449f829a8e6bd607146c4585c37ae48d527ec67ce4e0766",
+      "size": 10239,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B34/fixtures/cases.md",
+      "producer": "ZSB-B34",
+      "sha256": "0f103ce844b0d744f025207712638115becb4a000159b9f6c19b7e29b7c6f0be",
+      "size": 642,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B35/build.py",
+      "producer": "ZSB-B35",
+      "sha256": "43c240f9eb8b428323897a7e9dd692b407e01b93dd5e877bb08d366fc6258b39",
+      "size": 16842,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B35/fixtures/cases.md",
+      "producer": "ZSB-B35",
+      "sha256": "dfa31b364c27a6fa5f1715380063e07ae4479e4b8abd59afb31b5a4c07a18c74",
+      "size": 588,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    },
+    {
+      "path": "tools/ZSB-B36/build.py",
+      "producer": "ZSB-B36",
+      "sha256": "3dab9fde3ede75ead6cb774ba82381bf5e583c25d6cee4c7a7aa5b701981da0e",
+      "size": 12043,
+      "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+    }
+  ],
+  "generated_at": "2026-08-14T00:45:01+08:00",
+  "generated_at_basis": "source-base committer date (deterministic; wall-clock omitted)",
+  "producer": "ZSB-A12",
+  "producers": [
+    "ZSB-A01",
+    "ZSB-A02",
+    "ZSB-A03",
+    "ZSB-A04",
+    "ZSB-A05",
+    "ZSB-A06",
+    "ZSB-A07",
+    "ZSB-A08",
+    "ZSB-A09",
+    "ZSB-A10",
+    "ZSB-A11",
+    "ZSB-B01",
+    "ZSB-B02",
+    "ZSB-B03",
+    "ZSB-B06",
+    "ZSB-B08",
+    "ZSB-B09",
+    "ZSB-B10",
+    "ZSB-B11",
+    "ZSB-B12",
+    "ZSB-B13",
+    "ZSB-B14",
+    "ZSB-B21",
+    "ZSB-B22",
+    "ZSB-B23",
+    "ZSB-B24",
+    "ZSB-B25",
+    "ZSB-B26",
+    "ZSB-B27",
+    "ZSB-B28",
+    "ZSB-B29",
+    "ZSB-B30",
+    "ZSB-B31",
+    "ZSB-B32",
+    "ZSB-B33",
+    "ZSB-B34",
+    "ZSB-B35",
+    "ZSB-B36",
+    "ZSB-R05"
+  ],
+  "scope": "zcode_docs/tools/** + zcode_docs/artifacts/** at the frozen source-base commit, read from the object store; this manifest's own output excluded",
+  "source_base": "8a6fb3575231df07d2950e98530421fdea3feac6"
+}
