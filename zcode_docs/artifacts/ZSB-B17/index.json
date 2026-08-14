@@ -1,0 +1,459 @@
+{
+  "meta": {
+    "task": "ZSB-B17",
+    "source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+    "package": "cmd/xnode",
+    "source_files": [
+      {
+        "path": "cmd/xnode/bootstrap.go",
+        "blob_sha1": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+        "lines": 150
+      },
+      {
+        "path": "cmd/xnode/version.go",
+        "blob_sha1": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+        "lines": 83
+      }
+    ]
+  },
+  "dispatch": [
+    {
+      "case_literals": [
+        "version",
+        "-v",
+        "--version"
+      ],
+      "canonical": "version",
+      "aliases": [
+        "-v",
+        "--version"
+      ],
+      "handler_expr": "fmt.Fprintln(stdout, \"xnode\", xnodeVersion)",
+      "handler_kind": "expr",
+      "file": "cmd/xnode/version.go",
+      "line": 54
+    },
+    {
+      "case_literals": [
+        "help",
+        "-h",
+        "--help"
+      ],
+      "canonical": "help",
+      "aliases": [
+        "-h",
+        "--help"
+      ],
+      "handler_expr": "printUsage(stdout)",
+      "handler_kind": "expr",
+      "file": "cmd/xnode/version.go",
+      "line": 57
+    },
+    {
+      "case_literals": [
+        "detect"
+      ],
+      "canonical": "detect",
+      "aliases": [],
+      "handler_expr": "cmdDetect(args[1:])",
+      "handler_kind": "return-call",
+      "file": "cmd/xnode/version.go",
+      "line": 60
+    },
+    {
+      "case_literals": [
+        "init"
+      ],
+      "canonical": "init",
+      "aliases": [],
+      "handler_expr": "cmdInit(args[1:])",
+      "handler_kind": "return-call",
+      "file": "cmd/xnode/version.go",
+      "line": 62
+    },
+    {
+      "case_literals": [
+        "bootstrap"
+      ],
+      "canonical": "bootstrap",
+      "aliases": [],
+      "handler_expr": "cmdBootstrap(args[1:])",
+      "handler_kind": "return-call",
+      "file": "cmd/xnode/version.go",
+      "line": 64
+    },
+    {
+      "case_literals": [
+        "upgrade"
+      ],
+      "canonical": "upgrade",
+      "aliases": [],
+      "handler_expr": "cmdUpgrade(args[1:])",
+      "handler_kind": "return-call",
+      "file": "cmd/xnode/version.go",
+      "line": 66
+    }
+  ],
+  "commands": [
+    {
+      "name": "version",
+      "aliases": [
+        "-v",
+        "--version"
+      ],
+      "handler": "",
+      "dispatch_file": "cmd/xnode/version.go",
+      "dispatch_line": 54,
+      "source": "run() dispatch case"
+    },
+    {
+      "name": "help",
+      "aliases": [
+        "-h",
+        "--help"
+      ],
+      "handler": "printUsage",
+      "dispatch_file": "cmd/xnode/version.go",
+      "dispatch_line": 57,
+      "source": "run() dispatch case"
+    },
+    {
+      "name": "detect",
+      "handler": "cmdDetect",
+      "dispatch_file": "cmd/xnode/version.go",
+      "dispatch_line": 60,
+      "flagset": {
+        "name": "detect",
+        "name_kind": "literal",
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 18
+      },
+      "source": "run() dispatch case"
+    },
+    {
+      "name": "init",
+      "handler": "cmdInit",
+      "dispatch_file": "cmd/xnode/version.go",
+      "dispatch_line": 62,
+      "flagset": {
+        "name": "",
+        "name_kind": "dynamic",
+        "name_expr": "command",
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 58,
+        "runtime_names": "bootstrap|init",
+        "notes": "flagset name is a function parameter; runtime values are the cmdInitNamed call literals listed in runtime_names"
+      },
+      "flags": [
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "agent-binary",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "source xnode-agent binary to install",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 60
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "service-user",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "systemd unit User (defaults to xui)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 61
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "uds-socket",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "agent UDS path (defaults to /run/xui/agent.sock)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 62
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "dry-run",
+          "type": "bool",
+          "default": "false",
+          "usage": "write units but skip the daemon-reload (smoke)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 63
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "node-id",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "authoritative exact Node ID (required)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 64
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "state-db",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "state database path (defaults to <var>/state.db)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 65
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "root",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "layout root override (defaults to /)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 66
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "json",
+          "type": "bool",
+          "default": "false",
+          "usage": "print only the InitResult JSON",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 67
+        }
+      ],
+      "source": "run() dispatch case"
+    },
+    {
+      "name": "bootstrap",
+      "handler": "cmdBootstrap",
+      "dispatch_file": "cmd/xnode/version.go",
+      "dispatch_line": 64,
+      "flagset": {
+        "name": "",
+        "name_kind": "dynamic",
+        "name_expr": "command",
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 58,
+        "runtime_names": "bootstrap|init",
+        "notes": "flagset name is a function parameter; runtime values are the cmdInitNamed call literals listed in runtime_names"
+      },
+      "flags": [
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "agent-binary",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "source xnode-agent binary to install",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 60
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "service-user",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "systemd unit User (defaults to xui)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 61
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "uds-socket",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "agent UDS path (defaults to /run/xui/agent.sock)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 62
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "dry-run",
+          "type": "bool",
+          "default": "false",
+          "usage": "write units but skip the daemon-reload (smoke)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 63
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "node-id",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "authoritative exact Node ID (required)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 64
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "state-db",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "state database path (defaults to <var>/state.db)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 65
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "root",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "layout root override (defaults to /)",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 66
+        },
+        {
+          "flagset": "shared:bootstrap|init",
+          "name": "json",
+          "type": "bool",
+          "default": "false",
+          "usage": "print only the InitResult JSON",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 67
+        }
+      ],
+      "source": "run() dispatch case"
+    },
+    {
+      "name": "upgrade",
+      "handler": "cmdUpgrade",
+      "dispatch_file": "cmd/xnode/version.go",
+      "dispatch_line": 66,
+      "flagset": {
+        "name": "upgrade",
+        "name_kind": "literal",
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 84
+      },
+      "flags": [
+        {
+          "flagset": "upgrade",
+          "name": "agent-binary",
+          "type": "string",
+          "default": "\"\"",
+          "usage": "new xnode-agent binary to upgrade to",
+          "required": true,
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 85,
+          "notes": "runtime-required: command returns error when empty"
+        }
+      ],
+      "source": "run() dispatch case"
+    }
+  ],
+  "flagsets": [
+    {
+      "name": "detect",
+      "name_kind": "literal",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 18
+    },
+    {
+      "name": "",
+      "name_kind": "dynamic",
+      "name_expr": "command",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 58,
+      "runtime_names": "bootstrap|init",
+      "notes": "flagset name is a function parameter; runtime values are the cmdInitNamed call literals listed in runtime_names"
+    },
+    {
+      "name": "upgrade",
+      "name_kind": "literal",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 84
+    }
+  ],
+  "flags": [
+    {
+      "flagset": "shared:bootstrap|init",
+      "name": "agent-binary",
+      "type": "string",
+      "default": "\"\"",
+      "usage": "source xnode-agent binary to install",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 60
+    },
+    {
+      "flagset": "shared:bootstrap|init",
+      "name": "service-user",
+      "type": "string",
+      "default": "\"\"",
+      "usage": "systemd unit User (defaults to xui)",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 61
+    },
+    {
+      "flagset": "shared:bootstrap|init",
+      "name": "uds-socket",
+      "type": "string",
+      "default": "\"\"",
+      "usage": "agent UDS path (defaults to /run/xui/agent.sock)",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 62
+    },
+    {
+      "flagset": "shared:bootstrap|init",
+      "name": "dry-run",
+      "type": "bool",
+      "default": "false",
+      "usage": "write units but skip the daemon-reload (smoke)",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 63
+    },
+    {
+      "flagset": "shared:bootstrap|init",
+      "name": "node-id",
+      "type": "string",
+      "default": "\"\"",
+      "usage": "authoritative exact Node ID (required)",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 64
+    },
+    {
+      "flagset": "shared:bootstrap|init",
+      "name": "state-db",
+      "type": "string",
+      "default": "\"\"",
+      "usage": "state database path (defaults to <var>/state.db)",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 65
+    },
+    {
+      "flagset": "shared:bootstrap|init",
+      "name": "root",
+      "type": "string",
+      "default": "\"\"",
+      "usage": "layout root override (defaults to /)",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 66
+    },
+    {
+      "flagset": "shared:bootstrap|init",
+      "name": "json",
+      "type": "bool",
+      "default": "false",
+      "usage": "print only the InitResult JSON",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 67
+    },
+    {
+      "flagset": "upgrade",
+      "name": "agent-binary",
+      "type": "string",
+      "default": "\"\"",
+      "usage": "new xnode-agent binary to upgrade to",
+      "file": "cmd/xnode/bootstrap.go",
+      "line": 85
+    }
+  ],
+  "help": {
+    "file": "cmd/xnode/version.go",
+    "line": 74,
+    "text": "usage: xnode <command> [flags]\n\ncommands:\n  version                print the xnode version\n  detect                 detect and print the node environment (read-only)\n  init                   initialize the node and persist its exact identity\n  bootstrap              compatibility alias for init\n  upgrade                atomically upgrade the installed agent binary\n  help                   show this help"
+  },
+  "version": {
+    "var": "xnodeVersion",
+    "default": "0.0.0-dev",
+    "file": "cmd/xnode/version.go",
+    "line": 30,
+    "notes": "build-time constant overridden via -ldflags; default carries dev marker"
+  },
+  "package_doc": "Package main implements the xnode bootstrap CLI (cmd/xnode). It is the actor\nfor the N00 install/bootstrap Functions: it wires user-facing subcommands to\nthe internal/node/install package and prints structured results.\n\nCommands:\n\n\txnode version                      - print the xnode binary version\n\txnode detect                       - N00-F05: print the detected environment\n\txnode init [flags]                 - N00-F01: initialize identity/state and install\n\txnode bootstrap [flags]            - N00-F01: compatibility alias for init\n\t  -agent-binary string             - source xnode-agent binary to install\n\t  -service-user string             - systemd unit User (default \"xui\")\n\t  -uds-socket string               - agent UDS path (default /run/xui/agent.sock)\n\t  -dry-run                         - write units but skip daemon-reload (smoke)\n\txnode upgrade -agent-binary string - N00-F06: atomically upgrade the agent\n\nThe CLI deliberately depends only on the standard library and the internal\ninstall + contracts packages. It does not import any controller, agent, ipc,\nor state code."
+}
