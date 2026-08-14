@@ -30,6 +30,15 @@
 ## Outputs
 
 - Tool: `zcode_docs/tools/ZSB-B04/generate.py`
+  - Portable paths (repair of the prior host-specific worktree path): the
+    repository cwd and the artifact path are CLI arguments `--repo` and
+    `--out` whose defaults are derived from the script's own location. The
+    script lives at `<repo_root>/zcode_docs/tools/ZSB-B04/generate.py`, so the
+    default repo root is three parents up from the script and the default
+    artifact path is
+    `<repo_root>/zcode_docs/artifacts/ZSB-B04/generated_vendor_binary_inventory.tsv`.
+    No host-specific absolute path is embedded; the generator is reproducible
+    from any working directory and after worktree cleanup.
 - Artifact: `zcode_docs/artifacts/ZSB-B04/generated_vendor_binary_inventory.tsv`
   - columns: path, git_blob, size, sha256, magic, is_binary, is_vendor, is_lockfile, markers
   - artifact sha256: `07e2f7d7c81a0f94fbb309e9dc21f01792f61b51363c0c3fed65ba15d956e306`
@@ -45,15 +54,40 @@
 
 ## Minimum proof
 
-- Two consecutive runs are byte-identical (deterministic; depends only on
-  source base SHA; no timestamps / absolute paths / env data).
-- Every emitted line rstripped; no trailing whitespace.
+- Deterministic: output depends only on source base SHA `f6f51dc` (read via
+  `git ls-tree -rl` / `git cat-file`; no working-tree or HEAD dependency); no
+  timestamps, absolute paths, or env data. Every emitted line rstripped; no
+  trailing whitespace; file ends with a single newline.
+- Generator portability — fresh verification from an unrelated cwd (`/tmp`),
+  with no dependency on the original host worktree path (the prior hard-coded
+  worktree path from the review finding is absent on this host; the previous
+  generator used it as `git -C` cwd and output root and would fail there,
+  while the current generator derives both from `--repo`/`--out` and the
+  script location). `<repo>` below is the repository root passed explicitly:
+  - Run 1: `cd /tmp && python3 <repo>/zcode_docs/tools/ZSB-B04/generate.py --repo <repo> --out /tmp/zsb_b04_run1.tsv`
+    -> stdout `rows=348 binary=0 vendor=0 lockfile=2 generated_marker=0 non_authored_subset=2`;
+    `artifact_sha256=07e2f7d7c81a0f94fbb309e9dc21f01792f61b51363c0c3fed65ba15d956e306`;
+    file sha256 = `07e2f7d7c81a0f94fbb309e9dc21f01792f61b51363c0c3fed65ba15d956e306`.
+  - Run 2: same command with `--out /tmp/zsb_b04_run2.tsv`
+    -> file sha256 = `07e2f7d7c81a0f94fbb309e9dc21f01792f61b51363c0c3fed65ba15d956e306`
+    (byte-identical to run 1).
+  - Run 3 (defaults, no args): `cd /tmp && python3 <repo>/zcode_docs/tools/ZSB-B04/generate.py`
+    -> writes to the script-derived default artifact path; sha256 =
+    `07e2f7d7c81a0f94fbb309e9dc21f01792f61b51363c0c3fed65ba15d956e306`
+    (byte-identical to runs 1 and 2 and to the committed artifact).
+  - Result: `committed == run1 == run2 == default-run` =
+    `07e2f7d7c81a0f94fbb309e9dc21f01792f61b51363c0c3fed65ba15d956e306`.
 - Path allowlist: every changed path is within
   `zcode_docs/tools/ZSB-B04/**`, `zcode_docs/artifacts/ZSB-B04/**`,
-  `zcode_docs/receipts/ZSB-B04.md`.
-- `git diff --check 40728969...HEAD` is empty.
-- Sample hash check: manifest sha256 for `go.sum` ==
-  `git cat-file -p f6f51dc:go.sum | sha256sum` ==
+  `zcode_docs/receipts/ZSB-B04.md`. `git diff --name-only 63a58c61..HEAD` and
+  `git diff --name-only HEAD` both list only
+  `zcode_docs/tools/ZSB-B04/generate.py` (plus this receipt once staged).
+- `git diff --check` is empty (no whitespace errors).
+- Artifact parse: 348 data rows (non-`#` lines), each 9 tab-separated fields;
+  summary `# total=348 binary=0 text=348 vendor=0 lockfile=2 generated_marker=0`.
+- Sample hash check: manifest sha256 for `go.sum` (blob
+  `0aacdab14534f51600c6d4619ff12883706a9a44`, field 4) ==
+  `git cat-file -p 0aacdab14534f51600c6d4619ff12883706a9a44 | sha256sum` ==
   `774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076`.
 
 ## Exclusions honored
