@@ -1,0 +1,833 @@
+{
+  "meta": {
+    "task_id": "ZSB-B16",
+    "generator": "zsb-b16-gen (static Go log-call inventory)",
+    "source_base_commit": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "input": {
+      "go_file_count": 149,
+      "go_files_sha256": "4ea8044c0c13f179c61e1281542fc2b9134e7d6407eea7aa1a6e8b2f68654b33",
+      "exclusions": [
+        "none (no vendor/ at frozen base; reference_projects has no .go files)"
+      ],
+      "scope_rule": "all *.go under module root at frozen source base"
+    },
+    "detection_rules": {
+      "log_pkg_rule": "CallExpr with SelectorExpr Fun where the package identifier resolves (via file imports) to import path \"log/slog\" or \"log\"",
+      "verb_categories": "event=Info/Debug/Warn/Error/Fatal/Panic/Log[+Context]/Output and stdlib log Print*/Fatal*/Panic*; attr=String/Int/Int64/Uint64/Float64/Bool/Duration/Time/Any/Group; logger=New/Default/With/WithGroup/WithAttrs/NewTextHandler/NewJSONHandler; config=SetDefault",
+      "key_rule": "field key = first literal-string arg of an attr call; for event/With calls, alternating key/value args after the message (key positions only). Non-literal keys are marked dynamic."
+    },
+    "note": "Static AST facts only; no code execution, no secrets. Dynamic values marked dynamic. Paths are repo-relative. Method/receiver-style loggers are not present in this source."
+  },
+  "log_calls": [
+    {
+      "file": "internal/controller/app/database.go",
+      "line": 83,
+      "package": "app",
+      "test_file": false,
+      "callee": "slog.InfoContext",
+      "sel_name": "InfoContext",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "EventAppDBOpen"
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"database_path\""
+        }
+      ],
+      "arg_count": 4
+    },
+    {
+      "file": "internal/controller/app/database_test.go",
+      "line": 254,
+      "package": "app",
+      "test_file": true,
+      "callee": "slog.Default",
+      "sel_name": "Default",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 0
+    },
+    {
+      "file": "internal/controller/app/database_test.go",
+      "line": 255,
+      "package": "app",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/app/database_test.go",
+      "line": 255,
+      "package": "app",
+      "test_file": true,
+      "callee": "slog.New",
+      "sel_name": "New",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/app/database_test.go",
+      "line": 255,
+      "package": "app",
+      "test_file": true,
+      "callee": "slog.NewTextHandler",
+      "sel_name": "NewTextHandler",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/app/database_test.go",
+      "line": 256,
+      "package": "app",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/app/migrations.go",
+      "line": 31,
+      "package": "app",
+      "test_file": false,
+      "callee": "slog.InfoContext",
+      "sel_name": "InfoContext",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "EventAppDBMigrationStart"
+      },
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/app/migrations.go",
+      "line": 41,
+      "package": "app",
+      "test_file": false,
+      "callee": "slog.InfoContext",
+      "sel_name": "InfoContext",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "EventAppDBMigrationDone"
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"applied_count\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"current_version\""
+        }
+      ],
+      "arg_count": 6
+    },
+    {
+      "file": "internal/controller/app/migrations_test.go",
+      "line": 266,
+      "package": "app_test",
+      "test_file": true,
+      "callee": "slog.Default",
+      "sel_name": "Default",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 0
+    },
+    {
+      "file": "internal/controller/app/migrations_test.go",
+      "line": 267,
+      "package": "app_test",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/app/migrations_test.go",
+      "line": 267,
+      "package": "app_test",
+      "test_file": true,
+      "callee": "slog.New",
+      "sel_name": "New",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/app/migrations_test.go",
+      "line": 267,
+      "package": "app_test",
+      "test_file": true,
+      "callee": "slog.NewTextHandler",
+      "sel_name": "NewTextHandler",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/app/migrations_test.go",
+      "line": 268,
+      "package": "app_test",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/httpapi/router.go",
+      "line": 48,
+      "package": "httpapi",
+      "test_file": false,
+      "callee": "slog.Info",
+      "sel_name": "Info",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "EventRouterBuilt"
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"route_count\""
+        }
+      ],
+      "arg_count": 3
+    },
+    {
+      "file": "internal/controller/httpapi/router_test.go",
+      "line": 18,
+      "package": "httpapi",
+      "test_file": true,
+      "callee": "slog.Default",
+      "sel_name": "Default",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 0
+    },
+    {
+      "file": "internal/controller/httpapi/router_test.go",
+      "line": 19,
+      "package": "httpapi",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/httpapi/router_test.go",
+      "line": 19,
+      "package": "httpapi",
+      "test_file": true,
+      "callee": "slog.New",
+      "sel_name": "New",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/httpapi/router_test.go",
+      "line": 19,
+      "package": "httpapi",
+      "test_file": true,
+      "callee": "slog.NewTextHandler",
+      "sel_name": "NewTextHandler",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/httpapi/router_test.go",
+      "line": 20,
+      "package": "httpapi",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/nodes/create.go",
+      "line": 89,
+      "package": "nodes",
+      "test_file": false,
+      "callee": "slog.DebugContext",
+      "sel_name": "DebugContext",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "EventNodeCreate"
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"op\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"phase\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"node_id\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential_id\""
+        }
+      ],
+      "arg_count": 10
+    },
+    {
+      "file": "internal/controller/nodes/create_test.go",
+      "line": 199,
+      "package": "nodes",
+      "test_file": true,
+      "callee": "slog.Default",
+      "sel_name": "Default",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 0
+    },
+    {
+      "file": "internal/controller/nodes/create_test.go",
+      "line": 201,
+      "package": "nodes",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/nodes/create_test.go",
+      "line": 201,
+      "package": "nodes",
+      "test_file": true,
+      "callee": "slog.New",
+      "sel_name": "New",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/nodes/create_test.go",
+      "line": 201,
+      "package": "nodes",
+      "test_file": true,
+      "callee": "slog.NewTextHandler",
+      "sel_name": "NewTextHandler",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/nodes/create_test.go",
+      "line": 202,
+      "package": "nodes",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 38,
+      "package": "core",
+      "test_file": false,
+      "callee": "slog.Default",
+      "sel_name": "Default",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 0
+    },
+    {
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 42,
+      "package": "core",
+      "test_file": false,
+      "callee": "slog.String",
+      "sel_name": "String",
+      "import_path": "log/slog",
+      "category": "attr",
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"tx_id\""
+        }
+      ],
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/core/transactor.go",
+      "line": 43,
+      "package": "core",
+      "test_file": false,
+      "callee": "slog.Duration",
+      "sel_name": "Duration",
+      "import_path": "log/slog",
+      "category": "attr",
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"duration\""
+        }
+      ],
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 319,
+      "package": "core",
+      "test_file": true,
+      "callee": "slog.Default",
+      "sel_name": "Default",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 0
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 320,
+      "package": "core",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 320,
+      "package": "core",
+      "test_file": true,
+      "callee": "slog.New",
+      "sel_name": "New",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/core/transactor_test.go",
+      "line": 321,
+      "package": "core",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/credentials/delete.go",
+      "line": 89,
+      "package": "credentials",
+      "test_file": false,
+      "callee": "slog.DebugContext",
+      "sel_name": "DebugContext",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "literal",
+        "value": "\"credential repository delete\""
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"event\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"phase\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential_id\""
+        }
+      ],
+      "arg_count": 8
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 460,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.Default",
+      "sel_name": "Default",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 0
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 461,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 461,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.New",
+      "sel_name": "New",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 461,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.NewTextHandler",
+      "sel_name": "NewTextHandler",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/credentials/delete_test.go",
+      "line": 462,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/credentials/repository.go",
+      "line": 125,
+      "package": "credentials",
+      "test_file": false,
+      "callee": "slog.DebugContext",
+      "sel_name": "DebugContext",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "EventCredentialRepoCreate"
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"op\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential_id\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"kind\""
+        }
+      ],
+      "arg_count": 8
+    },
+    {
+      "file": "internal/controller/store/credentials/update.go",
+      "line": 122,
+      "package": "credentials",
+      "test_file": false,
+      "callee": "slog.DebugContext",
+      "sel_name": "DebugContext",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "literal",
+        "value": "\"credential repository update\""
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"event\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"phase\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential_id\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"kind\""
+        }
+      ],
+      "arg_count": 10
+    },
+    {
+      "file": "internal/controller/store/credentials/update_test.go",
+      "line": 225,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.Default",
+      "sel_name": "Default",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 0
+    },
+    {
+      "file": "internal/controller/store/credentials/update_test.go",
+      "line": 226,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/credentials/update_test.go",
+      "line": 226,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.New",
+      "sel_name": "New",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/credentials/update_test.go",
+      "line": 226,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.NewTextHandler",
+      "sel_name": "NewTextHandler",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 2
+    },
+    {
+      "file": "internal/controller/store/credentials/update_test.go",
+      "line": 227,
+      "package": "credentials_test",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/controller/store/nodes/repository.go",
+      "line": 158,
+      "package": "nodes",
+      "test_file": false,
+      "callee": "slog.DebugContext",
+      "sel_name": "DebugContext",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "EventNodeRepoCreate"
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"op\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"phase\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"node_id\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"credential_id\""
+        }
+      ],
+      "arg_count": 10
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 72,
+      "package": "core",
+      "test_file": false,
+      "callee": "slog.Debug",
+      "sel_name": "Debug",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "metaGetEvent"
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"op\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"key\""
+        }
+      ],
+      "arg_count": 5
+    },
+    {
+      "file": "internal/node/state/core/meta.go",
+      "line": 100,
+      "package": "core",
+      "test_file": false,
+      "callee": "slog.Debug",
+      "sel_name": "Debug",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "metaSetEvent"
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"op\""
+        },
+        {
+          "kind": "literal",
+          "value": "\"key\""
+        }
+      ],
+      "arg_count": 5
+    },
+    {
+      "file": "internal/node/state/core/state.go",
+      "line": 97,
+      "package": "core",
+      "test_file": false,
+      "callee": "slog.Info",
+      "sel_name": "Info",
+      "import_path": "log/slog",
+      "category": "event",
+      "message": {
+        "kind": "ident",
+        "value": "EventNodeDBOpen"
+      },
+      "field_keys": [
+        {
+          "kind": "literal",
+          "value": "\"path\""
+        }
+      ],
+      "arg_count": 3
+    },
+    {
+      "file": "internal/node/state/core/state_test.go",
+      "line": 112,
+      "package": "core",
+      "test_file": true,
+      "callee": "slog.Default",
+      "sel_name": "Default",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 0
+    },
+    {
+      "file": "internal/node/state/core/state_test.go",
+      "line": 113,
+      "package": "core",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/node/state/core/state_test.go",
+      "line": 113,
+      "package": "core",
+      "test_file": true,
+      "callee": "slog.New",
+      "sel_name": "New",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 1
+    },
+    {
+      "file": "internal/node/state/core/state_test.go",
+      "line": 113,
+      "package": "core",
+      "test_file": true,
+      "callee": "slog.NewTextHandler",
+      "sel_name": "NewTextHandler",
+      "import_path": "log/slog",
+      "category": "logger",
+      "arg_count": 2
+    },
+    {
+      "file": "internal/node/state/core/state_test.go",
+      "line": 114,
+      "package": "core",
+      "test_file": true,
+      "callee": "slog.SetDefault",
+      "sel_name": "SetDefault",
+      "import_path": "log/slog",
+      "category": "config",
+      "arg_count": 1
+    }
+  ],
+  "summary": {
+    "total_calls": 54,
+    "by_category": {
+      "attr": 2,
+      "config": 16,
+      "event": 12,
+      "logger": 24
+    },
+    "by_callee": {
+      "slog.Debug": 2,
+      "slog.DebugContext": 5,
+      "slog.Default": 9,
+      "slog.Duration": 1,
+      "slog.Info": 2,
+      "slog.InfoContext": 3,
+      "slog.New": 8,
+      "slog.NewTextHandler": 7,
+      "slog.SetDefault": 16,
+      "slog.String": 1
+    },
+    "event_calls": 12,
+    "field_key_literal_count": 29,
+    "field_key_dynamic_count": 0
+  }
+}
