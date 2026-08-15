@@ -1277,3 +1277,34 @@ mailbox lineage refresh。每项固定 `bb32a11...` mailbox、输入 artifact SH
 live 队列为 `zcode-claimed=0 / zcode-review=0 / zcode-ready=13 / codex-review=0`，即 #511 加
 #525–#536。任务数量和运行时间仍不是停止条件；Reserve #287/#288/#289/#291/#292 未满足原 unlock
 条件，继续锁定而不冒充 ready。
+
+## 2026-08-15 Zcode Batch H/G08 返回验收与 Batch I 最大有效库存
+
+用户再次要求当前 Supervisor 仅负责 Zcode 对接：Zcode 已返回，必须严格按既有文档、边界和规范
+完成真实验收，并在不限制任务数量的前提下最大化发布后续合格任务。执行含义仍是“全部真实有用、
+低推理、非 critical-path、非前置且路径/合同/依赖/Git 生命周期互斥的任务”，不是放宽边界、重复
+aggregate 或制造 busywork。
+
+Live GitHub 显示 `zcode-ready=0 / zcode-claimed=0 / zcode-review=0 / codex-review=13`：#511 与
+#525–#536 已由 Zcode 的 fresh Worker/不同 Checker 通过 PR #538–#550 返回。Supervisor 没有直接
+接受 Checker PASS，而是为 13 个 exact heads 建立隔离 worktree，逐项核对 Issue frozen base、PR
+base/head、允许路径与 `git diff --check`，执行 negative provenance gate、完整 source-check、两次
+fresh 隔离重算，并将两次输出互比及与 committed artifacts 逐文件比较。13 项全部通过；H06 的
+0 个 exact-identity test→production-callable link 与 G08 的 1420 条 line-drift 均按冻结合同保留，
+不是 finding。G08 从较早 `ca797b8...` 分叉但目标 mailbox 已前进，验收按 frozen merge-base 与
+GitHub 三方 PR diff 进行，没有把二方差异误判为额外路径修改。
+
+PR #538–#550 随后顺序合入，mailbox 前进到
+`4c1132bbde7e53c1d1a878986e899f23442e7c33`；对应 Issue 全部按 completed 关闭，13 条远端任务
+branch 由 repository auto-delete 回收。Supervisor 重新核对 Reserve #287/#288/#289/#291/#292：
+accepted main 尚未出现新 Reference ID、稳定且无人等待的 DTO corpus、PM16 asset brief、已接受
+compiler 或 formatter，因此继续锁定，不为数量伪装成 ready。
+
+基于新接受的 H/G08 immutable artifacts，Batch I 控制 Issue #551 冻结当前全部 6 个新合格任务：
+#552 ZSB-I01 Go callable evidence dossier、#553 ZSB-I02 Go type/construction dossier、#554
+ZSB-I03 Web symbol dossier、#556 ZSB-I04 repository-path evidence dossier、#555 ZSB-I05 当前
+accepted mailbox lineage refresh、#557 ZSB-I06 离线 docs/Function evidence browser。每项固定
+source `64499dfa...`、mailbox `4c1132bb...`、输入 artifact SHA-256、独占 allowlist、输出合同、
+fresh 双运行/negative gate/独立 Checker 与 no-output-on-failure 停止条件；I 任务不互相消费，也不
+gating Codex。live 队列为 `zcode-claimed=0 / zcode-review=0 / zcode-ready=6 / codex-review=0`；
+任务数量和运行时间仍不是停止条件。

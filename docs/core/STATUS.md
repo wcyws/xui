@@ -8,21 +8,22 @@
 - **双线职责快照（2026-08-14）**：Codex 产品主线继续由另一位 Supervisor 管理，其历史段落中的
   “不管 Zcode”只约束该 Codex 会话；本线 Supervisor 只负责 Zcode 治理、mailbox、文档/Issue一致性，
   不介入 Codex PM/Worker、产品实现或主线裁决。两线通过 GitHub mailbox 异步交接，互不 gating。
-- **ZCODE BATCH H READY（2026-08-15）**：Zcode 已返回并把 6 个 Batch F 返修项与 9 个 Batch G
-  新任务送入 `codex-review`，另将 #511 因冻结 SHA-256 单字符笔误保留为未 claim blocker。
-  Supervisor 未按回执口头接受，而是逐项核对 frozen Issue、exact PR base/head、allowlist、
-  `git diff --check`、provenance/negative gate 与 fresh 双运行 byte identity；15 项全部通过并经 PR
-  #490/#491/#495–#498/#515–#523 合入
-  `zcode/docs-mirror=bb32a11bc4c29a29c67a3d7b8e388519db60f804`，对应 Issue 已关闭，任务远端
-  branch 由 GitHub auto-delete 回收。#511 已按 mailbox 真实 blob 修正
-  `ZSB-B34/manifest.json` hash 并重新写为 `state=ready`。
-  Batch H #524 随后冻结当前全部 12 个新合格 cross-navigation sidecar #525–#536：6 个 Go
-  declaration/signature/construction/error/constant/interface/test 导航，3 个 Web call/async/props 导航，
-  2 个 repository provenance 导航与 1 个 accepted-lineage refresh；每项只消费
-  `bb32a11...` 已接受输入、拥有独占 allowlist、互不消费且不 gating Codex。live 队列为
-  `zcode-claimed=0 / zcode-review=0 / zcode-ready=13 / codex-review=0`（#511 + #525–#536）。
-  任务数量无上限，但 schema/migration/composition、共享 contract、production provider/consumer
-  前置、架构/ownership 裁决、critical path、产品推理、重复 aggregate 和 busywork 禁区均未放宽。
+- **ZCODE BATCH I READY（2026-08-15）**：Zcode 已清空 Batch H 与回补 G08，将 #511、#525–#536
+  共 13 项通过 PR #538–#550 送入 `codex-review`。Supervisor 对每个 fixed head 独立核对 frozen
+  base/input hashes、PR base/head、allowlist、`git diff --check`、negative provenance gate、完整
+  source-check、两次隔离重算 byte identity 与 committed artifact equality；13 项全部通过并顺序合入
+  `zcode/docs-mirror=4c1132bbde7e53c1d1a878986e899f23442e7c33`，Issue 已关闭，远端任务 branch
+  由 GitHub auto-delete 回收。G08 按其冻结 merge-base `ca797b8...` 做三方验收，没有把 mailbox
+  前进造成的二方差异误判为路径污染。
+  Batch I #551 已冻结当前全部 6 个新合格 sidecar #552–#557：Go callable dossier、Go
+  type/construction dossier、Web symbol dossier、repository-path evidence dossier、当前 mailbox lineage
+  refresh 与离线 docs/Function evidence browser。每项只消费 `4c1132bb...` 已接受 immutable
+  artifacts、拥有独占 allowlist、互不消费且不 gating Codex；live 队列为
+  `zcode-claimed=0 / zcode-review=0 / zcode-ready=6 / codex-review=0`。
+  Reserve #287/#288/#289/#291/#292 的 Reference、DTO、asset brief、compiler、formatter 解锁条件仍未
+  满足。库存没有数量上限，但 schema/migration/composition、共享 contract、production
+  provider/consumer 前置、架构/ownership 裁决、critical path、产品推理、重复 aggregate 和 busywork
+  禁区均未放宽。
 - **NEW SUPERVISOR LIVE GATE（2026-08-13）**：当前正式 Supervisor Session
   `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` 已完成 fresh/live gate并判定 GREEN；使用当前 Linux 用户
   `wcyws` 自己的 HOME/CODEX_HOME/Codex/GitHub/token 状态与 full access。fresh fetch 后主 worktree
