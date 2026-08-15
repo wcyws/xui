@@ -165,15 +165,18 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
 - 当前会话是独立的 Zcode-only Supervisor；历史“先不管 Zcode”只约束另一条 Codex 产品主线，不能
   用来冻结本线。用户于 2026-08-14 再次要求：Zcode 返回后先真实验收，再把全部合格任务给满，任务
   数量不设上限，但上述 sidecar 红线一项也不能放宽。
-- 最新 live handoff 以 Batch #503 为准：Batch F 返回的 16 项经 Supervisor fixed-head
-  Standards/Spec 与 fresh artifact 复现后，10 项 #450/#453/#474/#475/#476/#477/#478/#482/#486/#487
-  已合入 mailbox `ca797b86661a501ec52a2206d69280186d3ec42c`；6 项 #479/#480/#481/#483/#484/#485
-  因 provenance、receipt 一致性、并发临时目录或直接复现路径问题，保留原 Issue/PR/branch/head 并
-  退回 `zcode-review/finding`。Batch G 已发布当前全部 10 个新合格任务 #504–#513，每项固定 accepted
-  artifact SHA-256、独占路径和独立 Git 生命周期，不互相依赖。当前 source base 为
-  `64499dfa7abd49c73d9ecd6303c161071d4614cb`；`zcode-claimed=0`、`zcode-review=6`、
-  `zcode-ready=10`、`codex-review=0`。Zcode 必须先修复六个 review finding，再清空全部 ready。
-  #287/#288/#289/#291/#292 仍是未解锁 Reserve。以后必须重新执行 live 查询，不把本快照当常量。
+- 最新 live handoff 以 Batch #524 为准：Zcode 返回的 15 项 #479/#480/#481/#483/#484/#485 与
+  #504/#505/#506/#507/#508/#509/#510/#512/#513 均经 Supervisor fixed-head、allowlist、
+  provenance/negative gate、`git diff --check` 和 fresh 双运行 byte-identity 验收后，通过 PR
+  #490/#491/#495–#498/#515–#523 合入 mailbox
+  `bb32a11bc4c29a29c67a3d7b8e388519db60f804`；Issue 已关闭且远端任务 branch 已回收。
+  #511 的 `ZSB-B34/manifest.json` 冻结 hash 单字符笔误已按真实 mailbox blob 修正并重新 ready。
+  Batch H #524 已发布当前全部 12 个新合格任务 #525–#536，全部只消费已接受 immutable artifacts、
+  拥有独占路径并互不依赖。当前 source base 为
+  `64499dfa7abd49c73d9ecd6303c161071d4614cb`；live 队列为 `zcode-claimed=0`、
+  `zcode-review=0`、`zcode-ready=13`（#511 + #525–#536）、`codex-review=0`。Zcode 应清空全部
+  ready；任务多和运行时间长不是停止条件。#287/#288/#289/#291/#292 仍是未解锁 Reserve。以后
+  必须重新执行 live 查询，不把本快照当常量。
 - 历史 Batch #272 曾发布 #273–#285 共13项和 Reserve #286–#292共7项；这些数量不得当作当前
   队列。2026-08-14 live快照为0个`zcode-ready`、#285一个`zcode-review`外部集成blocker，其余交付
   多数在`codex-review`等待Codex；以后每次都以两条live查询为准。Zcode离线时runtime unverified。
