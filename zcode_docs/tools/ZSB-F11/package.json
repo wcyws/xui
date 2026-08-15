@@ -1,0 +1,17 @@
+{
+  "name": "zsb-f11-ts-async-timer-surface-index",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZSB-F11 sidecar analyzer: TypeScript async callables, await expressions, Promise constructor/combinator sites and browser timer sites under web/src, resolved by TypeScript TypeChecker symbol identity with local-lookalike exclusion (no text matching). Dependencies are NEVER installed here; run.sh installs the frozen lockfile deps into an external temp dir.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "analyze": "node analyze.mjs",
+    "scan": "node scan-syntax.mjs"
+  },
+  "dependencies": {
+    "typescript": "5.6.3"
+  }
+}

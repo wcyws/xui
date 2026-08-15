@@ -1,0 +1,726 @@
+{
+  "async_callables": [
+    {
+      "argument_of": null,
+      "assigned_to": null,
+      "await_count": 1,
+      "column": 3,
+      "declared_return_type": "Promise<Result<DashboardSummary>>",
+      "enclosing": {
+        "kind": "class",
+        "name": "MockApiClient",
+        "qualified": "MockApiClient"
+      },
+      "key": "src/api/mockApiClient.ts:145:3:method",
+      "kind": "async_method",
+      "line": 145,
+      "module": "src/api/mockApiClient.ts",
+      "name": "getDashboardSummary"
+    },
+    {
+      "argument_of": null,
+      "assigned_to": null,
+      "await_count": 1,
+      "column": 3,
+      "declared_return_type": "Promise<Result<NodeSummary[]>>",
+      "enclosing": {
+        "kind": "class",
+        "name": "MockApiClient",
+        "qualified": "MockApiClient"
+      },
+      "key": "src/api/mockApiClient.ts:158:3:method",
+      "kind": "async_method",
+      "line": 158,
+      "module": "src/api/mockApiClient.ts",
+      "name": "listNodes"
+    },
+    {
+      "argument_of": null,
+      "assigned_to": null,
+      "await_count": 1,
+      "column": 3,
+      "declared_return_type": "Promise<Result<NodeDetail>>",
+      "enclosing": {
+        "kind": "class",
+        "name": "MockApiClient",
+        "qualified": "MockApiClient"
+      },
+      "key": "src/api/mockApiClient.ts:163:3:method",
+      "kind": "async_method",
+      "line": 163,
+      "module": "src/api/mockApiClient.ts",
+      "name": "getNode"
+    },
+    {
+      "argument_of": null,
+      "assigned_to": null,
+      "await_count": 1,
+      "column": 3,
+      "declared_return_type": "Promise<Result<XrayConfigSnapshot>>",
+      "enclosing": {
+        "kind": "class",
+        "name": "MockApiClient",
+        "qualified": "MockApiClient"
+      },
+      "key": "src/api/mockApiClient.ts:170:3:method",
+      "kind": "async_method",
+      "line": 170,
+      "module": "src/api/mockApiClient.ts",
+      "name": "getXrayConfig"
+    },
+    {
+      "argument_of": null,
+      "assigned_to": null,
+      "await_count": 1,
+      "column": 3,
+      "declared_return_type": "Promise<Result<Task[]>>",
+      "enclosing": {
+        "kind": "class",
+        "name": "MockApiClient",
+        "qualified": "MockApiClient"
+      },
+      "key": "src/api/mockApiClient.ts:177:3:method",
+      "kind": "async_method",
+      "line": 177,
+      "module": "src/api/mockApiClient.ts",
+      "name": "listTasks"
+    },
+    {
+      "argument_of": null,
+      "assigned_to": null,
+      "await_count": 1,
+      "column": 3,
+      "declared_return_type": "Promise<Result<Task>>",
+      "enclosing": {
+        "kind": "class",
+        "name": "MockApiClient",
+        "qualified": "MockApiClient"
+      },
+      "key": "src/api/mockApiClient.ts:182:3:method",
+      "kind": "async_method",
+      "line": 182,
+      "module": "src/api/mockApiClient.ts",
+      "name": "getTask"
+    },
+    {
+      "argument_of": null,
+      "assigned_to": null,
+      "await_count": 1,
+      "column": 3,
+      "declared_return_type": "Promise<void>",
+      "enclosing": {
+        "kind": "class",
+        "name": "MockApiClient",
+        "qualified": "MockApiClient"
+      },
+      "key": "src/api/mockApiClient.ts:246:3:method",
+      "kind": "async_method",
+      "line": 246,
+      "module": "src/api/mockApiClient.ts",
+      "name": "runScript"
+    },
+    {
+      "argument_of": "useAsync",
+      "assigned_to": null,
+      "await_count": 0,
+      "column": 5,
+      "declared_return_type": null,
+      "enclosing": {
+        "kind": "function",
+        "name": "useNode",
+        "qualified": "useNode"
+      },
+      "key": "src/hooks/useApiData.ts:30:5:arrow",
+      "kind": "async_arrow",
+      "line": 30,
+      "module": "src/hooks/useApiData.ts",
+      "name": null
+    },
+    {
+      "argument_of": "useAsync",
+      "assigned_to": null,
+      "await_count": 0,
+      "column": 5,
+      "declared_return_type": null,
+      "enclosing": {
+        "kind": "function",
+        "name": "useXrayConfig",
+        "qualified": "useXrayConfig"
+      },
+      "key": "src/hooks/useApiData.ts:44:5:arrow",
+      "kind": "async_arrow",
+      "line": 44,
+      "module": "src/hooks/useApiData.ts",
+      "name": null
+    }
+  ],
+  "awaits": [
+    {
+      "column": 5,
+      "enclosing": {
+        "kind": "method",
+        "name": "getDashboardSummary",
+        "qualified": "MockApiClient.getDashboardSummary"
+      },
+      "expression_kind": "CallExpression",
+      "expression_text": "delay(READ_LATENCY_MS)",
+      "key": "src/api/mockApiClient.ts:146:5",
+      "line": 146,
+      "module": "src/api/mockApiClient.ts"
+    },
+    {
+      "column": 5,
+      "enclosing": {
+        "kind": "method",
+        "name": "listNodes",
+        "qualified": "MockApiClient.listNodes"
+      },
+      "expression_kind": "CallExpression",
+      "expression_text": "delay(READ_LATENCY_MS)",
+      "key": "src/api/mockApiClient.ts:159:5",
+      "line": 159,
+      "module": "src/api/mockApiClient.ts"
+    },
+    {
+      "column": 5,
+      "enclosing": {
+        "kind": "method",
+        "name": "getNode",
+        "qualified": "MockApiClient.getNode"
+      },
+      "expression_kind": "CallExpression",
+      "expression_text": "delay(READ_LATENCY_MS)",
+      "key": "src/api/mockApiClient.ts:164:5",
+      "line": 164,
+      "module": "src/api/mockApiClient.ts"
+    },
+    {
+      "column": 5,
+      "enclosing": {
+        "kind": "method",
+        "name": "getXrayConfig",
+        "qualified": "MockApiClient.getXrayConfig"
+      },
+      "expression_kind": "CallExpression",
+      "expression_text": "delay(READ_LATENCY_MS)",
+      "key": "src/api/mockApiClient.ts:171:5",
+      "line": 171,
+      "module": "src/api/mockApiClient.ts"
+    },
+    {
+      "column": 5,
+      "enclosing": {
+        "kind": "method",
+        "name": "listTasks",
+        "qualified": "MockApiClient.listTasks"
+      },
+      "expression_kind": "CallExpression",
+      "expression_text": "delay(READ_LATENCY_MS)",
+      "key": "src/api/mockApiClient.ts:178:5",
+      "line": 178,
+      "module": "src/api/mockApiClient.ts"
+    },
+    {
+      "column": 5,
+      "enclosing": {
+        "kind": "method",
+        "name": "getTask",
+        "qualified": "MockApiClient.getTask"
+      },
+      "expression_kind": "CallExpression",
+      "expression_text": "delay(READ_LATENCY_MS)",
+      "key": "src/api/mockApiClient.ts:183:5",
+      "line": 183,
+      "module": "src/api/mockApiClient.ts"
+    },
+    {
+      "column": 7,
+      "enclosing": {
+        "kind": "method",
+        "name": "runScript",
+        "qualified": "MockApiClient.runScript"
+      },
+      "expression_kind": "CallExpression",
+      "expression_text": "delay(1500)",
+      "key": "src/api/mockApiClient.ts:254:7",
+      "line": 254,
+      "module": "src/api/mockApiClient.ts"
+    }
+  ],
+  "diagnostics": [],
+  "local_lookalike_declarations": [],
+  "lookalike_exclusions": [],
+  "meta": {
+    "classification_model": "timer delay (setTimeout/setInterval argument index 1) and clear-handle (clearTimeout/clearInterval argument index 0): \"literal\" only for a plain NumericLiteral argument (value recorded), \"dynamic\" for any other expression (kind + verbatim text recorded), \"missing\" when the argument is absent. Awaited/promised expressions recorded verbatim. No leak, ordering, retry, timeout-suitability or performance inference.",
+    "counts": {
+      "async_callables": 9,
+      "async_callables_by_kind": {
+        "async_arrow": 2,
+        "async_constructor": 0,
+        "async_function": 0,
+        "async_function_expression": 0,
+        "async_get_accessor": 0,
+        "async_method": 7,
+        "async_method_signature": 0,
+        "async_set_accessor": 0
+      },
+      "await_expressions": 7,
+      "diagnostics": 0,
+      "local_lookalike_declarations": 0,
+      "lookalike_exclusions": 0,
+      "promise_ops": 1,
+      "promise_ops_by_kind": {
+        "all": 0,
+        "allSettled": 0,
+        "any": 0,
+        "new": 1,
+        "race": 0,
+        "reject": 0,
+        "resolve": 0
+      },
+      "promise_type_references": 14,
+      "timer_delay_classification": {
+        "dynamic": 1,
+        "literal": 0,
+        "missing": 0
+      },
+      "timer_handle_classification": {
+        "dynamic": 0,
+        "literal": 0,
+        "missing": 0
+      },
+      "timers": 1,
+      "timers_by_kind": {
+        "clearInterval": 0,
+        "clearTimeout": 0,
+        "setInterval": 0,
+        "setTimeout": 1
+      },
+      "unresolved_identity_sites": 0
+    },
+    "identity_model": "TypeChecker symbol identity: getSymbolAtLocation -> alias chain -> canonical declaration; a site is GLOBAL/browser only when the canonical declaration lives in a TypeScript default library file; declarations under web/src (local lookalikes) and other external declarations are excluded and recorded in lookalike_exclusions.",
+    "input_counts": {
+      "package_json": 2,
+      "src_ts": 11,
+      "src_tsx": 14,
+      "total_inputs": 30,
+      "tsconfig_json": 3
+    },
+    "input_files": [
+      {
+        "path": "package-lock.json",
+        "sha256": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88"
+      },
+      {
+        "path": "package.json",
+        "sha256": "fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6"
+      },
+      {
+        "path": "src/App.tsx",
+        "sha256": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a"
+      },
+      {
+        "path": "src/AppShell.tsx",
+        "sha256": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af"
+      },
+      {
+        "path": "src/api/ApiClient.ts",
+        "sha256": "8fba3381549d0c9d08e7c61cec4d91079da889ffaf56272ff2e26827d2a2efe2"
+      },
+      {
+        "path": "src/api/context.tsx",
+        "sha256": "dc7828bac8436e1cc5908616f0075053e0d6923812f55bda407b710cae0a8d8c"
+      },
+      {
+        "path": "src/api/errors.ts",
+        "sha256": "0c5a4ff7036683e412a80f8294962748e8102263ec9488fcbe28944878a3578e"
+      },
+      {
+        "path": "src/api/index.ts",
+        "sha256": "59a2462f4de983af094f17f0554d74a97989ff9bab413cc0e1db986d1abe6f45"
+      },
+      {
+        "path": "src/api/mockApiClient.ts",
+        "sha256": "cc74e76e4dd552101127f7a882231e8c970db870338111a2a46349f3193b7c96"
+      },
+      {
+        "path": "src/api/mockData.ts",
+        "sha256": "60ba2ea56af3adfa13683c1644d11ec00c65bd287d6232aa4f8c869110998c91"
+      },
+      {
+        "path": "src/api/types.ts",
+        "sha256": "d475a0e747f5c6e3f199d7550158e2687f87ac559209bc0bf0e874f33e5ee830"
+      },
+      {
+        "path": "src/components/Common.tsx",
+        "sha256": "6d55c6f46e8032aa549ac3e06b49cc2c1269aa5a45b5b4504a04e8bfb503b7e1"
+      },
+      {
+        "path": "src/components/Errors.tsx",
+        "sha256": "2b1df91cbcd6a944e1f7ae4ea5c7f30b712b4b805758fadd2f47e247c3823db8"
+      },
+      {
+        "path": "src/components/Logs.tsx",
+        "sha256": "587c3475dc7c8f7be132da8ab38a4490b1af684322d85a24354205269c0611c4"
+      },
+      {
+        "path": "src/components/TaskCard.tsx",
+        "sha256": "7c80a8715c9677e3275c9f9cb22b2e61c07842615953edb1ab2bf4fca9c2ed71"
+      },
+      {
+        "path": "src/components/TaskPhases.tsx",
+        "sha256": "7602e5b1041998bbc0aa1d4e4b1444d623b2b7bada445396d4c0fe40552c6d02"
+      },
+      {
+        "path": "src/components/index.ts",
+        "sha256": "7a1f2421ab47d1915bab1c941728bd36595cc8fae65ac6f75dd6a50987490297"
+      },
+      {
+        "path": "src/hooks/useApiData.ts",
+        "sha256": "61a6c81dd13d1178b75f070b8e97dd9789714ab4a68130c3c1035ab23fc2c742"
+      },
+      {
+        "path": "src/hooks/useAsync.ts",
+        "sha256": "8736c64aec0000fca165e5b916a989fdd1e26f4ed2e7d85294be99672c4ee86f"
+      },
+      {
+        "path": "src/hooks/useWatchTask.ts",
+        "sha256": "4c9f131c14d12ed4c9f04e3bd03a9afc63884b2ee8a7bb8dc2bb65fb94934ac4"
+      },
+      {
+        "path": "src/main.tsx",
+        "sha256": "740033ebc1d9ef2ff958a2c0cfdb314b824020526e243c8e8b021e344c907c7d"
+      },
+      {
+        "path": "src/pages/DashboardPage.tsx",
+        "sha256": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199"
+      },
+      {
+        "path": "src/pages/NodesPage.tsx",
+        "sha256": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab"
+      },
+      {
+        "path": "src/pages/NotFoundPage.tsx",
+        "sha256": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042"
+      },
+      {
+        "path": "src/pages/PlaceholderPage.tsx",
+        "sha256": "827923128241356e2e77f8721f42baf67003dcad0d94a79405cde810e5aecf9a"
+      },
+      {
+        "path": "src/pages/XrayPage.tsx",
+        "sha256": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad"
+      },
+      {
+        "path": "src/pages/index.ts",
+        "sha256": "3880e045f742e7807393a4da30d2b090f709e04fc2d97ddb452f3681ddfc61bb"
+      },
+      {
+        "path": "tsconfig.app.json",
+        "sha256": "acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16"
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+      },
+      {
+        "path": "tsconfig.node.json",
+        "sha256": "4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d"
+      }
+    ],
+    "input_sha256": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+    "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+    "program_web_src_files": 25,
+    "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "task_id": "ZSB-F11",
+    "tsconfig_used": "web/tsconfig.app.json",
+    "typescript_version": "5.6.3"
+  },
+  "promise_ops": [
+    {
+      "argument_count": 1,
+      "column": 31,
+      "enclosing": {
+        "kind": "arrow",
+        "name": "delay",
+        "qualified": "delay"
+      },
+      "key": "src/api/mockApiClient.ts:39:31:new",
+      "kind": "new",
+      "line": 39,
+      "module": "src/api/mockApiClient.ts",
+      "name": "Promise",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "void"
+      ]
+    }
+  ],
+  "promise_type_references": [
+    {
+      "column": 26,
+      "enclosing": {
+        "kind": "method_signature",
+        "name": "getDashboardSummary",
+        "qualified": "ApiClient.getDashboardSummary"
+      },
+      "key": "src/api/ApiClient.ts:38:26",
+      "line": 38,
+      "module": "src/api/ApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<DashboardSummary>"
+      ],
+      "verbatim": "Promise<Result<DashboardSummary>>"
+    },
+    {
+      "column": 16,
+      "enclosing": {
+        "kind": "method_signature",
+        "name": "listNodes",
+        "qualified": "ApiClient.listNodes"
+      },
+      "key": "src/api/ApiClient.ts:41:16",
+      "line": 41,
+      "module": "src/api/ApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<NodeSummary[]>"
+      ],
+      "verbatim": "Promise<Result<NodeSummary[]>>"
+    },
+    {
+      "column": 24,
+      "enclosing": {
+        "kind": "method_signature",
+        "name": "getNode",
+        "qualified": "ApiClient.getNode"
+      },
+      "key": "src/api/ApiClient.ts:42:24",
+      "line": 42,
+      "module": "src/api/ApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<NodeDetail>"
+      ],
+      "verbatim": "Promise<Result<NodeDetail>>"
+    },
+    {
+      "column": 34,
+      "enclosing": {
+        "kind": "method_signature",
+        "name": "getXrayConfig",
+        "qualified": "ApiClient.getXrayConfig"
+      },
+      "key": "src/api/ApiClient.ts:43:34",
+      "line": 43,
+      "module": "src/api/ApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<XrayConfigSnapshot>"
+      ],
+      "verbatim": "Promise<Result<XrayConfigSnapshot>>"
+    },
+    {
+      "column": 16,
+      "enclosing": {
+        "kind": "method_signature",
+        "name": "listTasks",
+        "qualified": "ApiClient.listTasks"
+      },
+      "key": "src/api/ApiClient.ts:46:16",
+      "line": 46,
+      "module": "src/api/ApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<Task[]>"
+      ],
+      "verbatim": "Promise<Result<Task[]>>"
+    },
+    {
+      "column": 24,
+      "enclosing": {
+        "kind": "method_signature",
+        "name": "getTask",
+        "qualified": "ApiClient.getTask"
+      },
+      "key": "src/api/ApiClient.ts:47:24",
+      "line": 47,
+      "module": "src/api/ApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<Task>"
+      ],
+      "verbatim": "Promise<Result<Task>>"
+    },
+    {
+      "column": 32,
+      "enclosing": {
+        "kind": "method",
+        "name": "getDashboardSummary",
+        "qualified": "MockApiClient.getDashboardSummary"
+      },
+      "key": "src/api/mockApiClient.ts:145:32",
+      "line": 145,
+      "module": "src/api/mockApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<DashboardSummary>"
+      ],
+      "verbatim": "Promise<Result<DashboardSummary>>"
+    },
+    {
+      "column": 22,
+      "enclosing": {
+        "kind": "method",
+        "name": "listNodes",
+        "qualified": "MockApiClient.listNodes"
+      },
+      "key": "src/api/mockApiClient.ts:158:22",
+      "line": 158,
+      "module": "src/api/mockApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<NodeSummary[]>"
+      ],
+      "verbatim": "Promise<Result<NodeSummary[]>>"
+    },
+    {
+      "column": 30,
+      "enclosing": {
+        "kind": "method",
+        "name": "getNode",
+        "qualified": "MockApiClient.getNode"
+      },
+      "key": "src/api/mockApiClient.ts:163:30",
+      "line": 163,
+      "module": "src/api/mockApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<NodeDetail>"
+      ],
+      "verbatim": "Promise<Result<NodeDetail>>"
+    },
+    {
+      "column": 40,
+      "enclosing": {
+        "kind": "method",
+        "name": "getXrayConfig",
+        "qualified": "MockApiClient.getXrayConfig"
+      },
+      "key": "src/api/mockApiClient.ts:170:40",
+      "line": 170,
+      "module": "src/api/mockApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<XrayConfigSnapshot>"
+      ],
+      "verbatim": "Promise<Result<XrayConfigSnapshot>>"
+    },
+    {
+      "column": 22,
+      "enclosing": {
+        "kind": "method",
+        "name": "listTasks",
+        "qualified": "MockApiClient.listTasks"
+      },
+      "key": "src/api/mockApiClient.ts:177:22",
+      "line": 177,
+      "module": "src/api/mockApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<Task[]>"
+      ],
+      "verbatim": "Promise<Result<Task[]>>"
+    },
+    {
+      "column": 30,
+      "enclosing": {
+        "kind": "method",
+        "name": "getTask",
+        "qualified": "MockApiClient.getTask"
+      },
+      "key": "src/api/mockApiClient.ts:182:30",
+      "line": 182,
+      "module": "src/api/mockApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<Task>"
+      ],
+      "verbatim": "Promise<Result<Task>>"
+    },
+    {
+      "column": 40,
+      "enclosing": {
+        "kind": "method",
+        "name": "runScript",
+        "qualified": "MockApiClient.runScript"
+      },
+      "key": "src/api/mockApiClient.ts:246:40",
+      "line": 246,
+      "module": "src/api/mockApiClient.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "void"
+      ],
+      "verbatim": "Promise<void>"
+    },
+    {
+      "column": 54,
+      "enclosing": {
+        "kind": "module",
+        "name": "src/hooks/useAsync.ts",
+        "qualified": "src/hooks/useAsync.ts"
+      },
+      "key": "src/hooks/useAsync.ts:17:54",
+      "line": 17,
+      "module": "src/hooks/useAsync.ts",
+      "resolved_identity": true,
+      "resolved_to": "lib.es5.d.ts::Promise",
+      "type_arguments": [
+        "Result<T>"
+      ],
+      "verbatim": "Promise<Result<T>>"
+    }
+  ],
+  "timers": [
+    {
+      "argument_count": 2,
+      "column": 62,
+      "delay": {
+        "classification": "dynamic",
+        "expression_kind": "Identifier",
+        "expression_text": "ms",
+        "value": null
+      },
+      "enclosing": {
+        "kind": "arrow",
+        "name": "delay",
+        "qualified": "delay"
+      },
+      "handle": null,
+      "key": "src/api/mockApiClient.ts:39:62:setTimeout",
+      "kind": "setTimeout",
+      "line": 39,
+      "module": "src/api/mockApiClient.ts",
+      "receiver": "global",
+      "resolved_identity": true,
+      "resolved_to": "lib.dom.d.ts::setTimeout"
+    }
+  ],
+  "unresolved_facts": []
+}
