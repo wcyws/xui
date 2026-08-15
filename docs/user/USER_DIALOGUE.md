@@ -1214,3 +1214,31 @@ Supervisor 再次按“全部合格任务给满、没有数量上限但不得放
 artifact 的 Go 导航 bundle；每项 task-owned allowlist 与 Git 生命周期互斥，均非 Codex 主线前置。
 live 队列为 `zcode-claimed=0 / zcode-review=2 / zcode-ready=14 / codex-review=0`，Zcode 下一批必须先
 返修 #450/#453，再清空 #474–#487；任务多和运行时间长仍不是停止条件。
+
+## 2026-08-15 Zcode 返回验收、原路退回与 Batch G 最大有效库存
+
+用户要求继续，并重申当前 Supervisor 仅负责 Zcode 对接：先理清职责、用户需求和项目进度，再严格
+按既有文档、边界和规范处理已经返回的 Zcode；安排后续任务时应最大化所有真实合格工作，不限制任务
+数量。本要求不授权介入另一条 Codex 产品主线，也不允许为数量制造 busywork 或放宽任何 sidecar 红线。
+
+执行事实：Supervisor 对 Batch F 16 个返回项逐项核对 frozen Issue、exact PR head/base、允许路径、
+deterministic provenance、fresh rebuild 与 Standards/Spec。10 项
+#450/#453/#474/#475/#476/#477/#478/#482/#486/#487 已接受并合入
+`zcode/docs-mirror=ca797b86661a501ec52a2206d69280186d3ec42c`，关闭 Issue 并删除远端任务 branch。
+其中 ZSB-F04 额外使用真实 Chrome/Playwright 从 `file:` 页面验证 835 个 declaration、300 条首屏渲染、
+Go/TS/interface 查询、本地请求边界和零 console error，未用 Zcode 的 DOM shim 回执替代浏览器证据。
+
+其余 6 项没有另建修复 Issue 或分支，而是在原路径退回 `zcode-review/finding`：#479/#480/#481
+缺 exact frozen mailbox base 的 deterministic provenance；#483 receipt 的 setState 数与 artifact/fresh
+rebuild 不一致；#484 使用固定全局临时目录并递归清理，不能满足高并发隔离；#485 文档承诺的直接
+checkout proof 路径不能稳定复现。下一次 Zcode 必须先用新的 Worker 修复这些原分支，再由不同的新
+Checker 复核。
+
+Supervisor 随后重新盘点所有 accepted immutable artifacts，发布 Batch G 控制 Issue #503 与当前全部
+10 个合格 sidecar #504–#513（ZSB-G01–G10）：Go declaration、constant、interface consistency、test
+lifecycle、callable runtime facets、accepted lineage，及 Web、documentation/Function evidence、
+repository provenance、executable/npm/CLI 四类导航 bundle。每项冻结 exact source/mailbox commit、
+输入 artifact SHA-256、独占 allowlist、输出合同、fresh 双运行证明、停止条件和永久禁区；G 任务之间
+不互相消费。live 队列为 `zcode-claimed=0 / zcode-review=6 / zcode-ready=10 / codex-review=0`。
+Reserve #287/#288/#289/#291/#292 仍因原 unlock 条件未满足而锁定。固定顺序继续是 claimed recovery
+→全部 review→全部 ready；时间和任务数量不是停止条件。
