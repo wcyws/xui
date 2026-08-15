@@ -57,18 +57,23 @@ error-contract, correctness, or quality judgments.
 
 ## Provenance gate
 
-`-source-commit` is **mandatory**. Before any analysis the generator verifies:
+`-source-commit` and `-mailbox-commit` are **mandatory**. Before any analysis
+the generator verifies:
 
 1. `git -C <source> rev-parse --is-inside-work-tree` == `true`;
 2. `git -C <source> rev-parse HEAD` exactly equals `-source-commit`;
-3. `git -C <source> status --porcelain` is empty.
+3. `git -C <source> status --porcelain` is empty;
+4. `git -C <source> rev-parse --verify <mailbox-commit>^{commit}` succeeds and
+   resolves to exactly the declared mailbox-base commit SHA (input-existence
+   proof, same exactness class as the source base). The mailbox base is
+   recorded in the provenance of `error_observations.json` and `summary.json`.
 
 On any mismatch it exits `1` and writes **no artifact**.
 
 ## Usage
 
 ```sh
-./run.sh <frozen-checkout> <source-commit-sha> error_observations.json error_observations.tsv summary.json
+./run.sh <frozen-checkout> <source-commit-sha> <mailbox-commit-sha> error_observations.json error_observations.tsv summary.json
 ```
 
 `run.sh` keeps all Go caches outside the repository, downloads module
@@ -79,7 +84,7 @@ dependencies once, then runs the generator offline with `GOPROXY=off
 Direct invocation (caches must already be populated):
 
 ```sh
-go run . -source <frozen-checkout> -source-commit <sha> \
+go run . -source <frozen-checkout> -source-commit <sha> -mailbox-commit <sha> \
          -out error_observations.json -tsv error_observations.tsv -summary summary.json
 ```
 

@@ -2,7 +2,7 @@
 # Reproducible entrypoint for ZSB-F08 (Go error observation and wrapping index).
 #
 # Usage:
-#   run.sh <source-checkout> <source-commit> <out.json> [out.tsv] [out.summary.json]
+#   run.sh <source-checkout> <source-commit> <mailbox-commit> <out.json> [out.tsv] [out.summary.json]
 #
 # Behaviour:
 #   * All Go caches live OUTSIDE the repository (a temp dir, or
@@ -12,19 +12,21 @@
 #   * The generator itself runs fully OFFLINE with GOPROXY=off and -mod=readonly
 #     so analysis depends only on the frozen source checkout + generator code.
 #   * The generator's own provenance gate (HEAD == -source-commit, clean tree,
-#     inside a work tree) runs first and writes NO artifact on mismatch.
+#     -mailbox-commit object existing in the repository, inside a work tree)
+#     runs first and writes NO artifact on mismatch.
 set -euo pipefail
 
-if [[ "$#" -lt 3 ]]; then
-	echo "usage: $0 <source-checkout> <source-commit> <out.json> [out.tsv] [out.summary.json]" >&2
+if [[ "$#" -lt 4 ]]; then
+	echo "usage: $0 <source-checkout> <source-commit> <mailbox-commit> <out.json> [out.tsv] [out.summary.json]" >&2
 	exit 2
 fi
 
 SOURCE="$1"
 SOURCE_COMMIT="$2"
-OUT_JSON="$3"
-OUT_TSV="${4:-}"
-OUT_SUMMARY="${5:-}"
+MAILBOX_COMMIT="$3"
+OUT_JSON="$4"
+OUT_TSV="${5:-}"
+OUT_SUMMARY="${6:-}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -52,7 +54,7 @@ echo "zsb-f08: downloading source module dependencies" >&2
 export GOPROXY=off
 export GOFLAGS=-mod=readonly
 
-args=(-source "$SOURCE" -source-commit "$SOURCE_COMMIT" -out "$OUT_JSON")
+args=(-source "$SOURCE" -source-commit "$SOURCE_COMMIT" -mailbox-commit "$MAILBOX_COMMIT" -out "$OUT_JSON")
 if [[ -n "$OUT_TSV" ]]; then
 	args+=(-tsv "$OUT_TSV")
 fi

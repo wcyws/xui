@@ -65,16 +65,16 @@ repository (temp dir, or `$ZSB_F08_CACHE_DIR`); deps downloaded once, then
 offline (`GOPROXY=off`, `GOFLAGS=-mod=readonly`).
 
 ```
-./run.sh <frozen-checkout> <source-commit> <out.json> [out.tsv] [out.summary.json]
+./run.sh <frozen-checkout> <source-commit> <mailbox-commit> <out.json> [out.tsv] [out.summary.json]
 ```
 
 | tool file | sha-256 |
 |---|---|
-| `tools/ZSB-F08/main.go` | `2d06e65fb921949ed8ae5df10e1f81364a1b79f1d283d5274045a14912fd58c9` |
+| `tools/ZSB-F08/main.go` | `e532a51ee975b444e4d6c393d241ae1baaeb9ee74e5ab2ae147a1f686d66f057` |
 | `tools/ZSB-F08/go.mod` | `8f1b2f93f04259ca24c22795d81d98e9573104711ec2c401b80337aa6abe038a` |
 | `tools/ZSB-F08/go.sum` | `9040aa480724e94028d020708ab9d7e289a33976f1f1c3a4c9872cdabb1458d3` |
-| `tools/ZSB-F08/README.md` | `eddb59ebd0e5b79b5545a69b32e56e090b029241d4fcd18636906666a2c3ab94` |
-| `tools/ZSB-F08/run.sh` | `965c68c66da54adede3ac19968323efd43a31e7673a3ce05dd2d0474c7611936` |
+| `tools/ZSB-F08/README.md` | `8b0e974b1f54512e5678e6c60a4b13d08d404f478304f6bc76b3e09439ab69af` |
+| `tools/ZSB-F08/run.sh` | `a6bf5da5fa6265ceeefc89a5ff4f7362b7988e7727f05ad8f1a39cc842f537ad` |
 
 `go vet ./...` on the generator: clean. `gofmt -l`: clean.
 
@@ -82,11 +82,12 @@ offline (`GOPROXY=off`, `GOFLAGS=-mod=readonly`).
 
 | file | bytes | sha-256 |
 |---|---|---|
-| `artifacts/ZSB-F08/error_observations.json` | 374740 | `35636cc93fbd938eab1536429defbd77be7e9304612ab1d30658a9425eb57d00` |
+| `artifacts/ZSB-F08/error_observations.json` | 374811 | `4e65f779bdf6efe3f99755187fc016ef6443c6b99a1457a9491badedffc0952a` |
 | `artifacts/ZSB-F08/error_observations.tsv` | 124558 | `c2cd08be3e08e0955016c5015d627b3b7d8147898c78e469cdaf8e0fd0e0d2d2` |
-| `artifacts/ZSB-F08/summary.json` | 1670 | `d1db06c9a8a377eb872fcae6b8c1305c282f2d7865242663d2106213b134ad75` |
+| `artifacts/ZSB-F08/summary.json` | 1739 | `29a0b05f8eabc7ad0620937dfad74d7222a863dca97cc8780f923e14f6695ebe` |
 
-JSON shape: stable `meta` block (task_id, source_base_commit, module_path,
+JSON shape: stable `meta` block (task_id, source_base_commit,
+mailbox_base_commit, module_path,
 go_directive, all four input hashes, file/package/observation counts,
 operation/file-class counts, resolution/attribution/format models, exclusions,
 no_judgment) plus a sorted `observations` array and a sorted per-`files`
@@ -244,12 +245,17 @@ with `awk` on the frozen checkout):
 
 ## Provenance gate + mismatch-rejection proof
 
-The generator takes `-source <checkout>` and mandatory `-source-commit <sha>`
-and before any analysis verifies (1)
+The generator takes `-source <checkout>`, mandatory `-source-commit <sha>` and
+mandatory `-mailbox-commit <sha>` (the accepted mailbox base / PR-target
+commit, recorded in every artifact's provenance) and before any analysis
+verifies (1)
 `git -C <source> rev-parse --is-inside-work-tree` == `true`; (2)
 `git -C <source> rev-parse HEAD` == `-source-commit` (exact); (3)
-`git -C <source> status --porcelain` empty. On any mismatch it exits 1 and
-writes **no artifact**. Verified (direct `go run .`, caches pre-populated,
+`git -C <source> status --porcelain` empty; (4)
+`git -C <source> rev-parse --verify <mailbox-commit>^{commit}` succeeds and
+resolves to exactly the declared full mailbox SHA (input-existence proof, same
+exactness class as the source base). On any mismatch it exits 1 and writes
+**no artifact**. Verified (direct `go run .`, caches pre-populated,
 offline):
 
 | case | command basis | result |
@@ -257,11 +263,15 @@ offline):
 | wrong HEAD | `-source-commit 3ec596f…` on the clean checkout at `1472317…` | exit 1, `HEAD mismatch: …`, **no artifact** |
 | dirty tree | untracked `DIRTY_MARKER` added to the checkout | exit 1, `working tree not clean`, **no artifact** (marker removed after) |
 | not a work tree | `-source /tmp/f08-notgit` (non-git dir) | exit 1, `not a git repository`, **no artifact** |
+| missing mailbox base (rework) | `-mailbox-commit ""` (flag omitted/empty) | exit 1, `-mailbox-commit is required (mandatory)`, **no artifact**; `run.sh` without the mailbox arg exits 2 (usage) |
+| nonexistent mailbox base (rework) | `-mailbox-commit deadbeef…` (no such object) | exit 1, `mailbox commit … does not exist in repository (rev-parse --verify …^{commit})`, **no artifact** |
+| wrong mailbox object type (rework) | `-mailbox-commit <tree sha of 3ec596f>` | exit 1, `expected commit type, but the object dereferences to tree type`, **no artifact** |
 
-The committed artifact was produced on the clean detached frozen checkout
-`/tmp/f08-src` (HEAD verified == `1472317…`, `status --porcelain` empty)
-BEFORE generation; the mailbox-base worktree `/work/zcode-wt/F08` was never
-analyzed.
+The committed artifact was produced on a clean detached frozen checkout of
+`1472317…` (`status --porcelain` empty, HEAD verified BEFORE generation;
+originally `/tmp/f08-src`, recreated at `/tmp/f08rw-src` for the rework — a
+local clone of the repo object database, detached at the same commit); the
+mailbox-base worktree `/work/zcode-wt/F08` was never analyzed.
 
 ## Determinism / byte-identical proof
 
@@ -270,14 +280,18 @@ population (`GOPROXY=off`, `-mod=readonly`):
 
 | run | checkout | cache | error_observations.json sha-256 |
 |---|---|---|---|
-| A | `/tmp/f08-src` (HEAD `1472317…`) | fresh temp cache | `35636cc93fbd938eab1536429defbd77be7e9304612ab1d30658a9425eb57d00` |
-| B | `/tmp/f08-src` | fresh `/tmp/f08-cache-run2` | `35636cc93fbd938eab1536429defbd77be7e9304612ab1d30658a9425eb57d00` |
+| A | `/tmp/f08rw-src` (HEAD `1472317…`) | fresh temp cache | `4e65f779bdf6efe3f99755187fc016ef6443c6b99a1457a9491badedffc0952a` |
+| B | `/tmp/f08rw-src` | fresh `/tmp/f08rw-cache-b` | `4e65f779bdf6efe3f99755187fc016ef6443c6b99a1457a9491badedffc0952a` |
 
 `cmp` of both runs → **identical** for `error_observations.json`,
-`error_observations.tsv` (`c2cd08be…`) and `summary.json` (`d1db06c9…`). The
-TSV equals the pre-repair TSV modulo per-row trailing-tab stripping
-(`sed 's/\t*$//' old.tsv` == new TSV byte-for-byte; 339 lines both). All
-sorting is explicit (observations by `file, line, column, operation, wrap,
+`error_observations.tsv` (`c2cd08be…`) and `summary.json` (`29a0b05f…`);
+each is byte-identical to the newly committed artifact at
+`zcode_docs/artifacts/ZSB-F08/`. Versus the pre-rework committed artifacts,
+the two JSON files differ ONLY by the inserted
+`"mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee"` provenance
+line (verified by diffing both sides with that line removed: empty diff) and
+the TSV is byte-identical (it carries no provenance block). All sorting is
+explicit (observations by `file, line, column, operation, wrap,
 err_expr`; files by `file`). No timestamps, host paths, absolute paths or map
 iteration order in any artifact (grep for `/tmp|/work|/root` over all three
 artifacts: 0 matches); repo-relative paths only; JSON indent 2,
@@ -339,3 +353,29 @@ only).
 
 The reviewed delivery head and PR for this Issue are recorded by the Batch
 Controller on this Issue in its `ZCODE_STATUS state=check-pending` line.
+
+## Rework note (Codex fixed-head finding, 2026-08-15)
+
+- **Finding** (`state=finding`, 2026-08-15): the frozen contract requires the
+  exact mailbox commit in deterministic artifact provenance;
+  `run.sh`/`main.go`/artifacts recorded the source commit but omitted the
+  mailbox base `3ec596f13d83687e4157691b767dabb9d5fd3dee`.
+- **Fix:** `-mailbox-commit` is now a MANDATORY input (flag empty → hard fail
+  exit 1 before any analysis or output; `run.sh` invoked without it → exit 2
+  usage). The provenance gate additionally proves the mailbox commit object
+  EXISTS in the repository before output (`rev-parse --verify <sha>^{commit}`
+  resolving to exactly the declared full SHA — same input-existence proof
+  class as the source base). `mailbox_base_commit` is recorded in the
+  provenance of `error_observations.json` (meta) and `summary.json`; the TSV
+  carries no provenance block and is unchanged.
+- **New evidence:** artifacts regenerated at the frozen source base
+  `1472317…` — two fresh runs (independent fresh caches) byte-identical to
+  each other AND to the newly committed artifacts
+  (`4e65f779…` / `c2cd08be…` / `29a0b05f…`); vs the pre-rework artifacts the
+  two JSON files differ ONLY by the inserted `mailbox_base_commit` line and
+  the TSV is byte-identical; **338 observations** and every count/field
+  otherwise unchanged (the 19-observations/12-via-`stderrors`-alias proof is
+  unaffected). Negative tests: missing/empty mailbox base → exit 1 (run.sh
+  arg form exit 2), nonexistent SHA and wrong object type (tree) → exit 1;
+  all with **zero artifacts written**. `go vet` + `gofmt -l` + `bash -n` on
+  the generator: clean.

@@ -38,10 +38,14 @@
 // expressions. A %w verb with no corresponding argument is recorded with
 // status arg_missing, never guessed.
 //
-// Provenance: the generator takes -source <checkout> and mandatory
-// -source-commit <sha> and BEFORE any analysis verifies the checkout is a git
-// work tree whose HEAD exactly equals the declared commit and whose working
-// tree is clean. On any mismatch it exits 1 and writes NO artifact.
+// Provenance: the generator takes -source <checkout>, mandatory
+// -source-commit <sha> and mandatory -mailbox-commit <sha> (the accepted
+// mailbox base / PR-target commit) and BEFORE any analysis verifies the
+// checkout is a git work tree whose HEAD exactly equals the declared source
+// commit, whose working tree is clean, and that the declared mailbox commit
+// object exists in the same repository (rev-parse --verify <sha>^{commit}
+// resolving exactly to the full SHA). The mailbox base is recorded in every
+// artifact's provenance. On any mismatch it exits 1 and writes NO artifact.
 //
 // Reconciliation: after building the records an INDEPENDENT second pass
 // (separately coded ast.Walk traversal over the same type-checked syntax,
@@ -50,7 +54,7 @@
 //
 // Usage:
 //
-//	go run . -source <frozen-checkout> -source-commit <sha> -out <error_observations.json> [-tsv <error_observations.tsv>] [-summary <summary.json>]
+//	go run . -source <frozen-checkout> -source-commit <sha> -mailbox-commit <sha> -out <error_observations.json> [-tsv <error_observations.tsv>] [-summary <summary.json>]
 package main
 
 import (
@@ -107,6 +111,7 @@ func main() {
 func run() error {
 	source := flag.String("source", "", "frozen git checkout directory to analyze (required)")
 	sourceCommit := flag.String("source-commit", "", "frozen source-base commit SHA the checkout HEAD must equal (required, mandatory)")
+	mailboxCommit := flag.String("mailbox-commit", "", "accepted mailbox-base (PR-target) commit SHA, recorded in artifact provenance and verified to exist in the repository (required, mandatory)")
 	out := flag.String("out", "", "output JSON artifact path (required)")
 	tsv := flag.String("tsv", "", "optional output TSV artifact path")
 	summary := flag.String("summary", "", "optional output summary JSON path")
@@ -118,12 +123,15 @@ func run() error {
 	if strings.TrimSpace(*sourceCommit) == "" {
 		return fmt.Errorf("-source-commit is required (mandatory)")
 	}
+	if strings.TrimSpace(*mailboxCommit) == "" {
+		return fmt.Errorf("-mailbox-commit is required (mandatory)")
+	}
 	if strings.TrimSpace(*out) == "" {
 		return fmt.Errorf("-out is required")
 	}
 
 	// --- Provenance gate: run BEFORE any analysis and write NO artifact on failure.
-	if err := provenanceGate(*source, *sourceCommit); err != nil {
+	if err := provenanceGate(*source, *sourceCommit, *mailboxCommit); err != nil {
 		return fmt.Errorf("provenance gate: %w", err)
 	}
 
@@ -188,6 +196,7 @@ func run() error {
 	meta, summaryBlock := summarize(observations, fileSummaries, metaInputs{
 		TaskID:         "ZSB-F08",
 		SourceCommit:   *sourceCommit,
+		MailboxCommit:  *mailboxCommit,
 		ModulePath:     modulePath,
 		GoDirective:    goDirective,
 		ProdGoFiles:    prodFiles,
@@ -226,7 +235,7 @@ func run() error {
 
 // ----------------------------- Provenance gate -----------------------------
 
-func provenanceGate(source, expected string) error {
+func provenanceGate(source, expectedSource, expectedMailbox string) error {
 	inside, err := gitText(source, "rev-parse", "--is-inside-work-tree")
 	if err != nil {
 		return fmt.Errorf("is-inside-work-tree: %w", err)
@@ -239,8 +248,8 @@ func provenanceGate(source, expected string) error {
 		return fmt.Errorf("rev-parse HEAD: %w", err)
 	}
 	head = strings.TrimSpace(head)
-	if head != strings.TrimSpace(expected) {
-		return fmt.Errorf("HEAD mismatch: checkout HEAD=%s != -source-commit=%s", head, strings.TrimSpace(expected))
+	if head != strings.TrimSpace(expectedSource) {
+		return fmt.Errorf("HEAD mismatch: checkout HEAD=%s != -source-commit=%s", head, strings.TrimSpace(expectedSource))
 	}
 	status, err := gitText(source, "status", "--porcelain")
 	if err != nil {
@@ -248,6 +257,17 @@ func provenanceGate(source, expected string) error {
 	}
 	if strings.TrimSpace(status) != "" {
 		return fmt.Errorf("working tree not clean (git status --porcelain non-empty)")
+	}
+	// Mailbox-base input-existence proof (same exactness class as the source
+	// base): the declared mailbox commit object must exist in this repository
+	// and resolve to exactly the declared full SHA.
+	mailbox := strings.TrimSpace(expectedMailbox)
+	resolved, err := gitText(source, "rev-parse", "--verify", mailbox+"^{commit}")
+	if err != nil {
+		return fmt.Errorf("mailbox commit %s does not exist in repository (rev-parse --verify %s^{commit}): %w", mailbox, mailbox, err)
+	}
+	if strings.TrimSpace(resolved) != mailbox {
+		return fmt.Errorf("mailbox commit mismatch: rev-parse --verify %s^{commit} resolved to %s", mailbox, strings.TrimSpace(resolved))
 	}
 	return nil
 }
@@ -1314,6 +1334,7 @@ func bucketKey(file, op, wrap string) string {
 type metaInputs struct {
 	TaskID         string
 	SourceCommit   string
+	MailboxCommit  string
 	ModulePath     string
 	GoDirective    string
 	ProdGoFiles    []string
@@ -1344,6 +1365,7 @@ func (m stringMap) String() string {
 type metaBlock struct {
 	TaskID             string     `json:"task_id"`
 	SourceBaseCommit   string     `json:"source_base_commit"`
+	MailboxBaseCommit  string     `json:"mailbox_base_commit"`
 	ModulePath         string     `json:"module_path"`
 	GoDirective        string     `json:"go_directive"`
 	Generator          string     `json:"generator"`
@@ -1382,6 +1404,7 @@ type artifactBlock struct {
 type summaryBlock struct {
 	TaskID                  string               `json:"task_id"`
 	SourceBaseCommit        string               `json:"source_base_commit"`
+	MailboxBaseCommit       string               `json:"mailbox_base_commit"`
 	ObservationCount        int                  `json:"observation_count"`
 	OperationCounts         stringMap            `json:"operation_counts"`
 	OperationByFileClass    map[string]stringMap `json:"operation_by_file_class"`
@@ -1458,6 +1481,7 @@ func summarize(observations []observation, files []fileSummary, in metaInputs) (
 	meta := metaBlock{
 		TaskID:             in.TaskID,
 		SourceBaseCommit:   in.SourceCommit,
+		MailboxBaseCommit:  in.MailboxCommit,
 		ModulePath:         in.ModulePath,
 		GoDirective:        in.GoDirective,
 		Generator:          generatorPath,
@@ -1512,6 +1536,7 @@ func summarize(observations []observation, files []fileSummary, in metaInputs) (
 	sum := summaryBlock{
 		TaskID:                  in.TaskID,
 		SourceBaseCommit:        in.SourceCommit,
+		MailboxBaseCommit:       in.MailboxCommit,
 		ObservationCount:        len(observations),
 		OperationCounts:         opCounts,
 		OperationByFileClass:    opByClass,
