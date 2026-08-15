@@ -1,0 +1,1315 @@
+{
+  "classifications": {
+    "g09_commit_records_not_referenced_by_g10": {
+      "classification": "ZSB-G09 holds 220 commit records; only last-touch shas of joined paths are looked up by exact sha. The remaining commit records are out of ZSB-H11 scope; no fact about them is added, changed or judged here",
+      "g09_commit_records_total": 220,
+      "not_referenced_by_g10": 219,
+      "referenced_by_joined_paths": 1
+    },
+    "g09_file_records_not_referenced_by_g10": {
+      "classification": "ZSB-G09 holds 348 file records; only the paths referenced by exact identity from ZSB-G10 records are joined by ZSB-H11. The remaining records are out of ZSB-H11 scope (no ZSB-G10 record references them); no fact about them is added, changed or judged here",
+      "g09_file_records_total": 348,
+      "not_referenced_by_g10": 344,
+      "referenced_by_g10": 4
+    },
+    "zsb_r05_runtime_invocations": {
+      "classification": "ZSB-R05 runtime invocation facts preserved verbatim from ZSB-G10: they are recorded observations of the frozen binary, carry no repo path, and are never joined to file/commit/PR provenance by ZSB-H11",
+      "count": 6,
+      "items": [
+        {
+          "argv": [
+            "xnode",
+            "help"
+          ],
+          "deterministic": true,
+          "exit_code": 0,
+          "label": "help",
+          "matched_to_command": "help",
+          "matched_via": "name"
+        },
+        {
+          "argv": [
+            "xnode",
+            "--help"
+          ],
+          "deterministic": true,
+          "exit_code": 0,
+          "label": "long-help",
+          "matched_to_command": "help",
+          "matched_via": "alias"
+        },
+        {
+          "argv": [
+            "xnode",
+            "--version"
+          ],
+          "deterministic": true,
+          "exit_code": 0,
+          "label": "long-version",
+          "matched_to_command": "version",
+          "matched_via": "alias"
+        },
+        {
+          "argv": [
+            "xnode",
+            "-h"
+          ],
+          "deterministic": true,
+          "exit_code": 0,
+          "label": "short-h",
+          "matched_to_command": "help",
+          "matched_via": "alias"
+        },
+        {
+          "argv": [
+            "xnode",
+            "-v"
+          ],
+          "deterministic": true,
+          "exit_code": 0,
+          "label": "short-v",
+          "matched_to_command": "version",
+          "matched_via": "alias"
+        },
+        {
+          "argv": [
+            "xnode",
+            "version"
+          ],
+          "deterministic": true,
+          "exit_code": 0,
+          "label": "version",
+          "matched_to_command": "version",
+          "matched_via": "name"
+        }
+      ]
+    }
+  },
+  "cli": {
+    "alias_bindings": [
+      {
+        "alias": "--help",
+        "canonical": "help"
+      },
+      {
+        "alias": "--version",
+        "canonical": "version"
+      },
+      {
+        "alias": "-h",
+        "canonical": "help"
+      },
+      {
+        "alias": "-v",
+        "canonical": "version"
+      }
+    ],
+    "binary": "xnode",
+    "commands": [
+      {
+        "dispatch": {
+          "canonical": "bootstrap",
+          "case_literals": [
+            "bootstrap"
+          ],
+          "file": "cmd/xnode/version.go",
+          "handler": "cmdBootstrap",
+          "handler_kind": "return-call",
+          "line": 64
+        },
+        "flags": [
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 60,
+            "name": "agent-binary",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 61,
+            "name": "service-user",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 62,
+            "name": "uds-socket",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 63,
+            "name": "dry-run",
+            "type": "bool"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 64,
+            "name": "node-id",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 65,
+            "name": "state-db",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 66,
+            "name": "root",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 67,
+            "name": "json",
+            "type": "bool"
+          }
+        ],
+        "flagset": {
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 58,
+          "name": "",
+          "name_kind": "dynamic"
+        },
+        "name": "bootstrap",
+        "path_provenance": {
+          "cmd/xnode/bootstrap.go": {
+            "blob_sha1": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+            "last_touch_subject": "fix(pm01): close N00-F01 review gaps",
+            "path": "cmd/xnode/bootstrap.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          },
+          "cmd/xnode/version.go": {
+            "blob_sha1": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+            "last_touch_subject": "feat(pm01): complete N00-F01 state identity lifecycle",
+            "path": "cmd/xnode/version.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          }
+        },
+        "paths": [
+          "cmd/xnode/bootstrap.go",
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocation_count": 0,
+        "r05_observed": false,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "dispatch": {
+          "canonical": "detect",
+          "case_literals": [
+            "detect"
+          ],
+          "file": "cmd/xnode/version.go",
+          "handler": "cmdDetect",
+          "handler_kind": "return-call",
+          "line": 60
+        },
+        "flags": [],
+        "flagset": {
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 18,
+          "name": "detect",
+          "name_kind": "literal"
+        },
+        "name": "detect",
+        "path_provenance": {
+          "cmd/xnode/bootstrap.go": {
+            "blob_sha1": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+            "last_touch_subject": "fix(pm01): close N00-F01 review gaps",
+            "path": "cmd/xnode/bootstrap.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          },
+          "cmd/xnode/version.go": {
+            "blob_sha1": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+            "last_touch_subject": "feat(pm01): complete N00-F01 state identity lifecycle",
+            "path": "cmd/xnode/version.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          }
+        },
+        "paths": [
+          "cmd/xnode/bootstrap.go",
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocation_count": 0,
+        "r05_observed": false,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "dispatch": {
+          "canonical": "help",
+          "case_literals": [
+            "help",
+            "-h",
+            "--help"
+          ],
+          "file": "cmd/xnode/version.go",
+          "handler": "printUsage",
+          "handler_kind": "expr",
+          "line": 57
+        },
+        "flags": [],
+        "flagset": null,
+        "name": "help",
+        "path_provenance": {
+          "cmd/xnode/version.go": {
+            "blob_sha1": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+            "last_touch_subject": "feat(pm01): complete N00-F01 state identity lifecycle",
+            "path": "cmd/xnode/version.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          }
+        },
+        "paths": [
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocation_count": 3,
+        "r05_observed": true,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "dispatch": {
+          "canonical": "init",
+          "case_literals": [
+            "init"
+          ],
+          "file": "cmd/xnode/version.go",
+          "handler": "cmdInit",
+          "handler_kind": "return-call",
+          "line": 62
+        },
+        "flags": [
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 60,
+            "name": "agent-binary",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 61,
+            "name": "service-user",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 62,
+            "name": "uds-socket",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 63,
+            "name": "dry-run",
+            "type": "bool"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 64,
+            "name": "node-id",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 65,
+            "name": "state-db",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 66,
+            "name": "root",
+            "type": "string"
+          },
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "shared:bootstrap|init",
+            "line": 67,
+            "name": "json",
+            "type": "bool"
+          }
+        ],
+        "flagset": {
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 58,
+          "name": "",
+          "name_kind": "dynamic"
+        },
+        "name": "init",
+        "path_provenance": {
+          "cmd/xnode/bootstrap.go": {
+            "blob_sha1": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+            "last_touch_subject": "fix(pm01): close N00-F01 review gaps",
+            "path": "cmd/xnode/bootstrap.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          },
+          "cmd/xnode/version.go": {
+            "blob_sha1": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+            "last_touch_subject": "feat(pm01): complete N00-F01 state identity lifecycle",
+            "path": "cmd/xnode/version.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          }
+        },
+        "paths": [
+          "cmd/xnode/bootstrap.go",
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocation_count": 0,
+        "r05_observed": false,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "dispatch": {
+          "canonical": "upgrade",
+          "case_literals": [
+            "upgrade"
+          ],
+          "file": "cmd/xnode/version.go",
+          "handler": "cmdUpgrade",
+          "handler_kind": "return-call",
+          "line": 66
+        },
+        "flags": [
+          {
+            "file": "cmd/xnode/bootstrap.go",
+            "flagset": "upgrade",
+            "line": 85,
+            "name": "agent-binary",
+            "type": "string"
+          }
+        ],
+        "flagset": {
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 84,
+          "name": "upgrade",
+          "name_kind": "literal"
+        },
+        "name": "upgrade",
+        "path_provenance": {
+          "cmd/xnode/bootstrap.go": {
+            "blob_sha1": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+            "last_touch_subject": "fix(pm01): close N00-F01 review gaps",
+            "path": "cmd/xnode/bootstrap.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          },
+          "cmd/xnode/version.go": {
+            "blob_sha1": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+            "last_touch_subject": "feat(pm01): complete N00-F01 state identity lifecycle",
+            "path": "cmd/xnode/version.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          }
+        },
+        "paths": [
+          "cmd/xnode/bootstrap.go",
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocation_count": 0,
+        "r05_observed": false,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "dispatch": {
+          "canonical": "version",
+          "case_literals": [
+            "version",
+            "-v",
+            "--version"
+          ],
+          "file": "cmd/xnode/version.go",
+          "handler": "",
+          "handler_kind": "expr",
+          "line": 54
+        },
+        "flags": [],
+        "flagset": null,
+        "name": "version",
+        "path_provenance": {
+          "cmd/xnode/version.go": {
+            "blob_sha1": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+            "commit_join": "absent_from_g09_commit_records",
+            "file_join": "exact_path_match",
+            "last_touch_commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+            "last_touch_subject": "feat(pm01): complete N00-F01 state identity lifecycle",
+            "path": "cmd/xnode/version.go",
+            "pr": null,
+            "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+            "pr_source": null
+          }
+        },
+        "paths": [
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocation_count": 3,
+        "r05_observed": true,
+        "sources": [
+          "ZSB-B17"
+        ]
+      }
+    ],
+    "flagsets": [
+      {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 18,
+        "name": "detect",
+        "name_kind": "literal"
+      },
+      {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 58,
+        "name": "",
+        "name_expr": "command",
+        "name_kind": "dynamic",
+        "notes": "flagset name is a function parameter; runtime values are the cmdInitNamed call literals listed in runtime_names",
+        "runtime_names": "bootstrap|init"
+      },
+      {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 84,
+        "name": "upgrade",
+        "name_kind": "literal"
+      }
+    ],
+    "package": "cmd/xnode",
+    "source_files": [
+      {
+        "blob_agrees": true,
+        "blob_sha1_at_mailbox_base": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+        "blob_sha1_declared": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+        "lines_declared": 150,
+        "path": "cmd/xnode/bootstrap.go"
+      },
+      {
+        "blob_agrees": true,
+        "blob_sha1_at_mailbox_base": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+        "blob_sha1_declared": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+        "lines_declared": 83,
+        "path": "cmd/xnode/version.go"
+      }
+    ]
+  },
+  "counts": {
+    "blob_sha1_agreements": 4,
+    "blob_sha1_disagreements": 0,
+    "cli_alias_bindings": 4,
+    "cli_commands": 6,
+    "cli_flag_entries": 17,
+    "cli_flagsets": 3,
+    "cli_source_paths": 2,
+    "distinct_g10_source_paths": 4,
+    "distinct_last_touch_commits": 3,
+    "distinct_last_touch_commits_absent": 2,
+    "distinct_last_touch_commits_joined": 1,
+    "file_scripts": 2,
+    "npm_bins": 14,
+    "npm_scripts": 4,
+    "paths_joined_to_g09_file_records": 4,
+    "paths_with_absent_commit_record": 2,
+    "paths_with_joined_commit_record": 2,
+    "paths_with_known_pr": 0,
+    "paths_with_unknown_pr": 4,
+    "r05_runtime_invocations": 6
+  },
+  "file_scripts": {
+    "executable_mode": "100755",
+    "files": [
+      {
+        "blob_sha1": "91dc3eb8ebd5ce50196a2c78d80a66ef0cc42bc1",
+        "executable": false,
+        "in_executable_index": false,
+        "in_shebang_index": true,
+        "interpreter": {
+          "env_prefix": "/usr/bin/env",
+          "program": "python3",
+          "shebang": "#!/usr/bin/env python3",
+          "via_env": true
+        },
+        "mode": "100644",
+        "path": "docs/source/planning_v2.0/tools/audit_spec.py",
+        "path_provenance": {
+          "blob_sha1": "91dc3eb8ebd5ce50196a2c78d80a66ef0cc42bc1",
+          "commit_join": "exact_sha_match",
+          "file_join": "exact_path_match",
+          "last_touch_commit_sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+          "last_touch_subject": "establish xui planning baseline",
+          "path": "docs/source/planning_v2.0/tools/audit_spec.py",
+          "pr": null,
+          "pr_resolution": "unknown_commit_record_pr_null",
+          "pr_source": null
+        },
+        "shebang": "#!/usr/bin/env python3",
+        "sources": [
+          "ZSB-B03/shebang-files.tsv"
+        ]
+      },
+      {
+        "blob_sha1": "841d77af5ed6e4f8c005c78e56bd558ef0f89f57",
+        "executable": true,
+        "in_executable_index": true,
+        "in_shebang_index": true,
+        "interpreter": {
+          "env_prefix": "/usr/bin/env",
+          "program": "bash",
+          "shebang": "#!/usr/bin/env bash",
+          "via_env": true
+        },
+        "mode": "100755",
+        "path": "tools/install_xui_codex_skill.sh",
+        "path_provenance": {
+          "blob_sha1": "841d77af5ed6e4f8c005c78e56bd558ef0f89f57",
+          "commit_join": "exact_sha_match",
+          "file_join": "exact_path_match",
+          "last_touch_commit_sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+          "last_touch_subject": "establish xui planning baseline",
+          "path": "tools/install_xui_codex_skill.sh",
+          "pr": null,
+          "pr_resolution": "unknown_commit_record_pr_null",
+          "pr_source": null
+        },
+        "shebang": "#!/usr/bin/env bash",
+        "sources": [
+          "ZSB-B03/executable-files.tsv",
+          "ZSB-B03/shebang-files.tsv"
+        ]
+      }
+    ],
+    "sources": [
+      "ZSB-B03/executable-files.tsv",
+      "ZSB-B03/shebang-files.tsv"
+    ]
+  },
+  "files": {
+    "cmd/xnode/bootstrap.go": {
+      "commit_join": "absent_from_g09_commit_records",
+      "file_join": "exact_path_match",
+      "g09_b01_tree": {
+        "mode": "100644",
+        "object_sha": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+        "size": "5203",
+        "type": "blob"
+      },
+      "g09_b07_last_touch": {
+        "author_date": "2026-08-09T00:52:28+08:00",
+        "commit_date": "2026-08-09T00:52:28+08:00",
+        "commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+        "subject": "fix(pm01): close N00-F01 review gaps"
+      },
+      "g09_b08_commit_join": {
+        "pr": null,
+        "pr_resolution": "unknown_no_b08_commit_record",
+        "pr_source": null,
+        "resolution": "no_b08_commit_record",
+        "subject_agrees_with_b07": null
+      },
+      "g09_commit_record": null,
+      "g10_blob_sha1_agrees_with_g09_b01_tree": true,
+      "g10_declared_blob_sha1": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+      "path": "cmd/xnode/bootstrap.go",
+      "pr": null,
+      "pr_evidence": "last-touch sha 7c14d93310f1679c993c2176cea0834df83becd2 has no ZSB-G09 commit record (the B08 index covers the first-parent chain only); PR unknown, never guessed",
+      "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+      "pr_source": null,
+      "referenced_by": [
+        "cli.commands[].b17.flags[].file",
+        "cli.commands[].b17.flagset.file",
+        "cli.commands[].paths",
+        "cli.flagsets[].file",
+        "cli.path_index",
+        "cli.source_files"
+      ]
+    },
+    "cmd/xnode/version.go": {
+      "commit_join": "absent_from_g09_commit_records",
+      "file_join": "exact_path_match",
+      "g09_b01_tree": {
+        "mode": "100644",
+        "object_sha": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+        "size": "2913",
+        "type": "blob"
+      },
+      "g09_b07_last_touch": {
+        "author_date": "2026-08-09T00:33:44+08:00",
+        "commit_date": "2026-08-09T00:33:44+08:00",
+        "commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+        "subject": "feat(pm01): complete N00-F01 state identity lifecycle"
+      },
+      "g09_b08_commit_join": {
+        "pr": null,
+        "pr_resolution": "unknown_no_b08_commit_record",
+        "pr_source": null,
+        "resolution": "no_b08_commit_record",
+        "subject_agrees_with_b07": null
+      },
+      "g09_commit_record": null,
+      "g10_blob_sha1_agrees_with_g09_b01_tree": true,
+      "g10_declared_blob_sha1": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+      "path": "cmd/xnode/version.go",
+      "pr": null,
+      "pr_evidence": "last-touch sha 77bacca82d73b2db0921188d99d53ea31578aadd has no ZSB-G09 commit record (the B08 index covers the first-parent chain only); PR unknown, never guessed",
+      "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records",
+      "pr_source": null,
+      "referenced_by": [
+        "cli.commands[].b17.dispatch.file",
+        "cli.commands[].paths",
+        "cli.help.file",
+        "cli.path_index",
+        "cli.source_files",
+        "cli.version.file"
+      ]
+    },
+    "docs/source/planning_v2.0/tools/audit_spec.py": {
+      "commit_join": "exact_sha_match",
+      "file_join": "exact_path_match",
+      "g09_b01_tree": {
+        "mode": "100644",
+        "object_sha": "91dc3eb8ebd5ce50196a2c78d80a66ef0cc42bc1",
+        "size": "5868",
+        "type": "blob"
+      },
+      "g09_b07_last_touch": {
+        "author_date": "2026-08-07T20:55:22+08:00",
+        "commit_date": "2026-08-07T20:55:49+08:00",
+        "commit_sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+        "subject": "establish xui planning baseline"
+      },
+      "g09_b08_commit_join": {
+        "pr": null,
+        "pr_resolution": "unknown_b08_commit_record_pr_null",
+        "pr_source": null,
+        "resolution": "exact_sha_match",
+        "subject_agrees_with_b07": true
+      },
+      "g09_commit_record": {
+        "date": "2026-08-07T20:55:49+08:00",
+        "last_touch_navigation": {
+          "b07_last_touch_file_count": 38,
+          "b07_last_touch_paths": [
+            ".github/ISSUE_TEMPLATE/config.yml",
+            ".github/ISSUE_TEMPLATE/function-task.yml",
+            ".github/ISSUE_TEMPLATE/pm-tracking.yml",
+            ".github/pull_request_template.md",
+            "docs/archive/README.md",
+            "docs/catalog/source_planning_v2.0.sha256",
+            "docs/core/REFERENCES.md",
+            "docs/pm/PM11/README.md",
+            "docs/pm/PM12/README.md",
+            "docs/pm/PM13/README.md",
+            "docs/pm/PM14/README.md",
+            "docs/pm/PM15/README.md",
+            "docs/source/README.md",
+            "docs/source/planning_v2.0/00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md",
+            "docs/source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md",
+            "docs/source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+            "docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+            "docs/source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+            "docs/source/planning_v2.0/05_CROSS_MODULE_CALL_GRAPH.md",
+            "docs/source/planning_v2.0/06_CONTROL_STATE_SCHEMAS.md",
+            "docs/source/planning_v2.0/07_DEBUG_TEST_AND_ACCEPTANCE.md",
+            "docs/source/planning_v2.0/08_IMPLEMENTATION_WAVES.md",
+            "docs/source/planning_v2.0/09_REVIEW_REPORT.md",
+            "docs/source/planning_v2.0/10_API_AND_COMMAND_ADAPTER_CATALOG.md",
+            "docs/source/planning_v2.0/11_AGENT_BOOTSTRAP_PROMPTS.md",
+            "docs/source/planning_v2.0/AUDIT_RESULTS.txt",
+            "docs/source/planning_v2.0/PROJECT_LAYOUT.md",
+            "docs/source/planning_v2.0/README.md",
+            "docs/source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+            "docs/source/planning_v2.0/call_edges.csv",
+            "docs/source/planning_v2.0/function_catalog.csv",
+            "docs/source/planning_v2.0/function_catalog.json",
+            "docs/source/planning_v2.0/module_edges.csv",
+            "docs/source/planning_v2.0/program_manifest.yaml",
+            "docs/source/planning_v2.0/tools/audit_spec.py",
+            "docs/source/planning_v2.0/worker_packages.yaml",
+            "reference_projects/.gitkeep",
+            "tools/install_xui_codex_skill.sh"
+          ]
+        },
+        "merge": false,
+        "parent_count": 0,
+        "parents": [],
+        "pr": null,
+        "pr_source": null,
+        "pr_to_commits_cross_check": {
+          "entry_date_short_agree": null,
+          "pr_commit_count_in_p2c": null,
+          "pr_key_in_p2c": false,
+          "sha_listed_under_declared_pr": null
+        },
+        "sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+        "short": "8d25ad1ba01f",
+        "subject": "establish xui planning baseline"
+      },
+      "g10_blob_sha1_agrees_with_g09_b01_tree": true,
+      "g10_declared_blob_sha1": "91dc3eb8ebd5ce50196a2c78d80a66ef0cc42bc1",
+      "path": "docs/source/planning_v2.0/tools/audit_spec.py",
+      "pr": null,
+      "pr_evidence": "joined ZSB-G09 commit record carries pr=null (the producers' explicit unknown)",
+      "pr_resolution": "unknown_commit_record_pr_null",
+      "pr_source": null,
+      "referenced_by": [
+        "file_scripts.files[].path"
+      ]
+    },
+    "tools/install_xui_codex_skill.sh": {
+      "commit_join": "exact_sha_match",
+      "file_join": "exact_path_match",
+      "g09_b01_tree": {
+        "mode": "100755",
+        "object_sha": "841d77af5ed6e4f8c005c78e56bd558ef0f89f57",
+        "size": "378",
+        "type": "blob"
+      },
+      "g09_b07_last_touch": {
+        "author_date": "2026-08-07T20:55:22+08:00",
+        "commit_date": "2026-08-07T20:55:49+08:00",
+        "commit_sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+        "subject": "establish xui planning baseline"
+      },
+      "g09_b08_commit_join": {
+        "pr": null,
+        "pr_resolution": "unknown_b08_commit_record_pr_null",
+        "pr_source": null,
+        "resolution": "exact_sha_match",
+        "subject_agrees_with_b07": true
+      },
+      "g09_commit_record": {
+        "date": "2026-08-07T20:55:49+08:00",
+        "last_touch_navigation": {
+          "b07_last_touch_file_count": 38,
+          "b07_last_touch_paths": [
+            ".github/ISSUE_TEMPLATE/config.yml",
+            ".github/ISSUE_TEMPLATE/function-task.yml",
+            ".github/ISSUE_TEMPLATE/pm-tracking.yml",
+            ".github/pull_request_template.md",
+            "docs/archive/README.md",
+            "docs/catalog/source_planning_v2.0.sha256",
+            "docs/core/REFERENCES.md",
+            "docs/pm/PM11/README.md",
+            "docs/pm/PM12/README.md",
+            "docs/pm/PM13/README.md",
+            "docs/pm/PM14/README.md",
+            "docs/pm/PM15/README.md",
+            "docs/source/README.md",
+            "docs/source/planning_v2.0/00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md",
+            "docs/source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md",
+            "docs/source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+            "docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+            "docs/source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+            "docs/source/planning_v2.0/05_CROSS_MODULE_CALL_GRAPH.md",
+            "docs/source/planning_v2.0/06_CONTROL_STATE_SCHEMAS.md",
+            "docs/source/planning_v2.0/07_DEBUG_TEST_AND_ACCEPTANCE.md",
+            "docs/source/planning_v2.0/08_IMPLEMENTATION_WAVES.md",
+            "docs/source/planning_v2.0/09_REVIEW_REPORT.md",
+            "docs/source/planning_v2.0/10_API_AND_COMMAND_ADAPTER_CATALOG.md",
+            "docs/source/planning_v2.0/11_AGENT_BOOTSTRAP_PROMPTS.md",
+            "docs/source/planning_v2.0/AUDIT_RESULTS.txt",
+            "docs/source/planning_v2.0/PROJECT_LAYOUT.md",
+            "docs/source/planning_v2.0/README.md",
+            "docs/source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+            "docs/source/planning_v2.0/call_edges.csv",
+            "docs/source/planning_v2.0/function_catalog.csv",
+            "docs/source/planning_v2.0/function_catalog.json",
+            "docs/source/planning_v2.0/module_edges.csv",
+            "docs/source/planning_v2.0/program_manifest.yaml",
+            "docs/source/planning_v2.0/tools/audit_spec.py",
+            "docs/source/planning_v2.0/worker_packages.yaml",
+            "reference_projects/.gitkeep",
+            "tools/install_xui_codex_skill.sh"
+          ]
+        },
+        "merge": false,
+        "parent_count": 0,
+        "parents": [],
+        "pr": null,
+        "pr_source": null,
+        "pr_to_commits_cross_check": {
+          "entry_date_short_agree": null,
+          "pr_commit_count_in_p2c": null,
+          "pr_key_in_p2c": false,
+          "sha_listed_under_declared_pr": null
+        },
+        "sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+        "short": "8d25ad1ba01f",
+        "subject": "establish xui planning baseline"
+      },
+      "g10_blob_sha1_agrees_with_g09_b01_tree": true,
+      "g10_declared_blob_sha1": "841d77af5ed6e4f8c005c78e56bd558ef0f89f57",
+      "path": "tools/install_xui_codex_skill.sh",
+      "pr": null,
+      "pr_evidence": "joined ZSB-G09 commit record carries pr=null (the producers' explicit unknown)",
+      "pr_resolution": "unknown_commit_record_pr_null",
+      "pr_source": null,
+      "referenced_by": [
+        "file_scripts.files[].path"
+      ]
+    }
+  },
+  "meta": {
+    "cross_base_fact": {
+      "claim": "147231777d3e84e2519df8f27f4166bd506cc8be is an ancestor of 64499dfa7abd49c73d9ecd6303c161071d4614cb and their diff touches no production Go (*.go) or frozen Web (web/**) path",
+      "diff_changed_paths": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "is_ancestor": true,
+      "production_go_or_web_paths_touched": [],
+      "verified_before_joins": true
+    },
+    "determinism": "output depends only on the frozen input bytes and the frozen commit-relationship facts: JSON with all object keys sorted, arrays sorted by exact stable identity strings, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh isolated runs are byte-identical",
+    "earlier_f_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "execution_policy": "read/parse only: ZSB-H11 executes no command, script, bin, interpreter or executable file; it joins already accepted facts and adds no support, security, ownership or currentness judgment",
+    "generator": "zcode_docs/tools/ZSB-H11",
+    "identity_model": {
+      "commit_join": "exact 40-hex sha equality between the joined file's ZSB-G09 b07_last_touch.commit_sha and a ZSB-G09 commit record; an absent sha is recorded explicitly, never guessed",
+      "file_join": "exact repo-relative path string equality between a ZSB-G10-declared source path and a ZSB-G09 file record; where both producers declare a git blob sha1 for the same exact path, a disagreement is a hard stop",
+      "guessed_joins": "none",
+      "npm_records": "npm script records declare no repo path and package bins reference node_modules package paths that are not tracked git paths; each exact-path lookup result is recorded per record and every failure is preserved under unmatched.json",
+      "pr_provenance": "carried verbatim from the joined ZSB-G09 records; JSON null is the producers' explicit unknown; no PR is ever inferred from subjects, branches or any other field",
+      "similarity_matching": "none"
+    },
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G10/commands.json",
+        "artifact_sha256": "15b25e7fe425f50b9bfa864daad3d12fe82c02e40bb792040dee698e8cc55b69",
+        "producer_generator": "zcode_docs/tools/ZSB-G10 (declared meta.generator absent; issue wcyws/xui#513 artifact family: executable / npm script / CLI navigation)",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task": "ZSB-G10",
+        "task_id": "ZSB-G10"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G10/scripts.json",
+        "artifact_sha256": "edd8ceae044916ed37893ef9a128b82fff80ca52999306ce024f1edaa42f9a98",
+        "producer_generator": "zcode_docs/tools/ZSB-G10 (declared meta.generator absent; issue wcyws/xui#513 artifact family: executable / npm script / CLI navigation)",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task": "ZSB-G10",
+        "task_id": "ZSB-G10"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/files.json",
+        "artifact_sha256": "117f172bc75ce4d47676bb301d856f580e30a2ab348241697f84a02a6495794c",
+        "producer_generator": "zcode_docs/tools/ZSB-G09",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_role": "read-only repository provenance navigator joining the accepted ZSB-B01 tracked-tree, ZSB-B07 last-touch and ZSB-B08 commit/PR snapshots; exact-identity joins only; no ownership or currentness judgment",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G09"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/commits.json",
+        "artifact_sha256": "612a07fc5262248d19e4bfaef925e78d5ee5620b80edfe2b07a8ce5d2b98652c",
+        "producer_generator": "zcode_docs/tools/ZSB-G09",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_role": "read-only repository provenance navigator joining the accepted ZSB-B01 tracked-tree, ZSB-B07 last-touch and ZSB-B08 commit/PR snapshots; exact-identity joins only; no ownership or currentness judgment",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G09"
+      }
+    ],
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "runtime": "python3 stdlib only (pure join; nothing executed)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for ZSB-H11 source-checks (issue #534 frozen contract); referenced paths are verified to exist with identical blob identities at this commit by source-check.sh",
+    "task_id": "ZSB-H11"
+  },
+  "npm_scripts": {
+    "bins": [
+      {
+        "binary": "baseline-browser-mapping",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/baseline-browser-mapping",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "browserslist",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/browserslist",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "esbuild",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/esbuild",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "jsesc",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/jsesc",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "json5",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/json5",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "loose-envify",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/loose-envify",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "nanoid",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/nanoid",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "parser",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/@babel/parser",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "rollup",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/rollup",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "semver",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/semver",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "tsc",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/typescript",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 2,
+        "used_by_scripts": [
+          "build",
+          "typecheck"
+        ]
+      },
+      {
+        "binary": "tsserver",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/typescript",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "update-browserslist-db",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/update-browserslist-db",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "vite",
+        "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+        "package": "node_modules/vite",
+        "package_path_provenance": {
+          "g09_file_record": null,
+          "join": "no_g09_file_record"
+        },
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 3,
+        "used_by_scripts": [
+          "build",
+          "dev",
+          "preview"
+        ]
+      }
+    ],
+    "scripts": [
+      {
+        "all_resolved": true,
+        "bin_package_provenance": {
+          "tsc": "no_g09_file_record",
+          "vite": "no_g09_file_record"
+        },
+        "binaries": [
+          "tsc",
+          "vite"
+        ],
+        "command": "tsc -b && vite build",
+        "name": "build",
+        "programs": [
+          {
+            "binary": "tsc",
+            "kind": "binary",
+            "package": "node_modules/typescript",
+            "resolved": true,
+            "token": "tsc"
+          },
+          {
+            "binary": "vite",
+            "kind": "binary",
+            "package": "node_modules/vite",
+            "resolved": true,
+            "token": "vite"
+          }
+        ],
+        "repo_path_provenance": {
+          "evidence": "ZSB-G10 declares no repo-relative source path for npm script records (their declarations live in the npm package manifest outside the frozen ZSB-G10 input fields); no file/commit/PR join is attempted and none is guessed",
+          "join": "no_declared_repo_path"
+        },
+        "sources": [
+          "ZSB-B25"
+        ]
+      },
+      {
+        "all_resolved": true,
+        "bin_package_provenance": {
+          "vite": "no_g09_file_record"
+        },
+        "binaries": [
+          "vite"
+        ],
+        "command": "vite",
+        "name": "dev",
+        "programs": [
+          {
+            "binary": "vite",
+            "kind": "binary",
+            "package": "node_modules/vite",
+            "resolved": true,
+            "token": "vite"
+          }
+        ],
+        "repo_path_provenance": {
+          "evidence": "ZSB-G10 declares no repo-relative source path for npm script records (their declarations live in the npm package manifest outside the frozen ZSB-G10 input fields); no file/commit/PR join is attempted and none is guessed",
+          "join": "no_declared_repo_path"
+        },
+        "sources": [
+          "ZSB-B25"
+        ]
+      },
+      {
+        "all_resolved": true,
+        "bin_package_provenance": {
+          "vite": "no_g09_file_record"
+        },
+        "binaries": [
+          "vite"
+        ],
+        "command": "vite preview",
+        "name": "preview",
+        "programs": [
+          {
+            "binary": "vite",
+            "kind": "binary",
+            "package": "node_modules/vite",
+            "resolved": true,
+            "token": "vite"
+          }
+        ],
+        "repo_path_provenance": {
+          "evidence": "ZSB-G10 declares no repo-relative source path for npm script records (their declarations live in the npm package manifest outside the frozen ZSB-G10 input fields); no file/commit/PR join is attempted and none is guessed",
+          "join": "no_declared_repo_path"
+        },
+        "sources": [
+          "ZSB-B25"
+        ]
+      },
+      {
+        "all_resolved": true,
+        "bin_package_provenance": {
+          "tsc": "no_g09_file_record"
+        },
+        "binaries": [
+          "tsc"
+        ],
+        "command": "tsc -b --noEmit",
+        "name": "typecheck",
+        "programs": [
+          {
+            "binary": "tsc",
+            "kind": "binary",
+            "package": "node_modules/typescript",
+            "resolved": true,
+            "token": "tsc"
+          }
+        ],
+        "repo_path_provenance": {
+          "evidence": "ZSB-G10 declares no repo-relative source path for npm script records (their declarations live in the npm package manifest outside the frozen ZSB-G10 input fields); no file/commit/PR join is attempted and none is guessed",
+          "join": "no_declared_repo_path"
+        },
+        "sources": [
+          "ZSB-B25"
+        ]
+      }
+    ],
+    "sources": [
+      "ZSB-B25/scripts.json",
+      "ZSB-B25/bin_index.json"
+    ]
+  }
+}
