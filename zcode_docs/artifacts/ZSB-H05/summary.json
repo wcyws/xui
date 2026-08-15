@@ -1,0 +1,131 @@
+{
+  "input_reconciliation": {
+    "zsb_f06": {
+      "callable_records": 422,
+      "dropped_records": 0,
+      "func_records_out_of_method_scope": 305,
+      "method_records_keyed": 117,
+      "records_without_zsb_g01_declaration": 0
+    },
+    "zsb_g01": {
+      "declaration_records": 836,
+      "interface_declarations_joined": 27,
+      "method_declarations_joined": 117,
+      "note": "declarations not referenced by any join above are simply not consumed; no completeness claim is made about the ZSB-G01 universe",
+      "other_declarations_referenced": 0,
+      "type_side_declarations_resolved": 64
+    },
+    "zsb_g03_interfaces": {
+      "declared_pairs_total": 126,
+      "dropped_records": 0,
+      "interface_records": 27,
+      "interface_records_keyed": 27,
+      "pair_records_joined": 126
+    },
+    "zsb_g03_test_only": {
+      "declared_counts_preserved_verbatim": {
+        "f03_production_symbols_absent_from_f14": 0,
+        "f03_test_only_pairs": 63,
+        "f03_test_only_pairs_present_in_f14": 63,
+        "f03_test_only_pairs_with_f14_type_side_joined": 0,
+        "f03_test_only_symbols": 50,
+        "f03_test_only_symbols_absent_from_f14": 49,
+        "f03_test_only_symbols_present_in_f14": 1,
+        "f14_c02_records_flagged_test_only": 50,
+        "f14_c02_test_type_identities_absent_from_f03_symbols": 0,
+        "f14_e05_test_only_interface_declarations": 1,
+        "sort_model": "symbol records sorted by (package_path, name); pair records by interface identity, then type identity, then form"
+      },
+      "dropped_records": 0,
+      "pair_records_joined_as_test_only_context": 63,
+      "pairs_with_required_and_provided_method_identities": 63,
+      "test_only_pair_items": 63
+    }
+  },
+  "join_results": {
+    "guessed_joins": 0,
+    "interface_links_total": 83,
+    "interfaces_joined_to_zsb_g01_exact_identity": 27,
+    "methods_joined_to_zsb_g01_exact_identity": 117,
+    "methods_with_interface_links": 38,
+    "methods_without_interface_links": 79,
+    "pair_type_sides_resolved": 64,
+    "pair_type_sides_unresolved": 62,
+    "pairs_production_context": 63,
+    "pairs_test_only_context": 63,
+    "pairs_with_interface_side_method_identities": 63,
+    "production_pairs_without_interface_side_method_identities": 63,
+    "satisfaction_pairs": 126
+  },
+  "meta": {
+    "cross_base_verification": {
+      "ancestor_verified": true,
+      "diff_name_only": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "earlier_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "production_go_or_web_files_touched": false,
+      "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "verification_commands": [
+        "git merge-base --is-ancestor 147231777d3e84e2519df8f27f4166bd506cc8be 64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "git diff --name-only 147231777d3e84e2519df8f27f4166bd506cc8be 64499dfa7abd49c73d9ecd6303c161071d4614cb"
+      ]
+    },
+    "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by canonical key, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H05",
+    "identity_models": {
+      "interface": "ZSB-G03 f14_canonical key package_path.Name, joined to the ZSB-G01 declaration package_path||name|interface|file:line:column on exact identity (position disagreement = hard stop)",
+      "interface_link": "a method links to a satisfaction pair only when the pair type-side identity equals the method (package_path, receiver) identity; mechanical restatement of a ZSB-G03 pair, never a substitutability claim",
+      "method": "ZSB-G01 canonical key package_path|receiver|name|method|file:line:column; a ZSB-F06 record joins only on the full seven-field exact identity",
+      "satisfaction_pair": "ZSB-G03 pair key interface_package|interface_name|type_package|type_name|form; the type side resolves to a ZSB-G01 declaration only on exact (package_path, name) identity among declarations with an empty receiver; zero candidates = explicit unmatched, more than one = hard stop"
+    },
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G03/interfaces.json",
+        "artifact_sha256": "69e727096d2175051c730a7a4a2df3c4a004f94af0edd0b6ee4bdd77b96fd33c",
+        "producer_generator": "zcode_docs/tools/ZSB-G03",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "task_id": "ZSB-G03"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G03/test_only.json",
+        "artifact_sha256": "4989cd61fba2a1b323d8436cbe56e326441de28335c8f6ea7add50c4b9f55ee6",
+        "producer_generator": "zcode_docs/tools/ZSB-G03",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "task_id": "ZSB-G03"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F06/callables.json",
+        "artifact_sha256": "d9654ca40e3ab62e4edc3c75bd5e590b071b54668b21016c56520a2a236c8987",
+        "producer_generator": "zcode_docs/tools/ZSB-F06",
+        "producer_mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "producer_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "task_id": "ZSB-F06"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+        "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+        "producer_generator": "zcode_docs/tools/ZSB-G01",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G01"
+      }
+    ],
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "scope_note": "offline navigation join only; identities and verbatim producer facts, no substitutability, satisfaction, completeness, coverage, ownership or architecture conclusion is made; interface-side method identities are preserved only where the frozen inputs carry them (test-only-context pairs)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for ZSB-H05 source-checks (issue #529 frozen contract); all production and test .go files at this commit are byte-identical to the ZSB-F06/ZSB-G03 producer source base (verified cross-base fact recorded in meta.cross_base_verification)",
+    "task_id": "ZSB-H05"
+  },
+  "output_counts": {
+    "duplicate_keys": 0,
+    "interfaces_json_interfaces": 27,
+    "methods_json_methods": 117,
+    "unmatched_json_items_total": 509
+  }
+}
