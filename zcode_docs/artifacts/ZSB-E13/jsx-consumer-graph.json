@@ -1,0 +1,4483 @@
+{
+  "meta": {
+    "task_id": "ZSB-E13",
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "typescript_version": "5.6.3",
+    "tsconfig_used": "web/tsconfig.app.json",
+    "jsx_option": "react-jsx",
+    "input_counts": {
+      "src_ts": 11,
+      "src_tsx": 14,
+      "tsconfig_json": 3,
+      "package_json": 2,
+      "total_inputs": 30
+    },
+    "input_sha256": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+    "input_files": [
+      {
+        "webRel": "package-lock.json",
+        "sha": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88"
+      },
+      {
+        "webRel": "package.json",
+        "sha": "fac1c7757558dac1dad4ef7d8f92db27820e154b08b71d9693d40f751dc28ef6"
+      },
+      {
+        "webRel": "src/App.tsx",
+        "sha": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a"
+      },
+      {
+        "webRel": "src/AppShell.tsx",
+        "sha": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af"
+      },
+      {
+        "webRel": "src/api/ApiClient.ts",
+        "sha": "8fba3381549d0c9d08e7c61cec4d91079da889ffaf56272ff2e26827d2a2efe2"
+      },
+      {
+        "webRel": "src/api/context.tsx",
+        "sha": "dc7828bac8436e1cc5908616f0075053e0d6923812f55bda407b710cae0a8d8c"
+      },
+      {
+        "webRel": "src/api/errors.ts",
+        "sha": "0c5a4ff7036683e412a80f8294962748e8102263ec9488fcbe28944878a3578e"
+      },
+      {
+        "webRel": "src/api/index.ts",
+        "sha": "59a2462f4de983af094f17f0554d74a97989ff9bab413cc0e1db986d1abe6f45"
+      },
+      {
+        "webRel": "src/api/mockApiClient.ts",
+        "sha": "cc74e76e4dd552101127f7a882231e8c970db870338111a2a46349f3193b7c96"
+      },
+      {
+        "webRel": "src/api/mockData.ts",
+        "sha": "60ba2ea56af3adfa13683c1644d11ec00c65bd287d6232aa4f8c869110998c91"
+      },
+      {
+        "webRel": "src/api/types.ts",
+        "sha": "d475a0e747f5c6e3f199d7550158e2687f87ac559209bc0bf0e874f33e5ee830"
+      },
+      {
+        "webRel": "src/components/Common.tsx",
+        "sha": "6d55c6f46e8032aa549ac3e06b49cc2c1269aa5a45b5b4504a04e8bfb503b7e1"
+      },
+      {
+        "webRel": "src/components/Errors.tsx",
+        "sha": "2b1df91cbcd6a944e1f7ae4ea5c7f30b712b4b805758fadd2f47e247c3823db8"
+      },
+      {
+        "webRel": "src/components/Logs.tsx",
+        "sha": "587c3475dc7c8f7be132da8ab38a4490b1af684322d85a24354205269c0611c4"
+      },
+      {
+        "webRel": "src/components/TaskCard.tsx",
+        "sha": "7c80a8715c9677e3275c9f9cb22b2e61c07842615953edb1ab2bf4fca9c2ed71"
+      },
+      {
+        "webRel": "src/components/TaskPhases.tsx",
+        "sha": "7602e5b1041998bbc0aa1d4e4b1444d623b2b7bada445396d4c0fe40552c6d02"
+      },
+      {
+        "webRel": "src/components/index.ts",
+        "sha": "7a1f2421ab47d1915bab1c941728bd36595cc8fae65ac6f75dd6a50987490297"
+      },
+      {
+        "webRel": "src/hooks/useApiData.ts",
+        "sha": "61a6c81dd13d1178b75f070b8e97dd9789714ab4a68130c3c1035ab23fc2c742"
+      },
+      {
+        "webRel": "src/hooks/useAsync.ts",
+        "sha": "8736c64aec0000fca165e5b916a989fdd1e26f4ed2e7d85294be99672c4ee86f"
+      },
+      {
+        "webRel": "src/hooks/useWatchTask.ts",
+        "sha": "4c9f131c14d12ed4c9f04e3bd03a9afc63884b2ee8a7bb8dc2bb65fb94934ac4"
+      },
+      {
+        "webRel": "src/main.tsx",
+        "sha": "740033ebc1d9ef2ff958a2c0cfdb314b824020526e243c8e8b021e344c907c7d"
+      },
+      {
+        "webRel": "src/pages/DashboardPage.tsx",
+        "sha": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199"
+      },
+      {
+        "webRel": "src/pages/NodesPage.tsx",
+        "sha": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab"
+      },
+      {
+        "webRel": "src/pages/NotFoundPage.tsx",
+        "sha": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042"
+      },
+      {
+        "webRel": "src/pages/PlaceholderPage.tsx",
+        "sha": "827923128241356e2e77f8721f42baf67003dcad0d94a79405cde810e5aecf9a"
+      },
+      {
+        "webRel": "src/pages/XrayPage.tsx",
+        "sha": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad"
+      },
+      {
+        "webRel": "src/pages/index.ts",
+        "sha": "3880e045f742e7807393a4da30d2b090f709e04fc2d97ddb452f3681ddfc61bb"
+      },
+      {
+        "webRel": "tsconfig.app.json",
+        "sha": "acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16"
+      },
+      {
+        "webRel": "tsconfig.json",
+        "sha": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+      },
+      {
+        "webRel": "tsconfig.node.json",
+        "sha": "4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d"
+      }
+    ],
+    "counts": {
+      "tsx_files_in_program": 14,
+      "component_declarations": 19,
+      "components_exported": 17,
+      "components_file_local": 2,
+      "components_returning_jsx": 19,
+      "components_used_as_jsx_tag": 18,
+      "jsx_element_sites": 217,
+      "intrinsic_sites": 154,
+      "distinct_intrinsic_tags": 28,
+      "local_sites": 53,
+      "external_sites": 10,
+      "distinct_external_tags": 6,
+      "unresolved_sites": 0,
+      "dynamic_sites": 0,
+      "jsx_fragments_not_sites": 1,
+      "local_binding_kinds": {
+        "direct_import": 4,
+        "reexport_import": 41,
+        "same_file": 8
+      },
+      "consumer_edges": 53,
+      "components_without_jsx_consumers": [
+        "src/components/Errors.tsx::ErrorList"
+      ],
+      "diagnostics": 0
+    },
+    "resolution_model": "every JSX tag is resolved via the TS TypeChecker symbol identity (getSymbolAtLocation -> getAliasedSymbol chain -> canonical declaration); imports and barrel re-exports are followed by the alias chain; no text matching",
+    "component_model": "a local function/const-arrow/class declaration under web/src is a component iff its canonical symbol is used as a JSX tag anywhere in the program OR one of its own (non-nested) return statements returns JSX syntax",
+    "tag_classification": "identifier tags with a lowercase first ASCII letter are intrinsic (JSX name rule); uppercase identifiers resolve to local (canonical declaration under web/src) or external symbols; member-expression tags resolve via the checker and unresolvable/non-identifier tags are recorded as dynamic, never guessed",
+    "exclusions": "JSX fragments (no tag) are counted separately and are not element sites; tags resolving to local non-component symbols are still recorded as local sites but attach to no component record"
+  },
+  "components": [
+    {
+      "component_key": "src/App.tsx::App",
+      "module": "src/App.tsx",
+      "name": "App",
+      "kind": "function",
+      "exported": true,
+      "line": 32,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 1,
+      "consumers": [
+        {
+          "file": "src/main.tsx",
+          "line": 13,
+          "column": 6,
+          "tag": "App",
+          "binding": "direct_import",
+          "import_module_specifier": "./App",
+          "import_resolved_module": "src/App.tsx",
+          "scope": "module",
+          "consumer_component": null
+        }
+      ]
+    },
+    {
+      "component_key": "src/AppShell.tsx::AppShell",
+      "module": "src/AppShell.tsx",
+      "name": "AppShell",
+      "kind": "function",
+      "exported": true,
+      "line": 26,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 1,
+      "consumers": [
+        {
+          "file": "src/App.tsx",
+          "line": 13,
+          "column": 15,
+          "tag": "AppShell",
+          "binding": "direct_import",
+          "import_module_specifier": "./AppShell",
+          "import_resolved_module": "src/AppShell.tsx",
+          "scope": "module",
+          "consumer_component": null
+        }
+      ]
+    },
+    {
+      "component_key": "src/api/context.tsx::ApiProvider",
+      "module": "src/api/context.tsx",
+      "name": "ApiProvider",
+      "kind": "function",
+      "exported": true,
+      "line": 24,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 1,
+      "consumers": [
+        {
+          "file": "src/AppShell.tsx",
+          "line": 28,
+          "column": 6,
+          "tag": "ApiProvider",
+          "binding": "reexport_import",
+          "import_module_specifier": "./api",
+          "import_resolved_module": "src/api/index.ts",
+          "scope": "component",
+          "consumer_component": "AppShell"
+        }
+      ]
+    },
+    {
+      "component_key": "src/components/Common.tsx::EmptyState",
+      "module": "src/components/Common.tsx",
+      "name": "EmptyState",
+      "kind": "function",
+      "exported": true,
+      "line": 14,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 2,
+      "consumers": [
+        {
+          "file": "src/pages/NodesPage.tsx",
+          "line": 28,
+          "column": 10,
+          "tag": "EmptyState",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "NodesPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 41,
+          "column": 10,
+          "tag": "EmptyState",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        }
+      ]
+    },
+    {
+      "component_key": "src/components/Common.tsx::PageHeader",
+      "module": "src/components/Common.tsx",
+      "name": "PageHeader",
+      "kind": "function",
+      "exported": true,
+      "line": 18,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 5,
+      "consumers": [
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 26,
+          "column": 8,
+          "tag": "PageHeader",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/NodesPage.tsx",
+          "line": 22,
+          "column": 8,
+          "tag": "PageHeader",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "NodesPage"
+        },
+        {
+          "file": "src/pages/NotFoundPage.tsx",
+          "line": 11,
+          "column": 8,
+          "tag": "PageHeader",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "NotFoundPage"
+        },
+        {
+          "file": "src/pages/PlaceholderPage.tsx",
+          "line": 18,
+          "column": 8,
+          "tag": "PageHeader",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "PlaceholderPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 30,
+          "column": 8,
+          "tag": "PageHeader",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        }
+      ]
+    },
+    {
+      "component_key": "src/components/Common.tsx::Pill",
+      "module": "src/components/Common.tsx",
+      "name": "Pill",
+      "kind": "function",
+      "exported": true,
+      "line": 38,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 7,
+      "consumers": [
+        {
+          "file": "src/components/TaskCard.tsx",
+          "line": 40,
+          "column": 10,
+          "tag": "Pill",
+          "binding": "direct_import",
+          "import_module_specifier": "./Common",
+          "import_resolved_module": "src/components/Common.tsx",
+          "scope": "component",
+          "consumer_component": "TaskCard"
+        },
+        {
+          "file": "src/pages/NodesPage.tsx",
+          "line": 57,
+          "column": 20,
+          "tag": "Pill",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "NodesPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 50,
+          "column": 14,
+          "tag": "Pill",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 79,
+          "column": 14,
+          "tag": "Pill",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 104,
+          "column": 22,
+          "tag": "Pill",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 127,
+          "column": 22,
+          "tag": "Pill",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 142,
+          "column": 30,
+          "tag": "Pill",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        }
+      ]
+    },
+    {
+      "component_key": "src/components/Common.tsx::Spinner",
+      "module": "src/components/Common.tsx",
+      "name": "Spinner",
+      "kind": "function",
+      "exported": true,
+      "line": 5,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 6,
+      "consumers": [
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 31,
+          "column": 27,
+          "tag": "Spinner",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 51,
+          "column": 27,
+          "tag": "Spinner",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/NodesPage.tsx",
+          "line": 24,
+          "column": 19,
+          "tag": "Spinner",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "NodesPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 44,
+          "column": 24,
+          "tag": "Spinner",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 73,
+          "column": 24,
+          "tag": "Spinner",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 147,
+          "column": 48,
+          "tag": "Spinner",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        }
+      ]
+    },
+    {
+      "component_key": "src/components/Errors.tsx::ErrorBlock",
+      "module": "src/components/Errors.tsx",
+      "name": "ErrorBlock",
+      "kind": "function",
+      "exported": true,
+      "line": 36,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 7,
+      "consumers": [
+        {
+          "file": "src/components/Errors.tsx",
+          "line": 70,
+          "column": 14,
+          "tag": "ErrorBlock",
+          "binding": "same_file",
+          "import_module_specifier": null,
+          "import_resolved_module": null,
+          "scope": "component",
+          "consumer_component": "ErrorList"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 33,
+          "column": 10,
+          "tag": "ErrorBlock",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 52,
+          "column": 25,
+          "tag": "ErrorBlock",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/NodesPage.tsx",
+          "line": 25,
+          "column": 17,
+          "tag": "ErrorBlock",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "NodesPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 45,
+          "column": 22,
+          "tag": "ErrorBlock",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 74,
+          "column": 22,
+          "tag": "ErrorBlock",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 148,
+          "column": 29,
+          "tag": "ErrorBlock",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        }
+      ]
+    },
+    {
+      "component_key": "src/components/Errors.tsx::ErrorList",
+      "module": "src/components/Errors.tsx",
+      "name": "ErrorList",
+      "kind": "function",
+      "exported": true,
+      "line": 62,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": false,
+      "jsx_tag_use_count": 0,
+      "consumers": []
+    },
+    {
+      "component_key": "src/components/Logs.tsx::Logs",
+      "module": "src/components/Logs.tsx",
+      "name": "Logs",
+      "kind": "function",
+      "exported": true,
+      "line": 22,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 1,
+      "consumers": [
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 150,
+          "column": 28,
+          "tag": "Logs",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        }
+      ]
+    },
+    {
+      "component_key": "src/components/TaskCard.tsx::TaskCard",
+      "module": "src/components/TaskCard.tsx",
+      "name": "TaskCard",
+      "kind": "function",
+      "exported": true,
+      "line": 32,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 1,
+      "consumers": [
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 56,
+          "column": 16,
+          "tag": "TaskCard",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        }
+      ]
+    },
+    {
+      "component_key": "src/components/TaskPhases.tsx::PhaseRow",
+      "module": "src/components/TaskPhases.tsx",
+      "name": "PhaseRow",
+      "kind": "function",
+      "exported": false,
+      "line": 16,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 1,
+      "consumers": [
+        {
+          "file": "src/components/TaskPhases.tsx",
+          "line": 52,
+          "column": 12,
+          "tag": "PhaseRow",
+          "binding": "same_file",
+          "import_module_specifier": null,
+          "import_resolved_module": null,
+          "scope": "component",
+          "consumer_component": "TaskPhases"
+        }
+      ]
+    },
+    {
+      "component_key": "src/components/TaskPhases.tsx::TaskPhases",
+      "module": "src/components/TaskPhases.tsx",
+      "name": "TaskPhases",
+      "kind": "function",
+      "exported": true,
+      "line": 44,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 2,
+      "consumers": [
+        {
+          "file": "src/components/TaskCard.tsx",
+          "line": 47,
+          "column": 8,
+          "tag": "TaskPhases",
+          "binding": "direct_import",
+          "import_module_specifier": "./TaskPhases",
+          "import_resolved_module": "src/components/TaskPhases.tsx",
+          "scope": "component",
+          "consumer_component": "TaskCard"
+        },
+        {
+          "file": "src/pages/XrayPage.tsx",
+          "line": 149,
+          "column": 28,
+          "tag": "TaskPhases",
+          "binding": "reexport_import",
+          "import_module_specifier": "../components",
+          "import_resolved_module": "src/components/index.ts",
+          "scope": "component",
+          "consumer_component": "XrayPage"
+        }
+      ]
+    },
+    {
+      "component_key": "src/pages/DashboardPage.tsx::DashboardPage",
+      "module": "src/pages/DashboardPage.tsx",
+      "name": "DashboardPage",
+      "kind": "function",
+      "exported": true,
+      "line": 20,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 1,
+      "consumers": [
+        {
+          "file": "src/App.tsx",
+          "line": 15,
+          "column": 32,
+          "tag": "DashboardPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        }
+      ]
+    },
+    {
+      "component_key": "src/pages/DashboardPage.tsx::StatCard",
+      "module": "src/pages/DashboardPage.tsx",
+      "name": "StatCard",
+      "kind": "function",
+      "exported": false,
+      "line": 11,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 6,
+      "consumers": [
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 37,
+          "column": 12,
+          "tag": "StatCard",
+          "binding": "same_file",
+          "import_module_specifier": null,
+          "import_resolved_module": null,
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 38,
+          "column": 12,
+          "tag": "StatCard",
+          "binding": "same_file",
+          "import_module_specifier": null,
+          "import_resolved_module": null,
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 39,
+          "column": 12,
+          "tag": "StatCard",
+          "binding": "same_file",
+          "import_module_specifier": null,
+          "import_resolved_module": null,
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 40,
+          "column": 12,
+          "tag": "StatCard",
+          "binding": "same_file",
+          "import_module_specifier": null,
+          "import_resolved_module": null,
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 41,
+          "column": 12,
+          "tag": "StatCard",
+          "binding": "same_file",
+          "import_module_specifier": null,
+          "import_resolved_module": null,
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        },
+        {
+          "file": "src/pages/DashboardPage.tsx",
+          "line": 42,
+          "column": 12,
+          "tag": "StatCard",
+          "binding": "same_file",
+          "import_module_specifier": null,
+          "import_resolved_module": null,
+          "scope": "component",
+          "consumer_component": "DashboardPage"
+        }
+      ]
+    },
+    {
+      "component_key": "src/pages/NodesPage.tsx::NodesPage",
+      "module": "src/pages/NodesPage.tsx",
+      "name": "NodesPage",
+      "kind": "function",
+      "exported": true,
+      "line": 17,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 1,
+      "consumers": [
+        {
+          "file": "src/App.tsx",
+          "line": 16,
+          "column": 34,
+          "tag": "NodesPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        }
+      ]
+    },
+    {
+      "component_key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+      "module": "src/pages/NotFoundPage.tsx",
+      "name": "NotFoundPage",
+      "kind": "function",
+      "exported": true,
+      "line": 8,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 1,
+      "consumers": [
+        {
+          "file": "src/App.tsx",
+          "line": 27,
+          "column": 30,
+          "tag": "NotFoundPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        }
+      ]
+    },
+    {
+      "component_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "module": "src/pages/PlaceholderPage.tsx",
+      "name": "PlaceholderPage",
+      "kind": "function",
+      "exported": true,
+      "line": 15,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 7,
+      "consumers": [
+        {
+          "file": "src/App.tsx",
+          "line": 20,
+          "column": 36,
+          "tag": "PlaceholderPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 21,
+          "column": 38,
+          "tag": "PlaceholderPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 22,
+          "column": 35,
+          "tag": "PlaceholderPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 23,
+          "column": 40,
+          "tag": "PlaceholderPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 24,
+          "column": 39,
+          "tag": "PlaceholderPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 25,
+          "column": 41,
+          "tag": "PlaceholderPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 26,
+          "column": 35,
+          "tag": "PlaceholderPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        }
+      ]
+    },
+    {
+      "component_key": "src/pages/XrayPage.tsx::XrayPage",
+      "module": "src/pages/XrayPage.tsx",
+      "name": "XrayPage",
+      "kind": "function",
+      "exported": true,
+      "line": 20,
+      "column": 1,
+      "returns_jsx": true,
+      "used_as_jsx_tag": true,
+      "jsx_tag_use_count": 2,
+      "consumers": [
+        {
+          "file": "src/App.tsx",
+          "line": 17,
+          "column": 47,
+          "tag": "XrayPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        },
+        {
+          "file": "src/App.tsx",
+          "line": 18,
+          "column": 33,
+          "tag": "XrayPage",
+          "binding": "reexport_import",
+          "import_module_specifier": "./pages",
+          "import_resolved_module": "src/pages/index.ts",
+          "scope": "module",
+          "consumer_component": null
+        }
+      ]
+    }
+  ],
+  "local_sites": [
+    {
+      "file": "src/App.tsx",
+      "line": 13,
+      "column": 15,
+      "tag": "AppShell",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/AppShell.tsx::AppShell",
+      "canonical_module": "src/AppShell.tsx",
+      "canonical_name": "AppShell",
+      "binding": "direct_import",
+      "import_module_specifier": "./AppShell",
+      "import_resolved_module": "src/AppShell.tsx",
+      "alias_chain": [
+        {
+          "name": "AppShell",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 7,
+          "column": 10
+        },
+        {
+          "name": "AppShell",
+          "kind": "function_declaration",
+          "module": "src/AppShell.tsx",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 15,
+      "column": 32,
+      "tag": "DashboardPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/DashboardPage.tsx::DashboardPage",
+      "canonical_module": "src/pages/DashboardPage.tsx",
+      "canonical_name": "DashboardPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "DashboardPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 10
+        },
+        {
+          "name": "DashboardPage",
+          "kind": "function_declaration",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 16,
+      "column": 34,
+      "tag": "NodesPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/NodesPage.tsx::NodesPage",
+      "canonical_module": "src/pages/NodesPage.tsx",
+      "canonical_name": "NodesPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "NodesPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 25
+        },
+        {
+          "name": "NodesPage",
+          "kind": "function_declaration",
+          "module": "src/pages/NodesPage.tsx",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 17,
+      "column": 47,
+      "tag": "XrayPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/XrayPage.tsx::XrayPage",
+      "canonical_module": "src/pages/XrayPage.tsx",
+      "canonical_name": "XrayPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "XrayPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 36
+        },
+        {
+          "name": "XrayPage",
+          "kind": "function_declaration",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 18,
+      "column": 33,
+      "tag": "XrayPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/XrayPage.tsx::XrayPage",
+      "canonical_module": "src/pages/XrayPage.tsx",
+      "canonical_name": "XrayPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "XrayPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 36
+        },
+        {
+          "name": "XrayPage",
+          "kind": "function_declaration",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 20,
+      "column": 36,
+      "tag": "PlaceholderPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "PlaceholderPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 60
+        },
+        {
+          "name": "PlaceholderPage",
+          "kind": "function_declaration",
+          "module": "src/pages/PlaceholderPage.tsx",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 21,
+      "column": 38,
+      "tag": "PlaceholderPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "PlaceholderPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 60
+        },
+        {
+          "name": "PlaceholderPage",
+          "kind": "function_declaration",
+          "module": "src/pages/PlaceholderPage.tsx",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 22,
+      "column": 35,
+      "tag": "PlaceholderPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "PlaceholderPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 60
+        },
+        {
+          "name": "PlaceholderPage",
+          "kind": "function_declaration",
+          "module": "src/pages/PlaceholderPage.tsx",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 23,
+      "column": 40,
+      "tag": "PlaceholderPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "PlaceholderPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 60
+        },
+        {
+          "name": "PlaceholderPage",
+          "kind": "function_declaration",
+          "module": "src/pages/PlaceholderPage.tsx",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 24,
+      "column": 39,
+      "tag": "PlaceholderPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "PlaceholderPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 60
+        },
+        {
+          "name": "PlaceholderPage",
+          "kind": "function_declaration",
+          "module": "src/pages/PlaceholderPage.tsx",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 25,
+      "column": 41,
+      "tag": "PlaceholderPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "PlaceholderPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 60
+        },
+        {
+          "name": "PlaceholderPage",
+          "kind": "function_declaration",
+          "module": "src/pages/PlaceholderPage.tsx",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 26,
+      "column": 35,
+      "tag": "PlaceholderPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "canonical_module": "src/pages/PlaceholderPage.tsx",
+      "canonical_name": "PlaceholderPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "PlaceholderPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 60
+        },
+        {
+          "name": "PlaceholderPage",
+          "kind": "function_declaration",
+          "module": "src/pages/PlaceholderPage.tsx",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 27,
+      "column": 30,
+      "tag": "NotFoundPage",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+      "canonical_module": "src/pages/NotFoundPage.tsx",
+      "canonical_name": "NotFoundPage",
+      "binding": "reexport_import",
+      "import_module_specifier": "./pages",
+      "import_resolved_module": "src/pages/index.ts",
+      "alias_chain": [
+        {
+          "name": "NotFoundPage",
+          "kind": "import_specifier",
+          "module": "src/App.tsx",
+          "line": 8,
+          "column": 46
+        },
+        {
+          "name": "NotFoundPage",
+          "kind": "function_declaration",
+          "module": "src/pages/NotFoundPage.tsx",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/AppShell.tsx",
+      "line": 28,
+      "column": 6,
+      "tag": "ApiProvider",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "canonical_key": "src/api/context.tsx::ApiProvider",
+      "canonical_module": "src/api/context.tsx",
+      "canonical_name": "ApiProvider",
+      "binding": "reexport_import",
+      "import_module_specifier": "./api",
+      "import_resolved_module": "src/api/index.ts",
+      "alias_chain": [
+        {
+          "name": "ApiProvider",
+          "kind": "import_specifier",
+          "module": "src/AppShell.tsx",
+          "line": 10,
+          "column": 10
+        },
+        {
+          "name": "ApiProvider",
+          "kind": "function_declaration",
+          "module": "src/api/context.tsx",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 70,
+      "column": 14,
+      "tag": "ErrorBlock",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "ErrorList",
+      "canonical_key": "src/components/Errors.tsx::ErrorBlock",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlock",
+      "binding": "same_file",
+      "import_module_specifier": null,
+      "import_resolved_module": null,
+      "alias_chain": [
+        {
+          "name": "ErrorBlock",
+          "kind": "function_declaration",
+          "module": "src/components/Errors.tsx",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 40,
+      "column": 10,
+      "tag": "Pill",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "canonical_key": "src/components/Common.tsx::Pill",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Pill",
+      "binding": "direct_import",
+      "import_module_specifier": "./Common",
+      "import_resolved_module": "src/components/Common.tsx",
+      "alias_chain": [
+        {
+          "name": "Pill",
+          "kind": "import_specifier",
+          "module": "src/components/TaskCard.tsx",
+          "line": 7,
+          "column": 10
+        },
+        {
+          "name": "Pill",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 47,
+      "column": 8,
+      "tag": "TaskPhases",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "canonical_key": "src/components/TaskPhases.tsx::TaskPhases",
+      "canonical_module": "src/components/TaskPhases.tsx",
+      "canonical_name": "TaskPhases",
+      "binding": "direct_import",
+      "import_module_specifier": "./TaskPhases",
+      "import_resolved_module": "src/components/TaskPhases.tsx",
+      "alias_chain": [
+        {
+          "name": "TaskPhases",
+          "kind": "import_specifier",
+          "module": "src/components/TaskCard.tsx",
+          "line": 8,
+          "column": 10
+        },
+        {
+          "name": "TaskPhases",
+          "kind": "function_declaration",
+          "module": "src/components/TaskPhases.tsx",
+          "line": 44,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 52,
+      "column": 12,
+      "tag": "PhaseRow",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "TaskPhases",
+      "canonical_key": "src/components/TaskPhases.tsx::PhaseRow",
+      "canonical_module": "src/components/TaskPhases.tsx",
+      "canonical_name": "PhaseRow",
+      "binding": "same_file",
+      "import_module_specifier": null,
+      "import_resolved_module": null,
+      "alias_chain": [
+        {
+          "name": "PhaseRow",
+          "kind": "function_declaration",
+          "module": "src/components/TaskPhases.tsx",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/main.tsx",
+      "line": 13,
+      "column": 6,
+      "tag": "App",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "module",
+      "consumer_component": null,
+      "canonical_key": "src/App.tsx::App",
+      "canonical_module": "src/App.tsx",
+      "canonical_name": "App",
+      "binding": "direct_import",
+      "import_module_specifier": "./App",
+      "import_resolved_module": "src/App.tsx",
+      "alias_chain": [
+        {
+          "name": "App",
+          "kind": "import_specifier",
+          "module": "src/main.tsx",
+          "line": 4,
+          "column": 10
+        },
+        {
+          "name": "App",
+          "kind": "function_declaration",
+          "module": "src/App.tsx",
+          "line": 32,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 26,
+      "column": 8,
+      "tag": "PageHeader",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/components/Common.tsx::PageHeader",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "PageHeader",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "PageHeader",
+          "kind": "import_specifier",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 9,
+          "column": 22
+        },
+        {
+          "name": "PageHeader",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 31,
+      "column": 27,
+      "tag": "Spinner",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/components/Common.tsx::Spinner",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Spinner",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Spinner",
+          "kind": "import_specifier",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 9,
+          "column": 34
+        },
+        {
+          "name": "Spinner",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 33,
+      "column": 10,
+      "tag": "ErrorBlock",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/components/Errors.tsx::ErrorBlock",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlock",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "ErrorBlock",
+          "kind": "import_specifier",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 9,
+          "column": 10
+        },
+        {
+          "name": "ErrorBlock",
+          "kind": "function_declaration",
+          "module": "src/components/Errors.tsx",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 37,
+      "column": 12,
+      "tag": "StatCard",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/pages/DashboardPage.tsx::StatCard",
+      "canonical_module": "src/pages/DashboardPage.tsx",
+      "canonical_name": "StatCard",
+      "binding": "same_file",
+      "import_module_specifier": null,
+      "import_resolved_module": null,
+      "alias_chain": [
+        {
+          "name": "StatCard",
+          "kind": "function_declaration",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 38,
+      "column": 12,
+      "tag": "StatCard",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/pages/DashboardPage.tsx::StatCard",
+      "canonical_module": "src/pages/DashboardPage.tsx",
+      "canonical_name": "StatCard",
+      "binding": "same_file",
+      "import_module_specifier": null,
+      "import_resolved_module": null,
+      "alias_chain": [
+        {
+          "name": "StatCard",
+          "kind": "function_declaration",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 39,
+      "column": 12,
+      "tag": "StatCard",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/pages/DashboardPage.tsx::StatCard",
+      "canonical_module": "src/pages/DashboardPage.tsx",
+      "canonical_name": "StatCard",
+      "binding": "same_file",
+      "import_module_specifier": null,
+      "import_resolved_module": null,
+      "alias_chain": [
+        {
+          "name": "StatCard",
+          "kind": "function_declaration",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 40,
+      "column": 12,
+      "tag": "StatCard",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/pages/DashboardPage.tsx::StatCard",
+      "canonical_module": "src/pages/DashboardPage.tsx",
+      "canonical_name": "StatCard",
+      "binding": "same_file",
+      "import_module_specifier": null,
+      "import_resolved_module": null,
+      "alias_chain": [
+        {
+          "name": "StatCard",
+          "kind": "function_declaration",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 41,
+      "column": 12,
+      "tag": "StatCard",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/pages/DashboardPage.tsx::StatCard",
+      "canonical_module": "src/pages/DashboardPage.tsx",
+      "canonical_name": "StatCard",
+      "binding": "same_file",
+      "import_module_specifier": null,
+      "import_resolved_module": null,
+      "alias_chain": [
+        {
+          "name": "StatCard",
+          "kind": "function_declaration",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 42,
+      "column": 12,
+      "tag": "StatCard",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/pages/DashboardPage.tsx::StatCard",
+      "canonical_module": "src/pages/DashboardPage.tsx",
+      "canonical_name": "StatCard",
+      "binding": "same_file",
+      "import_module_specifier": null,
+      "import_resolved_module": null,
+      "alias_chain": [
+        {
+          "name": "StatCard",
+          "kind": "function_declaration",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 51,
+      "column": 27,
+      "tag": "Spinner",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/components/Common.tsx::Spinner",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Spinner",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Spinner",
+          "kind": "import_specifier",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 9,
+          "column": 34
+        },
+        {
+          "name": "Spinner",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 52,
+      "column": 25,
+      "tag": "ErrorBlock",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/components/Errors.tsx::ErrorBlock",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlock",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "ErrorBlock",
+          "kind": "import_specifier",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 9,
+          "column": 10
+        },
+        {
+          "name": "ErrorBlock",
+          "kind": "function_declaration",
+          "module": "src/components/Errors.tsx",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 56,
+      "column": 16,
+      "tag": "TaskCard",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "canonical_key": "src/components/TaskCard.tsx::TaskCard",
+      "canonical_module": "src/components/TaskCard.tsx",
+      "canonical_name": "TaskCard",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "TaskCard",
+          "kind": "import_specifier",
+          "module": "src/pages/DashboardPage.tsx",
+          "line": 9,
+          "column": 43
+        },
+        {
+          "name": "TaskCard",
+          "kind": "function_declaration",
+          "module": "src/components/TaskCard.tsx",
+          "line": 32,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 22,
+      "column": 8,
+      "tag": "PageHeader",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "canonical_key": "src/components/Common.tsx::PageHeader",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "PageHeader",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "PageHeader",
+          "kind": "import_specifier",
+          "module": "src/pages/NodesPage.tsx",
+          "line": 9,
+          "column": 34
+        },
+        {
+          "name": "PageHeader",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 24,
+      "column": 19,
+      "tag": "Spinner",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "canonical_key": "src/components/Common.tsx::Spinner",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Spinner",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Spinner",
+          "kind": "import_specifier",
+          "module": "src/pages/NodesPage.tsx",
+          "line": 9,
+          "column": 52
+        },
+        {
+          "name": "Spinner",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 25,
+      "column": 17,
+      "tag": "ErrorBlock",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "canonical_key": "src/components/Errors.tsx::ErrorBlock",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlock",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "ErrorBlock",
+          "kind": "import_specifier",
+          "module": "src/pages/NodesPage.tsx",
+          "line": 9,
+          "column": 10
+        },
+        {
+          "name": "ErrorBlock",
+          "kind": "function_declaration",
+          "module": "src/components/Errors.tsx",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 28,
+      "column": 10,
+      "tag": "EmptyState",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "canonical_key": "src/components/Common.tsx::EmptyState",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "EmptyState",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "EmptyState",
+          "kind": "import_specifier",
+          "module": "src/pages/NodesPage.tsx",
+          "line": 9,
+          "column": 22
+        },
+        {
+          "name": "EmptyState",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 57,
+      "column": 20,
+      "tag": "Pill",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "canonical_key": "src/components/Common.tsx::Pill",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Pill",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Pill",
+          "kind": "import_specifier",
+          "module": "src/pages/NodesPage.tsx",
+          "line": 9,
+          "column": 46
+        },
+        {
+          "name": "Pill",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/NotFoundPage.tsx",
+      "line": 11,
+      "column": 8,
+      "tag": "PageHeader",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "NotFoundPage",
+      "canonical_key": "src/components/Common.tsx::PageHeader",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "PageHeader",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "PageHeader",
+          "kind": "import_specifier",
+          "module": "src/pages/NotFoundPage.tsx",
+          "line": 6,
+          "column": 10
+        },
+        {
+          "name": "PageHeader",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/PlaceholderPage.tsx",
+      "line": 18,
+      "column": 8,
+      "tag": "PageHeader",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "PlaceholderPage",
+      "canonical_key": "src/components/Common.tsx::PageHeader",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "PageHeader",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "PageHeader",
+          "kind": "import_specifier",
+          "module": "src/pages/PlaceholderPage.tsx",
+          "line": 7,
+          "column": 10
+        },
+        {
+          "name": "PageHeader",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 30,
+      "column": 8,
+      "tag": "PageHeader",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::PageHeader",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "PageHeader",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "PageHeader",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 40
+        },
+        {
+          "name": "PageHeader",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 41,
+      "column": 10,
+      "tag": "EmptyState",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::EmptyState",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "EmptyState",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "EmptyState",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 22
+        },
+        {
+          "name": "EmptyState",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 44,
+      "column": 24,
+      "tag": "Spinner",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::Spinner",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Spinner",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Spinner",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 58
+        },
+        {
+          "name": "Spinner",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 45,
+      "column": 22,
+      "tag": "ErrorBlock",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Errors.tsx::ErrorBlock",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlock",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "ErrorBlock",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 10
+        },
+        {
+          "name": "ErrorBlock",
+          "kind": "function_declaration",
+          "module": "src/components/Errors.tsx",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 50,
+      "column": 14,
+      "tag": "Pill",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::Pill",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Pill",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Pill",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 52
+        },
+        {
+          "name": "Pill",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 73,
+      "column": 24,
+      "tag": "Spinner",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::Spinner",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Spinner",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Spinner",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 58
+        },
+        {
+          "name": "Spinner",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 74,
+      "column": 22,
+      "tag": "ErrorBlock",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Errors.tsx::ErrorBlock",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlock",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "ErrorBlock",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 10
+        },
+        {
+          "name": "ErrorBlock",
+          "kind": "function_declaration",
+          "module": "src/components/Errors.tsx",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 79,
+      "column": 14,
+      "tag": "Pill",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::Pill",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Pill",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Pill",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 52
+        },
+        {
+          "name": "Pill",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 104,
+      "column": 22,
+      "tag": "Pill",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::Pill",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Pill",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Pill",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 52
+        },
+        {
+          "name": "Pill",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 127,
+      "column": 22,
+      "tag": "Pill",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::Pill",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Pill",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Pill",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 52
+        },
+        {
+          "name": "Pill",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 142,
+      "column": 30,
+      "tag": "Pill",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::Pill",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Pill",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Pill",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 52
+        },
+        {
+          "name": "Pill",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 147,
+      "column": 48,
+      "tag": "Spinner",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Common.tsx::Spinner",
+      "canonical_module": "src/components/Common.tsx",
+      "canonical_name": "Spinner",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Spinner",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 58
+        },
+        {
+          "name": "Spinner",
+          "kind": "function_declaration",
+          "module": "src/components/Common.tsx",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 148,
+      "column": 29,
+      "tag": "ErrorBlock",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Errors.tsx::ErrorBlock",
+      "canonical_module": "src/components/Errors.tsx",
+      "canonical_name": "ErrorBlock",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "ErrorBlock",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 10
+        },
+        {
+          "name": "ErrorBlock",
+          "kind": "function_declaration",
+          "module": "src/components/Errors.tsx",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 149,
+      "column": 28,
+      "tag": "TaskPhases",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/TaskPhases.tsx::TaskPhases",
+      "canonical_module": "src/components/TaskPhases.tsx",
+      "canonical_name": "TaskPhases",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "TaskPhases",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 67
+        },
+        {
+          "name": "TaskPhases",
+          "kind": "function_declaration",
+          "module": "src/components/TaskPhases.tsx",
+          "line": 44,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 150,
+      "column": 28,
+      "tag": "Logs",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "canonical_key": "src/components/Logs.tsx::Logs",
+      "canonical_module": "src/components/Logs.tsx",
+      "canonical_name": "Logs",
+      "binding": "reexport_import",
+      "import_module_specifier": "../components",
+      "import_resolved_module": "src/components/index.ts",
+      "alias_chain": [
+        {
+          "name": "Logs",
+          "kind": "import_specifier",
+          "module": "src/pages/XrayPage.tsx",
+          "line": 14,
+          "column": 34
+        },
+        {
+          "name": "Logs",
+          "kind": "function_declaration",
+          "module": "src/components/Logs.tsx",
+          "line": 22,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "intrinsic_sites": [
+    {
+      "file": "src/AppShell.tsx",
+      "line": 29,
+      "column": 8,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/AppShell.tsx",
+      "line": 30,
+      "column": 10,
+      "tag": "aside",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "tag_name": "aside"
+    },
+    {
+      "file": "src/AppShell.tsx",
+      "line": 31,
+      "column": 12,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/AppShell.tsx",
+      "line": 32,
+      "column": 12,
+      "tag": "nav",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "tag_name": "nav"
+    },
+    {
+      "file": "src/AppShell.tsx",
+      "line": 46,
+      "column": 12,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/AppShell.tsx",
+      "line": 47,
+      "column": 14,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/AppShell.tsx",
+      "line": 50,
+      "column": 10,
+      "tag": "main",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "tag_name": "main"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 7,
+      "column": 6,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Spinner",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 8,
+      "column": 8,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "Spinner",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 9,
+      "column": 8,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Spinner",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 15,
+      "column": 11,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "EmptyState",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 28,
+      "column": 6,
+      "tag": "header",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PageHeader",
+      "tag_name": "header"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 29,
+      "column": 8,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PageHeader",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 30,
+      "column": 10,
+      "tag": "h1",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PageHeader",
+      "tag_name": "h1"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 31,
+      "column": 22,
+      "tag": "p",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PageHeader",
+      "tag_name": "p"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 33,
+      "column": 19,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PageHeader",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Common.tsx",
+      "line": 45,
+      "column": 11,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Pill",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 38,
+      "column": 6,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 39,
+      "column": 8,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 40,
+      "column": 8,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 41,
+      "column": 10,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 42,
+      "column": 10,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 43,
+      "column": 10,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 45,
+      "column": 8,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 46,
+      "column": 23,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 48,
+      "column": 10,
+      "tag": "details",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "details"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 49,
+      "column": 12,
+      "tag": "summary",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "summary"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 50,
+      "column": 12,
+      "tag": "pre",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorBlock",
+      "tag_name": "pre"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 65,
+      "column": 6,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorList",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 66,
+      "column": 17,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorList",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 67,
+      "column": 8,
+      "tag": "ul",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorList",
+      "tag_name": "ul"
+    },
+    {
+      "file": "src/components/Errors.tsx",
+      "line": 69,
+      "column": 12,
+      "tag": "li",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ErrorList",
+      "tag_name": "li"
+    },
+    {
+      "file": "src/components/Logs.tsx",
+      "line": 25,
+      "column": 13,
+      "tag": "p",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Logs",
+      "tag_name": "p"
+    },
+    {
+      "file": "src/components/Logs.tsx",
+      "line": 28,
+      "column": 6,
+      "tag": "ol",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Logs",
+      "tag_name": "ol"
+    },
+    {
+      "file": "src/components/Logs.tsx",
+      "line": 30,
+      "column": 10,
+      "tag": "li",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Logs",
+      "tag_name": "li"
+    },
+    {
+      "file": "src/components/Logs.tsx",
+      "line": 31,
+      "column": 12,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Logs",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/Logs.tsx",
+      "line": 32,
+      "column": 12,
+      "tag": "time",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Logs",
+      "tag_name": "time"
+    },
+    {
+      "file": "src/components/Logs.tsx",
+      "line": 33,
+      "column": 12,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Logs",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/Logs.tsx",
+      "line": 34,
+      "column": 12,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "Logs",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 34,
+      "column": 6,
+      "tag": "article",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "article"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 35,
+      "column": 8,
+      "tag": "header",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "header"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 36,
+      "column": 10,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 37,
+      "column": 12,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 38,
+      "column": 12,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 42,
+      "column": 8,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 43,
+      "column": 10,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 44,
+      "column": 10,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 45,
+      "column": 10,
+      "tag": "time",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "time"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 49,
+      "column": 10,
+      "tag": "details",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "details"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 50,
+      "column": 12,
+      "tag": "summary",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "summary"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 51,
+      "column": 12,
+      "tag": "ol",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "ol"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 53,
+      "column": 16,
+      "tag": "li",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "li"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 54,
+      "column": 18,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 55,
+      "column": 18,
+      "tag": "time",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "time"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 56,
+      "column": 18,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskCard.tsx",
+      "line": 57,
+      "column": 18,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskCard",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 18,
+      "column": 6,
+      "tag": "li",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "li"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 19,
+      "column": 8,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 20,
+      "column": 8,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 21,
+      "column": 10,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 22,
+      "column": 12,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 23,
+      "column": 12,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 27,
+      "column": 27,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 29,
+      "column": 12,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 30,
+      "column": 33,
+      "tag": "time",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "time"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 31,
+      "column": 31,
+      "tag": "span",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "span"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 32,
+      "column": 31,
+      "tag": "time",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PhaseRow",
+      "tag_name": "time"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 46,
+      "column": 13,
+      "tag": "p",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskPhases",
+      "tag_name": "p"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 49,
+      "column": 6,
+      "tag": "section",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskPhases",
+      "tag_name": "section"
+    },
+    {
+      "file": "src/components/TaskPhases.tsx",
+      "line": 50,
+      "column": 8,
+      "tag": "ol",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "TaskPhases",
+      "tag_name": "ol"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 13,
+      "column": 6,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "StatCard",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 14,
+      "column": 8,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "StatCard",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 15,
+      "column": 8,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "StatCard",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 25,
+      "column": 6,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 36,
+      "column": 10,
+      "tag": "section",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "tag_name": "section"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 46,
+      "column": 8,
+      "tag": "section",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "tag_name": "section"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 47,
+      "column": 10,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 48,
+      "column": 12,
+      "tag": "h2",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "tag_name": "h2"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 54,
+      "column": 12,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 21,
+      "column": 6,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 32,
+      "column": 10,
+      "tag": "table",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "table"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 33,
+      "column": 12,
+      "tag": "thead",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "thead"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 34,
+      "column": 14,
+      "tag": "tr",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "tr"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 35,
+      "column": 16,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 36,
+      "column": 16,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 37,
+      "column": 16,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 38,
+      "column": 16,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 39,
+      "column": 16,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 40,
+      "column": 16,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 41,
+      "column": 16,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 42,
+      "column": 16,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 45,
+      "column": 12,
+      "tag": "tbody",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "tbody"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 47,
+      "column": 16,
+      "tag": "tr",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "tr"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 48,
+      "column": 18,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 51,
+      "column": 18,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 52,
+      "column": 18,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 53,
+      "column": 18,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 54,
+      "column": 18,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 55,
+      "column": 18,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 56,
+      "column": 18,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 61,
+      "column": 18,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/NotFoundPage.tsx",
+      "line": 10,
+      "column": 6,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NotFoundPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/NotFoundPage.tsx",
+      "line": 12,
+      "column": 8,
+      "tag": "p",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NotFoundPage",
+      "tag_name": "p"
+    },
+    {
+      "file": "src/pages/PlaceholderPage.tsx",
+      "line": 17,
+      "column": 6,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PlaceholderPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/PlaceholderPage.tsx",
+      "line": 19,
+      "column": 8,
+      "tag": "p",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "PlaceholderPage",
+      "tag_name": "p"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 29,
+      "column": 6,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 47,
+      "column": 10,
+      "tag": "section",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "section"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 48,
+      "column": 12,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 49,
+      "column": 14,
+      "tag": "h2",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "h2"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 54,
+      "column": 12,
+      "tag": "dl",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dl"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 55,
+      "column": 14,
+      "tag": "dt",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dt"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 56,
+      "column": 14,
+      "tag": "dd",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dd"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 57,
+      "column": 14,
+      "tag": "dt",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dt"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 58,
+      "column": 14,
+      "tag": "dd",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dd"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 59,
+      "column": 14,
+      "tag": "dt",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dt"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 60,
+      "column": 14,
+      "tag": "dd",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dd"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 61,
+      "column": 14,
+      "tag": "dt",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dt"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 62,
+      "column": 14,
+      "tag": "dd",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dd"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 65,
+      "column": 18,
+      "tag": "dt",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dt"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 66,
+      "column": 18,
+      "tag": "dd",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "dd"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 76,
+      "column": 10,
+      "tag": "section",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "section"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 77,
+      "column": 12,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 78,
+      "column": 14,
+      "tag": "h2",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "h2"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 83,
+      "column": 12,
+      "tag": "p",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "p"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 87,
+      "column": 12,
+      "tag": "h3",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "h3"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 88,
+      "column": 12,
+      "tag": "table",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "table"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 89,
+      "column": 14,
+      "tag": "thead",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "thead"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 90,
+      "column": 16,
+      "tag": "tr",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "tr"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 91,
+      "column": 18,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 92,
+      "column": 18,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 93,
+      "column": 18,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 94,
+      "column": 18,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 97,
+      "column": 14,
+      "tag": "tbody",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "tbody"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 99,
+      "column": 18,
+      "tag": "tr",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "tr"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 100,
+      "column": 20,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 101,
+      "column": 20,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 102,
+      "column": 20,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 103,
+      "column": 20,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 112,
+      "column": 12,
+      "tag": "h3",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "h3"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 113,
+      "column": 12,
+      "tag": "table",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "table"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 114,
+      "column": 14,
+      "tag": "thead",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "thead"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 115,
+      "column": 16,
+      "tag": "tr",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "tr"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 116,
+      "column": 18,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 117,
+      "column": 18,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 118,
+      "column": 18,
+      "tag": "th",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "th"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 121,
+      "column": 14,
+      "tag": "tbody",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "tbody"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 123,
+      "column": 18,
+      "tag": "tr",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "tr"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 124,
+      "column": 20,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 125,
+      "column": 20,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 126,
+      "column": 20,
+      "tag": "td",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "td"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 139,
+      "column": 10,
+      "tag": "section",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "section"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 140,
+      "column": 12,
+      "tag": "div",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "div"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 141,
+      "column": 14,
+      "tag": "h2",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "h2"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 144,
+      "column": 12,
+      "tag": "p",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "tag_name": "p"
+    }
+  ],
+  "external_sites": [
+    {
+      "file": "src/App.tsx",
+      "line": 33,
+      "column": 11,
+      "tag": "RouterProvider",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "App",
+      "external_module": "react-router-dom",
+      "external_declaration": "<package:react-router-dom>"
+    },
+    {
+      "file": "src/AppShell.tsx",
+      "line": 34,
+      "column": 16,
+      "tag": "NavLink",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "external_module": "react-router-dom",
+      "external_declaration": "<package:react-router-dom>"
+    },
+    {
+      "file": "src/AppShell.tsx",
+      "line": 51,
+      "column": 12,
+      "tag": "Outlet",
+      "tag_kind": "identifier",
+      "self_closing": true,
+      "scope": "component",
+      "consumer_component": "AppShell",
+      "external_module": "react-router",
+      "external_declaration": "<package:react-router>"
+    },
+    {
+      "file": "src/api/context.tsx",
+      "line": 26,
+      "column": 11,
+      "tag": "ApiClientContext.Provider",
+      "tag_kind": "member_expression",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "ApiProvider",
+      "external_module": "@types/react",
+      "external_declaration": "<package:@types/react>"
+    },
+    {
+      "file": "src/main.tsx",
+      "line": 12,
+      "column": 4,
+      "tag": "StrictMode",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "module",
+      "consumer_component": null,
+      "external_module": "@types/react",
+      "external_declaration": "<package:@types/react>"
+    },
+    {
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 49,
+      "column": 12,
+      "tag": "Link",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "DashboardPage",
+      "external_module": "react-router-dom",
+      "external_declaration": "<package:react-router-dom>"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 49,
+      "column": 20,
+      "tag": "Link",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "external_module": "react-router-dom",
+      "external_declaration": "<package:react-router-dom>"
+    },
+    {
+      "file": "src/pages/NodesPage.tsx",
+      "line": 62,
+      "column": 20,
+      "tag": "Link",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NodesPage",
+      "external_module": "react-router-dom",
+      "external_declaration": "<package:react-router-dom>"
+    },
+    {
+      "file": "src/pages/NotFoundPage.tsx",
+      "line": 13,
+      "column": 10,
+      "tag": "Link",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "NotFoundPage",
+      "external_module": "react-router-dom",
+      "external_declaration": "<package:react-router-dom>"
+    },
+    {
+      "file": "src/pages/XrayPage.tsx",
+      "line": 34,
+      "column": 12,
+      "tag": "Link",
+      "tag_kind": "identifier",
+      "self_closing": false,
+      "scope": "component",
+      "consumer_component": "XrayPage",
+      "external_module": "react-router-dom",
+      "external_declaration": "<package:react-router-dom>"
+    }
+  ],
+  "unresolved_sites": [],
+  "dynamic_sites": [],
+  "diagnostics": []
+}
