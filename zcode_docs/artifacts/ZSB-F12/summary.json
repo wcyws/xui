@@ -1,0 +1,99 @@
+{
+  "task_id": "ZSB-F12",
+  "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+  "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+  "typescript_version": "5.6.3",
+  "tsconfig_used": "web/tsconfig.app.json",
+  "jsx_option": "react-jsx",
+  "input_sha256": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+  "props_index_canonical_path": "zcode_docs/artifacts/ZSB-F12/props_index.json",
+  "props_index_sha256": "f2e46f985591a434048d3c37eecf90508e9b954085abf9393883ec9d579308d2",
+  "counts": {
+    "src_ts": 11,
+    "src_tsx": 14,
+    "tsconfig_json": 3,
+    "package_json": 2,
+    "total_inputs": 30,
+    "tsx_files_in_program": 14,
+    "local_components": 19,
+    "components_by_kind": {
+      "function": 19
+    },
+    "components_exported": 17,
+    "components_file_local": 2,
+    "components_returning_jsx": 19,
+    "components_used_as_jsx_tag": 18,
+    "components_without_props_parameter": 6,
+    "prop_fields_total": 25,
+    "prop_fields_optional": 11,
+    "prop_fields_required": 14,
+    "jsx_element_sites": 217,
+    "jsx_elements_by_bucket": {
+      "intrinsic": 154,
+      "local": 53,
+      "external": 10,
+      "unresolved": 0,
+      "dynamic": 0
+    },
+    "jsx_fragments_not_sites": 1,
+    "assignment_sites_total": 192,
+    "assignment_sites_by_kind": {
+      "literal": 136,
+      "identifier": 8,
+      "expression": 46,
+      "shorthand": 2
+    },
+    "assignment_sites_by_bucket": {
+      "local": {
+        "count": 76,
+        "by_kind": {
+          "literal": 43,
+          "identifier": 6,
+          "expression": 27
+        }
+      },
+      "intrinsic": {
+        "count": 102,
+        "by_kind": {
+          "literal": 87,
+          "shorthand": 2,
+          "expression": 13
+        }
+      },
+      "external": {
+        "count": 14,
+        "by_kind": {
+          "identifier": 2,
+          "expression": 6,
+          "literal": 6
+        }
+      },
+      "unresolved_tag": {
+        "count": 0,
+        "by_kind": {}
+      },
+      "dynamic_tag": {
+        "count": 0,
+        "by_kind": {}
+      }
+    },
+    "local_assignment_sites_matching_prop_field": 74,
+    "local_assignment_sites_without_matching_field": 2,
+    "local_element_binding_kinds": {
+      "direct_import": 4,
+      "reexport_import": 41,
+      "same_file": 8
+    },
+    "components_without_jsx_consumers": [
+      "src/components/Errors.tsx::ErrorList"
+    ],
+    "diagnostics": 0
+  },
+  "diagnostics_count": 0,
+  "reconciliation_checks_passed": 11,
+  "reconciliation_all_equal": true,
+  "notes": [
+    "spread assignment sites: 0 -- no JsxSpreadAttribute node exists on any JSX element in the frozen web/src inputs (second-pass syntactic recount: 0)",
+    "unresolved and dynamic tag buckets are empty for this frozen base"
+  ]
+}
