@@ -1,0 +1,3252 @@
+{
+  "ambiguous_links": [],
+  "b32_table_parse_failures": [],
+  "b35_doc_image_references": [],
+  "b35_missing_doc_assets": [],
+  "counts": {
+    "ambiguous_links": 0,
+    "b32_table_parse_failures": 0,
+    "b35_doc_image_references": 0,
+    "b35_missing_doc_assets": 0,
+    "f02_unresolved_records": 171,
+    "functions_without_doc_mentions": 0,
+    "missing_links": 1
+  },
+  "f02_unresolved_records": [
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 0,
+        "date": "2026-08-13T22:11:06+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "1365cf828f4233fddcfac5cb11b4ad36b4c46724",
+          "aa0e0d2430c04a216ec828c146b6f50d4c68adca"
+        ],
+        "pr": 336,
+        "pr_source": "merge-pull-request",
+        "sha": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "short": "f6f51dc66ed1",
+        "subject": "Merge pull request #336 from wcyws/agent/supervisor-status-node-composition"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 10,
+        "date": "2026-08-13T16:48:19+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "e2c1cf4068495a6f0074baf3b1860c5cf0b993a9",
+          "3e328d4965fc957e8b8a4774a4815fb3bbbd18e8"
+        ],
+        "pr": 310,
+        "pr_source": "merge-pull-request",
+        "sha": "d546eda0d19b8821c4e4643a4d93fd67bd71d2da",
+        "short": "d546eda0d19b",
+        "subject": "Merge pull request #310 from wcyws/codex/supervisor-live-handoff-20260813"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 101,
+        "date": "2026-08-09T17:53:12+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "a3203d840ab1dffbe877b192b9e9ac6cd4b16b97",
+          "571909186c5b8b5fa7f0ab37936b4af3525491fc"
+        ],
+        "pr": 107,
+        "pr_source": "squash-trailer",
+        "sha": "d7fb6d4b58ae96c99dd52090bf2ada2e11ed1c40",
+        "short": "d7fb6d4b58ae",
+        "subject": "feat(credentials): create credential service (#107)"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 105,
+        "date": "2026-08-09T17:10:11+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "cd58d716c02cfebe650699d096796fa54ec9e101",
+          "31a03cbd5dedad8c1c7e7209cc2eb5fc49f8706e"
+        ],
+        "pr": 102,
+        "pr_source": "squash-trailer",
+        "sha": "a7c3bc55e318dbaf0575b1d3b18eed3c336941a6",
+        "short": "a7c3bc55e318",
+        "subject": "feat(credentials): add list credentials HTTP handler (#102)"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 109,
+        "date": "2026-08-09T16:39:34+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "af56fae29223647d5e6fa7824134bd7d45c888fe",
+          "41a0aad66e64fbdfaa9445cf8e084f882e133619"
+        ],
+        "pr": 99,
+        "pr_source": "merge-pull-request",
+        "sha": "2594af91b403d447d2a41c163a11ec8feca8b8dc",
+        "short": "2594af91b403",
+        "subject": "Merge pull request #99 from wcyws/codex/reviewer-role-session-convergence"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 11,
+        "date": "2026-08-13T16:29:47+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "13e81ff2cdcba374ce4525a67db8fe4200e8056f",
+          "df6e1de86806095ae187e2a392c427f1e0369240"
+        ],
+        "pr": 309,
+        "pr_source": "merge-pull-request",
+        "sha": "e2c1cf4068495a6f0074baf3b1860c5cf0b993a9",
+        "short": "e2c1cf406849",
+        "subject": "Merge pull request #309 from wcyws/codex/supervisor-handoff-prompt"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 110,
+        "date": "2026-08-09T16:32:35+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "0a997a58f32701643d642e0dbacd72312fc383b3"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "af56fae29223647d5e6fa7824134bd7d45c888fe",
+        "short": "af56fae29223",
+        "subject": "docs: prioritize function delivery"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 111,
+        "date": "2026-08-09T16:31:06+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "2b6e44368ae92950d591d89633f3ec524789aa2d"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "0a997a58f32701643d642e0dbacd72312fc383b3",
+        "short": "0a997a58f327",
+        "subject": "docs: enforce formal role sessions"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 112,
+        "date": "2026-08-09T16:23:05+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "30c81999674cc945dc5032b2b88c64d8fda65a4a"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "2b6e44368ae92950d591d89633f3ec524789aa2d",
+        "short": "2b6e44368ae9",
+        "subject": "docs: require lossless role documentation"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 113,
+        "date": "2026-08-09T16:05:26+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "0a0b4ca4312008be7498d31095e4c89bdd75d264"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "30c81999674cc945dc5032b2b88c64d8fda65a4a",
+        "short": "30c81999674c",
+        "subject": "docs: record continuous supervisor handoff"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 12,
+        "date": "2026-08-13T16:26:02+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "71a9b31f790d9343faf8a0231da7516ec4b6e56b",
+          "c6072e386f214120e550f901ed3f97f2917d26a6"
+        ],
+        "pr": 308,
+        "pr_source": "merge-pull-request",
+        "sha": "13e81ff2cdcba374ce4525a67db8fe4200e8056f",
+        "short": "13e81ff2cdcb",
+        "subject": "Merge pull request #308 from wcyws/codex/supervisor-handoff-20260813"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 137,
+        "date": "2026-08-09T06:30:37+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "0439fcd196ccb4fe83eb4d7b979ad5f4a0eaf00b",
+          "c9ed30a1173289c77c333b7951fcfca2bd87bdcb"
+        ],
+        "pr": 83,
+        "pr_source": "merge-pull-request",
+        "sha": "bb61800001a5d0953fc8e15eb96c9b6d91b429b2",
+        "short": "bb61800001a5",
+        "subject": "Merge pull request #83 from wcyws/reviewer/wave2-next-slice-5"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 142,
+        "date": "2026-08-09T04:56:23+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "2fb5f14810e96244ad86f3bf8b7c621e37da0c10",
+          "81dc7e22305ac69c71eaa9400c5ddf8554e2cba2"
+        ],
+        "pr": 80,
+        "pr_source": "merge-pull-request",
+        "sha": "c87a1ebbd3b2457fbb67de6e409dafa844d981d8",
+        "short": "c87a1ebbd3b2",
+        "subject": "Merge pull request #80 from wcyws/reviewer/wave2-next-slice-4"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 143,
+        "date": "2026-08-09T04:42:23+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "25e40547e0625fd7366967da74ed96823376bee5"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "2fb5f14810e96244ad86f3bf8b7c621e37da0c10",
+        "short": "2fb5f14810e9",
+        "subject": "docs: mark post-composition stage review active"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 148,
+        "date": "2026-08-09T03:52:23+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "550ecd9b40ee5db910ff1f011183aa75d1803772",
+          "136351b7d6ed54d1cd574fdb540c8fd49e50f344"
+        ],
+        "pr": 77,
+        "pr_source": "merge-pull-request",
+        "sha": "454a37ec4b6777570dac15134da83cadf8920679",
+        "short": "454a37ec4b67",
+        "subject": "Merge pull request #77 from wcyws/reviewer/wave2-next-slice-3"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 149,
+        "date": "2026-08-09T03:32:13+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "d153286d2627d1c4e1d072d8bb635c0e546bfbbe"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "550ecd9b40ee5db910ff1f011183aa75d1803772",
+        "short": "550ecd9b40ee",
+        "subject": "docs: mark post-credential stage review active"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 154,
+        "date": "2026-08-09T02:44:47+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "7866266ae6d7cfcfed439b2879bc3f1075318d9b",
+          "6a2de3f00b790755645c54823e12ee78f0b70a78"
+        ],
+        "pr": 74,
+        "pr_source": "merge-pull-request",
+        "sha": "2b09c5bc5dd95aee7340be529162286f5ae0369f",
+        "short": "2b09c5bc5dd9",
+        "subject": "Merge pull request #74 from wcyws/reviewer/wave2-next-slice-2"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 155,
+        "date": "2026-08-09T02:20:36+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "5abd92e36113ed550d5b00d34d028c0841e7410f"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "7866266ae6d7cfcfed439b2879bc3f1075318d9b",
+        "short": "7866266ae6d7",
+        "subject": "docs: mark post-inspection stage review active"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 160,
+        "date": "2026-08-09T01:43:31+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "2ef4800b01ce33ebfac439308a84c719ec2678f2",
+          "6725b0f9c6987da1cb63c535ca2cbc2bc1e1c53f"
+        ],
+        "pr": 71,
+        "pr_source": "merge-pull-request",
+        "sha": "3ea88a5dd452b9360a1929ccb072843415d1b1c7",
+        "short": "3ea88a5dd452",
+        "subject": "Merge pull request #71 from wcyws/reviewer/wave2-next-slice"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 161,
+        "date": "2026-08-09T01:24:41+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "39f9101bfcf6b87aecd48e8b92ab396261eeb2aa"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "2ef4800b01ce33ebfac439308a84c719ec2678f2",
+        "short": "2ef4800b01ce",
+        "subject": "docs: mark next stage review active"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 165,
+        "date": "2026-08-08T23:57:24+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "b2155b048ea09c50d48cff214127b64edbaeda15"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "46d348f064fc24ff32bd69ae97c874aa77e0a9bd",
+        "short": "46d348f064fc",
+        "subject": "docs(status): record meta write merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 169,
+        "date": "2026-08-08T23:17:58+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "cab5c675a78d23414abf3e7a2efc3ef41183232b"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "95db5298f1b5d26a83bf3920f9408f284d5ef8d2",
+        "short": "95db5298f1b5",
+        "subject": "docs(status): record bundle target validation merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 171,
+        "date": "2026-08-08T22:43:44+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "0cae142645ca614fe9a629f166780a06d3380f0a"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "fbccf84153c54fea2c806df34148049f90a37b23",
+        "short": "fbccf84153c5",
+        "subject": "docs(status): record root-portable DB test repair"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 173,
+        "date": "2026-08-08T22:02:02+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "4f2324c16bee985eca89522ddbfc2fabbe9c4ed3"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "d463a1246093c6de11c5a87abf73732c686a9cb7",
+        "short": "d463a1246093",
+        "subject": "docs(review): select bundle target validation"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 174,
+        "date": "2026-08-08T21:59:29+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "392b075e02e72aa8937d195734fa44fcb8c12b98"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "4f2324c16bee985eca89522ddbfc2fabbe9c4ed3",
+        "short": "4f2324c16bee",
+        "subject": "docs(status): record meta repository merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 176,
+        "date": "2026-08-08T21:36:15+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "a22a47d7fad1dc45ecd698f4d80d0b4b5f8ac111"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "b4b7b728221aca7ca514b4ab53b15c6cd0d55548",
+        "short": "b4b7b728221a",
+        "subject": "docs(status): record node migration merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 178,
+        "date": "2026-08-08T21:11:36+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "b32ecccd2cf06007066bcf8ef9fb9a3229dbf968"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "18b1cae9022f650b59bbd0722810507151049b72",
+        "short": "18b1cae9022f",
+        "subject": "docs: record Node state DB open merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 181,
+        "date": "2026-08-08T16:04:03+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "9f94a44d398b297ddd9320cff4c585d924875ba1"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "19214f3b743d7f9981a04d379e2d774f39574267",
+        "short": "19214f3b743d",
+        "subject": "docs: record transaction runner merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 183,
+        "date": "2026-08-08T15:42:31+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "632f94a7e05e7292ad2f903dbbb619882636737a"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "54029a9c569118aa27d8888436db2d8c4293dda7",
+        "short": "54029a9c5691",
+        "subject": "docs: record Controller DB open merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 185,
+        "date": "2026-08-08T15:08:34+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "fb16e66aff3188754cfd055d964385019079ed98"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "69594d01d47a711efa55eb49fd04275704d9a221",
+        "short": "69594d01d47a",
+        "subject": "docs: record controller DB health merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 187,
+        "date": "2026-08-08T14:36:27+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "4d1e4489b53fb7f2a125068023df8ae221fe84ec"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "2055c81b8906781fc6ef0505dfd19b27df48bd1b",
+        "short": "2055c81b8906",
+        "subject": "docs: record controller migration merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 189,
+        "date": "2026-08-08T14:04:54+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "371433c413880a9b70495630c59b44bce70253f5",
+          "82734536b87e343fd7306f439da8048aadd3b5dc"
+        ],
+        "pr": 44,
+        "pr_source": "merge-pull-request",
+        "sha": "e3767170860b50ec5eb643b4d72a02562a9eef88",
+        "short": "e3767170860b",
+        "subject": "Merge pull request #44 from wcyws/codex/reviewer-wave2-next-slice"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 190,
+        "date": "2026-08-08T13:57:50+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "e25b107d415155d9fe8247f0ae610b992ca6669e"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "371433c413880a9b70495630c59b44bce70253f5",
+        "short": "371433c41388",
+        "subject": "docs: record PM08 TestConfig merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 192,
+        "date": "2026-08-08T13:29:46+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "76f74fc25ebb2ae45ec64f1b23ed2142dee5f51c"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "45d98e9518f2b77c2773947f97ca00f81c921dd1",
+        "short": "45d98e9518f2",
+        "subject": "docs: prepare PM08 TestConfig tracer"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 193,
+        "date": "2026-08-08T13:23:04+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "7219e64c67e9e46cb5e14117d850eee84104076d"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "76f74fc25ebb2ae45ec64f1b23ed2142dee5f51c",
+        "short": "76f74fc25ebb",
+        "subject": "docs: record PM02 SecretCodec merge"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 194,
+        "date": "2026-08-08T13:21:11+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "e71fdfbf991fc0c1b10d539a1d879bd3ba9d9141",
+          "07a5822e6a51f1c4684d7d29eeb262cdad8b20d4"
+        ],
+        "pr": 40,
+        "pr_source": "merge-pr",
+        "sha": "7219e64c67e9e46cb5e14117d850eee84104076d",
+        "short": "7219e64c67e9",
+        "subject": "Merge PR #40: PM02 SecretCodec provider"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 195,
+        "date": "2026-08-08T12:43:06+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "5efcab0d41a519220b4e4d5d4fb6443941843571",
+          "a53477a9aa57706364de32d54e1154ead9cacd9c"
+        ],
+        "pr": 37,
+        "pr_source": "merge-pr",
+        "sha": "e71fdfbf991fc0c1b10d539a1d879bd3ba9d9141",
+        "short": "e71fdfbf991f",
+        "subject": "Merge PR #37: record Wave 2 first-slice review"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 196,
+        "date": "2026-08-08T12:36:49+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "71f45f8731d3bbcfd07ee27e34cf4e47623149f0"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "5efcab0d41a519220b4e4d5d4fb6443941843571",
+        "short": "5efcab0d41a5",
+        "subject": "docs: record PR30 merge completion"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 197,
+        "date": "2026-08-08T12:35:08+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "72c9a05c0b3979b2c58cce0cfdfcb47ac892ad72",
+          "3314dc950fbe7ca3717f374bf226104a1d051fff"
+        ],
+        "pr": 30,
+        "pr_source": "merge-pr",
+        "sha": "71f45f8731d3bbcfd07ee27e34cf4e47623149f0",
+        "short": "71f45f8731d3",
+        "subject": "Merge PR #30: PM05 Neutral IR foundation"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 198,
+        "date": "2026-08-08T12:06:09+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "3e72cf46a2395ad03b0b832018a84872d6cc92db"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "72c9a05c0b3979b2c58cce0cfdfcb47ac892ad72",
+        "short": "72c9a05c0b39",
+        "subject": "docs: record multi-user supervisor handoff"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 199,
+        "date": "2026-08-08T12:03:32+08:00",
+        "merge": false,
+        "parent_count": 1,
+        "parents": [
+          "8b5e0f3c8a283e15f9aaf26d7d2c668fe0a7b25c"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "3e72cf46a2395ad03b0b832018a84872d6cc92db",
+        "short": "3e72cf46a239",
+        "subject": "docs: require full-access role sessions"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 20,
+        "date": "2026-08-13T15:08:15+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "04a94313313865ee4b78b694379838c9dc8b6c35",
+          "798c1c3191789cf9e204a50161ba85fdc0788350"
+        ],
+        "pr": 297,
+        "pr_source": "merge-pull-request",
+        "sha": "8278a5b7d99d62dd092bdc14d25f5d94d509d2c4",
+        "short": "8278a5b7d99d",
+        "subject": "Merge pull request #297 from wcyws/codex/supervisor-resume-mainline-297"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 200,
+        "date": "2026-08-08T11:57:20+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "b57d4ea86d84860be3385b70ba3dfa9f4b05a7f9",
+          "eb98fd3567bd87d936c42406dad68ccc23ad0efe"
+        ],
+        "pr": 36,
+        "pr_source": "merge-pull-request",
+        "sha": "8b5e0f3c8a283e15f9aaf26d7d2c668fe0a7b25c",
+        "short": "8b5e0f3c8a28",
+        "subject": "Merge pull request #36 from wcyws/codex/supervisor-approval-routing"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 201,
+        "date": "2026-08-08T11:56:29+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "b83cca105b1ce461f6319d812b83d1891b193e6d",
+          "58bf757977dfe94d43544ccef92d66e19732374e"
+        ],
+        "pr": 35,
+        "pr_source": "merge-pull-request",
+        "sha": "b57d4ea86d84860be3385b70ba3dfa9f4b05a7f9",
+        "short": "b57d4ea86d84",
+        "subject": "Merge pull request #35 from wcyws/codex/status-after-pr29-pr31"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 202,
+        "date": "2026-08-08T11:55:04+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "5b1e6539dfab5e506e68ea4c5b4fd3e813be901b",
+          "7cc5ae1c00cb55710209ff8632a13a7156106c59"
+        ],
+        "pr": 31,
+        "pr_source": "merge-pull-request",
+        "sha": "b83cca105b1ce461f6319d812b83d1891b193e6d",
+        "short": "b83cca105b1c",
+        "subject": "Merge pull request #31 from wcyws/pm01/node-install-foundation"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 203,
+        "date": "2026-08-08T11:54:58+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "80e6a5adda3b0315bef7f796070ba104216d0329",
+          "d04853a61169d1e744a624b62097ea92ddac1185"
+        ],
+        "pr": 29,
+        "pr_source": "merge-pull-request",
+        "sha": "5b1e6539dfab5e506e68ea4c5b4fd3e813be901b",
+        "short": "5b1e6539dfab",
+        "subject": "Merge pull request #29 from wcyws/pm00/http-common-adapters"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 204,
+        "date": "2026-08-08T11:52:14+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "b33147eae056f80bad194a38ea127be993eb3409",
+          "c2d600f045833fe899c0921fada03f7f6ed87758"
+        ],
+        "pr": 34,
+        "pr_source": "merge-pull-request",
+        "sha": "80e6a5adda3b0315bef7f796070ba104216d0329",
+        "short": "80e6a5adda3b",
+        "subject": "Merge pull request #34 from wcyws/codex/supervisor-approval-boundary"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 205,
+        "date": "2026-08-08T08:34:43+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "4b8745f477ce15a024b03c06b5e9f59ddb2e616c",
+          "70575e656d93216153f237123e6cdbfada75de2f"
+        ],
+        "pr": 33,
+        "pr_source": "merge-pull-request",
+        "sha": "b33147eae056f80bad194a38ea127be993eb3409",
+        "short": "b33147eae056",
+        "subject": "Merge pull request #33 from wcyws/codex/local-session-cap"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 206,
+        "date": "2026-08-08T08:29:17+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "c914ec85d61a21933380f51388fb443d68c730b0",
+          "d0822cef19b3fc4be739bf642d798b54f110aa64"
+        ],
+        "pr": 32,
+        "pr_source": "merge-pull-request",
+        "sha": "4b8745f477ce15a024b03c06b5e9f59ddb2e616c",
+        "short": "4b8745f477ce",
+        "subject": "Merge pull request #32 from wcyws/codex/end-zcode-mode"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 207,
+        "date": "2026-08-07T23:51:00+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "abc704705c5f97ab5fef32fdab552492870ef154",
+          "491b3fe9e7e9bb8888fb65a7d8de05a568d8e3d3"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "c914ec85d61a21933380f51388fb443d68c730b0",
+        "short": "c914ec85d61a",
+        "subject": "Merge PR19 completion status"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 208,
+        "date": "2026-08-07T23:49:26+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "5f1b65550b8f472e4e8b8ec9c842e694e6fead76",
+          "3764346a40baeeae15a394c0d465a6ca90bc9c98"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "abc704705c5f97ab5fef32fdab552492870ef154",
+        "short": "abc704705c5f",
+        "subject": "Merge PM00 shared result and domain error contracts"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 209,
+        "date": "2026-08-07T23:41:31+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "c799322fa729ae6658c656b4ed6187e98ce1c93c",
+          "4604e6109fedcd78e94c381ca638e100dd34a0bc"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "5f1b65550b8f472e4e8b8ec9c842e694e6fead76",
+        "short": "5f1b65550b8f",
+        "subject": "Merge root environment and functional priority rules"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 21,
+        "date": "2026-08-13T14:54:15+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "bd63492bff9fed88463a941d4a8b941822988318",
+          "1d8126074e441e0cf007653802215a92352f9bfa"
+        ],
+        "pr": 296,
+        "pr_source": "merge-pull-request",
+        "sha": "04a94313313865ee4b78b694379838c9dc8b6c35",
+        "short": "04a943133138",
+        "subject": "Merge pull request #296 from wcyws/codex/supervisor-handoff-freeze-296"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 210,
+        "date": "2026-08-07T23:34:44+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "9339086a12777960fac497d26365fb3e3b302e52",
+          "77d0c897ad8025fbb5d242f9f2537af765143cb3"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "c799322fa729ae6658c656b4ed6187e98ce1c93c",
+        "short": "c799322fa729",
+        "subject": "Merge long-running Zcode batch prompts"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 211,
+        "date": "2026-08-07T23:13:03+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "cbdf923a130695ba789dce08e54ebcb75103fbe1",
+          "db1550126cb008ccfd11a1682f22fb0417dd1807"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "9339086a12777960fac497d26365fb3e3b302e52",
+        "short": "9339086a1277",
+        "subject": "Merge branch lifecycle and cleanup framework"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 212,
+        "date": "2026-08-07T22:54:22+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "4d77d59729fe2d785dfea2d463fd1a08f046c17e",
+          "5ca43ba56035d7bd055faa4d1537d9c4f4089358"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "cbdf923a130695ba789dce08e54ebcb75103fbe1",
+        "short": "cbdf923a1306",
+        "subject": "Merge continuous Zcode execution mode"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 213,
+        "date": "2026-08-07T22:51:19+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "15bc653d504244322e01adf967e69354c1aabea4",
+          "7776f2935b8e7fa19f45fb6faec836cf5ee4c850"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "4d77d59729fe2d785dfea2d463fd1a08f046c17e",
+        "short": "4d77d59729fe",
+        "subject": "Merge PM16 Web Foundation"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 214,
+        "date": "2026-08-07T22:50:58+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "d6ba6e41e4ae6d961034a42e701646c994c6b927",
+          "19fde47fc024310aeb71dc36b9222d86c64deaa1"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "15bc653d504244322e01adf967e69354c1aabea4",
+        "short": "15bc653d5042",
+        "subject": "Merge PM07 minimal Bundle v1 contract"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 215,
+        "date": "2026-08-07T22:30:18+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "706091252dd98579736e51b9f4cd34371f6e4171",
+          "06fdf02d9e5e2c53b7e34a46c47d1119709297ac"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "d6ba6e41e4ae6d961034a42e701646c994c6b927",
+        "short": "d6ba6e41e4ae",
+        "subject": "Merge Zcode return status and review routing"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 216,
+        "date": "2026-08-07T22:08:42+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "b6cb124263b044db4f95df88844c06fd7be1bd5f",
+          "826b293c8c7f9bcf12105654cdccd0d19a93f39d"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "706091252dd98579736e51b9f4cd34371f6e4171",
+        "short": "706091252dd9",
+        "subject": "Merge Zcode GLM prompt correction"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 217,
+        "date": "2026-08-07T22:02:55+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "38128bb29bab26426349c9cf928f58ea15932ca2",
+          "ef51bf2baf686b2acd4e4bc3d5f7a591041ced5f"
+        ],
+        "pr": null,
+        "pr_source": null,
+        "sha": "b6cb124263b044db4f95df88844c06fd7be1bd5f",
+        "short": "b6cb124263b0",
+        "subject": "Merge Reviewer P0 catalog and bundle boundary corrections"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 218,
+        "date": "2026-08-07T21:34:28+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+          "8545d776da1bcc3627fd774a41e8a59281b528c2"
+        ],
+        "pr": 4,
+        "pr_source": "merge-pr",
+        "sha": "38128bb29bab26426349c9cf928f58ea15932ca2",
+        "short": "38128bb29bab",
+        "subject": "Merge PR #4: record P0 decisions and role governance"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 219,
+        "date": "2026-08-07T20:55:49+08:00",
+        "merge": false,
+        "parent_count": 0,
+        "parents": [],
+        "pr": null,
+        "pr_source": null,
+        "sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+        "short": "8d25ad1ba01f",
+        "subject": "establish xui planning baseline"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 24,
+        "date": "2026-08-13T14:34:47+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "eb893340322bcb089e250127e8ab1869efc83336",
+          "bee4358043a01e4a6679cab515c2b97ea204f430"
+        ],
+        "pr": 293,
+        "pr_source": "merge-pull-request",
+        "sha": "eb47cca551f6554e857b0a133a49a9a0f5a3ffda",
+        "short": "eb47cca551f6",
+        "subject": "Merge pull request #293 from wcyws/codex/supervisor-zcode-batch-published"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 25,
+        "date": "2026-08-13T14:30:33+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "4602220ad96908faae64e70a8cb656abf21863d9",
+          "dad1b233e40e7fadc8e6c12f32b2331180864c77"
+        ],
+        "pr": 271,
+        "pr_source": "merge-pull-request",
+        "sha": "eb893340322bcb089e250127e8ab1869efc83336",
+        "short": "eb893340322b",
+        "subject": "Merge pull request #271 from wcyws/codex/reviewer-zcode-sidecar-backlog-closeout"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 26,
+        "date": "2026-08-13T14:23:55+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "7b24f2dcbcf8d0be53bf8f8c57bc7beb985daeab",
+          "3026fc8a7dea6d5917cda763be0d121aa91d129a"
+        ],
+        "pr": 268,
+        "pr_source": "merge-pull-request",
+        "sha": "4602220ad96908faae64e70a8cb656abf21863d9",
+        "short": "4602220ad969",
+        "subject": "Merge pull request #268 from wcyws/codex/supervisor-zcode-space-readiness"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 29,
+        "date": "2026-08-13T12:11:12+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "64218b4af8f4dc0a6849f13fd80458306a2b1301",
+          "2fa2c552fefe2c491a32d0797531ae8661d3e312"
+        ],
+        "pr": 265,
+        "pr_source": "merge-pull-request",
+        "sha": "16b4057d453c9b35dd74c303d8ecd28e405a7605",
+        "short": "16b4057d453c",
+        "subject": "Merge pull request #265 from wcyws/codex/reviewer-zcode-intake-closeout"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 30,
+        "date": "2026-08-13T12:08:58+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "f26ec5d3a03448a0b0ab6ef4281d9d48f9140e83",
+          "66d3e459da2bfc94b8ad1a99df6087fb6c5e0a18"
+        ],
+        "pr": 264,
+        "pr_source": "merge-pull-request",
+        "sha": "64218b4af8f4dc0a6849f13fd80458306a2b1301",
+        "short": "64218b4af8f4",
+        "subject": "Merge pull request #264 from wcyws/codex/supervisor-zcode-sidecar-boundary"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 31,
+        "date": "2026-08-13T12:06:39+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "aff9a72120782f5668d3fc0dd8e433abd5557e8e",
+          "c97db988255faaca7c27998e2ae36ab209286bba"
+        ],
+        "pr": 263,
+        "pr_source": "merge-pull-request",
+        "sha": "f26ec5d3a03448a0b0ab6ef4281d9d48f9140e83",
+        "short": "f26ec5d3a034",
+        "subject": "Merge pull request #263 from wcyws/codex/supervisor-zcode-batch-handoff"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 32,
+        "date": "2026-08-13T12:01:30+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e",
+          "1d5b382d499f86bbe989efa992a6742378c2b88a"
+        ],
+        "pr": 261,
+        "pr_source": "merge-pull-request",
+        "sha": "aff9a72120782f5668d3fc0dd8e433abd5557e8e",
+        "short": "aff9a7212078",
+        "subject": "Merge pull request #261 from wcyws/codex/supervisor-zcode-collaboration"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 6,
+        "date": "2026-08-13T18:57:54+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "0dbdde8b7e4e20c2e43157cc3c92ac66aeb348e6",
+          "c0acbe7e6177096d179767f0503301e28e2def7e"
+        ],
+        "pr": 317,
+        "pr_source": "merge-pull-request",
+        "sha": "c860f479af8af8fc20f86ebaacc9e3362ceb4663",
+        "short": "c860f479af8a",
+        "subject": "Merge pull request #317 from wcyws/codex/supervisor-handoff-baseline-truth-20260813"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 63,
+        "date": "2026-08-11T12:15:33+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "ab68475d8cc9fe340340b5293af061f5a4978861",
+          "8460a7cd55f1f75a14c5056fc72012ff3e4e40ff"
+        ],
+        "pr": 149,
+        "pr_source": "merge-pull-request",
+        "sha": "5f3554ab4c6193e3ec7a30ab6820f34b66b31697",
+        "short": "5f3554ab4c61",
+        "subject": "Merge pull request #149 from wcyws/codex/reviewer-role-lifecycle-truth"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 64,
+        "date": "2026-08-11T12:06:37+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "c97a0c0c9818cc3176b8cf29f6dd60adf0853cd4",
+          "b0ed4ea9de3d346d2bdac1138d56493d7f71f6f1"
+        ],
+        "pr": 147,
+        "pr_source": "merge-pull-request",
+        "sha": "ab68475d8cc9fe340340b5293af061f5a4978861",
+        "short": "ab68475d8cc9",
+        "subject": "Merge pull request #147 from wcyws/codex/supervisor-monitoring-correction"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 75,
+        "date": "2026-08-11T09:55:28+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7",
+          "fef4631f539bf6f5c78add11c148fe53bf4fb1fb"
+        ],
+        "pr": 132,
+        "pr_source": "merge-pull-request",
+        "sha": "08e261ea48b08360c20b7602ed9e2828db338ed4",
+        "short": "08e261ea48b0",
+        "subject": "Merge pull request #132 from wcyws/codex/supervisor-framework-closeout-131"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 76,
+        "date": "2026-08-11T09:53:16+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "376ddba6b026b7f9fed503ec2afe43a04f97ef04",
+          "f93065f8fe987f61a1eb12b38a18fc98bb05f622"
+        ],
+        "pr": 131,
+        "pr_source": "merge-pull-request",
+        "sha": "4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7",
+        "short": "4f4b3fe0f01c",
+        "subject": "Merge pull request #131 from wcyws/codex/supervisor-framework-redlines"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 95,
+        "date": "2026-08-09T18:42:06+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "839c7f888156757d28aec381a6f35a8e589816b7",
+          "7c1893313a567839eaa47f5c6b1cf33c33608dba"
+        ],
+        "pr": 113,
+        "pr_source": "squash-trailer",
+        "sha": "613a39b24411d4547847b10e9d9bde53074a0263",
+        "short": "613a39b24411",
+        "subject": "feat(credentials): add repository update (#113)"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "commit_index": 98,
+        "date": "2026-08-09T18:18:25+08:00",
+        "merge": true,
+        "parent_count": 2,
+        "parents": [
+          "89f963b2d3917801cc4e508a72e6af3d4ebf515c",
+          "9c2ba14a280cb44ef2b1eae0d495c5c89600b346"
+        ],
+        "pr": 110,
+        "pr_source": "squash-trailer",
+        "sha": "8b8c65ab428db44e27804933e5d0d543725563ad",
+        "short": "8b8c65ab428d",
+        "subject": "feat(credentials): add create credential HTTP handler (#110)"
+      },
+      "task": "ZSB-B08"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "bare_sha",
+        "id": "66e709fab6cb96c0bfcc66a2bceb8793947bd087",
+        "kind": "commit",
+        "line": 201,
+        "ref_index": 0,
+        "repository": null,
+        "source": "pm/PM03/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "109",
+        "kind": "issue",
+        "line": 256,
+        "ref_index": 7,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "110",
+        "kind": "pull",
+        "line": 256,
+        "ref_index": 159,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "118",
+        "kind": "pull",
+        "line": 211,
+        "ref_index": 163,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "120",
+        "kind": "issue",
+        "line": 207,
+        "ref_index": 15,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "121",
+        "kind": "pull",
+        "line": 207,
+        "ref_index": 166,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "122",
+        "kind": "issue",
+        "line": 209,
+        "ref_index": 16,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "123",
+        "kind": "pull",
+        "line": 209,
+        "ref_index": 167,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "125",
+        "kind": "issue",
+        "line": 205,
+        "ref_index": 18,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "126",
+        "kind": "pull",
+        "line": 205,
+        "ref_index": 169,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "128",
+        "kind": "issue",
+        "line": 200,
+        "ref_index": 22,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "130",
+        "kind": "issue",
+        "line": 107,
+        "ref_index": 24,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "134",
+        "kind": "pull",
+        "line": 107,
+        "ref_index": 172,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "134",
+        "kind": "pull",
+        "line": 201,
+        "ref_index": 175,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "135",
+        "kind": "pull",
+        "line": 201,
+        "ref_index": 176,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "136",
+        "kind": "issue",
+        "line": 213,
+        "ref_index": 28,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "138",
+        "kind": "pull",
+        "line": 213,
+        "ref_index": 177,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "140",
+        "kind": "issue",
+        "line": 102,
+        "ref_index": 32,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "142",
+        "kind": "pull",
+        "line": 102,
+        "ref_index": 182,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "145",
+        "kind": "issue",
+        "line": 197,
+        "ref_index": 34,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "152",
+        "kind": "pull",
+        "line": 197,
+        "ref_index": 186,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "152",
+        "kind": "pull",
+        "line": 260,
+        "ref_index": 187,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "155",
+        "kind": "issue",
+        "line": 214,
+        "ref_index": 37,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "156",
+        "kind": "pull",
+        "line": 214,
+        "ref_index": 189,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "159",
+        "kind": "issue",
+        "line": 204,
+        "ref_index": 40,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "159",
+        "kind": "issue",
+        "line": 215,
+        "ref_index": 41,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "160",
+        "kind": "pull",
+        "line": 215,
+        "ref_index": 192,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "161",
+        "kind": "issue",
+        "line": 198,
+        "ref_index": 42,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "161",
+        "kind": "issue",
+        "line": 215,
+        "ref_index": 43,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "162",
+        "kind": "pull",
+        "line": 198,
+        "ref_index": 193,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "162",
+        "kind": "pull",
+        "line": 215,
+        "ref_index": 194,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "165",
+        "kind": "issue",
+        "line": 119,
+        "ref_index": 46,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "166",
+        "kind": "pull",
+        "line": 119,
+        "ref_index": 196,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "17",
+        "kind": "issue",
+        "line": 108,
+        "ref_index": 50,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "17",
+        "kind": "issue",
+        "line": 140,
+        "ref_index": 51,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "172",
+        "kind": "issue",
+        "line": 133,
+        "ref_index": 62,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "173",
+        "kind": "pull",
+        "line": 133,
+        "ref_index": 199,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "178",
+        "kind": "issue",
+        "line": 196,
+        "ref_index": 66,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "179",
+        "kind": "pull",
+        "line": 196,
+        "ref_index": 202,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "181",
+        "kind": "issue",
+        "line": 205,
+        "ref_index": 69,
+        "repository": "wcyws/xui",
+        "source": "pm/PM03/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "184",
+        "kind": "issue",
+        "line": 204,
+        "ref_index": 71,
+        "repository": "wcyws/xui",
+        "source": "pm/PM03/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "185",
+        "kind": "pull",
+        "line": 206,
+        "ref_index": 204,
+        "repository": "wcyws/xui",
+        "source": "pm/PM03/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "188",
+        "kind": "issue",
+        "line": 189,
+        "ref_index": 74,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "190",
+        "kind": "issue",
+        "line": 169,
+        "ref_index": 75,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "191",
+        "kind": "pull",
+        "line": 170,
+        "ref_index": 210,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "269",
+        "kind": "issue",
+        "line": 152,
+        "ref_index": 79,
+        "repository": "wcyws/xui",
+        "source": "pm/PM03/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "270",
+        "kind": "issue",
+        "line": 145,
+        "ref_index": 81,
+        "repository": "wcyws/xui",
+        "source": "pm/PM03/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "294",
+        "kind": "pull",
+        "line": 143,
+        "ref_index": 211,
+        "repository": "wcyws/xui",
+        "source": "pm/PM03/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "294",
+        "kind": "pull",
+        "line": 177,
+        "ref_index": 212,
+        "repository": "wcyws/xui",
+        "source": "pm/PM03/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "298",
+        "kind": "issue",
+        "line": 92,
+        "ref_index": 83,
+        "repository": "wcyws/xui",
+        "source": "pm/PM06/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "305",
+        "kind": "issue",
+        "line": 92,
+        "ref_index": 87,
+        "repository": "wcyws/xui",
+        "source": "pm/PM06/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "306",
+        "kind": "pull",
+        "line": 101,
+        "ref_index": 214,
+        "repository": "wcyws/xui",
+        "source": "pm/PM06/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "311",
+        "kind": "issue",
+        "line": 126,
+        "ref_index": 89,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "312",
+        "kind": "pull",
+        "line": 129,
+        "ref_index": 216,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "314",
+        "kind": "issue",
+        "line": 108,
+        "ref_index": 93,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "315",
+        "kind": "pull",
+        "line": 106,
+        "ref_index": 219,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "320",
+        "kind": "issue",
+        "line": 140,
+        "ref_index": 95,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "328",
+        "kind": "pull",
+        "line": 140,
+        "ref_index": 222,
+        "repository": "wcyws/xui",
+        "source": "pm/PM00/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "38",
+        "kind": "issue",
+        "line": 109,
+        "ref_index": 103,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "38",
+        "kind": "issue",
+        "line": 128,
+        "ref_index": 104,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "38",
+        "kind": "issue",
+        "line": 196,
+        "ref_index": 105,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "38",
+        "kind": "issue",
+        "line": 214,
+        "ref_index": 106,
+        "repository": "wcyws/xui",
+        "source": "pm/PM02/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "70",
+        "kind": "pull",
+        "line": 98,
+        "ref_index": 233,
+        "repository": "wcyws/xui",
+        "source": "pm/PM01/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "72",
+        "kind": "issue",
+        "line": 109,
+        "ref_index": 144,
+        "repository": "wcyws/xui",
+        "source": "pm/PM08/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "README.md",
+        "form": "md_link",
+        "id": "73",
+        "kind": "pull",
+        "line": 109,
+        "ref_index": 235,
+        "repository": "wcyws/xui",
+        "source": "pm/PM08/README.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md",
+        "form": "md_link",
+        "id": "128",
+        "kind": "issue",
+        "line": 111,
+        "ref_index": 21,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md",
+        "form": "md_link",
+        "id": "128",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 20,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md",
+        "form": "md_link",
+        "id": "129",
+        "kind": "pull",
+        "line": 112,
+        "ref_index": 171,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md",
+        "form": "md_link",
+        "id": "38",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 98,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md",
+        "form": "md_link",
+        "id": "120",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 13,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md",
+        "form": "md_link",
+        "id": "120",
+        "kind": "issue",
+        "line": 87,
+        "ref_index": 14,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md",
+        "form": "md_link",
+        "id": "121",
+        "kind": "pull",
+        "line": 88,
+        "ref_index": 165,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md",
+        "form": "md_link",
+        "id": "38",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 99,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md",
+        "form": "md_link",
+        "id": "104",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 3,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md",
+        "form": "md_link",
+        "id": "104",
+        "kind": "issue",
+        "line": 82,
+        "ref_index": 4,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md",
+        "form": "md_link",
+        "id": "105",
+        "kind": "pull",
+        "line": 83,
+        "ref_index": 156,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md",
+        "form": "md_link",
+        "id": "38",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 100,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md",
+        "form": "md_link",
+        "id": "115",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 10,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md",
+        "form": "md_link",
+        "id": "115",
+        "kind": "issue",
+        "line": 89,
+        "ref_index": 11,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md",
+        "form": "md_link",
+        "id": "116",
+        "kind": "pull",
+        "line": 90,
+        "ref_index": 162,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md",
+        "form": "md_link",
+        "id": "38",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 101,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md",
+        "form": "md_link",
+        "id": "96",
+        "kind": "pull",
+        "line": 78,
+        "ref_index": 247,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md",
+        "form": "md_link",
+        "id": "169",
+        "kind": "issue",
+        "line": 4,
+        "ref_index": 49,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md",
+        "form": "md_link",
+        "id": "170",
+        "kind": "pull",
+        "line": 4,
+        "ref_index": 198,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_C05_F01_SSH_DIAL.md",
+        "form": "md_link",
+        "id": "181",
+        "kind": "issue",
+        "line": 4,
+        "ref_index": 68,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md",
+        "form": "md_link",
+        "id": "188",
+        "kind": "issue",
+        "line": 4,
+        "ref_index": 73,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md",
+        "form": "md_link",
+        "id": "189",
+        "kind": "pull",
+        "line": 5,
+        "ref_index": 209,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md",
+        "form": "md_link",
+        "id": "176",
+        "kind": "issue",
+        "line": 4,
+        "ref_index": 65,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+        "form": "md_link",
+        "id": "145",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 33,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+        "form": "md_link",
+        "id": "150",
+        "kind": "issue",
+        "line": 71,
+        "ref_index": 36,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+        "form": "md_link",
+        "id": "151",
+        "kind": "pull",
+        "line": 11,
+        "ref_index": 184,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+        "form": "md_link",
+        "id": "151",
+        "kind": "pull",
+        "line": 72,
+        "ref_index": 185,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+        "form": "md_link",
+        "id": "38",
+        "kind": "issue",
+        "line": 5,
+        "ref_index": 102,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+      },
+      "task": "ZSB-B33"
+    },
+    {
+      "artifact": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "key": null,
+      "reason": "no_function_id_key",
+      "record": {
+        "basename": "REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md",
+        "form": "md_link",
+        "id": "159",
+        "kind": "issue",
+        "line": 64,
+        "ref_index": 39,
+        "repository": "wcyws/xui",
+        "source": "core/REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md"
+      },
+      "task": "ZSB-B33"
+    }
+  ],
+  "functions_without_doc_mentions": {
+    "count": 0,
+    "evidence": "ZSB-A07 reverse-index Functions with zero origin=docs mentions (source-comment-only evidence would appear here; absence is recorded, never interpreted)",
+    "items": []
+  },
+  "meta": {
+    "determinism": "output depends only on the frozen input bytes: JSON with sorted keys, explicit stable sorts for every array, indent 2, UTF-8, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh isolated runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-G08",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-A06/ambiguous.json",
+        "role": "ambiguous markdown link records (preserved fact)",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "task": "ZSB-A06"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-A06/links.json",
+        "role": "markdown link records (ok/missing/external)",
+        "sha256": "2d12d9e43b996e7f5d06cb6faefaa5b03286b22fa4ff8ab397ba870d2f8104b3",
+        "task": "ZSB-A06"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-A06/missing.json",
+        "role": "missing markdown link records (preserved fact)",
+        "sha256": "24c0edb6322b6481ee8613d52bd7ad4f675320f71c13e14491069cd70b99418d",
+        "task": "ZSB-A06"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-A07/reverse_index.json",
+        "role": "Function-ID mention reverse index (docs + source comments)",
+        "sha256": "95389475b7c5cf39a36cbad7f446d138020cd26111da64a9c88397d1a73d4069",
+        "task": "ZSB-A07"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B29/headings.json",
+        "role": "markdown headings with rendered anchors",
+        "sha256": "bc84e43427c2e524e1383deddfadca907d546aa6e394d931f1725381d4fb23b5",
+        "task": "ZSB-B29"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B31/fenced.json",
+        "role": "fenced code blocks",
+        "sha256": "3af2d4c5b11a360ee4aed50b1e55112f55a0092c95a6d11e93005a0f522c0917",
+        "task": "ZSB-B31"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B31/inline.json",
+        "role": "inline code spans",
+        "sha256": "0752e81b417249db24f95ea553991f117e92163580fdbb00b9696b734f2ada90",
+        "task": "ZSB-B31"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B32/failures.json",
+        "role": "table parse failures (preserved fact)",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "task": "ZSB-B32"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B32/tables.json",
+        "role": "GFM tables",
+        "sha256": "9c9cc42471812a9b22b7d138a1c15b003ee776d6d384c1c72fb92b12ddafa28e",
+        "task": "ZSB-B32"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B33/refs.json",
+        "role": "GitHub reference mentions",
+        "sha256": "511ddbf5aa71e37a89db1f6f9a3b3b8c78ac7a1b08ca13ab472e7d18125c7d2b",
+        "task": "ZSB-B33"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B33/reverse_index.json",
+        "role": "GitHub reference reverse index",
+        "sha256": "8820e410a18ea59b8ce8c4daa4e2f492c5e5bccfd5cbaacc6a7255410003b60e",
+        "task": "ZSB-B33"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B34/by_function.json",
+        "role": "Function-ID to worker-doc grouping",
+        "sha256": "23856231115dfc5838368e13a9ea7f6c807d80dea16873c0b9abf42596cf4839",
+        "task": "ZSB-B34"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B34/manifest.json",
+        "role": "worker document manifest",
+        "sha256": "33ab9c62824fdb9cf1f331c08170f2e4f6f57a2938fa1aea5be9fcc082b5778f",
+        "task": "ZSB-B34"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B35/assets.json",
+        "role": "repo-tracked image assets",
+        "sha256": "814cf620fc5d068470c642101f6090747a4242e04809b9a2b1439f86d21dc4f8",
+        "task": "ZSB-B35"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B35/images.json",
+        "role": "markdown image references (preserved fact)",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "task": "ZSB-B35"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B35/missing.json",
+        "role": "missing image targets (preserved fact)",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "task": "ZSB-B35"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-F02/functions.json",
+        "role": "Function evidence dossiers (canonical Function IDs)",
+        "sha256": "32087d8b98782357705f76a8ba91a8939a30f33f47a7f301a7e39bf09d87567a",
+        "task": "ZSB-F02"
+      }
+    ],
+    "join_rules": [
+      "navigation entries link only exact repo-relative path, line/anchor, normalized reference token and Function ID",
+      "documentation facts are keyed under docs/<producer-relative path>; ZSB-A07 origin=source-comment mentions are keyed under their bare repo-relative path",
+      "no name-only or fuzzy joins: every cross-producer equality is checked exactly before any output byte is written",
+      "missing/ambiguous/failure facts are preserved verbatim in unresolved.json; no documentation quality or completeness conclusion is drawn"
+    ],
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "read-only source base for ZSB-G08 path-existence checks and source-checks (issue #511 frozen contract); each documentation producer ran at its own pinned source base recorded inside its own artifacts, which are consumed here as frozen mailbox blobs",
+    "task_id": "ZSB-G08"
+  },
+  "missing_links": [
+    {
+      "anchor": null,
+      "anchor_ok": null,
+      "col": 37,
+      "file_ok": false,
+      "form": "inline",
+      "kind": "relative",
+      "line": 26,
+      "outside_docs": null,
+      "raw": "../../core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+      "ref_label": null,
+      "resolved": "pm/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+      "source": "pm/PM02/workers/c01-f61-fk-conflict-145.md",
+      "status": "missing",
+      "style": "inline",
+      "target_file": "pm/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+    }
+  ]
+}
