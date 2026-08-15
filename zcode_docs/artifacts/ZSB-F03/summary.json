@@ -1,0 +1,832 @@
+{
+  "meta": {
+    "task_id": "ZSB-F03",
+    "generator": "zcode_docs/tools/ZSB-F03",
+    "role": "deterministic join of the accepted ZSB-C01 and ZSB-C02 artifacts; no new source analysis, no re-type-checking, no name-only matching",
+    "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "inputs": {
+      "references_index": {
+        "task_id": "ZSB-C01",
+        "path": "zcode_docs/artifacts/ZSB-C01/references.json",
+        "sha256": "58d3b3f554c32440e2a9de8857d08ff2c05e26450a2e43c9be0f076f616b7162",
+        "source_base_commit": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+        "prod_go_file_count": 83,
+        "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+        "declaration_count": 835,
+        "reference_site_count": 2522
+      },
+      "satisfaction_matrix": {
+        "task_id": "ZSB-C02",
+        "path": "zcode_docs/artifacts/ZSB-C02/interface_satisfaction.json",
+        "sha256": "d2173f5dc1db147347cf9c9264bbc3487de7d3a5e12e9cc613b7d0874bf20337",
+        "source_base_commit": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+        "prod_go_file_count": 83,
+        "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+        "named_interface_count": 26,
+        "record_count": 126
+      }
+    },
+    "source_base_input_check": {
+      "prod_go_file_count": 83,
+      "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+      "matches_both_inputs": true
+    }
+  },
+  "counts": {
+    "production_interface_declarations": 26,
+    "test_only_interface_symbols": 1,
+    "joined_symbols": 95,
+    "joined_symbol_kinds": {
+      "basic": 2,
+      "interface": 27,
+      "struct": 66
+    },
+    "c01_matched_symbols": 45,
+    "c01_unmatched_symbols": 50,
+    "c01_unmatched_symbols_all_test_only": true,
+    "satisfaction_pairs": 126,
+    "pairs_by_form": {
+      "value": 39,
+      "pointer": 87
+    },
+    "pairs_by_context": {
+      "production": 63,
+      "test_only": 63
+    },
+    "production_pairs_by_form": {
+      "value": 37,
+      "pointer": 26
+    },
+    "test_only_pairs_by_form": {
+      "value": 2,
+      "pointer": 61
+    },
+    "pairs_both_endpoints_c01_matched": 63,
+    "pairs_interface_endpoint_c01_matched_type_unmatched": 62,
+    "pairs_both_endpoints_c01_unmatched": 1,
+    "interface_reference_sites_joined": 84,
+    "type_reference_sites_joined": 209,
+    "reference_sites_joined_total": 293,
+    "reference_site_how_tags": {
+      "selector": 91,
+      "type": 202
+    },
+    "matched_symbols_with_zero_reference_sites": 0
+  },
+  "production_interfaces": [
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/app|HTTPServer",
+      "name": "HTTPServer",
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "declaration_file": "internal/controller/app/controller.go",
+      "declaration_line": 29,
+      "c01_resolution": "matched",
+      "c01_reference_count": 2,
+      "satisfaction_pair_count": 2,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 1
+      },
+      "distinct_type_symbols": 2,
+      "production_context_pairs": 1,
+      "test_only_context_pairs": 1
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/app|NodePollingScheduler",
+      "name": "NodePollingScheduler",
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "declaration_file": "internal/controller/app/controller.go",
+      "declaration_line": 35,
+      "c01_resolution": "matched",
+      "c01_reference_count": 2,
+      "satisfaction_pair_count": 2,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 1
+      },
+      "distinct_type_symbols": 2,
+      "production_context_pairs": 1,
+      "test_only_context_pairs": 1
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialCreatorRepository",
+      "name": "CredentialCreatorRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "declaration_file": "internal/controller/credentials/create.go",
+      "declaration_line": 33,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 2,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 1
+      },
+      "distinct_type_symbols": 2,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 0
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialDeleterRepository",
+      "name": "CredentialDeleterRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "declaration_file": "internal/controller/credentials/delete.go",
+      "declaration_line": 26,
+      "c01_resolution": "matched",
+      "c01_reference_count": 2,
+      "satisfaction_pair_count": 4,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 3
+      },
+      "distinct_type_symbols": 4,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 1
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialGetter",
+      "name": "CredentialGetter",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "declaration_file": "internal/controller/credentials/resolve_auth.go",
+      "declaration_line": 25,
+      "c01_resolution": "matched",
+      "c01_reference_count": 5,
+      "satisfaction_pair_count": 3,
+      "satisfaction_pairs_by_form": {
+        "value": 2,
+        "pointer": 1
+      },
+      "distinct_type_symbols": 3,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 0
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialLister",
+      "name": "CredentialLister",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "declaration_file": "internal/controller/credentials/list.go",
+      "declaration_line": 19,
+      "c01_resolution": "matched",
+      "c01_reference_count": 2,
+      "satisfaction_pair_count": 2,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 1
+      },
+      "distinct_type_symbols": 2,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 0
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialUpdaterRepository",
+      "name": "CredentialUpdaterRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "declaration_file": "internal/controller/credentials/update.go",
+      "declaration_line": 31,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 2,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 1
+      },
+      "distinct_type_symbols": 2,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 0
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|secretEncoder",
+      "name": "secretEncoder",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "declaration_file": "internal/controller/credentials/create.go",
+      "declaration_line": 37,
+      "c01_resolution": "matched",
+      "c01_reference_count": 4,
+      "satisfaction_pair_count": 5,
+      "satisfaction_pairs_by_form": {
+        "value": 2,
+        "pointer": 3
+      },
+      "distinct_type_symbols": 4,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 2
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialCreator",
+      "name": "CredentialCreator",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 46,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 4,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 3
+      },
+      "distinct_type_symbols": 4,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 2
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialDeleter",
+      "name": "CredentialDeleter",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 60,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 4,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 3
+      },
+      "distinct_type_symbols": 4,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 2
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialListReader",
+      "name": "CredentialListReader",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 39,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 4,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 3
+      },
+      "distinct_type_symbols": 4,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 2
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialReader",
+      "name": "CredentialReader",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 32,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 4,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 3
+      },
+      "distinct_type_symbols": 4,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 2
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialUpdater",
+      "name": "CredentialUpdater",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 53,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 4,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 3
+      },
+      "distinct_type_symbols": 4,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 2
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes|NodeCreator",
+      "name": "NodeCreator",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "declaration_file": "internal/controller/httpapi/nodes/handler.go",
+      "declaration_line": 24,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 4,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 3
+      },
+      "distinct_type_symbols": 4,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 2
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/nodes|NodeCreatorRepository",
+      "name": "NodeCreatorRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "declaration_file": "internal/controller/nodes/create.go",
+      "declaration_line": 32,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 2,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 1
+      },
+      "distinct_type_symbols": 2,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 0
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner",
+      "name": "TxRunner",
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "declaration_file": "internal/controller/store/credentials/repository.go",
+      "declaration_line": 37,
+      "c01_resolution": "matched",
+      "c01_reference_count": 2,
+      "satisfaction_pair_count": 13,
+      "satisfaction_pairs_by_form": {
+        "value": 2,
+        "pointer": 11
+      },
+      "distinct_type_symbols": 13,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 10
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner",
+      "name": "TxRunner",
+      "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "declaration_file": "internal/controller/store/nodes/repository.go",
+      "declaration_line": 43,
+      "c01_resolution": "matched",
+      "c01_reference_count": 2,
+      "satisfaction_pair_count": 13,
+      "satisfaction_pairs_by_form": {
+        "value": 2,
+        "pointer": 11
+      },
+      "distinct_type_symbols": 13,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 10
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/deploy|MetaReader",
+      "name": "MetaReader",
+      "package_path": "github.com/wcyws/xui/internal/node/deploy",
+      "declaration_file": "internal/node/deploy/bundle_target.go",
+      "declaration_line": 75,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 6,
+      "satisfaction_pairs_by_form": {
+        "value": 2,
+        "pointer": 4
+      },
+      "distinct_type_symbols": 6,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 3
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|Clock",
+      "name": "Clock",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "declaration_file": "internal/node/install/runner.go",
+      "declaration_line": 119,
+      "c01_resolution": "matched",
+      "c01_reference_count": 4,
+      "satisfaction_pair_count": 5,
+      "satisfaction_pairs_by_form": {
+        "value": 3,
+        "pointer": 2
+      },
+      "distinct_type_symbols": 3,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 2
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|CommandRunner",
+      "name": "CommandRunner",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "declaration_file": "internal/node/install/runner.go",
+      "declaration_line": 13,
+      "c01_resolution": "matched",
+      "c01_reference_count": 5,
+      "satisfaction_pair_count": 4,
+      "satisfaction_pairs_by_form": {
+        "value": 2,
+        "pointer": 2
+      },
+      "distinct_type_symbols": 3,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 1
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|Filesystem",
+      "name": "Filesystem",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "declaration_file": "internal/node/install/fs.go",
+      "declaration_line": 15,
+      "c01_resolution": "matched",
+      "c01_reference_count": 10,
+      "satisfaction_pair_count": 3,
+      "satisfaction_pairs_by_form": {
+        "value": 2,
+        "pointer": 1
+      },
+      "distinct_type_symbols": 2,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 0
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|VersionReader",
+      "name": "VersionReader",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "declaration_file": "internal/node/install/runner.go",
+      "declaration_line": 72,
+      "c01_resolution": "matched",
+      "c01_reference_count": 3,
+      "satisfaction_pair_count": 5,
+      "satisfaction_pairs_by_form": {
+        "value": 2,
+        "pointer": 3
+      },
+      "distinct_type_symbols": 4,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 2
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|nodeMetaRepository",
+      "name": "nodeMetaRepository",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "declaration_file": "internal/node/install/bootstrap.go",
+      "declaration_line": 56,
+      "c01_resolution": "matched",
+      "c01_reference_count": 2,
+      "satisfaction_pair_count": 3,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 2
+      },
+      "distinct_type_symbols": 3,
+      "production_context_pairs": 2,
+      "test_only_context_pairs": 1
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|nodeStateHandle",
+      "name": "nodeStateHandle",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "declaration_file": "internal/node/install/bootstrap.go",
+      "declaration_line": 49,
+      "c01_resolution": "matched",
+      "c01_reference_count": 6,
+      "satisfaction_pair_count": 15,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 14
+      },
+      "distinct_type_symbols": 15,
+      "production_context_pairs": 3,
+      "test_only_context_pairs": 12
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/xraymodel/ir|fmtStringer",
+      "name": "fmtStringer",
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "declaration_file": "internal/xraymodel/ir/util.go",
+      "declaration_line": 141,
+      "c01_resolution": "matched",
+      "c01_reference_count": 1,
+      "satisfaction_pair_count": 5,
+      "satisfaction_pairs_by_form": {
+        "value": 3,
+        "pointer": 2
+      },
+      "distinct_type_symbols": 3,
+      "production_context_pairs": 5,
+      "test_only_context_pairs": 0
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/xraymodel/ir|hashWriter",
+      "name": "hashWriter",
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "declaration_file": "internal/xraymodel/ir/fingerprint.go",
+      "declaration_line": 179,
+      "c01_resolution": "matched",
+      "c01_reference_count": 2,
+      "satisfaction_pair_count": 5,
+      "satisfaction_pairs_by_form": {
+        "value": 1,
+        "pointer": 4
+      },
+      "distinct_type_symbols": 5,
+      "production_context_pairs": 1,
+      "test_only_context_pairs": 4
+    }
+  ],
+  "unmatched_symbols": [
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/app|buildControllerScheduler",
+      "kind": "struct",
+      "declaration_file": "internal/controller/app/controller_test.go",
+      "declaration_line": 356
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/app|buildControllerServer",
+      "kind": "struct",
+      "declaration_file": "internal/controller/app/controller_test.go",
+      "declaration_line": 347
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|recordingCreateEncoder",
+      "kind": "struct",
+      "declaration_file": "internal/controller/credentials/create_test.go",
+      "declaration_line": 309
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|recordingUpdateEncoder",
+      "kind": "struct",
+      "declaration_file": "internal/controller/credentials/update_test.go",
+      "declaration_line": 441
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/credentials_test|recordingCredentialDeleter",
+      "kind": "struct",
+      "declaration_file": "internal/controller/credentials/delete_test.go",
+      "declaration_line": 245
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialCreator",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/router_test.go",
+      "declaration_line": 205
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialDeleter",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/router_test.go",
+      "declaration_line": 225
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialListReader",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/router_test.go",
+      "declaration_line": 196
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialReader",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/router_test.go",
+      "declaration_line": 185
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialUpdater",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/router_test.go",
+      "declaration_line": 214
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerNodeCreator",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/router_test.go",
+      "declaration_line": 236
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/common|writeErrorResponseWriter",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/common/response_test.go",
+      "declaration_line": 323
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|brokenResponseWriter",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+      "declaration_line": 858
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|panicBody",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+      "declaration_line": 853
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialCreator",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+      "declaration_line": 794
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialDeleter",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+      "declaration_line": 832
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialListReader",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+      "declaration_line": 778
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialReader",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+      "declaration_line": 760
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialUpdater",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+      "declaration_line": 812
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes_test|brokenResponseWriter",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/nodes/handler_test.go",
+      "declaration_line": 230
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes_test|recordingNodeCreator",
+      "kind": "struct",
+      "declaration_file": "internal/controller/httpapi/nodes/handler_test.go",
+      "declaration_line": 212
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/sshtransport|countingConn",
+      "kind": "struct",
+      "declaration_file": "internal/controller/sshtransport/dial_test.go",
+      "declaration_line": 355
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/sshtransport|fakeSSHConn",
+      "kind": "struct",
+      "declaration_file": "internal/controller/sshtransport/dial_test.go",
+      "declaration_line": 374
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/core|withTxDriverConn",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/core/transactor_test.go",
+      "declaration_line": 425
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|deleteDriverConn",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/credentials/delete_test.go",
+      "declaration_line": 592
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|listDriverConn",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/credentials/list_driver_test.go",
+      "declaration_line": 69
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|listDriverRows",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/credentials/list_driver_test.go",
+      "declaration_line": 103
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|panicGetTxRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/credentials/get_test.go",
+      "declaration_line": 382
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|panicListTxRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/credentials/list_test.go",
+      "declaration_line": 462
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|realDeleteRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/credentials/delete_test.go",
+      "declaration_line": 671
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|recordingRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/credentials/repository_test.go",
+      "declaration_line": 406
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|closedTransactionRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/repository_test.go",
+      "declaration_line": 369
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|connectionRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/repository_test.go",
+      "declaration_line": 420
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|countingRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/repository_test.go",
+      "declaration_line": 359
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|deleteFailureRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/delete_test.go",
+      "declaration_line": 286
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|failureRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/repository_test.go",
+      "declaration_line": 386
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|nodeDeleteDriverConn",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/delete_test.go",
+      "declaration_line": 369
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|nodeGetDriverConn",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/get_test.go",
+      "declaration_line": 269
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|nodeListDriverConn",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/list_driver_test.go",
+      "declaration_line": 70
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|nodeListRows",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/list_driver_test.go",
+      "declaration_line": 104
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|panicNodeListTxRunner",
+      "kind": "struct",
+      "declaration_file": "internal/controller/store/nodes/list_test.go",
+      "declaration_line": 305
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/deploy|recordingMetaReader",
+      "kind": "struct",
+      "declaration_file": "internal/node/deploy/bundle_target_test.go",
+      "declaration_line": 366
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/deploy|typedNilPanickingMetaReader",
+      "kind": "struct",
+      "declaration_file": "internal/node/deploy/bundle_target_test.go",
+      "declaration_line": 373
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|fakeRunner",
+      "kind": "struct",
+      "declaration_file": "internal/node/install/fakes_test.go",
+      "declaration_line": 89
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|fakeVersionReader",
+      "kind": "struct",
+      "declaration_file": "internal/node/install/agent_install_test.go",
+      "declaration_line": 12
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|fixedClock",
+      "kind": "struct",
+      "declaration_file": "internal/node/install/fakes_test.go",
+      "declaration_line": 139
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|pathVersionReader",
+      "kind": "struct",
+      "declaration_file": "internal/node/install/upgrade_test.go",
+      "declaration_line": 13
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|stateTestHandle",
+      "kind": "struct",
+      "declaration_file": "internal/node/install/bootstrap_test.go",
+      "declaration_line": 519
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|stateTestMeta",
+      "kind": "struct",
+      "declaration_file": "internal/node/install/bootstrap_test.go",
+      "declaration_line": 531
+    },
+    {
+      "symbol_key": "github.com/wcyws/xui/internal/node/install|testingT",
+      "kind": "interface",
+      "declaration_file": "internal/node/install/fakes_test.go",
+      "declaration_line": 145
+    }
+  ],
+  "verified_facts": [
+    "every joined symbol key resolves to a ZSB-C01 record or is explicitly unmatched (45 matched, 50 unmatched)",
+    "all 50 unmatched symbols are flagged test_only by ZSB-C02 (declared in *_test.go files); no production-declared endpoint is absent from ZSB-C01",
+    "no joined symbol that resolves to ZSB-C01 has zero production reference sites",
+    "every production-context satisfaction pair has both endpoints matched in ZSB-C01",
+    "declaration positions recorded by both producers agree for every matched symbol"
+  ]
+}
