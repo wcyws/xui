@@ -55,8 +55,13 @@ NeedTypesInfo | NeedSyntax | NeedFiles | NeedDeps | NeedImports | NeedModule`,
 the repository (temp dir, or `$ZSB_F06_CACHE_DIR`).
 
 ```
-./run.sh <frozen-checkout> <source-commit> <out-dir> [--ast-reconcile]
+./run.sh <frozen-checkout> <source-commit> <mailbox-commit> <out-dir> [--ast-reconcile]
 ```
+
+`-mailbox-commit` is **mandatory** (missing input exits non-zero before any
+output); the gate additionally proves that commit exists in the repository
+(`rev-parse --verify <sha>^{commit}`) and every JSON artifact records it as
+`mailbox_base_commit`.
 
 `--ast-reconcile` additionally runs the second, independent pass
 (`-mode astcount`): a pure `go/parser` FuncDecl count (no go/types, no shared
@@ -65,25 +70,28 @@ enumeration code) reconciled per-file and in total against the emitted
 
 | tool file | sha-256 |
 |---|---|
-| `tools/ZSB-F06/main.go` | `006c17eb1b2cc5ad2aa15b025bf34b10db97c4c43af711ab8cc1e732473f4838` |
+| `tools/ZSB-F06/main.go` | `2d87fd2e1db1c97b85091f0f5dc1a0af9787db209ca567db1d7fceb2eff75f24` |
 | `tools/ZSB-F06/go.mod` | `05aadc14adbe08328a84b2226b7dc334479287f67fc91d4ee93a4f96e749259e` |
 | `tools/ZSB-F06/go.sum` | `9040aa480724e94028d020708ab9d7e289a33976f1f1c3a4c9872cdabb1458d3` |
-| `tools/ZSB-F06/README.md` | `a942015b144ef71a0cfd2c0d2c5c351d1d2a5e66e110f83a7bf7ee6600763652` |
-| `tools/ZSB-F06/run.sh` | `2d09689391e8183dc8b548eb46ebe89c445e34aa5c52d57aa17d72e7817179a0` |
+| `tools/ZSB-F06/README.md` | `ed96c92a4c03594575f620748ef0328375b5aa2b15afbd3b77287750a18da478` |
+| `tools/ZSB-F06/run.sh` | `f16cb4c4323ef90c4aa75a309640b5fb4ba3b530a5694c68e0b50f2cacac0670` |
 
 ## Artifact
 
 | file | bytes | sha-256 |
 |---|---|---|
-| `artifacts/ZSB-F06/callables.json` | 414212 | `50065f406e4cfbe835235bf34b4aab717bb95d86cc0655348c4eb64d1f11ffd0` |
+| `artifacts/ZSB-F06/callables.json` | 414283 | `d9654ca40e3ab62e4edc3c75bd5e590b071b54668b21016c56520a2a236c8987` |
 | `artifacts/ZSB-F06/callables.tsv` | 136162 | `618896032229da0c6a11258d44e80ae6961c167c4510ddde41a48c9b4ad2b1eb` |
-| `artifacts/ZSB-F06/summary.json` | 18861 | `c2fb85368abb03c54e316d0ea5c408169fd6f4a1fd411a880ed378fb6640a194` |
+| `artifacts/ZSB-F06/summary.json` | 18932 | `fd7f0c411565b28ac1c58bb54600431bf975826e5ccffa81d9de898ad1f0294a` |
 
 Each artifact carries a `provenance` block (task_id, source_base_commit,
-module_path, go_directive, generator, prod_go_file_count, prod_go_files_sha256,
-package_count) so it is independently verifiable; `summary.json` carries the
-canonical `meta` (full models + 85-file input list with per-file sha256) +
-reconciled `counts`.
+**mailbox_base_commit**, module_path, go_directive, generator,
+prod_go_file_count, prod_go_files_sha256, package_count) so it is
+independently verifiable; `summary.json` carries the canonical `meta` (full
+models + 85-file input list with per-file sha256) + reconciled `counts`.
+`callables.tsv` carries row data only (no provenance block by design);
+its bytes are UNCHANGED by the rework (sha `61889603…` identical to the
+pre-rework artifact — every row/field byte-identical).
 
 **Shapes:**
 - `callables.json` — `provenance`, `meta_ref`, `callable_count`, sorted
@@ -176,22 +184,30 @@ Reconciliations (all fresh on the final tree):
 
 ## Provenance gate + mismatch-rejection proof
 
-The generator takes `-source <checkout>` and mandatory `-source-commit <sha>`
-and before any analysis verifies (1)
+The generator takes `-source <checkout>`, mandatory `-source-commit <sha>` and
+MANDATORY `-mailbox-commit <sha>` and before any analysis verifies (1)
 `git -C <source> rev-parse --is-inside-work-tree` == `true`; (2)
 `git -C <source> rev-parse HEAD` == `-source-commit` (exact); (3)
-`git -C <source> status --porcelain` empty. On any mismatch it exits `1` and
+`git -C <source> status --porcelain` empty; (4)
+`git -C <source> rev-parse --verify <mailbox-commit>^{commit}` succeeds and
+resolves exactly to `-mailbox-commit` (mailbox-base input-existence proof,
+same proof class as the source base). On any mismatch it exits `1` and
 writes **no artifact**. Verified (binary run with populated offline cache):
 
 | case | command | result |
 |---|---|---|
+| missing mailbox input (run.sh) | `run.sh <src> <commit> <out>` (3 args) | exit 2, usage, **no out dir** |
+| missing mailbox input (flag) | `go run . -source … -source-commit … -out …` (no `-mailbox-commit`) | exit 1, `-mailbox-commit is required (mandatory)`, **no artifact** |
+| unknown mailbox commit | `-mailbox-commit deadbeef…` | exit 1, `mailbox base commit … does not exist as a commit in this repository`, **no artifact** |
 | wrong HEAD | `-source-commit deadbeef…` on checkout at `1472317…` | exit 1, `HEAD mismatch: …`, **no artifact** |
 | not a work tree | `-source /tmp/f06-nongit` (plain dir) | exit 1, `not a git repository`, **no artifact** |
 | dirty tree | `git worktree add --detach /tmp/f06-dirty 1472317…` + untracked file | exit 1, `working tree not clean`, **no artifact** (throwaway worktree removed after) |
-| clean | `-source /tmp/f06-src -source-commit 1472317…` | success, artifact produced |
+| mailbox provenance mismatch (astcount) | `-mode astcount -mailbox-commit 1472317…` vs artifact recorded `3ec596f…` | exit 1, `artifact provenance mailbox_base_commit … != …`, **no artifact** |
+| clean | `-source <src> -source-commit 1472317… -mailbox-commit 3ec596f…` | success, artifact produced |
 
 The committed artifact was produced on the clean detached scratch checkout
-`/tmp/f06-src` whose HEAD exactly equals the source base; the mailbox-base
+(`/tmp/zsb-f06-rework-src`, local clone with HEAD exactly equal to the source
+base and both frozen commits in its object database); the mailbox-base
 worktree `/work/zcode-wt/F06` was never analyzed.
 
 ## Determinism / byte-identical proof
@@ -203,7 +219,8 @@ Two fresh out-dirs, each generated + AST-reconciled offline (`GOPROXY=off`,
 | comparison | result |
 |---|---|
 | fresh run A vs fresh run B | `callables.json`, `callables.tsv`, `summary.json` all byte-identical (`cmp` clean) |
-| fresh run vs committed | all 3 byte-identical (`cmp` clean); sha256 `50065f40…`, `61889603…`, `c2fb8536…` |
+| fresh run vs committed | all 3 byte-identical (`cmp` clean); sha256 `d9654ca4…`, `61889603…`, `fd7f0c41…` |
+| JSON diff vs pre-rework artifacts | exactly ONE added line each: `"mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee"` (all other bytes unchanged); `callables.tsv` byte-identical |
 
 All sorting is explicit (records by canonical key, then file/line/column;
 packages, inputs, counts keys by name). Repo-relative paths only; no
@@ -244,14 +261,43 @@ code (`cmd/**`, `internal/**`, `migrations/**`, `web/**`), root `go.mod`/
 ## Verification commands (re-runnable)
 
 ```
-./zcode_docs/tools/ZSB-F06/run.sh /tmp/f06-src 147231777d3e84e2519df8f27f4166bd506cc8be /tmp/f06-out --ast-reconcile
+./zcode_docs/tools/ZSB-F06/run.sh /tmp/zsb-f06-rework-src 147231777d3e84e2519df8f27f4166bd506cc8be 3ec596f13d83687e4157691b767dabb9d5fd3dee /tmp/zsb-f06-rework-out --ast-reconcile
 jq -e . zcode_docs/artifacts/ZSB-F06/callables.json   # parses
 jq -e . zcode_docs/artifacts/ZSB-F06/summary.json     # parses
 awk -F'\t' 'NR>1 && NF!=15{bad=1} END{exit bad}' zcode_docs/artifacts/ZSB-F06/callables.tsv
 git -C /work/zcode-wt/F06 diff --check 3ec596f13d83687e4157691b767dabb9d5fd3dee    # clean
 git -C /work/zcode-wt/F06 diff --name-only 3ec596f13d83687e4157691b767dabb9d5fd3dee  # allowlist only
-sha256sum zcode_docs/artifacts/ZSB-F06/summary.json   # c2fb8536…
+sha256sum zcode_docs/artifacts/ZSB-F06/summary.json   # fd7f0c41…
 ```
+
+## Rework (2026-08-15, Codex fixed-head finding)
+
+- **Finding** (Codex review of head `909bd04…`, state=finding 2026-08-15):
+  frozen contract requires the exact mailbox commit in deterministic artifact
+  provenance; run.sh/main.go/artifacts recorded the source commit but omitted
+  the mailbox base `3ec596f13d83687e4157691b767dabb9d5fd3dee`.
+- **Fix:** mailbox base is now a MANDATORY input — run.sh positional arg 3
+  (missing arg → exit 2 before anything runs) and generator flag
+  `-mailbox-commit` (missing → exit 1). The provenance gate gained step (4):
+  `rev-parse --verify <mailbox-commit>^{commit}` must succeed and resolve
+  exactly to the declared SHA (input-existence proof, same class as the source
+  base; runs before any analysis, writes no artifact on failure). Every JSON
+  artifact provenance (`callables.json#provenance`, `summary.json#meta`) now
+  records `mailbox_base_commit`; `-mode astcount` additionally rejects
+  artifacts whose recorded mailbox base differs. `callables.tsv` carries no
+  provenance block by design (documented) and is byte-unchanged.
+- **New evidence (fresh rework runs A/B on the reworked tool):** all counts
+  unchanged (422 callables = 305 funcs + 117 methods; exported 173 / 249;
+  variadic 14; generic 17; unnamed params 0 / results 458; blank 0;
+  unresolved_receivers [] and duplicate_keys [] still empty); AST reconcile
+  422 == 422 in both runs; runs A and B byte-identical AND equal to the newly
+  committed artifacts (`cmp` clean; sha256 `d9654ca4…` / `61889603…` /
+  `fd7f0c41…`); JSON diff vs the pre-rework artifacts is exactly one added
+  `mailbox_base_commit` line each; TSV byte-identical to pre-rework. Negative
+  tests all exit non-zero with no artifact/dir written (see the table above:
+  missing run.sh arg, missing flag, unknown mailbox commit, astcount mailbox
+  provenance mismatch). `gofmt -l` and `go vet` clean on the reworked
+  generator.
 
 ## Permanent exclusions honored
 

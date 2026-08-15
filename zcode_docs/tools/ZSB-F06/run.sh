@@ -2,8 +2,8 @@
 # Reproducible entrypoint for ZSB-F06 (Go callable signature catalog).
 #
 # Usage:
-#   run.sh <source-checkout> <source-commit> <out-dir>
-#   run.sh <source-checkout> <source-commit> <out-dir> --ast-reconcile
+#   run.sh <source-checkout> <source-commit> <mailbox-commit> <out-dir>
+#   run.sh <source-checkout> <source-commit> <mailbox-commit> <out-dir> --ast-reconcile
 #
 # Behaviour:
 #   * All Go caches live OUTSIDE the repository (a temp dir, or
@@ -13,21 +13,23 @@
 #   * The generator itself runs fully OFFLINE with GOPROXY=off and -mod=readonly
 #     so analysis depends only on the frozen source checkout + generator code.
 #   * The generator's own provenance gate (HEAD == -source-commit, clean tree,
-#     inside a work tree) runs first and writes NO artifact on mismatch.
+#     inside a work tree, and the MANDATORY -mailbox-commit exists as a commit
+#     object in the repository) runs first and writes NO artifact on mismatch.
 #   * With --ast-reconcile the second, independent go/parser FuncDecl count is
 #     reconciled against the emitted callables.json rows AFTER generation; the
 #     artifacts are still written, and reconciliation failure exits nonzero.
 set -euo pipefail
 
-if [[ "$#" -lt 3 || "$#" -gt 4 ]]; then
-	echo "usage: $0 <source-checkout> <source-commit> <out-dir> [--ast-reconcile]" >&2
+if [[ "$#" -lt 4 || "$#" -gt 5 ]]; then
+	echo "usage: $0 <source-checkout> <source-commit> <mailbox-commit> <out-dir> [--ast-reconcile]" >&2
 	exit 2
 fi
 
 SOURCE="$1"
 SOURCE_COMMIT="$2"
-OUT_DIR="$3"
-AST_RECONCILE="${4:-}"
+MAILBOX_COMMIT="$3"
+OUT_DIR="$4"
+AST_RECONCILE="${5:-}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -55,8 +57,8 @@ echo "zsb-f06: downloading source module dependencies" >&2
 export GOPROXY=off
 export GOFLAGS=-mod=readonly
 
-( cd "$SCRIPT_DIR" && go run . -source "$SOURCE" -source-commit "$SOURCE_COMMIT" -out "$OUT_DIR" )
+( cd "$SCRIPT_DIR" && go run . -source "$SOURCE" -source-commit "$SOURCE_COMMIT" -mailbox-commit "$MAILBOX_COMMIT" -out "$OUT_DIR" )
 
 if [[ "$AST_RECONCILE" == "--ast-reconcile" ]]; then
-	( cd "$SCRIPT_DIR" && go run . -mode astcount -source "$SOURCE" -source-commit "$SOURCE_COMMIT" -artifacts "$OUT_DIR" )
+	( cd "$SCRIPT_DIR" && go run . -mode astcount -source "$SOURCE" -source-commit "$SOURCE_COMMIT" -mailbox-commit "$MAILBOX_COMMIT" -artifacts "$OUT_DIR" )
 fi

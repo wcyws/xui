@@ -45,19 +45,25 @@ call-graph, reachability, ownership, or priority inference.
 
 ## Provenance gate
 
-`-source-commit` is **mandatory**. Before any analysis the generator verifies:
+`-source-commit` and `-mailbox-commit` are both **mandatory**. Before any
+analysis the generator verifies:
 
 1. `git -C <source> rev-parse --is-inside-work-tree` == `true`;
 2. `git -C <source> rev-parse HEAD` exactly equals `-source-commit`;
-3. `git -C <source> status --porcelain` is empty.
+3. `git -C <source> status --porcelain` is empty;
+4. `git -C <source> rev-parse --verify <mailbox-commit>^{commit}` succeeds and
+   resolves exactly to `-mailbox-commit` (the mailbox base — the PR target —
+   is an input whose existence is proven in the repository, same proof class
+   as the source base; it is recorded in every JSON artifact's provenance).
 
-On any mismatch it exits `1` and writes **no artifact**.
+On any mismatch — including a missing `-mailbox-commit` or a mailbox commit
+unknown to the repository — it exits `1` and writes **no artifact**.
 
 ## Usage
 
 ```sh
-./run.sh <frozen-checkout> <source-commit-sha> <out-dir>            # catalog
-./run.sh <frozen-checkout> <source-commit-sha> <out-dir> --ast-reconcile
+./run.sh <frozen-checkout> <source-commit-sha> <mailbox-commit-sha> <out-dir>
+./run.sh <frozen-checkout> <source-commit-sha> <mailbox-commit-sha> <out-dir> --ast-reconcile
 ```
 
 `run.sh` keeps all Go caches outside the repository, downloads module
@@ -74,8 +80,8 @@ nonzero.
 Direct invocation (caches must already be populated):
 
 ```sh
-go run . -source <frozen-checkout> -source-commit <sha> -out <out-dir>
-go run . -mode astcount -source <frozen-checkout> -source-commit <sha> -artifacts <out-dir>
+go run . -source <frozen-checkout> -source-commit <sha> -mailbox-commit <sha> -out <out-dir>
+go run . -mode astcount -source <frozen-checkout> -source-commit <sha> -mailbox-commit <sha> -artifacts <out-dir>
 ```
 
 ## Output (`<out-dir>/`)
@@ -85,11 +91,17 @@ go run . -mode astcount -source <frozen-checkout> -source-commit <sha> -artifact
 - `callables.tsv` — one row per callable (same order), columns
   `key, package_path, receiver, name, kind, receiver_form, exported, file,
   line, column, variadic, type_param_count, param_count, result_count,
-  signature`.
+  signature`. (No provenance block by design — row data only; provenance
+  lives in the JSON artifacts.)
 - `summary.json` — canonical `meta` (provenance + models + full input file
   list with per-file sha256) plus reconciled `counts` (funcs/methods,
   receiver forms, exported/unexported, variadic, generics, unnamed
   params/results, blank exclusions, empty `unresolved_receivers`/`duplicate_keys`).
+
+Provenance (`callables.json#provenance`, `summary.json#meta`) records
+`task_id`, `source_base_commit`, **`mailbox_base_commit`**, `module_path`,
+`go_directive`, `generator`, `prod_go_file_count`, `prod_go_files_sha256`,
+`package_count`.
 
 Determinism: repo-relative stable paths, explicit sorting everywhere, fixed
 JSON (indent 2, no HTML escaping, trailing newline). No timestamps, host

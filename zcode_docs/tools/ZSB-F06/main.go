@@ -26,19 +26,25 @@
 // Interface methods are part of their interface type declaration and are NOT
 // indexed as callable declarations (same convention as ZSB-E01/ZSB-C01).
 //
-// Provenance: the generator takes -source <checkout> and -source-commit <sha>
-// and BEFORE any analysis verifies the checkout is a git work tree whose HEAD
-// exactly equals the declared commit and whose working tree is clean. On any
-// mismatch it exits 1 and writes NO artifact.
+// Provenance: the generator takes -source <checkout>, -source-commit <sha> and
+// -mailbox-commit <sha> (ALL mandatory) and BEFORE any analysis verifies that
+// the checkout is a git work tree whose HEAD exactly equals the declared
+// source commit, that its working tree is clean, and that the declared
+// MAILBOX BASE commit exists as a commit object in the same repository's
+// object database (same input-existence proof class as the source base). On
+// any mismatch — including a missing/unknown mailbox commit — it exits 1 and
+// writes NO artifact. Both the source-base and the mailbox-base commits are
+// recorded in the provenance block of every JSON artifact.
 //
 // A second, INDEPENDENT pass (-mode astcount) reconciles the emitted rows
 // against a pure go/parser AST func-declaration count (no go/types, no shared
-// enumeration code) — per file and in total.
+// enumeration code) — per file and in total. It re-checks the artifact
+// provenance (source AND mailbox base) against the declared commits.
 //
 // Usage:
 //
-//	go run . -source <frozen-checkout> -source-commit <sha> -out <dir>
-//	go run . -mode astcount -source <frozen-checkout> -source-commit <sha> -artifacts <dir>
+//	go run . -source <frozen-checkout> -source-commit <sha> -mailbox-commit <sha> -out <dir>
+//	go run . -mode astcount -source <frozen-checkout> -source-commit <sha> -mailbox-commit <sha> -artifacts <dir>
 package main
 
 import (
@@ -80,6 +86,7 @@ func run() error {
 	mode := flag.String("mode", "catalog", "catalog (default) emits artifacts; astcount runs the independent go/parser reconciliation pass")
 	source := flag.String("source", "", "frozen git checkout directory to analyze (required)")
 	sourceCommit := flag.String("source-commit", "", "frozen source-base commit SHA the checkout HEAD must equal (required, mandatory)")
+	mailboxCommit := flag.String("mailbox-commit", "", "frozen mailbox-base commit SHA (PR target); must exist as a commit object in the repository (required, mandatory)")
 	out := flag.String("out", "", "output artifact DIRECTORY (required for -mode catalog)")
 	artifacts := flag.String("artifacts", "", "artifact DIRECTORY to reconcile against (required for -mode astcount)")
 	flag.Parse()
@@ -90,9 +97,12 @@ func run() error {
 	if strings.TrimSpace(*sourceCommit) == "" {
 		return fmt.Errorf("-source-commit is required (mandatory)")
 	}
+	if strings.TrimSpace(*mailboxCommit) == "" {
+		return fmt.Errorf("-mailbox-commit is required (mandatory)")
+	}
 
 	// --- Provenance gate: run BEFORE any analysis and write NO artifact on failure.
-	if err := provenanceGate(*source, *sourceCommit); err != nil {
+	if err := provenanceGate(*source, *sourceCommit, *mailboxCommit); err != nil {
 		return fmt.Errorf("provenance gate: %w", err)
 	}
 
@@ -110,7 +120,7 @@ func run() error {
 		if err != nil {
 			return fmt.Errorf("resolve out path: %w", err)
 		}
-		return runCatalog(absSource, *sourceCommit, absOut)
+		return runCatalog(absSource, *sourceCommit, *mailboxCommit, absOut)
 	case "astcount":
 		if strings.TrimSpace(*artifacts) == "" {
 			return fmt.Errorf("-artifacts is required for -mode astcount")
@@ -119,7 +129,7 @@ func run() error {
 		if err != nil {
 			return fmt.Errorf("resolve artifacts path: %w", err)
 		}
-		return runASTCount(absSource, *sourceCommit, absArt)
+		return runASTCount(absSource, *sourceCommit, *mailboxCommit, absArt)
 	default:
 		return fmt.Errorf("unknown -mode %q (want catalog|astcount)", *mode)
 	}
@@ -131,7 +141,7 @@ func run() error {
 // the rows emitted in callables.json. Blank-named funcs (func _), which the
 // catalog excludes by documented rule, are counted separately and excluded on
 // both sides. Any mismatch exits 1.
-func runASTCount(absSource, sourceCommit, absArt string) error {
+func runASTCount(absSource, sourceCommit, mailboxCommit, absArt string) error {
 	prodFiles, _, err := productionFiles(absSource, sourceCommit, absSource)
 	if err != nil {
 		return err
@@ -177,6 +187,9 @@ func runASTCount(absSource, sourceCommit, absArt string) error {
 	if payload.Provenance.SourceBaseCommit != sourceCommit {
 		return fmt.Errorf("astcount: artifact provenance source_base_commit %s != %s (artifact from a different source base)", payload.Provenance.SourceBaseCommit, sourceCommit)
 	}
+	if payload.Provenance.MailboxBaseCommit != mailboxCommit {
+		return fmt.Errorf("astcount: artifact provenance mailbox_base_commit %s != %s (artifact from a different mailbox base)", payload.Provenance.MailboxBaseCommit, mailboxCommit)
+	}
 	rowsPerFile := map[string]int{}
 	for _, c := range payload.Callables {
 		rowsPerFile[c.File]++
@@ -211,7 +224,7 @@ func runASTCount(absSource, sourceCommit, absArt string) error {
 	return nil
 }
 
-func runCatalog(absSource, sourceCommit, absOut string) error {
+func runCatalog(absSource, sourceCommit, mailboxCommit, absOut string) error {
 	// --- Module metadata.
 	modContent, err := os.ReadFile(filepath.Join(absSource, "go.mod"))
 	if err != nil {
@@ -265,6 +278,7 @@ func runCatalog(absSource, sourceCommit, absOut string) error {
 	meta := fullMeta{
 		TaskID:            "ZSB-F06",
 		SourceBaseCommit:  sourceCommit,
+		MailboxBaseCommit: mailboxCommit,
 		ModulePath:        modulePath,
 		GoDirective:       goDirective,
 		Generator:         generatorPath,
@@ -312,6 +326,7 @@ func runCatalog(absSource, sourceCommit, absOut string) error {
 	prov := provenance{
 		TaskID:            meta.TaskID,
 		SourceBaseCommit:  meta.SourceBaseCommit,
+		MailboxBaseCommit: meta.MailboxBaseCommit,
 		ModulePath:        meta.ModulePath,
 		GoDirective:       meta.GoDirective,
 		Generator:         meta.Generator,
@@ -351,7 +366,14 @@ func runCatalog(absSource, sourceCommit, absOut string) error {
 
 // ----------------------------- Provenance gate -----------------------------
 
-func provenanceGate(source, expected string) error {
+// provenanceGate verifies, BEFORE any analysis and before writing any output:
+// (1) the source path is inside a git work tree; (2) its HEAD exactly equals
+// the declared source-base commit; (3) its working tree is clean; (4) the
+// declared MAILBOX BASE commit exists as a commit object in the repository's
+// object database (input-existence proof, same proof class as the source
+// base; it is NOT checked out — the mailbox base is only recorded and proven
+// to exist).
+func provenanceGate(source, expected, mailbox string) error {
 	inside, err := gitText(source, "rev-parse", "--is-inside-work-tree")
 	if err != nil {
 		return fmt.Errorf("is-inside-work-tree: %w", err)
@@ -373,6 +395,14 @@ func provenanceGate(source, expected string) error {
 	}
 	if strings.TrimSpace(status) != "" {
 		return fmt.Errorf("working tree not clean (git status --porcelain non-empty)")
+	}
+	mb := strings.TrimSpace(mailbox)
+	resolved, err := gitText(source, "rev-parse", "--verify", mb+"^{commit}")
+	if err != nil {
+		return fmt.Errorf("mailbox base commit %s does not exist as a commit in this repository (rev-parse --verify failed): %w", mb, err)
+	}
+	if got := strings.TrimSpace(resolved); got != mb {
+		return fmt.Errorf("mailbox base commit mismatch: %q resolves to %s", mb, got)
 	}
 	return nil
 }
@@ -987,6 +1017,7 @@ func renderSignature(c *callable, sig *types.Signature, typeString func(types.Ty
 type provenance struct {
 	TaskID            string `json:"task_id"`
 	SourceBaseCommit  string `json:"source_base_commit"`
+	MailboxBaseCommit string `json:"mailbox_base_commit"`
 	ModulePath        string `json:"module_path"`
 	GoDirective       string `json:"go_directive"`
 	Generator         string `json:"generator"`
@@ -1011,6 +1042,7 @@ type exclusions struct {
 type fullMeta struct {
 	TaskID            string      `json:"task_id"`
 	SourceBaseCommit  string      `json:"source_base_commit"`
+	MailboxBaseCommit string      `json:"mailbox_base_commit"`
 	ModulePath        string      `json:"module_path"`
 	GoDirective       string      `json:"go_directive"`
 	Generator         string      `json:"generator"`
