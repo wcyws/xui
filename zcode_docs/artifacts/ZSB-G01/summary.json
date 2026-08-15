@@ -1,0 +1,95 @@
+{
+  "input_reconciliation": {
+    "cross_bundle": {
+      "f13_kind_type_records": 162,
+      "f13_signature_node_count_reconciliation": {
+        "note": "count-level identity check only (ZSB-F14 emits no per-node signature list); never a record join",
+        "zsb_f13_callable_records": 422,
+        "zsb_f14_classified_signature_nodes": 422
+      },
+      "f14_type_dossiers": 163,
+      "joined_exact_identity": 162
+    },
+    "zsb_f13": {
+      "callable_records": 422,
+      "callable_records_keyed": 422,
+      "dropped_records": 0,
+      "non_callable_by_kind": {
+        "const": 219,
+        "type": 162,
+        "var": 32
+      },
+      "non_callable_records": 413,
+      "non_callable_records_keyed": 413,
+      "synthetic_init_callers": 6,
+      "synthetic_init_callers_keyed": 0
+    },
+    "zsb_f14": {
+      "dropped_records": 0,
+      "preserved_source_unmatched_counts": {
+        "zsb_c02_pairs_with_unresolved_interface_side": 0,
+        "zsb_c02_pairs_with_unresolved_type_side": 63,
+        "zsb_e04_named_structs_without_e02_node": 0,
+        "zsb_e05_interfaces_without_e02_node": 1
+      },
+      "type_records": 163,
+      "type_records_keyed": 163,
+      "types_by_kind": {
+        "alias": 2,
+        "basic": 10,
+        "interface": 27,
+        "signature": 7,
+        "struct": 117
+      }
+    }
+  },
+  "meta": {
+    "determinism": "byte-identical across fresh isolated runs; see declarations.json meta.determinism",
+    "generator": "zcode_docs/tools/ZSB-G01",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F13/callables.json",
+        "artifact_sha256": "0535cf9162864f3dec588219d395624fc8e7ae2ac051c073c18f38353d5c73e4",
+        "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_generator": "zcode_docs/tools/ZSB-F13",
+        "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "task_id": "ZSB-F13"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F14/types.json",
+        "artifact_sha256": "7b9f246660f0b3a89a298b85f683c013b38d715d477a14e6435bb16c156beed2",
+        "producer_declared_batch_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_generator": "zcode_docs/tools/ZSB-F14",
+        "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "task_id": "ZSB-F14"
+      }
+    ],
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "task_id": "ZSB-G01"
+  },
+  "output_counts": {
+    "by_kind": {
+      "alias": 2,
+      "basic": 10,
+      "const": 219,
+      "func": 305,
+      "interface": 27,
+      "method": 117,
+      "signature": 7,
+      "struct": 117,
+      "var": 32
+    },
+    "by_source": {
+      "ZSB-F13 only": 673,
+      "ZSB-F13+ZSB-F14": 162,
+      "ZSB-F14 only": 1
+    },
+    "declarations_keyed": 836,
+    "duplicate_canonical_keys": 0,
+    "unmatched_items_total": 1,
+    "unmatched_zsb_f13_type_records_without_f14_type": 0,
+    "unmatched_zsb_f14_types_without_f13_type_record": 1
+  }
+}
