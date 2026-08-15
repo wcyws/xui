@@ -1,0 +1,400 @@
+{
+  "by_producer": {
+    "ZSB-E06": {
+      "lists": {
+        "cancel_functions": {
+          "callable_attached": 0,
+          "non_callable": 0,
+          "producer_declared_total": 0,
+          "reconciled_exactly_once": true,
+          "records": 0,
+          "unmatched": 0
+        },
+        "constructor_calls": {
+          "callable_attached": 6,
+          "non_callable": 0,
+          "producer_declared_total": 6,
+          "reconciled_exactly_once": true,
+          "records": 6,
+          "unmatched": 0
+        },
+        "signatures": {
+          "callable_attached": 35,
+          "non_callable": 16,
+          "producer_declared_total": 51,
+          "reconciled_exactly_once": true,
+          "records": 51,
+          "unmatched": 0
+        },
+        "value_sites": {
+          "callable_attached": 2,
+          "non_callable": 0,
+          "producer_declared_total": 2,
+          "reconciled_exactly_once": true,
+          "records": 2,
+          "unmatched": 0
+        }
+      },
+      "totals": {
+        "callable_attached": 43,
+        "non_callable": 16,
+        "producer_declared_total": 59,
+        "unmatched": 0
+      }
+    },
+    "ZSB-E07": {
+      "lists": {
+        "atomic_calls": {
+          "callable_attached": 1,
+          "non_callable": 0,
+          "producer_declared_total": 1,
+          "reconciled_exactly_once": true,
+          "records": 1,
+          "unmatched": 0
+        },
+        "chan_closes": {
+          "callable_attached": 2,
+          "non_callable": 0,
+          "producer_declared_total": 2,
+          "reconciled_exactly_once": true,
+          "records": 2,
+          "unmatched": 0
+        },
+        "chan_makes": {
+          "callable_attached": 2,
+          "non_callable": 0,
+          "producer_declared_total": 2,
+          "reconciled_exactly_once": true,
+          "records": 2,
+          "unmatched": 0
+        },
+        "chan_receives": {
+          "callable_attached": 3,
+          "non_callable": 0,
+          "producer_declared_total": 3,
+          "reconciled_exactly_once": true,
+          "records": 3,
+          "unmatched": 0
+        },
+        "chan_sends": {
+          "callable_attached": 0,
+          "non_callable": 0,
+          "producer_declared_total": 0,
+          "reconciled_exactly_once": true,
+          "records": 0,
+          "unmatched": 0
+        },
+        "chan_type_sites": {
+          "callable_attached": 4,
+          "non_callable": 0,
+          "producer_declared_total": 4,
+          "reconciled_exactly_once": true,
+          "records": 4,
+          "unmatched": 0
+        },
+        "goroutines": {
+          "callable_attached": 1,
+          "non_callable": 0,
+          "producer_declared_total": 1,
+          "reconciled_exactly_once": true,
+          "records": 1,
+          "unmatched": 0
+        },
+        "goroutines_dynamic": {
+          "callable_attached": 0,
+          "non_callable": 0,
+          "producer_declared_total": 0,
+          "reconciled_exactly_once": true,
+          "records": 0,
+          "unmatched": 0
+        },
+        "selects": {
+          "callable_attached": 1,
+          "non_callable": 0,
+          "producer_declared_total": 1,
+          "reconciled_exactly_once": true,
+          "records": 1,
+          "unmatched": 0
+        },
+        "sync_calls": {
+          "callable_attached": 3,
+          "non_callable": 0,
+          "producer_declared_total": 3,
+          "reconciled_exactly_once": true,
+          "records": 3,
+          "unmatched": 0
+        }
+      },
+      "totals": {
+        "callable_attached": 17,
+        "non_callable": 0,
+        "producer_declared_total": 17,
+        "unmatched": 0
+      }
+    },
+    "ZSB-E08": {
+      "lists": {
+        "duration_declarations": {
+          "callable_attached": 0,
+          "non_callable": 3,
+          "producer_declared_total": 3,
+          "reconciled_exactly_once": true,
+          "records": 3,
+          "unmatched": 0
+        },
+        "duration_uses": {
+          "callable_attached": 10,
+          "non_callable": 7,
+          "producer_declared_total": 17,
+          "reconciled_exactly_once": true,
+          "records": 17,
+          "unmatched": 0
+        },
+        "time_calls": {
+          "callable_attached": 39,
+          "non_callable": 0,
+          "producer_declared_total": 39,
+          "reconciled_exactly_once": true,
+          "records": 39,
+          "unmatched": 0
+        },
+        "unresolved": {
+          "callable_attached": 0,
+          "non_callable": 0,
+          "producer_declared_total": 0,
+          "reconciled_exactly_once": true,
+          "records": 0,
+          "unmatched": 0
+        }
+      },
+      "totals": {
+        "callable_attached": 49,
+        "non_callable": 10,
+        "producer_declared_total": 59,
+        "unmatched": 0
+      }
+    },
+    "ZSB-E09": {
+      "lists": {
+        "resolved_calls": {
+          "callable_attached": 10,
+          "non_callable": 0,
+          "producer_declared_total": 10,
+          "reconciled_exactly_once": true,
+          "records": 10,
+          "unmatched": 0
+        },
+        "unresolved_candidates": {
+          "callable_attached": 11,
+          "non_callable": 0,
+          "producer_declared_total": 11,
+          "reconciled_exactly_once": true,
+          "records": 11,
+          "unmatched": 0
+        }
+      },
+      "totals": {
+        "callable_attached": 21,
+        "non_callable": 0,
+        "producer_declared_total": 21,
+        "unmatched": 0
+      }
+    },
+    "ZSB-E10": {
+      "lists": {
+        "codec_sites": {
+          "callable_attached": 13,
+          "non_callable": 0,
+          "producer_declared_total": 13,
+          "reconciled_exactly_once": true,
+          "records": 13,
+          "unmatched": 0
+        },
+        "other_encoding_json_calls": {
+          "callable_attached": 2,
+          "non_callable": 0,
+          "producer_declared_total": 2,
+          "reconciled_exactly_once": true,
+          "records": 2,
+          "unmatched": 0
+        },
+        "raw_message_sites": {
+          "callable_attached": 3,
+          "non_callable": 5,
+          "producer_declared_total": 8,
+          "reconciled_exactly_once": true,
+          "records": 8,
+          "unmatched": 0
+        }
+      },
+      "totals": {
+        "callable_attached": 18,
+        "non_callable": 5,
+        "producer_declared_total": 23,
+        "unmatched": 0
+      }
+    }
+  },
+  "counts": {
+    "callables_with_facets": 70,
+    "facet_free_callables": 352,
+    "facet_records_attached": 148,
+    "non_callable_sites": 31,
+    "producer_records_total": 179,
+    "registry": {
+      "astscan_func_and_method_decls": 422,
+      "astscan_interface_methods": 37,
+      "astscan_type_decls": 162,
+      "astscan_value_decls": 251,
+      "f13_callable_universe": 422,
+      "position_agreement_both_directions": true
+    },
+    "unmatched_records": 0
+  },
+  "meta": {
+    "determinism": "stable JSON: all object keys sorted, facet/site lists sorted by (file, line, column, canonical record serialization), indent 2, trailing newline; no timestamps, host paths or environment ordering",
+    "generator": "zcode_docs/tools/ZSB-G05",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F13/callables.json",
+        "artifact_sha256": "0535cf9162864f3dec588219d395624fc8e7ae2ac051c073c18f38353d5c73e4",
+        "producer_task_id": "ZSB-F13"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E06/context-surface.json",
+        "artifact_sha256": "3c73eb8ce03b8ef71803ed2627bffe6f2f12485debc499c9e88d07ef7abef148",
+        "producer_task_id": "ZSB-E06"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E07/concurrency_index.json",
+        "artifact_sha256": "7c2b1d756e46b365c4e81d232b49ff913c3b62fc68338aa39f99a41498f22c83",
+        "producer_task_id": "ZSB-E07"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E08/time-index.json",
+        "artifact_sha256": "e1eea80a364f20cff9023ec65583bd0a49634edab13ab627917abe65307c856d",
+        "producer_task_id": "ZSB-E08"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E09/calls.json",
+        "artifact_sha256": "4ed06f87c8f9c8831a186f1d3f2588ae97088a41cb2b8980b209ff4d14badf13",
+        "producer_task_id": "ZSB-E09"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E10/json_codec_type_flow.json",
+        "artifact_sha256": "ef36e353b16fd8d1acff85186a1ceef70250392387330268acc7e91e6762c4d9",
+        "producer_task_id": "ZSB-E10"
+      }
+    ],
+    "join_model": {
+      "callable_registry": "ZSB-F13 callables.json canonical key package_path:receiver:name:kind (422 keys); astscan reproduces the universe at the frozen source base with exact file/line/column agreement in both directions (hard gate)",
+      "position_model": "go/token line/column, identifier positions for declarations, extents from the `func`/type/spec keyword through the closing brace",
+      "rule_A_identity_and_declaration_position": "ZSB-E06 signatures (kind func/method): canonical identity must be an F13 key and the declared position must equal both the F13 declaration position and the astscan name position",
+      "rule_B_identity_and_containment": "ZSB-E07 all lists, ZSB-E08 func/method-enclosed, ZSB-E09 resolved_calls, ZSB-E10 func/method-enclosed: canonical identity must be an F13 key AND the site position must lie inside that exact callable's astscan extent [Decl.Pos(), Decl.End()]; producer-declared enclosing positions are cross-checked when present",
+      "rule_C_containment_only": "ZSB-E06 constructor_calls/cancel_functions/value_sites and ZSB-E09 unresolved_candidates carry no callable identity; the site must be contained in exactly one top-level callable extent (top-level declarations never overlap) whose key exists in the F13 registry; identity is derived from containment, never guessed from names",
+      "rule_D_non_callable": "producer-declared non-callable enclosings (ZSB-E06 interface_method signatures; ZSB-E08/ZSB-E10 type-enclosed and package-scope records) are verified against astscan type/interface-method/value extents and recorded in non_callable_sites.json with their distinct producer classification",
+      "unmatched_policy": "any record failing its rule stays verbatim in unmatched.json with reason + evidence; no fallback or name-only join is ever attempted"
+    },
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "producer_provenance": {
+      "ZSB-E06": {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E06/context-surface.json",
+        "artifact_sha256": "3c73eb8ce03b8ef71803ed2627bffe6f2f12485debc499c9e88d07ef7abef148",
+        "producer_declared_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task_id": "ZSB-E06"
+      },
+      "ZSB-E07": {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E07/concurrency_index.json",
+        "artifact_sha256": "7c2b1d756e46b365c4e81d232b49ff913c3b62fc68338aa39f99a41498f22c83",
+        "producer_declared_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task_id": "ZSB-E07"
+      },
+      "ZSB-E08": {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E08/time-index.json",
+        "artifact_sha256": "e1eea80a364f20cff9023ec65583bd0a49634edab13ab627917abe65307c856d",
+        "producer_declared_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task_id": "ZSB-E08"
+      },
+      "ZSB-E09": {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E09/calls.json",
+        "artifact_sha256": "4ed06f87c8f9c8831a186f1d3f2588ae97088a41cb2b8980b209ff4d14badf13",
+        "producer_declared_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task_id": "ZSB-E09"
+      },
+      "ZSB-E10": {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E10/json_codec_type_flow.json",
+        "artifact_sha256": "ef36e353b16fd8d1acff85186a1ceef70250392387330268acc7e91e6762c4d9",
+        "producer_declared_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task_id": "ZSB-E10"
+      }
+    },
+    "runtime": "python3 stdlib join over a Go-stdlib go/parser astscan (zcode_docs/tools/ZSB-G05/astscan.go); no product dependencies, no network, no host paths",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_scope_verification": {
+      "conclusion_fact": "every producer-declared source base is an ancestor of the frozen base with no production Go change; the production Go scope at the frozen base is byte-identical to every producer's declared scope (digests above)",
+      "declared_source_base_commits": {
+        "ZSB-E06": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "ZSB-E07": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "ZSB-E08": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "ZSB-E09": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "ZSB-E10": "772d0bb93401e62d52b9eaa272c89b810f413de6"
+      },
+      "frozen_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+      "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+      "prod_go_file_count": 83,
+      "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+      "prod_only_digest_declared_by": [
+        "ZSB-E06",
+        "ZSB-E07",
+        "ZSB-E10"
+      ],
+      "prod_plus_digest_declared_by": {
+        "ZSB-E09": "prod_go_files_sha256",
+        "ZSB-E10": "inputs_sha256"
+      },
+      "prod_plus_go_mod_go_sum_sha256": "053b0c1019f02ed6c62f1b008c0e1f01008d9a5b4235c45d136c1d2f0247e2a8",
+      "producer_base_to_frozen_base_changed_paths": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ]
+    },
+    "task_id": "ZSB-G05"
+  },
+  "output_sha256": {
+    "callable_facets.json": "a9637b0edd24ad4701425576d36f15392ac1e936f2326bfe43bee20d2c00405d",
+    "non_callable_sites.json": "7ff658f76458ce37c3be0a5c167940d3622178e5da9169198f0ded9543ae6bf2",
+    "unmatched.json": "38a485390abc16f1b84b45f36419f6d6a104f417abee7c0b5e5a9ade4fd03ea8"
+  },
+  "reconciliation": {
+    "attached_plus_non_callable_plus_unmatched_equals_producer_total": true,
+    "facet_totals_equal_producer_attached_totals": true,
+    "identity": "attached + non_callable + unmatched == producer list length == producer-declared meta count, per list and overall",
+    "per_list": {
+      "ZSB-E06/cancel_functions": true,
+      "ZSB-E06/constructor_calls": true,
+      "ZSB-E06/signatures": true,
+      "ZSB-E06/value_sites": true,
+      "ZSB-E07/atomic_calls": true,
+      "ZSB-E07/chan_closes": true,
+      "ZSB-E07/chan_makes": true,
+      "ZSB-E07/chan_receives": true,
+      "ZSB-E07/chan_sends": true,
+      "ZSB-E07/chan_type_sites": true,
+      "ZSB-E07/goroutines": true,
+      "ZSB-E07/goroutines_dynamic": true,
+      "ZSB-E07/selects": true,
+      "ZSB-E07/sync_calls": true,
+      "ZSB-E08/duration_declarations": true,
+      "ZSB-E08/duration_uses": true,
+      "ZSB-E08/time_calls": true,
+      "ZSB-E08/unresolved": true,
+      "ZSB-E09/resolved_calls": true,
+      "ZSB-E09/unresolved_candidates": true,
+      "ZSB-E10/codec_sites": true,
+      "ZSB-E10/other_encoding_json_calls": true,
+      "ZSB-E10/raw_message_sites": true
+    }
+  }
+}
