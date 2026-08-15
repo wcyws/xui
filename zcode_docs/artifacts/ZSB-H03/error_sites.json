@@ -1,0 +1,3214 @@
+{
+  "classifications": {
+    "zsb_f08_test_scope_observations": {
+      "classification": "ZSB-F08 *_test.go observations carry a producer-recorded mechanical enclosing identity (Test/Benchmark/Fuzz/Example/helper classification by name prefix) but no ZSB-G01 canonical callable exists for them; they are preserved verbatim in unmatched.json and never judged",
+      "count": 271,
+      "note": "full records live in unmatched.json; duplicated here as a count only to keep error_sites.json a callable-keyed lookup"
+    },
+    "zsb_g01_synthetic_init_callers": {
+      "classification": "ZSB-G01 preserved classification: synthetic <package-init> pseudo-records are package initialization call-graph nodes, not Go declarations; they carry no declaration position, cannot enclose an error call site and are accounted here verbatim so no input record is silently dropped",
+      "count": 6,
+      "items": [
+        {
+          "kind": "init",
+          "name": "<package-init>",
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "record_key": "github.com/wcyws/xui/internal/controller/store/credentials::<package-init>:init",
+          "synthetic": true
+        },
+        {
+          "kind": "init",
+          "name": "<package-init>",
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "record_key": "github.com/wcyws/xui/internal/controller/store/nodes::<package-init>:init",
+          "synthetic": true
+        },
+        {
+          "kind": "init",
+          "name": "<package-init>",
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "record_key": "github.com/wcyws/xui/internal/node/deploy::<package-init>:init",
+          "synthetic": true
+        },
+        {
+          "kind": "init",
+          "name": "<package-init>",
+          "package_path": "github.com/wcyws/xui/internal/node/xray",
+          "record_key": "github.com/wcyws/xui/internal/node/xray::<package-init>:init",
+          "synthetic": true
+        },
+        {
+          "kind": "init",
+          "name": "<package-init>",
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "record_key": "github.com/wcyws/xui/internal/xraymodel/ir::<package-init>:init",
+          "synthetic": true
+        },
+        {
+          "kind": "init",
+          "name": "<package-init>",
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+          "record_key": "github.com/wcyws/xui/internal/xraymodel/transport::<package-init>:init",
+          "synthetic": true
+        }
+      ]
+    }
+  },
+  "counts": {
+    "distinct_enclosing_callables": 35,
+    "error_sites_by_operation": {
+      "errors.As": 9,
+      "errors.Is": 30,
+      "errors.Join": 10,
+      "fmt.Errorf": 18
+    },
+    "error_sites_keyed": 67,
+    "observations_total": 338,
+    "unmatched": {
+      "zsb_f08_production_observations_without_exact_identity_counterpart": 0,
+      "zsb_f08_test_file_observations_without_zsb_g01_callable": 271
+    }
+  },
+  "error_sites": {
+    "cmd/xnode/bootstrap.go|90|10|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/cmd/xnode",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/cmd/xnode||cmdUpgrade|func|cmd/xnode/bootstrap.go:83:6",
+        "kind": "func",
+        "name": "cmdUpgrade",
+        "package_path": "github.com/wcyws/xui/cmd/xnode",
+        "position": {
+          "column": 6,
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 83
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/cmd/xnode",
+        "enclosing_declaration": "cmdUpgrade",
+        "enclosing_declaration_kind": "func",
+        "file": "cmd/xnode/bootstrap.go",
+        "file_class": "production",
+        "format": "upgrade requires -agent-binary",
+        "line": 90,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 10,
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 90,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "cmd/xnode/version.go|69|10|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/cmd/xnode",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/cmd/xnode||run|func|cmd/xnode/version.go:48:6",
+        "kind": "func",
+        "name": "run",
+        "package_path": "github.com/wcyws/xui/cmd/xnode",
+        "position": {
+          "column": 6,
+          "file": "cmd/xnode/version.go",
+          "line": 48
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/cmd/xnode",
+        "enclosing_declaration": "run",
+        "enclosing_declaration_kind": "func",
+        "file": "cmd/xnode/version.go",
+        "file_class": "production",
+        "format": "unknown command %q (see `xnode help`)",
+        "line": 69,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 10,
+        "file": "cmd/xnode/version.go",
+        "line": 69,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/contracts/bundle/bundle.go|169|10|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/contracts/bundle",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle|Bundle|AddComponent|method|internal/contracts/bundle/bundle.go:161:18",
+        "kind": "method",
+        "name": "AddComponent",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "position": {
+          "column": 18,
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 161
+        },
+        "receiver": "Bundle"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/contracts/bundle",
+        "enclosing_declaration": "Bundle.AddComponent",
+        "enclosing_declaration_kind": "method",
+        "file": "internal/contracts/bundle/bundle.go",
+        "file_class": "production",
+        "format": "bundle: component %q JSON payload is not valid JSON",
+        "line": 169,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/contracts/bundle/bundle.go",
+        "line": 169,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/contracts/errors/errors.go|243|5|errors.As": {
+      "compiled_package": "github.com/wcyws/xui/internal/contracts/errors",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/errors||Wrap|func|internal/contracts/errors/errors.go:237:6",
+        "kind": "func",
+        "name": "Wrap",
+        "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+        "position": {
+          "column": 6,
+          "file": "internal/contracts/errors/errors.go",
+          "line": 237
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "as_base_kind": "named_type",
+        "as_base_type": "github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "as_pointer_depth": 2,
+        "as_resolved_type_object": "github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "as_type_owner": "module",
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/contracts/errors",
+        "enclosing_declaration": "Wrap",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/contracts/errors/errors.go",
+        "file_class": "production",
+        "line": 243,
+        "operation": "errors.As",
+        "target_expr": "&existing",
+        "target_static_type": "**github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "target_status": "dynamic"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/contracts/errors/errors.go",
+        "line": 243,
+        "operation": "errors.As",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/contracts/errors/errors.go|292|5|errors.As": {
+      "compiled_package": "github.com/wcyws/xui/internal/contracts/errors",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/errors||CodeOf|func|internal/contracts/errors/errors.go:290:6",
+        "kind": "func",
+        "name": "CodeOf",
+        "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+        "position": {
+          "column": 6,
+          "file": "internal/contracts/errors/errors.go",
+          "line": 290
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "as_base_kind": "named_type",
+        "as_base_type": "github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "as_pointer_depth": 2,
+        "as_resolved_type_object": "github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "as_type_owner": "module",
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/contracts/errors",
+        "enclosing_declaration": "CodeOf",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/contracts/errors/errors.go",
+        "file_class": "production",
+        "line": 292,
+        "operation": "errors.As",
+        "target_expr": "&de",
+        "target_static_type": "**github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "target_status": "dynamic"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/contracts/errors/errors.go",
+        "line": 292,
+        "operation": "errors.As",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/app/database.go|57|53|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/app",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/app||OpenControllerDB|func|internal/controller/app/database.go:37:6",
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/app/database.go",
+          "line": 37
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 53,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/app",
+        "enclosing_declaration": "OpenControllerDB",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/controller/app/database.go",
+        "file_class": "production",
+        "line": 57,
+        "operation": "errors.Is",
+        "target_expr": "contextErr",
+        "target_object_kind": "var",
+        "target_resolved_object": "github.com/wcyws/xui/internal/controller/app.contextErr",
+        "target_scope": "local",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 53,
+        "file": "internal/controller/app/database.go",
+        "line": 57,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/app/database.go|58|12|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/app",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/app||OpenControllerDB|func|internal/controller/app/database.go:37:6",
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/app/database.go",
+          "line": 37
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 12,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/app",
+        "enclosing_declaration": "OpenControllerDB",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/controller/app/database.go",
+        "file_class": "production",
+        "line": 58,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "contextErr",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/app.contextErr",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "cause",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/app.cause",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 12,
+        "file": "internal/controller/app/database.go",
+        "line": 58,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/app/database.go|61|12|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/app",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/app||OpenControllerDB|func|internal/controller/app/database.go:37:6",
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/app/database.go",
+          "line": 37
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 12,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/app",
+        "enclosing_declaration": "OpenControllerDB",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/controller/app/database.go",
+        "file_class": "production",
+        "line": 61,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "cause",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/app.cause",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "fmt.Errorf(\"close database after %s failure: %w\", phase, closeErr)",
+            "object_kind": "",
+            "resolved_object": "",
+            "scope": "",
+            "static_type": "error",
+            "status": "dynamic"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 12,
+        "file": "internal/controller/app/database.go",
+        "line": 61,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/app/database.go|61|31|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/app",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/app||OpenControllerDB|func|internal/controller/app/database.go:37:6",
+        "kind": "func",
+        "name": "OpenControllerDB",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/app/database.go",
+          "line": 37
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 31,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/app",
+        "enclosing_declaration": "OpenControllerDB",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/controller/app/database.go",
+        "file_class": "production",
+        "format": "close database after %s failure: %w",
+        "line": 61,
+        "operation": "fmt.Errorf",
+        "verb_count": 2,
+        "wrap": "w",
+        "wrapped": [
+          {
+            "expr": "closeErr",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/app.closeErr",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 1
+      },
+      "site": {
+        "column": 31,
+        "file": "internal/controller/app/database.go",
+        "line": 61,
+        "operation": "fmt.Errorf",
+        "wrap": "w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/common/decode.go|105|38|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common||DecodeJSON|func|internal/controller/httpapi/common/decode.go:84:6",
+        "kind": "func",
+        "name": "DecodeJSON",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/common/decode.go",
+          "line": 84
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 38,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "enclosing_declaration": "DecodeJSON",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/httpapi/common/decode.go",
+        "file_class": "production",
+        "line": 105,
+        "operation": "errors.Is",
+        "target_expr": "io.EOF",
+        "target_object_kind": "var",
+        "target_resolved_object": "io.EOF",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 38,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "line": 105,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/common/decode.go|121|7|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common||decodeMessage|func|internal/controller/httpapi/common/decode.go:116:6",
+        "kind": "func",
+        "name": "decodeMessage",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/common/decode.go",
+          "line": 116
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 7,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "enclosing_declaration": "decodeMessage",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/httpapi/common/decode.go",
+        "file_class": "production",
+        "line": 121,
+        "operation": "errors.Is",
+        "target_expr": "io.EOF",
+        "target_object_kind": "var",
+        "target_resolved_object": "io.EOF",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 7,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "line": 121,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/common/decode.go|125|7|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common||decodeMessage|func|internal/controller/httpapi/common/decode.go:116:6",
+        "kind": "func",
+        "name": "decodeMessage",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/common/decode.go",
+          "line": 116
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 7,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "enclosing_declaration": "decodeMessage",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/httpapi/common/decode.go",
+        "file_class": "production",
+        "line": 125,
+        "operation": "errors.Is",
+        "target_expr": "io.ErrUnexpectedEOF",
+        "target_object_kind": "var",
+        "target_resolved_object": "io.ErrUnexpectedEOF",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 7,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "line": 125,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/common/decode.go|130|5|errors.As": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common||decodeMessage|func|internal/controller/httpapi/common/decode.go:116:6",
+        "kind": "func",
+        "name": "decodeMessage",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/common/decode.go",
+          "line": 116
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "as_base_kind": "named_type",
+        "as_base_type": "encoding/json.SyntaxError",
+        "as_pointer_depth": 2,
+        "as_resolved_type_object": "encoding/json.SyntaxError",
+        "as_type_owner": "stdlib",
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "enclosing_declaration": "decodeMessage",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/httpapi/common/decode.go",
+        "file_class": "production",
+        "line": 130,
+        "operation": "errors.As",
+        "target_expr": "&sterr",
+        "target_static_type": "**encoding/json.SyntaxError",
+        "target_status": "dynamic"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "line": 130,
+        "operation": "errors.As",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/common/decode.go|135|5|errors.As": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common||decodeMessage|func|internal/controller/httpapi/common/decode.go:116:6",
+        "kind": "func",
+        "name": "decodeMessage",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/common/decode.go",
+          "line": 116
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "as_base_kind": "named_type",
+        "as_base_type": "encoding/json.UnmarshalTypeError",
+        "as_pointer_depth": 2,
+        "as_resolved_type_object": "encoding/json.UnmarshalTypeError",
+        "as_type_owner": "stdlib",
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "enclosing_declaration": "decodeMessage",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/httpapi/common/decode.go",
+        "file_class": "production",
+        "line": 135,
+        "operation": "errors.As",
+        "target_expr": "&uterr",
+        "target_static_type": "**encoding/json.UnmarshalTypeError",
+        "target_status": "dynamic"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "line": 135,
+        "operation": "errors.As",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/common/decode.go|144|5|errors.As": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common||decodeMessage|func|internal/controller/httpapi/common/decode.go:116:6",
+        "kind": "func",
+        "name": "decodeMessage",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/common/decode.go",
+          "line": 116
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "as_base_kind": "named_type",
+        "as_base_type": "net/http.MaxBytesError",
+        "as_pointer_depth": 2,
+        "as_resolved_type_object": "net/http.MaxBytesError",
+        "as_type_owner": "stdlib",
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "enclosing_declaration": "decodeMessage",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/httpapi/common/decode.go",
+        "file_class": "production",
+        "line": 144,
+        "operation": "errors.As",
+        "target_expr": "&mberr",
+        "target_static_type": "**net/http.MaxBytesError",
+        "target_status": "dynamic"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "line": 144,
+        "operation": "errors.As",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/common/map.go|117|9|errors.As": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common||AsDomain|func|internal/controller/httpapi/common/map.go:116:6",
+        "kind": "func",
+        "name": "AsDomain",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 116
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "as_base_kind": "named_type",
+        "as_base_type": "github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "as_pointer_depth": 2,
+        "as_resolved_type_object": "github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "as_type_owner": "module",
+        "column": 9,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "enclosing_declaration": "AsDomain",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/httpapi/common/map.go",
+        "file_class": "production",
+        "line": 117,
+        "operation": "errors.As",
+        "target_expr": "target",
+        "target_object_kind": "var",
+        "target_resolved_object": "github.com/wcyws/xui/internal/controller/httpapi/common.target",
+        "target_scope": "local",
+        "target_static_type": "**github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 9,
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 117,
+        "operation": "errors.As",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/common/response.go|42|5|errors.As": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common||apiErrorOf|func|internal/controller/httpapi/common/response.go:37:6",
+        "kind": "func",
+        "name": "apiErrorOf",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 37
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "as_base_kind": "named_type",
+        "as_base_type": "github.com/wcyws/xui/internal/controller/httpapi/common.badJSONError_",
+        "as_pointer_depth": 2,
+        "as_resolved_type_object": "github.com/wcyws/xui/internal/controller/httpapi/common.badJSONError_",
+        "as_type_owner": "module",
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "enclosing_declaration": "apiErrorOf",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/httpapi/common/response.go",
+        "file_class": "production",
+        "line": 42,
+        "operation": "errors.As",
+        "target_expr": "&bj",
+        "target_static_type": "**github.com/wcyws/xui/internal/controller/httpapi/common.badJSONError_",
+        "target_status": "dynamic"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/controller/httpapi/common/response.go",
+        "line": 42,
+        "operation": "errors.As",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/credentials/handler.go|397|10|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials||joinErrors|func|internal/controller/httpapi/credentials/handler.go:390:6",
+        "kind": "func",
+        "name": "joinErrors",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 390
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "enclosing_declaration": "joinErrors",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "file_class": "production",
+        "line": 397,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "primary",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/httpapi/credentials.primary",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "secondary",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/httpapi/credentials.secondary",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 397,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/httpapi/nodes/handler.go|114|10|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes||joinErrors|func|internal/controller/httpapi/nodes/handler.go:107:6",
+        "kind": "func",
+        "name": "joinErrors",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 107
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+        "enclosing_declaration": "joinErrors",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "file_class": "production",
+        "line": 114,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "primary",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/httpapi/nodes.primary",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "secondary",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/httpapi/nodes.secondary",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 114,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/sshtransport/dial.go|264|5|errors.As": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/sshtransport",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/sshtransport||classifyDialError|func|internal/controller/sshtransport/dial.go:259:6",
+        "kind": "func",
+        "name": "classifyDialError",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 259
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "as_base_kind": "named_type",
+        "as_base_type": "net.DNSError",
+        "as_pointer_depth": 2,
+        "as_resolved_type_object": "net.DNSError",
+        "as_type_owner": "stdlib",
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "enclosing_declaration": "classifyDialError",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/sshtransport/dial.go",
+        "file_class": "production",
+        "line": 264,
+        "operation": "errors.As",
+        "target_expr": "&dnsErr",
+        "target_static_type": "**net.DNSError",
+        "target_status": "dynamic"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 264,
+        "operation": "errors.As",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/health.go|104|9|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core||healthReadWriteProbe|func|internal/controller/store/core/health.go:90:6",
+        "kind": "func",
+        "name": "healthReadWriteProbe",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/core/health.go",
+          "line": 90
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 9,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "healthReadWriteProbe",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/controller/store/core/health.go",
+        "file_class": "production",
+        "line": 104,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "err",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/store/core.err",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "rollbackErr",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/store/core.rollbackErr",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 9,
+        "file": "internal/controller/store/core/health.go",
+        "line": 104,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/health.go|124|10|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core||healthReadWriteProbe|func|internal/controller/store/core/health.go:90:6",
+        "kind": "func",
+        "name": "healthReadWriteProbe",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/core/health.go",
+          "line": 90
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "healthReadWriteProbe",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/controller/store/core/health.go",
+        "file_class": "production",
+        "format": "health probe user_version=%d, want %d",
+        "line": 124,
+        "operation": "fmt.Errorf",
+        "verb_count": 2,
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/controller/store/core/health.go",
+        "line": 124,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/health.go|68|4|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core|HealthChecker|Health|method|internal/controller/store/core/health.go:38:25",
+        "kind": "method",
+        "name": "Health",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 25,
+          "file": "internal/controller/store/core/health.go",
+          "line": 38
+        },
+        "receiver": "HealthChecker"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 4,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "HealthChecker.Health",
+        "enclosing_declaration_kind": "method",
+        "file": "internal/controller/store/core/health.go",
+        "file_class": "production",
+        "format": "journal_mode=%q, want wal",
+        "line": 68,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 4,
+        "file": "internal/controller/store/core/health.go",
+        "line": 68,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/health.go|78|4|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core|HealthChecker|Health|method|internal/controller/store/core/health.go:38:25",
+        "kind": "method",
+        "name": "Health",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 25,
+          "file": "internal/controller/store/core/health.go",
+          "line": 38
+        },
+        "receiver": "HealthChecker"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 4,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "HealthChecker.Health",
+        "enclosing_declaration_kind": "method",
+        "file": "internal/controller/store/core/health.go",
+        "file_class": "production",
+        "format": "busy_timeout=%d, want a positive timeout",
+        "line": 78,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 4,
+        "file": "internal/controller/store/core/health.go",
+        "line": 78,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/health.go|97|28|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core||healthReadWriteProbe|func|internal/controller/store/core/health.go:90:6",
+        "kind": "func",
+        "name": "healthReadWriteProbe",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/core/health.go",
+          "line": 90
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 28,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "healthReadWriteProbe",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "rollbackErr",
+        "file": "internal/controller/store/core/health.go",
+        "file_class": "production",
+        "line": 97,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrTxDone",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrTxDone",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 28,
+        "file": "internal/controller/store/core/health.go",
+        "line": 97,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/transactor.go|101|9|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core||rollbackTransactorTransaction|func|internal/controller/store/core/transactor.go:96:6",
+        "kind": "func",
+        "name": "rollbackTransactorTransaction",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 96
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 9,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "rollbackTransactorTransaction",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/controller/store/core/transactor.go",
+        "file_class": "production",
+        "line": 101,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "cause",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/store/core.cause",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "fmt.Errorf(\"core.Transactor.WithTx: rollback transaction: %w\", rollbackErr)",
+            "object_kind": "",
+            "resolved_object": "",
+            "scope": "",
+            "static_type": "error",
+            "status": "dynamic"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 9,
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 101,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/transactor.go|103|3|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core||rollbackTransactorTransaction|func|internal/controller/store/core/transactor.go:96:6",
+        "kind": "func",
+        "name": "rollbackTransactorTransaction",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 96
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 3,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "rollbackTransactorTransaction",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/controller/store/core/transactor.go",
+        "file_class": "production",
+        "format": "core.Transactor.WithTx: rollback transaction: %w",
+        "line": 103,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "w",
+        "wrapped": [
+          {
+            "expr": "rollbackErr",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/store/core.rollbackErr",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 1
+      },
+      "site": {
+        "column": 3,
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 103,
+        "operation": "fmt.Errorf",
+        "wrap": "w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/transactor.go|62|10|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core|Transactor|WithTx|method|internal/controller/store/core/transactor.go:30:22",
+        "kind": "method",
+        "name": "WithTx",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 30
+        },
+        "receiver": "Transactor"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "Transactor.WithTx",
+        "enclosing_declaration_kind": "method",
+        "file": "internal/controller/store/core/transactor.go",
+        "file_class": "production",
+        "format": "core.Transactor.WithTx: begin transaction: %w",
+        "line": 62,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "w",
+        "wrapped": [
+          {
+            "expr": "err",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/store/core.err",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 1
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 62,
+        "operation": "fmt.Errorf",
+        "wrap": "w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/transactor.go|77|53|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core|Transactor|WithTx|method|internal/controller/store/core/transactor.go:30:22",
+        "kind": "method",
+        "name": "WithTx",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 30
+        },
+        "receiver": "Transactor"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 53,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "Transactor.WithTx",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "err",
+        "file": "internal/controller/store/core/transactor.go",
+        "file_class": "production",
+        "line": 77,
+        "operation": "errors.Is",
+        "target_expr": "contextErr",
+        "target_object_kind": "var",
+        "target_resolved_object": "github.com/wcyws/xui/internal/controller/store/core.contextErr",
+        "target_scope": "local",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 53,
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 77,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/transactor.go|78|10|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core|Transactor|WithTx|method|internal/controller/store/core/transactor.go:30:22",
+        "kind": "method",
+        "name": "WithTx",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 30
+        },
+        "receiver": "Transactor"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "Transactor.WithTx",
+        "enclosing_declaration_kind": "method",
+        "file": "internal/controller/store/core/transactor.go",
+        "file_class": "production",
+        "line": 78,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "err",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/store/core.err",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "contextErr",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/store/core.contextErr",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 78,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/core/transactor.go|87|10|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core|Transactor|WithTx|method|internal/controller/store/core/transactor.go:30:22",
+        "kind": "method",
+        "name": "WithTx",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 30
+        },
+        "receiver": "Transactor"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/core",
+        "enclosing_declaration": "Transactor.WithTx",
+        "enclosing_declaration_kind": "method",
+        "file": "internal/controller/store/core/transactor.go",
+        "file_class": "production",
+        "format": "core.Transactor.WithTx: commit transaction: %w",
+        "line": 87,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "w",
+        "wrapped": [
+          {
+            "expr": "err",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/controller/store/core.err",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 1
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 87,
+        "operation": "fmt.Errorf",
+        "wrap": "w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/delete.go|141|9|errors.As": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials||isForeignKeyDeleteError|func|internal/controller/store/credentials/delete.go:139:6",
+        "kind": "func",
+        "name": "isForeignKeyDeleteError",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 139
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "as_base_kind": "named_type",
+        "as_base_type": "modernc.org/sqlite.Error",
+        "as_pointer_depth": 2,
+        "as_resolved_type_object": "modernc.org/sqlite.Error",
+        "as_type_owner": "external",
+        "column": 9,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "isForeignKeyDeleteError",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "err",
+        "file": "internal/controller/store/credentials/delete.go",
+        "file_class": "production",
+        "line": 141,
+        "operation": "errors.As",
+        "target_expr": "&sqliteErr",
+        "target_static_type": "**modernc.org/sqlite.Error",
+        "target_status": "dynamic"
+      },
+      "site": {
+        "column": 9,
+        "file": "internal/controller/store/credentials/delete.go",
+        "line": 141,
+        "operation": "errors.As",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/delete.go|77|25|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials|Repository|Delete|method|internal/controller/store/credentials/delete.go:35:22",
+        "kind": "method",
+        "name": "Delete",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 35
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 25,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "Repository.Delete",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "callbackErr",
+        "file": "internal/controller/store/credentials/delete.go",
+        "file_class": "production",
+        "line": 77,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 25,
+        "file": "internal/controller/store/credentials/delete.go",
+        "line": 77,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/delete.go|77|66|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials|Repository|Delete|method|internal/controller/store/credentials/delete.go:35:22",
+        "kind": "method",
+        "name": "Delete",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 35
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 66,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "Repository.Delete",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "err",
+        "file": "internal/controller/store/credentials/delete.go",
+        "file_class": "production",
+        "line": 77,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 66,
+        "file": "internal/controller/store/credentials/delete.go",
+        "line": 77,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/get.go|60|6|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials|Repository|Get|method|internal/controller/store/credentials/get.go:32:22",
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/credentials/get.go",
+          "line": 32
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 6,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "Repository.Get",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "err",
+        "file": "internal/controller/store/credentials/get.go",
+        "file_class": "production",
+        "line": 60,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 6,
+        "file": "internal/controller/store/credentials/get.go",
+        "line": 60,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/get.go|87|43|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials||getQueryFailurePhase|func|internal/controller/store/credentials/get.go:86:6",
+        "kind": "func",
+        "name": "getQueryFailurePhase",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/credentials/get.go",
+          "line": 86
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 43,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "getQueryFailurePhase",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/controller/store/credentials/get.go",
+        "file_class": "production",
+        "line": 87,
+        "operation": "errors.Is",
+        "target_expr": "context.DeadlineExceeded",
+        "target_object_kind": "var",
+        "target_resolved_object": "context.DeadlineExceeded",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 43,
+        "file": "internal/controller/store/credentials/get.go",
+        "line": 87,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/get.go|87|5|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials||getQueryFailurePhase|func|internal/controller/store/credentials/get.go:86:6",
+        "kind": "func",
+        "name": "getQueryFailurePhase",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/credentials/get.go",
+          "line": 86
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "getQueryFailurePhase",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/controller/store/credentials/get.go",
+        "file_class": "production",
+        "line": 87,
+        "operation": "errors.Is",
+        "target_expr": "context.Canceled",
+        "target_object_kind": "var",
+        "target_resolved_object": "context.Canceled",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/controller/store/credentials/get.go",
+        "line": 87,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/list.go|98|43|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials||listQueryFailurePhase|func|internal/controller/store/credentials/list.go:97:6",
+        "kind": "func",
+        "name": "listQueryFailurePhase",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/credentials/list.go",
+          "line": 97
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 43,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "listQueryFailurePhase",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/controller/store/credentials/list.go",
+        "file_class": "production",
+        "line": 98,
+        "operation": "errors.Is",
+        "target_expr": "context.DeadlineExceeded",
+        "target_object_kind": "var",
+        "target_resolved_object": "context.DeadlineExceeded",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 43,
+        "file": "internal/controller/store/credentials/list.go",
+        "line": 98,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/list.go|98|5|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials||listQueryFailurePhase|func|internal/controller/store/credentials/list.go:97:6",
+        "kind": "func",
+        "name": "listQueryFailurePhase",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/credentials/list.go",
+          "line": 97
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "listQueryFailurePhase",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/controller/store/credentials/list.go",
+        "file_class": "production",
+        "line": 98,
+        "operation": "errors.Is",
+        "target_expr": "context.Canceled",
+        "target_object_kind": "var",
+        "target_resolved_object": "context.Canceled",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/controller/store/credentials/list.go",
+        "line": 98,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/repository.go|117|6|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials|Repository|Create|method|internal/controller/store/credentials/repository.go:57:22",
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 57
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 6,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "Repository.Create",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "err",
+        "file": "internal/controller/store/credentials/repository.go",
+        "file_class": "production",
+        "line": 117,
+        "operation": "errors.Is",
+        "target_expr": "errCredentialConflict",
+        "target_object_kind": "var",
+        "target_resolved_object": "github.com/wcyws/xui/internal/controller/store/credentials.errCredentialConflict",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 6,
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 117,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/update.go|113|25|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials|Repository|Update|method|internal/controller/store/credentials/update.go:40:22",
+        "kind": "method",
+        "name": "Update",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 40
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 25,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "Repository.Update",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "callbackErr",
+        "file": "internal/controller/store/credentials/update.go",
+        "file_class": "production",
+        "line": 113,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 25,
+        "file": "internal/controller/store/credentials/update.go",
+        "line": 113,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/credentials/update.go|113|66|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials|Repository|Update|method|internal/controller/store/credentials/update.go:40:22",
+        "kind": "method",
+        "name": "Update",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 40
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 66,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/credentials",
+        "enclosing_declaration": "Repository.Update",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "err",
+        "file": "internal/controller/store/credentials/update.go",
+        "file_class": "production",
+        "line": 113,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 66,
+        "file": "internal/controller/store/credentials/update.go",
+        "line": 113,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/delete.go|74|25|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes|Repository|Delete|method|internal/controller/store/nodes/delete.go:29:22",
+        "kind": "method",
+        "name": "Delete",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 29
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 25,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "Repository.Delete",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "callbackErr",
+        "file": "internal/controller/store/nodes/delete.go",
+        "file_class": "production",
+        "line": 74,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 25,
+        "file": "internal/controller/store/nodes/delete.go",
+        "line": 74,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/delete.go|74|66|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes|Repository|Delete|method|internal/controller/store/nodes/delete.go:29:22",
+        "kind": "method",
+        "name": "Delete",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 29
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 66,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "Repository.Delete",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "err",
+        "file": "internal/controller/store/nodes/delete.go",
+        "file_class": "production",
+        "line": 74,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 66,
+        "file": "internal/controller/store/nodes/delete.go",
+        "line": 74,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/get.go|57|6|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes|Repository|Get|method|internal/controller/store/nodes/get.go:30:22",
+        "kind": "method",
+        "name": "Get",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/nodes/get.go",
+          "line": 30
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 6,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "Repository.Get",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "err",
+        "file": "internal/controller/store/nodes/get.go",
+        "file_class": "production",
+        "line": 57,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 6,
+        "file": "internal/controller/store/nodes/get.go",
+        "line": 57,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/get.go|77|43|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||getQueryFailurePhase|func|internal/controller/store/nodes/get.go:76:6",
+        "kind": "func",
+        "name": "getQueryFailurePhase",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/nodes/get.go",
+          "line": 76
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 43,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "getQueryFailurePhase",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/controller/store/nodes/get.go",
+        "file_class": "production",
+        "line": 77,
+        "operation": "errors.Is",
+        "target_expr": "context.DeadlineExceeded",
+        "target_object_kind": "var",
+        "target_resolved_object": "context.DeadlineExceeded",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 43,
+        "file": "internal/controller/store/nodes/get.go",
+        "line": 77,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/get.go|77|5|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||getQueryFailurePhase|func|internal/controller/store/nodes/get.go:76:6",
+        "kind": "func",
+        "name": "getQueryFailurePhase",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/nodes/get.go",
+          "line": 76
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "getQueryFailurePhase",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/controller/store/nodes/get.go",
+        "file_class": "production",
+        "line": 77,
+        "operation": "errors.Is",
+        "target_expr": "context.Canceled",
+        "target_object_kind": "var",
+        "target_resolved_object": "context.Canceled",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/controller/store/nodes/get.go",
+        "line": 77,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/list.go|88|43|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||listQueryFailurePhase|func|internal/controller/store/nodes/list.go:87:6",
+        "kind": "func",
+        "name": "listQueryFailurePhase",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/nodes/list.go",
+          "line": 87
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 43,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "listQueryFailurePhase",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/controller/store/nodes/list.go",
+        "file_class": "production",
+        "line": 88,
+        "operation": "errors.Is",
+        "target_expr": "context.DeadlineExceeded",
+        "target_object_kind": "var",
+        "target_resolved_object": "context.DeadlineExceeded",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 43,
+        "file": "internal/controller/store/nodes/list.go",
+        "line": 88,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/list.go|88|5|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||listQueryFailurePhase|func|internal/controller/store/nodes/list.go:87:6",
+        "kind": "func",
+        "name": "listQueryFailurePhase",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 6,
+          "file": "internal/controller/store/nodes/list.go",
+          "line": 87
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "listQueryFailurePhase",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "cause",
+        "file": "internal/controller/store/nodes/list.go",
+        "file_class": "production",
+        "line": 88,
+        "operation": "errors.Is",
+        "target_expr": "context.Canceled",
+        "target_object_kind": "var",
+        "target_resolved_object": "context.Canceled",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/controller/store/nodes/list.go",
+        "line": 88,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/repository.go|140|6|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes|Repository|Create|method|internal/controller/store/nodes/repository.go:63:22",
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 6,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "Repository.Create",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "callbackErr",
+        "file": "internal/controller/store/nodes/repository.go",
+        "file_class": "production",
+        "line": 140,
+        "operation": "errors.Is",
+        "target_expr": "errForeignKeysDisabled",
+        "target_object_kind": "var",
+        "target_resolved_object": "github.com/wcyws/xui/internal/controller/store/nodes.errForeignKeysDisabled",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 6,
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 140,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/repository.go|146|46|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes|Repository|Create|method|internal/controller/store/nodes/repository.go:63:22",
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 46,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "Repository.Create",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "callbackErr",
+        "file": "internal/controller/store/nodes/repository.go",
+        "file_class": "production",
+        "line": 146,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 46,
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 146,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/controller/store/nodes/repository.go|149|6|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes|Repository|Create|method|internal/controller/store/nodes/repository.go:63:22",
+        "kind": "method",
+        "name": "Create",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "position": {
+          "column": 22,
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63
+        },
+        "receiver": "Repository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 6,
+        "compiled_package": "github.com/wcyws/xui/internal/controller/store/nodes",
+        "enclosing_declaration": "Repository.Create",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "callbackErr",
+        "file": "internal/controller/store/nodes/repository.go",
+        "file_class": "production",
+        "line": 149,
+        "operation": "errors.Is",
+        "target_expr": "errNodeConflict",
+        "target_object_kind": "var",
+        "target_resolved_object": "github.com/wcyws/xui/internal/controller/store/nodes.errNodeConflict",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 6,
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 149,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/install/bootstrap.go|255|39|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/install",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install|Bootstrapper|initializeState|method|internal/node/install/bootstrap.go:225:23",
+        "kind": "method",
+        "name": "initializeState",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 23,
+          "file": "internal/node/install/bootstrap.go",
+          "line": 225
+        },
+        "receiver": "Bootstrapper"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 39,
+        "compiled_package": "github.com/wcyws/xui/internal/node/install",
+        "enclosing_declaration": "Bootstrapper.initializeState",
+        "enclosing_declaration_kind": "method",
+        "file": "internal/node/install/bootstrap.go",
+        "file_class": "production",
+        "line": 255,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "err",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/node/install.err",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "closeErr",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/node/install.closeErr",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 39,
+        "file": "internal/node/install/bootstrap.go",
+        "line": 255,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/install/bootstrap.go|269|20|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/install",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install|Bootstrapper|initializeState|method|internal/node/install/bootstrap.go:225:23",
+        "kind": "method",
+        "name": "initializeState",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 23,
+          "file": "internal/node/install/bootstrap.go",
+          "line": 225
+        },
+        "receiver": "Bootstrapper"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 20,
+        "compiled_package": "github.com/wcyws/xui/internal/node/install",
+        "enclosing_declaration": "Bootstrapper.initializeState",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "err",
+        "file": "internal/node/install/bootstrap.go",
+        "file_class": "production",
+        "line": 269,
+        "operation": "errors.Is",
+        "target_expr": "derrors.ErrNotFound",
+        "target_object_kind": "var",
+        "target_resolved_object": "github.com/wcyws/xui/internal/contracts/errors.ErrNotFound",
+        "target_scope": "package",
+        "target_static_type": "*github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 20,
+        "file": "internal/node/install/bootstrap.go",
+        "line": 269,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/install/fs.go|138|10|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/install",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install||withStagingCleanup|func|internal/node/install/fs.go:136:6",
+        "kind": "func",
+        "name": "withStagingCleanup",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 6,
+          "file": "internal/node/install/fs.go",
+          "line": 136
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/node/install",
+        "enclosing_declaration": "withStagingCleanup",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/install/fs.go",
+        "file_class": "production",
+        "format": "%w; failed to clean staging file %q: %v",
+        "line": 138,
+        "operation": "fmt.Errorf",
+        "verb_count": 3,
+        "wrap": "w",
+        "wrapped": [
+          {
+            "expr": "primary",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/node/install.primary",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 1
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/node/install/fs.go",
+        "line": 138,
+        "operation": "fmt.Errorf",
+        "wrap": "w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/install/templates.go|100|10|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/install",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install||validateUnitName|func|internal/node/install/templates.go:98:6",
+        "kind": "func",
+        "name": "validateUnitName",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 6,
+          "file": "internal/node/install/templates.go",
+          "line": 98
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/node/install",
+        "enclosing_declaration": "validateUnitName",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/install/templates.go",
+        "file_class": "production",
+        "format": "empty unit name",
+        "line": 100,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/node/install/templates.go",
+        "line": 100,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/install/templates.go|103|10|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/install",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install||validateUnitName|func|internal/node/install/templates.go:98:6",
+        "kind": "func",
+        "name": "validateUnitName",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 6,
+          "file": "internal/node/install/templates.go",
+          "line": 98
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 10,
+        "compiled_package": "github.com/wcyws/xui/internal/node/install",
+        "enclosing_declaration": "validateUnitName",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/install/templates.go",
+        "file_class": "production",
+        "format": "unit name must not contain a path separator: %q",
+        "line": 103,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 10,
+        "file": "internal/node/install/templates.go",
+        "line": 103,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/install/templates.go|110|9|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/install",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install||validateUnitName|func|internal/node/install/templates.go:98:6",
+        "kind": "func",
+        "name": "validateUnitName",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 6,
+          "file": "internal/node/install/templates.go",
+          "line": 98
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 9,
+        "compiled_package": "github.com/wcyws/xui/internal/node/install",
+        "enclosing_declaration": "validateUnitName",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/install/templates.go",
+        "file_class": "production",
+        "format": "unit name %q lacks a recognized systemd suffix",
+        "line": 110,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 9,
+        "file": "internal/node/install/templates.go",
+        "line": 110,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/state/core/meta.go|60|5|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core|MetaRepository|GetMeta|method|internal/node/state/core/meta.go:44:26",
+        "kind": "method",
+        "name": "GetMeta",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "position": {
+          "column": 26,
+          "file": "internal/node/state/core/meta.go",
+          "line": 44
+        },
+        "receiver": "MetaRepository"
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+        "enclosing_declaration": "MetaRepository.GetMeta",
+        "enclosing_declaration_kind": "method",
+        "err_expr": "err",
+        "file": "internal/node/state/core/meta.go",
+        "file_class": "production",
+        "line": 60,
+        "operation": "errors.Is",
+        "target_expr": "sql.ErrNoRows",
+        "target_object_kind": "var",
+        "target_resolved_object": "database/sql.ErrNoRows",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/node/state/core/meta.go",
+        "line": 60,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/state/core/state.go|48|12|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core||OpenStateDB|func|internal/node/state/core/state.go:33:6",
+        "kind": "func",
+        "name": "OpenStateDB",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "position": {
+          "column": 6,
+          "file": "internal/node/state/core/state.go",
+          "line": 33
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 12,
+        "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+        "enclosing_declaration": "OpenStateDB",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/state/core/state.go",
+        "file_class": "production",
+        "line": 48,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "cause",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/node/state/core.cause",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "fmt.Errorf(\"close database after %s failure: %w\", phase, closeErr)",
+            "object_kind": "",
+            "resolved_object": "",
+            "scope": "",
+            "static_type": "error",
+            "status": "dynamic"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 12,
+        "file": "internal/node/state/core/state.go",
+        "line": 48,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/state/core/state.go|48|31|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core||OpenStateDB|func|internal/node/state/core/state.go:33:6",
+        "kind": "func",
+        "name": "OpenStateDB",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "position": {
+          "column": 6,
+          "file": "internal/node/state/core/state.go",
+          "line": 33
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 31,
+        "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+        "enclosing_declaration": "OpenStateDB",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/state/core/state.go",
+        "file_class": "production",
+        "format": "close database after %s failure: %w",
+        "line": 48,
+        "operation": "fmt.Errorf",
+        "verb_count": 2,
+        "wrap": "w",
+        "wrapped": [
+          {
+            "expr": "closeErr",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/node/state/core.closeErr",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 1
+      },
+      "site": {
+        "column": 31,
+        "file": "internal/node/state/core/state.go",
+        "line": 48,
+        "operation": "fmt.Errorf",
+        "wrap": "w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/state/core/state.go|61|12|errors.Join": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core||OpenStateDB|func|internal/node/state/core/state.go:33:6",
+        "kind": "func",
+        "name": "OpenStateDB",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "position": {
+          "column": 6,
+          "file": "internal/node/state/core/state.go",
+          "line": 33
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 12,
+        "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+        "enclosing_declaration": "OpenStateDB",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/state/core/state.go",
+        "file_class": "production",
+        "line": 61,
+        "operation": "errors.Join",
+        "wrapped": [
+          {
+            "expr": "cause",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/node/state/core.cause",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          },
+          {
+            "expr": "fmt.Errorf(\"close connection after %s failure: %w\", phase, closeErr)",
+            "object_kind": "",
+            "resolved_object": "",
+            "scope": "",
+            "static_type": "error",
+            "status": "dynamic"
+          }
+        ],
+        "wrapped_count": 2
+      },
+      "site": {
+        "column": 12,
+        "file": "internal/node/state/core/state.go",
+        "line": 61,
+        "operation": "errors.Join",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/state/core/state.go|61|31|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core||OpenStateDB|func|internal/node/state/core/state.go:33:6",
+        "kind": "func",
+        "name": "OpenStateDB",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "position": {
+          "column": 6,
+          "file": "internal/node/state/core/state.go",
+          "line": 33
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 31,
+        "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+        "enclosing_declaration": "OpenStateDB",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/state/core/state.go",
+        "file_class": "production",
+        "format": "close connection after %s failure: %w",
+        "line": 61,
+        "operation": "fmt.Errorf",
+        "verb_count": 2,
+        "wrap": "w",
+        "wrapped": [
+          {
+            "expr": "closeErr",
+            "object_kind": "var",
+            "resolved_object": "github.com/wcyws/xui/internal/node/state/core.closeErr",
+            "scope": "local",
+            "static_type": "error",
+            "status": "resolved"
+          }
+        ],
+        "wrapped_count": 1
+      },
+      "site": {
+        "column": 31,
+        "file": "internal/node/state/core/state.go",
+        "line": 61,
+        "operation": "fmt.Errorf",
+        "wrap": "w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/state/core/state.go|78|4|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core||OpenStateDB|func|internal/node/state/core/state.go:33:6",
+        "kind": "func",
+        "name": "OpenStateDB",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "position": {
+          "column": 6,
+          "file": "internal/node/state/core/state.go",
+          "line": 33
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 4,
+        "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+        "enclosing_declaration": "OpenStateDB",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/state/core/state.go",
+        "file_class": "production",
+        "format": "journal_mode=%q, want wal",
+        "line": 78,
+        "operation": "fmt.Errorf",
+        "verb_count": 1,
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 4,
+        "file": "internal/node/state/core/state.go",
+        "line": 78,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/state/core/state.go|89|4|fmt.Errorf": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core||OpenStateDB|func|internal/node/state/core/state.go:33:6",
+        "kind": "func",
+        "name": "OpenStateDB",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "position": {
+          "column": 6,
+          "file": "internal/node/state/core/state.go",
+          "line": 33
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 4,
+        "compiled_package": "github.com/wcyws/xui/internal/node/state/core",
+        "enclosing_declaration": "OpenStateDB",
+        "enclosing_declaration_kind": "func",
+        "file": "internal/node/state/core/state.go",
+        "file_class": "production",
+        "format": "busy_timeout=%d, want %d",
+        "line": 89,
+        "operation": "fmt.Errorf",
+        "verb_count": 2,
+        "wrap": "non_w"
+      },
+      "site": {
+        "column": 4,
+        "file": "internal/node/state/core/state.go",
+        "line": 89,
+        "operation": "fmt.Errorf",
+        "wrap": "non_w"
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/xray/test_config.go|116|44|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/xray",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/xray||TestConfig|func|internal/node/xray/test_config.go:94:6",
+        "kind": "func",
+        "name": "TestConfig",
+        "package_path": "github.com/wcyws/xui/internal/node/xray",
+        "position": {
+          "column": 6,
+          "file": "internal/node/xray/test_config.go",
+          "line": 94
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 44,
+        "compiled_package": "github.com/wcyws/xui/internal/node/xray",
+        "enclosing_declaration": "TestConfig",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "runErr",
+        "file": "internal/node/xray/test_config.go",
+        "file_class": "production",
+        "line": 116,
+        "operation": "errors.Is",
+        "target_expr": "os.ErrNotExist",
+        "target_object_kind": "var",
+        "target_resolved_object": "os.ErrNotExist",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 44,
+        "file": "internal/node/xray/test_config.go",
+        "line": 116,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    },
+    "internal/node/xray/test_config.go|116|5|errors.Is": {
+      "compiled_package": "github.com/wcyws/xui/internal/node/xray",
+      "enclosing_callable": {
+        "canonical_key": "github.com/wcyws/xui/internal/node/xray||TestConfig|func|internal/node/xray/test_config.go:94:6",
+        "kind": "func",
+        "name": "TestConfig",
+        "package_path": "github.com/wcyws/xui/internal/node/xray",
+        "position": {
+          "column": 6,
+          "file": "internal/node/xray/test_config.go",
+          "line": 94
+        },
+        "receiver": ""
+      },
+      "file_class": "production",
+      "observation": {
+        "column": 5,
+        "compiled_package": "github.com/wcyws/xui/internal/node/xray",
+        "enclosing_declaration": "TestConfig",
+        "enclosing_declaration_kind": "func",
+        "err_expr": "runErr",
+        "file": "internal/node/xray/test_config.go",
+        "file_class": "production",
+        "line": 116,
+        "operation": "errors.Is",
+        "target_expr": "exec.ErrNotFound",
+        "target_object_kind": "var",
+        "target_resolved_object": "os/exec.ErrNotFound",
+        "target_scope": "package",
+        "target_static_type": "error",
+        "target_status": "resolved"
+      },
+      "site": {
+        "column": 5,
+        "file": "internal/node/xray/test_config.go",
+        "line": 116,
+        "operation": "errors.Is",
+        "wrap": null
+      },
+      "sources": [
+        "ZSB-F08",
+        "ZSB-G01"
+      ]
+    }
+  },
+  "meta": {
+    "cross_base_verification": {
+      "consequence": "every ZSB-F08-recorded position resolves identically at 64499dfa7abd49c73d9ecd6303c161071d4614cb, so the cross-base join uses stable identities only",
+      "diff_files_between_bases": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "diff_touches_go_or_web_inputs": false,
+      "earlier_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "relationship": "ancestor of the ZSB-H03 read-only source base 64499dfa7abd49c73d9ecd6303c161071d4614cb (git merge-base --is-ancestor, verified by this gate before any join)"
+    },
+    "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by site position, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H03",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F08/error_observations.json",
+        "artifact_sha256": "4e65f779bdf6efe3f99755187fc016ef6443c6b99a1457a9491badedffc0952a",
+        "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_generator": "zcode_docs/tools/ZSB-F08",
+        "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "task_id": "ZSB-F08"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+        "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+        "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_generator": "zcode_docs/tools/ZSB-G01",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "task_id": "ZSB-G01"
+      }
+    ],
+    "join_model": {
+      "guessed_joins": "none",
+      "identity_disagreement": "a production observation failing any identity check is listed verbatim under unmatched with evidence; never a name fallback",
+      "join_rule": "exact identity agreement between two independent producers: the innermost ZSB-G01 callable (kind func/method) in the SAME file whose start position <= the observation position, AND ZSB-F08's enclosing_declaration label equals that canonical receiver.name, AND the kind agrees, AND the compiled package equals the canonical package_path; name-only matching is never performed",
+      "position_span_rule": "a site is attached only when the position span permits it: the declaration start (Go token position of the declared name) precedes the observation position in the same file, and the innermost such callable is selected deterministically",
+      "synthetic_init_callers": "ZSB-G01 <package-init> pseudo-records are not declarations and cannot enclose a call site; never join targets and accounted verbatim under classifications",
+      "test_scope_rule": "ZSB-G01 keys production-scope callables only, so *_test.go observations are preserved verbatim under unmatched with the ZSB-F08 mechanical enclosing identity; nothing is guessed or dropped"
+    },
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "scope_note": "navigation lookup only; this bundle adds no error-contract, correctness, handling-quality, coverage, ownership or architecture conclusion",
+    "site_key_model": "file|line|column|operation (Go token position of the call-expression start; unique over all 338 ZSB-F08 observations)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for ZSB-H03 source-checks (issue #527 frozen contract); all production and test .go files at this commit are byte-identical to the ZSB-F08 producer source base 147231777d3e84e2519df8f27f4166bd506cc8be (ancestor relationship and zero .go / web/ diff verified by this gate)",
+    "task_id": "ZSB-H03"
+  }
+}
