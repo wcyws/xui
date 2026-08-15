@@ -1,0 +1,82 @@
+{
+  "task_id": "ZSB-F08",
+  "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+  "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+  "observation_count": 338,
+  "operation_counts": {
+    "errors.As": 119,
+    "errors.Is": 154,
+    "errors.Join": 11,
+    "errors.Unwrap": 7,
+    "fmt.Errorf(non_w)": 35,
+    "fmt.Errorf(w)": 12
+  },
+  "operation_by_file_class": {
+    "external_test": {
+      "errors.As": 47,
+      "errors.Is": 45,
+      "errors.Join": 1,
+      "errors.Unwrap": 5,
+      "fmt.Errorf(non_w)": 15,
+      "fmt.Errorf(w)": 1
+    },
+    "internal_test": {
+      "errors.As": 63,
+      "errors.Is": 79,
+      "errors.Unwrap": 2,
+      "fmt.Errorf(non_w)": 9,
+      "fmt.Errorf(w)": 4
+    },
+    "production": {
+      "errors.As": 9,
+      "errors.Is": 30,
+      "errors.Join": 10,
+      "fmt.Errorf(non_w)": 11,
+      "fmt.Errorf(w)": 7
+    }
+  },
+  "file_class_counts": {
+    "external_test": 114,
+    "internal_test": 157,
+    "production": 67
+  },
+  "production_file_count": 83,
+  "internal_test_file_count": 39,
+  "external_test_file_count": 31,
+  "target_resolution_counts": {
+    "errors.As": {
+      "dynamic": 118,
+      "resolved": 1
+    },
+    "errors.Is": {
+      "dynamic": 12,
+      "resolved": 142
+    }
+  },
+  "wrapped_expr_status_counts": {
+    "errors.Join": {
+      "dynamic": 4,
+      "resolved": 18
+    },
+    "errors.Unwrap": {
+      "resolved": 7
+    },
+    "fmt.Errorf": {
+      "dynamic": 4,
+      "resolved": 8
+    }
+  },
+  "errors_as_base_kind_counts": {
+    "alias": 5,
+    "named_type": 114
+  },
+  "errors_as_type_owner_counts": {
+    "external": 6,
+    "module": 92,
+    "stdlib": 21
+  },
+  "errors_is_target_scope_counts": {
+    "local": 56,
+    "package": 86
+  }
+}
