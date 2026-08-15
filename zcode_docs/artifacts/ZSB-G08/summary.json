@@ -1,0 +1,424 @@
+{
+  "index_counts": {
+    "docs_paths_indexed": 145,
+    "function_entries": 541,
+    "functions_with_pm_worker_docs": 89,
+    "link_statuses": {
+      "external": 211,
+      "missing": 1,
+      "ok": 63
+    },
+    "paths_indexed": 182,
+    "pm_worker_docs_indexed": 52,
+    "record_totals": {
+      "fenced_code_blocks": 197,
+      "function_mentions": 17852,
+      "headings": 2409,
+      "inline_code_spans": 12710,
+      "links_out": 275,
+      "references": 252,
+      "tables": 808
+    },
+    "reference_tokens": 113,
+    "source_comment_paths_indexed": 37
+  },
+  "inputs_verified": [
+    {
+      "path": "zcode_docs/artifacts/ZSB-A06/ambiguous.json",
+      "role": "ambiguous markdown link records (preserved fact)",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "task": "ZSB-A06",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-A06/links.json",
+      "role": "markdown link records (ok/missing/external)",
+      "sha256": "2d12d9e43b996e7f5d06cb6faefaa5b03286b22fa4ff8ab397ba870d2f8104b3",
+      "task": "ZSB-A06",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-A06/missing.json",
+      "role": "missing markdown link records (preserved fact)",
+      "sha256": "24c0edb6322b6481ee8613d52bd7ad4f675320f71c13e14491069cd70b99418d",
+      "task": "ZSB-A06",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-A07/reverse_index.json",
+      "role": "Function-ID mention reverse index (docs + source comments)",
+      "sha256": "95389475b7c5cf39a36cbad7f446d138020cd26111da64a9c88397d1a73d4069",
+      "task": "ZSB-A07",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B29/headings.json",
+      "role": "markdown headings with rendered anchors",
+      "sha256": "bc84e43427c2e524e1383deddfadca907d546aa6e394d931f1725381d4fb23b5",
+      "task": "ZSB-B29",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B31/fenced.json",
+      "role": "fenced code blocks",
+      "sha256": "3af2d4c5b11a360ee4aed50b1e55112f55a0092c95a6d11e93005a0f522c0917",
+      "task": "ZSB-B31",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B31/inline.json",
+      "role": "inline code spans",
+      "sha256": "0752e81b417249db24f95ea553991f117e92163580fdbb00b9696b734f2ada90",
+      "task": "ZSB-B31",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B32/failures.json",
+      "role": "table parse failures (preserved fact)",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "task": "ZSB-B32",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B32/tables.json",
+      "role": "GFM tables",
+      "sha256": "9c9cc42471812a9b22b7d138a1c15b003ee776d6d384c1c72fb92b12ddafa28e",
+      "task": "ZSB-B32",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "role": "GitHub reference mentions",
+      "sha256": "511ddbf5aa71e37a89db1f6f9a3b3b8c78ac7a1b08ca13ab472e7d18125c7d2b",
+      "task": "ZSB-B33",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B33/reverse_index.json",
+      "role": "GitHub reference reverse index",
+      "sha256": "8820e410a18ea59b8ce8c4daa4e2f492c5e5bccfd5cbaacc6a7255410003b60e",
+      "task": "ZSB-B33",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B34/by_function.json",
+      "role": "Function-ID to worker-doc grouping",
+      "sha256": "23856231115dfc5838368e13a9ea7f6c807d80dea16873c0b9abf42596cf4839",
+      "task": "ZSB-B34",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B34/manifest.json",
+      "role": "worker document manifest",
+      "sha256": "33ab9c62824fdb9cf1f331c08170f2e4f6f57a2938fa1aea5be9fcc082b5778f",
+      "task": "ZSB-B34",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B35/assets.json",
+      "role": "repo-tracked image assets",
+      "sha256": "814cf620fc5d068470c642101f6090747a4242e04809b9a2b1439f86d21dc4f8",
+      "task": "ZSB-B35",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B35/images.json",
+      "role": "markdown image references (preserved fact)",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "task": "ZSB-B35",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-B35/missing.json",
+      "role": "missing image targets (preserved fact)",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "task": "ZSB-B35",
+      "verified": true
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-F02/functions.json",
+      "role": "Function evidence dossiers (canonical Function IDs)",
+      "sha256": "32087d8b98782357705f76a8ba91a8939a30f33f47a7f301a7e39bf09d87567a",
+      "task": "ZSB-F02",
+      "verified": true
+    }
+  ],
+  "meta": {
+    "determinism": "output depends only on the frozen input bytes: JSON with sorted keys, explicit stable sorts for every array, indent 2, UTF-8, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh isolated runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-G08",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-A06/ambiguous.json",
+        "role": "ambiguous markdown link records (preserved fact)",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "task": "ZSB-A06"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-A06/links.json",
+        "role": "markdown link records (ok/missing/external)",
+        "sha256": "2d12d9e43b996e7f5d06cb6faefaa5b03286b22fa4ff8ab397ba870d2f8104b3",
+        "task": "ZSB-A06"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-A06/missing.json",
+        "role": "missing markdown link records (preserved fact)",
+        "sha256": "24c0edb6322b6481ee8613d52bd7ad4f675320f71c13e14491069cd70b99418d",
+        "task": "ZSB-A06"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-A07/reverse_index.json",
+        "role": "Function-ID mention reverse index (docs + source comments)",
+        "sha256": "95389475b7c5cf39a36cbad7f446d138020cd26111da64a9c88397d1a73d4069",
+        "task": "ZSB-A07"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B29/headings.json",
+        "role": "markdown headings with rendered anchors",
+        "sha256": "bc84e43427c2e524e1383deddfadca907d546aa6e394d931f1725381d4fb23b5",
+        "task": "ZSB-B29"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B31/fenced.json",
+        "role": "fenced code blocks",
+        "sha256": "3af2d4c5b11a360ee4aed50b1e55112f55a0092c95a6d11e93005a0f522c0917",
+        "task": "ZSB-B31"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B31/inline.json",
+        "role": "inline code spans",
+        "sha256": "0752e81b417249db24f95ea553991f117e92163580fdbb00b9696b734f2ada90",
+        "task": "ZSB-B31"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B32/failures.json",
+        "role": "table parse failures (preserved fact)",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "task": "ZSB-B32"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B32/tables.json",
+        "role": "GFM tables",
+        "sha256": "9c9cc42471812a9b22b7d138a1c15b003ee776d6d384c1c72fb92b12ddafa28e",
+        "task": "ZSB-B32"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B33/refs.json",
+        "role": "GitHub reference mentions",
+        "sha256": "511ddbf5aa71e37a89db1f6f9a3b3b8c78ac7a1b08ca13ab472e7d18125c7d2b",
+        "task": "ZSB-B33"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B33/reverse_index.json",
+        "role": "GitHub reference reverse index",
+        "sha256": "8820e410a18ea59b8ce8c4daa4e2f492c5e5bccfd5cbaacc6a7255410003b60e",
+        "task": "ZSB-B33"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B34/by_function.json",
+        "role": "Function-ID to worker-doc grouping",
+        "sha256": "23856231115dfc5838368e13a9ea7f6c807d80dea16873c0b9abf42596cf4839",
+        "task": "ZSB-B34"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B34/manifest.json",
+        "role": "worker document manifest",
+        "sha256": "33ab9c62824fdb9cf1f331c08170f2e4f6f57a2938fa1aea5be9fcc082b5778f",
+        "task": "ZSB-B34"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B35/assets.json",
+        "role": "repo-tracked image assets",
+        "sha256": "814cf620fc5d068470c642101f6090747a4242e04809b9a2b1439f86d21dc4f8",
+        "task": "ZSB-B35"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B35/images.json",
+        "role": "markdown image references (preserved fact)",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "task": "ZSB-B35"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B35/missing.json",
+        "role": "missing image targets (preserved fact)",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "task": "ZSB-B35"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-F02/functions.json",
+        "role": "Function evidence dossiers (canonical Function IDs)",
+        "sha256": "32087d8b98782357705f76a8ba91a8939a30f33f47a7f301a7e39bf09d87567a",
+        "task": "ZSB-F02"
+      }
+    ],
+    "join_rules": [
+      "navigation entries link only exact repo-relative path, line/anchor, normalized reference token and Function ID",
+      "documentation facts are keyed under docs/<producer-relative path>; ZSB-A07 origin=source-comment mentions are keyed under their bare repo-relative path",
+      "no name-only or fuzzy joins: every cross-producer equality is checked exactly before any output byte is written",
+      "missing/ambiguous/failure facts are preserved verbatim in unresolved.json; no documentation quality or completeness conclusion is drawn"
+    ],
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "read-only source base for ZSB-G08 path-existence checks and source-checks (issue #511 frozen contract); each documentation producer ran at its own pinned source base recorded inside its own artifacts, which are consumed here as frozen mailbox blobs",
+    "task_id": "ZSB-G08"
+  },
+  "producer_record_counts": {
+    "ZSB-A06 ambiguous_links": 0,
+    "ZSB-A06 links": 275,
+    "ZSB-A06 missing_links": 1,
+    "ZSB-A07 function_ids": 541,
+    "ZSB-A07 mentions": 17852,
+    "ZSB-B29 headings": 2409,
+    "ZSB-B31 fenced_code_blocks": 197,
+    "ZSB-B31 inline_code_spans": 12710,
+    "ZSB-B32 table_parse_failures": 0,
+    "ZSB-B32 tables": 808,
+    "ZSB-B33 reference_mentions": 252,
+    "ZSB-B33 reference_tokens": 113,
+    "ZSB-B34 manifest_documents": 52,
+    "ZSB-B34 manifest_function_ids": 89,
+    "ZSB-B35 assets": 1,
+    "ZSB-B35 doc_image_references": 0,
+    "ZSB-B35 missing_doc_assets": 0,
+    "ZSB-F02 functions": 541,
+    "ZSB-F02 mentions_arm_records": 17852,
+    "ZSB-F02 unresolved_records": 171
+  },
+  "reconciliation": [
+    {
+      "check": "paths.headings total equals ZSB-B29 records",
+      "derived": 2409,
+      "equal": true,
+      "expected": 2409
+    },
+    {
+      "check": "paths.fenced_code_blocks total equals ZSB-B31 fenced",
+      "derived": 197,
+      "equal": true,
+      "expected": 197
+    },
+    {
+      "check": "paths.inline_code_spans total equals ZSB-B31 inline",
+      "derived": 12710,
+      "equal": true,
+      "expected": 12710
+    },
+    {
+      "check": "paths.tables total equals ZSB-B32 tables",
+      "derived": 808,
+      "equal": true,
+      "expected": 808
+    },
+    {
+      "check": "paths.links_out total equals ZSB-A06 links",
+      "derived": 275,
+      "equal": true,
+      "expected": 275
+    },
+    {
+      "check": "paths.references total equals ZSB-B33 refs",
+      "derived": 252,
+      "equal": true,
+      "expected": 252
+    },
+    {
+      "check": "paths.function_mentions total equals ZSB-A07 mentions",
+      "derived": 17852,
+      "equal": true,
+      "expected": 17852
+    },
+    {
+      "check": "distinct (path, anchor) pairs equal heading records",
+      "derived": 2409,
+      "equal": true,
+      "expected": 2409
+    },
+    {
+      "check": "function entries equal ZSB-F02/ZSB-A07 Function IDs",
+      "derived": 541,
+      "equal": true,
+      "expected": 541
+    },
+    {
+      "check": "per-Function reverse counts equal ZSB-A07 counts",
+      "derived": 0,
+      "equal": true,
+      "expected": 0,
+      "mismatched_function_ids": []
+    },
+    {
+      "check": "reference token mention totals equal ZSB-B33 refs",
+      "derived": 252,
+      "equal": true,
+      "expected": 252
+    },
+    {
+      "check": "ZSB-B34 by_function equals regroup(manifest)",
+      "derived": true,
+      "equal": true,
+      "expected": true
+    },
+    {
+      "check": "ZSB-F02 mentions equal ZSB-A07 mentions per Function",
+      "derived": true,
+      "equal": true,
+      "expected": true
+    },
+    {
+      "check": "ZSB-B33 reverse_index mentions equal refs records",
+      "derived": true,
+      "equal": true,
+      "expected": true
+    },
+    {
+      "check": "ZSB-A06 missing.json equals links[status=missing]",
+      "derived": true,
+      "equal": true,
+      "expected": true
+    },
+    {
+      "check": "ZSB-A06 ambiguous.json equals links[status=ambiguous]",
+      "derived": true,
+      "equal": true,
+      "expected": true
+    },
+    {
+      "check": "source-base documentation paths absent == A06 missing-link targets",
+      "derived": [
+        "pm/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+      ],
+      "equal": true,
+      "expected": [
+        "pm/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+      ]
+    },
+    {
+      "check": "source-base source-comment paths absent",
+      "derived": 0,
+      "equal": true,
+      "expected": 0
+    },
+    {
+      "check": "source-base repo assets absent",
+      "derived": 0,
+      "equal": true,
+      "expected": 0
+    }
+  ],
+  "source_base_path_check": {
+    "absent_docs_paths": [
+      "pm/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+    ],
+    "docs_paths_checked": 146,
+    "repo_assets_checked": 1,
+    "source_comment_paths_checked": 37
+  },
+  "unresolved_counts": {
+    "ambiguous_links": 0,
+    "b32_table_parse_failures": 0,
+    "b35_doc_image_references": 0,
+    "b35_missing_doc_assets": 0,
+    "f02_unresolved_records": 171,
+    "functions_without_doc_mentions": 0,
+    "missing_links": 1
+  }
+}
