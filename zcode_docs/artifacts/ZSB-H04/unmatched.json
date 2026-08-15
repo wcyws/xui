@@ -1,0 +1,3472 @@
+{
+  "counts": {
+    "preserved_producer_unmatched_by_section": {
+      "f13_callable_identity_of_unresolved_site": 8,
+      "f13_callable_identity_of_use_site": 23,
+      "f13_constant_declaration_identity": 8,
+      "f13_enclosing_callable_identity": 0,
+      "f14_type_identity": 8,
+      "unresolved_referenced_constant_identity": 166
+    },
+    "preserved_producer_unmatched_total": 213,
+    "zsb_h04_join_unmatched_by_section": {
+      "constant_declaration": 8,
+      "enclosing_callable": 0,
+      "type_identity": 8,
+      "unresolved_site_callable": 8,
+      "use_site_callable": 23
+    },
+    "zsb_h04_join_unmatched_total": 47,
+    "zsb_h04_new_unmatched_beyond_producer": 0
+  },
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by canonical key or site position (producer arrays preserved in producer order), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-H04",
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-G02/constants.json",
+      "artifact_sha256": "f582e07483e34c5a44f15de1fe6c646c2a77303cde7736b2443354f9b3212b5e",
+      "producer_declared_batch_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "producer_generator": "zcode_docs/tools/ZSB-G02",
+      "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "task_id": "ZSB-G02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-G02/unmatched.json",
+      "artifact_sha256": "c4c18e0731b06f6ea2bdd3a0f195696573367fe0cbd73874bc3f0aa4e57dcff7",
+      "producer_declared_batch_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "producer_generator": "zcode_docs/tools/ZSB-G02",
+      "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "task_id": "ZSB-G02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+      "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+      "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "producer_generator": "zcode_docs/tools/ZSB-G01",
+      "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "task_id": "ZSB-G01"
+    }
+  ],
+  "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+  "mirror_reconciliation": {
+    "new_unmatched_beyond_producer": 0,
+    "producer_sections_covered_by_h04_join_unmatched": [
+      "f13_callable_identity_of_unresolved_site",
+      "f13_callable_identity_of_use_site",
+      "f13_constant_declaration_identity",
+      "f14_type_identity"
+    ],
+    "producer_sections_preserved_only": [
+      "f13_enclosing_callable_identity",
+      "unresolved_referenced_constant_identity"
+    ],
+    "rule": "every ZSB-H04 join-unmatched record mirrors a producer unmatched record (same constant_key or site identity) and carries its producer_unmatched_section pointer; the ZSB-G01 join introduces no unmatched record beyond the producer's own"
+  },
+  "preserved_producer_unmatched": {
+    "f13_callable_identity_of_unresolved_site": [
+      {
+        "category": "external",
+        "f13_package_init_caller_present": false,
+        "item_index": 35,
+        "name_text": "http.StatusInternalServerError",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 16
+        }
+      },
+      {
+        "category": "external",
+        "f13_package_init_caller_present": false,
+        "item_index": 36,
+        "name_text": "http.StatusBadRequest",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 17
+        }
+      },
+      {
+        "category": "external",
+        "f13_package_init_caller_present": false,
+        "item_index": 37,
+        "name_text": "http.StatusNotFound",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 18
+        }
+      },
+      {
+        "category": "external",
+        "f13_package_init_caller_present": false,
+        "item_index": 38,
+        "name_text": "http.StatusConflict",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 19
+        }
+      },
+      {
+        "category": "external",
+        "f13_package_init_caller_present": false,
+        "item_index": 39,
+        "name_text": "http.StatusServiceUnavailable",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 20
+        }
+      },
+      {
+        "category": "external",
+        "f13_package_init_caller_present": false,
+        "item_index": 40,
+        "name_text": "http.StatusBadRequest",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 21
+        }
+      },
+      {
+        "category": "external",
+        "f13_package_init_caller_present": false,
+        "item_index": 150,
+        "name_text": "time.Second",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 34,
+          "context": "const_init",
+          "file": "internal/node/state/core/state.go",
+          "line": 27
+        }
+      },
+      {
+        "category": "external",
+        "f13_package_init_caller_present": false,
+        "item_index": 151,
+        "name_text": "time.Millisecond",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 57,
+          "context": "const_init",
+          "file": "internal/node/state/core/state.go",
+          "line": 28
+        }
+      }
+    ],
+    "f13_callable_identity_of_use_site": [
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeConflict@internal/contracts/errors/errors.go:36:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 35,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 61
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeInternal@internal/contracts/errors/errors.go:30:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 35,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 55
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeInvalid@internal/contracts/errors/errors.go:34:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 34,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 59
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeNotFound@internal/contracts/errors/errors.go:32:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 35,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 57
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeUnavailable@internal/contracts/errors/errors.go:39:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 38,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 63
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIBadJSON@internal/controller/httpapi/common/error.go:43:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 21
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIConflict@internal/controller/httpapi/common/error.go:37:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 19
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIInternalError@internal/controller/httpapi/common/error.go:31:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 16
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIInvalidArgument@internal/controller/httpapi/common/error.go:33:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 17
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APINotFound@internal/controller/httpapi/common/error.go:35:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 18
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIUnavailable@internal/controller/httpapi/common/error.go:39:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 20
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleInspectDecodeFailed@internal/node/deploy/inspect_bundle.go:27:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 3,
+          "context": "var_init",
+          "file": "internal/node/deploy/inspect_bundle.go",
+          "line": 46
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleInspectPathInvalid@internal/node/deploy/inspect_bundle.go:22:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 3,
+          "context": "var_init",
+          "file": "internal/node/deploy/inspect_bundle.go",
+          "line": 34
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleInspectReadFailed@internal/node/deploy/inspect_bundle.go:24:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 3,
+          "context": "var_init",
+          "file": "internal/node/deploy/inspect_bundle.go",
+          "line": 40
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleTargetMismatch@internal/node/deploy/bundle_target.go:35:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 69
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleTargetNodeIDBlank@internal/node/deploy/bundle_target.go:30:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 55
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleTargetSchemaUnsupported@internal/node/deploy/bundle_target.go:27:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 48
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleTargetSlotInvalid@internal/node/deploy/bundle_target.go:32:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 62
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/install::codeBootstrapFailed@internal/node/install/errors.go:56:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 22,
+          "context": "var_init",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 329
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/state/core::stateDBBusyTimeout@internal/node/state/core/state.go:27:2",
+        "f13_package_init_caller_present": false,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 31,
+          "context": "const_init",
+          "file": "internal/node/state/core/state.go",
+          "line": 28
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::CodeValidationGraph@internal/xraymodel/ir/errors.go:31:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 32,
+          "context": "var_init",
+          "file": "internal/xraymodel/ir/errors.go",
+          "line": 48
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::CodeValidationNormalize@internal/xraymodel/ir/errors.go:36:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 36,
+          "context": "var_init",
+          "file": "internal/xraymodel/ir/errors.go",
+          "line": 52
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::CodeValidationRefMissing@internal/xraymodel/ir/errors.go:24:2",
+        "f13_package_init_caller_present": true,
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 37,
+          "context": "var_init",
+          "file": "internal/xraymodel/ir/errors.go",
+          "line": 45
+        }
+      }
+    ],
+    "f13_constant_declaration_identity": [
+      {
+        "column": 8,
+        "constant_key": "github.com/wcyws/xui/internal/node/install::op@internal/node/install/agent_install.go:43:8",
+        "detail": "ZSB-F13 non_callable_declarations enumerates package-level const declarations only; this ZSB-F05 constant is function-local",
+        "file": "internal/node/install/agent_install.go",
+        "line": 43,
+        "name": "op",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "column": 8,
+        "constant_key": "github.com/wcyws/xui/internal/node/install::op@internal/node/install/environment.go:44:8",
+        "detail": "ZSB-F13 non_callable_declarations enumerates package-level const declarations only; this ZSB-F05 constant is function-local",
+        "file": "internal/node/install/environment.go",
+        "line": 44,
+        "name": "op",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "column": 8,
+        "constant_key": "github.com/wcyws/xui/internal/node/install::op@internal/node/install/units.go:36:8",
+        "detail": "ZSB-F13 non_callable_declarations enumerates package-level const declarations only; this ZSB-F05 constant is function-local",
+        "file": "internal/node/install/units.go",
+        "line": 36,
+        "name": "op",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "column": 8,
+        "constant_key": "github.com/wcyws/xui/internal/node/install::op@internal/node/install/upgrade.go:49:8",
+        "detail": "ZSB-F13 non_callable_declarations enumerates package-level const declarations only; this ZSB-F05 constant is function-local",
+        "file": "internal/node/install/upgrade.go",
+        "line": 49,
+        "name": "op",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "column": 8,
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::hex@internal/xraymodel/ir/fingerprint.go:436:8",
+        "detail": "ZSB-F13 non_callable_declarations enumerates package-level const declarations only; this ZSB-F05 constant is function-local",
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "line": 436,
+        "name": "hex",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "column": 3,
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::unvisited@internal/xraymodel/ir/validate.go:291:3",
+        "detail": "ZSB-F13 non_callable_declarations enumerates package-level const declarations only; this ZSB-F05 constant is function-local",
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 291,
+        "name": "unvisited",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "column": 3,
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::visiting@internal/xraymodel/ir/validate.go:292:3",
+        "detail": "ZSB-F13 non_callable_declarations enumerates package-level const declarations only; this ZSB-F05 constant is function-local",
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 292,
+        "name": "visiting",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "column": 3,
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::visited@internal/xraymodel/ir/validate.go:293:3",
+        "detail": "ZSB-F13 non_callable_declarations enumerates package-level const declarations only; this ZSB-F05 constant is function-local",
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 293,
+        "name": "visited",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      }
+    ],
+    "f13_enclosing_callable_identity": [],
+    "f14_type_identity": [
+      {
+        "column": 2,
+        "constant_key": "github.com/wcyws/xui/internal/controller/credentials::codecVersion@internal/controller/credentials/codec.go:15:2",
+        "file": "internal/controller/credentials/codec.go",
+        "line": 15,
+        "name": "codecVersion",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "resolution_evidence": [],
+        "type_text": "byte"
+      },
+      {
+        "column": 7,
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::MaxJSONBody@internal/controller/httpapi/common/decode.go:14:7",
+        "file": "internal/controller/httpapi/common/decode.go",
+        "line": 14,
+        "name": "MaxJSONBody",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "resolution_evidence": [],
+        "type_text": "int64"
+      },
+      {
+        "column": 7,
+        "constant_key": "github.com/wcyws/xui/internal/node/install::mode0755@internal/node/install/agent_install.go:108:7",
+        "file": "internal/node/install/agent_install.go",
+        "line": 108,
+        "name": "mode0755",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "qualifier": "os",
+        "reason": "external_package_type",
+        "resolution_evidence": [
+          "os"
+        ],
+        "type_text": "os.FileMode"
+      },
+      {
+        "column": 2,
+        "constant_key": "github.com/wcyws/xui/internal/node/state/core::stateDBBusyTimeout@internal/node/state/core/state.go:27:2",
+        "file": "internal/node/state/core/state.go",
+        "line": 27,
+        "name": "stateDBBusyTimeout",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "qualifier": "time",
+        "reason": "external_package_type",
+        "resolution_evidence": [
+          "time"
+        ],
+        "type_text": "time.Duration"
+      },
+      {
+        "column": 2,
+        "constant_key": "github.com/wcyws/xui/internal/node/state/core::stateDBBusyTimeoutMS@internal/node/state/core/state.go:28:2",
+        "file": "internal/node/state/core/state.go",
+        "line": 28,
+        "name": "stateDBBusyTimeoutMS",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "resolution_evidence": [],
+        "type_text": "int64"
+      },
+      {
+        "column": 3,
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::unvisited@internal/xraymodel/ir/validate.go:291:3",
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 291,
+        "name": "unvisited",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "resolution_evidence": [],
+        "type_text": "uint8"
+      },
+      {
+        "column": 3,
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::visiting@internal/xraymodel/ir/validate.go:292:3",
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 292,
+        "name": "visiting",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "resolution_evidence": [],
+        "type_text": "uint8"
+      },
+      {
+        "column": 3,
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::visited@internal/xraymodel/ir/validate.go:293:3",
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 293,
+        "name": "visited",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "resolution_evidence": [],
+        "type_text": "uint8"
+      }
+    ],
+    "unresolved_referenced_constant_identity": [
+      {
+        "category": "external",
+        "const_name": "ContinueOnError",
+        "const_pkg": "flag",
+        "item_index": 0,
+        "name_text": "flag.ContinueOnError",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 39,
+          "context": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 18
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "ContinueOnError",
+        "const_pkg": "flag",
+        "item_index": 1,
+        "name_text": "flag.ContinueOnError",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 38,
+          "context": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 58
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 2,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 31,
+          "context": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 63
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 3,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 32,
+          "context": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 67
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 4,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 36,
+          "context": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 69
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "ContinueOnError",
+        "const_pkg": "flag",
+        "item_index": 5,
+        "name_text": "flag.ContinueOnError",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 40,
+          "context": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 84
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339",
+        "const_pkg": "time",
+        "item_index": 6,
+        "name_text": "time.RFC3339",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 63,
+          "context": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 114
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 7,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 14,
+          "context": "func",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 173
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 8,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 176
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 9,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 163
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 10,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 9,
+          "context": "func",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 169
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 11,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 19,
+          "context": "func",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 293
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 12,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 13,
+          "context": "func",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 295
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 13,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 37,
+          "context": "func",
+          "file": "internal/contracts/result/result.go",
+          "line": 30
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 14,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 33,
+          "context": "func",
+          "file": "internal/contracts/result/result.go",
+          "line": 40
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 15,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 119
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Chan",
+        "const_pkg": "reflect",
+        "item_index": 16,
+        "name_text": "reflect.Chan",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 123
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Func",
+        "const_pkg": "reflect",
+        "item_index": 17,
+        "name_text": "reflect.Func",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 29,
+          "context": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 123
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Interface",
+        "const_pkg": "reflect",
+        "item_index": 18,
+        "name_text": "reflect.Interface",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 43,
+          "context": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 123
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Map",
+        "const_pkg": "reflect",
+        "item_index": 19,
+        "name_text": "reflect.Map",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 62,
+          "context": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 123
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Pointer",
+        "const_pkg": "reflect",
+        "item_index": 20,
+        "name_text": "reflect.Pointer",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 75,
+          "context": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 123
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Slice",
+        "const_pkg": "reflect",
+        "item_index": 21,
+        "name_text": "reflect.Slice",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 92,
+          "context": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 123
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 22,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 126
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 23,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 7
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Chan",
+        "const_pkg": "reflect",
+        "item_index": 24,
+        "name_text": "reflect.Chan",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 12
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Func",
+        "const_pkg": "reflect",
+        "item_index": 25,
+        "name_text": "reflect.Func",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 29,
+          "context": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 12
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Interface",
+        "const_pkg": "reflect",
+        "item_index": 26,
+        "name_text": "reflect.Interface",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 43,
+          "context": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 12
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Map",
+        "const_pkg": "reflect",
+        "item_index": 27,
+        "name_text": "reflect.Map",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 62,
+          "context": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 12
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Pointer",
+        "const_pkg": "reflect",
+        "item_index": 28,
+        "name_text": "reflect.Pointer",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 75,
+          "context": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 12
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Slice",
+        "const_pkg": "reflect",
+        "item_index": 29,
+        "name_text": "reflect.Slice",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 92,
+          "context": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 12
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 30,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 15
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 31,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 34,
+          "context": "func",
+          "file": "internal/controller/credentials/update.go",
+          "line": 105
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 32,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 34,
+          "context": "func",
+          "file": "internal/controller/credentials/update.go",
+          "line": 106
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 33,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 33,
+          "context": "func",
+          "file": "internal/controller/credentials/update.go",
+          "line": 107
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 34,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 33,
+          "context": "func",
+          "file": "internal/controller/credentials/update.go",
+          "line": 108
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusInternalServerError",
+        "const_pkg": "net/http",
+        "item_index": 35,
+        "name_text": "http.StatusInternalServerError",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 16
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusBadRequest",
+        "const_pkg": "net/http",
+        "item_index": 36,
+        "name_text": "http.StatusBadRequest",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 17
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusNotFound",
+        "const_pkg": "net/http",
+        "item_index": 37,
+        "name_text": "http.StatusNotFound",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 18
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusConflict",
+        "const_pkg": "net/http",
+        "item_index": 38,
+        "name_text": "http.StatusConflict",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 19
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusServiceUnavailable",
+        "const_pkg": "net/http",
+        "item_index": 39,
+        "name_text": "http.StatusServiceUnavailable",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 20
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusBadRequest",
+        "const_pkg": "net/http",
+        "item_index": 40,
+        "name_text": "http.StatusBadRequest",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 21
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusInternalServerError",
+        "const_pkg": "net/http",
+        "item_index": 41,
+        "name_text": "http.StatusInternalServerError",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 35,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 61
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 42,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 68
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 43,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 70
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusInternalServerError",
+        "const_pkg": "net/http",
+        "item_index": 44,
+        "name_text": "http.StatusInternalServerError",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 14,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 108
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusInternalServerError",
+        "const_pkg": "net/http",
+        "item_index": 45,
+        "name_text": "http.StatusInternalServerError",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 50,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 39
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 46,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 12,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 76
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusOK",
+        "const_pkg": "net/http",
+        "item_index": 47,
+        "name_text": "http.StatusOK",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 28,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 78
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 48,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 11,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 83
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 49,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 103
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "StatusInternalServerError",
+        "const_pkg": "net/http",
+        "item_index": 50,
+        "name_text": "http.StatusInternalServerError",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 17,
+          "context": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 108
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 51,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 49,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 110
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 52,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 49,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 116
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 53,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 49,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 122
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 54,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 49,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 128
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 55,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 403
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Chan",
+        "const_pkg": "reflect",
+        "item_index": 56,
+        "name_text": "reflect.Chan",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 407
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Func",
+        "const_pkg": "reflect",
+        "item_index": 57,
+        "name_text": "reflect.Func",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 29,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 407
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Interface",
+        "const_pkg": "reflect",
+        "item_index": 58,
+        "name_text": "reflect.Interface",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 43,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 407
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Map",
+        "const_pkg": "reflect",
+        "item_index": 59,
+        "name_text": "reflect.Map",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 62,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 407
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Pointer",
+        "const_pkg": "reflect",
+        "item_index": 60,
+        "name_text": "reflect.Pointer",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 75,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 407
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Slice",
+        "const_pkg": "reflect",
+        "item_index": 61,
+        "name_text": "reflect.Slice",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 92,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 407
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 62,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 410
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 63,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 120
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Chan",
+        "const_pkg": "reflect",
+        "item_index": 64,
+        "name_text": "reflect.Chan",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 124
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Func",
+        "const_pkg": "reflect",
+        "item_index": 65,
+        "name_text": "reflect.Func",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 29,
+          "context": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 124
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Interface",
+        "const_pkg": "reflect",
+        "item_index": 66,
+        "name_text": "reflect.Interface",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 43,
+          "context": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 124
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Map",
+        "const_pkg": "reflect",
+        "item_index": 67,
+        "name_text": "reflect.Map",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 62,
+          "context": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 124
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Pointer",
+        "const_pkg": "reflect",
+        "item_index": 68,
+        "name_text": "reflect.Pointer",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 75,
+          "context": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 124
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Slice",
+        "const_pkg": "reflect",
+        "item_index": 69,
+        "name_text": "reflect.Slice",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 92,
+          "context": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 124
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 70,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 127
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Chan",
+        "const_pkg": "reflect",
+        "item_index": 71,
+        "name_text": "reflect.Chan",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/nodes/create.go",
+          "line": 67
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Func",
+        "const_pkg": "reflect",
+        "item_index": 72,
+        "name_text": "reflect.Func",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 29,
+          "context": "func",
+          "file": "internal/controller/nodes/create.go",
+          "line": 67
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Interface",
+        "const_pkg": "reflect",
+        "item_index": 73,
+        "name_text": "reflect.Interface",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 43,
+          "context": "func",
+          "file": "internal/controller/nodes/create.go",
+          "line": 67
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Map",
+        "const_pkg": "reflect",
+        "item_index": 74,
+        "name_text": "reflect.Map",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 62,
+          "context": "func",
+          "file": "internal/controller/nodes/create.go",
+          "line": 67
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Pointer",
+        "const_pkg": "reflect",
+        "item_index": 75,
+        "name_text": "reflect.Pointer",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 75,
+          "context": "func",
+          "file": "internal/controller/nodes/create.go",
+          "line": 67
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Slice",
+        "const_pkg": "reflect",
+        "item_index": 76,
+        "name_text": "reflect.Slice",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 92,
+          "context": "func",
+          "file": "internal/controller/nodes/create.go",
+          "line": 67
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 77,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 14,
+          "context": "func",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 123
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 78,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 13,
+          "context": "func",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 168
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 79,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 17,
+          "context": "func",
+          "file": "internal/controller/store/core/health.go",
+          "line": 86
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "LevelInfo",
+        "const_pkg": "log/slog",
+        "item_index": 80,
+        "name_text": "slog.LevelInfo",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 9,
+          "context": "func",
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 40
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 81,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 49
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 82,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 50
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 83,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 53
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 84,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 73
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 85,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 36,
+          "context": "func",
+          "file": "internal/controller/store/credentials/get.go",
+          "line": 66
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 86,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 36,
+          "context": "func",
+          "file": "internal/controller/store/credentials/get.go",
+          "line": 70
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 87,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 37,
+          "context": "func",
+          "file": "internal/controller/store/credentials/list.go",
+          "line": 66
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 88,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 37,
+          "context": "func",
+          "file": "internal/controller/store/credentials/list.go",
+          "line": 71
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 89,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 80
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 90,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 81
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 91,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 84
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 92,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 20,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 97
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 93,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 20,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 98
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 94,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 113
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 95,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 163
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Chan",
+        "const_pkg": "reflect",
+        "item_index": 96,
+        "name_text": "reflect.Chan",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 167
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Func",
+        "const_pkg": "reflect",
+        "item_index": 97,
+        "name_text": "reflect.Func",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 29,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 167
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Interface",
+        "const_pkg": "reflect",
+        "item_index": 98,
+        "name_text": "reflect.Interface",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 43,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 167
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Map",
+        "const_pkg": "reflect",
+        "item_index": 99,
+        "name_text": "reflect.Map",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 62,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 167
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Pointer",
+        "const_pkg": "reflect",
+        "item_index": 100,
+        "name_text": "reflect.Pointer",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 75,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 167
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Slice",
+        "const_pkg": "reflect",
+        "item_index": 101,
+        "name_text": "reflect.Slice",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 92,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 167
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 102,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 170
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 103,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 63
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 104,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 64
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 105,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 67
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 106,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 37,
+          "context": "func",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 78
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 107,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 20,
+          "context": "func",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 91
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 108,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 109
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 109,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 43
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 110,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 44
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 111,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 48
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 112,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 70
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 113,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 36,
+          "context": "func",
+          "file": "internal/controller/store/nodes/get.go",
+          "line": 63
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 114,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 36,
+          "context": "func",
+          "file": "internal/controller/store/nodes/get.go",
+          "line": 67
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 115,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 37,
+          "context": "func",
+          "file": "internal/controller/store/nodes/list.go",
+          "line": 57
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 116,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 37,
+          "context": "func",
+          "file": "internal/controller/store/nodes/list.go",
+          "line": 62
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 117,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 82
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 118,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 83
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 119,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 87
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 120,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 20,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 120
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "RFC3339Nano",
+        "const_pkg": "time",
+        "item_index": 121,
+        "name_text": "time.RFC3339Nano",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 20,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 121
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 122,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 23,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 136
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 123,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 190
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Chan",
+        "const_pkg": "reflect",
+        "item_index": 124,
+        "name_text": "reflect.Chan",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 194
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Func",
+        "const_pkg": "reflect",
+        "item_index": 125,
+        "name_text": "reflect.Func",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 29,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 194
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Interface",
+        "const_pkg": "reflect",
+        "item_index": 126,
+        "name_text": "reflect.Interface",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 43,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 194
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Map",
+        "const_pkg": "reflect",
+        "item_index": 127,
+        "name_text": "reflect.Map",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 62,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 194
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Pointer",
+        "const_pkg": "reflect",
+        "item_index": 128,
+        "name_text": "reflect.Pointer",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 75,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 194
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Slice",
+        "const_pkg": "reflect",
+        "item_index": 129,
+        "name_text": "reflect.Slice",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 92,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 194
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 130,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 197
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 131,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 187
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Chan",
+        "const_pkg": "reflect",
+        "item_index": 132,
+        "name_text": "reflect.Chan",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 15,
+          "context": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 191
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Func",
+        "const_pkg": "reflect",
+        "item_index": 133,
+        "name_text": "reflect.Func",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 29,
+          "context": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 191
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Interface",
+        "const_pkg": "reflect",
+        "item_index": 134,
+        "name_text": "reflect.Interface",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 43,
+          "context": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 191
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Map",
+        "const_pkg": "reflect",
+        "item_index": 135,
+        "name_text": "reflect.Map",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 62,
+          "context": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 191
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Pointer",
+        "const_pkg": "reflect",
+        "item_index": 136,
+        "name_text": "reflect.Pointer",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 75,
+          "context": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 191
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Slice",
+        "const_pkg": "reflect",
+        "item_index": 137,
+        "name_text": "reflect.Slice",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 92,
+          "context": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 191
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "UnsafePointer",
+        "const_pkg": "reflect",
+        "item_index": 138,
+        "name_text": "reflect.UnsafePointer",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 107,
+          "context": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 191
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 139,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 194
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "GOARCH",
+        "const_pkg": "runtime",
+        "item_index": 140,
+        "name_text": "runtime.GOARCH",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 81,
+          "context": "func",
+          "file": "internal/node/install/environment.go",
+          "line": 83
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "GOOS",
+        "const_pkg": "runtime",
+        "item_index": 141,
+        "name_text": "runtime.GOOS",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 13,
+          "context": "func",
+          "file": "internal/node/install/environment.go",
+          "line": 93
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "GOOS",
+        "const_pkg": "runtime",
+        "item_index": 142,
+        "name_text": "runtime.GOOS",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/node/install/environment.go",
+          "line": 96
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 143,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 33,
+          "context": "func",
+          "file": "internal/node/install/environment.go",
+          "line": 155
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 144,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 33,
+          "context": "func",
+          "file": "internal/node/install/environment.go",
+          "line": 158
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 145,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 32,
+          "context": "func",
+          "file": "internal/node/install/environment.go",
+          "line": 160
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "O_CREATE",
+        "const_pkg": "os",
+        "item_index": 146,
+        "name_text": "os.O_CREATE",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 34,
+          "context": "func",
+          "file": "internal/node/install/fs.go",
+          "line": 82
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "O_WRONLY",
+        "const_pkg": "os",
+        "item_index": 147,
+        "name_text": "os.O_WRONLY",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 46,
+          "context": "func",
+          "file": "internal/node/install/fs.go",
+          "line": 82
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "O_TRUNC",
+        "const_pkg": "os",
+        "item_index": 148,
+        "name_text": "os.O_TRUNC",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 58,
+          "context": "func",
+          "file": "internal/node/install/fs.go",
+          "line": 82
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 149,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 61,
+          "context": "func",
+          "file": "internal/node/install/upgrade.go",
+          "line": 102
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Second",
+        "const_pkg": "time",
+        "item_index": 150,
+        "name_text": "time.Second",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 34,
+          "context": "const_init",
+          "file": "internal/node/state/core/state.go",
+          "line": 27
+        }
+      },
+      {
+        "category": "external",
+        "const_name": "Millisecond",
+        "const_pkg": "time",
+        "item_index": 151,
+        "name_text": "time.Millisecond",
+        "reason": "external_package_constant_outside_xui_scope",
+        "site": {
+          "column": 57,
+          "context": "const_init",
+          "file": "internal/node/state/core/state.go",
+          "line": 28
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 152,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/node/xray/test_config.go",
+          "line": 74
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 153,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 20,
+          "context": "func",
+          "file": "internal/node/xray/test_config.go",
+          "line": 108
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 154,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 49,
+          "context": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 177
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 155,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 38,
+          "context": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 200
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 156,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 252
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 157,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 9,
+          "context": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 254
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "iota",
+        "const_pkg": null,
+        "item_index": 158,
+        "name_text": "iota",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 21,
+          "context": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 291
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 159,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 11,
+          "context": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 347
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 160,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 9,
+          "context": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 350
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 161,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 13,
+          "context": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 40
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 162,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 16,
+          "context": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 140
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 163,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 24,
+          "context": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 143
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "true",
+        "const_pkg": null,
+        "item_index": 164,
+        "name_text": "true",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 149
+        }
+      },
+      {
+        "category": "universe",
+        "const_name": "false",
+        "const_pkg": null,
+        "item_index": 165,
+        "name_text": "false",
+        "reason": "predeclared_universe_constant_outside_xui_scope",
+        "site": {
+          "column": 10,
+          "context": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 151
+        }
+      }
+    ]
+  },
+  "runtime": "python3 stdlib only (pure join; no Go compilation)",
+  "scope_note": "navigation mapping only; this bundle adds no correctness, completion, coverage, ownership or architecture conclusion",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "source_base_commit_role": "read-only source base for ZSB-H04 source-checks (issue #528 frozen contract); the ZSB-G02 batch source base and all producer source bases hold byte-identical production .go files at this commit",
+  "task_id": "ZSB-H04",
+  "zsb_h04_join_unmatched": {
+    "constant_declaration": [
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/install::op@internal/node/install/agent_install.go:43:8",
+        "name": "op",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 8,
+          "file": "internal/node/install/agent_install.go",
+          "line": 43
+        },
+        "producer_unmatched_section": "f13_constant_declaration_identity",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/install::op@internal/node/install/environment.go:44:8",
+        "name": "op",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 8,
+          "file": "internal/node/install/environment.go",
+          "line": 44
+        },
+        "producer_unmatched_section": "f13_constant_declaration_identity",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/install::op@internal/node/install/units.go:36:8",
+        "name": "op",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 8,
+          "file": "internal/node/install/units.go",
+          "line": 36
+        },
+        "producer_unmatched_section": "f13_constant_declaration_identity",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/install::op@internal/node/install/upgrade.go:49:8",
+        "name": "op",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "position": {
+          "column": 8,
+          "file": "internal/node/install/upgrade.go",
+          "line": 49
+        },
+        "producer_unmatched_section": "f13_constant_declaration_identity",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::hex@internal/xraymodel/ir/fingerprint.go:436:8",
+        "name": "hex",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "position": {
+          "column": 8,
+          "file": "internal/xraymodel/ir/fingerprint.go",
+          "line": 436
+        },
+        "producer_unmatched_section": "f13_constant_declaration_identity",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::unvisited@internal/xraymodel/ir/validate.go:291:3",
+        "name": "unvisited",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "position": {
+          "column": 3,
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 291
+        },
+        "producer_unmatched_section": "f13_constant_declaration_identity",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::visited@internal/xraymodel/ir/validate.go:293:3",
+        "name": "visited",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "position": {
+          "column": 3,
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 293
+        },
+        "producer_unmatched_section": "f13_constant_declaration_identity",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::visiting@internal/xraymodel/ir/validate.go:292:3",
+        "name": "visiting",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "position": {
+          "column": 3,
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 292
+        },
+        "producer_unmatched_section": "f13_constant_declaration_identity",
+        "reason": "function_local_constant_outside_f13_package_level_universe",
+        "scope": "local"
+      }
+    ],
+    "enclosing_callable": [],
+    "type_identity": [
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/credentials::codecVersion@internal/controller/credentials/codec.go:15:2",
+        "producer_unmatched_section": "f14_type_identity",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "type_text": "byte"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::MaxJSONBody@internal/controller/httpapi/common/decode.go:14:7",
+        "producer_unmatched_section": "f14_type_identity",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "type_text": "int64"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/install::mode0755@internal/node/install/agent_install.go:108:7",
+        "producer_unmatched_section": "f14_type_identity",
+        "qualifier": "os",
+        "reason": "external_package_type",
+        "type_text": "os.FileMode"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/state/core::stateDBBusyTimeout@internal/node/state/core/state.go:27:2",
+        "producer_unmatched_section": "f14_type_identity",
+        "qualifier": "time",
+        "reason": "external_package_type",
+        "type_text": "time.Duration"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/state/core::stateDBBusyTimeoutMS@internal/node/state/core/state.go:28:2",
+        "producer_unmatched_section": "f14_type_identity",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "type_text": "int64"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::unvisited@internal/xraymodel/ir/validate.go:291:3",
+        "producer_unmatched_section": "f14_type_identity",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "type_text": "uint8"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::visited@internal/xraymodel/ir/validate.go:293:3",
+        "producer_unmatched_section": "f14_type_identity",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "type_text": "uint8"
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::visiting@internal/xraymodel/ir/validate.go:292:3",
+        "producer_unmatched_section": "f14_type_identity",
+        "qualifier": null,
+        "reason": "predeclared_basic_type",
+        "type_text": "uint8"
+      }
+    ],
+    "unresolved_site_callable": [
+      {
+        "category": "external",
+        "name_text": "http.StatusBadRequest",
+        "producer_unmatched_section": "f13_callable_identity_of_unresolved_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 17
+        }
+      },
+      {
+        "category": "external",
+        "name_text": "http.StatusBadRequest",
+        "producer_unmatched_section": "f13_callable_identity_of_unresolved_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 21
+        }
+      },
+      {
+        "category": "external",
+        "name_text": "http.StatusConflict",
+        "producer_unmatched_section": "f13_callable_identity_of_unresolved_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 19
+        }
+      },
+      {
+        "category": "external",
+        "name_text": "http.StatusInternalServerError",
+        "producer_unmatched_section": "f13_callable_identity_of_unresolved_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 16
+        }
+      },
+      {
+        "category": "external",
+        "name_text": "http.StatusNotFound",
+        "producer_unmatched_section": "f13_callable_identity_of_unresolved_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 18
+        }
+      },
+      {
+        "category": "external",
+        "name_text": "http.StatusServiceUnavailable",
+        "producer_unmatched_section": "f13_callable_identity_of_unresolved_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 27,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 20
+        }
+      },
+      {
+        "category": "external",
+        "name_text": "time.Millisecond",
+        "producer_unmatched_section": "f13_callable_identity_of_unresolved_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 57,
+          "context": "const_init",
+          "file": "internal/node/state/core/state.go",
+          "line": 28
+        }
+      },
+      {
+        "category": "external",
+        "name_text": "time.Second",
+        "producer_unmatched_section": "f13_callable_identity_of_unresolved_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 34,
+          "context": "const_init",
+          "file": "internal/node/state/core/state.go",
+          "line": 27
+        }
+      }
+    ],
+    "use_site_callable": [
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeConflict@internal/contracts/errors/errors.go:36:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 35,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 61
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeInternal@internal/contracts/errors/errors.go:30:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 35,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 55
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeInvalid@internal/contracts/errors/errors.go:34:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 34,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 59
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeNotFound@internal/contracts/errors/errors.go:32:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 35,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 57
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/contracts/errors::CodeUnavailable@internal/contracts/errors/errors.go:39:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 38,
+          "context": "var_init",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 63
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIBadJSON@internal/controller/httpapi/common/error.go:43:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 21
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIConflict@internal/controller/httpapi/common/error.go:37:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 19
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIInternalError@internal/controller/httpapi/common/error.go:31:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 16
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIInvalidArgument@internal/controller/httpapi/common/error.go:33:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 17
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APINotFound@internal/controller/httpapi/common/error.go:35:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 18
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/controller/httpapi/common::APIUnavailable@internal/controller/httpapi/common/error.go:39:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 20
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleInspectDecodeFailed@internal/node/deploy/inspect_bundle.go:27:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 3,
+          "context": "var_init",
+          "file": "internal/node/deploy/inspect_bundle.go",
+          "line": 46
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleInspectPathInvalid@internal/node/deploy/inspect_bundle.go:22:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 3,
+          "context": "var_init",
+          "file": "internal/node/deploy/inspect_bundle.go",
+          "line": 34
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleInspectReadFailed@internal/node/deploy/inspect_bundle.go:24:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 3,
+          "context": "var_init",
+          "file": "internal/node/deploy/inspect_bundle.go",
+          "line": 40
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleTargetMismatch@internal/node/deploy/bundle_target.go:35:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 69
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleTargetNodeIDBlank@internal/node/deploy/bundle_target.go:30:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 55
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleTargetSchemaUnsupported@internal/node/deploy/bundle_target.go:27:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 48
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/deploy::CodeBundleTargetSlotInvalid@internal/node/deploy/bundle_target.go:32:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 2,
+          "context": "var_init",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 62
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/install::codeBootstrapFailed@internal/node/install/errors.go:56:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 22,
+          "context": "var_init",
+          "file": "internal/node/install/bootstrap.go",
+          "line": 329
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/node/state/core::stateDBBusyTimeout@internal/node/state/core/state.go:27:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 31,
+          "context": "const_init",
+          "file": "internal/node/state/core/state.go",
+          "line": 28
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::CodeValidationGraph@internal/xraymodel/ir/errors.go:31:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 32,
+          "context": "var_init",
+          "file": "internal/xraymodel/ir/errors.go",
+          "line": 48
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::CodeValidationNormalize@internal/xraymodel/ir/errors.go:36:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 36,
+          "context": "var_init",
+          "file": "internal/xraymodel/ir/errors.go",
+          "line": 52
+        }
+      },
+      {
+        "constant_key": "github.com/wcyws/xui/internal/xraymodel/ir::CodeValidationRefMissing@internal/xraymodel/ir/errors.go:24:2",
+        "producer_unmatched_section": "f13_callable_identity_of_use_site",
+        "reason": "site_outside_top_level_function",
+        "site": {
+          "column": 37,
+          "context": "var_init",
+          "file": "internal/xraymodel/ir/errors.go",
+          "line": 45
+        }
+      }
+    ]
+  }
+}

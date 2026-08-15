@@ -1,0 +1,150 @@
+{
+  "counts": {
+    "callables_in_reverse_index": 212,
+    "constant_declarations_joined_to_g01_const": 219,
+    "constant_declarations_unmatched": 8,
+    "constants": 227,
+    "constants_by_scope": {
+      "local": 8,
+      "package_level": 219
+    },
+    "constants_typed": 110,
+    "constants_untyped": 117,
+    "constants_using_iota": 1,
+    "enclosing_callables_joined": 8,
+    "enclosing_callables_unmatched": 0,
+    "producer_unmatched_by_section": {
+      "f13_callable_identity_of_unresolved_site": 8,
+      "f13_callable_identity_of_use_site": 23,
+      "f13_constant_declaration_identity": 8,
+      "f13_enclosing_callable_identity": 0,
+      "f14_type_identity": 8,
+      "unresolved_referenced_constant_identity": 166
+    },
+    "producer_unmatched_records_preserved": 213,
+    "reverse_constant_use_sites": 410,
+    "reverse_dynamic_reference_sites": 158,
+    "reverse_local_constant_declarations": 8,
+    "type_identities_joined_to_g01_type": 102,
+    "type_identities_not_applicable": 117,
+    "type_identities_unmatched": 8,
+    "unresolved_dynamic_sites": 166,
+    "unresolved_dynamic_sites_joined_to_g01_callable": 158,
+    "unresolved_dynamic_sites_unmatched": 8,
+    "use_sites": 433,
+    "use_sites_joined_to_g01_callable": 410,
+    "use_sites_unmatched": 23,
+    "zsb_h04_join_unmatched": {
+      "constant_declaration": 8,
+      "enclosing_callable": 0,
+      "type_identity": 8,
+      "unresolved_site_callable": 8,
+      "use_site_callable": 23
+    },
+    "zsb_h04_join_unmatched_total": 47,
+    "zsb_h04_new_unmatched_beyond_producer": 0
+  },
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by canonical key or site position (producer arrays preserved in producer order), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-H04",
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-G02/constants.json",
+      "artifact_sha256": "f582e07483e34c5a44f15de1fe6c646c2a77303cde7736b2443354f9b3212b5e",
+      "producer_declared_batch_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "producer_generator": "zcode_docs/tools/ZSB-G02",
+      "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "task_id": "ZSB-G02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-G02/unmatched.json",
+      "artifact_sha256": "c4c18e0731b06f6ea2bdd3a0f195696573367fe0cbd73874bc3f0aa4e57dcff7",
+      "producer_declared_batch_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "producer_generator": "zcode_docs/tools/ZSB-G02",
+      "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "task_id": "ZSB-G02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+      "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+      "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "producer_generator": "zcode_docs/tools/ZSB-G01",
+      "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "task_id": "ZSB-G01"
+    }
+  ],
+  "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+  "reconciliation": {
+    "const_universe_set_equality": {
+      "g01_const_universe": 219,
+      "joined_constants": 219,
+      "rule": "the package-level constants joined to ZSB-G01 const declarations are exactly the ZSB-G01 const universe (bidirectional set equality, hard-gated at build time)",
+      "sets_identical": true
+    },
+    "every_record_disposition": {
+      "constant_declarations": {
+        "explicitly_unmatched": 8,
+        "joined": 219,
+        "records": 227,
+        "records_without_disposition": 0
+      },
+      "enclosing_callables": {
+        "explicitly_unmatched": 0,
+        "joined": 8,
+        "records": 8,
+        "records_without_disposition": 0
+      },
+      "producer_unmatched_records": {
+        "dropped": 0,
+        "preserved_verbatim": 213,
+        "records": 213
+      },
+      "rule": "every ZSB-G02 constant, use site, unresolved dynamic site, type identity and producer unmatched record is either joined to a ZSB-G01 declaration at exact identity or recorded explicitly in unmatched.json with the producer reason verbatim",
+      "type_identities": {
+        "applicable": 110,
+        "explicitly_unmatched": 8,
+        "joined": 102,
+        "not_applicable": 117,
+        "records": 227,
+        "records_without_disposition": 0
+      },
+      "unresolved_dynamic_sites": {
+        "explicitly_unmatched": 8,
+        "joined": 158,
+        "records": 166,
+        "records_without_disposition": 0
+      },
+      "use_sites": {
+        "explicitly_unmatched": 23,
+        "joined": 410,
+        "records": 433,
+        "records_without_disposition": 0
+      }
+    },
+    "forward_counts": {
+      "per_constant_use_count_agrees": true,
+      "rule": "for every constant, facts.use_count (preserved from ZSB-G02/ZSB-F05) equals the number of emitted uses, and the per-constant joined+unmatched uses sum to the totals",
+      "use_site_total": 433,
+      "use_sites_joined": 410,
+      "use_sites_unmatched": 23
+    },
+    "producer_declared_counts_reproduced": {
+      "zsb_g02_constants": 227,
+      "zsb_g02_unmatched_total": 213,
+      "zsb_g02_unresolved_dynamic": 166,
+      "zsb_g02_use_sites": 433
+    },
+    "reverse_counts": {
+      "callables_in_reverse_index": 212,
+      "equals_forward_joined_totals": true,
+      "reverse_constant_use_sites": 410,
+      "reverse_dynamic_reference_sites": 158,
+      "reverse_local_constant_declarations": 8,
+      "rule": "every joined use site / dynamic reference site / local constant appears exactly once in exactly one reverse callable entry; reverse sums equal the forward joined totals"
+    }
+  },
+  "runtime": "python3 stdlib only (pure join; no Go compilation)",
+  "scope_note": "navigation mapping only; this bundle adds no correctness, completion, coverage, ownership or architecture conclusion",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "source_base_commit_role": "read-only source base for ZSB-H04 source-checks (issue #528 frozen contract); the ZSB-G02 batch source base and all producer source bases hold byte-identical production .go files at this commit",
+  "task_id": "ZSB-H04"
+}
