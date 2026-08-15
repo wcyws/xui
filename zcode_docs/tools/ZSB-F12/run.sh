@@ -2,8 +2,17 @@
 # ZSB-F12 orchestrator.
 #
 # Nothing is written into the repository checkout that hosts this script
-# except the final committed artifacts. node_modules, clones and caches live
-# outside the repo (in $ZSB_F12_DEPS_DIR and /tmp).
+# except the final committed artifacts. All scratch (deps install, clones,
+# run outputs) lives in ONE task-private workdir created with mktemp -d per
+# invocation and removed on exit -- there are NO fixed/global scratch paths,
+# so concurrent invocations and different callers never collide. An external
+# deps cache may be supplied via ZSB_F12_DEPS_DIR (optional).
+#
+# Clones of <source> are made with `git clone --no-local`: the transport
+# clone works uniformly whether <source> is a plain checkout (e.g. /work/xui)
+# OR a linked worktree (which has no standard origin/refs layout for the
+# local-clone hardlink optimization), and shares no object files with the
+# live source.
 #
 # All repo-relative locations (tool dir, default artifact dir) are derived
 # from this script's own location (BASH_SOURCE), so the script runs from ANY
@@ -37,7 +46,12 @@ TOOL_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 REPO_ROOT=$(cd -- "$TOOL_DIR/../../.." && pwd -P)
 FROZEN_COMMIT=147231777d3e84e2519df8f27f4166bd506cc8be
 MAILBOX_BASE=3ec596f13d83687e4157691b767dabb9d5fd3dee
-DEPS_DIR=${ZSB_F12_DEPS_DIR:-/tmp/f12-deps}
+
+# Task-private scratch workdir (deps + clones + outputs), unique per
+# invocation via mktemp -d, removed on exit. No fixed /tmp paths are used.
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/zsb-f12.XXXXXXXX")
+trap 'rm -rf "$WORK"' EXIT
+DEPS_DIR=${ZSB_F12_DEPS_DIR:-$WORK/deps}
 NODE_MODULES="$DEPS_DIR/node_modules"
 PINNED_TS=5.6.3
 TOOL="$TOOL_DIR/analyze.mjs"
@@ -78,7 +92,10 @@ ensure_deps() { # ensure_deps <source-repo-containing-FROZEN_COMMIT>
 fresh_clone() { # fresh_clone <source> <dir> <commit>
   local src="$1" dir="$2" commit="$3"
   rm -rf "$dir"
-  git clone -q "$src" "$dir"
+  # --no-local: works from a plain checkout AND from a linked worktree (no
+  # origin/refs assumptions), and never hardlink-shares objects with the
+  # live source repository.
+  git clone -q --no-local "$src" "$dir"
   git -C "$dir" checkout -q --detach "$commit"
   git -C "$dir" rev-parse HEAD >/dev/null
 }
@@ -101,18 +118,18 @@ if [[ "${1:-}" == "proof" ]]; then
 
   ensure_deps "$SRC_REPO"
 
-  out_a=$(mktemp -d) ; out_b=$(mktemp -d)
-  trap 'rm -rf "$out_a" "$out_b" /tmp/f12-runA /tmp/f12-runB' EXIT
+  out_a="$WORK/outA"; out_b="$WORK/outB"
+  mkdir -p "$out_a" "$out_b"
 
   echo ">> fresh clone A of $SRC_REPO at $PROOF_COMMIT"
-  fresh_clone "$SRC_REPO" /tmp/f12-runA "$PROOF_COMMIT"
+  fresh_clone "$SRC_REPO" "$WORK/runA" "$PROOF_COMMIT"
   echo ">> fresh clone B of $SRC_REPO at $PROOF_COMMIT"
-  fresh_clone "$SRC_REPO" /tmp/f12-runB "$PROOF_COMMIT"
+  fresh_clone "$SRC_REPO" "$WORK/runB" "$PROOF_COMMIT"
 
   echo ">> run A"
-  run_once /tmp/f12-runA "$PROOF_COMMIT" "$out_a"
+  run_once "$WORK/runA" "$PROOF_COMMIT" "$out_a"
   echo ">> run B"
-  run_once /tmp/f12-runB "$PROOF_COMMIT" "$out_b"
+  run_once "$WORK/runB" "$PROOF_COMMIT" "$out_b"
 
   echo "================ ZSB-F12 two-run proof ================"
   sha_a=$(sha256sum "$out_a/props_index.json" | awk '{print $1}')
@@ -162,10 +179,8 @@ if [[ "${1:-}" == "verify" ]]; then
   ' "$PROPS" "$SUMMARY" "$FROZEN_COMMIT" "$MAILBOX_BASE"
 
   # (2) independent input-hash recompute (shell git + sha256sum only)
-  clone=$(mktemp -d /tmp/f12-verify.XXXXXX)
-  trap 'rm -rf "$clone"' EXIT
-  git clone -q "$SRC_REPO" "$clone"
-  git -C "$clone" checkout -q --detach "$VCOMMIT"
+  clone="$WORK/verify-clone"
+  fresh_clone "$SRC_REPO" "$clone" "$VCOMMIT"
   {
     for f in $(git -C "$clone" ls-tree -r --name-only "$VCOMMIT" \
         -- web/src web/tsconfig.json web/tsconfig.app.json web/tsconfig.node.json \

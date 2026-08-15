@@ -10,9 +10,12 @@ Dependencies: Node built-ins + read-only `git` + the **frozen TypeScript
 TypeChecker** (`typescript` 5.6.3 — exactly the version pinned by
 `web/package-lock.json` at the frozen source base commit, together with the
 other frozen web deps needed for module resolution). Everything is installed
-into an **external** scratch dir (`/tmp/f12-deps`, `npm ci` on the frozen
-lock) and is **never committed**; during analysis a transient `node_modules`
-symlink is placed only inside the throwaway clone, after the gate. No product
+into a **task-private scratch workdir** (one `mktemp -d` per invocation;
+`npm ci` on the frozen lock) that is removed on exit and is **never
+committed**; there are no fixed/global scratch paths, so concurrent
+invocations cannot collide (an external deps cache may optionally be supplied
+via `ZSB_F12_DEPS_DIR`). During analysis a transient `node_modules` symlink
+is placed only inside the throwaway clone, after the gate. No product
 dependency is introduced. The analyzer re-verifies the loaded version against
 the analyzed checkout's frozen lockfile pin at startup and refuses anything
 else.
@@ -103,8 +106,25 @@ enforces it with `cmp` on both artifacts).
 ```
 
 `<source>` is any git checkout/remote containing the frozen commit (the
-worktree itself works; clones are made into `/tmp`). Artifacts land in
-`zcode_docs/artifacts/ZSB-F12/` (`props_index.json`, `summary.json`).
+documented proof uses the real repo checkout, e.g. `/work/xui`). Clones of
+`<source>` are made with `git clone --no-local` into the task-private
+workdir — the transport clone works uniformly from a plain checkout and from
+a linked worktree, and never hardlink-shares objects with the live source.
+Artifacts land in `zcode_docs/artifacts/ZSB-F12/` (`props_index.json`,
+`summary.json`).
+
+## Rework note (2026-08-15)
+
+Codex fixed-head review found the documented direct-worktree proof path not
+reliable: fixed shared scratch paths (`/tmp/f12-deps`, `/tmp/f12-runA/B`) and
+local-clone behavior could fail when the proof was invoked against the real
+`/work/xui` checkout. Fix: every `run.sh`/`gate-test.sh` invocation now uses
+ONE task-private `mktemp -d` workdir (deps + clones + outputs, removed on
+exit; `gate-test.sh` self-installs deps there unless `ZSB_F12_DEPS_DIR`
+points at a cache) and clones with `git clone --no-local`. The output
+contract is unchanged; artifacts stayed byte-identical, and the full
+documented proof/verify/gate-test was re-run fresh from `/work/xui`
+(including two concurrent proof invocations) — all PASS.
 
 ## Files
 
