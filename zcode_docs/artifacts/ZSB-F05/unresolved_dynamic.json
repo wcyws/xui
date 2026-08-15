@@ -1,0 +1,3365 @@
+{
+  "provenance": {
+    "task_id": "ZSB-F05",
+    "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "generator": "zcode_docs/tools/ZSB-F05",
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+    "package_count": 26
+  },
+  "meta_ref": "summary.json#meta",
+  "external_count": 91,
+  "universe_count": 75,
+  "items": [
+    {
+      "site": {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 18,
+        "column": 39,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/cmd/xnode",
+          "receiver": "",
+          "name": "cmdDetect",
+          "kind": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 17,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "flag.ContinueOnError",
+      "const_pkg": "flag",
+      "const_name": "ContinueOnError"
+    },
+    {
+      "site": {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 58,
+        "column": 38,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/cmd/xnode",
+          "receiver": "",
+          "name": "parseInitConfig",
+          "kind": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 57,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "flag.ContinueOnError",
+      "const_pkg": "flag",
+      "const_name": "ContinueOnError"
+    },
+    {
+      "site": {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 63,
+        "column": 31,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/cmd/xnode",
+          "receiver": "",
+          "name": "parseInitConfig",
+          "kind": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 57,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 67,
+        "column": 32,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/cmd/xnode",
+          "receiver": "",
+          "name": "parseInitConfig",
+          "kind": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 57,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 69,
+        "column": 36,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/cmd/xnode",
+          "receiver": "",
+          "name": "parseInitConfig",
+          "kind": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 57,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 84,
+        "column": 40,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/cmd/xnode",
+          "receiver": "",
+          "name": "cmdUpgrade",
+          "kind": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 83,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "flag.ContinueOnError",
+      "const_pkg": "flag",
+      "const_name": "ContinueOnError"
+    },
+    {
+      "site": {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 114,
+        "column": 63,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/cmd/xnode",
+          "receiver": "",
+          "name": "printEnvironmentReport",
+          "kind": "func",
+          "file": "cmd/xnode/bootstrap.go",
+          "line": 102,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339",
+      "const_pkg": "time",
+      "const_name": "RFC3339"
+    },
+    {
+      "site": {
+        "file": "internal/contracts/bundle/bundle.go",
+        "line": 173,
+        "column": 14,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+          "receiver": "Bundle",
+          "name": "AddComponent",
+          "kind": "method",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 161,
+          "column": 18
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/contracts/bundle/bundle.go",
+        "line": 176,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+          "receiver": "Bundle",
+          "name": "AddComponent",
+          "kind": "method",
+          "file": "internal/contracts/bundle/bundle.go",
+          "line": 161,
+          "column": 18
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/contracts/errors/errors.go",
+        "line": 163,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+          "receiver": "DomainError",
+          "name": "Is",
+          "kind": "method",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 161,
+          "column": 23
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/contracts/errors/errors.go",
+        "line": 169,
+        "column": 9,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+          "receiver": "DomainError",
+          "name": "Is",
+          "kind": "method",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 161,
+          "column": 23
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/contracts/errors/errors.go",
+        "line": 293,
+        "column": 19,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+          "receiver": "",
+          "name": "CodeOf",
+          "kind": "func",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 290,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/contracts/errors/errors.go",
+        "line": 295,
+        "column": 13,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+          "receiver": "",
+          "name": "CodeOf",
+          "kind": "func",
+          "file": "internal/contracts/errors/errors.go",
+          "line": 290,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/contracts/result/result.go",
+        "line": 30,
+        "column": 37,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/contracts/result",
+          "receiver": "",
+          "name": "Ok",
+          "kind": "func",
+          "file": "internal/contracts/result/result.go",
+          "line": 29,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/contracts/result/result.go",
+        "line": 40,
+        "column": 33,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/contracts/result",
+          "receiver": "",
+          "name": "Err",
+          "kind": "func",
+          "file": "internal/contracts/result/result.go",
+          "line": 39,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/app/controller.go",
+        "line": 119,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 117,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/app/controller.go",
+        "line": 123,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 117,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Chan",
+      "const_pkg": "reflect",
+      "const_name": "Chan"
+    },
+    {
+      "site": {
+        "file": "internal/controller/app/controller.go",
+        "line": 123,
+        "column": 29,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 117,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Func",
+      "const_pkg": "reflect",
+      "const_name": "Func"
+    },
+    {
+      "site": {
+        "file": "internal/controller/app/controller.go",
+        "line": 123,
+        "column": 43,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 117,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Interface",
+      "const_pkg": "reflect",
+      "const_name": "Interface"
+    },
+    {
+      "site": {
+        "file": "internal/controller/app/controller.go",
+        "line": 123,
+        "column": 62,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 117,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Map",
+      "const_pkg": "reflect",
+      "const_name": "Map"
+    },
+    {
+      "site": {
+        "file": "internal/controller/app/controller.go",
+        "line": 123,
+        "column": 75,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 117,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Pointer",
+      "const_pkg": "reflect",
+      "const_name": "Pointer"
+    },
+    {
+      "site": {
+        "file": "internal/controller/app/controller.go",
+        "line": 123,
+        "column": 92,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 117,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Slice",
+      "const_pkg": "reflect",
+      "const_name": "Slice"
+    },
+    {
+      "site": {
+        "file": "internal/controller/app/controller.go",
+        "line": 126,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/app/controller.go",
+          "line": 117,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/nil_like.go",
+        "line": 7,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 5,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/nil_like.go",
+        "line": 12,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 5,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Chan",
+      "const_pkg": "reflect",
+      "const_name": "Chan"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/nil_like.go",
+        "line": 12,
+        "column": 29,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 5,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Func",
+      "const_pkg": "reflect",
+      "const_name": "Func"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/nil_like.go",
+        "line": 12,
+        "column": 43,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 5,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Interface",
+      "const_pkg": "reflect",
+      "const_name": "Interface"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/nil_like.go",
+        "line": 12,
+        "column": 62,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 5,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Map",
+      "const_pkg": "reflect",
+      "const_name": "Map"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/nil_like.go",
+        "line": 12,
+        "column": 75,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 5,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Pointer",
+      "const_pkg": "reflect",
+      "const_name": "Pointer"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/nil_like.go",
+        "line": 12,
+        "column": 92,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 5,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Slice",
+      "const_pkg": "reflect",
+      "const_name": "Slice"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/nil_like.go",
+        "line": 15,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/credentials/nil_like.go",
+          "line": 5,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/update.go",
+        "line": 105,
+        "column": 34,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "CredentialUpdater",
+          "name": "UpdateCredential",
+          "kind": "method",
+          "file": "internal/controller/credentials/update.go",
+          "line": 58,
+          "column": 29
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/update.go",
+        "line": 106,
+        "column": 34,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "CredentialUpdater",
+          "name": "UpdateCredential",
+          "kind": "method",
+          "file": "internal/controller/credentials/update.go",
+          "line": 58,
+          "column": 29
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/update.go",
+        "line": 107,
+        "column": 33,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "CredentialUpdater",
+          "name": "UpdateCredential",
+          "kind": "method",
+          "file": "internal/controller/credentials/update.go",
+          "line": 58,
+          "column": 29
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/credentials/update.go",
+        "line": 108,
+        "column": 33,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "receiver": "CredentialUpdater",
+          "name": "UpdateCredential",
+          "kind": "method",
+          "file": "internal/controller/credentials/update.go",
+          "line": 58,
+          "column": 29
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 16,
+        "column": 27,
+        "context": "var_init",
+        "function": null
+      },
+      "category": "external",
+      "name_text": "http.StatusInternalServerError",
+      "const_pkg": "net/http",
+      "const_name": "StatusInternalServerError"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 17,
+        "column": 27,
+        "context": "var_init",
+        "function": null
+      },
+      "category": "external",
+      "name_text": "http.StatusBadRequest",
+      "const_pkg": "net/http",
+      "const_name": "StatusBadRequest"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 18,
+        "column": 27,
+        "context": "var_init",
+        "function": null
+      },
+      "category": "external",
+      "name_text": "http.StatusNotFound",
+      "const_pkg": "net/http",
+      "const_name": "StatusNotFound"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 19,
+        "column": 27,
+        "context": "var_init",
+        "function": null
+      },
+      "category": "external",
+      "name_text": "http.StatusConflict",
+      "const_pkg": "net/http",
+      "const_name": "StatusConflict"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 20,
+        "column": 27,
+        "context": "var_init",
+        "function": null
+      },
+      "category": "external",
+      "name_text": "http.StatusServiceUnavailable",
+      "const_pkg": "net/http",
+      "const_name": "StatusServiceUnavailable"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 21,
+        "column": 27,
+        "context": "var_init",
+        "function": null
+      },
+      "category": "external",
+      "name_text": "http.StatusBadRequest",
+      "const_pkg": "net/http",
+      "const_name": "StatusBadRequest"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 61,
+        "column": 35,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "MapDomainError",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 59,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "http.StatusInternalServerError",
+      "const_pkg": "net/http",
+      "const_name": "StatusInternalServerError"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 68,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "MapDomainError",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 59,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 70,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "MapDomainError",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 59,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/map.go",
+        "line": 108,
+        "column": 14,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "statusFor",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/map.go",
+          "line": 104,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "http.StatusInternalServerError",
+      "const_pkg": "net/http",
+      "const_name": "StatusInternalServerError"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/response.go",
+        "line": 39,
+        "column": 50,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "apiErrorOf",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 37,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "http.StatusInternalServerError",
+      "const_pkg": "net/http",
+      "const_name": "StatusInternalServerError"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/response.go",
+        "line": 76,
+        "column": 12,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "WriteAPIResultContext",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 62,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/response.go",
+        "line": 78,
+        "column": 28,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "WriteAPIResultContext",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 62,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "http.StatusOK",
+      "const_pkg": "net/http",
+      "const_name": "StatusOK"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/response.go",
+        "line": 83,
+        "column": 11,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "WriteAPIResultContext",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 62,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/response.go",
+        "line": 103,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "writeJSON",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 96,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/common/response.go",
+        "line": 108,
+        "column": 17,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "receiver": "",
+          "name": "writeJSON",
+          "kind": "func",
+          "file": "internal/controller/httpapi/common/response.go",
+          "line": 96,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "http.StatusInternalServerError",
+      "const_pkg": "net/http",
+      "const_name": "StatusInternalServerError"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 110,
+        "column": 49,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "NewListHandler",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 109,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 116,
+        "column": 49,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "NewCreateHandler",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 115,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 122,
+        "column": 49,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "NewUpdateHandler",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 121,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 128,
+        "column": 49,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "NewDeleteHandler",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 127,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 403,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 401,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 407,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 401,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Chan",
+      "const_pkg": "reflect",
+      "const_name": "Chan"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 407,
+        "column": 29,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 401,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Func",
+      "const_pkg": "reflect",
+      "const_name": "Func"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 407,
+        "column": 43,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 401,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Interface",
+      "const_pkg": "reflect",
+      "const_name": "Interface"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 407,
+        "column": 62,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 401,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Map",
+      "const_pkg": "reflect",
+      "const_name": "Map"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 407,
+        "column": 75,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 401,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Pointer",
+      "const_pkg": "reflect",
+      "const_name": "Pointer"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 407,
+        "column": 92,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 401,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Slice",
+      "const_pkg": "reflect",
+      "const_name": "Slice"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "line": 410,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/credentials/handler.go",
+          "line": 401,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 120,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 118,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 124,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 118,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Chan",
+      "const_pkg": "reflect",
+      "const_name": "Chan"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 124,
+        "column": 29,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 118,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Func",
+      "const_pkg": "reflect",
+      "const_name": "Func"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 124,
+        "column": 43,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 118,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Interface",
+      "const_pkg": "reflect",
+      "const_name": "Interface"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 124,
+        "column": 62,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 118,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Map",
+      "const_pkg": "reflect",
+      "const_name": "Map"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 124,
+        "column": 75,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 118,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Pointer",
+      "const_pkg": "reflect",
+      "const_name": "Pointer"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 124,
+        "column": 92,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 118,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Slice",
+      "const_pkg": "reflect",
+      "const_name": "Slice"
+    },
+    {
+      "site": {
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "line": 127,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/httpapi/nodes/handler.go",
+          "line": 118,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/nodes/create.go",
+        "line": 67,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+          "receiver": "NodeCreator",
+          "name": "CreateNode",
+          "kind": "method",
+          "file": "internal/controller/nodes/create.go",
+          "line": 58,
+          "column": 23
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Chan",
+      "const_pkg": "reflect",
+      "const_name": "Chan"
+    },
+    {
+      "site": {
+        "file": "internal/controller/nodes/create.go",
+        "line": 67,
+        "column": 29,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+          "receiver": "NodeCreator",
+          "name": "CreateNode",
+          "kind": "method",
+          "file": "internal/controller/nodes/create.go",
+          "line": 58,
+          "column": 23
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Func",
+      "const_pkg": "reflect",
+      "const_name": "Func"
+    },
+    {
+      "site": {
+        "file": "internal/controller/nodes/create.go",
+        "line": 67,
+        "column": 43,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+          "receiver": "NodeCreator",
+          "name": "CreateNode",
+          "kind": "method",
+          "file": "internal/controller/nodes/create.go",
+          "line": 58,
+          "column": 23
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Interface",
+      "const_pkg": "reflect",
+      "const_name": "Interface"
+    },
+    {
+      "site": {
+        "file": "internal/controller/nodes/create.go",
+        "line": 67,
+        "column": 62,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+          "receiver": "NodeCreator",
+          "name": "CreateNode",
+          "kind": "method",
+          "file": "internal/controller/nodes/create.go",
+          "line": 58,
+          "column": 23
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Map",
+      "const_pkg": "reflect",
+      "const_name": "Map"
+    },
+    {
+      "site": {
+        "file": "internal/controller/nodes/create.go",
+        "line": 67,
+        "column": 75,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+          "receiver": "NodeCreator",
+          "name": "CreateNode",
+          "kind": "method",
+          "file": "internal/controller/nodes/create.go",
+          "line": 58,
+          "column": 23
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Pointer",
+      "const_pkg": "reflect",
+      "const_name": "Pointer"
+    },
+    {
+      "site": {
+        "file": "internal/controller/nodes/create.go",
+        "line": 67,
+        "column": 92,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+          "receiver": "NodeCreator",
+          "name": "CreateNode",
+          "kind": "method",
+          "file": "internal/controller/nodes/create.go",
+          "line": 58,
+          "column": 23
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Slice",
+      "const_pkg": "reflect",
+      "const_name": "Slice"
+    },
+    {
+      "site": {
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 123,
+        "column": 14,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+          "receiver": "Dialer",
+          "name": "Dial",
+          "kind": "method",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 88,
+          "column": 18
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/sshtransport/dial.go",
+        "line": 168,
+        "column": 13,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+          "receiver": "Dialer",
+          "name": "Dial",
+          "kind": "method",
+          "file": "internal/controller/sshtransport/dial.go",
+          "line": 88,
+          "column": 18
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/core/health.go",
+        "line": 86,
+        "column": 17,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+          "receiver": "HealthChecker",
+          "name": "Health",
+          "kind": "method",
+          "file": "internal/controller/store/core/health.go",
+          "line": 38,
+          "column": 25
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/core/transactor.go",
+        "line": 40,
+        "column": 9,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+          "receiver": "Transactor",
+          "name": "WithTx",
+          "kind": "method",
+          "file": "internal/controller/store/core/transactor.go",
+          "line": 30,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "slog.LevelInfo",
+      "const_pkg": "log/slog",
+      "const_name": "LevelInfo"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/delete.go",
+        "line": 49,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Delete",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 35,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/delete.go",
+        "line": 50,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Delete",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 35,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/delete.go",
+        "line": 53,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Delete",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 35,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/delete.go",
+        "line": 73,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Delete",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/delete.go",
+          "line": 35,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/get.go",
+        "line": 66,
+        "column": 36,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Get",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/get.go",
+          "line": 32,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/get.go",
+        "line": 70,
+        "column": 36,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Get",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/get.go",
+          "line": 32,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/list.go",
+        "line": 66,
+        "column": 37,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "List",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/list.go",
+          "line": 30,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/list.go",
+        "line": 71,
+        "column": 37,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "List",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/list.go",
+          "line": 30,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 80,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 57,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 81,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 57,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 84,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 57,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 97,
+        "column": 20,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 57,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 98,
+        "column": 20,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 57,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 113,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 57,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 163,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 161,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 167,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 161,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Chan",
+      "const_pkg": "reflect",
+      "const_name": "Chan"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 167,
+        "column": 29,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 161,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Func",
+      "const_pkg": "reflect",
+      "const_name": "Func"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 167,
+        "column": 43,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 161,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Interface",
+      "const_pkg": "reflect",
+      "const_name": "Interface"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 167,
+        "column": 62,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 161,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Map",
+      "const_pkg": "reflect",
+      "const_name": "Map"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 167,
+        "column": 75,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 161,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Pointer",
+      "const_pkg": "reflect",
+      "const_name": "Pointer"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 167,
+        "column": 92,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 161,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Slice",
+      "const_pkg": "reflect",
+      "const_name": "Slice"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/repository.go",
+        "line": 170,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/credentials/repository.go",
+          "line": 161,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/update.go",
+        "line": 63,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Update",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 40,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/update.go",
+        "line": 64,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Update",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 40,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/update.go",
+        "line": 67,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Update",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 40,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/update.go",
+        "line": 78,
+        "column": 37,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Update",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 40,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/update.go",
+        "line": 91,
+        "column": 20,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Update",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 40,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/credentials/update.go",
+        "line": 109,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "receiver": "Repository",
+          "name": "Update",
+          "kind": "method",
+          "file": "internal/controller/store/credentials/update.go",
+          "line": 40,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/delete.go",
+        "line": 43,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Delete",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 29,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/delete.go",
+        "line": 44,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Delete",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 29,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/delete.go",
+        "line": 48,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Delete",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 29,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/delete.go",
+        "line": 70,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Delete",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/delete.go",
+          "line": 29,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/get.go",
+        "line": 63,
+        "column": 36,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Get",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/get.go",
+          "line": 30,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/get.go",
+        "line": 67,
+        "column": 36,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Get",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/get.go",
+          "line": 30,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/list.go",
+        "line": 57,
+        "column": 37,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "List",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/list.go",
+          "line": 30,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/list.go",
+        "line": 62,
+        "column": 37,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "List",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/list.go",
+          "line": 30,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 82,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 83,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 87,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 120,
+        "column": 20,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 121,
+        "column": 20,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63,
+          "column": 22
+        }
+      },
+      "category": "external",
+      "name_text": "time.RFC3339Nano",
+      "const_pkg": "time",
+      "const_name": "RFC3339Nano"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 136,
+        "column": 23,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "Repository",
+          "name": "Create",
+          "kind": "method",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 63,
+          "column": 22
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 190,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 188,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 194,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 188,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Chan",
+      "const_pkg": "reflect",
+      "const_name": "Chan"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 194,
+        "column": 29,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 188,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Func",
+      "const_pkg": "reflect",
+      "const_name": "Func"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 194,
+        "column": 43,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 188,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Interface",
+      "const_pkg": "reflect",
+      "const_name": "Interface"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 194,
+        "column": 62,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 188,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Map",
+      "const_pkg": "reflect",
+      "const_name": "Map"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 194,
+        "column": 75,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 188,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Pointer",
+      "const_pkg": "reflect",
+      "const_name": "Pointer"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 194,
+        "column": 92,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 188,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Slice",
+      "const_pkg": "reflect",
+      "const_name": "Slice"
+    },
+    {
+      "site": {
+        "file": "internal/controller/store/nodes/repository.go",
+        "line": 197,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "receiver": "",
+          "name": "isNilLike",
+          "kind": "func",
+          "file": "internal/controller/store/nodes/repository.go",
+          "line": 188,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 187,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "receiver": "",
+          "name": "isNilMetaReader",
+          "kind": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 185,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 191,
+        "column": 15,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "receiver": "",
+          "name": "isNilMetaReader",
+          "kind": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 185,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Chan",
+      "const_pkg": "reflect",
+      "const_name": "Chan"
+    },
+    {
+      "site": {
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 191,
+        "column": 29,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "receiver": "",
+          "name": "isNilMetaReader",
+          "kind": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 185,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Func",
+      "const_pkg": "reflect",
+      "const_name": "Func"
+    },
+    {
+      "site": {
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 191,
+        "column": 43,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "receiver": "",
+          "name": "isNilMetaReader",
+          "kind": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 185,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Interface",
+      "const_pkg": "reflect",
+      "const_name": "Interface"
+    },
+    {
+      "site": {
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 191,
+        "column": 62,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "receiver": "",
+          "name": "isNilMetaReader",
+          "kind": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 185,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Map",
+      "const_pkg": "reflect",
+      "const_name": "Map"
+    },
+    {
+      "site": {
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 191,
+        "column": 75,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "receiver": "",
+          "name": "isNilMetaReader",
+          "kind": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 185,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Pointer",
+      "const_pkg": "reflect",
+      "const_name": "Pointer"
+    },
+    {
+      "site": {
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 191,
+        "column": 92,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "receiver": "",
+          "name": "isNilMetaReader",
+          "kind": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 185,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.Slice",
+      "const_pkg": "reflect",
+      "const_name": "Slice"
+    },
+    {
+      "site": {
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 191,
+        "column": 107,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "receiver": "",
+          "name": "isNilMetaReader",
+          "kind": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 185,
+          "column": 6
+        }
+      },
+      "category": "external",
+      "name_text": "reflect.UnsafePointer",
+      "const_pkg": "reflect",
+      "const_name": "UnsafePointer"
+    },
+    {
+      "site": {
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 194,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "receiver": "",
+          "name": "isNilMetaReader",
+          "kind": "func",
+          "file": "internal/node/deploy/bundle_target.go",
+          "line": 185,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/environment.go",
+        "line": 83,
+        "column": 81,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "EnvironmentDetector",
+          "name": "Detect",
+          "kind": "method",
+          "file": "internal/node/install/environment.go",
+          "line": 43,
+          "column": 30
+        }
+      },
+      "category": "external",
+      "name_text": "runtime.GOARCH",
+      "const_pkg": "runtime",
+      "const_name": "GOARCH"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/environment.go",
+        "line": 93,
+        "column": 13,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "EnvironmentDetector",
+          "name": "Detect",
+          "kind": "method",
+          "file": "internal/node/install/environment.go",
+          "line": 43,
+          "column": 30
+        }
+      },
+      "category": "external",
+      "name_text": "runtime.GOOS",
+      "const_pkg": "runtime",
+      "const_name": "GOOS"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/environment.go",
+        "line": 96,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "EnvironmentDetector",
+          "name": "Detect",
+          "kind": "method",
+          "file": "internal/node/install/environment.go",
+          "line": 43,
+          "column": 30
+        }
+      },
+      "category": "external",
+      "name_text": "runtime.GOOS",
+      "const_pkg": "runtime",
+      "const_name": "GOOS"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/environment.go",
+        "line": 155,
+        "column": 33,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "",
+          "name": "detectSystemd",
+          "kind": "func",
+          "file": "internal/node/install/environment.go",
+          "line": 153,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/environment.go",
+        "line": 158,
+        "column": 33,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "",
+          "name": "detectSystemd",
+          "kind": "func",
+          "file": "internal/node/install/environment.go",
+          "line": 153,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/environment.go",
+        "line": 160,
+        "column": 32,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "",
+          "name": "detectSystemd",
+          "kind": "func",
+          "file": "internal/node/install/environment.go",
+          "line": 153,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/fs.go",
+        "line": 82,
+        "column": 34,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "OSFilesystem",
+          "name": "Copy",
+          "kind": "method",
+          "file": "internal/node/install/fs.go",
+          "line": 75,
+          "column": 21
+        }
+      },
+      "category": "external",
+      "name_text": "os.O_CREATE",
+      "const_pkg": "os",
+      "const_name": "O_CREATE"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/fs.go",
+        "line": 82,
+        "column": 46,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "OSFilesystem",
+          "name": "Copy",
+          "kind": "method",
+          "file": "internal/node/install/fs.go",
+          "line": 75,
+          "column": 21
+        }
+      },
+      "category": "external",
+      "name_text": "os.O_WRONLY",
+      "const_pkg": "os",
+      "const_name": "O_WRONLY"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/fs.go",
+        "line": 82,
+        "column": 58,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "OSFilesystem",
+          "name": "Copy",
+          "kind": "method",
+          "file": "internal/node/install/fs.go",
+          "line": 75,
+          "column": 21
+        }
+      },
+      "category": "external",
+      "name_text": "os.O_TRUNC",
+      "const_pkg": "os",
+      "const_name": "O_TRUNC"
+    },
+    {
+      "site": {
+        "file": "internal/node/install/upgrade.go",
+        "line": 102,
+        "column": 61,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "receiver": "Upgrader",
+          "name": "Upgrade",
+          "kind": "method",
+          "file": "internal/node/install/upgrade.go",
+          "line": 48,
+          "column": 19
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/node/state/core/state.go",
+        "line": 27,
+        "column": 34,
+        "context": "const_init",
+        "function": null
+      },
+      "category": "external",
+      "name_text": "time.Second",
+      "const_pkg": "time",
+      "const_name": "Second"
+    },
+    {
+      "site": {
+        "file": "internal/node/state/core/state.go",
+        "line": 28,
+        "column": 57,
+        "context": "const_init",
+        "function": null
+      },
+      "category": "external",
+      "name_text": "time.Millisecond",
+      "const_pkg": "time",
+      "const_name": "Millisecond"
+    },
+    {
+      "site": {
+        "file": "internal/node/xray/test_config.go",
+        "line": 74,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/xray",
+          "receiver": "TestConfigError",
+          "name": "Is",
+          "kind": "method",
+          "file": "internal/node/xray/test_config.go",
+          "line": 72,
+          "column": 27
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/node/xray/test_config.go",
+        "line": 108,
+        "column": 20,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/node/xray",
+          "receiver": "",
+          "name": "TestConfig",
+          "kind": "func",
+          "file": "internal/node/xray/test_config.go",
+          "line": 94,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 177,
+        "column": 49,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "receiver": "",
+          "name": "ValidateGraph",
+          "kind": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 43,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 200,
+        "column": 38,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "receiver": "",
+          "name": "ValidateGraph",
+          "kind": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 43,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 252,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "receiver": "",
+          "name": "isImplicitDefaultOutbound",
+          "kind": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 249,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 254,
+        "column": 9,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "receiver": "",
+          "name": "isImplicitDefaultOutbound",
+          "kind": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 249,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 291,
+        "column": 21,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "receiver": "",
+          "name": "detectDependencyCycles",
+          "kind": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 264,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "iota",
+      "const_name": "iota"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 347,
+        "column": 11,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "receiver": "",
+          "name": "hasError",
+          "kind": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 344,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/ir/validate.go",
+        "line": 350,
+        "column": 9,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "receiver": "",
+          "name": "hasError",
+          "kind": "func",
+          "file": "internal/xraymodel/ir/validate.go",
+          "line": 344,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/transport/validation.go",
+        "line": 40,
+        "column": 13,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+          "receiver": "",
+          "name": "ValidateTransport",
+          "kind": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 38,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/transport/validation.go",
+        "line": 140,
+        "column": 16,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+          "receiver": "",
+          "name": "matchingSettingsArm",
+          "kind": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 137,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/transport/validation.go",
+        "line": 143,
+        "column": 24,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+          "receiver": "",
+          "name": "matchingSettingsArm",
+          "kind": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 137,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/transport/validation.go",
+        "line": 149,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+          "receiver": "",
+          "name": "isSupportedXHTTPMode",
+          "kind": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 146,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "true",
+      "const_name": "true"
+    },
+    {
+      "site": {
+        "file": "internal/xraymodel/transport/validation.go",
+        "line": 151,
+        "column": 10,
+        "context": "func",
+        "function": {
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+          "receiver": "",
+          "name": "isSupportedXHTTPMode",
+          "kind": "func",
+          "file": "internal/xraymodel/transport/validation.go",
+          "line": 146,
+          "column": 6
+        }
+      },
+      "category": "universe",
+      "name_text": "false",
+      "const_name": "false"
+    }
+  ]
+}
