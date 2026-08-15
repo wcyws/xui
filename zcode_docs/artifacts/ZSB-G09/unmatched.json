@@ -1,0 +1,2525 @@
+{
+  "meta": {
+    "task_id": "ZSB-G09",
+    "generator": "zcode_docs/tools/ZSB-G09",
+    "role": "read-only repository provenance navigator joining the accepted ZSB-B01 tracked-tree, ZSB-B07 last-touch and ZSB-B08 commit/PR snapshots; exact-identity joins only; no ownership or currentness judgment",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "inputs": {
+      "zsb_b01_tracked_tree_manifest": {
+        "task_id": "ZSB-B01",
+        "path": "zcode_docs/artifacts/ZSB-B01/tracked-tree-manifest.tsv",
+        "sha256": "c1400c53e1267294adcb6ec4331fecef6d9fa367334cee326e09d99172a249e5",
+        "row_count": 348,
+        "producer_base_declared_in_artifact": false,
+        "producer_base_proven_by_gate": "manifest reconstructed exactly from git ls-tree -r -l at the ZSB-B07-declared anchor f6f51dc66ed19dd08b32d64231741a7752e895d3"
+      },
+      "zsb_b07_file_last_touch": {
+        "task_id": "ZSB-B07",
+        "path": "zcode_docs/artifacts/ZSB-B07/file_last_touch_provenance.tsv",
+        "sha256": "da7835b6dde31be89fe15a6d9eb8de8c9f665168250755ed9e466826550ad6b3",
+        "row_count": 348,
+        "declared_source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "declared_path_count": 348,
+        "declared_distinct_last_touch_commits": 163,
+        "declared_method": "git log -1 --format=%%H/%%aI/%%cI/%%s <source_base> -- <path> (anchored at source base)"
+      },
+      "zsb_b08_commit_pr_map": {
+        "task_id": "ZSB-B08",
+        "path": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+        "sha256": "550fe2bf527ee36832ebb40f9adf695cbf559109285be829d5457bd46140f44c",
+        "commit_count": 220,
+        "order": "preserved verbatim from the producer (newest-first git log --first-parent; dates verified non-increasing)",
+        "anchor_commit": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+      },
+      "zsb_b08_pr_to_commits": {
+        "task_id": "ZSB-B08",
+        "path": "zcode_docs/artifacts/ZSB-B08/pr_to_commits.json",
+        "sha256": "66d8e9b2d3511ef0dfe3929fb834a7c95cb05a9a62d9c3c7d333cfc55d00b782",
+        "pr_count": 142,
+        "commit_entry_count": 142
+      },
+      "zsb_b08_verification": {
+        "task_id": "ZSB-B08",
+        "path": "zcode_docs/artifacts/ZSB-B08/verification.json",
+        "sha256": "511f653eaa894600d2f3761f4edd64ba436437faf38c7b628159e82306daeee3",
+        "verification": {
+          "json_parse_pass": true,
+          "path_allowlist_pass": true,
+          "task_written_files": [
+            "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+            "zcode_docs/artifacts/ZSB-B08/commit_pr_map.tsv",
+            "zcode_docs/artifacts/ZSB-B08/pr_to_commits.json",
+            "zcode_docs/artifacts/ZSB-B08/summary.json",
+            "zcode_docs/artifacts/ZSB-B08/verification.json",
+            "zcode_docs/receipts/ZSB-B08.md",
+            "zcode_docs/tools/ZSB-B08/build.py"
+          ]
+        }
+      }
+    },
+    "join_models": {
+      "path_join": "exact repo-relative path string equality between the B01 manifest and the B07 rows; differences are never inferred and appear explicitly in unmatched.json",
+      "commit_join": "exact 40-hex commit sha equality between B07 commit_sha and B08 commit_pr_map records; a B07 sha absent from the B08 first-parent log is recorded explicitly, never guessed (B08 indexes the first-parent chain only, B07 follows full history)",
+      "pr_join": "PR numbers are taken verbatim from the B08 maps; the two maps are cross-checked for identical edges (sha<->pr, date, short, per-PR commit sets); no live GitHub state is used",
+      "subject_identity_check": "for every exact-sha match, the B07 subject and the B08 subject of the same commit must be identical strings or the run stops"
+    },
+    "snapshot_semantics_preservation": "every producer field is copied verbatim: B01 tree facts, B07 last-touch facts, B08 commit records and PR mappings (including JSON-null explicit unknowns), and the B08 verification.json flags; orders are preserved (files in path byte order, commits in the producer's frozen newest-first log order)",
+    "judgment_prohibition": "no ownership, authorship-responsibility, staleness or currentness claim is made; the producers' snapshots are frozen at their declared anchor and the G09 source base is recorded verbatim without comparison",
+    "counts": {
+      "b01_rows": 348,
+      "b07_rows": 348,
+      "b08_commits": 220,
+      "b08_merge_commits": 153,
+      "b08_non_merge_commits": 67,
+      "path_join": {
+        "matched": 348,
+        "b01_only": 0,
+        "b07_only": 0
+      },
+      "b08_prs": {
+        "distinct_prs": 142,
+        "commits_with_pr": 142,
+        "commits_without_pr": 78,
+        "pr_source_counts": {
+          "<null>": 78,
+          "merge-pr": 4,
+          "merge-pull-request": 120,
+          "squash-trailer": 18
+        }
+      },
+      "b07_last_touch": {
+        "distinct_commits": 163,
+        "in_b08": 2,
+        "absent_from_b08": 161
+      },
+      "files": {
+        "total": 348,
+        "last_touch_commit_in_b08": 39,
+        "last_touch_commit_absent_from_b08": 309,
+        "pr_resolved_via_b08_commit": 0,
+        "pr_unknown_b08_commit_pr_null": 39,
+        "pr_unknown_no_b08_commit_record": 309
+      },
+      "reconciliation": {
+        "b07_rows_accounted": 348,
+        "b07_rows_matched_plus_absent_agrees_with_rows": true,
+        "file_to_commit_vs_commit_to_file_reverse_counts_agree": true,
+        "subject_agreement_b07_vs_b08_on_exact_sha_matches": {
+          "matched_rows": 39,
+          "agree": 39,
+          "disagree": 0
+        },
+        "b08_map_edge_cross_checks": {
+          "p2c_entries": 142,
+          "edge_disagreements": 0,
+          "pr_key_sets_equal": true,
+          "per_pr_commit_sets_equal": true,
+          "p2c_shas_outside_commit_map": 0
+        }
+      }
+    }
+  },
+  "unmatched": {
+    "b01_paths_without_b07_row": {
+      "count": 0,
+      "paths": []
+    },
+    "b07_paths_without_b01_row": {
+      "count": 0,
+      "paths": []
+    },
+    "b07_last_touch_commits_absent_from_b08": {
+      "distinct_commit_count": 161,
+      "affected_b07_row_count": 309,
+      "records": [
+        {
+          "commit_sha": "00ad5b805f9f0220165f901bf439740803976159",
+          "author_date": "2026-08-09T05:43:10+08:00",
+          "commit_date": "2026-08-09T05:43:10+08:00",
+          "subject": "docs(pm02): correct final C01-F58 handoff status",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c01-f58-credential-repo-get-81.md"
+          ]
+        },
+        {
+          "commit_sha": "01384d9103e7a129a7d2ec0450f82b94250b0ca6",
+          "author_date": "2026-08-08T15:03:06+08:00",
+          "commit_date": "2026-08-08T15:03:37+08:00",
+          "subject": "fix(core): preserve health error code around domain causes (#48)",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/store/core/health.go",
+            "internal/controller/store/core/health_test.go"
+          ]
+        },
+        {
+          "commit_sha": "0438e5bd70054b60ccb072faaf6a0e6249828ae7",
+          "author_date": "2026-08-09T05:06:50+08:00",
+          "commit_date": "2026-08-09T05:06:50+08:00",
+          "subject": "feat(pm02): implement C01-F58 credential get",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/credentials/get.go"
+          ]
+        },
+        {
+          "commit_sha": "07a5822e6a51f1c4684d7d29eeb262cdad8b20d4",
+          "author_date": "2026-08-08T13:13:15+08:00",
+          "commit_date": "2026-08-08T13:13:15+08:00",
+          "subject": "[PM02] close SecretCodec review findings",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "docs/pm/PM02/workers/C04-F06-F07-secret-codec.md",
+            "internal/controller/credentials/codec_test.go"
+          ]
+        },
+        {
+          "commit_sha": "0939d1a800945316004db4c50f9b301b7cd6bb1f",
+          "author_date": "2026-08-11T09:38:34+08:00",
+          "commit_date": "2026-08-11T09:38:34+08:00",
+          "subject": "docs: strengthen delivery and anti-drift rules",
+          "affected_path_count": 3,
+          "affected_paths": [
+            "docs/core/ARCHITECTURE.md",
+            "docs/core/PRODUCT.md",
+            "docs/routes/REVIEWER.md"
+          ]
+        },
+        {
+          "commit_sha": "09d117b36ddcc3ea991cf513f077fe77e47903ec",
+          "author_date": "2026-08-08T00:14:13+08:00",
+          "commit_date": "2026-08-08T00:14:13+08:00",
+          "subject": "[PM01][N00-F01..F06] Node install/bootstrap foundation",
+          "affected_path_count": 6,
+          "affected_paths": [
+            "internal/node/install/doc.go",
+            "internal/node/install/environment.go",
+            "internal/node/install/runner.go",
+            "internal/node/install/templates.go",
+            "internal/node/install/units.go",
+            "internal/node/install/units_test.go"
+          ]
+        },
+        {
+          "commit_sha": "0a01c91937c876887126b6bf9322279f8aeabbb1",
+          "author_date": "2026-08-09T11:15:53+08:00",
+          "commit_date": "2026-08-09T11:15:53+08:00",
+          "subject": "docs(pm02): record terminal P3 review",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c02-f73-get-credential-92.md"
+          ]
+        },
+        {
+          "commit_sha": "0c9d47c974005689833c6223e84eb029b106d87c",
+          "author_date": "2026-08-08T13:51:13+08:00",
+          "commit_date": "2026-08-08T13:51:55+08:00",
+          "subject": "feat(pm08): implement N04-F01 Xray config test",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/node/xray/test_config.go",
+            "internal/node/xray/test_config_test.go"
+          ]
+        },
+        {
+          "commit_sha": "0cc4eab155ea133d3256ce5f60e8198803510aa7",
+          "author_date": "2026-08-11T18:32:58+08:00",
+          "commit_date": "2026-08-11T18:32:58+08:00",
+          "subject": "feat(sshtransport): implement C05-F01 SSH Dial",
+          "affected_path_count": 3,
+          "affected_paths": [
+            "go.mod",
+            "go.sum",
+            "internal/controller/sshtransport/dial.go"
+          ]
+        },
+        {
+          "commit_sha": "1092135f5248e8f7200519b65c00bd77d0dd3f13",
+          "author_date": "2026-08-09T16:20:52+08:00",
+          "commit_date": "2026-08-09T16:20:52+08:00",
+          "subject": "docs(pm02): clarify C04-F09 remediation scope",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c04-f09-list-credentials-97.md"
+          ]
+        },
+        {
+          "commit_sha": "1291680ed32ea64355484d56466689f2fb45f19b",
+          "author_date": "2026-08-09T04:33:39+08:00",
+          "commit_date": "2026-08-09T04:33:39+08:00",
+          "subject": "docs(pm00): finalize controller migration handoff",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/workers/c00-f03-run-controller-migrations-78.md"
+          ]
+        },
+        {
+          "commit_sha": "131a98798831254ef3e3530792658553aa241604",
+          "author_date": "2026-08-11T16:28:18+08:00",
+          "commit_date": "2026-08-11T16:28:18+08:00",
+          "subject": "docs: record reviewer ready lifecycle",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md"
+          ]
+        },
+        {
+          "commit_sha": "134622a7a6519c8639a09235dc64850f4f902b90",
+          "author_date": "2026-08-09T01:57:29+08:00",
+          "commit_date": "2026-08-09T01:57:29+08:00",
+          "subject": "feat(pm08): inspect local bundle wire files",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/node/deploy/inspect_bundle.go",
+            "internal/node/deploy/inspect_bundle_test.go"
+          ]
+        },
+        {
+          "commit_sha": "136351b7d6ed54d1cd574fdb540c8fd49e50f344",
+          "author_date": "2026-08-09T03:48:45+08:00",
+          "commit_date": "2026-08-09T03:48:45+08:00",
+          "subject": "docs: freeze C00-F03 migration composition",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C00_F03.md"
+          ]
+        },
+        {
+          "commit_sha": "193fffbd3c2b7bfedf5a1fc5a122529b4b2ffe01",
+          "author_date": "2026-08-08T15:15:51+08:00",
+          "commit_date": "2026-08-08T15:15:51+08:00",
+          "subject": "feat(app): open ready controller database (#50)",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/app/database_integration_test.go"
+          ]
+        },
+        {
+          "commit_sha": "19fde47fc024310aeb71dc36b9222d86c64deaa1",
+          "author_date": "2026-08-07T22:22:51+08:00",
+          "commit_date": "2026-08-07T22:22:51+08:00",
+          "subject": "[PM07] minimal Bundle v1 contract (BUNDLE-CONTRACT)",
+          "affected_path_count": 5,
+          "affected_paths": [
+            "docs/pm/PM07/README.md",
+            "docs/pm/PM07/workers/bundle-contract.md",
+            "internal/contracts/bundle/bundle.go",
+            "internal/contracts/bundle/bundle_test.go",
+            "internal/contracts/bundle/doc.go"
+          ]
+        },
+        {
+          "commit_sha": "1b2cce93cbc2bd242c49eed4d2862538ff986cfe",
+          "author_date": "2026-08-08T15:06:24+08:00",
+          "commit_date": "2026-08-08T15:06:24+08:00",
+          "subject": "docs(pm00): link C01-F05 ready PR (#48)",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/workers/c01-f05-health-48.md"
+          ]
+        },
+        {
+          "commit_sha": "1bf321d7b63de07ced85f82632fcaeabfcea2b23",
+          "author_date": "2026-08-09T02:11:54+08:00",
+          "commit_date": "2026-08-09T02:11:54+08:00",
+          "subject": "docs(pm08): fix reviewed head hash",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM08/workers/n08-f01-inspect-bundle.md"
+          ]
+        },
+        {
+          "commit_sha": "1fb27657557668f1f7e9d02cb64539299b175548",
+          "author_date": "2026-08-13T15:20:15+08:00",
+          "commit_date": "2026-08-13T15:20:15+08:00",
+          "subject": "feat(pm06): add transport kind constructor",
+          "affected_path_count": 3,
+          "affected_paths": [
+            "internal/xraymodel/transport/transport.go",
+            "internal/xraymodel/transport/transport_external_test.go",
+            "internal/xraymodel/transport/transport_test.go"
+          ]
+        },
+        {
+          "commit_sha": "227c72ee4ed2278c382eea5ac87ab1ac4cccec85",
+          "author_date": "2026-08-09T08:11:45+08:00",
+          "commit_date": "2026-08-09T08:11:45+08:00",
+          "subject": "feat(credentials): add masked credential view",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/credentials/view.go"
+          ]
+        },
+        {
+          "commit_sha": "255a592225750334bca1196a11d432cd7b0d7975",
+          "author_date": "2026-08-08T15:22:20+08:00",
+          "commit_date": "2026-08-08T15:22:20+08:00",
+          "subject": "docs(pm00): link C00-F02 ready PR (#50)",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/c00-f02-open-controller-db-50.md"
+          ]
+        },
+        {
+          "commit_sha": "26076fdcc930942c418d29e4542532725c7f30f5",
+          "author_date": "2026-08-09T06:45:58+08:00",
+          "commit_date": "2026-08-09T06:45:58+08:00",
+          "subject": "docs(pm02): record C04-F04 handoff evidence",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/credentials/resolve_auth_test.go"
+          ]
+        },
+        {
+          "commit_sha": "2636841d0ed153a356583d2262bdbe2c8d1e6f39",
+          "author_date": "2026-08-07T21:44:57+08:00",
+          "commit_date": "2026-08-07T21:44:57+08:00",
+          "subject": "[PM16] add WEB-SCAFFOLD worker task brief",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM16/workers/web-scaffold.md"
+          ]
+        },
+        {
+          "commit_sha": "2b91ab9556a4307ae95fcf8a2a4218bc060a0d08",
+          "author_date": "2026-08-11T18:07:29+08:00",
+          "commit_date": "2026-08-11T18:07:29+08:00",
+          "subject": "docs(pm03): freeze C05-F01 SSH dial contract",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md"
+          ]
+        },
+        {
+          "commit_sha": "2e956980da13b6857954322178b62891ecc72569",
+          "author_date": "2026-08-11T19:21:23+08:00",
+          "commit_date": "2026-08-11T19:21:23+08:00",
+          "subject": "docs: freeze C05-F02 dependency seams",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/catalog/active_call_edges.csv"
+          ]
+        },
+        {
+          "commit_sha": "2fa2c552fefe2c491a32d0797531ae8661d3e312",
+          "author_date": "2026-08-13T12:08:09+08:00",
+          "commit_date": "2026-08-13T12:10:48+08:00",
+          "subject": "docs(reviewer): assess zcode stacked product PRs",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-13_ZCODE_STACKS.md"
+          ]
+        },
+        {
+          "commit_sha": "3026fc8a7dea6d5917cda763be0d121aa91d129a",
+          "author_date": "2026-08-13T14:23:41+08:00",
+          "commit_date": "2026-08-13T14:23:41+08:00",
+          "subject": "docs(supervisor): define Zcode workspace readiness",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/ZCODE_COLLABORATION.md"
+          ]
+        },
+        {
+          "commit_sha": "31a03cbd5dedad8c1c7e7209cc2eb5fc49f8706e",
+          "author_date": "2026-08-09T17:07:48+08:00",
+          "commit_date": "2026-08-09T17:07:48+08:00",
+          "subject": "docs(pm02): record c02-f71 terminal acceptance",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c02-f71-list-credentials-101.md"
+          ]
+        },
+        {
+          "commit_sha": "323a9c0a46d899dc608764ca03e48825f04096e9",
+          "author_date": "2026-08-09T19:05:08+08:00",
+          "commit_date": "2026-08-09T19:05:08+08:00",
+          "subject": "docs: link C04-F02 reviewer handoff",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md"
+          ]
+        },
+        {
+          "commit_sha": "3314dc950fbe7ca3717f374bf226104a1d051fff",
+          "author_date": "2026-08-08T12:32:39+08:00",
+          "commit_date": "2026-08-08T12:32:39+08:00",
+          "subject": "[PM05] Correct full-suite package evidence",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM05/workers/neutral-ir-foundation.md"
+          ]
+        },
+        {
+          "commit_sha": "3764346a40baeeae15a394c0d465a6ca90bc9c98",
+          "author_date": "2026-08-07T23:07:39+08:00",
+          "commit_date": "2026-08-07T23:07:39+08:00",
+          "subject": "PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts",
+          "affected_path_count": 8,
+          "affected_paths": [
+            "docs/pm/PM00/workers/common-result-error.md",
+            "internal/contracts/errors/doc.go",
+            "internal/contracts/errors/errors.go",
+            "internal/contracts/errors/errors_test.go",
+            "internal/contracts/result/doc.go",
+            "internal/contracts/result/example_test.go",
+            "internal/contracts/result/result.go",
+            "internal/contracts/result/result_test.go"
+          ]
+        },
+        {
+          "commit_sha": "3970e742af43bd110ef2cc7c6c2dee01bba14e78",
+          "author_date": "2026-08-11T11:01:44+08:00",
+          "commit_date": "2026-08-11T11:01:44+08:00",
+          "subject": "test(nodes): use standard schema matching",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "migrations/controller/nodes/migrations_test.go"
+          ]
+        },
+        {
+          "commit_sha": "3d33bf7be162b8be903ab09ef7777cbb95ba36ca",
+          "author_date": "2026-08-09T03:20:42+08:00",
+          "commit_date": "2026-08-09T03:20:42+08:00",
+          "subject": "docs(pm02): mark C01-F57 PM-reviewed ready",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c01-f57-credential-repo-create-75.md"
+          ]
+        },
+        {
+          "commit_sha": "3d534750c3719e079338facbf174ce57a704846b",
+          "author_date": "2026-08-11T12:12:39+08:00",
+          "commit_date": "2026-08-11T12:12:39+08:00",
+          "subject": "docs: define formal role lifecycle truth",
+          "affected_path_count": 5,
+          "affected_paths": [
+            "docs/core/DELIVERY.md",
+            "docs/core/GITHUB.md",
+            "docs/routes/PM_INDEX.md",
+            "docs/routes/SUPERVISOR.md",
+            "docs/skills/xui-multi-agent-delivery/SKILL.md"
+          ]
+        },
+        {
+          "commit_sha": "4066ad3c24ec7919990d0d0f8d5cb3a08bfaa842",
+          "author_date": "2026-08-09T11:52:50+08:00",
+          "commit_date": "2026-08-09T11:52:50+08:00",
+          "subject": "test(credentials): prove list read-only lifecycle and UTC timestamps",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/credentials/list_test.go"
+          ]
+        },
+        {
+          "commit_sha": "411008719a4bef1b57c5134056a5a6e00b890dcb",
+          "author_date": "2026-08-11T13:10:53+08:00",
+          "commit_date": "2026-08-11T13:10:53+08:00",
+          "subject": "docs(pm02): close out c01-f61 delivery",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c01-f61-fk-conflict-145.md"
+          ]
+        },
+        {
+          "commit_sha": "41a0aad66e64fbdfaa9445cf8e084f882e133619",
+          "author_date": "2026-08-09T16:38:56+08:00",
+          "commit_date": "2026-08-09T16:38:56+08:00",
+          "subject": "docs: correct reviewer PR evidence",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_ROLE_SESSION_CONVERGENCE.md"
+          ]
+        },
+        {
+          "commit_sha": "41ebdc4704832f0211beb6b3455ca32ab1ecc797",
+          "author_date": "2026-08-08T12:56:37+08:00",
+          "commit_date": "2026-08-08T12:56:37+08:00",
+          "subject": "[PM02][C04-F06/C04-F07] implement SecretCodec",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/credentials/codec.go",
+            "internal/controller/credentials/doc.go"
+          ]
+        },
+        {
+          "commit_sha": "4447b3bde0102fd1b7f3dd4ec3935e32bb1dc50c",
+          "author_date": "2026-08-11T14:52:38+08:00",
+          "commit_date": "2026-08-11T14:52:38+08:00",
+          "subject": "docs(pm02): freeze C02-F75 delete handler contract",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md"
+          ]
+        },
+        {
+          "commit_sha": "4604e6109fedcd78e94c381ca638e100dd34a0bc",
+          "author_date": "2026-08-07T23:40:55+08:00",
+          "commit_date": "2026-08-07T23:40:55+08:00",
+          "subject": "reinforce root environment and functional priority",
+          "affected_path_count": 6,
+          "affected_paths": [
+            "docs/prompts/ZCODE_PM00_HTTP_COMMON_ADAPTERS.md",
+            "docs/prompts/ZCODE_PM01_NODE_INSTALL_FOUNDATION.md",
+            "docs/prompts/ZCODE_PM05_NEUTRAL_IR_FOUNDATION.md",
+            "docs/prompts/ZCODE_PM07_BUNDLE_CONTRACT.md",
+            "docs/prompts/ZCODE_PM16_WEB_FOUNDATION.md",
+            "docs/prompts/ZCODE_REVIEW_PM00_COMMON_RESULT_ERROR.md"
+          ]
+        },
+        {
+          "commit_sha": "4a914964c3c672eebb61876a31ecf68489ec8f33",
+          "author_date": "2026-08-09T12:39:19+08:00",
+          "commit_date": "2026-08-09T12:39:19+08:00",
+          "subject": "docs(pm02): clarify supervisor remediation chronology",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c01-f60-list-94.md"
+          ]
+        },
+        {
+          "commit_sha": "4b8d3023bae75f5fdb9f82a3dd423103e6e32cbd",
+          "author_date": "2026-08-09T02:59:18+08:00",
+          "commit_date": "2026-08-09T03:00:05+08:00",
+          "subject": "feat(pm02): implement C01-F57 credential create",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/credentials/types.go",
+            "migrations/controller/credentials/migrations.go"
+          ]
+        },
+        {
+          "commit_sha": "4cd758008a7895539c53cfc66baef7d1b852a8c6",
+          "author_date": "2026-08-11T19:45:34+08:00",
+          "commit_date": "2026-08-11T19:45:34+08:00",
+          "subject": "[PM02][C01-F07] remove speculative Get test driver mode",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/nodes/get_test.go"
+          ]
+        },
+        {
+          "commit_sha": "50dff895f283abf8ec9eac88a8fe46fda3a90397",
+          "author_date": "2026-08-09T08:00:04+08:00",
+          "commit_date": "2026-08-09T08:00:04+08:00",
+          "subject": "docs: record C04-F05 boundary review",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F05.md"
+          ]
+        },
+        {
+          "commit_sha": "54082f6c4bbf2352ddc85f2733cc0293068e0151",
+          "author_date": "2026-08-11T12:59:07+08:00",
+          "commit_date": "2026-08-11T12:59:07+08:00",
+          "subject": "fix(credentials): classify exact sqlite fk restrict conflict",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/store/credentials/delete.go",
+            "internal/controller/store/credentials/delete_test.go"
+          ]
+        },
+        {
+          "commit_sha": "5561c542be2ef785273a7c84819d56072519c9a7",
+          "author_date": "2026-08-11T11:33:00+08:00",
+          "commit_date": "2026-08-11T11:33:00+08:00",
+          "subject": "docs(pm00): close merged nodes composition lifecycle",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/workers/c00-f03-nodes-composition-140.md"
+          ]
+        },
+        {
+          "commit_sha": "5703043ea6e60de31301055650ad593328a0cd68",
+          "author_date": "2026-08-11T17:38:29+08:00",
+          "commit_date": "2026-08-11T17:38:29+08:00",
+          "subject": "feat(nodes): implement unfiltered NodeRepo.List",
+          "affected_path_count": 4,
+          "affected_paths": [
+            "internal/controller/nodes/types.go",
+            "internal/controller/store/nodes/list.go",
+            "internal/controller/store/nodes/list_driver_test.go",
+            "internal/controller/store/nodes/list_test.go"
+          ]
+        },
+        {
+          "commit_sha": "571909186c5b8b5fa7f0ab37936b4af3525491fc",
+          "author_date": "2026-08-09T17:50:55+08:00",
+          "commit_date": "2026-08-09T17:50:55+08:00",
+          "subject": "docs(pm02): record C04-F01 terminal acceptance",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c04-f01-create-credential-106.md"
+          ]
+        },
+        {
+          "commit_sha": "5ac33449c76105e8fb463cafec2af369d0c8b5d2",
+          "author_date": "2026-08-13T17:14:14+08:00",
+          "commit_date": "2026-08-13T17:14:14+08:00",
+          "subject": "[PM02][C03-F01] implement CreateNode service",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/nodes/create_integration_test.go"
+          ]
+        },
+        {
+          "commit_sha": "5b6d0a2e65d010d229f2c6764ecb3ef482534095",
+          "author_date": "2026-08-08T21:33:18+08:00",
+          "commit_date": "2026-08-08T21:33:18+08:00",
+          "subject": "docs(pm01): record node migration PR",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM01/workers/n03-f02-migrate-state-db.md"
+          ]
+        },
+        {
+          "commit_sha": "5f4a29bac8dc0e9c9226997b76b6898711985a79",
+          "author_date": "2026-08-11T10:33:50+08:00",
+          "commit_date": "2026-08-11T10:33:50+08:00",
+          "subject": "feat(nodes): add create_nodes migration",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "migrations/controller/nodes/migrations.go"
+          ]
+        },
+        {
+          "commit_sha": "5f501bc4e65eb0c5edd936ae35ebf0110707cb89",
+          "author_date": "2026-08-09T20:30:58+08:00",
+          "commit_date": "2026-08-09T20:30:58+08:00",
+          "subject": "docs(pm02): record C01-F61 terminal acceptance",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c01-f61-credential-repo-delete-125.md"
+          ]
+        },
+        {
+          "commit_sha": "5ff5f689a690efe72a3523c40cfd52e1a049bd60",
+          "author_date": "2026-08-09T05:39:58+08:00",
+          "commit_date": "2026-08-09T05:39:58+08:00",
+          "subject": "test(pm02): cover nil credential repository receiver",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/credentials/get_test.go"
+          ]
+        },
+        {
+          "commit_sha": "6395cc0fac32f64bd49247627792bfc42e1f3abf",
+          "author_date": "2026-08-07T22:05:57+08:00",
+          "commit_date": "2026-08-07T22:05:57+08:00",
+          "subject": "[PM16][WEB-SCAFFOLD] enable strict TypeScript in app tsconfig",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "web/tsconfig.app.json"
+          ]
+        },
+        {
+          "commit_sha": "6433e1862ff43eb4fe461ec296c36c5ac713761a",
+          "author_date": "2026-08-09T08:43:46+08:00",
+          "commit_date": "2026-08-09T08:43:46+08:00",
+          "subject": "docs(pm02): record terminal review chronology",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c04-f05-mask-credential-87.md"
+          ]
+        },
+        {
+          "commit_sha": "65a3651cdfbba95ac5fe0e32b34af7c9bd43ea20",
+          "author_date": "2026-08-08T21:57:52+08:00",
+          "commit_date": "2026-08-08T21:57:52+08:00",
+          "subject": "docs(pm01): record meta repository PR",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM01/workers/n03-f04-get-meta.md"
+          ]
+        },
+        {
+          "commit_sha": "667803fa3018b805f5a31b77fd8422cf8be321e7",
+          "author_date": "2026-08-09T19:42:22+08:00",
+          "commit_date": "2026-08-09T19:42:22+08:00",
+          "subject": "docs(reviewer): record C02-F74 ready handoff",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md"
+          ]
+        },
+        {
+          "commit_sha": "66e38f8a711e69ec86fdcde7cb9558cafc4f3d20",
+          "author_date": "2026-08-09T09:15:51+08:00",
+          "commit_date": "2026-08-09T09:15:51+08:00",
+          "subject": "test/docs(pm02): remediate C04-F08 review evidence",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/credentials/get_test.go"
+          ]
+        },
+        {
+          "commit_sha": "6725b0f9c6987da1cb63c535ca2cbc2bc1e1c53f",
+          "author_date": "2026-08-09T01:39:24+08:00",
+          "commit_date": "2026-08-09T01:39:24+08:00",
+          "subject": "docs: freeze N08-F01 as next wave 2 slice",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md"
+          ]
+        },
+        {
+          "commit_sha": "6a2de3f00b790755645c54823e12ee78f0b70a78",
+          "author_date": "2026-08-09T02:36:24+08:00",
+          "commit_date": "2026-08-09T02:43:15+08:00",
+          "subject": "docs: freeze C01-F57 as next wave 2 slice",
+          "affected_path_count": 3,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F57.md",
+            "docs/pm/PM05/README.md",
+            "docs/pm/PM08/README.md"
+          ]
+        },
+        {
+          "commit_sha": "6a7358577d5d3c71dca9f73770d9d80564739734",
+          "author_date": "2026-08-08T15:51:50+08:00",
+          "commit_date": "2026-08-08T15:57:41+08:00",
+          "subject": "test(core): specify transaction runner behavior",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/core/transactor_test.go"
+          ]
+        },
+        {
+          "commit_sha": "6c818fbf0fb855dc83e8602e01df851249b7711a",
+          "author_date": "2026-08-13T20:52:20+08:00",
+          "commit_date": "2026-08-13T20:52:20+08:00",
+          "subject": "docs(pm02): close C02-F09 merged delivery",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "docs/pm/PM02/README.md",
+            "docs/pm/PM02/workers/c02-f09-handle-create-node-314.md"
+          ]
+        },
+        {
+          "commit_sha": "6c8f88f516708ad7d695b033fe1ba7abe2ddae71",
+          "author_date": "2026-08-08T15:59:22+08:00",
+          "commit_date": "2026-08-08T15:59:22+08:00",
+          "subject": "docs(pm00): link C01-F02 ready PR",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/workers/c01-f02-withtx-52.md"
+          ]
+        },
+        {
+          "commit_sha": "6df9dfdab59a13797564b1281417082019d86f6f",
+          "author_date": "2026-08-09T13:11:30+08:00",
+          "commit_date": "2026-08-09T13:11:30+08:00",
+          "subject": "docs: minimize C04-F09 catalog byte diff",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md"
+          ]
+        },
+        {
+          "commit_sha": "6ea81a73a1e7bd0dba10984436f299664586d5c0",
+          "author_date": "2026-08-11T10:16:53+08:00",
+          "commit_date": "2026-08-11T10:16:53+08:00",
+          "subject": "docs(pm00): publish C00-F02 Ready handoff",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/workers/c00-f02-foreign-keys-correction-130.md"
+          ]
+        },
+        {
+          "commit_sha": "6f8aefce0a9b21393b7d807bcaa4600a0b885967",
+          "author_date": "2026-08-09T20:01:44+08:00",
+          "commit_date": "2026-08-09T20:01:44+08:00",
+          "subject": "docs(pm02): record C02-F74 terminal acceptance",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c02-f74-update-credential-122.md"
+          ]
+        },
+        {
+          "commit_sha": "711484610b42b13b421907bf107e87d2bfa5d43d",
+          "author_date": "2026-08-13T21:54:38+08:00",
+          "commit_date": "2026-08-13T21:54:38+08:00",
+          "subject": "[PM00][C02-F01+C00-F04] compose Node create route and service",
+          "affected_path_count": 4,
+          "affected_paths": [
+            "internal/controller/app/controller.go",
+            "internal/controller/app/controller_test.go",
+            "internal/controller/httpapi/router.go",
+            "internal/controller/httpapi/router_test.go"
+          ]
+        },
+        {
+          "commit_sha": "750cf4d8c94bcb32dd589f6c14d7f7e3663b8a46",
+          "author_date": "2026-08-09T01:02:43+08:00",
+          "commit_date": "2026-08-09T01:02:43+08:00",
+          "subject": "test(pm01): remove unused meta call history",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/node/install/bootstrap_test.go"
+          ]
+        },
+        {
+          "commit_sha": "7776f2935b8e7fa19f45fb6faec836cf5ee4c850",
+          "author_date": "2026-08-07T22:06:59+08:00",
+          "commit_date": "2026-08-07T22:06:59+08:00",
+          "subject": "[PM16] update README status and add WEB-SCAFFOLD worker brief",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM16/README.md"
+          ]
+        },
+        {
+          "commit_sha": "7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb",
+          "author_date": "2026-08-08T14:25:58+08:00",
+          "commit_date": "2026-08-08T14:29:37+08:00",
+          "subject": "[PM00][C01-F01] add Controller SQLite migration core",
+          "affected_path_count": 5,
+          "affected_paths": [
+            "internal/controller/store/core/doc.go",
+            "internal/controller/store/core/migrate.go",
+            "internal/controller/store/core/migrate_test.go",
+            "migrations/controller/core/doc.go",
+            "migrations/controller/core/metadata.go"
+          ]
+        },
+        {
+          "commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+          "author_date": "2026-08-09T00:33:44+08:00",
+          "commit_date": "2026-08-09T00:33:44+08:00",
+          "subject": "feat(pm01): complete N00-F01 state identity lifecycle",
+          "affected_path_count": 3,
+          "affected_paths": [
+            "cmd/xnode/version.go",
+            "internal/node/install/errors.go",
+            "internal/node/state/core/meta.go"
+          ]
+        },
+        {
+          "commit_sha": "7828960caede2453146e497bde72f405657ea540",
+          "author_date": "2026-08-08T23:26:14+08:00",
+          "commit_date": "2026-08-08T23:26:14+08:00",
+          "subject": "docs(review): freeze N03-F05 next slice",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F05.md"
+          ]
+        },
+        {
+          "commit_sha": "79239bf501d6685a25006f472055ab5531f1336d",
+          "author_date": "2026-08-13T18:56:12+08:00",
+          "commit_date": "2026-08-13T18:56:12+08:00",
+          "subject": "docs: freeze supervisor handoff at C02-F09",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/user/USER_DIALOGUE.md"
+          ]
+        },
+        {
+          "commit_sha": "794474cd948e5f2c8ea69ced96297e9f1b0780ce",
+          "author_date": "2026-08-11T10:01:58+08:00",
+          "commit_date": "2026-08-11T10:14:28+08:00",
+          "subject": "fix(app): enable sqlite foreign keys per connection",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/app/database.go"
+          ]
+        },
+        {
+          "commit_sha": "79ad23ee792e120c774ab6275ceb3cc01d27bfc3",
+          "author_date": "2026-08-11T17:17:26+08:00",
+          "commit_date": "2026-08-11T17:17:26+08:00",
+          "subject": "review C22-F01 dependency seams",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md",
+            "docs/pm/PM09/README.md"
+          ]
+        },
+        {
+          "commit_sha": "7a43bd8e39b35a40d5a8167676dee5e842719e80",
+          "author_date": "2026-08-11T17:59:23+08:00",
+          "commit_date": "2026-08-11T17:59:23+08:00",
+          "subject": "docs(pm02): close out C01-F10 merge",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c01-f10-node-repo-list-178.md"
+          ]
+        },
+        {
+          "commit_sha": "7afb950009a4ddc41b06152d6bdca2e0f35bcdd1",
+          "author_date": "2026-08-08T14:32:14+08:00",
+          "commit_date": "2026-08-08T14:32:14+08:00",
+          "subject": "docs(pm00): link C01-F01 ready PR",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/workers/c01-f01-migrate-45.md"
+          ]
+        },
+        {
+          "commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+          "author_date": "2026-08-09T00:52:28+08:00",
+          "commit_date": "2026-08-09T00:52:28+08:00",
+          "subject": "fix(pm01): close N00-F01 review gaps",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "cmd/xnode/bootstrap.go",
+            "cmd/xnode/cli_test.go"
+          ]
+        },
+        {
+          "commit_sha": "7c1893313a567839eaa47f5c6b1cf33c33608dba",
+          "author_date": "2026-08-09T18:40:23+08:00",
+          "commit_date": "2026-08-09T18:40:23+08:00",
+          "subject": "docs(pm02): record C01-F59 PM acceptance",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c01-f59-credential-repo-update-112.md"
+          ]
+        },
+        {
+          "commit_sha": "80369062d9664b913bf7c7e581e9ed9bc1c887f2",
+          "author_date": "2026-08-09T18:32:57+08:00",
+          "commit_date": "2026-08-09T18:32:57+08:00",
+          "subject": "feat(credentials): add repository update",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/store/credentials/update.go",
+            "internal/controller/store/credentials/update_test.go"
+          ]
+        },
+        {
+          "commit_sha": "81ae9c3bb042867a64f9cb036d030cbbcb16344c",
+          "author_date": "2026-08-13T15:24:01+08:00",
+          "commit_date": "2026-08-13T15:24:20+08:00",
+          "subject": "docs(pm06): accept C14-F01 delivery",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM06/workers/c14-f01-create-transport-299.md"
+          ]
+        },
+        {
+          "commit_sha": "81dc7e22305ac69c71eaa9400c5ddf8554e2cba2",
+          "author_date": "2026-08-09T04:52:53+08:00",
+          "commit_date": "2026-08-09T04:52:53+08:00",
+          "subject": "docs: select credential repository get slice",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F58.md"
+          ]
+        },
+        {
+          "commit_sha": "8217b89d7125840846e820d84ce94eb35a579d2f",
+          "author_date": "2026-08-11T11:11:52+08:00",
+          "commit_date": "2026-08-11T11:11:52+08:00",
+          "subject": "docs(pm02): publish C01-F06 closeout PR",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c01-f06-node-repo-create-136.md"
+          ]
+        },
+        {
+          "commit_sha": "82734536b87e343fd7306f439da8048aadd3b5dc",
+          "author_date": "2026-08-08T14:03:23+08:00",
+          "commit_date": "2026-08-08T14:03:23+08:00",
+          "subject": "docs: select Wave 2 controller migration slice",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "docs/catalog/reference_manifest.yaml",
+            "docs/core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md"
+          ]
+        },
+        {
+          "commit_sha": "84d3655542256008ea3486a67d07425d2c91657d",
+          "author_date": "2026-08-13T18:19:45+08:00",
+          "commit_date": "2026-08-13T18:19:45+08:00",
+          "subject": "[PM02][C03-F01] restore dependency stop guard",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/nodes/create.go",
+            "internal/controller/nodes/create_test.go"
+          ]
+        },
+        {
+          "commit_sha": "86102ad88fd88367ae1b5ecc8726bb6f894c5b6e",
+          "author_date": "2026-08-09T00:12:20+08:00",
+          "commit_date": "2026-08-09T00:12:20+08:00",
+          "subject": "docs(review): align N00-F01 stage date",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md"
+          ]
+        },
+        {
+          "commit_sha": "8d075f899fcd61cb307e787203bb7af9235ab756",
+          "author_date": "2026-08-11T19:23:48+08:00",
+          "commit_date": "2026-08-11T19:23:48+08:00",
+          "subject": "docs: preserve unrelated catalog line ending",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/catalog/active_function_ownership.csv"
+          ]
+        },
+        {
+          "commit_sha": "8e17f8622a4f186aaaec47bde59b66e5b832ff91",
+          "author_date": "2026-08-13T16:15:48+08:00",
+          "commit_date": "2026-08-13T16:15:48+08:00",
+          "subject": "docs(pm06): record C15-F06 ready handoff",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM06/workers/c15-f06-generate-reality-short-id-305.md"
+          ]
+        },
+        {
+          "commit_sha": "8e4f39a9ed5da0c742eb616fb279978cac9798da",
+          "author_date": "2026-08-08T08:42:54+08:00",
+          "commit_date": "2026-08-08T08:42:54+08:00",
+          "subject": "[PM01][N00-F02/F04/F06] remediate PR31 review findings",
+          "affected_path_count": 11,
+          "affected_paths": [
+            "docs/pm/PM01/workers/node-install-foundation.md",
+            "internal/node/install/agent_install.go",
+            "internal/node/install/agent_install_test.go",
+            "internal/node/install/directories.go",
+            "internal/node/install/directories_test.go",
+            "internal/node/install/environment_test.go",
+            "internal/node/install/fakes_test.go",
+            "internal/node/install/fs.go",
+            "internal/node/install/layout.go",
+            "internal/node/install/upgrade.go",
+            "internal/node/install/upgrade_test.go"
+          ]
+        },
+        {
+          "commit_sha": "8e583547773d6c2be337f62e2181d595c5374681",
+          "author_date": "2026-08-09T02:56:43+08:00",
+          "commit_date": "2026-08-09T02:56:43+08:00",
+          "subject": "test(pm02): add C01-F57 credential repository RED contract",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/credentials/types_test.go"
+          ]
+        },
+        {
+          "commit_sha": "8ea270fe001c1507a76b8f078bba1cefb1925df9",
+          "author_date": "2026-08-13T18:30:33+08:00",
+          "commit_date": "2026-08-13T18:30:33+08:00",
+          "subject": "[PM02][C03-F01] close out merged delivery",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c03-f01-create-node-311.md"
+          ]
+        },
+        {
+          "commit_sha": "90cef3e02d3d8e791752229a8f79d3df599cd1d3",
+          "author_date": "2026-08-07T21:57:24+08:00",
+          "commit_date": "2026-08-07T21:57:24+08:00",
+          "subject": "[PM16][WEB-SCAFFOLD] scaffold Vite + React 18 + TS shell under web/",
+          "affected_path_count": 11,
+          "affected_paths": [
+            "web/.gitignore",
+            "web/README.md",
+            "web/index.html",
+            "web/package-lock.json",
+            "web/package.json",
+            "web/public/favicon.svg",
+            "web/src/main.tsx",
+            "web/src/styles.css",
+            "web/tsconfig.json",
+            "web/tsconfig.node.json",
+            "web/vite.config.ts"
+          ]
+        },
+        {
+          "commit_sha": "913eaa9ebbb68dba53a1e8c375b2c84f81edfbff",
+          "author_date": "2026-08-13T16:18:43+08:00",
+          "commit_date": "2026-08-13T16:18:43+08:00",
+          "subject": "docs(pm06): close out C15-F06 lifecycle",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM06/README.md"
+          ]
+        },
+        {
+          "commit_sha": "92dd368e905dc63d6c46457fabc66a1222238113",
+          "author_date": "2026-08-11T10:45:04+08:00",
+          "commit_date": "2026-08-11T10:45:04+08:00",
+          "subject": "test(nodes): characterize disabled foreign keys",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/nodes/repository_test.go"
+          ]
+        },
+        {
+          "commit_sha": "940222a72ef938083c18be58dcf69eb8760c5c5f",
+          "author_date": "2026-08-08T21:27:54+08:00",
+          "commit_date": "2026-08-08T21:31:04+08:00",
+          "subject": "feat(node): migrate state db",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/node/state/core/migrate.go",
+            "migrations/node/core/metadata.go"
+          ]
+        },
+        {
+          "commit_sha": "9430402afe8b9cc2f61df406e56885d02e82cd59",
+          "author_date": "2026-08-08T12:20:32+08:00",
+          "commit_date": "2026-08-08T12:22:05+08:00",
+          "subject": "[PM05] Bound JSON exponent canonicalization",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/xraymodel/ir/fingerprint.go",
+            "internal/xraymodel/ir/fingerprint_test.go"
+          ]
+        },
+        {
+          "commit_sha": "96a60cd4bb8599d28e4bd55f33c1d6e1949ea1ad",
+          "author_date": "2026-08-09T19:18:35+08:00",
+          "commit_date": "2026-08-09T19:18:35+08:00",
+          "subject": "feat(credentials): implement UpdateCredential service",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/credentials/update.go",
+            "internal/controller/credentials/update_test.go"
+          ]
+        },
+        {
+          "commit_sha": "97f0f1b609f51f36affd6fc5404388821afc7ea6",
+          "author_date": "2026-08-09T03:19:11+08:00",
+          "commit_date": "2026-08-09T03:19:11+08:00",
+          "subject": "fix(pm02): close C01-F57 review evidence gaps",
+          "affected_path_count": 3,
+          "affected_paths": [
+            "internal/controller/store/credentials/repository.go",
+            "internal/controller/store/credentials/repository_test.go",
+            "migrations/controller/credentials/migrations_test.go"
+          ]
+        },
+        {
+          "commit_sha": "9c2ba14a280cb44ef2b1eae0d495c5c89600b346",
+          "author_date": "2026-08-09T18:16:36+08:00",
+          "commit_date": "2026-08-09T18:16:36+08:00",
+          "subject": "docs(pm02): record terminal credential create acceptance",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c02-f72-handle-create-credential-109.md"
+          ]
+        },
+        {
+          "commit_sha": "9c3064aedd5d241927d469a2a623682f85dfcdb3",
+          "author_date": "2026-08-08T23:08:05+08:00",
+          "commit_date": "2026-08-08T23:08:05+08:00",
+          "subject": "test(pm08): cover typed nil reader and retained causes",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/node/deploy/bundle_target_test.go"
+          ]
+        },
+        {
+          "commit_sha": "9c3d225d916a3b3763414aab912000fe62b285e3",
+          "author_date": "2026-08-11T17:04:37+08:00",
+          "commit_date": "2026-08-11T17:04:37+08:00",
+          "subject": "docs(pm00): close C00-F04 merge lifecycle",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/workers/c00-f04-build-controller-172.md"
+          ]
+        },
+        {
+          "commit_sha": "9d123e6a2e4e9ddff0f5e8fd3acbb0826d3eca4c",
+          "author_date": "2026-08-07T21:57:33+08:00",
+          "commit_date": "2026-08-07T21:57:33+08:00",
+          "subject": "[PM16][WEB-SCAFFOLD] add ApiClient boundary, DTO types, and mock provider",
+          "affected_path_count": 7,
+          "affected_paths": [
+            "web/src/api/ApiClient.ts",
+            "web/src/api/context.tsx",
+            "web/src/api/errors.ts",
+            "web/src/api/index.ts",
+            "web/src/api/mockApiClient.ts",
+            "web/src/api/mockData.ts",
+            "web/src/api/types.ts"
+          ]
+        },
+        {
+          "commit_sha": "9db8b659f4b6af1e06ef788cecd785c5fc308c06",
+          "author_date": "2026-08-08T21:25:55+08:00",
+          "commit_date": "2026-08-08T21:31:04+08:00",
+          "subject": "test(node): specify state db migration",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/node/state/core/migrate_test.go"
+          ]
+        },
+        {
+          "commit_sha": "9f967393986e2c35e18e9e8169d1b5a1bdaf562b",
+          "author_date": "2026-08-11T10:00:38+08:00",
+          "commit_date": "2026-08-11T10:14:28+08:00",
+          "subject": "test(app): cover per-connection foreign keys",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/app/database_test.go"
+          ]
+        },
+        {
+          "commit_sha": "a0aa8947601be70a7ac8ae7471087036b1f29611",
+          "author_date": "2026-08-08T23:51:16+08:00",
+          "commit_date": "2026-08-08T23:51:16+08:00",
+          "subject": "docs(pm01): correct N03-F05 handoff status",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM01/workers/n03-f05-set-meta.md"
+          ]
+        },
+        {
+          "commit_sha": "a4b46cd0920d8442d665b9b080e898ce0fa3b706",
+          "author_date": "2026-08-11T14:22:46+08:00",
+          "commit_date": "2026-08-11T14:22:46+08:00",
+          "subject": "feat(credentials): add delete service",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/credentials/delete.go",
+            "internal/controller/credentials/delete_test.go"
+          ]
+        },
+        {
+          "commit_sha": "a8e7e922a003558a6a5f107cf8d0ebaaf6d56dac",
+          "author_date": "2026-08-11T19:38:15+08:00",
+          "commit_date": "2026-08-11T19:41:01+08:00",
+          "subject": "[PM02][C01-F07] implement NodeRepo.Get",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/nodes/get.go"
+          ]
+        },
+        {
+          "commit_sha": "aa0e0d2430c04a216ec828c146b6f50d4c68adca",
+          "author_date": "2026-08-13T22:10:36+08:00",
+          "commit_date": "2026-08-13T22:10:36+08:00",
+          "subject": "docs: record Node create composition milestone",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "docs/core/STATUS.md",
+            "docs/user/SUPERVISOR_REMINDER.md"
+          ]
+        },
+        {
+          "commit_sha": "aac8ff2277cdc961a255ac4e89134ffb2f6c0d6e",
+          "author_date": "2026-08-09T00:37:01+08:00",
+          "commit_date": "2026-08-09T00:37:01+08:00",
+          "subject": "test(pm01): cover real N00-F01 CLI acceptance",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/node/install/bootstrap.go",
+            "internal/node/install/types.go"
+          ]
+        },
+        {
+          "commit_sha": "aeb310e11135bc325d7d53cc925ecfb100662c39",
+          "author_date": "2026-08-09T10:22:21+08:00",
+          "commit_date": "2026-08-09T10:22:21+08:00",
+          "subject": "docs: satisfy standard diff check",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F73.md"
+          ]
+        },
+        {
+          "commit_sha": "b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96",
+          "author_date": "2026-08-13T18:48:15+08:00",
+          "commit_date": "2026-08-13T18:48:15+08:00",
+          "subject": "[PM02][C02-F09] implement HandleCreateNode HTTP adapter",
+          "affected_path_count": 3,
+          "affected_paths": [
+            "internal/controller/httpapi/nodes/handler.go",
+            "internal/controller/httpapi/nodes/handler_integration_test.go",
+            "internal/controller/httpapi/nodes/handler_test.go"
+          ]
+        },
+        {
+          "commit_sha": "b51d5c23577cd2d265ca58bb51d7d50672b4db04",
+          "author_date": "2026-08-08T20:52:42+08:00",
+          "commit_date": "2026-08-08T20:52:42+08:00",
+          "subject": "docs: select N03-F01 as next Wave 2 slice",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F01.md"
+          ]
+        },
+        {
+          "commit_sha": "b6ee786e5d04996c7549d0bdacbd5b6470debe65",
+          "author_date": "2026-08-09T16:15:14+08:00",
+          "commit_date": "2026-08-09T16:15:14+08:00",
+          "subject": "refactor(credentials): share nil-like dependency check",
+          "affected_path_count": 4,
+          "affected_paths": [
+            "internal/controller/credentials/list.go",
+            "internal/controller/credentials/nil_like.go",
+            "internal/controller/credentials/reader.go",
+            "internal/controller/credentials/resolve_auth.go"
+          ]
+        },
+        {
+          "commit_sha": "b77be711478776079507704572d4009e4a743ae8",
+          "author_date": "2026-08-11T19:21:55+08:00",
+          "commit_date": "2026-08-11T19:21:55+08:00",
+          "subject": "docs: record C05-F02 reviewer PR",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md"
+          ]
+        },
+        {
+          "commit_sha": "b89d6d45d8d8e66c32f31a401b383f8ee168d006",
+          "author_date": "2026-08-09T17:28:29+08:00",
+          "commit_date": "2026-08-09T17:28:29+08:00",
+          "subject": "docs: preserve active PM02 routing",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md"
+          ]
+        },
+        {
+          "commit_sha": "bb41786a18321f42dbe77ab7e58b837139331c78",
+          "author_date": "2026-08-13T14:39:34+08:00",
+          "commit_date": "2026-08-13T14:39:34+08:00",
+          "subject": "feat(sshtransport): evict cached connection by node ID",
+          "affected_path_count": 3,
+          "affected_paths": [
+            "docs/pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md",
+            "internal/controller/sshtransport/manager.go",
+            "internal/controller/sshtransport/manager_test.go"
+          ]
+        },
+        {
+          "commit_sha": "be442d3dbf5e7d98ae9672130f056410f0587ef4",
+          "author_date": "2026-08-11T18:42:20+08:00",
+          "commit_date": "2026-08-11T18:42:20+08:00",
+          "subject": "test(sshtransport): close C05-F01 review gaps",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/sshtransport/dial_external_test.go",
+            "internal/controller/sshtransport/dial_test.go"
+          ]
+        },
+        {
+          "commit_sha": "c1fee15276e5572e822e44d180b6c6779ffa6ca6",
+          "author_date": "2026-08-08T08:41:45+08:00",
+          "commit_date": "2026-08-08T08:47:19+08:00",
+          "subject": "[PM05] Fix PR #30 reviewer findings",
+          "affected_path_count": 10,
+          "affected_paths": [
+            "internal/xraymodel/ir/doc.go",
+            "internal/xraymodel/ir/golden_test.go",
+            "internal/xraymodel/ir/normalize.go",
+            "internal/xraymodel/ir/normalize_test.go",
+            "internal/xraymodel/ir/resolve.go",
+            "internal/xraymodel/ir/resolve_test.go",
+            "internal/xraymodel/ir/types.go",
+            "internal/xraymodel/ir/util.go",
+            "internal/xraymodel/ir/validate.go",
+            "internal/xraymodel/ir/validate_test.go"
+          ]
+        },
+        {
+          "commit_sha": "c4117385737d02bfb882d52111aa3fc986761c9b",
+          "author_date": "2026-08-09T13:25:08+08:00",
+          "commit_date": "2026-08-09T13:25:08+08:00",
+          "subject": "test(credentials): define CredentialListReader contract",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/credentials/list_test.go"
+          ]
+        },
+        {
+          "commit_sha": "c7710b81b22c3a1fbbc00b5890d568810879eab3",
+          "author_date": "2026-08-13T15:56:29+08:00",
+          "commit_date": "2026-08-13T16:05:15+08:00",
+          "subject": "security: generate REALITY short IDs",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/xraymodel/security/reality_short_id.go",
+            "internal/xraymodel/security/reality_short_id_test.go"
+          ]
+        },
+        {
+          "commit_sha": "c99ce7f7b912a330e7b3bf77ae3564acbee03e51",
+          "author_date": "2026-08-08T22:39:07+08:00",
+          "commit_date": "2026-08-08T22:39:07+08:00",
+          "subject": "docs(pm01): accept N03-F01 portability repair",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM01/workers/n03-f01-root-portable-test.md"
+          ]
+        },
+        {
+          "commit_sha": "c9ed30a1173289c77c333b7951fcfca2bd87bdcb",
+          "author_date": "2026-08-09T06:28:19+08:00",
+          "commit_date": "2026-08-09T06:28:19+08:00",
+          "subject": "docs: record final C04-F04 re-review",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F04.md"
+          ]
+        },
+        {
+          "commit_sha": "ca6ab85ca11465f94061af50c242f01ca4d9afe8",
+          "author_date": "2026-08-08T23:50:12+08:00",
+          "commit_date": "2026-08-08T23:50:12+08:00",
+          "subject": "test(state): cover rejected meta insert atomicity",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/node/state/core/meta_test.go"
+          ]
+        },
+        {
+          "commit_sha": "cb1c3d560fe110eae7a1321875ba7f3108ba2142",
+          "author_date": "2026-08-08T21:09:55+08:00",
+          "commit_date": "2026-08-08T21:09:55+08:00",
+          "subject": "docs(pm01): link N03-F01 ready PR",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM01/workers/n03-f01-open-state-db.md"
+          ]
+        },
+        {
+          "commit_sha": "cb89c9e94bf5424bf1e45cb05841282e945a6726",
+          "author_date": "2026-08-11T15:21:29+08:00",
+          "commit_date": "2026-08-11T15:21:29+08:00",
+          "subject": "feat(pm02): add credential delete HTTP handler",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/httpapi/credentials/handler.go",
+            "internal/controller/httpapi/credentials/handler_test.go"
+          ]
+        },
+        {
+          "commit_sha": "cb9ceace006174c2c1528db3e4869f24fcc048ba",
+          "author_date": "2026-08-08T13:53:42+08:00",
+          "commit_date": "2026-08-08T13:53:42+08:00",
+          "subject": "docs(pm08): accept N04-F01 TestConfig tracer",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM08/workers/N04-F01-test-config.md"
+          ]
+        },
+        {
+          "commit_sha": "cc41cca7ddc7907c92d3a9c8dd1adcd362c9025c",
+          "author_date": "2026-08-11T12:41:22+08:00",
+          "commit_date": "2026-08-11T12:41:22+08:00",
+          "subject": "docs: keep reviewer handoff within contract scope",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md"
+          ]
+        },
+        {
+          "commit_sha": "cc5ed9ef29ea752362e770e936e96ac995d28ed7",
+          "author_date": "2026-08-08T22:34:02+08:00",
+          "commit_date": "2026-08-08T22:34:02+08:00",
+          "subject": "test(node): tighten OpenStateDB failure assertions",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/node/state/core/state_test.go"
+          ]
+        },
+        {
+          "commit_sha": "cc8494c9dbe04962fdeed8c3af1ed7f2d30214e3",
+          "author_date": "2026-08-09T09:29:44+08:00",
+          "commit_date": "2026-08-09T09:29:44+08:00",
+          "subject": "docs(pm02): record terminal C04-F08 acceptance",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c04-f08-get-credential-89.md"
+          ]
+        },
+        {
+          "commit_sha": "ce3a6aed89ba6ba85eb022be81bbeb68139eced8",
+          "author_date": "2026-08-08T23:08:09+08:00",
+          "commit_date": "2026-08-08T23:08:09+08:00",
+          "subject": "fix(pm08): reject typed nil bundle target readers",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/node/deploy/bundle_target.go"
+          ]
+        },
+        {
+          "commit_sha": "ce670437be3282bc59c965b12cd41dd710a3423b",
+          "author_date": "2026-08-08T21:06:03+08:00",
+          "commit_date": "2026-08-08T21:07:27+08:00",
+          "subject": "feat(node): open state database",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/node/state/core/state.go"
+          ]
+        },
+        {
+          "commit_sha": "cefa7e88256258313a8c016021ba3b33849aa2c9",
+          "author_date": "2026-08-08T23:12:03+08:00",
+          "commit_date": "2026-08-08T23:12:03+08:00",
+          "subject": "docs(pm08): accept N08-F02 validation",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM08/workers/n08-f02-validate-bundle-target.md"
+          ]
+        },
+        {
+          "commit_sha": "d04853a61169d1e744a624b62097ea92ddac1185",
+          "author_date": "2026-08-08T08:53:28+08:00",
+          "commit_date": "2026-08-08T08:53:28+08:00",
+          "subject": "docs(pm00): record PR29 verification state",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/workers/http-common-adapters.md"
+          ]
+        },
+        {
+          "commit_sha": "d0822cef19b3fc4be739bf642d798b54f110aa64",
+          "author_date": "2026-08-08T08:29:00+08:00",
+          "commit_date": "2026-08-08T08:29:00+08:00",
+          "subject": "docs: end Zcode mode and resume Codex roles",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/prompts/ZCODE_BATCH_2026-08-07_LONG_RUNNING.md"
+          ]
+        },
+        {
+          "commit_sha": "d22481c19fc47eabeb215be87c8b04c70a7ac7b8",
+          "author_date": "2026-08-07T21:21:42+08:00",
+          "commit_date": "2026-08-07T21:29:22+08:00",
+          "subject": "resolve p0 catalog and bundle boundaries",
+          "affected_path_count": 4,
+          "affected_paths": [
+            "docs/catalog/active_module_map.yaml",
+            "docs/core/READINESS.md",
+            "docs/core/REVIEW_2026-08-07.md",
+            "docs/pm/PM17/README.md"
+          ]
+        },
+        {
+          "commit_sha": "d4b4654fa7f4462f325b65248fc59623278db5f4",
+          "author_date": "2026-08-08T15:53:49+08:00",
+          "commit_date": "2026-08-08T15:57:41+08:00",
+          "subject": "feat(core): add transaction runner",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/core/transactor.go"
+          ]
+        },
+        {
+          "commit_sha": "d52164602fb620fc34919b8265824436555f3383",
+          "author_date": "2026-08-08T00:12:16+08:00",
+          "commit_date": "2026-08-08T00:12:16+08:00",
+          "subject": "[PM05][C11-F01/F02/F03/F05] Neutral IR foundation",
+          "affected_path_count": 5,
+          "affected_paths": [
+            "internal/xraymodel/ir/errors.go",
+            "internal/xraymodel/ir/example_test.go",
+            "internal/xraymodel/ir/testdata/normalize_golden.json",
+            "internal/xraymodel/ir/testdata/normalize_input.json",
+            "internal/xraymodel/ir/testdata/validate_golden.json"
+          ]
+        },
+        {
+          "commit_sha": "dad1b233e40e7fadc8e6c12f32b2331180864c77",
+          "author_date": "2026-08-13T14:28:23+08:00",
+          "commit_date": "2026-08-13T14:30:18+08:00",
+          "subject": "docs(reviewer): prepare zcode sidecar backlog",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "docs/README.md",
+            "docs/core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md"
+          ]
+        },
+        {
+          "commit_sha": "db06cb79ba473b242b11b83ca1dc271ba014433e",
+          "author_date": "2026-08-08T08:49:25+08:00",
+          "commit_date": "2026-08-08T08:49:25+08:00",
+          "subject": "fix(pm00): address PR29 common adapter review",
+          "affected_path_count": 10,
+          "affected_paths": [
+            "internal/controller/httpapi/common/decode.go",
+            "internal/controller/httpapi/common/decode_test.go",
+            "internal/controller/httpapi/common/doc.go",
+            "internal/controller/httpapi/common/error.go",
+            "internal/controller/httpapi/common/example_test.go",
+            "internal/controller/httpapi/common/map.go",
+            "internal/controller/httpapi/common/map_test.go",
+            "internal/controller/httpapi/common/request_id.go",
+            "internal/controller/httpapi/common/response.go",
+            "internal/controller/httpapi/common/response_test.go"
+          ]
+        },
+        {
+          "commit_sha": "db1550126cb008ccfd11a1682f22fb0417dd1807",
+          "author_date": "2026-08-07T23:12:33+08:00",
+          "commit_date": "2026-08-07T23:12:33+08:00",
+          "subject": "define branch lifecycle and cleanup rules",
+          "affected_path_count": 1,
+          "affected_paths": [
+            ".gitignore"
+          ]
+        },
+        {
+          "commit_sha": "ded8772e6016e9564bd39fdd49d1c77be918f186",
+          "author_date": "2026-08-13T22:06:51+08:00",
+          "commit_date": "2026-08-13T22:06:51+08:00",
+          "subject": "[PM00][C02-F01+C00-F04] close merged Node composition",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "docs/pm/PM00/README.md",
+            "docs/pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md"
+          ]
+        },
+        {
+          "commit_sha": "e410435430e6a15095ace1cd9b3a699ea0d8ea18",
+          "author_date": "2026-08-09T11:48:17+08:00",
+          "commit_date": "2026-08-09T11:48:17+08:00",
+          "subject": "feat(credentials): implement C01-F60 list",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/credentials/list.go"
+          ]
+        },
+        {
+          "commit_sha": "e67de0aa3771dc759367518125cfffb6ba054a37",
+          "author_date": "2026-08-11T19:57:20+08:00",
+          "commit_date": "2026-08-11T19:57:20+08:00",
+          "subject": "docs(pm02): close C01-F07 after PM recovery",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c01-f07-node-repo-get-190.md"
+          ]
+        },
+        {
+          "commit_sha": "e8f5b29499624d27fa582c26c213c1969c50c69e",
+          "author_date": "2026-08-09T20:44:05+08:00",
+          "commit_date": "2026-08-09T20:44:05+08:00",
+          "subject": "docs(reviewer): link C01-F06 ready handoff",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md"
+          ]
+        },
+        {
+          "commit_sha": "e8fcf566f761f32f7d5eb8d51a3792ea198fdf75",
+          "author_date": "2026-08-13T14:48:28+08:00",
+          "commit_date": "2026-08-13T14:48:28+08:00",
+          "subject": "docs(pm03): close C05-F03 lifecycle",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM03/README.md"
+          ]
+        },
+        {
+          "commit_sha": "eb277026fa0c656df1822515cc09bff311473169",
+          "author_date": "2026-08-11T19:08:01+08:00",
+          "commit_date": "2026-08-11T19:08:01+08:00",
+          "subject": "docs(pm03): link C05-F01 closeout PR",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM03/workers/C05-F01-SSH-DIAL-184.md"
+          ]
+        },
+        {
+          "commit_sha": "ed34e19bae3c23943c2af91da4d014178de54f02",
+          "author_date": "2026-08-13T12:18:51+08:00",
+          "commit_date": "2026-08-13T12:19:40+08:00",
+          "subject": "docs(reviewer): converge C05-F02 lifecycle seams",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/core/REVIEW_2026-08-13_C05_F02_POST_C01_F07.md"
+          ]
+        },
+        {
+          "commit_sha": "ee46c0d9825c189144f69b15124351dfb2a3fcdf",
+          "author_date": "2026-08-09T11:51:54+08:00",
+          "commit_date": "2026-08-09T11:51:54+08:00",
+          "subject": "test(credentials): cover list query and row iteration causes",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/credentials/list_driver_test.go"
+          ]
+        },
+        {
+          "commit_sha": "ef51bf2baf686b2acd4e4bc3d5f7a591041ced5f",
+          "author_date": "2026-08-07T21:44:08+08:00",
+          "commit_date": "2026-08-07T21:54:10+08:00",
+          "subject": "merge main into reviewer p0 resolution",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "docs/pm/PM04/README.md",
+            "docs/pm/PM10/README.md"
+          ]
+        },
+        {
+          "commit_sha": "f2020f7d6034c36683fea296d5763d9d8c86a7aa",
+          "author_date": "2026-08-09T08:11:23+08:00",
+          "commit_date": "2026-08-09T08:11:23+08:00",
+          "subject": "test(credentials): define MaskCredential contract",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/credentials/view_test.go"
+          ]
+        },
+        {
+          "commit_sha": "f316167af6fd22e5ea05f4489cd20ae07f609af4",
+          "author_date": "2026-08-11T10:38:23+08:00",
+          "commit_date": "2026-08-11T10:38:23+08:00",
+          "subject": "fix(nodes): classify unreadable foreign keys as unavailable",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/store/nodes/repository.go"
+          ]
+        },
+        {
+          "commit_sha": "f4c60284abf18cb9498e9278fc4a66953b8fa89b",
+          "author_date": "2026-08-07T21:57:40+08:00",
+          "commit_date": "2026-08-07T21:57:40+08:00",
+          "subject": "[PM16][WEB-SCAFFOLD] add components, pages, and SPA router",
+          "affected_path_count": 17,
+          "affected_paths": [
+            "web/src/App.tsx",
+            "web/src/AppShell.tsx",
+            "web/src/components/Common.tsx",
+            "web/src/components/Errors.tsx",
+            "web/src/components/Logs.tsx",
+            "web/src/components/TaskCard.tsx",
+            "web/src/components/TaskPhases.tsx",
+            "web/src/components/index.ts",
+            "web/src/hooks/useApiData.ts",
+            "web/src/hooks/useAsync.ts",
+            "web/src/hooks/useWatchTask.ts",
+            "web/src/pages/DashboardPage.tsx",
+            "web/src/pages/NodesPage.tsx",
+            "web/src/pages/NotFoundPage.tsx",
+            "web/src/pages/PlaceholderPage.tsx",
+            "web/src/pages/XrayPage.tsx",
+            "web/src/pages/index.ts"
+          ]
+        },
+        {
+          "commit_sha": "f67ff57679b830f30a34894bed2c4c7175e050e3",
+          "author_date": "2026-08-11T11:23:49+08:00",
+          "commit_date": "2026-08-11T11:23:49+08:00",
+          "subject": "fix(pm00): compose nodes migration",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/app/migrations.go"
+          ]
+        },
+        {
+          "commit_sha": "f6946049e12d6e2f8ff8365501097063a8fb4955",
+          "author_date": "2026-08-11T14:42:28+08:00",
+          "commit_date": "2026-08-11T14:42:28+08:00",
+          "subject": "docs(pm02): close out C04-F03",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c04-f03-delete-credential-155.md"
+          ]
+        },
+        {
+          "commit_sha": "f7be5bd5d0913a8327626aec0299d8ff089fb696",
+          "author_date": "2026-08-11T16:17:33+08:00",
+          "commit_date": "2026-08-11T16:17:33+08:00",
+          "subject": "docs(pm00): close C02-F01 after merge",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM00/workers/c02-f01-build-router-165.md"
+          ]
+        },
+        {
+          "commit_sha": "f8cd30f4fcb3791c38d67625e34fd309198769b1",
+          "author_date": "2026-08-11T11:27:00+08:00",
+          "commit_date": "2026-08-11T11:27:00+08:00",
+          "subject": "test(pm00): align nodes migration expectations",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "internal/controller/app/migrations_test.go"
+          ]
+        },
+        {
+          "commit_sha": "fa68038f8b7641b8eae2d7f1d34222eddc517ed5",
+          "author_date": "2026-08-09T07:23:19+08:00",
+          "commit_date": "2026-08-09T07:23:19+08:00",
+          "subject": "docs(pm02): close C04-F04 review chronology",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c04-f04-resolve-auth-84.md"
+          ]
+        },
+        {
+          "commit_sha": "fa6806a74ae60d2d9a89ce70c916c7f6aacff508",
+          "author_date": "2026-08-09T19:30:20+08:00",
+          "commit_date": "2026-08-09T19:30:20+08:00",
+          "subject": "docs(pm02): record C04-F02 terminal acceptance",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c04-f02-update-credential-117.md"
+          ]
+        },
+        {
+          "commit_sha": "fa8625ea0d6cbe20a9afefc9c6914e6594f016d1",
+          "author_date": "2026-08-09T17:41:33+08:00",
+          "commit_date": "2026-08-09T17:41:33+08:00",
+          "subject": "feat(pm02): implement C04-F01 credential create",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "internal/controller/credentials/create.go",
+            "internal/controller/credentials/create_test.go"
+          ]
+        },
+        {
+          "commit_sha": "fc09f6ab2d5a17d1ddbb258d1160a14cac9abac8",
+          "author_date": "2026-08-09T01:05:12+08:00",
+          "commit_date": "2026-08-09T01:05:12+08:00",
+          "subject": "docs(pm01): record second N00-F01 review",
+          "affected_path_count": 2,
+          "affected_paths": [
+            "docs/pm/PM01/README.md",
+            "docs/pm/PM01/workers/n00-f01-init-node-contract.md"
+          ]
+        },
+        {
+          "commit_sha": "fec23106188b1d7d1e2da08dae0b64fc6d3b019f",
+          "author_date": "2026-08-11T15:40:29+08:00",
+          "commit_date": "2026-08-11T15:40:29+08:00",
+          "subject": "docs(pm02): close out C02-F75",
+          "affected_path_count": 1,
+          "affected_paths": [
+            "docs/pm/PM02/workers/c02-f75-delete-credential-161.md"
+          ]
+        }
+      ]
+    },
+    "b08_commits_without_pr": {
+      "count": 78,
+      "note": "the producer's explicit unknown: pr and pr_source are JSON null in zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "records": [
+        {
+          "sha": "376ddba6b026b7f9fed503ec2afe43a04f97ef04",
+          "short": "376ddba6b026",
+          "subject": "docs: hand off C00-F02 after quota stop"
+        },
+        {
+          "sha": "f4a36a11aba182ba18f4f88bf4af4710d3ab0c5c",
+          "short": "f4a36a11aba1",
+          "subject": "docs: route C00-F02 foreign-key prerequisite"
+        },
+        {
+          "sha": "2910408fa00077bda74632257cf105433f271c7c",
+          "short": "2910408fa000",
+          "subject": "docs: close C01-F61 and route Node persistence"
+        },
+        {
+          "sha": "306f584dc016b664a89249b44f6700fd534399ff",
+          "short": "306f584dc016",
+          "subject": "docs: close C02-F74 supervisor lifecycle"
+        },
+        {
+          "sha": "8e25b9224d250bf95b0bcd4e715440b308da1347",
+          "short": "8e25b9224d25",
+          "subject": "docs: record C02-F74 ready state and user audit request"
+        },
+        {
+          "sha": "c333053ef0ca1ec7314480d75f3f6552e93c5850",
+          "short": "c333053ef0ca",
+          "subject": "docs: close C04-F02 supervisor lifecycle"
+        },
+        {
+          "sha": "8c4aa44f7787fb854229cded8e46e430b8ddcef2",
+          "short": "8c4aa44f7787",
+          "subject": "docs: record C04-F02 contract blocker"
+        },
+        {
+          "sha": "243895f9725a5728f2a8bb33c879c30b48d4a0e4",
+          "short": "243895f9725a",
+          "subject": "docs: close C01-F59 lifecycle"
+        },
+        {
+          "sha": "839c7f888156757d28aec381a6f35a8e589816b7",
+          "short": "839c7f888156",
+          "subject": "docs: close C02-F72 lifecycle"
+        },
+        {
+          "sha": "89f963b2d3917801cc4e508a72e6af3d4ebf515c",
+          "short": "89f963b2d391",
+          "subject": "docs: close C04-F01 lifecycle"
+        },
+        {
+          "sha": "0f7904cee9302e9bcf169cfd5adf2a8ed239d1ca",
+          "short": "0f7904cee930",
+          "subject": "docs: close C02-F71 lifecycle"
+        },
+        {
+          "sha": "cd58d716c02cfebe650699d096796fa54ec9e101",
+          "short": "cd58d716c02c",
+          "subject": "docs: close C04-F09 lifecycle"
+        },
+        {
+          "sha": "af56fae29223647d5e6fa7824134bd7d45c888fe",
+          "short": "af56fae29223",
+          "subject": "docs: prioritize function delivery"
+        },
+        {
+          "sha": "0a997a58f32701643d642e0dbacd72312fc383b3",
+          "short": "0a997a58f327",
+          "subject": "docs: enforce formal role sessions"
+        },
+        {
+          "sha": "2b6e44368ae92950d591d89633f3ec524789aa2d",
+          "short": "2b6e44368ae9",
+          "subject": "docs: require lossless role documentation"
+        },
+        {
+          "sha": "30c81999674cc945dc5032b2b88c64d8fda65a4a",
+          "short": "30c81999674c",
+          "subject": "docs: record continuous supervisor handoff"
+        },
+        {
+          "sha": "0a0b4ca4312008be7498d31095e4c89bdd75d264",
+          "short": "0a0b4ca43120",
+          "subject": "docs: mark C04-F09 delivery active"
+        },
+        {
+          "sha": "ecf0b4fa98b294a94325c0faaf1ce4202038ee2c",
+          "short": "ecf0b4fa98b2",
+          "subject": "docs: record C01-F60 list merge"
+        },
+        {
+          "sha": "6ff262860315d33ab5a414f99c8a027baa883859",
+          "short": "6ff262860315",
+          "subject": "docs: mark C01-F60 delivery active"
+        },
+        {
+          "sha": "0ef0f325b9fed082fde61fc402a53896c5fb29d5",
+          "short": "0ef0f325b9fe",
+          "subject": "docs: record C02-F73 handler merge"
+        },
+        {
+          "sha": "6ea2ec316ab4f669a2d1be08244972431c00980d",
+          "short": "6ea2ec316ab4",
+          "subject": "docs: mark C02-F73 delivery active"
+        },
+        {
+          "sha": "e292dfd58f6569b877e374131675dc8ab38c706a",
+          "short": "e292dfd58f65",
+          "subject": "docs: record C02-F73 stage review merge"
+        },
+        {
+          "sha": "38e3b55ca00d3279e4c386a70f5aba94dad4d977",
+          "short": "38e3b55ca00d",
+          "subject": "docs: correct C02-F73 ownership gate"
+        },
+        {
+          "sha": "a3d5c91620411238e93e12eb30918d1a0c9ff6f3",
+          "short": "a3d5c9162041",
+          "subject": "docs: record C04-F08 delivery merge"
+        },
+        {
+          "sha": "b0bcd4b92e787345664c3572465eec6d70daf320",
+          "short": "b0bcd4b92e78",
+          "subject": "docs: mark C04-F08 delivery active"
+        },
+        {
+          "sha": "c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32",
+          "short": "c22e0385a55b",
+          "subject": "docs: record C04-F05 delivery merge"
+        },
+        {
+          "sha": "158b9f32ac47a4b67c52a3c90361ae269666702b",
+          "short": "158b9f32ac47",
+          "subject": "docs: mark C04-F05 delivery active"
+        },
+        {
+          "sha": "2a1f6d336b2273cfb43ddb5c445144fde60b94ed",
+          "short": "2a1f6d336b22",
+          "subject": "docs: record C04-F05 stage review merge"
+        },
+        {
+          "sha": "90101cfc32d69b94c78357ba02bacf729c1f6e33",
+          "short": "90101cfc32d6",
+          "subject": "docs: record C04-F04 delivery merge"
+        },
+        {
+          "sha": "00a6f137f9559562c4ba608784ef28904ceef615",
+          "short": "00a6f137f955",
+          "subject": "docs: mark C04-F04 delivery active"
+        },
+        {
+          "sha": "1c6230a7b591bb950ba1098ea9ac3384c5139e9d",
+          "short": "1c6230a7b591",
+          "subject": "docs: record C04-F04 stage review merge"
+        },
+        {
+          "sha": "0439fcd196ccb4fe83eb4d7b979ad5f4a0eaf00b",
+          "short": "0439fcd196cc",
+          "subject": "docs: record C01-F58 delivery merge"
+        },
+        {
+          "sha": "b58b8f14a3b58c80ab3aeefa18512690cafa8ad8",
+          "short": "b58b8f14a3b5",
+          "subject": "docs: mark C01-F58 delivery active"
+        },
+        {
+          "sha": "2b263a2d4bd0543339eeaf6f47bfb3aebe136ee5",
+          "short": "2b263a2d4bd0",
+          "subject": "docs: record C01-F58 stage review merge"
+        },
+        {
+          "sha": "2fb5f14810e96244ad86f3bf8b7c621e37da0c10",
+          "short": "2fb5f14810e9",
+          "subject": "docs: mark post-composition stage review active"
+        },
+        {
+          "sha": "25e40547e0625fd7366967da74ed96823376bee5",
+          "short": "25e40547e062",
+          "subject": "docs: sync C00-F03 completion"
+        },
+        {
+          "sha": "0995889f262a023cd339e17f5bad8f2a2288d356",
+          "short": "0995889f262a",
+          "subject": "docs: mark C00-F03 delivery active"
+        },
+        {
+          "sha": "83d86e4f5567a4b83f9ee536fbb00aa550824142",
+          "short": "83d86e4f5567",
+          "subject": "docs: sync C00-F03 stage decision"
+        },
+        {
+          "sha": "550ecd9b40ee5db910ff1f011183aa75d1803772",
+          "short": "550ecd9b40ee",
+          "subject": "docs: mark post-credential stage review active"
+        },
+        {
+          "sha": "d153286d2627d1c4e1d072d8bb635c0e546bfbbe",
+          "short": "d153286d2627",
+          "subject": "docs: sync C01-F57 completion"
+        },
+        {
+          "sha": "514d2e6a352070143deb2d4d618c8f0f446194b4",
+          "short": "514d2e6a3520",
+          "subject": "docs: mark C01-F57 delivery active"
+        },
+        {
+          "sha": "f5e425e1dbb35d86b6eae3ef0b49e7c21f59a408",
+          "short": "f5e425e1dbb3",
+          "subject": "docs: sync C01-F57 stage decision"
+        },
+        {
+          "sha": "7866266ae6d7cfcfed439b2879bc3f1075318d9b",
+          "short": "7866266ae6d7",
+          "subject": "docs: mark post-inspection stage review active"
+        },
+        {
+          "sha": "5abd92e36113ed550d5b00d34d028c0841e7410f",
+          "short": "5abd92e36113",
+          "subject": "docs: sync N08-F01 completion"
+        },
+        {
+          "sha": "5d5ffb3ebc0bf4974e38b59c158aeb088edb5576",
+          "short": "5d5ffb3ebc0b",
+          "subject": "docs: mark N08-F01 delivery active"
+        },
+        {
+          "sha": "8151a1eacb01ad56791bc6fd3663b1da4084c9db",
+          "short": "8151a1eacb01",
+          "subject": "docs: sync N08-F01 stage decision"
+        },
+        {
+          "sha": "2ef4800b01ce33ebfac439308a84c719ec2678f2",
+          "short": "2ef4800b01ce",
+          "subject": "docs: mark next stage review active"
+        },
+        {
+          "sha": "39f9101bfcf6b87aecd48e8b92ab396261eeb2aa",
+          "short": "39f9101bfcf6",
+          "subject": "docs: sync N00-F01 contract correction"
+        },
+        {
+          "sha": "46d348f064fc24ff32bd69ae97c874aa77e0a9bd",
+          "short": "46d348f064fc",
+          "subject": "docs(status): record meta write merge"
+        },
+        {
+          "sha": "9c6c631c0643a38512224de980112a23f203c79c",
+          "short": "9c6c631c0643",
+          "subject": "docs(status): freeze N03-F05 next slice"
+        },
+        {
+          "sha": "95db5298f1b5d26a83bf3920f9408f284d5ef8d2",
+          "short": "95db5298f1b5",
+          "subject": "docs(status): record bundle target validation merge"
+        },
+        {
+          "sha": "fbccf84153c54fea2c806df34148049f90a37b23",
+          "short": "fbccf84153c5",
+          "subject": "docs(status): record root-portable DB test repair"
+        },
+        {
+          "sha": "d463a1246093c6de11c5a87abf73732c686a9cb7",
+          "short": "d463a1246093",
+          "subject": "docs(review): select bundle target validation"
+        },
+        {
+          "sha": "4f2324c16bee985eca89522ddbfc2fabbe9c4ed3",
+          "short": "4f2324c16bee",
+          "subject": "docs(status): record meta repository merge"
+        },
+        {
+          "sha": "b4b7b728221aca7ca514b4ab53b15c6cd0d55548",
+          "short": "b4b7b728221a",
+          "subject": "docs(status): record node migration merge"
+        },
+        {
+          "sha": "18b1cae9022f650b59bbd0722810507151049b72",
+          "short": "18b1cae9022f",
+          "subject": "docs: record Node state DB open merge"
+        },
+        {
+          "sha": "19214f3b743d7f9981a04d379e2d774f39574267",
+          "short": "19214f3b743d",
+          "subject": "docs: record transaction runner merge"
+        },
+        {
+          "sha": "54029a9c569118aa27d8888436db2d8c4293dda7",
+          "short": "54029a9c5691",
+          "subject": "docs: record Controller DB open merge"
+        },
+        {
+          "sha": "69594d01d47a711efa55eb49fd04275704d9a221",
+          "short": "69594d01d47a",
+          "subject": "docs: record controller DB health merge"
+        },
+        {
+          "sha": "2055c81b8906781fc6ef0505dfd19b27df48bd1b",
+          "short": "2055c81b8906",
+          "subject": "docs: record controller migration merge"
+        },
+        {
+          "sha": "371433c413880a9b70495630c59b44bce70253f5",
+          "short": "371433c41388",
+          "subject": "docs: record PM08 TestConfig merge"
+        },
+        {
+          "sha": "45d98e9518f2b77c2773947f97ca00f81c921dd1",
+          "short": "45d98e9518f2",
+          "subject": "docs: prepare PM08 TestConfig tracer"
+        },
+        {
+          "sha": "76f74fc25ebb2ae45ec64f1b23ed2142dee5f51c",
+          "short": "76f74fc25ebb",
+          "subject": "docs: record PM02 SecretCodec merge"
+        },
+        {
+          "sha": "5efcab0d41a519220b4e4d5d4fb6443941843571",
+          "short": "5efcab0d41a5",
+          "subject": "docs: record PR30 merge completion"
+        },
+        {
+          "sha": "72c9a05c0b3979b2c58cce0cfdfcb47ac892ad72",
+          "short": "72c9a05c0b39",
+          "subject": "docs: record multi-user supervisor handoff"
+        },
+        {
+          "sha": "3e72cf46a2395ad03b0b832018a84872d6cc92db",
+          "short": "3e72cf46a239",
+          "subject": "docs: require full-access role sessions"
+        },
+        {
+          "sha": "c914ec85d61a21933380f51388fb443d68c730b0",
+          "short": "c914ec85d61a",
+          "subject": "Merge PR19 completion status"
+        },
+        {
+          "sha": "abc704705c5f97ab5fef32fdab552492870ef154",
+          "short": "abc704705c5f",
+          "subject": "Merge PM00 shared result and domain error contracts"
+        },
+        {
+          "sha": "5f1b65550b8f472e4e8b8ec9c842e694e6fead76",
+          "short": "5f1b65550b8f",
+          "subject": "Merge root environment and functional priority rules"
+        },
+        {
+          "sha": "c799322fa729ae6658c656b4ed6187e98ce1c93c",
+          "short": "c799322fa729",
+          "subject": "Merge long-running Zcode batch prompts"
+        },
+        {
+          "sha": "9339086a12777960fac497d26365fb3e3b302e52",
+          "short": "9339086a1277",
+          "subject": "Merge branch lifecycle and cleanup framework"
+        },
+        {
+          "sha": "cbdf923a130695ba789dce08e54ebcb75103fbe1",
+          "short": "cbdf923a1306",
+          "subject": "Merge continuous Zcode execution mode"
+        },
+        {
+          "sha": "4d77d59729fe2d785dfea2d463fd1a08f046c17e",
+          "short": "4d77d59729fe",
+          "subject": "Merge PM16 Web Foundation"
+        },
+        {
+          "sha": "15bc653d504244322e01adf967e69354c1aabea4",
+          "short": "15bc653d5042",
+          "subject": "Merge PM07 minimal Bundle v1 contract"
+        },
+        {
+          "sha": "d6ba6e41e4ae6d961034a42e701646c994c6b927",
+          "short": "d6ba6e41e4ae",
+          "subject": "Merge Zcode return status and review routing"
+        },
+        {
+          "sha": "706091252dd98579736e51b9f4cd34371f6e4171",
+          "short": "706091252dd9",
+          "subject": "Merge Zcode GLM prompt correction"
+        },
+        {
+          "sha": "b6cb124263b044db4f95df88844c06fd7be1bd5f",
+          "short": "b6cb124263b0",
+          "subject": "Merge Reviewer P0 catalog and bundle boundary corrections"
+        },
+        {
+          "sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+          "short": "8d25ad1ba01f",
+          "subject": "establish xui planning baseline"
+        }
+      ]
+    },
+    "b08_commits_never_a_b07_last_touch": {
+      "count": 218,
+      "shas": [
+        "00a6f137f9559562c4ba608784ef28904ceef615",
+        "01474d4d0e353b2572e54e7d67d3a093aff25675",
+        "0439fcd196ccb4fe83eb4d7b979ad5f4a0eaf00b",
+        "04a94313313865ee4b78b694379838c9dc8b6c35",
+        "04cd6b62937d9d51c631c5b6b8e9827814068666",
+        "051066a522bf2e4bd5f6bc62b52e1702b326679e",
+        "05166a2a53d01ebda4cbf68d91d3410592823a80",
+        "08e261ea48b08360c20b7602ed9e2828db338ed4",
+        "0995889f262a023cd339e17f5bad8f2a2288d356",
+        "0a0b4ca4312008be7498d31095e4c89bdd75d264",
+        "0a997a58f32701643d642e0dbacd72312fc383b3",
+        "0cae142645ca614fe9a629f166780a06d3380f0a",
+        "0dbdde8b7e4e20c2e43157cc3c92ac66aeb348e6",
+        "0e65d4c8ad5c197715a93a058a0b7b758e9a10fe",
+        "0e9070bae464e7bdcaede90e383e3739e7705f18",
+        "0ef0f325b9fed082fde61fc402a53896c5fb29d5",
+        "0f6c8c3021829911b373ea6d71cef8f3072b30b6",
+        "0f7904cee9302e9bcf169cfd5adf2a8ed239d1ca",
+        "12c259102ccb52a552f9e5f48a92c3e48a55f870",
+        "1365cf828f4233fddcfac5cb11b4ad36b4c46724",
+        "13e81ff2cdcba374ce4525a67db8fe4200e8056f",
+        "1586796cd3728c2f5b1da2afbb0c590a2fec029c",
+        "158b9f32ac47a4b67c52a3c90361ae269666702b",
+        "15bc653d504244322e01adf967e69354c1aabea4",
+        "16b4057d453c9b35dd74c303d8ecd28e405a7605",
+        "18b1cae9022f650b59bbd0722810507151049b72",
+        "19214f3b743d7f9981a04d379e2d774f39574267",
+        "1b38d702ac73e17c411ce937b90c4bdf30752dd6",
+        "1c6230a7b591bb950ba1098ea9ac3384c5139e9d",
+        "1c63c0cd581a4d0549362ab2dc48a092172a2cee",
+        "1cc65e013ecc4d1de98a4582ffd9a4c346c13cee",
+        "1ed1cb8d81fee7e0c7086650214498411d265900",
+        "2055c81b8906781fc6ef0505dfd19b27df48bd1b",
+        "23c91ca3f4df56354c2f1d7dfd628d5c6c567218",
+        "243895f9725a5728f2a8bb33c879c30b48d4a0e4",
+        "2594af91b403d447d2a41c163a11ec8feca8b8dc",
+        "25e40547e0625fd7366967da74ed96823376bee5",
+        "27106135e5d35571d786e136e0edfd056bb1b34f",
+        "2910408fa00077bda74632257cf105433f271c7c",
+        "2a1f6d336b2273cfb43ddb5c445144fde60b94ed",
+        "2b09c5bc5dd95aee7340be529162286f5ae0369f",
+        "2b193a201478591b735b95886848279dbaaeae56",
+        "2b263a2d4bd0543339eeaf6f47bfb3aebe136ee5",
+        "2b6e44368ae92950d591d89633f3ec524789aa2d",
+        "2ef4800b01ce33ebfac439308a84c719ec2678f2",
+        "2fb5f14810e96244ad86f3bf8b7c621e37da0c10",
+        "306f584dc016b664a89249b44f6700fd534399ff",
+        "30c81999674cc945dc5032b2b88c64d8fda65a4a",
+        "328d53954f519cbcfb84cb96778ff626386e5180",
+        "34dfc2ec7afb9fe7740d731b64481a93929ebec5",
+        "35a39cb8a570004090377651dceddf6af734aacc",
+        "371433c413880a9b70495630c59b44bce70253f5",
+        "376ddba6b026b7f9fed503ec2afe43a04f97ef04",
+        "37bf804d4cfe468c81653469777be4d4d3732d5e",
+        "38128bb29bab26426349c9cf928f58ea15932ca2",
+        "38e3b55ca00d3279e4c386a70f5aba94dad4d977",
+        "392b075e02e72aa8937d195734fa44fcb8c12b98",
+        "39f9101bfcf6b87aecd48e8b92ab396261eeb2aa",
+        "3a553cfd50896a9ed83e5bfca789408a1e98584c",
+        "3c082ee6f30def67a11634566a33f0375f5a8a24",
+        "3e72cf46a2395ad03b0b832018a84872d6cc92db",
+        "3ea88a5dd452b9360a1929ccb072843415d1b1c7",
+        "41c6a80202b609fb563722e3dde14788efa570a8",
+        "42249c76532291e0731ef9989f3f207ecca13093",
+        "454a37ec4b6777570dac15134da83cadf8920679",
+        "45d98e9518f2b77c2773947f97ca00f81c921dd1",
+        "4602220ad96908faae64e70a8cb656abf21863d9",
+        "46d348f064fc24ff32bd69ae97c874aa77e0a9bd",
+        "4b8745f477ce15a024b03c06b5e9f59ddb2e616c",
+        "4d1e4489b53fb7f2a125068023df8ae221fe84ec",
+        "4d77d59729fe2d785dfea2d463fd1a08f046c17e",
+        "4f2324c16bee985eca89522ddbfc2fabbe9c4ed3",
+        "4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7",
+        "514d2e6a352070143deb2d4d618c8f0f446194b4",
+        "518af63e7e2a57bd58f4fdead4cbbe79f7856f4c",
+        "54029a9c569118aa27d8888436db2d8c4293dda7",
+        "550ecd9b40ee5db910ff1f011183aa75d1803772",
+        "55a2c1f915febfb737aa36bbb1e7176b24c1ce29",
+        "55bf4435039ab9cb448fb3c6cd485fdc6432b1ba",
+        "5757fb55b7e2d9ad250b21535f3687f8405ba931",
+        "5a310c69656e5ba25490aefaddaa5666a8f64e9b",
+        "5abd92e36113ed550d5b00d34d028c0841e7410f",
+        "5b1e6539dfab5e506e68ea4c5b4fd3e813be901b",
+        "5b7f571219143f7dc7d93d1cd9d8b40508b90025",
+        "5c1904f8b3ca1de494fbca23cf5fa13d2702a137",
+        "5d46a12f21136439efca1868211b8181b262fb63",
+        "5d5ffb3ebc0bf4974e38b59c158aeb088edb5576",
+        "5efcab0d41a519220b4e4d5d4fb6443941843571",
+        "5f1b65550b8f472e4e8b8ec9c842e694e6fead76",
+        "5f24fc2cec4c09cb6507ebf47ffe017f06c5a439",
+        "5f3554ab4c6193e3ec7a30ab6820f34b66b31697",
+        "5f778c5daabfcf18339bc156ef7238a4693c70b0",
+        "5f8f1d8e4b61270ea44aa7602fc63e8e0020b31c",
+        "5fd45daea4e7e850d4b965e906340050b613084d",
+        "613a39b24411d4547847b10e9d9bde53074a0263",
+        "61b308cb6bd48f1be602ff89b772860f5de49d0c",
+        "632f94a7e05e7292ad2f903dbbb619882636737a",
+        "64218b4af8f4dc0a6849f13fd80458306a2b1301",
+        "66e709fab6cb96c0bfcc66a2bceb8793947bd087",
+        "69594d01d47a711efa55eb49fd04275704d9a221",
+        "6e4253f8f6f61d7155c39f24be2a7916d20391da",
+        "6ea2ec316ab4f669a2d1be08244972431c00980d",
+        "6ff262860315d33ab5a414f99c8a027baa883859",
+        "706091252dd98579736e51b9f4cd34371f6e4171",
+        "71a9b31f790d9343faf8a0231da7516ec4b6e56b",
+        "71f45f8731d3bbcfd07ee27e34cf4e47623149f0",
+        "7219e64c67e9e46cb5e14117d850eee84104076d",
+        "72c9a05c0b3979b2c58cce0cfdfcb47ac892ad72",
+        "76f74fc25ebb2ae45ec64f1b23ed2142dee5f51c",
+        "775de645181ee46dce5a5371c4668fba1ff3b1ff",
+        "783b01045a0cab8c28ecc9eeb418f3883c62a9a6",
+        "7866266ae6d7cfcfed439b2879bc3f1075318d9b",
+        "7b24f2dcbcf8d0be53bf8f8c57bc7beb985daeab",
+        "7d69a50f48e658a0d0da041d11700f7a04c5260b",
+        "80e6a5adda3b0315bef7f796070ba104216d0329",
+        "8151a1eacb01ad56791bc6fd3663b1da4084c9db",
+        "825c4f2054fc12e6d56c3a1ceb9b00b71de8cbf0",
+        "8278a5b7d99d62dd092bdc14d25f5d94d509d2c4",
+        "8346f7c9781f835993a4a533f8268adcdca36745",
+        "839c7f888156757d28aec381a6f35a8e589816b7",
+        "83d86e4f5567a4b83f9ee536fbb00aa550824142",
+        "85be43117c034f80844aed949eea9ad09fd40b9c",
+        "8979f8e0952d31efb235650496152ed2114d66f2",
+        "89f963b2d3917801cc4e508a72e6af3d4ebf515c",
+        "8b5e0f3c8a283e15f9aaf26d7d2c668fe0a7b25c",
+        "8b8c65ab428db44e27804933e5d0d543725563ad",
+        "8c4aa44f7787fb854229cded8e46e430b8ddcef2",
+        "8d112e6b4d344b52ec9eebbdc80f32c8f542c950",
+        "8e25b9224d250bf95b0bcd4e715440b308da1347",
+        "8f2b1b65ed11a5cd92c460767249f118ca055377",
+        "90101cfc32d69b94c78357ba02bacf729c1f6e33",
+        "918106fe9e65fe53576392e7bb887e9984932343",
+        "932119fafb76002daa2d2341c423bf46b3e085eb",
+        "9339086a12777960fac497d26365fb3e3b302e52",
+        "934b725441aaf9b8e6c0c6dcdd1336dbdefec3a4",
+        "939b65932a6341d57e4f294667bd23d8b029c110",
+        "95db5298f1b5d26a83bf3920f9408f284d5ef8d2",
+        "9994d5b60f21a6f79e407ec190e9051eff32cf80",
+        "9c6c631c0643a38512224de980112a23f203c79c",
+        "9d76cc7479d403601049b95c1d8c7ff8c759b3c7",
+        "9f94a44d398b297ddd9320cff4c585d924875ba1",
+        "a22a47d7fad1dc45ecd698f4d80d0b4b5f8ac111",
+        "a250e33a4aaf4721e42643b94406b2030735ab04",
+        "a3203d840ab1dffbe877b192b9e9ac6cd4b16b97",
+        "a3d5c91620411238e93e12eb30918d1a0c9ff6f3",
+        "a74f5fe65c99681d6318874ab8177da46062ef3d",
+        "a7c3bc55e318dbaf0575b1d3b18eed3c336941a6",
+        "a7cb841804eaddb24b5e2b6fd16742897a5ccf25",
+        "a8cfd342bc1d49b437b570297ddf486ecc36aa96",
+        "aa5ac07d7a075b673580be679e7381683a847812",
+        "ab68475d8cc9fe340340b5293af061f5a4978861",
+        "abc704705c5f97ab5fef32fdab552492870ef154",
+        "af56fae29223647d5e6fa7824134bd7d45c888fe",
+        "aff9a72120782f5668d3fc0dd8e433abd5557e8e",
+        "b07575281965d76ee546663eb0b81b2e710101c4",
+        "b0bcd4b92e787345664c3572465eec6d70daf320",
+        "b10cf6776377da874e8fd1a2b56685e9de50943c",
+        "b17163d134e0dabc77d721b9c86c35a76f329499",
+        "b2155b048ea09c50d48cff214127b64edbaeda15",
+        "b32ecccd2cf06007066bcf8ef9fb9a3229dbf968",
+        "b33147eae056f80bad194a38ea127be993eb3409",
+        "b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e",
+        "b4b7b728221aca7ca514b4ab53b15c6cd0d55548",
+        "b57d4ea86d84860be3385b70ba3dfa9f4b05a7f9",
+        "b58b8f14a3b58c80ab3aeefa18512690cafa8ad8",
+        "b64e79b71d8a1964323c6f4cbbc420723c40ece7",
+        "b6cb124263b044db4f95df88844c06fd7be1bd5f",
+        "b83cca105b1ce461f6319d812b83d1891b193e6d",
+        "bb61800001a5d0953fc8e15eb96c9b6d91b429b2",
+        "bbe16648066c3ddc1bd55420f216a2766a12edb9",
+        "bd63492bff9fed88463a941d4a8b941822988318",
+        "c0764c8fa32b0c7133f0a9ae194f9bdbcccbeee3",
+        "c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32",
+        "c333053ef0ca1ec7314480d75f3f6552e93c5850",
+        "c3622c3c4c25eb0ffcf9274144210f0f49786c72",
+        "c4caa64cd20525f6ac4ebba471942b6e7eeba943",
+        "c799322fa729ae6658c656b4ed6187e98ce1c93c",
+        "c860f479af8af8fc20f86ebaacc9e3362ceb4663",
+        "c87a1ebbd3b2457fbb67de6e409dafa844d981d8",
+        "c914ec85d61a21933380f51388fb443d68c730b0",
+        "c97a0c0c9818cc3176b8cf29f6dd60adf0853cd4",
+        "c9ef35206c03fc2a86cd4f015b7f37e76871bd79",
+        "cab5c675a78d23414abf3e7a2efc3ef41183232b",
+        "cbdf923a130695ba789dce08e54ebcb75103fbe1",
+        "cd4c3b4fa1cb30adb719c31890c5d3f0f897d88d",
+        "cd58d716c02cfebe650699d096796fa54ec9e101",
+        "cd72def0dcef0a927649efedb01cb13670ea6794",
+        "cf39c098341700cd9be4ef6cc508f43ab9ad39d0",
+        "d153286d2627d1c4e1d072d8bb635c0e546bfbbe",
+        "d4555de64bea562e2d150562bd86273a5a7edd02",
+        "d546eda0d19b8821c4e4643a4d93fd67bd71d2da",
+        "d644e22186ce850d344b3375c30beb60d5d5723a",
+        "d6ba6e41e4ae6d961034a42e701646c994c6b927",
+        "d7fb6d4b58ae96c99dd52090bf2ada2e11ed1c40",
+        "d8a09a0941d3c89d000d8ca519688ad3fcfcb3e4",
+        "d8d6506e6724f118e9292c538289303f55a51d3a",
+        "dc3458227f1b641f70db88d54c5451aebe92433f",
+        "e2146a6cd98337fb79f89425885897a98ac60339",
+        "e25b107d415155d9fe8247f0ae610b992ca6669e",
+        "e292dfd58f6569b877e374131675dc8ab38c706a",
+        "e2c1cf4068495a6f0074baf3b1860c5cf0b993a9",
+        "e30b435456cfd1a9df4172c04682a4ace0c9349f",
+        "e3767170860b50ec5eb643b4d72a02562a9eef88",
+        "e71fdfbf991fc0c1b10d539a1d879bd3ba9d9141",
+        "e88d1aec3a999f09367e802212c1decad0fcf8bc",
+        "eb47cca551f6554e857b0a133a49a9a0f5a3ffda",
+        "eb893340322bcb089e250127e8ab1869efc83336",
+        "ecf0b4fa98b294a94325c0faaf1ce4202038ee2c",
+        "f0138b803b913f20ba3df30d99afcb97b079b52f",
+        "f26ec5d3a03448a0b0ab6ef4281d9d48f9140e83",
+        "f31704f2f5dc0a83dadaeda0b861fc096cce5b39",
+        "f4a36a11aba182ba18f4f88bf4af4710d3ab0c5c",
+        "f5e425e1dbb35d86b6eae3ef0b49e7c21f59a408",
+        "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "f8c992df567f6ab6e2a53656cb59f7fe6e3fe62c",
+        "fa04df52616ce5782306463de52094c768497876",
+        "fb16e66aff3188754cfd055d964385019079ed98",
+        "fbccf84153c54fea2c806df34148049f90a37b23"
+      ]
+    },
+    "b08_prs_without_commit_map_edges": {
+      "count": 0,
+      "prs": []
+    },
+    "p2c_entries_inconsistent_with_commit_map": {
+      "count": 0,
+      "entries": []
+    }
+  }
+}

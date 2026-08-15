@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "task_id": "ZSB-G09",
+    "generator": "zcode_docs/tools/ZSB-G09",
+    "role": "read-only repository provenance navigator joining the accepted ZSB-B01 tracked-tree, ZSB-B07 last-touch and ZSB-B08 commit/PR snapshots; exact-identity joins only; no ownership or currentness judgment",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "inputs": {
+      "zsb_b01_tracked_tree_manifest": {
+        "task_id": "ZSB-B01",
+        "path": "zcode_docs/artifacts/ZSB-B01/tracked-tree-manifest.tsv",
+        "sha256": "c1400c53e1267294adcb6ec4331fecef6d9fa367334cee326e09d99172a249e5",
+        "row_count": 348,
+        "producer_base_declared_in_artifact": false,
+        "producer_base_proven_by_gate": "manifest reconstructed exactly from git ls-tree -r -l at the ZSB-B07-declared anchor f6f51dc66ed19dd08b32d64231741a7752e895d3"
+      },
+      "zsb_b07_file_last_touch": {
+        "task_id": "ZSB-B07",
+        "path": "zcode_docs/artifacts/ZSB-B07/file_last_touch_provenance.tsv",
+        "sha256": "da7835b6dde31be89fe15a6d9eb8de8c9f665168250755ed9e466826550ad6b3",
+        "row_count": 348,
+        "declared_source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "declared_path_count": 348,
+        "declared_distinct_last_touch_commits": 163,
+        "declared_method": "git log -1 --format=%%H/%%aI/%%cI/%%s <source_base> -- <path> (anchored at source base)"
+      },
+      "zsb_b08_commit_pr_map": {
+        "task_id": "ZSB-B08",
+        "path": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+        "sha256": "550fe2bf527ee36832ebb40f9adf695cbf559109285be829d5457bd46140f44c",
+        "commit_count": 220,
+        "order": "preserved verbatim from the producer (newest-first git log --first-parent; dates verified non-increasing)",
+        "anchor_commit": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+      },
+      "zsb_b08_pr_to_commits": {
+        "task_id": "ZSB-B08",
+        "path": "zcode_docs/artifacts/ZSB-B08/pr_to_commits.json",
+        "sha256": "66d8e9b2d3511ef0dfe3929fb834a7c95cb05a9a62d9c3c7d333cfc55d00b782",
+        "pr_count": 142,
+        "commit_entry_count": 142
+      },
+      "zsb_b08_verification": {
+        "task_id": "ZSB-B08",
+        "path": "zcode_docs/artifacts/ZSB-B08/verification.json",
+        "sha256": "511f653eaa894600d2f3761f4edd64ba436437faf38c7b628159e82306daeee3",
+        "verification": {
+          "json_parse_pass": true,
+          "path_allowlist_pass": true,
+          "task_written_files": [
+            "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+            "zcode_docs/artifacts/ZSB-B08/commit_pr_map.tsv",
+            "zcode_docs/artifacts/ZSB-B08/pr_to_commits.json",
+            "zcode_docs/artifacts/ZSB-B08/summary.json",
+            "zcode_docs/artifacts/ZSB-B08/verification.json",
+            "zcode_docs/receipts/ZSB-B08.md",
+            "zcode_docs/tools/ZSB-B08/build.py"
+          ]
+        }
+      }
+    },
+    "join_models": {
+      "path_join": "exact repo-relative path string equality between the B01 manifest and the B07 rows; differences are never inferred and appear explicitly in unmatched.json",
+      "commit_join": "exact 40-hex commit sha equality between B07 commit_sha and B08 commit_pr_map records; a B07 sha absent from the B08 first-parent log is recorded explicitly, never guessed (B08 indexes the first-parent chain only, B07 follows full history)",
+      "pr_join": "PR numbers are taken verbatim from the B08 maps; the two maps are cross-checked for identical edges (sha<->pr, date, short, per-PR commit sets); no live GitHub state is used",
+      "subject_identity_check": "for every exact-sha match, the B07 subject and the B08 subject of the same commit must be identical strings or the run stops"
+    },
+    "snapshot_semantics_preservation": "every producer field is copied verbatim: B01 tree facts, B07 last-touch facts, B08 commit records and PR mappings (including JSON-null explicit unknowns), and the B08 verification.json flags; orders are preserved (files in path byte order, commits in the producer's frozen newest-first log order)",
+    "judgment_prohibition": "no ownership, authorship-responsibility, staleness or currentness claim is made; the producers' snapshots are frozen at their declared anchor and the G09 source base is recorded verbatim without comparison",
+    "counts": {
+      "b01_rows": 348,
+      "b07_rows": 348,
+      "b08_commits": 220,
+      "b08_merge_commits": 153,
+      "b08_non_merge_commits": 67,
+      "path_join": {
+        "matched": 348,
+        "b01_only": 0,
+        "b07_only": 0
+      },
+      "b08_prs": {
+        "distinct_prs": 142,
+        "commits_with_pr": 142,
+        "commits_without_pr": 78,
+        "pr_source_counts": {
+          "<null>": 78,
+          "merge-pr": 4,
+          "merge-pull-request": 120,
+          "squash-trailer": 18
+        }
+      },
+      "b07_last_touch": {
+        "distinct_commits": 163,
+        "in_b08": 2,
+        "absent_from_b08": 161
+      },
+      "files": {
+        "total": 348,
+        "last_touch_commit_in_b08": 39,
+        "last_touch_commit_absent_from_b08": 309,
+        "pr_resolved_via_b08_commit": 0,
+        "pr_unknown_b08_commit_pr_null": 39,
+        "pr_unknown_no_b08_commit_record": 309
+      },
+      "reconciliation": {
+        "b07_rows_accounted": 348,
+        "b07_rows_matched_plus_absent_agrees_with_rows": true,
+        "file_to_commit_vs_commit_to_file_reverse_counts_agree": true,
+        "subject_agreement_b07_vs_b08_on_exact_sha_matches": {
+          "matched_rows": 39,
+          "agree": 39,
+          "disagree": 0
+        },
+        "b08_map_edge_cross_checks": {
+          "p2c_entries": 142,
+          "edge_disagreements": 0,
+          "pr_key_sets_equal": true,
+          "per_pr_commit_sets_equal": true,
+          "p2c_shas_outside_commit_map": 0
+        }
+      }
+    }
+  },
+  "counts": {
+    "b01_rows": 348,
+    "b07_rows": 348,
+    "b08_commits": 220,
+    "b08_merge_commits": 153,
+    "b08_non_merge_commits": 67,
+    "path_join": {
+      "matched": 348,
+      "b01_only": 0,
+      "b07_only": 0
+    },
+    "b08_prs": {
+      "distinct_prs": 142,
+      "commits_with_pr": 142,
+      "commits_without_pr": 78,
+      "pr_source_counts": {
+        "<null>": 78,
+        "merge-pr": 4,
+        "merge-pull-request": 120,
+        "squash-trailer": 18
+      }
+    },
+    "b07_last_touch": {
+      "distinct_commits": 163,
+      "in_b08": 2,
+      "absent_from_b08": 161
+    },
+    "files": {
+      "total": 348,
+      "last_touch_commit_in_b08": 39,
+      "last_touch_commit_absent_from_b08": 309,
+      "pr_resolved_via_b08_commit": 0,
+      "pr_unknown_b08_commit_pr_null": 39,
+      "pr_unknown_no_b08_commit_record": 309
+    },
+    "reconciliation": {
+      "b07_rows_accounted": 348,
+      "b07_rows_matched_plus_absent_agrees_with_rows": true,
+      "file_to_commit_vs_commit_to_file_reverse_counts_agree": true,
+      "subject_agreement_b07_vs_b08_on_exact_sha_matches": {
+        "matched_rows": 39,
+        "agree": 39,
+        "disagree": 0
+      },
+      "b08_map_edge_cross_checks": {
+        "p2c_entries": 142,
+        "edge_disagreements": 0,
+        "pr_key_sets_equal": true,
+        "per_pr_commit_sets_equal": true,
+        "p2c_shas_outside_commit_map": 0
+      }
+    }
+  },
+  "verified_facts": [
+    "every B01 path and every B07 row is accounted exactly once (348 rows; 39 exact-sha B08 joins + 309 explicitly absent)",
+    "file-to-commit and commit-to-file reverse counts agree (39 files with an exact-sha B08 join == 39 sum of per-commit last-touch file counts)",
+    "every B08 commit/PR edge is cross-checked between commit_pr_map and pr_to_commits (142 entries, 0 disagreements, PR key sets and per-PR commit sets identical)",
+    "B07 and B08 subjects are identical for every exact-sha match (39 rows)",
+    "the B01 manifest is reconstructed exactly by git ls-tree -r -l at the B07-declared anchor f6f51dc66ed19dd08b32d64231741a7752e895d3",
+    "all absent mappings are explicit in unmatched.json (161 distinct B07 last-touch commits absent from the B08 log, 78 B08 commits without a PR, 218 B08 commits never a last-touch)"
+  ]
+}
