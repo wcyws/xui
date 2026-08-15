@@ -1,0 +1,835 @@
+{
+  "counts": {
+    "b21_module_facts": 26,
+    "b22_dangling_edges": 1,
+    "b22_edges": 73,
+    "b22_package_edges": 13,
+    "b22_resolved_local_edges": 59,
+    "b23_export_statements": 91,
+    "c03_consumer_rows": 137,
+    "c03_export_records": 114,
+    "c03_local_export_records": 68,
+    "c03_reexport_records": 46,
+    "e12_type_declarations": 60,
+    "e12_type_edges": 62,
+    "e13_components": 19,
+    "e13_jsx_external_sites": 10,
+    "e13_jsx_intrinsic_sites": 154,
+    "e13_jsx_local_sites": 53,
+    "e14_hook_calls": 24,
+    "e14_hook_definitions": 8,
+    "e15_navigation_links": 6,
+    "e15_route_declarations": 13,
+    "e15_route_tables": 1,
+    "e16_classname_attributes": 89,
+    "e16_css_classes": 73,
+    "e16_css_rules": 96,
+    "e16_literal_tokens": 90,
+    "modules": 26,
+    "tsv_rows": 1233
+  },
+  "cross_links": {
+    "css_classes_e16": {
+      "definition_occurrences": 97,
+      "definition_occurrences_equal_declared": true,
+      "distinct_module_class_consumer_pairs": 73,
+      "literal_consumer_rows": 81,
+      "literal_consumers_equal_matched_tokens": true
+    },
+    "exports_b23_c03": {
+      "b23_named_triples": 68,
+      "b23_reexport_bindings": 46,
+      "c03_local_triples": 68,
+      "c03_reexport_records": 46,
+      "set_equal": true,
+      "set_equal_reexports": true
+    },
+    "external_imports_b22_c03": {
+      "b22_only": 2,
+      "b22_package_bindings": 22,
+      "c03_external_names": 20,
+      "c03_subset_of_b22": true
+    },
+    "hooks_e14": {
+      "definition_call_count_sum": 18,
+      "definitions": 8,
+      "equal": true,
+      "local_call_rows": 18
+    },
+    "import_edges_b22": {
+      "binding_level": {
+        "b22_import_bindings_canonicalized": 91,
+        "b22_reexport_bindings": 46,
+        "c03_consumer_triples": 137,
+        "disjoint": true,
+        "dossier_consumer_rows": 137,
+        "rows_equal_triples": true,
+        "union_equals_c03": true
+      },
+      "equal": true,
+      "forward_rows": 59,
+      "note": "one row per resolved local import/export-from statement in the source dossier and the target dossier",
+      "reverse_rows": 59
+    },
+    "jsx_consumers_e13": {
+      "component_consumer_rows": 53,
+      "equal": true,
+      "local_site_rows": 53
+    },
+    "routes_e15_e13": {
+      "all_link_targets_are_components": true,
+      "distinct_component_keys": 6,
+      "jsx_element_links": 13
+    },
+    "type_edges_e12": {
+      "equal": true,
+      "forward": 62,
+      "reverse": 62
+    },
+    "universe_containment": {
+      "all_producer_module_refs_inside_universe": true,
+      "b21_modules": 26
+    }
+  },
+  "meta": {
+    "declared_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "generator": "zcode_docs/tools/ZSB-G07",
+    "identity_model": {
+      "joins": [
+        "B23 named_declaration == C03 local export on (module, name, line)",
+        "B23 reexport binding == C03 reexport record on (module, name, from-specifier, type_only); kind vocabularies differ per producer and are preserved separately",
+        "B22 resolved local binding, canonicalized through the C03 record of its direct (module, name), union B22 reexport binding == the full C03 consumer triple set (consumer module, canonical module, name)",
+        "E12 exported declarations, E13 exported components, E14 hook definitions: exact subsets of the joined C03 local export keys",
+        "E15 route element components: exact subset of the E13 component keys",
+        "C03 external import names: exact subset of the B22 package bindings"
+      ],
+      "module": "repo-relative path under web/ (prepend exact 'web/' prefix to the web-relative 'src/...' convention declared by ZSB-C03/E12/E13/E14/E15; ZSB-B21/B22/B23/E16 are already repo-relative)",
+      "no_fuzzy_matching": "every join requires an exact normalized identity; records without one stay in unmatched",
+      "symbol": "'<normalized module>::<name>' (the canonical key model shared by ZSB-C03 canonical_key, ZSB-E12 key, ZSB-E13 component_key, ZSB-E14 key)"
+    },
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-B21/module_inventory.json",
+        "producer_declared_source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "producer_task": "ZSB-B21",
+        "sha256": "aec8cc190d16bb33187fcfa3c75727c64bcfc2f85eb952686a5870460d6f711c"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B22/import_graph.json",
+        "producer_declared_source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "producer_task": "ZSB-B22",
+        "sha256": "09d54830d5d564c30e57bb2a134a85332a1b32e122917bea775498aba6d63e4f"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B23/exports.json",
+        "producer_declared_source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "producer_task": "ZSB-B23",
+        "sha256": "24e8cf1aab04443bb13fb85c0b72c8f221e6b7b9ce2ce9c4ae77a012efe75f34"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-C03/consumers.json",
+        "producer_declared_source_base": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+        "producer_task": "ZSB-C03",
+        "sha256": "5ed52a7d5024695534df1952e9ff1634f0d141c92ef1c59d644f8146a8d675cc"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E12/type_graph.json",
+        "producer_declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task": "ZSB-E12",
+        "sha256": "2ae11170ddc752877e57004994a6bed2eb66705662a62fd3e08d936a4b69718f"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json",
+        "producer_declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task": "ZSB-E13",
+        "sha256": "1783fd83f7cae0d6f8424cb64bbfaf255558d403e0449689c23b9c78d5fd8396"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E14/hook_inventory.json",
+        "producer_declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task": "ZSB-E14",
+        "sha256": "bf2d2a4c4c2e16f085564938d96dfb013bd12bc42fce9bcfe2a772b6ff1ca6b4"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E15/routes.json",
+        "producer_declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task": "ZSB-E15",
+        "sha256": "235d9cc55a7422c42dfdb9fc0b4d88f24bd71a53955a950bc52e7c1f9a188fda"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json",
+        "producer_declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task": "ZSB-E16",
+        "sha256": "0f6fa14d587105c2636f1ee97a8cb46dbb06a30de7a831b02c63e5cc50ebd88e"
+      }
+    ],
+    "kind": "web-navigation-bundle",
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "output_paths": [
+      "zcode_docs/artifacts/ZSB-G07/web-navigation-bundle.json",
+      "zcode_docs/artifacts/ZSB-G07/web-navigation-bundle.tsv",
+      "zcode_docs/artifacts/ZSB-G07/summary.json"
+    ],
+    "sorting": "JSON keys sorted; every list sorted by explicit canonical rules (normalized key, then line/column, then canonical JSON of the record); TSV rows sorted by all columns",
+    "source_base_compatibility": {
+      "ZSB-B21": {
+        "all_module_hashes_match": true,
+        "declared_source_base": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "module_hashes_recomputed": 26
+      },
+      "ZSB-C03": {
+        "aggregate_input_sha256_matches": true,
+        "aggregate_input_sha256_recomputed": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+        "declared_source_base": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+        "input_files_rehashed": 30
+      },
+      "ZSB-E12": {
+        "aggregate_input_sha256_matches": true,
+        "aggregate_input_sha256_recomputed": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+        "declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "input_files_rehashed": 30
+      },
+      "ZSB-E13": {
+        "aggregate_input_sha256_matches": true,
+        "aggregate_input_sha256_recomputed": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+        "declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "input_files_rehashed": 30
+      },
+      "ZSB-E14": {
+        "aggregate_input_sha256_matches": true,
+        "aggregate_input_sha256_recomputed": "c29d86c6fd16f1fe897e6a72a7382b5aa072c59f71a7343d02514774c8c2a780",
+        "declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "input_files_rehashed": 30
+      },
+      "ZSB-E15": {
+        "aggregate_input_sha256_matches": true,
+        "aggregate_input_sha256_recomputed": "56a1ff4462ed76cdd7048a32db84af5d19f00451d72ac9e2bed57c341f3f9d5c",
+        "declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "input_files_rehashed": 29
+      },
+      "ZSB-E16": {
+        "aggregate_input_sha256_matches": true,
+        "aggregate_input_sha256_recomputed": "44984375e0421cfdd66d232d10db0333d85b2e86155f5c556d4caa53920cf941",
+        "declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "input_files_rehashed": 26
+      },
+      "shared_web_tree": {
+        "bases_compared": [
+          "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+          "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+          "772d0bb93401e62d52b9eaa272c89b810f413de6",
+          "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+        ],
+        "files": {
+          "web/src/App.tsx": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+          "web/src/AppShell.tsx": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+          "web/src/api/ApiClient.ts": "8fba3381549d0c9d08e7c61cec4d91079da889ffaf56272ff2e26827d2a2efe2",
+          "web/src/api/context.tsx": "dc7828bac8436e1cc5908616f0075053e0d6923812f55bda407b710cae0a8d8c",
+          "web/src/api/errors.ts": "0c5a4ff7036683e412a80f8294962748e8102263ec9488fcbe28944878a3578e",
+          "web/src/api/index.ts": "59a2462f4de983af094f17f0554d74a97989ff9bab413cc0e1db986d1abe6f45",
+          "web/src/api/mockApiClient.ts": "cc74e76e4dd552101127f7a882231e8c970db870338111a2a46349f3193b7c96",
+          "web/src/api/mockData.ts": "60ba2ea56af3adfa13683c1644d11ec00c65bd287d6232aa4f8c869110998c91",
+          "web/src/api/types.ts": "d475a0e747f5c6e3f199d7550158e2687f87ac559209bc0bf0e874f33e5ee830",
+          "web/src/components/Common.tsx": "6d55c6f46e8032aa549ac3e06b49cc2c1269aa5a45b5b4504a04e8bfb503b7e1",
+          "web/src/components/Errors.tsx": "2b1df91cbcd6a944e1f7ae4ea5c7f30b712b4b805758fadd2f47e247c3823db8",
+          "web/src/components/Logs.tsx": "587c3475dc7c8f7be132da8ab38a4490b1af684322d85a24354205269c0611c4",
+          "web/src/components/TaskCard.tsx": "7c80a8715c9677e3275c9f9cb22b2e61c07842615953edb1ab2bf4fca9c2ed71",
+          "web/src/components/TaskPhases.tsx": "7602e5b1041998bbc0aa1d4e4b1444d623b2b7bada445396d4c0fe40552c6d02",
+          "web/src/components/index.ts": "7a1f2421ab47d1915bab1c941728bd36595cc8fae65ac6f75dd6a50987490297",
+          "web/src/hooks/useApiData.ts": "61a6c81dd13d1178b75f070b8e97dd9789714ab4a68130c3c1035ab23fc2c742",
+          "web/src/hooks/useAsync.ts": "8736c64aec0000fca165e5b916a989fdd1e26f4ed2e7d85294be99672c4ee86f",
+          "web/src/hooks/useWatchTask.ts": "4c9f131c14d12ed4c9f04e3bd03a9afc63884b2ee8a7bb8dc2bb65fb94934ac4",
+          "web/src/main.tsx": "740033ebc1d9ef2ff958a2c0cfdb314b824020526e243c8e8b021e344c907c7d",
+          "web/src/pages/DashboardPage.tsx": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+          "web/src/pages/NodesPage.tsx": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+          "web/src/pages/NotFoundPage.tsx": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+          "web/src/pages/PlaceholderPage.tsx": "827923128241356e2e77f8721f42baf67003dcad0d94a79405cde810e5aecf9a",
+          "web/src/pages/XrayPage.tsx": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+          "web/src/pages/index.ts": "3880e045f742e7807393a4da30d2b090f709e04fc2d97ddb452f3681ddfc61bb",
+          "web/src/styles.css": "884d93d3179e1461a88dae7412e2c106f216a13a35d939d01e2ae57aca825ee5",
+          "web/vite.config.ts": "4d36db3522a7b2dd10e0936e1004373c7ee65f10f7cd7920cd76410459c15a45"
+        },
+        "files_proven_byte_identical": 27,
+        "recipe": "git blob sha256 re-hashed at every declared producer base and at the task source base 64499dfa7abd49c73d9ecd6303c161071d4614cb"
+      }
+    },
+    "task_id": "ZSB-G07"
+  },
+  "producer_reconciliation": {
+    "ZSB-B21": {
+      "checks": {
+        "failed": true,
+        "js": true,
+        "jsx": true,
+        "parsed": true,
+        "total": true,
+        "ts": true,
+        "tsx": true
+      },
+      "declared": {
+        "failed": 0,
+        "js": 0,
+        "jsx": 0,
+        "parsed": 26,
+        "total": 26,
+        "ts": 12,
+        "tsx": 14
+      },
+      "recomputed": {
+        "js": 0,
+        "jsx": 0,
+        "ts": 12,
+        "tsx": 14
+      },
+      "reconciled": true
+    },
+    "ZSB-B22": {
+      "checks": {
+        "builtin": true,
+        "by_form": true,
+        "dangling": true,
+        "edges": true,
+        "imports": true,
+        "local": true,
+        "package": true,
+        "reexports": true,
+        "resolved": true,
+        "type_only": true
+      },
+      "declared": {
+        "builtin": 0,
+        "by_form": {
+          "import_default": 1,
+          "import_named": 49,
+          "import_side_effect": 1,
+          "reexport_named": 14,
+          "reexport_type": 8
+        },
+        "dangling": 1,
+        "edges": 73,
+        "imports": 51,
+        "local": 60,
+        "package": 13,
+        "reexports": 22,
+        "resolved": 59,
+        "type_only": 23
+      },
+      "recomputed": {
+        "by_form": {
+          "import_default": 1,
+          "import_named": 49,
+          "import_side_effect": 1,
+          "reexport_named": 14,
+          "reexport_type": 8
+        },
+        "dangling": 1,
+        "edges": 73,
+        "imports": 51,
+        "local": 60,
+        "package": 13,
+        "reexports": 22,
+        "resolved": 59,
+        "type_only": 23
+      },
+      "reconciled": true
+    },
+    "ZSB-B23": {
+      "checks": {
+        "by_category": true,
+        "by_kind": true,
+        "total": true
+      },
+      "declared": {
+        "by_category": {
+          "default": 1,
+          "named_declaration": 68,
+          "reexport": 22
+        },
+        "by_kind": {
+          "const": 14,
+          "default": 1,
+          "function": 25,
+          "interface": 21,
+          "named_from": 14,
+          "type": 8,
+          "type_from": 8
+        },
+        "total": 91
+      },
+      "recomputed": {
+        "by_category": {
+          "default": 1,
+          "named_declaration": 68,
+          "reexport": 22
+        },
+        "by_kind": {
+          "const": 14,
+          "default": 1,
+          "function": 25,
+          "interface": 21,
+          "named_from": 14,
+          "type": 8,
+          "type_from": 8
+        },
+        "total": 91
+      },
+      "reconciled": true
+    },
+    "ZSB-C03": {
+      "checks": {
+        "diagnostics": true,
+        "dynamic_imports": true,
+        "exports": true,
+        "external_imports": true,
+        "local_exports": true,
+        "namespace_imports": true,
+        "reexport_consumers": true,
+        "reexport_records": true,
+        "type_consumers": true,
+        "unresolved_imports": true,
+        "value_consumers": true,
+        "wildcard_reexports": true
+      },
+      "declared": {
+        "diagnostics": 0,
+        "dynamic_imports": 0,
+        "exports": 114,
+        "external_imports": 20,
+        "local_exports": 68,
+        "namespace_imports": 0,
+        "reexport_consumers": 46,
+        "reexport_records": 46,
+        "type_consumers": 44,
+        "unresolved_imports": 0,
+        "value_consumers": 47,
+        "wildcard_reexports": 0
+      },
+      "recomputed": {
+        "exports": 114,
+        "external_imports": 20,
+        "local_exports": 68,
+        "reexport_consumers": 46,
+        "reexport_records": 46,
+        "type_consumers": 44,
+        "value_consumers": 47
+      },
+      "reconciled": true
+    },
+    "ZSB-E12": {
+      "checks": {
+        "declarations": true,
+        "declarations_by_kind": true,
+        "diagnostics": true,
+        "dynamic_facts": true,
+        "edge_occurrences": true,
+        "edges": true,
+        "edges_by_role": true,
+        "external_references": true,
+        "forward_equals_reverse": true,
+        "forward_total": true,
+        "reverse_total": true,
+        "unclassified_type_references": true,
+        "unresolved_references": true
+      },
+      "declared": {
+        "declarations": 60,
+        "declarations_by_kind": {
+          "class": 1,
+          "function": 29,
+          "interface": 22,
+          "type_alias": 8
+        },
+        "diagnostics": 0,
+        "dynamic_facts": 1,
+        "edge_occurrences": 75,
+        "edges": 62,
+        "edges_by_role": {
+          "alias_target": 0,
+          "extends": 1,
+          "field": 20,
+          "generic_argument": 14,
+          "implements": 1,
+          "intersection": 0,
+          "parameter": 18,
+          "result": 5,
+          "union": 3
+        },
+        "external_references": 21,
+        "external_references_by_module": {
+          "@types/react": 5,
+          "typescript:lib": 16
+        },
+        "forward_total": 62,
+        "reconciled": true,
+        "reverse_total": 62,
+        "unclassified_type_references": 0,
+        "unresolved_references": 0
+      },
+      "recomputed": {
+        "declarations": 60,
+        "declarations_by_kind": {
+          "class": 1,
+          "function": 29,
+          "interface": 22,
+          "type_alias": 8
+        },
+        "edge_occurrences": 75,
+        "edges": 62,
+        "edges_by_role": {
+          "alias_target": 0,
+          "extends": 1,
+          "field": 20,
+          "generic_argument": 14,
+          "implements": 1,
+          "intersection": 0,
+          "parameter": 18,
+          "result": 5,
+          "union": 3
+        },
+        "forward_total": 62,
+        "reverse_total": 62
+      },
+      "reconciled": true
+    },
+    "ZSB-E13": {
+      "checks": {
+        "component_declarations": true,
+        "components_exported": true,
+        "components_file_local": true,
+        "components_returning_jsx": true,
+        "components_used_as_jsx_tag": true,
+        "components_without_jsx_consumers": true,
+        "consumer_edges": true,
+        "consumer_site_multiset_equal": true,
+        "diagnostics": true,
+        "distinct_external_tags": true,
+        "distinct_intrinsic_tags": true,
+        "dynamic_sites": true,
+        "external_sites": true,
+        "intrinsic_sites": true,
+        "jsx_element_sites": true,
+        "local_binding_kinds": true,
+        "local_sites": true,
+        "tsx_files_in_program": true,
+        "unresolved_sites": true
+      },
+      "declared": {
+        "component_declarations": 19,
+        "components_exported": 17,
+        "components_file_local": 2,
+        "components_returning_jsx": 19,
+        "components_used_as_jsx_tag": 18,
+        "components_without_jsx_consumers": [
+          "src/components/Errors.tsx::ErrorList"
+        ],
+        "consumer_edges": 53,
+        "diagnostics": 0,
+        "distinct_external_tags": 6,
+        "distinct_intrinsic_tags": 28,
+        "dynamic_sites": 0,
+        "external_sites": 10,
+        "intrinsic_sites": 154,
+        "jsx_element_sites": 217,
+        "jsx_fragments_not_sites": 1,
+        "local_binding_kinds": {
+          "direct_import": 4,
+          "reexport_import": 41,
+          "same_file": 8
+        },
+        "local_sites": 53,
+        "tsx_files_in_program": 14,
+        "unresolved_sites": 0
+      },
+      "recomputed": {
+        "component_declarations": 19,
+        "components_exported": 17,
+        "consumer_edges": 53,
+        "distinct_external_tags": 6,
+        "distinct_intrinsic_tags": 28,
+        "external_sites": 10,
+        "intrinsic_sites": 154,
+        "local_binding_kinds": {
+          "direct_import": 4,
+          "reexport_import": 41,
+          "same_file": 8
+        },
+        "local_sites": 53
+      },
+      "reconciled": true
+    },
+    "ZSB-E14": {
+      "checks": {
+        "by_kind": true,
+        "definition_call_count_sum": true,
+        "deps_elements": true,
+        "deps_status": true,
+        "diagnostics": true,
+        "external_by_name": true,
+        "hook_calls_total": true,
+        "local_by_name": true,
+        "local_calls_mapped_to_definitions": true,
+        "local_hook_definitions": true,
+        "react_builtin_by_name": true,
+        "unresolved_use_calls_list_empty": true
+      },
+      "declared": {
+        "by_kind": {
+          "external_package": 1,
+          "local_custom": 18,
+          "react_builtin": 6,
+          "unresolved": 0
+        },
+        "deps_elements": {
+          "by_kind": {
+            "identifier": 5
+          },
+          "identifier_resolved": 5,
+          "identifier_unresolved": 0,
+          "total": 5
+        },
+        "deps_status": {
+          "array_literal": 7,
+          "dynamic": 1,
+          "not_present": 16
+        },
+        "diagnostics": 0,
+        "external_by_name": {
+          "useParams": 1
+        },
+        "hook_calls_total": 24,
+        "local_by_name": {
+          "useApiClient": 6,
+          "useAsync": 5,
+          "useDashboardSummary": 1,
+          "useNode": 1,
+          "useNodes": 1,
+          "useTasks": 2,
+          "useWatchTask": 1,
+          "useXrayConfig": 1
+        },
+        "local_calls_mapped_to_definitions": 18,
+        "local_hook_definitions": 8,
+        "react_builtin_by_name": {
+          "useContext": 1,
+          "useEffect": 2,
+          "useMemo": 1,
+          "useState": 2
+        }
+      },
+      "recomputed": {
+        "by_kind": {
+          "external_package": 1,
+          "local_custom": 18,
+          "react_builtin": 6,
+          "unresolved": 0
+        },
+        "deps_elements": {
+          "by_kind": {
+            "identifier": 5
+          },
+          "identifier_resolved": 5,
+          "identifier_unresolved": 0,
+          "total": 5
+        },
+        "deps_status": {
+          "array_literal": 7,
+          "dynamic": 1,
+          "not_present": 16
+        },
+        "external_by_name": {
+          "useParams": 1
+        },
+        "hook_calls_total": 24,
+        "local_by_name": {
+          "useApiClient": 6,
+          "useAsync": 5,
+          "useDashboardSummary": 1,
+          "useNode": 1,
+          "useNodes": 1,
+          "useTasks": 2,
+          "useWatchTask": 1,
+          "useXrayConfig": 1
+        },
+        "local_calls_mapped_to_definitions": 18,
+        "local_hook_definitions": 8,
+        "react_builtin_by_name": {
+          "useContext": 1,
+          "useEffect": 2,
+          "useMemo": 1,
+          "useState": 2
+        }
+      },
+      "reconciled": true
+    },
+    "ZSB-E15": {
+      "checks": {
+        "blocking_diagnostics": true,
+        "diagnostics": true,
+        "dynamic_facts_list_matches_navigation_dynamic": true,
+        "link_sites": true,
+        "navigate_calls": true,
+        "navigation_dynamic": true,
+        "navigation_literal": true,
+        "navigation_missing": true,
+        "navigation_sites": true,
+        "navlink_sites": true,
+        "other_router_module_imports": true,
+        "path_params_total": true,
+        "route_declarations": true,
+        "route_declarations_jsx": true,
+        "route_elements_dynamic": true,
+        "route_elements_jsx": true,
+        "route_tables": true,
+        "route_tree_parents_resolve": true,
+        "router_import_bindings": true,
+        "router_import_bindings_unresolved": true,
+        "router_import_statements": true,
+        "routes_index": true,
+        "routes_no_path": true,
+        "routes_path_dynamic": true,
+        "routes_path_literal": true,
+        "routes_splat": true,
+        "routes_with_params": true,
+        "use_navigate_bindings": true
+      },
+      "declared": {
+        "blocking_diagnostics": 0,
+        "diagnostics": 0,
+        "link_sites": 5,
+        "navigate_calls": 0,
+        "navigation_dynamic": 3,
+        "navigation_literal": 3,
+        "navigation_missing": 0,
+        "navigation_sites": 6,
+        "navlink_sites": 1,
+        "other_router_module_imports": 0,
+        "path_params_total": 1,
+        "route_declarations": 13,
+        "route_declarations_jsx": 0,
+        "route_elements_dynamic": 0,
+        "route_elements_jsx": 13,
+        "route_tables": 1,
+        "router_import_bindings": 9,
+        "router_import_bindings_unresolved": 0,
+        "router_import_statements": 6,
+        "router_symbol_usage_sites": 16,
+        "routes_index": 1,
+        "routes_no_path": 0,
+        "routes_path_dynamic": 0,
+        "routes_path_literal": 12,
+        "routes_splat": 1,
+        "routes_with_params": 1,
+        "use_navigate_bindings": 0
+      },
+      "declared_only_not_recomputed": {
+        "note": "aggregate usage-site count; no backing record list is shipped, so it is recorded, not recomputed",
+        "router_symbol_usage_sites": 16
+      },
+      "recomputed": {
+        "navigation_sites": 6,
+        "route_declarations": 13,
+        "route_tables": 1,
+        "router_exports_records": 150,
+        "router_import_bindings": 9,
+        "router_import_statements": 6,
+        "routes_path_literal": 12
+      },
+      "reconciled": true
+    },
+    "ZSB-E16": {
+      "checks": {
+        "attributes_by_value_form": true,
+        "classname_attributes": true,
+        "conditional_branch_sites": true,
+        "css_at_statements": true,
+        "css_class_occurrences": true,
+        "css_classes_with_literal_consumer": true,
+        "css_classes_without_literal_consumer": true,
+        "css_rules_records": 96,
+        "css_selector_rules": true,
+        "css_unique_class_names": true,
+        "dynamic_expressions": true,
+        "internal_reconciliation_flags": true,
+        "literal_token_instances": true,
+        "matched_token_instances": true,
+        "non_attribute_classname_identifiers": true,
+        "non_literal_values": true,
+        "template_glued_fragments": true,
+        "token_instances_by_kind": true,
+        "unmatched_token_instances": true,
+        "unmatched_unique_token_names": true
+      },
+      "declared": {
+        "attributes_by_value_form": {
+          "arrow_function": 1,
+          "string_literal": 82,
+          "template_literal": 6
+        },
+        "classname_attributes": 89,
+        "conditional_branch_sites": 2,
+        "css_class_occurrences": 97,
+        "css_classes_with_literal_consumer": 56,
+        "css_classes_without_literal_consumer": 17,
+        "css_selector_rules": 96,
+        "css_unique_class_names": 73,
+        "dynamic_expressions": 7,
+        "literal_token_instances": 90,
+        "matched_token_instances": 81,
+        "non_attribute_classname_identifiers": 0,
+        "non_literal_values": 0,
+        "reconciliation": {
+          "attributes_eq_form_sum": true,
+          "literal_tokens_eq_matched_plus_unmatched": true,
+          "token_instances_eq_kind_sum": true,
+          "unique_names_eq_matched_plus_unmatched": true
+        },
+        "template_glued_fragments": 6,
+        "token_instances_by_kind": {
+          "conditional_literal_branch": 1,
+          "string_literal": 83,
+          "template_static_token": 6
+        },
+        "unmatched_token_instances": 9,
+        "unmatched_unique_token_names": 8
+      },
+      "recomputed": {
+        "attributes_by_value_form": {
+          "arrow_function": 1,
+          "string_literal": 82,
+          "template_literal": 6
+        },
+        "classname_attributes": 89,
+        "css_class_occurrences": 97,
+        "css_rules": 96,
+        "css_unique_class_names": 73,
+        "literal_token_instances": 90,
+        "matched_token_instances": 81,
+        "token_instances_by_kind": {
+          "conditional_literal_branch": 1,
+          "string_literal": 83,
+          "template_static_token": 6
+        },
+        "unmatched_token_instances": 9,
+        "unmatched_unique_token_names": 8
+      },
+      "reconciled": true
+    }
+  },
+  "unmatched_counts": {
+    "b22_dangling_edges": 1,
+    "b22_package_bindings_without_c03_record": 2,
+    "b23_default_export_without_c03_record": 1,
+    "css_file_outside_b21_universe": 1,
+    "e12_declarations_not_exported": 2,
+    "e12_dynamic_facts": 1,
+    "e12_external_references": 21,
+    "e13_components_not_exported": 2,
+    "e14_external_package_use_calls": 1,
+    "e15_dynamic_facts": 3,
+    "e16_conditional_branch_sites": 2,
+    "e16_css_classes_without_literal_consumer": 17,
+    "e16_dynamic_expressions": 7,
+    "e16_template_glued_fragments": 6,
+    "e16_unmatched_literal_tokens": 9
+  }
+}

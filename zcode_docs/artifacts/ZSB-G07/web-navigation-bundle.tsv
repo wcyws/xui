@@ -1,0 +1,1234 @@
+section	module	identity	kind	counterparty	line	producers
+component	web/src/App.tsx	App	function	exported	32	ZSB-E13
+component	web/src/AppShell.tsx	AppShell	function	exported	26	ZSB-E13
+component	web/src/api/context.tsx	ApiProvider	function	exported	24	ZSB-E13
+component	web/src/components/Common.tsx	EmptyState	function	exported	14	ZSB-E13
+component	web/src/components/Common.tsx	PageHeader	function	exported	18	ZSB-E13
+component	web/src/components/Common.tsx	Pill	function	exported	38	ZSB-E13
+component	web/src/components/Common.tsx	Spinner	function	exported	5	ZSB-E13
+component	web/src/components/Errors.tsx	ErrorBlock	function	exported	36	ZSB-E13
+component	web/src/components/Errors.tsx	ErrorList	function	exported	62	ZSB-E13
+component	web/src/components/Logs.tsx	Logs	function	exported	22	ZSB-E13
+component	web/src/components/TaskCard.tsx	TaskCard	function	exported	32	ZSB-E13
+component	web/src/components/TaskPhases.tsx	PhaseRow	function	not-exported	16	ZSB-E13
+component	web/src/components/TaskPhases.tsx	TaskPhases	function	exported	44	ZSB-E13
+component	web/src/pages/DashboardPage.tsx	DashboardPage	function	exported	20	ZSB-E13
+component	web/src/pages/DashboardPage.tsx	StatCard	function	not-exported	11	ZSB-E13
+component	web/src/pages/NodesPage.tsx	NodesPage	function	exported	17	ZSB-E13
+component	web/src/pages/NotFoundPage.tsx	NotFoundPage	function	exported	8	ZSB-E13
+component	web/src/pages/PlaceholderPage.tsx	PlaceholderPage	function	exported	15	ZSB-E13
+component	web/src/pages/XrayPage.tsx	XrayPage	function	exported	20	ZSB-E13
+css-attribute	web/src/AppShell.tsx	arrow_function	attribute		38	ZSB-E16
+css-attribute	web/src/AppShell.tsx	string_literal	attribute		29	ZSB-E16
+css-attribute	web/src/AppShell.tsx	string_literal	attribute		30	ZSB-E16
+css-attribute	web/src/AppShell.tsx	string_literal	attribute		31	ZSB-E16
+css-attribute	web/src/AppShell.tsx	string_literal	attribute		32	ZSB-E16
+css-attribute	web/src/AppShell.tsx	string_literal	attribute		46	ZSB-E16
+css-attribute	web/src/AppShell.tsx	string_literal	attribute		47	ZSB-E16
+css-attribute	web/src/AppShell.tsx	string_literal	attribute		50	ZSB-E16
+css-attribute	web/src/components/Common.tsx	string_literal	attribute		15	ZSB-E16
+css-attribute	web/src/components/Common.tsx	string_literal	attribute		28	ZSB-E16
+css-attribute	web/src/components/Common.tsx	string_literal	attribute		30	ZSB-E16
+css-attribute	web/src/components/Common.tsx	string_literal	attribute		31	ZSB-E16
+css-attribute	web/src/components/Common.tsx	string_literal	attribute		33	ZSB-E16
+css-attribute	web/src/components/Common.tsx	string_literal	attribute		7	ZSB-E16
+css-attribute	web/src/components/Common.tsx	string_literal	attribute		8	ZSB-E16
+css-attribute	web/src/components/Common.tsx	template_literal	attribute		45	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		38	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		39	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		40	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		41	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		42	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		43	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		45	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		46	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		48	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		65	ZSB-E16
+css-attribute	web/src/components/Errors.tsx	string_literal	attribute		66	ZSB-E16
+css-attribute	web/src/components/Logs.tsx	string_literal	attribute		25	ZSB-E16
+css-attribute	web/src/components/Logs.tsx	string_literal	attribute		28	ZSB-E16
+css-attribute	web/src/components/Logs.tsx	string_literal	attribute		31	ZSB-E16
+css-attribute	web/src/components/Logs.tsx	string_literal	attribute		32	ZSB-E16
+css-attribute	web/src/components/Logs.tsx	string_literal	attribute		33	ZSB-E16
+css-attribute	web/src/components/Logs.tsx	string_literal	attribute		34	ZSB-E16
+css-attribute	web/src/components/Logs.tsx	template_literal	attribute		30	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		34	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		35	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		37	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		38	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		42	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		49	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		51	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		54	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		55	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		56	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	string_literal	attribute		57	ZSB-E16
+css-attribute	web/src/components/TaskCard.tsx	template_literal	attribute		53	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	string_literal	attribute		19	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	string_literal	attribute		20	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	string_literal	attribute		21	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	string_literal	attribute		22	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	string_literal	attribute		27	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	string_literal	attribute		29	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	string_literal	attribute		46	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	string_literal	attribute		49	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	string_literal	attribute		50	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	template_literal	attribute		18	ZSB-E16
+css-attribute	web/src/components/TaskPhases.tsx	template_literal	attribute		23	ZSB-E16
+css-attribute	web/src/pages/DashboardPage.tsx	string_literal	attribute		14	ZSB-E16
+css-attribute	web/src/pages/DashboardPage.tsx	string_literal	attribute		15	ZSB-E16
+css-attribute	web/src/pages/DashboardPage.tsx	string_literal	attribute		25	ZSB-E16
+css-attribute	web/src/pages/DashboardPage.tsx	string_literal	attribute		36	ZSB-E16
+css-attribute	web/src/pages/DashboardPage.tsx	string_literal	attribute		46	ZSB-E16
+css-attribute	web/src/pages/DashboardPage.tsx	string_literal	attribute		47	ZSB-E16
+css-attribute	web/src/pages/DashboardPage.tsx	string_literal	attribute		49	ZSB-E16
+css-attribute	web/src/pages/DashboardPage.tsx	string_literal	attribute		54	ZSB-E16
+css-attribute	web/src/pages/DashboardPage.tsx	template_literal	attribute		13	ZSB-E16
+css-attribute	web/src/pages/NodesPage.tsx	string_literal	attribute		21	ZSB-E16
+css-attribute	web/src/pages/NodesPage.tsx	string_literal	attribute		32	ZSB-E16
+css-attribute	web/src/pages/NodesPage.tsx	string_literal	attribute		52	ZSB-E16
+css-attribute	web/src/pages/NodesPage.tsx	string_literal	attribute		62	ZSB-E16
+css-attribute	web/src/pages/NotFoundPage.tsx	string_literal	attribute		10	ZSB-E16
+css-attribute	web/src/pages/PlaceholderPage.tsx	string_literal	attribute		17	ZSB-E16
+css-attribute	web/src/pages/PlaceholderPage.tsx	string_literal	attribute		19	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		100	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		113	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		124	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		139	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		140	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		144	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		29	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		34	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		47	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		48	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		54	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		58	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		76	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		77	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		83	ZSB-E16
+css-attribute	web/src/pages/XrayPage.tsx	string_literal	attribute		88	ZSB-E16
+css-class	web/src/styles.css	app	class	consumers=1	55	ZSB-E16
+css-class	web/src/styles.css	app__brand	class	consumers=1	73	ZSB-E16
+css-class	web/src/styles.css	app__main	class	consumers=1	107	ZSB-E16
+css-class	web/src/styles.css	app__nav	class	consumers=1	80	ZSB-E16
+css-class	web/src/styles.css	app__nav-link	class	consumers=0	87	ZSB-E16
+css-class	web/src/styles.css	app__nav-link--active	class	consumers=1	97	ZSB-E16
+css-class	web/src/styles.css	app__sidebar	class	consumers=1	61	ZSB-E16
+css-class	web/src/styles.css	app__sidebar-footer	class	consumers=1	103	ZSB-E16
+css-class	web/src/styles.css	config-table	class	consumers=2	219	ZSB-E16
+css-class	web/src/styles.css	empty-state	class	consumers=1	487	ZSB-E16
+css-class	web/src/styles.css	error-block	class	consumers=1	426	ZSB-E16
+css-class	web/src/styles.css	error-block__cause	class	consumers=1	443	ZSB-E16
+css-class	web/src/styles.css	error-block__detail	class	consumers=1	439	ZSB-E16
+css-class	web/src/styles.css	error-block__ref	class	consumers=1	446	ZSB-E16
+css-class	web/src/styles.css	error-block__title	class	consumers=1	435	ZSB-E16
+css-class	web/src/styles.css	error-block__underlying	class	consumers=1	451	ZSB-E16
+css-class	web/src/styles.css	error-list	class	consumers=1	458	ZSB-E16
+css-class	web/src/styles.css	kv	class	consumers=1	260	ZSB-E16
+css-class	web/src/styles.css	link-button	class	consumers=2	248	ZSB-E16
+css-class	web/src/styles.css	log	class	consumers=2	395	ZSB-E16
+css-class	web/src/styles.css	log--error	class	consumers=0	418	ZSB-E16
+css-class	web/src/styles.css	log--info	class	consumers=0	412	ZSB-E16
+css-class	web/src/styles.css	log--warn	class	consumers=0	415	ZSB-E16
+css-class	web/src/styles.css	log__level	class	consumers=2	409	ZSB-E16
+css-class	web/src/styles.css	log__seq	class	consumers=2	402	ZSB-E16
+css-class	web/src/styles.css	log__time	class	consumers=2	406	ZSB-E16
+css-class	web/src/styles.css	logs	class	consumers=2	383	ZSB-E16
+css-class	web/src/styles.css	mono	class	consumers=4	50	ZSB-E16
+css-class	web/src/styles.css	muted	class	consumers=5	46	ZSB-E16
+css-class	web/src/styles.css	node-table	class	consumers=1	218	ZSB-E16
+css-class	web/src/styles.css	page	class	consumers=5	114	ZSB-E16
+css-class	web/src/styles.css	page-header	class	consumers=1	119	ZSB-E16
+css-class	web/src/styles.css	page-header__subtitle	class	consumers=1	129	ZSB-E16
+css-class	web/src/styles.css	page-header__title	class	consumers=1	125	ZSB-E16
+css-class	web/src/styles.css	panel	class	consumers=4	135	ZSB-E16
+css-class	web/src/styles.css	panel__head	class	consumers=4	144	ZSB-E16
+css-class	web/src/styles.css	panel__link	class	consumers=1	158	ZSB-E16
+css-class	web/src/styles.css	phase	class	consumers=1	282	ZSB-E16
+css-class	web/src/styles.css	phase--failed	class	consumers=0	305	ZSB-E16
+css-class	web/src/styles.css	phase--running	class	consumers=0	300	ZSB-E16
+css-class	web/src/styles.css	phase--skipped	class	consumers=0	309	ZSB-E16
+css-class	web/src/styles.css	phase--succeeded	class	consumers=0	296	ZSB-E16
+css-class	web/src/styles.css	phase-list	class	consumers=1	274	ZSB-E16
+css-class	web/src/styles.css	phase__dot	class	consumers=1	288	ZSB-E16
+css-class	web/src/styles.css	phase__head	class	consumers=1	312	ZSB-E16
+css-class	web/src/styles.css	phase__label	class	consumers=1	317	ZSB-E16
+css-class	web/src/styles.css	phase__message	class	consumers=1	333	ZSB-E16
+css-class	web/src/styles.css	phase__status	class	consumers=1	320	ZSB-E16
+css-class	web/src/styles.css	phase__status--failed	class	consumers=0	324	ZSB-E16
+css-class	web/src/styles.css	phase__status--running	class	consumers=0	327	ZSB-E16
+css-class	web/src/styles.css	phase__status--succeeded	class	consumers=0	330	ZSB-E16
+css-class	web/src/styles.css	phase__times	class	consumers=1	337	ZSB-E16
+css-class	web/src/styles.css	pill	class	consumers=2	196	ZSB-E16
+css-class	web/src/styles.css	pill--bad	class	consumers=0	212	ZSB-E16
+css-class	web/src/styles.css	pill--good	class	consumers=0	204	ZSB-E16
+css-class	web/src/styles.css	pill--warn	class	consumers=0	208	ZSB-E16
+css-class	web/src/styles.css	spinner	class	consumers=1	468	ZSB-E16
+css-class	web/src/styles.css	spinner__dot	class	consumers=1	474	ZSB-E16
+css-class	web/src/styles.css	stat-card	class	consumers=1	168	ZSB-E16
+css-class	web/src/styles.css	stat-card--bad	class	consumers=0	191	ZSB-E16
+css-class	web/src/styles.css	stat-card--good	class	consumers=0	185	ZSB-E16
+css-class	web/src/styles.css	stat-card--warn	class	consumers=0	188	ZSB-E16
+css-class	web/src/styles.css	stat-card__label	class	consumers=1	178	ZSB-E16
+css-class	web/src/styles.css	stat-card__value	class	consumers=1	174	ZSB-E16
+css-class	web/src/styles.css	stat-grid	class	consumers=1	163	ZSB-E16
+css-class	web/src/styles.css	task-card	class	consumers=1	348	ZSB-E16
+css-class	web/src/styles.css	task-card__head	class	consumers=1	357	ZSB-E16
+css-class	web/src/styles.css	task-card__kind	class	consumers=1	363	ZSB-E16
+css-class	web/src/styles.css	task-card__logs	class	consumers=1	377	ZSB-E16
+css-class	web/src/styles.css	task-card__meta	class	consumers=1	370	ZSB-E16
+css-class	web/src/styles.css	task-card__target	class	consumers=1	366	ZSB-E16
+css-class	web/src/styles.css	task-grid	class	consumers=1	343	ZSB-E16
+css-class	web/src/styles.css	task-phases	class	consumers=1	271	ZSB-E16
+css-token	web/src/AppShell.tsx	app	matched		29	ZSB-E16
+css-token	web/src/AppShell.tsx	app__brand	matched		31	ZSB-E16
+css-token	web/src/AppShell.tsx	app__main	matched		50	ZSB-E16
+css-token	web/src/AppShell.tsx	app__nav	matched		32	ZSB-E16
+css-token	web/src/AppShell.tsx	app__nav-link--active	matched		39	ZSB-E16
+css-token	web/src/AppShell.tsx	app__sidebar	matched		30	ZSB-E16
+css-token	web/src/AppShell.tsx	app__sidebar-footer	matched		46	ZSB-E16
+css-token	web/src/AppShell.tsx	pill	matched		47	ZSB-E16
+css-token	web/src/AppShell.tsx	pill--neutral	unmatched		47	ZSB-E16
+css-token	web/src/components/Common.tsx	empty-state	matched		15	ZSB-E16
+css-token	web/src/components/Common.tsx	page-header	matched		28	ZSB-E16
+css-token	web/src/components/Common.tsx	page-header__actions	unmatched		33	ZSB-E16
+css-token	web/src/components/Common.tsx	page-header__subtitle	matched		31	ZSB-E16
+css-token	web/src/components/Common.tsx	page-header__title	matched		30	ZSB-E16
+css-token	web/src/components/Common.tsx	pill	matched		45	ZSB-E16
+css-token	web/src/components/Common.tsx	spinner	matched		7	ZSB-E16
+css-token	web/src/components/Common.tsx	spinner__dot	matched		8	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-block	matched		38	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-block__cause	matched		43	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-block__detail	matched		40	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-block__message	unmatched		45	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-block__phase	unmatched		41	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-block__ref	matched		46	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-block__sep	unmatched		42	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-block__title	matched		39	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-block__underlying	matched		48	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-list	matched		65	ZSB-E16
+css-token	web/src/components/Errors.tsx	error-list__title	unmatched		66	ZSB-E16
+css-token	web/src/components/Logs.tsx	log	matched		30	ZSB-E16
+css-token	web/src/components/Logs.tsx	log__level	matched		33	ZSB-E16
+css-token	web/src/components/Logs.tsx	log__message	unmatched		34	ZSB-E16
+css-token	web/src/components/Logs.tsx	log__seq	matched		31	ZSB-E16
+css-token	web/src/components/Logs.tsx	log__time	matched		32	ZSB-E16
+css-token	web/src/components/Logs.tsx	logs	matched		28	ZSB-E16
+css-token	web/src/components/Logs.tsx	muted	matched		25	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	log	matched		53	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	log__level	matched		56	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	log__message	unmatched		57	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	log__seq	matched		54	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	log__time	matched		55	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	logs	matched		51	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	task-card	matched		34	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	task-card__head	matched		35	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	task-card__kind	matched		37	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	task-card__logs	matched		49	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	task-card__meta	matched		42	ZSB-E16
+css-token	web/src/components/TaskCard.tsx	task-card__target	matched		38	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	muted	matched		46	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	phase	matched		18	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	phase-list	matched		50	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	phase__body	unmatched		20	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	phase__dot	matched		19	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	phase__head	matched		21	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	phase__label	matched		22	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	phase__message	matched		27	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	phase__status	matched		23	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	phase__times	matched		29	ZSB-E16
+css-token	web/src/components/TaskPhases.tsx	task-phases	matched		49	ZSB-E16
+css-token	web/src/pages/DashboardPage.tsx	page	matched		25	ZSB-E16
+css-token	web/src/pages/DashboardPage.tsx	panel	matched		46	ZSB-E16
+css-token	web/src/pages/DashboardPage.tsx	panel__head	matched		47	ZSB-E16
+css-token	web/src/pages/DashboardPage.tsx	panel__link	matched		49	ZSB-E16
+css-token	web/src/pages/DashboardPage.tsx	stat-card	matched		13	ZSB-E16
+css-token	web/src/pages/DashboardPage.tsx	stat-card__label	matched		15	ZSB-E16
+css-token	web/src/pages/DashboardPage.tsx	stat-card__value	matched		14	ZSB-E16
+css-token	web/src/pages/DashboardPage.tsx	stat-grid	matched		36	ZSB-E16
+css-token	web/src/pages/DashboardPage.tsx	task-grid	matched		54	ZSB-E16
+css-token	web/src/pages/NodesPage.tsx	link-button	matched		62	ZSB-E16
+css-token	web/src/pages/NodesPage.tsx	mono	matched		52	ZSB-E16
+css-token	web/src/pages/NodesPage.tsx	node-table	matched		32	ZSB-E16
+css-token	web/src/pages/NodesPage.tsx	page	matched		21	ZSB-E16
+css-token	web/src/pages/NotFoundPage.tsx	page	matched		10	ZSB-E16
+css-token	web/src/pages/PlaceholderPage.tsx	muted	matched		19	ZSB-E16
+css-token	web/src/pages/PlaceholderPage.tsx	page	matched		17	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	config-table	matched		113	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	config-table	matched		88	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	kv	matched		54	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	link-button	matched		34	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	mono	matched		100	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	mono	matched		124	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	mono	matched		58	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	muted	matched		144	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	muted	matched		83	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	page	matched		29	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	panel	matched		139	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	panel	matched		47	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	panel	matched		76	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	panel__head	matched		140	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	panel__head	matched		48	ZSB-E16
+css-token	web/src/pages/XrayPage.tsx	panel__head	matched		77	ZSB-E16
+dangling-import	web/src/main.tsx	./styles.css	import_side_effect	web/src/styles.css	3	ZSB-B22
+export-consumer	web/src/App.tsx	AppShell	value	web/src/AppShell.tsx::AppShell	7	ZSB-C03
+export-consumer	web/src/App.tsx	DashboardPage	value	web/src/pages/DashboardPage.tsx::DashboardPage	8	ZSB-C03
+export-consumer	web/src/App.tsx	NodesPage	value	web/src/pages/NodesPage.tsx::NodesPage	8	ZSB-C03
+export-consumer	web/src/App.tsx	NotFoundPage	value	web/src/pages/NotFoundPage.tsx::NotFoundPage	8	ZSB-C03
+export-consumer	web/src/App.tsx	PlaceholderPage	value	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	8	ZSB-C03
+export-consumer	web/src/App.tsx	XrayPage	value	web/src/pages/XrayPage.tsx::XrayPage	8	ZSB-C03
+export-consumer	web/src/AppShell.tsx	ApiProvider	value	web/src/api/context.tsx::ApiProvider	10	ZSB-C03
+export-consumer	web/src/api/ApiClient.ts	DashboardSummary	type	web/src/api/types.ts::DashboardSummary	18	ZSB-C03
+export-consumer	web/src/api/ApiClient.ts	NodeDetail	type	web/src/api/types.ts::NodeDetail	19	ZSB-C03
+export-consumer	web/src/api/ApiClient.ts	NodeSummary	type	web/src/api/types.ts::NodeSummary	20	ZSB-C03
+export-consumer	web/src/api/ApiClient.ts	Result	type	web/src/api/errors.ts::Result	16	ZSB-C03
+export-consumer	web/src/api/ApiClient.ts	Task	type	web/src/api/types.ts::Task	21	ZSB-C03
+export-consumer	web/src/api/ApiClient.ts	TaskLogEntry	type	web/src/api/types.ts::TaskLogEntry	22	ZSB-C03
+export-consumer	web/src/api/ApiClient.ts	XrayConfigSnapshot	type	web/src/api/types.ts::XrayConfigSnapshot	23	ZSB-C03
+export-consumer	web/src/api/context.tsx	ApiClient	type	web/src/api/ApiClient.ts::ApiClient	10	ZSB-C03
+export-consumer	web/src/api/context.tsx	mockApiClient	value	web/src/api/mockApiClient.ts::mockApiClient	11	ZSB-C03
+export-consumer	web/src/api/index.ts	ApiClient	reexport	web/src/api/ApiClient.ts::ApiClient	6	ZSB-C03
+export-consumer	web/src/api/index.ts	ApiError	reexport	web/src/api/errors.ts::ApiError	11	ZSB-C03
+export-consumer	web/src/api/index.ts	ApiErrorCause	reexport	web/src/api/errors.ts::ApiErrorCause	12	ZSB-C03
+export-consumer	web/src/api/index.ts	ApiErrorPhase	reexport	web/src/api/errors.ts::ApiErrorPhase	13	ZSB-C03
+export-consumer	web/src/api/index.ts	ApiProvider	reexport	web/src/api/context.tsx::ApiProvider	33	ZSB-C03
+export-consumer	web/src/api/index.ts	DashboardSummary	reexport	web/src/api/types.ts::DashboardSummary	18	ZSB-C03
+export-consumer	web/src/api/index.ts	InboundSummary	reexport	web/src/api/types.ts::InboundSummary	19	ZSB-C03
+export-consumer	web/src/api/index.ts	NodeDetail	reexport	web/src/api/types.ts::NodeDetail	20	ZSB-C03
+export-consumer	web/src/api/index.ts	NodeHealth	reexport	web/src/api/types.ts::NodeHealth	21	ZSB-C03
+export-consumer	web/src/api/index.ts	NodeSummary	reexport	web/src/api/types.ts::NodeSummary	22	ZSB-C03
+export-consumer	web/src/api/index.ts	OutboundSummary	reexport	web/src/api/types.ts::OutboundSummary	23	ZSB-C03
+export-consumer	web/src/api/index.ts	Result	reexport	web/src/api/errors.ts::Result	14	ZSB-C03
+export-consumer	web/src/api/index.ts	Task	reexport	web/src/api/types.ts::Task	24	ZSB-C03
+export-consumer	web/src/api/index.ts	TaskKind	reexport	web/src/api/types.ts::TaskKind	25	ZSB-C03
+export-consumer	web/src/api/index.ts	TaskLogEntry	reexport	web/src/api/types.ts::TaskLogEntry	26	ZSB-C03
+export-consumer	web/src/api/index.ts	TaskObserver	reexport	web/src/api/ApiClient.ts::TaskObserver	7	ZSB-C03
+export-consumer	web/src/api/index.ts	TaskPhase	reexport	web/src/api/types.ts::TaskPhase	27	ZSB-C03
+export-consumer	web/src/api/index.ts	TaskPhaseStatus	reexport	web/src/api/types.ts::TaskPhaseStatus	28	ZSB-C03
+export-consumer	web/src/api/index.ts	TaskState	reexport	web/src/api/types.ts::TaskState	29	ZSB-C03
+export-consumer	web/src/api/index.ts	XrayConfigSnapshot	reexport	web/src/api/types.ts::XrayConfigSnapshot	30	ZSB-C03
+export-consumer	web/src/api/index.ts	err	reexport	web/src/api/errors.ts::err	16	ZSB-C03
+export-consumer	web/src/api/index.ts	isErr	reexport	web/src/api/ApiClient.ts::isErr	9	ZSB-C03
+export-consumer	web/src/api/index.ts	isOk	reexport	web/src/api/ApiClient.ts::isOk	9	ZSB-C03
+export-consumer	web/src/api/index.ts	mockApiClient	reexport	web/src/api/mockApiClient.ts::mockApiClient	32	ZSB-C03
+export-consumer	web/src/api/index.ts	ok	reexport	web/src/api/errors.ts::ok	16	ZSB-C03
+export-consumer	web/src/api/index.ts	useApiClient	reexport	web/src/api/context.tsx::useApiClient	33	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	ApiClient	type	web/src/api/ApiClient.ts::ApiClient	17	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	ApiError	type	web/src/api/errors.ts::ApiError	18	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	DashboardSummary	type	web/src/api/types.ts::DashboardSummary	28	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	NodeDetail	type	web/src/api/types.ts::NodeDetail	29	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	NodeSummary	type	web/src/api/types.ts::NodeSummary	30	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	Result	type	web/src/api/errors.ts::Result	18	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	Task	type	web/src/api/types.ts::Task	31	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	TaskLogEntry	type	web/src/api/types.ts::TaskLogEntry	32	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	TaskObserver	type	web/src/api/ApiClient.ts::TaskObserver	17	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	XrayConfigSnapshot	type	web/src/api/types.ts::XrayConfigSnapshot	33	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	err	value	web/src/api/errors.ts::err	18	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	mockDashboardSummary	value	web/src/api/mockData.ts::mockDashboardSummary	20	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	mockNodeDetails	value	web/src/api/mockData.ts::mockNodeDetails	21	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	mockNodes	value	web/src/api/mockData.ts::mockNodes	22	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	mockRunningTask	value	web/src/api/mockData.ts::mockRunningTask	23	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	mockTasks	value	web/src/api/mockData.ts::mockTasks	24	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	mockXrayConfigs	value	web/src/api/mockData.ts::mockXrayConfigs	25	ZSB-C03
+export-consumer	web/src/api/mockApiClient.ts	ok	value	web/src/api/errors.ts::ok	18	ZSB-C03
+export-consumer	web/src/api/mockData.ts	DashboardSummary	type	web/src/api/types.ts::DashboardSummary	9	ZSB-C03
+export-consumer	web/src/api/mockData.ts	NodeDetail	type	web/src/api/types.ts::NodeDetail	10	ZSB-C03
+export-consumer	web/src/api/mockData.ts	NodeSummary	type	web/src/api/types.ts::NodeSummary	11	ZSB-C03
+export-consumer	web/src/api/mockData.ts	Task	type	web/src/api/types.ts::Task	12	ZSB-C03
+export-consumer	web/src/api/mockData.ts	TaskLogEntry	type	web/src/api/types.ts::TaskLogEntry	13	ZSB-C03
+export-consumer	web/src/api/mockData.ts	XrayConfigSnapshot	type	web/src/api/types.ts::XrayConfigSnapshot	14	ZSB-C03
+export-consumer	web/src/components/Errors.tsx	ApiError	type	web/src/api/errors.ts::ApiError	9	ZSB-C03
+export-consumer	web/src/components/Errors.tsx	ApiErrorCause	type	web/src/api/errors.ts::ApiErrorCause	9	ZSB-C03
+export-consumer	web/src/components/Errors.tsx	ApiErrorPhase	type	web/src/api/errors.ts::ApiErrorPhase	9	ZSB-C03
+export-consumer	web/src/components/Logs.tsx	TaskLogEntry	type	web/src/api/types.ts::TaskLogEntry	6	ZSB-C03
+export-consumer	web/src/components/TaskCard.tsx	Pill	value	web/src/components/Common.tsx::Pill	7	ZSB-C03
+export-consumer	web/src/components/TaskCard.tsx	Task	type	web/src/api/types.ts::Task	6	ZSB-C03
+export-consumer	web/src/components/TaskCard.tsx	TaskPhases	value	web/src/components/TaskPhases.tsx::TaskPhases	8	ZSB-C03
+export-consumer	web/src/components/TaskCard.tsx	TaskState	type	web/src/api/types.ts::TaskState	6	ZSB-C03
+export-consumer	web/src/components/TaskPhases.tsx	Task	type	web/src/api/types.ts::Task	6	ZSB-C03
+export-consumer	web/src/components/TaskPhases.tsx	TaskPhase	type	web/src/api/types.ts::TaskPhase	6	ZSB-C03
+export-consumer	web/src/components/TaskPhases.tsx	TaskPhaseStatus	type	web/src/api/types.ts::TaskPhaseStatus	6	ZSB-C03
+export-consumer	web/src/components/index.ts	EmptyState	reexport	web/src/components/Common.tsx::EmptyState	9	ZSB-C03
+export-consumer	web/src/components/index.ts	ErrorBlock	reexport	web/src/components/Errors.tsx::ErrorBlock	1	ZSB-C03
+export-consumer	web/src/components/index.ts	ErrorBlockProps	reexport	web/src/components/Errors.tsx::ErrorBlockProps	2	ZSB-C03
+export-consumer	web/src/components/index.ts	ErrorList	reexport	web/src/components/Errors.tsx::ErrorList	1	ZSB-C03
+export-consumer	web/src/components/index.ts	ErrorListProps	reexport	web/src/components/Errors.tsx::ErrorListProps	2	ZSB-C03
+export-consumer	web/src/components/index.ts	Logs	reexport	web/src/components/Logs.tsx::Logs	3	ZSB-C03
+export-consumer	web/src/components/index.ts	LogsProps	reexport	web/src/components/Logs.tsx::LogsProps	4	ZSB-C03
+export-consumer	web/src/components/index.ts	PageHeader	reexport	web/src/components/Common.tsx::PageHeader	9	ZSB-C03
+export-consumer	web/src/components/index.ts	Pill	reexport	web/src/components/Common.tsx::Pill	9	ZSB-C03
+export-consumer	web/src/components/index.ts	Spinner	reexport	web/src/components/Common.tsx::Spinner	9	ZSB-C03
+export-consumer	web/src/components/index.ts	TaskCard	reexport	web/src/components/TaskCard.tsx::TaskCard	7	ZSB-C03
+export-consumer	web/src/components/index.ts	TaskCardProps	reexport	web/src/components/TaskCard.tsx::TaskCardProps	8	ZSB-C03
+export-consumer	web/src/components/index.ts	TaskPhases	reexport	web/src/components/TaskPhases.tsx::TaskPhases	5	ZSB-C03
+export-consumer	web/src/components/index.ts	TaskPhasesProps	reexport	web/src/components/TaskPhases.tsx::TaskPhasesProps	6	ZSB-C03
+export-consumer	web/src/hooks/useApiData.ts	DashboardSummary	type	web/src/api/types.ts::DashboardSummary	8	ZSB-C03
+export-consumer	web/src/hooks/useApiData.ts	NodeDetail	type	web/src/api/types.ts::NodeDetail	9	ZSB-C03
+export-consumer	web/src/hooks/useApiData.ts	NodeSummary	type	web/src/api/types.ts::NodeSummary	10	ZSB-C03
+export-consumer	web/src/hooks/useApiData.ts	Task	type	web/src/api/types.ts::Task	11	ZSB-C03
+export-consumer	web/src/hooks/useApiData.ts	XrayConfigSnapshot	type	web/src/api/types.ts::XrayConfigSnapshot	12	ZSB-C03
+export-consumer	web/src/hooks/useApiData.ts	useApiClient	value	web/src/api/context.tsx::useApiClient	6	ZSB-C03
+export-consumer	web/src/hooks/useApiData.ts	useAsync	value	web/src/hooks/useAsync.ts::useAsync	14	ZSB-C03
+export-consumer	web/src/hooks/useAsync.ts	ApiClient	type	web/src/api/ApiClient.ts::ApiClient	8	ZSB-C03
+export-consumer	web/src/hooks/useAsync.ts	ApiError	type	web/src/api/errors.ts::ApiError	9	ZSB-C03
+export-consumer	web/src/hooks/useAsync.ts	Result	type	web/src/api/errors.ts::Result	9	ZSB-C03
+export-consumer	web/src/hooks/useWatchTask.ts	ApiError	type	web/src/api/errors.ts::ApiError	8	ZSB-C03
+export-consumer	web/src/hooks/useWatchTask.ts	Task	type	web/src/api/types.ts::Task	8	ZSB-C03
+export-consumer	web/src/hooks/useWatchTask.ts	useApiClient	value	web/src/api/context.tsx::useApiClient	7	ZSB-C03
+export-consumer	web/src/main.tsx	App	value	web/src/App.tsx::App	4	ZSB-C03
+export-consumer	web/src/pages/DashboardPage.tsx	ErrorBlock	value	web/src/components/Errors.tsx::ErrorBlock	9	ZSB-C03
+export-consumer	web/src/pages/DashboardPage.tsx	PageHeader	value	web/src/components/Common.tsx::PageHeader	9	ZSB-C03
+export-consumer	web/src/pages/DashboardPage.tsx	Spinner	value	web/src/components/Common.tsx::Spinner	9	ZSB-C03
+export-consumer	web/src/pages/DashboardPage.tsx	TaskCard	value	web/src/components/TaskCard.tsx::TaskCard	9	ZSB-C03
+export-consumer	web/src/pages/DashboardPage.tsx	useDashboardSummary	value	web/src/hooks/useApiData.ts::useDashboardSummary	8	ZSB-C03
+export-consumer	web/src/pages/DashboardPage.tsx	useTasks	value	web/src/hooks/useApiData.ts::useTasks	8	ZSB-C03
+export-consumer	web/src/pages/NodesPage.tsx	EmptyState	value	web/src/components/Common.tsx::EmptyState	9	ZSB-C03
+export-consumer	web/src/pages/NodesPage.tsx	ErrorBlock	value	web/src/components/Errors.tsx::ErrorBlock	9	ZSB-C03
+export-consumer	web/src/pages/NodesPage.tsx	NodeHealth	type	web/src/api/types.ts::NodeHealth	8	ZSB-C03
+export-consumer	web/src/pages/NodesPage.tsx	PageHeader	value	web/src/components/Common.tsx::PageHeader	9	ZSB-C03
+export-consumer	web/src/pages/NodesPage.tsx	Pill	value	web/src/components/Common.tsx::Pill	9	ZSB-C03
+export-consumer	web/src/pages/NodesPage.tsx	Spinner	value	web/src/components/Common.tsx::Spinner	9	ZSB-C03
+export-consumer	web/src/pages/NodesPage.tsx	useNodes	value	web/src/hooks/useApiData.ts::useNodes	7	ZSB-C03
+export-consumer	web/src/pages/NotFoundPage.tsx	PageHeader	value	web/src/components/Common.tsx::PageHeader	6	ZSB-C03
+export-consumer	web/src/pages/PlaceholderPage.tsx	PageHeader	value	web/src/components/Common.tsx::PageHeader	7	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	EmptyState	value	web/src/components/Common.tsx::EmptyState	14	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	ErrorBlock	value	web/src/components/Errors.tsx::ErrorBlock	14	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	Logs	value	web/src/components/Logs.tsx::Logs	14	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	PageHeader	value	web/src/components/Common.tsx::PageHeader	14	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	Pill	value	web/src/components/Common.tsx::Pill	14	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	Spinner	value	web/src/components/Common.tsx::Spinner	14	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	TaskPhases	value	web/src/components/TaskPhases.tsx::TaskPhases	14	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	useNode	value	web/src/hooks/useApiData.ts::useNode	11	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	useTasks	value	web/src/hooks/useApiData.ts::useTasks	13	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	useWatchTask	value	web/src/hooks/useWatchTask.ts::useWatchTask	12	ZSB-C03
+export-consumer	web/src/pages/XrayPage.tsx	useXrayConfig	value	web/src/hooks/useApiData.ts::useXrayConfig	11	ZSB-C03
+export-consumer	web/src/pages/index.ts	DashboardPage	reexport	web/src/pages/DashboardPage.tsx::DashboardPage	1	ZSB-C03
+export-consumer	web/src/pages/index.ts	NodesPage	reexport	web/src/pages/NodesPage.tsx::NodesPage	2	ZSB-C03
+export-consumer	web/src/pages/index.ts	NotFoundPage	reexport	web/src/pages/NotFoundPage.tsx::NotFoundPage	4	ZSB-C03
+export-consumer	web/src/pages/index.ts	PlaceholderPage	reexport	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	5	ZSB-C03
+export-consumer	web/src/pages/index.ts	PlaceholderPageProps	reexport	web/src/pages/PlaceholderPage.tsx::PlaceholderPageProps	6	ZSB-C03
+export-consumer	web/src/pages/index.ts	XrayPage	reexport	web/src/pages/XrayPage.tsx::XrayPage	3	ZSB-C03
+export-default	web/vite.config.ts	defineConfig	default	unmatched-c03	5	ZSB-B23
+export-local	web/src/App.tsx	App	function	web/src/App.tsx::App	32	ZSB-B23+ZSB-C03
+export-local	web/src/AppShell.tsx	AppShell	function	web/src/AppShell.tsx::AppShell	26	ZSB-B23+ZSB-C03
+export-local	web/src/api/ApiClient.ts	ApiClient	interface	web/src/api/ApiClient.ts::ApiClient	34	ZSB-B23+ZSB-C03
+export-local	web/src/api/ApiClient.ts	TaskObserver	interface	web/src/api/ApiClient.ts::TaskObserver	27	ZSB-B23+ZSB-C03
+export-local	web/src/api/ApiClient.ts	isErr	const	web/src/api/ApiClient.ts::isErr	57	ZSB-B23+ZSB-C03
+export-local	web/src/api/ApiClient.ts	isOk	const	web/src/api/ApiClient.ts::isOk	56	ZSB-B23+ZSB-C03
+export-local	web/src/api/context.tsx	ApiProvider	function	web/src/api/context.tsx::ApiProvider	24	ZSB-B23+ZSB-C03
+export-local	web/src/api/context.tsx	ApiProviderProps	interface	web/src/api/context.tsx::ApiProviderProps	15	ZSB-B23+ZSB-C03
+export-local	web/src/api/context.tsx	useApiClient	function	web/src/api/context.tsx::useApiClient	29	ZSB-B23+ZSB-C03
+export-local	web/src/api/errors.ts	ApiError	interface	web/src/api/errors.ts::ApiError	29	ZSB-B23+ZSB-C03
+export-local	web/src/api/errors.ts	ApiErrorCause	type_alias	web/src/api/errors.ts::ApiErrorCause	19	ZSB-B23+ZSB-C03
+export-local	web/src/api/errors.ts	ApiErrorPhase	type_alias	web/src/api/errors.ts::ApiErrorPhase	11	ZSB-B23+ZSB-C03
+export-local	web/src/api/errors.ts	Result	type_alias	web/src/api/errors.ts::Result	41	ZSB-B23+ZSB-C03
+export-local	web/src/api/errors.ts	err	const	web/src/api/errors.ts::err	48	ZSB-B23+ZSB-C03
+export-local	web/src/api/errors.ts	ok	const	web/src/api/errors.ts::ok	46	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockApiClient.ts	mockApiClient	const	web/src/api/mockApiClient.ts::mockApiClient	273	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockData.ts	MOCK_NOW	const	web/src/api/mockData.ts::MOCK_NOW	18	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockData.ts	mockDashboardSummary	const	web/src/api/mockData.ts::mockDashboardSummary	243	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockData.ts	mockFailedTask	const	web/src/api/mockData.ts::mockFailedTask	206	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockData.ts	mockNodeDetails	const	web/src/api/mockData.ts::mockNodeDetails	59	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockData.ts	mockNodes	const	web/src/api/mockData.ts::mockNodes	20	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockData.ts	mockRunningTask	const	web/src/api/mockData.ts::mockRunningTask	129	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockData.ts	mockSucceededTask	const	web/src/api/mockData.ts::mockSucceededTask	164	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockData.ts	mockTasks	const	web/src/api/mockData.ts::mockTasks	241	ZSB-B23+ZSB-C03
+export-local	web/src/api/mockData.ts	mockXrayConfigs	const	web/src/api/mockData.ts::mockXrayConfigs	77	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	DashboardSummary	interface	web/src/api/types.ts::DashboardSummary	134	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	InboundSummary	interface	web/src/api/types.ts::InboundSummary	98	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	NodeDetail	interface	web/src/api/types.ts::NodeDetail	91	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	NodeHealth	type_alias	web/src/api/types.ts::NodeHealth	71	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	NodeSummary	interface	web/src/api/types.ts::NodeSummary	73	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	OutboundSummary	interface	web/src/api/types.ts::OutboundSummary	109	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	Task	interface	web/src/api/types.ts::Task	56	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	TaskKind	type_alias	web/src/api/types.ts::TaskKind	37	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	TaskLogEntry	interface	web/src/api/types.ts::TaskLogEntry	47	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	TaskPhase	interface	web/src/api/types.ts::TaskPhase	22	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	TaskPhaseStatus	type_alias	web/src/api/types.ts::TaskPhaseStatus	15	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	TaskState	type_alias	web/src/api/types.ts::TaskState	45	ZSB-B23+ZSB-C03
+export-local	web/src/api/types.ts	XrayConfigSnapshot	interface	web/src/api/types.ts::XrayConfigSnapshot	120	ZSB-B23+ZSB-C03
+export-local	web/src/components/Common.tsx	EmptyState	function	web/src/components/Common.tsx::EmptyState	14	ZSB-B23+ZSB-C03
+export-local	web/src/components/Common.tsx	PageHeader	function	web/src/components/Common.tsx::PageHeader	18	ZSB-B23+ZSB-C03
+export-local	web/src/components/Common.tsx	Pill	function	web/src/components/Common.tsx::Pill	38	ZSB-B23+ZSB-C03
+export-local	web/src/components/Common.tsx	Spinner	function	web/src/components/Common.tsx::Spinner	5	ZSB-B23+ZSB-C03
+export-local	web/src/components/Errors.tsx	ErrorBlock	function	web/src/components/Errors.tsx::ErrorBlock	36	ZSB-B23+ZSB-C03
+export-local	web/src/components/Errors.tsx	ErrorBlockProps	interface	web/src/components/Errors.tsx::ErrorBlockProps	30	ZSB-B23+ZSB-C03
+export-local	web/src/components/Errors.tsx	ErrorList	function	web/src/components/Errors.tsx::ErrorList	62	ZSB-B23+ZSB-C03
+export-local	web/src/components/Errors.tsx	ErrorListProps	interface	web/src/components/Errors.tsx::ErrorListProps	57	ZSB-B23+ZSB-C03
+export-local	web/src/components/Logs.tsx	Logs	function	web/src/components/Logs.tsx::Logs	22	ZSB-B23+ZSB-C03
+export-local	web/src/components/Logs.tsx	LogsProps	interface	web/src/components/Logs.tsx::LogsProps	15	ZSB-B23+ZSB-C03
+export-local	web/src/components/TaskCard.tsx	TaskCard	function	web/src/components/TaskCard.tsx::TaskCard	32	ZSB-B23+ZSB-C03
+export-local	web/src/components/TaskCard.tsx	TaskCardProps	interface	web/src/components/TaskCard.tsx::TaskCardProps	26	ZSB-B23+ZSB-C03
+export-local	web/src/components/TaskPhases.tsx	TaskPhases	function	web/src/components/TaskPhases.tsx::TaskPhases	44	ZSB-B23+ZSB-C03
+export-local	web/src/components/TaskPhases.tsx	TaskPhasesProps	interface	web/src/components/TaskPhases.tsx::TaskPhasesProps	40	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useApiData.ts	useDashboardSummary	function	web/src/hooks/useApiData.ts::useDashboardSummary	16	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useApiData.ts	useNode	function	web/src/hooks/useApiData.ts::useNode	26	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useApiData.ts	useNodes	function	web/src/hooks/useApiData.ts::useNodes	21	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useApiData.ts	useTasks	function	web/src/hooks/useApiData.ts::useTasks	52	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useApiData.ts	useXrayConfig	function	web/src/hooks/useApiData.ts::useXrayConfig	40	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useAsync.ts	AsyncFetcher	type_alias	web/src/hooks/useAsync.ts::AsyncFetcher	17	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useAsync.ts	AsyncState	interface	web/src/hooks/useAsync.ts::AsyncState	11	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useAsync.ts	useAsync	function	web/src/hooks/useAsync.ts::useAsync	24	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useWatchTask.ts	WatchTaskState	interface	web/src/hooks/useWatchTask.ts::WatchTaskState	10	ZSB-B23+ZSB-C03
+export-local	web/src/hooks/useWatchTask.ts	useWatchTask	function	web/src/hooks/useWatchTask.ts::useWatchTask	16	ZSB-B23+ZSB-C03
+export-local	web/src/pages/DashboardPage.tsx	DashboardPage	function	web/src/pages/DashboardPage.tsx::DashboardPage	20	ZSB-B23+ZSB-C03
+export-local	web/src/pages/NodesPage.tsx	NodesPage	function	web/src/pages/NodesPage.tsx::NodesPage	17	ZSB-B23+ZSB-C03
+export-local	web/src/pages/NotFoundPage.tsx	NotFoundPage	function	web/src/pages/NotFoundPage.tsx::NotFoundPage	8	ZSB-B23+ZSB-C03
+export-local	web/src/pages/PlaceholderPage.tsx	PlaceholderPage	function	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	15	ZSB-B23+ZSB-C03
+export-local	web/src/pages/PlaceholderPage.tsx	PlaceholderPageProps	interface	web/src/pages/PlaceholderPage.tsx::PlaceholderPageProps	9	ZSB-B23+ZSB-C03
+export-local	web/src/pages/XrayPage.tsx	XrayPage	function	web/src/pages/XrayPage.tsx::XrayPage	20	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	ApiClient	reexport_type	web/src/api/ApiClient.ts::ApiClient	6	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	ApiError	reexport_type	web/src/api/errors.ts::ApiError	11	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	ApiErrorCause	reexport_type	web/src/api/errors.ts::ApiErrorCause	12	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	ApiErrorPhase	reexport_type	web/src/api/errors.ts::ApiErrorPhase	13	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	ApiProvider	reexport_value	web/src/api/context.tsx::ApiProvider	33	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	DashboardSummary	reexport_type	web/src/api/types.ts::DashboardSummary	18	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	InboundSummary	reexport_type	web/src/api/types.ts::InboundSummary	19	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	NodeDetail	reexport_type	web/src/api/types.ts::NodeDetail	20	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	NodeHealth	reexport_type	web/src/api/types.ts::NodeHealth	21	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	NodeSummary	reexport_type	web/src/api/types.ts::NodeSummary	22	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	OutboundSummary	reexport_type	web/src/api/types.ts::OutboundSummary	23	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	Result	reexport_type	web/src/api/errors.ts::Result	14	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	Task	reexport_type	web/src/api/types.ts::Task	24	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	TaskKind	reexport_type	web/src/api/types.ts::TaskKind	25	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	TaskLogEntry	reexport_type	web/src/api/types.ts::TaskLogEntry	26	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	TaskObserver	reexport_type	web/src/api/ApiClient.ts::TaskObserver	7	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	TaskPhase	reexport_type	web/src/api/types.ts::TaskPhase	27	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	TaskPhaseStatus	reexport_type	web/src/api/types.ts::TaskPhaseStatus	28	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	TaskState	reexport_type	web/src/api/types.ts::TaskState	29	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	XrayConfigSnapshot	reexport_type	web/src/api/types.ts::XrayConfigSnapshot	30	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	err	reexport_value	web/src/api/errors.ts::err	16	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	isErr	reexport_value	web/src/api/ApiClient.ts::isErr	9	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	isOk	reexport_value	web/src/api/ApiClient.ts::isOk	9	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	mockApiClient	reexport_value	web/src/api/mockApiClient.ts::mockApiClient	32	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	ok	reexport_value	web/src/api/errors.ts::ok	16	ZSB-B23+ZSB-C03
+export-reexport	web/src/api/index.ts	useApiClient	reexport_value	web/src/api/context.tsx::useApiClient	33	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	EmptyState	reexport_value	web/src/components/Common.tsx::EmptyState	9	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	ErrorBlock	reexport_value	web/src/components/Errors.tsx::ErrorBlock	1	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	ErrorBlockProps	reexport_type	web/src/components/Errors.tsx::ErrorBlockProps	2	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	ErrorList	reexport_value	web/src/components/Errors.tsx::ErrorList	1	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	ErrorListProps	reexport_type	web/src/components/Errors.tsx::ErrorListProps	2	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	Logs	reexport_value	web/src/components/Logs.tsx::Logs	3	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	LogsProps	reexport_type	web/src/components/Logs.tsx::LogsProps	4	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	PageHeader	reexport_value	web/src/components/Common.tsx::PageHeader	9	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	Pill	reexport_value	web/src/components/Common.tsx::Pill	9	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	Spinner	reexport_value	web/src/components/Common.tsx::Spinner	9	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	TaskCard	reexport_value	web/src/components/TaskCard.tsx::TaskCard	7	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	TaskCardProps	reexport_type	web/src/components/TaskCard.tsx::TaskCardProps	8	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	TaskPhases	reexport_value	web/src/components/TaskPhases.tsx::TaskPhases	5	ZSB-B23+ZSB-C03
+export-reexport	web/src/components/index.ts	TaskPhasesProps	reexport_type	web/src/components/TaskPhases.tsx::TaskPhasesProps	6	ZSB-B23+ZSB-C03
+export-reexport	web/src/pages/index.ts	DashboardPage	reexport_value	web/src/pages/DashboardPage.tsx::DashboardPage	1	ZSB-B23+ZSB-C03
+export-reexport	web/src/pages/index.ts	NodesPage	reexport_value	web/src/pages/NodesPage.tsx::NodesPage	2	ZSB-B23+ZSB-C03
+export-reexport	web/src/pages/index.ts	NotFoundPage	reexport_value	web/src/pages/NotFoundPage.tsx::NotFoundPage	4	ZSB-B23+ZSB-C03
+export-reexport	web/src/pages/index.ts	PlaceholderPage	reexport_value	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	5	ZSB-B23+ZSB-C03
+export-reexport	web/src/pages/index.ts	PlaceholderPageProps	reexport_type	web/src/pages/PlaceholderPage.tsx::PlaceholderPageProps	6	ZSB-B23+ZSB-C03
+export-reexport	web/src/pages/index.ts	XrayPage	reexport_value	web/src/pages/XrayPage.tsx::XrayPage	3	ZSB-B23+ZSB-C03
+external-import	web/src/App.tsx	react-router-dom	import_named	RouterProvider,createBrowserRouter	6	ZSB-B22
+external-import	web/src/AppShell.tsx	react-router-dom	import_named	NavLink,Outlet	9	ZSB-B22
+external-import	web/src/api/context.tsx	react	import_named	ReactNode,createContext,useContext,useMemo	9	ZSB-B22
+external-import	web/src/hooks/useAsync.ts	react	import_named	DependencyList,useEffect,useState	7	ZSB-B22
+external-import	web/src/hooks/useWatchTask.ts	react	import_named	useEffect,useState	6	ZSB-B22
+external-import	web/src/main.tsx	react	import_named	StrictMode	1	ZSB-B22
+external-import	web/src/main.tsx	react-dom/client	import_named	createRoot	2	ZSB-B22
+external-import	web/src/pages/DashboardPage.tsx	react-router-dom	import_named	Link	7	ZSB-B22
+external-import	web/src/pages/NodesPage.tsx	react-router-dom	import_named	Link	6	ZSB-B22
+external-import	web/src/pages/NotFoundPage.tsx	react-router-dom	import_named	Link	5	ZSB-B22
+external-import	web/src/pages/XrayPage.tsx	react-router-dom	import_named	Link,useParams	10	ZSB-B22
+external-import	web/vite.config.ts	@vitejs/plugin-react	import_default	react	2	ZSB-B22
+external-import	web/vite.config.ts	vite	import_named	defineConfig	1	ZSB-B22
+external-import-c03	web/src/App.tsx	react-router-dom	named	RouterProvider	6	ZSB-C03
+external-import-c03	web/src/App.tsx	react-router-dom	named	createBrowserRouter	6	ZSB-C03
+external-import-c03	web/src/AppShell.tsx	react-router-dom	named	NavLink	9	ZSB-C03
+external-import-c03	web/src/AppShell.tsx	react-router-dom	named	Outlet	9	ZSB-C03
+external-import-c03	web/src/api/context.tsx	react	named	ReactNode	9	ZSB-C03
+external-import-c03	web/src/api/context.tsx	react	named	createContext	9	ZSB-C03
+external-import-c03	web/src/api/context.tsx	react	named	useContext	9	ZSB-C03
+external-import-c03	web/src/api/context.tsx	react	named	useMemo	9	ZSB-C03
+external-import-c03	web/src/hooks/useAsync.ts	react	named	DependencyList	7	ZSB-C03
+external-import-c03	web/src/hooks/useAsync.ts	react	named	useEffect	7	ZSB-C03
+external-import-c03	web/src/hooks/useAsync.ts	react	named	useState	7	ZSB-C03
+external-import-c03	web/src/hooks/useWatchTask.ts	react	named	useEffect	6	ZSB-C03
+external-import-c03	web/src/hooks/useWatchTask.ts	react	named	useState	6	ZSB-C03
+external-import-c03	web/src/main.tsx	react	named	StrictMode	1	ZSB-C03
+external-import-c03	web/src/main.tsx	react-dom/client	named	createRoot	2	ZSB-C03
+external-import-c03	web/src/pages/DashboardPage.tsx	react-router-dom	named	Link	7	ZSB-C03
+external-import-c03	web/src/pages/NodesPage.tsx	react-router-dom	named	Link	6	ZSB-C03
+external-import-c03	web/src/pages/NotFoundPage.tsx	react-router-dom	named	Link	5	ZSB-C03
+external-import-c03	web/src/pages/XrayPage.tsx	react-router-dom	named	Link	10	ZSB-C03
+external-import-c03	web/src/pages/XrayPage.tsx	react-router-dom	named	useParams	10	ZSB-C03
+hook-call	web/src/api/context.tsx	useContext	react_builtin		30	ZSB-E14
+hook-call	web/src/api/context.tsx	useMemo	react_builtin		25	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useApiClient	local_custom	web/src/api/context.tsx::useApiClient	17	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useApiClient	local_custom	web/src/api/context.tsx::useApiClient	22	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useApiClient	local_custom	web/src/api/context.tsx::useApiClient	27	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useApiClient	local_custom	web/src/api/context.tsx::useApiClient	41	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useApiClient	local_custom	web/src/api/context.tsx::useApiClient	53	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useAsync	local_custom	web/src/hooks/useAsync.ts::useAsync	18	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useAsync	local_custom	web/src/hooks/useAsync.ts::useAsync	23	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useAsync	local_custom	web/src/hooks/useAsync.ts::useAsync	28	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useAsync	local_custom	web/src/hooks/useAsync.ts::useAsync	42	ZSB-E14
+hook-call	web/src/hooks/useApiData.ts	useAsync	local_custom	web/src/hooks/useAsync.ts::useAsync	54	ZSB-E14
+hook-call	web/src/hooks/useAsync.ts	useEffect	react_builtin		36	ZSB-E14
+hook-call	web/src/hooks/useAsync.ts	useState	react_builtin		29	ZSB-E14
+hook-call	web/src/hooks/useWatchTask.ts	useApiClient	local_custom	web/src/api/context.tsx::useApiClient	17	ZSB-E14
+hook-call	web/src/hooks/useWatchTask.ts	useEffect	react_builtin		24	ZSB-E14
+hook-call	web/src/hooks/useWatchTask.ts	useState	react_builtin		18	ZSB-E14
+hook-call	web/src/pages/DashboardPage.tsx	useDashboardSummary	local_custom	web/src/hooks/useApiData.ts::useDashboardSummary	21	ZSB-E14
+hook-call	web/src/pages/DashboardPage.tsx	useTasks	local_custom	web/src/hooks/useApiData.ts::useTasks	22	ZSB-E14
+hook-call	web/src/pages/NodesPage.tsx	useNodes	local_custom	web/src/hooks/useApiData.ts::useNodes	18	ZSB-E14
+hook-call	web/src/pages/XrayPage.tsx	useNode	local_custom	web/src/hooks/useApiData.ts::useNode	22	ZSB-E14
+hook-call	web/src/pages/XrayPage.tsx	useParams	external_package		21	ZSB-E14
+hook-call	web/src/pages/XrayPage.tsx	useTasks	local_custom	web/src/hooks/useApiData.ts::useTasks	24	ZSB-E14
+hook-call	web/src/pages/XrayPage.tsx	useWatchTask	local_custom	web/src/hooks/useWatchTask.ts::useWatchTask	26	ZSB-E14
+hook-call	web/src/pages/XrayPage.tsx	useXrayConfig	local_custom	web/src/hooks/useApiData.ts::useXrayConfig	23	ZSB-E14
+hook-definition	web/src/api/context.tsx	useApiClient	function	exported	29	ZSB-E14
+hook-definition	web/src/hooks/useApiData.ts	useDashboardSummary	function	exported	16	ZSB-E14
+hook-definition	web/src/hooks/useApiData.ts	useNode	function	exported	26	ZSB-E14
+hook-definition	web/src/hooks/useApiData.ts	useNodes	function	exported	21	ZSB-E14
+hook-definition	web/src/hooks/useApiData.ts	useTasks	function	exported	52	ZSB-E14
+hook-definition	web/src/hooks/useApiData.ts	useXrayConfig	function	exported	40	ZSB-E14
+hook-definition	web/src/hooks/useAsync.ts	useAsync	function	exported	24	ZSB-E14
+hook-definition	web/src/hooks/useWatchTask.ts	useWatchTask	function	exported	16	ZSB-E14
+import-binding	web/src/App.tsx	AppShell	named	web/src/AppShell.tsx::AppShell	7	ZSB-B22+ZSB-C03
+import-binding	web/src/App.tsx	DashboardPage	named	web/src/pages/DashboardPage.tsx::DashboardPage	8	ZSB-B22+ZSB-C03
+import-binding	web/src/App.tsx	NodesPage	named	web/src/pages/NodesPage.tsx::NodesPage	8	ZSB-B22+ZSB-C03
+import-binding	web/src/App.tsx	NotFoundPage	named	web/src/pages/NotFoundPage.tsx::NotFoundPage	8	ZSB-B22+ZSB-C03
+import-binding	web/src/App.tsx	PlaceholderPage	named	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	8	ZSB-B22+ZSB-C03
+import-binding	web/src/App.tsx	XrayPage	named	web/src/pages/XrayPage.tsx::XrayPage	8	ZSB-B22+ZSB-C03
+import-binding	web/src/AppShell.tsx	ApiProvider	named	web/src/api/context.tsx::ApiProvider	10	ZSB-B22+ZSB-C03
+import-binding	web/src/api/ApiClient.ts	DashboardSummary	named	web/src/api/types.ts::DashboardSummary	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/ApiClient.ts	NodeDetail	named	web/src/api/types.ts::NodeDetail	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/ApiClient.ts	NodeSummary	named	web/src/api/types.ts::NodeSummary	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/ApiClient.ts	Result	named	web/src/api/errors.ts::Result	16	ZSB-B22+ZSB-C03
+import-binding	web/src/api/ApiClient.ts	Task	named	web/src/api/types.ts::Task	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/ApiClient.ts	TaskLogEntry	named	web/src/api/types.ts::TaskLogEntry	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/ApiClient.ts	XrayConfigSnapshot	named	web/src/api/types.ts::XrayConfigSnapshot	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/context.tsx	ApiClient	named	web/src/api/ApiClient.ts::ApiClient	10	ZSB-B22+ZSB-C03
+import-binding	web/src/api/context.tsx	mockApiClient	named	web/src/api/mockApiClient.ts::mockApiClient	11	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	ApiClient	named	web/src/api/ApiClient.ts::ApiClient	5	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	ApiError	named	web/src/api/errors.ts::ApiError	10	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	ApiErrorCause	named	web/src/api/errors.ts::ApiErrorCause	10	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	ApiErrorPhase	named	web/src/api/errors.ts::ApiErrorPhase	10	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	ApiProvider	named	web/src/api/context.tsx::ApiProvider	33	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	DashboardSummary	named	web/src/api/types.ts::DashboardSummary	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	InboundSummary	named	web/src/api/types.ts::InboundSummary	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	NodeDetail	named	web/src/api/types.ts::NodeDetail	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	NodeHealth	named	web/src/api/types.ts::NodeHealth	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	NodeSummary	named	web/src/api/types.ts::NodeSummary	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	OutboundSummary	named	web/src/api/types.ts::OutboundSummary	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	Result	named	web/src/api/errors.ts::Result	10	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	Task	named	web/src/api/types.ts::Task	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	TaskKind	named	web/src/api/types.ts::TaskKind	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	TaskLogEntry	named	web/src/api/types.ts::TaskLogEntry	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	TaskObserver	named	web/src/api/ApiClient.ts::TaskObserver	5	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	TaskPhase	named	web/src/api/types.ts::TaskPhase	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	TaskPhaseStatus	named	web/src/api/types.ts::TaskPhaseStatus	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	TaskState	named	web/src/api/types.ts::TaskState	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	XrayConfigSnapshot	named	web/src/api/types.ts::XrayConfigSnapshot	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	err	named	web/src/api/errors.ts::err	16	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	isErr	named	web/src/api/ApiClient.ts::isErr	9	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	isOk	named	web/src/api/ApiClient.ts::isOk	9	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	mockApiClient	named	web/src/api/mockApiClient.ts::mockApiClient	32	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	ok	named	web/src/api/errors.ts::ok	16	ZSB-B22+ZSB-C03
+import-binding	web/src/api/index.ts	useApiClient	named	web/src/api/context.tsx::useApiClient	33	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	ApiClient	named	web/src/api/ApiClient.ts::ApiClient	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	ApiError	named	web/src/api/errors.ts::ApiError	18	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	DashboardSummary	named	web/src/api/types.ts::DashboardSummary	27	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	NodeDetail	named	web/src/api/types.ts::NodeDetail	27	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	NodeSummary	named	web/src/api/types.ts::NodeSummary	27	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	Result	named	web/src/api/errors.ts::Result	18	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	Task	named	web/src/api/types.ts::Task	27	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	TaskLogEntry	named	web/src/api/types.ts::TaskLogEntry	27	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	TaskObserver	named	web/src/api/ApiClient.ts::TaskObserver	17	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	XrayConfigSnapshot	named	web/src/api/types.ts::XrayConfigSnapshot	27	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	err	named	web/src/api/errors.ts::err	18	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	mockDashboardSummary	named	web/src/api/mockData.ts::mockDashboardSummary	19	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	mockNodeDetails	named	web/src/api/mockData.ts::mockNodeDetails	19	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	mockNodes	named	web/src/api/mockData.ts::mockNodes	19	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	mockRunningTask	named	web/src/api/mockData.ts::mockRunningTask	19	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	mockTasks	named	web/src/api/mockData.ts::mockTasks	19	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	mockXrayConfigs	named	web/src/api/mockData.ts::mockXrayConfigs	19	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockApiClient.ts	ok	named	web/src/api/errors.ts::ok	18	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockData.ts	DashboardSummary	named	web/src/api/types.ts::DashboardSummary	8	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockData.ts	NodeDetail	named	web/src/api/types.ts::NodeDetail	8	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockData.ts	NodeSummary	named	web/src/api/types.ts::NodeSummary	8	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockData.ts	Task	named	web/src/api/types.ts::Task	8	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockData.ts	TaskLogEntry	named	web/src/api/types.ts::TaskLogEntry	8	ZSB-B22+ZSB-C03
+import-binding	web/src/api/mockData.ts	XrayConfigSnapshot	named	web/src/api/types.ts::XrayConfigSnapshot	8	ZSB-B22+ZSB-C03
+import-binding	web/src/components/Errors.tsx	ApiError	named	web/src/api/errors.ts::ApiError	9	ZSB-B22+ZSB-C03
+import-binding	web/src/components/Errors.tsx	ApiErrorCause	named	web/src/api/errors.ts::ApiErrorCause	9	ZSB-B22+ZSB-C03
+import-binding	web/src/components/Errors.tsx	ApiErrorPhase	named	web/src/api/errors.ts::ApiErrorPhase	9	ZSB-B22+ZSB-C03
+import-binding	web/src/components/Logs.tsx	TaskLogEntry	named	web/src/api/types.ts::TaskLogEntry	6	ZSB-B22+ZSB-C03
+import-binding	web/src/components/TaskCard.tsx	Pill	named	web/src/components/Common.tsx::Pill	7	ZSB-B22+ZSB-C03
+import-binding	web/src/components/TaskCard.tsx	Task	named	web/src/api/types.ts::Task	6	ZSB-B22+ZSB-C03
+import-binding	web/src/components/TaskCard.tsx	TaskPhases	named	web/src/components/TaskPhases.tsx::TaskPhases	8	ZSB-B22+ZSB-C03
+import-binding	web/src/components/TaskCard.tsx	TaskState	named	web/src/api/types.ts::TaskState	6	ZSB-B22+ZSB-C03
+import-binding	web/src/components/TaskPhases.tsx	Task	named	web/src/api/types.ts::Task	6	ZSB-B22+ZSB-C03
+import-binding	web/src/components/TaskPhases.tsx	TaskPhase	named	web/src/api/types.ts::TaskPhase	6	ZSB-B22+ZSB-C03
+import-binding	web/src/components/TaskPhases.tsx	TaskPhaseStatus	named	web/src/api/types.ts::TaskPhaseStatus	6	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	EmptyState	named	web/src/components/Common.tsx::EmptyState	9	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	ErrorBlock	named	web/src/components/Errors.tsx::ErrorBlock	1	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	ErrorBlockProps	named	web/src/components/Errors.tsx::ErrorBlockProps	2	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	ErrorList	named	web/src/components/Errors.tsx::ErrorList	1	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	ErrorListProps	named	web/src/components/Errors.tsx::ErrorListProps	2	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	Logs	named	web/src/components/Logs.tsx::Logs	3	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	LogsProps	named	web/src/components/Logs.tsx::LogsProps	4	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	PageHeader	named	web/src/components/Common.tsx::PageHeader	9	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	Pill	named	web/src/components/Common.tsx::Pill	9	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	Spinner	named	web/src/components/Common.tsx::Spinner	9	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	TaskCard	named	web/src/components/TaskCard.tsx::TaskCard	7	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	TaskCardProps	named	web/src/components/TaskCard.tsx::TaskCardProps	8	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	TaskPhases	named	web/src/components/TaskPhases.tsx::TaskPhases	5	ZSB-B22+ZSB-C03
+import-binding	web/src/components/index.ts	TaskPhasesProps	named	web/src/components/TaskPhases.tsx::TaskPhasesProps	6	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useApiData.ts	DashboardSummary	named	web/src/api/types.ts::DashboardSummary	7	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useApiData.ts	NodeDetail	named	web/src/api/types.ts::NodeDetail	7	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useApiData.ts	NodeSummary	named	web/src/api/types.ts::NodeSummary	7	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useApiData.ts	Task	named	web/src/api/types.ts::Task	7	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useApiData.ts	XrayConfigSnapshot	named	web/src/api/types.ts::XrayConfigSnapshot	7	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useApiData.ts	useApiClient	named	web/src/api/context.tsx::useApiClient	6	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useApiData.ts	useAsync	named	web/src/hooks/useAsync.ts::useAsync	14	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useAsync.ts	ApiClient	named	web/src/api/ApiClient.ts::ApiClient	8	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useAsync.ts	ApiError	named	web/src/api/errors.ts::ApiError	9	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useAsync.ts	Result	named	web/src/api/errors.ts::Result	9	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useWatchTask.ts	ApiError	named	web/src/api/errors.ts::ApiError	8	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useWatchTask.ts	Task	named	web/src/api/types.ts::Task	8	ZSB-B22+ZSB-C03
+import-binding	web/src/hooks/useWatchTask.ts	useApiClient	named	web/src/api/context.tsx::useApiClient	7	ZSB-B22+ZSB-C03
+import-binding	web/src/main.tsx	App	named	web/src/App.tsx::App	4	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/DashboardPage.tsx	ErrorBlock	named	web/src/components/Errors.tsx::ErrorBlock	9	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/DashboardPage.tsx	PageHeader	named	web/src/components/Common.tsx::PageHeader	9	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/DashboardPage.tsx	Spinner	named	web/src/components/Common.tsx::Spinner	9	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/DashboardPage.tsx	TaskCard	named	web/src/components/TaskCard.tsx::TaskCard	9	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/DashboardPage.tsx	useDashboardSummary	named	web/src/hooks/useApiData.ts::useDashboardSummary	8	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/DashboardPage.tsx	useTasks	named	web/src/hooks/useApiData.ts::useTasks	8	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/NodesPage.tsx	EmptyState	named	web/src/components/Common.tsx::EmptyState	9	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/NodesPage.tsx	ErrorBlock	named	web/src/components/Errors.tsx::ErrorBlock	9	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/NodesPage.tsx	NodeHealth	named	web/src/api/types.ts::NodeHealth	8	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/NodesPage.tsx	PageHeader	named	web/src/components/Common.tsx::PageHeader	9	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/NodesPage.tsx	Pill	named	web/src/components/Common.tsx::Pill	9	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/NodesPage.tsx	Spinner	named	web/src/components/Common.tsx::Spinner	9	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/NodesPage.tsx	useNodes	named	web/src/hooks/useApiData.ts::useNodes	7	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/NotFoundPage.tsx	PageHeader	named	web/src/components/Common.tsx::PageHeader	6	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/PlaceholderPage.tsx	PageHeader	named	web/src/components/Common.tsx::PageHeader	7	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	EmptyState	named	web/src/components/Common.tsx::EmptyState	14	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	ErrorBlock	named	web/src/components/Errors.tsx::ErrorBlock	14	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	Logs	named	web/src/components/Logs.tsx::Logs	14	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	PageHeader	named	web/src/components/Common.tsx::PageHeader	14	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	Pill	named	web/src/components/Common.tsx::Pill	14	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	Spinner	named	web/src/components/Common.tsx::Spinner	14	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	TaskPhases	named	web/src/components/TaskPhases.tsx::TaskPhases	14	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	useNode	named	web/src/hooks/useApiData.ts::useNode	11	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	useTasks	named	web/src/hooks/useApiData.ts::useTasks	13	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	useWatchTask	named	web/src/hooks/useWatchTask.ts::useWatchTask	12	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/XrayPage.tsx	useXrayConfig	named	web/src/hooks/useApiData.ts::useXrayConfig	11	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/index.ts	DashboardPage	named	web/src/pages/DashboardPage.tsx::DashboardPage	1	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/index.ts	NodesPage	named	web/src/pages/NodesPage.tsx::NodesPage	2	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/index.ts	NotFoundPage	named	web/src/pages/NotFoundPage.tsx::NotFoundPage	4	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/index.ts	PlaceholderPage	named	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	5	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/index.ts	PlaceholderPageProps	named	web/src/pages/PlaceholderPage.tsx::PlaceholderPageProps	6	ZSB-B22+ZSB-C03
+import-binding	web/src/pages/index.ts	XrayPage	named	web/src/pages/XrayPage.tsx::XrayPage	3	ZSB-B22+ZSB-C03
+import-edge	web/src/App.tsx	./AppShell	import_named	web/src/AppShell.tsx	7	ZSB-B22
+import-edge	web/src/App.tsx	./pages	import_named	web/src/pages/index.ts	8	ZSB-B22
+import-edge	web/src/AppShell.tsx	./api	import_named	web/src/api/index.ts	10	ZSB-B22
+import-edge	web/src/api/ApiClient.ts	./errors	import_named	web/src/api/errors.ts	16	ZSB-B22
+import-edge	web/src/api/ApiClient.ts	./types	import_named	web/src/api/types.ts	17	ZSB-B22
+import-edge	web/src/api/context.tsx	./ApiClient	import_named	web/src/api/ApiClient.ts	10	ZSB-B22
+import-edge	web/src/api/context.tsx	./mockApiClient	import_named	web/src/api/mockApiClient.ts	11	ZSB-B22
+import-edge	web/src/api/index.ts	./ApiClient	reexport_named	web/src/api/ApiClient.ts	9	ZSB-B22
+import-edge	web/src/api/index.ts	./ApiClient	reexport_type	web/src/api/ApiClient.ts	5	ZSB-B22
+import-edge	web/src/api/index.ts	./context	reexport_named	web/src/api/context.tsx	33	ZSB-B22
+import-edge	web/src/api/index.ts	./errors	reexport_named	web/src/api/errors.ts	16	ZSB-B22
+import-edge	web/src/api/index.ts	./errors	reexport_type	web/src/api/errors.ts	10	ZSB-B22
+import-edge	web/src/api/index.ts	./mockApiClient	reexport_named	web/src/api/mockApiClient.ts	32	ZSB-B22
+import-edge	web/src/api/index.ts	./types	reexport_type	web/src/api/types.ts	17	ZSB-B22
+import-edge	web/src/api/mockApiClient.ts	./ApiClient	import_named	web/src/api/ApiClient.ts	17	ZSB-B22
+import-edge	web/src/api/mockApiClient.ts	./errors	import_named	web/src/api/errors.ts	18	ZSB-B22
+import-edge	web/src/api/mockApiClient.ts	./mockData	import_named	web/src/api/mockData.ts	19	ZSB-B22
+import-edge	web/src/api/mockApiClient.ts	./types	import_named	web/src/api/types.ts	27	ZSB-B22
+import-edge	web/src/api/mockData.ts	./types	import_named	web/src/api/types.ts	8	ZSB-B22
+import-edge	web/src/components/Errors.tsx	../api	import_named	web/src/api/index.ts	9	ZSB-B22
+import-edge	web/src/components/Logs.tsx	../api	import_named	web/src/api/index.ts	6	ZSB-B22
+import-edge	web/src/components/TaskCard.tsx	../api	import_named	web/src/api/index.ts	6	ZSB-B22
+import-edge	web/src/components/TaskCard.tsx	./Common	import_named	web/src/components/Common.tsx	7	ZSB-B22
+import-edge	web/src/components/TaskCard.tsx	./TaskPhases	import_named	web/src/components/TaskPhases.tsx	8	ZSB-B22
+import-edge	web/src/components/TaskPhases.tsx	../api	import_named	web/src/api/index.ts	6	ZSB-B22
+import-edge	web/src/components/index.ts	./Common	reexport_named	web/src/components/Common.tsx	9	ZSB-B22
+import-edge	web/src/components/index.ts	./Errors	reexport_named	web/src/components/Errors.tsx	1	ZSB-B22
+import-edge	web/src/components/index.ts	./Errors	reexport_type	web/src/components/Errors.tsx	2	ZSB-B22
+import-edge	web/src/components/index.ts	./Logs	reexport_named	web/src/components/Logs.tsx	3	ZSB-B22
+import-edge	web/src/components/index.ts	./Logs	reexport_type	web/src/components/Logs.tsx	4	ZSB-B22
+import-edge	web/src/components/index.ts	./TaskCard	reexport_named	web/src/components/TaskCard.tsx	7	ZSB-B22
+import-edge	web/src/components/index.ts	./TaskCard	reexport_type	web/src/components/TaskCard.tsx	8	ZSB-B22
+import-edge	web/src/components/index.ts	./TaskPhases	reexport_named	web/src/components/TaskPhases.tsx	5	ZSB-B22
+import-edge	web/src/components/index.ts	./TaskPhases	reexport_type	web/src/components/TaskPhases.tsx	6	ZSB-B22
+import-edge	web/src/hooks/useApiData.ts	../api	import_named	web/src/api/index.ts	6	ZSB-B22
+import-edge	web/src/hooks/useApiData.ts	../api	import_named	web/src/api/index.ts	7	ZSB-B22
+import-edge	web/src/hooks/useApiData.ts	./useAsync	import_named	web/src/hooks/useAsync.ts	14	ZSB-B22
+import-edge	web/src/hooks/useAsync.ts	../api	import_named	web/src/api/index.ts	8	ZSB-B22
+import-edge	web/src/hooks/useAsync.ts	../api	import_named	web/src/api/index.ts	9	ZSB-B22
+import-edge	web/src/hooks/useWatchTask.ts	../api	import_named	web/src/api/index.ts	7	ZSB-B22
+import-edge	web/src/hooks/useWatchTask.ts	../api	import_named	web/src/api/index.ts	8	ZSB-B22
+import-edge	web/src/main.tsx	./App	import_named	web/src/App.tsx	4	ZSB-B22
+import-edge	web/src/pages/DashboardPage.tsx	../components	import_named	web/src/components/index.ts	9	ZSB-B22
+import-edge	web/src/pages/DashboardPage.tsx	../hooks/useApiData	import_named	web/src/hooks/useApiData.ts	8	ZSB-B22
+import-edge	web/src/pages/NodesPage.tsx	../api	import_named	web/src/api/index.ts	8	ZSB-B22
+import-edge	web/src/pages/NodesPage.tsx	../components	import_named	web/src/components/index.ts	9	ZSB-B22
+import-edge	web/src/pages/NodesPage.tsx	../hooks/useApiData	import_named	web/src/hooks/useApiData.ts	7	ZSB-B22
+import-edge	web/src/pages/NotFoundPage.tsx	../components	import_named	web/src/components/index.ts	6	ZSB-B22
+import-edge	web/src/pages/PlaceholderPage.tsx	../components	import_named	web/src/components/index.ts	7	ZSB-B22
+import-edge	web/src/pages/XrayPage.tsx	../components	import_named	web/src/components/index.ts	14	ZSB-B22
+import-edge	web/src/pages/XrayPage.tsx	../hooks/useApiData	import_named	web/src/hooks/useApiData.ts	11	ZSB-B22
+import-edge	web/src/pages/XrayPage.tsx	../hooks/useApiData	import_named	web/src/hooks/useApiData.ts	13	ZSB-B22
+import-edge	web/src/pages/XrayPage.tsx	../hooks/useWatchTask	import_named	web/src/hooks/useWatchTask.ts	12	ZSB-B22
+import-edge	web/src/pages/index.ts	./DashboardPage	reexport_named	web/src/pages/DashboardPage.tsx	1	ZSB-B22
+import-edge	web/src/pages/index.ts	./NodesPage	reexport_named	web/src/pages/NodesPage.tsx	2	ZSB-B22
+import-edge	web/src/pages/index.ts	./NotFoundPage	reexport_named	web/src/pages/NotFoundPage.tsx	4	ZSB-B22
+import-edge	web/src/pages/index.ts	./PlaceholderPage	reexport_named	web/src/pages/PlaceholderPage.tsx	5	ZSB-B22
+import-edge	web/src/pages/index.ts	./PlaceholderPage	reexport_type	web/src/pages/PlaceholderPage.tsx	6	ZSB-B22
+import-edge	web/src/pages/index.ts	./XrayPage	reexport_named	web/src/pages/XrayPage.tsx	3	ZSB-B22
+imported-by	web/src/App.tsx	./App	import_named	web/src/main.tsx	4	ZSB-B22
+imported-by	web/src/AppShell.tsx	./AppShell	import_named	web/src/App.tsx	7	ZSB-B22
+imported-by	web/src/api/ApiClient.ts	./ApiClient	import_named	web/src/api/context.tsx	10	ZSB-B22
+imported-by	web/src/api/ApiClient.ts	./ApiClient	import_named	web/src/api/mockApiClient.ts	17	ZSB-B22
+imported-by	web/src/api/ApiClient.ts	./ApiClient	reexport_named	web/src/api/index.ts	9	ZSB-B22
+imported-by	web/src/api/ApiClient.ts	./ApiClient	reexport_type	web/src/api/index.ts	5	ZSB-B22
+imported-by	web/src/api/context.tsx	./context	reexport_named	web/src/api/index.ts	33	ZSB-B22
+imported-by	web/src/api/errors.ts	./errors	import_named	web/src/api/ApiClient.ts	16	ZSB-B22
+imported-by	web/src/api/errors.ts	./errors	import_named	web/src/api/mockApiClient.ts	18	ZSB-B22
+imported-by	web/src/api/errors.ts	./errors	reexport_named	web/src/api/index.ts	16	ZSB-B22
+imported-by	web/src/api/errors.ts	./errors	reexport_type	web/src/api/index.ts	10	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/components/Errors.tsx	9	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/components/Logs.tsx	6	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/components/TaskCard.tsx	6	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/components/TaskPhases.tsx	6	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/hooks/useApiData.ts	6	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/hooks/useApiData.ts	7	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/hooks/useAsync.ts	8	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/hooks/useAsync.ts	9	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/hooks/useWatchTask.ts	7	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/hooks/useWatchTask.ts	8	ZSB-B22
+imported-by	web/src/api/index.ts	../api	import_named	web/src/pages/NodesPage.tsx	8	ZSB-B22
+imported-by	web/src/api/index.ts	./api	import_named	web/src/AppShell.tsx	10	ZSB-B22
+imported-by	web/src/api/mockApiClient.ts	./mockApiClient	import_named	web/src/api/context.tsx	11	ZSB-B22
+imported-by	web/src/api/mockApiClient.ts	./mockApiClient	reexport_named	web/src/api/index.ts	32	ZSB-B22
+imported-by	web/src/api/mockData.ts	./mockData	import_named	web/src/api/mockApiClient.ts	19	ZSB-B22
+imported-by	web/src/api/types.ts	./types	import_named	web/src/api/ApiClient.ts	17	ZSB-B22
+imported-by	web/src/api/types.ts	./types	import_named	web/src/api/mockApiClient.ts	27	ZSB-B22
+imported-by	web/src/api/types.ts	./types	import_named	web/src/api/mockData.ts	8	ZSB-B22
+imported-by	web/src/api/types.ts	./types	reexport_type	web/src/api/index.ts	17	ZSB-B22
+imported-by	web/src/components/Common.tsx	./Common	import_named	web/src/components/TaskCard.tsx	7	ZSB-B22
+imported-by	web/src/components/Common.tsx	./Common	reexport_named	web/src/components/index.ts	9	ZSB-B22
+imported-by	web/src/components/Errors.tsx	./Errors	reexport_named	web/src/components/index.ts	1	ZSB-B22
+imported-by	web/src/components/Errors.tsx	./Errors	reexport_type	web/src/components/index.ts	2	ZSB-B22
+imported-by	web/src/components/Logs.tsx	./Logs	reexport_named	web/src/components/index.ts	3	ZSB-B22
+imported-by	web/src/components/Logs.tsx	./Logs	reexport_type	web/src/components/index.ts	4	ZSB-B22
+imported-by	web/src/components/TaskCard.tsx	./TaskCard	reexport_named	web/src/components/index.ts	7	ZSB-B22
+imported-by	web/src/components/TaskCard.tsx	./TaskCard	reexport_type	web/src/components/index.ts	8	ZSB-B22
+imported-by	web/src/components/TaskPhases.tsx	./TaskPhases	import_named	web/src/components/TaskCard.tsx	8	ZSB-B22
+imported-by	web/src/components/TaskPhases.tsx	./TaskPhases	reexport_named	web/src/components/index.ts	5	ZSB-B22
+imported-by	web/src/components/TaskPhases.tsx	./TaskPhases	reexport_type	web/src/components/index.ts	6	ZSB-B22
+imported-by	web/src/components/index.ts	../components	import_named	web/src/pages/DashboardPage.tsx	9	ZSB-B22
+imported-by	web/src/components/index.ts	../components	import_named	web/src/pages/NodesPage.tsx	9	ZSB-B22
+imported-by	web/src/components/index.ts	../components	import_named	web/src/pages/NotFoundPage.tsx	6	ZSB-B22
+imported-by	web/src/components/index.ts	../components	import_named	web/src/pages/PlaceholderPage.tsx	7	ZSB-B22
+imported-by	web/src/components/index.ts	../components	import_named	web/src/pages/XrayPage.tsx	14	ZSB-B22
+imported-by	web/src/hooks/useApiData.ts	../hooks/useApiData	import_named	web/src/pages/DashboardPage.tsx	8	ZSB-B22
+imported-by	web/src/hooks/useApiData.ts	../hooks/useApiData	import_named	web/src/pages/NodesPage.tsx	7	ZSB-B22
+imported-by	web/src/hooks/useApiData.ts	../hooks/useApiData	import_named	web/src/pages/XrayPage.tsx	11	ZSB-B22
+imported-by	web/src/hooks/useApiData.ts	../hooks/useApiData	import_named	web/src/pages/XrayPage.tsx	13	ZSB-B22
+imported-by	web/src/hooks/useAsync.ts	./useAsync	import_named	web/src/hooks/useApiData.ts	14	ZSB-B22
+imported-by	web/src/hooks/useWatchTask.ts	../hooks/useWatchTask	import_named	web/src/pages/XrayPage.tsx	12	ZSB-B22
+imported-by	web/src/pages/DashboardPage.tsx	./DashboardPage	reexport_named	web/src/pages/index.ts	1	ZSB-B22
+imported-by	web/src/pages/NodesPage.tsx	./NodesPage	reexport_named	web/src/pages/index.ts	2	ZSB-B22
+imported-by	web/src/pages/NotFoundPage.tsx	./NotFoundPage	reexport_named	web/src/pages/index.ts	4	ZSB-B22
+imported-by	web/src/pages/PlaceholderPage.tsx	./PlaceholderPage	reexport_named	web/src/pages/index.ts	5	ZSB-B22
+imported-by	web/src/pages/PlaceholderPage.tsx	./PlaceholderPage	reexport_type	web/src/pages/index.ts	6	ZSB-B22
+imported-by	web/src/pages/XrayPage.tsx	./XrayPage	reexport_named	web/src/pages/index.ts	3	ZSB-B22
+imported-by	web/src/pages/index.ts	./pages	import_named	web/src/App.tsx	8	ZSB-B22
+jsx-external-site	web/src/App.tsx	RouterProvider	external	react-router-dom	33	ZSB-E13
+jsx-external-site	web/src/AppShell.tsx	NavLink	external	react-router-dom	34	ZSB-E13
+jsx-external-site	web/src/AppShell.tsx	Outlet	external	react-router	51	ZSB-E13
+jsx-external-site	web/src/api/context.tsx	ApiClientContext.Provider	external	@types/react	26	ZSB-E13
+jsx-external-site	web/src/main.tsx	StrictMode	external	@types/react	12	ZSB-E13
+jsx-external-site	web/src/pages/DashboardPage.tsx	Link	external	react-router-dom	49	ZSB-E13
+jsx-external-site	web/src/pages/NodesPage.tsx	Link	external	react-router-dom	49	ZSB-E13
+jsx-external-site	web/src/pages/NodesPage.tsx	Link	external	react-router-dom	62	ZSB-E13
+jsx-external-site	web/src/pages/NotFoundPage.tsx	Link	external	react-router-dom	13	ZSB-E13
+jsx-external-site	web/src/pages/XrayPage.tsx	Link	external	react-router-dom	34	ZSB-E13
+jsx-intrinsic-site	web/src/AppShell.tsx	aside	intrinsic		30	ZSB-E13
+jsx-intrinsic-site	web/src/AppShell.tsx	div	intrinsic		29	ZSB-E13
+jsx-intrinsic-site	web/src/AppShell.tsx	div	intrinsic		31	ZSB-E13
+jsx-intrinsic-site	web/src/AppShell.tsx	div	intrinsic		46	ZSB-E13
+jsx-intrinsic-site	web/src/AppShell.tsx	main	intrinsic		50	ZSB-E13
+jsx-intrinsic-site	web/src/AppShell.tsx	nav	intrinsic		32	ZSB-E13
+jsx-intrinsic-site	web/src/AppShell.tsx	span	intrinsic		47	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	div	intrinsic		15	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	div	intrinsic		29	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	div	intrinsic		33	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	div	intrinsic		7	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	h1	intrinsic		30	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	header	intrinsic		28	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	p	intrinsic		31	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	span	intrinsic		45	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	span	intrinsic		8	ZSB-E13
+jsx-intrinsic-site	web/src/components/Common.tsx	span	intrinsic		9	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	details	intrinsic		48	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	div	intrinsic		38	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	div	intrinsic		39	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	div	intrinsic		40	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	div	intrinsic		45	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	div	intrinsic		46	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	div	intrinsic		65	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	div	intrinsic		66	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	li	intrinsic		69	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	pre	intrinsic		50	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	span	intrinsic		41	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	span	intrinsic		42	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	span	intrinsic		43	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	summary	intrinsic		49	ZSB-E13
+jsx-intrinsic-site	web/src/components/Errors.tsx	ul	intrinsic		67	ZSB-E13
+jsx-intrinsic-site	web/src/components/Logs.tsx	li	intrinsic		30	ZSB-E13
+jsx-intrinsic-site	web/src/components/Logs.tsx	ol	intrinsic		28	ZSB-E13
+jsx-intrinsic-site	web/src/components/Logs.tsx	p	intrinsic		25	ZSB-E13
+jsx-intrinsic-site	web/src/components/Logs.tsx	span	intrinsic		31	ZSB-E13
+jsx-intrinsic-site	web/src/components/Logs.tsx	span	intrinsic		33	ZSB-E13
+jsx-intrinsic-site	web/src/components/Logs.tsx	span	intrinsic		34	ZSB-E13
+jsx-intrinsic-site	web/src/components/Logs.tsx	time	intrinsic		32	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	article	intrinsic		34	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	details	intrinsic		49	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	div	intrinsic		36	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	div	intrinsic		42	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	header	intrinsic		35	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	li	intrinsic		53	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	ol	intrinsic		51	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	span	intrinsic		37	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	span	intrinsic		38	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	span	intrinsic		43	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	span	intrinsic		44	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	span	intrinsic		54	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	span	intrinsic		56	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	span	intrinsic		57	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	summary	intrinsic		50	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	time	intrinsic		45	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskCard.tsx	time	intrinsic		55	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	div	intrinsic		20	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	div	intrinsic		21	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	div	intrinsic		27	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	div	intrinsic		29	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	li	intrinsic		18	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	ol	intrinsic		50	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	p	intrinsic		46	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	section	intrinsic		49	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	span	intrinsic		19	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	span	intrinsic		22	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	span	intrinsic		23	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	span	intrinsic		31	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	time	intrinsic		30	ZSB-E13
+jsx-intrinsic-site	web/src/components/TaskPhases.tsx	time	intrinsic		32	ZSB-E13
+jsx-intrinsic-site	web/src/pages/DashboardPage.tsx	div	intrinsic		13	ZSB-E13
+jsx-intrinsic-site	web/src/pages/DashboardPage.tsx	div	intrinsic		14	ZSB-E13
+jsx-intrinsic-site	web/src/pages/DashboardPage.tsx	div	intrinsic		15	ZSB-E13
+jsx-intrinsic-site	web/src/pages/DashboardPage.tsx	div	intrinsic		25	ZSB-E13
+jsx-intrinsic-site	web/src/pages/DashboardPage.tsx	div	intrinsic		47	ZSB-E13
+jsx-intrinsic-site	web/src/pages/DashboardPage.tsx	div	intrinsic		54	ZSB-E13
+jsx-intrinsic-site	web/src/pages/DashboardPage.tsx	h2	intrinsic		48	ZSB-E13
+jsx-intrinsic-site	web/src/pages/DashboardPage.tsx	section	intrinsic		36	ZSB-E13
+jsx-intrinsic-site	web/src/pages/DashboardPage.tsx	section	intrinsic		46	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	div	intrinsic		21	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	table	intrinsic		32	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	tbody	intrinsic		45	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	td	intrinsic		48	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	td	intrinsic		51	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	td	intrinsic		52	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	td	intrinsic		53	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	td	intrinsic		54	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	td	intrinsic		55	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	td	intrinsic		56	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	td	intrinsic		61	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	th	intrinsic		35	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	th	intrinsic		36	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	th	intrinsic		37	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	th	intrinsic		38	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	th	intrinsic		39	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	th	intrinsic		40	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	th	intrinsic		41	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	th	intrinsic		42	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	thead	intrinsic		33	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	tr	intrinsic		34	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NodesPage.tsx	tr	intrinsic		47	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NotFoundPage.tsx	div	intrinsic		10	ZSB-E13
+jsx-intrinsic-site	web/src/pages/NotFoundPage.tsx	p	intrinsic		12	ZSB-E13
+jsx-intrinsic-site	web/src/pages/PlaceholderPage.tsx	div	intrinsic		17	ZSB-E13
+jsx-intrinsic-site	web/src/pages/PlaceholderPage.tsx	p	intrinsic		19	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dd	intrinsic		56	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dd	intrinsic		58	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dd	intrinsic		60	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dd	intrinsic		62	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dd	intrinsic		66	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	div	intrinsic		140	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	div	intrinsic		29	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	div	intrinsic		48	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	div	intrinsic		77	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dl	intrinsic		54	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dt	intrinsic		55	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dt	intrinsic		57	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dt	intrinsic		59	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dt	intrinsic		61	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	dt	intrinsic		65	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	h2	intrinsic		141	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	h2	intrinsic		49	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	h2	intrinsic		78	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	h3	intrinsic		112	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	h3	intrinsic		87	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	p	intrinsic		144	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	p	intrinsic		83	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	section	intrinsic		139	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	section	intrinsic		47	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	section	intrinsic		76	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	table	intrinsic		113	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	table	intrinsic		88	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	tbody	intrinsic		121	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	tbody	intrinsic		97	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	td	intrinsic		100	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	td	intrinsic		101	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	td	intrinsic		102	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	td	intrinsic		103	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	td	intrinsic		124	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	td	intrinsic		125	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	td	intrinsic		126	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	th	intrinsic		116	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	th	intrinsic		117	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	th	intrinsic		118	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	th	intrinsic		91	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	th	intrinsic		92	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	th	intrinsic		93	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	th	intrinsic		94	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	thead	intrinsic		114	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	thead	intrinsic		89	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	tr	intrinsic		115	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	tr	intrinsic		123	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	tr	intrinsic		90	ZSB-E13
+jsx-intrinsic-site	web/src/pages/XrayPage.tsx	tr	intrinsic		99	ZSB-E13
+jsx-local-site	web/src/App.tsx	AppShell	direct_import	web/src/AppShell.tsx::AppShell	13	ZSB-E13
+jsx-local-site	web/src/App.tsx	DashboardPage	reexport_import	web/src/pages/DashboardPage.tsx::DashboardPage	15	ZSB-E13
+jsx-local-site	web/src/App.tsx	NodesPage	reexport_import	web/src/pages/NodesPage.tsx::NodesPage	16	ZSB-E13
+jsx-local-site	web/src/App.tsx	NotFoundPage	reexport_import	web/src/pages/NotFoundPage.tsx::NotFoundPage	27	ZSB-E13
+jsx-local-site	web/src/App.tsx	PlaceholderPage	reexport_import	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	20	ZSB-E13
+jsx-local-site	web/src/App.tsx	PlaceholderPage	reexport_import	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	21	ZSB-E13
+jsx-local-site	web/src/App.tsx	PlaceholderPage	reexport_import	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	22	ZSB-E13
+jsx-local-site	web/src/App.tsx	PlaceholderPage	reexport_import	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	23	ZSB-E13
+jsx-local-site	web/src/App.tsx	PlaceholderPage	reexport_import	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	24	ZSB-E13
+jsx-local-site	web/src/App.tsx	PlaceholderPage	reexport_import	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	25	ZSB-E13
+jsx-local-site	web/src/App.tsx	PlaceholderPage	reexport_import	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	26	ZSB-E13
+jsx-local-site	web/src/App.tsx	XrayPage	reexport_import	web/src/pages/XrayPage.tsx::XrayPage	17	ZSB-E13
+jsx-local-site	web/src/App.tsx	XrayPage	reexport_import	web/src/pages/XrayPage.tsx::XrayPage	18	ZSB-E13
+jsx-local-site	web/src/AppShell.tsx	ApiProvider	reexport_import	web/src/api/context.tsx::ApiProvider	28	ZSB-E13
+jsx-local-site	web/src/components/Errors.tsx	ErrorBlock	same_file	web/src/components/Errors.tsx::ErrorBlock	70	ZSB-E13
+jsx-local-site	web/src/components/TaskCard.tsx	Pill	direct_import	web/src/components/Common.tsx::Pill	40	ZSB-E13
+jsx-local-site	web/src/components/TaskCard.tsx	TaskPhases	direct_import	web/src/components/TaskPhases.tsx::TaskPhases	47	ZSB-E13
+jsx-local-site	web/src/components/TaskPhases.tsx	PhaseRow	same_file	web/src/components/TaskPhases.tsx::PhaseRow	52	ZSB-E13
+jsx-local-site	web/src/main.tsx	App	direct_import	web/src/App.tsx::App	13	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	ErrorBlock	reexport_import	web/src/components/Errors.tsx::ErrorBlock	33	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	ErrorBlock	reexport_import	web/src/components/Errors.tsx::ErrorBlock	52	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	PageHeader	reexport_import	web/src/components/Common.tsx::PageHeader	26	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	Spinner	reexport_import	web/src/components/Common.tsx::Spinner	31	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	Spinner	reexport_import	web/src/components/Common.tsx::Spinner	51	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	StatCard	same_file	web/src/pages/DashboardPage.tsx::StatCard	37	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	StatCard	same_file	web/src/pages/DashboardPage.tsx::StatCard	38	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	StatCard	same_file	web/src/pages/DashboardPage.tsx::StatCard	39	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	StatCard	same_file	web/src/pages/DashboardPage.tsx::StatCard	40	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	StatCard	same_file	web/src/pages/DashboardPage.tsx::StatCard	41	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	StatCard	same_file	web/src/pages/DashboardPage.tsx::StatCard	42	ZSB-E13
+jsx-local-site	web/src/pages/DashboardPage.tsx	TaskCard	reexport_import	web/src/components/TaskCard.tsx::TaskCard	56	ZSB-E13
+jsx-local-site	web/src/pages/NodesPage.tsx	EmptyState	reexport_import	web/src/components/Common.tsx::EmptyState	28	ZSB-E13
+jsx-local-site	web/src/pages/NodesPage.tsx	ErrorBlock	reexport_import	web/src/components/Errors.tsx::ErrorBlock	25	ZSB-E13
+jsx-local-site	web/src/pages/NodesPage.tsx	PageHeader	reexport_import	web/src/components/Common.tsx::PageHeader	22	ZSB-E13
+jsx-local-site	web/src/pages/NodesPage.tsx	Pill	reexport_import	web/src/components/Common.tsx::Pill	57	ZSB-E13
+jsx-local-site	web/src/pages/NodesPage.tsx	Spinner	reexport_import	web/src/components/Common.tsx::Spinner	24	ZSB-E13
+jsx-local-site	web/src/pages/NotFoundPage.tsx	PageHeader	reexport_import	web/src/components/Common.tsx::PageHeader	11	ZSB-E13
+jsx-local-site	web/src/pages/PlaceholderPage.tsx	PageHeader	reexport_import	web/src/components/Common.tsx::PageHeader	18	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	EmptyState	reexport_import	web/src/components/Common.tsx::EmptyState	41	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	ErrorBlock	reexport_import	web/src/components/Errors.tsx::ErrorBlock	148	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	ErrorBlock	reexport_import	web/src/components/Errors.tsx::ErrorBlock	45	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	ErrorBlock	reexport_import	web/src/components/Errors.tsx::ErrorBlock	74	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	Logs	reexport_import	web/src/components/Logs.tsx::Logs	150	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	PageHeader	reexport_import	web/src/components/Common.tsx::PageHeader	30	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	Pill	reexport_import	web/src/components/Common.tsx::Pill	104	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	Pill	reexport_import	web/src/components/Common.tsx::Pill	127	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	Pill	reexport_import	web/src/components/Common.tsx::Pill	142	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	Pill	reexport_import	web/src/components/Common.tsx::Pill	50	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	Pill	reexport_import	web/src/components/Common.tsx::Pill	79	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	Spinner	reexport_import	web/src/components/Common.tsx::Spinner	147	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	Spinner	reexport_import	web/src/components/Common.tsx::Spinner	44	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	Spinner	reexport_import	web/src/components/Common.tsx::Spinner	73	ZSB-E13
+jsx-local-site	web/src/pages/XrayPage.tsx	TaskPhases	reexport_import	web/src/components/TaskPhases.tsx::TaskPhases	149	ZSB-E13
+module	web/src/App.tsx	web/src/App.tsx	tsx			ZSB-B21
+module	web/src/AppShell.tsx	web/src/AppShell.tsx	tsx			ZSB-B21
+module	web/src/api/ApiClient.ts	web/src/api/ApiClient.ts	ts			ZSB-B21
+module	web/src/api/context.tsx	web/src/api/context.tsx	tsx			ZSB-B21
+module	web/src/api/errors.ts	web/src/api/errors.ts	ts			ZSB-B21
+module	web/src/api/index.ts	web/src/api/index.ts	ts			ZSB-B21
+module	web/src/api/mockApiClient.ts	web/src/api/mockApiClient.ts	ts			ZSB-B21
+module	web/src/api/mockData.ts	web/src/api/mockData.ts	ts			ZSB-B21
+module	web/src/api/types.ts	web/src/api/types.ts	ts			ZSB-B21
+module	web/src/components/Common.tsx	web/src/components/Common.tsx	tsx			ZSB-B21
+module	web/src/components/Errors.tsx	web/src/components/Errors.tsx	tsx			ZSB-B21
+module	web/src/components/Logs.tsx	web/src/components/Logs.tsx	tsx			ZSB-B21
+module	web/src/components/TaskCard.tsx	web/src/components/TaskCard.tsx	tsx			ZSB-B21
+module	web/src/components/TaskPhases.tsx	web/src/components/TaskPhases.tsx	tsx			ZSB-B21
+module	web/src/components/index.ts	web/src/components/index.ts	ts			ZSB-B21
+module	web/src/hooks/useApiData.ts	web/src/hooks/useApiData.ts	ts			ZSB-B21
+module	web/src/hooks/useAsync.ts	web/src/hooks/useAsync.ts	ts			ZSB-B21
+module	web/src/hooks/useWatchTask.ts	web/src/hooks/useWatchTask.ts	ts			ZSB-B21
+module	web/src/main.tsx	web/src/main.tsx	tsx			ZSB-B21
+module	web/src/pages/DashboardPage.tsx	web/src/pages/DashboardPage.tsx	tsx			ZSB-B21
+module	web/src/pages/NodesPage.tsx	web/src/pages/NodesPage.tsx	tsx			ZSB-B21
+module	web/src/pages/NotFoundPage.tsx	web/src/pages/NotFoundPage.tsx	tsx			ZSB-B21
+module	web/src/pages/PlaceholderPage.tsx	web/src/pages/PlaceholderPage.tsx	tsx			ZSB-B21
+module	web/src/pages/XrayPage.tsx	web/src/pages/XrayPage.tsx	tsx			ZSB-B21
+module	web/src/pages/index.ts	web/src/pages/index.ts	ts			ZSB-B21
+module	web/vite.config.ts	web/vite.config.ts	ts			ZSB-B21
+nav-dynamic-fact	web/src/AppShell.tsx	src/AppShell.tsx:34:15	navigation.to	item.to	34	ZSB-E15
+nav-dynamic-fact	web/src/pages/NodesPage.tsx	src/pages/NodesPage.tsx:49:19	navigation.to	`/nodes/${node.id}/xray`	49	ZSB-E15
+nav-dynamic-fact	web/src/pages/NodesPage.tsx	src/pages/NodesPage.tsx:62:19	navigation.to	`/nodes/${node.id}/xray`	62	ZSB-E15
+nav-link	web/src/AppShell.tsx	src/AppShell.tsx:34:15	NavLink	item.to	34	ZSB-E15
+nav-link	web/src/pages/DashboardPage.tsx	src/pages/DashboardPage.tsx:49:11	Link	/nodes	49	ZSB-E15
+nav-link	web/src/pages/NodesPage.tsx	src/pages/NodesPage.tsx:49:19	Link	`/nodes/${node.id}/xray`	49	ZSB-E15
+nav-link	web/src/pages/NodesPage.tsx	src/pages/NodesPage.tsx:62:19	Link	`/nodes/${node.id}/xray`	62	ZSB-E15
+nav-link	web/src/pages/NotFoundPage.tsx	src/pages/NotFoundPage.tsx:13:9	Link	/	13	ZSB-E15
+nav-link	web/src/pages/XrayPage.tsx	src/pages/XrayPage.tsx:34:11	Link	/nodes	34	ZSB-E15
+route	web/src/App.tsx	src/App.tsx:11:3	literal	web/src/AppShell.tsx::AppShell	11	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:15:7	none+index	web/src/pages/DashboardPage.tsx::DashboardPage	15	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:16:7	literal	web/src/pages/NodesPage.tsx::NodesPage	16	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:17:7	literal	web/src/pages/XrayPage.tsx::XrayPage	17	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:18:7	literal	web/src/pages/XrayPage.tsx::XrayPage	18	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:20:7	literal	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	20	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:21:7	literal	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	21	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:22:7	literal	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	22	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:23:7	literal	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	23	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:24:7	literal	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	24	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:25:7	literal	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	25	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:26:7	literal	web/src/pages/PlaceholderPage.tsx::PlaceholderPage	26	ZSB-E15+ZSB-E13
+route	web/src/App.tsx	src/App.tsx:27:7	literal	web/src/pages/NotFoundPage.tsx::NotFoundPage	27	ZSB-E15+ZSB-E13
+route-table	web/src/App.tsx	src/App.tsx:10:16	createBrowserRouter	routes=1	10	ZSB-E15
+type-declaration	web/src/App.tsx	App	function	exported	32	ZSB-E12
+type-declaration	web/src/AppShell.tsx	AppShell	function	exported	26	ZSB-E12
+type-declaration	web/src/api/ApiClient.ts	ApiClient	interface	exported	34	ZSB-E12
+type-declaration	web/src/api/ApiClient.ts	TaskObserver	interface	exported	27	ZSB-E12
+type-declaration	web/src/api/ApiClient.ts	isErr	function	exported	57	ZSB-E12
+type-declaration	web/src/api/ApiClient.ts	isOk	function	exported	56	ZSB-E12
+type-declaration	web/src/api/context.tsx	ApiProvider	function	exported	24	ZSB-E12
+type-declaration	web/src/api/context.tsx	ApiProviderProps	interface	exported	15	ZSB-E12
+type-declaration	web/src/api/context.tsx	useApiClient	function	exported	29	ZSB-E12
+type-declaration	web/src/api/errors.ts	ApiError	interface	exported	29	ZSB-E12
+type-declaration	web/src/api/errors.ts	ApiErrorCause	type_alias	exported	19	ZSB-E12
+type-declaration	web/src/api/errors.ts	ApiErrorPhase	type_alias	exported	11	ZSB-E12
+type-declaration	web/src/api/errors.ts	Result	type_alias	exported	41	ZSB-E12
+type-declaration	web/src/api/errors.ts	err	function	exported	48	ZSB-E12
+type-declaration	web/src/api/errors.ts	ok	function	exported	46	ZSB-E12
+type-declaration	web/src/api/mockApiClient.ts	MockApiClient	class	not-exported	136	ZSB-E12
+type-declaration	web/src/api/mockApiClient.ts	RunningTaskScript	interface	not-exported	53	ZSB-E12
+type-declaration	web/src/api/types.ts	DashboardSummary	interface	exported	134	ZSB-E12
+type-declaration	web/src/api/types.ts	InboundSummary	interface	exported	98	ZSB-E12
+type-declaration	web/src/api/types.ts	NodeDetail	interface	exported	91	ZSB-E12
+type-declaration	web/src/api/types.ts	NodeHealth	type_alias	exported	71	ZSB-E12
+type-declaration	web/src/api/types.ts	NodeSummary	interface	exported	73	ZSB-E12
+type-declaration	web/src/api/types.ts	OutboundSummary	interface	exported	109	ZSB-E12
+type-declaration	web/src/api/types.ts	Task	interface	exported	56	ZSB-E12
+type-declaration	web/src/api/types.ts	TaskKind	type_alias	exported	37	ZSB-E12
+type-declaration	web/src/api/types.ts	TaskLogEntry	interface	exported	47	ZSB-E12
+type-declaration	web/src/api/types.ts	TaskPhase	interface	exported	22	ZSB-E12
+type-declaration	web/src/api/types.ts	TaskPhaseStatus	type_alias	exported	15	ZSB-E12
+type-declaration	web/src/api/types.ts	TaskState	type_alias	exported	45	ZSB-E12
+type-declaration	web/src/api/types.ts	XrayConfigSnapshot	interface	exported	120	ZSB-E12
+type-declaration	web/src/components/Common.tsx	EmptyState	function	exported	14	ZSB-E12
+type-declaration	web/src/components/Common.tsx	PageHeader	function	exported	18	ZSB-E12
+type-declaration	web/src/components/Common.tsx	Pill	function	exported	38	ZSB-E12
+type-declaration	web/src/components/Common.tsx	Spinner	function	exported	5	ZSB-E12
+type-declaration	web/src/components/Errors.tsx	ErrorBlock	function	exported	36	ZSB-E12
+type-declaration	web/src/components/Errors.tsx	ErrorBlockProps	interface	exported	30	ZSB-E12
+type-declaration	web/src/components/Errors.tsx	ErrorList	function	exported	62	ZSB-E12
+type-declaration	web/src/components/Errors.tsx	ErrorListProps	interface	exported	57	ZSB-E12
+type-declaration	web/src/components/Logs.tsx	Logs	function	exported	22	ZSB-E12
+type-declaration	web/src/components/Logs.tsx	LogsProps	interface	exported	15	ZSB-E12
+type-declaration	web/src/components/TaskCard.tsx	TaskCard	function	exported	32	ZSB-E12
+type-declaration	web/src/components/TaskCard.tsx	TaskCardProps	interface	exported	26	ZSB-E12
+type-declaration	web/src/components/TaskPhases.tsx	TaskPhases	function	exported	44	ZSB-E12
+type-declaration	web/src/components/TaskPhases.tsx	TaskPhasesProps	interface	exported	40	ZSB-E12
+type-declaration	web/src/hooks/useApiData.ts	useDashboardSummary	function	exported	16	ZSB-E12
+type-declaration	web/src/hooks/useApiData.ts	useNode	function	exported	26	ZSB-E12
+type-declaration	web/src/hooks/useApiData.ts	useNodes	function	exported	21	ZSB-E12
+type-declaration	web/src/hooks/useApiData.ts	useTasks	function	exported	52	ZSB-E12
+type-declaration	web/src/hooks/useApiData.ts	useXrayConfig	function	exported	40	ZSB-E12
+type-declaration	web/src/hooks/useAsync.ts	AsyncFetcher	type_alias	exported	17	ZSB-E12
+type-declaration	web/src/hooks/useAsync.ts	AsyncState	interface	exported	11	ZSB-E12
+type-declaration	web/src/hooks/useAsync.ts	useAsync	function	exported	24	ZSB-E12
+type-declaration	web/src/hooks/useWatchTask.ts	WatchTaskState	interface	exported	10	ZSB-E12
+type-declaration	web/src/hooks/useWatchTask.ts	useWatchTask	function	exported	16	ZSB-E12
+type-declaration	web/src/pages/DashboardPage.tsx	DashboardPage	function	exported	20	ZSB-E12
+type-declaration	web/src/pages/NodesPage.tsx	NodesPage	function	exported	17	ZSB-E12
+type-declaration	web/src/pages/NotFoundPage.tsx	NotFoundPage	function	exported	8	ZSB-E12
+type-declaration	web/src/pages/PlaceholderPage.tsx	PlaceholderPage	function	exported	15	ZSB-E12
+type-declaration	web/src/pages/PlaceholderPage.tsx	PlaceholderPageProps	interface	exported	9	ZSB-E12
+type-declaration	web/src/pages/XrayPage.tsx	XrayPage	function	exported	20	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	ApiClient	generic_argument	web/src/api/errors.ts::Result	38	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	ApiClient	generic_argument	web/src/api/types.ts::DashboardSummary	38	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	ApiClient	generic_argument	web/src/api/types.ts::NodeDetail	42	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	ApiClient	generic_argument	web/src/api/types.ts::NodeSummary	41	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	ApiClient	generic_argument	web/src/api/types.ts::Task	46	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	ApiClient	generic_argument	web/src/api/types.ts::XrayConfigSnapshot	43	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	ApiClient	parameter	web/src/api/ApiClient.ts::TaskObserver	49	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	TaskObserver	parameter	web/src/api/types.ts::Task	29	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	TaskObserver	parameter	web/src/api/types.ts::TaskLogEntry	31	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	isErr	field	web/src/api/errors.ts::ApiError	57	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	isErr	parameter	web/src/api/errors.ts::Result	57	ZSB-E12
+type-edge	web/src/api/ApiClient.ts	isOk	parameter	web/src/api/errors.ts::Result	56	ZSB-E12
+type-edge	web/src/api/context.tsx	ApiProvider	parameter	web/src/api/context.tsx::ApiProviderProps	24	ZSB-E12
+type-edge	web/src/api/context.tsx	ApiProviderProps	field	web/src/api/ApiClient.ts::ApiClient	21	ZSB-E12
+type-edge	web/src/api/context.tsx	useApiClient	result	web/src/api/ApiClient.ts::ApiClient	29	ZSB-E12
+type-edge	web/src/api/errors.ts	ApiError	field	web/src/api/errors.ts::ApiErrorCause	31	ZSB-E12
+type-edge	web/src/api/errors.ts	ApiError	field	web/src/api/errors.ts::ApiErrorPhase	30	ZSB-E12
+type-edge	web/src/api/errors.ts	Result	field	web/src/api/errors.ts::ApiError	43	ZSB-E12
+type-edge	web/src/api/errors.ts	err	generic_argument	web/src/api/errors.ts::ApiError	52	ZSB-E12
+type-edge	web/src/api/errors.ts	err	parameter	web/src/api/errors.ts::ApiErrorCause	50	ZSB-E12
+type-edge	web/src/api/errors.ts	err	parameter	web/src/api/errors.ts::ApiErrorPhase	49	ZSB-E12
+type-edge	web/src/api/errors.ts	err	result	web/src/api/errors.ts::Result	53	ZSB-E12
+type-edge	web/src/api/errors.ts	ok	result	web/src/api/errors.ts::Result	46	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	MockApiClient	generic_argument	web/src/api/errors.ts::Result	145	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	MockApiClient	generic_argument	web/src/api/types.ts::DashboardSummary	145	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	MockApiClient	generic_argument	web/src/api/types.ts::NodeDetail	163	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	MockApiClient	generic_argument	web/src/api/types.ts::NodeSummary	158	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	MockApiClient	generic_argument	web/src/api/types.ts::Task	140	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	MockApiClient	generic_argument	web/src/api/types.ts::XrayConfigSnapshot	170	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	MockApiClient	implements	web/src/api/ApiClient.ts::ApiClient	136	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	MockApiClient	parameter	web/src/api/ApiClient.ts::TaskObserver	194	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	RunningTaskScript	field	web/src/api/types.ts::Task	55	ZSB-E12
+type-edge	web/src/api/mockApiClient.ts	RunningTaskScript	field	web/src/api/types.ts::TaskLogEntry	57	ZSB-E12
+type-edge	web/src/api/types.ts	NodeDetail	extends	web/src/api/types.ts::NodeSummary	91	ZSB-E12
+type-edge	web/src/api/types.ts	NodeSummary	field	web/src/api/types.ts::NodeHealth	80	ZSB-E12
+type-edge	web/src/api/types.ts	Task	field	web/src/api/types.ts::TaskKind	58	ZSB-E12
+type-edge	web/src/api/types.ts	Task	field	web/src/api/types.ts::TaskLogEntry	67	ZSB-E12
+type-edge	web/src/api/types.ts	Task	field	web/src/api/types.ts::TaskPhase	62	ZSB-E12
+type-edge	web/src/api/types.ts	Task	field	web/src/api/types.ts::TaskState	61	ZSB-E12
+type-edge	web/src/api/types.ts	TaskPhase	field	web/src/api/types.ts::TaskPhaseStatus	27	ZSB-E12
+type-edge	web/src/api/types.ts	XrayConfigSnapshot	field	web/src/api/types.ts::InboundSummary	123	ZSB-E12
+type-edge	web/src/api/types.ts	XrayConfigSnapshot	field	web/src/api/types.ts::OutboundSummary	124	ZSB-E12
+type-edge	web/src/components/Errors.tsx	ErrorBlock	parameter	web/src/components/Errors.tsx::ErrorBlockProps	36	ZSB-E12
+type-edge	web/src/components/Errors.tsx	ErrorBlockProps	field	web/src/api/errors.ts::ApiError	31	ZSB-E12
+type-edge	web/src/components/Errors.tsx	ErrorList	parameter	web/src/components/Errors.tsx::ErrorListProps	62	ZSB-E12
+type-edge	web/src/components/Errors.tsx	ErrorListProps	field	web/src/api/errors.ts::ApiError	58	ZSB-E12
+type-edge	web/src/components/Logs.tsx	Logs	parameter	web/src/components/Logs.tsx::LogsProps	22	ZSB-E12
+type-edge	web/src/components/Logs.tsx	LogsProps	field	web/src/api/types.ts::TaskLogEntry	16	ZSB-E12
+type-edge	web/src/components/TaskCard.tsx	TaskCard	parameter	web/src/components/TaskCard.tsx::TaskCardProps	32	ZSB-E12
+type-edge	web/src/components/TaskCard.tsx	TaskCardProps	field	web/src/api/types.ts::Task	27	ZSB-E12
+type-edge	web/src/components/TaskPhases.tsx	TaskPhases	parameter	web/src/components/TaskPhases.tsx::TaskPhasesProps	44	ZSB-E12
+type-edge	web/src/components/TaskPhases.tsx	TaskPhasesProps	field	web/src/api/types.ts::Task	41	ZSB-E12
+type-edge	web/src/hooks/useAsync.ts	AsyncFetcher	generic_argument	web/src/api/errors.ts::Result	17	ZSB-E12
+type-edge	web/src/hooks/useAsync.ts	AsyncFetcher	parameter	web/src/api/ApiClient.ts::ApiClient	17	ZSB-E12
+type-edge	web/src/hooks/useAsync.ts	AsyncState	union	web/src/api/errors.ts::ApiError	13	ZSB-E12
+type-edge	web/src/hooks/useAsync.ts	useAsync	parameter	web/src/api/ApiClient.ts::ApiClient	25	ZSB-E12
+type-edge	web/src/hooks/useAsync.ts	useAsync	parameter	web/src/hooks/useAsync.ts::AsyncFetcher	26	ZSB-E12
+type-edge	web/src/hooks/useAsync.ts	useAsync	result	web/src/hooks/useAsync.ts::AsyncState	28	ZSB-E12
+type-edge	web/src/hooks/useWatchTask.ts	WatchTaskState	union	web/src/api/errors.ts::ApiError	12	ZSB-E12
+type-edge	web/src/hooks/useWatchTask.ts	WatchTaskState	union	web/src/api/types.ts::Task	13	ZSB-E12
+type-edge	web/src/hooks/useWatchTask.ts	useWatchTask	result	web/src/hooks/useWatchTask.ts::WatchTaskState	16	ZSB-E12
+type-edge	web/src/pages/PlaceholderPage.tsx	PlaceholderPage	parameter	web/src/pages/PlaceholderPage.tsx::PlaceholderPageProps	15	ZSB-E12
