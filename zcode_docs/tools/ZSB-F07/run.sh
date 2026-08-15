@@ -2,7 +2,7 @@
 # Reproducible entrypoint for ZSB-F07 (Go composite-literal construction index).
 #
 # Usage:
-#   run.sh <source-checkout> <source-commit> <out-dir>
+#   run.sh <source-checkout> <source-commit> <mailbox-commit> <out-dir>
 #
 # Behaviour:
 #   * All Go caches live OUTSIDE the repository (a temp dir, or
@@ -12,17 +12,19 @@
 #   * The generator itself runs fully OFFLINE with GOPROXY=off and -mod=readonly
 #     so analysis depends only on the frozen source checkout + generator code.
 #   * The generator's own provenance gate (HEAD == -source-commit, clean tree,
-#     inside a work tree) runs first and writes NO artifact on mismatch.
+#     inside a work tree, mailbox commit exists in the repo object database)
+#     runs first and writes NO artifact on mismatch.
 set -euo pipefail
 
-if [[ "$#" -lt 3 ]]; then
-	echo "usage: $0 <source-checkout> <source-commit> <out-dir>" >&2
+if [[ "$#" -lt 4 ]]; then
+	echo "usage: $0 <source-checkout> <source-commit> <mailbox-commit> <out-dir>" >&2
 	exit 2
 fi
 
 SOURCE="$1"
 SOURCE_COMMIT="$2"
-OUT_DIR="$3"
+MAILBOX_COMMIT="$3"
+OUT_DIR="$4"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -50,4 +52,4 @@ echo "zsb-f07: downloading source module dependencies" >&2
 export GOPROXY=off
 export GOFLAGS=-mod=readonly
 
-( cd "$SCRIPT_DIR" && go run . -source "$SOURCE" -source-commit "$SOURCE_COMMIT" -out-dir "$OUT_DIR" )
+( cd "$SCRIPT_DIR" && go run . -source "$SOURCE" -source-commit "$SOURCE_COMMIT" -mailbox-commit "$MAILBOX_COMMIT" -out-dir "$OUT_DIR" )

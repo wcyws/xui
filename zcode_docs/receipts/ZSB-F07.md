@@ -55,16 +55,16 @@ identity. All Go caches live OUTSIDE the repository (temp dir, or
 `$ZSB_F07_CACHE_DIR`).
 
 ```
-./run.sh <frozen-checkout> <source-commit> <out-dir>
+./run.sh <frozen-checkout> <source-commit> <mailbox-commit> <out-dir>
 ```
 
 | tool file | sha-256 |
 |---|---|
-| `tools/ZSB-F07/main.go` | `2f573eef4184927fc2308a2eac65655ed14d378096519dec34465b78e6569906` |
+| `tools/ZSB-F07/main.go` | `b6a19a9948b4b2cc88f3fac2e204f000c6af6c12a2cf27f3740f9584815734d7` |
 | `tools/ZSB-F07/go.mod` | `20d41274acd4187e1f10229f1f573f1449d98ae1eafea65291216f4ceb7ff0b6` |
 | `tools/ZSB-F07/go.sum` | `9040aa480724e94028d020708ab9d7e289a33976f1f1c3a4c9872cdabb1458d3` |
-| `tools/ZSB-F07/README.md` | `e6a5449da0160d53d17209ead3739058db10d368fdd6c03aca3b379352f71def` |
-| `tools/ZSB-F07/run.sh` | `20cd2e59ddff3be33d80d13027c65cf9b6c59490be9a83684f74c14cc75e59dd` |
+| `tools/ZSB-F07/README.md` | `9c5c0b0ea7a77b413dcff6927a813ecf4c9381b6bb063bfc32939fc4d7879574` |
+| `tools/ZSB-F07/run.sh` | `c0df2c0a34669d64e8e5ec6b9f916d502ad28932d560dbce57949e927fddc9e9` |
 
 `gofmt -l` clean; `go vet ./...` clean (go1.25.0).
 
@@ -72,14 +72,18 @@ identity. All Go caches live OUTSIDE the repository (temp dir, or
 
 | file | bytes | sha-256 |
 |---|---|---|
-| `artifacts/ZSB-F07/composite_literals.json` | 343165 | `9f0fe92c673724894ceb30179f74842e76f23d5ac9a04cf2677fdc927d61bbb9` |
+| `artifacts/ZSB-F07/composite_literals.json` | 343236 | `dc9e99030e95125fad9721df3b4ed7d67ad70323decda4972bc467c5c33fa069` |
 | `artifacts/ZSB-F07/by_type.tsv` | 19590 | `96722d3b3668280485b684dfe6077605244ad0989b83b8645aa4915d7d6a663e` |
-| `artifacts/ZSB-F07/summary.json` | 6540 | `05a23daa04a97e6f8a4116f148b9bb0c56aa69c8e2e57983e84d53a3fe1094fe` |
+| `artifacts/ZSB-F07/summary.json` | 6611 | `3c5d99c388d1f2d5b42e97e3d9ba4d4e76a969d74e9bab6adbc1af7bc47e04be` |
 
 JSON shape: `composite_literals.json` = `provenance` block + `meta_ref:
 "summary.json#meta"` + the sorted `literals` array (ZSB-E02 secondary-artifact
 convention); `summary.json` = canonical `meta` + `counts` + explicit
-`reconciliation` block. Each literal records `package_path`, repo-relative
+`reconciliation` block. The `provenance` / `meta` blocks record the task ID,
+the exact source-base commit, the exact mailbox-base commit
+`3ec596f13d83687e4157691b767dabb9d5fd3dee`, module path, go directive,
+input hashes and package count; `by_type.tsv` is a flat aggregation and
+carries no provenance block. Each literal records `package_path`, repo-relative
 `file`/`line`/`column` (of the type expression, or `{` when elided),
 `callable` (`package_path`/`receiver`/`name`/`kind`
 `func|method|func_lit|package_init`/declaration position — innermost enclosing
@@ -172,12 +176,12 @@ keyed=501` — identical. Summary `reconciliation` block: all booleans `true`,
 
 | run | checkout | cache | composite_literals.json sha-256 |
 |---|---|---|---|
-| primary | `/tmp/f07-src` (HEAD `1472317…`) | fresh temp cache | `9f0fe92c673724894ceb30179f74842e76f23d5ac9a04cf2677fdc927d61bbb9` |
-| B (fresh checkout+cache) | `/tmp/f07-src2` (HEAD `1472317…`) | `/tmp/f07-cache` | `9f0fe92c673724894ceb30179f74842e76f23d5ac9a04cf2677fdc927d61bbb9` |
+| primary | `/tmp/f07r-src` (HEAD `1472317…`) | fresh temp cache | `dc9e99030e95125fad9721df3b4ed7d67ad70323decda4972bc467c5c33fa069` |
+| B (fresh cache) | `/tmp/f07r-src` (HEAD `1472317…`) | second fresh temp cache | `dc9e99030e95125fad9721df3b4ed7d67ad70323decda4972bc467c5c33fa069` |
 
-`cmp` of all three artifacts between runs → **identical**; a stress loop of 3
-further runs (runs 3–5, populated cache) was also byte-identical (all
-`9f0fe92c…` / `96722d3b…` / `05a23daa…`). All sorting is explicit (literals by
+`cmp` of all three artifacts between the two fresh runs → **identical**
+(`dc9e9903…` / `96722d3b…` / `3c5d99c3…`), and each is `cmp`-identical to the
+newly committed artifacts. All sorting is explicit (literals by
 `package_path, file, line, column`; by_type rows by `class, static_type`,
 named/external package + name); JSON indent 2, `SetEscapeHTML(false)`, fixed
 struct field order; count maps via Go's sorted map-key encoding. No
@@ -185,18 +189,25 @@ timestamps, absolute paths, or map iteration order; repo-relative paths only.
 
 ## Provenance gate + mismatch-rejection proof
 
-The generator takes `-source <checkout>` and mandatory `-source-commit <sha>`
-and before any analysis verifies (1)
+The generator takes `-source <checkout>`, mandatory `-source-commit <sha>` and
+mandatory `-mailbox-commit <sha>` and before any analysis verifies (1)
 `git -C <source> rev-parse --is-inside-work-tree` == `true`; (2)
 `git -C <source> rev-parse HEAD` == `-source-commit` (exact); (3)
-`git -C <source> status --porcelain` empty. On any mismatch it exits `1` and
-writes **no artifact**. Verified:
+`git -C <source> status --porcelain` empty; (4) `-mailbox-commit` is a full
+40-char lowercase hex SHA and
+`git -C <source> cat-file -e <mailbox-commit>^{commit}` succeeds (mailbox-base
+input-existence proof, same proof class as the source base). On any mismatch
+it exits `1` and writes **no artifact**. Verified:
 
 | case | command | result |
 |---|---|---|
 | wrong HEAD | `-source-commit 3ec596f1…` on a checkout at `1472317…` | exit 1, `HEAD mismatch: …`, **no artifact** |
 | dirty tree | append `DIRTY_MARKER` to a fresh worktree of the checkout | exit 1, `working tree not clean`, **no artifact** (tree restored) |
 | not a work tree | `-source /tmp/f07-notgit` (non-git dir) | exit 1, `not a git repository`, **no artifact** |
+| missing mailbox base (flag) | `-mailbox-commit` omitted | exit 1, `-mailbox-commit is required (mandatory)`, **no artifact, no out-dir** |
+| missing mailbox base (run.sh) | `run.sh <src> <commit> <out-dir>` (3 args) | exit 2, usage line, **no artifact, no out-dir** |
+| mailbox commit not in repo | `-mailbox-commit 0000…0000` | exit 1, `does not exist in the repo object database (cat-file -e)`, **no artifact, no out-dir** |
+| abbreviated mailbox sha | `-mailbox-commit 3ec596f1` | exit 1, `must be a full 40-char lowercase hex SHA-1`, **no artifact, no out-dir** |
 
 The committed artifact was produced on a clean detached checkout
 (`/tmp/f07-src`, HEAD exactly `1472317…`, verified clean before generation)
@@ -212,6 +223,31 @@ canonically to a production declaration (`unresolved_named_types: []` — no
 name-only resolution needed); the independent per-file recount reconciled
 exactly. No literal required guessing, and no defaults/completeness/constructor
 facts were inferred anywhere.
+
+## Rework note (2026-08-15, Codex fixed-head finding on PR #491 head `3b6f9375`)
+
+- **Finding:** "Frozen contract requires exact mailbox commit in deterministic
+  artifact provenance. run.sh/main.go/artifacts record source commit but omit
+  mailbox base `3ec596f13d83687e4157691b767dabb9d5fd3dee`."
+- **Fix:** added a **mandatory** `-mailbox-commit` input to the generator and
+  a 4th mandatory positional argument to `run.sh` (hard fail before any
+  analysis/output when missing); the gate additionally proves the mailbox
+  commit exists in the repo object database
+  (`git cat-file -e <sha>^{commit}`, full 40-hex SHA required) — the same
+  input-existence proof class as the source base; `mailbox_base_commit` is now
+  recorded in `composite_literals.json#provenance` and `summary.json#meta`
+  (`by_type.tsv` carries no provenance block and is byte-unchanged);
+  `README.md` documents the new input/gate/usage.
+- **Evidence:** artifacts regenerated at frozen source base
+  `1472317…` with mailbox base `3ec596f…`; two fresh-cache runs byte-identical
+  and `cmp`-equal to the committed artifacts
+  (`dc9e9903…` / `96722d3b…` / `3c5d99c3…`); semantic diff vs the previous
+  artifacts: exactly one key added (`mailbox_base_commit`) per JSON, literals
+  array, counts and reconciliation blocks identical (329 literals, 547
+  elements = 501 keyed + 46 positional — unchanged); negative tests above
+  (missing mailbox input at flag and run.sh level, non-existent and
+  abbreviated mailbox sha) all exit non-zero writing no artifact; `gofmt -l`
+  and `go vet` clean; `jq -e` parses both JSONs.
 
 ## Changed paths (allowlist only)
 
@@ -240,7 +276,7 @@ jq -e . zcode_docs/artifacts/ZSB-F07/summary.json              # parses
 git diff --check                                               # clean
 git diff --name-only 3ec596f..HEAD                             # allowlist only
 sha256sum zcode_docs/artifacts/ZSB-F07/*                       # table above
-./zcode_docs/tools/ZSB-F07/run.sh <frozen-checkout> 1472317… <tmp-out-dir>
+./zcode_docs/tools/ZSB-F07/run.sh <frozen-checkout> 1472317… 3ec596f… <tmp-out-dir>
 cmp <tmp-out-dir>/composite_literals.json zcode_docs/artifacts/ZSB-F07/composite_literals.json
 ```
 

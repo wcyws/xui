@@ -57,13 +57,21 @@ literal or named type is a hard stop with no artifact).
 
 ## Provenance gate
 
-`-source-commit` is **mandatory**. Before any analysis the generator verifies:
+`-source-commit` and `-mailbox-commit` are both **mandatory**. Before any
+analysis the generator verifies:
 
 1. `git -C <source> rev-parse --is-inside-work-tree` == `true`;
 2. `git -C <source> rev-parse HEAD` exactly equals `-source-commit`;
-3. `git -C <source> status --porcelain` is empty.
+3. `git -C <source> status --porcelain` is empty;
+4. the mailbox commit is a full 40-char lowercase hex SHA and
+   `git -C <source> cat-file -e <mailbox-commit>^{commit}` succeeds (the
+   accepted mailbox base must exist in the repo object database — the same
+   input-existence proof class as the source base).
 
-On any mismatch it exits `1` and writes **no artifact**.
+On any mismatch it exits `1` and writes **no artifact**. Both commits are
+recorded in every artifact's provenance (`source_base_commit` and
+`mailbox_base_commit` in `composite_literals.json#provenance` and
+`summary.json#meta`; `by_type.tsv` carries no provenance block).
 
 ## Stop conditions
 
@@ -79,7 +87,7 @@ enumeration; any mismatch stops the generator and writes no artifact.
 ## Usage
 
 ```sh
-./run.sh <frozen-checkout> <source-commit-sha> <out-dir>
+./run.sh <frozen-checkout> <source-commit-sha> <mailbox-commit-sha> <out-dir>
 ```
 
 `run.sh` keeps all Go caches outside the repository, downloads module
@@ -90,7 +98,7 @@ dependencies once, then runs the generator offline with `GOPROXY=off
 Direct invocation (caches must already be populated):
 
 ```sh
-go run . -source <frozen-checkout> -source-commit <sha> -out-dir <dir>
+go run . -source <frozen-checkout> -source-commit <sha> -mailbox-commit <sha> -out-dir <dir>
 ```
 
 ## Output (`<out-dir>/`)

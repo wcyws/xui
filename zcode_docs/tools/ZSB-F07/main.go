@@ -23,10 +23,15 @@
 // unknowns are never guessed (any unresolved literal or named type is a hard
 // stop).
 //
-// Provenance: the generator takes -source <checkout> and -source-commit <sha>
-// and BEFORE any analysis verifies the checkout is a git work tree whose HEAD
-// exactly equals the declared commit and whose working tree is clean. On any
-// mismatch it exits 1 and writes NO artifact.
+// Provenance: the generator takes -source <checkout>, a mandatory
+// -source-commit <sha> and a mandatory -mailbox-commit <sha> (the accepted
+// mailbox base the resulting PR targets) and BEFORE any analysis verifies the
+// checkout is a git work tree whose HEAD exactly equals the declared source
+// commit, whose working tree is clean, and that the mailbox commit object
+// exists in the repo object database (git cat-file -e <sha>^{commit} — the
+// same input-existence proof class as the source base). On any mismatch it
+// exits 1 and writes NO artifact. Both commits are recorded in every
+// artifact's provenance.
 //
 // All production packages must load and type-check cleanly (go/packages +
 // go/types), otherwise the generator stops and writes no artifact. A separate,
@@ -36,7 +41,7 @@
 //
 // Usage:
 //
-//	go run . -source <frozen-checkout> -source-commit <sha> -out-dir <dir>
+//	go run . -source <frozen-checkout> -source-commit <sha> -mailbox-commit <sha> -out-dir <dir>
 package main
 
 import (
@@ -66,6 +71,10 @@ import (
 // the package clause) matches this regexp. Matches go/build.parseFileHeader.
 var generatedRe = regexp.MustCompile(`^// Code generated .* DO NOT EDIT\.$`)
 
+// commitSHARe requires a full 40-char lowercase hex commit SHA so recorded
+// provenance commits are exact object names (never abbreviated).
+var commitSHARe = regexp.MustCompile(`^[0-9a-f]{40}$`)
+
 const generatorPath = "zcode_docs/tools/ZSB-F07"
 
 func main() {
@@ -78,6 +87,7 @@ func main() {
 func run() error {
 	source := flag.String("source", "", "frozen git checkout directory to analyze (required)")
 	sourceCommit := flag.String("source-commit", "", "frozen source-base commit SHA the checkout HEAD must equal (required, mandatory)")
+	mailboxCommit := flag.String("mailbox-commit", "", "accepted mailbox-base commit SHA recorded in provenance; must exist in the repo object database (required, mandatory)")
 	outDir := flag.String("out-dir", "", "output directory for the artifacts (required)")
 	flag.Parse()
 
@@ -87,12 +97,16 @@ func run() error {
 	if strings.TrimSpace(*sourceCommit) == "" {
 		return fmt.Errorf("-source-commit is required (mandatory)")
 	}
+	mailboxBase := strings.TrimSpace(*mailboxCommit)
+	if mailboxBase == "" {
+		return fmt.Errorf("-mailbox-commit is required (mandatory)")
+	}
 	if strings.TrimSpace(*outDir) == "" {
 		return fmt.Errorf("-out-dir is required")
 	}
 
 	// --- Provenance gate: run BEFORE any analysis and write NO artifact on failure.
-	if err := provenanceGate(*source, *sourceCommit); err != nil {
+	if err := provenanceGate(*source, *sourceCommit, mailboxBase); err != nil {
 		return fmt.Errorf("provenance gate: %w", err)
 	}
 
@@ -177,6 +191,7 @@ func run() error {
 	meta := metaBlock{
 		TaskID:            "ZSB-F07",
 		SourceBaseCommit:  *sourceCommit,
+		MailboxBaseCommit: mailboxBase,
 		ModulePath:        modulePath,
 		GoDirective:       goDirective,
 		Generator:         generatorPath,
@@ -244,6 +259,7 @@ func run() error {
 	prov := provenanceBlock{
 		TaskID:            meta.TaskID,
 		SourceBaseCommit:  meta.SourceBaseCommit,
+		MailboxBaseCommit: meta.MailboxBaseCommit,
 		ModulePath:        modulePath,
 		GoDirective:       goDirective,
 		Generator:         generatorPath,
@@ -282,7 +298,7 @@ func run() error {
 
 // ----------------------------- Provenance gate -----------------------------
 
-func provenanceGate(source, expected string) error {
+func provenanceGate(source, expected, mailboxCommit string) error {
 	inside, err := gitText(source, "rev-parse", "--is-inside-work-tree")
 	if err != nil {
 		return fmt.Errorf("is-inside-work-tree: %w", err)
@@ -304,6 +320,17 @@ func provenanceGate(source, expected string) error {
 	}
 	if strings.TrimSpace(status) != "" {
 		return fmt.Errorf("working tree not clean (git status --porcelain non-empty)")
+	}
+	// Mailbox-base input-existence proof (same proof class as the source
+	// base): the checkout sits at the source base, so HEAD cannot be compared;
+	// instead the mailbox commit object itself must resolve as a commit in the
+	// repo object database. A full 40-hex SHA is required so the recorded
+	// provenance is exact (never an abbreviated name).
+	if !commitSHARe.MatchString(mailboxCommit) {
+		return fmt.Errorf("mailbox commit must be a full 40-char lowercase hex SHA-1 (got %q)", mailboxCommit)
+	}
+	if _, err := gitText(source, "cat-file", "-e", mailboxCommit+"^{commit}"); err != nil {
+		return fmt.Errorf("mailbox commit %s does not exist in the repo object database (cat-file -e): %w", mailboxCommit, err)
 	}
 	return nil
 }
@@ -1091,6 +1118,7 @@ func buildRecon(independent map[string]fileCounters, counts countsBlock) reconci
 type metaBlock struct {
 	TaskID            string     `json:"task_id"`
 	SourceBaseCommit  string     `json:"source_base_commit"`
+	MailboxBaseCommit string     `json:"mailbox_base_commit"`
 	ModulePath        string     `json:"module_path"`
 	GoDirective       string     `json:"go_directive"`
 	Generator         string     `json:"generator"`
@@ -1119,6 +1147,7 @@ type exclusions struct {
 type provenanceBlock struct {
 	TaskID            string `json:"task_id"`
 	SourceBaseCommit  string `json:"source_base_commit"`
+	MailboxBaseCommit string `json:"mailbox_base_commit"`
 	ModulePath        string `json:"module_path"`
 	GoDirective       string `json:"go_directive"`
 	Generator         string `json:"generator"`

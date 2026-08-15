@@ -2,6 +2,7 @@
   "meta": {
     "task_id": "ZSB-F07",
     "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
     "module_path": "github.com/wcyws/xui",
     "go_directive": "1.25.0",
     "generator": "zcode_docs/tools/ZSB-F07",
