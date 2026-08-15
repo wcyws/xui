@@ -1,0 +1,513 @@
+{
+  "counts": {
+    "by_section": {
+      "anonymous_types": 35,
+      "callable_without_g01_declaration": 0,
+      "func_lit_callables": 1,
+      "named_external_types": 3,
+      "named_type_without_g01_declaration": 0,
+      "package_init_callables": 14
+    },
+    "unmatched_items_total": 53
+  },
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by site key or canonical key, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-H02",
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-F07/composite_literals.json",
+      "artifact_sha256": "dc9e99030e95125fad9721df3b4ed7d67ad70323decda4972bc467c5c33fa069",
+      "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "producer_generator": "zcode_docs/tools/ZSB-F07",
+      "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+      "task_id": "ZSB-F07"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+      "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+      "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "producer_generator": "zcode_docs/tools/ZSB-G01",
+      "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "task_id": "ZSB-G01"
+    }
+  ],
+  "join_model": {
+    "duplicate_site_key": "hard stop: two literals at the same file:line:column; exit 1, no output",
+    "explicit_non_joins": "named_external types, anonymous types, package_init and func_lit enclosing callables carry no stable declaration identity in ZSB-G01: kept explicit with null references and listed verbatim under unmatched.json; no guessed joins",
+    "guessed_joins": "none",
+    "identity_disagreement": "hard stop: same package/receiver/name in ZSB-G01 with a differing kind or position means inconsistent frozen inputs; exit 1, no output",
+    "join_rule": "exact canonical identity only: package_path + receiver + name + kind AND exact position agreement (file, line, column) \u2014 the full ZSB-G01 canonical key; name-only or package-only matching is never performed",
+    "joined_axes": "ZSB-F07 literal.named_type (type_class=named_xui) and ZSB-F07 literal.callable (kind=func|method) each join a ZSB-G01 declarations key"
+  },
+  "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+  "runtime": "python3 stdlib only (pure join; no Go compilation)",
+  "scope_note": "navigation data only: which named type and which enclosing callable declaration each composite literal constructs under exact identity; no ownership, contract, provider, consumer, correctness, coverage or architecture conclusion is drawn",
+  "site_key_model": "repo-relative file + line + column of the ZSB-F07 CompositeLit node (ZSB-F07 literal_key convention: unique within a file; sites sorted by site key)",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "source_base_commit_role": "read-only source base for ZSB-H02 source-checks (issue #526 frozen contract); ancestor of the ZSB-F07 producer source base 147231777d3e84e2519df8f27f4166bd506cc8be with zero production Go/Web file differences, so every recorded position resolves identically at 64499df",
+  "task_id": "ZSB-H02",
+  "unmatched": {
+    "anonymous_types": {
+      "count": 35,
+      "items": [
+        {
+          "evidence": "unnamed slice type '[]string' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "cmd/xnode/bootstrap.go:142:11",
+          "static_type": "[]string",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]bundle.ComponentDescriptor' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/contracts/bundle/bundle.go:233:18",
+          "static_type": "[]bundle.ComponentDescriptor",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed struct type 'struct{}' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/controller/httpapi/common/decode.go:105:24",
+          "static_type": "struct{}",
+          "type_kind": "struct"
+        },
+        {
+          "evidence": "unnamed map type 'map[common.APICode]int' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/controller/httpapi/common/map.go:15:23",
+          "static_type": "map[common.APICode]int",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed slice type '[]ssh.AuthMethod' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/controller/sshtransport/dial.go:133:9",
+          "static_type": "[]ssh.AuthMethod",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]errors.KeyValue' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/controller/sshtransport/dial.go:281:12",
+          "static_type": "[]errors.KeyValue",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]errors.KeyValue' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/controller/sshtransport/manager.go:71:12",
+          "static_type": "[]errors.KeyValue",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed struct type 'struct{}' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/controller/store/core/migrate.go:208:29",
+          "static_type": "struct{}",
+          "type_kind": "struct"
+        },
+        {
+          "evidence": "unnamed slice type '[]install.UnitTemplate' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/node/install/bootstrap.go:203:23",
+          "static_type": "[]install.UnitTemplate",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]string' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/node/install/environment.go:133:12",
+          "static_type": "[]string",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]install.dirSpec' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/node/install/layout.go:33:19",
+          "static_type": "[]install.dirSpec",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]string' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/node/install/runner.go:29:33",
+          "static_type": "[]string",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]string' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/node/install/runner.go:41:38",
+          "static_type": "[]string",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]string' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/node/install/templates.go:105:25",
+          "static_type": "[]string",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed struct type 'struct{}' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/node/state/core/migrate.go:159:29",
+          "static_type": "struct{}",
+          "type_kind": "struct"
+        },
+        {
+          "evidence": "unnamed slice type '[]string' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/node/xray/test_config.go:95:10",
+          "static_type": "[]string",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]ir.ClientRef' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/normalize.go:137:19",
+          "static_type": "[]ir.ClientRef",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]ir.ProfileRef' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/normalize.go:247:10",
+          "static_type": "[]ir.ProfileRef",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed map type 'map[string]int' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/normalize.go:50:14",
+          "static_type": "map[string]int",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed map type 'map[string]int' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/normalize.go:78:22",
+          "static_type": "map[string]int",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed map type 'map[string]int' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:120:18",
+          "static_type": "map[string]int",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed map type 'map[string]int' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:121:19",
+          "static_type": "map[string]int",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed map type 'map[string]bool' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:122:25",
+          "static_type": "map[string]bool",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed map type 'map[string]string' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:123:26",
+          "static_type": "map[string]string",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed slice type '[]ir.Validation' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:239:21",
+          "static_type": "[]ir.Validation",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed struct type 'struct{}' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:272:24",
+          "static_type": "struct{}",
+          "type_kind": "struct"
+        },
+        {
+          "evidence": "unnamed map type 'map[string]struct{}' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:297:14",
+          "static_type": "map[string]struct{}",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed struct type 'struct{}' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:308:27",
+          "static_type": "struct{}",
+          "type_kind": "struct"
+        },
+        {
+          "evidence": "unnamed map type 'map[string]int' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:46:17",
+          "static_type": "map[string]int",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed map type 'map[string]int' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:47:18",
+          "static_type": "map[string]int",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed map type 'map[int]string' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/ir/validate.go:48:16",
+          "static_type": "map[int]string",
+          "type_kind": "map"
+        },
+        {
+          "evidence": "unnamed slice type '[]transport.settingsArm' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "internal/xraymodel/transport/validation.go:128:9",
+          "static_type": "[]transport.settingsArm",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]core.Migration' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "migrations/controller/credentials/migrations.go:38:9",
+          "static_type": "[]core.Migration",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]core.Migration' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "migrations/controller/nodes/migrations.go:43:9",
+          "static_type": "[]core.Migration",
+          "type_kind": "slice"
+        },
+        {
+          "evidence": "unnamed slice type '[]core.Migration' carries no named-type identity; no declaration join exists by construction",
+          "site_key": "migrations/node/core/metadata.go:46:9",
+          "static_type": "[]core.Migration",
+          "type_kind": "slice"
+        }
+      ]
+    },
+    "callable_without_g01_declaration": {
+      "count": 0,
+      "items": []
+    },
+    "func_lit_callables": {
+      "count": 1,
+      "items": [
+        {
+          "callable": {
+            "column": 10,
+            "file": "internal/xraymodel/ir/validate.go",
+            "kind": "func_lit",
+            "line": 299,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is a function literal ('func' keyword at internal/xraymodel/ir/validate.go:299:10): it has no package-level declaration identity; never joined by a name fallback",
+          "site_key": "internal/xraymodel/ir/validate.go:308:27"
+        }
+      ]
+    },
+    "named_external_types": {
+      "count": 3,
+      "items": [
+        {
+          "evidence": "type golang.org/x/crypto/ssh.ClientConfig is declared outside the XUI module; ZSB-G01 holds no declaration for it and no join is attempted",
+          "external_type": {
+            "kind": "struct",
+            "name": "ClientConfig",
+            "package_path": "golang.org/x/crypto/ssh"
+          },
+          "site_key": "internal/controller/sshtransport/dial.go:131:13",
+          "static_type": "ssh.ClientConfig"
+        },
+        {
+          "evidence": "type net.Dialer is declared outside the XUI module; ZSB-G01 holds no declaration for it and no join is attempted",
+          "external_type": {
+            "kind": "struct",
+            "name": "Dialer",
+            "package_path": "net"
+          },
+          "site_key": "internal/controller/sshtransport/dial.go:255:15",
+          "static_type": "net.Dialer"
+        },
+        {
+          "evidence": "type bytes.Buffer is declared outside the XUI module; ZSB-G01 holds no declaration for it and no join is attempted",
+          "external_type": {
+            "kind": "struct",
+            "name": "Buffer",
+            "package_path": "bytes"
+          },
+          "site_key": "internal/node/install/runner.go:39:16",
+          "static_type": "bytes.Buffer"
+        }
+      ]
+    },
+    "named_type_without_g01_declaration": {
+      "count": 0,
+      "items": []
+    },
+    "package_init_callables": {
+      "count": 14,
+      "items": [
+        {
+          "callable": {
+            "column": 2,
+            "file": "internal/contracts/errors/errors.go",
+            "kind": "package_init",
+            "line": 55,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/contracts/errors/errors.go:55:2): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/contracts/errors/errors.go:55:17"
+        },
+        {
+          "callable": {
+            "column": 2,
+            "file": "internal/contracts/errors/errors.go",
+            "kind": "package_init",
+            "line": 57,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/contracts/errors/errors.go:57:2): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/contracts/errors/errors.go:57:17"
+        },
+        {
+          "callable": {
+            "column": 2,
+            "file": "internal/contracts/errors/errors.go",
+            "kind": "package_init",
+            "line": 59,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/contracts/errors/errors.go:59:2): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/contracts/errors/errors.go:59:16"
+        },
+        {
+          "callable": {
+            "column": 2,
+            "file": "internal/contracts/errors/errors.go",
+            "kind": "package_init",
+            "line": 61,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/contracts/errors/errors.go:61:2): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/contracts/errors/errors.go:61:17"
+        },
+        {
+          "callable": {
+            "column": 2,
+            "file": "internal/contracts/errors/errors.go",
+            "kind": "package_init",
+            "line": 63,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/contracts/errors/errors.go:63:2): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/contracts/errors/errors.go:63:20"
+        },
+        {
+          "callable": {
+            "column": 5,
+            "file": "internal/controller/httpapi/common/map.go",
+            "kind": "package_init",
+            "line": 15,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/controller/httpapi/common/map.go:15:5): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/controller/httpapi/common/map.go:15:23"
+        },
+        {
+          "callable": {
+            "column": 5,
+            "file": "internal/node/install/layout.go",
+            "kind": "package_init",
+            "line": 33,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/node/install",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/node/install/layout.go:33:5): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/node/install/layout.go:33:19"
+        },
+        {
+          "callable": {
+            "column": 5,
+            "file": "internal/node/install/layout.go",
+            "kind": "package_init",
+            "line": 33,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/node/install",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/node/install/layout.go:33:5): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/node/install/layout.go:34:2"
+        },
+        {
+          "callable": {
+            "column": 5,
+            "file": "internal/node/install/layout.go",
+            "kind": "package_init",
+            "line": 33,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/node/install",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/node/install/layout.go:33:5): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/node/install/layout.go:35:2"
+        },
+        {
+          "callable": {
+            "column": 5,
+            "file": "internal/node/install/layout.go",
+            "kind": "package_init",
+            "line": 33,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/node/install",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/node/install/layout.go:33:5): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/node/install/layout.go:36:2"
+        },
+        {
+          "callable": {
+            "column": 5,
+            "file": "internal/node/install/layout.go",
+            "kind": "package_init",
+            "line": 33,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/node/install",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/node/install/layout.go:33:5): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/node/install/layout.go:37:2"
+        },
+        {
+          "callable": {
+            "column": 5,
+            "file": "internal/node/install/layout.go",
+            "kind": "package_init",
+            "line": 33,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/node/install",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/node/install/layout.go:33:5): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/node/install/layout.go:38:2"
+        },
+        {
+          "callable": {
+            "column": 5,
+            "file": "internal/node/install/layout.go",
+            "kind": "package_init",
+            "line": 33,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/node/install",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/node/install/layout.go:33:5): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/node/install/layout.go:39:2"
+        },
+        {
+          "callable": {
+            "column": 5,
+            "file": "internal/node/install/layout.go",
+            "kind": "package_init",
+            "line": 33,
+            "name": "",
+            "package_path": "github.com/wcyws/xui/internal/node/install",
+            "receiver": ""
+          },
+          "evidence": "the enclosing callable is package initialization (package-level ValueSpec at internal/node/install/layout.go:33:5): not a Go declaration; ZSB-F13/ZSB-G01 classify <package-init> as a synthetic never-keyed record, so no declaration join exists and none is guessed",
+          "site_key": "internal/node/install/layout.go:40:2"
+        }
+      ]
+    }
+  }
+}
