@@ -1,0 +1,5907 @@
+{
+  "declarations": [
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/App.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/App.tsx::<module>",
+      "kind": "module",
+      "line": 6,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/App.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/App.tsx::App",
+      "kind": "function",
+      "line": 32,
+      "name": "App",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/AppShell.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/AppShell.tsx::<module>",
+      "kind": "module",
+      "line": 9,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/AppShell.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/AppShell.tsx::AppShell",
+      "kind": "function",
+      "line": 26,
+      "name": "AppShell",
+      "out_edges": 0
+    },
+    {
+      "column": 28,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/AppShell.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/AppShell.tsx::anonymous",
+      "kind": "function",
+      "line": 33,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 28,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/AppShell.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/AppShell.tsx::anonymous#2",
+      "kind": "function",
+      "line": 38,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/ApiClient.ts::<module>",
+      "kind": "module",
+      "line": 16,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "interface",
+      "container_name": "ApiClient",
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/ApiClient.ts::getDashboardSummary",
+      "kind": "method_signature",
+      "line": 38,
+      "name": "getDashboardSummary",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "interface",
+      "container_name": "ApiClient",
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/ApiClient.ts::getNode",
+      "kind": "method_signature",
+      "line": 42,
+      "name": "getNode",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "interface",
+      "container_name": "ApiClient",
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/ApiClient.ts::getTask",
+      "kind": "method_signature",
+      "line": 47,
+      "name": "getTask",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "interface",
+      "container_name": "ApiClient",
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/ApiClient.ts::getXrayConfig",
+      "kind": "method_signature",
+      "line": 43,
+      "name": "getXrayConfig",
+      "out_edges": 0
+    },
+    {
+      "column": 14,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": true,
+      "in_edges": 0,
+      "key": "src/api/ApiClient.ts::isErr",
+      "kind": "function",
+      "line": 57,
+      "name": "isErr",
+      "out_edges": 0
+    },
+    {
+      "column": 14,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": true,
+      "in_edges": 0,
+      "key": "src/api/ApiClient.ts::isOk",
+      "kind": "function",
+      "line": 56,
+      "name": "isOk",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "interface",
+      "container_name": "ApiClient",
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/ApiClient.ts::listNodes",
+      "kind": "method_signature",
+      "line": 41,
+      "name": "listNodes",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "interface",
+      "container_name": "ApiClient",
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/ApiClient.ts::listTasks",
+      "kind": "method_signature",
+      "line": 46,
+      "name": "listTasks",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "interface",
+      "container_name": "TaskObserver",
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/ApiClient.ts::onLog",
+      "kind": "property_signature",
+      "line": 31,
+      "name": "onLog",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "interface",
+      "container_name": "TaskObserver",
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 2,
+      "key": "src/api/ApiClient.ts::onTask",
+      "kind": "property_signature",
+      "line": 29,
+      "name": "onTask",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "interface",
+      "container_name": "ApiClient",
+      "exported": true,
+      "file": "src/api/ApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/ApiClient.ts::watchTask",
+      "kind": "method_signature",
+      "line": 49,
+      "name": "watchTask",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/context.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/context.tsx::<module>",
+      "kind": "module",
+      "line": 9,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/context.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/context.tsx::ApiProvider",
+      "kind": "function",
+      "line": 24,
+      "name": "ApiProvider",
+      "out_edges": 0
+    },
+    {
+      "column": 25,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/context.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/context.tsx::anonymous",
+      "kind": "function",
+      "line": 25,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/context.tsx",
+      "generic": false,
+      "in_edges": 6,
+      "key": "src/api/context.tsx::useApiClient",
+      "kind": "function",
+      "line": 29,
+      "name": "useApiClient",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/errors.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/errors.ts::<module>",
+      "kind": "module",
+      "line": 11,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 14,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/errors.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/errors.ts::err",
+      "kind": "function",
+      "line": 48,
+      "name": "err",
+      "out_edges": 0
+    },
+    {
+      "column": 14,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/errors.ts",
+      "generic": true,
+      "in_edges": 6,
+      "key": "src/api/errors.ts::ok",
+      "kind": "function",
+      "line": 46,
+      "name": "ok",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/index.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/index.ts::<module>",
+      "kind": "module",
+      "line": 5,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::<module>",
+      "kind": "module",
+      "line": 17,
+      "name": "<module>",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/mockApiClient.ts::MockApiClient",
+      "kind": "class",
+      "line": 136,
+      "name": "MockApiClient",
+      "out_edges": 0
+    },
+    {
+      "column": 49,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous",
+      "kind": "function",
+      "line": 39,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 14,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#10",
+      "kind": "function",
+      "line": 218,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 12,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#11",
+      "kind": "function",
+      "line": 236,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 41,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#2",
+      "kind": "function",
+      "line": 72,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 41,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#3",
+      "kind": "function",
+      "line": 73,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 41,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#4",
+      "kind": "function",
+      "line": 93,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 42,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#5",
+      "kind": "function",
+      "line": 94,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 42,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#6",
+      "kind": "function",
+      "line": 114,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 60,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#7",
+      "kind": "function",
+      "line": 140,
+      "name": "anonymous",
+      "out_edges": 1
+    },
+    {
+      "column": 34,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#8",
+      "kind": "function",
+      "line": 151,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 36,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::anonymous#9",
+      "kind": "function",
+      "line": 152,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/mockApiClient.ts::buildRunningTaskScript",
+      "kind": "function",
+      "line": 62,
+      "name": "buildRunningTaskScript",
+      "out_edges": 2
+    },
+    {
+      "column": 7,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": true,
+      "in_edges": 8,
+      "key": "src/api/mockApiClient.ts::clone",
+      "kind": "function",
+      "line": 42,
+      "name": "clone",
+      "out_edges": 0
+    },
+    {
+      "column": 7,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 7,
+      "key": "src/api/mockApiClient.ts::delay",
+      "kind": "function",
+      "line": 39,
+      "name": "delay",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::getDashboardSummary",
+      "kind": "method",
+      "line": 145,
+      "name": "getDashboardSummary",
+      "out_edges": 3
+    },
+    {
+      "column": 3,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::getNode",
+      "kind": "method",
+      "line": 163,
+      "name": "getNode",
+      "out_edges": 4
+    },
+    {
+      "column": 3,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::getTask",
+      "kind": "method",
+      "line": 182,
+      "name": "getTask",
+      "out_edges": 4
+    },
+    {
+      "column": 3,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::getXrayConfig",
+      "kind": "method",
+      "line": 170,
+      "name": "getXrayConfig",
+      "out_edges": 4
+    },
+    {
+      "column": 3,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::listNodes",
+      "kind": "method",
+      "line": 158,
+      "name": "listNodes",
+      "out_edges": 3
+    },
+    {
+      "column": 3,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::listTasks",
+      "kind": "method",
+      "line": 177,
+      "name": "listTasks",
+      "out_edges": 2
+    },
+    {
+      "column": 7,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 3,
+      "key": "src/api/mockApiClient.ts::notFound",
+      "kind": "function",
+      "line": 133,
+      "name": "notFound",
+      "out_edges": 1
+    },
+    {
+      "column": 7,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 3,
+      "key": "src/api/mockApiClient.ts::nowIso",
+      "kind": "function",
+      "line": 60,
+      "name": "nowIso",
+      "out_edges": 0
+    },
+    {
+      "column": 3,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/mockApiClient.ts::runScript",
+      "kind": "method",
+      "line": 246,
+      "name": "runScript",
+      "out_edges": 5
+    },
+    {
+      "column": 3,
+      "container_kind": "class",
+      "container_name": "MockApiClient",
+      "exported": false,
+      "file": "src/api/mockApiClient.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockApiClient.ts::watchTask",
+      "kind": "method",
+      "line": 194,
+      "name": "watchTask",
+      "out_edges": 4
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockData.ts::<module>",
+      "kind": "module",
+      "line": 8,
+      "name": "<module>",
+      "out_edges": 1
+    },
+    {
+      "column": 32,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/mockData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockData.ts::anonymous",
+      "kind": "function",
+      "line": 245,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 34,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/mockData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockData.ts::anonymous#2",
+      "kind": "function",
+      "line": 246,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 33,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/mockData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockData.ts::anonymous#3",
+      "kind": "function",
+      "line": 247,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 34,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/mockData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockData.ts::anonymous#4",
+      "kind": "function",
+      "line": 248,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 34,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/mockData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockData.ts::anonymous#5",
+      "kind": "function",
+      "line": 249,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 36,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": true,
+      "file": "src/api/mockData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/mockData.ts::anonymous#6",
+      "kind": "function",
+      "line": 250,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 7,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/mockData.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/api/mockData.ts::log",
+      "kind": "function",
+      "line": 118,
+      "name": "log",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/api/types.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/api/types.ts::<module>",
+      "kind": "module",
+      "line": 15,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/components/Common.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Common.tsx::<module>",
+      "kind": "module",
+      "line": 5,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/Common.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Common.tsx::EmptyState",
+      "kind": "function",
+      "line": 14,
+      "name": "EmptyState",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/Common.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Common.tsx::PageHeader",
+      "kind": "function",
+      "line": 18,
+      "name": "PageHeader",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/Common.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Common.tsx::Pill",
+      "kind": "function",
+      "line": 38,
+      "name": "Pill",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/Common.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Common.tsx::Spinner",
+      "kind": "function",
+      "line": 5,
+      "name": "Spinner",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/components/Errors.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Errors.tsx::<module>",
+      "kind": "module",
+      "line": 9,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/Errors.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Errors.tsx::ErrorBlock",
+      "kind": "function",
+      "line": 36,
+      "name": "ErrorBlock",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/Errors.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Errors.tsx::ErrorList",
+      "kind": "function",
+      "line": 62,
+      "name": "ErrorList",
+      "out_edges": 0
+    },
+    {
+      "column": 21,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/Errors.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Errors.tsx::anonymous",
+      "kind": "function",
+      "line": 68,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/components/Logs.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Logs.tsx::<module>",
+      "kind": "module",
+      "line": 6,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/Logs.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Logs.tsx::Logs",
+      "kind": "function",
+      "line": 22,
+      "name": "Logs",
+      "out_edges": 0
+    },
+    {
+      "column": 20,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/Logs.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/Logs.tsx::anonymous",
+      "kind": "function",
+      "line": 29,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/components/TaskCard.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/TaskCard.tsx::<module>",
+      "kind": "module",
+      "line": 6,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/TaskCard.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/TaskCard.tsx::TaskCard",
+      "kind": "function",
+      "line": 32,
+      "name": "TaskCard",
+      "out_edges": 0
+    },
+    {
+      "column": 28,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/TaskCard.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/TaskCard.tsx::anonymous",
+      "kind": "function",
+      "line": 52,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/components/TaskPhases.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/TaskPhases.tsx::<module>",
+      "kind": "module",
+      "line": 6,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/components/TaskPhases.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/TaskPhases.tsx::PhaseRow",
+      "kind": "function",
+      "line": 16,
+      "name": "PhaseRow",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/TaskPhases.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/TaskPhases.tsx::TaskPhases",
+      "kind": "function",
+      "line": 44,
+      "name": "TaskPhases",
+      "out_edges": 0
+    },
+    {
+      "column": 26,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/components/TaskPhases.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/TaskPhases.tsx::anonymous",
+      "kind": "function",
+      "line": 51,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/components/index.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/components/index.ts::<module>",
+      "kind": "module",
+      "line": 1,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::<module>",
+      "kind": "module",
+      "line": 6,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 45,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::anonymous",
+      "kind": "function",
+      "line": 18,
+      "name": "anonymous",
+      "out_edges": 1
+    },
+    {
+      "column": 42,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::anonymous#2",
+      "kind": "function",
+      "line": 23,
+      "name": "anonymous",
+      "out_edges": 1
+    },
+    {
+      "column": 5,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::anonymous#3",
+      "kind": "function",
+      "line": 30,
+      "name": "anonymous",
+      "out_edges": 1
+    },
+    {
+      "column": 5,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::anonymous#4",
+      "kind": "function",
+      "line": 44,
+      "name": "anonymous",
+      "out_edges": 1
+    },
+    {
+      "column": 35,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useApiData.ts::anonymous#5",
+      "kind": "function",
+      "line": 54,
+      "name": "anonymous",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/hooks/useApiData.ts::useDashboardSummary",
+      "kind": "function",
+      "line": 16,
+      "name": "useDashboardSummary",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/hooks/useApiData.ts::useNode",
+      "kind": "function",
+      "line": 26,
+      "name": "useNode",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/hooks/useApiData.ts::useNodes",
+      "kind": "function",
+      "line": 21,
+      "name": "useNodes",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 2,
+      "key": "src/hooks/useApiData.ts::useTasks",
+      "kind": "function",
+      "line": 52,
+      "name": "useTasks",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useApiData.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/hooks/useApiData.ts::useXrayConfig",
+      "kind": "function",
+      "line": 40,
+      "name": "useXrayConfig",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/hooks/useAsync.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useAsync.ts::<module>",
+      "kind": "module",
+      "line": 7,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 13,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useAsync.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useAsync.ts::anonymous",
+      "kind": "function",
+      "line": 36,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 13,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useAsync.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useAsync.ts::anonymous#2",
+      "kind": "function",
+      "line": 40,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 14,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useAsync.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useAsync.ts::anonymous#3",
+      "kind": "function",
+      "line": 48,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 12,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useAsync.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useAsync.ts::anonymous#4",
+      "kind": "function",
+      "line": 64,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useAsync.ts",
+      "generic": true,
+      "in_edges": 5,
+      "key": "src/hooks/useAsync.ts::useAsync",
+      "kind": "function",
+      "line": 24,
+      "name": "useAsync",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/hooks/useWatchTask.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useWatchTask.ts::<module>",
+      "kind": "module",
+      "line": 6,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 13,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useWatchTask.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useWatchTask.ts::anonymous",
+      "kind": "function",
+      "line": 24,
+      "name": "anonymous",
+      "out_edges": 1
+    },
+    {
+      "column": 38,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useWatchTask.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useWatchTask.ts::anonymous#2",
+      "kind": "function",
+      "line": 42,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 7,
+      "container_kind": "object_literal",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useWatchTask.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/hooks/useWatchTask.ts::onTask",
+      "kind": "function",
+      "line": 32,
+      "name": "onTask",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/hooks/useWatchTask.ts",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/hooks/useWatchTask.ts::useWatchTask",
+      "kind": "function",
+      "line": 16,
+      "name": "useWatchTask",
+      "out_edges": 1
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/main.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/main.tsx::<module>",
+      "kind": "module",
+      "line": 1,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/pages/DashboardPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/DashboardPage.tsx::<module>",
+      "kind": "module",
+      "line": 7,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/pages/DashboardPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/DashboardPage.tsx::DashboardPage",
+      "kind": "function",
+      "line": 20,
+      "name": "DashboardPage",
+      "out_edges": 2
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/pages/DashboardPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/DashboardPage.tsx::StatCard",
+      "kind": "function",
+      "line": 11,
+      "name": "StatCard",
+      "out_edges": 0
+    },
+    {
+      "column": 29,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/pages/DashboardPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/DashboardPage.tsx::anonymous",
+      "kind": "function",
+      "line": 55,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/pages/NodesPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/NodesPage.tsx::<module>",
+      "kind": "module",
+      "line": 6,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/pages/NodesPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/NodesPage.tsx::NodesPage",
+      "kind": "function",
+      "line": 17,
+      "name": "NodesPage",
+      "out_edges": 1
+    },
+    {
+      "column": 23,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/pages/NodesPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/NodesPage.tsx::anonymous",
+      "kind": "function",
+      "line": 46,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/pages/NotFoundPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/NotFoundPage.tsx::<module>",
+      "kind": "module",
+      "line": 5,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/pages/NotFoundPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+      "kind": "function",
+      "line": 8,
+      "name": "NotFoundPage",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/pages/PlaceholderPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/PlaceholderPage.tsx::<module>",
+      "kind": "module",
+      "line": 7,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/pages/PlaceholderPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "kind": "function",
+      "line": 15,
+      "name": "PlaceholderPage",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/pages/XrayPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/XrayPage.tsx::<module>",
+      "kind": "module",
+      "line": 10,
+      "name": "<module>",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/pages/XrayPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/XrayPage.tsx::XrayPage",
+      "kind": "function",
+      "line": 20,
+      "name": "XrayPage",
+      "out_edges": 5
+    },
+    {
+      "column": 22,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/pages/XrayPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/XrayPage.tsx::anonymous",
+      "kind": "function",
+      "line": 17,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 39,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/pages/XrayPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/XrayPage.tsx::anonymous#2",
+      "kind": "function",
+      "line": 98,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 40,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": true,
+      "file": "src/pages/XrayPage.tsx",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/XrayPage.tsx::anonymous#3",
+      "kind": "function",
+      "line": 122,
+      "name": "anonymous",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/pages/XrayPage.tsx",
+      "generic": false,
+      "in_edges": 1,
+      "key": "src/pages/XrayPage.tsx::findRunningTaskForNode",
+      "kind": "function",
+      "line": 16,
+      "name": "findRunningTaskForNode",
+      "out_edges": 0
+    },
+    {
+      "column": 1,
+      "container_kind": "module",
+      "container_name": null,
+      "exported": false,
+      "file": "src/pages/index.ts",
+      "generic": false,
+      "in_edges": 0,
+      "key": "src/pages/index.ts::<module>",
+      "kind": "module",
+      "line": 1,
+      "name": "<module>",
+      "out_edges": 0
+    }
+  ],
+  "diagnostics": [],
+  "dynamic_calls": [
+    {
+      "binding": {
+        "column": 17,
+        "file": "src/hooks/useAsync.ts",
+        "line": 29,
+        "name": "setState"
+      },
+      "callee_text": "setState",
+      "column": 5,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 38,
+      "optional_chain": false,
+      "resolution": "local-value"
+    },
+    {
+      "binding": {
+        "column": 3,
+        "file": "src/hooks/useAsync.ts",
+        "line": 26,
+        "name": "fetcher"
+      },
+      "callee_text": "fetcher",
+      "column": 5,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 39,
+      "optional_chain": false,
+      "resolution": "local-value"
+    },
+    {
+      "binding": {
+        "column": 17,
+        "file": "src/hooks/useAsync.ts",
+        "line": 29,
+        "name": "setState"
+      },
+      "callee_text": "setState",
+      "column": 11,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 43,
+      "optional_chain": false,
+      "resolution": "local-value"
+    },
+    {
+      "binding": {
+        "column": 17,
+        "file": "src/hooks/useAsync.ts",
+        "line": 29,
+        "name": "setState"
+      },
+      "callee_text": "setState",
+      "column": 11,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 45,
+      "optional_chain": false,
+      "resolution": "local-value"
+    },
+    {
+      "binding": {
+        "column": 17,
+        "file": "src/hooks/useAsync.ts",
+        "line": 29,
+        "name": "setState"
+      },
+      "callee_text": "setState",
+      "column": 9,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 53,
+      "optional_chain": false,
+      "resolution": "local-value"
+    },
+    {
+      "binding": {
+        "column": 17,
+        "file": "src/hooks/useWatchTask.ts",
+        "line": 18,
+        "name": "setState"
+      },
+      "callee_text": "setState",
+      "column": 7,
+      "file": "src/hooks/useWatchTask.ts",
+      "kind": "call",
+      "line": 26,
+      "optional_chain": false,
+      "resolution": "local-value"
+    },
+    {
+      "binding": {
+        "column": 17,
+        "file": "src/hooks/useWatchTask.ts",
+        "line": 18,
+        "name": "setState"
+      },
+      "callee_text": "setState",
+      "column": 5,
+      "file": "src/hooks/useWatchTask.ts",
+      "kind": "call",
+      "line": 29,
+      "optional_chain": false,
+      "resolution": "local-value"
+    },
+    {
+      "binding": {
+        "column": 17,
+        "file": "src/hooks/useWatchTask.ts",
+        "line": 18,
+        "name": "setState"
+      },
+      "callee_text": "setState",
+      "column": 9,
+      "file": "src/hooks/useWatchTask.ts",
+      "kind": "call",
+      "line": 33,
+      "optional_chain": false,
+      "resolution": "local-value"
+    }
+  ],
+  "edges": [
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::MockApiClient",
+      "callee_kind": "class",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::<module>",
+      "caller_kind": "module",
+      "occurrences": [
+        {
+          "column": 41,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "new",
+          "line": 273,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/mockApiClient.ts::clone",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::anonymous#7",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 74,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 140,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/mockApiClient.ts::clone",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::buildRunningTaskScript",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 22,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 67,
+          "optional_chain": false
+        },
+        {
+          "column": 18,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 71,
+          "optional_chain": false
+        },
+        {
+          "column": 18,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 92,
+          "optional_chain": false
+        },
+        {
+          "column": 18,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 113,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::nowIso",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::buildRunningTaskScript",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 26,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 75,
+          "optional_chain": false
+        },
+        {
+          "column": 28,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 77,
+          "optional_chain": false
+        },
+        {
+          "column": 22,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 79,
+          "optional_chain": false
+        },
+        {
+          "column": 11,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 82,
+          "optional_chain": false
+        },
+        {
+          "column": 26,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 96,
+          "optional_chain": false
+        },
+        {
+          "column": 29,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 98,
+          "optional_chain": false
+        },
+        {
+          "column": 22,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 100,
+          "optional_chain": false
+        },
+        {
+          "column": 11,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 103,
+          "optional_chain": false
+        },
+        {
+          "column": 27,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 116,
+          "optional_chain": false
+        },
+        {
+          "column": 22,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 119,
+          "optional_chain": false
+        },
+        {
+          "column": 11,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 122,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/errors.ts::ok",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getDashboardSummary",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 12,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 155,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::delay",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getDashboardSummary",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 146,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::nowIso",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getDashboardSummary",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 20,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 153,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/errors.ts::ok",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getNode",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 12,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 167,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/mockApiClient.ts::clone",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getNode",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 15,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 167,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::delay",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getNode",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 164,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::notFound",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getNode",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 25,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 166,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/errors.ts::ok",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getTask",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 12,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 186,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/mockApiClient.ts::clone",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getTask",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 15,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 186,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::delay",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getTask",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 183,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::notFound",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getTask",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 23,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 185,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/errors.ts::ok",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getXrayConfig",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 12,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 174,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/mockApiClient.ts::clone",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getXrayConfig",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 15,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 174,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::delay",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getXrayConfig",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 171,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::notFound",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::getXrayConfig",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 22,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 173,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/errors.ts::ok",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::listNodes",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 12,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 160,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/mockApiClient.ts::clone",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::listNodes",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 15,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 160,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::delay",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::listNodes",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 159,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/errors.ts::ok",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::listTasks",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 12,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 179,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::delay",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::listTasks",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 11,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 178,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/errors.ts::err",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::notFound",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 3,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 134,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/ApiClient.ts::onLog",
+      "callee_kind": "property_signature",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::runScript",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 26,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 261,
+          "optional_chain": true
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/ApiClient.ts::onTask",
+      "callee_kind": "property_signature",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::runScript",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 9,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 260,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::buildRunningTaskScript",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::runScript",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 19,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 251,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/mockApiClient.ts::clone",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::runScript",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 26,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 256,
+          "optional_chain": false
+        },
+        {
+          "column": 25,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 260,
+          "optional_chain": false
+        },
+        {
+          "column": 43,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 261,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::delay",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::runScript",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 13,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 254,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/ApiClient.ts::onTask",
+      "callee_kind": "property_signature",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::watchTask",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 7,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 207,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 229,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/api/mockApiClient.ts::clone",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::watchTask",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 21,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 229,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::nowIso",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::watchTask",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 20,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 213,
+          "optional_chain": false
+        },
+        {
+          "column": 20,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 214,
+          "optional_chain": false
+        },
+        {
+          "column": 30,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 216,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockApiClient.ts::runScript",
+      "callee_kind": "method",
+      "caller_generic": false,
+      "caller_key": "src/api/mockApiClient.ts::watchTask",
+      "caller_kind": "method",
+      "occurrences": [
+        {
+          "column": 12,
+          "file": "src/api/mockApiClient.ts",
+          "kind": "call",
+          "line": 233,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/mockData.ts::log",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/api/mockData.ts::<module>",
+      "caller_kind": "module",
+      "occurrences": [
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 155,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 156,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 157,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 158,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 159,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 196,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 197,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 198,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 199,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 200,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 201,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 233,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 234,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 235,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 236,
+          "optional_chain": false
+        },
+        {
+          "column": 5,
+          "file": "src/api/mockData.ts",
+          "kind": "call",
+          "line": 237,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/ApiClient.ts::getDashboardSummary",
+      "callee_kind": "method_signature",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::anonymous",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 52,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 18,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/ApiClient.ts::listNodes",
+      "callee_kind": "method_signature",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::anonymous#2",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 49,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 23,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/ApiClient.ts::getNode",
+      "callee_kind": "method_signature",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::anonymous#3",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 14,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 34,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/ApiClient.ts::getXrayConfig",
+      "callee_kind": "method_signature",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::anonymous#4",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 14,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 46,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/ApiClient.ts::listTasks",
+      "callee_kind": "method_signature",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::anonymous#5",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 42,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 54,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/context.tsx::useApiClient",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useDashboardSummary",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 18,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 17,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/hooks/useAsync.ts::useAsync",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useDashboardSummary",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 18,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/context.tsx::useApiClient",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useNode",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 18,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 27,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/hooks/useAsync.ts::useAsync",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useNode",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 28,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/context.tsx::useApiClient",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useNodes",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 18,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 22,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/hooks/useAsync.ts::useAsync",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useNodes",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 23,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/context.tsx::useApiClient",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useTasks",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 18,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 53,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/hooks/useAsync.ts::useAsync",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useTasks",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 54,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/context.tsx::useApiClient",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useXrayConfig",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 18,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 41,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": true,
+      "callee_key": "src/hooks/useAsync.ts::useAsync",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useApiData.ts::useXrayConfig",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 10,
+          "file": "src/hooks/useApiData.ts",
+          "kind": "call",
+          "line": 42,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/ApiClient.ts::watchTask",
+      "callee_kind": "method_signature",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useWatchTask.ts::anonymous",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 25,
+          "file": "src/hooks/useWatchTask.ts",
+          "kind": "call",
+          "line": 31,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/api/context.tsx::useApiClient",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/hooks/useWatchTask.ts::useWatchTask",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 18,
+          "file": "src/hooks/useWatchTask.ts",
+          "kind": "call",
+          "line": 17,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/hooks/useApiData.ts::useDashboardSummary",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/pages/DashboardPage.tsx::DashboardPage",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 19,
+          "file": "src/pages/DashboardPage.tsx",
+          "kind": "call",
+          "line": 21,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/hooks/useApiData.ts::useTasks",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/pages/DashboardPage.tsx::DashboardPage",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 17,
+          "file": "src/pages/DashboardPage.tsx",
+          "kind": "call",
+          "line": 22,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/hooks/useApiData.ts::useNodes",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/pages/NodesPage.tsx::NodesPage",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 36,
+          "file": "src/pages/NodesPage.tsx",
+          "kind": "call",
+          "line": 18,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/hooks/useApiData.ts::useNode",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/pages/XrayPage.tsx::XrayPage",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 16,
+          "file": "src/pages/XrayPage.tsx",
+          "kind": "call",
+          "line": 22,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/hooks/useApiData.ts::useTasks",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/pages/XrayPage.tsx::XrayPage",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 17,
+          "file": "src/pages/XrayPage.tsx",
+          "kind": "call",
+          "line": 24,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/hooks/useApiData.ts::useXrayConfig",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/pages/XrayPage.tsx::XrayPage",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 16,
+          "file": "src/pages/XrayPage.tsx",
+          "kind": "call",
+          "line": 23,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/hooks/useWatchTask.ts::useWatchTask",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/pages/XrayPage.tsx::XrayPage",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 19,
+          "file": "src/pages/XrayPage.tsx",
+          "kind": "call",
+          "line": 26,
+          "optional_chain": false
+        }
+      ]
+    },
+    {
+      "callee_generic": false,
+      "callee_key": "src/pages/XrayPage.tsx::findRunningTaskForNode",
+      "callee_kind": "function",
+      "caller_generic": false,
+      "caller_key": "src/pages/XrayPage.tsx::XrayPage",
+      "caller_kind": "function",
+      "occurrences": [
+        {
+          "column": 25,
+          "file": "src/pages/XrayPage.tsx",
+          "kind": "call",
+          "line": 25,
+          "optional_chain": false
+        }
+      ]
+    }
+  ],
+  "external_calls": [
+    {
+      "column": 16,
+      "file": "src/App.tsx",
+      "kind": "call",
+      "line": 10,
+      "module": "react-router-dom",
+      "name": "createBrowserRouter",
+      "optional_chain": false
+    },
+    {
+      "column": 26,
+      "file": "src/api/context.tsx",
+      "kind": "call",
+      "line": 13,
+      "module": "@types/react",
+      "name": "createContext",
+      "optional_chain": false
+    },
+    {
+      "column": 17,
+      "file": "src/api/context.tsx",
+      "kind": "call",
+      "line": 25,
+      "module": "@types/react",
+      "name": "useMemo",
+      "optional_chain": false
+    },
+    {
+      "column": 18,
+      "file": "src/api/context.tsx",
+      "kind": "call",
+      "line": 30,
+      "module": "@types/react",
+      "name": "useContext",
+      "optional_chain": false
+    },
+    {
+      "column": 29,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 29,
+      "module": "@types/react",
+      "name": "useState",
+      "optional_chain": false
+    },
+    {
+      "column": 3,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 36,
+      "module": "@types/react",
+      "name": "useEffect",
+      "optional_chain": false
+    },
+    {
+      "column": 29,
+      "file": "src/hooks/useWatchTask.ts",
+      "kind": "call",
+      "line": 18,
+      "module": "@types/react",
+      "name": "useState",
+      "optional_chain": false
+    },
+    {
+      "column": 3,
+      "file": "src/hooks/useWatchTask.ts",
+      "kind": "call",
+      "line": 24,
+      "module": "@types/react",
+      "name": "useEffect",
+      "optional_chain": false
+    },
+    {
+      "column": 1,
+      "file": "src/main.tsx",
+      "kind": "call",
+      "line": 11,
+      "module": "@types/react-dom",
+      "name": "createRoot",
+      "optional_chain": false
+    },
+    {
+      "column": 1,
+      "file": "src/main.tsx",
+      "kind": "call",
+      "line": 11,
+      "module": "@types/react-dom",
+      "name": "render",
+      "optional_chain": false
+    },
+    {
+      "column": 22,
+      "file": "src/pages/XrayPage.tsx",
+      "kind": "call",
+      "line": 21,
+      "module": "react-router",
+      "name": "useParams",
+      "optional_chain": false
+    }
+  ],
+  "indirect_references": [
+    {
+      "column": 44,
+      "context": "value",
+      "file": "src/api/mockApiClient.ts",
+      "key": "src/api/mockApiClient.ts::clone",
+      "line": 179,
+      "name": "clone"
+    },
+    {
+      "column": 58,
+      "context": "typeof_query",
+      "file": "src/pages/XrayPage.tsx",
+      "key": "src/hooks/useApiData.ts::useTasks",
+      "line": 16,
+      "name": "useTasks"
+    }
+  ],
+  "intrinsic_calls": [
+    {
+      "column": 14,
+      "file": "src/AppShell.tsx",
+      "kind": "call",
+      "line": 33,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 11,
+      "file": "src/api/context.tsx",
+      "kind": "new",
+      "line": 32,
+      "name": "Error",
+      "optional_chain": false
+    },
+    {
+      "column": 31,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "new",
+      "line": 39,
+      "name": "Promise",
+      "optional_chain": false
+    },
+    {
+      "column": 62,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 39,
+      "name": "setTimeout",
+      "optional_chain": false
+    },
+    {
+      "column": 7,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 44,
+      "name": "structuredClone",
+      "optional_chain": false
+    },
+    {
+      "column": 8,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 45,
+      "name": "parse",
+      "optional_chain": false
+    },
+    {
+      "column": 19,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 45,
+      "name": "stringify",
+      "optional_chain": false
+    },
+    {
+      "column": 22,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 60,
+      "name": "toISOString",
+      "optional_chain": false
+    },
+    {
+      "column": 22,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "new",
+      "line": 60,
+      "name": "Date",
+      "optional_chain": false
+    },
+    {
+      "column": 3,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 67,
+      "name": "push",
+      "optional_chain": false
+    },
+    {
+      "column": 24,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 72,
+      "name": "find",
+      "optional_chain": false
+    },
+    {
+      "column": 24,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 73,
+      "name": "find",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 86,
+      "name": "push",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 87,
+      "name": "push",
+      "optional_chain": false
+    },
+    {
+      "column": 24,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 93,
+      "name": "find",
+      "optional_chain": false
+    },
+    {
+      "column": 25,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 94,
+      "name": "find",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 107,
+      "name": "push",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 108,
+      "name": "push",
+      "optional_chain": false
+    },
+    {
+      "column": 25,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 114,
+      "name": "find",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 126,
+      "name": "push",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 127,
+      "name": "push",
+      "optional_chain": false
+    },
+    {
+      "column": 38,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "new",
+      "line": 140,
+      "name": "Map",
+      "optional_chain": false
+    },
+    {
+      "column": 46,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 140,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 22,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "new",
+      "line": 143,
+      "name": "Map",
+      "optional_chain": false
+    },
+    {
+      "column": 23,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 148,
+      "name": "values",
+      "optional_chain": false
+    },
+    {
+      "column": 21,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 151,
+      "name": "filter",
+      "optional_chain": false
+    },
+    {
+      "column": 23,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 152,
+      "name": "filter",
+      "optional_chain": false
+    },
+    {
+      "column": 15,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 179,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 19,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 179,
+      "name": "values",
+      "optional_chain": false
+    },
+    {
+      "column": 18,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 184,
+      "name": "get",
+      "optional_chain": false
+    },
+    {
+      "column": 18,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 195,
+      "name": "get",
+      "optional_chain": false
+    },
+    {
+      "column": 21,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 221,
+      "name": "get",
+      "optional_chain": false
+    },
+    {
+      "column": 19,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "new",
+      "line": 223,
+      "name": "Set",
+      "optional_chain": false
+    },
+    {
+      "column": 7,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 224,
+      "name": "set",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 226,
+      "name": "add",
+      "optional_chain": false
+    },
+    {
+      "column": 19,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 237,
+      "name": "get",
+      "optional_chain": false
+    },
+    {
+      "column": 9,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 239,
+      "name": "delete",
+      "optional_chain": false
+    },
+    {
+      "column": 29,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 240,
+      "name": "delete",
+      "optional_chain": false
+    },
+    {
+      "column": 9,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 248,
+      "name": "has",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 249,
+      "name": "add",
+      "optional_chain": false
+    },
+    {
+      "column": 7,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 256,
+      "name": "set",
+      "optional_chain": false
+    },
+    {
+      "column": 19,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 257,
+      "name": "get",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "call",
+      "line": 266,
+      "name": "delete",
+      "optional_chain": false
+    },
+    {
+      "column": 28,
+      "file": "src/api/mockApiClient.ts",
+      "kind": "new",
+      "line": 269,
+      "name": "Set",
+      "optional_chain": false
+    },
+    {
+      "column": 15,
+      "file": "src/api/mockData.ts",
+      "kind": "call",
+      "line": 245,
+      "name": "filter",
+      "optional_chain": false
+    },
+    {
+      "column": 17,
+      "file": "src/api/mockData.ts",
+      "kind": "call",
+      "line": 246,
+      "name": "filter",
+      "optional_chain": false
+    },
+    {
+      "column": 16,
+      "file": "src/api/mockData.ts",
+      "kind": "call",
+      "line": 247,
+      "name": "filter",
+      "optional_chain": false
+    },
+    {
+      "column": 17,
+      "file": "src/api/mockData.ts",
+      "kind": "call",
+      "line": 248,
+      "name": "reduce",
+      "optional_chain": false
+    },
+    {
+      "column": 17,
+      "file": "src/api/mockData.ts",
+      "kind": "call",
+      "line": 249,
+      "name": "filter",
+      "optional_chain": false
+    },
+    {
+      "column": 19,
+      "file": "src/api/mockData.ts",
+      "kind": "call",
+      "line": 250,
+      "name": "filter",
+      "optional_chain": false
+    },
+    {
+      "column": 10,
+      "file": "src/components/Errors.tsx",
+      "kind": "call",
+      "line": 68,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 27,
+      "file": "src/components/Logs.tsx",
+      "kind": "call",
+      "line": 23,
+      "name": "slice",
+      "optional_chain": false
+    },
+    {
+      "column": 8,
+      "file": "src/components/Logs.tsx",
+      "kind": "call",
+      "line": 29,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 14,
+      "file": "src/components/TaskCard.tsx",
+      "kind": "call",
+      "line": 52,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 10,
+      "file": "src/components/TaskPhases.tsx",
+      "kind": "call",
+      "line": 51,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 39,
+      "name": "catch",
+      "optional_chain": false
+    },
+    {
+      "column": 5,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 39,
+      "name": "then",
+      "optional_chain": false
+    },
+    {
+      "column": 58,
+      "file": "src/hooks/useAsync.ts",
+      "kind": "call",
+      "line": 52,
+      "name": "String",
+      "optional_chain": false
+    },
+    {
+      "column": 21,
+      "file": "src/hooks/useWatchTask.ts",
+      "kind": "call",
+      "line": 42,
+      "name": "find",
+      "optional_chain": false
+    },
+    {
+      "column": 21,
+      "file": "src/main.tsx",
+      "kind": "call",
+      "line": 6,
+      "name": "getElementById",
+      "optional_chain": false
+    },
+    {
+      "column": 9,
+      "file": "src/main.tsx",
+      "kind": "new",
+      "line": 8,
+      "name": "Error",
+      "optional_chain": false
+    },
+    {
+      "column": 14,
+      "file": "src/pages/DashboardPage.tsx",
+      "kind": "call",
+      "line": 55,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 14,
+      "file": "src/pages/NodesPage.tsx",
+      "kind": "call",
+      "line": 46,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 10,
+      "file": "src/pages/XrayPage.tsx",
+      "kind": "call",
+      "line": 17,
+      "name": "find",
+      "optional_chain": true
+    },
+    {
+      "column": 16,
+      "file": "src/pages/XrayPage.tsx",
+      "kind": "call",
+      "line": 98,
+      "name": "map",
+      "optional_chain": false
+    },
+    {
+      "column": 16,
+      "file": "src/pages/XrayPage.tsx",
+      "kind": "call",
+      "line": 122,
+      "name": "map",
+      "optional_chain": false
+    }
+  ],
+  "jsx_references": [
+    {
+      "column": 14,
+      "file": "src/App.tsx",
+      "line": 13,
+      "module": null,
+      "tag": "AppShell",
+      "target_key": "src/AppShell.tsx::AppShell",
+      "target_kind": "local"
+    },
+    {
+      "column": 31,
+      "file": "src/App.tsx",
+      "line": 15,
+      "module": null,
+      "tag": "DashboardPage",
+      "target_key": "src/pages/DashboardPage.tsx::DashboardPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 33,
+      "file": "src/App.tsx",
+      "line": 16,
+      "module": null,
+      "tag": "NodesPage",
+      "target_key": "src/pages/NodesPage.tsx::NodesPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 46,
+      "file": "src/App.tsx",
+      "line": 17,
+      "module": null,
+      "tag": "XrayPage",
+      "target_key": "src/pages/XrayPage.tsx::XrayPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 32,
+      "file": "src/App.tsx",
+      "line": 18,
+      "module": null,
+      "tag": "XrayPage",
+      "target_key": "src/pages/XrayPage.tsx::XrayPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 35,
+      "file": "src/App.tsx",
+      "line": 20,
+      "module": null,
+      "tag": "PlaceholderPage",
+      "target_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 37,
+      "file": "src/App.tsx",
+      "line": 21,
+      "module": null,
+      "tag": "PlaceholderPage",
+      "target_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 34,
+      "file": "src/App.tsx",
+      "line": 22,
+      "module": null,
+      "tag": "PlaceholderPage",
+      "target_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 39,
+      "file": "src/App.tsx",
+      "line": 23,
+      "module": null,
+      "tag": "PlaceholderPage",
+      "target_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 38,
+      "file": "src/App.tsx",
+      "line": 24,
+      "module": null,
+      "tag": "PlaceholderPage",
+      "target_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 40,
+      "file": "src/App.tsx",
+      "line": 25,
+      "module": null,
+      "tag": "PlaceholderPage",
+      "target_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 34,
+      "file": "src/App.tsx",
+      "line": 26,
+      "module": null,
+      "tag": "PlaceholderPage",
+      "target_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 29,
+      "file": "src/App.tsx",
+      "line": 27,
+      "module": null,
+      "tag": "NotFoundPage",
+      "target_key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+      "target_kind": "local"
+    },
+    {
+      "column": 10,
+      "file": "src/App.tsx",
+      "line": 33,
+      "module": "react-router-dom",
+      "tag": "RouterProvider",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/AppShell.tsx",
+      "line": 28,
+      "module": null,
+      "tag": "ApiProvider",
+      "target_key": "src/api/context.tsx::ApiProvider",
+      "target_kind": "local"
+    },
+    {
+      "column": 7,
+      "file": "src/AppShell.tsx",
+      "line": 29,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/AppShell.tsx",
+      "line": 30,
+      "module": "@types/react",
+      "tag": "aside",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/AppShell.tsx",
+      "line": 31,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/AppShell.tsx",
+      "line": 32,
+      "module": "@types/react",
+      "tag": "nav",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/AppShell.tsx",
+      "line": 34,
+      "module": "react-router-dom",
+      "tag": "NavLink",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/AppShell.tsx",
+      "line": 46,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/AppShell.tsx",
+      "line": 47,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/AppShell.tsx",
+      "line": 50,
+      "module": "@types/react",
+      "tag": "main",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/AppShell.tsx",
+      "line": 51,
+      "module": "react-router",
+      "tag": "Outlet",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 10,
+      "file": "src/api/context.tsx",
+      "line": 26,
+      "module": "@types/react",
+      "tag": "ApiClientContext.Provider",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/components/Common.tsx",
+      "line": 7,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/Common.tsx",
+      "line": 8,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/Common.tsx",
+      "line": 9,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 10,
+      "file": "src/components/Common.tsx",
+      "line": 15,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/components/Common.tsx",
+      "line": 28,
+      "module": "@types/react",
+      "tag": "header",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/Common.tsx",
+      "line": 29,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/Common.tsx",
+      "line": 30,
+      "module": "@types/react",
+      "tag": "h1",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 21,
+      "file": "src/components/Common.tsx",
+      "line": 31,
+      "module": "@types/react",
+      "tag": "p",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 18,
+      "file": "src/components/Common.tsx",
+      "line": 33,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 10,
+      "file": "src/components/Common.tsx",
+      "line": 45,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/components/Errors.tsx",
+      "line": 38,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/Errors.tsx",
+      "line": 39,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/Errors.tsx",
+      "line": 40,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/Errors.tsx",
+      "line": 41,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/Errors.tsx",
+      "line": 42,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/Errors.tsx",
+      "line": 43,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/Errors.tsx",
+      "line": 45,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 22,
+      "file": "src/components/Errors.tsx",
+      "line": 46,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/Errors.tsx",
+      "line": 48,
+      "module": "@types/react",
+      "tag": "details",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/Errors.tsx",
+      "line": 49,
+      "module": "@types/react",
+      "tag": "summary",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/Errors.tsx",
+      "line": 50,
+      "module": "@types/react",
+      "tag": "pre",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/components/Errors.tsx",
+      "line": 65,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 16,
+      "file": "src/components/Errors.tsx",
+      "line": 66,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/Errors.tsx",
+      "line": 67,
+      "module": "@types/react",
+      "tag": "ul",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/Errors.tsx",
+      "line": 69,
+      "module": "@types/react",
+      "tag": "li",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/components/Errors.tsx",
+      "line": 70,
+      "module": null,
+      "tag": "ErrorBlock",
+      "target_key": "src/components/Errors.tsx::ErrorBlock",
+      "target_kind": "local"
+    },
+    {
+      "column": 12,
+      "file": "src/components/Logs.tsx",
+      "line": 25,
+      "module": "@types/react",
+      "tag": "p",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/components/Logs.tsx",
+      "line": 28,
+      "module": "@types/react",
+      "tag": "ol",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/Logs.tsx",
+      "line": 30,
+      "module": "@types/react",
+      "tag": "li",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/Logs.tsx",
+      "line": 31,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/Logs.tsx",
+      "line": 32,
+      "module": "@types/react",
+      "tag": "time",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/Logs.tsx",
+      "line": 33,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/Logs.tsx",
+      "line": 34,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/components/TaskCard.tsx",
+      "line": 34,
+      "module": "@types/react",
+      "tag": "article",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/TaskCard.tsx",
+      "line": 35,
+      "module": "@types/react",
+      "tag": "header",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/TaskCard.tsx",
+      "line": 36,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/TaskCard.tsx",
+      "line": 37,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/TaskCard.tsx",
+      "line": 38,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/TaskCard.tsx",
+      "line": 40,
+      "module": null,
+      "tag": "Pill",
+      "target_key": "src/components/Common.tsx::Pill",
+      "target_kind": "local"
+    },
+    {
+      "column": 7,
+      "file": "src/components/TaskCard.tsx",
+      "line": 42,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/TaskCard.tsx",
+      "line": 43,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/TaskCard.tsx",
+      "line": 44,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/TaskCard.tsx",
+      "line": 45,
+      "module": "@types/react",
+      "tag": "time",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/TaskCard.tsx",
+      "line": 47,
+      "module": null,
+      "tag": "TaskPhases",
+      "target_key": "src/components/TaskPhases.tsx::TaskPhases",
+      "target_kind": "local"
+    },
+    {
+      "column": 9,
+      "file": "src/components/TaskCard.tsx",
+      "line": 49,
+      "module": "@types/react",
+      "tag": "details",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/TaskCard.tsx",
+      "line": 50,
+      "module": "@types/react",
+      "tag": "summary",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/TaskCard.tsx",
+      "line": 51,
+      "module": "@types/react",
+      "tag": "ol",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/components/TaskCard.tsx",
+      "line": 53,
+      "module": "@types/react",
+      "tag": "li",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/components/TaskCard.tsx",
+      "line": 54,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/components/TaskCard.tsx",
+      "line": 55,
+      "module": "@types/react",
+      "tag": "time",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/components/TaskCard.tsx",
+      "line": 56,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/components/TaskCard.tsx",
+      "line": 57,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 18,
+      "module": "@types/react",
+      "tag": "li",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 19,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 20,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 21,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 22,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 23,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 26,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 27,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 29,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 32,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 30,
+      "module": "@types/react",
+      "tag": "time",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 30,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 31,
+      "module": "@types/react",
+      "tag": "span",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 30,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 32,
+      "module": "@types/react",
+      "tag": "time",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 12,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 46,
+      "module": "@types/react",
+      "tag": "p",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 49,
+      "module": "@types/react",
+      "tag": "section",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 50,
+      "module": "@types/react",
+      "tag": "ol",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/components/TaskPhases.tsx",
+      "line": 52,
+      "module": null,
+      "tag": "PhaseRow",
+      "target_key": "src/components/TaskPhases.tsx::PhaseRow",
+      "target_kind": "local"
+    },
+    {
+      "column": 3,
+      "file": "src/main.tsx",
+      "line": 12,
+      "module": "@types/react",
+      "tag": "StrictMode",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/main.tsx",
+      "line": 13,
+      "module": null,
+      "tag": "App",
+      "target_key": "src/App.tsx::App",
+      "target_kind": "local"
+    },
+    {
+      "column": 5,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 13,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 14,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 15,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 25,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 26,
+      "module": null,
+      "tag": "PageHeader",
+      "target_key": "src/components/Common.tsx::PageHeader",
+      "target_kind": "local"
+    },
+    {
+      "column": 26,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 31,
+      "module": null,
+      "tag": "Spinner",
+      "target_key": "src/components/Common.tsx::Spinner",
+      "target_kind": "local"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 33,
+      "module": null,
+      "tag": "ErrorBlock",
+      "target_key": "src/components/Errors.tsx::ErrorBlock",
+      "target_kind": "local"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 36,
+      "module": "@types/react",
+      "tag": "section",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 37,
+      "module": null,
+      "tag": "StatCard",
+      "target_key": "src/pages/DashboardPage.tsx::StatCard",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 38,
+      "module": null,
+      "tag": "StatCard",
+      "target_key": "src/pages/DashboardPage.tsx::StatCard",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 39,
+      "module": null,
+      "tag": "StatCard",
+      "target_key": "src/pages/DashboardPage.tsx::StatCard",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 40,
+      "module": null,
+      "tag": "StatCard",
+      "target_key": "src/pages/DashboardPage.tsx::StatCard",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 41,
+      "module": null,
+      "tag": "StatCard",
+      "target_key": "src/pages/DashboardPage.tsx::StatCard",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 42,
+      "module": null,
+      "tag": "StatCard",
+      "target_key": "src/pages/DashboardPage.tsx::StatCard",
+      "target_kind": "local"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 46,
+      "module": "@types/react",
+      "tag": "section",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 47,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 48,
+      "module": "@types/react",
+      "tag": "h2",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 49,
+      "module": "react-router-dom",
+      "tag": "Link",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 26,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 51,
+      "module": null,
+      "tag": "Spinner",
+      "target_key": "src/components/Common.tsx::Spinner",
+      "target_kind": "local"
+    },
+    {
+      "column": 24,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 52,
+      "module": null,
+      "tag": "ErrorBlock",
+      "target_key": "src/components/Errors.tsx::ErrorBlock",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 54,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/DashboardPage.tsx",
+      "line": 56,
+      "module": null,
+      "tag": "TaskCard",
+      "target_key": "src/components/TaskCard.tsx::TaskCard",
+      "target_kind": "local"
+    },
+    {
+      "column": 5,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 21,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 22,
+      "module": null,
+      "tag": "PageHeader",
+      "target_key": "src/components/Common.tsx::PageHeader",
+      "target_kind": "local"
+    },
+    {
+      "column": 18,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 24,
+      "module": null,
+      "tag": "Spinner",
+      "target_key": "src/components/Common.tsx::Spinner",
+      "target_kind": "local"
+    },
+    {
+      "column": 16,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 25,
+      "module": null,
+      "tag": "ErrorBlock",
+      "target_key": "src/components/Errors.tsx::ErrorBlock",
+      "target_kind": "local"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 28,
+      "module": null,
+      "tag": "EmptyState",
+      "target_key": "src/components/Common.tsx::EmptyState",
+      "target_kind": "local"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 32,
+      "module": "@types/react",
+      "tag": "table",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 33,
+      "module": "@types/react",
+      "tag": "thead",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 34,
+      "module": "@types/react",
+      "tag": "tr",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 35,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 36,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 37,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 38,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 39,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 40,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 41,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 42,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 45,
+      "module": "@types/react",
+      "tag": "tbody",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 47,
+      "module": "@types/react",
+      "tag": "tr",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 48,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 49,
+      "module": "react-router-dom",
+      "tag": "Link",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 51,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 52,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 53,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 54,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 55,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 56,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 57,
+      "module": null,
+      "tag": "Pill",
+      "target_key": "src/components/Common.tsx::Pill",
+      "target_kind": "local"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 61,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/NodesPage.tsx",
+      "line": 62,
+      "module": "react-router-dom",
+      "tag": "Link",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/pages/NotFoundPage.tsx",
+      "line": 10,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/NotFoundPage.tsx",
+      "line": 11,
+      "module": null,
+      "tag": "PageHeader",
+      "target_key": "src/components/Common.tsx::PageHeader",
+      "target_kind": "local"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/NotFoundPage.tsx",
+      "line": 12,
+      "module": "@types/react",
+      "tag": "p",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/NotFoundPage.tsx",
+      "line": 13,
+      "module": "react-router-dom",
+      "tag": "Link",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/pages/PlaceholderPage.tsx",
+      "line": 17,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/PlaceholderPage.tsx",
+      "line": 18,
+      "module": null,
+      "tag": "PageHeader",
+      "target_key": "src/components/Common.tsx::PageHeader",
+      "target_kind": "local"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/PlaceholderPage.tsx",
+      "line": 19,
+      "module": "@types/react",
+      "tag": "p",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 5,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 29,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 7,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 30,
+      "module": null,
+      "tag": "PageHeader",
+      "target_key": "src/components/Common.tsx::PageHeader",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 34,
+      "module": "react-router-dom",
+      "tag": "Link",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 41,
+      "module": null,
+      "tag": "EmptyState",
+      "target_key": "src/components/Common.tsx::EmptyState",
+      "target_kind": "local"
+    },
+    {
+      "column": 23,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 44,
+      "module": null,
+      "tag": "Spinner",
+      "target_key": "src/components/Common.tsx::Spinner",
+      "target_kind": "local"
+    },
+    {
+      "column": 21,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 45,
+      "module": null,
+      "tag": "ErrorBlock",
+      "target_key": "src/components/Errors.tsx::ErrorBlock",
+      "target_kind": "local"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 47,
+      "module": "@types/react",
+      "tag": "section",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 48,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 49,
+      "module": "@types/react",
+      "tag": "h2",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 50,
+      "module": null,
+      "tag": "Pill",
+      "target_key": "src/components/Common.tsx::Pill",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 54,
+      "module": "@types/react",
+      "tag": "dl",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 55,
+      "module": "@types/react",
+      "tag": "dt",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 56,
+      "module": "@types/react",
+      "tag": "dd",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 57,
+      "module": "@types/react",
+      "tag": "dt",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 58,
+      "module": "@types/react",
+      "tag": "dd",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 59,
+      "module": "@types/react",
+      "tag": "dt",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 60,
+      "module": "@types/react",
+      "tag": "dd",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 61,
+      "module": "@types/react",
+      "tag": "dt",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 62,
+      "module": "@types/react",
+      "tag": "dd",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 65,
+      "module": "@types/react",
+      "tag": "dt",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 66,
+      "module": "@types/react",
+      "tag": "dd",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 23,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 73,
+      "module": null,
+      "tag": "Spinner",
+      "target_key": "src/components/Common.tsx::Spinner",
+      "target_kind": "local"
+    },
+    {
+      "column": 21,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 74,
+      "module": null,
+      "tag": "ErrorBlock",
+      "target_key": "src/components/Errors.tsx::ErrorBlock",
+      "target_kind": "local"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 76,
+      "module": "@types/react",
+      "tag": "section",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 77,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 78,
+      "module": "@types/react",
+      "tag": "h2",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 79,
+      "module": null,
+      "tag": "Pill",
+      "target_key": "src/components/Common.tsx::Pill",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 83,
+      "module": "@types/react",
+      "tag": "p",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 87,
+      "module": "@types/react",
+      "tag": "h3",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 88,
+      "module": "@types/react",
+      "tag": "table",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 89,
+      "module": "@types/react",
+      "tag": "thead",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 90,
+      "module": "@types/react",
+      "tag": "tr",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 91,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 92,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 93,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 94,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 97,
+      "module": "@types/react",
+      "tag": "tbody",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 99,
+      "module": "@types/react",
+      "tag": "tr",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 100,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 101,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 102,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 103,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 21,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 104,
+      "module": null,
+      "tag": "Pill",
+      "target_key": "src/components/Common.tsx::Pill",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 112,
+      "module": "@types/react",
+      "tag": "h3",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 113,
+      "module": "@types/react",
+      "tag": "table",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 114,
+      "module": "@types/react",
+      "tag": "thead",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 15,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 115,
+      "module": "@types/react",
+      "tag": "tr",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 116,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 117,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 118,
+      "module": "@types/react",
+      "tag": "th",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 121,
+      "module": "@types/react",
+      "tag": "tbody",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 17,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 123,
+      "module": "@types/react",
+      "tag": "tr",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 124,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 125,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 19,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 126,
+      "module": "@types/react",
+      "tag": "td",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 21,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 127,
+      "module": null,
+      "tag": "Pill",
+      "target_key": "src/components/Common.tsx::Pill",
+      "target_kind": "local"
+    },
+    {
+      "column": 9,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 139,
+      "module": "@types/react",
+      "tag": "section",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 140,
+      "module": "@types/react",
+      "tag": "div",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 13,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 141,
+      "module": "@types/react",
+      "tag": "h2",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 29,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 142,
+      "module": null,
+      "tag": "Pill",
+      "target_key": "src/components/Common.tsx::Pill",
+      "target_kind": "local"
+    },
+    {
+      "column": 11,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 144,
+      "module": "@types/react",
+      "tag": "p",
+      "target_key": null,
+      "target_kind": "external"
+    },
+    {
+      "column": 47,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 147,
+      "module": null,
+      "tag": "Spinner",
+      "target_key": "src/components/Common.tsx::Spinner",
+      "target_kind": "local"
+    },
+    {
+      "column": 28,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 148,
+      "module": null,
+      "tag": "ErrorBlock",
+      "target_key": "src/components/Errors.tsx::ErrorBlock",
+      "target_kind": "local"
+    },
+    {
+      "column": 27,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 149,
+      "module": null,
+      "tag": "TaskPhases",
+      "target_key": "src/components/TaskPhases.tsx::TaskPhases",
+      "target_kind": "local"
+    },
+    {
+      "column": 27,
+      "file": "src/pages/XrayPage.tsx",
+      "line": 150,
+      "module": null,
+      "tag": "Logs",
+      "target_key": "src/components/Logs.tsx::Logs",
+      "target_kind": "local"
+    }
+  ],
+  "meta": {
+    "artifact_kind": "typescript-direct-static-call-graph",
+    "bucket_model": "external_calls: callee declared in an npm package under node_modules; intrinsic_calls: callee declared in the typescript standard library (typescript/lib, incl. lib.dom); dynamic_calls: callee is a local function-typed VALUE (parameter/variable/binding element, resolution local-value, exact binding identity recorded) or has no resolvable symbol (resolution unresolved) — never guessed into the local graph; indirect_references: value references that are NOT call sites to local callables (higher-order/callback arguments, property references, JSX attribute values, typeof queries); jsx_references: JSX element tags (components are invoked by the JSX runtime factory, not by a direct CallExpression)",
+    "call_model": "direct static call = CallExpression/NewExpression/TaggedTemplateExpression whose callee expression resolves by symbol identity to a local callable declaration; occurrences record path/line/column, call kind (call|new|tagged_template) and optional chaining; barrel re-exports resolve through the alias chain to the original declaration",
+    "counts": {
+      "call_sites_reconciled": true,
+      "call_sites_total": 178,
+      "declarations": 122,
+      "declarations_by_kind": {
+        "class": 1,
+        "function": 79,
+        "method": 8,
+        "method_signature": 7,
+        "module": 25,
+        "property_signature": 2
+      },
+      "declarations_generic": 5,
+      "diagnostics": 0,
+      "direct_edge_occurrences_by_kind": {
+        "call": 92,
+        "new": 1,
+        "tagged_template": 0
+      },
+      "direct_edge_occurrences_local": 93,
+      "direct_edges_local": 60,
+      "dynamic_calls": 8,
+      "dynamic_calls_by_resolution": {
+        "local-value": 8
+      },
+      "external_calls": 11,
+      "external_calls_by_module": {
+        "@types/react": 7,
+        "@types/react-dom": 2,
+        "react-router": 1,
+        "react-router-dom": 1
+      },
+      "forward_total": 60,
+      "indirect_references": 2,
+      "indirect_references_by_context": {
+        "typeof_query": 1,
+        "value": 1
+      },
+      "intrinsic_calls": 66,
+      "intrinsic_calls_by_name": {
+        "Date": 1,
+        "Error": 2,
+        "Map": 2,
+        "Promise": 1,
+        "Set": 2,
+        "String": 1,
+        "add": 2,
+        "catch": 1,
+        "delete": 3,
+        "filter": 7,
+        "find": 7,
+        "get": 5,
+        "getElementById": 1,
+        "has": 1,
+        "map": 11,
+        "parse": 1,
+        "push": 7,
+        "reduce": 1,
+        "set": 2,
+        "setTimeout": 1,
+        "slice": 1,
+        "stringify": 1,
+        "structuredClone": 1,
+        "then": 1,
+        "toISOString": 1,
+        "values": 2
+      },
+      "jsx_references": 217,
+      "jsx_references_by_target_kind": {
+        "external": 164,
+        "local": 53
+      },
+      "reconciled": true,
+      "reverse_total": 60
+    },
+    "declaration_model": "every local callable declaration under web/src: function declarations, name-bound function expressions/arrows (variable/property bindings with function-expression initializers), standalone/anonymous function expressions and arrows, class and object-literal methods, interface method signatures, callable interface property signatures (checker-verified call signatures), constructors, get/set accessors, classes (callable via new), plus one module pseudo-scope (kind=module) per file anchoring module-initializer call sites",
+    "exclusions": "function BODIES are fully walked (calls attribute to the innermost enclosing callable); type positions other than typeof queries are out of scope (ZSB-E12 covers named types); decorator expressions and value-position dynamic import() would land unresolved (none in the frozen input); web/vite.config.ts (tsconfig.node scope) is outside the frozen input set",
+    "input_counts": {
+      "package_lock_json": 1,
+      "src_ts": 11,
+      "src_tsx": 14,
+      "total_inputs": 29,
+      "tsconfig_json": 3
+    },
+    "input_files": [
+      {
+        "path": "package-lock.json",
+        "sha256": "c1d4c4fdc89c7e93fc29e41eed6e89eca4a9888a7a954ac07d7e45d61ab12c88"
+      },
+      {
+        "path": "src/App.tsx",
+        "sha256": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a"
+      },
+      {
+        "path": "src/AppShell.tsx",
+        "sha256": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af"
+      },
+      {
+        "path": "src/api/ApiClient.ts",
+        "sha256": "8fba3381549d0c9d08e7c61cec4d91079da889ffaf56272ff2e26827d2a2efe2"
+      },
+      {
+        "path": "src/api/context.tsx",
+        "sha256": "dc7828bac8436e1cc5908616f0075053e0d6923812f55bda407b710cae0a8d8c"
+      },
+      {
+        "path": "src/api/errors.ts",
+        "sha256": "0c5a4ff7036683e412a80f8294962748e8102263ec9488fcbe28944878a3578e"
+      },
+      {
+        "path": "src/api/index.ts",
+        "sha256": "59a2462f4de983af094f17f0554d74a97989ff9bab413cc0e1db986d1abe6f45"
+      },
+      {
+        "path": "src/api/mockApiClient.ts",
+        "sha256": "cc74e76e4dd552101127f7a882231e8c970db870338111a2a46349f3193b7c96"
+      },
+      {
+        "path": "src/api/mockData.ts",
+        "sha256": "60ba2ea56af3adfa13683c1644d11ec00c65bd287d6232aa4f8c869110998c91"
+      },
+      {
+        "path": "src/api/types.ts",
+        "sha256": "d475a0e747f5c6e3f199d7550158e2687f87ac559209bc0bf0e874f33e5ee830"
+      },
+      {
+        "path": "src/components/Common.tsx",
+        "sha256": "6d55c6f46e8032aa549ac3e06b49cc2c1269aa5a45b5b4504a04e8bfb503b7e1"
+      },
+      {
+        "path": "src/components/Errors.tsx",
+        "sha256": "2b1df91cbcd6a944e1f7ae4ea5c7f30b712b4b805758fadd2f47e247c3823db8"
+      },
+      {
+        "path": "src/components/Logs.tsx",
+        "sha256": "587c3475dc7c8f7be132da8ab38a4490b1af684322d85a24354205269c0611c4"
+      },
+      {
+        "path": "src/components/TaskCard.tsx",
+        "sha256": "7c80a8715c9677e3275c9f9cb22b2e61c07842615953edb1ab2bf4fca9c2ed71"
+      },
+      {
+        "path": "src/components/TaskPhases.tsx",
+        "sha256": "7602e5b1041998bbc0aa1d4e4b1444d623b2b7bada445396d4c0fe40552c6d02"
+      },
+      {
+        "path": "src/components/index.ts",
+        "sha256": "7a1f2421ab47d1915bab1c941728bd36595cc8fae65ac6f75dd6a50987490297"
+      },
+      {
+        "path": "src/hooks/useApiData.ts",
+        "sha256": "61a6c81dd13d1178b75f070b8e97dd9789714ab4a68130c3c1035ab23fc2c742"
+      },
+      {
+        "path": "src/hooks/useAsync.ts",
+        "sha256": "8736c64aec0000fca165e5b916a989fdd1e26f4ed2e7d85294be99672c4ee86f"
+      },
+      {
+        "path": "src/hooks/useWatchTask.ts",
+        "sha256": "4c9f131c14d12ed4c9f04e3bd03a9afc63884b2ee8a7bb8dc2bb65fb94934ac4"
+      },
+      {
+        "path": "src/main.tsx",
+        "sha256": "740033ebc1d9ef2ff958a2c0cfdb314b824020526e243c8e8b021e344c907c7d"
+      },
+      {
+        "path": "src/pages/DashboardPage.tsx",
+        "sha256": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199"
+      },
+      {
+        "path": "src/pages/NodesPage.tsx",
+        "sha256": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab"
+      },
+      {
+        "path": "src/pages/NotFoundPage.tsx",
+        "sha256": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042"
+      },
+      {
+        "path": "src/pages/PlaceholderPage.tsx",
+        "sha256": "827923128241356e2e77f8721f42baf67003dcad0d94a79405cde810e5aecf9a"
+      },
+      {
+        "path": "src/pages/XrayPage.tsx",
+        "sha256": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad"
+      },
+      {
+        "path": "src/pages/index.ts",
+        "sha256": "3880e045f742e7807393a4da30d2b090f709e04fc2d97ddb452f3681ddfc61bb"
+      },
+      {
+        "path": "tsconfig.app.json",
+        "sha256": "acd0b3cb3003afba524f039ccf2477d93d5b8457db43f2e16e211863422cfd16"
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+      },
+      {
+        "path": "tsconfig.node.json",
+        "sha256": "4466bece8def5fbdb2e9f5c7973abb74b9ebd489a3ab940100224af370b65b0d"
+      }
+    ],
+    "input_sha256": "56a1ff4462ed76cdd7048a32db84af5d19f00451d72ac9e2bed57c341f3f9d5c",
+    "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+    "program_source_files": 25,
+    "resolution_model": "ts.createProgram from web/tsconfig.app.json with the compiler pinned by web/package-lock.json; call targets resolved via TypeChecker getSymbolAtLocation -> getAliasedSymbol to canonical declaration symbols matched by SYMBOL OBJECT IDENTITY against enumerated declaration symbols (self-declaration verified); never name/text matching",
+    "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "task_id": "ZSB-F10",
+    "tsconfig_used": "web/tsconfig.app.json",
+    "typescript_version": "5.6.3"
+  }
+}

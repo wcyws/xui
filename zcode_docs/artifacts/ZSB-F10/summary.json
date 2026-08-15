@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "artifact_kind": "typescript-direct-static-call-graph",
+    "call_graph_sha256": "71d486ce4b975b56d6ac951f3731c71f073f5053caa7c2a7e22ba74cd19c3281",
+    "counts": {
+      "call_sites_reconciled": true,
+      "call_sites_total": 178,
+      "declarations": 122,
+      "declarations_by_kind": {
+        "class": 1,
+        "function": 79,
+        "method": 8,
+        "method_signature": 7,
+        "module": 25,
+        "property_signature": 2
+      },
+      "declarations_generic": 5,
+      "diagnostics": 0,
+      "direct_edge_occurrences_by_kind": {
+        "call": 92,
+        "new": 1,
+        "tagged_template": 0
+      },
+      "direct_edge_occurrences_local": 93,
+      "direct_edges_local": 60,
+      "dynamic_calls": 8,
+      "dynamic_calls_by_resolution": {
+        "local-value": 8
+      },
+      "external_calls": 11,
+      "external_calls_by_module": {
+        "@types/react": 7,
+        "@types/react-dom": 2,
+        "react-router": 1,
+        "react-router-dom": 1
+      },
+      "forward_total": 60,
+      "indirect_references": 2,
+      "indirect_references_by_context": {
+        "typeof_query": 1,
+        "value": 1
+      },
+      "intrinsic_calls": 66,
+      "intrinsic_calls_by_name": {
+        "Date": 1,
+        "Error": 2,
+        "Map": 2,
+        "Promise": 1,
+        "Set": 2,
+        "String": 1,
+        "add": 2,
+        "catch": 1,
+        "delete": 3,
+        "filter": 7,
+        "find": 7,
+        "get": 5,
+        "getElementById": 1,
+        "has": 1,
+        "map": 11,
+        "parse": 1,
+        "push": 7,
+        "reduce": 1,
+        "set": 2,
+        "setTimeout": 1,
+        "slice": 1,
+        "stringify": 1,
+        "structuredClone": 1,
+        "then": 1,
+        "toISOString": 1,
+        "values": 2
+      },
+      "jsx_references": 217,
+      "jsx_references_by_target_kind": {
+        "external": 164,
+        "local": 53
+      },
+      "reconciled": true,
+      "reverse_total": 60
+    },
+    "input_counts": {
+      "package_lock_json": 1,
+      "src_ts": 11,
+      "src_tsx": 14,
+      "total_inputs": 29,
+      "tsconfig_json": 3
+    },
+    "input_sha256": "56a1ff4462ed76cdd7048a32db84af5d19f00451d72ac9e2bed57c341f3f9d5c",
+    "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+    "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "task_id": "ZSB-F10",
+    "tsconfig_used": "web/tsconfig.app.json",
+    "typescript_version": "5.6.3"
+  }
+}
