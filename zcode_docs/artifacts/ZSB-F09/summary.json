@@ -1,0 +1,64 @@
+{
+  "task_id": "ZSB-F09",
+  "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+  "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+  "test_go_file_count": 70,
+  "test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5",
+  "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+  "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+  "enclosure_count": 202,
+  "enclosure_kind_counts": {
+    "helper": 145,
+    "test": 57
+  },
+  "test_entrypoint_function_count": 418,
+  "site_count": 276,
+  "classification_counts": {
+    "dynamic_receiver": 5,
+    "non_testing_lookalike": 0,
+    "resolved": 271
+  },
+  "method_counts": {
+    "Cleanup": {
+      "dynamic_receiver": 0,
+      "non_testing_lookalike": 0,
+      "resolved": 40,
+      "total": 40
+    },
+    "Helper": {
+      "dynamic_receiver": 4,
+      "non_testing_lookalike": 0,
+      "resolved": 150,
+      "total": 154
+    },
+    "Parallel": {
+      "dynamic_receiver": 0,
+      "non_testing_lookalike": 0,
+      "resolved": 0,
+      "total": 0
+    },
+    "Setenv": {
+      "dynamic_receiver": 0,
+      "non_testing_lookalike": 0,
+      "resolved": 0,
+      "total": 0
+    },
+    "TempDir": {
+      "dynamic_receiver": 1,
+      "non_testing_lookalike": 0,
+      "resolved": 81,
+      "total": 82
+    }
+  },
+  "site_form_counts": {
+    "call": 276
+  },
+  "receiver_binding_counts": {
+    "parameter": 276
+  },
+  "callback_shape_counts": {
+    "func_literal": 39,
+    "method_value": 1
+  },
+  "lookalike_declaration_count": 2
+}
