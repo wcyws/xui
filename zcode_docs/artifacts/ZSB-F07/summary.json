@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "task_id": "ZSB-F07",
+    "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+    "module_path": "github.com/wcyws/xui",
+    "go_directive": "1.25.0",
+    "generator": "zcode_docs/tools/ZSB-F07",
+    "prod_go_file_count": 83,
+    "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8",
+    "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+    "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076",
+    "package_count": 26,
+    "packages": [
+      "github.com/wcyws/xui/cmd/xnode",
+      "github.com/wcyws/xui/internal/contracts/bundle",
+      "github.com/wcyws/xui/internal/contracts/errors",
+      "github.com/wcyws/xui/internal/contracts/result",
+      "github.com/wcyws/xui/internal/controller/app",
+      "github.com/wcyws/xui/internal/controller/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi",
+      "github.com/wcyws/xui/internal/controller/httpapi/common",
+      "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "github.com/wcyws/xui/internal/controller/nodes",
+      "github.com/wcyws/xui/internal/controller/sshtransport",
+      "github.com/wcyws/xui/internal/controller/store/core",
+      "github.com/wcyws/xui/internal/controller/store/credentials",
+      "github.com/wcyws/xui/internal/controller/store/nodes",
+      "github.com/wcyws/xui/internal/node/deploy",
+      "github.com/wcyws/xui/internal/node/install",
+      "github.com/wcyws/xui/internal/node/state/core",
+      "github.com/wcyws/xui/internal/node/xray",
+      "github.com/wcyws/xui/internal/xraymodel/ir",
+      "github.com/wcyws/xui/internal/xraymodel/security",
+      "github.com/wcyws/xui/internal/xraymodel/transport",
+      "github.com/wcyws/xui/migrations/controller/core",
+      "github.com/wcyws/xui/migrations/controller/credentials",
+      "github.com/wcyws/xui/migrations/controller/nodes",
+      "github.com/wcyws/xui/migrations/node/core"
+    ],
+    "literal_model": "every *ast.CompositeLit node in a production file, including nested literals and literals written without an explicit type (elided type, e.g. the inner braces of [][]int{{1}} or a keyed map value); positioned at the literal's type expression (or at the '{' when the type is elided)",
+    "literal_key": "repo-relative file + line + column of the CompositeLit node (unique within a file); literals are sorted by package_path, file, line, column",
+    "callable_model": "the innermost enclosing callable: a FuncDecl (kind func, or method with the base receiver type name, positioned at the function name — ZSB-E02 node convention), a FuncLit (kind func_lit, name empty, positioned at its 'func' keyword), or — only for literals outside any function — the enclosing package-level ValueSpec (kind package_init, name empty); literals inside a func literal nested in a function are attributed to the func literal",
+    "type_model": "static type is Info.Types[CompositeLit].Type resolved by go/types identity (never text/name matching); type_kind is the underlying category (struct|map|slice|array — the only categories Go permits as composite-literal types); type_class is named_xui (named or alias type declared in the XUI module), named_external (named type declared outside the module), or anonymous (unnamed type); class = type_class + \"_\" + type_kind; named XUI types carry the canonical identity block (package_path, receiver \"\", name, kind alias|struct|map|slice|array, declaration file/line/column — ZSB-E02/ZSB-E04 convention) so later joins stay exact; static_type is the types.TypeString rendering with a package-NAME qualifier (e.g. install.InitNodeConfig, time.Time), matching ZSB-E02's type_text",
+    "form_model": "form is derived mechanically from the elements only: keyed (every element is a KeyValueExpr), positional (no element is), mixed (both — legal only for slice/array literals), or empty (no elements); keyed_elements/positional_elements count the elements; for struct-kind literals in keyed form the field names are listed in source order (struct_fields); nothing about defaults, completeness or missing fields is inferred",
+    "resolution_model": "literals are enumerated from the parsed production AST (packages.Syntax) and typed via Info.Types by node identity; a missing type record, a non-composite underlying type, or a named XUI type whose declaration does not resolve to a production file is a hard stop with NO artifact (never name-only resolution, never guessed); a separate independent go/parser.ParseFile pass recounts composite literals and keyed/positional elements per file and must reconcile exactly (hard gate)",
+    "exclusions": {
+      "test_files": "*_test.go",
+      "vendor": "vendor/",
+      "sidecar": "zcode_docs/",
+      "generated": "files whose header comment block contains a line matching `^// Code generated .* DO NOT EDIT\\.$` (0 found)"
+    }
+  },
+  "counts": {
+    "total_literal_count": 329,
+    "class_counts": {
+      "anonymous_map": 11,
+      "anonymous_slice": 19,
+      "anonymous_struct": 5,
+      "named_external_struct": 3,
+      "named_xui_struct": 291
+    },
+    "type_class_counts": {
+      "anonymous": 35,
+      "named_external": 3,
+      "named_xui": 291
+    },
+    "type_kind_counts": {
+      "map": 11,
+      "slice": 19,
+      "struct": 299
+    },
+    "form_counts": {
+      "empty": 141,
+      "keyed": 173,
+      "positional": 15
+    },
+    "element_total_count": 547,
+    "keyed_element_count": 501,
+    "positional_element_count": 46,
+    "named_xui_literal_count": 291,
+    "named_xui_struct_literal_count": 291,
+    "distinct_named_xui_type_count": 96,
+    "distinct_named_xui_struct_type_count": 96,
+    "named_external_literal_count": 3,
+    "anonymous_literal_count": 35,
+    "type_elided_count": 22,
+    "callable_kind_counts": {
+      "func": 188,
+      "func_lit": 1,
+      "method": 126,
+      "package_init": 14
+    },
+    "literal_file_count": 57
+  },
+  "reconciliation": {
+    "independent_total_literal_count": 329,
+    "independent_element_count": 547,
+    "independent_keyed_element_count": 501,
+    "per_file_counts_match": true,
+    "independent_equals_enumeration": true,
+    "class_sum_equals_total": true,
+    "form_sum_equals_total": true,
+    "callable_kind_sum_equals_total": true,
+    "elements_keyed_plus_positional_equals_total": true,
+    "all_named_xui_types_resolved": true,
+    "unresolved_named_types": []
+  }
+}
