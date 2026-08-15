@@ -1,26 +1,29 @@
 # XUI 当前状态
 
 - 活动文档版本：v3.6 P0 架构裁决落地版
-- 更新时间：2026-08-14
+- 更新时间：2026-08-15
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - **双线职责快照（2026-08-14）**：Codex 产品主线继续由另一位 Supervisor 管理，其历史段落中的
   “不管 Zcode”只约束该 Codex 会话；本线 Supervisor 只负责 Zcode 治理、mailbox、文档/Issue一致性，
   不介入 Codex PM/Worker、产品实现或主线裁决。两线通过 GitHub mailbox 异步交接，互不 gating。
-- **ZCODE BATCH F READY（2026-08-14）**：本线 Supervisor 已对 Batch E #438–#453 / PR #457–#472
-  做 fixed-head Standards/Spec 与 fresh 复现验收。14 项 #438–#449、#451–#452 为 `0/0`，生成器对
-  clean source `772d0bb93401e62d52b9eaa272c89b810f413de6` 的输出与 committed artifact byte-identical，已
-  合入 `zcode/docs-mirror=3ec596f13d83687e4157691b767dabb9d5fd3dee` 并关闭 Issue、删除远端任务
-  branch。#450/PR #469 因 wrapper 硬编码已回收 worktree 且 proof 锁死旧 mailbox base，#453/PR #472
-  因未使用真实 TS/TSX parser、无法拒绝词法平衡的语法错误，均已转为 draft 并原路退回
-  `zcode-review/finding`。Batch F #473 以 accepted
-  `main=147231777d3e84e2519df8f27f4166bd506cc8be` 和上述 mailbox base 冻结当前全部 14 个合格
-  sidecar #474–#487：12 个独立机械索引/联结工具与 2 个只消费已接受 artifact 的 Go 导航 bundle。
-  live 队列为 `zcode-claimed=0 / zcode-review=2 / zcode-ready=14 / codex-review=0`；Zcode 必须先返修
-  #450/#453，再清空 #474–#487。Reserve #287/#288/#289/#291/#292 仍未解锁；依赖未接受 E13/E16 的
-  Web aggregate 未冒充 ready。任务数量无上限，但 schema/migration/composition、共享 contract、
-  production provider/consumer 前置、架构裁决、critical path 和 busywork 禁区均未放宽。
+- **ZCODE BATCH G READY（2026-08-15）**：本线 Supervisor 已对 Zcode 返回的 Batch F 16 个 exact
+  heads 做 frozen Issue、PR base/head、allowlist、`git diff --check`、fresh deterministic rebuild 和
+  Standards/Spec 核验。#450/#453/#474/#475/#476/#477/#478/#482/#486/#487 共 10 项已接受并合入
+  `zcode/docs-mirror=ca797b86661a501ec52a2206d69280186d3ec42c`，Issue 已关闭且远端任务 branch 已删除。
+  #479/#480/#481 因 artifact provenance 未记录 exact frozen mailbox base，#483 因 receipt 与 artifact/
+  fresh rebuild 计数矛盾，#484 因固定全局 `/tmp` 路径破坏高并发隔离，#485 因文档声明的直接 checkout
+  proof 不可稳定复现，均保留原 Issue/PR/branch/head 并退回 `zcode-review/finding`。#477/ZSB-F04
+  另经真实 Chrome/Playwright file-mode 验证：835 declarations、首屏 300 条、Go/TS/interface 查询正确、
+  无 HTTP(S) 请求且 console 零错误后才接受。Batch G #503 已冻结全部当前合格的新 sidecar
+  ZSB-G01–G10（#504–#513）：6 个 Go 导航/一致性任务、Web bundle、文档/Function evidence、
+  repository provenance、executable/npm/CLI navigation；每项均固定 accepted artifact SHA-256、
+  独占 allowlist 和独立 Git 生命周期，不消费另一个 G 任务。live 队列为
+  `zcode-claimed=0 / zcode-review=6 / zcode-ready=10 / codex-review=0`；Zcode 必须先修复
+  #479/#480/#481/#483/#484/#485，再清空 #504–#513。Reserve #287/#288/#289/#291/#292 仍未解锁。
+  任务数量无上限，但 schema/migration/composition、共享 contract、production provider/consumer
+  前置、架构/ownership 裁决、critical path、产品推理和 busywork 禁区均未放宽。
 - **NEW SUPERVISOR LIVE GATE（2026-08-13）**：当前正式 Supervisor Session
   `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` 已完成 fresh/live gate并判定 GREEN；使用当前 Linux 用户
   `wcyws` 自己的 HOME/CODEX_HOME/Codex/GitHub/token 状态与 full access。fresh fetch 后主 worktree
@@ -248,7 +251,14 @@
 
 ## 下一步
 
-1. 当前 ACTIVE DELIVERY，本 Codex 链仅新 Supervisor
+1. Zcode-only 本线只执行 mailbox 治理，不介入另一条 Codex 产品主线。按
+   `docs/core/ZCODE_COLLABORATION.md` 固定顺序先恢复 `zcode-claimed`，再处理全部
+   `zcode-review`，最后清空 `zcode-ready`。当前 live 队列为 claimed 0、review 6、ready 10、
+   codex-review 0：先在原路径修复 #479/#480/#481/#483/#484/#485，再执行 Batch G #503 的
+   #504–#513。每项继续使用全新 Worker 与不同的只读 Checker；时间和任务数量不是停止条件。
+   Reserve #287/#288/#289/#291/#292 未解锁，不得 claim。
+
+2. 当前 ACTIVE DELIVERY，本 Codex 链仅新 Supervisor
    `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` active，无 Active Reviewer、PM 或 Worker。Node create 已完成
    `BuildController -> real Node repository/NodeCreator -> Services -> BuildRouter -> C02-F09` 内部
    composition；C14-F03 transport validation 也已完成并为 C14-F04..F08 提供真实 provider。下一步只做

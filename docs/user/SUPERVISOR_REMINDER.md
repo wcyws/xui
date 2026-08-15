@@ -2,7 +2,7 @@
 
 本文件供 Supervisor 日常读取。完整要求在 `USER_DIALOGUE.md`，不得为了缩短 Supervisor 上下文而删短完整文件。
 
-**当前职责分线（2026-08-14）**：本线 Supervisor 只负责 Zcode 治理、mailbox、固定 prompt、
+**当前职责分线（2026-08-15）**：本线 Supervisor 只负责 Zcode 治理、mailbox、固定 prompt、
 Zcode-only subagent准则和文档/Issue一致性；Codex产品主线由另一位Supervisor负责。本线不得介入
 Codex PM/Worker、产品实现或主线裁决。下文旧的“当前不管Zcode”只描述当时Codex Supervisor的
 会话边界，不得覆盖本条。Zcode采用Batch Controller父会话 + 每任务全新Task Worker + 不同的只读
@@ -165,14 +165,15 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
 - 当前会话是独立的 Zcode-only Supervisor；历史“先不管 Zcode”只约束另一条 Codex 产品主线，不能
   用来冻结本线。用户于 2026-08-14 再次要求：Zcode 返回后先真实验收，再把全部合格任务给满，任务
   数量不设上限，但上述 sidecar 红线一项也不能放宽。
-- 最新 live handoff 以 Batch #473 为准：Batch E 的 14 项 #438–#449、#451–#452 已通过 Codex
-  fixed-head Standards/Spec 与 fresh artifact 复现，并经 PR #457–#468、#470–#471 合入 mailbox
-  `3ec596f13d83687e4157691b767dabb9d5fd3dee`；#450/PR #469 和 #453/PR #472 各有一个可复现 finding，
-  已转 draft 并退回 `zcode-review`。当前 source base 为
-  `147231777d3e84e2519df8f27f4166bd506cc8be`；`zcode-claimed=0`、`zcode-review=2`、
-  `zcode-ready=14`、`codex-review=0`，ready 为 #474–#487。Zcode 必须先修复 #450/#453，再清空全部
-  ready。#287/#288/#289/#291/#292 仍是未解锁 Reserve；依赖未接受 E13/E16 的 Web aggregate 也未
-  发布。以后必须重新执行 live 查询，不把本快照当常量。
+- 最新 live handoff 以 Batch #503 为准：Batch F 返回的 16 项经 Supervisor fixed-head
+  Standards/Spec 与 fresh artifact 复现后，10 项 #450/#453/#474/#475/#476/#477/#478/#482/#486/#487
+  已合入 mailbox `ca797b86661a501ec52a2206d69280186d3ec42c`；6 项 #479/#480/#481/#483/#484/#485
+  因 provenance、receipt 一致性、并发临时目录或直接复现路径问题，保留原 Issue/PR/branch/head 并
+  退回 `zcode-review/finding`。Batch G 已发布当前全部 10 个新合格任务 #504–#513，每项固定 accepted
+  artifact SHA-256、独占路径和独立 Git 生命周期，不互相依赖。当前 source base 为
+  `64499dfa7abd49c73d9ecd6303c161071d4614cb`；`zcode-claimed=0`、`zcode-review=6`、
+  `zcode-ready=10`、`codex-review=0`。Zcode 必须先修复六个 review finding，再清空全部 ready。
+  #287/#288/#289/#291/#292 仍是未解锁 Reserve。以后必须重新执行 live 查询，不把本快照当常量。
 - 历史 Batch #272 曾发布 #273–#285 共13项和 Reserve #286–#292共7项；这些数量不得当作当前
   队列。2026-08-14 live快照为0个`zcode-ready`、#285一个`zcode-review`外部集成blocker，其余交付
   多数在`codex-review`等待Codex；以后每次都以两条live查询为准。Zcode离线时runtime unverified。
