@@ -171,13 +171,15 @@ frozen source text at the recorded file:line:
   `web/src/api/mockApiClient.ts:134`
   ``err('not_found', 'not_found', `${what} not found`, { refId });``
 
-Dynamic/indirect separation: `setState(...)` (×6) and `fetcher(client)` are
+Dynamic/indirect separation: `setState(...)` (×7) and `fetcher(client)` are
 recorded as `dynamic_calls` resolution `local-value` with the exact binding
 declaration site (`web/src/hooks/useAsync.ts:29` / `:26`, `web/src/hooks/useWatchTask.ts:18`)
 — calls through function-typed values are never guessed into the local graph.
 `clone` passed to `.map(clone)` and `typeof useTasks` are recorded as
 `indirect_references` (not calls). React hooks / router / DOM-builtins land in
 `external_calls` / `intrinsic_calls`; JSX tags in `jsx_references`.
+
+Rework note (2026-08-15, Codex fixed-head finding): receipt prose said `setState` ×6 while the authoritative table/artifact/fresh rebuild say ×7 — recounted the committed artifact (`jq '[.dynamic_calls[] | select(.callee_text == "setState")] | length' zcode_docs/artifacts/ZSB-F10/call_graph.json` → `7`: `useAsync.ts:38,43,45,53` + `useWatchTask.ts:26,29,33`) and corrected the prose above to ×7; receipt text only, tools/artifacts and all other frozen scope byte-identical to `0dbc8628`.
 
 ## Determinism / byte-identical proof
 
