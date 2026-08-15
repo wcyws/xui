@@ -1,0 +1,2534 @@
+{
+  "meta": {
+    "cross_base_fact": "frozen issue #533 fact (verified live by source-check.sh, never derived here): 147231777d3e84e2519df8f27f4166bd506cc8be is an ancestor of 64499dfa7abd49c73d9ecd6303c161071d4614cb and their diff touches no production Go or Web files",
+    "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys (canonical key, repo-relative path or commit sha), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H10",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+        "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+        "producer_generator": "zcode_docs/tools/ZSB-G01",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G01"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/files.json",
+        "artifact_sha256": "117f172bc75ce4d47676bb301d856f580e30a2ab348241697f84a02a6495794c",
+        "producer": {
+          "b01_rows": 348,
+          "b07_rows": 348,
+          "b08_commits": 220,
+          "generator": "zcode_docs/tools/ZSB-G09",
+          "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+          "producer_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+          "producer_snapshot_note": "ZSB-G09 navigated the B01/B07/B08 snapshots anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3; ZSB-H10 copies those facts verbatim and re-anchors nothing",
+          "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+        },
+        "task_id": "ZSB-G09"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/commits.json",
+        "artifact_sha256": "612a07fc5262248d19e4bfaef925e78d5ee5620b80edfe2b07a8ce5d2b98652c",
+        "producer": {
+          "b01_rows": 348,
+          "b07_rows": 348,
+          "b08_commits": 220,
+          "generator": "zcode_docs/tools/ZSB-G09",
+          "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+          "producer_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+          "producer_snapshot_note": "ZSB-G09 navigated the B01/B07/B08 snapshots anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3; ZSB-H10 copies those facts verbatim and re-anchors nothing",
+          "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+        },
+        "task_id": "ZSB-G09"
+      }
+    ],
+    "join_models": {
+      "commit_pr_join": "exact 40-hex commit sha lookup in ZSB-G09 commits.json; pr/pr_source are copied verbatim (JSON null is the producer's explicit unknown); files.json and commits.json must agree on pr, pr_source and subject for every exact-sha join or the run stops",
+      "declaration_file_join": "exact repo-relative path string equality between ZSB-G01 canonical.position.file and ZSB-G09 files.json path; a declaration file absent from the G09 snapshot is preserved with the explicit unknown no_g09_file_record and never inferred",
+      "file_commit_join": "the ZSB-G09 b07_last_touch block is copied verbatim; the producer's method was git log -1 --format=%%H/%%aI/%%cI/%%s <source_base> -- <path> (anchored at source base)",
+      "guessed_joins": "none"
+    },
+    "judgment_prohibition": "no ownership, authorship-responsibility, staleness, freshness, blame or priority claim is made; last-touch facts are mechanical git-log facts frozen by the producers and are not interpreted",
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "role": "read-only declaration repository-provenance navigator joining the accepted ZSB-G01 declaration lookup with the accepted ZSB-G09 file last-touch commit/PR snapshot; exact-identity joins only; no ownership, freshness, blame or priority judgment",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "scope_note": "navigation data only; this bundle attaches mechanical last-touch commit/PR facts to exact declaration file paths and adds no correctness, completion, coverage, ownership, blame, freshness or priority conclusion",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base of the ZSB-G01 declaration positions (issue #533 frozen contract); ZSB-H10 attaches repository provenance facts only and re-checks nothing about file content",
+    "task_id": "ZSB-H10"
+  },
+  "unmatched": {
+    "b08_commits_never_a_declaration_file_last_touch": {
+      "count": 220,
+      "records": [
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "00a6f137f9559562c4ba608784ef28904ceef615",
+          "short": "00a6f137f955",
+          "subject": "docs: mark C04-F04 delivery active"
+        },
+        {
+          "pr": 88,
+          "pr_source": "merge-pull-request",
+          "sha": "01474d4d0e353b2572e54e7d67d3a093aff25675",
+          "short": "01474d4d0e35",
+          "subject": "Merge pull request #88 from wcyws/codex/pm02-c04-f05-mask-credential"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "0439fcd196ccb4fe83eb4d7b979ad5f4a0eaf00b",
+          "short": "0439fcd196cc",
+          "subject": "docs: record C01-F58 delivery merge"
+        },
+        {
+          "pr": 296,
+          "pr_source": "merge-pull-request",
+          "sha": "04a94313313865ee4b78b694379838c9dc8b6c35",
+          "short": "04a943133138",
+          "subject": "Merge pull request #296 from wcyws/codex/supervisor-handoff-freeze-296"
+        },
+        {
+          "pr": 85,
+          "pr_source": "merge-pull-request",
+          "sha": "04cd6b62937d9d51c631c5b6b8e9827814068666",
+          "short": "04cd6b62937d",
+          "subject": "Merge pull request #85 from wcyws/codex/pm02-c04-f04-resolve-auth"
+        },
+        {
+          "pr": 90,
+          "pr_source": "merge-pull-request",
+          "sha": "051066a522bf2e4bd5f6bc62b52e1702b326679e",
+          "short": "051066a522bf",
+          "subject": "Merge pull request #90 from wcyws/codex/pm02-c04-f08-get-credential"
+        },
+        {
+          "pr": 301,
+          "pr_source": "merge-pull-request",
+          "sha": "05166a2a53d01ebda4cbf68d91d3410592823a80",
+          "short": "05166a2a53d0",
+          "subject": "Merge pull request #301 from wcyws/codex/pm06-c14-f01-closeout"
+        },
+        {
+          "pr": 132,
+          "pr_source": "merge-pull-request",
+          "sha": "08e261ea48b08360c20b7602ed9e2828db338ed4",
+          "short": "08e261ea48b0",
+          "subject": "Merge pull request #132 from wcyws/codex/supervisor-framework-closeout-131"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "0995889f262a023cd339e17f5bad8f2a2288d356",
+          "short": "0995889f262a",
+          "subject": "docs: mark C00-F03 delivery active"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "0a0b4ca4312008be7498d31095e4c89bdd75d264",
+          "short": "0a0b4ca43120",
+          "subject": "docs: mark C04-F09 delivery active"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "0a997a58f32701643d642e0dbacd72312fc383b3",
+          "short": "0a997a58f327",
+          "subject": "docs: enforce formal role sessions"
+        },
+        {
+          "pr": 62,
+          "pr_source": "merge-pull-request",
+          "sha": "0cae142645ca614fe9a629f166780a06d3380f0a",
+          "short": "0cae142645ca",
+          "subject": "Merge pull request #62 from wcyws/pm01/n03-f01-root-portable-test"
+        },
+        {
+          "pr": 316,
+          "pr_source": "merge-pull-request",
+          "sha": "0dbdde8b7e4e20c2e43157cc3c92ac66aeb348e6",
+          "short": "0dbdde8b7e4e",
+          "subject": "Merge pull request #316 from wcyws/codex/supervisor-handoff-c02-f09-20260813"
+        },
+        {
+          "pr": 141,
+          "pr_source": "merge-pull-request",
+          "sha": "0e65d4c8ad5c197715a93a058a0b7b758e9a10fe",
+          "short": "0e65d4c8ad5c",
+          "subject": "Merge pull request #141 from wcyws/codex/supervisor-c00-f03-active-status"
+        },
+        {
+          "pr": 168,
+          "pr_source": "merge-pull-request",
+          "sha": "0e9070bae464e7bdcaede90e383e3739e7705f18",
+          "short": "0e9070bae464",
+          "subject": "Merge pull request #168 from wcyws/codex/supervisor-c02-f01-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "0ef0f325b9fed082fde61fc402a53896c5fb29d5",
+          "short": "0ef0f325b9fe",
+          "subject": "docs: record C02-F73 handler merge"
+        },
+        {
+          "pr": 154,
+          "pr_source": "merge-pull-request",
+          "sha": "0f6c8c3021829911b373ea6d71cef8f3072b30b6",
+          "short": "0f6c8c302182",
+          "subject": "Merge pull request #154 from wcyws/codex/supervisor-c01-f61-final-handoff"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "0f7904cee9302e9bcf169cfd5adf2a8ed239d1ca",
+          "short": "0f7904cee930",
+          "subject": "docs: close C02-F71 lifecycle"
+        },
+        {
+          "pr": 123,
+          "pr_source": "squash-trailer",
+          "sha": "12c259102ccb52a552f9e5f48a92c3e48a55f870",
+          "short": "12c259102ccb",
+          "subject": "feat(credentials): implement C02-F74 update handler (#123)"
+        },
+        {
+          "pr": 334,
+          "pr_source": "merge-pull-request",
+          "sha": "1365cf828f4233fddcfac5cb11b4ad36b4c46724",
+          "short": "1365cf828f42",
+          "subject": "Merge pull request #334 from wcyws/pm00/c02-f01-c00-f04-node-create-composition-closeout"
+        },
+        {
+          "pr": 308,
+          "pr_source": "merge-pull-request",
+          "sha": "13e81ff2cdcba374ce4525a67db8fe4200e8056f",
+          "short": "13e81ff2cdcb",
+          "subject": "Merge pull request #308 from wcyws/codex/supervisor-handoff-20260813"
+        },
+        {
+          "pr": 180,
+          "pr_source": "merge-pull-request",
+          "sha": "1586796cd3728c2f5b1da2afbb0c590a2fec029c",
+          "short": "1586796cd372",
+          "subject": "Merge pull request #180 from wcyws/pm02/c01-f10-post-merge-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "158b9f32ac47a4b67c52a3c90361ae269666702b",
+          "short": "158b9f32ac47",
+          "subject": "docs: mark C04-F05 delivery active"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "15bc653d504244322e01adf967e69354c1aabea4",
+          "short": "15bc653d5042",
+          "subject": "Merge PM07 minimal Bundle v1 contract"
+        },
+        {
+          "pr": 265,
+          "pr_source": "merge-pull-request",
+          "sha": "16b4057d453c9b35dd74c303d8ecd28e405a7605",
+          "short": "16b4057d453c",
+          "subject": "Merge pull request #265 from wcyws/codex/reviewer-zcode-intake-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "18b1cae9022f650b59bbd0722810507151049b72",
+          "short": "18b1cae9022f",
+          "subject": "docs: record Node state DB open merge"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "19214f3b743d7f9981a04d379e2d774f39574267",
+          "short": "19214f3b743d",
+          "subject": "docs: record transaction runner merge"
+        },
+        {
+          "pr": 100,
+          "pr_source": "merge-pull-request",
+          "sha": "1b38d702ac73e17c411ce937b90c4bdf30752dd6",
+          "short": "1b38d702ac73",
+          "subject": "Merge pull request #100 from wcyws/codex/pm02-c04-f09-post-merge-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "1c6230a7b591bb950ba1098ea9ac3384c5139e9d",
+          "short": "1c6230a7b591",
+          "subject": "docs: record C04-F04 stage review merge"
+        },
+        {
+          "pr": 187,
+          "pr_source": "merge-pull-request",
+          "sha": "1c63c0cd581a4d0549362ab2dc48a092172a2cee",
+          "short": "1c63c0cd581a",
+          "subject": "Merge pull request #187 from wcyws/supervisor/c05-f01-global-closeout"
+        },
+        {
+          "pr": 191,
+          "pr_source": "merge-pull-request",
+          "sha": "1cc65e013ecc4d1de98a4582ffd9a4c346c13cee",
+          "short": "1cc65e013ecc",
+          "subject": "Merge pull request #191 from wcyws/pm02/c01-f07-node-repo-get"
+        },
+        {
+          "pr": 179,
+          "pr_source": "merge-pull-request",
+          "sha": "1ed1cb8d81fee7e0c7086650214498411d265900",
+          "short": "1ed1cb8d81fe",
+          "subject": "Merge pull request #179 from wcyws/pm02/c01-f10-node-repo-list"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "2055c81b8906781fc6ef0505dfd19b27df48bd1b",
+          "short": "2055c81b8906",
+          "subject": "docs: record controller migration merge"
+        },
+        {
+          "pr": 116,
+          "pr_source": "squash-trailer",
+          "sha": "23c91ca3f4df56354c2f1d7dfd628d5c6c567218",
+          "short": "23c91ca3f4df",
+          "subject": "docs: freeze C04-F02 update contract (#116)"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "243895f9725a5728f2a8bb33c879c30b48d4a0e4",
+          "short": "243895f9725a",
+          "subject": "docs: close C01-F59 lifecycle"
+        },
+        {
+          "pr": 99,
+          "pr_source": "merge-pull-request",
+          "sha": "2594af91b403d447d2a41c163a11ec8feca8b8dc",
+          "short": "2594af91b403",
+          "subject": "Merge pull request #99 from wcyws/codex/reviewer-role-session-convergence"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "25e40547e0625fd7366967da74ed96823376bee5",
+          "short": "25e40547e062",
+          "subject": "docs: sync C00-F03 completion"
+        },
+        {
+          "pr": 79,
+          "pr_source": "merge-pull-request",
+          "sha": "27106135e5d35571d786e136e0edfd056bb1b34f",
+          "short": "27106135e5d3",
+          "subject": "Merge pull request #79 from wcyws/pm00/c00-f03-run-controller-migrations"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "2910408fa00077bda74632257cf105433f271c7c",
+          "short": "2910408fa000",
+          "subject": "docs: close C01-F61 and route Node persistence"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "2a1f6d336b2273cfb43ddb5c445144fde60b94ed",
+          "short": "2a1f6d336b22",
+          "subject": "docs: record C04-F05 stage review merge"
+        },
+        {
+          "pr": 74,
+          "pr_source": "merge-pull-request",
+          "sha": "2b09c5bc5dd95aee7340be529162286f5ae0369f",
+          "short": "2b09c5bc5dd9",
+          "subject": "Merge pull request #74 from wcyws/reviewer/wave2-next-slice-2"
+        },
+        {
+          "pr": 108,
+          "pr_source": "squash-trailer",
+          "sha": "2b193a201478591b735b95886848279dbaaeae56",
+          "short": "2b193a201478",
+          "subject": "docs(pm02): close C04-F01 lifecycle (#108)"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "2b263a2d4bd0543339eeaf6f47bfb3aebe136ee5",
+          "short": "2b263a2d4bd0",
+          "subject": "docs: record C01-F58 stage review merge"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "2b6e44368ae92950d591d89633f3ec524789aa2d",
+          "short": "2b6e44368ae9",
+          "subject": "docs: require lossless role documentation"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "2ef4800b01ce33ebfac439308a84c719ec2678f2",
+          "short": "2ef4800b01ce",
+          "subject": "docs: mark next stage review active"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "2fb5f14810e96244ad86f3bf8b7c621e37da0c10",
+          "short": "2fb5f14810e9",
+          "subject": "docs: mark post-composition stage review active"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "306f584dc016b664a89249b44f6700fd534399ff",
+          "short": "306f584dc016",
+          "subject": "docs: close C02-F74 supervisor lifecycle"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "30c81999674cc945dc5032b2b88c64d8fda65a4a",
+          "short": "30c81999674c",
+          "subject": "docs: record continuous supervisor handoff"
+        },
+        {
+          "pr": 95,
+          "pr_source": "merge-pull-request",
+          "sha": "328d53954f519cbcfb84cb96778ff626386e5180",
+          "short": "328d53954f51",
+          "subject": "Merge pull request #95 from wcyws/codex/pm02-c01-f60-list-94"
+        },
+        {
+          "pr": 86,
+          "pr_source": "merge-pull-request",
+          "sha": "34dfc2ec7afb9fe7740d731b64481a93929ebec5",
+          "short": "34dfc2ec7afb",
+          "subject": "Merge pull request #86 from wcyws/codex/stage-review-wave2-next-6-c04-f05"
+        },
+        {
+          "pr": 312,
+          "pr_source": "merge-pull-request",
+          "sha": "35a39cb8a570004090377651dceddf6af734aacc",
+          "short": "35a39cb8a570",
+          "subject": "Merge pull request #312 from wcyws/pm02/c03-f01-create-node-311"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "371433c413880a9b70495630c59b44bce70253f5",
+          "short": "371433c41388",
+          "subject": "docs: record PM08 TestConfig merge"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "376ddba6b026b7f9fed503ec2afe43a04f97ef04",
+          "short": "376ddba6b026",
+          "subject": "docs: hand off C00-F02 after quota stop"
+        },
+        {
+          "pr": 152,
+          "pr_source": "merge-pull-request",
+          "sha": "37bf804d4cfe468c81653469777be4d4d3732d5e",
+          "short": "37bf804d4cfe",
+          "subject": "Merge pull request #152 from wcyws/pm02/c01-f61-fk-conflict"
+        },
+        {
+          "pr": 4,
+          "pr_source": "merge-pr",
+          "sha": "38128bb29bab26426349c9cf928f58ea15932ca2",
+          "short": "38128bb29bab",
+          "subject": "Merge PR #4: record P0 decisions and role governance"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "38e3b55ca00d3279e4c386a70f5aba94dad4d977",
+          "short": "38e3b55ca00d",
+          "subject": "docs: correct C02-F73 ownership gate"
+        },
+        {
+          "pr": 60,
+          "pr_source": "merge-pull-request",
+          "sha": "392b075e02e72aa8937d195734fa44fcb8c12b98",
+          "short": "392b075e02e7",
+          "subject": "Merge pull request #60 from wcyws/codex/pm01-n03-f04"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "39f9101bfcf6b87aecd48e8b92ab396261eeb2aa",
+          "short": "39f9101bfcf6",
+          "subject": "docs: sync N00-F01 contract correction"
+        },
+        {
+          "pr": 142,
+          "pr_source": "merge-pull-request",
+          "sha": "3a553cfd50896a9ed83e5bfca789408a1e98584c",
+          "short": "3a553cfd5089",
+          "subject": "Merge pull request #142 from wcyws/pm00/c00-f03-nodes-composition"
+        },
+        {
+          "pr": 173,
+          "pr_source": "merge-pull-request",
+          "sha": "3c082ee6f30def67a11634566a33f0375f5a8a24",
+          "short": "3c082ee6f30d",
+          "subject": "Merge pull request #173 from wcyws/pm00/c00-f04-build-controller"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "3e72cf46a2395ad03b0b832018a84872d6cc92db",
+          "short": "3e72cf46a239",
+          "subject": "docs: require full-access role sessions"
+        },
+        {
+          "pr": 71,
+          "pr_source": "merge-pull-request",
+          "sha": "3ea88a5dd452b9360a1929ccb072843415d1b1c7",
+          "short": "3ea88a5dd452",
+          "subject": "Merge pull request #71 from wcyws/reviewer/wave2-next-slice"
+        },
+        {
+          "pr": 134,
+          "pr_source": "merge-pull-request",
+          "sha": "41c6a80202b609fb563722e3dde14788efa570a8",
+          "short": "41c6a80202b6",
+          "subject": "Merge pull request #134 from wcyws/codex/pm00-c00-f02-foreign-keys"
+        },
+        {
+          "pr": 174,
+          "pr_source": "merge-pull-request",
+          "sha": "42249c76532291e0731ef9989f3f207ecca13093",
+          "short": "42249c765322",
+          "subject": "Merge pull request #174 from wcyws/pm00/c00-f04-post-merge-closeout"
+        },
+        {
+          "pr": 77,
+          "pr_source": "merge-pull-request",
+          "sha": "454a37ec4b6777570dac15134da83cadf8920679",
+          "short": "454a37ec4b67",
+          "subject": "Merge pull request #77 from wcyws/reviewer/wave2-next-slice-3"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "45d98e9518f2b77c2773947f97ca00f81c921dd1",
+          "short": "45d98e9518f2",
+          "subject": "docs: prepare PM08 TestConfig tracer"
+        },
+        {
+          "pr": 268,
+          "pr_source": "merge-pull-request",
+          "sha": "4602220ad96908faae64e70a8cb656abf21863d9",
+          "short": "4602220ad969",
+          "subject": "Merge pull request #268 from wcyws/codex/supervisor-zcode-space-readiness"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "46d348f064fc24ff32bd69ae97c874aa77e0a9bd",
+          "short": "46d348f064fc",
+          "subject": "docs(status): record meta write merge"
+        },
+        {
+          "pr": 32,
+          "pr_source": "merge-pull-request",
+          "sha": "4b8745f477ce15a024b03c06b5e9f59ddb2e616c",
+          "short": "4b8745f477ce",
+          "subject": "Merge pull request #32 from wcyws/codex/end-zcode-mode"
+        },
+        {
+          "pr": 46,
+          "pr_source": "merge-pull-request",
+          "sha": "4d1e4489b53fb7f2a125068023df8ae221fe84ec",
+          "short": "4d1e4489b53f",
+          "subject": "Merge pull request #46 from wcyws/codex/pm00-c01-f01-migrate-45"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "4d77d59729fe2d785dfea2d463fd1a08f046c17e",
+          "short": "4d77d59729fe",
+          "subject": "Merge PM16 Web Foundation"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "4f2324c16bee985eca89522ddbfc2fabbe9c4ed3",
+          "short": "4f2324c16bee",
+          "subject": "docs(status): record meta repository merge"
+        },
+        {
+          "pr": 131,
+          "pr_source": "merge-pull-request",
+          "sha": "4f4b3fe0f01c9851ef0cd7ddef7984cfdd4390a7",
+          "short": "4f4b3fe0f01c",
+          "subject": "Merge pull request #131 from wcyws/codex/supervisor-framework-redlines"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "514d2e6a352070143deb2d4d618c8f0f446194b4",
+          "short": "514d2e6a3520",
+          "subject": "docs: mark C01-F57 delivery active"
+        },
+        {
+          "pr": 151,
+          "pr_source": "merge-pull-request",
+          "sha": "518af63e7e2a57bd58f4fdead4cbbe79f7856f4c",
+          "short": "518af63e7e2a",
+          "subject": "Merge pull request #151 from wcyws/codex/reviewer-c01-f61-sqlite-restrict-contract"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "54029a9c569118aa27d8888436db2d8c4293dda7",
+          "short": "54029a9c5691",
+          "subject": "docs: record Controller DB open merge"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "550ecd9b40ee5db910ff1f011183aa75d1803772",
+          "short": "550ecd9b40ee",
+          "subject": "docs: mark post-credential stage review active"
+        },
+        {
+          "pr": 103,
+          "pr_source": "squash-trailer",
+          "sha": "55a2c1f915febfb737aa36bbb1e7176b24c1ce29",
+          "short": "55a2c1f915fe",
+          "subject": "docs(pm02): close C02-F71 lifecycle (#103)"
+        },
+        {
+          "pr": 163,
+          "pr_source": "merge-pull-request",
+          "sha": "55bf4435039ab9cb448fb3c6cd485fdc6432b1ba",
+          "short": "55bf4435039a",
+          "subject": "Merge pull request #163 from wcyws/pm02/c02-f75-closeout"
+        },
+        {
+          "pr": 93,
+          "pr_source": "merge-pull-request",
+          "sha": "5757fb55b7e2d9ad250b21535f3687f8405ba931",
+          "short": "5757fb55b7e2",
+          "subject": "Merge pull request #93 from wcyws/codex/pm02-c02-f73-get-credential"
+        },
+        {
+          "pr": 302,
+          "pr_source": "merge-pull-request",
+          "sha": "5a310c69656e5ba25490aefaddaa5666a8f64e9b",
+          "short": "5a310c69656e",
+          "subject": "Merge pull request #302 from wcyws/codex/supervisor-c14-f01-status-302"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "5abd92e36113ed550d5b00d34d028c0841e7410f",
+          "short": "5abd92e36113",
+          "subject": "docs: sync N08-F01 completion"
+        },
+        {
+          "pr": 29,
+          "pr_source": "merge-pull-request",
+          "sha": "5b1e6539dfab5e506e68ea4c5b4fd3e813be901b",
+          "short": "5b1e6539dfab",
+          "subject": "Merge pull request #29 from wcyws/pm00/http-common-adapters"
+        },
+        {
+          "pr": 126,
+          "pr_source": "squash-trailer",
+          "sha": "5b7f571219143f7dc7d93d1cd9d8b40508b90025",
+          "short": "5b7f57121914",
+          "subject": "feat(credentials): implement C01-F61 repository delete (#126)"
+        },
+        {
+          "pr": 96,
+          "pr_source": "merge-pull-request",
+          "sha": "5c1904f8b3ca1de494fbca23cf5fa13d2702a137",
+          "short": "5c1904f8b3ca",
+          "subject": "Merge pull request #96 from wcyws/codex/stage-review-c04-f09-mask-edge"
+        },
+        {
+          "pr": 182,
+          "pr_source": "merge-pull-request",
+          "sha": "5d46a12f21136439efca1868211b8181b262fb63",
+          "short": "5d46a12f2113",
+          "subject": "Merge pull request #182 from wcyws/codex/reviewer-c05-f01-transport-contract"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "5d5ffb3ebc0bf4974e38b59c158aeb088edb5576",
+          "short": "5d5ffb3ebc0b",
+          "subject": "docs: mark N08-F01 delivery active"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "5efcab0d41a519220b4e4d5d4fb6443941843571",
+          "short": "5efcab0d41a5",
+          "subject": "docs: record PR30 merge completion"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "5f1b65550b8f472e4e8b8ec9c842e694e6fead76",
+          "short": "5f1b65550b8f",
+          "subject": "Merge root environment and functional priority rules"
+        },
+        {
+          "pr": 328,
+          "pr_source": "merge-pull-request",
+          "sha": "5f24fc2cec4c09cb6507ebf47ffe017f06c5a439",
+          "short": "5f24fc2cec4c",
+          "subject": "Merge pull request #328 from wcyws/pm00/c02-f01-c00-f04-node-create-composition"
+        },
+        {
+          "pr": 149,
+          "pr_source": "merge-pull-request",
+          "sha": "5f3554ab4c6193e3ec7a30ab6820f34b66b31697",
+          "short": "5f3554ab4c61",
+          "subject": "Merge pull request #149 from wcyws/codex/reviewer-role-lifecycle-truth"
+        },
+        {
+          "pr": 153,
+          "pr_source": "merge-pull-request",
+          "sha": "5f778c5daabfcf18339bc156ef7238a4693c70b0",
+          "short": "5f778c5daabf",
+          "subject": "Merge pull request #153 from wcyws/pm02/c01-f61-closeout"
+        },
+        {
+          "pr": 127,
+          "pr_source": "squash-trailer",
+          "sha": "5f8f1d8e4b61270ea44aa7602fc63e8e0020b31c",
+          "short": "5f8f1d8e4b61",
+          "subject": "docs(pm02): close C01-F61 lifecycle (#127)"
+        },
+        {
+          "pr": 124,
+          "pr_source": "squash-trailer",
+          "sha": "5fd45daea4e7e850d4b965e906340050b613084d",
+          "short": "5fd45daea4e7",
+          "subject": "docs(pm02): close C02-F74 lifecycle (#124)"
+        },
+        {
+          "pr": 113,
+          "pr_source": "squash-trailer",
+          "sha": "613a39b24411d4547847b10e9d9bde53074a0263",
+          "short": "613a39b24411",
+          "subject": "feat(credentials): add repository update (#113)"
+        },
+        {
+          "pr": 91,
+          "pr_source": "merge-pull-request",
+          "sha": "61b308cb6bd48f1be602ff89b772860f5de49d0c",
+          "short": "61b308cb6bd4",
+          "subject": "Merge pull request #91 from wcyws/codex/stage-review-c02-f73"
+        },
+        {
+          "pr": 51,
+          "pr_source": "merge-pull-request",
+          "sha": "632f94a7e05e7292ad2f903dbbb619882636737a",
+          "short": "632f94a7e05e",
+          "subject": "Merge pull request #51 from wcyws/codex/pm00-c00-f02-open-controller-db"
+        },
+        {
+          "pr": 264,
+          "pr_source": "merge-pull-request",
+          "sha": "64218b4af8f4dc0a6849f13fd80458306a2b1301",
+          "short": "64218b4af8f4",
+          "subject": "Merge pull request #264 from wcyws/codex/supervisor-zcode-sidecar-boundary"
+        },
+        {
+          "pr": 183,
+          "pr_source": "merge-pull-request",
+          "sha": "66e709fab6cb96c0bfcc66a2bceb8793947bd087",
+          "short": "66e709fab6cb",
+          "subject": "Merge pull request #183 from wcyws/codex/supervisor-c01-f10-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "69594d01d47a711efa55eb49fd04275704d9a221",
+          "short": "69594d01d47a",
+          "subject": "docs: record controller DB health merge"
+        },
+        {
+          "pr": 133,
+          "pr_source": "merge-pull-request",
+          "sha": "6e4253f8f6f61d7155c39f24be2a7916d20391da",
+          "short": "6e4253f8f6f6",
+          "subject": "Merge pull request #133 from wcyws/codex/supervisor-c00-f02-active-130"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "6ea2ec316ab4f669a2d1be08244972431c00980d",
+          "short": "6ea2ec316ab4",
+          "subject": "docs: mark C02-F73 delivery active"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "6ff262860315d33ab5a414f99c8a027baa883859",
+          "short": "6ff262860315",
+          "subject": "docs: mark C01-F60 delivery active"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "706091252dd98579736e51b9f4cd34371f6e4171",
+          "short": "706091252dd9",
+          "subject": "Merge Zcode GLM prompt correction"
+        },
+        {
+          "pr": 307,
+          "pr_source": "merge-pull-request",
+          "sha": "71a9b31f790d9343faf8a0231da7516ec4b6e56b",
+          "short": "71a9b31f790d",
+          "subject": "Merge pull request #307 from wcyws/codex/pm06-c15-f06-closeout"
+        },
+        {
+          "pr": 30,
+          "pr_source": "merge-pr",
+          "sha": "71f45f8731d3bbcfd07ee27e34cf4e47623149f0",
+          "short": "71f45f8731d3",
+          "subject": "Merge PR #30: PM05 Neutral IR foundation"
+        },
+        {
+          "pr": 40,
+          "pr_source": "merge-pr",
+          "sha": "7219e64c67e9e46cb5e14117d850eee84104076d",
+          "short": "7219e64c67e9",
+          "subject": "Merge PR #40: PM02 SecretCodec provider"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "72c9a05c0b3979b2c58cce0cfdfcb47ac892ad72",
+          "short": "72c9a05c0b39",
+          "subject": "docs: record multi-user supervisor handoff"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "76f74fc25ebb2ae45ec64f1b23ed2142dee5f51c",
+          "short": "76f74fc25ebb",
+          "subject": "docs: record PM02 SecretCodec merge"
+        },
+        {
+          "pr": 177,
+          "pr_source": "merge-pull-request",
+          "sha": "775de645181ee46dce5a5371c4668fba1ff3b1ff",
+          "short": "775de645181e",
+          "subject": "Merge pull request #177 from wcyws/codex/reviewer-c22-f01-dependency-seams"
+        },
+        {
+          "pr": 304,
+          "pr_source": "merge-pull-request",
+          "sha": "783b01045a0cab8c28ecc9eeb418f3883c62a9a6",
+          "short": "783b01045a0c",
+          "subject": "Merge pull request #304 from wcyws/codex/supervisor-c15-f01-blocker-304"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "7866266ae6d7cfcfed439b2879bc3f1075318d9b",
+          "short": "7866266ae6d7",
+          "subject": "docs: mark post-inspection stage review active"
+        },
+        {
+          "pr": 267,
+          "pr_source": "merge-pull-request",
+          "sha": "7b24f2dcbcf8d0be53bf8f8c57bc7beb985daeab",
+          "short": "7b24f2dcbcf8",
+          "subject": "Merge pull request #267 from wcyws/codex/reviewer-c05-f02-lifecycle"
+        },
+        {
+          "pr": 139,
+          "pr_source": "merge-pull-request",
+          "sha": "7d69a50f48e658a0d0da041d11700f7a04c5260b",
+          "short": "7d69a50f48e6",
+          "subject": "Merge pull request #139 from wcyws/pm02/c01-f06-closeout"
+        },
+        {
+          "pr": 34,
+          "pr_source": "merge-pull-request",
+          "sha": "80e6a5adda3b0315bef7f796070ba104216d0329",
+          "short": "80e6a5adda3b",
+          "subject": "Merge pull request #34 from wcyws/codex/supervisor-approval-boundary"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "8151a1eacb01ad56791bc6fd3663b1da4084c9db",
+          "short": "8151a1eacb01",
+          "subject": "docs: sync N08-F01 stage decision"
+        },
+        {
+          "pr": 119,
+          "pr_source": "squash-trailer",
+          "sha": "825c4f2054fc12e6d56c3a1ceb9b00b71de8cbf0",
+          "short": "825c4f2054fc",
+          "subject": "docs(pm02): close C04-F02 lifecycle (#119)"
+        },
+        {
+          "pr": 297,
+          "pr_source": "merge-pull-request",
+          "sha": "8278a5b7d99d62dd092bdc14d25f5d94d509d2c4",
+          "short": "8278a5b7d99d",
+          "subject": "Merge pull request #297 from wcyws/codex/supervisor-resume-mainline-297"
+        },
+        {
+          "pr": 303,
+          "pr_source": "merge-pull-request",
+          "sha": "8346f7c9781f835993a4a533f8268adcdca36745",
+          "short": "8346f7c9781f",
+          "subject": "Merge pull request #303 from wcyws/codex/supervisor-c14-f02-blocker-303"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "839c7f888156757d28aec381a6f35a8e589816b7",
+          "short": "839c7f888156",
+          "subject": "docs: close C02-F72 lifecycle"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "83d86e4f5567a4b83f9ee536fbb00aa550824142",
+          "short": "83d86e4f5567",
+          "subject": "docs: sync C00-F03 stage decision"
+        },
+        {
+          "pr": 138,
+          "pr_source": "merge-pull-request",
+          "sha": "85be43117c034f80844aed949eea9ad09fd40b9c",
+          "short": "85be43117c03",
+          "subject": "Merge pull request #138 from wcyws/pm02/c01-f06-node-create"
+        },
+        {
+          "pr": 294,
+          "pr_source": "merge-pull-request",
+          "sha": "8979f8e0952d31efb235650496152ed2114d66f2",
+          "short": "8979f8e0952d",
+          "subject": "Merge pull request #294 from wcyws/pm03/c05-f03-close-connection-270"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "89f963b2d3917801cc4e508a72e6af3d4ebf515c",
+          "short": "89f963b2d391",
+          "subject": "docs: close C04-F01 lifecycle"
+        },
+        {
+          "pr": 36,
+          "pr_source": "merge-pull-request",
+          "sha": "8b5e0f3c8a283e15f9aaf26d7d2c668fe0a7b25c",
+          "short": "8b5e0f3c8a28",
+          "subject": "Merge pull request #36 from wcyws/codex/supervisor-approval-routing"
+        },
+        {
+          "pr": 110,
+          "pr_source": "squash-trailer",
+          "sha": "8b8c65ab428db44e27804933e5d0d543725563ad",
+          "short": "8b8c65ab428d",
+          "subject": "feat(credentials): add create credential HTTP handler (#110)"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "8c4aa44f7787fb854229cded8e46e430b8ddcef2",
+          "short": "8c4aa44f7787",
+          "subject": "docs: record C04-F02 contract blocker"
+        },
+        {
+          "pr": 157,
+          "pr_source": "merge-pull-request",
+          "sha": "8d112e6b4d344b52ec9eebbdc80f32c8f542c950",
+          "short": "8d112e6b4d34",
+          "subject": "Merge pull request #157 from wcyws/pm02/c04-f03-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+          "short": "8d25ad1ba01f",
+          "subject": "establish xui planning baseline"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "8e25b9224d250bf95b0bcd4e715440b308da1347",
+          "short": "8e25b9224d25",
+          "subject": "docs: record C02-F74 ready state and user audit request"
+        },
+        {
+          "pr": 164,
+          "pr_source": "merge-pull-request",
+          "sha": "8f2b1b65ed11a5cd92c460767249f118ca055377",
+          "short": "8f2b1b65ed11",
+          "subject": "Merge pull request #164 from wcyws/codex/supervisor-c02-f75-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "90101cfc32d69b94c78357ba02bacf729c1f6e33",
+          "short": "90101cfc32d6",
+          "subject": "docs: record C04-F04 delivery merge"
+        },
+        {
+          "pr": 70,
+          "pr_source": "merge-pull-request",
+          "sha": "918106fe9e65fe53576392e7bb887e9984932343",
+          "short": "918106fe9e65",
+          "subject": "Merge pull request #70 from wcyws/pm01/n00-f01-init-node-contract"
+        },
+        {
+          "pr": 68,
+          "pr_source": "merge-pull-request",
+          "sha": "932119fafb76002daa2d2341c423bf46b3e085eb",
+          "short": "932119fafb76",
+          "subject": "Merge pull request #68 from wcyws/codex/review-wave2-n00-f01"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "9339086a12777960fac497d26365fb3e3b302e52",
+          "short": "9339086a1277",
+          "subject": "Merge branch lifecycle and cleanup framework"
+        },
+        {
+          "pr": 65,
+          "pr_source": "merge-pull-request",
+          "sha": "934b725441aaf9b8e6c0c6dcdd1336dbdefec3a4",
+          "short": "934b725441aa",
+          "subject": "Merge pull request #65 from wcyws/codex/review-wave2-stage-n03-f05"
+        },
+        {
+          "pr": 54,
+          "pr_source": "merge-pull-request",
+          "sha": "939b65932a6341d57e4f294667bd23d8b029c110",
+          "short": "939b65932a63",
+          "subject": "Merge pull request #54 from wcyws/codex/reviewer-wave2-n03-f01-docs"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "95db5298f1b5d26a83bf3920f9408f284d5ef8d2",
+          "short": "95db5298f1b5",
+          "subject": "docs(status): record bundle target validation merge"
+        },
+        {
+          "pr": 319,
+          "pr_source": "merge-pull-request",
+          "sha": "9994d5b60f21a6f79e407ec190e9051eff32cf80",
+          "short": "9994d5b60f21",
+          "subject": "Merge pull request #319 from wcyws/agent/supervisor-handoff-c02-f09-complete"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "9c6c631c0643a38512224de980112a23f203c79c",
+          "short": "9c6c631c0643",
+          "subject": "docs(status): freeze N03-F05 next slice"
+        },
+        {
+          "pr": 158,
+          "pr_source": "merge-pull-request",
+          "sha": "9d76cc7479d403601049b95c1d8c7ff8c759b3c7",
+          "short": "9d76cc7479d4",
+          "subject": "Merge pull request #158 from wcyws/codex/supervisor-c04-f03-closeout"
+        },
+        {
+          "pr": 53,
+          "pr_source": "merge-pull-request",
+          "sha": "9f94a44d398b297ddd9320cff4c585d924875ba1",
+          "short": "9f94a44d398b",
+          "subject": "Merge pull request #53 from wcyws/codex/pm00-c01-f02-withtx-pm"
+        },
+        {
+          "pr": 58,
+          "pr_source": "merge-pull-request",
+          "sha": "a22a47d7fad1dc45ecd698f4d80d0b4b5f8ac111",
+          "short": "a22a47d7fad1",
+          "subject": "Merge pull request #58 from wcyws/codex/pm01-n03-f02"
+        },
+        {
+          "pr": 135,
+          "pr_source": "merge-pull-request",
+          "sha": "a250e33a4aaf4721e42643b94406b2030735ab04",
+          "short": "a250e33a4aaf",
+          "subject": "Merge pull request #135 from wcyws/codex/pm00-c00-f02-closeout-130"
+        },
+        {
+          "pr": 105,
+          "pr_source": "squash-trailer",
+          "sha": "a3203d840ab1dffbe877b192b9e9ac6cd4b16b97",
+          "short": "a3203d840ab1",
+          "subject": "docs: freeze C04-F01 create credential contract (#105)"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "a3d5c91620411238e93e12eb30918d1a0c9ff6f3",
+          "short": "a3d5c9162041",
+          "subject": "docs: record C04-F08 delivery merge"
+        },
+        {
+          "pr": 189,
+          "pr_source": "merge-pull-request",
+          "sha": "a74f5fe65c99681d6318874ab8177da46062ef3d",
+          "short": "a74f5fe65c99",
+          "subject": "Merge pull request #189 from wcyws/codex/reviewer-c05-f02-contract-seams"
+        },
+        {
+          "pr": 102,
+          "pr_source": "squash-trailer",
+          "sha": "a7c3bc55e318dbaf0575b1d3b18eed3c336941a6",
+          "short": "a7c3bc55e318",
+          "subject": "feat(credentials): add list credentials HTTP handler (#102)"
+        },
+        {
+          "pr": 121,
+          "pr_source": "squash-trailer",
+          "sha": "a7cb841804eaddb24b5e2b6fd16742897a5ccf25",
+          "short": "a7cb841804ea",
+          "subject": "docs: freeze C02-F74 update handler contract (#121)"
+        },
+        {
+          "pr": 166,
+          "pr_source": "merge-pull-request",
+          "sha": "a8cfd342bc1d49b437b570297ddf486ecc36aa96",
+          "short": "a8cfd342bc1d",
+          "subject": "Merge pull request #166 from wcyws/pm00/c02-f01-build-router"
+        },
+        {
+          "pr": 114,
+          "pr_source": "squash-trailer",
+          "sha": "aa5ac07d7a075b673580be679e7381683a847812",
+          "short": "aa5ac07d7a07",
+          "subject": "docs(pm02): close C01-F59 lifecycle (#114)"
+        },
+        {
+          "pr": 147,
+          "pr_source": "merge-pull-request",
+          "sha": "ab68475d8cc9fe340340b5293af061f5a4978861",
+          "short": "ab68475d8cc9",
+          "subject": "Merge pull request #147 from wcyws/codex/supervisor-monitoring-correction"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "abc704705c5f97ab5fef32fdab552492870ef154",
+          "short": "abc704705c5f",
+          "subject": "Merge PM00 shared result and domain error contracts"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "af56fae29223647d5e6fa7824134bd7d45c888fe",
+          "short": "af56fae29223",
+          "subject": "docs: prioritize function delivery"
+        },
+        {
+          "pr": 261,
+          "pr_source": "merge-pull-request",
+          "sha": "aff9a72120782f5668d3fc0dd8e433abd5557e8e",
+          "short": "aff9a7212078",
+          "subject": "Merge pull request #261 from wcyws/codex/supervisor-zcode-collaboration"
+        },
+        {
+          "pr": 185,
+          "pr_source": "merge-pull-request",
+          "sha": "b07575281965d76ee546663eb0b81b2e710101c4",
+          "short": "b07575281965",
+          "subject": "Merge pull request #185 from wcyws/pm03/c05-f01-ssh-dial-184"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "b0bcd4b92e787345664c3572465eec6d70daf320",
+          "short": "b0bcd4b92e78",
+          "subject": "docs: mark C04-F08 delivery active"
+        },
+        {
+          "pr": 73,
+          "pr_source": "merge-pull-request",
+          "sha": "b10cf6776377da874e8fd1a2b56685e9de50943c",
+          "short": "b10cf6776377",
+          "subject": "Merge pull request #73 from wcyws/pm08/n08-f01-inspect-bundle-72"
+        },
+        {
+          "pr": 171,
+          "pr_source": "merge-pull-request",
+          "sha": "b17163d134e0dabc77d721b9c86c35a76f329499",
+          "short": "b17163d134e0",
+          "subject": "Merge pull request #171 from wcyws/codex/supervisor-c00-f04-contract-closeout"
+        },
+        {
+          "pr": 67,
+          "pr_source": "merge-pull-request",
+          "sha": "b2155b048ea09c50d48cff214127b64edbaeda15",
+          "short": "b2155b048ea0",
+          "subject": "Merge pull request #67 from wcyws/pm01/n03-f05-set-meta-66"
+        },
+        {
+          "pr": 56,
+          "pr_source": "merge-pull-request",
+          "sha": "b32ecccd2cf06007066bcf8ef9fb9a3229dbf968",
+          "short": "b32ecccd2cf0",
+          "subject": "Merge pull request #56 from wcyws/codex/pm01-n03-f01"
+        },
+        {
+          "pr": 33,
+          "pr_source": "merge-pull-request",
+          "sha": "b33147eae056f80bad194a38ea127be993eb3409",
+          "short": "b33147eae056",
+          "subject": "Merge pull request #33 from wcyws/codex/local-session-cap"
+        },
+        {
+          "pr": 192,
+          "pr_source": "merge-pull-request",
+          "sha": "b42ccaaf55e8bfc8ebcd201e3f9d13ec4612558e",
+          "short": "b42ccaaf55e8",
+          "subject": "Merge pull request #192 from wcyws/supervisor/c01-f07-pm-recovery-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "b4b7b728221aca7ca514b4ab53b15c6cd0d55548",
+          "short": "b4b7b728221a",
+          "subject": "docs(status): record node migration merge"
+        },
+        {
+          "pr": 35,
+          "pr_source": "merge-pull-request",
+          "sha": "b57d4ea86d84860be3385b70ba3dfa9f4b05a7f9",
+          "short": "b57d4ea86d84",
+          "subject": "Merge pull request #35 from wcyws/codex/status-after-pr29-pr31"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "b58b8f14a3b58c80ab3aeefa18512690cafa8ad8",
+          "short": "b58b8f14a3b5",
+          "subject": "docs: mark C01-F58 delivery active"
+        },
+        {
+          "pr": 137,
+          "pr_source": "merge-pull-request",
+          "sha": "b64e79b71d8a1964323c6f4cbbc420723c40ece7",
+          "short": "b64e79b71d8a",
+          "subject": "Merge pull request #137 from wcyws/codex/supervisor-c01-f06-active-status"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "b6cb124263b044db4f95df88844c06fd7be1bd5f",
+          "short": "b6cb124263b0",
+          "subject": "Merge Reviewer P0 catalog and bundle boundary corrections"
+        },
+        {
+          "pr": 31,
+          "pr_source": "merge-pull-request",
+          "sha": "b83cca105b1ce461f6319d812b83d1891b193e6d",
+          "short": "b83cca105b1c",
+          "subject": "Merge pull request #31 from wcyws/pm01/node-install-foundation"
+        },
+        {
+          "pr": 83,
+          "pr_source": "merge-pull-request",
+          "sha": "bb61800001a5d0953fc8e15eb96c9b6d91b429b2",
+          "short": "bb61800001a5",
+          "subject": "Merge pull request #83 from wcyws/reviewer/wave2-next-slice-5"
+        },
+        {
+          "pr": 156,
+          "pr_source": "merge-pull-request",
+          "sha": "bbe16648066c3ddc1bd55420f216a2766a12edb9",
+          "short": "bbe16648066c",
+          "subject": "Merge pull request #156 from wcyws/pm02/c04-f03-delete-credential"
+        },
+        {
+          "pr": 295,
+          "pr_source": "merge-pull-request",
+          "sha": "bd63492bff9fed88463a941d4a8b941822988318",
+          "short": "bd63492bff9f",
+          "subject": "Merge pull request #295 from wcyws/pm03/c05-f03-post-merge-closeout-269"
+        },
+        {
+          "pr": 170,
+          "pr_source": "merge-pull-request",
+          "sha": "c0764c8fa32b0c7133f0a9ae194f9bdbcccbeee3",
+          "short": "c0764c8fa32b",
+          "subject": "Merge pull request #170 from wcyws/codex/reviewer-c00-f04-f05-startup-seam"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "c22e0385a55b53f1dcb513d2b3c0e426ddbe9d32",
+          "short": "c22e0385a55b",
+          "subject": "docs: record C04-F05 delivery merge"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "c333053ef0ca1ec7314480d75f3f6552e93c5850",
+          "short": "c333053ef0ca",
+          "subject": "docs: close C04-F02 supervisor lifecycle"
+        },
+        {
+          "pr": 266,
+          "pr_source": "merge-pull-request",
+          "sha": "c3622c3c4c25eb0ffcf9274144210f0f49786c72",
+          "short": "c3622c3c4c25",
+          "subject": "Merge pull request #266 from wcyws/codex/supervisor-c05-f02-review-start"
+        },
+        {
+          "pr": 111,
+          "pr_source": "squash-trailer",
+          "sha": "c4caa64cd20525f6ac4ebba471942b6e7eeba943",
+          "short": "c4caa64cd205",
+          "subject": "docs(pm02): close C02-F72 lifecycle (#111)"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "c799322fa729ae6658c656b4ed6187e98ce1c93c",
+          "short": "c799322fa729",
+          "subject": "Merge long-running Zcode batch prompts"
+        },
+        {
+          "pr": 317,
+          "pr_source": "merge-pull-request",
+          "sha": "c860f479af8af8fc20f86ebaacc9e3362ceb4663",
+          "short": "c860f479af8a",
+          "subject": "Merge pull request #317 from wcyws/codex/supervisor-handoff-baseline-truth-20260813"
+        },
+        {
+          "pr": 80,
+          "pr_source": "merge-pull-request",
+          "sha": "c87a1ebbd3b2457fbb67de6e409dafa844d981d8",
+          "short": "c87a1ebbd3b2",
+          "subject": "Merge pull request #80 from wcyws/reviewer/wave2-next-slice-4"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "c914ec85d61a21933380f51388fb443d68c730b0",
+          "short": "c914ec85d61a",
+          "subject": "Merge PR19 completion status"
+        },
+        {
+          "pr": 144,
+          "pr_source": "merge-pull-request",
+          "sha": "c97a0c0c9818cc3176b8cf29f6dd60adf0853cd4",
+          "short": "c97a0c0c9818",
+          "subject": "Merge pull request #144 from wcyws/codex/supervisor-handoff-after-c00-f03"
+        },
+        {
+          "pr": 313,
+          "pr_source": "merge-pull-request",
+          "sha": "c9ef35206c03fc2a86cd4f015b7f37e76871bd79",
+          "short": "c9ef35206c03",
+          "subject": "Merge pull request #313 from wcyws/pm02/c03-f01-create-node-311-closeout"
+        },
+        {
+          "pr": 64,
+          "pr_source": "merge-pull-request",
+          "sha": "cab5c675a78d23414abf3e7a2efc3ef41183232b",
+          "short": "cab5c675a78d",
+          "subject": "Merge pull request #64 from wcyws/pm08/n08-f02-validate-bundle-target-63"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "cbdf923a130695ba789dce08e54ebcb75103fbe1",
+          "short": "cbdf923a1306",
+          "subject": "Merge continuous Zcode execution mode"
+        },
+        {
+          "pr": 306,
+          "pr_source": "merge-pull-request",
+          "sha": "cd4c3b4fa1cb30adb719c31890c5d3f0f897d88d",
+          "short": "cd4c3b4fa1cb",
+          "subject": "Merge pull request #306 from wcyws/codex/worker-c15-f06-reality-short-id-305"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "cd58d716c02cfebe650699d096796fa54ec9e101",
+          "short": "cd58d716c02c",
+          "subject": "docs: close C04-F09 lifecycle"
+        },
+        {
+          "pr": 129,
+          "pr_source": "squash-trailer",
+          "sha": "cd72def0dcef0a927649efedb01cb13670ea6794",
+          "short": "cd72def0dcef",
+          "subject": "docs: freeze C01-F06 node persistence contract (#129)"
+        },
+        {
+          "pr": 76,
+          "pr_source": "merge-pull-request",
+          "sha": "cf39c098341700cd9be4ef6cc508f43ab9ad39d0",
+          "short": "cf39c0983417",
+          "subject": "Merge pull request #76 from wcyws/codex/pm02-c01-f57-75"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "d153286d2627d1c4e1d072d8bb635c0e546bfbbe",
+          "short": "d153286d2627",
+          "subject": "docs: sync C01-F57 completion"
+        },
+        {
+          "pr": 162,
+          "pr_source": "merge-pull-request",
+          "sha": "d4555de64bea562e2d150562bd86273a5a7edd02",
+          "short": "d4555de64bea",
+          "subject": "Merge pull request #162 from wcyws/pm02/c02-f75-delete-credential"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "d463a1246093c6de11c5a87abf73732c686a9cb7",
+          "short": "d463a1246093",
+          "subject": "docs(review): select bundle target validation"
+        },
+        {
+          "pr": 310,
+          "pr_source": "merge-pull-request",
+          "sha": "d546eda0d19b8821c4e4643a4d93fd67bd71d2da",
+          "short": "d546eda0d19b",
+          "subject": "Merge pull request #310 from wcyws/codex/supervisor-live-handoff-20260813"
+        },
+        {
+          "pr": 186,
+          "pr_source": "merge-pull-request",
+          "sha": "d644e22186ce850d344b3375c30beb60d5d5723a",
+          "short": "d644e22186ce",
+          "subject": "Merge pull request #186 from wcyws/pm03/c05-f01-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "d6ba6e41e4ae6d961034a42e701646c994c6b927",
+          "short": "d6ba6e41e4ae",
+          "subject": "Merge Zcode return status and review routing"
+        },
+        {
+          "pr": 107,
+          "pr_source": "squash-trailer",
+          "sha": "d7fb6d4b58ae96c99dd52090bf2ada2e11ed1c40",
+          "short": "d7fb6d4b58ae",
+          "subject": "feat(credentials): create credential service (#107)"
+        },
+        {
+          "pr": 300,
+          "pr_source": "merge-pull-request",
+          "sha": "d8a09a0941d3c89d000d8ca519688ad3fcfcb3e4",
+          "short": "d8a09a0941d3",
+          "subject": "Merge pull request #300 from wcyws/codex/worker-c14-f01-create-transport-299"
+        },
+        {
+          "pr": 175,
+          "pr_source": "merge-pull-request",
+          "sha": "d8d6506e6724f118e9292c538289303f55a51d3a",
+          "short": "d8d6506e6724",
+          "subject": "Merge pull request #175 from wcyws/codex/supervisor-c00-f04-closeout"
+        },
+        {
+          "pr": 118,
+          "pr_source": "squash-trailer",
+          "sha": "dc3458227f1b641f70db88d54c5451aebe92433f",
+          "short": "dc3458227f1b",
+          "subject": "feat(credentials): implement C04-F02 update service (#118)"
+        },
+        {
+          "pr": 160,
+          "pr_source": "merge-pull-request",
+          "sha": "e2146a6cd98337fb79f89425885897a98ac60339",
+          "short": "e2146a6cd983",
+          "subject": "Merge pull request #160 from wcyws/codex/reviewer-c02-f75-contract"
+        },
+        {
+          "pr": 43,
+          "pr_source": "merge-pull-request",
+          "sha": "e25b107d415155d9fe8247f0ae610b992ca6669e",
+          "short": "e25b107d4151",
+          "subject": "Merge pull request #43 from wcyws/pm08/n04-f01-test-config-42"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "e292dfd58f6569b877e374131675dc8ab38c706a",
+          "short": "e292dfd58f65",
+          "subject": "docs: record C02-F73 stage review merge"
+        },
+        {
+          "pr": 309,
+          "pr_source": "merge-pull-request",
+          "sha": "e2c1cf4068495a6f0074baf3b1860c5cf0b993a9",
+          "short": "e2c1cf406849",
+          "subject": "Merge pull request #309 from wcyws/codex/supervisor-handoff-prompt"
+        },
+        {
+          "pr": 167,
+          "pr_source": "merge-pull-request",
+          "sha": "e30b435456cfd1a9df4172c04682a4ace0c9349f",
+          "short": "e30b435456cf",
+          "subject": "Merge pull request #167 from wcyws/pm00/c02-f01-post-merge-closeout"
+        },
+        {
+          "pr": 44,
+          "pr_source": "merge-pull-request",
+          "sha": "e3767170860b50ec5eb643b4d72a02562a9eef88",
+          "short": "e3767170860b",
+          "subject": "Merge pull request #44 from wcyws/codex/reviewer-wave2-next-slice"
+        },
+        {
+          "pr": 37,
+          "pr_source": "merge-pr",
+          "sha": "e71fdfbf991fc0c1b10d539a1d879bd3ba9d9141",
+          "short": "e71fdfbf991f",
+          "subject": "Merge PR #37: record Wave 2 first-slice review"
+        },
+        {
+          "pr": 315,
+          "pr_source": "merge-pull-request",
+          "sha": "e88d1aec3a999f09367e802212c1decad0fcf8bc",
+          "short": "e88d1aec3a99",
+          "subject": "Merge pull request #315 from wcyws/pm02/c02-f09-create-node"
+        },
+        {
+          "pr": 293,
+          "pr_source": "merge-pull-request",
+          "sha": "eb47cca551f6554e857b0a133a49a9a0f5a3ffda",
+          "short": "eb47cca551f6",
+          "subject": "Merge pull request #293 from wcyws/codex/supervisor-zcode-batch-published"
+        },
+        {
+          "pr": 271,
+          "pr_source": "merge-pull-request",
+          "sha": "eb893340322bcb089e250127e8ab1869efc83336",
+          "short": "eb893340322b",
+          "subject": "Merge pull request #271 from wcyws/codex/reviewer-zcode-sidecar-backlog-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "ecf0b4fa98b294a94325c0faaf1ce4202038ee2c",
+          "short": "ecf0b4fa98b2",
+          "subject": "docs: record C01-F60 list merge"
+        },
+        {
+          "pr": 82,
+          "pr_source": "merge-pull-request",
+          "sha": "f0138b803b913f20ba3df30d99afcb97b079b52f",
+          "short": "f0138b803b91",
+          "subject": "Merge pull request #82 from wcyws/codex/pm02-c01-f58-credential-get"
+        },
+        {
+          "pr": 263,
+          "pr_source": "merge-pull-request",
+          "sha": "f26ec5d3a03448a0b0ab6ef4281d9d48f9140e83",
+          "short": "f26ec5d3a034",
+          "subject": "Merge pull request #263 from wcyws/codex/supervisor-zcode-batch-handoff"
+        },
+        {
+          "pr": 318,
+          "pr_source": "merge-pull-request",
+          "sha": "f31704f2f5dc0a83dadaeda0b861fc096cce5b39",
+          "short": "f31704f2f5dc",
+          "subject": "Merge pull request #318 from wcyws/codex/pm02-c02-f09-closeout"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "f4a36a11aba182ba18f4f88bf4af4710d3ab0c5c",
+          "short": "f4a36a11aba1",
+          "subject": "docs: route C00-F02 foreign-key prerequisite"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "f5e425e1dbb35d86b6eae3ef0b49e7c21f59a408",
+          "short": "f5e425e1dbb3",
+          "subject": "docs: sync C01-F57 stage decision"
+        },
+        {
+          "pr": 336,
+          "pr_source": "merge-pull-request",
+          "sha": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+          "short": "f6f51dc66ed1",
+          "subject": "Merge pull request #336 from wcyws/agent/supervisor-status-node-composition"
+        },
+        {
+          "pr": 98,
+          "pr_source": "merge-pull-request",
+          "sha": "f8c992df567f6ab6e2a53656cb59f7fe6e3fe62c",
+          "short": "f8c992df567f",
+          "subject": "Merge pull request #98 from wcyws/codex/pm02-c04-f09-list-credentials"
+        },
+        {
+          "pr": 143,
+          "pr_source": "merge-pull-request",
+          "sha": "fa04df52616ce5782306463de52094c768497876",
+          "short": "fa04df52616c",
+          "subject": "Merge pull request #143 from wcyws/pm00/c00-f03-closeout"
+        },
+        {
+          "pr": 49,
+          "pr_source": "merge-pull-request",
+          "sha": "fb16e66aff3188754cfd055d964385019079ed98",
+          "short": "fb16e66aff31",
+          "subject": "Merge pull request #49 from wcyws/codex/pm00-c01-f05-health"
+        },
+        {
+          "pr": null,
+          "pr_source": null,
+          "sha": "fbccf84153c54fea2c806df34148049f90a37b23",
+          "short": "fbccf84153c5",
+          "subject": "docs(status): record root-portable DB test repair"
+        }
+      ]
+    },
+    "declaration_files_without_g09_file_record": {
+      "count": 2,
+      "records": [
+        {
+          "declaration_count": 11,
+          "declaration_keys": [
+            "github.com/wcyws/xui/internal/controller/store/nodes|Repository|Delete|method|internal/controller/store/nodes/delete.go:29:22",
+            "github.com/wcyws/xui/internal/controller/store/nodes||CodeNodeRepoDeleteFailed|const|internal/controller/store/nodes/delete.go:18:2",
+            "github.com/wcyws/xui/internal/controller/store/nodes||EventNodeRepoDelete|const|internal/controller/store/nodes/delete.go:15:2",
+            "github.com/wcyws/xui/internal/controller/store/nodes||deleteNodeSQL|const|internal/controller/store/nodes/delete.go:22:7",
+            "github.com/wcyws/xui/internal/controller/store/nodes||diagnosticDeleteError|func|internal/controller/store/nodes/delete.go:107:6",
+            "github.com/wcyws/xui/internal/controller/store/nodes||failedDeleteError|func|internal/controller/store/nodes/delete.go:130:6",
+            "github.com/wcyws/xui/internal/controller/store/nodes||invalidDeleteError|func|internal/controller/store/nodes/delete.go:118:6",
+            "github.com/wcyws/xui/internal/controller/store/nodes||nodeDeleteFailurePhase|func|internal/controller/store/nodes/delete.go:94:6",
+            "github.com/wcyws/xui/internal/controller/store/nodes||notFoundDeleteError|func|internal/controller/store/nodes/delete.go:126:6",
+            "github.com/wcyws/xui/internal/controller/store/nodes||operationDelete|const|internal/controller/store/nodes/delete.go:19:2",
+            "github.com/wcyws/xui/internal/controller/store/nodes||unavailableDeleteError|func|internal/controller/store/nodes/delete.go:122:6"
+          ],
+          "evidence": "no ZSB-G09 files.json record at exact path internal/controller/store/nodes/delete.go; every declaration in this file is preserved with the explicit unknown unknown_no_g09_file_record",
+          "path": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "declaration_count": 16,
+          "declaration_keys": [
+            "github.com/wcyws/xui/internal/xraymodel/transport||CodeInvalidHysteriaUDPIdleTimeout|const|internal/xraymodel/transport/validation.go:21:2",
+            "github.com/wcyws/xui/internal/xraymodel/transport||CodeKindMismatch|const|internal/xraymodel/transport/validation.go:7:2",
+            "github.com/wcyws/xui/internal/xraymodel/transport||CodeMissingSettings|const|internal/xraymodel/transport/validation.go:11:2",
+            "github.com/wcyws/xui/internal/xraymodel/transport||CodeMultipleSettings|const|internal/xraymodel/transport/validation.go:13:2",
+            "github.com/wcyws/xui/internal/xraymodel/transport||CodeUnsupportedHysteriaVersion|const|internal/xraymodel/transport/validation.go:19:2",
+            "github.com/wcyws/xui/internal/xraymodel/transport||CodeUnsupportedKind|const|internal/xraymodel/transport/validation.go:9:2",
+            "github.com/wcyws/xui/internal/xraymodel/transport||CodeUnsupportedXHTTPMode|const|internal/xraymodel/transport/validation.go:17:2",
+            "github.com/wcyws/xui/internal/xraymodel/transport||CodeWrongSettingsArm|const|internal/xraymodel/transport/validation.go:15:2",
+            "github.com/wcyws/xui/internal/xraymodel/transport||ValidateTransport|func|internal/xraymodel/transport/validation.go:38:6",
+            "github.com/wcyws/xui/internal/xraymodel/transport||ValidationReport|struct|internal/xraymodel/transport/validation.go:31:6",
+            "github.com/wcyws/xui/internal/xraymodel/transport||Validation|struct|internal/xraymodel/transport/validation.go:25:6",
+            "github.com/wcyws/xui/internal/xraymodel/transport||isSupportedHysteriaUDPIdleTimeout|func|internal/xraymodel/transport/validation.go:155:6",
+            "github.com/wcyws/xui/internal/xraymodel/transport||isSupportedXHTTPMode|func|internal/xraymodel/transport/validation.go:146:6",
+            "github.com/wcyws/xui/internal/xraymodel/transport||matchingSettingsArm|func|internal/xraymodel/transport/validation.go:137:6",
+            "github.com/wcyws/xui/internal/xraymodel/transport||settingsArms|func|internal/xraymodel/transport/validation.go:127:6",
+            "github.com/wcyws/xui/internal/xraymodel/transport||settingsArm|struct|internal/xraymodel/transport/validation.go:121:6"
+          ],
+          "evidence": "no ZSB-G09 files.json record at exact path internal/xraymodel/transport/validation.go; every declaration in this file is preserved with the explicit unknown unknown_no_g09_file_record",
+          "path": "internal/xraymodel/transport/validation.go"
+        }
+      ]
+    },
+    "declaration_last_touch_commits_absent_from_g09_b08_log": {
+      "count": 45,
+      "records": [
+        {
+          "author_date": "2026-08-08T15:03:06+08:00",
+          "commit_date": "2026-08-08T15:03:37+08:00",
+          "commit_sha": "01384d9103e7a129a7d2ec0450f82b94250b0ca6",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/store/core/health.go"
+          ],
+          "subject": "fix(core): preserve health error code around domain causes (#48)"
+        },
+        {
+          "author_date": "2026-08-09T05:06:50+08:00",
+          "commit_date": "2026-08-09T05:06:50+08:00",
+          "commit_sha": "0438e5bd70054b60ccb072faaf6a0e6249828ae7",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/store/credentials/get.go"
+          ],
+          "subject": "feat(pm02): implement C01-F58 credential get"
+        },
+        {
+          "author_date": "2026-08-08T00:14:13+08:00",
+          "commit_date": "2026-08-08T00:14:13+08:00",
+          "commit_sha": "09d117b36ddcc3ea991cf513f077fe77e47903ec",
+          "declaration_file_count": 4,
+          "declaration_files": [
+            "internal/node/install/environment.go",
+            "internal/node/install/runner.go",
+            "internal/node/install/templates.go",
+            "internal/node/install/units.go"
+          ],
+          "subject": "[PM01][N00-F01..F06] Node install/bootstrap foundation"
+        },
+        {
+          "author_date": "2026-08-08T13:51:13+08:00",
+          "commit_date": "2026-08-08T13:51:55+08:00",
+          "commit_sha": "0c9d47c974005689833c6223e84eb029b106d87c",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/node/xray/test_config.go"
+          ],
+          "subject": "feat(pm08): implement N04-F01 Xray config test"
+        },
+        {
+          "author_date": "2026-08-11T18:32:58+08:00",
+          "commit_date": "2026-08-11T18:32:58+08:00",
+          "commit_sha": "0cc4eab155ea133d3256ce5f60e8198803510aa7",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/sshtransport/dial.go"
+          ],
+          "subject": "feat(sshtransport): implement C05-F01 SSH Dial"
+        },
+        {
+          "author_date": "2026-08-09T01:57:29+08:00",
+          "commit_date": "2026-08-09T01:57:29+08:00",
+          "commit_sha": "134622a7a6519c8639a09235dc64850f4f902b90",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/node/deploy/inspect_bundle.go"
+          ],
+          "subject": "feat(pm08): inspect local bundle wire files"
+        },
+        {
+          "author_date": "2026-08-07T22:22:51+08:00",
+          "commit_date": "2026-08-07T22:22:51+08:00",
+          "commit_sha": "19fde47fc024310aeb71dc36b9222d86c64deaa1",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/contracts/bundle/bundle.go"
+          ],
+          "subject": "[PM07] minimal Bundle v1 contract (BUNDLE-CONTRACT)"
+        },
+        {
+          "author_date": "2026-08-13T15:20:15+08:00",
+          "commit_date": "2026-08-13T15:20:15+08:00",
+          "commit_sha": "1fb27657557668f1f7e9d02cb64539299b175548",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/xraymodel/transport/transport.go"
+          ],
+          "subject": "feat(pm06): add transport kind constructor"
+        },
+        {
+          "author_date": "2026-08-09T08:11:45+08:00",
+          "commit_date": "2026-08-09T08:11:45+08:00",
+          "commit_sha": "227c72ee4ed2278c382eea5ac87ab1ac4cccec85",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/credentials/view.go"
+          ],
+          "subject": "feat(credentials): add masked credential view"
+        },
+        {
+          "author_date": "2026-08-07T23:07:39+08:00",
+          "commit_date": "2026-08-07T23:07:39+08:00",
+          "commit_sha": "3764346a40baeeae15a394c0d465a6ca90bc9c98",
+          "declaration_file_count": 2,
+          "declaration_files": [
+            "internal/contracts/errors/errors.go",
+            "internal/contracts/result/result.go"
+          ],
+          "subject": "PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts"
+        },
+        {
+          "author_date": "2026-08-08T12:56:37+08:00",
+          "commit_date": "2026-08-08T12:56:37+08:00",
+          "commit_sha": "41ebdc4704832f0211beb6b3455ca32ab1ecc797",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/credentials/codec.go"
+          ],
+          "subject": "[PM02][C04-F06/C04-F07] implement SecretCodec"
+        },
+        {
+          "author_date": "2026-08-09T02:59:18+08:00",
+          "commit_date": "2026-08-09T03:00:05+08:00",
+          "commit_sha": "4b8d3023bae75f5fdb9f82a3dd423103e6e32cbd",
+          "declaration_file_count": 2,
+          "declaration_files": [
+            "internal/controller/credentials/types.go",
+            "migrations/controller/credentials/migrations.go"
+          ],
+          "subject": "feat(pm02): implement C01-F57 credential create"
+        },
+        {
+          "author_date": "2026-08-11T12:59:07+08:00",
+          "commit_date": "2026-08-11T12:59:07+08:00",
+          "commit_sha": "54082f6c4bbf2352ddc85f2733cc0293068e0151",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/store/credentials/delete.go"
+          ],
+          "subject": "fix(credentials): classify exact sqlite fk restrict conflict"
+        },
+        {
+          "author_date": "2026-08-11T17:38:29+08:00",
+          "commit_date": "2026-08-11T17:38:29+08:00",
+          "commit_sha": "5703043ea6e60de31301055650ad593328a0cd68",
+          "declaration_file_count": 2,
+          "declaration_files": [
+            "internal/controller/nodes/types.go",
+            "internal/controller/store/nodes/list.go"
+          ],
+          "subject": "feat(nodes): implement unfiltered NodeRepo.List"
+        },
+        {
+          "author_date": "2026-08-11T10:33:50+08:00",
+          "commit_date": "2026-08-11T10:33:50+08:00",
+          "commit_sha": "5f4a29bac8dc0e9c9226997b76b6898711985a79",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "migrations/controller/nodes/migrations.go"
+          ],
+          "subject": "feat(nodes): add create_nodes migration"
+        },
+        {
+          "author_date": "2026-08-13T21:54:38+08:00",
+          "commit_date": "2026-08-13T21:54:38+08:00",
+          "commit_sha": "711484610b42b13b421907bf107e87d2bfa5d43d",
+          "declaration_file_count": 2,
+          "declaration_files": [
+            "internal/controller/app/controller.go",
+            "internal/controller/httpapi/router.go"
+          ],
+          "subject": "[PM00][C02-F01+C00-F04] compose Node create route and service"
+        },
+        {
+          "author_date": "2026-08-08T14:25:58+08:00",
+          "commit_date": "2026-08-08T14:29:37+08:00",
+          "commit_sha": "7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb",
+          "declaration_file_count": 2,
+          "declaration_files": [
+            "internal/controller/store/core/migrate.go",
+            "migrations/controller/core/metadata.go"
+          ],
+          "subject": "[PM00][C01-F01] add Controller SQLite migration core"
+        },
+        {
+          "author_date": "2026-08-09T00:33:44+08:00",
+          "commit_date": "2026-08-09T00:33:44+08:00",
+          "commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+          "declaration_file_count": 3,
+          "declaration_files": [
+            "cmd/xnode/version.go",
+            "internal/node/install/errors.go",
+            "internal/node/state/core/meta.go"
+          ],
+          "subject": "feat(pm01): complete N00-F01 state identity lifecycle"
+        },
+        {
+          "author_date": "2026-08-11T10:01:58+08:00",
+          "commit_date": "2026-08-11T10:14:28+08:00",
+          "commit_sha": "794474cd948e5f2c8ea69ced96297e9f1b0780ce",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/app/database.go"
+          ],
+          "subject": "fix(app): enable sqlite foreign keys per connection"
+        },
+        {
+          "author_date": "2026-08-09T00:52:28+08:00",
+          "commit_date": "2026-08-09T00:52:28+08:00",
+          "commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "cmd/xnode/bootstrap.go"
+          ],
+          "subject": "fix(pm01): close N00-F01 review gaps"
+        },
+        {
+          "author_date": "2026-08-09T18:32:57+08:00",
+          "commit_date": "2026-08-09T18:32:57+08:00",
+          "commit_sha": "80369062d9664b913bf7c7e581e9ed9bc1c887f2",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/store/credentials/update.go"
+          ],
+          "subject": "feat(credentials): add repository update"
+        },
+        {
+          "author_date": "2026-08-13T18:19:45+08:00",
+          "commit_date": "2026-08-13T18:19:45+08:00",
+          "commit_sha": "84d3655542256008ea3486a67d07425d2c91657d",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/nodes/create.go"
+          ],
+          "subject": "[PM02][C03-F01] restore dependency stop guard"
+        },
+        {
+          "author_date": "2026-08-08T08:42:54+08:00",
+          "commit_date": "2026-08-08T08:42:54+08:00",
+          "commit_sha": "8e4f39a9ed5da0c742eb616fb279978cac9798da",
+          "declaration_file_count": 6,
+          "declaration_files": [
+            "internal/node/install/agent_install.go",
+            "internal/node/install/directories.go",
+            "internal/node/install/fakes_test.go",
+            "internal/node/install/fs.go",
+            "internal/node/install/layout.go",
+            "internal/node/install/upgrade.go"
+          ],
+          "subject": "[PM01][N00-F02/F04/F06] remediate PR31 review findings"
+        },
+        {
+          "author_date": "2026-08-08T21:27:54+08:00",
+          "commit_date": "2026-08-08T21:31:04+08:00",
+          "commit_sha": "940222a72ef938083c18be58dcf69eb8760c5c5f",
+          "declaration_file_count": 2,
+          "declaration_files": [
+            "internal/node/state/core/migrate.go",
+            "migrations/node/core/metadata.go"
+          ],
+          "subject": "feat(node): migrate state db"
+        },
+        {
+          "author_date": "2026-08-08T12:20:32+08:00",
+          "commit_date": "2026-08-08T12:22:05+08:00",
+          "commit_sha": "9430402afe8b9cc2f61df406e56885d02e82cd59",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/xraymodel/ir/fingerprint.go"
+          ],
+          "subject": "[PM05] Bound JSON exponent canonicalization"
+        },
+        {
+          "author_date": "2026-08-09T19:18:35+08:00",
+          "commit_date": "2026-08-09T19:18:35+08:00",
+          "commit_sha": "96a60cd4bb8599d28e4bd55f33c1d6e1949ea1ad",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/credentials/update.go"
+          ],
+          "subject": "feat(credentials): implement UpdateCredential service"
+        },
+        {
+          "author_date": "2026-08-09T03:19:11+08:00",
+          "commit_date": "2026-08-09T03:19:11+08:00",
+          "commit_sha": "97f0f1b609f51f36affd6fc5404388821afc7ea6",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/store/credentials/repository.go"
+          ],
+          "subject": "fix(pm02): close C01-F57 review evidence gaps"
+        },
+        {
+          "author_date": "2026-08-11T14:22:46+08:00",
+          "commit_date": "2026-08-11T14:22:46+08:00",
+          "commit_sha": "a4b46cd0920d8442d665b9b080e898ce0fa3b706",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/credentials/delete.go"
+          ],
+          "subject": "feat(credentials): add delete service"
+        },
+        {
+          "author_date": "2026-08-11T19:38:15+08:00",
+          "commit_date": "2026-08-11T19:41:01+08:00",
+          "commit_sha": "a8e7e922a003558a6a5f107cf8d0ebaaf6d56dac",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/store/nodes/get.go"
+          ],
+          "subject": "[PM02][C01-F07] implement NodeRepo.Get"
+        },
+        {
+          "author_date": "2026-08-09T00:37:01+08:00",
+          "commit_date": "2026-08-09T00:37:01+08:00",
+          "commit_sha": "aac8ff2277cdc961a255ac4e89134ffb2f6c0d6e",
+          "declaration_file_count": 2,
+          "declaration_files": [
+            "internal/node/install/bootstrap.go",
+            "internal/node/install/types.go"
+          ],
+          "subject": "test(pm01): cover real N00-F01 CLI acceptance"
+        },
+        {
+          "author_date": "2026-08-13T18:48:15+08:00",
+          "commit_date": "2026-08-13T18:48:15+08:00",
+          "commit_sha": "b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/httpapi/nodes/handler.go"
+          ],
+          "subject": "[PM02][C02-F09] implement HandleCreateNode HTTP adapter"
+        },
+        {
+          "author_date": "2026-08-09T16:15:14+08:00",
+          "commit_date": "2026-08-09T16:15:14+08:00",
+          "commit_sha": "b6ee786e5d04996c7549d0bdacbd5b6470debe65",
+          "declaration_file_count": 4,
+          "declaration_files": [
+            "internal/controller/credentials/list.go",
+            "internal/controller/credentials/nil_like.go",
+            "internal/controller/credentials/reader.go",
+            "internal/controller/credentials/resolve_auth.go"
+          ],
+          "subject": "refactor(credentials): share nil-like dependency check"
+        },
+        {
+          "author_date": "2026-08-13T14:39:34+08:00",
+          "commit_date": "2026-08-13T14:39:34+08:00",
+          "commit_sha": "bb41786a18321f42dbe77ab7e58b837139331c78",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/sshtransport/manager.go"
+          ],
+          "subject": "feat(sshtransport): evict cached connection by node ID"
+        },
+        {
+          "author_date": "2026-08-08T08:41:45+08:00",
+          "commit_date": "2026-08-08T08:47:19+08:00",
+          "commit_sha": "c1fee15276e5572e822e44d180b6c6779ffa6ca6",
+          "declaration_file_count": 5,
+          "declaration_files": [
+            "internal/xraymodel/ir/normalize.go",
+            "internal/xraymodel/ir/resolve.go",
+            "internal/xraymodel/ir/types.go",
+            "internal/xraymodel/ir/util.go",
+            "internal/xraymodel/ir/validate.go"
+          ],
+          "subject": "[PM05] Fix PR #30 reviewer findings"
+        },
+        {
+          "author_date": "2026-08-13T15:56:29+08:00",
+          "commit_date": "2026-08-13T16:05:15+08:00",
+          "commit_sha": "c7710b81b22c3a1fbbc00b5890d568810879eab3",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/xraymodel/security/reality_short_id.go"
+          ],
+          "subject": "security: generate REALITY short IDs"
+        },
+        {
+          "author_date": "2026-08-11T15:21:29+08:00",
+          "commit_date": "2026-08-11T15:21:29+08:00",
+          "commit_sha": "cb89c9e94bf5424bf1e45cb05841282e945a6726",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/httpapi/credentials/handler.go"
+          ],
+          "subject": "feat(pm02): add credential delete HTTP handler"
+        },
+        {
+          "author_date": "2026-08-08T23:08:09+08:00",
+          "commit_date": "2026-08-08T23:08:09+08:00",
+          "commit_sha": "ce3a6aed89ba6ba85eb022be81bbeb68139eced8",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/node/deploy/bundle_target.go"
+          ],
+          "subject": "fix(pm08): reject typed nil bundle target readers"
+        },
+        {
+          "author_date": "2026-08-08T21:06:03+08:00",
+          "commit_date": "2026-08-08T21:07:27+08:00",
+          "commit_sha": "ce670437be3282bc59c965b12cd41dd710a3423b",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/node/state/core/state.go"
+          ],
+          "subject": "feat(node): open state database"
+        },
+        {
+          "author_date": "2026-08-08T15:53:49+08:00",
+          "commit_date": "2026-08-08T15:57:41+08:00",
+          "commit_sha": "d4b4654fa7f4462f325b65248fc59623278db5f4",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/store/core/transactor.go"
+          ],
+          "subject": "feat(core): add transaction runner"
+        },
+        {
+          "author_date": "2026-08-08T00:12:16+08:00",
+          "commit_date": "2026-08-08T00:12:16+08:00",
+          "commit_sha": "d52164602fb620fc34919b8265824436555f3383",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/xraymodel/ir/errors.go"
+          ],
+          "subject": "[PM05][C11-F01/F02/F03/F05] Neutral IR foundation"
+        },
+        {
+          "author_date": "2026-08-08T08:49:25+08:00",
+          "commit_date": "2026-08-08T08:49:25+08:00",
+          "commit_sha": "db06cb79ba473b242b11b83ca1dc271ba014433e",
+          "declaration_file_count": 5,
+          "declaration_files": [
+            "internal/controller/httpapi/common/decode.go",
+            "internal/controller/httpapi/common/error.go",
+            "internal/controller/httpapi/common/map.go",
+            "internal/controller/httpapi/common/request_id.go",
+            "internal/controller/httpapi/common/response.go"
+          ],
+          "subject": "fix(pm00): address PR29 common adapter review"
+        },
+        {
+          "author_date": "2026-08-09T11:48:17+08:00",
+          "commit_date": "2026-08-09T11:48:17+08:00",
+          "commit_sha": "e410435430e6a15095ace1cd9b3a699ea0d8ea18",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/store/credentials/list.go"
+          ],
+          "subject": "feat(credentials): implement C01-F60 list"
+        },
+        {
+          "author_date": "2026-08-11T10:38:23+08:00",
+          "commit_date": "2026-08-11T10:38:23+08:00",
+          "commit_sha": "f316167af6fd22e5ea05f4489cd20ae07f609af4",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/store/nodes/repository.go"
+          ],
+          "subject": "fix(nodes): classify unreadable foreign keys as unavailable"
+        },
+        {
+          "author_date": "2026-08-11T11:23:49+08:00",
+          "commit_date": "2026-08-11T11:23:49+08:00",
+          "commit_sha": "f67ff57679b830f30a34894bed2c4c7175e050e3",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/app/migrations.go"
+          ],
+          "subject": "fix(pm00): compose nodes migration"
+        },
+        {
+          "author_date": "2026-08-09T17:41:33+08:00",
+          "commit_date": "2026-08-09T17:41:33+08:00",
+          "commit_sha": "fa8625ea0d6cbe20a9afefc9c6914e6594f016d1",
+          "declaration_file_count": 1,
+          "declaration_files": [
+            "internal/controller/credentials/create.go"
+          ],
+          "subject": "feat(pm02): implement C04-F01 credential create"
+        }
+      ]
+    },
+    "declarations_without_g09_file_record": {
+      "count": 27,
+      "items": [
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes|Repository|Delete|method|internal/controller/store/nodes/delete.go:29:22",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||CodeNodeRepoDeleteFailed|const|internal/controller/store/nodes/delete.go:18:2",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||EventNodeRepoDelete|const|internal/controller/store/nodes/delete.go:15:2",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||deleteNodeSQL|const|internal/controller/store/nodes/delete.go:22:7",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||diagnosticDeleteError|func|internal/controller/store/nodes/delete.go:107:6",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||failedDeleteError|func|internal/controller/store/nodes/delete.go:130:6",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||invalidDeleteError|func|internal/controller/store/nodes/delete.go:118:6",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||nodeDeleteFailurePhase|func|internal/controller/store/nodes/delete.go:94:6",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||notFoundDeleteError|func|internal/controller/store/nodes/delete.go:126:6",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||operationDelete|const|internal/controller/store/nodes/delete.go:19:2",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes||unavailableDeleteError|func|internal/controller/store/nodes/delete.go:122:6",
+          "file": "internal/controller/store/nodes/delete.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||CodeInvalidHysteriaUDPIdleTimeout|const|internal/xraymodel/transport/validation.go:21:2",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||CodeKindMismatch|const|internal/xraymodel/transport/validation.go:7:2",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||CodeMissingSettings|const|internal/xraymodel/transport/validation.go:11:2",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||CodeMultipleSettings|const|internal/xraymodel/transport/validation.go:13:2",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||CodeUnsupportedHysteriaVersion|const|internal/xraymodel/transport/validation.go:19:2",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||CodeUnsupportedKind|const|internal/xraymodel/transport/validation.go:9:2",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||CodeUnsupportedXHTTPMode|const|internal/xraymodel/transport/validation.go:17:2",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||CodeWrongSettingsArm|const|internal/xraymodel/transport/validation.go:15:2",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||ValidateTransport|func|internal/xraymodel/transport/validation.go:38:6",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||ValidationReport|struct|internal/xraymodel/transport/validation.go:31:6",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||Validation|struct|internal/xraymodel/transport/validation.go:25:6",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||isSupportedHysteriaUDPIdleTimeout|func|internal/xraymodel/transport/validation.go:155:6",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||isSupportedXHTTPMode|func|internal/xraymodel/transport/validation.go:146:6",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||matchingSettingsArm|func|internal/xraymodel/transport/validation.go:137:6",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||settingsArms|func|internal/xraymodel/transport/validation.go:127:6",
+          "file": "internal/xraymodel/transport/validation.go"
+        },
+        {
+          "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport||settingsArm|struct|internal/xraymodel/transport/validation.go:121:6",
+          "file": "internal/xraymodel/transport/validation.go"
+        }
+      ]
+    },
+    "g09_tracked_files_without_declarations": {
+      "count": 275,
+      "evidence": "ZSB-G09 tracked paths carrying no ZSB-G01 declaration record (no test/doc-only Go file or non-Go path carries one); preserved explicitly, never judged",
+      "go_file_count": 76,
+      "paths": [
+        ".github/ISSUE_TEMPLATE/config.yml",
+        ".github/ISSUE_TEMPLATE/function-task.yml",
+        ".github/ISSUE_TEMPLATE/pm-tracking.yml",
+        ".github/pull_request_template.md",
+        ".gitignore",
+        "cmd/xnode/cli_test.go",
+        "docs/README.md",
+        "docs/archive/README.md",
+        "docs/catalog/active_call_edges.csv",
+        "docs/catalog/active_function_ownership.csv",
+        "docs/catalog/active_module_map.yaml",
+        "docs/catalog/reference_manifest.yaml",
+        "docs/catalog/source_planning_v2.0.sha256",
+        "docs/core/ARCHITECTURE.md",
+        "docs/core/DELIVERY.md",
+        "docs/core/GITHUB.md",
+        "docs/core/PRODUCT.md",
+        "docs/core/READINESS.md",
+        "docs/core/REFERENCES.md",
+        "docs/core/REVIEW_2026-08-07.md",
+        "docs/core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md",
+        "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F01.md",
+        "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F05.md",
+        "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N08_F02.md",
+        "docs/core/REVIEW_2026-08-09_ROLE_SESSION_CONVERGENCE.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C00_F03.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F57.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F58.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F73.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F04.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F05.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md",
+        "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md",
+        "docs/core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md",
+        "docs/core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md",
+        "docs/core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md",
+        "docs/core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md",
+        "docs/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+        "docs/core/REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md",
+        "docs/core/REVIEW_2026-08-13_C05_F02_POST_C01_F07.md",
+        "docs/core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md",
+        "docs/core/REVIEW_2026-08-13_ZCODE_STACKS.md",
+        "docs/core/STATUS.md",
+        "docs/core/ZCODE_COLLABORATION.md",
+        "docs/pm/PM00/README.md",
+        "docs/pm/PM00/c00-f02-open-controller-db-50.md",
+        "docs/pm/PM00/workers/c00-f02-foreign-keys-correction-130.md",
+        "docs/pm/PM00/workers/c00-f03-nodes-composition-140.md",
+        "docs/pm/PM00/workers/c00-f03-run-controller-migrations-78.md",
+        "docs/pm/PM00/workers/c00-f04-build-controller-172.md",
+        "docs/pm/PM00/workers/c01-f01-migrate-45.md",
+        "docs/pm/PM00/workers/c01-f02-withtx-52.md",
+        "docs/pm/PM00/workers/c01-f05-health-48.md",
+        "docs/pm/PM00/workers/c02-f01-build-router-165.md",
+        "docs/pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+        "docs/pm/PM00/workers/common-result-error.md",
+        "docs/pm/PM00/workers/http-common-adapters.md",
+        "docs/pm/PM01/README.md",
+        "docs/pm/PM01/workers/n00-f01-init-node-contract.md",
+        "docs/pm/PM01/workers/n03-f01-open-state-db.md",
+        "docs/pm/PM01/workers/n03-f01-root-portable-test.md",
+        "docs/pm/PM01/workers/n03-f02-migrate-state-db.md",
+        "docs/pm/PM01/workers/n03-f04-get-meta.md",
+        "docs/pm/PM01/workers/n03-f05-set-meta.md",
+        "docs/pm/PM01/workers/node-install-foundation.md",
+        "docs/pm/PM02/README.md",
+        "docs/pm/PM02/workers/C04-F06-F07-secret-codec.md",
+        "docs/pm/PM02/workers/c01-f06-node-repo-create-136.md",
+        "docs/pm/PM02/workers/c01-f07-node-repo-get-190.md",
+        "docs/pm/PM02/workers/c01-f10-node-repo-list-178.md",
+        "docs/pm/PM02/workers/c01-f57-credential-repo-create-75.md",
+        "docs/pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+        "docs/pm/PM02/workers/c01-f59-credential-repo-update-112.md",
+        "docs/pm/PM02/workers/c01-f60-list-94.md",
+        "docs/pm/PM02/workers/c01-f61-credential-repo-delete-125.md",
+        "docs/pm/PM02/workers/c01-f61-fk-conflict-145.md",
+        "docs/pm/PM02/workers/c02-f09-handle-create-node-314.md",
+        "docs/pm/PM02/workers/c02-f71-list-credentials-101.md",
+        "docs/pm/PM02/workers/c02-f72-handle-create-credential-109.md",
+        "docs/pm/PM02/workers/c02-f73-get-credential-92.md",
+        "docs/pm/PM02/workers/c02-f74-update-credential-122.md",
+        "docs/pm/PM02/workers/c02-f75-delete-credential-161.md",
+        "docs/pm/PM02/workers/c03-f01-create-node-311.md",
+        "docs/pm/PM02/workers/c04-f01-create-credential-106.md",
+        "docs/pm/PM02/workers/c04-f02-update-credential-117.md",
+        "docs/pm/PM02/workers/c04-f03-delete-credential-155.md",
+        "docs/pm/PM02/workers/c04-f04-resolve-auth-84.md",
+        "docs/pm/PM02/workers/c04-f05-mask-credential-87.md",
+        "docs/pm/PM02/workers/c04-f08-get-credential-89.md",
+        "docs/pm/PM02/workers/c04-f09-list-credentials-97.md",
+        "docs/pm/PM03/README.md",
+        "docs/pm/PM03/workers/C05-F01-SSH-DIAL-184.md",
+        "docs/pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md",
+        "docs/pm/PM04/README.md",
+        "docs/pm/PM05/README.md",
+        "docs/pm/PM05/workers/neutral-ir-foundation.md",
+        "docs/pm/PM06/README.md",
+        "docs/pm/PM06/workers/c14-f01-create-transport-299.md",
+        "docs/pm/PM06/workers/c15-f06-generate-reality-short-id-305.md",
+        "docs/pm/PM07/README.md",
+        "docs/pm/PM07/workers/bundle-contract.md",
+        "docs/pm/PM08/README.md",
+        "docs/pm/PM08/workers/N04-F01-test-config.md",
+        "docs/pm/PM08/workers/n08-f01-inspect-bundle.md",
+        "docs/pm/PM08/workers/n08-f02-validate-bundle-target.md",
+        "docs/pm/PM09/README.md",
+        "docs/pm/PM10/README.md",
+        "docs/pm/PM11/README.md",
+        "docs/pm/PM12/README.md",
+        "docs/pm/PM13/README.md",
+        "docs/pm/PM14/README.md",
+        "docs/pm/PM15/README.md",
+        "docs/pm/PM16/README.md",
+        "docs/pm/PM16/workers/web-scaffold.md",
+        "docs/pm/PM17/README.md",
+        "docs/prompts/ZCODE_BATCH_2026-08-07_LONG_RUNNING.md",
+        "docs/prompts/ZCODE_PM00_HTTP_COMMON_ADAPTERS.md",
+        "docs/prompts/ZCODE_PM01_NODE_INSTALL_FOUNDATION.md",
+        "docs/prompts/ZCODE_PM05_NEUTRAL_IR_FOUNDATION.md",
+        "docs/prompts/ZCODE_PM07_BUNDLE_CONTRACT.md",
+        "docs/prompts/ZCODE_PM16_WEB_FOUNDATION.md",
+        "docs/prompts/ZCODE_REVIEW_PM00_COMMON_RESULT_ERROR.md",
+        "docs/routes/PM_INDEX.md",
+        "docs/routes/REVIEWER.md",
+        "docs/routes/SUPERVISOR.md",
+        "docs/skills/xui-multi-agent-delivery/SKILL.md",
+        "docs/source/README.md",
+        "docs/source/planning_v2.0/00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md",
+        "docs/source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md",
+        "docs/source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+        "docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+        "docs/source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+        "docs/source/planning_v2.0/05_CROSS_MODULE_CALL_GRAPH.md",
+        "docs/source/planning_v2.0/06_CONTROL_STATE_SCHEMAS.md",
+        "docs/source/planning_v2.0/07_DEBUG_TEST_AND_ACCEPTANCE.md",
+        "docs/source/planning_v2.0/08_IMPLEMENTATION_WAVES.md",
+        "docs/source/planning_v2.0/09_REVIEW_REPORT.md",
+        "docs/source/planning_v2.0/10_API_AND_COMMAND_ADAPTER_CATALOG.md",
+        "docs/source/planning_v2.0/11_AGENT_BOOTSTRAP_PROMPTS.md",
+        "docs/source/planning_v2.0/AUDIT_RESULTS.txt",
+        "docs/source/planning_v2.0/PROJECT_LAYOUT.md",
+        "docs/source/planning_v2.0/README.md",
+        "docs/source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+        "docs/source/planning_v2.0/call_edges.csv",
+        "docs/source/planning_v2.0/function_catalog.csv",
+        "docs/source/planning_v2.0/function_catalog.json",
+        "docs/source/planning_v2.0/module_edges.csv",
+        "docs/source/planning_v2.0/program_manifest.yaml",
+        "docs/source/planning_v2.0/tools/audit_spec.py",
+        "docs/source/planning_v2.0/worker_packages.yaml",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md",
+        "go.mod",
+        "go.sum",
+        "internal/contracts/bundle/bundle_test.go",
+        "internal/contracts/bundle/doc.go",
+        "internal/contracts/errors/doc.go",
+        "internal/contracts/errors/errors_test.go",
+        "internal/contracts/result/doc.go",
+        "internal/contracts/result/example_test.go",
+        "internal/contracts/result/result_test.go",
+        "internal/controller/app/controller_test.go",
+        "internal/controller/app/database_integration_test.go",
+        "internal/controller/app/database_test.go",
+        "internal/controller/app/migrations_test.go",
+        "internal/controller/credentials/codec_test.go",
+        "internal/controller/credentials/create_test.go",
+        "internal/controller/credentials/delete_test.go",
+        "internal/controller/credentials/doc.go",
+        "internal/controller/credentials/get_test.go",
+        "internal/controller/credentials/list_test.go",
+        "internal/controller/credentials/resolve_auth_test.go",
+        "internal/controller/credentials/types_test.go",
+        "internal/controller/credentials/update_test.go",
+        "internal/controller/credentials/view_test.go",
+        "internal/controller/httpapi/common/decode_test.go",
+        "internal/controller/httpapi/common/doc.go",
+        "internal/controller/httpapi/common/example_test.go",
+        "internal/controller/httpapi/common/map_test.go",
+        "internal/controller/httpapi/common/response_test.go",
+        "internal/controller/httpapi/credentials/handler_test.go",
+        "internal/controller/httpapi/nodes/handler_integration_test.go",
+        "internal/controller/httpapi/nodes/handler_test.go",
+        "internal/controller/httpapi/router_test.go",
+        "internal/controller/nodes/create_integration_test.go",
+        "internal/controller/nodes/create_test.go",
+        "internal/controller/sshtransport/dial_external_test.go",
+        "internal/controller/sshtransport/dial_test.go",
+        "internal/controller/sshtransport/manager_test.go",
+        "internal/controller/store/core/doc.go",
+        "internal/controller/store/core/health_test.go",
+        "internal/controller/store/core/migrate_test.go",
+        "internal/controller/store/core/transactor_test.go",
+        "internal/controller/store/credentials/delete_test.go",
+        "internal/controller/store/credentials/get_test.go",
+        "internal/controller/store/credentials/list_driver_test.go",
+        "internal/controller/store/credentials/list_test.go",
+        "internal/controller/store/credentials/repository_test.go",
+        "internal/controller/store/credentials/update_test.go",
+        "internal/controller/store/nodes/get_test.go",
+        "internal/controller/store/nodes/list_driver_test.go",
+        "internal/controller/store/nodes/list_test.go",
+        "internal/controller/store/nodes/repository_test.go",
+        "internal/node/deploy/bundle_target_test.go",
+        "internal/node/deploy/inspect_bundle_test.go",
+        "internal/node/install/agent_install_test.go",
+        "internal/node/install/bootstrap_test.go",
+        "internal/node/install/directories_test.go",
+        "internal/node/install/doc.go",
+        "internal/node/install/environment_test.go",
+        "internal/node/install/units_test.go",
+        "internal/node/install/upgrade_test.go",
+        "internal/node/state/core/meta_test.go",
+        "internal/node/state/core/migrate_test.go",
+        "internal/node/state/core/state_test.go",
+        "internal/node/xray/test_config_test.go",
+        "internal/xraymodel/ir/doc.go",
+        "internal/xraymodel/ir/example_test.go",
+        "internal/xraymodel/ir/fingerprint_test.go",
+        "internal/xraymodel/ir/golden_test.go",
+        "internal/xraymodel/ir/normalize_test.go",
+        "internal/xraymodel/ir/resolve_test.go",
+        "internal/xraymodel/ir/testdata/normalize_golden.json",
+        "internal/xraymodel/ir/testdata/normalize_input.json",
+        "internal/xraymodel/ir/testdata/validate_golden.json",
+        "internal/xraymodel/ir/validate_test.go",
+        "internal/xraymodel/security/reality_short_id_test.go",
+        "internal/xraymodel/transport/transport_external_test.go",
+        "internal/xraymodel/transport/transport_test.go",
+        "migrations/controller/core/doc.go",
+        "migrations/controller/credentials/migrations_test.go",
+        "migrations/controller/nodes/migrations_test.go",
+        "reference_projects/.gitkeep",
+        "tools/install_xui_codex_skill.sh",
+        "web/.gitignore",
+        "web/README.md",
+        "web/index.html",
+        "web/package-lock.json",
+        "web/package.json",
+        "web/public/favicon.svg",
+        "web/src/App.tsx",
+        "web/src/AppShell.tsx",
+        "web/src/api/ApiClient.ts",
+        "web/src/api/context.tsx",
+        "web/src/api/errors.ts",
+        "web/src/api/index.ts",
+        "web/src/api/mockApiClient.ts",
+        "web/src/api/mockData.ts",
+        "web/src/api/types.ts",
+        "web/src/components/Common.tsx",
+        "web/src/components/Errors.tsx",
+        "web/src/components/Logs.tsx",
+        "web/src/components/TaskCard.tsx",
+        "web/src/components/TaskPhases.tsx",
+        "web/src/components/index.ts",
+        "web/src/hooks/useApiData.ts",
+        "web/src/hooks/useAsync.ts",
+        "web/src/hooks/useWatchTask.ts",
+        "web/src/main.tsx",
+        "web/src/pages/DashboardPage.tsx",
+        "web/src/pages/NodesPage.tsx",
+        "web/src/pages/NotFoundPage.tsx",
+        "web/src/pages/PlaceholderPage.tsx",
+        "web/src/pages/XrayPage.tsx",
+        "web/src/pages/index.ts",
+        "web/src/styles.css",
+        "web/tsconfig.app.json",
+        "web/tsconfig.json",
+        "web/tsconfig.node.json",
+        "web/vite.config.ts"
+      ]
+    }
+  }
+}
