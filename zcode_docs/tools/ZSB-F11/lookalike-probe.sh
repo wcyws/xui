@@ -5,7 +5,8 @@
 # setTimeout/setInterval/clearTimeout/clearInterval/Promise, so
 # lookalike_exclusions is legitimately 0. To prove the exclusion machinery
 # actually classifies (rather than being silently broken), this probe builds a
-# THROWAWAY mutated tree in /tmp from the frozen commit:
+# THROWAWAY mutated tree in a task-private mktemp scratch clone from the
+# frozen commit:
 #
 #   - web/src/lookalike-probe.ts declares a LOCAL `function setTimeout(...)`
 #     and calls it inside the same file -> must be EXCLUDED by identity
@@ -21,7 +22,10 @@
 #   local_lookalike_declarations = 1 (the local setTimeout declaration)
 # The analyzer and the syntax scan must agree on all of these (reconcile).
 #
-# Everything happens in /tmp scratch clones; the repo is never touched.
+# Everything happens under ONE task-private mktemp scratch root (scratch
+# clones, outputs, logs), removed on exit; concurrent invocations never
+# collide and no fixed/global path is created or recursively deleted. The
+# repo is never touched.
 #
 # Usage:
 #   ./lookalike-probe.sh [<repo> [<source-commit>]]
@@ -33,16 +37,28 @@ REPO=${1:-$DEFAULT_REPO}
 FROZEN_COMMIT=${2:-147231777d3e84e2519df8f27f4166bd506cc8be}
 ANALYZE="$TOOL_DIR/analyze.mjs"
 SCAN="$TOOL_DIR/scan-syntax.mjs"
-DEPS_DIR=${ZSB_F11_DEPS_DIR:-/tmp/f11-deps}
-NODE_MODULES="$DEPS_DIR/node_modules"
 MAILBOX_BASE=3ec596f13d83687e4157691b767dabb9d5fd3dee
 
-[[ -d "$NODE_MODULES/typescript" ]] || { echo "deps missing; run ./run.sh first" >&2; exit 1; }
+# Task-private scratch root (unique per invocation; trap removes exactly this
+# dir on exit).
+WORK_DIR=$(mktemp -d "${TMPDIR:-/tmp}/zsb-f11-probe.XXXXXX")
+trap 'rm -rf "$WORK_DIR"' EXIT
+
+DEPS_DIR=${ZSB_F11_DEPS_DIR:-$WORK_DIR/deps}
+NODE_MODULES="$DEPS_DIR/node_modules"
+
+if [[ ! -d "$NODE_MODULES/typescript" ]]; then
+  echo ">> installing frozen lockfile deps into $DEPS_DIR (external, task-private)"
+  mkdir -p "$DEPS_DIR"
+  git -C "$REPO" show "$FROZEN_COMMIT:web/package.json"      > "$DEPS_DIR/package.json"
+  git -C "$REPO" show "$FROZEN_COMMIT:web/package-lock.json" > "$DEPS_DIR/package-lock.json"
+  ( cd "$DEPS_DIR" && npm ci --no-audit --no-fund )
+fi
+[[ -d "$NODE_MODULES/typescript" ]] || { echo "deps unavailable" >&2; exit 1; }
 
 declared_full=$(git -C "$REPO" rev-parse "$FROZEN_COMMIT^{commit}")
 
-CK="/tmp/f11-lookalike-probe"
-rm -rf "$CK"
+CK="$WORK_DIR/probe-tree"
 git clone --quiet --shared --no-checkout "$REPO" "$CK" 2>/dev/null
 git -C "$CK" checkout --quiet --detach "$declared_full"
 
@@ -74,13 +90,13 @@ git -C "$CK" -c user.name=probe -c user.email=probe@example.invalid \
 probe_head=$(git -C "$CK" rev-parse HEAD)
 echo ">> probe tree committed at $probe_head (scratch clone only)"
 
-OUT_A=/tmp/f11-lookalike-probe-surface.json
-OUT_S=/tmp/f11-lookalike-probe-scan.json
+OUT_A="$WORK_DIR/probe-surface.json"
+OUT_S="$WORK_DIR/probe-scan.json"
 
 node "$ANALYZE" -source "$CK" -source-commit "$probe_head" \
-  -node-modules "$NODE_MODULES" -mailbox-base "$MAILBOX_BASE" -out "$OUT_A" > /tmp/f11-lookalike-probe-a.log
+  -node-modules "$NODE_MODULES" -mailbox-base "$MAILBOX_BASE" -out "$OUT_A" > "$WORK_DIR/probe-a.log"
 node "$SCAN" -source "$CK" -source-commit "$probe_head" \
-  -node-modules "$NODE_MODULES" -out "$OUT_S" > /tmp/f11-lookalike-probe-s.log
+  -node-modules "$NODE_MODULES" -out "$OUT_S" > "$WORK_DIR/probe-s.log"
 
 node -e '
 const fs = require("fs");

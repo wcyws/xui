@@ -3,8 +3,8 @@
 #
 # Installs the frozen web lockfile deps in an EXTERNAL temp dir, creates two
 # independent fresh checkouts of the frozen source commit (shared-alternate
-# clones in /tmp - NOTHING is registered in or written to any repo), runs on
-# each:
+# clones under a task-private mktemp scratch root - NOTHING is registered in
+# or written to any repo), runs on each:
 #   1. scan-syntax.mjs  - INDEPENDENT syntax scan (no Program/TypeChecker),
 #   2. analyze.mjs      - compiler-aware analyzer (provenance-gated),
 # reconciles the compiler-aware counts against the independent syntax-scan
@@ -20,10 +20,14 @@
 #     <out-dir>         artifact destination (default
 #                       <repo>/zcode_docs/artifacts/ZSB-F11)
 #
-#   ZSB_F11_DEPS_DIR=/tmp/f11-deps (default) external deps location.
+#   ZSB_F11_DEPS_DIR=<dir>  external deps location (default: a task-private
+#                           mktemp dir created fresh for this invocation).
 #
 # Nothing is written into the repo except the final committed artifacts.
-# node_modules, clones and caches live in /tmp.
+# node_modules, clones, logs and outputs live under ONE task-private
+# mktemp scratch root that is removed on exit; every invocation gets a
+# unique root, so concurrent runs never collide and no fixed/global path
+# is ever created or recursively deleted.
 set -euo pipefail
 
 TOOL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -36,7 +40,12 @@ ANALYZE="$TOOL_DIR/analyze.mjs"
 SCAN="$TOOL_DIR/scan-syntax.mjs"
 MAILBOX_BASE=3ec596f13d83687e4157691b767dabb9d5fd3dee
 
-DEPS_DIR=${ZSB_F11_DEPS_DIR:-/tmp/f11-deps}
+# Task-private scratch root (unique per invocation; trap removes exactly this
+# dir on exit). Concurrent invocations get distinct roots.
+WORK_DIR=$(mktemp -d "${TMPDIR:-/tmp}/zsb-f11.XXXXXX")
+trap 'rm -rf "$WORK_DIR"' EXIT
+
+DEPS_DIR=${ZSB_F11_DEPS_DIR:-$WORK_DIR/deps}
 NODE_MODULES="$DEPS_DIR/node_modules"
 
 command -v node >/dev/null || { echo "node not found" >&2; exit 1; }
@@ -49,8 +58,8 @@ command -v npm  >/dev/null || { echo "npm not found"  >&2; exit 1; }
 PINNED_TS=$(node -e "console.log(require('$TOOL_DIR/package.json').dependencies.typescript)")
 
 install_deps() {
-  echo ">> installing frozen lockfile deps into $DEPS_DIR (external)"
-  rm -rf "$DEPS_DIR"; mkdir -p "$DEPS_DIR"
+  echo ">> installing frozen lockfile deps into $DEPS_DIR (external, task-private)"
+  mkdir -p "$DEPS_DIR"
   git -C "$REPO" show "$FROZEN_COMMIT:web/package.json"      > "$DEPS_DIR/package.json"
   git -C "$REPO" show "$FROZEN_COMMIT:web/package-lock.json" > "$DEPS_DIR/package-lock.json"
   ( cd "$DEPS_DIR" && npm ci --no-audit --no-fund )
@@ -111,7 +120,7 @@ reconcile() {
 
 run_once() {
   local tag="$1" out_surface="$2" out_summary="$3" out_scan="$4"
-  local checkout="/tmp/f11-$tag"
+  local checkout="$WORK_DIR/checkout-$tag"
   make_checkout "$checkout"
   echo ">> [$tag] fresh checkout $checkout at $(git -C "$checkout" rev-parse HEAD)"
   # independent syntax scan first (no node_modules symlink involved)
@@ -133,21 +142,20 @@ run_once() {
   sha256sum "$out_surface" "$out_summary" "$out_scan"
 }
 
-tmp_a_surface=$(mktemp)
-tmp_a_summary=$(mktemp)
-tmp_a_scan=$(mktemp)
-tmp_b_surface=$(mktemp)
-tmp_b_summary=$(mktemp)
-tmp_b_scan=$(mktemp)
-trap 'rm -f "$tmp_a_surface" "$tmp_a_summary" "$tmp_a_scan" "$tmp_b_surface" "$tmp_b_summary" "$tmp_b_scan"; rm -rf /tmp/f11-runA /tmp/f11-runB' EXIT
+tmp_a_surface="$WORK_DIR/runA-surface.json"
+tmp_a_summary="$WORK_DIR/runA-summary.json"
+tmp_a_scan="$WORK_DIR/runA-scan.json"
+tmp_b_surface="$WORK_DIR/runB-surface.json"
+tmp_b_summary="$WORK_DIR/runB-summary.json"
+tmp_b_scan="$WORK_DIR/runB-scan.json"
 
 echo "================ ZSB-F11 run A ================"
-run_once runA "$tmp_a_surface" "$tmp_a_summary" "$tmp_a_scan" > /tmp/f11-runA.info || { cat /tmp/f11-runA.info; exit 1; }
-cat /tmp/f11-runA.info
+run_once runA "$tmp_a_surface" "$tmp_a_summary" "$tmp_a_scan" > "$WORK_DIR/runA.info" || { cat "$WORK_DIR/runA.info"; exit 1; }
+cat "$WORK_DIR/runA.info"
 
 echo "================ ZSB-F11 run B ================"
-run_once runB "$tmp_b_surface" "$tmp_b_summary" "$tmp_b_scan" > /tmp/f11-runB.info || { cat /tmp/f11-runB.info; exit 1; }
-cat /tmp/f11-runB.info
+run_once runB "$tmp_b_surface" "$tmp_b_summary" "$tmp_b_scan" > "$WORK_DIR/runB.info" || { cat "$WORK_DIR/runB.info"; exit 1; }
+cat "$WORK_DIR/runB.info"
 
 echo "================ ZSB-F11 two-run proof ================"
 ok=1

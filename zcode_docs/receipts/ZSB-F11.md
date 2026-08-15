@@ -6,7 +6,7 @@
 - **Branch:** `zcode/ZSB-F11-ts-async-timer-index`
 - **Worktree:** `/work/zcode-wt/F11`
 - **Mailbox base (worktree base):** `3ec596f13d83687e4157691b767dabb9d5fd3dee`
-- **Read-only frozen SOURCE base (analyzed):** `147231777d3e84e2519df8f27f4166bd506cc8be` (fresh shared-alternate `/tmp` clones per run; never written to)
+- **Read-only frozen SOURCE base (analyzed):** `147231777d3e84e2519df8f27f4166bd506cc8be` (fresh shared-alternate clones under task-private `mktemp -d` scratch roots per run; never written to)
 - **blocked_by:** none
 
 ## Value
@@ -51,11 +51,16 @@ artifact value exactly; all 30 per-file records match.
 `lookalike-probe.sh` (lookalike exclusion positive/negative probe),
 `package.json` (pins `typescript` `5.6.3`; never installed in the repo),
 `README.md`. Deps are `npm ci`-installed from the frozen
-`web/package-lock.json` at the source base into `/tmp/f11-deps` (external;
-`run.sh` asserts pin == lock == installed). Every analysis run uses a fresh
-shared-alternate clone in `/tmp` checked out at the frozen commit (nothing
-registered in or written to any repo; the repo is only read via
-`git show`/`ls-tree`/`clone`). The analyzer points the Program at a transient
+`web/package-lock.json` at the source base into a **task-private `mktemp -d`
+scratch root** (default; `ZSB_F11_DEPS_DIR` overrides; external — `run.sh`
+asserts pin == lock == installed). Every script puts all scratch state (deps,
+clones, checkouts, logs, probe outputs) under ONE invocation-private
+`mktemp -d` root (`${TMPDIR:-/tmp}/zsb-f11*.XXXXXX`) removed by an EXIT trap;
+no fixed/global path is created or `rm -rf`'d, so concurrent invocations
+never collide. Every analysis run uses a fresh shared-alternate clone
+checked out at the frozen commit (nothing registered in or written to any
+repo; the repo is only read via `git show`/`ls-tree`/`clone`). The analyzer
+points the Program at a transient
 symlinked `node_modules` inside the throwaway checkout only (after the gate;
 `web/.gitignore` ignores `node_modules`).
 
@@ -69,11 +74,11 @@ symlinked `node_modules` inside the throwaway checkout only (after the gate;
 |---|---|
 | `tools/ZSB-F11/analyze.mjs` | `a66d550ce11441dc00128e079d94ecc448bb48f6347e8cca0556f067ee3554aa` |
 | `tools/ZSB-F11/scan-syntax.mjs` | `893cc2458f1f677fb0b1dbb9b664ad7bdd86dc39a6b7c56a2837a1e2eb02b65b` |
-| `tools/ZSB-F11/run.sh` | `9a9761364c35fc4508d952404d9059ca1b6f4d43bd80b37edc8749a36536933d` |
-| `tools/ZSB-F11/analyze-mismatch-test.sh` | `7655065d902341bdf4a1d1a101e115d41a7ec98276b00b990275c861e9b2889e` |
-| `tools/ZSB-F11/lookalike-probe.sh` | `dd09e9547c283786fcaee21dc57fca35dfbc13efea15a035cbb1ed5280f21e25` |
+| `tools/ZSB-F11/run.sh` | `9d1d1d6e6328fe4fe2ff4a20609b217bdf6b39d83f53ea64273960a72ef1d5d8` |
+| `tools/ZSB-F11/analyze-mismatch-test.sh` | `a330c69111f9485eba901e1529cb03a79073321657fe43d18d43b0de2c46b0a8` |
+| `tools/ZSB-F11/lookalike-probe.sh` | `e1964d71fb6982bfd3637b2f5b77a63da9f9da3fa573dbef8bf5c7b1d34d7db5` |
 | `tools/ZSB-F11/package.json` | `cbce7be17fb12dc6c1a4135bb778b18dd686df7241e460bf81ebb6e0a31922a8` |
-| `tools/ZSB-F11/README.md` | `484d4a4db529df8ee5ecd29524838a505257a8f1ee55558f07fbb2fab4857da3` |
+| `tools/ZSB-F11/README.md` | `dfb54d617eec40b61454cbe8957d9c86c16ddc85956a6f10edb6e3f1aba5b499` |
 
 ## Artifact
 
@@ -129,7 +134,8 @@ declarations of `setTimeout`/`setInterval`/`clearTimeout`/`clearInterval`/
 `Promise` under `web/src` — **none exist** (`local_lookalike_declarations: 0`),
 so `lookalike_exclusions: 0` is legitimate, not a silent zero. To prove the
 machinery classifies rather than silently passing, `lookalike-probe.sh` builds
-a throwaway mutated tree in `/tmp` (committed in the scratch clone so the
+a throwaway mutated tree in a task-private scratch clone (committed in the
+scratch clone so the
 provenance gate legitimately passes) containing a local
 `function setTimeout(...)` + same-file call (must be excluded) and a genuine
 global `setTimeout(() => …, 250)` in another file (must count, literal 250).
@@ -176,7 +182,7 @@ git work tree; (2) `git rev-parse HEAD` equals the declared commit; (3)
 |---|---|
 | wrong HEAD (checkout at mailbox base `3ec596f…` declared as `1472317…`) | exit 1, `HEAD … != declared …`, no artifact |
 | dirty tree (checkout at `1472317…` + appended line in `web/src/main.tsx`) | exit 1, `working tree not clean`, no artifact |
-| not a work tree (`-source /tmp/f11-mismatch-notgit`) | exit 1, no artifact |
+| not a work tree (`-source` a plain non-git directory under the task-private scratch root) | exit 1, no artifact |
 
 ## Determinism / byte-identical proof
 
@@ -226,7 +232,48 @@ zcode_docs/receipts/ZSB-F11.md
 tabs). No `main`, `docs/**`, `.github/**`, product code (`cmd/**`,
 `internal/**`, `web/**`, `go.mod`, `go.sum`), migrations, or another task
 directory touched. All node_modules/clones/caches external to the repo
-(`/tmp`); nothing pushed.
+(task-private `mktemp` roots); nothing pushed.
+
+## Rework (2026-08-15, Codex fixed-head review finding)
+
+**Finding** (Issue #484, state=finding): `run.sh` used global fixed
+`/tmp/f11-runA` / `/tmp/f11-runB` paths (and the sibling scripts
+`/tmp/f11-deps`, `/tmp/f11-mismatch*`, `/tmp/f11-lookalike-probe*`) and
+recursively cleaned them — conflicting with independent high-concurrency
+task execution.
+
+**Fix** (tool-only; output contract unchanged): every script now creates ONE
+invocation-private `mktemp -d` scratch root (`${TMPDIR:-/tmp}/zsb-f11*.XXXXXX`)
+and places all scratch state under it — deps, clones, checkouts, logs, probe
+outputs — removed by an EXIT trap of exactly that root. No fixed/global path
+is created or `rm -rf`'d anymore; `install_deps` no longer pre-cleans its
+target (`mkdir -p` only; `npm ci` manages `node_modules` itself).
+`ZSB_F11_DEPS_DIR` still overrides the deps location and now defaults to
+`$WORK_DIR/deps` (task-private); `analyze-mismatch-test.sh` and
+`lookalike-probe.sh` bootstrap their own deps when no override is set (their
+old message assumed the removed shared `/tmp/f11-deps` cache). Artifacts were
+NOT regenerated into the commit — they were regenerated by the reworked
+scripts in a fresh clone and proven byte-identical to the committed ones
+below, so the committed artifact blobs are unchanged.
+
+**Fresh evidence (rework verification, from a fresh clone of the rework tree
+at the frozen source base `1472317…`):**
+
+| check | result |
+|---|---|
+| `./run.sh` fresh invocation #1 | reconcile OK ×2; A/B byte-identical; artifacts `450a040b…` / `3b0fefb3…` == committed |
+| `./run.sh` fresh invocation #2 (new private root) | reconcile OK ×2; byte-identical; `git status` in the clone shows artifacts unmodified |
+| two `./run.sh` invocations run **concurrently** | both PASS, both byte-identical to committed (private roots never collide) |
+| `./lookalike-probe.sh` (default private paths, self-bootstrapped deps) | PASS — exclusions 1, literal 250 counted, both methods agree |
+| `ZSB_F11_DEPS_DIR=<task-private cache> ./analyze-mismatch-test.sh` | all 6 gate cases PASS (exit 1, no artifact) |
+| counts re-check | 9 async callables / 7 awaits / 1 `new Promise` / 1 `setTimeout` (dynamic delay) / 0 lookalikes — identical to the receipt table above |
+| leftover scan after all runs | no `/tmp/f11-*`; every `zsb-f11*` root trap-removed on exit |
+
+Changed in this rework: `tools/ZSB-F11/run.sh`,
+`tools/ZSB-F11/analyze-mismatch-test.sh`, `tools/ZSB-F11/lookalike-probe.sh`,
+`tools/ZSB-F11/README.md`, `receipts/ZSB-F11.md` (this note + tool hash
+table). `analyze.mjs`, `scan-syntax.mjs`, `package.json` and both committed
+artifacts are untouched (hashes above unchanged).
 
 ## Verification commands (re-runnable)
 
