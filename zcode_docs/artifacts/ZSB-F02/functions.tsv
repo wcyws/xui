@@ -1,0 +1,542 @@
+function_id	module	name	kind	points	active_pm	active_worker_task	module_map_pm	callees	callers	cross_pm_callees	worker_docs	prs	mention_count	commit_evidence_count	github_refs_count
+C00-F01	C00	LoadControllerConfig(path, env)	service	3	PM00	C00-F01	PM00				pm/PM00/workers/c00-f04-build-controller-172.md		22	0	0
+C00-F02	C00	OpenControllerDB(cfg)	service	3	PM00	C00-F02	PM00	C01-F05			pm/PM00/workers/c00-f02-foreign-keys-correction-130.md;pm/PM00/workers/c01-f01-migrate-45.md;pm/PM00/workers/c01-f05-health-48.md	51;133;134;135	48	6	10
+C00-F03	C00	RunControllerMigrations(db)	service	3	PM00	C00-F03	PM00	C01-F01			pm/PM00/workers/c00-f02-foreign-keys-correction-130.md;pm/PM00/workers/c00-f03-nodes-composition-140.md;pm/PM00/workers/c00-f03-run-controller-migrations-78.md;pm/PM00/workers/c01-f01-migrate-45.md;pm/PM00/workers/c01-f02-withtx-52.md;pm/PM00/workers/c01-f05-health-48.md;pm/PM02/workers/c01-f06-node-repo-create-136.md;pm/PM02/workers/c01-f57-credential-repo-create-75.md	79;141;142;143;144	93	8	6
+C00-F04	C00	BuildController(deps)	pure_or_adapter	2	PM00	C00-F04	PM00				pm/PM00/workers/c00-f04-build-controller-172.md;pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md	170;171;173;174;175;328;334	41	7	11
+C00-F05	C00	StartController(ctx)	service	3	PM00	C00-F05	PM00	C02-F01;C22-F01		C22-F01	pm/PM00/workers/c00-f04-build-controller-172.md;pm/PM00/workers/c02-f01-build-router-165.md;pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md;pm/PM02/workers/c01-f10-node-repo-list-178.md		76	0	0
+C00-F06	C00	ShutdownController(ctx)	service	3	PM00	C00-F06	PM00						12	0	0
+C00-F07	C00	GetBuildInfo()	pure_or_adapter	2	PM00	C00-F07	PM00						12	0	0
+C00-F08	C00	WireCredentialInvalidation(credentialEvents, sshPool)	orchestrator	3	PM00	C00-F08	PM00	C05-F03		C05-F03	pm/PM02/workers/c02-f74-update-credential-122.md;pm/PM02/workers/c04-f02-update-credential-117.md		38	0	0
+C01-F01	C01	Migrate(ctx)	repository	2	PM00	C01-F01	PM17		C00-F03		pm/PM00/workers/c01-f01-migrate-45.md;pm/PM00/workers/c01-f05-health-48.md	46	39	1	3
+C01-F02	C01	WithTx(ctx, fn)	repository	2	PM00	C01-F02	PM17				pm/PM00/workers/c01-f01-migrate-45.md;pm/PM00/workers/c01-f02-withtx-52.md;pm/PM00/workers/c01-f05-health-48.md	53	28	1	3
+C01-F03	C01	BackupControllerDB(dest)	repository	2	PM00	C01-F03	PM17		C27-F01				21	0	0
+C01-F04	C01	RestoreControllerDB(src)	repository	8	PM00	C01-F04	PM17		C27-F02				21	0	0
+C01-F05	C01	Health(ctx)	repository	2	PM00	C01-F05	PM17		C00-F02		pm/PM00/workers/c01-f05-health-48.md	49	25	1	3
+C01-F06	C01	NodeRepo.Create(ctx, node)	repository	2	PM02	C01-F06	PM17		C03-F01;C03-F09		pm/PM00/workers/c00-f02-foreign-keys-correction-130.md;pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md;pm/PM02/workers/c01-f06-node-repo-create-136.md;pm/PM02/workers/c03-f01-create-node-311.md	129;137;138;139	84	4	10
+C01-F07	C01	NodeRepo.Get(ctx, nodeID)	repository	2	PM02	C01-F07	PM17		C03-F02;C03-F04;C03-F09;C05-F02		pm/PM02/workers/c01-f07-node-repo-get-190.md;pm/PM02/workers/c03-f01-create-node-311.md	191;192	79	2	2
+C01-F08	C01	NodeRepo.Update(ctx, node)	repository	2	PM02	C01-F08	PM17		C03-F02				21	0	0
+C01-F09	C01	NodeRepo.Delete(ctx, nodeID)	repository	2	PM02	C01-F09	PM17		C03-F03				21	0	0
+C01-F10	C01	NodeRepo.List(ctx, filter)	repository	2	PM02	C01-F10	PM17		C03-F05;C22-F01		pm/PM02/workers/c01-f10-node-repo-list-178.md	179;180;183	42	3	3
+C01-F11	C01	ClientRepo.Create(ctx, client)	repository	2	PM04	C01-F11	PM17		C09-F01				27	0	0
+C01-F12	C01	ClientRepo.Get(ctx, clientID)	repository	2	PM04	C01-F12	PM17		C09-F02;C09-F11				31	0	0
+C01-F13	C01	ClientRepo.Update(ctx, client)	repository	2	PM04	C01-F13	PM17		C09-F02				21	0	0
+C01-F14	C01	ClientRepo.Delete(ctx, clientID)	repository	2	PM04	C01-F14	PM17		C09-F03				22	0	0
+C01-F15	C01	ClientRepo.List(ctx, filter)	repository	2	PM04	C01-F15	PM17		C09-F12				19	0	0
+C01-F16	C01	ClientRepo.UpsertBinding(ctx, binding)	repository	2	PM04	C01-F16	PM17		C09-F04;C09-F05				30	0	0
+C01-F17	C01	ClientRepo.GetBinding(ctx, nodeID, clientID)	repository	2	PM04	C01-F17	PM17		C09-F05				21	0	0
+C01-F18	C01	ClientRepo.ListBindingsByNode(ctx, nodeID)	repository	2	PM04	C01-F18	PM17		C09-F08				19	0	0
+C01-F19	C01	ClientRepo.ListBindingsByClient(ctx, clientID)	repository	2	PM04	C01-F19	PM17		C09-F07				19	0	0
+C01-F20	C01	ClientRepo.DeleteBinding(ctx, nodeID, clientID)	repository	2	PM04	C01-F20	PM17		C09-F06				19	0	0
+C01-F21	C01	DraftRepo.GetOrCreate(ctx, nodeID)	repository	2	PM17	C01-F21	PM17		C10-F01;C10-F02				36	0	0
+C01-F22	C01	DraftRepo.Save(ctx, draft)	repository	2	PM17	C01-F22	PM17		C10-F02;C10-F03;C10-F09				42	0	0
+C01-F23	C01	DraftRepo.CreateRevision(ctx, revision)	repository	2	PM17	C01-F23	PM17		C10-F08				21	0	0
+C01-F24	C01	DraftRepo.GetRevision(ctx, revisionID)	repository	2	PM17	C01-F24	PM17		C10-F07;C10-F09;C19-F08				39	0	0
+C01-F25	C01	DraftRepo.ListRevisions(ctx, nodeID)	repository	2	PM17	C01-F25	PM17		C10-F11				19	0	0
+C01-F26	C01	DraftRepo.SetAppliedRevision(ctx, nodeID, revisionID)	repository	2	PM17	C01-F26	PM17		C19-F06				22	0	0
+C01-F27	C01	TaskRepo.Create(ctx, task)	repository	2	PM00	C01-F27	PM17		C06-F01				21	0	0
+C01-F28	C01	TaskRepo.Get(ctx, taskID)	repository	2	PM00	C01-F28	PM17		C06-F03;C06-F08;C06-F10;C26-F09				47	0	0
+C01-F29	C01	TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress)	repository	2	PM00	C01-F29	PM17		C06-F03;C06-F04				31	0	0
+C01-F30	C01	TaskRepo.AppendLog(ctx, log)	repository	2	PM00	C01-F30	PM17		C06-F05				21	0	0
+C01-F31	C01	TaskRepo.ListLogs(ctx, taskID, after)	repository	2	PM00	C01-F31	PM17		C02-F05				21	0	0
+C01-F32	C01	TaskRepo.CreateArtifact(ctx, artifact)	repository	2	PM00	C01-F32	PM17		C06-F06				21	0	0
+C01-F33	C01	TaskRepo.GetArtifact(ctx, artifactID)	repository	2	PM00	C01-F33	PM17		C02-F06				21	0	0
+C01-F34	C01	TaskRepo.List(ctx, filter)	repository	2	PM00	C01-F34	PM17		C06-F09				19	0	0
+C01-F35	C01	SnapshotRepo.UpsertLatest(ctx, snapshot)	repository	2	PM09	C01-F35	PM17		C22-F04				29	0	0
+C01-F36	C01	SnapshotRepo.GetLatest(ctx, nodeID)	repository	2	PM09	C01-F36	PM17		C03-F04;C23-F04;C23-F05;C23-F10				51	0	0
+C01-F37	C01	SnapshotRepo.InsertTrafficSample(ctx, sample)	repository	2	PM09	C01-F37	PM17						11	0	0
+C01-F38	C01	SnapshotRepo.QueryTraffic(ctx, nodeID, range)	repository	2	PM09	C01-F38	PM17		C22-F06;C22-F07;C28-F03				41	0	0
+C01-F39	C01	SnapshotRepo.DeleteBefore(ctx, cutoff)	repository	2	PM09	C01-F39	PM17						11	0	0
+C01-F40	C01	TemplateRepo.Create(ctx, template)	repository	2	PM15	C01-F40	PM17		C08-F01				25	0	0
+C01-F41	C01	TemplateRepo.Get(ctx, templateID)	repository	2	PM15	C01-F41	PM17		C08-F11				21	0	0
+C01-F42	C01	TemplateRepo.Update(ctx, template)	repository	2	PM15	C01-F42	PM17		C08-F02				22	0	0
+C01-F43	C01	TemplateRepo.List(ctx, filter)	repository	2	PM15	C01-F43	PM17		C08-F10				21	0	0
+C01-F44	C01	TemplateRepo.Delete(ctx, templateID)	repository	2	PM15	C01-F44	PM17		C08-F03				21	0	0
+C01-F45	C01	RelayRepo.Create(ctx, relay)	repository	2	PM11	C01-F45	PM17		C20-F01				25	0	0
+C01-F46	C01	RelayRepo.Get(ctx, relayID)	repository	2	PM11	C01-F46	PM17		C20-F12				21	0	0
+C01-F47	C01	RelayRepo.Update(ctx, relay)	repository	2	PM11	C01-F47	PM17		C20-F07				21	0	0
+C01-F48	C01	RelayRepo.List(ctx, filter)	repository	2	PM11	C01-F48	PM17		C20-F11				21	0	0
+C01-F49	C01	RelayRepo.Delete(ctx, relayID)	repository	2	PM11	C01-F49	PM17		C20-F08				21	0	0
+C01-F50	C01	CloudflareRepo.CreateProvider(ctx, provider)	repository	2	PM12	C01-F50	PM17		C21-F01				25	0	0
+C01-F51	C01	CloudflareRepo.ListProviders(ctx)	repository	2	PM12	C01-F51	PM17		C21-F12				21	0	0
+C01-F52	C01	CloudflareRepo.CreateHostname(ctx, hostname)	repository	2	PM12	C01-F52	PM17		C21-F02				21	0	0
+C01-F53	C01	CloudflareRepo.UpdateHostname(ctx, hostname)	repository	2	PM12	C01-F53	PM17		C21-F04				21	0	0
+C01-F54	C01	CloudflareRepo.ListHostnames(ctx, filter)	repository	2	PM12	C01-F54	PM17		C21-F13				21	0	0
+C01-F55	C01	CertificateRepo.CreateProfile(ctx, profile)	repository	2	PM12	C01-F55	PM17		C21-F05				21	0	0
+C01-F56	C01	CertificateRepo.ListProfiles(ctx, filter)	repository	2	PM12	C01-F56	PM17		C21-F14				19	0	0
+C01-F57	C01	CredentialRepo.Create(ctx, credential)	repository	2	PM02	C01-F57	PM17		C04-F01		pm/PM02/workers/c01-f57-credential-repo-create-75.md;pm/PM02/workers/c01-f58-credential-repo-get-81.md	76	76	4	3
+C01-F58	C01	CredentialRepo.Get(ctx, credentialID)	repository	2	PM02	C01-F58	PM17		C04-F02;C04-F04;C04-F08		pm/PM00/workers/c00-f03-run-controller-migrations-78.md;pm/PM02/workers/c01-f57-credential-repo-create-75.md;pm/PM02/workers/c01-f58-credential-repo-get-81.md;pm/PM02/workers/c01-f60-list-94.md;pm/PM02/workers/c04-f02-update-credential-117.md;pm/PM02/workers/c04-f04-resolve-auth-84.md;pm/PM02/workers/c04-f08-get-credential-89.md	82	120	4	3
+C01-F59	C01	CredentialRepo.Update(ctx, credential)	repository	2	PM02	C01-F59	PM17		C04-F02		pm/PM02/workers/c01-f59-credential-repo-update-112.md;pm/PM02/workers/c04-f02-update-credential-117.md	114	41	2	3
+C01-F60	C01	CredentialRepo.List(ctx)	repository	2	PM02	C01-F60	PM17		C04-F09		pm/PM02/workers/c01-f60-list-94.md;pm/PM02/workers/c04-f09-list-credentials-97.md	95	48	3	3
+C01-F61	C01	CredentialRepo.Delete(ctx, credentialID)	repository	2	PM02	C01-F61	PM17		C04-F03		pm/PM00/workers/c00-f02-foreign-keys-correction-130.md;pm/PM00/workers/c00-f03-nodes-composition-140.md;pm/PM02/workers/c01-f06-node-repo-create-136.md;pm/PM02/workers/c01-f61-credential-repo-delete-125.md;pm/PM02/workers/c01-f61-fk-conflict-145.md;pm/PM02/workers/c04-f03-delete-credential-155.md	126;127;151;152;153;154	56	7	6
+C02-F01	C02	BuildRouter(services)	transport	3	PM00	C02-F01	PM17		C00-F05		pm/PM00/workers/c02-f01-build-router-165.md;pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md;pm/PM00/workers/http-common-adapters.md;pm/PM02/workers/c02-f73-get-credential-92.md;pm/PM02/workers/c02-f75-delete-credential-161.md	166;167;168;328;334	48	5	10
+C02-F02	C02	DecodeJSON(r, dst)	transport	3	PM00	C02-F02	PM17		C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F35;C02-F36;C02-F37;C02-F38;C02-F39;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74		pm/PM00/workers/http-common-adapters.md;pm/PM02/workers/c02-f09-handle-create-node-314.md;pm/PM02/workers/c02-f72-handle-create-credential-109.md		451	0	0
+C02-F03	C02	WriteAPIResult(w, result)	transport	3	PM00	C02-F03	PM17		C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F35;C02-F36;C02-F37;C02-F38;C02-F39;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75		pm/PM00/workers/common-result-error.md;pm/PM00/workers/http-common-adapters.md;pm/PM02/workers/c02-f09-handle-create-node-314.md;pm/PM02/workers/c02-f72-handle-create-credential-109.md;pm/PM02/workers/c02-f73-get-credential-92.md;pm/PM02/workers/c02-f75-delete-credential-161.md		465	0	0
+C02-F04	C02	MapDomainError(err)	transport	3	PM00	C02-F04	PM17				pm/PM00/workers/common-result-error.md;pm/PM00/workers/http-common-adapters.md		28	0	0
+C02-F05	C02	StreamTaskEvents(taskID)	transport	3	PM00	C02-F05	PM17	C01-F31	C02-F57		pm/PM00/workers/http-common-adapters.md		29	0	0
+C02-F06	C02	DownloadArtifact(id)	transport	3	PM00	C02-F06	PM17	C01-F33			pm/PM00/workers/http-common-adapters.md		22	0	0
+C02-F07	C02	ServeSPA(path)	transport	3	PM00	C02-F07	PM17				pm/PM00/workers/http-common-adapters.md		13	0	0
+C02-F08	C02	HandleListNodes(w,r)	transport	3	PM02	C02-F08	PM17	C02-F02;C02-F03;C03-F05		C02-F02;C02-F03	pm/PM02/workers/c02-f09-handle-create-node-314.md		29	0	0
+C02-F09	C02	HandleCreateNode(w,r)	transport	3	PM02	C02-F09	PM17	C02-F02;C02-F03;C03-F01		C02-F02;C02-F03	pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md;pm/PM02/workers/c02-f09-handle-create-node-314.md;pm/PM02/workers/c03-f01-create-node-311.md	315;316;318;319	29	4	4
+C02-F10	C02	HandleGetNode(w,r)	transport	3	PM02	C02-F10	PM17	C02-F02;C02-F03;C03-F04		C02-F02;C02-F03	pm/PM02/workers/c02-f09-handle-create-node-314.md		29	0	0
+C02-F11	C02	HandleUpdateNode(w,r)	transport	3	PM02	C02-F11	PM17	C02-F02;C02-F03;C03-F02		C02-F02;C02-F03			29	0	0
+C02-F12	C02	HandleDeleteNode(w,r)	transport	3	PM02	C02-F12	PM17	C02-F02;C02-F03;C03-F03		C02-F02;C02-F03			29	0	0
+C02-F13	C02	HandleTestNodeSSH(w,r)	transport	3	PM02	C02-F13	PM17	C02-F02;C02-F03;C03-F06		C02-F02;C02-F03			29	0	0
+C02-F14	C02	HandleProbeNode(w,r)	transport	3	PM02	C02-F14	PM17	C02-F02;C02-F03;C03-F07		C02-F02;C02-F03			27	0	0
+C02-F15	C02	HandleBootstrapNode(w,r)	transport	3	PM03	C02-F15	PM17	C02-F02;C02-F03;C07-F09		C02-F02;C02-F03			29	0	0
+C02-F16	C02	HandleCloneNode(w,r)	transport	3	PM15	C02-F16	PM17	C02-F02;C02-F03;C03-F09;C08-F05		C02-F02;C02-F03;C03-F09			36	0	0
+C02-F17	C02	HandleGetDraft(w,r)	transport	3	PM17	C02-F17	PM17	C02-F02;C02-F03;C10-F01		C02-F02;C02-F03			29	0	0
+C02-F18	C02	HandlePatchDraft(w,r)	transport	3	PM17	C02-F18	PM17	C02-F02;C02-F03;C10-F02		C02-F02;C02-F03			29	0	0
+C02-F19	C02	HandleValidateDraft(w,r)	transport	3	PM17	C02-F19	PM17	C02-F02;C02-F03;C10-F05		C02-F02;C02-F03			29	0	0
+C02-F20	C02	HandleCompileDraft(w,r)	transport	3	PM17	C02-F20	PM17	C02-F02;C02-F03;C10-F06		C02-F02;C02-F03			29	0	0
+C02-F21	C02	HandleDiffDraft(w,r)	transport	3	PM17	C02-F21	PM17	C02-F02;C02-F03;C10-F07		C02-F02;C02-F03			29	0	0
+C02-F22	C02	HandlePushNode(w,r)	transport	3	PM07	C02-F22	PM17	C02-F02;C02-F03;C19-F04		C02-F02;C02-F03			29	0	0
+C02-F23	C02	HandleListRevisions(w,r)	transport	3	PM17	C02-F23	PM17	C02-F02;C02-F03;C10-F11		C02-F02;C02-F03			29	0	0
+C02-F24	C02	HandleRollbackRevision(w,r)	transport	3	PM07	C02-F24	PM17	C02-F02;C02-F03;C19-F08		C02-F02;C02-F03			29	0	0
+C02-F25	C02	HandleListClients(w,r)	transport	3	PM04	C02-F25	PM17	C02-F02;C02-F03;C09-F12		C02-F02;C02-F03			29	0	0
+C02-F26	C02	HandleCreateClient(w,r)	transport	3	PM04	C02-F26	PM17	C02-F02;C02-F03;C09-F01		C02-F02;C02-F03			29	0	0
+C02-F27	C02	HandleGetClient(w,r)	transport	3	PM04	C02-F27	PM17	C02-F02;C02-F03;C09-F11		C02-F02;C02-F03			29	0	0
+C02-F28	C02	HandleUpdateClient(w,r)	transport	3	PM04	C02-F28	PM17	C02-F02;C02-F03;C09-F02		C02-F02;C02-F03			29	0	0
+C02-F29	C02	HandleDeleteClient(w,r)	transport	3	PM04	C02-F29	PM17	C02-F02;C02-F03;C09-F03		C02-F02;C02-F03			29	0	0
+C02-F30	C02	HandleAssignClient(w,r)	transport	3	PM04	C02-F30	PM17	C02-F02;C02-F03;C09-F04		C02-F02;C02-F03			29	0	0
+C02-F31	C02	HandlePatchNodeClient(w,r)	transport	3	PM04	C02-F31	PM17	C02-F02;C02-F03;C09-F05		C02-F02;C02-F03			27	0	0
+C02-F32	C02	HandleResetNodeClient(w,r)	transport	3	PM10	C02-F32	PM17	C02-F02;C02-F03;C23-F08		C02-F02;C02-F03			29	0	0
+C02-F33	C02	HandleGetSlots(w,r)	transport	3	PM07	C02-F33	PM17	C02-F02;C02-F03;C18-F07		C02-F02;C02-F03			29	0	0
+C02-F34	C02	HandleInstallSlot(w,r)	transport	3	PM07	C02-F34	PM17	C02-F02;C02-F03;C18-F04		C02-F02;C02-F03			29	0	0
+C02-F35	C02	HandleStageSlot(w,r)	transport	3	PM07	C02-F35	PM17	C02-F02;C02-F03;C18-F05		C02-F02;C02-F03			29	0	0
+C02-F36	C02	HandleActivateSlot(w,r)	transport	3	PM07	C02-F36	PM17	C02-F02;C02-F03;C18-F06		C02-F02;C02-F03			29	0	0
+C02-F37	C02	HandleGetNodeTraffic(w,r)	transport	3	PM10	C02-F37	PM17	C02-F02;C02-F03;C23-F04		C02-F02;C02-F03			29	0	0
+C02-F38	C02	HandleResetNodeTraffic(w,r)	transport	3	PM10	C02-F38	PM17	C02-F02;C02-F03;C23-F06		C02-F02;C02-F03			29	0	0
+C02-F39	C02	HandleResetInboundTraffic(w,r)	transport	3	PM10	C02-F39	PM17	C02-F02;C02-F03;C23-F07		C02-F02;C02-F03			29	0	0
+C02-F40	C02	HandleGetClientTraffic(w,r)	transport	3	PM10	C02-F40	PM17	C02-F02;C02-F03;C23-F05		C02-F02;C02-F03			29	0	0
+C02-F41	C02	HandleListRelays(w,r)	transport	3	PM11	C02-F41	PM17	C02-F02;C02-F03;C20-F11		C02-F02;C02-F03			29	0	0
+C02-F42	C02	HandleCreateRelay(w,r)	transport	3	PM11	C02-F42	PM17	C02-F02;C02-F03;C20-F01		C02-F02;C02-F03			29	0	0
+C02-F43	C02	HandleUpdateRelay(w,r)	transport	3	PM11	C02-F43	PM17	C02-F02;C02-F03;C20-F07		C02-F02;C02-F03			29	0	0
+C02-F44	C02	HandleDeleteRelay(w,r)	transport	3	PM11	C02-F44	PM17	C02-F02;C02-F03;C20-F08		C02-F02;C02-F03			29	0	0
+C02-F45	C02	HandleDeployRelay(w,r)	transport	3	PM11	C02-F45	PM17	C02-F02;C02-F03;C20-F13		C02-F02;C02-F03			29	0	0
+C02-F46	C02	HandleIssueCertificate(w,r)	transport	3	PM12	C02-F46	PM17	C02-F02;C02-F03;C21-F07		C02-F02;C02-F03			29	0	0
+C02-F47	C02	HandleRenewCertificate(w,r)	transport	3	PM12	C02-F47	PM17	C02-F02;C02-F03;C21-F08		C02-F02;C02-F03			29	0	0
+C02-F48	C02	HandleGetCertificateStatus(w,r)	transport	3	PM12	C02-F48	PM17	C02-F02;C02-F03;C21-F09		C02-F02;C02-F03			29	0	0
+C02-F49	C02	HandleSystemUpgrade(w,r)	transport	3	PM13	C02-F49	PM17	C02-F02;C02-F03;C25-F03		C02-F02;C02-F03			29	0	0
+C02-F50	C02	HandleKernelList(w,r)	transport	3	PM13	C02-F50	PM17	C02-F02;C02-F03;C25-F04		C02-F02;C02-F03			29	0	0
+C02-F51	C02	HandleKernelInstall(w,r)	transport	3	PM13	C02-F51	PM17	C02-F02;C02-F03;C25-F05		C02-F02;C02-F03			29	0	0
+C02-F52	C02	HandleNodeReboot(w,r)	transport	3	PM13	C02-F52	PM17	C02-F02;C02-F03;C25-F07		C02-F02;C02-F03			29	0	0
+C02-F53	C02	HandleRunCommand(w,r)	transport	3	PM13	C02-F53	PM17	C02-F02;C02-F03;C25-F11		C02-F02;C02-F03			29	0	0
+C02-F54	C02	HandleStartDD(w,r)	transport	3	PM14	C02-F54	PM17	C02-F02;C02-F03;C26-F01		C02-F02;C02-F03			29	0	0
+C02-F55	C02	HandleExportSubscription(w,r)	transport	3	PM15	C02-F55	PM17	C02-F02;C02-F03;C24-F09		C02-F02;C02-F03			29	0	0
+C02-F56	C02	HandleGetTask(w,r)	transport	3	PM00	C02-F56	PM17	C02-F02;C02-F03;C06-F10					29	0	0
+C02-F57	C02	HandleTaskEvents(w,r)	transport	3	PM00	C02-F57	PM17	C02-F02;C02-F03;C02-F05					25	0	0
+C02-F58	C02	HandleDashboardSummary(w,r)	transport	3	PM09	C02-F58	PM17	C02-F02;C02-F03;C28-F01		C02-F02;C02-F03			29	0	0
+C02-F59	C02	HandleCreateTemplate(w,r)	transport	3	PM15	C02-F59	PM17	C02-F02;C02-F03;C08-F01		C02-F02;C02-F03			29	0	0
+C02-F60	C02	HandleUpdateTemplate(w,r)	transport	3	PM15	C02-F60	PM17	C02-F02;C02-F03;C08-F02		C02-F02;C02-F03			29	0	0
+C02-F61	C02	HandleDeleteTemplate(w,r)	transport	3	PM15	C02-F61	PM17	C02-F02;C02-F03;C08-F03		C02-F02;C02-F03			29	0	0
+C02-F62	C02	HandleInstantiateTemplate(w,r)	transport	3	PM15	C02-F62	PM17	C02-F02;C02-F03;C08-F04		C02-F02;C02-F03			29	0	0
+C02-F63	C02	HandleListTemplates(w,r)	transport	3	PM15	C02-F63	PM17	C02-F02;C02-F03;C08-F10		C02-F02;C02-F03			29	0	0
+C02-F64	C02	HandleGetTemplate(w,r)	transport	3	PM15	C02-F64	PM17	C02-F02;C02-F03;C08-F11		C02-F02;C02-F03			27	0	0
+C02-F65	C02	HandleListCloudflareProviders(w,r)	transport	3	PM12	C02-F65	PM17	C02-F02;C02-F03;C21-F12		C02-F02;C02-F03			29	0	0
+C02-F66	C02	HandleCreateCloudflareProvider(w,r)	transport	3	PM12	C02-F66	PM17	C02-F02;C02-F03;C21-F01		C02-F02;C02-F03			29	0	0
+C02-F67	C02	HandleListHostnames(w,r)	transport	3	PM12	C02-F67	PM17	C02-F02;C02-F03;C21-F13		C02-F02;C02-F03			29	0	0
+C02-F68	C02	HandleCreateHostname(w,r)	transport	3	PM12	C02-F68	PM17	C02-F02;C02-F03;C21-F02		C02-F02;C02-F03			27	0	0
+C02-F69	C02	HandleListCertificateProfiles(w,r)	transport	3	PM12	C02-F69	PM17	C02-F02;C02-F03;C21-F14		C02-F02;C02-F03			27	0	0
+C02-F70	C02	HandleCreateCertificateProfile(w,r)	transport	3	PM12	C02-F70	PM17	C02-F02;C02-F03;C21-F05		C02-F02;C02-F03			27	0	0
+C02-F71	C02	HandleListCredentials(w,r)	transport	3	PM02	C02-F71	PM17	C02-F02;C02-F03;C04-F09		C02-F02;C02-F03	pm/PM02/workers/c01-f60-list-94.md;pm/PM02/workers/c02-f71-list-credentials-101.md;pm/PM02/workers/c04-f09-list-credentials-97.md	103	56	2	3
+C02-F72	C02	HandleCreateCredential(w,r)	transport	3	PM02	C02-F72	PM17	C02-F02;C02-F03;C04-F01		C02-F02;C02-F03	pm/PM02/workers/c02-f71-list-credentials-101.md;pm/PM02/workers/c02-f72-handle-create-credential-109.md	111	58	2	3
+C02-F73	C02	HandleGetCredential(w,r)	transport	3	PM02	C02-F73	PM17	C02-F03;C04-F08		C02-F03	pm/PM02/workers/c02-f71-list-credentials-101.md;pm/PM02/workers/c02-f72-handle-create-credential-109.md;pm/PM02/workers/c02-f73-get-credential-92.md;pm/PM02/workers/c04-f05-mask-credential-87.md;pm/PM02/workers/c04-f08-get-credential-89.md	91;93	81	6	3
+C02-F74	C02	HandleUpdateCredential(w,r)	transport	3	PM02	C02-F74	PM17	C02-F02;C02-F03;C04-F02		C02-F02;C02-F03	pm/PM02/workers/c01-f59-credential-repo-update-112.md;pm/PM02/workers/c01-f61-credential-repo-delete-125.md;pm/PM02/workers/c02-f74-update-credential-122.md;pm/PM02/workers/c04-f02-update-credential-117.md	121;123;124	67	5	3
+C02-F75	C02	HandleDeleteCredential(w,r)	transport	3	PM02	C02-F75	PM17	C02-F03;C04-F03		C02-F03	pm/PM02/workers/c01-f61-credential-repo-delete-125.md;pm/PM02/workers/c02-f75-delete-credential-161.md;pm/PM02/workers/c04-f03-delete-credential-155.md	160;162;163;164	68	4	4
+C03-F01	C03	CreateNode(input)	service	3	PM02	C03-F01	PM02	C01-F06	C02-F09		pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md;pm/PM02/workers/c01-f06-node-repo-create-136.md;pm/PM02/workers/c02-f09-handle-create-node-314.md;pm/PM02/workers/c03-f01-create-node-311.md	312;313	36	2	8
+C03-F02	C03	UpdateNode(nodeID, patch)	service	3	PM02	C03-F02	PM02	C01-F07;C01-F08;C05-F03	C02-F11	C05-F03			47	0	0
+C03-F03	C03	DeleteNode(nodeID)	service	3	PM02	C03-F03	PM02	C01-F09	C02-F12				29	0	0
+C03-F04	C03	GetNode(nodeID)	service	3	PM02	C03-F04	PM02	C01-F07;C01-F36	C02-F10	C01-F36			38	0	0
+C03-F05	C03	ListNodes(filter)	service	3	PM02	C03-F05	PM02	C01-F10	C02-F08;C28-F01;C28-F02				47	0	0
+C03-F06	C03	TestNodeSSH(nodeID)	service	3	PM02	C03-F06	PM02	C04-F04;C05-F01;C05-F04	C02-F13	C05-F01;C05-F04	pm/PM02/workers/c04-f04-resolve-auth-84.md;pm/PM03/workers/C05-F01-SSH-DIAL-184.md		58	0	0
+C03-F07	C03	ProbeNodeNow(nodeID)	service	3	PM02	C03-F07	PM02	C06-F01	C02-F14	C06-F01			27	0	0
+C03-F08	C03	RefreshNodeSnapshot(nodeID)	service	3	PM02	C03-F08	PM02	C05-F04;C22-F03;C22-F04		C05-F04;C22-F03;C22-F04			36	0	0
+C03-F09	C03	CloneNodeRecord(sourceID, overrides)	service	3	PM02	C03-F09	PM02	C01-F06;C01-F07	C02-F16		pm/PM02/workers/c01-f06-node-repo-create-136.md		38	0	0
+C03-F10	C03	SetNodeTrafficPolicy(nodeID, policy)	service	3	PM02	C03-F10	PM02	C10-F02		C10-F02			18	0	0
+C04-F01	C04	CreateCredential(input)	service	3	PM02	C04-F01	PM02	C01-F57;C04-F05;C04-F06	C02-F72		pm/PM00/workers/c00-f03-run-controller-migrations-78.md;pm/PM02/workers/C04-F06-F07-secret-codec.md;pm/PM02/workers/c01-f57-credential-repo-create-75.md;pm/PM02/workers/c01-f58-credential-repo-get-81.md;pm/PM02/workers/c02-f72-handle-create-credential-109.md;pm/PM02/workers/c04-f01-create-credential-106.md	105;108	104	3	5
+C04-F02	C04	UpdateCredential(id, patch)	service	3	PM02	C04-F02	PM02	C01-F58;C01-F59;C04-F05;C04-F06	C02-F74		pm/PM02/workers/c01-f58-credential-repo-get-81.md;pm/PM02/workers/c01-f59-credential-repo-update-112.md;pm/PM02/workers/c02-f74-update-credential-122.md;pm/PM02/workers/c04-f02-update-credential-117.md	116;118;119	113	5	3
+C04-F03	C04	DeleteCredential(id)	service	3	PM02	C04-F03	PM02	C01-F61	C02-F75		pm/PM00/workers/c00-f02-foreign-keys-correction-130.md;pm/PM00/workers/c00-f03-nodes-composition-140.md;pm/PM02/workers/c01-f06-node-repo-create-136.md;pm/PM02/workers/c01-f61-credential-repo-delete-125.md;pm/PM02/workers/c01-f61-fk-conflict-145.md;pm/PM02/workers/c02-f75-delete-credential-161.md;pm/PM02/workers/c04-f03-delete-credential-155.md	156;157;158	87	3	4
+C04-F04	C04	ResolveAuth(id)	service	3	PM02	C04-F04	PM02	C01-F58;C04-F07	C03-F06;C05-F02		pm/PM00/workers/c00-f03-run-controller-migrations-78.md;pm/PM02/workers/C04-F06-F07-secret-codec.md;pm/PM02/workers/c01-f57-credential-repo-create-75.md;pm/PM02/workers/c01-f58-credential-repo-get-81.md;pm/PM02/workers/c04-f04-resolve-auth-84.md;pm/PM02/workers/c04-f05-mask-credential-87.md;pm/PM02/workers/c04-f09-list-credentials-97.md	85	129	4	3
+C04-F05	C04	MaskCredential(entity)	service	3	PM02	C04-F05	PM02		C04-F01;C04-F02;C04-F08;C04-F09		pm/PM02/workers/c01-f58-credential-repo-get-81.md;pm/PM02/workers/c04-f02-update-credential-117.md;pm/PM02/workers/c04-f05-mask-credential-87.md;pm/PM02/workers/c04-f08-get-credential-89.md;pm/PM02/workers/c04-f09-list-credentials-97.md	86;88	127	5	3
+C04-F06	C04	SecretCodec.Encode(plain)	service	3	PM02	C04-F06	PM02		C04-F01;C04-F02		pm/PM02/workers/C04-F06-F07-secret-codec.md;pm/PM02/workers/c04-f02-update-credential-117.md		43	0	0
+C04-F07	C04	SecretCodec.Decode(stored)	service	3	PM02	C04-F07	PM02		C04-F04		pm/PM02/workers/C04-F06-F07-secret-codec.md;pm/PM02/workers/c04-f04-resolve-auth-84.md		30	0	0
+C04-F08	C04	GetCredential(id)	service	3	PM02	C04-F08	PM02	C01-F58;C04-F05	C02-F73		pm/PM02/workers/c01-f58-credential-repo-get-81.md;pm/PM02/workers/c02-f73-get-credential-92.md;pm/PM02/workers/c04-f05-mask-credential-87.md;pm/PM02/workers/c04-f08-get-credential-89.md;pm/PM02/workers/c04-f09-list-credentials-97.md	90	99	3	3
+C04-F09	C04	ListCredentials()	service	3	PM02	C04-F09	PM02	C01-F60;C04-F05	C02-F71		pm/PM02/workers/c01-f60-list-94.md;pm/PM02/workers/c02-f71-list-credentials-101.md;pm/PM02/workers/c04-f09-list-credentials-97.md	96;98;100	82	5	6
+C05-F01	C05	Dial(ctx, endpoint, auth)	service	3	PM03	C05-F01	PM03		C03-F06;C05-F02		pm/PM02/workers/C04-F06-F07-secret-codec.md;pm/PM03/workers/C05-F01-SSH-DIAL-184.md	182;185;186;187	94	4	7
+C05-F02	C05	GetConnection(nodeID)	service	3	PM03	C05-F02	PM03	C01-F07;C04-F04;C05-F01	C05-F04;C05-F05;C05-F06;C05-F07;C05-F08;C05-F09;C05-F10	C01-F07;C04-F04	pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md;pm/PM02/workers/C04-F06-F07-secret-codec.md;pm/PM02/workers/c01-f07-node-repo-get-190.md;pm/PM02/workers/c04-f04-resolve-auth-84.md;pm/PM03/workers/C05-F01-SSH-DIAL-184.md;pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md	189;266;267	164	3	0
+C05-F03	C05	CloseConnection(nodeID)	service	3	PM03	C05-F03	PM03		C00-F08;C03-F02		pm/PM02/workers/c02-f74-update-credential-122.md;pm/PM02/workers/c04-f02-update-credential-117.md;pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md	294;295	82	2	2
+C05-F04	C05	Run(ctx, nodeID, command, stdin)	service	3	PM03	C05-F04	PM03	C05-F02	C03-F06;C03-F08;C07-F02;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03		pm/PM03/workers/C05-F01-SSH-DIAL-184.md;pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md		140	0	0
+C05-F05	C05	RunStream(ctx, nodeID, command, sink)	service	4	PM03	C05-F05	PM03	C05-F02	C07-F04;C07-F05;C07-F06;C07-F07;C18-F04;C18-F06;C19-F03;C21-F03;C21-F04;C21-F06;C21-F07;C21-F08;C23-F06;C23-F07;C23-F08;C25-F02;C25-F03;C25-F05;C25-F06;C25-F07;C25-F08;C25-F09;C25-F10;C25-F11;C26-F03;C27-F04				269	0	0
+C05-F06	C05	Upload(ctx, nodeID, local, remote)	service	3	PM03	C05-F06	PM03	C05-F02	C07-F03;C19-F02;C21-F06;C27-F04				55	0	0
+C05-F07	C05	Download(ctx, nodeID, remote, local)	service	3	PM03	C05-F07	PM03	C05-F02	C27-F03				24	0	0
+C05-F08	C05	WriteRemoteAtomic(nodeID, path, data, mode)	service	3	PM03	C05-F08	PM03	C05-F02					15	0	0
+C05-F09	C05	RemoteStat(nodeID, path)	service	3	PM03	C05-F09	PM03	C05-F02					14	0	0
+C05-F10	C05	Ping(nodeID)	service	3	PM03	C05-F10	PM03	C05-F02	C26-F05				24	0	0
+C06-F01	C06	CreateTask(kind, nodeID, payload)	service	3	PM00	C06-F01	PM00	C01-F27	C03-F07;C06-F08;C07-F09;C21-F07;C22-F08				64	0	0
+C06-F02	C06	RegisterHandler(kind, handler)	service	3	PM00	C06-F02	PM00						11	0	0
+C06-F03	C06	RunTask(ctx, taskID)	service	3	PM00	C06-F03	PM00	C01-F28;C01-F29					27	0	0
+C06-F04	C06	SetPhase(taskID, phase, progress)	service	3	PM00	C06-F04	PM00	C01-F29					18	0	0
+C06-F05	C06	AppendLog(taskID, stream, message)	service	3	PM00	C06-F05	PM00	C01-F30					18	0	0
+C06-F06	C06	AttachArtifact(taskID, file)	service	3	PM00	C06-F06	PM00	C01-F32					18	0	0
+C06-F07	C06	CancelTask(taskID)	service	3	PM00	C06-F07	PM00						11	0	0
+C06-F08	C06	RetryTask(taskID)	service	3	PM00	C06-F08	PM00	C01-F28;C06-F01					21	0	0
+C06-F09	C06	ListTasks(filter)	service	3	PM00	C06-F09	PM00	C01-F34	C28-F01;C28-F04				36	0	0
+C06-F10	C06	GetTask(taskID)	service	3	PM00	C06-F10	PM00	C01-F28	C02-F56				27	0	0
+C07-F01	C07	BuildBootstrapPlan(nodeID, options)	pure_or_adapter	2	PM03	C07-F01	PM03		C07-F09				18	0	0
+C07-F02	C07	ProbeBootstrapEnvironment(nodeID)	service	3	PM03	C07-F02	PM03	C05-F04	C07-F09				25	0	0
+C07-F03	C07	UploadNodeBinaries(plan)	service	3	PM03	C07-F03	PM03	C05-F06	C07-F09				25	0	0
+C07-F04	C07	InstallNodeLayout(plan)	service	3	PM03	C07-F04	PM03	C05-F05	C07-F09				25	0	0
+C07-F05	C07	InstallNodeSystemd(plan)	service	3	PM03	C07-F05	PM03	C05-F05	C07-F09				25	0	0
+C07-F06	C07	InitializeNodeState(plan)	service	3	PM03	C07-F06	PM03	C05-F05	C07-F09				33	0	0
+C07-F07	C07	InstallInitialSlots(plan)	service	3	PM03	C07-F07	PM03	C05-F05	C07-F09				25	0	0
+C07-F08	C07	VerifyBootstrap(nodeID)	service	3	PM03	C07-F08	PM03	C05-F04	C07-F09				23	0	0
+C07-F09	C07	RunOneClickBootstrap(nodeID, options)	orchestrator	8	PM03	C07-F09	PM03	C06-F01;C07-F01;C07-F02;C07-F03;C07-F04;C07-F05;C07-F06;C07-F07;C07-F08	C02-F15;C26-F06	C06-F01			81	0	0
+C08-F01	C08	CreateTemplate(type, source)	service	3	PM15	C08-F01	PM15	C01-F40;C10-F01	C02-F59	C10-F01			40	0	0
+C08-F02	C08	UpdateTemplate(id, content)	service	3	PM15	C08-F02	PM15	C01-F42	C02-F60				29	0	0
+C08-F03	C08	DeleteTemplate(id)	service	3	PM15	C08-F03	PM15	C01-F44	C02-F61				29	0	0
+C08-F04	C08	InstantiateTemplate(templateID, nodeID)	service	3	PM15	C08-F04	PM15	C10-F02	C02-F62	C10-F02			29	0	0
+C08-F05	C08	CloneFullNodeDraft(sourceNodeID, targetNodeID, overrides)	service	3	PM15	C08-F05	PM15	C10-F01;C10-F03	C02-F16	C10-F01;C10-F03			39	0	0
+C08-F06	C08	CopyInbound(sourceNodeID, inboundID, targetNodeID)	service	3	PM15	C08-F06	PM15	C10-F02;C12-F01		C10-F02;C12-F01			27	0	0
+C08-F07	C08	CopyOutbound(sourceNodeID, outboundID, targetNodeID)	service	3	PM15	C08-F07	PM15	C10-F02;C13-F01		C10-F02;C13-F01			27	0	0
+C08-F08	C08	CopyClientSet(clientIDs, targetNodeID, bindingDefaults)	service	3	PM15	C08-F08	PM15	C09-F04		C09-F04			18	0	0
+C08-F09	C08	PreviewCopyDiff(source, target)	pure_or_adapter	2	PM15	C08-F09	PM15	C10-F07		C10-F07			17	0	0
+C08-F10	C08	ListTemplates(filter)	service	3	PM15	C08-F10	PM15	C01-F43	C02-F63				29	0	0
+C08-F11	C08	GetTemplate(templateID)	service	3	PM15	C08-F11	PM15	C01-F41	C02-F64				27	0	0
+C09-F01	C09	CreateClient(input)	service	3	PM04	C09-F01	PM04	C01-F11	C02-F26;C20-F03				41	0	0
+C09-F02	C09	UpdateClient(clientID, patch)	service	3	PM04	C09-F02	PM04	C01-F12;C01-F13	C02-F28				38	0	0
+C09-F03	C09	DeleteClient(clientID)	service	3	PM04	C09-F03	PM04	C01-F14	C02-F29				29	0	0
+C09-F04	C09	AssignClientToNode(clientID, nodeID, inboundIDs)	service	3	PM04	C09-F04	PM04	C01-F16;C10-F02	C02-F30;C08-F08	C10-F02			49	0	0
+C09-F05	C09	UpdateNodeClientBinding(nodeID, clientID, patch)	service	3	PM04	C09-F05	PM04	C01-F16;C01-F17;C10-F02	C02-F31;C09-F10	C10-F02			57	0	0
+C09-F06	C09	UnassignClientFromNode(nodeID, clientID)	service	3	PM04	C09-F06	PM04	C01-F20;C10-F02		C10-F02			25	0	0
+C09-F07	C09	ListClientNodes(clientID)	service	3	PM04	C09-F07	PM04	C01-F19	C24-F01				26	0	0
+C09-F08	C09	ListNodeClients(nodeID)	service	3	PM04	C09-F08	PM04	C01-F18	C23-F09				18	0	0
+C09-F09	C09	BuildClientTrafficResetRequest(nodeID, clientID)	pure_or_adapter	3	PM04	C09-F09	PM04						15	0	0
+C09-F10	C09	SetClientEnabled(nodeID, clientID, enabled)	service	3	PM04	C09-F10	PM04	C09-F05					14	0	0
+C09-F11	C09	GetClient(clientID)	service	3	PM04	C09-F11	PM04	C01-F12	C02-F27				27	0	0
+C09-F12	C09	ListClients(filter)	service	3	PM04	C09-F12	PM04	C01-F15	C02-F25				27	0	0
+C10-F01	C10	GetOrCreateDraft(nodeID)	service	3	PM17	C10-F01	PM17	C01-F21	C02-F17;C08-F01;C08-F05;C10-F04;C27-F05				78	0	0
+C10-F02	C10	PatchDraft(nodeID, patch)	service	3	PM17	C10-F02	PM17	C01-F21;C01-F22	C02-F18;C03-F10;C08-F04;C08-F06;C08-F07;C09-F04;C09-F05;C09-F06;C10-F10;C19-F05;C20-F04;C20-F05;C20-F07;C20-F08;C21-F10				200	0	0
+C10-F03	C10	ReplaceDraft(nodeID, document)	service	3	PM17	C10-F03	PM17	C01-F22	C08-F05;C10-F04;C27-F06				45	0	0
+C10-F04	C10	CloneDraft(sourceID, targetID)	service	3	PM17	C10-F04	PM17	C10-F01;C10-F03					19	0	0
+C10-F05	C10	ValidateDraft(nodeID)	pure_or_adapter	2	PM17	C10-F05	PM17	C11-F04	C02-F19;C19-F01	C11-F04			43	0	0
+C10-F06	C10	CompilePreview(nodeID, targetSlot)	orchestrator	5	PM17	C10-F06	PM17	C11-F04;C17-F01;C17-F10	C02-F20;C19-F01	C11-F04;C17-F01;C17-F10			60	0	0
+C10-F07	C10	DiffAgainstApplied(nodeID)	service	3	PM17	C10-F07	PM17	C01-F24	C02-F21;C08-F09				37	0	0
+C10-F08	C10	CreateRevision(nodeID, compiled)	service	4	PM17	C10-F08	PM17	C01-F23	C19-F01				29	0	0
+C10-F09	C10	ResetDraftToRevision(nodeID, revisionID)	service	3	PM17	C10-F09	PM17	C01-F22;C01-F24					23	0	0
+C10-F10	C10	SetRawConfigPatch(nodeID, patch)	service	3	PM17	C10-F10	PM17	C10-F02					14	0	0
+C10-F11	C10	ListRevisions(nodeID)	service	3	PM17	C10-F11	PM17	C01-F25	C02-F23				27	0	0
+C11-F01	C11	NormalizeDraft(draft)	pure_or_adapter	2	PM05	C11-F01	PM05		C11-F04		pm/PM05/workers/neutral-ir-foundation.md		45	0	0
+C11-F02	C11	ResolveReferences(draft, clients, profiles)	service	3	PM05	C11-F02	PM05		C11-F04		pm/PM05/workers/neutral-ir-foundation.md		34	0	0
+C11-F03	C11	ValidateGraph(ir)	pure_or_adapter	2	PM05	C11-F03	PM05		C11-F04		pm/PM05/workers/neutral-ir-foundation.md		34	0	0
+C11-F04	C11	BuildNodeIR(input)	orchestrator	5	PM05	C11-F04	PM05	C11-F01;C11-F02;C11-F03;C11-F05;C12-F09;C12-F10;C13-F05;C13-F06;C13-F07;C13-F08;C13-F09;C13-F10;C13-F11	C10-F05;C10-F06		pm/PM05/workers/neutral-ir-foundation.md		152	0	0
+C11-F05	C11	ComputeIRFingerprint(ir)	pure_or_adapter	2	PM05	C11-F05	PM05		C11-F04		pm/PM05/workers/neutral-ir-foundation.md		31	0	0
+C11-F06	C11	UpgradeIRSchema(old)	service	3	PM05	C11-F06	PM05				pm/PM05/workers/neutral-ir-foundation.md		16	0	0
+C11-F07	C11	MergeRawPatch(rendered, patch)	pure_or_adapter	2	PM05	C11-F07	PM05				pm/PM05/workers/neutral-ir-foundation.md		15	0	0
+C12-F01	C12	CreateInbound(nodeID, input)	service	3	PM05	C12-F01	PM05		C08-F06;C20-F04;C21-F11				42	0	0
+C12-F02	C12	UpdateInbound(nodeID, inboundID, patch)	service	3	PM05	C12-F02	PM05						11	0	0
+C12-F03	C12	DeleteInbound(nodeID, inboundID)	service	3	PM05	C12-F03	PM05						11	0	0
+C12-F04	C12	DuplicateInbound(nodeID, inboundID)	service	3	PM05	C12-F04	PM05						11	0	0
+C12-F05	C12	BindInboundClients(inboundID, clientIDs)	service	3	PM05	C12-F05	PM05						11	0	0
+C12-F06	C12	SetInboundOutbound(inboundID, outboundID)	service	3	PM05	C12-F06	PM05		C20-F06				22	0	0
+C12-F07	C12	SetInboundTrafficPolicyRef(inboundID, policyRef)	service	3	PM05	C12-F07	PM05						14	0	0
+C12-F08	C12	ValidateInboundCombination(inbound)	pure_or_adapter	2	PM05	C12-F08	PM05		C12-F09;C12-F10				23	0	0
+C12-F09	C12	BuildVLESSInboundIR(inbound, clients)	pure_or_adapter	2	PM05	C12-F09	PM05	C12-F08	C11-F04				27	0	0
+C12-F10	C12	BuildHysteria2InboundIR(inbound, clients)	pure_or_adapter	2	PM05	C12-F10	PM05	C12-F08	C11-F04				24	0	0
+C13-F01	C13	CreateOutbound(nodeID, input)	service	3	PM05	C13-F01	PM05		C08-F07;C20-F05				32	0	0
+C13-F02	C13	UpdateOutbound(nodeID, outboundID, patch)	service	3	PM05	C13-F02	PM05						11	0	0
+C13-F03	C13	DeleteOutbound(nodeID, outboundID)	service	3	PM05	C13-F03	PM05						11	0	0
+C13-F04	C13	DuplicateOutbound(nodeID, outboundID)	service	3	PM05	C13-F04	PM05						11	0	0
+C13-F05	C13	BuildFreedomOutboundIR(outbound)	pure_or_adapter	2	PM05	C13-F05	PM05	C13-F12	C11-F04				27	0	0
+C13-F06	C13	BuildVLESSOutboundIR(outbound)	pure_or_adapter	2	PM05	C13-F06	PM05	C13-F12	C11-F04				24	0	0
+C13-F07	C13	BuildHysteria2OutboundIR(outbound)	pure_or_adapter	2	PM05	C13-F07	PM05	C13-F12	C11-F04				24	0	0
+C13-F08	C13	BuildWireGuardOutboundIR(outbound)	pure_or_adapter	2	PM05	C13-F08	PM05	C13-F12	C11-F04				24	0	0
+C13-F09	C13	BuildSocksOutboundIR(outbound)	pure_or_adapter	2	PM05	C13-F09	PM05	C13-F12	C11-F04				24	0	0
+C13-F10	C13	BuildHTTPOutboundIR(outbound)	pure_or_adapter	2	PM05	C13-F10	PM05	C13-F12	C11-F04				24	0	0
+C13-F11	C13	BuildBlackholeOutboundIR(outbound)	pure_or_adapter	2	PM05	C13-F11	PM05	C13-F12	C11-F04				22	0	0
+C13-F12	C13	ValidateOutboundCombination(outbound)	pure_or_adapter	2	PM05	C13-F12	PM05		C13-F05;C13-F06;C13-F07;C13-F08;C13-F09;C13-F10;C13-F11				53	0	0
+C14-F01	C14	CreateTransport(kind)	service	3	PM06	C14-F01	PM06				pm/PM06/workers/c14-f01-create-transport-299.md	300;301;302	25	3	3
+C14-F02	C14	UpdateTransport(config, patch)	service	3	PM06	C14-F02	PM06				pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md;pm/PM06/workers/c14-f01-create-transport-299.md	303	11	1	0
+C14-F03	C14	ValidateTransport(kind, config)	pure_or_adapter	2	PM06	C14-F03	PM06		C14-F04;C14-F05;C14-F06;C14-F07;C14-F08		pm/PM06/workers/c14-f01-create-transport-299.md		44	0	0
+C14-F04	C14	RenderRawSettings(config)	pure_or_adapter	2	PM06	C14-F04	PM06	C14-F03	C17-F02;C17-F03		pm/PM06/workers/c14-f01-create-transport-299.md		34	0	0
+C14-F05	C14	RenderXHTTPSettings(config, side)	pure_or_adapter	4	PM06	C14-F05	PM06	C14-F03	C17-F02;C17-F03				32	0	0
+C14-F06	C14	RenderWebSocketSettings(config)	pure_or_adapter	2	PM06	C14-F06	PM06	C14-F03	C17-F02;C17-F03				32	0	0
+C14-F07	C14	RenderGRPCSettings(config)	pure_or_adapter	2	PM06	C14-F07	PM06	C14-F03	C17-F02;C17-F03				32	0	0
+C14-F08	C14	RenderHysteriaSettings(config, side)	pure_or_adapter	2	PM06	C14-F08	PM06	C14-F03	C17-F02;C17-F03				32	0	0
+C14-F09	C14	TransportCapabilities(kind, xrayVersion)	service	3	PM06	C14-F09	PM06				pm/PM06/workers/c14-f01-create-transport-299.md		11	0	0
+C15-F01	C15	CreateSecurity(kind)	service	3	PM06	C15-F01	PM06				pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md;pm/PM06/workers/c15-f06-generate-reality-short-id-305.md	304	13	1	0
+C15-F02	C15	ValidateSecurity(config, protocol, transport, side)	pure_or_adapter	2	PM06	C15-F02	PM06		C15-F03;C15-F04				23	0	0
+C15-F03	C15	RenderTLSSettings(config, side)	pure_or_adapter	2	PM06	C15-F03	PM06	C15-F02	C17-F02;C17-F03				34	0	0
+C15-F04	C15	RenderRealitySettings(config, side)	pure_or_adapter	2	PM06	C15-F04	PM06	C15-F02	C17-F02;C17-F03				34	0	0
+C15-F05	C15	GenerateRealityKeyPair(nodeID)	service	3	PM06	C15-F05	PM06						11	0	0
+C15-F06	C15	GenerateRealityShortID()	service	3	PM06	C15-F06	PM06				pm/PM06/workers/c15-f06-generate-reality-short-id-305.md	306;307	11	2	3
+C15-F07	C15	BindCertificate(securityID, certProfileID)	service	3	PM06	C15-F07	PM06						11	0	0
+C15-F08	C15	RenderVLESSEncryption(protocolConfig, side)	pure_or_adapter	2	PM06	C15-F08	PM06		C17-F02;C17-F03				31	0	0
+C16-F01	C16	NormalizeSockopt(config)	pure_or_adapter	2	PM06	C16-F01	PM06		C16-F03				17	0	0
+C16-F02	C16	ValidateSockopt(config)	pure_or_adapter	2	PM06	C16-F02	PM06		C16-F03				17	0	0
+C16-F03	C16	RenderSockopt(config)	pure_or_adapter	2	PM06	C16-F03	PM06	C16-F01;C16-F02	C17-F02;C17-F03				39	0	0
+C16-F04	C16	NormalizeHappyEyeballs(config)	pure_or_adapter	2	PM06	C16-F04	PM06						12	0	0
+C16-F05	C16	ValidateFinalMask(config, transport)	pure_or_adapter	2	PM06	C16-F05	PM06		C16-F06				17	0	0
+C16-F06	C16	RenderFinalMask(config)	pure_or_adapter	4	PM06	C16-F06	PM06	C16-F05	C17-F02;C17-F03				34	0	0
+C16-F07	C16	ValidateXMUX(config)	pure_or_adapter	2	PM06	C16-F07	PM06		C16-F08				17	0	0
+C16-F08	C16	RenderXMUX(config)	pure_or_adapter	2	PM06	C16-F08	PM06	C16-F07	C17-F02;C17-F03				32	0	0
+C16-F09	C16	RenderMux(config)	pure_or_adapter	2	PM06	C16-F09	PM06		C17-F02;C17-F03				29	0	0
+C16-F10	C16	CapabilityForAdvancedField(field, version)	service	3	PM06	C16-F10	PM06						11	0	0
+C17-F01	C17	CompileNode(ir, targetVersion)	orchestrator	5	PM06	C17-F01	PM06	C17-F02;C17-F03;C17-F04;C17-F05;C17-F06;C17-F07;C17-F08;C17-F10	C10-F06				66	0	0
+C17-F02	C17	CompileInbounds(ir)	service	4	PM06	C17-F02	PM06	C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09	C17-F01				123	0	0
+C17-F03	C17	CompileOutbounds(ir)	service	4	PM06	C17-F03	PM06	C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09	C17-F01				111	0	0
+C17-F04	C17	CompileMinimalRouting(ir)	service	4	PM06	C17-F04	PM06		C17-F01				18	0	0
+C17-F05	C17	CompilePolicyStats(ir)	service	4	PM06	C17-F05	PM06		C17-F01				17	0	0
+C17-F06	C17	CompileLocalAPI(ir)	service	4	PM06	C17-F06	PM06		C17-F01				17	0	0
+C17-F07	C17	ApplyRawPatch(config, patch)	service	3	PM06	C17-F07	PM06		C17-F01				17	0	0
+C17-F08	C17	RenderCanonicalJSON(config)	pure_or_adapter	2	PM06	C17-F08	PM06		C17-F01;C17-F09				25	0	0
+C17-F09	C17	BuildDeploymentBundle(revision, compiled)	pure_or_adapter	8	PM06	C17-F09	PM06	C17-F08	C19-F01				27	0	0
+C17-F10	C17	BuildCompileTrace(ir, config)	pure_or_adapter	4	PM06	C17-F10	PM06		C10-F06;C17-F01				27	0	0
+C18-F01	C18	ListConfiguredXrayVersions()	service	3	PM07	C18-F01	PM07						13	0	0
+C18-F02	C18	FetchOfficialVersionList()	service	3	PM07	C18-F02	PM07						13	0	0
+C18-F03	C18	CreateSlotPlan(nodeID, slot, version)	service	3	PM07	C18-F03	PM07						13	0	0
+C18-F04	C18	InstallVersion(nodeID, slot, version)	service	3	PM07	C18-F04	PM07	C05-F05	C02-F34	C05-F05			29	0	0
+C18-F05	C18	StageRevisionToSlot(nodeID, slot, revisionID)	service	3	PM07	C18-F05	PM07	C19-F04	C02-F35				29	0	0
+C18-F06	C18	SwitchActiveSlot(nodeID, targetSlot)	service	8	PM07	C18-F06	PM07	C05-F05	C02-F36	C05-F05			30	0	0
+C18-F07	C18	GetSlotState(nodeID)	service	3	PM07	C18-F07	PM07	C05-F04	C02-F33	C05-F04			29	0	0
+C18-F08	C18	DeleteUnusedVersion(nodeID, version)	service	3	PM07	C18-F08	PM07	C05-F04		C05-F04			18	0	0
+C19-F01	C19	PrepareDeployment(nodeID, draftID, slot)	service	3	PM07	C19-F01	PM07	C10-F05;C10-F06;C10-F08;C17-F09;C23-F09	C19-F04	C10-F05;C10-F06;C10-F08;C17-F09;C23-F09	pm/PM07/workers/bundle-contract.md		59	0	0
+C19-F02	C19	UploadDeployment(plan)	service	8	PM07	C19-F02	PM07	C05-F06	C19-F04	C05-F06			25	0	0
+C19-F03	C19	ApplyDeployment(plan)	orchestrator	5	PM07	C19-F03	PM07	C05-F05	C19-F04	C05-F05	pm/PM07/workers/bundle-contract.md		26	0	0
+C19-F04	C19	PushNodeConfig(nodeID, options)	orchestrator	8	PM07	C19-F04	PM07	C19-F01;C19-F02;C19-F03;C19-F06	C02-F22;C18-F05;C19-F05;C19-F08;C20-F13				74	0	0
+C19-F05	C19	PushComponent(nodeID, componentPatch)	service	3	PM07	C19-F05	PM07	C10-F02;C19-F04		C10-F02			23	0	0
+C19-F06	C19	FinalizeDeployment(result)	service	3	PM07	C19-F06	PM07	C01-F26	C19-F04	C01-F26	pm/PM07/workers/bundle-contract.md		27	0	0
+C19-F07	C19	GetDeploymentDiff(nodeID, revisionID)	service	3	PM07	C19-F07	PM07						11	0	0
+C19-F08	C19	RollbackToRevision(nodeID, revisionID, slot)	service	3	PM07	C19-F08	PM07	C01-F24;C19-F04	C02-F24	C01-F24			34	0	0
+C20-F01	C20	CreateRelayLink(input)	service	3	PM11	C20-F01	PM11	C01-F45;C20-F02;C20-F03;C20-F04;C20-F05;C20-F06;C20-F09;C20-F10	C02-F42				65	0	0
+C20-F02	C20	BuildRelayPreset(mode)	pure_or_adapter	2	PM11	C20-F02	PM11		C20-F01				20	0	0
+C20-F03	C20	GenerateRelayServiceIdentity(mode)	service	3	PM11	C20-F03	PM11	C09-F01	C20-F01	C09-F01			25	0	0
+C20-F04	C20	ConfigureLandingInbound(link)	service	3	PM11	C20-F04	PM11	C10-F02;C12-F01	C20-F01	C10-F02;C12-F01			34	0	0
+C20-F05	C20	ConfigureSourceOutbound(link)	service	3	PM11	C20-F05	PM11	C10-F02;C13-F01	C20-F01	C10-F02;C13-F01			34	0	0
+C20-F06	C20	BindSourceInbounds(link, ids)	service	3	PM11	C20-F06	PM11	C12-F06	C20-F01	C12-F06			25	0	0
+C20-F07	C20	UpdateRelayLink(id, patch)	service	3	PM11	C20-F07	PM11	C01-F47;C10-F02	C02-F43	C10-F02			38	0	0
+C20-F08	C20	DeleteRelayLink(id)	service	3	PM11	C20-F08	PM11	C01-F49;C10-F02	C02-F44	C10-F02			38	0	0
+C20-F09	C20	ValidateRelayEncryption(link)	pure_or_adapter	2	PM11	C20-F09	PM11		C20-F01				20	0	0
+C20-F10	C20	PreviewRelayDeployOrder(link)	pure_or_adapter	2	PM11	C20-F10	PM11		C20-F01;C20-F13				24	0	0
+C20-F11	C20	ListRelayLinks(filter)	service	3	PM11	C20-F11	PM11	C01-F48	C02-F41				29	0	0
+C20-F12	C20	GetRelayLink(relayID)	service	3	PM11	C20-F12	PM11	C01-F46	C20-F13				24	0	0
+C20-F13	C20	DeployRelayLink(relayID)	orchestrator	5	PM11	C20-F13	PM11	C19-F04;C20-F10;C20-F12	C02-F45	C19-F04			39	0	0
+C21-F01	C21	CreateCloudflareProvider(input)	service	3	PM12	C21-F01	PM12	C01-F50	C02-F66				29	0	0
+C21-F02	C21	CreateHostname(input)	service	3	PM12	C21-F02	PM12	C01-F52	C02-F68				27	0	0
+C21-F03	C21	UpsertDNSRecord(hostnameID)	service	3	PM12	C21-F03	PM12	C05-F05		C05-F05			18	0	0
+C21-F04	C21	SetCloudflareProxy(hostnameID, proxied)	service	3	PM12	C21-F04	PM12	C01-F53;C05-F05		C05-F05			27	0	0
+C21-F05	C21	CreateCertificateProfile(input)	service	3	PM12	C21-F05	PM12	C01-F55	C02-F70				28	0	0
+C21-F06	C21	PushCertificatePolicy(nodeID, profileID)	service	3	PM12	C21-F06	PM12	C05-F05;C05-F06		C05-F05;C05-F06			28	0	0
+C21-F07	C21	IssueCertificateNow(nodeID, profileID)	service	3	PM12	C21-F07	PM12	C05-F05;C06-F01	C02-F46	C05-F05;C06-F01			38	0	0
+C21-F08	C21	RenewCertificateNow(nodeID, profileID)	service	3	PM12	C21-F08	PM12	C05-F05	C02-F47	C05-F05			29	0	0
+C21-F09	C21	GetCertificateStatus(nodeID)	service	3	PM12	C21-F09	PM12	C05-F04	C02-F48	C05-F04			27	0	0
+C21-F10	C21	BindHostnameToInbound(nodeID, inboundID, hostnameID)	service	3	PM12	C21-F10	PM12	C10-F02		C10-F02			18	0	0
+C21-F11	C21	BuildCFXHTTPPreset(input)	pure_or_adapter	2	PM12	C21-F11	PM12	C12-F01		C12-F01			18	0	0
+C21-F12	C21	ListCloudflareProviders()	service	3	PM12	C21-F12	PM12	C01-F51	C02-F65				29	0	0
+C21-F13	C21	ListHostnames(filter)	service	3	PM12	C21-F13	PM12	C01-F54	C02-F67				29	0	0
+C21-F14	C21	ListCertificateProfiles(filter)	service	3	PM12	C21-F14	PM12	C01-F56	C02-F69				25	0	0
+C22-F01	C22	ScheduleNodePolling(ctx)	service	3	PM09	C22-F01	PM09	C01-F10;C22-F02	C00-F05	C01-F10	pm/PM00/workers/c00-f04-build-controller-172.md;pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md;pm/PM02/workers/c01-f10-node-repo-list-178.md	177	81	1	0
+C22-F02	C22	PollNode(nodeID)	service	3	PM09	C22-F02	PM09	C05-F04;C22-F03;C22-F04	C22-F01	C05-F04			66	0	0
+C22-F03	C22	ParseNodeSnapshot(raw)	pure_or_adapter	2	PM09	C22-F03	PM09		C03-F08;C22-F02				36	0	0
+C22-F04	C22	StoreNodeSnapshot(snapshot)	service	3	PM09	C22-F04	PM09	C01-F35	C03-F08;C22-F02				44	0	0
+C22-F05	C22	ComputeConnectionState(previous, current)	pure_or_adapter	2	PM09	C22-F05	PM09						12	0	0
+C22-F06	C22	GetSystemHistory(nodeID, range)	service	3	PM09	C22-F06	PM09	C01-F38					18	0	0
+C22-F07	C22	GetXrayHistory(nodeID, range)	service	3	PM09	C22-F07	PM09	C01-F38					18	0	0
+C22-F08	C22	TriggerManualProbe(nodeID)	service	3	PM09	C22-F08	PM09	C06-F01	C26-F08	C06-F01			28	0	0
+C23-F01	C23	SetNodeQuota(nodeID, quota, resetPolicy, mode)	service	3	PM10	C23-F01	PM10	C23-F09					19	0	0
+C23-F02	C23	SetInboundQuota(nodeID, inboundID, policy)	service	3	PM10	C23-F02	PM10	C23-F09					19	0	0
+C23-F03	C23	SetClientQuota(nodeID, clientID, policy)	service	3	PM10	C23-F03	PM10	C23-F09					26	0	0
+C23-F04	C23	GetNodeTraffic(nodeID)	service	3	PM10	C23-F04	PM10	C01-F36	C02-F37	C01-F36			29	0	0
+C23-F05	C23	GetClientTrafficAcrossNodes(clientID)	service	3	PM10	C23-F05	PM10	C01-F36	C02-F40	C01-F36			29	0	0
+C23-F06	C23	ResetNodeTraffic(nodeID)	service	3	PM10	C23-F06	PM10	C05-F05	C02-F38	C05-F05			30	0	0
+C23-F07	C23	ResetInboundTraffic(nodeID, inboundID)	service	3	PM10	C23-F07	PM10	C05-F05	C02-F39	C05-F05			29	0	0
+C23-F08	C23	ResetClientTraffic(nodeID, clientID)	service	3	PM10	C23-F08	PM10	C05-F05	C02-F32	C05-F05			31	0	0
+C23-F09	C23	BuildTrafficPolicyBundle(nodeID)	pure_or_adapter	2	PM10	C23-F09	PM10	C09-F08	C19-F01;C23-F01;C23-F02;C23-F03	C09-F08			27	0	0
+C23-F10	C23	ExplainUnavailable(nodeID, clientID, inboundID)	pure_or_adapter	2	PM10	C23-F10	PM10	C01-F36		C01-F36			18	0	0
+C24-F01	C24	BuildClientEndpoints(clientID, selection)	pure_or_adapter	2	PM15	C24-F01	PM15	C09-F07	C24-F02;C24-F03;C24-F04;C24-F05;C24-F06;C24-F07;C24-F08	C09-F07			62	0	0
+C24-F02	C24	BuildVLESSShareLink(endpoint, client)	pure_or_adapter	2	PM15	C24-F02	PM15	C24-F01					14	0	0
+C24-F03	C24	BuildHysteria2ShareLink(endpoint, client)	pure_or_adapter	2	PM15	C24-F03	PM15	C24-F01					14	0	0
+C24-F04	C24	ExportRawLinks(clientID, selection)	service	3	PM15	C24-F04	PM15	C24-F01	C24-F09				20	0	0
+C24-F05	C24	ExportBase64(clientID, selection)	service	3	PM15	C24-F05	PM15	C24-F01	C24-F09				20	0	0
+C24-F06	C24	ExportXrayClientJSON(clientID, selection)	service	3	PM15	C24-F06	PM15	C24-F01	C24-F09				21	0	0
+C24-F07	C24	ExportAllClients(selection)	service	3	PM15	C24-F07	PM15	C24-F01					14	0	0
+C24-F08	C24	PreviewExport(selection)	pure_or_adapter	2	PM15	C24-F08	PM15	C24-F01	C24-F09				20	0	0
+C24-F09	C24	ExportStaticSubscription(selection, format)	orchestrator	5	PM15	C24-F09	PM15	C24-F04;C24-F05;C24-F06;C24-F08	C02-F55				40	0	0
+C25-F01	C25	GetSystemInfo(nodeID)	service	3	PM13	C25-F01	PM13	C05-F04		C05-F04			20	0	0
+C25-F02	C25	RunAptUpdate(nodeID)	service	3	PM13	C25-F02	PM13	C05-F05		C05-F05			18	0	0
+C25-F03	C25	RunSystemUpgrade(nodeID, options)	service	3	PM13	C25-F03	PM13	C05-F05	C02-F49	C05-F05			29	0	0
+C25-F04	C25	ListAvailableKernels(nodeID)	service	3	PM13	C25-F04	PM13	C05-F04	C02-F50	C05-F04			30	0	0
+C25-F05	C25	InstallKernel(nodeID, package)	service	3	PM13	C25-F05	PM13	C05-F05	C02-F51	C05-F05			30	0	0
+C25-F06	C25	SetDefaultKernel(nodeID, kernel)	service	3	PM13	C25-F06	PM13	C05-F05		C05-F05			18	0	0
+C25-F07	C25	RebootNode(nodeID)	service	3	PM13	C25-F07	PM13	C05-F05	C02-F52	C05-F05			27	0	0
+C25-F08	C25	ApplyNetworkTuning(nodeID, preset)	service	3	PM13	C25-F08	PM13	C05-F05		C05-F05			16	0	0
+C25-F09	C25	RemoveProviderBloat(nodeID, selections)	service	3	PM13	C25-F09	PM13	C05-F05		C05-F05			16	0	0
+C25-F10	C25	RunCommandTemplate(nodeID, templateID, params)	service	3	PM13	C25-F10	PM13	C05-F05		C05-F05			16	0	0
+C25-F11	C25	RunCustomCommand(nodeID, command)	service	3	PM13	C25-F11	PM13	C05-F05	C02-F53	C05-F05			27	0	0
+C26-F01	C26	CreateDDPlan(nodeID, options)	orchestrator	8	PM14	C26-F01	PM14	C26-F02	C02-F54				26	0	0
+C26-F02	C26	CapturePreDDState(nodeID)	service	8	PM14	C26-F02	PM14	C27-F03	C26-F01				27	0	0
+C26-F03	C26	UploadOrInvokeDDScript(plan)	service	8	PM14	C26-F03	PM14	C05-F05		C05-F05			19	0	0
+C26-F04	C26	MarkDDRebooting(taskID)	service	8	PM14	C26-F04	PM14						11	0	0
+C26-F05	C26	PollSSHAfterDD(nodeID, expected)	service	8	PM14	C26-F05	PM14	C05-F10		C05-F10			19	0	0
+C26-F06	C26	RebootstrapAfterDD(nodeID, restore)	service	8	PM14	C26-F06	PM14	C07-F09		C07-F09			19	0	0
+C26-F07	C26	RestoreNodeState(nodeID, restore)	service	3	PM14	C26-F07	PM14	C27-F04					19	0	0
+C26-F08	C26	FinalizeDD(nodeID)	service	8	PM14	C26-F08	PM14	C22-F08		C22-F08			19	0	0
+C26-F09	C26	ResumeDDTask(taskID)	service	8	PM14	C26-F09	PM14	C01-F28		C01-F28			18	0	0
+C27-F01	C27	BackupController()	service	3	PM14	C27-F01	PM14	C01-F03		C01-F03			21	0	0
+C27-F02	C27	RestoreController(file)	service	8	PM14	C27-F02	PM14	C01-F04		C01-F04			18	0	0
+C27-F03	C27	BackupNode(nodeID)	service	3	PM14	C27-F03	PM14	C05-F04;C05-F07	C26-F02	C05-F04;C05-F07			40	0	0
+C27-F04	C27	RestoreNode(nodeID, package)	service	3	PM14	C27-F04	PM14	C05-F05;C05-F06	C26-F07	C05-F05;C05-F06			38	0	0
+C27-F05	C27	ExportNodeDraft(nodeID)	service	3	PM14	C27-F05	PM14	C10-F01		C10-F01			18	0	0
+C27-F06	C27	ImportNodeDraft(nodeID, file)	service	3	PM14	C27-F06	PM14	C10-F03		C10-F03			18	0	0
+C28-F01	C28	GetDashboardSummary()	service	3	PM09	C28-F01	PM09	C03-F05;C06-F09	C02-F58	C03-F05;C06-F09			38	0	0
+C28-F02	C28	GetNodeCards()	service	3	PM09	C28-F02	PM09	C03-F05		C03-F05			19	0	0
+C28-F03	C28	GetTrafficOverview(range)	service	3	PM09	C28-F03	PM09	C01-F38					18	0	0
+C28-F04	C28	GetRecentTasks(limit)	service	3	PM09	C28-F04	PM09	C06-F09		C06-F09			18	0	0
+C28-F05	C28	GetExpiringItems(days)	service	3	PM09	C28-F05	PM09						11	0	0
+C29-F01	C29	DashboardPage()	ui	2	PM16	C29-F01	PM16				pm/PM16/workers/web-scaffold.md		13	0	0
+C29-F02	C29	NodesPage()	ui	2	PM16	C29-F02	PM16						11	0	0
+C29-F03	C29	NodeOverviewTab(nodeID)	ui	2	PM16	C29-F03	PM16						10	0	0
+C29-F04	C29	NodeXrayEditor(nodeID)	ui	2	PM16	C29-F04	PM16						11	0	0
+C29-F05	C29	InboundEditor()	ui	2	PM16	C29-F05	PM16						9	0	0
+C29-F06	C29	OutboundEditor()	ui	2	PM16	C29-F06	PM16						9	0	0
+C29-F07	C29	AdvancedStreamEditor()	ui	2	PM16	C29-F07	PM16						9	0	0
+C29-F08	C29	ClientsPage()	ui	2	PM16	C29-F08	PM16						9	0	0
+C29-F09	C29	TemplatesPage()	ui	2	PM16	C29-F09	PM16						9	0	0
+C29-F10	C29	DeploymentsPage()	ui	2	PM16	C29-F10	PM16						9	0	0
+C29-F11	C29	StatisticsPage()	ui	2	PM16	C29-F11	PM16						9	0	0
+C29-F12	C29	CertificatesPage()	ui	2	PM16	C29-F12	PM16						9	0	0
+C29-F13	C29	SystemPage(nodeID)	ui	2	PM16	C29-F13	PM16						9	0	0
+C29-F14	C29	DDPage(nodeID)	ui	8	PM16	C29-F14	PM16						9	0	0
+C29-F15	C29	SubscriptionExportDialog()	ui	2	PM16	C29-F15	PM16						9	0	0
+C29-F16	C29	RawConfigDebugPanel()	ui	2	PM16	C29-F16	PM16						9	0	0
+N00-F01	N00	InitNode(config)	service	3	PM01	N00-F01	PM01	N03-F01;N03-F02;N03-F04;N03-F05			pm/PM01/workers/n00-f01-init-node-contract.md;pm/PM01/workers/n03-f05-set-meta.md;pm/PM01/workers/node-install-foundation.md	68;70	71	3	3
+N00-F02	N00	InstallAgent(binary)	service	3	PM01	N00-F02	PM01				pm/PM01/workers/n00-f01-init-node-contract.md;pm/PM01/workers/node-install-foundation.md		26	0	0
+N00-F03	N00	InstallSystemdUnits(templates)	service	3	PM01	N00-F03	PM01				pm/PM01/workers/node-install-foundation.md		18	0	0
+N00-F04	N00	CreateNodeDirectories()	service	3	PM01	N00-F04	PM01				pm/PM01/workers/node-install-foundation.md		25	0	0
+N00-F05	N00	DetectNodeEnvironment()	service	3	PM01	N00-F05	PM01				pm/PM01/workers/node-install-foundation.md		24	0	0
+N00-F06	N00	UpgradeNodePackage(binary)	service	3	PM01	N00-F06	PM01				pm/PM01/workers/node-install-foundation.md		22	0	0
+N01-F01	N01	RunAgent(ctx, cfg)	orchestrator	5	PM01	N01-F01	PM01	N01-F02;N01-F03;N02-F01;N03-F01;N03-F02					46	0	0
+N01-F02	N01	LoadAgentConfig()	service	3	PM01	N01-F02	PM01		N01-F01				19	0	0
+N01-F03	N01	StartSchedulers(ctx)	service	3	PM01	N01-F03	PM01	N05-F01;N06-F01;N09-F04;N12-F06	N01-F01	N05-F01;N06-F01;N09-F04;N12-F06			52	0	0
+N01-F04	N01	AgentHealth()	service	3	PM01	N01-F04	PM01	N03-F01					19	0	0
+N01-F05	N01	ReloadAgentConfig()	service	3	PM01	N01-F05	PM01						11	0	0
+N01-F06	N01	ShutdownAgent(ctx)	service	3	PM01	N01-F06	PM01	N05-F01		N05-F01			18	0	0
+N02-F01	N02	ListenUnixSocket(path)	service	3	PM01	N02-F01	PM13		N01-F01				21	0	0
+N02-F02	N02	RegisterCommand(name, handler)	service	3	PM01	N02-F02	PM13						11	0	0
+N02-F03	N02	HandleCommand(conn)	service	3	PM01	N02-F03	PM13	N02-F04;N02-F05;N02-F06;N02-F07;N02-F08;N02-F09;N02-F10;N02-F11;N02-F12;N02-F13;N02-F14;N02-F15;N02-F16;N02-F17;N02-F18;N02-F19;N02-F20;N02-F21;N02-F22;N02-F23		N02-F08;N02-F09;N02-F10;N02-F11;N02-F12;N02-F13;N02-F14;N02-F15;N02-F16;N02-F17;N02-F18;N02-F19;N02-F20;N02-F21;N02-F22;N02-F23			111	0	0
+N02-F04	N02	ValidateCommandVersion(req)	pure_or_adapter	2	PM01	N02-F04	PM13		N02-F03				18	0	0
+N02-F05	N02	StreamCommandLogs(req, writer)	service	3	PM01	N02-F05	PM13		N02-F03				19	0	0
+N02-F06	N02	RecoverCommandPanic(handler)	service	3	PM01	N02-F06	PM13		N02-F03				18	0	0
+N02-F07	N02	HandleAgentHealth(req)	transport	3	PM01	N02-F07	PM13		N02-F03				16	0	0
+N02-F08	N02	HandleSnapshot(req)	transport	3	PM09	N02-F08	PM13	N10-F07	N02-F03				31	0	0
+N02-F09	N02	HandleDeployApply(req)	transport	3	PM08	N02-F09	PM13	N08-F01;N08-F02;N08-F03;N08-F04;N08-F05;N08-F06;N08-F07;N08-F08	N02-F03		pm/PM08/workers/n08-f01-inspect-bundle.md		97	0	0
+N02-F10	N02	HandleSlotList(req)	transport	3	PM08	N02-F10	PM13	N07-F01	N02-F03				25	0	0
+N02-F11	N02	HandleSlotActivate(req)	transport	3	PM08	N02-F11	PM13	N07-F04	N02-F03				25	0	0
+N02-F12	N02	HandleTrafficReset(req)	transport	3	PM10	N02-F12	PM13	N05-F08	N02-F03				25	0	0
+N02-F13	N02	HandleCertificateIssue(req)	transport	3	PM12	N02-F13	PM13	N09-F03	N02-F03				25	0	0
+N02-F14	N02	HandleCertificateRenew(req)	transport	3	PM12	N02-F14	PM13	N09-F04	N02-F03				25	0	0
+N02-F15	N02	HandleKernelList(req)	transport	3	PM13	N02-F15	PM13	N11-F03	N02-F03				25	0	0
+N02-F16	N02	HandleKernelInstall(req)	transport	3	PM13	N02-F16	PM13	N11-F04	N02-F03				25	0	0
+N02-F17	N02	HandleSystemUpgrade(req)	transport	3	PM13	N02-F17	PM13	N11-F02	N02-F03				25	0	0
+N02-F18	N02	HandleSystemReboot(req)	transport	3	PM13	N02-F18	PM13	N11-F08	N02-F03				25	0	0
+N02-F19	N02	HandleCustomCommand(req)	transport	3	PM13	N02-F19	PM13	N11-F09	N02-F03				25	0	0
+N02-F20	N02	HandleStateExport(req)	transport	3	PM09	N02-F20	PM13	N12-F04	N02-F03				25	0	0
+N02-F21	N02	HandleStateImport(req)	transport	3	PM09	N02-F21	PM13	N12-F05	N02-F03				25	0	0
+N02-F22	N02	HandleEventList(req)	transport	3	PM09	N02-F22	PM13	N12-F02	N02-F03				25	0	0
+N02-F23	N02	HandleEventAck(req)	transport	3	PM09	N02-F23	PM13	N12-F03	N02-F03				25	0	0
+N03-F01	N03	OpenStateDB(path)	repository	2	PM01	N03-F01	PM10		N00-F01;N01-F01;N01-F04		pm/PM01/workers/n00-f01-init-node-contract.md;pm/PM01/workers/n03-f01-open-state-db.md;pm/PM01/workers/n03-f01-root-portable-test.md	54;56;62	59	3	1
+N03-F02	N03	MigrateStateDB(db)	repository	2	PM01	N03-F02	PM10		N00-F01;N01-F01		pm/PM01/workers/n03-f01-open-state-db.md;pm/PM01/workers/n03-f02-migrate-state-db.md	58	36	1	0
+N03-F03	N03	WithStateTx(fn)	repository	2	PM01	N03-F03	PM10		N08-F04		pm/PM01/workers/n00-f01-init-node-contract.md;pm/PM01/workers/n03-f01-root-portable-test.md;pm/PM01/workers/n03-f02-migrate-state-db.md;pm/PM01/workers/n03-f04-get-meta.md;pm/PM01/workers/n03-f05-set-meta.md		43	0	0
+N03-F04	N03	GetMeta(key)	repository	2	PM01	N03-F04	PM10		N00-F01;N08-F02;N09-F07		pm/PM01/workers/n03-f02-migrate-state-db.md;pm/PM01/workers/n03-f04-get-meta.md	60	44	1	0
+N03-F05	N03	SetMeta(key, value)	repository	2	PM01	N03-F05	PM10		N00-F01;N09-F05		pm/PM01/workers/n00-f01-init-node-contract.md;pm/PM01/workers/n03-f02-migrate-state-db.md;pm/PM01/workers/n03-f05-set-meta.md	65;67	48	3	3
+N03-F06	N03	SlotRepo.GetPair()	repository	2	PM08	N03-F06	PM10		N07-F01				30	0	0
+N03-F07	N03	SlotRepo.Get(slot)	repository	2	PM08	N03-F07	PM10		N07-F07				23	0	0
+N03-F08	N03	SlotRepo.Upsert(slotState)	repository	2	PM08	N03-F08	PM10		N07-F02;N07-F03;N07-F08				41	0	0
+N03-F09	N03	SlotRepo.SetActive(target, previous)	repository	2	PM08	N03-F09	PM10		N07-F04				21	0	0
+N03-F10	N03	CounterRepo.Get(scope)	repository	2	PM10	N03-F10	PM10						14	0	0
+N03-F11	N03	CounterRepo.Upsert(counter)	repository	2	PM10	N03-F11	PM10						11	0	0
+N03-F12	N03	CounterRepo.AddDelta(scope, delta)	repository	8	PM10	N03-F12	PM10		N05-F04				21	0	0
+N03-F13	N03	CounterRepo.List(filter)	repository	2	PM10	N03-F13	PM10		N05-F06;N05-F07				31	0	0
+N03-F14	N03	CounterRepo.ResetCycle(scope, epoch)	repository	2	PM10	N03-F14	PM10		N05-F08;N06-F11				31	0	0
+N03-F15	N03	EnforcementRepo.Get(scope)	repository	2	PM10	N03-F15	PM10						11	0	0
+N03-F16	N03	EnforcementRepo.Upsert(state)	repository	2	PM10	N03-F16	PM10		N06-F05				21	0	0
+N03-F17	N03	EnforcementRepo.List()	repository	2	PM10	N03-F17	PM10						11	0	0
+N03-F18	N03	EventRepo.Append(event)	repository	2	PM09	N03-F18	PM10		N12-F01				24	0	0
+N03-F19	N03	EventRepo.List(after, limit)	repository	2	PM09	N03-F19	PM10		N12-F02;N12-F06				31	0	0
+N03-F20	N03	EventRepo.Ack(sequence)	repository	2	PM09	N03-F20	PM10		N12-F03				21	0	0
+N03-F21	N03	ExportState()	repository	2	PM09	N03-F21	PM10		N12-F04				21	0	0
+N03-F22	N03	ImportState(package)	repository	2	PM09	N03-F22	PM10		N12-F05				21	0	0
+N04-F01	N04	TestConfig(binary, configPath)	service	3	PM08	N04-F01	PM08		N04-F09;N07-F03		pm/PM08/workers/N04-F01-test-config.md	43	35	1	2
+N04-F02	N04	StartSlot(slot)	service	3	PM08	N04-F02	PM08	N04-F05	N07-F04				26	0	0
+N04-F03	N04	StopActive()	service	3	PM08	N04-F03	PM08		N07-F04				22	0	0
+N04-F04	N04	RestartActive()	service	3	PM08	N04-F04	PM08	N04-F05	N04-F09;N09-F06				30	0	0
+N04-F05	N04	GetRuntimeStatus()	service	3	PM08	N04-F05	PM08		N04-F02;N04-F04;N07-F04;N07-F08;N10-F02				57	0	0
+N04-F06	N04	QueryStats(pattern, reset)	service	3	PM08	N04-F06	PM08		N05-F01				22	0	0
+N04-F07	N04	AddVLESSUser(inboundTag, user)	service	8	PM08	N04-F07	PM08		N06-F07				21	0	0
+N04-F08	N04	RemoveVLESSUser(inboundTag, email)	service	3	PM08	N04-F08	PM08		N06-F06				21	0	0
+N04-F09	N04	ReplaceHysteriaUsers(config)	service	3	PM08	N04-F09	PM08	N04-F01;N04-F04	N06-F08		pm/PM08/workers/N04-F01-test-config.md		31	0	0
+N04-F10	N04	GetXrayBootID()	service	3	PM08	N04-F10	PM08		N05-F01				21	0	0
+N04-F11	N04	ReadRecentLogs(lines)	service	3	PM08	N04-F11	PM08						11	0	0
+N05-F01	N05	CollectTrafficOnce()	orchestrator	5	PM10	N05-F01	PM10	N04-F06;N04-F10;N05-F02;N05-F03;N05-F04;N05-F05	N01-F03;N01-F06	N04-F06;N04-F10			68	0	0
+N05-F02	N05	ParseXrayStatName(name)	pure_or_adapter	2	PM10	N05-F02	PM10		N05-F01				20	0	0
+N05-F03	N05	ComputeDelta(lastRaw, currentRaw, bootChanged)	pure_or_adapter	2	PM10	N05-F03	PM10		N05-F01				20	0	0
+N05-F04	N05	ApplyCounterDelta(scope, delta)	service	3	PM10	N05-F04	PM10	N03-F12	N05-F01				25	0	0
+N05-F05	N05	ComputeNodeUsage(mode, deltas)	pure_or_adapter	2	PM10	N05-F05	PM10		N05-F01				17	0	0
+N05-F06	N05	AggregateClientUsage(clientID)	service	3	PM10	N05-F06	PM10	N03-F13					18	0	0
+N05-F07	N05	SnapshotTraffic()	service	3	PM10	N05-F07	PM10	N03-F13	N10-F04				28	0	0
+N05-F08	N05	ResetScope(scopeType, scopeID)	service	3	PM10	N05-F08	PM10	N03-F14	N02-F12				30	0	0
+N06-F01	N06	EvaluateAllPolicies(now)	orchestrator	5	PM10	N06-F01	PM10	N06-F02;N06-F03;N06-F04;N06-F05	N01-F03				40	0	0
+N06-F02	N06	EvaluateNodePolicy(policy, usage)	service	3	PM10	N06-F02	PM10		N06-F01				17	0	0
+N06-F03	N06	EvaluateInboundPolicy(policy, usage, parent)	service	3	PM10	N06-F03	PM10		N06-F01				17	0	0
+N06-F04	N06	EvaluateClientPolicy(binding, usage, parents, now)	service	3	PM10	N06-F04	PM10		N06-F01				17	0	0
+N06-F05	N06	ApplyEnforcementPlan(plan)	service	4	PM10	N06-F05	PM10	N03-F16;N06-F06;N06-F07;N06-F08;N06-F09;N06-F10	N06-F01				50	0	0
+N06-F06	N06	DisableVLESSClient(binding)	service	3	PM10	N06-F06	PM10	N04-F08	N06-F05	N04-F08			25	0	0
+N06-F07	N06	EnableVLESSClient(binding)	service	3	PM10	N06-F07	PM10	N04-F07	N06-F05	N04-F07			24	0	0
+N06-F08	N06	ApplyHysteriaClientChanges(changes)	service	3	PM10	N06-F08	PM10	N04-F09	N06-F05	N04-F09			25	0	0
+N06-F09	N06	DisableInbound(inboundID)	service	3	PM10	N06-F09	PM10		N06-F05				17	0	0
+N06-F10	N06	DisableNodeTraffic()	service	3	PM10	N06-F10	PM10		N06-F05				17	0	0
+N06-F11	N06	ProcessScheduledResets(now)	service	3	PM10	N06-F11	PM10	N03-F14					19	0	0
+N07-F01	N07	GetSlots()	service	3	PM08	N07-F01	PM08	N03-F06	N02-F10;N10-F03				39	0	0
+N07-F02	N07	InstallCore(slot, version, source)	service	3	PM08	N07-F02	PM08	N03-F08					18	0	0
+N07-F03	N07	StageConfig(slot, revision, config)	service	4	PM08	N07-F03	PM08	N03-F08;N04-F01	N08-F05		pm/PM08/workers/N04-F01-test-config.md		40	0	0
+N07-F04	N07	ActivateSlot(target)	orchestrator	5	PM08	N07-F04	PM08	N03-F09;N04-F02;N04-F03;N04-F05	N02-F11;N07-F06;N08-F06				73	0	0
+N07-F05	N07	MarkStandby(slot)	service	3	PM08	N07-F05	PM08						11	0	0
+N07-F06	N07	RollbackActive()	service	3	PM08	N07-F06	PM08	N07-F04					14	0	0
+N07-F07	N07	DeleteSlotContent(slot)	service	3	PM08	N07-F07	PM08	N03-F07					18	0	0
+N07-F08	N07	RepairSlotState()	service	3	PM08	N07-F08	PM08	N03-F08;N04-F05					27	0	0
+N08-F01	N08	InspectBundle(path)	service	3	PM08	N08-F01	PM08		N02-F09		pm/PM07/workers/bundle-contract.md;pm/PM08/workers/n08-f01-inspect-bundle.md	73	69	4	3
+N08-F02	N08	ValidateBundleTarget(manifest)	pure_or_adapter	2	PM08	N08-F02	PM08	N03-F04	N02-F09	N03-F04	pm/PM01/workers/n00-f01-init-node-contract.md;pm/PM07/workers/bundle-contract.md;pm/PM08/workers/n08-f01-inspect-bundle.md;pm/PM08/workers/n08-f02-validate-bundle-target.md	64	75	1	3
+N08-F03	N08	ExtractBundle(path, staging)	service	3	PM08	N08-F03	PM08		N02-F09		pm/PM07/workers/bundle-contract.md;pm/PM08/workers/n08-f01-inspect-bundle.md		40	0	0
+N08-F04	N08	ApplyPolicyDocument(policy)	service	3	PM08	N08-F04	PM08	N03-F03	N02-F09	N03-F03	pm/PM07/workers/bundle-contract.md		34	0	0
+N08-F05	N08	StageBundleToSlot(manifest, config)	service	3	PM08	N08-F05	PM08	N07-F03	N02-F09		pm/PM07/workers/bundle-contract.md		33	0	0
+N08-F06	N08	SwitchIfRequested(manifest)	service	3	PM08	N08-F06	PM08	N07-F04	N02-F09		pm/PM07/workers/bundle-contract.md		31	0	0
+N08-F07	N08	RecordDeployment(result)	service	8	PM08	N08-F07	PM08		N02-F09		pm/PM07/workers/bundle-contract.md		20	0	0
+N08-F08	N08	CleanupInbox()	service	3	PM08	N08-F08	PM08		N02-F09				19	0	0
+N09-F01	N09	InstallACMEClient()	service	3	PM12	N09-F01	PM12		N09-F03				19	0	0
+N09-F02	N09	ApplyCertificatePolicy(policy)	service	3	PM12	N09-F02	PM12						14	0	0
+N09-F03	N09	IssueCertificate(profileID)	service	3	PM12	N09-F03	PM12	N09-F01;N09-F05;N09-F06	N02-F13;N09-F04				42	0	0
+N09-F04	N09	RenewDueCertificates(now)	service	3	PM12	N09-F04	PM12	N09-F03	N01-F03;N02-F14				36	0	0
+N09-F05	N09	InstallCertificateFiles(result)	service	3	PM12	N09-F05	PM12	N03-F05	N09-F03	N03-F05			27	0	0
+N09-F06	N09	ReloadXrayAfterRenew()	service	3	PM12	N09-F06	PM12	N04-F04	N09-F03	N04-F04			25	0	0
+N09-F07	N09	GetCertificateSnapshot()	service	3	PM12	N09-F07	PM12	N03-F04	N10-F05	N03-F04			28	0	0
+N10-F01	N10	CollectSystemMetrics()	service	3	PM09	N10-F01	PM09		N10-F06				19	0	0
+N10-F02	N10	CollectXrayMetrics()	service	3	PM09	N10-F02	PM09	N04-F05	N10-F06	N04-F05			24	0	0
+N10-F03	N10	CollectSlotSnapshot()	service	3	PM09	N10-F03	PM09	N07-F01	N10-F06	N07-F01			24	0	0
+N10-F04	N10	CollectTrafficSnapshot()	service	3	PM09	N10-F04	PM09	N05-F07	N10-F06	N05-F07			24	0	0
+N10-F05	N10	CollectCertificateSnapshot()	service	3	PM09	N10-F05	PM09	N09-F07	N10-F06	N09-F07			24	0	0
+N10-F06	N10	BuildNodeSnapshot()	pure_or_adapter	2	PM09	N10-F06	PM09	N10-F01;N10-F02;N10-F03;N10-F04;N10-F05	N10-F07				49	0	0
+N10-F07	N10	PrintSnapshotJSON()	service	3	PM09	N10-F07	PM09	N10-F06	N02-F08				32	0	0
+N11-F01	N11	AptUpdate()	service	3	PM13	N11-F01	PM13	N12-F01		N12-F01			20	0	0
+N11-F02	N11	SystemUpgrade(mode)	service	3	PM13	N11-F02	PM13	N12-F01	N02-F17	N12-F01			29	0	0
+N11-F03	N11	ListKernels()	service	3	PM13	N11-F03	PM13		N02-F15				26	0	0
+N11-F04	N11	InstallKernel(package)	service	3	PM13	N11-F04	PM13	N12-F01	N02-F16	N12-F01			30	0	0
+N11-F05	N11	SetDefaultKernel(version)	service	3	PM13	N11-F05	PM13	N12-F01		N12-F01			19	0	0
+N11-F06	N11	ApplyTuningPreset(preset)	service	3	PM13	N11-F06	PM13	N12-F01		N12-F01			18	0	0
+N11-F07	N11	RemoveSelectedServices(list)	service	3	PM13	N11-F07	PM13	N12-F01		N12-F01			18	0	0
+N11-F08	N11	Reboot()	service	3	PM13	N11-F08	PM13	N12-F01	N02-F18	N12-F01			28	0	0
+N11-F09	N11	RunCustomCommand(command)	service	3	PM13	N11-F09	PM13	N12-F01	N02-F19	N12-F01			27	0	0
+N12-F01	N12	AppendEvent(type, payload)	service	3	PM09	N12-F01	PM09	N03-F18	N11-F01;N11-F02;N11-F04;N11-F05;N11-F06;N11-F07;N11-F08;N11-F09				96	0	0
+N12-F02	N12	ListEvents(after, limit)	service	3	PM09	N12-F02	PM09	N03-F19	N02-F22				29	0	0
+N12-F03	N12	AckEvents(sequence)	service	3	PM09	N12-F03	PM09	N03-F20	N02-F23				29	0	0
+N12-F04	N12	ExportRuntimeState()	service	3	PM09	N12-F04	PM09	N03-F21	N02-F20				29	0	0
+N12-F05	N12	ImportRuntimeState(package)	service	3	PM09	N12-F05	PM09	N03-F22	N02-F21				29	0	0
+N12-F06	N12	CleanupOldEvents(policy)	service	3	PM09	N12-F06	PM09	N03-F19	N01-F03				28	0	0
