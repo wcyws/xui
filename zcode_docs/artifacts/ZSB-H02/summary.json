@@ -1,0 +1,86 @@
+{
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by site key or canonical key, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-H02",
+  "input_reconciliation": {
+    "zsb_f07": {
+      "declared_literal_count": 329,
+      "dropped_records": 0,
+      "literal_records": 329,
+      "records_keyed_as_sites": 329
+    },
+    "zsb_g01": {
+      "declaration_records": 836,
+      "note": "ZSB-G01 declarations not referenced by any literal are simply not construction sites; they are neither dropped from ZSB-G01 nor altered here",
+      "referenced_by_exact_identity": 217
+    }
+  },
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-F07/composite_literals.json",
+      "artifact_sha256": "dc9e99030e95125fad9721df3b4ed7d67ad70323decda4972bc467c5c33fa069",
+      "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "producer_generator": "zcode_docs/tools/ZSB-F07",
+      "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+      "task_id": "ZSB-F07"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+      "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+      "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "producer_generator": "zcode_docs/tools/ZSB-G01",
+      "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "task_id": "ZSB-G01"
+    }
+  ],
+  "join_reconciliation": {
+    "enclosing_callable_axis": {
+      "axis_total": 329,
+      "func_lit_not_a_named_declaration": 1,
+      "joined_exact_identity": 314,
+      "package_init_not_a_declaration": 14,
+      "unresolved_no_g01_record": 0
+    },
+    "guessed_joins": 0,
+    "identity_disagreements": 0,
+    "named_type_axis": {
+      "anonymous_no_type_identity": 35,
+      "axis_total": 329,
+      "external_no_module_declaration": 3,
+      "joined_exact_identity": 291,
+      "unresolved_no_g01_record": 0
+    }
+  },
+  "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+  "output_counts": {
+    "by_class": {
+      "anonymous_map": 11,
+      "anonymous_slice": 19,
+      "anonymous_struct": 5,
+      "named_external_struct": 3,
+      "named_xui_struct": 291
+    },
+    "by_enclosing_callable_join_status": {
+      "func_lit_not_a_named_declaration": 1,
+      "joined_exact_identity": 314,
+      "package_init_not_a_declaration": 14
+    },
+    "by_form": {
+      "empty": 141,
+      "keyed": 173,
+      "positional": 15
+    },
+    "by_named_type_join_status": {
+      "anonymous_no_type_identity": 35,
+      "external_no_module_declaration": 3,
+      "joined_exact_identity": 291
+    },
+    "construction_sites": 329,
+    "distinct_callable_declarations_referenced": 121,
+    "distinct_named_type_declarations_referenced": 96,
+    "unmatched_items_total": 53
+  },
+  "runtime": "python3 stdlib only (pure join; no Go compilation)",
+  "scope_note": "navigation data only: which named type and which enclosing callable declaration each composite literal constructs under exact identity; no ownership, contract, provider, consumer, correctness, coverage or architecture conclusion is drawn",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "task_id": "ZSB-H02"
+}
