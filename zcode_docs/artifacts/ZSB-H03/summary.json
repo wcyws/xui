@@ -1,0 +1,102 @@
+{
+  "input_reconciliation": {
+    "zsb_f08": {
+      "accounted_for": 338,
+      "attached_to_exact_zsb_g01_callable": 67,
+      "by_file_class": {
+        "external_test": 114,
+        "internal_test": 157,
+        "production": 67
+      },
+      "by_operation": {
+        "errors.As": 119,
+        "errors.Is": 154,
+        "errors.Join": 11,
+        "errors.Unwrap": 7,
+        "fmt.Errorf(non_w)": 35,
+        "fmt.Errorf(w)": 12
+      },
+      "dropped_records": 0,
+      "files": 153,
+      "observations": 338,
+      "production_without_exact_identity_counterpart": 0,
+      "test_scope_without_zsb_g01_callable": 271
+    },
+    "zsb_g01": {
+      "by_kind": {
+        "alias": 2,
+        "basic": 10,
+        "const": 219,
+        "func": 305,
+        "interface": 27,
+        "method": 117,
+        "signature": 7,
+        "struct": 117,
+        "var": 32
+      },
+      "callables": 422,
+      "callables_used_as_enclosing": 35,
+      "callables_without_error_site": 387,
+      "declarations": 836,
+      "dropped_records": 0,
+      "non_callable_declarations": 414,
+      "synthetic_init_callers": 6,
+      "synthetic_init_callers_used_as_enclosing": 0
+    }
+  },
+  "meta": {
+    "cross_base_verification": {
+      "consequence": "every ZSB-F08-recorded position resolves identically at 64499dfa7abd49c73d9ecd6303c161071d4614cb, so the cross-base join uses stable identities only",
+      "diff_files_between_bases": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "diff_touches_go_or_web_inputs": false,
+      "earlier_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "relationship": "ancestor of the ZSB-H03 read-only source base 64499dfa7abd49c73d9ecd6303c161071d4614cb (git merge-base --is-ancestor, verified by this gate before any join)"
+    },
+    "determinism": "byte-identical across fresh isolated runs; see error_sites.json meta.determinism",
+    "generator": "zcode_docs/tools/ZSB-H03",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F08/error_observations.json",
+        "artifact_sha256": "4e65f779bdf6efe3f99755187fc016ef6443c6b99a1457a9491badedffc0952a",
+        "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_generator": "zcode_docs/tools/ZSB-F08",
+        "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "task_id": "ZSB-F08"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+        "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+        "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_generator": "zcode_docs/tools/ZSB-G01",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "task_id": "ZSB-G01"
+      }
+    ],
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for ZSB-H03 source-checks (issue #527 frozen contract); all production and test .go files at this commit are byte-identical to the ZSB-F08 producer source base 147231777d3e84e2519df8f27f4166bd506cc8be (ancestor relationship and zero .go / web/ diff verified by this gate)",
+    "task_id": "ZSB-H03"
+  },
+  "output_counts": {
+    "distinct_enclosing_callables": 35,
+    "duplicate_site_keys": 0,
+    "error_sites_by_operation": {
+      "errors.As": 9,
+      "errors.Is": 30,
+      "errors.Join": 10,
+      "fmt.Errorf": 18
+    },
+    "error_sites_keyed": 67,
+    "unmatched_items_total": 271
+  },
+  "reconciliation": {
+    "attached_plus_unmatched": 338,
+    "balanced": true,
+    "observations_in": 338
+  }
+}
