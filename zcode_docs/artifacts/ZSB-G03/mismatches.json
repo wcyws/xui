@@ -1,0 +1,2529 @@
+{
+  "counts": {
+    "declared_count_disagreements": 0,
+    "f03_interfaces_array_set_difference": 1,
+    "f03_symbols_absent_from_f14": 49,
+    "f03_symbols_absent_from_f14_all_test_only": true,
+    "f14_types_absent_from_f03_symbols": 117,
+    "f14_types_absent_from_f03_symbols_by_kind": {
+      "alias": 2,
+      "basic": 8,
+      "signature": 7,
+      "struct": 100
+    },
+    "f14_types_absent_from_f03_symbols_with_zsb_c02_facts": 0,
+    "interface_side_resolution_set_difference": 1,
+    "pair_classification_disagreements": 0,
+    "pair_identity_differences": 0,
+    "sort_model": "all item lists sorted by identity tuple (package_path, name / interface identity, type identity, form)"
+  },
+  "declared_count_disagreements": {
+    "items": [],
+    "model": "declared counts that disagree between the two artifacts after recomputation; the full agreement matrix is in summary.json reconciliation",
+    "sort_model": "field name"
+  },
+  "f03_interfaces_array_set_difference": {
+    "items": [
+      {
+        "declaration_file": "internal/node/install/fakes_test.go",
+        "declaration_line": 145,
+        "evidence": "interface symbol present in the ZSB-F03 symbols array but absent from the ZSB-F03 production interfaces array (ZSB-F03 counts.test_only_interface_symbols=1)",
+        "kind": "interface",
+        "name": "testingT",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "symbol_key": "github.com/wcyws/xui/internal/node/install|testingT",
+        "test_only": true
+      }
+    ],
+    "model": "set difference of the ZSB-F03 interface symbol set against the ZSB-F03 production interfaces array (both facts inside one accepted artifact, made explicit because the array excludes the test-only interface identity)",
+    "sort_model": "(package_path, name)"
+  },
+  "f03_symbols_absent_from_f14": {
+    "items": [
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/app/controller_test.go",
+        "declaration_line": 356,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "buildControllerScheduler",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/app|buildControllerScheduler",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/app/controller_test.go",
+        "declaration_line": 347,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "buildControllerServer",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/app|buildControllerServer",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/credentials/create_test.go",
+        "declaration_line": 309,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingCreateEncoder",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|recordingCreateEncoder",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/credentials/update_test.go",
+        "declaration_line": 441,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingUpdateEncoder",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/credentials|recordingUpdateEncoder",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/credentials/delete_test.go",
+        "declaration_line": 245,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingCredentialDeleter",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/credentials_test|recordingCredentialDeleter",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/router_test.go",
+        "declaration_line": 205,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "routerCredentialCreator",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialCreator",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/router_test.go",
+        "declaration_line": 225,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "routerCredentialDeleter",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialDeleter",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/router_test.go",
+        "declaration_line": 196,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "routerCredentialListReader",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialListReader",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/router_test.go",
+        "declaration_line": 185,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "routerCredentialReader",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialReader",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/router_test.go",
+        "declaration_line": 214,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "routerCredentialUpdater",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerCredentialUpdater",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/router_test.go",
+        "declaration_line": 236,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "routerNodeCreator",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi|routerNodeCreator",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/common/response_test.go",
+        "declaration_line": 323,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "writeErrorResponseWriter",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/common|writeErrorResponseWriter",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+        "declaration_line": 858,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "brokenResponseWriter",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|brokenResponseWriter",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+        "declaration_line": 853,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "panicBody",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|panicBody",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+        "declaration_line": 794,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingCredentialCreator",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialCreator",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+        "declaration_line": 832,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingCredentialDeleter",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialDeleter",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+        "declaration_line": 778,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingCredentialListReader",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialListReader",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+        "declaration_line": 760,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingCredentialReader",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialReader",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/credentials/handler_test.go",
+        "declaration_line": 812,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingCredentialUpdater",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialUpdater",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/nodes/handler_test.go",
+        "declaration_line": 230,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "brokenResponseWriter",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes_test|brokenResponseWriter",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/httpapi/nodes/handler_test.go",
+        "declaration_line": 212,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingNodeCreator",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes_test|recordingNodeCreator",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/sshtransport/dial_test.go",
+        "declaration_line": 355,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "countingConn",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/sshtransport|countingConn",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/sshtransport/dial_test.go",
+        "declaration_line": 374,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "fakeSSHConn",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/sshtransport|fakeSSHConn",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/store/core/transactor_test.go",
+        "declaration_line": 425,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "withTxDriverConn",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/core|withTxDriverConn",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/store/credentials/delete_test.go",
+        "declaration_line": 592,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "deleteDriverConn",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|deleteDriverConn",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/store/credentials/list_driver_test.go",
+        "declaration_line": 69,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "listDriverConn",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|listDriverConn",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/store/credentials/list_driver_test.go",
+        "declaration_line": 103,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "listDriverRows",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|listDriverRows",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/credentials/get_test.go",
+        "declaration_line": 382,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "panicGetTxRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|panicGetTxRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/credentials/list_test.go",
+        "declaration_line": 462,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "panicListTxRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|panicListTxRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/credentials/delete_test.go",
+        "declaration_line": 671,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "realDeleteRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|realDeleteRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/credentials/repository_test.go",
+        "declaration_line": 406,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/credentials_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials_test|recordingRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/nodes/repository_test.go",
+        "declaration_line": 369,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "closedTransactionRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|closedTransactionRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/nodes/repository_test.go",
+        "declaration_line": 420,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "connectionRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|connectionRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/nodes/repository_test.go",
+        "declaration_line": 359,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "countingRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|countingRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/nodes/delete_test.go",
+        "declaration_line": 286,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "deleteFailureRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|deleteFailureRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/nodes/repository_test.go",
+        "declaration_line": 386,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "failureRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|failureRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/store/nodes/delete_test.go",
+        "declaration_line": 369,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "nodeDeleteDriverConn",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|nodeDeleteDriverConn",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/store/nodes/get_test.go",
+        "declaration_line": 269,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "nodeGetDriverConn",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|nodeGetDriverConn",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/store/nodes/list_driver_test.go",
+        "declaration_line": 70,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "nodeListDriverConn",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|nodeListDriverConn",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/controller/store/nodes/list_driver_test.go",
+        "declaration_line": 104,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "nodeListRows",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|nodeListRows",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/controller/store/nodes/list_test.go",
+        "declaration_line": 305,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "panicNodeListTxRunner",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/nodes_test",
+        "symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes_test|panicNodeListTxRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/node/deploy/bundle_target_test.go",
+        "declaration_line": 366,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "recordingMetaReader",
+        "package_path": "github.com/wcyws/xui/internal/node/deploy",
+        "symbol_key": "github.com/wcyws/xui/internal/node/deploy|recordingMetaReader",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/node/deploy/bundle_target_test.go",
+        "declaration_line": 373,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "typedNilPanickingMetaReader",
+        "package_path": "github.com/wcyws/xui/internal/node/deploy",
+        "symbol_key": "github.com/wcyws/xui/internal/node/deploy|typedNilPanickingMetaReader",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/node/install/fakes_test.go",
+        "declaration_line": 89,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "fakeRunner",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "symbol_key": "github.com/wcyws/xui/internal/node/install|fakeRunner",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/node/install/agent_install_test.go",
+        "declaration_line": 12,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "fakeVersionReader",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "symbol_key": "github.com/wcyws/xui/internal/node/install|fakeVersionReader",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/node/install/fakes_test.go",
+        "declaration_line": 139,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "fixedClock",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "symbol_key": "github.com/wcyws/xui/internal/node/install|fixedClock",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/node/install/upgrade_test.go",
+        "declaration_line": 13,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "pathVersionReader",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "symbol_key": "github.com/wcyws/xui/internal/node/install|pathVersionReader",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 1
+        },
+        "declaration_file": "internal/node/install/bootstrap_test.go",
+        "declaration_line": 519,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "stateTestHandle",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "symbol_key": "github.com/wcyws/xui/internal/node/install|stateTestHandle",
+        "test_only": true
+      },
+      {
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 0,
+          "type_endpoint": 2
+        },
+        "declaration_file": "internal/node/install/bootstrap_test.go",
+        "declaration_line": 531,
+        "endpoint_roles": [
+          "type"
+        ],
+        "kind": "struct",
+        "name": "stateTestMeta",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "symbol_key": "github.com/wcyws/xui/internal/node/install|stateTestMeta",
+        "test_only": true
+      }
+    ],
+    "model": "ZSB-F03 joined symbols with no ZSB-F14 canonical key at the exact identity (package_path, name); recorded verbatim with the ZSB-F03 test_only flag \u2014 a scope fact, not a judgment",
+    "sort_model": "(package_path, name)"
+  },
+  "f14_types_absent_from_f03_symbols": {
+    "items": [
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.ApplyResult",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "struct",
+        "line": 307,
+        "name": "ApplyResult",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.Bundle",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "struct",
+        "line": 135,
+        "name": "Bundle",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.ComponentDescriptor",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "struct",
+        "line": 92,
+        "name": "ComponentDescriptor",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.Kind",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "basic",
+        "line": 42,
+        "name": "Kind",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.Manifest",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "struct",
+        "line": 69,
+        "name": "Manifest",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.StageName",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "basic",
+        "line": 259,
+        "name": "StageName",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.StageResult",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "struct",
+        "line": 293,
+        "name": "StageResult",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.Status",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "basic",
+        "line": 277,
+        "name": "Status",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.wireBundle",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/bundle/bundle.go",
+        "kind": "struct",
+        "line": 117,
+        "name": "wireBundle",
+        "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/errors.DomainError",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/errors/errors.go",
+        "kind": "struct",
+        "line": 87,
+        "name": "DomainError",
+        "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/errors.KeyValue",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/errors/errors.go",
+        "kind": "struct",
+        "line": 104,
+        "name": "KeyValue",
+        "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/contracts/result.Result",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/contracts/result/result.go",
+        "kind": "struct",
+        "line": 22,
+        "name": "Result",
+        "package_path": "github.com/wcyws/xui/internal/contracts/result",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/app.Controller",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/app/controller.go",
+        "kind": "struct",
+        "line": 52,
+        "name": "Controller",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/app.ControllerConfig",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/app/database.go",
+        "kind": "struct",
+        "line": 30,
+        "name": "ControllerConfig",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/app.Dependencies",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/app/controller.go",
+        "kind": "struct",
+        "line": 41,
+        "name": "Dependencies",
+        "package_path": "github.com/wcyws/xui/internal/controller/app",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.AuthMaterial",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/types.go",
+        "kind": "struct",
+        "line": 41,
+        "name": "AuthMaterial",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.AuthResolver",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/resolve_auth.go",
+        "kind": "struct",
+        "line": 32,
+        "name": "AuthResolver",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CreateCredentialInput",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/create.go",
+        "kind": "struct",
+        "line": 23,
+        "name": "CreateCredentialInput",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialKind",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/types.go",
+        "kind": "basic",
+        "line": 7,
+        "name": "CredentialKind",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialRef",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/types.go",
+        "kind": "struct",
+        "line": 30,
+        "name": "CredentialRef",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialUpdatePatch",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/update.go",
+        "kind": "struct",
+        "line": 21,
+        "name": "CredentialUpdatePatch",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialView",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/view.go",
+        "kind": "struct",
+        "line": 8,
+        "name": "CredentialView",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.DeleteReport",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/delete.go",
+        "kind": "struct",
+        "line": 20,
+        "name": "DeleteReport",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.SSHCredential",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/types.go",
+        "kind": "struct",
+        "line": 17,
+        "name": "SSHCredential",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.credentialCreateCause",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/create.go",
+        "kind": "struct",
+        "line": 142,
+        "name": "credentialCreateCause",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.credentialIDGenerator",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/create.go",
+        "kind": "signature",
+        "line": 41,
+        "name": "credentialIDGenerator",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/credentials.credentialUpdateCause",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/credentials/update.go",
+        "kind": "struct",
+        "line": 146,
+        "name": "credentialUpdateCause",
+        "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi.Services",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/router.go",
+        "kind": "struct",
+        "line": 22,
+        "name": "Services",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common.APICode",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/common/error.go",
+        "kind": "basic",
+        "line": 17,
+        "name": "APICode",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common.APIError",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/common/error.go",
+        "kind": "struct",
+        "line": 54,
+        "name": "APIError",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common.MappedError",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/common/map.go",
+        "kind": "struct",
+        "line": 28,
+        "name": "MappedError",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common.badJSONError_",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/common/decode.go",
+        "kind": "struct",
+        "line": 34,
+        "name": "badJSONError_",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common.envelope",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/common/response.go",
+        "kind": "struct",
+        "line": 25,
+        "name": "envelope",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/common.requestIDKey",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/common/request_id.go",
+        "kind": "struct",
+        "line": 19,
+        "name": "requestIDKey",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CreateCredentialRequest",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "kind": "struct",
+        "line": 66,
+        "name": "CreateCredentialRequest",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials.Handler",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "kind": "struct",
+        "line": 89,
+        "name": "Handler",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials.UpdateCredentialRequest",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "kind": "struct",
+        "line": 77,
+        "name": "UpdateCredentialRequest",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes.CreateNodeRequest",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "kind": "struct",
+        "line": 30,
+        "name": "CreateNodeRequest",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes.Handler",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "kind": "struct",
+        "line": 39,
+        "name": "Handler",
+        "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/nodes.CreateNodeInput",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/nodes/create.go",
+        "kind": "struct",
+        "line": 23,
+        "name": "CreateNodeInput",
+        "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/nodes.Node",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/nodes/types.go",
+        "kind": "struct",
+        "line": 8,
+        "name": "Node",
+        "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/nodes.NodeFilter",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/nodes/types.go",
+        "kind": "struct",
+        "line": 20,
+        "name": "NodeFilter",
+        "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/nodes.nodeIDGenerator",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/nodes/create.go",
+        "kind": "signature",
+        "line": 36,
+        "name": "nodeIDGenerator",
+        "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/sshtransport.ConnectionManager",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/sshtransport/manager.go",
+        "kind": "struct",
+        "line": 18,
+        "name": "ConnectionManager",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/sshtransport.Dialer",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/sshtransport/dial.go",
+        "kind": "struct",
+        "line": 55,
+        "name": "Dialer",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/sshtransport.Endpoint",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/sshtransport/dial.go",
+        "kind": "struct",
+        "line": 36,
+        "name": "Endpoint",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/sshtransport.HostKeyVerifier",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/sshtransport/dial.go",
+        "kind": "signature",
+        "line": 43,
+        "name": "HostKeyVerifier",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/sshtransport.dialContextFunc",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/sshtransport/dial.go",
+        "kind": "signature",
+        "line": 50,
+        "name": "dialContextFunc",
+        "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core.AppliedMigration",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/store/core/migrate.go",
+        "kind": "struct",
+        "line": 39,
+        "name": "AppliedMigration",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core.DBHealth",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/store/core/health.go",
+        "kind": "struct",
+        "line": 20,
+        "name": "DBHealth",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core.HealthChecker",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/store/core/health.go",
+        "kind": "struct",
+        "line": 27,
+        "name": "HealthChecker",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core.Migration",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/store/core/migrate.go",
+        "kind": "struct",
+        "line": 32,
+        "name": "Migration",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core.MigrationError",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/store/core/migrate.go",
+        "kind": "struct",
+        "line": 55,
+        "name": "MigrationError",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core.MigrationReport",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/store/core/migrate.go",
+        "kind": "struct",
+        "line": 47,
+        "name": "MigrationReport",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/controller/store/core.Migrator",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/controller/store/core/migrate.go",
+        "kind": "struct",
+        "line": 80,
+        "name": "Migrator",
+        "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/deploy.BundleInspectError",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/deploy/inspect_bundle.go",
+        "kind": "alias",
+        "line": 53,
+        "name": "BundleInspectError",
+        "package_path": "github.com/wcyws/xui/internal/node/deploy",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/deploy.BundleTargetValidationError",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/deploy/bundle_target.go",
+        "kind": "alias",
+        "line": 87,
+        "name": "BundleTargetValidationError",
+        "package_path": "github.com/wcyws/xui/internal/node/deploy",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/deploy.BundleTargetValidator",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/deploy/bundle_target.go",
+        "kind": "struct",
+        "line": 81,
+        "name": "BundleTargetValidator",
+        "package_path": "github.com/wcyws/xui/internal/node/deploy",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.AgentInstaller",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/agent_install.go",
+        "kind": "struct",
+        "line": 14,
+        "name": "AgentInstaller",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.AgentUnitSpec",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/templates.go",
+        "kind": "struct",
+        "line": 29,
+        "name": "AgentUnitSpec",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.Bootstrapper",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/bootstrap.go",
+        "kind": "struct",
+        "line": 111,
+        "name": "Bootstrapper",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.DirectoryCreator",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/directories.go",
+        "kind": "struct",
+        "line": 13,
+        "name": "DirectoryCreator",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.EnvironmentDetector",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/environment.go",
+        "kind": "struct",
+        "line": 21,
+        "name": "EnvironmentDetector",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.EnvironmentReport",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/types.go",
+        "kind": "struct",
+        "line": 14,
+        "name": "EnvironmentReport",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.FileInfo",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/fs.go",
+        "kind": "struct",
+        "line": 45,
+        "name": "FileInfo",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.InitNodeConfig",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/bootstrap.go",
+        "kind": "struct",
+        "line": 20,
+        "name": "InitNodeConfig",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.InitResult",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/types.go",
+        "kind": "struct",
+        "line": 92,
+        "name": "InitResult",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.InstallResult",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/types.go",
+        "kind": "struct",
+        "line": 73,
+        "name": "InstallResult",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.Layout",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/layout.go",
+        "kind": "struct",
+        "line": 51,
+        "name": "Layout",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.LayoutReport",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/types.go",
+        "kind": "struct",
+        "line": 57,
+        "name": "LayoutReport",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.SystemdInfo",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/types.go",
+        "kind": "struct",
+        "line": 44,
+        "name": "SystemdInfo",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.UnitInstaller",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/units.go",
+        "kind": "struct",
+        "line": 11,
+        "name": "UnitInstaller",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.UnitTemplate",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/templates.go",
+        "kind": "struct",
+        "line": 21,
+        "name": "UnitTemplate",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.UpgradeResult",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/types.go",
+        "kind": "struct",
+        "line": 112,
+        "name": "UpgradeResult",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.Upgrader",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/upgrade.go",
+        "kind": "struct",
+        "line": 14,
+        "name": "Upgrader",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.dirSpec",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/layout.go",
+        "kind": "struct",
+        "line": 18,
+        "name": "dirSpec",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.execError",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/runner.go",
+        "kind": "struct",
+        "line": 48,
+        "name": "execError",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.simpleErr",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/units.go",
+        "kind": "struct",
+        "line": 76,
+        "name": "simpleErr",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.stateDBMigrator",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/bootstrap.go",
+        "kind": "signature",
+        "line": 62,
+        "name": "stateDBMigrator",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.stateDBOpener",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/bootstrap.go",
+        "kind": "signature",
+        "line": 61,
+        "name": "stateDBOpener",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/install.stateMetaFactory",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/install/bootstrap.go",
+        "kind": "signature",
+        "line": 63,
+        "name": "stateMetaFactory",
+        "package_path": "github.com/wcyws/xui/internal/node/install",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core.AppliedMigration",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/state/core/migrate.go",
+        "kind": "struct",
+        "line": 33,
+        "name": "AppliedMigration",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core.MigrationError",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/state/core/migrate.go",
+        "kind": "struct",
+        "line": 48,
+        "name": "MigrationError",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/state/core.MigrationReport",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/state/core/migrate.go",
+        "kind": "struct",
+        "line": 41,
+        "name": "MigrationReport",
+        "package_path": "github.com/wcyws/xui/internal/node/state/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/xray.TestConfigError",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/xray/test_config.go",
+        "kind": "struct",
+        "line": 44,
+        "name": "TestConfigError",
+        "package_path": "github.com/wcyws/xui/internal/node/xray",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/node/xray.TestResult",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/node/xray/test_config.go",
+        "kind": "struct",
+        "line": 32,
+        "name": "TestResult",
+        "package_path": "github.com/wcyws/xui/internal/node/xray",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.ClientRef",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 57,
+        "name": "ClientRef",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.GlobalClient",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 76,
+        "name": "GlobalClient",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.InboundConfig",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 103,
+        "name": "InboundConfig",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.NodeDraft",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 165,
+        "name": "NodeDraft",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.NodeIR",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 250,
+        "name": "NodeIR",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.NormalizedDraft",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 179,
+        "name": "NormalizedDraft",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.OutboundConfig",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 141,
+        "name": "OutboundConfig",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.Profile",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 91,
+        "name": "Profile",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.ProfileRef",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 67,
+        "name": "ProfileRef",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.ProtocolKind",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "basic",
+        "line": 35,
+        "name": "ProtocolKind",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.ResolvedIR",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 235,
+        "name": "ResolvedIR",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.ResolvedInbound",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 209,
+        "name": "ResolvedInbound",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.ResolvedOutbound",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 226,
+        "name": "ResolvedOutbound",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.Severity",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "basic",
+        "line": 262,
+        "name": "Severity",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.Validation",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 275,
+        "name": "Validation",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.ValidationReport",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 295,
+        "name": "ValidationReport",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.Warning",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 194,
+        "name": "Warning",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.canonicalWriter",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "kind": "struct",
+        "line": 174,
+        "name": "canonicalWriter",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.encodeBuf",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "kind": "struct",
+        "line": 345,
+        "name": "encodeBuf",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.resolveInput",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/ir/types.go",
+        "kind": "struct",
+        "line": 305,
+        "name": "resolveInput",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.Config",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/transport.go",
+        "kind": "struct",
+        "line": 40,
+        "name": "Config",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.GRPCSettings",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/transport.go",
+        "kind": "struct",
+        "line": 31,
+        "name": "GRPCSettings",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.HysteriaSettings",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/transport.go",
+        "kind": "struct",
+        "line": 34,
+        "name": "HysteriaSettings",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.Kind",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/transport.go",
+        "kind": "basic",
+        "line": 6,
+        "name": "Kind",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.RawSettings",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/transport.go",
+        "kind": "struct",
+        "line": 20,
+        "name": "RawSettings",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.Validation",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/validation.go",
+        "kind": "struct",
+        "line": 25,
+        "name": "Validation",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.ValidationReport",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/validation.go",
+        "kind": "struct",
+        "line": 31,
+        "name": "ValidationReport",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.WSSettings",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/transport.go",
+        "kind": "struct",
+        "line": 28,
+        "name": "WSSettings",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.XHTTPSettings",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/transport.go",
+        "kind": "struct",
+        "line": 23,
+        "name": "XHTTPSettings",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/internal/xraymodel/transport.settingsArm",
+        "carries_zsb_c02_facts": false,
+        "file": "internal/xraymodel/transport/validation.go",
+        "kind": "struct",
+        "line": 121,
+        "name": "settingsArm",
+        "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      },
+      {
+        "canonical_key": "github.com/wcyws/xui/migrations/node/core.Migration",
+        "carries_zsb_c02_facts": false,
+        "file": "migrations/node/core/metadata.go",
+        "kind": "struct",
+        "line": 36,
+        "name": "Migration",
+        "package_path": "github.com/wcyws/xui/migrations/node/core",
+        "present_in": [
+          "ZSB-E02",
+          "ZSB-E04"
+        ]
+      }
+    ],
+    "model": "ZSB-F14 canonical dossiers whose identity (package_path, name) is not a ZSB-F03 joined symbol; ZSB-F03 indexes ZSB-C02 satisfaction-pair endpoint symbols only \u2014 a scope fact, not a judgment",
+    "sort_model": "(package_path, name)"
+  },
+  "interface_side_resolution_set_difference": {
+    "items": [
+      {
+        "difference": "the interface side of this pair carries no ZSB-C01 production declaration record (ZSB-F03 reports it unresolved) while ZSB-F14 keys the identity from a ZSB-E05 declaration; both classifications are preserved verbatim",
+        "form": "value",
+        "pair_identity": "github.com/wcyws/xui/internal/node/install|testingT|internal/node/install/fakes_test.go|145|github.com/wcyws/xui/internal/node/install|testingT|internal/node/install/fakes_test.go|145|value",
+        "zsb_f03": {
+          "interface": {
+            "file": "internal/node/install/fakes_test.go",
+            "line": 145,
+            "name": "testingT",
+            "package": "github.com/wcyws/xui/internal/node/install",
+            "test_only": true
+          },
+          "interface_c01_resolution": "unmatched",
+          "interface_symbol_key": "github.com/wcyws/xui/internal/node/install|testingT",
+          "pair_key": "github.com/wcyws/xui/internal/node/install|testingT|github.com/wcyws/xui/internal/node/install|testingT|value",
+          "test_only": true,
+          "type": {
+            "file": "internal/node/install/fakes_test.go",
+            "kind": "interface",
+            "line": 145,
+            "name": "testingT",
+            "package": "github.com/wcyws/xui/internal/node/install",
+            "test_only": true
+          },
+          "type_c01_resolution": "unmatched",
+          "type_symbol_key": "github.com/wcyws/xui/internal/node/install|testingT"
+        },
+        "zsb_f14": {
+          "declaration_sources": [
+            "zsb_e05"
+          ],
+          "interface_canonical_key": "github.com/wcyws/xui/internal/node/install.testingT",
+          "present_in": [
+            "ZSB-C02",
+            "ZSB-E05"
+          ],
+          "test_only": true,
+          "type_key": null,
+          "type_side_joined": false
+        }
+      }
+    ],
+    "model": "pairs whose interface side is reported unresolved by ZSB-F03 (no ZSB-C01 production declaration record) but resolved by ZSB-F14 (canonical key exists); both classifications preserved verbatim \u2014 a join-scope difference, not a correctness judgment",
+    "sort_model": "interface (package_path, name, file, line), then type (package_path, name, file, line), then form",
+    "zsb_f03_unresolved_count": 1,
+    "zsb_f14_unresolved_count": 0
+  },
+  "meta": {
+    "classification_preservation": "form, test_only, kind, endpoint roles, c01 resolution flags, required/provided method sets, present_in lists, declared pair counts and reference-site facts are copied verbatim from the producers; nothing is re-derived, renamed or re-classified by this cross-index",
+    "determinism": "output depends only on the frozen input bytes: JSON with sorted keys, an explicit stable sort rule for every emitted array (producer arrays copied verbatim keep producer order), no timestamps, no host paths, no environment data; two runs produce byte-identical files",
+    "generator": "zcode_docs/tools/ZSB-G03",
+    "identity_model": "a ZSB-F03 symbol joins a ZSB-F14 canonical key only on exact package_path + name equality plus exact declaration file + line agreement and kind agreement (a disagreement is a hard stop with no output); a satisfaction pair joins only on exact interface-side identity (package, name, file, line) + type-side identity (package, name, file, line) + form; no join is made by name alone and there is no fallback join; identities present in only one artifact are emitted verbatim as explicit absent records",
+    "input_compatibility": {
+      "go_directive_equal": true,
+      "module_path_equal": true,
+      "shared_upstream_input": {
+        "artifact": "zcode_docs/artifacts/ZSB-C02/interface_satisfaction.json",
+        "equal": true,
+        "zsb_f03_declared_sha256": "d2173f5dc1db147347cf9c9264bbc3487de7d3a5e12e9cc613b7d0874bf20337",
+        "zsb_f14_declared_sha256": "d2173f5dc1db147347cf9c9264bbc3487de7d3a5e12e9cc613b7d0874bf20337"
+      },
+      "zsb_c02_pair_record_count": {
+        "equal": true,
+        "zsb_f03_declared": 126,
+        "zsb_f14_declared_total": 126,
+        "zsb_f14_implemented_by_items": 126
+      }
+    },
+    "inputs": {
+      "interface_dossier": {
+        "declared_counts": {
+          "joined_symbols": 95,
+          "production_interface_declarations": 26,
+          "satisfaction_pairs": 126,
+          "test_only_interface_symbols": 1
+        },
+        "declared_mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "declared_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "generator": "zcode_docs/tools/ZSB-F03",
+        "go_directive": "1.25.0",
+        "module_path": "github.com/wcyws/xui",
+        "path": "zcode_docs/artifacts/ZSB-F03/interfaces.json",
+        "sha256": "f7bec316e8f6f4dd7fa3ba08cf826af082059b0ecf5999a549feb2e767c8d78e",
+        "task_id": "ZSB-F03"
+      },
+      "type_navigation_bundle": {
+        "declared_batch_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "declared_counts": {
+          "by_kind": {
+            "alias": 2,
+            "basic": 10,
+            "interface": 27,
+            "signature": 7,
+            "struct": 117
+          },
+          "canonical_type_count": 163,
+          "zsb_c02_pairs_total": 126
+        },
+        "declared_mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "generator": "zcode_docs/tools/ZSB-F14",
+        "go_directive": "1.25.0",
+        "module_path": "github.com/wcyws/xui",
+        "path": "zcode_docs/artifacts/ZSB-F14/types.json",
+        "sha256": "7b9f246660f0b3a89a298b85f683c013b38d715d477a14e6435bb16c156beed2",
+        "task_id": "ZSB-F14"
+      }
+    },
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "mismatch_model": "every entry in mismatches.json is a mechanical set difference between the two accepted artifacts under meta.identity_model, recorded with verbatim facts from both sides; no entry states or implies a correctness, quality, ownership, provider, consumer, layering or architecture judgment about either artifact or the source",
+    "provenance_gate": {
+      "declared_counts_recomputed_and_verified": true,
+      "duplicate_identity_check_passed": true,
+      "input_blobs_at_mailbox_base_match_frozen_sha256": true,
+      "input_files_on_disk_match_frozen_sha256": true,
+      "inputs_parse_as_json": true,
+      "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "mailbox_base_commit_present": true,
+      "repo_is_git_work_tree": true
+    },
+    "role": "deterministic mechanical cross-index of the accepted ZSB-F03 interface implementer/use dossier and the accepted ZSB-F14 Go type navigation bundle; no new source analysis, no re-type-checking, no name-only matching, no correctness judgment",
+    "sort_rules": "every emitted array is sorted by the identity tuple stated in its sort_model field (package_path, then name, then form; pair records by interface identity, then type identity, then form); producer arrays copied verbatim (required/provided method sets, reference sites, present_in lists, satisfaction_pair_keys) keep producer order",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "declared frozen read-only source base for ZSB-G03; this cross-index performs no source analysis \u2014 each input declares its own earlier producer source bases, recorded verbatim below",
+    "task_id": "ZSB-G03"
+  },
+  "model": "every entry in mismatches.json is a mechanical set difference between the two accepted artifacts under meta.identity_model, recorded with verbatim facts from both sides; no entry states or implies a correctness, quality, ownership, provider, consumer, layering or architecture judgment about either artifact or the source",
+  "pair_classification_disagreements": {
+    "items": [],
+    "model": "pairs present in both artifacts whose copied ZSB-C02 classifications (test_only, required, provided) differ between the artifacts; both sides recorded verbatim, no side is chosen",
+    "sort_model": "pair identity string"
+  },
+  "pair_identity_set_differences": {
+    "model": "satisfaction pairs (interface identity + type identity + form) present in exactly one artifact; a pair present in both with different classifications is listed under pair_classification_disagreements instead",
+    "sort_model": "interface (package_path, name, file, line), then type (package_path, name, file, line), then form",
+    "zsb_f03_only": [],
+    "zsb_f14_only": []
+  }
+}

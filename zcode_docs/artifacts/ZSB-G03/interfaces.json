@@ -1,0 +1,2503 @@
+{
+  "counts": {
+    "f03_interface_symbols": 27,
+    "f03_production_interfaces_array_records": 26,
+    "f03_test_only_interface_symbols": 1,
+    "f14_interface_kind_dossiers": 27,
+    "f14_interface_kind_dossiers_without_f03_symbol": 0,
+    "interface_identity_sets_equal": true,
+    "interface_records": 27,
+    "interface_records_absent_from_f14": 0,
+    "kind_agreements_verified": 27,
+    "pairs_total": 126,
+    "per_interface_pair_count_agrees": true,
+    "per_interface_pair_identity_sets_equal": true,
+    "position_agreements_verified": 27,
+    "sort_model": "interfaces sorted by (package_path, name)"
+  },
+  "interfaces": [
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/app/controller.go",
+      "declaration_line": 29,
+      "f03": {
+        "c01_reference_count": 2,
+        "c01_reference_sites": [
+          {
+            "column": 23,
+            "file": "internal/controller/app/controller.go",
+            "how": "type",
+            "line": 45
+          },
+          {
+            "column": 23,
+            "file": "internal/controller/app/controller.go",
+            "how": "type",
+            "line": 54
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 2,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 2,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 1,
+        "satisfaction_pair_count": 2,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/app|HTTPServer|github.com/wcyws/xui/internal/controller/app|HTTPServer|value",
+          "github.com/wcyws/xui/internal/controller/app|HTTPServer|github.com/wcyws/xui/internal/controller/app|buildControllerServer|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 1,
+          "value": 1
+        },
+        "test_only_context_pairs": 1
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/app|HTTPServer",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/app/controller.go",
+        "implemented_by_item_count": 2,
+        "implemented_by_items_with_resolved_type_side": 1,
+        "implemented_by_items_with_unresolved_type_side": 1,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 29,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/app.HTTPServer",
+      "kind": "interface",
+      "name": "HTTPServer",
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/app/controller.go",
+      "declaration_line": 35,
+      "f03": {
+        "c01_reference_count": 2,
+        "c01_reference_sites": [
+          {
+            "column": 23,
+            "file": "internal/controller/app/controller.go",
+            "how": "type",
+            "line": 46
+          },
+          {
+            "column": 23,
+            "file": "internal/controller/app/controller.go",
+            "how": "type",
+            "line": 55
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 2,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 2,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 1,
+        "satisfaction_pair_count": 2,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/app|NodePollingScheduler|github.com/wcyws/xui/internal/controller/app|NodePollingScheduler|value",
+          "github.com/wcyws/xui/internal/controller/app|NodePollingScheduler|github.com/wcyws/xui/internal/controller/app|buildControllerScheduler|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 1,
+          "value": 1
+        },
+        "test_only_context_pairs": 1
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/app|NodePollingScheduler",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/app/controller.go",
+        "implemented_by_item_count": 2,
+        "implemented_by_items_with_resolved_type_side": 1,
+        "implemented_by_items_with_unresolved_type_side": 1,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 35,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/app.NodePollingScheduler",
+      "kind": "interface",
+      "name": "NodePollingScheduler",
+      "package_path": "github.com/wcyws/xui/internal/controller/app",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/credentials/create.go",
+      "declaration_line": 33,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 13,
+            "file": "internal/controller/credentials/create.go",
+            "how": "type",
+            "line": 47
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/credentials/create.go",
+            "how": "type",
+            "line": 55
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/credentials/create.go",
+            "how": "type",
+            "line": 59
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 2,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 2,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 2,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialCreatorRepository|github.com/wcyws/xui/internal/controller/credentials|CredentialCreatorRepository|value",
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialCreatorRepository|github.com/wcyws/xui/internal/controller/store/credentials|Repository|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 1,
+          "value": 1
+        },
+        "test_only_context_pairs": 0
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialCreatorRepository",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/credentials/create.go",
+        "implemented_by_item_count": 2,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 0,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 33,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialCreatorRepository",
+      "kind": "interface",
+      "name": "CredentialCreatorRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/credentials/delete.go",
+      "declaration_line": 26,
+      "f03": {
+        "c01_reference_count": 2,
+        "c01_reference_sites": [
+          {
+            "column": 13,
+            "file": "internal/controller/credentials/delete.go",
+            "how": "type",
+            "line": 33
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/credentials/delete.go",
+            "how": "type",
+            "line": 38
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 4,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 4,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 4,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialDeleterRepository|github.com/wcyws/xui/internal/controller/credentials_test|recordingCredentialDeleter|pointer",
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialDeleterRepository|github.com/wcyws/xui/internal/controller/credentials|CredentialDeleterRepository|value",
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialDeleterRepository|github.com/wcyws/xui/internal/controller/store/credentials|Repository|pointer",
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialDeleterRepository|github.com/wcyws/xui/internal/controller/store/nodes|Repository|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 3,
+          "value": 1
+        },
+        "test_only_context_pairs": 1
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialDeleterRepository",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/credentials/delete.go",
+        "implemented_by_item_count": 4,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 1,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 26,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialDeleterRepository",
+      "kind": "interface",
+      "name": "CredentialDeleterRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/credentials/resolve_auth.go",
+      "declaration_line": 25,
+      "f03": {
+        "c01_reference_count": 5,
+        "c01_reference_sites": [
+          {
+            "column": 9,
+            "file": "internal/controller/credentials/reader.go",
+            "how": "type",
+            "line": 20
+          },
+          {
+            "column": 33,
+            "file": "internal/controller/credentials/reader.go",
+            "how": "type",
+            "line": 26
+          },
+          {
+            "column": 9,
+            "file": "internal/controller/credentials/resolve_auth.go",
+            "how": "type",
+            "line": 33
+          },
+          {
+            "column": 29,
+            "file": "internal/controller/credentials/resolve_auth.go",
+            "how": "type",
+            "line": 40
+          },
+          {
+            "column": 2,
+            "file": "internal/controller/credentials/update.go",
+            "how": "type",
+            "line": 32
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 3,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 3,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 3,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialGetter|github.com/wcyws/xui/internal/controller/credentials|CredentialGetter|value",
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialGetter|github.com/wcyws/xui/internal/controller/credentials|CredentialUpdaterRepository|value",
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialGetter|github.com/wcyws/xui/internal/controller/store/credentials|Repository|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 1,
+          "value": 2
+        },
+        "test_only_context_pairs": 0
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialGetter",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/credentials/resolve_auth.go",
+        "implemented_by_item_count": 3,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 0,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 25,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialGetter",
+      "kind": "interface",
+      "name": "CredentialGetter",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/credentials/list.go",
+      "declaration_line": 19,
+      "f03": {
+        "c01_reference_count": 2,
+        "c01_reference_sites": [
+          {
+            "column": 9,
+            "file": "internal/controller/credentials/list.go",
+            "how": "type",
+            "line": 27
+          },
+          {
+            "column": 37,
+            "file": "internal/controller/credentials/list.go",
+            "how": "type",
+            "line": 33
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 2,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 2,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 2,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialLister|github.com/wcyws/xui/internal/controller/credentials|CredentialLister|value",
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialLister|github.com/wcyws/xui/internal/controller/store/credentials|Repository|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 1,
+          "value": 1
+        },
+        "test_only_context_pairs": 0
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialLister",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/credentials/list.go",
+        "implemented_by_item_count": 2,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 0,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 19,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialLister",
+      "kind": "interface",
+      "name": "CredentialLister",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/credentials/update.go",
+      "declaration_line": 31,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 13,
+            "file": "internal/controller/credentials/update.go",
+            "how": "type",
+            "line": 40
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/credentials/update.go",
+            "how": "type",
+            "line": 46
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/credentials/update.go",
+            "how": "type",
+            "line": 50
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 2,
+          "type_endpoint": 2
+        },
+        "distinct_type_symbols": 2,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 2,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialUpdaterRepository|github.com/wcyws/xui/internal/controller/credentials|CredentialUpdaterRepository|value",
+          "github.com/wcyws/xui/internal/controller/credentials|CredentialUpdaterRepository|github.com/wcyws/xui/internal/controller/store/credentials|Repository|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 1,
+          "value": 1
+        },
+        "test_only_context_pairs": 0
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/credentials|CredentialUpdaterRepository",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 1,
+        "expanded_method_count": 2,
+        "explicit_method_count": 1,
+        "file": "internal/controller/credentials/update.go",
+        "implemented_by_item_count": 2,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 0,
+        "implements_item_count": 2,
+        "kind": "interface",
+        "line": 31,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/credentials.CredentialUpdaterRepository",
+      "kind": "interface",
+      "name": "CredentialUpdaterRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/credentials/create.go",
+      "declaration_line": 37,
+      "f03": {
+        "c01_reference_count": 4,
+        "c01_reference_sites": [
+          {
+            "column": 13,
+            "file": "internal/controller/credentials/create.go",
+            "how": "type",
+            "line": 48
+          },
+          {
+            "column": 73,
+            "file": "internal/controller/credentials/create.go",
+            "how": "type",
+            "line": 59
+          },
+          {
+            "column": 13,
+            "file": "internal/controller/credentials/update.go",
+            "how": "type",
+            "line": 41
+          },
+          {
+            "column": 73,
+            "file": "internal/controller/credentials/update.go",
+            "how": "type",
+            "line": 50
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 5,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 4,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 5,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/credentials|secretEncoder|github.com/wcyws/xui/internal/controller/credentials|SecretCodec|pointer",
+          "github.com/wcyws/xui/internal/controller/credentials|secretEncoder|github.com/wcyws/xui/internal/controller/credentials|SecretCodec|value",
+          "github.com/wcyws/xui/internal/controller/credentials|secretEncoder|github.com/wcyws/xui/internal/controller/credentials|recordingCreateEncoder|pointer",
+          "github.com/wcyws/xui/internal/controller/credentials|secretEncoder|github.com/wcyws/xui/internal/controller/credentials|recordingUpdateEncoder|pointer",
+          "github.com/wcyws/xui/internal/controller/credentials|secretEncoder|github.com/wcyws/xui/internal/controller/credentials|secretEncoder|value"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 3,
+          "value": 2
+        },
+        "test_only_context_pairs": 2
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/credentials|secretEncoder",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/credentials/create.go",
+        "implemented_by_item_count": 5,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 2,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 37,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/credentials.secretEncoder",
+      "kind": "interface",
+      "name": "secretEncoder",
+      "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 46,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 14,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 92
+          },
+          {
+            "column": 31,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 115
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/httpapi/router.go",
+            "how": "selector",
+            "line": 25
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 4,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 4,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 4,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialCreator|github.com/wcyws/xui/internal/controller/credentials|CredentialCreator|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialCreator|github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialCreator|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialCreator|github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialCreator|value",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialCreator|github.com/wcyws/xui/internal/controller/httpapi|routerCredentialCreator|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 3,
+          "value": 1
+        },
+        "test_only_context_pairs": 2
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialCreator",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "implemented_by_item_count": 4,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 2,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 46,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialCreator",
+      "kind": "interface",
+      "name": "CredentialCreator",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 60,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 14,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 94
+          },
+          {
+            "column": 31,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 127
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/httpapi/router.go",
+            "how": "selector",
+            "line": 27
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 4,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 4,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 4,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialDeleter|github.com/wcyws/xui/internal/controller/credentials|CredentialDeleter|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialDeleter|github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialDeleter|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialDeleter|github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialDeleter|value",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialDeleter|github.com/wcyws/xui/internal/controller/httpapi|routerCredentialDeleter|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 3,
+          "value": 1
+        },
+        "test_only_context_pairs": 2
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialDeleter",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "implemented_by_item_count": 4,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 2,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 60,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialDeleter",
+      "kind": "interface",
+      "name": "CredentialDeleter",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 39,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 14,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 91
+          },
+          {
+            "column": 28,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 109
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/httpapi/router.go",
+            "how": "selector",
+            "line": 24
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 4,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 4,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 4,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialListReader|github.com/wcyws/xui/internal/controller/credentials|CredentialListReader|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialListReader|github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialListReader|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialListReader|github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialListReader|value",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialListReader|github.com/wcyws/xui/internal/controller/httpapi|routerCredentialListReader|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 3,
+          "value": 1
+        },
+        "test_only_context_pairs": 2
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialListReader",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "implemented_by_item_count": 4,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 2,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 39,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialListReader",
+      "kind": "interface",
+      "name": "CredentialListReader",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 32,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 14,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 90
+          },
+          {
+            "column": 24,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 103
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/httpapi/router.go",
+            "how": "selector",
+            "line": 23
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 4,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 4,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 4,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialReader|github.com/wcyws/xui/internal/controller/credentials|CredentialReader|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialReader|github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialReader|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialReader|github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialReader|value",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialReader|github.com/wcyws/xui/internal/controller/httpapi|routerCredentialReader|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 3,
+          "value": 1
+        },
+        "test_only_context_pairs": 2
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialReader",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "implemented_by_item_count": 4,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 2,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 32,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialReader",
+      "kind": "interface",
+      "name": "CredentialReader",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/httpapi/credentials/handler.go",
+      "declaration_line": 53,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 14,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 93
+          },
+          {
+            "column": 31,
+            "file": "internal/controller/httpapi/credentials/handler.go",
+            "how": "type",
+            "line": 121
+          },
+          {
+            "column": 38,
+            "file": "internal/controller/httpapi/router.go",
+            "how": "selector",
+            "line": 26
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 4,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 4,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 4,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialUpdater|github.com/wcyws/xui/internal/controller/credentials|CredentialUpdater|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialUpdater|github.com/wcyws/xui/internal/controller/httpapi/credentials_test|recordingCredentialUpdater|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialUpdater|github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialUpdater|value",
+          "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialUpdater|github.com/wcyws/xui/internal/controller/httpapi|routerCredentialUpdater|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 3,
+          "value": 1
+        },
+        "test_only_context_pairs": 2
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials|CredentialUpdater",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/httpapi/credentials/handler.go",
+        "implemented_by_item_count": 4,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 2,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 53,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/credentials.CredentialUpdater",
+      "kind": "interface",
+      "name": "CredentialUpdater",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/httpapi/nodes/handler.go",
+      "declaration_line": 24,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 10,
+            "file": "internal/controller/httpapi/nodes/handler.go",
+            "how": "type",
+            "line": 40
+          },
+          {
+            "column": 31,
+            "file": "internal/controller/httpapi/nodes/handler.go",
+            "how": "type",
+            "line": 45
+          },
+          {
+            "column": 32,
+            "file": "internal/controller/httpapi/router.go",
+            "how": "selector",
+            "line": 28
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 4,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 4,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 4,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/httpapi/nodes|NodeCreator|github.com/wcyws/xui/internal/controller/httpapi/nodes_test|recordingNodeCreator|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/nodes|NodeCreator|github.com/wcyws/xui/internal/controller/httpapi/nodes|NodeCreator|value",
+          "github.com/wcyws/xui/internal/controller/httpapi/nodes|NodeCreator|github.com/wcyws/xui/internal/controller/httpapi|routerNodeCreator|pointer",
+          "github.com/wcyws/xui/internal/controller/httpapi/nodes|NodeCreator|github.com/wcyws/xui/internal/controller/nodes|NodeCreator|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 3,
+          "value": 1
+        },
+        "test_only_context_pairs": 2
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes|NodeCreator",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/httpapi/nodes/handler.go",
+        "implemented_by_item_count": 4,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 2,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 24,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/httpapi/nodes.NodeCreator",
+      "kind": "interface",
+      "name": "NodeCreator",
+      "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/nodes/create.go",
+      "declaration_line": 32,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 13,
+            "file": "internal/controller/nodes/create.go",
+            "how": "type",
+            "line": 42
+          },
+          {
+            "column": 32,
+            "file": "internal/controller/nodes/create.go",
+            "how": "type",
+            "line": 47
+          },
+          {
+            "column": 32,
+            "file": "internal/controller/nodes/create.go",
+            "how": "type",
+            "line": 51
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 2,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 2,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 2,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/nodes|NodeCreatorRepository|github.com/wcyws/xui/internal/controller/nodes|NodeCreatorRepository|value",
+          "github.com/wcyws/xui/internal/controller/nodes|NodeCreatorRepository|github.com/wcyws/xui/internal/controller/store/nodes|Repository|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 1,
+          "value": 1
+        },
+        "test_only_context_pairs": 0
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/nodes|NodeCreatorRepository",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/nodes/create.go",
+        "implemented_by_item_count": 2,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 0,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 32,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/nodes.NodeCreatorRepository",
+      "kind": "interface",
+      "name": "NodeCreatorRepository",
+      "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/store/credentials/repository.go",
+      "declaration_line": 37,
+      "f03": {
+        "c01_reference_count": 2,
+        "c01_reference_sites": [
+          {
+            "column": 5,
+            "file": "internal/controller/store/credentials/repository.go",
+            "how": "type",
+            "line": 45
+          },
+          {
+            "column": 35,
+            "file": "internal/controller/store/credentials/repository.go",
+            "how": "type",
+            "line": 50
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 13,
+          "type_endpoint": 2
+        },
+        "distinct_type_symbols": 13,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 13,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/core|Transactor|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials_test|panicGetTxRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials_test|panicListTxRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials_test|realDeleteRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials_test|recordingRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|value",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|closedTransactionRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|connectionRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|countingRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|deleteFailureRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|failureRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|panicNodeListTxRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|value"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 11,
+          "value": 2
+        },
+        "test_only_context_pairs": 10
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/store/credentials|TxRunner",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/store/credentials/repository.go",
+        "implemented_by_item_count": 13,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 10,
+        "implements_item_count": 2,
+        "kind": "interface",
+        "line": 37,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/store/credentials.TxRunner",
+      "kind": "interface",
+      "name": "TxRunner",
+      "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/controller/store/nodes/repository.go",
+      "declaration_line": 43,
+      "f03": {
+        "c01_reference_count": 2,
+        "c01_reference_sites": [
+          {
+            "column": 5,
+            "file": "internal/controller/store/nodes/repository.go",
+            "how": "type",
+            "line": 51
+          },
+          {
+            "column": 35,
+            "file": "internal/controller/store/nodes/repository.go",
+            "how": "type",
+            "line": 56
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 13,
+          "type_endpoint": 2
+        },
+        "distinct_type_symbols": 13,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 13,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/core|Transactor|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials_test|panicGetTxRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials_test|panicListTxRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials_test|realDeleteRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials_test|recordingRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/credentials|TxRunner|value",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|closedTransactionRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|connectionRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|countingRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|deleteFailureRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|failureRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes_test|panicNodeListTxRunner|pointer",
+          "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|github.com/wcyws/xui/internal/controller/store/nodes|TxRunner|value"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 11,
+          "value": 2
+        },
+        "test_only_context_pairs": 10
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/controller/store/nodes|TxRunner",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/controller/store/nodes/repository.go",
+        "implemented_by_item_count": 13,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 10,
+        "implements_item_count": 2,
+        "kind": "interface",
+        "line": 43,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/controller/store/nodes.TxRunner",
+      "kind": "interface",
+      "name": "TxRunner",
+      "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/node/deploy/bundle_target.go",
+      "declaration_line": 75,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 7,
+            "file": "internal/node/deploy/bundle_target.go",
+            "how": "type",
+            "line": 82
+          },
+          {
+            "column": 36,
+            "file": "internal/node/deploy/bundle_target.go",
+            "how": "type",
+            "line": 92
+          },
+          {
+            "column": 29,
+            "file": "internal/node/deploy/bundle_target.go",
+            "how": "type",
+            "line": 185
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 6,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 6,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 6,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/node/deploy|MetaReader|github.com/wcyws/xui/internal/node/deploy|MetaReader|value",
+          "github.com/wcyws/xui/internal/node/deploy|MetaReader|github.com/wcyws/xui/internal/node/deploy|recordingMetaReader|pointer",
+          "github.com/wcyws/xui/internal/node/deploy|MetaReader|github.com/wcyws/xui/internal/node/deploy|typedNilPanickingMetaReader|pointer",
+          "github.com/wcyws/xui/internal/node/deploy|MetaReader|github.com/wcyws/xui/internal/node/install|nodeMetaRepository|value",
+          "github.com/wcyws/xui/internal/node/deploy|MetaReader|github.com/wcyws/xui/internal/node/install|stateTestMeta|pointer",
+          "github.com/wcyws/xui/internal/node/deploy|MetaReader|github.com/wcyws/xui/internal/node/state/core|MetaRepository|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 4,
+          "value": 2
+        },
+        "test_only_context_pairs": 3
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/node/deploy|MetaReader",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/node/deploy/bundle_target.go",
+        "implemented_by_item_count": 6,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 3,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 75,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/node/deploy.MetaReader",
+      "kind": "interface",
+      "name": "MetaReader",
+      "package_path": "github.com/wcyws/xui/internal/node/deploy",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/node/install/runner.go",
+      "declaration_line": 119,
+      "f03": {
+        "c01_reference_count": 4,
+        "c01_reference_sites": [
+          {
+            "column": 10,
+            "file": "internal/node/install/agent_install.go",
+            "how": "type",
+            "line": 17
+          },
+          {
+            "column": 10,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 115
+          },
+          {
+            "column": 11,
+            "file": "internal/node/install/environment.go",
+            "how": "type",
+            "line": 24
+          },
+          {
+            "column": 10,
+            "file": "internal/node/install/upgrade.go",
+            "how": "type",
+            "line": 17
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 5,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 3,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 5,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/node/install|Clock|github.com/wcyws/xui/internal/node/install|Clock|value",
+          "github.com/wcyws/xui/internal/node/install|Clock|github.com/wcyws/xui/internal/node/install|RealClock|pointer",
+          "github.com/wcyws/xui/internal/node/install|Clock|github.com/wcyws/xui/internal/node/install|RealClock|value",
+          "github.com/wcyws/xui/internal/node/install|Clock|github.com/wcyws/xui/internal/node/install|fixedClock|pointer",
+          "github.com/wcyws/xui/internal/node/install|Clock|github.com/wcyws/xui/internal/node/install|fixedClock|value"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 2,
+          "value": 3
+        },
+        "test_only_context_pairs": 2
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/node/install|Clock",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/node/install/runner.go",
+        "implemented_by_item_count": 5,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 2,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 119,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/node/install.Clock",
+      "kind": "interface",
+      "name": "Clock",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/node/install/runner.go",
+      "declaration_line": 13,
+      "f03": {
+        "c01_reference_count": 5,
+        "c01_reference_sites": [
+          {
+            "column": 10,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 113
+          },
+          {
+            "column": 11,
+            "file": "internal/node/install/environment.go",
+            "how": "type",
+            "line": 23
+          },
+          {
+            "column": 30,
+            "file": "internal/node/install/environment.go",
+            "how": "type",
+            "line": 185
+          },
+          {
+            "column": 9,
+            "file": "internal/node/install/runner.go",
+            "how": "type",
+            "line": 78
+          },
+          {
+            "column": 9,
+            "file": "internal/node/install/units.go",
+            "how": "type",
+            "line": 13
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 4,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 3,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 4,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/node/install|CommandRunner|github.com/wcyws/xui/internal/node/install|CommandRunner|value",
+          "github.com/wcyws/xui/internal/node/install|CommandRunner|github.com/wcyws/xui/internal/node/install|ExecRunner|pointer",
+          "github.com/wcyws/xui/internal/node/install|CommandRunner|github.com/wcyws/xui/internal/node/install|ExecRunner|value",
+          "github.com/wcyws/xui/internal/node/install|CommandRunner|github.com/wcyws/xui/internal/node/install|fakeRunner|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 2,
+          "value": 2
+        },
+        "test_only_context_pairs": 1
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/node/install|CommandRunner",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 2,
+        "explicit_method_count": 2,
+        "file": "internal/node/install/runner.go",
+        "implemented_by_item_count": 4,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 1,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 13,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/node/install.CommandRunner",
+      "kind": "interface",
+      "name": "CommandRunner",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/node/install/fs.go",
+      "declaration_line": 15,
+      "f03": {
+        "c01_reference_count": 10,
+        "c01_reference_sites": [
+          {
+            "column": 10,
+            "file": "internal/node/install/agent_install.go",
+            "how": "type",
+            "line": 15
+          },
+          {
+            "column": 22,
+            "file": "internal/node/install/agent_install.go",
+            "how": "type",
+            "line": 98
+          },
+          {
+            "column": 10,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 112
+          },
+          {
+            "column": 5,
+            "file": "internal/node/install/directories.go",
+            "how": "type",
+            "line": 14
+          },
+          {
+            "column": 11,
+            "file": "internal/node/install/environment.go",
+            "how": "type",
+            "line": 22
+          },
+          {
+            "column": 23,
+            "file": "internal/node/install/environment.go",
+            "how": "type",
+            "line": 153
+          },
+          {
+            "column": 24,
+            "file": "internal/node/install/fs.go",
+            "how": "type",
+            "line": 127
+          },
+          {
+            "column": 43,
+            "file": "internal/node/install/fs.go",
+            "how": "type",
+            "line": 136
+          },
+          {
+            "column": 9,
+            "file": "internal/node/install/units.go",
+            "how": "type",
+            "line": 12
+          },
+          {
+            "column": 10,
+            "file": "internal/node/install/upgrade.go",
+            "how": "type",
+            "line": 15
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 3,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 2,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 3,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/node/install|Filesystem|github.com/wcyws/xui/internal/node/install|Filesystem|value",
+          "github.com/wcyws/xui/internal/node/install|Filesystem|github.com/wcyws/xui/internal/node/install|OSFilesystem|pointer",
+          "github.com/wcyws/xui/internal/node/install|Filesystem|github.com/wcyws/xui/internal/node/install|OSFilesystem|value"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 1,
+          "value": 2
+        },
+        "test_only_context_pairs": 0
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/node/install|Filesystem",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 10,
+        "explicit_method_count": 10,
+        "file": "internal/node/install/fs.go",
+        "implemented_by_item_count": 3,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 0,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 15,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/node/install.Filesystem",
+      "kind": "interface",
+      "name": "Filesystem",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/node/install/runner.go",
+      "declaration_line": 72,
+      "f03": {
+        "c01_reference_count": 3,
+        "c01_reference_sites": [
+          {
+            "column": 10,
+            "file": "internal/node/install/agent_install.go",
+            "how": "type",
+            "line": 16
+          },
+          {
+            "column": 10,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 114
+          },
+          {
+            "column": 10,
+            "file": "internal/node/install/upgrade.go",
+            "how": "type",
+            "line": 16
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 5,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 4,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 5,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/node/install|VersionReader|github.com/wcyws/xui/internal/node/install|ExecVersionReader|pointer",
+          "github.com/wcyws/xui/internal/node/install|VersionReader|github.com/wcyws/xui/internal/node/install|ExecVersionReader|value",
+          "github.com/wcyws/xui/internal/node/install|VersionReader|github.com/wcyws/xui/internal/node/install|VersionReader|value",
+          "github.com/wcyws/xui/internal/node/install|VersionReader|github.com/wcyws/xui/internal/node/install|fakeVersionReader|pointer",
+          "github.com/wcyws/xui/internal/node/install|VersionReader|github.com/wcyws/xui/internal/node/install|pathVersionReader|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 3,
+          "value": 2
+        },
+        "test_only_context_pairs": 2
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/node/install|VersionReader",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/node/install/runner.go",
+        "implemented_by_item_count": 5,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 2,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 72,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/node/install.VersionReader",
+      "kind": "interface",
+      "name": "VersionReader",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/node/install/bootstrap.go",
+      "declaration_line": 56,
+      "f03": {
+        "c01_reference_count": 2,
+        "c01_reference_sites": [
+          {
+            "column": 45,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 63
+          },
+          {
+            "column": 52,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 92
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 3,
+          "type_endpoint": 2
+        },
+        "distinct_type_symbols": 3,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 2,
+        "satisfaction_pair_count": 3,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/node/install|nodeMetaRepository|github.com/wcyws/xui/internal/node/install|nodeMetaRepository|value",
+          "github.com/wcyws/xui/internal/node/install|nodeMetaRepository|github.com/wcyws/xui/internal/node/install|stateTestMeta|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeMetaRepository|github.com/wcyws/xui/internal/node/state/core|MetaRepository|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 2,
+          "value": 1
+        },
+        "test_only_context_pairs": 1
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/node/install|nodeMetaRepository",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 2,
+        "explicit_method_count": 2,
+        "file": "internal/node/install/bootstrap.go",
+        "implemented_by_item_count": 3,
+        "implemented_by_items_with_resolved_type_side": 2,
+        "implemented_by_items_with_unresolved_type_side": 1,
+        "implements_item_count": 2,
+        "kind": "interface",
+        "line": 56,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/node/install.nodeMetaRepository",
+      "kind": "interface",
+      "name": "nodeMetaRepository",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/node/install/bootstrap.go",
+      "declaration_line": 49,
+      "f03": {
+        "c01_reference_count": 6,
+        "c01_reference_sites": [
+          {
+            "column": 39,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 61
+          },
+          {
+            "column": 27,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 62
+          },
+          {
+            "column": 28,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 63
+          },
+          {
+            "column": 36,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 75
+          },
+          {
+            "column": 32,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 83
+          },
+          {
+            "column": 35,
+            "file": "internal/node/install/bootstrap.go",
+            "how": "type",
+            "line": 92
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 15,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 15,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 3,
+        "satisfaction_pair_count": 15,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/httpapi/credentials_test|panicBody|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/sshtransport|SSHConnection|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/sshtransport|countingConn|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/sshtransport|fakeSSHConn|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/store/core|withTxDriverConn|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/store/credentials_test|deleteDriverConn|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/store/credentials_test|listDriverConn|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/store/credentials_test|listDriverRows|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/store/nodes_test|nodeDeleteDriverConn|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/store/nodes_test|nodeGetDriverConn|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/store/nodes_test|nodeListDriverConn|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/controller/store/nodes_test|nodeListRows|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/node/install|nodeStateHandle|value",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/node/install|sqlStateHandle|pointer",
+          "github.com/wcyws/xui/internal/node/install|nodeStateHandle|github.com/wcyws/xui/internal/node/install|stateTestHandle|pointer"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 14,
+          "value": 1
+        },
+        "test_only_context_pairs": 12
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/node/install|nodeStateHandle",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/node/install/bootstrap.go",
+        "implemented_by_item_count": 15,
+        "implemented_by_items_with_resolved_type_side": 3,
+        "implemented_by_items_with_unresolved_type_side": 12,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 49,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/node/install.nodeStateHandle",
+      "kind": "interface",
+      "name": "nodeStateHandle",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/node/install/fakes_test.go",
+      "declaration_line": 145,
+      "f03": {
+        "c01_reference_count": 0,
+        "c01_reference_sites": [],
+        "c01_resolution": "unmatched",
+        "c02_record_counts": {
+          "interface_endpoint": 1,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 1,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": false,
+        "production_context_pairs": 0,
+        "satisfaction_pair_count": 1,
+        "satisfaction_pair_stats_source": "recomputed from the frozen ZSB-F03 satisfaction_pairs (identity is a test-only symbol, not in the ZSB-F03 production interfaces array)",
+        "satisfaction_pairs_by_form": {
+          "value": 1
+        },
+        "test_only_context_pairs": 1
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/node/install|testingT",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 3,
+        "explicit_method_count": 3,
+        "file": "internal/node/install/fakes_test.go",
+        "implemented_by_item_count": 1,
+        "implemented_by_items_with_resolved_type_side": 0,
+        "implemented_by_items_with_unresolved_type_side": 1,
+        "implements_item_count": 0,
+        "kind": "interface",
+        "line": 145,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/node/install.testingT",
+      "kind": "interface",
+      "name": "testingT",
+      "package_path": "github.com/wcyws/xui/internal/node/install",
+      "test_only": true
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/xraymodel/ir/util.go",
+      "declaration_line": 141,
+      "f03": {
+        "c01_reference_count": 1,
+        "c01_reference_sites": [
+          {
+            "column": 7,
+            "file": "internal/xraymodel/ir/util.go",
+            "how": "type",
+            "line": 96
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 5,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 3,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 5,
+        "satisfaction_pair_count": 5,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/xraymodel/ir|fmtStringer|github.com/wcyws/xui/internal/contracts/bundle|Slot|pointer",
+          "github.com/wcyws/xui/internal/xraymodel/ir|fmtStringer|github.com/wcyws/xui/internal/contracts/bundle|Slot|value",
+          "github.com/wcyws/xui/internal/xraymodel/ir|fmtStringer|github.com/wcyws/xui/internal/contracts/errors|Code|pointer",
+          "github.com/wcyws/xui/internal/xraymodel/ir|fmtStringer|github.com/wcyws/xui/internal/contracts/errors|Code|value",
+          "github.com/wcyws/xui/internal/xraymodel/ir|fmtStringer|github.com/wcyws/xui/internal/xraymodel/ir|fmtStringer|value"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 2,
+          "value": 3
+        },
+        "test_only_context_pairs": 0
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/xraymodel/ir|fmtStringer",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/xraymodel/ir/util.go",
+        "implemented_by_item_count": 5,
+        "implemented_by_items_with_resolved_type_side": 5,
+        "implemented_by_items_with_unresolved_type_side": 0,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 141,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.fmtStringer",
+      "kind": "interface",
+      "name": "fmtStringer",
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "test_only": false
+    },
+    {
+      "cross": {
+        "f03_only_pair_identities": [],
+        "f14_only_pair_identities": [],
+        "kind_agrees": true,
+        "pair_count_agrees": true,
+        "pair_identity_sets_equal": true,
+        "position_agrees": true
+      },
+      "declaration_column_f14": 6,
+      "declaration_file": "internal/xraymodel/ir/fingerprint.go",
+      "declaration_line": 179,
+      "f03": {
+        "c01_reference_count": 2,
+        "c01_reference_sites": [
+          {
+            "column": 4,
+            "file": "internal/xraymodel/ir/fingerprint.go",
+            "how": "type",
+            "line": 175
+          },
+          {
+            "column": 27,
+            "file": "internal/xraymodel/ir/fingerprint.go",
+            "how": "type",
+            "line": 183
+          }
+        ],
+        "c01_resolution": "matched",
+        "c02_record_counts": {
+          "interface_endpoint": 5,
+          "type_endpoint": 1
+        },
+        "distinct_type_symbols": 5,
+        "endpoint_roles": [
+          "interface",
+          "type"
+        ],
+        "in_production_interfaces_array": true,
+        "production_context_pairs": 1,
+        "satisfaction_pair_count": 5,
+        "satisfaction_pair_keys": [
+          "github.com/wcyws/xui/internal/xraymodel/ir|hashWriter|github.com/wcyws/xui/internal/controller/httpapi/common|writeErrorResponseWriter|pointer",
+          "github.com/wcyws/xui/internal/xraymodel/ir|hashWriter|github.com/wcyws/xui/internal/controller/httpapi/credentials_test|brokenResponseWriter|pointer",
+          "github.com/wcyws/xui/internal/xraymodel/ir|hashWriter|github.com/wcyws/xui/internal/controller/httpapi/nodes_test|brokenResponseWriter|pointer",
+          "github.com/wcyws/xui/internal/xraymodel/ir|hashWriter|github.com/wcyws/xui/internal/controller/sshtransport|countingConn|pointer",
+          "github.com/wcyws/xui/internal/xraymodel/ir|hashWriter|github.com/wcyws/xui/internal/xraymodel/ir|hashWriter|value"
+        ],
+        "satisfaction_pair_stats_source": "copied verbatim from the ZSB-F03 interfaces array",
+        "satisfaction_pairs_by_form": {
+          "pointer": 4,
+          "value": 1
+        },
+        "test_only_context_pairs": 4
+      },
+      "f03_symbol_key": "github.com/wcyws/xui/internal/xraymodel/ir|hashWriter",
+      "f14": {
+        "declaration_sources": [
+          "zsb_e02",
+          "zsb_e05"
+        ],
+        "embedded_element_count": 0,
+        "expanded_method_count": 1,
+        "explicit_method_count": 1,
+        "file": "internal/xraymodel/ir/fingerprint.go",
+        "implemented_by_item_count": 5,
+        "implemented_by_items_with_resolved_type_side": 1,
+        "implemented_by_items_with_unresolved_type_side": 4,
+        "implements_item_count": 1,
+        "kind": "interface",
+        "line": 179,
+        "present_in": [
+          "ZSB-C02",
+          "ZSB-E02",
+          "ZSB-E05"
+        ]
+      },
+      "f14_canonical_key": "github.com/wcyws/xui/internal/xraymodel/ir.hashWriter",
+      "kind": "interface",
+      "name": "hashWriter",
+      "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+      "test_only": false
+    }
+  ],
+  "meta": {
+    "classification_preservation": "form, test_only, kind, endpoint roles, c01 resolution flags, required/provided method sets, present_in lists, declared pair counts and reference-site facts are copied verbatim from the producers; nothing is re-derived, renamed or re-classified by this cross-index",
+    "determinism": "output depends only on the frozen input bytes: JSON with sorted keys, an explicit stable sort rule for every emitted array (producer arrays copied verbatim keep producer order), no timestamps, no host paths, no environment data; two runs produce byte-identical files",
+    "generator": "zcode_docs/tools/ZSB-G03",
+    "identity_model": "a ZSB-F03 symbol joins a ZSB-F14 canonical key only on exact package_path + name equality plus exact declaration file + line agreement and kind agreement (a disagreement is a hard stop with no output); a satisfaction pair joins only on exact interface-side identity (package, name, file, line) + type-side identity (package, name, file, line) + form; no join is made by name alone and there is no fallback join; identities present in only one artifact are emitted verbatim as explicit absent records",
+    "input_compatibility": {
+      "go_directive_equal": true,
+      "module_path_equal": true,
+      "shared_upstream_input": {
+        "artifact": "zcode_docs/artifacts/ZSB-C02/interface_satisfaction.json",
+        "equal": true,
+        "zsb_f03_declared_sha256": "d2173f5dc1db147347cf9c9264bbc3487de7d3a5e12e9cc613b7d0874bf20337",
+        "zsb_f14_declared_sha256": "d2173f5dc1db147347cf9c9264bbc3487de7d3a5e12e9cc613b7d0874bf20337"
+      },
+      "zsb_c02_pair_record_count": {
+        "equal": true,
+        "zsb_f03_declared": 126,
+        "zsb_f14_declared_total": 126,
+        "zsb_f14_implemented_by_items": 126
+      }
+    },
+    "inputs": {
+      "interface_dossier": {
+        "declared_counts": {
+          "joined_symbols": 95,
+          "production_interface_declarations": 26,
+          "satisfaction_pairs": 126,
+          "test_only_interface_symbols": 1
+        },
+        "declared_mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "declared_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "generator": "zcode_docs/tools/ZSB-F03",
+        "go_directive": "1.25.0",
+        "module_path": "github.com/wcyws/xui",
+        "path": "zcode_docs/artifacts/ZSB-F03/interfaces.json",
+        "sha256": "f7bec316e8f6f4dd7fa3ba08cf826af082059b0ecf5999a549feb2e767c8d78e",
+        "task_id": "ZSB-F03"
+      },
+      "type_navigation_bundle": {
+        "declared_batch_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "declared_counts": {
+          "by_kind": {
+            "alias": 2,
+            "basic": 10,
+            "interface": 27,
+            "signature": 7,
+            "struct": 117
+          },
+          "canonical_type_count": 163,
+          "zsb_c02_pairs_total": 126
+        },
+        "declared_mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "generator": "zcode_docs/tools/ZSB-F14",
+        "go_directive": "1.25.0",
+        "module_path": "github.com/wcyws/xui",
+        "path": "zcode_docs/artifacts/ZSB-F14/types.json",
+        "sha256": "7b9f246660f0b3a89a298b85f683c013b38d715d477a14e6435bb16c156beed2",
+        "task_id": "ZSB-F14"
+      }
+    },
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "mismatch_model": "every entry in mismatches.json is a mechanical set difference between the two accepted artifacts under meta.identity_model, recorded with verbatim facts from both sides; no entry states or implies a correctness, quality, ownership, provider, consumer, layering or architecture judgment about either artifact or the source",
+    "provenance_gate": {
+      "declared_counts_recomputed_and_verified": true,
+      "duplicate_identity_check_passed": true,
+      "input_blobs_at_mailbox_base_match_frozen_sha256": true,
+      "input_files_on_disk_match_frozen_sha256": true,
+      "inputs_parse_as_json": true,
+      "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "mailbox_base_commit_present": true,
+      "repo_is_git_work_tree": true
+    },
+    "role": "deterministic mechanical cross-index of the accepted ZSB-F03 interface implementer/use dossier and the accepted ZSB-F14 Go type navigation bundle; no new source analysis, no re-type-checking, no name-only matching, no correctness judgment",
+    "sort_rules": "every emitted array is sorted by the identity tuple stated in its sort_model field (package_path, then name, then form; pair records by interface identity, then type identity, then form); producer arrays copied verbatim (required/provided method sets, reference sites, present_in lists, satisfaction_pair_keys) keep producer order",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "declared frozen read-only source base for ZSB-G03; this cross-index performs no source analysis \u2014 each input declares its own earlier producer source bases, recorded verbatim below",
+    "task_id": "ZSB-G03"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "counts": {
+    "zsb_f03": {
+      "interface_symbols": 27,
+      "joined_symbols": 95,
+      "pairs_by_context": {
+        "production": 63,
+        "test_only": 63
+      },
+      "pairs_by_form": {
+        "pointer": 87,
+        "value": 39
+      },
+      "production_interfaces_array_records": 26,
+      "satisfaction_pairs": 126,
+      "test_only_symbols": 50
+    },
+    "zsb_f14": {
+      "by_kind": {
+        "alias": 2,
+        "basic": 10,
+        "interface": 27,
+        "signature": 7,
+        "struct": 117
+      },
+      "canonical_types": 163,
+      "implemented_by_items": 126,
+      "implemented_by_items_with_resolved_type_side": 63,
+      "implements_items": 63
+    }
+  },
+  "meta": {
+    "classification_preservation": "form, test_only, kind, endpoint roles, c01 resolution flags, required/provided method sets, present_in lists, declared pair counts and reference-site facts are copied verbatim from the producers; nothing is re-derived, renamed or re-classified by this cross-index",
+    "determinism": "output depends only on the frozen input bytes: JSON with sorted keys, an explicit stable sort rule for every emitted array (producer arrays copied verbatim keep producer order), no timestamps, no host paths, no environment data; two runs produce byte-identical files",
+    "generator": "zcode_docs/tools/ZSB-G03",
+    "identity_model": "a ZSB-F03 symbol joins a ZSB-F14 canonical key only on exact package_path + name equality plus exact declaration file + line agreement and kind agreement (a disagreement is a hard stop with no output); a satisfaction pair joins only on exact interface-side identity (package, name, file, line) + type-side identity (package, name, file, line) + form; no join is made by name alone and there is no fallback join; identities present in only one artifact are emitted verbatim as explicit absent records",
+    "input_compatibility": {
+      "go_directive_equal": true,
+      "module_path_equal": true,
+      "shared_upstream_input": {
+        "artifact": "zcode_docs/artifacts/ZSB-C02/interface_satisfaction.json",
+        "equal": true,
+        "zsb_f03_declared_sha256": "d2173f5dc1db147347cf9c9264bbc3487de7d3a5e12e9cc613b7d0874bf20337",
+        "zsb_f14_declared_sha256": "d2173f5dc1db147347cf9c9264bbc3487de7d3a5e12e9cc613b7d0874bf20337"
+      },
+      "zsb_c02_pair_record_count": {
+        "equal": true,
+        "zsb_f03_declared": 126,
+        "zsb_f14_declared_total": 126,
+        "zsb_f14_implemented_by_items": 126
+      }
+    },
+    "inputs": {
+      "interface_dossier": {
+        "declared_counts": {
+          "joined_symbols": 95,
+          "production_interface_declarations": 26,
+          "satisfaction_pairs": 126,
+          "test_only_interface_symbols": 1
+        },
+        "declared_mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "declared_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "generator": "zcode_docs/tools/ZSB-F03",
+        "go_directive": "1.25.0",
+        "module_path": "github.com/wcyws/xui",
+        "path": "zcode_docs/artifacts/ZSB-F03/interfaces.json",
+        "sha256": "f7bec316e8f6f4dd7fa3ba08cf826af082059b0ecf5999a549feb2e767c8d78e",
+        "task_id": "ZSB-F03"
+      },
+      "type_navigation_bundle": {
+        "declared_batch_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "declared_counts": {
+          "by_kind": {
+            "alias": 2,
+            "basic": 10,
+            "interface": 27,
+            "signature": 7,
+            "struct": 117
+          },
+          "canonical_type_count": 163,
+          "zsb_c02_pairs_total": 126
+        },
+        "declared_mailbox_base_commit": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "generator": "zcode_docs/tools/ZSB-F14",
+        "go_directive": "1.25.0",
+        "module_path": "github.com/wcyws/xui",
+        "path": "zcode_docs/artifacts/ZSB-F14/types.json",
+        "sha256": "7b9f246660f0b3a89a298b85f683c013b38d715d477a14e6435bb16c156beed2",
+        "task_id": "ZSB-F14"
+      }
+    },
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "mismatch_model": "every entry in mismatches.json is a mechanical set difference between the two accepted artifacts under meta.identity_model, recorded with verbatim facts from both sides; no entry states or implies a correctness, quality, ownership, provider, consumer, layering or architecture judgment about either artifact or the source",
+    "provenance_gate": {
+      "declared_counts_recomputed_and_verified": true,
+      "duplicate_identity_check_passed": true,
+      "input_blobs_at_mailbox_base_match_frozen_sha256": true,
+      "input_files_on_disk_match_frozen_sha256": true,
+      "inputs_parse_as_json": true,
+      "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "mailbox_base_commit_present": true,
+      "repo_is_git_work_tree": true
+    },
+    "role": "deterministic mechanical cross-index of the accepted ZSB-F03 interface implementer/use dossier and the accepted ZSB-F14 Go type navigation bundle; no new source analysis, no re-type-checking, no name-only matching, no correctness judgment",
+    "sort_rules": "every emitted array is sorted by the identity tuple stated in its sort_model field (package_path, then name, then form; pair records by interface identity, then type identity, then form); producer arrays copied verbatim (required/provided method sets, reference sites, present_in lists, satisfaction_pair_keys) keep producer order",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "declared frozen read-only source base for ZSB-G03; this cross-index performs no source analysis \u2014 each input declares its own earlier producer source bases, recorded verbatim below",
+    "task_id": "ZSB-G03"
+  },
+  "not_recorded": "no ownership, contract, provider, consumer, layering, architecture, quality, priority or currentness conclusion is drawn; the cross-index only re-joins and set-differences the two accepted artifacts",
+  "outputs": [
+    {
+      "path": "zcode_docs/artifacts/ZSB-G03/interfaces.json"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-G03/test_only.json"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-G03/mismatches.json"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-G03/summary.json"
+    }
+  ],
+  "reconciliation": {
+    "forward_reverse_agree": {
+      "equal": true,
+      "forward_joined": 46,
+      "reverse_present": 46
+    },
+    "interfaces": {
+      "identity_sets_equal": true,
+      "zsb_f03_interface_symbols": 27,
+      "zsb_f03_only": [],
+      "zsb_f14_interface_kind_dossiers": 27,
+      "zsb_f14_only": []
+    },
+    "pairs": {
+      "classification_disagreement_pairs": 0,
+      "classifications_verbatim_equal_pairs": 126,
+      "contexts": {
+        "production": {
+          "zsb_f03": 63,
+          "zsb_f14": 63
+        },
+        "test_only": {
+          "zsb_f03": 63,
+          "zsb_f14": 63
+        }
+      },
+      "forms": {
+        "pointer": {
+          "zsb_f03": 87,
+          "zsb_f14": 87
+        },
+        "value": {
+          "zsb_f03": 39,
+          "zsb_f14": 39
+        }
+      },
+      "identity_sets_equal": true,
+      "model": "satisfaction pair identity = interface identity (package, name, file, line) + type identity (package, name, file, line) + form",
+      "zsb_f03_only_count": 0,
+      "zsb_f03_pairs": 126,
+      "zsb_f14_only_count": 0,
+      "zsb_f14_pairs": 126
+    },
+    "side_resolution": {
+      "both_sides_resolved": {
+        "zsb_f03": 63,
+        "zsb_f14": 63
+      },
+      "interface_side_unresolved": {
+        "difference_recorded_in_mismatches": true,
+        "zsb_f03": 1,
+        "zsb_f14": 0
+      },
+      "model": "pair sides resolved by each artifact under its own producer rules (ZSB-F03: ZSB-C01 production declaration index; ZSB-F14: ZSB-E02 registry or ZSB-E05 declaration)",
+      "type_side_unresolved": {
+        "zsb_f03": 63,
+        "zsb_f14": 63
+      }
+    },
+    "symbols_forward": {
+      "absent_all_test_only": true,
+      "absent_from_zsb_f14": 49,
+      "joined_into_zsb_f14": 46,
+      "joined_kind_agreements_verified": 46,
+      "joined_position_agreements_verified": 46,
+      "kind_disagreements": 0,
+      "model": "every ZSB-F03 joined symbol looked up in the ZSB-F14 canonical registry at the exact identity",
+      "position_disagreements": 0,
+      "zsb_f03_symbols": 95
+    },
+    "symbols_reverse": {
+      "absent_by_kind": {
+        "alias": 2,
+        "basic": 8,
+        "signature": 7,
+        "struct": 100
+      },
+      "absent_from_zsb_f03_symbols": 117,
+      "absent_with_zsb_c02_facts": 0,
+      "model": "every ZSB-F14 canonical dossier looked up in the ZSB-F03 joined symbol set at the exact identity",
+      "present_as_zsb_f03_symbols": 46,
+      "zsb_f14_types": 163
+    }
+  }
+}
