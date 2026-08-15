@@ -1,0 +1,795 @@
+{
+  "cli": {
+    "alias_index": [
+      {
+        "alias": "--help",
+        "canonical": "help"
+      },
+      {
+        "alias": "--version",
+        "canonical": "version"
+      },
+      {
+        "alias": "-h",
+        "canonical": "help"
+      },
+      {
+        "alias": "-v",
+        "canonical": "version"
+      }
+    ],
+    "binary": "xnode",
+    "binary_identity_source": "ZSB-R05 invocations argv[0] (identical for all recorded invocations)",
+    "commands": [
+      {
+        "b17": {
+          "aliases": [],
+          "dispatch": {
+            "aliases": [],
+            "canonical": "bootstrap",
+            "case_literals": [
+              "bootstrap"
+            ],
+            "file": "cmd/xnode/version.go",
+            "handler_expr": "cmdBootstrap(args[1:])",
+            "handler_kind": "return-call",
+            "line": 64
+          },
+          "flags": [
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 60,
+              "name": "agent-binary",
+              "type": "string",
+              "usage": "source xnode-agent binary to install"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 61,
+              "name": "service-user",
+              "type": "string",
+              "usage": "systemd unit User (defaults to xui)"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 62,
+              "name": "uds-socket",
+              "type": "string",
+              "usage": "agent UDS path (defaults to /run/xui/agent.sock)"
+            },
+            {
+              "default": "false",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 63,
+              "name": "dry-run",
+              "type": "bool",
+              "usage": "write units but skip the daemon-reload (smoke)"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 64,
+              "name": "node-id",
+              "type": "string",
+              "usage": "authoritative exact Node ID (required)"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 65,
+              "name": "state-db",
+              "type": "string",
+              "usage": "state database path (defaults to <var>/state.db)"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 66,
+              "name": "root",
+              "type": "string",
+              "usage": "layout root override (defaults to /)"
+            },
+            {
+              "default": "false",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 67,
+              "name": "json",
+              "type": "bool",
+              "usage": "print only the InitResult JSON"
+            }
+          ],
+          "flagset": {
+            "file": "cmd/xnode/bootstrap.go",
+            "line": 58,
+            "name": "",
+            "name_expr": "command",
+            "name_kind": "dynamic",
+            "notes": "flagset name is a function parameter; runtime values are the cmdInitNamed call literals listed in runtime_names",
+            "runtime_names": "bootstrap|init"
+          },
+          "handler": "cmdBootstrap",
+          "name": "bootstrap",
+          "source": "run() dispatch case"
+        },
+        "name": "bootstrap",
+        "paths": [
+          "cmd/xnode/bootstrap.go",
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocations": [],
+        "r05_observed": false,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "b17": {
+          "aliases": [],
+          "dispatch": {
+            "aliases": [],
+            "canonical": "detect",
+            "case_literals": [
+              "detect"
+            ],
+            "file": "cmd/xnode/version.go",
+            "handler_expr": "cmdDetect(args[1:])",
+            "handler_kind": "return-call",
+            "line": 60
+          },
+          "flags": [],
+          "flagset": {
+            "file": "cmd/xnode/bootstrap.go",
+            "line": 18,
+            "name": "detect",
+            "name_kind": "literal"
+          },
+          "handler": "cmdDetect",
+          "name": "detect",
+          "source": "run() dispatch case"
+        },
+        "name": "detect",
+        "paths": [
+          "cmd/xnode/bootstrap.go",
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocations": [],
+        "r05_observed": false,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "b17": {
+          "aliases": [
+            "-h",
+            "--help"
+          ],
+          "dispatch": {
+            "aliases": [
+              "-h",
+              "--help"
+            ],
+            "canonical": "help",
+            "case_literals": [
+              "help",
+              "-h",
+              "--help"
+            ],
+            "file": "cmd/xnode/version.go",
+            "handler_expr": "printUsage(stdout)",
+            "handler_kind": "expr",
+            "line": 57
+          },
+          "flags": [],
+          "flagset": null,
+          "handler": "printUsage",
+          "name": "help",
+          "source": "run() dispatch case"
+        },
+        "name": "help",
+        "paths": [
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocations": [
+          {
+            "argv": [
+              "xnode",
+              "help"
+            ],
+            "deterministic": true,
+            "exit_code": 0,
+            "label": "help",
+            "matched_to_command": "help",
+            "matched_via": "name",
+            "source": "ZSB-R05",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 407,
+            "stdout_sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c"
+          },
+          {
+            "argv": [
+              "xnode",
+              "--help"
+            ],
+            "deterministic": true,
+            "exit_code": 0,
+            "label": "long-help",
+            "matched_to_command": "help",
+            "matched_via": "alias",
+            "source": "ZSB-R05",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 407,
+            "stdout_sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c"
+          },
+          {
+            "argv": [
+              "xnode",
+              "-h"
+            ],
+            "deterministic": true,
+            "exit_code": 0,
+            "label": "short-h",
+            "matched_to_command": "help",
+            "matched_via": "alias",
+            "source": "ZSB-R05",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 407,
+            "stdout_sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c"
+          }
+        ],
+        "r05_observed": true,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "b17": {
+          "aliases": [],
+          "dispatch": {
+            "aliases": [],
+            "canonical": "init",
+            "case_literals": [
+              "init"
+            ],
+            "file": "cmd/xnode/version.go",
+            "handler_expr": "cmdInit(args[1:])",
+            "handler_kind": "return-call",
+            "line": 62
+          },
+          "flags": [
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 60,
+              "name": "agent-binary",
+              "type": "string",
+              "usage": "source xnode-agent binary to install"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 61,
+              "name": "service-user",
+              "type": "string",
+              "usage": "systemd unit User (defaults to xui)"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 62,
+              "name": "uds-socket",
+              "type": "string",
+              "usage": "agent UDS path (defaults to /run/xui/agent.sock)"
+            },
+            {
+              "default": "false",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 63,
+              "name": "dry-run",
+              "type": "bool",
+              "usage": "write units but skip the daemon-reload (smoke)"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 64,
+              "name": "node-id",
+              "type": "string",
+              "usage": "authoritative exact Node ID (required)"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 65,
+              "name": "state-db",
+              "type": "string",
+              "usage": "state database path (defaults to <var>/state.db)"
+            },
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 66,
+              "name": "root",
+              "type": "string",
+              "usage": "layout root override (defaults to /)"
+            },
+            {
+              "default": "false",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "shared:bootstrap|init",
+              "line": 67,
+              "name": "json",
+              "type": "bool",
+              "usage": "print only the InitResult JSON"
+            }
+          ],
+          "flagset": {
+            "file": "cmd/xnode/bootstrap.go",
+            "line": 58,
+            "name": "",
+            "name_expr": "command",
+            "name_kind": "dynamic",
+            "notes": "flagset name is a function parameter; runtime values are the cmdInitNamed call literals listed in runtime_names",
+            "runtime_names": "bootstrap|init"
+          },
+          "handler": "cmdInit",
+          "name": "init",
+          "source": "run() dispatch case"
+        },
+        "name": "init",
+        "paths": [
+          "cmd/xnode/bootstrap.go",
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocations": [],
+        "r05_observed": false,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "b17": {
+          "aliases": [],
+          "dispatch": {
+            "aliases": [],
+            "canonical": "upgrade",
+            "case_literals": [
+              "upgrade"
+            ],
+            "file": "cmd/xnode/version.go",
+            "handler_expr": "cmdUpgrade(args[1:])",
+            "handler_kind": "return-call",
+            "line": 66
+          },
+          "flags": [
+            {
+              "default": "\"\"",
+              "file": "cmd/xnode/bootstrap.go",
+              "flagset": "upgrade",
+              "line": 85,
+              "name": "agent-binary",
+              "notes": "runtime-required: command returns error when empty",
+              "required": true,
+              "type": "string",
+              "usage": "new xnode-agent binary to upgrade to"
+            }
+          ],
+          "flagset": {
+            "file": "cmd/xnode/bootstrap.go",
+            "line": 84,
+            "name": "upgrade",
+            "name_kind": "literal"
+          },
+          "handler": "cmdUpgrade",
+          "name": "upgrade",
+          "source": "run() dispatch case"
+        },
+        "name": "upgrade",
+        "paths": [
+          "cmd/xnode/bootstrap.go",
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocations": [],
+        "r05_observed": false,
+        "sources": [
+          "ZSB-B17"
+        ]
+      },
+      {
+        "b17": {
+          "aliases": [
+            "-v",
+            "--version"
+          ],
+          "dispatch": {
+            "aliases": [
+              "-v",
+              "--version"
+            ],
+            "canonical": "version",
+            "case_literals": [
+              "version",
+              "-v",
+              "--version"
+            ],
+            "file": "cmd/xnode/version.go",
+            "handler_expr": "fmt.Fprintln(stdout, \"xnode\", xnodeVersion)",
+            "handler_kind": "expr",
+            "line": 54
+          },
+          "flags": [],
+          "flagset": null,
+          "handler": "",
+          "name": "version",
+          "source": "run() dispatch case"
+        },
+        "name": "version",
+        "paths": [
+          "cmd/xnode/version.go"
+        ],
+        "r05_invocations": [
+          {
+            "argv": [
+              "xnode",
+              "--version"
+            ],
+            "deterministic": true,
+            "exit_code": 0,
+            "label": "long-version",
+            "matched_to_command": "version",
+            "matched_via": "alias",
+            "source": "ZSB-R05",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 16,
+            "stdout_sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b"
+          },
+          {
+            "argv": [
+              "xnode",
+              "-v"
+            ],
+            "deterministic": true,
+            "exit_code": 0,
+            "label": "short-v",
+            "matched_to_command": "version",
+            "matched_via": "alias",
+            "source": "ZSB-R05",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 16,
+            "stdout_sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b"
+          },
+          {
+            "argv": [
+              "xnode",
+              "version"
+            ],
+            "deterministic": true,
+            "exit_code": 0,
+            "label": "version",
+            "matched_to_command": "version",
+            "matched_via": "name",
+            "source": "ZSB-R05",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 16,
+            "stdout_sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b"
+          }
+        ],
+        "r05_observed": true,
+        "sources": [
+          "ZSB-B17"
+        ]
+      }
+    ],
+    "flagsets": [
+      {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 18,
+        "name": "detect",
+        "name_kind": "literal"
+      },
+      {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 58,
+        "name": "",
+        "name_expr": "command",
+        "name_kind": "dynamic",
+        "notes": "flagset name is a function parameter; runtime values are the cmdInitNamed call literals listed in runtime_names",
+        "runtime_names": "bootstrap|init"
+      },
+      {
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 84,
+        "name": "upgrade",
+        "name_kind": "literal"
+      }
+    ],
+    "help": {
+      "file": "cmd/xnode/version.go",
+      "line": 74,
+      "text": "usage: xnode <command> [flags]\n\ncommands:\n  version                print the xnode version\n  detect                 detect and print the node environment (read-only)\n  init                   initialize the node and persist its exact identity\n  bootstrap              compatibility alias for init\n  upgrade                atomically upgrade the installed agent binary\n  help                   show this help"
+    },
+    "package": "cmd/xnode",
+    "package_doc": "Package main implements the xnode bootstrap CLI (cmd/xnode). It is the actor\nfor the N00 install/bootstrap Functions: it wires user-facing subcommands to\nthe internal/node/install package and prints structured results.\n\nCommands:\n\n\txnode version                      - print the xnode binary version\n\txnode detect                       - N00-F05: print the detected environment\n\txnode init [flags]                 - N00-F01: initialize identity/state and install\n\txnode bootstrap [flags]            - N00-F01: compatibility alias for init\n\t  -agent-binary string             - source xnode-agent binary to install\n\t  -service-user string             - systemd unit User (default \"xui\")\n\t  -uds-socket string               - agent UDS path (default /run/xui/agent.sock)\n\t  -dry-run                         - write units but skip daemon-reload (smoke)\n\txnode upgrade -agent-binary string - N00-F06: atomically upgrade the agent\n\nThe CLI deliberately depends only on the standard library and the internal\ninstall + contracts packages. It does not import any controller, agent, ipc,\nor state code.",
+    "path_index": [
+      {
+        "command_count": 4,
+        "commands": [
+          "bootstrap",
+          "detect",
+          "init",
+          "upgrade"
+        ],
+        "path": "cmd/xnode/bootstrap.go",
+        "roles": {
+          "dispatch": [],
+          "flag_declaration": [
+            "bootstrap",
+            "init",
+            "upgrade"
+          ],
+          "flagset_declaration": [
+            "bootstrap",
+            "detect",
+            "init",
+            "upgrade"
+          ]
+        }
+      },
+      {
+        "command_count": 6,
+        "commands": [
+          "bootstrap",
+          "detect",
+          "help",
+          "init",
+          "upgrade",
+          "version"
+        ],
+        "path": "cmd/xnode/version.go",
+        "roles": {
+          "dispatch": [
+            "bootstrap",
+            "detect",
+            "help",
+            "init",
+            "upgrade",
+            "version"
+          ],
+          "flag_declaration": [],
+          "flagset_declaration": []
+        }
+      }
+    ],
+    "source_files": [
+      {
+        "blob_agrees": true,
+        "blob_sha1_at_mailbox_base": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+        "blob_sha1_declared": "180818ca1d2b0ea0b50d0a914bb435a4e693e13e",
+        "lines_declared": 150,
+        "path": "cmd/xnode/bootstrap.go"
+      },
+      {
+        "blob_agrees": true,
+        "blob_sha1_at_mailbox_base": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+        "blob_sha1_declared": "6000fa7a651145993ea9c7a48f61d8ccca783831",
+        "lines_declared": 83,
+        "path": "cmd/xnode/version.go"
+      }
+    ],
+    "version": {
+      "default": "0.0.0-dev",
+      "file": "cmd/xnode/version.go",
+      "line": 30,
+      "notes": "build-time constant overridden via -ldflags; default carries dev marker",
+      "var": "xnodeVersion"
+    }
+  },
+  "counts": {
+    "b17_alias_bindings": 4,
+    "b17_commands": 6,
+    "b17_dispatch_cases": 6,
+    "b17_dispatch_cases_joined": 6,
+    "b17_flag_entries_attached_to_commands": 17,
+    "b17_flags_declared": 9,
+    "b17_flagsets": 3,
+    "b17_flagsets_joined_to_commands": 3,
+    "b17_shared_flagset_duplication": 8,
+    "b17_source_files": 2,
+    "b17_source_files_blob_verified": 2,
+    "cli_binary": "xnode",
+    "distinct_command_paths": 2,
+    "forward_path_command_pairs": 10,
+    "path_binding_counts_agree": true,
+    "r05_all_deterministic": true,
+    "r05_invocations": 6,
+    "r05_invocations_matched": 6,
+    "r05_invocations_unmatched": 0,
+    "reverse_path_command_pairs": 10
+  },
+  "meta": {
+    "artifact_family": "executable / npm script / CLI navigation",
+    "determinism": "output depends only on the frozen input bytes and git tree facts at the frozen mailbox base; no timestamps, host paths, environment or locale data",
+    "execution_policy": "read/parse only: no discovered command, script, bin, interpreter or executable file was executed",
+    "gate": "all six inputs parsed, sha256-verified on disk and as blobs at mailbox base ca797b86661a501ec52a2206d69280186d3ec42c (which is verified to be an ancestor of HEAD) before any output byte is written",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-B03/executable-files.tsv",
+        "producer": "ZSB-B03",
+        "sha256": "5a883f9beef007e0cb7922c344ff8fbbb21d3e625fb62ed1d856550f2f3c6493"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B03/shebang-files.tsv",
+        "producer": "ZSB-B03",
+        "sha256": "006e23c36955bdfb3045691af39a0178fc848a79fb1ea5ea4add65165afaab19"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B17/index.json",
+        "producer": "ZSB-B17",
+        "sha256": "db6431fa72e9f55b3df669b773e3c12e5331d3e96cc63a4447df31b1ae0aa499"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B25/bin_index.json",
+        "producer": "ZSB-B25",
+        "sha256": "8266d44b58f1cff7b9ac6fdaf2ad66adfa598e979f0fcad85a364a0a4cb52ad4"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B25/scripts.json",
+        "producer": "ZSB-B25",
+        "sha256": "223470c2904cba86a34d2b333a6edcb965560a78713e89f8a440a0a1cea315ed"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/manifest.json",
+        "producer": "ZSB-R05",
+        "sha256": "34a3fa8bb2ada53f24f7544b98ca7eb90a28b18507eb42ccdea2dbac3887372a"
+      }
+    ],
+    "issue": "wcyws/xui#513",
+    "join_rules": [
+      "CLI command identity: exact B17 command/dispatch name, alias or case literal; R05 invocations join only when argv[1] equals such a token exactly",
+      "npm script identity: exact B25 script name; bin identity: exact B25 binary name joined to the bin index entry of the same name",
+      "file identity: exact repo-relative path strings declared by the producers; blob identities are compared as git blob sha1 at the mailbox base, never guessed",
+      "no similarity, prefix, basename or case-insensitive matching; records that fail an exact join stay in unmatched.json"
+    ],
+    "mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "producer_declared_source_bases": {
+      "ZSB-B03": "not declared in the accepted inputs (the two TSVs carry no source-base column)",
+      "ZSB-B17": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+      "ZSB-B25": "not declared in the accepted inputs (scripts.json and bin_index.json carry no source-base field; ZSB-B25 summary.json is not an accepted ZSB-G10 input)",
+      "ZSB-R05": "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+    },
+    "read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "sorting": "JSON keys sorted; command/alias/bin/script/path arrays sorted by their exact identity string; unmatched arrays sorted by their declared sort key",
+    "task": "ZSB-G10"
+  },
+  "runtime_manifest": {
+    "all_deterministic": true,
+    "artifact": "zcode_docs/artifacts/ZSB-R05/xnode/manifest.json",
+    "binary_sha256": "a0f5e6a39e5b13fb52fb01a7c9ccec07b093b76805bfeea6fbbc026a2eee045e",
+    "go_version": "go1.25.0 linux/amd64",
+    "invocation_count": 6,
+    "invocations": [
+      {
+        "argv": [
+          "xnode",
+          "help"
+        ],
+        "deterministic": true,
+        "exit_code": 0,
+        "label": "help",
+        "matched_to_command": "help",
+        "matched_via": "name",
+        "source": "ZSB-R05",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 407,
+        "stdout_sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c"
+      },
+      {
+        "argv": [
+          "xnode",
+          "--help"
+        ],
+        "deterministic": true,
+        "exit_code": 0,
+        "label": "long-help",
+        "matched_to_command": "help",
+        "matched_via": "alias",
+        "source": "ZSB-R05",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 407,
+        "stdout_sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c"
+      },
+      {
+        "argv": [
+          "xnode",
+          "--version"
+        ],
+        "deterministic": true,
+        "exit_code": 0,
+        "label": "long-version",
+        "matched_to_command": "version",
+        "matched_via": "alias",
+        "source": "ZSB-R05",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 16,
+        "stdout_sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b"
+      },
+      {
+        "argv": [
+          "xnode",
+          "-h"
+        ],
+        "deterministic": true,
+        "exit_code": 0,
+        "label": "short-h",
+        "matched_to_command": "help",
+        "matched_via": "alias",
+        "source": "ZSB-R05",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 407,
+        "stdout_sha256": "0b6c162c83b4206033066351727308a65a3339d7a9c7a172ae243b5df40b2c7c"
+      },
+      {
+        "argv": [
+          "xnode",
+          "-v"
+        ],
+        "deterministic": true,
+        "exit_code": 0,
+        "label": "short-v",
+        "matched_to_command": "version",
+        "matched_via": "alias",
+        "source": "ZSB-R05",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 16,
+        "stdout_sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b"
+      },
+      {
+        "argv": [
+          "xnode",
+          "version"
+        ],
+        "deterministic": true,
+        "exit_code": 0,
+        "label": "version",
+        "matched_to_command": "version",
+        "matched_via": "name",
+        "source": "ZSB-R05",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 16,
+        "stdout_sha256": "33e7d3fe20c5fb9e336db5ab7374267d8b598149f0e0a30f5004f7440504914b"
+      }
+    ],
+    "source": "ZSB-R05",
+    "source_commit": "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+  }
+}

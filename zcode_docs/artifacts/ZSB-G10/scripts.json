@@ -1,0 +1,411 @@
+{
+  "counts": {
+    "b03_blob_verified": 2,
+    "b03_distinct_interpreters": 2,
+    "b03_distinct_paths": 2,
+    "b03_executable_rows": 1,
+    "b03_paths_executable_and_shebang": 1,
+    "b03_paths_in_both_indexes": 1,
+    "b03_shebang_rows": 2,
+    "b25_bins_declared": 14,
+    "b25_bins_not_used": 12,
+    "b25_bins_on_git_paths": 0,
+    "b25_bins_used_by_scripts": 2,
+    "b25_programs_resolved": 5,
+    "b25_script_programs": 5,
+    "b25_scripts": 4,
+    "b25_unknown_programs": 0,
+    "forward_script_bin_pairs": 5,
+    "reverse_script_bin_pairs": 5,
+    "script_bin_binding_counts_agree": true
+  },
+  "file_scripts": {
+    "executable_mode": "100755",
+    "files": [
+      {
+        "blob_agrees": true,
+        "blob_sha1_at_mailbox_base": "91dc3eb8ebd5ce50196a2c78d80a66ef0cc42bc1",
+        "executable": false,
+        "in_executable_index": false,
+        "in_shebang_index": true,
+        "interpreter": {
+          "env_prefix": "/usr/bin/env",
+          "program": "python3",
+          "shebang": "#!/usr/bin/env python3",
+          "via_env": true
+        },
+        "is_npm_bin": false,
+        "mode": "100644",
+        "object_sha": "91dc3eb8ebd5ce50196a2c78d80a66ef0cc42bc1",
+        "path": "docs/source/planning_v2.0/tools/audit_spec.py",
+        "shebang": "#!/usr/bin/env python3",
+        "size": null,
+        "size_declared": false,
+        "sources": [
+          "ZSB-B03/shebang-files.tsv"
+        ]
+      },
+      {
+        "blob_agrees": true,
+        "blob_sha1_at_mailbox_base": "841d77af5ed6e4f8c005c78e56bd558ef0f89f57",
+        "executable": true,
+        "in_executable_index": true,
+        "in_shebang_index": true,
+        "interpreter": {
+          "env_prefix": "/usr/bin/env",
+          "program": "bash",
+          "shebang": "#!/usr/bin/env bash",
+          "via_env": true
+        },
+        "is_npm_bin": false,
+        "mode": "100755",
+        "object_sha": "841d77af5ed6e4f8c005c78e56bd558ef0f89f57",
+        "path": "tools/install_xui_codex_skill.sh",
+        "shebang": "#!/usr/bin/env bash",
+        "size": 378,
+        "size_declared": true,
+        "sources": [
+          "ZSB-B03/executable-files.tsv",
+          "ZSB-B03/shebang-files.tsv"
+        ]
+      }
+    ],
+    "sources": [
+      "ZSB-B03/executable-files.tsv",
+      "ZSB-B03/shebang-files.tsv"
+    ]
+  },
+  "meta": {
+    "artifact_family": "executable / npm script / CLI navigation",
+    "determinism": "output depends only on the frozen input bytes and git tree facts at the frozen mailbox base; no timestamps, host paths, environment or locale data",
+    "execution_policy": "read/parse only: no discovered command, script, bin, interpreter or executable file was executed",
+    "gate": "all six inputs parsed, sha256-verified on disk and as blobs at mailbox base ca797b86661a501ec52a2206d69280186d3ec42c (which is verified to be an ancestor of HEAD) before any output byte is written",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-B03/executable-files.tsv",
+        "producer": "ZSB-B03",
+        "sha256": "5a883f9beef007e0cb7922c344ff8fbbb21d3e625fb62ed1d856550f2f3c6493"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B03/shebang-files.tsv",
+        "producer": "ZSB-B03",
+        "sha256": "006e23c36955bdfb3045691af39a0178fc848a79fb1ea5ea4add65165afaab19"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B17/index.json",
+        "producer": "ZSB-B17",
+        "sha256": "db6431fa72e9f55b3df669b773e3c12e5331d3e96cc63a4447df31b1ae0aa499"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B25/bin_index.json",
+        "producer": "ZSB-B25",
+        "sha256": "8266d44b58f1cff7b9ac6fdaf2ad66adfa598e979f0fcad85a364a0a4cb52ad4"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B25/scripts.json",
+        "producer": "ZSB-B25",
+        "sha256": "223470c2904cba86a34d2b333a6edcb965560a78713e89f8a440a0a1cea315ed"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/manifest.json",
+        "producer": "ZSB-R05",
+        "sha256": "34a3fa8bb2ada53f24f7544b98ca7eb90a28b18507eb42ccdea2dbac3887372a"
+      }
+    ],
+    "issue": "wcyws/xui#513",
+    "join_rules": [
+      "CLI command identity: exact B17 command/dispatch name, alias or case literal; R05 invocations join only when argv[1] equals such a token exactly",
+      "npm script identity: exact B25 script name; bin identity: exact B25 binary name joined to the bin index entry of the same name",
+      "file identity: exact repo-relative path strings declared by the producers; blob identities are compared as git blob sha1 at the mailbox base, never guessed",
+      "no similarity, prefix, basename or case-insensitive matching; records that fail an exact join stay in unmatched.json"
+    ],
+    "mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "producer_declared_source_bases": {
+      "ZSB-B03": "not declared in the accepted inputs (the two TSVs carry no source-base column)",
+      "ZSB-B17": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+      "ZSB-B25": "not declared in the accepted inputs (scripts.json and bin_index.json carry no source-base field; ZSB-B25 summary.json is not an accepted ZSB-G10 input)",
+      "ZSB-R05": "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+    },
+    "read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "sorting": "JSON keys sorted; command/alias/bin/script/path arrays sorted by their exact identity string; unmatched arrays sorted by their declared sort key",
+    "task": "ZSB-G10"
+  },
+  "npm_scripts": {
+    "bin_index": [
+      {
+        "binary": "baseline-browser-mapping",
+        "package": "node_modules/baseline-browser-mapping",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "browserslist",
+        "package": "node_modules/browserslist",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "esbuild",
+        "package": "node_modules/esbuild",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "jsesc",
+        "package": "node_modules/jsesc",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "json5",
+        "package": "node_modules/json5",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "loose-envify",
+        "package": "node_modules/loose-envify",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "nanoid",
+        "package": "node_modules/nanoid",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "parser",
+        "package": "node_modules/@babel/parser",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "rollup",
+        "package": "node_modules/rollup",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "semver",
+        "package": "node_modules/semver",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "tsc",
+        "package": "node_modules/typescript",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 2,
+        "used_by_scripts": [
+          "build",
+          "typecheck"
+        ]
+      },
+      {
+        "binary": "tsserver",
+        "package": "node_modules/typescript",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "update-browserslist-db",
+        "package": "node_modules/update-browserslist-db",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 0,
+        "used_by_scripts": []
+      },
+      {
+        "binary": "vite",
+        "package": "node_modules/vite",
+        "package_path_is_git_path_at_mailbox_base": false,
+        "sources": [
+          "ZSB-B25/bin_index.json"
+        ],
+        "usage_count": 3,
+        "used_by_scripts": [
+          "build",
+          "dev",
+          "preview"
+        ]
+      }
+    ],
+    "scripts": [
+      {
+        "all_resolved": true,
+        "binaries": [
+          "tsc",
+          "vite"
+        ],
+        "command": "tsc -b && vite build",
+        "cross_script_refs": [],
+        "name": "build",
+        "programs": [
+          {
+            "bin_index_match": {
+              "binary": "tsc",
+              "package": "node_modules/typescript"
+            },
+            "binary": "tsc",
+            "kind": "binary",
+            "package": "node_modules/typescript",
+            "resolved": true,
+            "segment": "tsc -b",
+            "token": "tsc"
+          },
+          {
+            "bin_index_match": {
+              "binary": "vite",
+              "package": "node_modules/vite"
+            },
+            "binary": "vite",
+            "kind": "binary",
+            "package": "node_modules/vite",
+            "resolved": true,
+            "segment": "vite build",
+            "token": "vite"
+          }
+        ],
+        "sources": [
+          "ZSB-B25"
+        ],
+        "unknown_programs": []
+      },
+      {
+        "all_resolved": true,
+        "binaries": [
+          "vite"
+        ],
+        "command": "vite",
+        "cross_script_refs": [],
+        "name": "dev",
+        "programs": [
+          {
+            "bin_index_match": {
+              "binary": "vite",
+              "package": "node_modules/vite"
+            },
+            "binary": "vite",
+            "kind": "binary",
+            "package": "node_modules/vite",
+            "resolved": true,
+            "segment": "vite",
+            "token": "vite"
+          }
+        ],
+        "sources": [
+          "ZSB-B25"
+        ],
+        "unknown_programs": []
+      },
+      {
+        "all_resolved": true,
+        "binaries": [
+          "vite"
+        ],
+        "command": "vite preview",
+        "cross_script_refs": [],
+        "name": "preview",
+        "programs": [
+          {
+            "bin_index_match": {
+              "binary": "vite",
+              "package": "node_modules/vite"
+            },
+            "binary": "vite",
+            "kind": "binary",
+            "package": "node_modules/vite",
+            "resolved": true,
+            "segment": "vite preview",
+            "token": "vite"
+          }
+        ],
+        "sources": [
+          "ZSB-B25"
+        ],
+        "unknown_programs": []
+      },
+      {
+        "all_resolved": true,
+        "binaries": [
+          "tsc"
+        ],
+        "command": "tsc -b --noEmit",
+        "cross_script_refs": [],
+        "name": "typecheck",
+        "programs": [
+          {
+            "bin_index_match": {
+              "binary": "tsc",
+              "package": "node_modules/typescript"
+            },
+            "binary": "tsc",
+            "kind": "binary",
+            "package": "node_modules/typescript",
+            "resolved": true,
+            "segment": "tsc -b --noEmit",
+            "token": "tsc"
+          }
+        ],
+        "sources": [
+          "ZSB-B25"
+        ],
+        "unknown_programs": []
+      }
+    ],
+    "sources": [
+      "ZSB-B25/scripts.json",
+      "ZSB-B25/bin_index.json"
+    ]
+  }
+}

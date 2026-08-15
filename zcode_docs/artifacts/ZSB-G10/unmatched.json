@@ -1,0 +1,295 @@
+{
+  "counts": {
+    "b17_commands_without_r05_invocation": 4,
+    "b17_flags_without_command": 0,
+    "b25_bins_not_used_by_any_script": 12,
+    "b25_cross_script_refs_unresolved": 0,
+    "b25_program_package_disagreements": 0,
+    "b25_programs_non_binary_kind": 0,
+    "b25_programs_without_bin_index_entry": 0,
+    "b25_unknown_programs": 0,
+    "blob_disagreements": 0,
+    "executable_without_shebang": 0,
+    "inline_handler_commands": 1,
+    "interpreters_not_in_bin_index": 2,
+    "non_git_path_identities": 14,
+    "r05_invocations_unmatched": 0,
+    "shebang_without_exec_bit": 1
+  },
+  "meta": {
+    "artifact_family": "executable / npm script / CLI navigation",
+    "determinism": "output depends only on the frozen input bytes and git tree facts at the frozen mailbox base; no timestamps, host paths, environment or locale data",
+    "execution_policy": "read/parse only: no discovered command, script, bin, interpreter or executable file was executed",
+    "gate": "all six inputs parsed, sha256-verified on disk and as blobs at mailbox base ca797b86661a501ec52a2206d69280186d3ec42c (which is verified to be an ancestor of HEAD) before any output byte is written",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-B03/executable-files.tsv",
+        "producer": "ZSB-B03",
+        "sha256": "5a883f9beef007e0cb7922c344ff8fbbb21d3e625fb62ed1d856550f2f3c6493"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B03/shebang-files.tsv",
+        "producer": "ZSB-B03",
+        "sha256": "006e23c36955bdfb3045691af39a0178fc848a79fb1ea5ea4add65165afaab19"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B17/index.json",
+        "producer": "ZSB-B17",
+        "sha256": "db6431fa72e9f55b3df669b773e3c12e5331d3e96cc63a4447df31b1ae0aa499"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B25/bin_index.json",
+        "producer": "ZSB-B25",
+        "sha256": "8266d44b58f1cff7b9ac6fdaf2ad66adfa598e979f0fcad85a364a0a4cb52ad4"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B25/scripts.json",
+        "producer": "ZSB-B25",
+        "sha256": "223470c2904cba86a34d2b333a6edcb965560a78713e89f8a440a0a1cea315ed"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/manifest.json",
+        "producer": "ZSB-R05",
+        "sha256": "34a3fa8bb2ada53f24f7544b98ca7eb90a28b18507eb42ccdea2dbac3887372a"
+      }
+    ],
+    "issue": "wcyws/xui#513",
+    "join_rules": [
+      "CLI command identity: exact B17 command/dispatch name, alias or case literal; R05 invocations join only when argv[1] equals such a token exactly",
+      "npm script identity: exact B25 script name; bin identity: exact B25 binary name joined to the bin index entry of the same name",
+      "file identity: exact repo-relative path strings declared by the producers; blob identities are compared as git blob sha1 at the mailbox base, never guessed",
+      "no similarity, prefix, basename or case-insensitive matching; records that fail an exact join stay in unmatched.json"
+    ],
+    "mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "producer_declared_source_bases": {
+      "ZSB-B03": "not declared in the accepted inputs (the two TSVs carry no source-base column)",
+      "ZSB-B17": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+      "ZSB-B25": "not declared in the accepted inputs (scripts.json and bin_index.json carry no source-base field; ZSB-B25 summary.json is not an accepted ZSB-G10 input)",
+      "ZSB-R05": "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+    },
+    "read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "sorting": "JSON keys sorted; command/alias/bin/script/path arrays sorted by their exact identity string; unmatched arrays sorted by their declared sort key",
+    "task": "ZSB-G10"
+  },
+  "notes": [
+    "every section is exhaustive for its rule over the accepted inputs; an empty list is a positive statement that no record hit that rule",
+    "'non_git_path_identities' records declared identities that are not repo-relative git paths at the mailbox base; they are kept as declared lockfile identities and never rewritten to a guessed path",
+    "unmatched records are navigational facts only; no quality, ownership or currentness conclusion is drawn"
+  ],
+  "unmatched": {
+    "b17_commands_without_r05_invocation": [
+      {
+        "command": "bootstrap",
+        "dispatch_file": "cmd/xnode/version.go",
+        "dispatch_line": 64,
+        "reason": "ZSB-R05 manifest records no invocation whose argv[1] equals this command name or one of its aliases"
+      },
+      {
+        "command": "detect",
+        "dispatch_file": "cmd/xnode/version.go",
+        "dispatch_line": 60,
+        "reason": "ZSB-R05 manifest records no invocation whose argv[1] equals this command name or one of its aliases"
+      },
+      {
+        "command": "init",
+        "dispatch_file": "cmd/xnode/version.go",
+        "dispatch_line": 62,
+        "reason": "ZSB-R05 manifest records no invocation whose argv[1] equals this command name or one of its aliases"
+      },
+      {
+        "command": "upgrade",
+        "dispatch_file": "cmd/xnode/version.go",
+        "dispatch_line": 66,
+        "reason": "ZSB-R05 manifest records no invocation whose argv[1] equals this command name or one of its aliases"
+      }
+    ],
+    "b17_flags_without_command": [],
+    "b25_bins_not_used_by_any_script": [
+      {
+        "binary": "baseline-browser-mapping",
+        "package": "node_modules/baseline-browser-mapping",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "browserslist",
+        "package": "node_modules/browserslist",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "esbuild",
+        "package": "node_modules/esbuild",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "jsesc",
+        "package": "node_modules/jsesc",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "json5",
+        "package": "node_modules/json5",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "loose-envify",
+        "package": "node_modules/loose-envify",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "nanoid",
+        "package": "node_modules/nanoid",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "parser",
+        "package": "node_modules/@babel/parser",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "rollup",
+        "package": "node_modules/rollup",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "semver",
+        "package": "node_modules/semver",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "tsserver",
+        "package": "node_modules/typescript",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      },
+      {
+        "binary": "update-browserslist-db",
+        "package": "node_modules/update-browserslist-db",
+        "reason": "declared lockfile bin is not the leading token of any declared npm script program"
+      }
+    ],
+    "b25_cross_script_refs_unresolved": [],
+    "b25_program_package_disagreements": [],
+    "b25_programs_non_binary_kind": [],
+    "b25_programs_without_bin_index_entry": [],
+    "b25_unknown_programs": [],
+    "blob_disagreements": [],
+    "executable_without_shebang": [],
+    "inline_handler_commands": [
+      {
+        "command": "version",
+        "dispatch_file": "cmd/xnode/version.go",
+        "dispatch_line": 54,
+        "handler_expr": "fmt.Fprintln(stdout, \"xnode\", xnodeVersion)",
+        "reason": "dispatch handles the case with an inline expression; no named handler function identity is declared"
+      }
+    ],
+    "interpreters_not_in_bin_index": [
+      {
+        "interpreter": "bash",
+        "path": "tools/install_xui_codex_skill.sh",
+        "reason": "shebang interpreter is not a ZSB-B25 declared npm bin; it is a system interpreter identity outside the accepted inputs",
+        "shebang": "#!/usr/bin/env bash"
+      },
+      {
+        "interpreter": "python3",
+        "path": "docs/source/planning_v2.0/tools/audit_spec.py",
+        "reason": "shebang interpreter is not a ZSB-B25 declared npm bin; it is a system interpreter identity outside the accepted inputs",
+        "shebang": "#!/usr/bin/env python3"
+      }
+    ],
+    "non_git_path_identities": [
+      {
+        "binary": "parser",
+        "identity": "node_modules/@babel/parser",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "baseline-browser-mapping",
+        "identity": "node_modules/baseline-browser-mapping",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "browserslist",
+        "identity": "node_modules/browserslist",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "esbuild",
+        "identity": "node_modules/esbuild",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "jsesc",
+        "identity": "node_modules/jsesc",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "json5",
+        "identity": "node_modules/json5",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "loose-envify",
+        "identity": "node_modules/loose-envify",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "nanoid",
+        "identity": "node_modules/nanoid",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "rollup",
+        "identity": "node_modules/rollup",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "semver",
+        "identity": "node_modules/semver",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "tsc",
+        "identity": "node_modules/typescript",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "tsserver",
+        "identity": "node_modules/typescript",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "update-browserslist-db",
+        "identity": "node_modules/update-browserslist-db",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      },
+      {
+        "binary": "vite",
+        "identity": "node_modules/vite",
+        "kind": "npm_bin_package_dir",
+        "reason": "node_modules package directory is not a path in the mailbox-base git tree (untracked install target); the bin identity is a declared lockfile identity, not a repo-relative file"
+      }
+    ],
+    "r05_invocations_unmatched": [],
+    "shebang_without_exec_bit": [
+      {
+        "mode": "100644",
+        "path": "docs/source/planning_v2.0/tools/audit_spec.py",
+        "reason": "declared mode is not 100755; the shebang is not reachable by direct exec of the file",
+        "shebang": "#!/usr/bin/env python3"
+      }
+    ]
+  }
+}

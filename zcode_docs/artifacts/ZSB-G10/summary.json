@@ -1,0 +1,144 @@
+{
+  "counts": {
+    "cli_commands": 6,
+    "file_scripts": 2,
+    "inputs_verified": 6,
+    "npm_bins_declared": 14,
+    "npm_bins_used": 2,
+    "npm_scripts": 4,
+    "r05_invocations_matched": 6,
+    "unmatched_records_by_section": {
+      "b17_commands_without_r05_invocation": 4,
+      "b17_flags_without_command": 0,
+      "b25_bins_not_used_by_any_script": 12,
+      "b25_cross_script_refs_unresolved": 0,
+      "b25_program_package_disagreements": 0,
+      "b25_programs_non_binary_kind": 0,
+      "b25_programs_without_bin_index_entry": 0,
+      "b25_unknown_programs": 0,
+      "blob_disagreements": 0,
+      "executable_without_shebang": 0,
+      "inline_handler_commands": 1,
+      "interpreters_not_in_bin_index": 2,
+      "non_git_path_identities": 14,
+      "r05_invocations_unmatched": 0,
+      "shebang_without_exec_bit": 1
+    },
+    "unmatched_records_total": 34
+  },
+  "meta": {
+    "artifact_family": "executable / npm script / CLI navigation",
+    "determinism": "output depends only on the frozen input bytes and git tree facts at the frozen mailbox base; no timestamps, host paths, environment or locale data",
+    "execution_policy": "read/parse only: no discovered command, script, bin, interpreter or executable file was executed",
+    "gate": "all six inputs parsed, sha256-verified on disk and as blobs at mailbox base ca797b86661a501ec52a2206d69280186d3ec42c (which is verified to be an ancestor of HEAD) before any output byte is written",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-B03/executable-files.tsv",
+        "producer": "ZSB-B03",
+        "sha256": "5a883f9beef007e0cb7922c344ff8fbbb21d3e625fb62ed1d856550f2f3c6493"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B03/shebang-files.tsv",
+        "producer": "ZSB-B03",
+        "sha256": "006e23c36955bdfb3045691af39a0178fc848a79fb1ea5ea4add65165afaab19"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B17/index.json",
+        "producer": "ZSB-B17",
+        "sha256": "db6431fa72e9f55b3df669b773e3c12e5331d3e96cc63a4447df31b1ae0aa499"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B25/bin_index.json",
+        "producer": "ZSB-B25",
+        "sha256": "8266d44b58f1cff7b9ac6fdaf2ad66adfa598e979f0fcad85a364a0a4cb52ad4"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-B25/scripts.json",
+        "producer": "ZSB-B25",
+        "sha256": "223470c2904cba86a34d2b333a6edcb965560a78713e89f8a440a0a1cea315ed"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/manifest.json",
+        "producer": "ZSB-R05",
+        "sha256": "34a3fa8bb2ada53f24f7544b98ca7eb90a28b18507eb42ccdea2dbac3887372a"
+      }
+    ],
+    "issue": "wcyws/xui#513",
+    "join_rules": [
+      "CLI command identity: exact B17 command/dispatch name, alias or case literal; R05 invocations join only when argv[1] equals such a token exactly",
+      "npm script identity: exact B25 script name; bin identity: exact B25 binary name joined to the bin index entry of the same name",
+      "file identity: exact repo-relative path strings declared by the producers; blob identities are compared as git blob sha1 at the mailbox base, never guessed",
+      "no similarity, prefix, basename or case-insensitive matching; records that fail an exact join stay in unmatched.json"
+    ],
+    "mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "producer_declared_source_bases": {
+      "ZSB-B03": "not declared in the accepted inputs (the two TSVs carry no source-base column)",
+      "ZSB-B17": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+      "ZSB-B25": "not declared in the accepted inputs (scripts.json and bin_index.json carry no source-base field; ZSB-B25 summary.json is not an accepted ZSB-G10 input)",
+      "ZSB-R05": "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+    },
+    "read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "sorting": "JSON keys sorted; command/alias/bin/script/path arrays sorted by their exact identity string; unmatched arrays sorted by their declared sort key",
+    "task": "ZSB-G10"
+  },
+  "outputs": [
+    {
+      "path": "zcode_docs/artifacts/ZSB-G10/commands.json"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-G10/scripts.json"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-G10/unmatched.json"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-G10/summary.json"
+    }
+  ],
+  "reconciliation": {
+    "zsb_b03_executables_and_shebangs": {
+      "blob_verified_paths": 2,
+      "executable_and_shebang": 1,
+      "executable_rows_reconciled": "1/1",
+      "paths_in_both_indexes": 1,
+      "shebang_rows_reconciled": "2/2",
+      "union_paths": 2
+    },
+    "zsb_b17_cli": {
+      "b17_commands_reconciled": "6/6",
+      "b17_dispatch_cases_joined": "6/6",
+      "forward_path_command_pairs": 10,
+      "forward_reverse_pairs_identical": true,
+      "r05_invocations_matched": "6/6",
+      "reverse_path_command_pairs": 10
+    },
+    "zsb_b25_npm_scripts_and_bins": {
+      "bins_not_used": 12,
+      "bins_reconciled": "14/14",
+      "bins_used_by_scripts": 2,
+      "forward_reverse_pairs_identical": true,
+      "forward_script_bin_pairs": 5,
+      "program_bin_joins": 5,
+      "reverse_script_bin_pairs": 5,
+      "scripts_reconciled": "4/4",
+      "unknown_programs": 0
+    },
+    "zsb_r05_runtime_manifest": {
+      "all_deterministic": true,
+      "invocations_matched_to_cli_command": 6,
+      "invocations_total": 6
+    }
+  },
+  "reverse_index_proofs": {
+    "cli_path_command_pairs": {
+      "agree": true,
+      "forward_from_command_dossiers": 10,
+      "reverse_from_producer_rows": 10
+    },
+    "npm_script_bin_pairs": {
+      "agree": true,
+      "forward_from_script_binaries_lists": 5,
+      "reverse_from_program_rows": 5
+    }
+  }
+}
