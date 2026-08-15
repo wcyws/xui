@@ -1,0 +1,4321 @@
+{
+  "classname_attributes": [
+    {
+      "column": 12,
+      "file": "web/src/AppShell.tsx",
+      "line": 29,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/AppShell.tsx",
+      "line": 30,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/AppShell.tsx",
+      "line": 31,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/AppShell.tsx",
+      "line": 32,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/AppShell.tsx",
+      "line": 38,
+      "value_form": "arrow_function"
+    },
+    {
+      "column": 16,
+      "file": "web/src/AppShell.tsx",
+      "line": 46,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 19,
+      "file": "web/src/AppShell.tsx",
+      "line": 47,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/AppShell.tsx",
+      "line": 50,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/components/Common.tsx",
+      "line": 7,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 13,
+      "file": "web/src/components/Common.tsx",
+      "line": 8,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/components/Common.tsx",
+      "line": 15,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 13,
+      "file": "web/src/components/Common.tsx",
+      "line": 28,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 13,
+      "file": "web/src/components/Common.tsx",
+      "line": 30,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 24,
+      "file": "web/src/components/Common.tsx",
+      "line": 31,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/Common.tsx",
+      "line": 33,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/components/Common.tsx",
+      "line": 45,
+      "value_form": "template_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/components/Errors.tsx",
+      "line": 38,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 12,
+      "file": "web/src/components/Errors.tsx",
+      "line": 39,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 12,
+      "file": "web/src/components/Errors.tsx",
+      "line": 40,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/components/Errors.tsx",
+      "line": 41,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/components/Errors.tsx",
+      "line": 42,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/components/Errors.tsx",
+      "line": 43,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 12,
+      "file": "web/src/components/Errors.tsx",
+      "line": 45,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 27,
+      "file": "web/src/components/Errors.tsx",
+      "line": 46,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 18,
+      "file": "web/src/components/Errors.tsx",
+      "line": 48,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/components/Errors.tsx",
+      "line": 65,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 21,
+      "file": "web/src/components/Errors.tsx",
+      "line": 66,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/components/Logs.tsx",
+      "line": 25,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 9,
+      "file": "web/src/components/Logs.tsx",
+      "line": 28,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 29,
+      "file": "web/src/components/Logs.tsx",
+      "line": 30,
+      "value_form": "template_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/components/Logs.tsx",
+      "line": 31,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/components/Logs.tsx",
+      "line": 32,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/components/Logs.tsx",
+      "line": 33,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/components/Logs.tsx",
+      "line": 34,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 14,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 34,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 35,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 37,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 38,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 12,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 42,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 18,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 49,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 51,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 35,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 53,
+      "value_form": "template_literal"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 54,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 55,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 56,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/TaskCard.tsx",
+      "line": 57,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 9,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 18,
+      "value_form": "template_literal"
+    },
+    {
+      "column": 13,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 19,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 12,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 20,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 14,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 21,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 22,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 23,
+      "value_form": "template_literal"
+    },
+    {
+      "column": 31,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 27,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 29,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 46,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 14,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 49,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 11,
+      "file": "web/src/components/TaskPhases.tsx",
+      "line": 50,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 13,
+      "value_form": "template_literal"
+    },
+    {
+      "column": 12,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 14,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 12,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 15,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 25,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 18,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 36,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 46,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 14,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 47,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 49,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "line": 54,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/pages/NodesPage.tsx",
+      "line": 21,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/pages/NodesPage.tsx",
+      "line": 32,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 21,
+      "file": "web/src/pages/NodesPage.tsx",
+      "line": 52,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 25,
+      "file": "web/src/pages/NodesPage.tsx",
+      "line": 62,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/pages/NotFoundPage.tsx",
+      "line": 10,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/pages/PlaceholderPage.tsx",
+      "line": 17,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/pages/PlaceholderPage.tsx",
+      "line": 19,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 10,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 29,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 34,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 18,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 47,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 48,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 15,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 54,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 17,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 58,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 18,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 76,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 77,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 14,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 83,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 18,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 88,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 23,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 100,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 18,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 113,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 23,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 124,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 18,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 139,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 16,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 140,
+      "value_form": "string_literal"
+    },
+    {
+      "column": 14,
+      "file": "web/src/pages/XrayPage.tsx",
+      "line": 144,
+      "value_form": "string_literal"
+    }
+  ],
+  "conditional_branch_sites": [
+    {
+      "branch": "ternary_consequent",
+      "column": 46,
+      "file": "web/src/AppShell.tsx",
+      "line": 39,
+      "literal_kind": "string",
+      "literal_text": " app__nav-link--active",
+      "token_count": 1
+    },
+    {
+      "branch": "ternary_alternate",
+      "column": 73,
+      "file": "web/src/AppShell.tsx",
+      "line": 39,
+      "literal_kind": "string",
+      "literal_text": "",
+      "token_count": 0
+    }
+  ],
+  "css_at_statements": [],
+  "css_classes_without_literal_consumer": [
+    {
+      "class": "app__nav-link",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 87,
+          "rule_kind": "style",
+          "selector": ".app__nav-link"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 92,
+          "rule_kind": "style",
+          "selector": ".app__nav-link:hover"
+        }
+      ]
+    },
+    {
+      "class": "log--error",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 418,
+          "rule_kind": "style",
+          "selector": ".log--error"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 421,
+          "rule_kind": "style",
+          "selector": ".log--error .log__level"
+        }
+      ]
+    },
+    {
+      "class": "log--info",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 412,
+          "rule_kind": "style",
+          "selector": ".log--info .log__level"
+        }
+      ]
+    },
+    {
+      "class": "log--warn",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 415,
+          "rule_kind": "style",
+          "selector": ".log--warn .log__level"
+        }
+      ]
+    },
+    {
+      "class": "phase--failed",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 305,
+          "rule_kind": "style",
+          "selector": ".phase--failed .phase__dot"
+        }
+      ]
+    },
+    {
+      "class": "phase--running",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 300,
+          "rule_kind": "style",
+          "selector": ".phase--running .phase__dot"
+        }
+      ]
+    },
+    {
+      "class": "phase--skipped",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 309,
+          "rule_kind": "style",
+          "selector": ".phase--skipped .phase__dot"
+        }
+      ]
+    },
+    {
+      "class": "phase--succeeded",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 296,
+          "rule_kind": "style",
+          "selector": ".phase--succeeded .phase__dot"
+        }
+      ]
+    },
+    {
+      "class": "phase__status--failed",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 324,
+          "rule_kind": "style",
+          "selector": ".phase__status--failed"
+        }
+      ]
+    },
+    {
+      "class": "phase__status--running",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 327,
+          "rule_kind": "style",
+          "selector": ".phase__status--running"
+        }
+      ]
+    },
+    {
+      "class": "phase__status--succeeded",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 330,
+          "rule_kind": "style",
+          "selector": ".phase__status--succeeded"
+        }
+      ]
+    },
+    {
+      "class": "pill--bad",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 212,
+          "rule_kind": "style",
+          "selector": ".pill--bad"
+        }
+      ]
+    },
+    {
+      "class": "pill--good",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 204,
+          "rule_kind": "style",
+          "selector": ".pill--good"
+        }
+      ]
+    },
+    {
+      "class": "pill--warn",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 208,
+          "rule_kind": "style",
+          "selector": ".pill--warn"
+        }
+      ]
+    },
+    {
+      "class": "stat-card--bad",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 191,
+          "rule_kind": "style",
+          "selector": ".stat-card--bad .stat-card__value"
+        }
+      ]
+    },
+    {
+      "class": "stat-card--good",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 185,
+          "rule_kind": "style",
+          "selector": ".stat-card--good .stat-card__value"
+        }
+      ]
+    },
+    {
+      "class": "stat-card--warn",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 188,
+          "rule_kind": "style",
+          "selector": ".stat-card--warn .stat-card__value"
+        }
+      ]
+    }
+  ],
+  "css_rules": [
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 3,
+      "rule_kind": "style",
+      "selector": ":root"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 19,
+      "rule_kind": "style",
+      "selector": "*"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 23,
+      "rule_kind": "style",
+      "selector": "html"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 24,
+      "rule_kind": "style",
+      "selector": "body"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 25,
+      "rule_kind": "style",
+      "selector": "#root"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 30,
+      "rule_kind": "style",
+      "selector": "body"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 38,
+      "rule_kind": "style",
+      "selector": "a"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 42,
+      "rule_kind": "style",
+      "selector": "a:hover"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 46,
+      "rule_kind": "style",
+      "selector": ".muted"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 50,
+      "rule_kind": "style",
+      "selector": ".mono"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 55,
+      "rule_kind": "style",
+      "selector": ".app"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 61,
+      "rule_kind": "style",
+      "selector": ".app__sidebar"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 73,
+      "rule_kind": "style",
+      "selector": ".app__brand"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 80,
+      "rule_kind": "style",
+      "selector": ".app__nav"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 87,
+      "rule_kind": "style",
+      "selector": ".app__nav-link"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 92,
+      "rule_kind": "style",
+      "selector": ".app__nav-link:hover"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 97,
+      "rule_kind": "style",
+      "selector": ".app__nav-link--active"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 103,
+      "rule_kind": "style",
+      "selector": ".app__sidebar-footer"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 107,
+      "rule_kind": "style",
+      "selector": ".app__main"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 114,
+      "rule_kind": "style",
+      "selector": ".page"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 119,
+      "rule_kind": "style",
+      "selector": ".page-header"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 125,
+      "rule_kind": "style",
+      "selector": ".page-header__title"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 129,
+      "rule_kind": "style",
+      "selector": ".page-header__subtitle"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 135,
+      "rule_kind": "style",
+      "selector": ".panel"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 144,
+      "rule_kind": "style",
+      "selector": ".panel__head"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 150,
+      "rule_kind": "style",
+      "selector": ".panel__head h2"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 154,
+      "rule_kind": "style",
+      "selector": ".panel__head h3"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 158,
+      "rule_kind": "style",
+      "selector": ".panel__link"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 163,
+      "rule_kind": "style",
+      "selector": ".stat-grid"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 168,
+      "rule_kind": "style",
+      "selector": ".stat-card"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 174,
+      "rule_kind": "style",
+      "selector": ".stat-card__value"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 178,
+      "rule_kind": "style",
+      "selector": ".stat-card__label"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 185,
+      "rule_kind": "style",
+      "selector": ".stat-card--good .stat-card__value"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 188,
+      "rule_kind": "style",
+      "selector": ".stat-card--warn .stat-card__value"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 191,
+      "rule_kind": "style",
+      "selector": ".stat-card--bad .stat-card__value"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 196,
+      "rule_kind": "style",
+      "selector": ".pill"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 204,
+      "rule_kind": "style",
+      "selector": ".pill--good"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 208,
+      "rule_kind": "style",
+      "selector": ".pill--warn"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 212,
+      "rule_kind": "style",
+      "selector": ".pill--bad"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 218,
+      "rule_kind": "style",
+      "selector": ".node-table"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 219,
+      "rule_kind": "style",
+      "selector": ".config-table"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 227,
+      "rule_kind": "style",
+      "selector": ".node-table th"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 228,
+      "rule_kind": "style",
+      "selector": ".node-table td"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 229,
+      "rule_kind": "style",
+      "selector": ".config-table th"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 230,
+      "rule_kind": "style",
+      "selector": ".config-table td"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 235,
+      "rule_kind": "style",
+      "selector": ".node-table th"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 236,
+      "rule_kind": "style",
+      "selector": ".config-table th"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 243,
+      "rule_kind": "style",
+      "selector": ".node-table tr:last-child td"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 244,
+      "rule_kind": "style",
+      "selector": ".config-table tr:last-child td"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 248,
+      "rule_kind": "style",
+      "selector": ".link-button"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 254,
+      "rule_kind": "style",
+      "selector": ".link-button:hover"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 260,
+      "rule_kind": "style",
+      "selector": ".kv"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 266,
+      "rule_kind": "style",
+      "selector": ".kv dt"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 271,
+      "rule_kind": "style",
+      "selector": ".task-phases"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 274,
+      "rule_kind": "style",
+      "selector": ".phase-list"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 282,
+      "rule_kind": "style",
+      "selector": ".phase"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 288,
+      "rule_kind": "style",
+      "selector": ".phase__dot"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 296,
+      "rule_kind": "style",
+      "selector": ".phase--succeeded .phase__dot"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 300,
+      "rule_kind": "style",
+      "selector": ".phase--running .phase__dot"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 305,
+      "rule_kind": "style",
+      "selector": ".phase--failed .phase__dot"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 309,
+      "rule_kind": "style",
+      "selector": ".phase--skipped .phase__dot"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 312,
+      "rule_kind": "style",
+      "selector": ".phase__head"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 317,
+      "rule_kind": "style",
+      "selector": ".phase__label"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 320,
+      "rule_kind": "style",
+      "selector": ".phase__status"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 324,
+      "rule_kind": "style",
+      "selector": ".phase__status--failed"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 327,
+      "rule_kind": "style",
+      "selector": ".phase__status--running"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 330,
+      "rule_kind": "style",
+      "selector": ".phase__status--succeeded"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 333,
+      "rule_kind": "style",
+      "selector": ".phase__message"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 337,
+      "rule_kind": "style",
+      "selector": ".phase__times"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 343,
+      "rule_kind": "style",
+      "selector": ".task-grid"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 348,
+      "rule_kind": "style",
+      "selector": ".task-card"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 357,
+      "rule_kind": "style",
+      "selector": ".task-card__head"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 363,
+      "rule_kind": "style",
+      "selector": ".task-card__kind"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 366,
+      "rule_kind": "style",
+      "selector": ".task-card__target"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 370,
+      "rule_kind": "style",
+      "selector": ".task-card__meta"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 377,
+      "rule_kind": "style",
+      "selector": ".task-card__logs summary"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 383,
+      "rule_kind": "style",
+      "selector": ".logs"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 395,
+      "rule_kind": "style",
+      "selector": ".log"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 402,
+      "rule_kind": "style",
+      "selector": ".log__seq"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 406,
+      "rule_kind": "style",
+      "selector": ".log__time"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 409,
+      "rule_kind": "style",
+      "selector": ".log__level"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 412,
+      "rule_kind": "style",
+      "selector": ".log--info .log__level"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 415,
+      "rule_kind": "style",
+      "selector": ".log--warn .log__level"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 418,
+      "rule_kind": "style",
+      "selector": ".log--error"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 421,
+      "rule_kind": "style",
+      "selector": ".log--error .log__level"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 426,
+      "rule_kind": "style",
+      "selector": ".error-block"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 435,
+      "rule_kind": "style",
+      "selector": ".error-block__title"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 439,
+      "rule_kind": "style",
+      "selector": ".error-block__detail"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 443,
+      "rule_kind": "style",
+      "selector": ".error-block__cause"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 446,
+      "rule_kind": "style",
+      "selector": ".error-block__ref"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 451,
+      "rule_kind": "style",
+      "selector": ".error-block__underlying pre"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 458,
+      "rule_kind": "style",
+      "selector": ".error-list ul"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 468,
+      "rule_kind": "style",
+      "selector": ".spinner"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 474,
+      "rule_kind": "style",
+      "selector": ".spinner__dot"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 483,
+      "rule_kind": "keyframes_selector",
+      "selector": "to"
+    },
+    {
+      "file": "web/src/styles.css",
+      "in_at": [],
+      "line": 487,
+      "rule_kind": "style",
+      "selector": ".empty-state"
+    }
+  ],
+  "dynamic_expressions": [
+    {
+      "column": 35,
+      "expression": "isActive ? ' app__nav-link--active' : ''",
+      "file": "web/src/AppShell.tsx",
+      "form": "template_interpolation",
+      "line": 39
+    },
+    {
+      "column": 41,
+      "expression": "tone",
+      "file": "web/src/components/Common.tsx",
+      "form": "template_interpolation",
+      "line": 45
+    },
+    {
+      "column": 47,
+      "expression": "LEVEL_CLASS[entry.level]",
+      "file": "web/src/components/Logs.tsx",
+      "form": "template_interpolation",
+      "line": 30
+    },
+    {
+      "column": 58,
+      "expression": "entry.level",
+      "file": "web/src/components/TaskCard.tsx",
+      "form": "template_interpolation",
+      "line": 53
+    },
+    {
+      "column": 36,
+      "expression": "phase.status",
+      "file": "web/src/components/TaskPhases.tsx",
+      "form": "template_interpolation",
+      "line": 18
+    },
+    {
+      "column": 60,
+      "expression": "phase.status",
+      "file": "web/src/components/TaskPhases.tsx",
+      "form": "template_interpolation",
+      "line": 23
+    },
+    {
+      "column": 45,
+      "expression": "tone",
+      "file": "web/src/pages/DashboardPage.tsx",
+      "form": "template_interpolation",
+      "line": 13
+    }
+  ],
+  "literal_tokens": [
+    {
+      "column": 23,
+      "file": "web/src/AppShell.tsx",
+      "kind": "string_literal",
+      "line": 29,
+      "matched": true,
+      "token": "app"
+    },
+    {
+      "column": 27,
+      "file": "web/src/AppShell.tsx",
+      "kind": "string_literal",
+      "line": 30,
+      "matched": true,
+      "token": "app__sidebar"
+    },
+    {
+      "column": 27,
+      "file": "web/src/AppShell.tsx",
+      "kind": "string_literal",
+      "line": 31,
+      "matched": true,
+      "token": "app__brand"
+    },
+    {
+      "column": 27,
+      "file": "web/src/AppShell.tsx",
+      "kind": "string_literal",
+      "line": 32,
+      "matched": true,
+      "token": "app__nav"
+    },
+    {
+      "branch": "ternary_consequent",
+      "column": 48,
+      "file": "web/src/AppShell.tsx",
+      "kind": "conditional_literal_branch",
+      "line": 39,
+      "matched": true,
+      "token": "app__nav-link--active"
+    },
+    {
+      "column": 27,
+      "file": "web/src/AppShell.tsx",
+      "kind": "string_literal",
+      "line": 46,
+      "matched": true,
+      "token": "app__sidebar-footer"
+    },
+    {
+      "column": 30,
+      "file": "web/src/AppShell.tsx",
+      "kind": "string_literal",
+      "line": 47,
+      "matched": true,
+      "token": "pill"
+    },
+    {
+      "column": 35,
+      "file": "web/src/AppShell.tsx",
+      "kind": "string_literal",
+      "line": 47,
+      "matched": false,
+      "token": "pill--neutral"
+    },
+    {
+      "column": 26,
+      "file": "web/src/AppShell.tsx",
+      "kind": "string_literal",
+      "line": 50,
+      "matched": true,
+      "token": "app__main"
+    },
+    {
+      "column": 21,
+      "file": "web/src/components/Common.tsx",
+      "kind": "string_literal",
+      "line": 7,
+      "matched": true,
+      "token": "spinner"
+    },
+    {
+      "column": 24,
+      "file": "web/src/components/Common.tsx",
+      "kind": "string_literal",
+      "line": 8,
+      "matched": true,
+      "token": "spinner__dot"
+    },
+    {
+      "column": 26,
+      "file": "web/src/components/Common.tsx",
+      "kind": "string_literal",
+      "line": 15,
+      "matched": true,
+      "token": "empty-state"
+    },
+    {
+      "column": 24,
+      "file": "web/src/components/Common.tsx",
+      "kind": "string_literal",
+      "line": 28,
+      "matched": true,
+      "token": "page-header"
+    },
+    {
+      "column": 24,
+      "file": "web/src/components/Common.tsx",
+      "kind": "string_literal",
+      "line": 30,
+      "matched": true,
+      "token": "page-header__title"
+    },
+    {
+      "column": 35,
+      "file": "web/src/components/Common.tsx",
+      "kind": "string_literal",
+      "line": 31,
+      "matched": true,
+      "token": "page-header__subtitle"
+    },
+    {
+      "column": 34,
+      "file": "web/src/components/Common.tsx",
+      "kind": "string_literal",
+      "line": 33,
+      "matched": false,
+      "token": "page-header__actions"
+    },
+    {
+      "column": 28,
+      "file": "web/src/components/Common.tsx",
+      "kind": "template_static_token",
+      "line": 45,
+      "matched": true,
+      "token": "pill"
+    },
+    {
+      "column": 21,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 38,
+      "matched": true,
+      "token": "error-block"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 39,
+      "matched": true,
+      "token": "error-block__title"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 40,
+      "matched": true,
+      "token": "error-block__detail"
+    },
+    {
+      "column": 26,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 41,
+      "matched": false,
+      "token": "error-block__phase"
+    },
+    {
+      "column": 26,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 42,
+      "matched": false,
+      "token": "error-block__sep"
+    },
+    {
+      "column": 26,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 43,
+      "matched": true,
+      "token": "error-block__cause"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 45,
+      "matched": false,
+      "token": "error-block__message"
+    },
+    {
+      "column": 38,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 46,
+      "matched": true,
+      "token": "error-block__ref"
+    },
+    {
+      "column": 29,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 48,
+      "matched": true,
+      "token": "error-block__underlying"
+    },
+    {
+      "column": 21,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 65,
+      "matched": true,
+      "token": "error-list"
+    },
+    {
+      "column": 32,
+      "file": "web/src/components/Errors.tsx",
+      "kind": "string_literal",
+      "line": 66,
+      "matched": false,
+      "token": "error-list__title"
+    },
+    {
+      "column": 26,
+      "file": "web/src/components/Logs.tsx",
+      "kind": "string_literal",
+      "line": 25,
+      "matched": true,
+      "token": "muted"
+    },
+    {
+      "column": 20,
+      "file": "web/src/components/Logs.tsx",
+      "kind": "string_literal",
+      "line": 28,
+      "matched": true,
+      "token": "logs"
+    },
+    {
+      "column": 41,
+      "file": "web/src/components/Logs.tsx",
+      "kind": "template_static_token",
+      "line": 30,
+      "matched": true,
+      "token": "log"
+    },
+    {
+      "column": 28,
+      "file": "web/src/components/Logs.tsx",
+      "kind": "string_literal",
+      "line": 31,
+      "matched": true,
+      "token": "log__seq"
+    },
+    {
+      "column": 28,
+      "file": "web/src/components/Logs.tsx",
+      "kind": "string_literal",
+      "line": 32,
+      "matched": true,
+      "token": "log__time"
+    },
+    {
+      "column": 28,
+      "file": "web/src/components/Logs.tsx",
+      "kind": "string_literal",
+      "line": 33,
+      "matched": true,
+      "token": "log__level"
+    },
+    {
+      "column": 28,
+      "file": "web/src/components/Logs.tsx",
+      "kind": "string_literal",
+      "line": 34,
+      "matched": false,
+      "token": "log__message"
+    },
+    {
+      "column": 25,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 34,
+      "matched": true,
+      "token": "task-card"
+    },
+    {
+      "column": 26,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 35,
+      "matched": true,
+      "token": "task-card__head"
+    },
+    {
+      "column": 28,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 37,
+      "matched": true,
+      "token": "task-card__kind"
+    },
+    {
+      "column": 28,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 38,
+      "matched": true,
+      "token": "task-card__target"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 42,
+      "matched": true,
+      "token": "task-card__meta"
+    },
+    {
+      "column": 29,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 49,
+      "matched": true,
+      "token": "task-card__logs"
+    },
+    {
+      "column": 26,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 51,
+      "matched": true,
+      "token": "logs"
+    },
+    {
+      "column": 47,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "template_static_token",
+      "line": 53,
+      "matched": true,
+      "token": "log"
+    },
+    {
+      "column": 34,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 54,
+      "matched": true,
+      "token": "log__seq"
+    },
+    {
+      "column": 34,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 55,
+      "matched": true,
+      "token": "log__time"
+    },
+    {
+      "column": 34,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 56,
+      "matched": true,
+      "token": "log__level"
+    },
+    {
+      "column": 34,
+      "file": "web/src/components/TaskCard.tsx",
+      "kind": "string_literal",
+      "line": 57,
+      "matched": false,
+      "token": "log__message"
+    },
+    {
+      "column": 21,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "template_static_token",
+      "line": 18,
+      "matched": true,
+      "token": "phase"
+    },
+    {
+      "column": 24,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "string_literal",
+      "line": 19,
+      "matched": true,
+      "token": "phase__dot"
+    },
+    {
+      "column": 23,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "string_literal",
+      "line": 20,
+      "matched": false,
+      "token": "phase__body"
+    },
+    {
+      "column": 25,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "string_literal",
+      "line": 21,
+      "matched": true,
+      "token": "phase__head"
+    },
+    {
+      "column": 28,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "string_literal",
+      "line": 22,
+      "matched": true,
+      "token": "phase__label"
+    },
+    {
+      "column": 29,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "template_static_token",
+      "line": 23,
+      "matched": true,
+      "token": "phase__status"
+    },
+    {
+      "column": 42,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "string_literal",
+      "line": 27,
+      "matched": true,
+      "token": "phase__message"
+    },
+    {
+      "column": 27,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "string_literal",
+      "line": 29,
+      "matched": true,
+      "token": "phase__times"
+    },
+    {
+      "column": 26,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "string_literal",
+      "line": 46,
+      "matched": true,
+      "token": "muted"
+    },
+    {
+      "column": 25,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "string_literal",
+      "line": 49,
+      "matched": true,
+      "token": "task-phases"
+    },
+    {
+      "column": 22,
+      "file": "web/src/components/TaskPhases.tsx",
+      "kind": "string_literal",
+      "line": 50,
+      "matched": true,
+      "token": "phase-list"
+    },
+    {
+      "column": 22,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "kind": "template_static_token",
+      "line": 13,
+      "matched": true,
+      "token": "stat-card"
+    },
+    {
+      "column": 23,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "kind": "string_literal",
+      "line": 14,
+      "matched": true,
+      "token": "stat-card__value"
+    },
+    {
+      "column": 23,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "kind": "string_literal",
+      "line": 15,
+      "matched": true,
+      "token": "stat-card__label"
+    },
+    {
+      "column": 21,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "kind": "string_literal",
+      "line": 25,
+      "matched": true,
+      "token": "page"
+    },
+    {
+      "column": 29,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "kind": "string_literal",
+      "line": 36,
+      "matched": true,
+      "token": "stat-grid"
+    },
+    {
+      "column": 27,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "kind": "string_literal",
+      "line": 46,
+      "matched": true,
+      "token": "panel"
+    },
+    {
+      "column": 25,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "kind": "string_literal",
+      "line": 47,
+      "matched": true,
+      "token": "panel__head"
+    },
+    {
+      "column": 28,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "kind": "string_literal",
+      "line": 49,
+      "matched": true,
+      "token": "panel__link"
+    },
+    {
+      "column": 27,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "kind": "string_literal",
+      "line": 54,
+      "matched": true,
+      "token": "task-grid"
+    },
+    {
+      "column": 21,
+      "file": "web/src/pages/NodesPage.tsx",
+      "kind": "string_literal",
+      "line": 21,
+      "matched": true,
+      "token": "page"
+    },
+    {
+      "column": 27,
+      "file": "web/src/pages/NodesPage.tsx",
+      "kind": "string_literal",
+      "line": 32,
+      "matched": true,
+      "token": "node-table"
+    },
+    {
+      "column": 32,
+      "file": "web/src/pages/NodesPage.tsx",
+      "kind": "string_literal",
+      "line": 52,
+      "matched": true,
+      "token": "mono"
+    },
+    {
+      "column": 36,
+      "file": "web/src/pages/NodesPage.tsx",
+      "kind": "string_literal",
+      "line": 62,
+      "matched": true,
+      "token": "link-button"
+    },
+    {
+      "column": 21,
+      "file": "web/src/pages/NotFoundPage.tsx",
+      "kind": "string_literal",
+      "line": 10,
+      "matched": true,
+      "token": "page"
+    },
+    {
+      "column": 21,
+      "file": "web/src/pages/PlaceholderPage.tsx",
+      "kind": "string_literal",
+      "line": 17,
+      "matched": true,
+      "token": "page"
+    },
+    {
+      "column": 21,
+      "file": "web/src/pages/PlaceholderPage.tsx",
+      "kind": "string_literal",
+      "line": 19,
+      "matched": true,
+      "token": "muted"
+    },
+    {
+      "column": 21,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 29,
+      "matched": true,
+      "token": "page"
+    },
+    {
+      "column": 28,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 34,
+      "matched": true,
+      "token": "link-button"
+    },
+    {
+      "column": 29,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 47,
+      "matched": true,
+      "token": "panel"
+    },
+    {
+      "column": 27,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 48,
+      "matched": true,
+      "token": "panel__head"
+    },
+    {
+      "column": 26,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 54,
+      "matched": true,
+      "token": "kv"
+    },
+    {
+      "column": 28,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 58,
+      "matched": true,
+      "token": "mono"
+    },
+    {
+      "column": 29,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 76,
+      "matched": true,
+      "token": "panel"
+    },
+    {
+      "column": 27,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 77,
+      "matched": true,
+      "token": "panel__head"
+    },
+    {
+      "column": 25,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 83,
+      "matched": true,
+      "token": "muted"
+    },
+    {
+      "column": 29,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 88,
+      "matched": true,
+      "token": "config-table"
+    },
+    {
+      "column": 34,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 100,
+      "matched": true,
+      "token": "mono"
+    },
+    {
+      "column": 29,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 113,
+      "matched": true,
+      "token": "config-table"
+    },
+    {
+      "column": 34,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 124,
+      "matched": true,
+      "token": "mono"
+    },
+    {
+      "column": 29,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 139,
+      "matched": true,
+      "token": "panel"
+    },
+    {
+      "column": 27,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 140,
+      "matched": true,
+      "token": "panel__head"
+    },
+    {
+      "column": 25,
+      "file": "web/src/pages/XrayPage.tsx",
+      "kind": "string_literal",
+      "line": 144,
+      "matched": true,
+      "token": "muted"
+    }
+  ],
+  "meta": {
+    "analyzer": "zcode_docs/tools/ZSB-E16/analyze.mjs (Node scanner; TS/TSX inputs syntax-gated by the frozen real TypeScript parser before extraction)",
+    "counts": {
+      "attributes_by_value_form": {
+        "arrow_function": 1,
+        "string_literal": 82,
+        "template_literal": 6
+      },
+      "classname_attributes": 89,
+      "conditional_branch_sites": 2,
+      "css_class_occurrences": 97,
+      "css_classes_with_literal_consumer": 56,
+      "css_classes_without_literal_consumer": 17,
+      "css_selector_rules": 96,
+      "css_unique_class_names": 73,
+      "dynamic_expressions": 7,
+      "literal_token_instances": 90,
+      "matched_token_instances": 81,
+      "non_attribute_classname_identifiers": 0,
+      "non_literal_values": 0,
+      "reconciliation": {
+        "attributes_eq_form_sum": true,
+        "literal_tokens_eq_matched_plus_unmatched": true,
+        "token_instances_eq_kind_sum": true,
+        "unique_names_eq_matched_plus_unmatched": true
+      },
+      "template_glued_fragments": 6,
+      "token_instances_by_kind": {
+        "conditional_literal_branch": 1,
+        "string_literal": 83,
+        "template_static_token": 6
+      },
+      "unmatched_token_instances": 9,
+      "unmatched_unique_token_names": 8
+    },
+    "determinism": "inputs read from the git object store at source_base_commit; arrays sorted; object keys deep-sorted; JSON indent 2 + trailing newline; repo-relative paths; no timestamps or host paths",
+    "input_counts": {
+      "css_files": 1,
+      "total_files": 26,
+      "ts_files": 11,
+      "tsx_files": 14
+    },
+    "input_files": [
+      {
+        "path": "web/src/App.tsx",
+        "sha256": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a"
+      },
+      {
+        "path": "web/src/AppShell.tsx",
+        "sha256": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af"
+      },
+      {
+        "path": "web/src/api/ApiClient.ts",
+        "sha256": "8fba3381549d0c9d08e7c61cec4d91079da889ffaf56272ff2e26827d2a2efe2"
+      },
+      {
+        "path": "web/src/api/context.tsx",
+        "sha256": "dc7828bac8436e1cc5908616f0075053e0d6923812f55bda407b710cae0a8d8c"
+      },
+      {
+        "path": "web/src/api/errors.ts",
+        "sha256": "0c5a4ff7036683e412a80f8294962748e8102263ec9488fcbe28944878a3578e"
+      },
+      {
+        "path": "web/src/api/index.ts",
+        "sha256": "59a2462f4de983af094f17f0554d74a97989ff9bab413cc0e1db986d1abe6f45"
+      },
+      {
+        "path": "web/src/api/mockApiClient.ts",
+        "sha256": "cc74e76e4dd552101127f7a882231e8c970db870338111a2a46349f3193b7c96"
+      },
+      {
+        "path": "web/src/api/mockData.ts",
+        "sha256": "60ba2ea56af3adfa13683c1644d11ec00c65bd287d6232aa4f8c869110998c91"
+      },
+      {
+        "path": "web/src/api/types.ts",
+        "sha256": "d475a0e747f5c6e3f199d7550158e2687f87ac559209bc0bf0e874f33e5ee830"
+      },
+      {
+        "path": "web/src/components/Common.tsx",
+        "sha256": "6d55c6f46e8032aa549ac3e06b49cc2c1269aa5a45b5b4504a04e8bfb503b7e1"
+      },
+      {
+        "path": "web/src/components/Errors.tsx",
+        "sha256": "2b1df91cbcd6a944e1f7ae4ea5c7f30b712b4b805758fadd2f47e247c3823db8"
+      },
+      {
+        "path": "web/src/components/Logs.tsx",
+        "sha256": "587c3475dc7c8f7be132da8ab38a4490b1af684322d85a24354205269c0611c4"
+      },
+      {
+        "path": "web/src/components/TaskCard.tsx",
+        "sha256": "7c80a8715c9677e3275c9f9cb22b2e61c07842615953edb1ab2bf4fca9c2ed71"
+      },
+      {
+        "path": "web/src/components/TaskPhases.tsx",
+        "sha256": "7602e5b1041998bbc0aa1d4e4b1444d623b2b7bada445396d4c0fe40552c6d02"
+      },
+      {
+        "path": "web/src/components/index.ts",
+        "sha256": "7a1f2421ab47d1915bab1c941728bd36595cc8fae65ac6f75dd6a50987490297"
+      },
+      {
+        "path": "web/src/hooks/useApiData.ts",
+        "sha256": "61a6c81dd13d1178b75f070b8e97dd9789714ab4a68130c3c1035ab23fc2c742"
+      },
+      {
+        "path": "web/src/hooks/useAsync.ts",
+        "sha256": "8736c64aec0000fca165e5b916a989fdd1e26f4ed2e7d85294be99672c4ee86f"
+      },
+      {
+        "path": "web/src/hooks/useWatchTask.ts",
+        "sha256": "4c9f131c14d12ed4c9f04e3bd03a9afc63884b2ee8a7bb8dc2bb65fb94934ac4"
+      },
+      {
+        "path": "web/src/main.tsx",
+        "sha256": "740033ebc1d9ef2ff958a2c0cfdb314b824020526e243c8e8b021e344c907c7d"
+      },
+      {
+        "path": "web/src/pages/DashboardPage.tsx",
+        "sha256": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199"
+      },
+      {
+        "path": "web/src/pages/NodesPage.tsx",
+        "sha256": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab"
+      },
+      {
+        "path": "web/src/pages/NotFoundPage.tsx",
+        "sha256": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042"
+      },
+      {
+        "path": "web/src/pages/PlaceholderPage.tsx",
+        "sha256": "827923128241356e2e77f8721f42baf67003dcad0d94a79405cde810e5aecf9a"
+      },
+      {
+        "path": "web/src/pages/XrayPage.tsx",
+        "sha256": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad"
+      },
+      {
+        "path": "web/src/pages/index.ts",
+        "sha256": "3880e045f742e7807393a4da30d2b090f709e04fc2d97ddb452f3681ddfc61bb"
+      },
+      {
+        "path": "web/src/styles.css",
+        "sha256": "884d93d3179e1461a88dae7412e2c106f216a13a35d939d01e2ae57aca825ee5"
+      }
+    ],
+    "input_scope": "git-tracked web/src files with extensions .css/.ts/.tsx at the source base (git ls-tree)",
+    "input_sha256": "44984375e0421cfdd66d232d10db0333d85b2e86155f5c556d4caa53920cf941",
+    "kind": "css-selector-literal-class-consumer-crossindex",
+    "matching_model": "exact class-name string equality between CSS class selector occurrences and literal className tokens",
+    "parse_status": {
+      "css_files_parsed": 1,
+      "css_parse_failures": 0,
+      "ts_tsx_files_parsed": 25,
+      "ts_tsx_parse_failures": 0
+    },
+    "recognition_model": {
+      "completeness_note": "unmatched entries (either side) are factual separate lists only; no unused/dead/erroneous labeling",
+      "css": "selector lists at top level and inside grouping at-rules; every .class occurrence per comma-separated selector; @keyframes preludes recorded as keyframes_selector; comments/strings masked; selector text recorded with whitespace collapsed",
+      "dynamic": "template ${...} interpolation expressions, glued template fragments, non-literal value forms, and className identifiers not followed by '=' are recorded as separate facts and are never interpreted",
+      "tsx": "identifier className (not preceded by \".\") followed by \"=\"; string-literal values; template-literal static chunks delimited by template edges or whitespace; ternary/logical branches that are exactly one string/template literal (recursively, including interpolations)"
+    },
+    "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "task_id": "ZSB-E16",
+    "ts_tsx_syntax_gate": {
+      "check": "ts.Program created over the git-object-store input texts with a custom CompilerHost (noResolve/noLib); program.getSyntacticDiagnostics(sourceFile) queried per .ts/.tsx input (syntactic validity only, no semantic diagnostics)",
+      "on_any_diagnostic": "TS/TSX parse failure: exit 1, no artifact written",
+      "parser": "typescript",
+      "pinned_by": "web/package-lock.json packages[\"node_modules/typescript\"].version at the source base commit",
+      "version": "5.6.3"
+    }
+  },
+  "non_attribute_classname_identifiers": [],
+  "non_literal_values": [],
+  "selectors": [
+    {
+      "class": "app",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 55,
+          "rule_kind": "style",
+          "selector": ".app"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 23,
+          "file": "web/src/AppShell.tsx",
+          "kind": "string_literal",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "class": "app__brand",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 73,
+          "rule_kind": "style",
+          "selector": ".app__brand"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 27,
+          "file": "web/src/AppShell.tsx",
+          "kind": "string_literal",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "class": "app__main",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 107,
+          "rule_kind": "style",
+          "selector": ".app__main"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 26,
+          "file": "web/src/AppShell.tsx",
+          "kind": "string_literal",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "class": "app__nav",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 80,
+          "rule_kind": "style",
+          "selector": ".app__nav"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 27,
+          "file": "web/src/AppShell.tsx",
+          "kind": "string_literal",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "class": "app__nav-link",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 87,
+          "rule_kind": "style",
+          "selector": ".app__nav-link"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 92,
+          "rule_kind": "style",
+          "selector": ".app__nav-link:hover"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "app__nav-link--active",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 97,
+          "rule_kind": "style",
+          "selector": ".app__nav-link--active"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "branch": "ternary_consequent",
+          "column": 48,
+          "file": "web/src/AppShell.tsx",
+          "kind": "conditional_literal_branch",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "class": "app__sidebar",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 61,
+          "rule_kind": "style",
+          "selector": ".app__sidebar"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 27,
+          "file": "web/src/AppShell.tsx",
+          "kind": "string_literal",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "class": "app__sidebar-footer",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 103,
+          "rule_kind": "style",
+          "selector": ".app__sidebar-footer"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 27,
+          "file": "web/src/AppShell.tsx",
+          "kind": "string_literal",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "class": "config-table",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 219,
+          "rule_kind": "style",
+          "selector": ".config-table"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 229,
+          "rule_kind": "style",
+          "selector": ".config-table th"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 230,
+          "rule_kind": "style",
+          "selector": ".config-table td"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 236,
+          "rule_kind": "style",
+          "selector": ".config-table th"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 244,
+          "rule_kind": "style",
+          "selector": ".config-table tr:last-child td"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 29,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 88
+        },
+        {
+          "column": 29,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "class": "empty-state",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 487,
+          "rule_kind": "style",
+          "selector": ".empty-state"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 26,
+          "file": "web/src/components/Common.tsx",
+          "kind": "string_literal",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "class": "error-block",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 426,
+          "rule_kind": "style",
+          "selector": ".error-block"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 21,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "class": "error-block__cause",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 443,
+          "rule_kind": "style",
+          "selector": ".error-block__cause"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 26,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "class": "error-block__detail",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 439,
+          "rule_kind": "style",
+          "selector": ".error-block__detail"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 23,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "class": "error-block__ref",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 446,
+          "rule_kind": "style",
+          "selector": ".error-block__ref"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 38,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "class": "error-block__title",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 435,
+          "rule_kind": "style",
+          "selector": ".error-block__title"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 23,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "class": "error-block__underlying",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 451,
+          "rule_kind": "style",
+          "selector": ".error-block__underlying pre"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 29,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "class": "error-list",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 458,
+          "rule_kind": "style",
+          "selector": ".error-list ul"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 21,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "class": "kv",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 260,
+          "rule_kind": "style",
+          "selector": ".kv"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 266,
+          "rule_kind": "style",
+          "selector": ".kv dt"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 26,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "class": "link-button",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 248,
+          "rule_kind": "style",
+          "selector": ".link-button"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 254,
+          "rule_kind": "style",
+          "selector": ".link-button:hover"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 36,
+          "file": "web/src/pages/NodesPage.tsx",
+          "kind": "string_literal",
+          "line": 62
+        },
+        {
+          "column": 28,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "class": "log",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 395,
+          "rule_kind": "style",
+          "selector": ".log"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 41,
+          "file": "web/src/components/Logs.tsx",
+          "kind": "template_static_token",
+          "line": 30
+        },
+        {
+          "column": 47,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "template_static_token",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "class": "log--error",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 418,
+          "rule_kind": "style",
+          "selector": ".log--error"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 421,
+          "rule_kind": "style",
+          "selector": ".log--error .log__level"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "log--info",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 412,
+          "rule_kind": "style",
+          "selector": ".log--info .log__level"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "log--warn",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 415,
+          "rule_kind": "style",
+          "selector": ".log--warn .log__level"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "log__level",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 409,
+          "rule_kind": "style",
+          "selector": ".log__level"
+        },
+        {
+          "column": 13,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 412,
+          "rule_kind": "style",
+          "selector": ".log--info .log__level"
+        },
+        {
+          "column": 13,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 415,
+          "rule_kind": "style",
+          "selector": ".log--warn .log__level"
+        },
+        {
+          "column": 14,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 421,
+          "rule_kind": "style",
+          "selector": ".log--error .log__level"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 28,
+          "file": "web/src/components/Logs.tsx",
+          "kind": "string_literal",
+          "line": 33
+        },
+        {
+          "column": 34,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "class": "log__seq",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 402,
+          "rule_kind": "style",
+          "selector": ".log__seq"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 28,
+          "file": "web/src/components/Logs.tsx",
+          "kind": "string_literal",
+          "line": 31
+        },
+        {
+          "column": 34,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "class": "log__time",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 406,
+          "rule_kind": "style",
+          "selector": ".log__time"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 28,
+          "file": "web/src/components/Logs.tsx",
+          "kind": "string_literal",
+          "line": 32
+        },
+        {
+          "column": 34,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "class": "logs",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 383,
+          "rule_kind": "style",
+          "selector": ".logs"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 20,
+          "file": "web/src/components/Logs.tsx",
+          "kind": "string_literal",
+          "line": 28
+        },
+        {
+          "column": 26,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "class": "mono",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 50,
+          "rule_kind": "style",
+          "selector": ".mono"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 32,
+          "file": "web/src/pages/NodesPage.tsx",
+          "kind": "string_literal",
+          "line": 52
+        },
+        {
+          "column": 28,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 58
+        },
+        {
+          "column": 34,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 100
+        },
+        {
+          "column": 34,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "class": "muted",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 46,
+          "rule_kind": "style",
+          "selector": ".muted"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 26,
+          "file": "web/src/components/Logs.tsx",
+          "kind": "string_literal",
+          "line": 25
+        },
+        {
+          "column": 26,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "string_literal",
+          "line": 46
+        },
+        {
+          "column": 21,
+          "file": "web/src/pages/PlaceholderPage.tsx",
+          "kind": "string_literal",
+          "line": 19
+        },
+        {
+          "column": 25,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 83
+        },
+        {
+          "column": 25,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "class": "node-table",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 218,
+          "rule_kind": "style",
+          "selector": ".node-table"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 227,
+          "rule_kind": "style",
+          "selector": ".node-table th"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 228,
+          "rule_kind": "style",
+          "selector": ".node-table td"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 235,
+          "rule_kind": "style",
+          "selector": ".node-table th"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 243,
+          "rule_kind": "style",
+          "selector": ".node-table tr:last-child td"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 27,
+          "file": "web/src/pages/NodesPage.tsx",
+          "kind": "string_literal",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "class": "page",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 114,
+          "rule_kind": "style",
+          "selector": ".page"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 21,
+          "file": "web/src/pages/DashboardPage.tsx",
+          "kind": "string_literal",
+          "line": 25
+        },
+        {
+          "column": 21,
+          "file": "web/src/pages/NodesPage.tsx",
+          "kind": "string_literal",
+          "line": 21
+        },
+        {
+          "column": 21,
+          "file": "web/src/pages/NotFoundPage.tsx",
+          "kind": "string_literal",
+          "line": 10
+        },
+        {
+          "column": 21,
+          "file": "web/src/pages/PlaceholderPage.tsx",
+          "kind": "string_literal",
+          "line": 17
+        },
+        {
+          "column": 21,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "class": "page-header",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 119,
+          "rule_kind": "style",
+          "selector": ".page-header"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 24,
+          "file": "web/src/components/Common.tsx",
+          "kind": "string_literal",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "class": "page-header__subtitle",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 129,
+          "rule_kind": "style",
+          "selector": ".page-header__subtitle"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 35,
+          "file": "web/src/components/Common.tsx",
+          "kind": "string_literal",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "class": "page-header__title",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 125,
+          "rule_kind": "style",
+          "selector": ".page-header__title"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 24,
+          "file": "web/src/components/Common.tsx",
+          "kind": "string_literal",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "class": "panel",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 135,
+          "rule_kind": "style",
+          "selector": ".panel"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 27,
+          "file": "web/src/pages/DashboardPage.tsx",
+          "kind": "string_literal",
+          "line": 46
+        },
+        {
+          "column": 29,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 47
+        },
+        {
+          "column": 29,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 76
+        },
+        {
+          "column": 29,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "class": "panel__head",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 144,
+          "rule_kind": "style",
+          "selector": ".panel__head"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 150,
+          "rule_kind": "style",
+          "selector": ".panel__head h2"
+        },
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 154,
+          "rule_kind": "style",
+          "selector": ".panel__head h3"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 25,
+          "file": "web/src/pages/DashboardPage.tsx",
+          "kind": "string_literal",
+          "line": 47
+        },
+        {
+          "column": 27,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 48
+        },
+        {
+          "column": 27,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 77
+        },
+        {
+          "column": 27,
+          "file": "web/src/pages/XrayPage.tsx",
+          "kind": "string_literal",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "class": "panel__link",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 158,
+          "rule_kind": "style",
+          "selector": ".panel__link"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 28,
+          "file": "web/src/pages/DashboardPage.tsx",
+          "kind": "string_literal",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "class": "phase",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 282,
+          "rule_kind": "style",
+          "selector": ".phase"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 21,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "template_static_token",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "class": "phase--failed",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 305,
+          "rule_kind": "style",
+          "selector": ".phase--failed .phase__dot"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "phase--running",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 300,
+          "rule_kind": "style",
+          "selector": ".phase--running .phase__dot"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "phase--skipped",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 309,
+          "rule_kind": "style",
+          "selector": ".phase--skipped .phase__dot"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "phase--succeeded",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 296,
+          "rule_kind": "style",
+          "selector": ".phase--succeeded .phase__dot"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "phase-list",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 274,
+          "rule_kind": "style",
+          "selector": ".phase-list"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 22,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "string_literal",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "class": "phase__dot",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 288,
+          "rule_kind": "style",
+          "selector": ".phase__dot"
+        },
+        {
+          "column": 20,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 296,
+          "rule_kind": "style",
+          "selector": ".phase--succeeded .phase__dot"
+        },
+        {
+          "column": 18,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 300,
+          "rule_kind": "style",
+          "selector": ".phase--running .phase__dot"
+        },
+        {
+          "column": 17,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 305,
+          "rule_kind": "style",
+          "selector": ".phase--failed .phase__dot"
+        },
+        {
+          "column": 18,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 309,
+          "rule_kind": "style",
+          "selector": ".phase--skipped .phase__dot"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 24,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "string_literal",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "class": "phase__head",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 312,
+          "rule_kind": "style",
+          "selector": ".phase__head"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 25,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "string_literal",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "class": "phase__label",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 317,
+          "rule_kind": "style",
+          "selector": ".phase__label"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 28,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "string_literal",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "class": "phase__message",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 333,
+          "rule_kind": "style",
+          "selector": ".phase__message"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 42,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "string_literal",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "class": "phase__status",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 320,
+          "rule_kind": "style",
+          "selector": ".phase__status"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 29,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "template_static_token",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "class": "phase__status--failed",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 324,
+          "rule_kind": "style",
+          "selector": ".phase__status--failed"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "phase__status--running",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 327,
+          "rule_kind": "style",
+          "selector": ".phase__status--running"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "phase__status--succeeded",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 330,
+          "rule_kind": "style",
+          "selector": ".phase__status--succeeded"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "phase__times",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 337,
+          "rule_kind": "style",
+          "selector": ".phase__times"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 27,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "string_literal",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "class": "pill",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 196,
+          "rule_kind": "style",
+          "selector": ".pill"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 30,
+          "file": "web/src/AppShell.tsx",
+          "kind": "string_literal",
+          "line": 47
+        },
+        {
+          "column": 28,
+          "file": "web/src/components/Common.tsx",
+          "kind": "template_static_token",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "class": "pill--bad",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 212,
+          "rule_kind": "style",
+          "selector": ".pill--bad"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "pill--good",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 204,
+          "rule_kind": "style",
+          "selector": ".pill--good"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "pill--warn",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 208,
+          "rule_kind": "style",
+          "selector": ".pill--warn"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "spinner",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 468,
+          "rule_kind": "style",
+          "selector": ".spinner"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 21,
+          "file": "web/src/components/Common.tsx",
+          "kind": "string_literal",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "class": "spinner__dot",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 474,
+          "rule_kind": "style",
+          "selector": ".spinner__dot"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 24,
+          "file": "web/src/components/Common.tsx",
+          "kind": "string_literal",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "class": "stat-card",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 168,
+          "rule_kind": "style",
+          "selector": ".stat-card"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 22,
+          "file": "web/src/pages/DashboardPage.tsx",
+          "kind": "template_static_token",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "class": "stat-card--bad",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 191,
+          "rule_kind": "style",
+          "selector": ".stat-card--bad .stat-card__value"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "stat-card--good",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 185,
+          "rule_kind": "style",
+          "selector": ".stat-card--good .stat-card__value"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "stat-card--warn",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 188,
+          "rule_kind": "style",
+          "selector": ".stat-card--warn .stat-card__value"
+        }
+      ],
+      "literal_consumers": []
+    },
+    {
+      "class": "stat-card__label",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 178,
+          "rule_kind": "style",
+          "selector": ".stat-card__label"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 23,
+          "file": "web/src/pages/DashboardPage.tsx",
+          "kind": "string_literal",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "class": "stat-card__value",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 174,
+          "rule_kind": "style",
+          "selector": ".stat-card__value"
+        },
+        {
+          "column": 19,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 185,
+          "rule_kind": "style",
+          "selector": ".stat-card--good .stat-card__value"
+        },
+        {
+          "column": 19,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 188,
+          "rule_kind": "style",
+          "selector": ".stat-card--warn .stat-card__value"
+        },
+        {
+          "column": 18,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 191,
+          "rule_kind": "style",
+          "selector": ".stat-card--bad .stat-card__value"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 23,
+          "file": "web/src/pages/DashboardPage.tsx",
+          "kind": "string_literal",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "class": "stat-grid",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 163,
+          "rule_kind": "style",
+          "selector": ".stat-grid"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 29,
+          "file": "web/src/pages/DashboardPage.tsx",
+          "kind": "string_literal",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "class": "task-card",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 348,
+          "rule_kind": "style",
+          "selector": ".task-card"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 25,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "class": "task-card__head",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 357,
+          "rule_kind": "style",
+          "selector": ".task-card__head"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 26,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "class": "task-card__kind",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 363,
+          "rule_kind": "style",
+          "selector": ".task-card__kind"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 28,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "class": "task-card__logs",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 377,
+          "rule_kind": "style",
+          "selector": ".task-card__logs summary"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 29,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "class": "task-card__meta",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 370,
+          "rule_kind": "style",
+          "selector": ".task-card__meta"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 23,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "class": "task-card__target",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 366,
+          "rule_kind": "style",
+          "selector": ".task-card__target"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 28,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "class": "task-grid",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 343,
+          "rule_kind": "style",
+          "selector": ".task-grid"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 27,
+          "file": "web/src/pages/DashboardPage.tsx",
+          "kind": "string_literal",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "class": "task-phases",
+      "definitions": [
+        {
+          "column": 2,
+          "file": "web/src/styles.css",
+          "in_at": [],
+          "line": 271,
+          "rule_kind": "style",
+          "selector": ".task-phases"
+        }
+      ],
+      "literal_consumers": [
+        {
+          "column": 25,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "string_literal",
+          "line": 49
+        }
+      ]
+    }
+  ],
+  "template_glued_fragments": [
+    {
+      "adjacency": "prefix_of_interpolation",
+      "column": 20,
+      "file": "web/src/AppShell.tsx",
+      "fragment": "app__nav-link",
+      "line": 39
+    },
+    {
+      "adjacency": "prefix_of_interpolation",
+      "column": 33,
+      "file": "web/src/components/Common.tsx",
+      "fragment": "pill--",
+      "line": 45
+    },
+    {
+      "adjacency": "prefix_of_interpolation",
+      "column": 51,
+      "file": "web/src/components/TaskCard.tsx",
+      "fragment": "log--",
+      "line": 53
+    },
+    {
+      "adjacency": "prefix_of_interpolation",
+      "column": 27,
+      "file": "web/src/components/TaskPhases.tsx",
+      "fragment": "phase--",
+      "line": 18
+    },
+    {
+      "adjacency": "prefix_of_interpolation",
+      "column": 43,
+      "file": "web/src/components/TaskPhases.tsx",
+      "fragment": "phase__status--",
+      "line": 23
+    },
+    {
+      "adjacency": "prefix_of_interpolation",
+      "column": 32,
+      "file": "web/src/pages/DashboardPage.tsx",
+      "fragment": "stat-card--",
+      "line": 13
+    }
+  ],
+  "unmatched_literal_tokens": [
+    {
+      "sites": [
+        {
+          "column": 23,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 45
+        }
+      ],
+      "token": "error-block__message"
+    },
+    {
+      "sites": [
+        {
+          "column": 26,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 41
+        }
+      ],
+      "token": "error-block__phase"
+    },
+    {
+      "sites": [
+        {
+          "column": 26,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 42
+        }
+      ],
+      "token": "error-block__sep"
+    },
+    {
+      "sites": [
+        {
+          "column": 32,
+          "file": "web/src/components/Errors.tsx",
+          "kind": "string_literal",
+          "line": 66
+        }
+      ],
+      "token": "error-list__title"
+    },
+    {
+      "sites": [
+        {
+          "column": 28,
+          "file": "web/src/components/Logs.tsx",
+          "kind": "string_literal",
+          "line": 34
+        },
+        {
+          "column": 34,
+          "file": "web/src/components/TaskCard.tsx",
+          "kind": "string_literal",
+          "line": 57
+        }
+      ],
+      "token": "log__message"
+    },
+    {
+      "sites": [
+        {
+          "column": 34,
+          "file": "web/src/components/Common.tsx",
+          "kind": "string_literal",
+          "line": 33
+        }
+      ],
+      "token": "page-header__actions"
+    },
+    {
+      "sites": [
+        {
+          "column": 23,
+          "file": "web/src/components/TaskPhases.tsx",
+          "kind": "string_literal",
+          "line": 20
+        }
+      ],
+      "token": "phase__body"
+    },
+    {
+      "sites": [
+        {
+          "column": 35,
+          "file": "web/src/AppShell.tsx",
+          "kind": "string_literal",
+          "line": 47
+        }
+      ],
+      "token": "pill--neutral"
+    }
+  ]
+}
