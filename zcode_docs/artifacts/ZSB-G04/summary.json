@@ -1,0 +1,277 @@
+{
+  "counts": {
+    "e11_entrypoint_kind_counts": {
+      "benchmark": 0,
+      "example": 10,
+      "fuzz": 0,
+      "test": 408
+    },
+    "e11_entrypoints": 418,
+    "e11_entrypoints_with_run_fuzz_sites": 91,
+    "e11_fuzz_sites": 0,
+    "e11_non_testing_run_fuzz_calls": 1,
+    "e11_run_fuzz_sites": 132,
+    "e11_run_site_name_kind_counts": {
+      "dynamic": 87,
+      "literal": 45,
+      "missing": 0,
+      "not_applicable": 0
+    },
+    "e11_run_sites": 132,
+    "e11_unresolved_facts": 0,
+    "f09_classification_counts": {
+      "dynamic_receiver": 5,
+      "non_testing_lookalike": 0,
+      "resolved": 271
+    },
+    "f09_enclosure_kind_counts": {
+      "helper": 145,
+      "test": 57
+    },
+    "f09_enclosures": 202,
+    "f09_lookalike_declarations": 2,
+    "f09_method_counts": {
+      "Cleanup": {
+        "dynamic_receiver": 0,
+        "non_testing_lookalike": 0,
+        "resolved": 40,
+        "total": 40
+      },
+      "Helper": {
+        "dynamic_receiver": 4,
+        "non_testing_lookalike": 0,
+        "resolved": 150,
+        "total": 154
+      },
+      "Parallel": {
+        "dynamic_receiver": 0,
+        "non_testing_lookalike": 0,
+        "resolved": 0,
+        "total": 0
+      },
+      "Setenv": {
+        "dynamic_receiver": 0,
+        "non_testing_lookalike": 0,
+        "resolved": 0,
+        "total": 0
+      },
+      "TempDir": {
+        "dynamic_receiver": 1,
+        "non_testing_lookalike": 0,
+        "resolved": 81,
+        "total": 82
+      }
+    },
+    "f09_sites": 276,
+    "f09_test_files": 70,
+    "join": {
+      "entrypoints_holding_subtest_closure_lifecycle_sites": 8,
+      "entrypoints_with_both_run_fuzz_and_lifecycle": 11,
+      "entrypoints_with_lifecycle_enclosure": 57,
+      "entrypoints_without_lifecycle_enclosure": 361,
+      "helper_enclosures_not_entrypoints": 145,
+      "sites_attributed_to_entrypoints": 91,
+      "sites_attributed_to_helpers_only": 185,
+      "subtest_closure_lifecycle_sites": 15,
+      "test_enclosures_matched_to_entrypoints_exactly": 57
+    },
+    "unmatched": {
+      "e11_dynamic_name_run_sites": 87,
+      "e11_entrypoints_without_lifecycle_enclosure": 361,
+      "e11_non_testing_run_fuzz_calls": 1,
+      "f09_dynamic_receiver_sites": 5,
+      "f09_helper_enclosures_without_entrypoint_attribution": 145,
+      "f09_lookalike_declarations": 2,
+      "f09_sites_without_entrypoint_attribution": 185,
+      "join_failures": 0
+    }
+  },
+  "e11_meta_anchors_preserved": {
+    "helper_function_count": 351,
+    "note": "E11 counts 351 helper functions but publishes no helper list; F09 enumerates only the helpers enclosing lifecycle sites; both facts are preserved without reconciliation beyond the shared input scope",
+    "top_level_function_count": 769
+  },
+  "meta": {
+    "determinism": "stable JSON: all object keys sorted, lists sorted by stable record keys (file/line/column/... then name or method), indent 2, trailing newline; no timestamps, host paths or environment order",
+    "generator": "zcode_docs/tools/ZSB-G04",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E11/test_topology.json",
+        "artifact_sha256": "63f2e7819d46445ea75f584086dc77a56a0adb200e16b749deb759cdea003c59",
+        "producer_task_id": "ZSB-E11",
+        "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F09/test_lifecycle.json",
+        "artifact_sha256": "7d610de78ebb867eb8be58635b9f987b4d8eab0d93ec52473c3fd08387da8186",
+        "producer_task_id": "ZSB-F09",
+        "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be"
+      }
+    ],
+    "join_model": {
+      "classifications": "producer classifications (test/example/benchmark/fuzz, helper, subtest run/fuzz sites, resolved/dynamic_receiver/non_testing_lookalike) are preserved verbatim; this join adds no reclassification",
+      "entrypoint_identity": "an E11 entrypoint is identified by (file, name) with its exact declared position (line, column) and its id 'package_path.name'; a F09 test enclosure joins ONLY on the full exact tuple (file, name, line, column, kind=test)",
+      "lifecycle_site_attribution": "each F09 site carries (file, enclosing_function) and resolves to exactly one F09 enclosure; a matched test enclosure attributes its sites to the exactly-matched E11 entrypoint; helper enclosures keep their sites attributed to the helper only (the inputs publish no helper->entrypoint edge for lifecycle sites, so no attribution is guessed)",
+      "subtest_facts": "E11 typed t.Run/b.Run/f.Fuzz sites (run_fuzz_sites) are preserved verbatim per entrypoint; F09 subtest_closure facts are preserved verbatim per site; the two are cross-checked (every subtest-closure lifecycle site sits in an entrypoint E11 records with run_fuzz_site_count >= 1) but never joined position-by-position (the producers record different positions: the Run call vs the lifecycle call inside it)",
+      "unmatched_rule": "any record without an exact identity match stays in unmatched.json; never joined by name or similarity"
+    },
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "scope_note": "navigation facts only; this bundle adds no coverage, isolation, quality, leak, dead-code or completion conclusion",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "declared source base of this batch (Issue #508)",
+    "source_base_compatibility": {
+      "compatibility_rule": "the two producers declare distinct source base commits; the join is permitted only because both enumerate the identical 70 tracked *_test.go inputs with identical per-file sha256 (E11 meta.input_files == F09 test_files), declare the identical aggregate scoped hash, and this tool independently recomputes that scoped hash and file set from the frozen git object store at every declared base and at the batch source base; any mismatch is a hard stop",
+      "declared_source_bases": {
+        "ZSB-E11": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "ZSB-F09": "147231777d3e84e2519df8f27f4166bd506cc8be"
+      },
+      "distinct_declared_base_commits": [
+        "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "772d0bb93401e62d52b9eaa272c89b810f413de6"
+      ],
+      "entrypoint_count_anchor": {
+        "e11_entrypoint_counts_total": 418,
+        "equal": true,
+        "f09_test_entrypoint_function_count": 418
+      },
+      "f09_extra_scopes_verified_at_f09_base": {
+        "go_mod_sha256": "57017f61a88feaaab8d08b1880d0cf35f55fb06cf42f208e2a6ec64171c3eeaf",
+        "go_sum_sha256": "774c268ff622c6dcc469c7c019a54061c2c04de766d2634b6762c4fa4b551076"
+      },
+      "note": "the analyzed source bases are separate commits, not ancestors of the mailbox base; the mailbox base carries the frozen input artifacts themselves, whose pinned blob hashes were verified by run.sh before this join started",
+      "recomputed_scoped_hash_evidence": [
+        {
+          "commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+          "matches_shared_declared_hash": true,
+          "producer_tasks_declaring_it": [
+            "ZSB-F09"
+          ],
+          "recomputed_file_set_equals_shared_input_list": true,
+          "recomputed_test_go_file_count": 70,
+          "recomputed_test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5"
+        },
+        {
+          "commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "matches_shared_declared_hash": true,
+          "producer_tasks_declaring_it": [
+            "(batch declared source base)"
+          ],
+          "recomputed_file_set_equals_shared_input_list": true,
+          "recomputed_test_go_file_count": 70,
+          "recomputed_test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5"
+        },
+        {
+          "commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+          "matches_shared_declared_hash": true,
+          "producer_tasks_declaring_it": [
+            "ZSB-E11"
+          ],
+          "recomputed_file_set_equals_shared_input_list": true,
+          "recomputed_test_go_file_count": 70,
+          "recomputed_test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5"
+        }
+      ],
+      "shared_scope": {
+        "go_directive": "1.25.0",
+        "module_path": "github.com/wcyws/xui",
+        "test_go_file_count": 70,
+        "test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5"
+      },
+      "status": "compatible"
+    },
+    "task_id": "ZSB-G04"
+  },
+  "reconciliation": {
+    "cross": {
+      "entrypoint_count_anchor": {
+        "e11_total": 418,
+        "equal": true,
+        "f09_test_entrypoint_function_count": 418
+      },
+      "parent_child_counts": {
+        "e11_entrypoints_with_run_children": 91,
+        "e11_run_children_total": 132,
+        "f09_enclosures_with_sites": 202,
+        "f09_site_children_total": 276,
+        "helper_enclosure_site_sum": 185,
+        "matched_enclosure_site_sum": 91,
+        "subtest_closure_sites_all_in_run_bearing_entrypoints": true
+      },
+      "shared_test_scope": {
+        "all_reproduced": true,
+        "per_file_lists_identical": true,
+        "recomputed_at_bases": [
+          "147231777d3e84e2519df8f27f4166bd506cc8be",
+          "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "772d0bb93401e62d52b9eaa272c89b810f413de6"
+        ],
+        "test_go_file_count": 70,
+        "test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5"
+      },
+      "site_attribution_partition": {
+        "sites_total": 276,
+        "sum_equals_total": true,
+        "to_entrypoints": 91,
+        "to_helpers_only": 185
+      },
+      "test_enclosure_to_entrypoint_join": {
+        "ambiguous": 0,
+        "helper_collisions": 0,
+        "join_key": "(file, name, line, column) with kind=test on both sides",
+        "matched": 57,
+        "without_exact_match": 0
+      }
+    },
+    "e11_intra": {
+      "entrypoint_kind_counts_equal_meta": true,
+      "entrypoints_len_equals_meta_total": true,
+      "every_run_site_reaching_entrypoints_attribute_agrees": true,
+      "every_run_site_resolves_to_exactly_one_entrypoint": true,
+      "helper_enclosed_sites_equal_meta": true,
+      "name_kind_counts_equal_meta": true,
+      "non_testing_and_unresolved_counts_equal_meta": true,
+      "per_entrypoint_run_fuzz_site_counts_agree": {
+        "children_total": 132,
+        "entrypoints_checked": 418
+      },
+      "range_loop_and_nesting_equal_meta": true,
+      "run_fuzz_sites_len_equals_meta": true,
+      "run_fuzz_split_equals_meta": true,
+      "unique_entrypoint_keys_and_ids": true
+    },
+    "f09_intra": {
+      "callback_shape_counts_equal_meta": true,
+      "classification_counts_equal_meta": true,
+      "enclosure_kind_counts_equal_meta": true,
+      "enclosures_len_equals_meta": true,
+      "every_site_resolves_to_exactly_one_enclosure": true,
+      "internal_external_file_counts_equal_meta": true,
+      "lookalike_declaration_count_equals_meta": true,
+      "method_counts_equal_meta": true,
+      "per_enclosure_site_and_classification_counts_agree": {
+        "enclosures_checked": 202,
+        "sites_total": 276
+      },
+      "per_test_file_counts_agree": {
+        "files_checked": 70,
+        "sites_total": 276
+      },
+      "receiver_binding_counts_equal_meta": true,
+      "site_enclosing_function_kind_agrees_with_enclosure": true,
+      "site_form_counts_equal_meta": true,
+      "sites_len_equals_meta": true,
+      "unique_enclosure_keys": true
+    }
+  },
+  "unmatched_counts": {
+    "e11_dynamic_name_run_sites": 87,
+    "e11_entrypoints_without_lifecycle_enclosure": 361,
+    "e11_non_testing_run_fuzz_calls": 1,
+    "f09_dynamic_receiver_sites": 5,
+    "f09_helper_enclosures_without_entrypoint_attribution": 145,
+    "f09_lookalike_declarations": 2,
+    "f09_sites_without_entrypoint_attribution": 185,
+    "join_failures": 0
+  }
+}
