@@ -1,0 +1,113 @@
+{
+  "counts": {
+    "commit_join": {
+      "absent_from_g09_b08_log": 45,
+      "distinct_last_touch_commits": 45,
+      "g09_b08_commits_never_a_declaration_file_last_touch": 220,
+      "g09_b08_commits_total": 220,
+      "with_g09_b08_record": 0
+    },
+    "declaration_file_join": {
+      "distinct_declaration_files": 75,
+      "matched_to_g09_file_record": 73,
+      "without_g09_file_record": 2
+    },
+    "declarations_by_join": {
+      "exact_path_match": 809,
+      "no_g09_file_record": 27
+    },
+    "declarations_by_pr_resolution": {
+      "unknown_no_b08_commit_record": 809,
+      "unknown_no_g09_file_record": 27
+    },
+    "g09_files": {
+      "total": 348,
+      "with_declarations": 73,
+      "without_declarations": 275,
+      "without_declarations_go_files": 76
+    },
+    "pr_resolution": {
+      "declarations_with_resolved_pr": 0
+    },
+    "zsb_g01": {
+      "declaration_records_carried": 836,
+      "dropped_declaration_records": 0,
+      "keyed_declarations": 836,
+      "unmatched_type_cross_references": 1
+    }
+  },
+  "meta": {
+    "cross_base_fact": "frozen issue #533 fact (verified live by source-check.sh, never derived here): 147231777d3e84e2519df8f27f4166bd506cc8be is an ancestor of 64499dfa7abd49c73d9ecd6303c161071d4614cb and their diff touches no production Go or Web files",
+    "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys (canonical key, repo-relative path or commit sha), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H10",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+        "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+        "producer_generator": "zcode_docs/tools/ZSB-G01",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G01"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/files.json",
+        "artifact_sha256": "117f172bc75ce4d47676bb301d856f580e30a2ab348241697f84a02a6495794c",
+        "producer": {
+          "b01_rows": 348,
+          "b07_rows": 348,
+          "b08_commits": 220,
+          "generator": "zcode_docs/tools/ZSB-G09",
+          "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+          "producer_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+          "producer_snapshot_note": "ZSB-G09 navigated the B01/B07/B08 snapshots anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3; ZSB-H10 copies those facts verbatim and re-anchors nothing",
+          "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+        },
+        "task_id": "ZSB-G09"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/commits.json",
+        "artifact_sha256": "612a07fc5262248d19e4bfaef925e78d5ee5620b80edfe2b07a8ce5d2b98652c",
+        "producer": {
+          "b01_rows": 348,
+          "b07_rows": 348,
+          "b08_commits": 220,
+          "generator": "zcode_docs/tools/ZSB-G09",
+          "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+          "producer_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+          "producer_snapshot_note": "ZSB-G09 navigated the B01/B07/B08 snapshots anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3; ZSB-H10 copies those facts verbatim and re-anchors nothing",
+          "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+        },
+        "task_id": "ZSB-G09"
+      }
+    ],
+    "join_models": {
+      "commit_pr_join": "exact 40-hex commit sha lookup in ZSB-G09 commits.json; pr/pr_source are copied verbatim (JSON null is the producer's explicit unknown); files.json and commits.json must agree on pr, pr_source and subject for every exact-sha join or the run stops",
+      "declaration_file_join": "exact repo-relative path string equality between ZSB-G01 canonical.position.file and ZSB-G09 files.json path; a declaration file absent from the G09 snapshot is preserved with the explicit unknown no_g09_file_record and never inferred",
+      "file_commit_join": "the ZSB-G09 b07_last_touch block is copied verbatim; the producer's method was git log -1 --format=%%H/%%aI/%%cI/%%s <source_base> -- <path> (anchored at source base)",
+      "guessed_joins": "none"
+    },
+    "judgment_prohibition": "no ownership, authorship-responsibility, staleness, freshness, blame or priority claim is made; last-touch facts are mechanical git-log facts frozen by the producers and are not interpreted",
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "role": "read-only declaration repository-provenance navigator joining the accepted ZSB-G01 declaration lookup with the accepted ZSB-G09 file last-touch commit/PR snapshot; exact-identity joins only; no ownership, freshness, blame or priority judgment",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "scope_note": "navigation data only; this bundle attaches mechanical last-touch commit/PR facts to exact declaration file paths and adds no correctness, completion, coverage, ownership, blame, freshness or priority conclusion",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base of the ZSB-G01 declaration positions (issue #533 frozen contract); ZSB-H10 attaches repository provenance facts only and re-checks nothing about file content",
+    "task_id": "ZSB-H10"
+  },
+  "verified_facts": {
+    "every_g01_declaration_file_accounted": true,
+    "every_g01_declaration_record_carried_exactly_once": true,
+    "every_g01_unmatched_cross_reference_resolves": true,
+    "every_g09_file_accounted": true,
+    "exact_sha_pr_agreement_files_json_vs_commits_json": {
+      "checked_joins": 39,
+      "disagreements": 0,
+      "note": "enforced invariant over ALL ZSB-G09 exact-sha joins, not only declaration files; the run stops on any disagreement"
+    },
+    "file_to_commit_vs_commit_to_file_reverse_counts_agree": true,
+    "guessed_joins": 0
+  }
+}

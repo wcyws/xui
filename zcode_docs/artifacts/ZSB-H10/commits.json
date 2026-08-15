@@ -1,0 +1,957 @@
+{
+  "commits": [
+    {
+      "b08_record": null,
+      "commit_sha": "01384d9103e7a129a7d2ec0450f82b94250b0ca6",
+      "declaration_count": 7,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/store/core/health.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T15:03:06+08:00",
+        "commit_date": "2026-08-08T15:03:37+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "fix(core): preserve health error code around domain causes (#48)"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "0438e5bd70054b60ccb072faaf6a0e6249828ae7",
+      "declaration_count": 11,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/store/credentials/get.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T05:06:50+08:00",
+        "commit_date": "2026-08-09T05:06:50+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(pm02): implement C01-F58 credential get"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "09d117b36ddcc3ea991cf513f077fe77e47903ec",
+      "declaration_count": 37,
+      "declaration_file_count": 4,
+      "declaration_files": [
+        "internal/node/install/environment.go",
+        "internal/node/install/runner.go",
+        "internal/node/install/templates.go",
+        "internal/node/install/units.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T00:14:13+08:00",
+        "commit_date": "2026-08-08T00:14:13+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM01][N00-F01..F06] Node install/bootstrap foundation"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "0c9d47c974005689833c6223e84eb029b106d87c",
+      "declaration_count": 9,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/node/xray/test_config.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T13:51:13+08:00",
+        "commit_date": "2026-08-08T13:51:55+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(pm08): implement N04-F01 Xray config test"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "0cc4eab155ea133d3256ce5f60e8198803510aa7",
+      "declaration_count": 20,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/sshtransport/dial.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T18:32:58+08:00",
+        "commit_date": "2026-08-11T18:32:58+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(sshtransport): implement C05-F01 SSH Dial"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "134622a7a6519c8639a09235dc64850f4f902b90",
+      "declaration_count": 11,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/node/deploy/inspect_bundle.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T01:57:29+08:00",
+        "commit_date": "2026-08-09T01:57:29+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(pm08): inspect local bundle wire files"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "19fde47fc024310aeb71dc36b9222d86c64deaa1",
+      "declaration_count": 41,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/contracts/bundle/bundle.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-07T22:22:51+08:00",
+        "commit_date": "2026-08-07T22:22:51+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM07] minimal Bundle v1 contract (BUNDLE-CONTRACT)"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "1fb27657557668f1f7e9d02cb64539299b175548",
+      "declaration_count": 14,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/xraymodel/transport/transport.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-13T15:20:15+08:00",
+        "commit_date": "2026-08-13T15:20:15+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(pm06): add transport kind constructor"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "227c72ee4ed2278c382eea5ac87ab1ac4cccec85",
+      "declaration_count": 2,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/credentials/view.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T08:11:45+08:00",
+        "commit_date": "2026-08-09T08:11:45+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(credentials): add masked credential view"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "3764346a40baeeae15a394c0d465a6ca90bc9c98",
+      "declaration_count": 45,
+      "declaration_file_count": 2,
+      "declaration_files": [
+        "internal/contracts/errors/errors.go",
+        "internal/contracts/result/result.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-07T23:07:39+08:00",
+        "commit_date": "2026-08-07T23:07:39+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "PM00 COMMON-RESULT-ERROR: minimal shared result and domain error contracts"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "41ebdc4704832f0211beb6b3455ca32ab1ecc797",
+      "declaration_count": 12,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/credentials/codec.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T12:56:37+08:00",
+        "commit_date": "2026-08-08T12:56:37+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM02][C04-F06/C04-F07] implement SecretCodec"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "4b8d3023bae75f5fdb9f82a3dd423103e6e32cbd",
+      "declaration_count": 10,
+      "declaration_file_count": 2,
+      "declaration_files": [
+        "internal/controller/credentials/types.go",
+        "migrations/controller/credentials/migrations.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T02:59:18+08:00",
+        "commit_date": "2026-08-09T03:00:05+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(pm02): implement C01-F57 credential create"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "54082f6c4bbf2352ddc85f2733cc0293068e0151",
+      "declaration_count": 15,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/store/credentials/delete.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T12:59:07+08:00",
+        "commit_date": "2026-08-11T12:59:07+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "fix(credentials): classify exact sqlite fk restrict conflict"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "5703043ea6e60de31301055650ad593328a0cd68",
+      "declaration_count": 12,
+      "declaration_file_count": 2,
+      "declaration_files": [
+        "internal/controller/nodes/types.go",
+        "internal/controller/store/nodes/list.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T17:38:29+08:00",
+        "commit_date": "2026-08-11T17:38:29+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(nodes): implement unfiltered NodeRepo.List"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "5f4a29bac8dc0e9c9226997b76b6898711985a79",
+      "declaration_count": 4,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "migrations/controller/nodes/migrations.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T10:33:50+08:00",
+        "commit_date": "2026-08-11T10:33:50+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(nodes): add create_nodes migration"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "711484610b42b13b421907bf107e87d2bfa5d43d",
+      "declaration_count": 15,
+      "declaration_file_count": 2,
+      "declaration_files": [
+        "internal/controller/app/controller.go",
+        "internal/controller/httpapi/router.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-13T21:54:38+08:00",
+        "commit_date": "2026-08-13T21:54:38+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM00][C02-F01+C00-F04] compose Node create route and service"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb",
+      "declaration_count": 22,
+      "declaration_file_count": 2,
+      "declaration_files": [
+        "internal/controller/store/core/migrate.go",
+        "migrations/controller/core/metadata.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T14:25:58+08:00",
+        "commit_date": "2026-08-08T14:29:37+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM00][C01-F01] add Controller SQLite migration core"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+      "declaration_count": 51,
+      "declaration_file_count": 3,
+      "declaration_files": [
+        "cmd/xnode/version.go",
+        "internal/node/install/errors.go",
+        "internal/node/state/core/meta.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T00:33:44+08:00",
+        "commit_date": "2026-08-09T00:33:44+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(pm01): complete N00-F01 state identity lifecycle"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "794474cd948e5f2c8ea69ced96297e9f1b0780ce",
+      "declaration_count": 6,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/app/database.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T10:01:58+08:00",
+        "commit_date": "2026-08-11T10:14:28+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "fix(app): enable sqlite foreign keys per connection"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+      "declaration_count": 11,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "cmd/xnode/bootstrap.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T00:52:28+08:00",
+        "commit_date": "2026-08-09T00:52:28+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "fix(pm01): close N00-F01 review gaps"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "80369062d9664b913bf7c7e581e9ed9bc1c887f2",
+      "declaration_count": 12,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/store/credentials/update.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T18:32:57+08:00",
+        "commit_date": "2026-08-09T18:32:57+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(credentials): add repository update"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "84d3655542256008ea3486a67d07425d2c91657d",
+      "declaration_count": 13,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/nodes/create.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-13T18:19:45+08:00",
+        "commit_date": "2026-08-13T18:19:45+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM02][C03-F01] restore dependency stop guard"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "8e4f39a9ed5da0c742eb616fb279978cac9798da",
+      "declaration_count": 37,
+      "declaration_file_count": 6,
+      "declaration_files": [
+        "internal/node/install/agent_install.go",
+        "internal/node/install/directories.go",
+        "internal/node/install/fakes_test.go",
+        "internal/node/install/fs.go",
+        "internal/node/install/layout.go",
+        "internal/node/install/upgrade.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T08:42:54+08:00",
+        "commit_date": "2026-08-08T08:42:54+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM01][N00-F02/F04/F06] remediate PR31 review findings"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "940222a72ef938083c18be58dcf69eb8760c5c5f",
+      "declaration_count": 25,
+      "declaration_file_count": 2,
+      "declaration_files": [
+        "internal/node/state/core/migrate.go",
+        "migrations/node/core/metadata.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T21:27:54+08:00",
+        "commit_date": "2026-08-08T21:31:04+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(node): migrate state db"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "9430402afe8b9cc2f61df406e56885d02e82cd59",
+      "declaration_count": 22,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/xraymodel/ir/fingerprint.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T12:20:32+08:00",
+        "commit_date": "2026-08-08T12:22:05+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM05] Bound JSON exponent canonicalization"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "96a60cd4bb8599d28e4bd55f33c1d6e1949ea1ad",
+      "declaration_count": 14,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/credentials/update.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T19:18:35+08:00",
+        "commit_date": "2026-08-09T19:18:35+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(credentials): implement UpdateCredential service"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "97f0f1b609f51f36affd6fc5404388821afc7ea6",
+      "declaration_count": 19,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/store/credentials/repository.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T03:19:11+08:00",
+        "commit_date": "2026-08-09T03:19:11+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "fix(pm02): close C01-F57 review evidence gaps"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "a4b46cd0920d8442d665b9b080e898ce0fa3b706",
+      "declaration_count": 10,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/credentials/delete.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T14:22:46+08:00",
+        "commit_date": "2026-08-11T14:22:46+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(credentials): add delete service"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "a8e7e922a003558a6a5f107cf8d0ebaaf6d56dac",
+      "declaration_count": 11,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/store/nodes/get.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T19:38:15+08:00",
+        "commit_date": "2026-08-11T19:41:01+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM02][C01-F07] implement NodeRepo.Get"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "aac8ff2277cdc961a255ac4e89134ffb2f6c0d6e",
+      "declaration_count": 29,
+      "declaration_file_count": 2,
+      "declaration_files": [
+        "internal/node/install/bootstrap.go",
+        "internal/node/install/types.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T00:37:01+08:00",
+        "commit_date": "2026-08-09T00:37:01+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "test(pm01): cover real N00-F01 CLI acceptance"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "b2283859c3ab8fbb3a10a0b90c4f67fa5c751b96",
+      "declaration_count": 11,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/httpapi/nodes/handler.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-13T18:48:15+08:00",
+        "commit_date": "2026-08-13T18:48:15+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM02][C02-F09] implement HandleCreateNode HTTP adapter"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "b6ee786e5d04996c7549d0bdacbd5b6470debe65",
+      "declaration_count": 24,
+      "declaration_file_count": 4,
+      "declaration_files": [
+        "internal/controller/credentials/list.go",
+        "internal/controller/credentials/nil_like.go",
+        "internal/controller/credentials/reader.go",
+        "internal/controller/credentials/resolve_auth.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T16:15:14+08:00",
+        "commit_date": "2026-08-09T16:15:14+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "refactor(credentials): share nil-like dependency check"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "bb41786a18321f42dbe77ab7e58b837139331c78",
+      "declaration_count": 5,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/sshtransport/manager.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-13T14:39:34+08:00",
+        "commit_date": "2026-08-13T14:39:34+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(sshtransport): evict cached connection by node ID"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "c1fee15276e5572e822e44d180b6c6779ffa6ca6",
+      "declaration_count": 56,
+      "declaration_file_count": 5,
+      "declaration_files": [
+        "internal/xraymodel/ir/normalize.go",
+        "internal/xraymodel/ir/resolve.go",
+        "internal/xraymodel/ir/types.go",
+        "internal/xraymodel/ir/util.go",
+        "internal/xraymodel/ir/validate.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T08:41:45+08:00",
+        "commit_date": "2026-08-08T08:47:19+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM05] Fix PR #30 reviewer findings"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "c7710b81b22c3a1fbbc00b5890d568810879eab3",
+      "declaration_count": 3,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/xraymodel/security/reality_short_id.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-13T15:56:29+08:00",
+        "commit_date": "2026-08-13T16:05:15+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "security: generate REALITY short IDs"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "cb89c9e94bf5424bf1e45cb05841282e945a6726",
+      "declaration_count": 36,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/httpapi/credentials/handler.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T15:21:29+08:00",
+        "commit_date": "2026-08-11T15:21:29+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(pm02): add credential delete HTTP handler"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "ce3a6aed89ba6ba85eb022be81bbeb68139eced8",
+      "declaration_count": 21,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/node/deploy/bundle_target.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T23:08:09+08:00",
+        "commit_date": "2026-08-08T23:08:09+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "fix(pm08): reject typed nil bundle target readers"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "ce670437be3282bc59c965b12cd41dd710a3423b",
+      "declaration_count": 7,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/node/state/core/state.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T21:06:03+08:00",
+        "commit_date": "2026-08-08T21:07:27+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(node): open state database"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "d4b4654fa7f4462f325b65248fc59623278db5f4",
+      "declaration_count": 6,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/store/core/transactor.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T15:53:49+08:00",
+        "commit_date": "2026-08-08T15:57:41+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(core): add transaction runner"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "d52164602fb620fc34919b8265824436555f3383",
+      "declaration_count": 6,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/xraymodel/ir/errors.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T00:12:16+08:00",
+        "commit_date": "2026-08-08T00:12:16+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "[PM05][C11-F01/F02/F03/F05] Neutral IR foundation"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "db06cb79ba473b242b11b83ca1dc271ba014433e",
+      "declaration_count": 34,
+      "declaration_file_count": 5,
+      "declaration_files": [
+        "internal/controller/httpapi/common/decode.go",
+        "internal/controller/httpapi/common/error.go",
+        "internal/controller/httpapi/common/map.go",
+        "internal/controller/httpapi/common/request_id.go",
+        "internal/controller/httpapi/common/response.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-08T08:49:25+08:00",
+        "commit_date": "2026-08-08T08:49:25+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "fix(pm00): address PR29 common adapter review"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "e410435430e6a15095ace1cd9b3a699ea0d8ea18",
+      "declaration_count": 10,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/store/credentials/list.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T11:48:17+08:00",
+        "commit_date": "2026-08-09T11:48:17+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(credentials): implement C01-F60 list"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "f316167af6fd22e5ea05f4489cd20ae07f609af4",
+      "declaration_count": 22,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/store/nodes/repository.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T10:38:23+08:00",
+        "commit_date": "2026-08-11T10:38:23+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "fix(nodes): classify unreadable foreign keys as unavailable"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "f67ff57679b830f30a34894bed2c4c7175e050e3",
+      "declaration_count": 3,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/app/migrations.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-11T11:23:49+08:00",
+        "commit_date": "2026-08-11T11:23:49+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "fix(pm00): compose nodes migration"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    },
+    {
+      "b08_record": null,
+      "commit_sha": "fa8625ea0d6cbe20a9afefc9c6914e6594f016d1",
+      "declaration_count": 18,
+      "declaration_file_count": 1,
+      "declaration_files": [
+        "internal/controller/credentials/create.go"
+      ],
+      "g09_b08_log_membership": false,
+      "last_touch_facts": {
+        "author_date": "2026-08-09T17:41:33+08:00",
+        "commit_date": "2026-08-09T17:41:33+08:00",
+        "source": "verbatim ZSB-G09 files.json b07_last_touch (identical for every path last touched by this commit; enforced)",
+        "subject": "feat(pm02): implement C04-F01 credential create"
+      },
+      "pr": null,
+      "pr_resolution": "unknown_no_b08_commit_record",
+      "pr_source": null
+    }
+  ],
+  "counts": {
+    "absent_from_g09_b08_log": 45,
+    "declaration_files_covered_by_commit_records": 73,
+    "distinct_last_touch_commits_of_declaration_files": 45,
+    "g09_b08_commits_never_a_declaration_file_last_touch": 220,
+    "g09_b08_commits_total": 220,
+    "pr_resolved_via_b08_commit": 0,
+    "with_g09_b08_record": 0
+  },
+  "meta": {
+    "cross_base_fact": "frozen issue #533 fact (verified live by source-check.sh, never derived here): 147231777d3e84e2519df8f27f4166bd506cc8be is an ancestor of 64499dfa7abd49c73d9ecd6303c161071d4614cb and their diff touches no production Go or Web files",
+    "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys (canonical key, repo-relative path or commit sha), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H10",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+        "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+        "producer_generator": "zcode_docs/tools/ZSB-G01",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G01"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/files.json",
+        "artifact_sha256": "117f172bc75ce4d47676bb301d856f580e30a2ab348241697f84a02a6495794c",
+        "producer": {
+          "b01_rows": 348,
+          "b07_rows": 348,
+          "b08_commits": 220,
+          "generator": "zcode_docs/tools/ZSB-G09",
+          "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+          "producer_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+          "producer_snapshot_note": "ZSB-G09 navigated the B01/B07/B08 snapshots anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3; ZSB-H10 copies those facts verbatim and re-anchors nothing",
+          "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+        },
+        "task_id": "ZSB-G09"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/commits.json",
+        "artifact_sha256": "612a07fc5262248d19e4bfaef925e78d5ee5620b80edfe2b07a8ce5d2b98652c",
+        "producer": {
+          "b01_rows": 348,
+          "b07_rows": 348,
+          "b08_commits": 220,
+          "generator": "zcode_docs/tools/ZSB-G09",
+          "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+          "producer_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+          "producer_snapshot_note": "ZSB-G09 navigated the B01/B07/B08 snapshots anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3; ZSB-H10 copies those facts verbatim and re-anchors nothing",
+          "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+        },
+        "task_id": "ZSB-G09"
+      }
+    ],
+    "join_models": {
+      "commit_pr_join": "exact 40-hex commit sha lookup in ZSB-G09 commits.json; pr/pr_source are copied verbatim (JSON null is the producer's explicit unknown); files.json and commits.json must agree on pr, pr_source and subject for every exact-sha join or the run stops",
+      "declaration_file_join": "exact repo-relative path string equality between ZSB-G01 canonical.position.file and ZSB-G09 files.json path; a declaration file absent from the G09 snapshot is preserved with the explicit unknown no_g09_file_record and never inferred",
+      "file_commit_join": "the ZSB-G09 b07_last_touch block is copied verbatim; the producer's method was git log -1 --format=%%H/%%aI/%%cI/%%s <source_base> -- <path> (anchored at source base)",
+      "guessed_joins": "none"
+    },
+    "judgment_prohibition": "no ownership, authorship-responsibility, staleness, freshness, blame or priority claim is made; last-touch facts are mechanical git-log facts frozen by the producers and are not interpreted",
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "role": "read-only declaration repository-provenance navigator joining the accepted ZSB-G01 declaration lookup with the accepted ZSB-G09 file last-touch commit/PR snapshot; exact-identity joins only; no ownership, freshness, blame or priority judgment",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "scope_note": "navigation data only; this bundle attaches mechanical last-touch commit/PR facts to exact declaration file paths and adds no correctness, completion, coverage, ownership, blame, freshness or priority conclusion",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base of the ZSB-G01 declaration positions (issue #533 frozen contract); ZSB-H10 attaches repository provenance facts only and re-checks nothing about file content",
+    "task_id": "ZSB-H10"
+  }
+}
