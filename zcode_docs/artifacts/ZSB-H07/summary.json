@@ -1,0 +1,113 @@
+{
+  "counts": {
+    "declarations_module_pseudo": 25,
+    "declarations_symbols": 97,
+    "declarations_total": 122,
+    "dynamic_calls": 8,
+    "external_calls": 11,
+    "indirect_references": 2,
+    "intrinsic_calls": 66,
+    "jsx_references": 217,
+    "local_direct_call_sites": 93,
+    "modules": 25,
+    "route_elements": 13,
+    "unmatched_declarations": 65,
+    "unmatched_external_calls": 1,
+    "unmatched_g07_modules": 1,
+    "unmatched_jsx_references": 0
+  },
+  "gates": {
+    "f10_all_declared_counts_reconciled": true,
+    "f10_call_site_classes_sum_to_call_sites_total": true,
+    "f10_in_out_edge_counts_reconciled": true,
+    "g07_identity_sets_unique": true,
+    "g07_module_path_prefix_exact": true,
+    "g07_task_and_source_base_verified": true,
+    "input_blobs_sha256_pinned": true,
+    "joined_symbol_line_agreement": true,
+    "jsx_column_relation_g07_eq_f10_plus_1": true
+  },
+  "meta": {
+    "artifact_kind": "web-static-call-navigation-summary",
+    "determinism": "output depends only on the frozen input bytes; no timestamps, no host paths, no environment data, no runtime versions; two fresh isolated runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H07",
+    "identity_model": {
+      "call_site_identity": "(module, name, line, column): F10 external calls join G07 hook calls and route tables only at the identical site; F10 edge occurrences join G07 local_custom hook calls only at the identical site and then F10 callee_key must equal the G07 linked_definition_key minus the exact 'web/' prefix",
+      "column_anchor_facts": "F10 columns are 1-based starts of the TypeScript node: the callee expression for calls/new/tagged templates (a property call column therefore anchors the receiver start), the declaration node for declarations; F10 jsx_references columns anchor the opening '<'. G07 columns are 1-based tag-identifier or callee-identifier positions, so every joined JSX pair satisfies G07 column == F10 column + 1 (verified as a hard gate for all joined sites)",
+      "joins": [
+        "F10 declarations[].key == G07 C03 canonical_key / E12 key / E13 component_key / E14 hook-definition key on the shared '<web-relative module>::<name>' convention, with exact declaration-line agreement (hard stop on disagreement)",
+        "F10 file == G07 modules[].path minus the exact 'web/' prefix",
+        "F10 external_calls == G07 E14 hook calls / E15 route tables on exact (module, name, line, column)",
+        "F10 edge occurrences == G07 E14 local_custom hook calls on exact (module, callee name, line, column)",
+        "F10 external_calls -> G07 C03 external imports on exact (module, imported name)",
+        "F10 jsx_references == G07 E13 jsx sites on exact (file, line, tag) with the column relation above",
+        "E15 route linked_component_key == 'web/' + the joined symbol key (E13 component, F10 declaration, C03 local export)"
+      ],
+      "module": "repo-relative path under web/ (F10 files are web-relative 'src/...'; G07 module paths carry the exact 'web/' prefix)",
+      "no_fuzzy_matching": "every join requires an exact stable identity; records without one stay in unmatched.json with their producer facts preserved verbatim in web_calls.json",
+      "no_runtime_reachability": "navigation data only: no runtime reachability, execution order, product semantics, dead-code, coverage, quality or currentness conclusion is drawn or inferred",
+      "symbol": "'<web-relative module>::<name>'; normalized variant 'web/<module>::<name>' (G07 normalized_key / E15 linked_component_key)"
+    },
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-F10/call_graph.json",
+        "producer_task_id": "ZSB-F10",
+        "sha256": "71d486ce4b975b56d6ac951f3731c71f073f5053caa7c2a7e22ba74cd19c3281"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-G07/web-navigation-bundle.json",
+        "producer_task_id": "ZSB-G07",
+        "sha256": "9eb3971d6d74797b92987c22c6a9a97db47116868dbc102d9699f0798499dde1"
+      }
+    ],
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "sorting": "JSON keys sorted; every array stably sorted by the explicit sort keys noted in this bundle's README (module path / symbol key / site file+line+column / route module+line+path)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "read-only source base for ZSB-H07 source-checks (issue #535 frozen contract); equals the ZSB-G07 declared_source_base_commit and every web/ file recorded by both producers at their own source bases",
+    "task_id": "ZSB-H07"
+  },
+  "reconciliation": {
+    "call_site_classes": {
+      "dynamic": 8,
+      "equals_f10_call_sites_total": true,
+      "external": 11,
+      "f10_declared_call_sites_total": 178,
+      "intrinsic": 66,
+      "local_direct": 93,
+      "note": "F10 call-site classes preserved; indirect references and JSX references are non-call-site reference facts preserved alongside"
+    },
+    "declarations": {
+      "joined_g07_symbol_identity": 32,
+      "module_pseudo_declarations_with_g07_module_identity": 25,
+      "symbol_declarations": 97,
+      "unmatched": 65
+    },
+    "external_calls": {
+      "c03_import_identity": 10,
+      "e14_hook_call_site_identity": 7,
+      "e15_route_table_site_identity": 1,
+      "unmatched": 1
+    },
+    "g07_module_coverage": {
+      "f10_module_files": 25,
+      "g07_modules": 26,
+      "g07_modules_without_f10_records": 1
+    },
+    "jsx_references": {
+      "by_g07_site_class": {
+        "external": 10,
+        "intrinsic": 154,
+        "local": 53
+      },
+      "unmatched": 0
+    },
+    "local_direct_calls": {
+      "e14_local_custom_hook_call_site_joins": 18,
+      "sites": 93
+    },
+    "route_elements": {
+      "all_linked_components_resolve_to_e13_and_f10": true,
+      "route_declarations": 13
+    }
+  }
+}

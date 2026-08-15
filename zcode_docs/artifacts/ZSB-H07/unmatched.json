@@ -1,0 +1,1966 @@
+{
+  "meta": {
+    "artifact_kind": "web-static-call-navigation-unmatched",
+    "determinism": "output depends only on the frozen input bytes; no timestamps, no host paths, no environment data, no runtime versions; two fresh isolated runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H07",
+    "identity_model": {
+      "call_site_identity": "(module, name, line, column): F10 external calls join G07 hook calls and route tables only at the identical site; F10 edge occurrences join G07 local_custom hook calls only at the identical site and then F10 callee_key must equal the G07 linked_definition_key minus the exact 'web/' prefix",
+      "column_anchor_facts": "F10 columns are 1-based starts of the TypeScript node: the callee expression for calls/new/tagged templates (a property call column therefore anchors the receiver start), the declaration node for declarations; F10 jsx_references columns anchor the opening '<'. G07 columns are 1-based tag-identifier or callee-identifier positions, so every joined JSX pair satisfies G07 column == F10 column + 1 (verified as a hard gate for all joined sites)",
+      "joins": [
+        "F10 declarations[].key == G07 C03 canonical_key / E12 key / E13 component_key / E14 hook-definition key on the shared '<web-relative module>::<name>' convention, with exact declaration-line agreement (hard stop on disagreement)",
+        "F10 file == G07 modules[].path minus the exact 'web/' prefix",
+        "F10 external_calls == G07 E14 hook calls / E15 route tables on exact (module, name, line, column)",
+        "F10 edge occurrences == G07 E14 local_custom hook calls on exact (module, callee name, line, column)",
+        "F10 external_calls -> G07 C03 external imports on exact (module, imported name)",
+        "F10 jsx_references == G07 E13 jsx sites on exact (file, line, tag) with the column relation above",
+        "E15 route linked_component_key == 'web/' + the joined symbol key (E13 component, F10 declaration, C03 local export)"
+      ],
+      "module": "repo-relative path under web/ (F10 files are web-relative 'src/...'; G07 module paths carry the exact 'web/' prefix)",
+      "no_fuzzy_matching": "every join requires an exact stable identity; records without one stay in unmatched.json with their producer facts preserved verbatim in web_calls.json",
+      "no_runtime_reachability": "navigation data only: no runtime reachability, execution order, product semantics, dead-code, coverage, quality or currentness conclusion is drawn or inferred",
+      "symbol": "'<web-relative module>::<name>'; normalized variant 'web/<module>::<name>' (G07 normalized_key / E15 linked_component_key)"
+    },
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-F10/call_graph.json",
+        "producer_task_id": "ZSB-F10",
+        "sha256": "71d486ce4b975b56d6ac951f3731c71f073f5053caa7c2a7e22ba74cd19c3281"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-G07/web-navigation-bundle.json",
+        "producer_task_id": "ZSB-G07",
+        "sha256": "9eb3971d6d74797b92987c22c6a9a97db47116868dbc102d9699f0798499dde1"
+      }
+    ],
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "sorting": "JSON keys sorted; every array stably sorted by the explicit sort keys noted in this bundle's README (module path / symbol key / site file+line+column / route module+line+path)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "read-only source base for ZSB-H07 source-checks (issue #535 frozen contract); equals the ZSB-G07 declared_source_base_commit and every web/ file recorded by both producers at their own source bases",
+    "task_id": "ZSB-H07"
+  },
+  "sections": {
+    "f10_declarations_without_g07_symbol_identity": {
+      "count": 65,
+      "items": [
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 28,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/AppShell.tsx",
+            "g07": {
+              "f10_key": "src/AppShell.tsx::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/AppShell.tsx::anonymous",
+            "kind": "function",
+            "line": 33,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 28,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/AppShell.tsx",
+            "g07": {
+              "f10_key": "src/AppShell.tsx::anonymous#2",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/AppShell.tsx::anonymous#2",
+            "kind": "function",
+            "line": 38,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='interface' container_name='ApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "interface",
+            "container_name": "ApiClient",
+            "exported": true,
+            "file": "src/api/ApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/ApiClient.ts::getDashboardSummary",
+              "f10_kind": "method_signature",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/ApiClient.ts::getDashboardSummary",
+            "kind": "method_signature",
+            "line": 38,
+            "name": "getDashboardSummary",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='interface' container_name='ApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "interface",
+            "container_name": "ApiClient",
+            "exported": true,
+            "file": "src/api/ApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/ApiClient.ts::getNode",
+              "f10_kind": "method_signature",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/ApiClient.ts::getNode",
+            "kind": "method_signature",
+            "line": 42,
+            "name": "getNode",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='interface' container_name='ApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "interface",
+            "container_name": "ApiClient",
+            "exported": true,
+            "file": "src/api/ApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/ApiClient.ts::getTask",
+              "f10_kind": "method_signature",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/ApiClient.ts::getTask",
+            "kind": "method_signature",
+            "line": 47,
+            "name": "getTask",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='interface' container_name='ApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "interface",
+            "container_name": "ApiClient",
+            "exported": true,
+            "file": "src/api/ApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/ApiClient.ts::getXrayConfig",
+              "f10_kind": "method_signature",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/ApiClient.ts::getXrayConfig",
+            "kind": "method_signature",
+            "line": 43,
+            "name": "getXrayConfig",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='interface' container_name='ApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "interface",
+            "container_name": "ApiClient",
+            "exported": true,
+            "file": "src/api/ApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/ApiClient.ts::listNodes",
+              "f10_kind": "method_signature",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/ApiClient.ts::listNodes",
+            "kind": "method_signature",
+            "line": 41,
+            "name": "listNodes",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='interface' container_name='ApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "interface",
+            "container_name": "ApiClient",
+            "exported": true,
+            "file": "src/api/ApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/ApiClient.ts::listTasks",
+              "f10_kind": "method_signature",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/ApiClient.ts::listTasks",
+            "kind": "method_signature",
+            "line": 46,
+            "name": "listTasks",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='interface' container_name='TaskObserver'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "interface",
+            "container_name": "TaskObserver",
+            "exported": true,
+            "file": "src/api/ApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/ApiClient.ts::onLog",
+              "f10_kind": "property_signature",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/ApiClient.ts::onLog",
+            "kind": "property_signature",
+            "line": 31,
+            "name": "onLog",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='interface' container_name='TaskObserver'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "interface",
+            "container_name": "TaskObserver",
+            "exported": true,
+            "file": "src/api/ApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/ApiClient.ts::onTask",
+              "f10_kind": "property_signature",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 2,
+            "key": "src/api/ApiClient.ts::onTask",
+            "kind": "property_signature",
+            "line": 29,
+            "name": "onTask",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='interface' container_name='ApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "interface",
+            "container_name": "ApiClient",
+            "exported": true,
+            "file": "src/api/ApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/ApiClient.ts::watchTask",
+              "f10_kind": "method_signature",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/ApiClient.ts::watchTask",
+            "kind": "method_signature",
+            "line": 49,
+            "name": "watchTask",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 25,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/api/context.tsx",
+            "g07": {
+              "f10_key": "src/api/context.tsx::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/context.tsx::anonymous",
+            "kind": "function",
+            "line": 25,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 49,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous",
+            "kind": "function",
+            "line": 39,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 14,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#10",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#10",
+            "kind": "function",
+            "line": 218,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 12,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#11",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#11",
+            "kind": "function",
+            "line": 236,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 41,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#2",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#2",
+            "kind": "function",
+            "line": 72,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 41,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#3",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#3",
+            "kind": "function",
+            "line": 73,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 41,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#4",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#4",
+            "kind": "function",
+            "line": 93,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 42,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#5",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#5",
+            "kind": "function",
+            "line": 94,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 42,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#6",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#6",
+            "kind": "function",
+            "line": 114,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 60,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#7",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#7",
+            "kind": "function",
+            "line": 140,
+            "name": "anonymous",
+            "out_edges": 1
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 34,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#8",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#8",
+            "kind": "function",
+            "line": 151,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 36,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::anonymous#9",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::anonymous#9",
+            "kind": "function",
+            "line": 152,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='module' and no G07 identity record",
+            "class": "module_local_without_g07_symbol_record"
+          },
+          "declaration": {
+            "column": 1,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::buildRunningTaskScript",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/mockApiClient.ts::buildRunningTaskScript",
+            "kind": "function",
+            "line": 62,
+            "name": "buildRunningTaskScript",
+            "out_edges": 2
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='module' and no G07 identity record",
+            "class": "module_local_without_g07_symbol_record"
+          },
+          "declaration": {
+            "column": 7,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::clone",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": true,
+            "in_edges": 8,
+            "key": "src/api/mockApiClient.ts::clone",
+            "kind": "function",
+            "line": 42,
+            "name": "clone",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='module' and no G07 identity record",
+            "class": "module_local_without_g07_symbol_record"
+          },
+          "declaration": {
+            "column": 7,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::delay",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 7,
+            "key": "src/api/mockApiClient.ts::delay",
+            "kind": "function",
+            "line": 39,
+            "name": "delay",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='class' container_name='MockApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::getDashboardSummary",
+              "f10_kind": "method",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::getDashboardSummary",
+            "kind": "method",
+            "line": 145,
+            "name": "getDashboardSummary",
+            "out_edges": 3
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='class' container_name='MockApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::getNode",
+              "f10_kind": "method",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::getNode",
+            "kind": "method",
+            "line": 163,
+            "name": "getNode",
+            "out_edges": 4
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='class' container_name='MockApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::getTask",
+              "f10_kind": "method",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::getTask",
+            "kind": "method",
+            "line": 182,
+            "name": "getTask",
+            "out_edges": 4
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='class' container_name='MockApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::getXrayConfig",
+              "f10_kind": "method",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::getXrayConfig",
+            "kind": "method",
+            "line": 170,
+            "name": "getXrayConfig",
+            "out_edges": 4
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='class' container_name='MockApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::listNodes",
+              "f10_kind": "method",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::listNodes",
+            "kind": "method",
+            "line": 158,
+            "name": "listNodes",
+            "out_edges": 3
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='class' container_name='MockApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::listTasks",
+              "f10_kind": "method",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::listTasks",
+            "kind": "method",
+            "line": 177,
+            "name": "listTasks",
+            "out_edges": 2
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='module' and no G07 identity record",
+            "class": "module_local_without_g07_symbol_record"
+          },
+          "declaration": {
+            "column": 7,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::notFound",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 3,
+            "key": "src/api/mockApiClient.ts::notFound",
+            "kind": "function",
+            "line": 133,
+            "name": "notFound",
+            "out_edges": 1
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='module' and no G07 identity record",
+            "class": "module_local_without_g07_symbol_record"
+          },
+          "declaration": {
+            "column": 7,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::nowIso",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 3,
+            "key": "src/api/mockApiClient.ts::nowIso",
+            "kind": "function",
+            "line": 60,
+            "name": "nowIso",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='class' container_name='MockApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::runScript",
+              "f10_kind": "method",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/mockApiClient.ts::runScript",
+            "kind": "method",
+            "line": 246,
+            "name": "runScript",
+            "out_edges": 5
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='class' container_name='MockApiClient'",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 3,
+            "container_kind": "class",
+            "container_name": "MockApiClient",
+            "exported": false,
+            "file": "src/api/mockApiClient.ts",
+            "g07": {
+              "f10_key": "src/api/mockApiClient.ts::watchTask",
+              "f10_kind": "method",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockApiClient.ts::watchTask",
+            "kind": "method",
+            "line": 194,
+            "name": "watchTask",
+            "out_edges": 4
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 32,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": true,
+            "file": "src/api/mockData.ts",
+            "g07": {
+              "f10_key": "src/api/mockData.ts::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockData.ts::anonymous",
+            "kind": "function",
+            "line": 245,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 34,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": true,
+            "file": "src/api/mockData.ts",
+            "g07": {
+              "f10_key": "src/api/mockData.ts::anonymous#2",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockData.ts::anonymous#2",
+            "kind": "function",
+            "line": 246,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 33,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": true,
+            "file": "src/api/mockData.ts",
+            "g07": {
+              "f10_key": "src/api/mockData.ts::anonymous#3",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockData.ts::anonymous#3",
+            "kind": "function",
+            "line": 247,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 34,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": true,
+            "file": "src/api/mockData.ts",
+            "g07": {
+              "f10_key": "src/api/mockData.ts::anonymous#4",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockData.ts::anonymous#4",
+            "kind": "function",
+            "line": 248,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 34,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": true,
+            "file": "src/api/mockData.ts",
+            "g07": {
+              "f10_key": "src/api/mockData.ts::anonymous#5",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockData.ts::anonymous#5",
+            "kind": "function",
+            "line": 249,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 36,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": true,
+            "file": "src/api/mockData.ts",
+            "g07": {
+              "f10_key": "src/api/mockData.ts::anonymous#6",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/api/mockData.ts::anonymous#6",
+            "kind": "function",
+            "line": 250,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='module' and no G07 identity record",
+            "class": "module_local_without_g07_symbol_record"
+          },
+          "declaration": {
+            "column": 7,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/api/mockData.ts",
+            "g07": {
+              "f10_key": "src/api/mockData.ts::log",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/api/mockData.ts::log",
+            "kind": "function",
+            "line": 118,
+            "name": "log",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 21,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/components/Errors.tsx",
+            "g07": {
+              "f10_key": "src/components/Errors.tsx::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/components/Errors.tsx::anonymous",
+            "kind": "function",
+            "line": 68,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 20,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/components/Logs.tsx",
+            "g07": {
+              "f10_key": "src/components/Logs.tsx::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/components/Logs.tsx::anonymous",
+            "kind": "function",
+            "line": 29,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 28,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/components/TaskCard.tsx",
+            "g07": {
+              "f10_key": "src/components/TaskCard.tsx::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/components/TaskCard.tsx::anonymous",
+            "kind": "function",
+            "line": 52,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 26,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/components/TaskPhases.tsx",
+            "g07": {
+              "f10_key": "src/components/TaskPhases.tsx::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/components/TaskPhases.tsx::anonymous",
+            "kind": "function",
+            "line": 51,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 45,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useApiData.ts",
+            "g07": {
+              "f10_key": "src/hooks/useApiData.ts::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useApiData.ts::anonymous",
+            "kind": "function",
+            "line": 18,
+            "name": "anonymous",
+            "out_edges": 1
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 42,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useApiData.ts",
+            "g07": {
+              "f10_key": "src/hooks/useApiData.ts::anonymous#2",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useApiData.ts::anonymous#2",
+            "kind": "function",
+            "line": 23,
+            "name": "anonymous",
+            "out_edges": 1
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 5,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useApiData.ts",
+            "g07": {
+              "f10_key": "src/hooks/useApiData.ts::anonymous#3",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useApiData.ts::anonymous#3",
+            "kind": "function",
+            "line": 30,
+            "name": "anonymous",
+            "out_edges": 1
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 5,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useApiData.ts",
+            "g07": {
+              "f10_key": "src/hooks/useApiData.ts::anonymous#4",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useApiData.ts::anonymous#4",
+            "kind": "function",
+            "line": 44,
+            "name": "anonymous",
+            "out_edges": 1
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 35,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useApiData.ts",
+            "g07": {
+              "f10_key": "src/hooks/useApiData.ts::anonymous#5",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useApiData.ts::anonymous#5",
+            "kind": "function",
+            "line": 54,
+            "name": "anonymous",
+            "out_edges": 1
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 13,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useAsync.ts",
+            "g07": {
+              "f10_key": "src/hooks/useAsync.ts::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useAsync.ts::anonymous",
+            "kind": "function",
+            "line": 36,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 13,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useAsync.ts",
+            "g07": {
+              "f10_key": "src/hooks/useAsync.ts::anonymous#2",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useAsync.ts::anonymous#2",
+            "kind": "function",
+            "line": 40,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 14,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useAsync.ts",
+            "g07": {
+              "f10_key": "src/hooks/useAsync.ts::anonymous#3",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useAsync.ts::anonymous#3",
+            "kind": "function",
+            "line": 48,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 12,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useAsync.ts",
+            "g07": {
+              "f10_key": "src/hooks/useAsync.ts::anonymous#4",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useAsync.ts::anonymous#4",
+            "kind": "function",
+            "line": 64,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 13,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useWatchTask.ts",
+            "g07": {
+              "f10_key": "src/hooks/useWatchTask.ts::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useWatchTask.ts::anonymous",
+            "kind": "function",
+            "line": 24,
+            "name": "anonymous",
+            "out_edges": 1
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 38,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useWatchTask.ts",
+            "g07": {
+              "f10_key": "src/hooks/useWatchTask.ts::anonymous#2",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useWatchTask.ts::anonymous#2",
+            "kind": "function",
+            "line": 42,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='object_literal' container_name=None",
+            "class": "container_member"
+          },
+          "declaration": {
+            "column": 7,
+            "container_kind": "object_literal",
+            "container_name": null,
+            "exported": true,
+            "file": "src/hooks/useWatchTask.ts",
+            "g07": {
+              "f10_key": "src/hooks/useWatchTask.ts::onTask",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/hooks/useWatchTask.ts::onTask",
+            "kind": "function",
+            "line": 32,
+            "name": "onTask",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 29,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/pages/DashboardPage.tsx",
+            "g07": {
+              "f10_key": "src/pages/DashboardPage.tsx::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/pages/DashboardPage.tsx::anonymous",
+            "kind": "function",
+            "line": 55,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 23,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/pages/NodesPage.tsx",
+            "g07": {
+              "f10_key": "src/pages/NodesPage.tsx::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/pages/NodesPage.tsx::anonymous",
+            "kind": "function",
+            "line": 46,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 22,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/pages/XrayPage.tsx",
+            "g07": {
+              "f10_key": "src/pages/XrayPage.tsx::anonymous",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/pages/XrayPage.tsx::anonymous",
+            "kind": "function",
+            "line": 17,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 39,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/pages/XrayPage.tsx",
+            "g07": {
+              "f10_key": "src/pages/XrayPage.tsx::anonymous#2",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/pages/XrayPage.tsx::anonymous#2",
+            "kind": "function",
+            "line": 98,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 name starts with 'anonymous' (no stable named identity)",
+            "class": "anonymous_function_expression"
+          },
+          "declaration": {
+            "column": 40,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": true,
+            "file": "src/pages/XrayPage.tsx",
+            "g07": {
+              "f10_key": "src/pages/XrayPage.tsx::anonymous#3",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 0,
+            "key": "src/pages/XrayPage.tsx::anonymous#3",
+            "kind": "function",
+            "line": 122,
+            "name": "anonymous",
+            "out_edges": 0
+          }
+        },
+        {
+          "classification": {
+            "basis": "F10 container_kind='module' and no G07 identity record",
+            "class": "module_local_without_g07_symbol_record"
+          },
+          "declaration": {
+            "column": 1,
+            "container_kind": "module",
+            "container_name": null,
+            "exported": false,
+            "file": "src/pages/XrayPage.tsx",
+            "g07": {
+              "f10_key": "src/pages/XrayPage.tsx::findRunningTaskForNode",
+              "f10_kind": "function",
+              "g07_identity_sections": [],
+              "g07_module_identity": true,
+              "g07_records": {},
+              "g07_symbol_identity": false,
+              "join_status": "g07_module_only_no_symbol_record"
+            },
+            "generic": false,
+            "in_edges": 1,
+            "key": "src/pages/XrayPage.tsx::findRunningTaskForNode",
+            "kind": "function",
+            "line": 16,
+            "name": "findRunningTaskForNode",
+            "out_edges": 0
+          }
+        }
+      ]
+    },
+    "f10_external_calls_without_g07_site_identity": {
+      "count": 1,
+      "items": [
+        {
+          "external_call": {
+            "c03_external_import_records": 0,
+            "column": 1,
+            "file": "src/main.tsx",
+            "g07_joins": {},
+            "kind": "call",
+            "line": 11,
+            "module": "@types/react-dom",
+            "name": "render",
+            "normalized_module": "web/src/main.tsx",
+            "optional_chain": false
+          },
+          "reason": "no G07 hook call or route table at the exact site identity (module, name, line, column) and no ZSB-C03 external import record for (module, name)"
+        }
+      ]
+    },
+    "f10_jsx_references_without_g07_site": {
+      "count": 0,
+      "items": []
+    },
+    "g07_modules_without_f10_records": {
+      "count": 1,
+      "items": [
+        {
+          "path": "web/vite.config.ts",
+          "reason": "no ZSB-F10 declaration, site or reference records this module path"
+        }
+      ]
+    }
+  }
+}
