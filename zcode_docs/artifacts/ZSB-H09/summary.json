@@ -1,0 +1,188 @@
+{
+  "input_reconciliation": {
+    "cross_bundle": {
+      "components_file_local_no_export_record": 2,
+      "components_joined_exact_identity": 19,
+      "components_with_c03_export_identity": 17,
+      "identity_agreements": {
+        "b22_canonical_export": 56,
+        "component_identity": 19,
+        "element_bucket": 192,
+        "element_field_binding": 76,
+        "element_field_canonical_module": 76,
+        "element_field_canonical_name": 76,
+        "element_field_consumer_component": 192,
+        "element_field_external_declaration": 14,
+        "element_field_external_module": 14,
+        "element_field_import_module_specifier": 76,
+        "element_field_import_resolved_module": 76,
+        "element_field_scope": 192,
+        "element_field_self_closing": 192,
+        "element_field_tag": 192,
+        "element_field_tag_kind": 192,
+        "element_tag": 192,
+        "export_b23_declaration": 17,
+        "export_identity": 17
+      },
+      "identity_disagreements": {
+        "b22_canonical_export": 0,
+        "component_identity": 0,
+        "element_bucket": 0,
+        "element_field_binding": 0,
+        "element_field_canonical_module": 0,
+        "element_field_canonical_name": 0,
+        "element_field_consumer_component": 0,
+        "element_field_external_declaration": 0,
+        "element_field_external_module": 0,
+        "element_field_import_module_specifier": 0,
+        "element_field_import_resolved_module": 0,
+        "element_field_scope": 0,
+        "element_field_self_closing": 0,
+        "element_field_tag": 0,
+        "element_field_tag_kind": 0,
+        "element_tag": 0,
+        "export_b23_declaration": 0,
+        "export_identity": 0
+      },
+      "local_sites_same_file": 20,
+      "local_sites_with_b22_binding": 56
+    },
+    "zsb_f12": {
+      "component_records": 19,
+      "component_records_joined": 19,
+      "dropped_records": 0,
+      "dynamic_tag_site_records": 0,
+      "external_site_records": 14,
+      "intrinsic_site_records": 102,
+      "local_assignment_site_records": 76,
+      "prop_field_records": 25,
+      "unresolved_tag_site_records": 0
+    },
+    "zsb_g07": {
+      "component_records": 19,
+      "component_records_joined": 19,
+      "dropped_records": 0,
+      "jsx_element_records": 217,
+      "jsx_element_records_matched_by_sites": 141,
+      "module_records": 26,
+      "route_declarations_linked_to_joined_components": 13
+    }
+  },
+  "meta": {
+    "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by stable site/component/route keys, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H09",
+    "identity_model": "site paths are web-relative (web/ is the root) exactly as declared by ZSB-F12 and the ZSB-G07 web-relative fields (component_key, canonical_key, module); repo-relative identities are the ZSB-G07 normalized forms (web/<path>, web/<module>::<name>); positions are 1-based line and UTF-8 character column",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F12/props_index.json",
+        "artifact_sha256": "f2e46f985591a434048d3c37eecf90508e9b954085abf9393883ec9d579308d2",
+        "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_facts": {
+          "jsx_option": "react-jsx",
+          "path_convention": "site paths are web-relative (web/ is the root, e.g. src/pages/XrayPage.tsx)",
+          "tsconfig_used": "web/tsconfig.app.json",
+          "typescript_version": "5.6.3"
+        },
+        "producer_generator": null,
+        "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "task_id": "ZSB-F12"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G07/web-navigation-bundle.json",
+        "artifact_sha256": "9eb3971d6d74797b92987c22c6a9a97db47116868dbc102d9699f0798499dde1",
+        "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_generator": "zcode_docs/tools/ZSB-G07",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "task_id": "ZSB-G07"
+      }
+    ],
+    "join_model": {
+      "component_join": "F12 component <-> G07 module component on exact shared component_key <module>::<name> with full identity agreement (module, name, kind, line, column, exported, returns_jsx, used_as_jsx_tag, JSX use counts); any disagreement is a hard stop",
+      "element_join": "F12 assignment site <-> G07 JSX element record on exact element position (file, element_line, element_column) with bucket, tag and shared-field agreement; any disagreement is a hard stop",
+      "export_join": "F12 component <-> G07 ZSB-C03 local export record on the same component_key with kind/line/module/name and joined_b23_named_declaration agreement; components recorded non-exported by both producers stay standalone and are listed under unmatched",
+      "guessed_joins": "none",
+      "import_binding_join": "F12 local site import <-> G07 ZSB-B22 resolved local binding on exact (consumer module, canonical module, name); canonical_export must equal web/+component_key; same_file bindings have no import statement by construction",
+      "preserved_classes": "spread, dynamic, unresolved, shorthand and no_matching_field assignments are preserved verbatim; requiredness/correctness is never inferred",
+      "route_join": "G07 route declarations join components on exact linked_component_key == web/+component_key; every route must link a joined component identity (hard stop otherwise)"
+    },
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "runtime": "python3 stdlib only (pure join; no JS build or compilation)",
+    "scope_note": "navigation lookup only; this bundle adds no requiredness, correctness, completion, coverage, ownership or architecture conclusion",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for ZSB-H09 source-checks (issue #531 frozen contract); the ZSB-F12 producer source base 147231777d3e84e2519df8f27f4166bd506cc8be is an ancestor of this commit and their diff touches no production Go or Web files, so every recorded position resolves identically here",
+    "task_id": "ZSB-H09"
+  },
+  "output_counts": {
+    "assignment_sites_by_bucket": {
+      "external": 14,
+      "intrinsic": 102,
+      "local": 76
+    },
+    "assignment_sites_by_kind": {
+      "expression": 46,
+      "identifier": 8,
+      "literal": 136,
+      "shorthand": 2
+    },
+    "assignment_sites_joined": 192,
+    "components_file_local": 2,
+    "components_joined": 19,
+    "components_route_linked": 6,
+    "components_with_export_identity": 17,
+    "identity_agreements": {
+      "b22_canonical_export": 56,
+      "component_identity": 19,
+      "element_bucket": 192,
+      "element_field_binding": 76,
+      "element_field_canonical_module": 76,
+      "element_field_canonical_name": 76,
+      "element_field_consumer_component": 192,
+      "element_field_external_declaration": 14,
+      "element_field_external_module": 14,
+      "element_field_import_module_specifier": 76,
+      "element_field_import_resolved_module": 76,
+      "element_field_scope": 192,
+      "element_field_self_closing": 192,
+      "element_field_tag": 192,
+      "element_field_tag_kind": 192,
+      "element_tag": 192,
+      "export_b23_declaration": 17,
+      "export_identity": 17
+    },
+    "identity_disagreements": {
+      "b22_canonical_export": 0,
+      "component_identity": 0,
+      "element_bucket": 0,
+      "element_field_binding": 0,
+      "element_field_canonical_module": 0,
+      "element_field_canonical_name": 0,
+      "element_field_consumer_component": 0,
+      "element_field_external_declaration": 0,
+      "element_field_external_module": 0,
+      "element_field_import_module_specifier": 0,
+      "element_field_import_resolved_module": 0,
+      "element_field_scope": 0,
+      "element_field_self_closing": 0,
+      "element_field_tag": 0,
+      "element_field_tag_kind": 0,
+      "element_tag": 0,
+      "export_b23_declaration": 0,
+      "export_identity": 0
+    },
+    "route_declarations_linked": 13
+  },
+  "unmatched_counts": {
+    "by_section": {
+      "assignment_sites_without_g07_element_record": 0,
+      "components_without_c03_local_export_record": 2,
+      "components_without_g07_component_record": 0,
+      "dynamic_tag_sites": 0,
+      "external_tag_base_names_without_c03_external_import": 1,
+      "g07_components_without_f12_component_record": 0,
+      "local_assignment_sites_without_matching_prop_field": 2,
+      "spread_attribute_sites": 0,
+      "unresolved_tag_sites": 0
+    },
+    "unmatched_items_total": 5
+  }
+}

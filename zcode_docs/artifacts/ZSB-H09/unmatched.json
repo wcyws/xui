@@ -1,0 +1,165 @@
+{
+  "counts": {
+    "by_section": {
+      "assignment_sites_without_g07_element_record": 0,
+      "components_without_c03_local_export_record": 2,
+      "components_without_g07_component_record": 0,
+      "dynamic_tag_sites": 0,
+      "external_tag_base_names_without_c03_external_import": 1,
+      "g07_components_without_f12_component_record": 0,
+      "local_assignment_sites_without_matching_prop_field": 2,
+      "spread_attribute_sites": 0,
+      "unresolved_tag_sites": 0
+    },
+    "unmatched_items_total": 5
+  },
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by stable site/component/route keys, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-H09",
+  "identity_model": "site paths are web-relative (web/ is the root) exactly as declared by ZSB-F12 and the ZSB-G07 web-relative fields (component_key, canonical_key, module); repo-relative identities are the ZSB-G07 normalized forms (web/<path>, web/<module>::<name>); positions are 1-based line and UTF-8 character column",
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-F12/props_index.json",
+      "artifact_sha256": "f2e46f985591a434048d3c37eecf90508e9b954085abf9393883ec9d579308d2",
+      "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "producer_facts": {
+        "jsx_option": "react-jsx",
+        "path_convention": "site paths are web-relative (web/ is the root, e.g. src/pages/XrayPage.tsx)",
+        "tsconfig_used": "web/tsconfig.app.json",
+        "typescript_version": "5.6.3"
+      },
+      "producer_generator": null,
+      "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+      "task_id": "ZSB-F12"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-G07/web-navigation-bundle.json",
+      "artifact_sha256": "9eb3971d6d74797b92987c22c6a9a97db47116868dbc102d9699f0798499dde1",
+      "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "producer_generator": "zcode_docs/tools/ZSB-G07",
+      "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+      "task_id": "ZSB-G07"
+    }
+  ],
+  "join_model": {
+    "component_join": "F12 component <-> G07 module component on exact shared component_key <module>::<name> with full identity agreement (module, name, kind, line, column, exported, returns_jsx, used_as_jsx_tag, JSX use counts); any disagreement is a hard stop",
+    "element_join": "F12 assignment site <-> G07 JSX element record on exact element position (file, element_line, element_column) with bucket, tag and shared-field agreement; any disagreement is a hard stop",
+    "export_join": "F12 component <-> G07 ZSB-C03 local export record on the same component_key with kind/line/module/name and joined_b23_named_declaration agreement; components recorded non-exported by both producers stay standalone and are listed under unmatched",
+    "guessed_joins": "none",
+    "import_binding_join": "F12 local site import <-> G07 ZSB-B22 resolved local binding on exact (consumer module, canonical module, name); canonical_export must equal web/+component_key; same_file bindings have no import statement by construction",
+    "preserved_classes": "spread, dynamic, unresolved, shorthand and no_matching_field assignments are preserved verbatim; requiredness/correctness is never inferred",
+    "route_join": "G07 route declarations join components on exact linked_component_key == web/+component_key; every route must link a joined component identity (hard stop otherwise)"
+  },
+  "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+  "runtime": "python3 stdlib only (pure join; no JS build or compilation)",
+  "scope_note": "navigation lookup only; this bundle adds no requiredness, correctness, completion, coverage, ownership or architecture conclusion",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "source_base_commit_role": "read-only source base for ZSB-H09 source-checks (issue #531 frozen contract); the ZSB-F12 producer source base 147231777d3e84e2519df8f27f4166bd506cc8be is an ancestor of this commit and their diff touches no production Go or Web files, so every recorded position resolves identically here",
+  "task_id": "ZSB-H09",
+  "unmatched": {
+    "assignment_sites_without_g07_element_record": {
+      "count": 0,
+      "items": []
+    },
+    "components_without_c03_local_export_record": {
+      "count": 2,
+      "items": [
+        {
+          "classification": {
+            "zsb_f12_exported": false,
+            "zsb_g07_e13_components_not_exported": true,
+            "zsb_g07_exported": false,
+            "zsb_g07_joined_c03_local_export": false
+          },
+          "component_key": "src/components/TaskPhases.tsx::PhaseRow",
+          "evidence": "no ZSB-C03 local export record: both producers record the component as file-local (never exported); keyed standalone with component+module identity only",
+          "normalized_key": "web/src/components/TaskPhases.tsx::PhaseRow",
+          "record_keys": {
+            "zsb_f12": "src/components/TaskPhases.tsx::PhaseRow",
+            "zsb_g07_component": "src/components/TaskPhases.tsx::PhaseRow",
+            "zsb_g07_export": null
+          },
+          "sources": [
+            "ZSB-F12",
+            "ZSB-G07"
+          ]
+        },
+        {
+          "classification": {
+            "zsb_f12_exported": false,
+            "zsb_g07_e13_components_not_exported": true,
+            "zsb_g07_exported": false,
+            "zsb_g07_joined_c03_local_export": false
+          },
+          "component_key": "src/pages/DashboardPage.tsx::StatCard",
+          "evidence": "no ZSB-C03 local export record: both producers record the component as file-local (never exported); keyed standalone with component+module identity only",
+          "normalized_key": "web/src/pages/DashboardPage.tsx::StatCard",
+          "record_keys": {
+            "zsb_f12": "src/pages/DashboardPage.tsx::StatCard",
+            "zsb_g07_component": "src/pages/DashboardPage.tsx::StatCard",
+            "zsb_g07_export": null
+          },
+          "sources": [
+            "ZSB-F12",
+            "ZSB-G07"
+          ]
+        }
+      ]
+    },
+    "components_without_g07_component_record": {
+      "count": 0,
+      "items": []
+    },
+    "dynamic_tag_sites": {
+      "count": 0,
+      "evidence": "dynamic JSX tag sites preserved verbatim from ZSB-F12; the frozen input records 0",
+      "items": []
+    },
+    "external_tag_base_names_without_c03_external_import": {
+      "count": 1,
+      "items": [
+        {
+          "evidence": "tag base name 'ApiClientContext' has no ZSB-C03 external import record in src/api/context.tsx: the joined element record and the ZSB-F12 external identity stand alone; no inference is made about the symbol's origin",
+          "external_module": "@types/react",
+          "site_key": "src/api/context.tsx:26:37",
+          "tag": "ApiClientContext.Provider",
+          "tag_base_name": "ApiClientContext"
+        }
+      ]
+    },
+    "g07_components_without_f12_component_record": {
+      "count": 0,
+      "items": []
+    },
+    "local_assignment_sites_without_matching_prop_field": {
+      "count": 2,
+      "items": [
+        {
+          "attribute": "key",
+          "component_key": "src/components/TaskPhases.tsx::PhaseRow",
+          "evidence": "ZSB-F12 prop_field_match=no_matching_field preserved verbatim: the attribute has no matching prop field in the target component's recorded props; no inference is made about its runtime semantics",
+          "prop_field": null,
+          "prop_field_match": "no_matching_field",
+          "site_key": "src/components/TaskPhases.tsx:52:21"
+        },
+        {
+          "attribute": "key",
+          "component_key": "src/components/TaskCard.tsx::TaskCard",
+          "evidence": "ZSB-F12 prop_field_match=no_matching_field preserved verbatim: the attribute has no matching prop field in the target component's recorded props; no inference is made about its runtime semantics",
+          "prop_field": null,
+          "prop_field_match": "no_matching_field",
+          "site_key": "src/pages/DashboardPage.tsx:56:25"
+        }
+      ]
+    },
+    "spread_attribute_sites": {
+      "count": 0,
+      "evidence": "spread attribute assignments are preserved verbatim from ZSB-F12 assignment_kind; the frozen input records 0 (reconciliation check spread_sites=0); no requiredness or correctness is inferred for any preserved class",
+      "items": []
+    },
+    "unresolved_tag_sites": {
+      "count": 0,
+      "evidence": "unresolved JSX tag sites preserved verbatim from ZSB-F12; the frozen input records 0",
+      "items": []
+    }
+  }
+}
