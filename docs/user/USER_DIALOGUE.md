@@ -1242,3 +1242,38 @@ repository provenance、executable/npm/CLI 四类导航 bundle。每项冻结 ex
 不互相消费。live 队列为 `zcode-claimed=0 / zcode-review=6 / zcode-ready=10 / codex-review=0`。
 Reserve #287/#288/#289/#291/#292 仍因原 unlock 条件未满足而锁定。固定顺序继续是 claimed recovery
 →全部 review→全部 ready；时间和任务数量不是停止条件。
+
+## 2026-08-15 Zcode 返回全量验收与 Batch H 最大有效库存
+
+用户再次明确当前会话只承担 Zcode 对接 Supervisor：Zcode 已返回，必须先理清职责、用户需求和
+项目进度，严格按既有文档、边界和规范处理；后续给 Zcode 安排任务时尽量最大化，不限制任务数量。
+执行解释保持不变：库存没有数值上限，必须发布当前全部真实有用、低推理、非 critical-path、
+非前置且路径/合同/依赖/Git 生命周期互斥的任务；不得把“最大化”解释为重复 aggregate、busywork，
+也不得进入 schema、migration、composition、共享 contract、production provider/consumer 前置、
+架构/ownership 裁决、产品推理或任何会解锁/阻塞 Codex 主线的工作。
+
+Zcode Batch Controller 回执显示：6 个原返修项 #479/#480/#481/#483/#484/#485 与 9 个 Batch G
+新项 #504/#505/#506/#507/#508/#509/#510/#512/#513 已由不同 Worker/Checker 送入
+`codex-review`；#511 在 claim 前发现 `ZSB-B34/manifest.json` 冻结 SHA-256 有一个字符笔误而停止。
+Supervisor 未按回执直接接受，而是对 15 个 exact heads 逐项核对 Issue/PR base/head、allowlist、
+`git diff --check`、provenance 与 rejection gate，并在隔离 fixed-head worktree 对每项 fresh 重算两次。
+所有重算结果均彼此 byte-identical 且与提交 artifact 一致；15 项随后通过 PR
+#490/#491/#495–#498/#515–#523 顺序合入
+`zcode/docs-mirror=bb32a11bc4c29a29c67a3d7b8e388519db60f804`，对应 Issue 关闭，远端任务
+branch 由 auto-delete 回收。合并首项曾因 auto-delete 已先删除 branch 而使 `--delete-branch` 返回
+404，核对 merge commit 与远端 ref 后改为幂等生命周期检查，不影响产物验收。
+
+#511 的冻结 body 已把错误 hash `33ab9c62824bdf9c...` 修正为 mailbox 实际 blob hash
+`33ab9c62824fdb9c...`，其余合同不变并重新写入 `state=ready`。随后 Supervisor 验证 F 产物的
+`147231777d3e84e2519df8f27f4166bd506cc8be` source base 是
+`64499dfa7abd49c73d9ecd6303c161071d4614cb` 的 ancestor，且两者之间没有 production Go 或冻结
+Web 输入变化，允许只按稳定身份做跨基线机械联结。
+
+Batch H 控制 Issue #524 已冻结当前全部 12 个新合格任务 #525–#536：Go callable signature、
+construction、error observation、constant use、interface method、test/callable 六类导航；Web static
+call、async surface、props flow 三类导航；declaration provenance、executable provenance 与 accepted
+mailbox lineage refresh。每项固定 `bb32a11...` mailbox、输入 artifact SHA-256、独占 allowlist、
+输出合同、fresh 双运行证明、停止条件和永久禁区；H 任务不互相消费，也不消费尚未接受的 G08。
+live 队列为 `zcode-claimed=0 / zcode-review=0 / zcode-ready=13 / codex-review=0`，即 #511 加
+#525–#536。任务数量和运行时间仍不是停止条件；Reserve #287/#288/#289/#291/#292 未满足原 unlock
+条件，继续锁定而不冒充 ready。
