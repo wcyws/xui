@@ -1,0 +1,132 @@
+{
+  "gate_summary": "all four frozen inputs sha256-verified on disk and as blobs at mailbox base bb32a11bc4c29a29c67a3d7b8e388519db60f804; structural integrity and producer count reconciliation recomputed from the frozen bytes; cross-base fact re-verified before any join",
+  "input_reconciliation": {
+    "cross_bundle": {
+      "blob_sha1_cross_checks": 4,
+      "blob_sha1_disagreements": 0,
+      "distinct_last_touch_commits_absent": 2,
+      "distinct_last_touch_commits_joined": 1,
+      "name_only_joins": 0,
+      "path_join_failures": 0,
+      "path_joins_exact_identity": 4,
+      "paths_with_absent_commit_record": 2,
+      "paths_with_joined_commit_record": 2,
+      "pr_known": 0,
+      "pr_unknown_explicit": 4
+    },
+    "zsb_g09": {
+      "commit_records": 220,
+      "commit_records_matched_by_exact_last_touch_sha": 1,
+      "distinct_last_touch_shas": 3,
+      "file_records": 348,
+      "file_records_not_referenced_by_g10": 344,
+      "file_records_referenced_by_g10_exact_path": 4
+    },
+    "zsb_g10_commands": {
+      "cli_alias_bindings": 4,
+      "cli_commands": 6,
+      "cli_commands_with_all_paths_joined": 6,
+      "cli_flag_entries": 17,
+      "cli_flagsets": 3,
+      "cli_path_index_entries": 2,
+      "cli_source_files": 2,
+      "dropped_records": 0,
+      "r05_runtime_invocations": 6
+    },
+    "zsb_g10_scripts": {
+      "dropped_records": 0,
+      "file_scripts": 2,
+      "npm_bins": 14,
+      "npm_bins_not_used": 12,
+      "npm_bins_used_by_scripts": 2,
+      "npm_script_programs": 5,
+      "npm_scripts": 4
+    }
+  },
+  "meta": {
+    "cross_base_fact": {
+      "claim": "147231777d3e84e2519df8f27f4166bd506cc8be is an ancestor of 64499dfa7abd49c73d9ecd6303c161071d4614cb and their diff touches no production Go (*.go) or frozen Web (web/**) path",
+      "diff_changed_paths": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "is_ancestor": true,
+      "production_go_or_web_paths_touched": [],
+      "verified_before_joins": true
+    },
+    "determinism": "output depends only on the frozen input bytes and the frozen commit-relationship facts: JSON with all object keys sorted, arrays sorted by exact stable identity strings, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh isolated runs are byte-identical",
+    "earlier_f_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "execution_policy": "read/parse only: ZSB-H11 executes no command, script, bin, interpreter or executable file; it joins already accepted facts and adds no support, security, ownership or currentness judgment",
+    "generator": "zcode_docs/tools/ZSB-H11",
+    "identity_model": {
+      "commit_join": "exact 40-hex sha equality between the joined file's ZSB-G09 b07_last_touch.commit_sha and a ZSB-G09 commit record; an absent sha is recorded explicitly, never guessed",
+      "file_join": "exact repo-relative path string equality between a ZSB-G10-declared source path and a ZSB-G09 file record; where both producers declare a git blob sha1 for the same exact path, a disagreement is a hard stop",
+      "guessed_joins": "none",
+      "npm_records": "npm script records declare no repo path and package bins reference node_modules package paths that are not tracked git paths; each exact-path lookup result is recorded per record and every failure is preserved under unmatched.json",
+      "pr_provenance": "carried verbatim from the joined ZSB-G09 records; JSON null is the producers' explicit unknown; no PR is ever inferred from subjects, branches or any other field",
+      "similarity_matching": "none"
+    },
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G10/commands.json",
+        "artifact_sha256": "15b25e7fe425f50b9bfa864daad3d12fe82c02e40bb792040dee698e8cc55b69",
+        "producer_generator": "zcode_docs/tools/ZSB-G10 (declared meta.generator absent; issue wcyws/xui#513 artifact family: executable / npm script / CLI navigation)",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task": "ZSB-G10",
+        "task_id": "ZSB-G10"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G10/scripts.json",
+        "artifact_sha256": "edd8ceae044916ed37893ef9a128b82fff80ca52999306ce024f1edaa42f9a98",
+        "producer_generator": "zcode_docs/tools/ZSB-G10 (declared meta.generator absent; issue wcyws/xui#513 artifact family: executable / npm script / CLI navigation)",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task": "ZSB-G10",
+        "task_id": "ZSB-G10"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/files.json",
+        "artifact_sha256": "117f172bc75ce4d47676bb301d856f580e30a2ab348241697f84a02a6495794c",
+        "producer_generator": "zcode_docs/tools/ZSB-G09",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_role": "read-only repository provenance navigator joining the accepted ZSB-B01 tracked-tree, ZSB-B07 last-touch and ZSB-B08 commit/PR snapshots; exact-identity joins only; no ownership or currentness judgment",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G09"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/commits.json",
+        "artifact_sha256": "612a07fc5262248d19e4bfaef925e78d5ee5620b80edfe2b07a8ce5d2b98652c",
+        "producer_generator": "zcode_docs/tools/ZSB-G09",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_role": "read-only repository provenance navigator joining the accepted ZSB-B01 tracked-tree, ZSB-B07 last-touch and ZSB-B08 commit/PR snapshots; exact-identity joins only; no ownership or currentness judgment",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G09"
+      }
+    ],
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "runtime": "python3 stdlib only (pure join; nothing executed)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for ZSB-H11 source-checks (issue #534 frozen contract); referenced paths are verified to exist with identical blob identities at this commit by source-check.sh",
+    "task_id": "ZSB-H11"
+  },
+  "output_counts": {
+    "commands_provenance_records": {
+      "cli_commands": 6,
+      "file_scripts": 2,
+      "joined_path_dossiers": 4,
+      "npm_bins": 14,
+      "npm_scripts": 4
+    },
+    "duplicate_identities": 0,
+    "unmatched_sections": {
+      "g10_source_paths_without_g09_file_record": 0,
+      "joined_paths_with_unknown_pr": 4,
+      "last_touch_commits_without_g09_commit_record": 2,
+      "npm_bin_package_paths_without_g09_file_record": 14,
+      "npm_scripts_without_declared_repo_path": 4,
+      "total_unmatched_records": 24
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "counts": {
+    "g10_source_paths_without_g09_file_record": 0,
+    "joined_paths_with_unknown_pr": 4,
+    "last_touch_commits_without_g09_commit_record": 2,
+    "npm_bin_package_paths_without_g09_file_record": 14,
+    "npm_scripts_without_declared_repo_path": 4,
+    "total_unmatched_records": 24
+  },
+  "meta": {
+    "cross_base_fact": {
+      "claim": "147231777d3e84e2519df8f27f4166bd506cc8be is an ancestor of 64499dfa7abd49c73d9ecd6303c161071d4614cb and their diff touches no production Go (*.go) or frozen Web (web/**) path",
+      "diff_changed_paths": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "is_ancestor": true,
+      "production_go_or_web_paths_touched": [],
+      "verified_before_joins": true
+    },
+    "determinism": "output depends only on the frozen input bytes and the frozen commit-relationship facts: JSON with all object keys sorted, arrays sorted by exact stable identity strings, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh isolated runs are byte-identical",
+    "earlier_f_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+    "execution_policy": "read/parse only: ZSB-H11 executes no command, script, bin, interpreter or executable file; it joins already accepted facts and adds no support, security, ownership or currentness judgment",
+    "generator": "zcode_docs/tools/ZSB-H11",
+    "identity_model": {
+      "commit_join": "exact 40-hex sha equality between the joined file's ZSB-G09 b07_last_touch.commit_sha and a ZSB-G09 commit record; an absent sha is recorded explicitly, never guessed",
+      "file_join": "exact repo-relative path string equality between a ZSB-G10-declared source path and a ZSB-G09 file record; where both producers declare a git blob sha1 for the same exact path, a disagreement is a hard stop",
+      "guessed_joins": "none",
+      "npm_records": "npm script records declare no repo path and package bins reference node_modules package paths that are not tracked git paths; each exact-path lookup result is recorded per record and every failure is preserved under unmatched.json",
+      "pr_provenance": "carried verbatim from the joined ZSB-G09 records; JSON null is the producers' explicit unknown; no PR is ever inferred from subjects, branches or any other field",
+      "similarity_matching": "none"
+    },
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G10/commands.json",
+        "artifact_sha256": "15b25e7fe425f50b9bfa864daad3d12fe82c02e40bb792040dee698e8cc55b69",
+        "producer_generator": "zcode_docs/tools/ZSB-G10 (declared meta.generator absent; issue wcyws/xui#513 artifact family: executable / npm script / CLI navigation)",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task": "ZSB-G10",
+        "task_id": "ZSB-G10"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G10/scripts.json",
+        "artifact_sha256": "edd8ceae044916ed37893ef9a128b82fff80ca52999306ce024f1edaa42f9a98",
+        "producer_generator": "zcode_docs/tools/ZSB-G10 (declared meta.generator absent; issue wcyws/xui#513 artifact family: executable / npm script / CLI navigation)",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_read_only_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task": "ZSB-G10",
+        "task_id": "ZSB-G10"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/files.json",
+        "artifact_sha256": "117f172bc75ce4d47676bb301d856f580e30a2ab348241697f84a02a6495794c",
+        "producer_generator": "zcode_docs/tools/ZSB-G09",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_role": "read-only repository provenance navigator joining the accepted ZSB-B01 tracked-tree, ZSB-B07 last-touch and ZSB-B08 commit/PR snapshots; exact-identity joins only; no ownership or currentness judgment",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G09"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G09/commits.json",
+        "artifact_sha256": "612a07fc5262248d19e4bfaef925e78d5ee5620b80edfe2b07a8ce5d2b98652c",
+        "producer_generator": "zcode_docs/tools/ZSB-G09",
+        "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_role": "read-only repository provenance navigator joining the accepted ZSB-B01 tracked-tree, ZSB-B07 last-touch and ZSB-B08 commit/PR snapshots; exact-identity joins only; no ownership or currentness judgment",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G09"
+      }
+    ],
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "runtime": "python3 stdlib only (pure join; nothing executed)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for ZSB-H11 source-checks (issue #534 frozen contract); referenced paths are verified to exist with identical blob identities at this commit by source-check.sh",
+    "task_id": "ZSB-H11"
+  },
+  "sections": {
+    "g10_source_paths_without_g09_file_record": {
+      "count": 0,
+      "items": []
+    },
+    "joined_paths_with_unknown_pr": {
+      "count": 4,
+      "items": [
+        {
+          "commit_join": "absent_from_g09_commit_records",
+          "evidence": "last-touch sha 7c14d93310f1679c993c2176cea0834df83becd2 has no ZSB-G09 commit record (the B08 index covers the first-parent chain only); PR unknown, never guessed",
+          "last_touch_commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+          "path": "cmd/xnode/bootstrap.go",
+          "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records"
+        },
+        {
+          "commit_join": "absent_from_g09_commit_records",
+          "evidence": "last-touch sha 77bacca82d73b2db0921188d99d53ea31578aadd has no ZSB-G09 commit record (the B08 index covers the first-parent chain only); PR unknown, never guessed",
+          "last_touch_commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+          "path": "cmd/xnode/version.go",
+          "pr_resolution": "unknown_last_touch_commit_absent_from_g09_commit_records"
+        },
+        {
+          "commit_join": "exact_sha_match",
+          "evidence": "joined ZSB-G09 commit record carries pr=null (the producers' explicit unknown)",
+          "last_touch_commit_sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+          "path": "docs/source/planning_v2.0/tools/audit_spec.py",
+          "pr_resolution": "unknown_commit_record_pr_null"
+        },
+        {
+          "commit_join": "exact_sha_match",
+          "evidence": "joined ZSB-G09 commit record carries pr=null (the producers' explicit unknown)",
+          "last_touch_commit_sha": "8d25ad1ba01f9a9e552193c00a0a43bfdab84972",
+          "path": "tools/install_xui_codex_skill.sh",
+          "pr_resolution": "unknown_commit_record_pr_null"
+        }
+      ]
+    },
+    "last_touch_commits_without_g09_commit_record": {
+      "count": 2,
+      "items": [
+        {
+          "affected_paths": [
+            "cmd/xnode/version.go"
+          ],
+          "commit_sha": "77bacca82d73b2db0921188d99d53ea31578aadd",
+          "evidence": "last-touch commit sha has no record in the ZSB-G09 commit list (220 first-parent B08 records); the path-level PR stays the ZSB-G09 explicit unknown and no commit/PR provenance is inferred"
+        },
+        {
+          "affected_paths": [
+            "cmd/xnode/bootstrap.go"
+          ],
+          "commit_sha": "7c14d93310f1679c993c2176cea0834df83becd2",
+          "evidence": "last-touch commit sha has no record in the ZSB-G09 commit list (220 first-parent B08 records); the path-level PR stays the ZSB-G09 explicit unknown and no commit/PR provenance is inferred"
+        }
+      ]
+    },
+    "npm_bin_package_paths_without_g09_file_record": {
+      "count": 14,
+      "items": [
+        {
+          "binary": "baseline-browser-mapping",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/baseline-browser-mapping and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/baseline-browser-mapping",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "browserslist",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/browserslist and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/browserslist",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "esbuild",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/esbuild and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/esbuild",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "jsesc",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/jsesc and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/jsesc",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "json5",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/json5 and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/json5",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "loose-envify",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/loose-envify and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/loose-envify",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "nanoid",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/nanoid and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/nanoid",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "parser",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/@babel/parser and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/@babel/parser",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "rollup",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/rollup and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/rollup",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "semver",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/semver and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/semver",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "tsc",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/typescript and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/typescript",
+          "usage_count": 2,
+          "used_by_scripts": [
+            "build",
+            "typecheck"
+          ]
+        },
+        {
+          "binary": "tsserver",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/typescript and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/typescript",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "update-browserslist-db",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/update-browserslist-db and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/update-browserslist-db",
+          "usage_count": 0,
+          "used_by_scripts": []
+        },
+        {
+          "binary": "vite",
+          "evidence": "no ZSB-G09 file record at the exact package path node_modules/vite and ZSB-G10 declares the package path is not a git path at the mailbox base; no mechanical file/commit/PR provenance exists for this bin record",
+          "g10_declared_package_path_is_git_path_at_mailbox_base": false,
+          "package": "node_modules/vite",
+          "usage_count": 3,
+          "used_by_scripts": [
+            "build",
+            "dev",
+            "preview"
+          ]
+        }
+      ]
+    },
+    "npm_scripts_without_declared_repo_path": {
+      "count": 4,
+      "items": [
+        {
+          "command": "tsc -b && vite build",
+          "evidence": "npm script record carries no repo-relative source path in the frozen ZSB-G10 input; preserved unresolved rather than joined to any guessed path",
+          "name": "build"
+        },
+        {
+          "command": "vite",
+          "evidence": "npm script record carries no repo-relative source path in the frozen ZSB-G10 input; preserved unresolved rather than joined to any guessed path",
+          "name": "dev"
+        },
+        {
+          "command": "vite preview",
+          "evidence": "npm script record carries no repo-relative source path in the frozen ZSB-G10 input; preserved unresolved rather than joined to any guessed path",
+          "name": "preview"
+        },
+        {
+          "command": "tsc -b --noEmit",
+          "evidence": "npm script record carries no repo-relative source path in the frozen ZSB-G10 input; preserved unresolved rather than joined to any guessed path",
+          "name": "typecheck"
+        }
+      ]
+    }
+  }
+}
