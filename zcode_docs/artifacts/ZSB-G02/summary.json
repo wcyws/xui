@@ -1,0 +1,349 @@
+{
+  "counts": {
+    "f05_constants": 227,
+    "f05_local_constants": 8,
+    "f05_package_level_constants": 219,
+    "f05_typed_constants": 110,
+    "f05_unresolved_external": 91,
+    "f05_unresolved_items": 166,
+    "f05_unresolved_universe": 75,
+    "f05_untyped_constants": 117,
+    "f05_use_sites": 433,
+    "f05_use_sites_with_function": 410,
+    "f05_use_sites_without_function": 23,
+    "f13_const_declaration_universe": 219,
+    "joined_f13_callables_at_unresolved_sites": 158,
+    "joined_f13_callables_at_use_sites": 410,
+    "joined_f13_constant_declarations": 219,
+    "joined_f13_enclosing_callables_of_local_constants": 8,
+    "joined_f14_type_identities": 102,
+    "reconciled_use_site_sets": 219,
+    "unmatched": {
+      "f13_callable_identity_of_unresolved_site": 8,
+      "f13_callable_identity_of_use_site": 23,
+      "f13_constant_declaration_identity": 8,
+      "f13_enclosing_callable_identity": 0,
+      "f14_type_identity": 8,
+      "unresolved_referenced_constant_identity": 166
+    }
+  },
+  "meta": {
+    "batch_issue": 505,
+    "batch_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "canonical_key_formats": {
+      "f13_callable_func": "package_path::name:func",
+      "f13_callable_method": "package_path:receiver:name:method",
+      "f13_const_declaration": "package_path::name:const",
+      "f14_type": "package_path.Name"
+    },
+    "determinism": "output depends only on the frozen input bytes and the frozen git object store: JSON with sorted object keys, explicit stable sort rules for every array, indent 2, trailing newline; no timestamps, no host paths, no environment data; two runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-G02",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F05/constants.json",
+        "artifact_sha256": "3365bea69a51b38561cbb1717c1f2fbff5bce043fa4f511746d4b9b3c1fb6071",
+        "producer_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_task_id": "ZSB-F05"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F05/unresolved_dynamic.json",
+        "artifact_sha256": "6105022d96e03c086c39bc4e64e03f1b67d2a0405fb8dc7de4f9f4509f4db66f",
+        "producer_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_task_id": "ZSB-F05"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F13/callables.json",
+        "artifact_sha256": "0535cf9162864f3dec588219d395624fc8e7ae2ac051c073c18f38353d5c73e4",
+        "producer_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_task_id": "ZSB-F13"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F14/types.json",
+        "artifact_sha256": "7b9f246660f0b3a89a298b85f683c013b38d715d477a14e6435bb16c156beed2",
+        "producer_source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_task_id": "ZSB-F14"
+      }
+    ],
+    "join_model": {
+      "callable_identity": "ZSB-F05 enclosing/use-site function -> ZSB-F13 callables by canonical identity package_path+receiver+name+kind AND exact declaration position agreement file+line+column",
+      "declaration_identity": "ZSB-F05 constant declaration -> ZSB-F13 non_callable_declarations const record by the exact tuple package_path+name+file+line+column",
+      "synthetic_init_callers": "never joined; constant sites outside every top-level function have no callable identity and stay explicitly unmatched (the presence of a ZSB-F13 <package-init> caller is recorded as evidence only)",
+      "type_identity": "typed ZSB-F05 constant type text -> ZSB-F14 canonical type key package_path+name; the qualifier resolves exactly against the frozen batch source base (the declaring package's own declared package name, or a package imported by the declaring file matched by declared package name) and a unique ZSB-F14 hit is required; anything else stays explicitly unmatched",
+      "unmatched_rule": "no join is ever made by name alone; every record without an exact identity match is emitted in unmatched.json with a machine-readable reason",
+      "use_site_reconciliation": "for every constant with a joined declaration identity, the ZSB-F05 use-site set must equal the ZSB-F13 production_references site set of that declaration exactly (bidirectional, gate-enforced)"
+    },
+    "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+    "outputs": [
+      "constants.json",
+      "unmatched.json",
+      "summary.json"
+    ],
+    "runtime": "python3 stdlib only; git used read-only for frozen blobs",
+    "source_base_compatibility": {
+      "compatibility_rule": "the four inputs declare distinct producer source base commits; the join is permitted only because every producer (and the ZSB-F13/ZSB-F14 upstream producers) declares the identical scoped production-Go inputs, and this tool independently recomputes that scoped hash (sha256 over 'relpath\\n<file-sha256>\\n' records of the 83 non-test/non-vendor/non-sidecar/non-generated .go files) from the frozen git object store at every declared base and at the batch source base; any mismatch is a hard stop with no output",
+      "recomputed_scoped_hash_evidence": [
+        {
+          "commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+          "matches_shared_declared_hash": true,
+          "producer_tasks_declaring_it": [
+            "ZSB-F05",
+            "ZSB-F13",
+            "ZSB-F14"
+          ],
+          "recomputed_prod_go_file_count": 83,
+          "recomputed_prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8"
+        },
+        {
+          "commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "matches_shared_declared_hash": true,
+          "producer_tasks_declaring_it": [
+            "(batch declared source base)"
+          ],
+          "recomputed_prod_go_file_count": 83,
+          "recomputed_prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8"
+        },
+        {
+          "commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+          "matches_shared_declared_hash": true,
+          "producer_tasks_declaring_it": [
+            "ZSB-E01",
+            "ZSB-E02",
+            "ZSB-E03",
+            "ZSB-E04",
+            "ZSB-E05"
+          ],
+          "recomputed_prod_go_file_count": 83,
+          "recomputed_prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8"
+        },
+        {
+          "commit": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+          "matches_shared_declared_hash": true,
+          "producer_tasks_declaring_it": [
+            "ZSB-C01",
+            "ZSB-C02"
+          ],
+          "recomputed_prod_go_file_count": 83,
+          "recomputed_prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8"
+        }
+      ],
+      "shared_scope": {
+        "go_directive": "1.25.0",
+        "module_path": "github.com/wcyws/xui",
+        "package_count": 26,
+        "prod_go_file_count": 83,
+        "prod_go_files_sha256": "400464d5f4995e2e46a75434d085d494750fe64db3116f50ad78fd1d15a016e8"
+      },
+      "status": "compatible"
+    },
+    "task_id": "ZSB-G02"
+  },
+  "reconciliation": {
+    "enclosing_callables": {
+      "explicitly_unmatched": 0,
+      "joined": 8,
+      "local_constants": 8
+    },
+    "every_record_disposition": {
+      "constant_declarations": {
+        "explicitly_unmatched": 8,
+        "joined": 219,
+        "records": 227
+      },
+      "enclosing_callables": {
+        "explicitly_unmatched": 0,
+        "joined": 8,
+        "records": 8
+      },
+      "records_without_disposition": 0,
+      "rule": "every ZSB-F05 constant, use and unresolved record is either joined to a present ZSB-F13/ZSB-F14 identity or recorded explicitly in unmatched.json",
+      "type_identities": {
+        "explicitly_unmatched": 8,
+        "joined": 102,
+        "records": 110
+      },
+      "unresolved_referenced_constant_identities": {
+        "explicitly_unmatched": 166,
+        "joined": 0,
+        "records": 166
+      },
+      "unresolved_sites": {
+        "explicitly_unmatched": 8,
+        "joined": 158,
+        "records": 166
+      },
+      "use_sites": {
+        "explicitly_unmatched": 23,
+        "joined": 410,
+        "records": 433
+      }
+    },
+    "f05_constants_json": {
+      "declared_constant_count": 227,
+      "equal": true,
+      "observed_constant_records": 227
+    },
+    "f05_unresolved_dynamic_json": {
+      "declared_external_count": 91,
+      "declared_universe_count": 75,
+      "equal": true,
+      "observed_external": 91,
+      "observed_universe": 75
+    },
+    "f13_const_declaration_universe": {
+      "f05_package_level_constants": 219,
+      "f13_const_records": 219,
+      "joined_by_exact_tuple": 219,
+      "sets_identical": true
+    },
+    "f14_type_identity": {
+      "explicitly_unmatched": 8,
+      "joined": 102,
+      "typed_constants": 110,
+      "unmatched_reasons": [
+        "external_package_type",
+        "predeclared_basic_type"
+      ]
+    },
+    "unresolved_sites": {
+      "explicitly_unmatched": 8,
+      "joined_to_f13_callable": 158,
+      "referenced_constant_identity_unmatched": 166,
+      "total": 166
+    },
+    "use_sites": {
+      "explicitly_unmatched": 23,
+      "joined_to_f13_callable": 410,
+      "total": 433,
+      "use_site_set_equal_to_f13_production_references": 219
+    }
+  },
+  "source_checks": {
+    "all_passed": true,
+    "base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "checks": [
+      {
+        "check": "package_level_untyped_string_declaration",
+        "column": 7,
+        "expected_fragment": "SchemaVersionV1",
+        "file": "internal/contracts/bundle/bundle.go",
+        "line": 15,
+        "observed_line": "const SchemaVersionV1 = \"bundle.xui/v1\"",
+        "passed": true,
+        "record": {
+          "constant": "github.com/wcyws/xui/internal/contracts/bundle.SchemaVersionV1",
+          "scope": "package_level",
+          "typed": false,
+          "value_exact": "\"bundle.xui/v1\""
+        }
+      },
+      {
+        "check": "typed_constant_declaration",
+        "column": 2,
+        "expected_fragment": "SlotA",
+        "file": "internal/contracts/bundle/bundle.go",
+        "line": 27,
+        "observed_line": "\tSlotA Slot = \"A\"",
+        "passed": true,
+        "record": {
+          "constant": "github.com/wcyws/xui/internal/contracts/bundle.SlotA",
+          "type": "bundle.Slot",
+          "typed": true
+        }
+      },
+      {
+        "check": "untyped_int_constant_declaration",
+        "column": 2,
+        "expected_fragment": "codecHeaderSize",
+        "file": "internal/controller/credentials/codec.go",
+        "line": 16,
+        "observed_line": "\tcodecHeaderSize      = 1",
+        "passed": true,
+        "record": {
+          "basic_kind": "untyped int",
+          "constant": "github.com/wcyws/xui/internal/controller/credentials.codecHeaderSize",
+          "value_exact": "1"
+        }
+      },
+      {
+        "check": "function_local_constant_declaration",
+        "column": 8,
+        "expected_fragment": "op",
+        "file": "internal/node/install/agent_install.go",
+        "line": 43,
+        "observed_line": "\tconst op = \"InstallAgent\"",
+        "passed": true,
+        "record": {
+          "constant": "github.com/wcyws/xui/internal/node/install.op",
+          "enclosing_function": "github.com/wcyws/xui/internal/node/install.Install",
+          "scope": "local"
+        }
+      },
+      {
+        "check": "resolved_use_site",
+        "column": 38,
+        "expected_fragment": "SchemaVersionV1",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 110,
+        "observed_line": "\tif manifest.SchemaVersion != bundle.SchemaVersionV1 {",
+        "passed": true,
+        "record": {
+          "constant": "github.com/wcyws/xui/internal/contracts/bundle.SchemaVersionV1",
+          "enclosing_callable": "github.com/wcyws/xui/internal/node/deploy:BundleTargetValidator:ValidateBundleTarget:method"
+        }
+      },
+      {
+        "check": "joined_f13_callable_declaration_position",
+        "column": 33,
+        "expected_fragment": ") ValidateBundleTarget(",
+        "file": "internal/node/deploy/bundle_target.go",
+        "line": 99,
+        "observed_line": "func (v *BundleTargetValidator) ValidateBundleTarget(manifest bundle.Manifest) error {",
+        "passed": true,
+        "record": {
+          "callable": "github.com/wcyws/xui/internal/node/deploy:BundleTargetValidator:ValidateBundleTarget:method"
+        }
+      },
+      {
+        "check": "unresolved_external_constant_site",
+        "column": 39,
+        "expected_fragment": "flag.ContinueOnError",
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 18,
+        "observed_line": "\tfs := flag.NewFlagSet(\"detect\", flag.ContinueOnError)",
+        "passed": true,
+        "record": {
+          "category": "external",
+          "const_name": "ContinueOnError",
+          "const_pkg": "flag"
+        }
+      },
+      {
+        "check": "unresolved_universe_constant_site",
+        "column": 31,
+        "expected_fragment": "false",
+        "file": "cmd/xnode/bootstrap.go",
+        "line": 63,
+        "observed_line": "\tdryRun := fs.Bool(\"dry-run\", false, \"write units but skip the daemon-reload (smoke)\")",
+        "passed": true,
+        "record": {
+          "category": "universe",
+          "const_name": "false"
+        }
+      },
+      {
+        "check": "joined_f14_type_declaration_position",
+        "column": 6,
+        "expected_fragment": "type Slot",
+        "file": "internal/contracts/bundle/bundle.go",
+        "line": 23,
+        "observed_line": "type Slot string",
+        "passed": true,
+        "record": {
+          "canonical_key": "github.com/wcyws/xui/internal/contracts/bundle.Slot",
+          "kind": "basic"
+        }
+      }
+    ],
+    "rule": "each sampled record is re-verified against the frozen git blob at the batch source base; any mismatch is a hard stop"
+  }
+}
