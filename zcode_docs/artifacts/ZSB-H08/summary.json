@@ -1,0 +1,137 @@
+{
+  "counts": {
+    "f11_exclusion_records_preserved": {
+      "diagnostics": 0,
+      "local_lookalike_declarations": 0,
+      "lookalike_exclusions": 0,
+      "unresolved_facts": 0
+    },
+    "f11_fact_records_attached": {
+      "async_callables": 9,
+      "awaits": 7,
+      "promise_ops": 1,
+      "promise_type_references": 14,
+      "timers": 1
+    },
+    "f11_fact_records_input": {
+      "async_callables": 9,
+      "awaits": 7,
+      "promise_ops": 1,
+      "promise_type_references": 14,
+      "timers": 1
+    },
+    "g07_component_identities_in_input": 19,
+    "g07_route_identities_in_input": 13,
+    "identity_attachments_by_kind": {
+      "component": 0,
+      "enclosing_async_callable": 7,
+      "export": 8,
+      "hook_call": 2,
+      "hook_definition": 2,
+      "module": 32,
+      "position_line_export": 1,
+      "same_line_facts": 16,
+      "type": 29
+    },
+    "modules_with_async_facts": 4,
+    "unknown_await_callees": 7,
+    "unknown_await_callees_without_g07_identity": 7,
+    "unmatched_facts_with_module_only_attachment": 2
+  },
+  "identity_attachment_notes": {
+    "component": "0 facts attach to a component identity: no ZSB-F11 fact has an enclosing or qualified-container name equal to a same-module ZSB-E13 component identity (the 19 component identities live in modules without ZSB-F11 async facts)",
+    "route": "0 facts attach to a route identity: no ZSB-F11 fact position falls inside a ZSB-E15 route declaration and no fact enclosing/container joins a route element component; no transitive consumer-chain join is performed (rule)"
+  },
+  "meta": {
+    "generator": "zcode_docs/tools/ZSB-H08",
+    "identity_model": {
+      "joins": [
+        "ZSB-F11 module 'src/...' == ZSB-G07 module 'web/src/...' on the exact 'web/' prefix rule declared by ZSB-G07",
+        "F11 enclosing name == same-module ZSB-G07 export/hook-definition/component/type on exact (module, name)",
+        "F11 qualified 'Container.name' container prefix == same-module ZSB-G07 named identity on exact (module, name) when the enclosing name itself has no identity",
+        "F11 async callable argument_of == the unique ZSB-G07 hook call with the same (module, call_name, enclosing name)",
+        "module-level F11 fact == the unique same-module ZSB-G07 export declared at the exact same (module, line)",
+        "F11 await == the unique F11 async callable with the same (module, enclosing name)",
+        "same_line_facts == exact (module, line) equality across F11 fact families (positions only, no semantics)"
+      ],
+      "no_fuzzy_matching": "every attachment requires an exact normalized identity; records without one keep only the module attachment and are listed under unmatched with evidence; no transitive consumer chains, no name-only cross-module fallbacks",
+      "symbol": "'<normalized module>::<name>' (the canonical key model shared by ZSB-C03 canonical_key, ZSB-E12 key, ZSB-E13 component_key, ZSB-E14 key; attached verbatim)"
+    },
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-F11/async_surface.json",
+        "producer_declared_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_task": "ZSB-F11",
+        "role": "async/promise/timer facts",
+        "sha256": "450a040b6799b3da2a7be7bad94f0f09bfc70336de102bb71b14954e93509234"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-G07/web-navigation-bundle.json",
+        "producer_declared_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task": "ZSB-G07",
+        "role": "web navigation identities",
+        "sha256": "9eb3971d6d74797b92987c22c6a9a97db47116868dbc102d9699f0798499dde1"
+      }
+    ],
+    "kind": "web-async-navigation-bundle",
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "producer_models_preserved": {
+      "zsb_f11_classification_model": "timer delay (setTimeout/setInterval argument index 1) and clear-handle (clearTimeout/clearInterval argument index 0): \"literal\" only for a plain NumericLiteral argument (value recorded), \"dynamic\" for any other expression (kind + verbatim text recorded), \"missing\" when the argument is absent. Awaited/promised expressions recorded verbatim. No leak, ordering, retry, timeout-suitability or performance inference.",
+      "zsb_f11_identity_model": "TypeChecker symbol identity: getSymbolAtLocation -> alias chain -> canonical declaration; a site is GLOBAL/browser only when the canonical declaration lives in a TypeScript default library file; declarations under web/src (local lookalikes) and other external declarations are excluded and recorded in lookalike_exclusions."
+    },
+    "sorting": "JSON keys sorted; every fact list sorted by its stable ZSB-F11 key; unmatched evidence lists sorted by record key then canonical JSON; producer-preserved arrays keep the frozen input order verbatim",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_compatibility": {
+      "cross_base_note": "ZSB-F11 declared source base 147231777d3e84e2519df8f27f4166bd506cc8be is an ancestor of the ZSB-H08 read-only source base 64499dfa7abd49c73d9ecd6303c161071d4614cb and their diff touches no production Go or Web files, so every ZSB-F11 position resolves identically at 64499df (verified by zcode_docs/tools/ZSB-H08/source-check.sh for 100% of the emitted facts)",
+      "zsb_f11_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "zsb_g07_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+    },
+    "source_base_role": "read-only source base for ZSB-H08 source-checks (issue #532 frozen contract)",
+    "task_id": "ZSB-H08"
+  },
+  "output_paths": [
+    "zcode_docs/artifacts/ZSB-H08/web_async.json",
+    "zcode_docs/artifacts/ZSB-H08/unmatched.json",
+    "zcode_docs/artifacts/ZSB-H08/summary.json"
+  ],
+  "reconciliation": {
+    "every_f11_emitted_record_accounted": true,
+    "every_f11_exclusion_accounted": {
+      "diagnostics": {
+        "input": 0,
+        "preserved_verbatim": 0
+      },
+      "local_lookalike_declarations": {
+        "input": 0,
+        "preserved_verbatim": 0
+      },
+      "lookalike_exclusions": {
+        "input": 0,
+        "preserved_verbatim": 0
+      },
+      "unresolved_facts": {
+        "input": 0,
+        "preserved_verbatim": 0
+      }
+    },
+    "g07_unmatched_sections_preserved": {
+      "b22_dangling_edges": 1,
+      "b22_package_bindings_without_c03_record": 2,
+      "b23_default_export_without_c03_record": 1,
+      "css_file_outside_b21_universe": "non-list",
+      "e12_declarations_not_exported": 2,
+      "e12_dynamic_facts": 1,
+      "e12_external_references": 21,
+      "e13_components_not_exported": 2,
+      "e14_external_package_use_calls": 1,
+      "e15_dynamic_facts": 3,
+      "e16_conditional_branch_sites": 2,
+      "e16_css_classes_without_literal_consumer": 17,
+      "e16_dynamic_expressions": 7,
+      "e16_template_glued_fragments": 6,
+      "e16_unmatched_literal_tokens": 9
+    }
+  }
+}
