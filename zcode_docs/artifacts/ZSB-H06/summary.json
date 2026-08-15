@@ -1,0 +1,503 @@
+{
+  "counts": {
+    "forward": {
+      "exact_identity_links": {
+        "entrypoints": 0,
+        "helper_lifecycle_sites": 0,
+        "helpers": 0,
+        "run_fuzz_sites": 0,
+        "test_lifecycle_sites": 0,
+        "total": 0
+      },
+      "note": "every forward link is an exact (file, line, column, name) identity match against the ZSB-G01 lookup; name-only or package-only collisions are never joined (for example the production method internal/node/install ExecRunner.Run name-collides with t.Run subtest calls in that package's internal tests and stays unjoined)",
+      "test_only_records": {
+        "entrypoints": 418,
+        "helper_lifecycle_sites": 185,
+        "helpers": 145,
+        "run_fuzz_sites": 132,
+        "test_lifecycle_sites": 91,
+        "total": 971
+      },
+      "test_side_records": {
+        "entrypoints": 418,
+        "helper_lifecycle_sites": 185,
+        "helpers": 145,
+        "run_fuzz_sites": 132,
+        "test_lifecycle_sites": 91,
+        "total": 971
+      }
+    },
+    "production_package_resolution": {
+      "distinct_package_derivations": 32,
+      "distinct_production_packages_under_test": 24,
+      "note": "a production package under test from both an internal and an external test package counts once as a distinct package and twice as a derivation",
+      "packages": [
+        {
+          "declaration_count_in_package": 17,
+          "declarations_with_test_references_f13": 4,
+          "package_path": "github.com/wcyws/xui/cmd/xnode",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 21
+        },
+        {
+          "declaration_count_in_package": 41,
+          "declarations_with_test_references_f13": 27,
+          "package_path": "github.com/wcyws/xui/internal/contracts/bundle",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 163
+        },
+        {
+          "declaration_count_in_package": 29,
+          "declarations_with_test_references_f13": 27,
+          "package_path": "github.com/wcyws/xui/internal/contracts/errors",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 429
+        },
+        {
+          "declaration_count_in_package": 16,
+          "declarations_with_test_references_f13": 9,
+          "package_path": "github.com/wcyws/xui/internal/contracts/result",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 81
+        },
+        {
+          "declaration_count_in_package": 16,
+          "declarations_with_test_references_f13": 9,
+          "package_path": "github.com/wcyws/xui/internal/contracts/result",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 81
+        },
+        {
+          "declaration_count_in_package": 20,
+          "declarations_with_test_references_f13": 12,
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 115
+        },
+        {
+          "declaration_count_in_package": 20,
+          "declarations_with_test_references_f13": 12,
+          "package_path": "github.com/wcyws/xui/internal/controller/app",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 115
+        },
+        {
+          "declaration_count_in_package": 86,
+          "declarations_with_test_references_f13": 46,
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 608
+        },
+        {
+          "declaration_count_in_package": 86,
+          "declarations_with_test_references_f13": 46,
+          "package_path": "github.com/wcyws/xui/internal/controller/credentials",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 608
+        },
+        {
+          "declaration_count_in_package": 4,
+          "declarations_with_test_references_f13": 3,
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 3
+        },
+        {
+          "declaration_count_in_package": 34,
+          "declarations_with_test_references_f13": 18,
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 109
+        },
+        {
+          "declaration_count_in_package": 34,
+          "declarations_with_test_references_f13": 18,
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/common",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 109
+        },
+        {
+          "declaration_count_in_package": 36,
+          "declarations_with_test_references_f13": 13,
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/credentials",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 60
+        },
+        {
+          "declaration_count_in_package": 11,
+          "declarations_with_test_references_f13": 3,
+          "package_path": "github.com/wcyws/xui/internal/controller/httpapi/nodes",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 13
+        },
+        {
+          "declaration_count_in_package": 15,
+          "declarations_with_test_references_f13": 8,
+          "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 106
+        },
+        {
+          "declaration_count_in_package": 15,
+          "declarations_with_test_references_f13": 8,
+          "package_path": "github.com/wcyws/xui/internal/controller/nodes",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 106
+        },
+        {
+          "declaration_count_in_package": 25,
+          "declarations_with_test_references_f13": 15,
+          "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 92
+        },
+        {
+          "declaration_count_in_package": 25,
+          "declarations_with_test_references_f13": 15,
+          "package_path": "github.com/wcyws/xui/internal/controller/sshtransport",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 92
+        },
+        {
+          "declaration_count_in_package": 33,
+          "declarations_with_test_references_f13": 19,
+          "package_path": "github.com/wcyws/xui/internal/controller/store/core",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 203
+        },
+        {
+          "declaration_count_in_package": 67,
+          "declarations_with_test_references_f13": 18,
+          "package_path": "github.com/wcyws/xui/internal/controller/store/credentials",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 245
+        },
+        {
+          "declaration_count_in_package": 54,
+          "declarations_with_test_references_f13": 14,
+          "package_path": "github.com/wcyws/xui/internal/controller/store/nodes",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 134
+        },
+        {
+          "declaration_count_in_package": 32,
+          "declarations_with_test_references_f13": 22,
+          "package_path": "github.com/wcyws/xui/internal/node/deploy",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 92
+        },
+        {
+          "declaration_count_in_package": 129,
+          "declarations_with_test_references_f13": 36,
+          "package_path": "github.com/wcyws/xui/internal/node/install",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 205
+        },
+        {
+          "declaration_count_in_package": 44,
+          "declarations_with_test_references_f13": 16,
+          "package_path": "github.com/wcyws/xui/internal/node/state/core",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 108
+        },
+        {
+          "declaration_count_in_package": 9,
+          "declarations_with_test_references_f13": 6,
+          "package_path": "github.com/wcyws/xui/internal/node/xray",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 16
+        },
+        {
+          "declaration_count_in_package": 84,
+          "declarations_with_test_references_f13": 32,
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 313
+        },
+        {
+          "declaration_count_in_package": 84,
+          "declarations_with_test_references_f13": 32,
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/ir",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 313
+        },
+        {
+          "declaration_count_in_package": 3,
+          "declarations_with_test_references_f13": 3,
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/security",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 7
+        },
+        {
+          "declaration_count_in_package": 30,
+          "declarations_with_test_references_f13": 25,
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 124
+        },
+        {
+          "declaration_count_in_package": 30,
+          "declarations_with_test_references_f13": 25,
+          "package_path": "github.com/wcyws/xui/internal/xraymodel/transport",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "internal",
+          "total_test_references_f13": 124
+        },
+        {
+          "declaration_count_in_package": 4,
+          "declarations_with_test_references_f13": 1,
+          "package_path": "github.com/wcyws/xui/migrations/controller/credentials",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 9
+        },
+        {
+          "declaration_count_in_package": 4,
+          "declarations_with_test_references_f13": 1,
+          "package_path": "github.com/wcyws/xui/migrations/controller/nodes",
+          "resolves_in_declarations_lookup": true,
+          "test_package_kind": "external",
+          "total_test_references_f13": 2
+        }
+      ],
+      "resolved_in_declarations_lookup": 32,
+      "unresolved_in_declarations_lookup": 0
+    },
+    "reverse": {
+      "declarations_with_test_side_identity_counterpart": 0,
+      "declarations_without_test_side_identity": 836,
+      "f13_test_reference_navigation_facts": {
+        "declarations_with_test_reference_count_positive": 379,
+        "note": "count-level facts preserved verbatim from ZSB-F13 via ZSB-G01 navigation; ZSB-F13 publishes no per-test edges, so these are never identity links and carry no coverage or adequacy meaning",
+        "total_test_reference_count": 3259
+      },
+      "production_declarations": 836,
+      "without_counterpart_by_kind": {
+        "alias": 2,
+        "basic": 10,
+        "const": 219,
+        "func": 305,
+        "interface": 27,
+        "method": 117,
+        "signature": 7,
+        "struct": 117,
+        "var": 32
+      }
+    }
+  },
+  "meta": {
+    "determinism": "stable JSON: all object keys sorted, lists sorted by stable record keys (file/line/column then name or method), indent 2, trailing newline; no timestamps, host paths or environment order; two fresh isolated runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H06",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G04/tests.json",
+        "artifact_sha256": "aa2fc0ef63b4f64b46a2b7b0ed5c6dc323cb007930111198c08c00d5747eb2fc",
+        "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_task_id": "ZSB-G04",
+        "upstream_producers": [
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-E11/test_topology.json",
+            "artifact_sha256": "63f2e7819d46445ea75f584086dc77a56a0adb200e16b749deb759cdea003c59",
+            "producer_task_id": "ZSB-E11",
+            "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6"
+          },
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-F09/test_lifecycle.json",
+            "artifact_sha256": "7d610de78ebb867eb8be58635b9f987b4d8eab0d93ec52473c3fd08387da8186",
+            "producer_task_id": "ZSB-F09",
+            "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be"
+          }
+        ]
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G04/helpers.json",
+        "artifact_sha256": "eef96c3eeecc009b3b47af62fe3667c3a6f8ff94bb7aca9fe2cd10f052532a7a",
+        "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_task_id": "ZSB-G04",
+        "upstream_producers": [
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-E11/test_topology.json",
+            "artifact_sha256": "63f2e7819d46445ea75f584086dc77a56a0adb200e16b749deb759cdea003c59",
+            "producer_task_id": "ZSB-E11",
+            "source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6"
+          },
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-F09/test_lifecycle.json",
+            "artifact_sha256": "7d610de78ebb867eb8be58635b9f987b4d8eab0d93ec52473c3fd08387da8186",
+            "producer_task_id": "ZSB-F09",
+            "source_base_commit": "147231777d3e84e2519df8f27f4166bd506cc8be"
+          }
+        ]
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+        "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+        "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "producer_task_id": "ZSB-G01",
+        "upstream_producers": [
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-F13/callables.json",
+            "artifact_sha256": "0535cf9162864f3dec588219d395624fc8e7ae2ac051c073c18f38353d5c73e4",
+            "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+            "producer_generator": "zcode_docs/tools/ZSB-F13",
+            "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+            "task_id": "ZSB-F13"
+          },
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-F14/types.json",
+            "artifact_sha256": "7b9f246660f0b3a89a298b85f683c013b38d715d477a14e6435bb16c156beed2",
+            "producer_declared_batch_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+            "producer_generator": "zcode_docs/tools/ZSB-F14",
+            "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+            "task_id": "ZSB-F14"
+          }
+        ]
+      }
+    ],
+    "join_model": {
+      "classifications": "producer classifications (test/example/benchmark/fuzz, helper, resolved/dynamic_receiver, dynamic subtest names, lifecycle statuses) are preserved verbatim; this join adds no reclassification and no product semantics",
+      "guessed_joins": "none",
+      "identity_join_outcome": "the frozen inputs yield zero exact-identity links: all 563 declared test-side records (418 entrypoints + 145 helpers) and all 408 call positions (132 run/fuzz + 91 test lifecycle + 185 helper lifecycle sites) sit in *_test.go files, while the ZSB-G01 lookup keys production declarations (its single *_test.go record, the testingT interface, collides with no test-side name); every record is preserved verbatim as test-only",
+      "identity_join_rule": "a test-side record links a ZSB-G01 declaration ONLY on the exact stable identity (file, line, column, name): the recorded declared-name position for entrypoints/helpers, or the recorded call position plus the invoked method name for call positions; name-only, package-only or similarity joins are never performed",
+      "package_scope_navigation": "clearly separated from the identity join: each test-side record resolves its production package under test (internal test package -> itself; external -> trailing '_test' stripped; helper -> the uniform gate-enforced package_under_test of its lifecycle sites) against ZSB-G01 declaration package_paths, preserving per-package declaration counts and the ZSB-F13 test-reference counts (count-level facts only, never identity links, no coverage or adequacy meaning)",
+      "reverse_join_rule": "for every ZSB-G01 declaration key the exact identity is looked up in the test-side identity set; the forward and reverse directions partition both universes exactly"
+    },
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "scope_note": "navigation facts only; this bundle adds no coverage, adequacy, quality, ownership, architecture or product completion conclusion",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for ZSB-H06 source-checks (issue #530 frozen contract); every test-side position and every declaration position is source-checked against this commit's git blobs",
+    "source_base_compatibility": {
+      "compatibility_rule": "every *_test.go byte analyzed by the G04 upstream producers is identical at each declared producer base and at the frozen source base (scoped hash recomputed from the frozen git object store); ZSB-G01 declares the frozen source base itself; any mismatch is a hard stop",
+      "earlier_f_base_cross_base_fact": {
+        "commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "diff_file_count": 3,
+        "diff_paths": [
+          "docs/core/STATUS.md",
+          "docs/user/SUPERVISOR_REMINDER.md",
+          "docs/user/USER_DIALOGUE.md"
+        ],
+        "is_ancestor_of_frozen_source_base": true,
+        "note": "recomputed with git merge-base --is-ancestor and git diff --name-only; the diff touches no .go file and no web path, so joins across the G04/G01 inputs are permitted (Issue #530 frozen fact, verified not trusted)",
+        "touches_production_go_or_web_paths": false
+      },
+      "frozen_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "g01_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "g04_upstream_producer_bases": [
+        "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "772d0bb93401e62d52b9eaa272c89b810f413de6"
+      ],
+      "recomputed_scoped_hash_evidence": [
+        {
+          "commit": "147231777d3e84e2519df8f27f4166bd506cc8be",
+          "matches_g04_shared_declared_hash": true,
+          "recomputed_test_go_file_count": 70,
+          "recomputed_test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5"
+        },
+        {
+          "commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+          "matches_g04_shared_declared_hash": true,
+          "recomputed_test_go_file_count": 70,
+          "recomputed_test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5"
+        },
+        {
+          "commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+          "matches_g04_shared_declared_hash": true,
+          "recomputed_test_go_file_count": 70,
+          "recomputed_test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5"
+        }
+      ],
+      "shared_test_scope": {
+        "test_go_file_count": 70,
+        "test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5"
+      },
+      "status": "compatible"
+    },
+    "task_id": "ZSB-H06"
+  },
+  "reconciliation": {
+    "call_position_identity_uniqueness": {
+      "duplicates": 0,
+      "positions_seen": 408
+    },
+    "forward_reverse_agreement": {
+      "equal": true,
+      "forward_exact_identity_links": 0,
+      "reverse_declarations_with_test_side_identity": 0
+    },
+    "g01_declarations": {
+      "canonical_keys_rebuild_from_identity": true,
+      "counts_by_kind_and_source_reconcile": true,
+      "declarations_keyed": 836,
+      "reverse_partition": {
+        "sum_equals_keyed": true,
+        "with_test_side_identity": 0,
+        "without_test_side_identity": 836
+      },
+      "unique_declaration_identities": true
+    },
+    "g04_helpers": {
+      "all_records_test_side_or_linked": true,
+      "helper_files": 46,
+      "helper_only_test_files": [
+        "internal/node/install/fakes_test.go"
+      ],
+      "helpers": 145,
+      "lifecycle_site_children": 185,
+      "records_emitted": 145,
+      "unique_helper_keys_no_entrypoint_collision": true
+    },
+    "g04_tests": {
+      "all_records_test_side_or_linked": true,
+      "entrypoints": 418,
+      "entrypoints_without_lifecycle_enclosure": 361,
+      "lifecycle_site_children": 91,
+      "records_emitted": 418,
+      "run_fuzz_site_children": 132,
+      "unique_entrypoint_keys_and_ids": true
+    }
+  },
+  "unmatched_counts": {
+    "dynamic_name_run_sites": 87,
+    "dynamic_receiver_sites": 5,
+    "join_failures": 0,
+    "reverse_declarations_without_test_side_identity": 836,
+    "test_only_entrypoints": 418,
+    "test_only_helper_lifecycle_sites": 185,
+    "test_only_helpers": 145,
+    "test_only_run_fuzz_sites": 132,
+    "test_only_test_lifecycle_sites": 91
+  }
+}
