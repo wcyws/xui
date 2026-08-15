@@ -1,0 +1,124 @@
+{
+  "input_reconciliation": {
+    "cross_input": {
+      "f06_callable_records": 422,
+      "g01_callable_declarations": 422,
+      "identity_reconciliation": "every ZSB-F06 callable record and every ZSB-G01 func/method declaration maps 1:1 onto the same canonical key set when counts and keys agree; any residual is listed verbatim in unmatched.json (currently 0 + 0)",
+      "joined_exact_identity": 422,
+      "name_only_joins": 0,
+      "position_disagreements": 0
+    },
+    "zsb_f06": {
+      "by_kind": {
+        "func": 305,
+        "method": 117
+      },
+      "callable_records": 422,
+      "callable_records_keyed": 422,
+      "dropped_records": 0,
+      "exported_count": 173,
+      "generic_callable_count": 17,
+      "generic_callable_own_type_params_count": 10,
+      "generic_receiver_callable_count": 7,
+      "receiver_form_counts": {
+        "none": 305,
+        "pointer": 73,
+        "value": 44
+      },
+      "unnamed_param_fields": 0,
+      "unnamed_result_fields": 458,
+      "variadic_count": 14
+    },
+    "zsb_g01": {
+      "callable_declarations": 422,
+      "callable_declarations_joined": 422,
+      "declarations_keyed": 836,
+      "dropped_records": 0,
+      "non_callable_by_kind": {
+        "alias": 2,
+        "basic": 10,
+        "const": 219,
+        "interface": 27,
+        "signature": 7,
+        "struct": 117,
+        "var": 32
+      },
+      "non_callable_declarations": 414,
+      "preserved_source_facts": {
+        "classifications": {
+          "zsb_f13_init_callers": {
+            "count": 6,
+            "note": "preserved verbatim from ZSB-G01 classifications; full detail remains in zcode_docs/artifacts/ZSB-G01/declarations.json (sha256 68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2)"
+          },
+          "zsb_f14_anonymous_structs": {
+            "count": 13,
+            "note": "preserved verbatim from ZSB-G01 classifications; full detail remains in zcode_docs/artifacts/ZSB-G01/declarations.json (sha256 68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2)"
+          },
+          "zsb_f14_signature_nodes": {
+            "func_count": 305,
+            "method_count": 117,
+            "note": "preserved verbatim from ZSB-G01 classifications; full detail remains in zcode_docs/artifacts/ZSB-G01/declarations.json (sha256 68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2)"
+          }
+        },
+        "unmatched_counts": {
+          "zsb_f13_type_records_without_f14_type": 0,
+          "zsb_f14_types_without_f13_type_record": 1
+        }
+      }
+    }
+  },
+  "meta": {
+    "canonical_key_model": "package_path|receiver|name|kind|file:line:column (the ZSB-G01 canonical key style); the join universe is the callable universe: ZSB-F06 callable records <-> ZSB-G01 declarations with canonical kind func/method",
+    "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by canonical key, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-H01",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-F06/callables.json",
+        "artifact_sha256": "d9654ca40e3ab62e4edc3c75bd5e590b071b54668b21016c56520a2a236c8987",
+        "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+        "producer_generator": "zcode_docs/tools/ZSB-F06",
+        "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+        "task_id": "ZSB-F06"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+        "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+        "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_generator": "zcode_docs/tools/ZSB-G01",
+        "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "task_id": "ZSB-G01"
+      }
+    ],
+    "join_model": {
+      "duplicate_canonical_key": "hard stop: two input records mapping to the same canonical key; exit 1, no output",
+      "guessed_joins": "none",
+      "join_rule": "exact canonical identity only: package_path + receiver + name + kind AND exact position agreement (file, line, column); name-only matching is never performed",
+      "out_of_scope_by_construction": "ZSB-G01 non-callable declarations (const/var and the fine-grained type kinds) are outside the callable universe: never keyed, never called unmatched, accounted verbatim in unmatched.json",
+      "position_disagreement": "hard stop: same package_path+receiver+name+kind with a differing file/line/column means inconsistent frozen inputs; exit 1, no output",
+      "signature_source": "structured signature facts (params/results/type_params/receiver/variadic/exported and the stable signature string) come from ZSB-F06 verbatim; entries joined from ZSB-G01 alone carry signature=null (never invented)"
+    },
+    "mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "scope_note": "navigation data only; this bundle adds no API quality, compatibility, ownership, correctness, coverage or architecture conclusion",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for ZSB-H01 source-checks (issue #525 frozen contract); all production and test .go files at this commit are byte-identical to the ZSB-F06 and ZSB-G01 producer source bases",
+    "task_id": "ZSB-H01"
+  },
+  "output_counts": {
+    "by_kind": {
+      "func": 305,
+      "method": 117
+    },
+    "by_source": {
+      "ZSB-F06": 0,
+      "ZSB-F06+ZSB-G01": 422,
+      "ZSB-G01": 0
+    },
+    "callable_signatures_keyed": 422,
+    "duplicate_canonical_keys": 0,
+    "out_of_scope_zsb_g01_non_callable_declarations": 414,
+    "unmatched_items_total": 0,
+    "unmatched_zsb_f06_callables_without_g01_declaration": 0,
+    "unmatched_zsb_g01_callable_declarations_without_f06_record": 0
+  }
+}
