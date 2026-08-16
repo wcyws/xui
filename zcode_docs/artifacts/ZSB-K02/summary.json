@@ -1,0 +1,138 @@
+{
+  "distributions": {
+    "attached_by_side_and_kind": {
+      "helper": {
+        "func": 39,
+        "method": 11
+      },
+      "test": {
+        "func": 813,
+        "method": 488
+      }
+    },
+    "unmatched_by_side_and_kind": {
+      "helper": {
+        "const": 66,
+        "type": 140,
+        "var": 1
+      },
+      "test": {
+        "const": 641,
+        "type": 846,
+        "var": 60
+      }
+    },
+    "unmatched_by_side_and_reason": {
+      "helper": {
+        "no_callable_at_exact_identity": 0,
+        "non_callable_declaration_kind": 207
+      },
+      "test": {
+        "no_callable_at_exact_identity": 0,
+        "non_callable_declaration_kind": 1547
+      }
+    },
+    "zsb_j01_callables_never_referenced": 290
+  },
+  "input_rebuild": {
+    "zsb_j01": {
+      "by_kind": {
+        "func": 305,
+        "method": 117
+      },
+      "callable_kind_universe": [
+        "func",
+        "method"
+      ],
+      "callable_neighborhoods": 422,
+      "counts_by_kind_agrees": true,
+      "counts_neighborhoods_keyed_agrees": true,
+      "keys_rebuilt_from_canonical_fields": 422
+    },
+    "zsb_j03_helper": {
+      "enclosure_identities_unique": 145,
+      "neighborhood_count_agrees": true,
+      "neighborhood_key_sets_uniform": true,
+      "neighborhoods": 145,
+      "production_references": 257,
+      "reference_site_identities_unique": 257
+    },
+    "zsb_j03_test": {
+      "enclosure_identities_unique": 418,
+      "neighborhood_count_agrees": true,
+      "neighborhood_key_sets_uniform": true,
+      "neighborhoods": 418,
+      "production_references": 2848,
+      "reference_site_identities_unique": 2848
+    }
+  },
+  "join_accounting": {
+    "attached": {
+      "helper": 50,
+      "test": 1301,
+      "total": 1351
+    },
+    "attached_plus_unmatched_equals_totals": true,
+    "attachment_pairs_unique": true,
+    "distinct_callables_attached": 132,
+    "j03_topology_preserved_verbatim": true,
+    "reference_site_identities_unique_across_sides": true,
+    "reference_totals": {
+      "helper": 257,
+      "test": 2848,
+      "total": 3105
+    },
+    "unmatched": {
+      "helper": 207,
+      "test": 1547,
+      "total": 1754
+    },
+    "unmatched_reasons": {
+      "no_callable_at_exact_identity": 0,
+      "non_callable_declaration_kind": 1754
+    }
+  },
+  "meta": {
+    "determinism": "stable JSON: object keys sorted, lists keep the frozen ZSB-J03 neighborhood/reference order (re-proven sorted by their stable record keys), the unmatched list is sorted by side then reference-site then declaration identity, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh isolated runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-K02",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-J03/test_reference_neighborhoods.json",
+        "artifact_sha256": "7d05615367a39e1f106b6cf4e68b98a378ae2f6da6d3fd84633f39e5bb884858",
+        "producer_generator": "zcode_docs/tools/ZSB-J03",
+        "producer_side": "test_reference_neighborhoods",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task_id": "ZSB-J03"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-J03/helper_reference_neighborhoods.json",
+        "artifact_sha256": "32cdbc4aac6dfa4ad328eedf238ecb5a900c9c708a8e393104c7d68cef8a4e80",
+        "producer_generator": "zcode_docs/tools/ZSB-J03",
+        "producer_side": "helper_reference_neighborhoods",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task_id": "ZSB-J03"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-J01/callable_neighborhoods.json",
+        "artifact_sha256": "8d0793948eca015e9473d17272cb013009ef4faaf8bf2e0ff1db810aea84d133",
+        "producer_generator": "zcode_docs/tools/ZSB-J01",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task_id": "ZSB-J01"
+      }
+    ],
+    "join_model": "exact 7-field identity join: a ZSB-J03 production_reference attaches to a ZSB-J01 callable neighborhood iff package_path, receiver, name, kind, declaration file, declaration line and declaration column all agree exactly between the J03 production_declaration and the ZSB-J01 canonical callable (whose spine key is itself rebuilt from the canonical record fields and compared before any join). Non-callable declaration kinds (not present in the rebuilt J01 kind universe) and callable-kind identities absent from the J01 universe stay unmatched with explicit reasons; a 4-field identity match with a disagreeing declaration position is a hard stop. Name-only, package-only, similarity and nearest-match joins are never performed",
+    "mailbox_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+    "module_path": "github.com/wcyws/xui",
+    "navigation_only": "navigation facts only: exact-identity attachment of producer-recorded reference and callable identities; no coverage, adequacy, causality, behavior, quality, currentness or completeness claim",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "task_id": "ZSB-K02"
+  },
+  "neighborhood_accounting": {
+    "helper_neighborhoods": 145,
+    "helper_neighborhoods_with_callable_attachments": 24,
+    "helper_neighborhoods_without_callable_attachments": 121,
+    "test_neighborhoods": 418,
+    "test_neighborhoods_with_callable_attachments": 408,
+    "test_neighborhoods_without_callable_attachments": 10
+  }
+}
