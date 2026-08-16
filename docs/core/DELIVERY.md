@@ -33,10 +33,12 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
   返修轮数。只有跨 PM、架构、ownership、阶段收敛或确需独立全局判断时，Supervisor 才创建 fresh Reviewer。
   Supervisor 只协调 Role、冲突、状态和生命周期，不亲自做终验、返修实现或合并。日常新 Supervisor
   对话默认只管 Codex，永不等待 live Zcode。
-  终止接管标记的封闭集合以 `ZCODE_COLLABORATION.md` 为准且必须伴随完整接管包。没有 candidate head 的
+  终止接管标记的封闭集合以 `ZCODE_COLLABORATION.md` 为准且必须伴随完整接管包。没有 candidate head
+  或 dirty task residue 的
   `frozen-package-invalid` 保持 blocked，可由冻结方修订合同后重新发布；`orphaned-claim` 等恢复状态也
-  不是永久退出。恢复前按 canonical 协议核验 branch/worktree、dirty diff、commit、PR 和 ownership；
-  残留不明时保持 blocked，不删除或重置。已有 candidate head 且合同失效影响该实现时必须终止接管。
+  不是永久退出。可确认的同任务残留由 fresh Builder 接管原 worktree；完整性或 ownership 无法确认时
+  形成 residue 终止接管包，不无限 blocked。已有 candidate head 或 dirty task residue 且合同失效影响
+  该实现时必须终止接管。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。

@@ -1758,3 +1758,11 @@ branch/worktree、dirty diff、独有 commit、PR、ownership 和路径冲突。
 不明时保持 `zcode-review/state=blocked`，记录位置，不删除、不重置，也不另建冲突 worktree；只有无残留，
 或现有 branch/worktree 干净、位于 frozen base 且 ownership 已明确转交时，fresh Builder 才能创建或
 接管该隔离 worktree。该规则仍以自然语言和公开证据实现，不增加脚本 gate。
+
+最终复审指出上一条仍缺恢复出口：dirty worktree 被要求保持 blocked，却没有角色能安全接手。最终覆盖
+规则是：Coordinator 先记录 residue snapshot（exact branch/worktree、status、dirty diff hash、独有
+commits、PR、ownership、allowlist/contract 匹配）。能确认残留属于同一任务、合同/allowlist 有效且没有
+并发 owner 时，明确转交 ownership，由 fresh Builder 接管**原 worktree**，保全并复核残留后继续；发现
+独有 task commit 就更新 exact candidate head 后进入 check/repair。若来源、完整性或 ownership 无法确认，
+不无限 blocked，写 `zcode-recovery-integrity-unknown` 和完整 residue 接管包停放外部验收接口，由
+Supervisor 派 owning PM/Worker 接手。任何路径都不得删除、重置、丢弃残留或另建冲突 worktree。
