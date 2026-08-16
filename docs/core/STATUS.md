@@ -29,8 +29,14 @@
   busywork。第三名 fresh Reviewer 发现 live Issue 的四态 harness 仍残留非法错误枚举及不完整注入约束，
   并发现两个 active Supervisor 共用 `/work/xui`；Issue #613 已改为合法 `fetch/mock_fault`、entry 直接渲染
   `DeploymentsPage`、禁止 App/router/嵌套 Provider、明确 role/DOM 断言和 fail-fast stubs。产品 Supervisor
-  已于 2026-08-16 停止并让出 `/work/xui`，PM01/Worker 保留在各自隔离 worktree 原状，不参与 #614。
-  未启动 Zcode；修订 head 必须由新的 fresh Reviewer 完整复审后才可合入，后续仍须重新查询 live labels。
+  曾被错误暂停；用户于 2026-08-16 明确纠偏：Codex 产品链优先，路径、Function、合同或 Role/worktree
+  冲突必须由 Zcode 侧避让、重冻或撤回，不得暂停 Codex。产品 Supervisor 已恢复；当前 Codex 唯一 active
+  Function 为 PM01 `N02-F01`，其 Go/test/PM docs owned paths 与冻结合同均不和 #613 Web allowlist 重叠。
+  `/work/xui` 已
+  归还 clean `main`，本轮 Zcode Supervisor 文档工作迁入独立 worktree
+  `/home/capi/.codex/worktrees/zcode-supervisor-20260816/xui`，PM01/Worker 继续使用各自隔离 worktree且不参与
+  #614。未启动 Zcode；修订 head 必须由新的 fresh Reviewer 完整复审后才可合入，后续仍须重新查询 live
+  labels。
 - **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
   独立工具，不共享对话、记忆、子 agent、运行状态或用户指令，只通过 Git、GitHub、协议、frozen Issue
   和 `ZCODE_STATUS` 协作。`codex-review` 名称保留兼容既有 label，语义统一为外部验收接口；Zcode 不
@@ -79,8 +85,9 @@
   fresh PASS 6/6；callback rollback-failure 与 panic rollback/re-panic identity 各自 fresh ×20 PASS。
   PM01 docs-only closeout PR #597 fixed head `f0696f2ab25a2aa8a4f9ff8aaea276e28e05206a`
   以 merge commit `0d988e615528ef0d170a1899b7f8571f967a1a3e` 合入。Worker 与 PM01 Sessions 均已归档，
-  两个 worktree 及产品/closeout 本地、远端 branches 均在 clean/ancestor 核验后回收；当前产品正式链
-  只有 Supervisor `01a0090d-a73a-71e0-9ac8-db428e351c65` active，无 Active Reviewer、PM 或 Worker。
+  两个 worktree 及产品/closeout 本地、远端 branches 均在 clean/ancestor 核验后回收；在该 N03-F03
+  收口历史快照中，产品正式链只有 Supervisor `01a0090d-a73a-71e0-9ac8-db428e351c65` active，无 Active
+  Reviewer、PM 或 Worker；这不是当前 live Role 状态，后续必须重新查询。
   N03-F03 只完成 caller-owned Node state DB 短事务 seam；未来 N08-F04 仍须自行定义并实现
   policy/schema，不能据此声称 Node policy apply 或用户可达能力完成。
 - **N02-F01 SHARED CONTRACT FROZEN / IMPLEMENTATION PENDING（2026-08-16）**：临时正式 Reviewer
