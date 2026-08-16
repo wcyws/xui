@@ -1,0 +1,104 @@
+{
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys (canonical declaration key, repository-relative path key), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-K05",
+  "identity_note": "the ZSB-J02 canonical declaration key package_path|receiver|name|kind|file:line:column is rebuilt from each record's own canonical block and must equal the dict key; the J02 status vocabulary and the func/method named-type dichotomy are recomputed from the records and must agree with the input's own counts block",
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-J02/type_neighborhoods.json",
+      "artifact_sha256": "7ff1c7744eb362d4ce8293197a79267b5c5beeba7c9a9da1a266d792fddfd847",
+      "producer_declared_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+      "producer_generator": "zcode_docs/tools/ZSB-J02",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "role": "accepted declaration-spine type neighborhoods (836 keys: named-type records with verbatim outgoing/incoming dependency roles/sites and non-XUI counts; function-signature records)",
+      "task_id": "ZSB-J02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+      "artifact_sha256": "be2cd743d5d196c97c0ceb7209a437b0b415fcd5ab8a8a0d08a6b704e067da4a",
+      "producer_declared_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+      "producer_generator": "zcode_docs/tools/ZSB-J05",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "role": "accepted repository path-history lineage (585 repository-relative path keys with verbatim producer records)",
+      "task_id": "ZSB-J05"
+    }
+  ],
+  "join_model": {
+    "duplicate_attach": "each declaration key joins at most one path and appears exactly once in type_path_history.json and, when joined, exactly once in its path's path_types list; J05 path keys are unique by strict parse",
+    "excluded_records": "ZSB-J02 function-signature records (kind func/method) never join and are listed exactly once each in unmatched.json with declaration path and non-XUI count; their declaration files are counted per path in path_types.json",
+    "guessed_joins": "none",
+    "j02_side_universe": "every ZSB-J02 spine record whose kind is not func/method is a named-type join candidate keyed by its canonical declaration key; its dependency roles/sites, e02_join status, dossier pointer and non-XUI count are carried verbatim",
+    "j05_side_universe": "every repository-relative key of the J05 paths object with its verbatim producer record; the union counts and producer-view combinations are independently rebuilt from the records before any join",
+    "join_rule": "byte-for-byte repository-relative path equality only between the J02 record's canonical.position.file and a J05 paths key; no basename, case-folding, prefix, similarity, normalization or nearest-path join exists",
+    "near_miss_rule": "a join candidate whose declaration path is absent from J05 but equals a J05 key after any path normalization (case folding, './' stripping, '//' collapsing, trailing-slash stripping) is a hard stop, never a silent near-miss join; two J05 keys that normalize together are equally a hard stop",
+    "non_xui_accounting": "the non-XUI reference facts present in the frozen input are the per-record non_xui_reference_count values; they are carried verbatim on every output record that has one and reconciled by total against the input's own counts block; the itemized facts live in the frozen ZSB-J02 non_xui_references.json, which is not a K05 input and is never guessed here"
+  },
+  "join_reconciliation": {
+    "accounting_identities": {
+      "j02_records": "414 named-type records joined/unjoined + 422 function-signature records excluded == 836 ZSB-J02 spine records",
+      "j05_paths": "70 paths with joined named types + 5 function-signature-only paths + 510 paths without a J02 declaration == 585 ZSB-J05 paths",
+      "non_xui_counts": "365 on named-type records + 745 on excluded function-signature records == 1110 (== ZSB-J02 counts.non_xui_reference_facts)"
+    },
+    "j02_side": {
+      "distinct_function_signature_declaration_files": 68,
+      "distinct_named_type_declaration_files": 70,
+      "function_signature_records": 422,
+      "named_type_kinds": {
+        "alias": 2,
+        "basic": 10,
+        "const": 219,
+        "interface": 27,
+        "signature": 7,
+        "struct": 117,
+        "var": 32
+      },
+      "named_type_records": 414,
+      "spine_records": 836
+    },
+    "j05_side": {
+      "paths_total": 585,
+      "paths_with_function_signature_records_only": 5,
+      "paths_with_joined_named_type_declarations": 70,
+      "paths_without_j02_declaration_records": 510
+    },
+    "join": {
+      "distinct_paths_joined": 70,
+      "exact_byte_equality_only": true,
+      "named_type_records_joined": 414,
+      "named_type_records_unjoined": 0,
+      "near_miss_collisions": 0
+    },
+    "separately_accounted": {
+      "function_signature_records": 422,
+      "j05_paths_unmatched": 515,
+      "named_type_declarations_unmatched": 0,
+      "non_xui_reference_count_total": 1110
+    }
+  },
+  "mailbox_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+  "output_counts": {
+    "path_types.json": {
+      "excluded_function_signature_records_assigned_per_path": 390,
+      "paths_total": 585,
+      "paths_with_joined_named_type_declarations": 70,
+      "paths_without_joined_named_type_declaration": 515
+    },
+    "type_path_history.json": {
+      "excluded_function_signature_records": 422,
+      "named_type_records": 414,
+      "named_type_records_joined": 414,
+      "named_type_records_unjoined": 0,
+      "non_xui_reference_count_total": 1110
+    },
+    "unmatched.json": {
+      "function_signature_records_excluded": 422,
+      "j05_paths_without_joined_named_type_declaration": 515,
+      "named_type_declarations_without_j05_path": 0,
+      "unmatched_items_total": 937
+    }
+  },
+  "runtime": "python3 stdlib only (pure join; no Go compilation)",
+  "scope_note": "navigation lookup only: which frozen repository path-history record each Go named-type declaration joins by exact declaration path, retaining the J02 dependency roles/sites verbatim and the J05 path history verbatim; no layering, ownership, risk or change-impact inference is drawn",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "source_base_commit_role": "read-only source base for ZSB-K05 source checks (issue #582 frozen contract); both frozen inputs declare it as their producer source base",
+  "task_id": "ZSB-K05"
+}
