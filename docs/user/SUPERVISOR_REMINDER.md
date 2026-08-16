@@ -18,6 +18,8 @@ C/E/M accepted 产物继续按需零等待读取。
 如何派子 agent、如何检查和交付、哪些产品边界不能跨。不再解释“不存在的父对话/上级角色”，也不把
 readiness、label 迁移和状态字段写成启动仪式。RUN/TASK LOCK 是短文字检查单；禁止为治理另写 watchdog、
 自动杀进程、自动打断 agent、常驻轮询器或机械控制脚本。
+用户新建 Zcode 对话后由 Zcode 本体统筹并创建一次性子 agent；mirror `READINESS.md` 仅是 2026-08-13
+历史回执，当前运行不得读取为 readiness，必须重新查询 live 环境和 GitHub。
 
 **当前产品链（2026-08-16）**：fresh/live gate GREEN；`gpt-5.6-sol / medium`、当前用户 `capi` 自有
 HOME/CODEX_HOME/GitHub、danger-full-access、approval never、cwd `/work/xui` 均已核验。N03-F03

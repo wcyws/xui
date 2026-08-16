@@ -260,9 +260,9 @@
   缺 side 与 TLS/REALITY 最小产品字段/default；REALITY 不允许空 settings 且 server/client 输入
   不同，TLS server 还依赖证书策略。不得用空 typed arm 伪完成。证据已记入 tracking #298。
 - Zcode lifecycle（历史已覆盖）：旧版“独立 Zcode Supervisor / Batch Controller 父会话 / sidecar-only”
-  模型已被本文件顶部 2026-08-16 纠偏覆盖，只保留为审计记录。现行模型是一个 Supervisor 角色，在一个
-  新建 Zcode 对话内统筹本轮工作并创建一次性 Builder/Checker 子 agent，以 P 类真实产品
-  任务为主、C/E/M 补充；GitHub mailbox control 仍为 Issue #260，Codex 主线永不等待。
+  模型已被本文件顶部 2026-08-16 纠偏覆盖，只保留为审计记录。现行模型只有一种 Supervisor；用户新建
+  Zcode 对话后，由 Zcode 本体统筹本轮工作并创建一次性 Builder/Checker 子 agent，以 P 类真实产品任务
+  为主、C/E/M 补充；GitHub mailbox control 仍为 Issue #260，Codex 主线永不等待。
 - Zcode environment/mailbox：`zcode/docs-mirror` 已通过 PR #321 收敛掉完整 `docs` 镜像；详细
   Controller/Worker/Checker 准则只保留在该分支的 `zcode_docs/WORKING_RULES.md`。每批 runtime仍须
   live readiness，离线时一律视为 **RUNTIME UNVERIFIED**。2026-08-14 live 队列核对为 1 个

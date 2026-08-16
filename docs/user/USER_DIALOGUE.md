@@ -1789,3 +1789,8 @@ Session、模型、HOME 和 `Codex/PM branch` 等内部身份；同时缺少“�
 消费者；未提交残留若合同失效，保持
 `zcode-review/state=blocked/blocked_by=zcode-residue-contract-invalid`，保全现场，不提交、不删除/重置，
 也不进入外部验收接口。Supervisor route 已确认只派遣正式 Role并核对短证据/生命周期，不亲自技术验收。
+
+最终入口复审还发现：mirror README 把 2026-08-13 `READINESS.md` 误写成当前批次回执，历史回执本身仍有
+旧内部角色词；STATUS 历史段也把 Supervisor 写进 Zcode 对话。现已把 READINESS 明确降级为历史证据，
+当前运行禁止读取并必须重新查询 live 环境/GitHub，同时中性化其中的外部内部身份；STATUS 改为用户
+新建 Zcode 对话后由 Zcode 本体统筹和创建一次性子 agent，Supervisor 不进入该对话。
