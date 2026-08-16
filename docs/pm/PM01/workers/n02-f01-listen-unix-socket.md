@@ -66,19 +66,36 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
   - `gofmt -l internal/node/ipc/common/*.go` 无输出；`git diff --check` → PASS；allowlist → PASS。
 - Final changed paths：`internal/node/ipc/common/listen_unix_socket.go`、`internal/node/ipc/common/listen_unix_socket_test.go`、本 note、`docs/pm/PM01/README.md`。未改 `go.mod`、core/catalog/source planning、其他 PM 或相邻产品路径。
 - Scope/boundaries：只完成 N02-F01 `ListenUnixSocket(path)`；不实现 N01-F01、N02-F02..F07、accepted connections、command protocol/router/handler registry、process composition、schema/policy 或用户可达 IPC；不 merge PR、不关闭 Issue、不启动下一 Function。deterministic bind-to-gate seam 仅存在于本 package proof；当前实现依赖 compliant Agent 共享 lifecycle lock，并在关键阶段以 parent pathname identity fail closed，未引入额外 dirfd/安全框架。
-- Final branch head：本次修复 docs 交接 commit 推送后由 PM final report 与 Issue/PR evidence 记录 exact SHA；Worker code head 固定为 `4d9531839032a41e6aad97f9d920c2470c879ef3`。
+- Prior reviewed/pushed head：`51060a8d1b770a70f6a51c246bd2a69768c4e85a`；本 correction cycle 的 code head：`c248e6e72ac2b4f2a3239e67a2eaa763117f9a57`。current exact branch head 以 PR #610 metadata 与 PM final report 为 authoritative record。
 
 ## PM fixed-head RED 修复
 
 - PM01 对 pushed head `1e7feacf5f4237b30745a218b6adb274f206498f` 的 independent fixed-head gate 于 2026-08-16 判定 RED，确认：bind 前 parent/lock 检查后仍可 parent swap；P2 缺少 canonical/override、wrong-owner、post-bind interleaving、listening-fd close failure proof；PM README Active Worker 仍将 kickoff `0c98d4c` 写成 current/fresh head；`Close` 保留 unsupported nil/zero-value listener fallback。
 - 同一 Worker/session/branch 修复：
-  - 在 bound socket identity capture 后增加 post-bind `ensureLockStable` / `ensureParentStable` gate；失败时先关闭 listening fd，按 identity-safe cleanup 尝试只清理同一 owned socket、保留 replacement，再继续 structured unlock/lock-close 并 join causes。
+  - 在 bound socket identity capture 后增加 post-bind `ensureLockStable` / `ensureParentStable` gate；其失败清理语义随后由本轮 second fixed-head correction 收紧为：状态 ambiguous 时只关闭 listening fd、保留 socket pathname，再继续 structured unlock/lock-close 并 join causes。
   - 增加严格 package-private `postBindGateHook` 仅用于 deterministic parent/lock interleaving proof；增加 exact `deriveLifecycleLockPath` seam 证明 canonical `/run/xui/agent.sock` 与 explicit override 均只派生 `path + ".lock"`。
   - 增加 wrong-owner parent/lock synthetic `FileInfo` proof、post-bind parent/lock replacement proof、listening-fd close failure→lock release→下一次 stale cleanup/bind proof；移除 `Close` 的 nil/zero-value fallback。
-- 当前 product code head：`4d9531839032a41e6aad97f9d920c2470c879ef3`。startup kickoff/base history 保持不变：kickoff `0c98d4ceb7487bb7d9b547b7fa1a3fc59280be5e`，frozen base `ad5839a1186c052b67786af7cfc79293455d7860`。
+- Previous correction product code head：`4d9531839032a41e6aad97f9d920c2470c879ef3`。startup kickoff/base history 保持不变：kickoff `0c98d4ceb7487bb7d9b547b7fa1a3fc59280be5e`，frozen base `ad5839a1186c052b67786af7cfc79293455d7860`。
 - 本次修复 changed product paths 仍仅为 `internal/node/ipc/common/listen_unix_socket.go` 与 `internal/node/ipc/common/listen_unix_socket_test.go`；docs 更新仍仅为本 Worker note 与 `docs/pm/PM01/README.md`。无 go.mod、catalog/source planning、其他 PM 或相邻 Function 修改。
-- Fresh minimum verification at code head `4d9531839032a41e6aad97f9d920c2470c879ef3`：
+- Previous correction fresh minimum verification at code head `4d9531839032a41e6aad97f9d920c2470c879ef3`：
   - `go test ./internal/node/ipc/common -run 'TestListenUnixSocket|TestUnixListener|TestDeriveLifecycleLockPath|TestValidation' -count=1 -v` → PASS，覆盖 existing focused/subprocess proof 与本次新增 four proof slices。
   - `go test ./internal/node/ipc/common -count=100` → PASS。
   - `go test -race ./internal/node/ipc/common -count=10` → PASS（11.623s）；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` → PASS。
   - `go vet ./internal/node/ipc/common` → PASS；`gofmt -l internal/node/ipc/common/*.go` 无输出；`git diff --check` → PASS；exact four-path allowlist → PASS。
+
+## PM second fixed-head RED correction
+
+- PM01 对 prior reviewed/pushed head `51060a8d1b770a70f6a51c246bd2a69768c4e85a` 的 independent gate 于 2026-08-16 判定 RED：post-bind lock/parent identity gate 失败时状态已 ambiguous，`failAfterBind` 不得再检查、rename 或 unlink socket pathname；同时要求移除剩余的 Accept/Addr、lock-file 与 diagnostic/joined-cause 无契约 fallback。
+- 同一 Worker/session/branch 修复至 code head `c248e6e72ac2b4f2a3239e67a2eaa763117f9a57`：`failAfterBind` 只关闭 listening fd，保留不确定 socket entry，随后继续 structured unlock/lock-close 并 join causes；lock replacement proof 断言 pathname 保留，并证明下一次稳定调用可取得 lock、清理 stale owned socket、完成 bind；parent replacement proof 保留 replacement pathname 且不修改其内容。
+- 移除 `Accept`/`Addr` 的 nil/zero-state checks、`closeUnheldLock`/`releaseLockedLock` 的 nil-file guards、`diagnosticFailure` 的 nil-cause fallback 与 `joinedCause` 的 nil-cause guard；未扩大 zero-value API。按 PM adjudication，不构建 retained-dirfd 或 `/proc/self/fd` bind framework；实现边界是 compliant XUI Agent 通过 stable lifecycle lock 串行化，保留现有 post-bind lock+parent gate 与 deterministic single-replacement proof。
+- Fresh verification at code head `c248e6e72ac2b4f2a3239e67a2eaa763117f9a57`：
+  - `go test ./internal/node/ipc/common -run 'TestListenUnixSocket|TestUnixListener|TestDeriveLifecycleLockPath|TestValidation' -count=1 -v` → PASS，含 post-bind retained-socket recovery 与 subprocess proofs。
+  - `go test ./internal/node/ipc/common -count=100` → PASS；`go test -race ./internal/node/ipc/common -count=10` → PASS。
+  - `GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` → PASS；`go vet ./internal/node/ipc/common` → PASS。
+  - `gofmt -l internal/node/ipc/common/*.go` 无输出；`git diff --check`、exact four-path allowlist → PASS。
+- Current exact branch head 以 PR #610 metadata 与 PM final report 为 authoritative record；PR #610 保持 OPEN/Draft，Issue #609 保持 OPEN。changed paths 仍限于 `internal/node/ipc/common/listen_unix_socket.go`、`internal/node/ipc/common/listen_unix_socket_test.go`、本 note 与 `docs/pm/PM01/README.md`。
+
+## Correction-cycle resume timeline
+
+- 2026-08-16：PM second gate 后收到立即冻结指令；该指令随后被用户明确纠正为错误，授权恢复 Codex 产品链且 N02-F01 优先。冻结期间未 reset、丢弃、清理、切换 branch，也未提交/推送；现有 dirty `docs/pm/PM01/README.md` 得以保留。
+- 恢复后继续同一正式 Worker task/session `01a009e2-8baa-7171-9451-8626c2cc4ab9`、同一 worktree/branch；外部任务若与 N02-F01 四路径或直接合同重叠，必须让行。本链不读取、等待、评审或合并 PR #614，不触碰 Issue #613。
