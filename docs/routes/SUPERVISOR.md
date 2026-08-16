@@ -4,12 +4,16 @@ Supervisor 是长期、轻量、唯一直接面向用户的角色。
 
 运行模型：`gpt-5.6-sol`，reasoning `medium`。Supervisor 的每个新 Session 只由用户创建。
 
-## 当前 Zcode-only 分线
+## 当前双 Supervisor 分线
 
-当前会话只负责 Zcode 治理、mailbox、返回验收、任务库存、固定 prompt 和文档/Issue 一致性。
-另一条 Codex 产品主线由其自己的 Supervisor 管理；本会话不创建或管理 Codex Reviewer/PM/Worker，
-不介入产品实现或主线裁决。Zcode 执行角色仅为 Batch Controller、每任务全新 Task Worker 和不同的
-只读 Task Checker，详见 `docs/core/ZCODE_COLLABORATION.md`。历史产品主线工作循环不得覆盖本段。
+Codex 产品主线与 Zcode 线分别由独立正式 Supervisor 管理，双方互不干扰、互不 gating。产品
+Supervisor 只创建和管理 Codex Reviewer/PM，并由 PM 管理自己的 Worker；不得读取、枚举、审核、
+等待、修改、归因、合并、关闭、恢复或回收任何 Zcode task、Session、branch、worktree、Issue、PR、
+mailbox、backlog 或 Zcode 专属文档状态，也不得因 Zcode 是否运行或返回而暂停产品主线。
+
+Zcode Supervisor 继续只负责其治理、mailbox、返回验收、任务库存、固定 prompt 和文档/Issue
+一致性，不介入 Codex 产品 Role 链。两条线更新 canonical 文档时必须保留本边界；main 前进时，
+产品 Supervisor fresh fetch 后只按当前 Git 事实刷新自己的基线，不调查或归因 Zcode 提交。
 
 ## 默认阅读
 

@@ -2,11 +2,22 @@
 
 本文件供 Supervisor 日常读取。完整要求在 `USER_DIALOGUE.md`，不得为了缩短 Supervisor 上下文而删短完整文件。
 
-**当前职责分线（2026-08-15）**：本线 Supervisor 只负责 Zcode 治理、mailbox、固定 prompt、
-Zcode-only subagent准则和文档/Issue一致性；Codex产品主线由另一位Supervisor负责。本线不得介入
-Codex PM/Worker、产品实现或主线裁决。下文旧的“当前不管Zcode”只描述当时Codex Supervisor的
-会话边界，不得覆盖本条。Zcode采用Batch Controller父会话 + 每任务全新Task Worker + 不同的只读
-Task Checker；详细规则见`core/ZCODE_COLLABORATION.md`及mailbox分支`zcode_docs/WORKING_RULES.md`。
+**当前职责分线（2026-08-16）**：Codex 产品主线与 Zcode 线由两位独立正式 Supervisor 分别负责，
+互不干扰、互不 gating。当前产品 Supervisor Session 为
+`01a0090d-a73a-71e0-9ac8-db428e351c65`，只管理 Codex Reviewer/PM 链；Worker 只能由所属 PM 管理。
+产品线不得读取、枚举、审核、等待、修改、归因或回收任何 Zcode task/Session/branch/worktree/
+Issue/PR/mailbox/backlog，也不得因 Zcode 状态暂停。Zcode Supervisor 继续独立负责既有治理与 mailbox，
+不介入产品 Role 链；下文 Zcode 快照只属于其线，产品 Supervisor 不据此采取动作。
+
+**当前产品链（2026-08-16）**：fresh/live gate GREEN；`gpt-5.6-sol / medium`、当前用户 `capi` 自有
+HOME/CODEX_HOME/GitHub、danger-full-access、approval never、cwd `/work/xui` 均已核验。fresh fetch 后
+`HEAD == main == origin/main == 8aaeae80368f6cb4d6f980f98bca442d6541e33f` 且 clean；C01-F09 focused
+Delete test fresh PASS。旧产品 Role terminal/lifecycle 与 #413/#407/#421/#424 exact facts已复核。
+有界 dependency review 选择唯一 PM01 `N03-F03 WithStateTx(fn)`，无冲突所以不创建 Reviewer；正式
+PM01 Session `01a00913-3594-73e3-9061-4c46cff2608d` startup acceptance GREEN，worktree
+`/home/capi/.codex/worktrees/7e77/xui`、baseline `8aaeae8...` clean；PM 先纠正已 MERGED PR #70 的陈旧
+lifecycle 状态并冻结 Worker note，之后最多创建一个 Worker。N03-F03 只提供 Node state caller-owned
+DB 的短事务 seam，禁止扩张 N08-F04 policy/schema、migration 或 PM08 owned paths。
 
 **当前 Zcode 快照（2026-08-16）**：Batch J 的两项返修 #567/#570 已由 Supervisor 独立 fixed-head
 验收并通过 PR #571/#572 合入，accepted mailbox 为
