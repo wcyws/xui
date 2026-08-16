@@ -1,6 +1,7 @@
-# Zcode 单会话工作准则
+# Zcode 单对话工作准则
 
-本文件只约束一个 Zcode 父对话及其 subagent。它不定义 Codex Role，不进入
+本文件只约束当前新建的一个 Zcode 对话及其 subagent。这个新对话本身就是本轮唯一主对话，不存在
+另一个父对话或位于 Coordinator 上方的父角色。它不定义 Codex Role，不进入
 `main`，也不覆盖 `main:docs/core/ZCODE_COLLABORATION.md`、GitHub Issue #260 或单任务
 Issue。发生冲突时，权威顺序为：
 
@@ -17,8 +18,9 @@ Zcode 停止修改 fixed head，不需要知道谁负责验收。
 
 ## 目标
 
-Zcode 只处理公开接口中已经完整冻结、低复杂度、非关键路径、容易机械验收的工作。P 是目标为
-`main` 的真实产品实现，是主要吞吐；C/E/M 是 mailbox 补充。Zcode 自己不选题、不改档、不决定产品
+Zcode 只处理公开接口中已经完整冻结、`critical_path=false`、`external_dependency=false`、
+`discardable=true`、低复杂度且容易机械验收的工作。P 是目标为 `main` 的真实产品实现，是主要吞吐；
+C/E/M 是 mailbox 补充。Zcode 自己不选题、不改 frozen package、不决定产品
 语义。角色划分只解决三件事：
 
 - 每个 subagent 只看到一个任务，避免任务间上下文串扰；
@@ -27,16 +29,16 @@ Zcode 只处理公开接口中已经完整冻结、低复杂度、非关键路�
 
 ## 角色与验证级别
 
-### Run Coordinator（同一父对话，唯一父角色）
+### Run Coordinator（当前主 agent）
 
-父会话只负责控制面，不直接实现任务：
+Zcode 本体在当前对话中担任 Run Coordinator，只负责控制面，不直接实现任务：
 
 - 完成 runtime readiness，读取协议、控制 Issue 和队列；
 - 正常队列前先恢复所有live `zcode-claimed`，不得让中断claim丢出mailbox；
 - 为每个 Issue 核对 label、frozen base、允许/禁止路径、依赖、验证和唯一 claim；
 - 先清空 `zcode-review` 返修，再领取 `zcode-ready`；
 - 只把互不冲突的任务组成并发组，并为每项创建独立 branch/worktree；
-- 在同一父对话中为每项创建全新的 Task Builder 子 agent并接收短证据包；
+- 在当前对话内为每项创建全新的 Task Builder 子 agent并接收短证据包；
 - 在 fixed head 上按 verification tier 启动 Checker，依据 verdict 决定返修或回写 `codex-review`；
 - 维护 GitHub label、`ZCODE_STATUS`、PR 和批次总结；不合并 PR。
 
@@ -59,7 +61,8 @@ Builder 只实现一个 Issue：
 ### Standard Checker（仅确定性 M / 静态 E）
 
 Standard Checker 只允许用于完全确定性的 M 或静态 E。P/C、Bug、返修和重要 E 无论 Issue 是否误写
-`verification_tier=standard`，都必须 blocker 并改正 frozen package，不能用 Standard Checker 绕过
+`verification_tier=standard`，都必须进入 `blocked_by=frozen-package-invalid`，等待外部任务冻结方修订，
+Zcode 不得自行改正 frozen package，也不能用 Standard Checker 绕过
 独立 Spec/Evidence 两轴。Checker 只在 Builder 已提交 fixed head 后验收，不修改代码：
 
 - 只读 frozen Issue、fixed-head diff、必要 canonical 规则和验证输出；
@@ -73,7 +76,8 @@ Checker 不修代码、不扩大测试、不做安全/合规/覆盖率专项。�
 
 ### Reinforced Spec Checker 与 Evidence Checker
 
-P/C、Bug reproduction、返修项和会被 Codex 复用的重要 E 类使用两个不同的全新只读 subagent：
+P/C、Bug reproduction、返修项和 frozen package 标记为 important 的 E 类使用两个不同的全新只读
+subagent：
 
 - Spec Checker 只核对 frozen contract、输入输出、root chain、禁止项和是否只修表面；
 - Evidence Checker 只重跑父/子 head、negative controls、patch apply、allowlist、命令和 deterministic
@@ -86,16 +90,17 @@ P/C、Bug reproduction、返修项和会被 Codex 复用的重要 E 类使用两
 
 ## 并发准入
 
-用户只创建这个 Zcode 父对话，不为 Coordinator、Builder、Checker 逐个创建对话。只有同时满足以下
+用户只创建当前这个 Zcode 对话，不为 Coordinator、Builder、Checker 逐个创建对话。只有同时满足以下
 条件的任务才可进入同一并发组：
 
 - 都是 live `zcode-review` 原分支返修，或都已被 Coordinator 从 live `zcode-ready` 原子 claim；
 - frozen base、task class、verification tier、contract hash、oracle、negative controls、root chain、
-  drift keys、conflict keys、repair budget 和 adoption note 均存在且未被替换；
+  drift keys、conflict keys、repair budget、review budget 和 adoption note 均存在且未被替换；
 - allowed paths 两两无交集，也不写共享生成物、索引、manifest、锁文件或 batch 状态文件；
 - 不涉及同一 Function、合同、schema、migration、composition、provider/consumer 或真实依赖链；
 - 每项都有独立 branch、worktree、Issue 和 PR 生命周期；
-- 任一项失败、永久不返回或被关闭都不影响其他项及 Codex 主线。
+- 任一项失败、永久不返回或被关闭都不影响其他项；每项 frozen package 都明确
+  `critical_path=false`、`external_dependency=false`、`discardable=true`。
 
 不满足任一条件就串行。ready 库存、历史任务数和并发不设人为固定数字上限；Coordinator 按 conflict
 keys 尽量填满当前 runtime，但 claim/label/status 仍串行且必须始终能准确维护 ledger。不为追求数量
@@ -120,6 +125,11 @@ zcode-ready
 `blocked` 且 blocker 未解除则记录并跳过。任何在 claim 后出现的 blocker 都必须从
 `zcode-claimed` 转为 `zcode-review + state=blocked`，避免下次批次丢失。
 
+frozen package 字段缺失、hash/base 漂移、超过 review budget 或仍需产品判断时，Zcode 不得修改合同。
+尚未 claim 的 Issue 先原子 claim，再立即转为
+`zcode-review + state=blocked + blocked_by=frozen-package-invalid`；已 claim 的直接转入相同状态。只有
+外部任务冻结方发布修正版并重新标记 `zcode-ready` 后才可继续，避免每次运行反复读取同一坏任务。
+
 每次readiness后先查询live `zcode-claimed`：已有draft PR/exact head的转为`check-pending`；已有未解除
 blocker的转为`blocked`；没有提交且没有可恢复 Builder 证据的转为
 `zcode-review + blocked_by=orphaned-claim`。恢复完再查询`zcode-review`和`zcode-ready`。
@@ -139,6 +149,7 @@ Inputs/outputs/direct dependencies:
 Contract source/hash:
 Oracle / negative controls / root chain:
 Drift keys / conflict keys / repair budget / adoption note:
+Review budget: max changed paths / max diff / exact external commands / evidence format:
 Required minimum verification:
 Known findings (rework only):
 Return only: changed paths, commands/results, commit, exact head, blocker/remains.
@@ -166,8 +177,9 @@ Do not edit, expand scope, or accept evidence from a different head.
 
 每次新对话先记录 RUN_LOCK：角色、环境、main/mailbox heads、协议 commit、Issue #260 和队列顺序。
 每任务再记录 TASK_LOCK：Issue、class、Function ID、source base、contract hash、target、allowlist hash、
-oracle、negative controls、drift/conflict keys 和 verification tier。Builder edit/commit/return 前、Checker
-和 PR 前都重算；任何不一致立即 blocker。
+oracle、negative controls、root chain、`critical_path=false`、`external_dependency=false`、
+`discardable=true`、drift/conflict keys、verification tier、repair budget 和 review budget。Builder
+edit/commit/return 前、Checker 和 PR 前都重算；任何不一致立即 blocker。
 
 Coordinator、Builder、Checker 每次行动前都用明确事实回答，不允许凭“应该”“看起来”继续：
 
@@ -176,7 +188,8 @@ Coordinator、Builder、Checker 每次行动前都用明确事实回答，不允
 - 允许和禁止路径分别是什么？
 - P 类是否只通过独立 PR target `main` 修改 frozen allowlist？是否正在直写 `main`、修改 `docs/**`、
   Codex/PM/Dependabot branch 或其他任务 worktree？
-- 这是非关键、非前置、低复杂度任务吗？Codex 永不收到它仍能推进吗？
+- frozen package 是否明确 `critical_path=false`、`external_dependency=false`、`discardable=true`，且 review
+  budget 未超限？不得推测任何外部工具是否运行或会如何消费。
 - 是否出现未冻结合同、路径交集、真实依赖或相互等待？
 - 验证命令来自 Issue 吗？结果来自当前 exact head 吗？
 - 父 head 的 reproduction 是否真实失败？negative control 是否能杀死空输出、硬编码、setup 失败和表面修复？
@@ -187,13 +200,13 @@ Coordinator、Builder、Checker 每次行动前都用明确事实回答，不允
 
 ## 批次结束条件与交接
 
-只有以下情况可以结束父会话：runtime readiness 失败；`zcode-claimed`、`zcode-review` 与
+只有以下情况可以结束当前 Zcode 对话：runtime readiness 失败；`zcode-claimed`、`zcode-review` 与
 `zcode-ready` 都无可执行项；
 或剩余项全部是已写明的 blocker/Reserve。结束前必须再次查询三条队列，并在 Issue #260 或 batch
 control Issue 写总结：处理项、原 PR/branch、exact head、verdict、验证、blocker 和未领取项。
 
 队列为空时如实结束；不得自行扫描 catalog 找活、创建 Issue、解锁 Reserve 或制造 busywork。
 
-单项耗时、上下文变长、任务很多或某一 Builder 失败都不是停止整个批次的理由。父会话上下文开始
+单项耗时、上下文变长、任务很多或某一 Builder 失败都不是停止整个批次的理由。当前对话上下文开始
 混淆任务时，不继续硬撑：先把所有 live 状态写回 GitHub，停止未启动的新 claim，再以同一固定启动
-prompt 开一个全新的 Zcode 批次会话从 mailbox 恢复。
+prompt 开一个全新的独立 Zcode 对话从公开状态恢复。
