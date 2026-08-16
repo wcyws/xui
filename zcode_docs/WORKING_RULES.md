@@ -93,13 +93,14 @@ subagent：
 
 首次实现不计入返修轮数。frozen Issue 可设置更低预算，但最多进行五轮 fresh repair Builder；每轮由
 一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验。Issue 状态和 TASK_LOCK
-持续记录 `repair_round=used/budget`。已有 candidate head 或 dirty task residue 后合同失效、风险升级或明显重复 root finding
-可以提前停止。配置
+持续记录 `repair_round=used/budget`。已有 candidate head 或 dirty task residue 后合同失效、风险升级或
+明显重复 root finding 可以提前停止。配置
 预算耗尽或提前熔断时，写入终止接管标记：`zcode-repair-budget-exhausted`、
 `zcode-contract-invalid-after-start`、`risk-escalated`、`repeated-root-finding` 或
 `zcode-recovery-integrity-unknown`，停止修改，并在外部验收接口留下
 原 Issue/PR/branch、exact head、实际历轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管；
-不得无限补丁。
+不得无限补丁。通常接管包必须有 exact head；`zcode-recovery-integrity-unknown` 是唯一 `head=none`
+例外，必须改用下文 residue snapshot，并由外部 Role 先在原 task worktree形成 preservation commit。
 
 ## 并发准入
 
@@ -155,7 +156,11 @@ residue snapshot：exact branch/worktree、`git status`、dirty diff hash、独�
 owner，明确写回 ownership 转交后，由 fresh Builder 接管原 worktree，先保全并独立复核残留，再继续
 任务；不得另建冲突 worktree。发现独有 task commit 时先更新 exact candidate head，再进入 check/repair。
 若来源、完整性或 ownership 无法确认，写 `zcode-recovery-integrity-unknown` 和完整 residue 接管包，停放
-外部验收接口，不无限 blocked，也不删除、重置或丢弃残留。恢复完再查询`zcode-review`和`zcode-ready`。
+外部验收接口。此特例允许 `head=none`，但必须写 frozen base、原 branch/worktree 路径、`git status`、
+dirty diff hash、独有 commits 和可选 PR。外部 owning PM 明确取得原 task worktree ownership 后，派
+fresh Worker 在该 worktree 先保全原样残留为可复现 commit，不夹带语义修复；形成 exact head 后再恢复
+普通流程。原 worktree 不可访问时交接不算完成，只记录 `residue-worktree-unavailable` blocker。不得删除、
+重置或丢弃残留。恢复完再查询`zcode-review`和`zcode-ready`。
 
 ## Builder brief 最小模板
 

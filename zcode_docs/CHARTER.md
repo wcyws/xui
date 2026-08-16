@@ -83,12 +83,15 @@ independent tasks without needing to know who accepts it.
   escalation or a clearly repeated root finding may stop earlier.
 - When the configured repair budget is exhausted or an earlier contract/risk/root-finding
   stop applies, use the terminal takeover marker defined in `WORKING_RULES.md`, stop
-  modifying the task and leave the
-  original Issue/PR/branch, exact head, actual round findings, final failing evidence
-  and unresolved problem at the external acceptance interface for takeover.
+  modifying the task and leave the original Issue/PR/branch, exact head, actual round
+  findings, final failing evidence and unresolved problem at the external acceptance
+  interface for takeover. The recovery-integrity exception may use `head=none` only
+  with the complete residue snapshot defined in `WORKING_RULES.md`; the external Role
+  must first preserve it as a reproducible commit in the original task worktree.
 - An invalid, drifted or oversized frozen package is never repaired by Zcode.
-  With no candidate head or dirty task residue, keep it at `zcode-review/state=blocked` and wait for the
-  external task freezer to revise the contract/hash/base and republish it. Resume only
+  With no candidate head or dirty task residue, keep it at
+  `zcode-review/state=blocked` and wait for the external task freezer to revise the
+  contract/hash/base and republish it. Resume only
   through the residue snapshot and ownership-transfer path in `WORKING_RULES.md`.
   Verified same-task residue may be adopted in the original worktree by a fresh
   Builder; residue with unknown integrity or ownership becomes a terminal takeover
