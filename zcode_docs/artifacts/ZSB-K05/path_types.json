@@ -1,0 +1,1520 @@
+{
+  "counts": {
+    "excluded_function_signature_records_assigned_per_path": 390,
+    "paths_total": 585,
+    "paths_with_joined_named_type_declarations": 70,
+    "paths_without_joined_named_type_declaration": 515
+  },
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys (canonical declaration key, repository-relative path key), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-K05",
+  "identity_note": "the ZSB-J02 canonical declaration key package_path|receiver|name|kind|file:line:column is rebuilt from each record's own canonical block and must equal the dict key; the J02 status vocabulary and the func/method named-type dichotomy are recomputed from the records and must agree with the input's own counts block",
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-J02/type_neighborhoods.json",
+      "artifact_sha256": "7ff1c7744eb362d4ce8293197a79267b5c5beeba7c9a9da1a266d792fddfd847",
+      "producer_declared_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+      "producer_generator": "zcode_docs/tools/ZSB-J02",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "role": "accepted declaration-spine type neighborhoods (836 keys: named-type records with verbatim outgoing/incoming dependency roles/sites and non-XUI counts; function-signature records)",
+      "task_id": "ZSB-J02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+      "artifact_sha256": "be2cd743d5d196c97c0ceb7209a437b0b415fcd5ab8a8a0d08a6b704e067da4a",
+      "producer_declared_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+      "producer_generator": "zcode_docs/tools/ZSB-J05",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "role": "accepted repository path-history lineage (585 repository-relative path keys with verbatim producer records)",
+      "task_id": "ZSB-J05"
+    }
+  ],
+  "join_model": {
+    "duplicate_attach": "each declaration key joins at most one path and appears exactly once in type_path_history.json and, when joined, exactly once in its path's path_types list; J05 path keys are unique by strict parse",
+    "excluded_records": "ZSB-J02 function-signature records (kind func/method) never join and are listed exactly once each in unmatched.json with declaration path and non-XUI count; their declaration files are counted per path in path_types.json",
+    "guessed_joins": "none",
+    "j02_side_universe": "every ZSB-J02 spine record whose kind is not func/method is a named-type join candidate keyed by its canonical declaration key; its dependency roles/sites, e02_join status, dossier pointer and non-XUI count are carried verbatim",
+    "j05_side_universe": "every repository-relative key of the J05 paths object with its verbatim producer record; the union counts and producer-view combinations are independently rebuilt from the records before any join",
+    "join_rule": "byte-for-byte repository-relative path equality only between the J02 record's canonical.position.file and a J05 paths key; no basename, case-folding, prefix, similarity, normalization or nearest-path join exists",
+    "near_miss_rule": "a join candidate whose declaration path is absent from J05 but equals a J05 key after any path normalization (case folding, './' stripping, '//' collapsing, trailing-slash stripping) is a hard stop, never a silent near-miss join; two J05 keys that normalize together are equally a hard stop",
+    "non_xui_accounting": "the non-XUI reference facts present in the frozen input are the per-record non_xui_reference_count values; they are carried verbatim on every output record that has one and reconciled by total against the input's own counts block; the itemized facts live in the frozen ZSB-J02 non_xui_references.json, which is not a K05 input and is never guessed here"
+  },
+  "mailbox_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+  "paths": {
+    "cmd/xnode/version.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 3,
+        "named_type_declarations_without_e02_node": 3,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/cmd/xnode||stderr|var|cmd/xnode/version.go:38:5",
+        "github.com/wcyws/xui/cmd/xnode||stdout|var|cmd/xnode/version.go:34:5",
+        "github.com/wcyws/xui/cmd/xnode||xnodeVersion|var|cmd/xnode/version.go:30:5"
+      ],
+      "named_type_kinds": {
+        "var": 3
+      }
+    },
+    "internal/contracts/bundle/bundle.go": {
+      "counts": {
+        "excluded_function_signature_records": 11,
+        "named_type_declarations": 30,
+        "named_type_declarations_without_e02_node": 20,
+        "named_type_neighborhoods_attached": 10,
+        "non_xui_reference_count_on_named_types": 15
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/contracts/bundle||ApplyResult|struct|internal/contracts/bundle/bundle.go:307:6",
+        "github.com/wcyws/xui/internal/contracts/bundle||Bundle|struct|internal/contracts/bundle/bundle.go:135:6",
+        "github.com/wcyws/xui/internal/contracts/bundle||ComponentDescriptor|struct|internal/contracts/bundle/bundle.go:92:6",
+        "github.com/wcyws/xui/internal/contracts/bundle||KindTrafficPolicy|const|internal/contracts/bundle/bundle.go:50:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||KindXrayConfig|const|internal/contracts/bundle/bundle.go:47:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||Kind|basic|internal/contracts/bundle/bundle.go:42:6",
+        "github.com/wcyws/xui/internal/contracts/bundle||Manifest|struct|internal/contracts/bundle/bundle.go:69:6",
+        "github.com/wcyws/xui/internal/contracts/bundle||MediaTypeTrafficPolicy|const|internal/contracts/bundle/bundle.go:59:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||MediaTypeXrayConfig|const|internal/contracts/bundle/bundle.go:57:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||SchemaVersionV1|const|internal/contracts/bundle/bundle.go:15:7",
+        "github.com/wcyws/xui/internal/contracts/bundle||SlotA|const|internal/contracts/bundle/bundle.go:27:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||SlotB|const|internal/contracts/bundle/bundle.go:29:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||Slot|basic|internal/contracts/bundle/bundle.go:23:6",
+        "github.com/wcyws/xui/internal/contracts/bundle||StageApplyPolicy|const|internal/contracts/bundle/bundle.go:267:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StageExtract|const|internal/contracts/bundle/bundle.go:265:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StageName|basic|internal/contracts/bundle/bundle.go:259:6",
+        "github.com/wcyws/xui/internal/contracts/bundle||StageRecord|const|internal/contracts/bundle/bundle.go:273:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StageResult|struct|internal/contracts/bundle/bundle.go:293:6",
+        "github.com/wcyws/xui/internal/contracts/bundle||StageStageSlot|const|internal/contracts/bundle/bundle.go:269:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StageSwitch|const|internal/contracts/bundle/bundle.go:271:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StageValidate|const|internal/contracts/bundle/bundle.go:263:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StatusFailed|const|internal/contracts/bundle/bundle.go:287:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StatusPending|const|internal/contracts/bundle/bundle.go:281:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StatusRunning|const|internal/contracts/bundle/bundle.go:283:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StatusSkipped|const|internal/contracts/bundle/bundle.go:289:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||StatusSucceeded|const|internal/contracts/bundle/bundle.go:285:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||Status|basic|internal/contracts/bundle/bundle.go:277:6",
+        "github.com/wcyws/xui/internal/contracts/bundle||_|var|internal/contracts/bundle/bundle.go:333:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||_|var|internal/contracts/bundle/bundle.go:334:2",
+        "github.com/wcyws/xui/internal/contracts/bundle||wireBundle|struct|internal/contracts/bundle/bundle.go:117:6"
+      ],
+      "named_type_kinds": {
+        "basic": 4,
+        "const": 18,
+        "struct": 6,
+        "var": 2
+      }
+    },
+    "internal/contracts/errors/errors.go": {
+      "counts": {
+        "excluded_function_signature_records": 16,
+        "named_type_declarations": 13,
+        "named_type_declarations_without_e02_node": 10,
+        "named_type_neighborhoods_attached": 3,
+        "non_xui_reference_count_on_named_types": 6
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/contracts/errors||CodeConflict|const|internal/contracts/errors/errors.go:36:2",
+        "github.com/wcyws/xui/internal/contracts/errors||CodeInternal|const|internal/contracts/errors/errors.go:30:2",
+        "github.com/wcyws/xui/internal/contracts/errors||CodeInvalid|const|internal/contracts/errors/errors.go:34:2",
+        "github.com/wcyws/xui/internal/contracts/errors||CodeNotFound|const|internal/contracts/errors/errors.go:32:2",
+        "github.com/wcyws/xui/internal/contracts/errors||CodeUnavailable|const|internal/contracts/errors/errors.go:39:2",
+        "github.com/wcyws/xui/internal/contracts/errors||Code|basic|internal/contracts/errors/errors.go:22:6",
+        "github.com/wcyws/xui/internal/contracts/errors||DomainError|struct|internal/contracts/errors/errors.go:87:6",
+        "github.com/wcyws/xui/internal/contracts/errors||ErrConflict|var|internal/contracts/errors/errors.go:61:2",
+        "github.com/wcyws/xui/internal/contracts/errors||ErrInternal|var|internal/contracts/errors/errors.go:55:2",
+        "github.com/wcyws/xui/internal/contracts/errors||ErrInvalid|var|internal/contracts/errors/errors.go:59:2",
+        "github.com/wcyws/xui/internal/contracts/errors||ErrNotFound|var|internal/contracts/errors/errors.go:57:2",
+        "github.com/wcyws/xui/internal/contracts/errors||ErrUnavailable|var|internal/contracts/errors/errors.go:63:2",
+        "github.com/wcyws/xui/internal/contracts/errors||KeyValue|struct|internal/contracts/errors/errors.go:104:6"
+      ],
+      "named_type_kinds": {
+        "basic": 1,
+        "const": 5,
+        "struct": 2,
+        "var": 5
+      }
+    },
+    "internal/contracts/result/result.go": {
+      "counts": {
+        "excluded_function_signature_records": 15,
+        "named_type_declarations": 1,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 4
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/contracts/result||Result|struct|internal/contracts/result/result.go:22:6"
+      ],
+      "named_type_kinds": {
+        "struct": 1
+      }
+    },
+    "internal/controller/app/controller.go": {
+      "counts": {
+        "excluded_function_signature_records": 5,
+        "named_type_declarations": 6,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 4,
+        "non_xui_reference_count_on_named_types": 7
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/app||CodeAppBuildFailed|const|internal/controller/app/controller.go:24:2",
+        "github.com/wcyws/xui/internal/controller/app||Controller|struct|internal/controller/app/controller.go:52:6",
+        "github.com/wcyws/xui/internal/controller/app||Dependencies|struct|internal/controller/app/controller.go:41:6",
+        "github.com/wcyws/xui/internal/controller/app||EventAppBuildComponent|const|internal/controller/app/controller.go:22:2",
+        "github.com/wcyws/xui/internal/controller/app||HTTPServer|interface|internal/controller/app/controller.go:29:6",
+        "github.com/wcyws/xui/internal/controller/app||NodePollingScheduler|interface|internal/controller/app/controller.go:35:6"
+      ],
+      "named_type_kinds": {
+        "const": 2,
+        "interface": 2,
+        "struct": 2
+      }
+    },
+    "internal/controller/app/database.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 3,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 2
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/app||CodeDBOpenFailed|const|internal/controller/app/database.go:25:2",
+        "github.com/wcyws/xui/internal/controller/app||ControllerConfig|struct|internal/controller/app/database.go:30:6",
+        "github.com/wcyws/xui/internal/controller/app||EventAppDBOpen|const|internal/controller/app/database.go:22:2"
+      ],
+      "named_type_kinds": {
+        "const": 2,
+        "struct": 1
+      }
+    },
+    "internal/controller/app/migrations.go": {
+      "counts": {
+        "excluded_function_signature_records": 1,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/app||EventAppDBMigrationDone|const|internal/controller/app/migrations.go:19:2",
+        "github.com/wcyws/xui/internal/controller/app||EventAppDBMigrationStart|const|internal/controller/app/migrations.go:16:2"
+      ],
+      "named_type_kinds": {
+        "const": 2
+      }
+    },
+    "internal/controller/credentials/codec.go": {
+      "counts": {
+        "excluded_function_signature_records": 5,
+        "named_type_declarations": 7,
+        "named_type_declarations_without_e02_node": 6,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 1
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/credentials||CodeSecretCodecInvalidKey|const|internal/controller/credentials/codec.go:21:2",
+        "github.com/wcyws/xui/internal/controller/credentials||CodeSecretDecode|const|internal/controller/credentials/codec.go:26:2",
+        "github.com/wcyws/xui/internal/controller/credentials||CodeSecretEncode|const|internal/controller/credentials/codec.go:23:2",
+        "github.com/wcyws/xui/internal/controller/credentials||SecretCodec|struct|internal/controller/credentials/codec.go:31:6",
+        "github.com/wcyws/xui/internal/controller/credentials||codecHeaderSize|const|internal/controller/credentials/codec.go:16:2",
+        "github.com/wcyws/xui/internal/controller/credentials||codecKeySize|const|internal/controller/credentials/codec.go:17:2",
+        "github.com/wcyws/xui/internal/controller/credentials||codecVersion|const|internal/controller/credentials/codec.go:15:2"
+      ],
+      "named_type_kinds": {
+        "const": 6,
+        "struct": 1
+      }
+    },
+    "internal/controller/credentials/create.go": {
+      "counts": {
+        "excluded_function_signature_records": 10,
+        "named_type_declarations": 8,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 6,
+        "non_xui_reference_count_on_named_types": 10
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/credentials||CreateCredentialInput|struct|internal/controller/credentials/create.go:23:6",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialCreatorRepository|interface|internal/controller/credentials/create.go:33:6",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialCreator|struct|internal/controller/credentials/create.go:46:6",
+        "github.com/wcyws/xui/internal/controller/credentials||EventCredentialCreate|const|internal/controller/credentials/create.go:16:2",
+        "github.com/wcyws/xui/internal/controller/credentials||credentialCreateCause|struct|internal/controller/credentials/create.go:142:6",
+        "github.com/wcyws/xui/internal/controller/credentials||credentialIDGenerator|signature|internal/controller/credentials/create.go:41:6",
+        "github.com/wcyws/xui/internal/controller/credentials||operationCredentialCreate|const|internal/controller/credentials/create.go:17:2",
+        "github.com/wcyws/xui/internal/controller/credentials||secretEncoder|interface|internal/controller/credentials/create.go:37:6"
+      ],
+      "named_type_kinds": {
+        "const": 2,
+        "interface": 2,
+        "signature": 1,
+        "struct": 3
+      }
+    },
+    "internal/controller/credentials/delete.go": {
+      "counts": {
+        "excluded_function_signature_records": 4,
+        "named_type_declarations": 6,
+        "named_type_declarations_without_e02_node": 3,
+        "named_type_neighborhoods_attached": 3,
+        "non_xui_reference_count_on_named_types": 4
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/credentials||CodeCredentialInUse|const|internal/controller/credentials/delete.go:14:2",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialDeleterRepository|interface|internal/controller/credentials/delete.go:26:6",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialDeleter|struct|internal/controller/credentials/delete.go:32:6",
+        "github.com/wcyws/xui/internal/controller/credentials||DeleteReport|struct|internal/controller/credentials/delete.go:20:6",
+        "github.com/wcyws/xui/internal/controller/credentials||EventCredentialDelete|const|internal/controller/credentials/delete.go:11:2",
+        "github.com/wcyws/xui/internal/controller/credentials||operationCredentialDelete|const|internal/controller/credentials/delete.go:15:2"
+      ],
+      "named_type_kinds": {
+        "const": 3,
+        "interface": 1,
+        "struct": 2
+      }
+    },
+    "internal/controller/credentials/list.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 4,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 2
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialListReader|struct|internal/controller/credentials/list.go:26:6",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialLister|interface|internal/controller/credentials/list.go:19:6",
+        "github.com/wcyws/xui/internal/controller/credentials||EventCredentialList|const|internal/controller/credentials/list.go:12:2",
+        "github.com/wcyws/xui/internal/controller/credentials||operationCredentialList|const|internal/controller/credentials/list.go:13:2"
+      ],
+      "named_type_kinds": {
+        "const": 2,
+        "interface": 1,
+        "struct": 1
+      }
+    },
+    "internal/controller/credentials/reader.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 3,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialReader|struct|internal/controller/credentials/reader.go:19:6",
+        "github.com/wcyws/xui/internal/controller/credentials||EventCredentialGet|const|internal/controller/credentials/reader.go:12:2",
+        "github.com/wcyws/xui/internal/controller/credentials||operationCredentialGet|const|internal/controller/credentials/reader.go:13:2"
+      ],
+      "named_type_kinds": {
+        "const": 2,
+        "struct": 1
+      }
+    },
+    "internal/controller/credentials/resolve_auth.go": {
+      "counts": {
+        "excluded_function_signature_records": 5,
+        "named_type_declarations": 5,
+        "named_type_declarations_without_e02_node": 3,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 3
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/credentials||AuthResolver|struct|internal/controller/credentials/resolve_auth.go:32:6",
+        "github.com/wcyws/xui/internal/controller/credentials||CodeAuthMaterialInvalid|const|internal/controller/credentials/resolve_auth.go:17:2",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialGetter|interface|internal/controller/credentials/resolve_auth.go:25:6",
+        "github.com/wcyws/xui/internal/controller/credentials||EventCredentialAuthResolve|const|internal/controller/credentials/resolve_auth.go:14:2",
+        "github.com/wcyws/xui/internal/controller/credentials||operationAuthResolve|const|internal/controller/credentials/resolve_auth.go:19:2"
+      ],
+      "named_type_kinds": {
+        "const": 3,
+        "interface": 1,
+        "struct": 1
+      }
+    },
+    "internal/controller/credentials/types.go": {
+      "counts": {
+        "excluded_function_signature_records": 0,
+        "named_type_declarations": 6,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 4,
+        "non_xui_reference_count_on_named_types": 11
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/credentials||AuthMaterial|struct|internal/controller/credentials/types.go:41:6",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialKindPassword|const|internal/controller/credentials/types.go:10:2",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialKindPrivateKey|const|internal/controller/credentials/types.go:11:2",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialKind|basic|internal/controller/credentials/types.go:7:6",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialRef|struct|internal/controller/credentials/types.go:30:6",
+        "github.com/wcyws/xui/internal/controller/credentials||SSHCredential|struct|internal/controller/credentials/types.go:17:6"
+      ],
+      "named_type_kinds": {
+        "basic": 1,
+        "const": 2,
+        "struct": 3
+      }
+    },
+    "internal/controller/credentials/update.go": {
+      "counts": {
+        "excluded_function_signature_records": 8,
+        "named_type_declarations": 6,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 4,
+        "non_xui_reference_count_on_named_types": 6
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialUpdatePatch|struct|internal/controller/credentials/update.go:21:6",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialUpdaterRepository|interface|internal/controller/credentials/update.go:31:6",
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialUpdater|struct|internal/controller/credentials/update.go:39:6",
+        "github.com/wcyws/xui/internal/controller/credentials||EventCredentialUpdate|const|internal/controller/credentials/update.go:14:2",
+        "github.com/wcyws/xui/internal/controller/credentials||credentialUpdateCause|struct|internal/controller/credentials/update.go:146:6",
+        "github.com/wcyws/xui/internal/controller/credentials||operationCredentialUpdate|const|internal/controller/credentials/update.go:15:2"
+      ],
+      "named_type_kinds": {
+        "const": 2,
+        "interface": 1,
+        "struct": 3
+      }
+    },
+    "internal/controller/credentials/view.go": {
+      "counts": {
+        "excluded_function_signature_records": 1,
+        "named_type_declarations": 1,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 2
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/credentials||CredentialView|struct|internal/controller/credentials/view.go:8:6"
+      ],
+      "named_type_kinds": {
+        "struct": 1
+      }
+    },
+    "internal/controller/httpapi/common/decode.go": {
+      "counts": {
+        "excluded_function_signature_records": 5,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 1
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/httpapi/common||MaxJSONBody|const|internal/controller/httpapi/common/decode.go:14:7",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||badJSONError_|struct|internal/controller/httpapi/common/decode.go:34:6"
+      ],
+      "named_type_kinds": {
+        "const": 1,
+        "struct": 1
+      }
+    },
+    "internal/controller/httpapi/common/error.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 8,
+        "named_type_declarations_without_e02_node": 6,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 3
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/httpapi/common||APIBadJSON|const|internal/controller/httpapi/common/error.go:43:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||APICode|basic|internal/controller/httpapi/common/error.go:17:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||APIConflict|const|internal/controller/httpapi/common/error.go:37:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||APIError|struct|internal/controller/httpapi/common/error.go:54:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||APIInternalError|const|internal/controller/httpapi/common/error.go:31:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||APIInvalidArgument|const|internal/controller/httpapi/common/error.go:33:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||APINotFound|const|internal/controller/httpapi/common/error.go:35:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||APIUnavailable|const|internal/controller/httpapi/common/error.go:39:2"
+      ],
+      "named_type_kinds": {
+        "basic": 1,
+        "const": 6,
+        "struct": 1
+      }
+    },
+    "internal/controller/httpapi/common/map.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 1
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/httpapi/common||MappedError|struct|internal/controller/httpapi/common/map.go:28:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||statusByAPICode|var|internal/controller/httpapi/common/map.go:15:5"
+      ],
+      "named_type_kinds": {
+        "struct": 1,
+        "var": 1
+      }
+    },
+    "internal/controller/httpapi/common/request_id.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/httpapi/common||RequestIDHeader|const|internal/controller/httpapi/common/request_id.go:14:7",
+        "github.com/wcyws/xui/internal/controller/httpapi/common||requestIDKey|struct|internal/controller/httpapi/common/request_id.go:19:6"
+      ],
+      "named_type_kinds": {
+        "const": 1,
+        "struct": 1
+      }
+    },
+    "internal/controller/httpapi/common/response.go": {
+      "counts": {
+        "excluded_function_signature_records": 5,
+        "named_type_declarations": 1,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 3
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/httpapi/common||envelope|struct|internal/controller/httpapi/common/response.go:25:6"
+      ],
+      "named_type_kinds": {
+        "struct": 1
+      }
+    },
+    "internal/controller/httpapi/credentials/handler.go": {
+      "counts": {
+        "excluded_function_signature_records": 18,
+        "named_type_declarations": 18,
+        "named_type_declarations_without_e02_node": 10,
+        "named_type_neighborhoods_attached": 8,
+        "non_xui_reference_count_on_named_types": 23
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||CreateCredentialRequest|struct|internal/controller/httpapi/credentials/handler.go:66:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||CredentialCreator|interface|internal/controller/httpapi/credentials/handler.go:46:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||CredentialDeleter|interface|internal/controller/httpapi/credentials/handler.go:60:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||CredentialListReader|interface|internal/controller/httpapi/credentials/handler.go:39:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||CredentialReader|interface|internal/controller/httpapi/credentials/handler.go:32:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||CredentialUpdater|interface|internal/controller/httpapi/credentials/handler.go:53:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||Handler|struct|internal/controller/httpapi/credentials/handler.go:89:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||UpdateCredentialRequest|struct|internal/controller/httpapi/credentials/handler.go:77:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||eventCredentialCreate|const|internal/controller/httpapi/credentials/handler.go:19:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||eventCredentialDelete|const|internal/controller/httpapi/credentials/handler.go:21:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||eventCredentialGet|const|internal/controller/httpapi/credentials/handler.go:17:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||eventCredentialList|const|internal/controller/httpapi/credentials/handler.go:18:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||eventCredentialUpdate|const|internal/controller/httpapi/credentials/handler.go:20:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||operationCreate|const|internal/controller/httpapi/credentials/handler.go:24:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||operationDelete|const|internal/controller/httpapi/credentials/handler.go:26:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||operationGet|const|internal/controller/httpapi/credentials/handler.go:22:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||operationList|const|internal/controller/httpapi/credentials/handler.go:23:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/credentials||operationUpdate|const|internal/controller/httpapi/credentials/handler.go:25:2"
+      ],
+      "named_type_kinds": {
+        "const": 10,
+        "interface": 5,
+        "struct": 3
+      }
+    },
+    "internal/controller/httpapi/nodes/handler.go": {
+      "counts": {
+        "excluded_function_signature_records": 6,
+        "named_type_declarations": 5,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 3,
+        "non_xui_reference_count_on_named_types": 6
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/httpapi/nodes||CreateNodeRequest|struct|internal/controller/httpapi/nodes/handler.go:30:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/nodes||Handler|struct|internal/controller/httpapi/nodes/handler.go:39:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/nodes||NodeCreator|interface|internal/controller/httpapi/nodes/handler.go:24:6",
+        "github.com/wcyws/xui/internal/controller/httpapi/nodes||eventNodeCreate|const|internal/controller/httpapi/nodes/handler.go:17:2",
+        "github.com/wcyws/xui/internal/controller/httpapi/nodes||operationCreate|const|internal/controller/httpapi/nodes/handler.go:18:2"
+      ],
+      "named_type_kinds": {
+        "const": 2,
+        "interface": 1,
+        "struct": 2
+      }
+    },
+    "internal/controller/httpapi/router.go": {
+      "counts": {
+        "excluded_function_signature_records": 1,
+        "named_type_declarations": 3,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 1
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/httpapi||EventRouterBuilt|const|internal/controller/httpapi/router.go:14:2",
+        "github.com/wcyws/xui/internal/controller/httpapi||Services|struct|internal/controller/httpapi/router.go:22:6",
+        "github.com/wcyws/xui/internal/controller/httpapi||routerRouteCount|const|internal/controller/httpapi/router.go:16:2"
+      ],
+      "named_type_kinds": {
+        "const": 2,
+        "struct": 1
+      }
+    },
+    "internal/controller/nodes/create.go": {
+      "counts": {
+        "excluded_function_signature_records": 7,
+        "named_type_declarations": 6,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 4,
+        "non_xui_reference_count_on_named_types": 8
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/nodes||CreateNodeInput|struct|internal/controller/nodes/create.go:23:6",
+        "github.com/wcyws/xui/internal/controller/nodes||EventNodeCreate|const|internal/controller/nodes/create.go:17:2",
+        "github.com/wcyws/xui/internal/controller/nodes||NodeCreatorRepository|interface|internal/controller/nodes/create.go:32:6",
+        "github.com/wcyws/xui/internal/controller/nodes||NodeCreator|struct|internal/controller/nodes/create.go:41:6",
+        "github.com/wcyws/xui/internal/controller/nodes||nodeIDGenerator|signature|internal/controller/nodes/create.go:36:6",
+        "github.com/wcyws/xui/internal/controller/nodes||operationCreate|const|internal/controller/nodes/create.go:18:2"
+      ],
+      "named_type_kinds": {
+        "const": 2,
+        "interface": 1,
+        "signature": 1,
+        "struct": 2
+      }
+    },
+    "internal/controller/nodes/types.go": {
+      "counts": {
+        "excluded_function_signature_records": 0,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 7
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/nodes||NodeFilter|struct|internal/controller/nodes/types.go:20:6",
+        "github.com/wcyws/xui/internal/controller/nodes||Node|struct|internal/controller/nodes/types.go:8:6"
+      ],
+      "named_type_kinds": {
+        "struct": 2
+      }
+    },
+    "internal/controller/sshtransport/dial.go": {
+      "counts": {
+        "excluded_function_signature_records": 9,
+        "named_type_declarations": 11,
+        "named_type_declarations_without_e02_node": 6,
+        "named_type_neighborhoods_attached": 5,
+        "non_xui_reference_count_on_named_types": 16
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/sshtransport||CodeSSHAuth|const|internal/controller/sshtransport/dial.go:30:2",
+        "github.com/wcyws/xui/internal/controller/sshtransport||CodeSSHConnect|const|internal/controller/sshtransport/dial.go:27:2",
+        "github.com/wcyws/xui/internal/controller/sshtransport||CodeSSHDNS|const|internal/controller/sshtransport/dial.go:25:2",
+        "github.com/wcyws/xui/internal/controller/sshtransport||Dialer|struct|internal/controller/sshtransport/dial.go:55:6",
+        "github.com/wcyws/xui/internal/controller/sshtransport||Endpoint|struct|internal/controller/sshtransport/dial.go:36:6",
+        "github.com/wcyws/xui/internal/controller/sshtransport||HostKeyVerifier|signature|internal/controller/sshtransport/dial.go:43:6",
+        "github.com/wcyws/xui/internal/controller/sshtransport||SSHConnection|struct|internal/controller/sshtransport/dial.go:66:6",
+        "github.com/wcyws/xui/internal/controller/sshtransport||dialContextFunc|signature|internal/controller/sshtransport/dial.go:50:6",
+        "github.com/wcyws/xui/internal/controller/sshtransport||operation|const|internal/controller/sshtransport/dial.go:18:2",
+        "github.com/wcyws/xui/internal/controller/sshtransport||phaseDependencies|const|internal/controller/sshtransport/dial.go:21:2",
+        "github.com/wcyws/xui/internal/controller/sshtransport||phaseInput|const|internal/controller/sshtransport/dial.go:20:2"
+      ],
+      "named_type_kinds": {
+        "const": 6,
+        "signature": 2,
+        "struct": 3
+      }
+    },
+    "internal/controller/sshtransport/manager.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 2
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/sshtransport||ConnectionManager|struct|internal/controller/sshtransport/manager.go:18:6",
+        "github.com/wcyws/xui/internal/controller/sshtransport||closeOperation|const|internal/controller/sshtransport/manager.go:11:7"
+      ],
+      "named_type_kinds": {
+        "const": 1,
+        "struct": 1
+      }
+    },
+    "internal/controller/store/core/health.go": {
+      "counts": {
+        "excluded_function_signature_records": 4,
+        "named_type_declarations": 3,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 4
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/core||CodeDBUnhealthy|const|internal/controller/store/core/health.go:16:2",
+        "github.com/wcyws/xui/internal/controller/store/core||DBHealth|struct|internal/controller/store/core/health.go:20:6",
+        "github.com/wcyws/xui/internal/controller/store/core||HealthChecker|struct|internal/controller/store/core/health.go:27:6"
+      ],
+      "named_type_kinds": {
+        "const": 1,
+        "struct": 2
+      }
+    },
+    "internal/controller/store/core/migrate.go": {
+      "counts": {
+        "excluded_function_signature_records": 11,
+        "named_type_declarations": 9,
+        "named_type_declarations_without_e02_node": 4,
+        "named_type_neighborhoods_attached": 5,
+        "non_xui_reference_count_on_named_types": 11
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/core||AppliedMigration|struct|internal/controller/store/core/migrate.go:39:6",
+        "github.com/wcyws/xui/internal/controller/store/core||CodeMigrationConflict|const|internal/controller/store/core/migrate.go:21:2",
+        "github.com/wcyws/xui/internal/controller/store/core||CodeMigrationFailed|const|internal/controller/store/core/migrate.go:23:2",
+        "github.com/wcyws/xui/internal/controller/store/core||CodeMigrationInvalid|const|internal/controller/store/core/migrate.go:18:2",
+        "github.com/wcyws/xui/internal/controller/store/core||CodeMigrationMetadata|const|internal/controller/store/core/migrate.go:26:2",
+        "github.com/wcyws/xui/internal/controller/store/core||MigrationError|struct|internal/controller/store/core/migrate.go:55:6",
+        "github.com/wcyws/xui/internal/controller/store/core||MigrationReport|struct|internal/controller/store/core/migrate.go:47:6",
+        "github.com/wcyws/xui/internal/controller/store/core||Migration|struct|internal/controller/store/core/migrate.go:32:6",
+        "github.com/wcyws/xui/internal/controller/store/core||Migrator|struct|internal/controller/store/core/migrate.go:80:6"
+      ],
+      "named_type_kinds": {
+        "const": 4,
+        "struct": 5
+      }
+    },
+    "internal/controller/store/core/transactor.go": {
+      "counts": {
+        "excluded_function_signature_records": 4,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 1
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/core||Transactor|struct|internal/controller/store/core/transactor.go:16:6",
+        "github.com/wcyws/xui/internal/controller/store/core||transactorID|var|internal/controller/store/core/transactor.go:25:5"
+      ],
+      "named_type_kinds": {
+        "struct": 1,
+        "var": 1
+      }
+    },
+    "internal/controller/store/credentials/delete.go": {
+      "counts": {
+        "excluded_function_signature_records": 9,
+        "named_type_declarations": 6,
+        "named_type_declarations_without_e02_node": 6,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/credentials||CodeCredentialRepoDeleteFailed|const|internal/controller/store/credentials/delete.go:19:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||EventCredentialRepoDelete|const|internal/controller/store/credentials/delete.go:16:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||deleteCredentialSQL|const|internal/controller/store/credentials/delete.go:23:7",
+        "github.com/wcyws/xui/internal/controller/store/credentials||operationDelete|const|internal/controller/store/credentials/delete.go:20:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||sqliteConstraintTriggerMessage|const|internal/controller/store/credentials/delete.go:29:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||sqliteConstraintTrigger|const|internal/controller/store/credentials/delete.go:28:2"
+      ],
+      "named_type_kinds": {
+        "const": 6
+      }
+    },
+    "internal/controller/store/credentials/get.go": {
+      "counts": {
+        "excluded_function_signature_records": 7,
+        "named_type_declarations": 4,
+        "named_type_declarations_without_e02_node": 4,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/credentials||CodeCredentialRepoGetFailed|const|internal/controller/store/credentials/get.go:19:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||EventCredentialRepoGet|const|internal/controller/store/credentials/get.go:16:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||operationGet|const|internal/controller/store/credentials/get.go:20:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||selectCredentialSQL|const|internal/controller/store/credentials/get.go:23:7"
+      ],
+      "named_type_kinds": {
+        "const": 4
+      }
+    },
+    "internal/controller/store/credentials/list.go": {
+      "counts": {
+        "excluded_function_signature_records": 6,
+        "named_type_declarations": 4,
+        "named_type_declarations_without_e02_node": 4,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/credentials||CodeCredentialRepoListFailed|const|internal/controller/store/credentials/list.go:18:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||EventCredentialRepoList|const|internal/controller/store/credentials/list.go:15:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||operationList|const|internal/controller/store/credentials/list.go:19:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||selectCredentialListSQL|const|internal/controller/store/credentials/list.go:22:7"
+      ],
+      "named_type_kinds": {
+        "const": 4
+      }
+    },
+    "internal/controller/store/credentials/repository.go": {
+      "counts": {
+        "excluded_function_signature_records": 12,
+        "named_type_declarations": 7,
+        "named_type_declarations_without_e02_node": 5,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 5
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/credentials||CodeCredentialRepoCreateFailed|const|internal/controller/store/credentials/repository.go:24:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||EventCredentialRepoCreate|const|internal/controller/store/credentials/repository.go:21:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||Repository|struct|internal/controller/store/credentials/repository.go:43:6",
+        "github.com/wcyws/xui/internal/controller/store/credentials||TxRunner|interface|internal/controller/store/credentials/repository.go:37:6",
+        "github.com/wcyws/xui/internal/controller/store/credentials||errCredentialConflict|var|internal/controller/store/credentials/repository.go:135:5",
+        "github.com/wcyws/xui/internal/controller/store/credentials||insertCredentialSQL|const|internal/controller/store/credentials/repository.go:28:7",
+        "github.com/wcyws/xui/internal/controller/store/credentials||operationCreate|const|internal/controller/store/credentials/repository.go:25:2"
+      ],
+      "named_type_kinds": {
+        "const": 4,
+        "interface": 1,
+        "struct": 1,
+        "var": 1
+      }
+    },
+    "internal/controller/store/credentials/update.go": {
+      "counts": {
+        "excluded_function_signature_records": 7,
+        "named_type_declarations": 5,
+        "named_type_declarations_without_e02_node": 5,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/credentials||CodeCredentialRepoUpdateFailed|const|internal/controller/store/credentials/update.go:20:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||EventCredentialRepoUpdate|const|internal/controller/store/credentials/update.go:17:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||operationUpdate|const|internal/controller/store/credentials/update.go:21:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||selectCredentialCreatedAtSQL|const|internal/controller/store/credentials/update.go:25:2",
+        "github.com/wcyws/xui/internal/controller/store/credentials||updateCredentialSQL|const|internal/controller/store/credentials/update.go:30:2"
+      ],
+      "named_type_kinds": {
+        "const": 5
+      }
+    },
+    "internal/controller/store/nodes/delete.go": {
+      "counts": {
+        "excluded_function_signature_records": 7,
+        "named_type_declarations": 4,
+        "named_type_declarations_without_e02_node": 4,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/nodes||CodeNodeRepoDeleteFailed|const|internal/controller/store/nodes/delete.go:18:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||EventNodeRepoDelete|const|internal/controller/store/nodes/delete.go:15:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||deleteNodeSQL|const|internal/controller/store/nodes/delete.go:22:7",
+        "github.com/wcyws/xui/internal/controller/store/nodes||operationDelete|const|internal/controller/store/nodes/delete.go:19:2"
+      ],
+      "named_type_kinds": {
+        "const": 4
+      }
+    },
+    "internal/controller/store/nodes/get.go": {
+      "counts": {
+        "excluded_function_signature_records": 7,
+        "named_type_declarations": 4,
+        "named_type_declarations_without_e02_node": 4,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/nodes||CodeNodeRepoGetFailed|const|internal/controller/store/nodes/get.go:19:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||EventNodeRepoGet|const|internal/controller/store/nodes/get.go:16:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||operationGet|const|internal/controller/store/nodes/get.go:20:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||selectNodeGetSQL|const|internal/controller/store/nodes/get.go:23:7"
+      ],
+      "named_type_kinds": {
+        "const": 4
+      }
+    },
+    "internal/controller/store/nodes/list.go": {
+      "counts": {
+        "excluded_function_signature_records": 6,
+        "named_type_declarations": 4,
+        "named_type_declarations_without_e02_node": 4,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/nodes||CodeNodeRepoListFailed|const|internal/controller/store/nodes/list.go:18:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||EventNodeRepoList|const|internal/controller/store/nodes/list.go:15:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||operationList|const|internal/controller/store/nodes/list.go:19:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||selectNodeListSQL|const|internal/controller/store/nodes/list.go:22:7"
+      ],
+      "named_type_kinds": {
+        "const": 4
+      }
+    },
+    "internal/controller/store/nodes/repository.go": {
+      "counts": {
+        "excluded_function_signature_records": 12,
+        "named_type_declarations": 10,
+        "named_type_declarations_without_e02_node": 8,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 5
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/controller/store/nodes||CodeNodeRepoCreateFailed|const|internal/controller/store/nodes/repository.go:23:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||EventNodeRepoCreate|const|internal/controller/store/nodes/repository.go:20:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||Repository|struct|internal/controller/store/nodes/repository.go:49:6",
+        "github.com/wcyws/xui/internal/controller/store/nodes||TxRunner|interface|internal/controller/store/nodes/repository.go:43:6",
+        "github.com/wcyws/xui/internal/controller/store/nodes||errForeignKeysDisabled|var|internal/controller/store/nodes/repository.go:170:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||errNodeConflict|var|internal/controller/store/nodes/repository.go:171:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||foreignKeysSQL|const|internal/controller/store/nodes/repository.go:28:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||insertNodeSQL|const|internal/controller/store/nodes/repository.go:33:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||operationCreate|const|internal/controller/store/nodes/repository.go:24:2",
+        "github.com/wcyws/xui/internal/controller/store/nodes||selectCredentialSQL|const|internal/controller/store/nodes/repository.go:29:2"
+      ],
+      "named_type_kinds": {
+        "const": 6,
+        "interface": 1,
+        "struct": 1,
+        "var": 2
+      }
+    },
+    "internal/node/deploy/bundle_target.go": {
+      "counts": {
+        "excluded_function_signature_records": 4,
+        "named_type_declarations": 17,
+        "named_type_declarations_without_e02_node": 14,
+        "named_type_neighborhoods_attached": 3,
+        "non_xui_reference_count_on_named_types": 3
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/deploy||BundleTargetValidationDiagnostic|const|internal/node/deploy/bundle_target.go:19:2",
+        "github.com/wcyws/xui/internal/node/deploy||BundleTargetValidationError|alias|internal/node/deploy/bundle_target.go:87:6",
+        "github.com/wcyws/xui/internal/node/deploy||BundleTargetValidator|struct|internal/node/deploy/bundle_target.go:81:6",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleTargetMetaReadFailed|const|internal/node/deploy/bundle_target.go:42:2",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleTargetMetaReaderUnavailable|const|internal/node/deploy/bundle_target.go:39:2",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleTargetMismatch|const|internal/node/deploy/bundle_target.go:35:2",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleTargetNodeIDBlank|const|internal/node/deploy/bundle_target.go:30:2",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleTargetSchemaUnsupported|const|internal/node/deploy/bundle_target.go:27:2",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleTargetSlotInvalid|const|internal/node/deploy/bundle_target.go:32:2",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleTargetValidatorUnavailable|const|internal/node/deploy/bundle_target.go:37:2",
+        "github.com/wcyws/xui/internal/node/deploy||ErrBundleTargetMismatch|var|internal/node/deploy/bundle_target.go:68:5",
+        "github.com/wcyws/xui/internal/node/deploy||ErrBundleTargetNodeIDBlank|var|internal/node/deploy/bundle_target.go:54:5",
+        "github.com/wcyws/xui/internal/node/deploy||ErrBundleTargetSchemaUnsupported|var|internal/node/deploy/bundle_target.go:47:5",
+        "github.com/wcyws/xui/internal/node/deploy||ErrBundleTargetSlotInvalid|var|internal/node/deploy/bundle_target.go:61:5",
+        "github.com/wcyws/xui/internal/node/deploy||MetaReader|interface|internal/node/deploy/bundle_target.go:75:6",
+        "github.com/wcyws/xui/internal/node/deploy||NodeIDMetaKey|const|internal/node/deploy/bundle_target.go:15:2",
+        "github.com/wcyws/xui/internal/node/deploy||bundleTargetValidationOp|const|internal/node/deploy/bundle_target.go:21:2"
+      ],
+      "named_type_kinds": {
+        "alias": 1,
+        "const": 10,
+        "interface": 1,
+        "struct": 1,
+        "var": 4
+      }
+    },
+    "internal/node/deploy/inspect_bundle.go": {
+      "counts": {
+        "excluded_function_signature_records": 2,
+        "named_type_declarations": 9,
+        "named_type_declarations_without_e02_node": 8,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/deploy||BundleInspectDiagnostic|const|internal/node/deploy/inspect_bundle.go:15:2",
+        "github.com/wcyws/xui/internal/node/deploy||BundleInspectError|alias|internal/node/deploy/inspect_bundle.go:53:6",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleInspectDecodeFailed|const|internal/node/deploy/inspect_bundle.go:27:2",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleInspectPathInvalid|const|internal/node/deploy/inspect_bundle.go:22:2",
+        "github.com/wcyws/xui/internal/node/deploy||CodeBundleInspectReadFailed|const|internal/node/deploy/inspect_bundle.go:24:2",
+        "github.com/wcyws/xui/internal/node/deploy||ErrBundleInspectDecodeFailed|var|internal/node/deploy/inspect_bundle.go:45:2",
+        "github.com/wcyws/xui/internal/node/deploy||ErrBundleInspectPathInvalid|var|internal/node/deploy/inspect_bundle.go:33:2",
+        "github.com/wcyws/xui/internal/node/deploy||ErrBundleInspectReadFailed|var|internal/node/deploy/inspect_bundle.go:39:2",
+        "github.com/wcyws/xui/internal/node/deploy||bundleInspectOp|const|internal/node/deploy/inspect_bundle.go:17:2"
+      ],
+      "named_type_kinds": {
+        "alias": 1,
+        "const": 5,
+        "var": 3
+      }
+    },
+    "internal/node/install/agent_install.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||AgentInstaller|struct|internal/node/install/agent_install.go:14:6",
+        "github.com/wcyws/xui/internal/node/install||mode0755|const|internal/node/install/agent_install.go:108:7"
+      ],
+      "named_type_kinds": {
+        "const": 1,
+        "struct": 1
+      }
+    },
+    "internal/node/install/bootstrap.go": {
+      "counts": {
+        "excluded_function_signature_records": 14,
+        "named_type_declarations": 9,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 8,
+        "non_xui_reference_count_on_named_types": 21
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||Bootstrapper|struct|internal/node/install/bootstrap.go:111:6",
+        "github.com/wcyws/xui/internal/node/install||InitNodeConfig|struct|internal/node/install/bootstrap.go:20:6",
+        "github.com/wcyws/xui/internal/node/install||_|var|internal/node/install/bootstrap.go:329:5",
+        "github.com/wcyws/xui/internal/node/install||nodeMetaRepository|interface|internal/node/install/bootstrap.go:56:6",
+        "github.com/wcyws/xui/internal/node/install||nodeStateHandle|interface|internal/node/install/bootstrap.go:49:6",
+        "github.com/wcyws/xui/internal/node/install||sqlStateHandle|struct|internal/node/install/bootstrap.go:66:6",
+        "github.com/wcyws/xui/internal/node/install||stateDBMigrator|signature|internal/node/install/bootstrap.go:62:6",
+        "github.com/wcyws/xui/internal/node/install||stateDBOpener|signature|internal/node/install/bootstrap.go:61:6",
+        "github.com/wcyws/xui/internal/node/install||stateMetaFactory|signature|internal/node/install/bootstrap.go:63:6"
+      ],
+      "named_type_kinds": {
+        "interface": 2,
+        "signature": 3,
+        "struct": 3,
+        "var": 1
+      }
+    },
+    "internal/node/install/directories.go": {
+      "counts": {
+        "excluded_function_signature_records": 2,
+        "named_type_declarations": 1,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||DirectoryCreator|struct|internal/node/install/directories.go:13:6"
+      ],
+      "named_type_kinds": {
+        "struct": 1
+      }
+    },
+    "internal/node/install/environment.go": {
+      "counts": {
+        "excluded_function_signature_records": 7,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 4
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||EnvironmentDetector|struct|internal/node/install/environment.go:21:6",
+        "github.com/wcyws/xui/internal/node/install||lookPathFunc|var|internal/node/install/environment.go:200:5"
+      ],
+      "named_type_kinds": {
+        "struct": 1,
+        "var": 1
+      }
+    },
+    "internal/node/install/errors.go": {
+      "counts": {
+        "excluded_function_signature_records": 13,
+        "named_type_declarations": 13,
+        "named_type_declarations_without_e02_node": 13,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||codeBinaryCopyFailed|const|internal/node/install/errors.go:34:2",
+        "github.com/wcyws/xui/internal/node/install||codeBinaryMissing|const|internal/node/install/errors.go:30:2",
+        "github.com/wcyws/xui/internal/node/install||codeBootstrapFailed|const|internal/node/install/errors.go:56:2",
+        "github.com/wcyws/xui/internal/node/install||codeConfigInvalid|const|internal/node/install/errors.go:60:2",
+        "github.com/wcyws/xui/internal/node/install||codeDaemonReloadFailed|const|internal/node/install/errors.go:51:2",
+        "github.com/wcyws/xui/internal/node/install||codeDirectoryCreateFailed|const|internal/node/install/errors.go:26:2",
+        "github.com/wcyws/xui/internal/node/install||codeEnvironmentUnavailable|const|internal/node/install/errors.go:21:2",
+        "github.com/wcyws/xui/internal/node/install||codeIdentityConflict|const|internal/node/install/errors.go:68:2",
+        "github.com/wcyws/xui/internal/node/install||codeStateFailed|const|internal/node/install/errors.go:64:2",
+        "github.com/wcyws/xui/internal/node/install||codeUnitRenderFailed|const|internal/node/install/errors.go:43:2",
+        "github.com/wcyws/xui/internal/node/install||codeUnitWriteFailed|const|internal/node/install/errors.go:47:2",
+        "github.com/wcyws/xui/internal/node/install||codeUpgradeFailed|const|internal/node/install/errors.go:73:2",
+        "github.com/wcyws/xui/internal/node/install||codeVersionUnreadable|const|internal/node/install/errors.go:39:2"
+      ],
+      "named_type_kinds": {
+        "const": 13
+      }
+    },
+    "internal/node/install/fakes_test.go": {
+      "counts": {
+        "excluded_function_signature_records": 0,
+        "named_type_declarations": 1,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||testingT|interface|internal/node/install/fakes_test.go:145:6"
+      ],
+      "named_type_kinds": {
+        "interface": 1
+      }
+    },
+    "internal/node/install/fs.go": {
+      "counts": {
+        "excluded_function_signature_records": 12,
+        "named_type_declarations": 3,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 3,
+        "non_xui_reference_count_on_named_types": 29
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||FileInfo|struct|internal/node/install/fs.go:45:6",
+        "github.com/wcyws/xui/internal/node/install||Filesystem|interface|internal/node/install/fs.go:15:6",
+        "github.com/wcyws/xui/internal/node/install||OSFilesystem|struct|internal/node/install/fs.go:52:6"
+      ],
+      "named_type_kinds": {
+        "interface": 1,
+        "struct": 2
+      }
+    },
+    "internal/node/install/layout.go": {
+      "counts": {
+        "excluded_function_signature_records": 6,
+        "named_type_declarations": 4,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 4
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||Layout|struct|internal/node/install/layout.go:51:6",
+        "github.com/wcyws/xui/internal/node/install||dirSpec|struct|internal/node/install/layout.go:18:6",
+        "github.com/wcyws/xui/internal/node/install||layoutSpecs|var|internal/node/install/layout.go:33:5",
+        "github.com/wcyws/xui/internal/node/install||unitDirRel|const|internal/node/install/layout.go:47:7"
+      ],
+      "named_type_kinds": {
+        "const": 1,
+        "struct": 2,
+        "var": 1
+      }
+    },
+    "internal/node/install/runner.go": {
+      "counts": {
+        "excluded_function_signature_records": 7,
+        "named_type_declarations": 7,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 7,
+        "non_xui_reference_count_on_named_types": 14
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||Clock|interface|internal/node/install/runner.go:119:6",
+        "github.com/wcyws/xui/internal/node/install||CommandRunner|interface|internal/node/install/runner.go:13:6",
+        "github.com/wcyws/xui/internal/node/install||ExecRunner|struct|internal/node/install/runner.go:22:6",
+        "github.com/wcyws/xui/internal/node/install||ExecVersionReader|struct|internal/node/install/runner.go:77:6",
+        "github.com/wcyws/xui/internal/node/install||RealClock|struct|internal/node/install/runner.go:124:6",
+        "github.com/wcyws/xui/internal/node/install||VersionReader|interface|internal/node/install/runner.go:72:6",
+        "github.com/wcyws/xui/internal/node/install||execError|struct|internal/node/install/runner.go:48:6"
+      ],
+      "named_type_kinds": {
+        "interface": 3,
+        "struct": 4
+      }
+    },
+    "internal/node/install/templates.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 5,
+        "named_type_declarations_without_e02_node": 3,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 6
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||AgentUnitSpec|struct|internal/node/install/templates.go:29:6",
+        "github.com/wcyws/xui/internal/node/install||DefaultAgentUDSSocket|const|internal/node/install/templates.go:43:7",
+        "github.com/wcyws/xui/internal/node/install||DefaultAgentUser|const|internal/node/install/templates.go:46:7",
+        "github.com/wcyws/xui/internal/node/install||UnitTemplate|struct|internal/node/install/templates.go:21:6",
+        "github.com/wcyws/xui/internal/node/install||agentUnitTemplate|const|internal/node/install/templates.go:76:7"
+      ],
+      "named_type_kinds": {
+        "const": 3,
+        "struct": 2
+      }
+    },
+    "internal/node/install/types.go": {
+      "counts": {
+        "excluded_function_signature_records": 0,
+        "named_type_declarations": 6,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 6,
+        "non_xui_reference_count_on_named_types": 30
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||EnvironmentReport|struct|internal/node/install/types.go:14:6",
+        "github.com/wcyws/xui/internal/node/install||InitResult|struct|internal/node/install/types.go:92:6",
+        "github.com/wcyws/xui/internal/node/install||InstallResult|struct|internal/node/install/types.go:73:6",
+        "github.com/wcyws/xui/internal/node/install||LayoutReport|struct|internal/node/install/types.go:57:6",
+        "github.com/wcyws/xui/internal/node/install||SystemdInfo|struct|internal/node/install/types.go:44:6",
+        "github.com/wcyws/xui/internal/node/install||UpgradeResult|struct|internal/node/install/types.go:112:6"
+      ],
+      "named_type_kinds": {
+        "struct": 6
+      }
+    },
+    "internal/node/install/units.go": {
+      "counts": {
+        "excluded_function_signature_records": 4,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 3
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||UnitInstaller|struct|internal/node/install/units.go:11:6",
+        "github.com/wcyws/xui/internal/node/install||simpleErr|struct|internal/node/install/units.go:76:6"
+      ],
+      "named_type_kinds": {
+        "struct": 2
+      }
+    },
+    "internal/node/install/upgrade.go": {
+      "counts": {
+        "excluded_function_signature_records": 2,
+        "named_type_declarations": 1,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/install||Upgrader|struct|internal/node/install/upgrade.go:14:6"
+      ],
+      "named_type_kinds": {
+        "struct": 1
+      }
+    },
+    "internal/node/state/core/meta.go": {
+      "counts": {
+        "excluded_function_signature_records": 9,
+        "named_type_declarations": 10,
+        "named_type_declarations_without_e02_node": 9,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 1
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/state/core||MetaRepository|struct|internal/node/state/core/meta.go:31:6",
+        "github.com/wcyws/xui/internal/node/state/core||NodeIDMetaKey|const|internal/node/state/core/meta.go:16:2",
+        "github.com/wcyws/xui/internal/node/state/core||metaGetEvent|const|internal/node/state/core/meta.go:18:2",
+        "github.com/wcyws/xui/internal/node/state/core||metaGetFailedCode|const|internal/node/state/core/meta.go:25:2",
+        "github.com/wcyws/xui/internal/node/state/core||metaGetOp|const|internal/node/state/core/meta.go:19:2",
+        "github.com/wcyws/xui/internal/node/state/core||metaInvalidCode|const|internal/node/state/core/meta.go:23:2",
+        "github.com/wcyws/xui/internal/node/state/core||metaSetEvent|const|internal/node/state/core/meta.go:20:2",
+        "github.com/wcyws/xui/internal/node/state/core||metaSetFailedCode|const|internal/node/state/core/meta.go:26:2",
+        "github.com/wcyws/xui/internal/node/state/core||metaSetOp|const|internal/node/state/core/meta.go:21:2",
+        "github.com/wcyws/xui/internal/node/state/core||metaUnavailableCode|const|internal/node/state/core/meta.go:24:2"
+      ],
+      "named_type_kinds": {
+        "const": 9,
+        "struct": 1
+      }
+    },
+    "internal/node/state/core/migrate.go": {
+      "counts": {
+        "excluded_function_signature_records": 10,
+        "named_type_declarations": 8,
+        "named_type_declarations_without_e02_node": 5,
+        "named_type_neighborhoods_attached": 3,
+        "non_xui_reference_count_on_named_types": 6
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/state/core||AppliedMigration|struct|internal/node/state/core/migrate.go:33:6",
+        "github.com/wcyws/xui/internal/node/state/core||CodeDBMigrationUnavailable|const|internal/node/state/core/migrate.go:28:2",
+        "github.com/wcyws/xui/internal/node/state/core||CodeMigrationConflict|const|internal/node/state/core/migrate.go:20:2",
+        "github.com/wcyws/xui/internal/node/state/core||CodeMigrationFailed|const|internal/node/state/core/migrate.go:23:2",
+        "github.com/wcyws/xui/internal/node/state/core||CodeMigrationInvalid|const|internal/node/state/core/migrate.go:17:2",
+        "github.com/wcyws/xui/internal/node/state/core||CodeMigrationMetadata|const|internal/node/state/core/migrate.go:26:2",
+        "github.com/wcyws/xui/internal/node/state/core||MigrationError|struct|internal/node/state/core/migrate.go:48:6",
+        "github.com/wcyws/xui/internal/node/state/core||MigrationReport|struct|internal/node/state/core/migrate.go:41:6"
+      ],
+      "named_type_kinds": {
+        "const": 5,
+        "struct": 3
+      }
+    },
+    "internal/node/state/core/state.go": {
+      "counts": {
+        "excluded_function_signature_records": 3,
+        "named_type_declarations": 4,
+        "named_type_declarations_without_e02_node": 4,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/state/core||CodeDBOpenFailed|const|internal/node/state/core/state.go:25:2",
+        "github.com/wcyws/xui/internal/node/state/core||EventNodeDBOpen|const|internal/node/state/core/state.go:21:2",
+        "github.com/wcyws/xui/internal/node/state/core||stateDBBusyTimeoutMS|const|internal/node/state/core/state.go:28:2",
+        "github.com/wcyws/xui/internal/node/state/core||stateDBBusyTimeout|const|internal/node/state/core/state.go:27:2"
+      ],
+      "named_type_kinds": {
+        "const": 4
+      }
+    },
+    "internal/node/xray/test_config.go": {
+      "counts": {
+        "excluded_function_signature_records": 4,
+        "named_type_declarations": 5,
+        "named_type_declarations_without_e02_node": 3,
+        "named_type_neighborhoods_attached": 2,
+        "non_xui_reference_count_on_named_types": 8
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/node/xray||ErrBinaryNotFound|var|internal/node/xray/test_config.go:16:2",
+        "github.com/wcyws/xui/internal/node/xray||ErrConfigInvalid|var|internal/node/xray/test_config.go:25:2",
+        "github.com/wcyws/xui/internal/node/xray||ErrConfigTestFailed|var|internal/node/xray/test_config.go:20:2",
+        "github.com/wcyws/xui/internal/node/xray||TestConfigError|struct|internal/node/xray/test_config.go:44:6",
+        "github.com/wcyws/xui/internal/node/xray||TestResult|struct|internal/node/xray/test_config.go:32:6"
+      ],
+      "named_type_kinds": {
+        "struct": 2,
+        "var": 3
+      }
+    },
+    "internal/xraymodel/ir/errors.go": {
+      "counts": {
+        "excluded_function_signature_records": 0,
+        "named_type_declarations": 6,
+        "named_type_declarations_without_e02_node": 6,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/xraymodel/ir||CodeValidationGraph|const|internal/xraymodel/ir/errors.go:31:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||CodeValidationNormalize|const|internal/xraymodel/ir/errors.go:36:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||CodeValidationRefMissing|const|internal/xraymodel/ir/errors.go:24:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ErrValidationGraph|var|internal/xraymodel/ir/errors.go:48:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ErrValidationNormalize|var|internal/xraymodel/ir/errors.go:52:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ErrValidationRefMissing|var|internal/xraymodel/ir/errors.go:45:2"
+      ],
+      "named_type_kinds": {
+        "const": 3,
+        "var": 3
+      }
+    },
+    "internal/xraymodel/ir/fingerprint.go": {
+      "counts": {
+        "excluded_function_signature_records": 19,
+        "named_type_declarations": 3,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 3,
+        "non_xui_reference_count_on_named_types": 4
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/xraymodel/ir||canonicalWriter|struct|internal/xraymodel/ir/fingerprint.go:174:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||encodeBuf|struct|internal/xraymodel/ir/fingerprint.go:345:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||hashWriter|interface|internal/xraymodel/ir/fingerprint.go:179:6"
+      ],
+      "named_type_kinds": {
+        "interface": 1,
+        "struct": 2
+      }
+    },
+    "internal/xraymodel/ir/types.go": {
+      "counts": {
+        "excluded_function_signature_records": 0,
+        "named_type_declarations": 28,
+        "named_type_declarations_without_e02_node": 10,
+        "named_type_neighborhoods_attached": 18,
+        "non_xui_reference_count_on_named_types": 48
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/xraymodel/ir||ClientRef|struct|internal/xraymodel/ir/types.go:57:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||GlobalClient|struct|internal/xraymodel/ir/types.go:76:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||InboundConfig|struct|internal/xraymodel/ir/types.go:103:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||NodeDraft|struct|internal/xraymodel/ir/types.go:165:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||NodeIR|struct|internal/xraymodel/ir/types.go:250:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||NormalizedDraft|struct|internal/xraymodel/ir/types.go:179:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||OutboundConfig|struct|internal/xraymodel/ir/types.go:141:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ProfileRef|struct|internal/xraymodel/ir/types.go:67:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||Profile|struct|internal/xraymodel/ir/types.go:91:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ProtocolBlackhole|const|internal/xraymodel/ir/types.go:45:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ProtocolFreedom|const|internal/xraymodel/ir/types.go:43:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ProtocolHTTP|const|internal/xraymodel/ir/types.go:51:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ProtocolHysteria2|const|internal/xraymodel/ir/types.go:41:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ProtocolKind|basic|internal/xraymodel/ir/types.go:35:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ProtocolSocks|const|internal/xraymodel/ir/types.go:49:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ProtocolVLESS|const|internal/xraymodel/ir/types.go:39:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ProtocolWireGuard|const|internal/xraymodel/ir/types.go:47:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ResolvedIR|struct|internal/xraymodel/ir/types.go:235:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ResolvedInbound|struct|internal/xraymodel/ir/types.go:209:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ResolvedOutbound|struct|internal/xraymodel/ir/types.go:226:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||SchemaVersionV1|const|internal/xraymodel/ir/types.go:30:7",
+        "github.com/wcyws/xui/internal/xraymodel/ir||SeverityError|const|internal/xraymodel/ir/types.go:266:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||SeverityWarning|const|internal/xraymodel/ir/types.go:268:2",
+        "github.com/wcyws/xui/internal/xraymodel/ir||Severity|basic|internal/xraymodel/ir/types.go:262:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||ValidationReport|struct|internal/xraymodel/ir/types.go:295:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||Validation|struct|internal/xraymodel/ir/types.go:275:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||Warning|struct|internal/xraymodel/ir/types.go:194:6",
+        "github.com/wcyws/xui/internal/xraymodel/ir||resolveInput|struct|internal/xraymodel/ir/types.go:305:6"
+      ],
+      "named_type_kinds": {
+        "basic": 2,
+        "const": 10,
+        "struct": 16
+      }
+    },
+    "internal/xraymodel/ir/util.go": {
+      "counts": {
+        "excluded_function_signature_records": 7,
+        "named_type_declarations": 1,
+        "named_type_declarations_without_e02_node": 0,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 1
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/xraymodel/ir||fmtStringer|interface|internal/xraymodel/ir/util.go:141:6"
+      ],
+      "named_type_kinds": {
+        "interface": 1
+      }
+    },
+    "internal/xraymodel/security/reality_short_id.go": {
+      "counts": {
+        "excluded_function_signature_records": 2,
+        "named_type_declarations": 1,
+        "named_type_declarations_without_e02_node": 1,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/xraymodel/security||realityShortIDBytes|const|internal/xraymodel/security/reality_short_id.go:9:7"
+      ],
+      "named_type_kinds": {
+        "const": 1
+      }
+    },
+    "internal/xraymodel/transport/transport.go": {
+      "counts": {
+        "excluded_function_signature_records": 1,
+        "named_type_declarations": 13,
+        "named_type_declarations_without_e02_node": 6,
+        "named_type_neighborhoods_attached": 7,
+        "non_xui_reference_count_on_named_types": 4
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/xraymodel/transport||Config|struct|internal/xraymodel/transport/transport.go:40:6",
+        "github.com/wcyws/xui/internal/xraymodel/transport||ErrUnsupportedKind|var|internal/xraymodel/transport/transport.go:17:5",
+        "github.com/wcyws/xui/internal/xraymodel/transport||GRPCSettings|struct|internal/xraymodel/transport/transport.go:31:6",
+        "github.com/wcyws/xui/internal/xraymodel/transport||HysteriaSettings|struct|internal/xraymodel/transport/transport.go:34:6",
+        "github.com/wcyws/xui/internal/xraymodel/transport||KindGRPC|const|internal/xraymodel/transport/transport.go:12:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||KindHysteria|const|internal/xraymodel/transport/transport.go:13:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||KindRaw|const|internal/xraymodel/transport/transport.go:9:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||KindWS|const|internal/xraymodel/transport/transport.go:11:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||KindXHTTP|const|internal/xraymodel/transport/transport.go:10:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||Kind|basic|internal/xraymodel/transport/transport.go:6:6",
+        "github.com/wcyws/xui/internal/xraymodel/transport||RawSettings|struct|internal/xraymodel/transport/transport.go:20:6",
+        "github.com/wcyws/xui/internal/xraymodel/transport||WSSettings|struct|internal/xraymodel/transport/transport.go:28:6",
+        "github.com/wcyws/xui/internal/xraymodel/transport||XHTTPSettings|struct|internal/xraymodel/transport/transport.go:23:6"
+      ],
+      "named_type_kinds": {
+        "basic": 1,
+        "const": 5,
+        "struct": 6,
+        "var": 1
+      }
+    },
+    "internal/xraymodel/transport/validation.go": {
+      "counts": {
+        "excluded_function_signature_records": 5,
+        "named_type_declarations": 11,
+        "named_type_declarations_without_e02_node": 8,
+        "named_type_neighborhoods_attached": 3,
+        "non_xui_reference_count_on_named_types": 5
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/internal/xraymodel/transport||CodeInvalidHysteriaUDPIdleTimeout|const|internal/xraymodel/transport/validation.go:21:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||CodeKindMismatch|const|internal/xraymodel/transport/validation.go:7:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||CodeMissingSettings|const|internal/xraymodel/transport/validation.go:11:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||CodeMultipleSettings|const|internal/xraymodel/transport/validation.go:13:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||CodeUnsupportedHysteriaVersion|const|internal/xraymodel/transport/validation.go:19:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||CodeUnsupportedKind|const|internal/xraymodel/transport/validation.go:9:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||CodeUnsupportedXHTTPMode|const|internal/xraymodel/transport/validation.go:17:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||CodeWrongSettingsArm|const|internal/xraymodel/transport/validation.go:15:2",
+        "github.com/wcyws/xui/internal/xraymodel/transport||ValidationReport|struct|internal/xraymodel/transport/validation.go:31:6",
+        "github.com/wcyws/xui/internal/xraymodel/transport||Validation|struct|internal/xraymodel/transport/validation.go:25:6",
+        "github.com/wcyws/xui/internal/xraymodel/transport||settingsArm|struct|internal/xraymodel/transport/validation.go:121:6"
+      ],
+      "named_type_kinds": {
+        "const": 8,
+        "struct": 3
+      }
+    },
+    "migrations/controller/core/metadata.go": {
+      "counts": {
+        "excluded_function_signature_records": 0,
+        "named_type_declarations": 2,
+        "named_type_declarations_without_e02_node": 2,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/migrations/controller/core||CreateSchemaMigrationsSQL|const|migrations/controller/core/metadata.go:9:7",
+        "github.com/wcyws/xui/migrations/controller/core||SchemaMigrationsTable|const|migrations/controller/core/metadata.go:5:7"
+      ],
+      "named_type_kinds": {
+        "const": 2
+      }
+    },
+    "migrations/controller/credentials/migrations.go": {
+      "counts": {
+        "excluded_function_signature_records": 1,
+        "named_type_declarations": 3,
+        "named_type_declarations_without_e02_node": 3,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/migrations/controller/credentials||CreateSSHCredentialsSQL|const|migrations/controller/credentials/migrations.go:24:7",
+        "github.com/wcyws/xui/migrations/controller/credentials||SSHCredentialsMigrationName|const|migrations/controller/credentials/migrations.go:18:2",
+        "github.com/wcyws/xui/migrations/controller/credentials||SSHCredentialsMigrationVersion|const|migrations/controller/credentials/migrations.go:15:2"
+      ],
+      "named_type_kinds": {
+        "const": 3
+      }
+    },
+    "migrations/controller/nodes/migrations.go": {
+      "counts": {
+        "excluded_function_signature_records": 1,
+        "named_type_declarations": 3,
+        "named_type_declarations_without_e02_node": 3,
+        "named_type_neighborhoods_attached": 0,
+        "non_xui_reference_count_on_named_types": 0
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/migrations/controller/nodes||CreateNodesSQL|const|migrations/controller/nodes/migrations.go:24:7",
+        "github.com/wcyws/xui/migrations/controller/nodes||NodesMigrationName|const|migrations/controller/nodes/migrations.go:18:2",
+        "github.com/wcyws/xui/migrations/controller/nodes||NodesMigrationVersion|const|migrations/controller/nodes/migrations.go:15:2"
+      ],
+      "named_type_kinds": {
+        "const": 3
+      }
+    },
+    "migrations/node/core/metadata.go": {
+      "counts": {
+        "excluded_function_signature_records": 1,
+        "named_type_declarations": 6,
+        "named_type_declarations_without_e02_node": 5,
+        "named_type_neighborhoods_attached": 1,
+        "non_xui_reference_count_on_named_types": 4
+      },
+      "named_type_declaration_keys": [
+        "github.com/wcyws/xui/migrations/node/core||CreateNodeMetaMigrationName|const|migrations/node/core/metadata.go:14:2",
+        "github.com/wcyws/xui/migrations/node/core||CreateNodeMetaSQL|const|migrations/node/core/metadata.go:27:7",
+        "github.com/wcyws/xui/migrations/node/core||CreateSchemaMigrationsSQL|const|migrations/node/core/metadata.go:18:7",
+        "github.com/wcyws/xui/migrations/node/core||Migration|struct|migrations/node/core/metadata.go:36:6",
+        "github.com/wcyws/xui/migrations/node/core||NodeMetaTable|const|migrations/node/core/metadata.go:12:2",
+        "github.com/wcyws/xui/migrations/node/core||SchemaMigrationsTable|const|migrations/node/core/metadata.go:10:2"
+      ],
+      "named_type_kinds": {
+        "const": 5,
+        "struct": 1
+      }
+    }
+  },
+  "runtime": "python3 stdlib only (pure join; no Go compilation)",
+  "scope_note": "navigation lookup only: which frozen repository path-history record each Go named-type declaration joins by exact declaration path, retaining the J02 dependency roles/sites verbatim and the J05 path history verbatim; no layering, ownership, risk or change-impact inference is drawn",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "source_base_commit_role": "read-only source base for ZSB-K05 source checks (issue #582 frozen contract); both frozen inputs declare it as their producer source base",
+  "task_id": "ZSB-K05"
+}
