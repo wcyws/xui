@@ -46,11 +46,13 @@
   policy/schema，不能据此声称 Node policy apply 或用户可达能力完成。
 - **N02-F01 SHARED CONTRACT FROZEN / IMPLEMENTATION PENDING（2026-08-16）**：临时正式 Reviewer
   Session `01a009be-6d96-7e20-b3c3-0e8f21bfd3a7` 在 fresh
-  `origin/main=c047c14ac5547536698889aabce92362e304a0f8` 上解决 source planning 与 merged runtime
+  `origin/main=c047c14ac5547536698889aabce92362e304a0f8` 上发起裁决，并在 Supervisor P1 后将修正版
+  rebase到 `origin/main=03d17058bddadd59b2f2b63fb3a72e03525ab87c`，解决 source planning 与 merged runtime
   contract 的 socket-path/ownership冲突。canonical 默认 path 为 `/run/xui/agent.sock`；
-  `ListenUnixSocket(path)` 接收 caller 已解析的 exact non-empty pathname，只可清理 identity 未变化且
-  bounded probe明确证明 inactive的 Unix socket，返回 listener只拥有本次 bind 的 socket并在 Close时
-  不删除 replacement。active implementation/integration owner为 PM01；PM00仅保留 immutable source/
+  `ListenUnixSocket(path)` 接收 caller 已解析的 exact non-empty pathname，并以 stable adjacent
+  `path + ".lock"`、safe `0600` regular entry和non-blocking exclusive flock串行化socket inspect/cleanup/
+  bind及整个listener lifetime到Close cleanup；竞争compliant Agent立即失败，不等待。lock file正常不删除，
+  process death由kernel释放flock，后续Agent可安全处理stale socket。active implementation/integration owner为 PM01；PM00仅保留 immutable source/
   legacy provenance。Issue #605 与
   `REVIEW_2026-08-16_N02_F01_LISTEN_UNIX_SOCKET.md` 是 exact docs-only合同；N02-F01、N01-F01、
   command protocol/router和用户可达 IPC flow均未实现，不得计入 Function完成数。
@@ -380,9 +382,9 @@
    冻结 concrete NodeSnapshot schema。禁止 fake/no-op provider/schema/policy invention或用户可访问
    完成声明。未来 `cmd/xpanel-controller` 仍须闭合 config、Controller DB/migrations、real codec/
    repository/five services、built `web/dist` SPA handler、BuildRouter、HTTP server/lifecycle/error logging；
-   N02-F01 的 shared-contract blocker 已由 Issue #605 / Reviewer canonical decision解除；若 Supervisor
+   N02-F01 的 shared-contract blocker以Issue #605 / Reviewer cooperative-lock canonical decision为准；terminal 0/0后若Supervisor
    选择该 leaf，必须创建 fresh PM01 Session，由 PM01再创建一个 N02-F01 Worker，只实现 listener、
-   focused tests与 N01-F01 caller-facing seam。不得把 docs-only裁决记作实现，不得顺手扩 N01 Agent、
+   adjacent lifetime lock、focused/subprocess tests与N01-F01 caller-contract test seam，不编辑N01实现。不得把docs-only裁决记作实现，不得顺手扩N01 Agent、
    N02 command protocol/handler registry、schema/policy或用户可达 IPC完成声明。
 3. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 4. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
