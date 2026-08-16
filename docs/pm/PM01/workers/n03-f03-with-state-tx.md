@@ -18,8 +18,8 @@
 
 完成证明：focused tests 覆盖 success/atomic visibility、callback failure rollback 与 `errors.Is`/`errors.As`、可复现 SQLite commit failure 与 no partial write、commit error 不含 synthetic `sql.ErrTxDone`、caller-owned DB 可继续使用；另行运行 `gofmt`、`git diff --check` 和允许路径审计。不得运行 full suite、coverage/security、Reference 调研，或实现 migration/schema/policy/其他 Function。
 
-Git：Worker task/session `01a00915-6820-75e1-aadb-5dbcd852a42d`；branch `codex/pm01-n03-f03-with-state-tx`；PM tracking issue `#21`；Function Issue `#595`；PR `#596`（OPEN、非 Draft、未合并）；code head `4aab7a8a101d9146f5919f3ea7e5431bcd82ec81` 已由 PM01 fixed-head review 接受（Standards 0 / Spec 0），Ready for Supervisor terminal independent re-gate。
+Git：Worker task/session `01a00915-6820-75e1-aadb-5dbcd852a42d`；PM tracking issue `#21` 保持 OPEN；Function Issue `#595` 已 CLOSED completed；PR `#596` 已于 2026-08-16T07:23:09Z MERGED，merge commit `84b9e6f013fbbca5b371f21272b3258927c725da`。accepted code head `4aab7a8a101d9146f5919f3ea7e5431bcd82ec81`；final head `b0c560cb722ed2cff922c140025fab077fc87e2b`。
 
-当前证据（code head `4aab7a8a101d9146f5919f3ea7e5431bcd82ec81`）：PM fresh verification 的 `go test ./internal/node/state/core -run '^TestWithStateTx_' -count=1` 通过 6 tests；`gofmt -l internal/node/state/core/tx.go internal/node/state/core/tx_test.go` 无输出，`git diff --check` / 4-path allowlist PASS；未重复运行 panic test，因为单次 focused suite 已包含该测试；PM fixed-head review 为 Standards 0 / Spec 0。
+最终证据：PM fixed-head review 与 Supervisor terminal independent gate 均为 Standards 0 / Spec 0；merged-main `go test ./internal/node/state/core -run '^TestWithStateTx_' -count=1 -v` PASS 6/6。交付包含 success/atomic visibility、callback rollback 与双重 cause、commit failure/no partial write、caller DB reuse，以及 callback panic rollback + 原 panic identity。
 
-Ready handoff：PR #596 交 Supervisor terminal independent re-gate；PM 不 merge/close PR/Issue，也不启动下一个 Function。
+生命周期 closeout：Worker task 已归档；其最后一次 PM 验收为 clean，归档后 exact worktree `/home/capi/.codex/worktrees/1110/xui` 已由 Codex 自动回收；本地 feature branch `codex/pm01-n03-f03-with-state-tx` 在确认 final head 为 merged `origin/main` 祖先后删除。PM docs-only closeout PR #597 为 OPEN Ready、非 Draft、未合并；无剩余 Worker/branch/worktree，PM 不启动下一 Function。
