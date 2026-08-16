@@ -1508,6 +1508,35 @@ Supervisor 继续独占 Zcode 生命周期与 mailbox 写操作，并负责把 a
 给用户的直白说明：现在授权已经完成，用户无需再操作；产品 Codex 以后遇到相关问题可以主动查已经
 验收的 Zcode 成果，但不能照搬、不能等它、不能碰正在运行的 Zcode。真正采用时仍走正常产品开发流程。
 
+## 2026-08-16 产品 Supervisor 完成 N03-F03 与生命周期收口
+
+用户要求新产品 Supervisor 在 GREEN fresh/live gate 后继续实际执行，不只给计划。产品线按唯一入口、
+Supervisor route 和 `xui-multi-agent-delivery` 规则完成 PM01 `N03-F03 WithStateTx(db, fn)` 单链交付：
+Reviewer/PM 必须是独立正式 task，Worker 只能由所属 PM 创建和管理，Supervisor 不越过 PM 联系、检查、
+重启、替换或验收 Worker；测试只运行证明当前 Function 的最小集合。
+
+PM01 创建唯一 Worker 后，产品 PR #596 在多轮 fixed-head 审查中修复了 error event 断言、rollback 双
+cause、无用参数与 callback panic 未回滚等具体 finding。accepted code head 为
+`4aab7a8a101d9146f5919f3ea7e5431bcd82ec81`，final head 为
+`b0c560cb722ed2cff922c140025fab077fc87e2b`；Supervisor terminal Standards/Spec 为 0/0，focused
+6-test suite、rollback-failure ×20、panic rollback/re-panic identity ×20、gofmt、diff-check 和四路径
+allowlist 均 PASS。PR #596 以 merge commit `84b9e6f013fbbca5b371f21272b3258927c725da` 合入，
+Issue #595 CLOSED；merged-main focused 6/6 fresh PASS。
+
+PM01 随后完成 docs-only closeout。Supervisor 发现并退回两处把 Ready PR #597 误写为 Draft 的事实
+漂移；修正后的 fixed head `f0696f2ab25a2aa8a4f9ff8aaea276e28e05206a` 通过 Standards/Spec 0/0、
+两路径 allowlist 与 diff-check，并以 merge commit `0d988e615528ef0d170a1899b7f8571f967a1a3e` 合入。
+Worker 与 PM01 task 均已归档，所属 worktrees 和产品/closeout branches 均在 clean/ancestor 核验后回收；
+当前产品正式链只有本 Supervisor active。
+
+同轮接收用户已通过 PR #600 / main commit `6db431b7ae13613d41fb220baf8f96094f9a9b3d` 固化的长期
+只读桥接授权。今后产品 Supervisor/Reviewer/PM 在具体问题相关时可以主动只读使用 accepted
+`zcode/docs-mirror` 中已由 Zcode Supervisor fixed-head 验收的 artifact/tool/receipt 及对应 closed
+Issue/merged PR；读取前核对 accepted mailbox、frozen source/base 与当前代码漂移。仍禁止读取或管理
+live Zcode 队列、Reserve、Session/worktree、未验收 branch/head，禁止写 mailbox、替 Zcode
+review/merge/close、等待 Zcode 或让 sidecar gating 产品主线；真正进入 main/docs/测试/UI/runtime 仍须
+正式 PM/Function 任务。该授权不改变 Supervisor 不越过 PM 管 Worker 的规则。
+
 ## 2026-08-16 用户要求充分利用近乎无限、高并发但低可靠的 Zcode
 
 用户要求在此前方案上继续完善并形成最终方案，重新核对用户需求和项目核心。用户明确补充 Zcode 的

@@ -12,14 +12,17 @@ receipt 和对应 closed Issue/merged PR；读取前核对 frozen source/base �
 Supervisor 继续独占 mailbox 写入和生命周期，不介入产品 Role 链。
 
 **当前产品链（2026-08-16）**：fresh/live gate GREEN；`gpt-5.6-sol / medium`、当前用户 `capi` 自有
-HOME/CODEX_HOME/GitHub、danger-full-access、approval never、cwd `/work/xui` 均已核验。fresh fetch 后
-`HEAD == main == origin/main == 8aaeae80368f6cb4d6f980f98bca442d6541e33f` 且 clean；C01-F09 focused
-Delete test fresh PASS。旧产品 Role terminal/lifecycle 与 #413/#407/#421/#424 exact facts已复核。
-有界 dependency review 选择唯一 PM01 `N03-F03 WithStateTx(fn)`，无冲突所以不创建 Reviewer；正式
-PM01 Session `01a00913-3594-73e3-9061-4c46cff2608d` startup acceptance GREEN，worktree
-`/home/capi/.codex/worktrees/7e77/xui`、baseline `8aaeae8...` clean；PM 先纠正已 MERGED PR #70 的陈旧
-lifecycle 状态并冻结 Worker note，之后最多创建一个 Worker。N03-F03 只提供 Node state caller-owned
-DB 的短事务 seam，禁止扩张 N08-F04 policy/schema、migration 或 PM08 owned paths。
+HOME/CODEX_HOME/GitHub、danger-full-access、approval never、cwd `/work/xui` 均已核验。N03-F03
+`WithStateTx(db, fn)` 产品 PR #596 已以 merge commit
+`84b9e6f013fbbca5b371f21272b3258927c725da` 合入，Issue #595 CLOSED；Supervisor terminal
+Standards/Spec `0/0`，merged-main focused tests fresh PASS 6/6，rollback-failure 与 panic rollback/re-panic
+各自 ×20 PASS。PM01 docs-only closeout PR #597 已以 merge commit
+`0d988e615528ef0d170a1899b7f8571f967a1a3e` 合入。PM01 Session
+`01a00913-3594-73e3-9061-4c46cff2608d` 与 Worker
+`01a00915-6820-75e1-aadb-5dbcd852a42d` 均已归档，worktrees 与产品/closeout branches 已安全回收。
+当前正式产品链只有 Supervisor `01a0090d-a73a-71e0-9ac8-db428e351c65` active，无 Active Reviewer、PM
+或 Worker。下一步重新做有界 live dependency review；N03-F03 只提供 caller-owned Node state DB 短事务
+seam，禁止扩张或声称 N08-F04 policy/schema、Node apply 或用户可达能力完成。
 
 **当前 Zcode 快照（2026-08-16）**：Batch K #577 的 #578–#584 已由 Supervisor 对 fixed heads
 独立重跑 allowlist、pins、source checks、negative gates、independent verification 和双重 deterministic
@@ -103,9 +106,12 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 不设置 checkout/Worker/启动硬 gate。Reference 研究只需记录问题、Function IDs、commit、文件、采用/拒绝内容和许可证影响。
 
-## 当前真实状态
+## 历史状态记录（非当前调度指令）
 
-实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
+当前事实只认本文件顶部“当前职责分线/当前产品链/Zcode 消费方式”与
+[`../core/STATUS.md`](../core/STATUS.md) 顶部、`## 下一步`。以下内容仅保留历史审计，不得作为当前
+Role、队列、handoff freeze、候选或“忽略 Zcode”指令。Repository Intake、Wave 1 首批基础能力和若干
+Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
 **2026-08-13 NEW SUPERVISOR LIVE GATE**：当前正式 Supervisor Session
 `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` 已完成 fresh/live gate并判定 GREEN；当前用户、HOME、
@@ -149,7 +155,9 @@ PM06/Worker Sessions 均已归档，worktrees 与 branches 已安全回收。当
 `main == origin/main == c3b64c131016033eb8239ce69698cdf32cfc066a`，本 Codex 正式链只有 Supervisor
 active，无 Active Reviewer、PM 或 Worker。`C00-F05`、cmd/process、HTTP server、polling 与
 C14-F04..F08 renderer 仍未完成，不能声称用户可达 REST 或最终 Xray JSON；下一步先有界复核当前
-依赖图，选择一条不依赖现有产品裁决缺口的最小主线。当前继续完全不管 Zcode。
+依赖图，选择一条不依赖现有产品裁决缺口的最小主线。该段是 2026-08-13 历史快照，当时产品线继续
+完全不管 Zcode；现行 accepted-mailbox 窄只读例外以本文件顶部“Zcode 消费方式”为准，live Zcode
+仍不得触碰或成为 gate。
 
 截至 2026-08-13，Codex 的 C05-F03 产品 PR #294 与 PM03 closeout PR #295 已合入
 `main`（最新 closeout merge `bd63492bff9fed88463a941d4a8b941822988318`），merged-main
