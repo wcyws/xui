@@ -85,19 +85,13 @@ independent tasks without needing to know who accepts it.
   stop applies, use the terminal takeover marker defined in `WORKING_RULES.md`, stop
   modifying the task and leave the original Issue/PR/branch, exact head, actual round
   findings, final failing evidence and unresolved problem at the external acceptance
-  interface for takeover. The recovery-integrity exception may use `head=none` only
-  with the complete residue snapshot defined in `WORKING_RULES.md`; the external Role
-  must first preserve it as a reproducible commit in the original task worktree.
+  interface for takeover. External handoff always requires a committed exact head.
 - An invalid, drifted or oversized frozen package is never repaired by Zcode.
-  With no candidate head or dirty task residue, keep it at
+  With neither a candidate head nor dirty task residue, keep it at
   `zcode-review/state=blocked` and wait for the external task freezer to revise the
-  contract/hash/base and republish it. Resume only
-  through the residue snapshot and ownership-transfer path in `WORKING_RULES.md`.
-  Verified same-task residue may be adopted in the original worktree by a fresh
-  Builder; residue with unknown integrity or ownership becomes a terminal takeover
-  package instead of remaining blocked forever. Nothing is deleted or reset. A
-  contract invalidating an existing candidate head or dirty task residue is a terminal
-  takeover. No transition-control script is required.
+  contract/hash/base and republish it. Handle interrupted residue only through
+  `WORKING_RULES.md`; unverifiable residue stays blocked and is never deleted, reset or
+  presented as an external handoff. No transition-control script is required.
 
 ## Natural-language coordination
 

@@ -93,14 +93,12 @@ subagent：
 
 首次实现不计入返修轮数。frozen Issue 可设置更低预算，但最多进行五轮 fresh repair Builder；每轮由
 一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验。Issue 状态和 TASK_LOCK
-持续记录 `repair_round=used/budget`。已有 candidate head 或 dirty task residue 后合同失效、风险升级或
-明显重复 root finding 可以提前停止。配置
+持续记录 `repair_round=used/budget`。已有 candidate head 后合同失效、风险升级或明显重复 root finding
+可以提前停止。配置
 预算耗尽或提前熔断时，写入终止接管标记：`zcode-repair-budget-exhausted`、
-`zcode-contract-invalid-after-start`、`risk-escalated`、`repeated-root-finding` 或
-`zcode-recovery-integrity-unknown`，停止修改，并在外部验收接口留下
+`zcode-contract-invalid-after-start`、`risk-escalated` 或 `repeated-root-finding`，停止修改，并在外部验收接口留下
 原 Issue/PR/branch、exact head、实际历轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管；
-不得无限补丁。通常接管包必须有 exact head；`zcode-recovery-integrity-unknown` 是唯一 `head=none`
-例外，必须改用下文 residue snapshot，并由外部 Role 先在原 task worktree形成 preservation commit。
+不得无限补丁。外部接管必须有 committed exact head。
 
 ## 并发准入
 
@@ -141,12 +139,11 @@ zcode-ready
 `blocked` 且 blocker 未解除则记录并跳过。任何在 claim 后出现的 blocker 都必须从
 `zcode-claimed` 转为 `zcode-review + state=blocked`，避免下次批次丢失。
 
-frozen package 字段缺失、base 漂移、任务过大或仍需产品判断时，Zcode 不得修改合同。尚无 candidate
-commit/head 或 dirty task residue 时，用自然语言说明具体 blocker，保持
-`zcode-review/state=blocked/blocked_by=frozen-package-invalid/head=none`，等待任务冻结方修订合同、更新
-hash/base 后重新发布。这不消耗返修轮数，也不触发 Codex 接管。若已有 candidate head 或 dirty task
-residue 且合同失效影响该实现，
-必须使用 `zcode-contract-invalid-after-start` 和完整接管包。不为此编写状态迁移脚本。
+frozen package 字段缺失、base 漂移、任务过大或仍需产品判断时，Zcode 不得修改合同。只有既无
+candidate commit/head、也无 dirty task residue 时，才保持
+`zcode-review/state=blocked/blocked_by=frozen-package-invalid`，等待任务冻结方修订合同、更新 hash/base
+后重新发布。这不消耗返修轮数。已有 committed candidate head 且合同失效影响该实现时，使用
+`zcode-contract-invalid-after-start` 和完整接管包。不为此编写状态迁移脚本。
 
 每次readiness后先查询live `zcode-claimed`：已有draft PR/exact head的转为`check-pending`；已有未解除
 blocker的转为`blocked`；没有提交且没有可恢复 Builder 证据的转为
@@ -155,12 +152,10 @@ residue snapshot：exact branch/worktree、`git status`、dirty diff hash、独�
 原 ownership、allowlist/contract 匹配结果。若残留属于同一任务、仍在 allowlist 内、合同有效且没有并发
 owner，明确写回 ownership 转交后，由 fresh Builder 接管原 worktree，先保全并独立复核残留，再继续
 任务；不得另建冲突 worktree。发现独有 task commit 时先更新 exact candidate head，再进入 check/repair。
-若来源、完整性或 ownership 无法确认，写 `zcode-recovery-integrity-unknown` 和完整 residue 接管包，停放
-外部验收接口。此特例允许 `head=none`，但必须写 frozen base、原 branch/worktree 路径、`git status`、
-dirty diff hash、独有 commits 和可选 PR。外部 owning PM 明确取得原 task worktree ownership 后，派
-fresh Worker 在该 worktree 先保全原样残留为可复现 commit，不夹带语义修复；形成 exact head 后再恢复
-普通流程。原 worktree 不可访问时交接不算完成，只记录 `residue-worktree-unavailable` blocker。不得删除、
-重置或丢弃残留。恢复完再查询`zcode-review`和`zcode-ready`。
+若来源、完整性或 ownership 无法确认，保持
+`zcode-review/state=blocked/blocked_by=zcode-residue-unverified`，记录 residue snapshot，保全现场；不得
+删除、重置、丢弃残留，也不得在没有 committed exact head 时进入外部验收接口。恢复完再查询
+`zcode-review`和`zcode-ready`。
 
 ## Builder brief 最小模板
 
