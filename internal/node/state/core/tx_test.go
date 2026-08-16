@@ -111,7 +111,7 @@ func TestWithStateTx_CallbackFailureRollsBackAndRetainsCauses(t *testing.T) {
 	}
 }
 
-func TestWithStateTx_CommitFailureRollsBackAndDBRemainsUsable(t *testing.T) {
+func TestWithStateTx_CommitFailureLeavesNoPartialWriteAndDBRemainsUsable(t *testing.T) {
 	db, _ := openStateTxTestDB(t)
 	if _, err := db.Exec(`PRAGMA foreign_keys = ON`); err != nil {
 		t.Fatalf("enable foreign keys: %v", err)
@@ -143,6 +143,9 @@ func TestWithStateTx_CommitFailureRollsBackAndDBRemainsUsable(t *testing.T) {
 		return err
 	})
 	assertStateTransactionError(t, err, "commit")
+	if errors.Is(err, sql.ErrTxDone) {
+		t.Fatalf("commit error unexpectedly includes synthetic sql.ErrTxDone: %v", err)
+	}
 	if !strings.Contains(strings.ToLower(err.Error()), "foreign") {
 		t.Fatalf("commit error = %q, want retained foreign-key cause", err)
 	}
@@ -210,15 +213,18 @@ func assertStateTransactionError(t *testing.T, err error, phase string) *derrors
 	if domainErr.Err == nil {
 		t.Fatalf("error cause = nil, want primary cause")
 	}
-	if got := transactionErrorPhase(domainErr); got != phase {
+	if got := transactionErrorContext(domainErr, "event"); got != EventStateTransaction {
+		t.Fatalf("error event = %q, want %q", got, EventStateTransaction)
+	}
+	if got := transactionErrorContext(domainErr, "phase"); got != phase {
 		t.Fatalf("error phase = %q, want %q", got, phase)
 	}
 	return domainErr
 }
 
-func transactionErrorPhase(err *derrors.DomainError) string {
+func transactionErrorContext(err *derrors.DomainError, key string) string {
 	for _, pair := range err.Context {
-		if pair.Key == "phase" {
+		if pair.Key == key {
 			return pair.Value
 		}
 	}

@@ -37,7 +37,7 @@ func WithStateTx(db *sql.DB, fn func(*sql.Tx) error) error {
 		return rollbackStateTransaction(tx, "callback", err)
 	}
 	if err := tx.Commit(); err != nil {
-		return rollbackStateTransaction(tx, "commit", err)
+		return stateTransactionFailure("commit", err)
 	}
 	return nil
 }
