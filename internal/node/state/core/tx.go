@@ -32,6 +32,12 @@ func WithStateTx(db *sql.DB, fn func(*sql.Tx) error) error {
 	if err != nil {
 		return stateTransactionFailure("begin", err)
 	}
+	defer func() {
+		if panicValue := recover(); panicValue != nil {
+			_ = tx.Rollback()
+			panic(panicValue)
+		}
+	}()
 
 	if err := fn(tx); err != nil {
 		return rollbackStateTransaction(tx, err)

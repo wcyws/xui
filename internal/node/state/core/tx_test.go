@@ -139,6 +139,50 @@ func TestWithStateTx_CallbackRollbackFailureRetainsBothCauses(t *testing.T) {
 	}
 }
 
+func TestWithStateTx_PanicRollsBackAndPreservesValue(t *testing.T) {
+	db, _ := openStateTxTestDB(t)
+	createStateTxValuesTable(t, db)
+	panicValue := &stateTxPanic{message: "panic sentinel"}
+
+	var recovered any
+	func() {
+		defer func() { recovered = recover() }()
+		_ = WithStateTx(db, func(tx *sql.Tx) error {
+			if _, err := tx.Exec(
+				`INSERT INTO state_tx_values (key, value) VALUES (?, ?)`,
+				"panic-key",
+				"rolled-back",
+			); err != nil {
+				t.Fatalf("insert before panic: %v", err)
+			}
+			panic(panicValue)
+		})
+	}()
+
+	if recovered != panicValue {
+		t.Fatalf("recovered panic = %v, want original value %v", recovered, panicValue)
+	}
+
+	var count int
+	if err := db.QueryRow(
+		`SELECT COUNT(*) FROM state_tx_values WHERE key = ?`,
+		"panic-key",
+	).Scan(&count); err != nil {
+		t.Fatalf("read rolled-back row: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("rolled-back row count = %d, want 0", count)
+	}
+
+	if _, err := db.Exec(
+		`INSERT INTO state_tx_values (key, value) VALUES (?, ?)`,
+		"after-panic",
+		"usable",
+	); err != nil {
+		t.Fatalf("caller-owned DB after panic: %v", err)
+	}
+}
+
 func TestWithStateTx_CommitFailureLeavesNoPartialWriteAndDBRemainsUsable(t *testing.T) {
 	db, _ := openStateTxTestDB(t)
 	if _, err := db.Exec(`PRAGMA foreign_keys = ON`); err != nil {
@@ -220,6 +264,14 @@ type stateTxCallbackError struct {
 }
 
 func (e *stateTxCallbackError) Error() string {
+	return e.message
+}
+
+type stateTxPanic struct {
+	message string
+}
+
+func (e *stateTxPanic) String() string {
 	return e.message
 }
 
