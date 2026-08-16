@@ -6,10 +6,15 @@ GitHub 仓库：`wcyws/xui`。GitHub 保存开发事实、讨论、代码差异�
 
 Zcode 是独立执行线，不把其 Coordinator/Builder/Checker 冒充本文件的正式 Role。Zcode P 类仍遵守
 一 Function ID（或有理由的不可分离最小组）、一 Issue、一 `zcode/*` branch、一独立 worktree、一 PR，
-PR target 为 `main`；C/E/M 按 frozen Issue target accepted mailbox。所有 Zcode PR 只由当前对话已获
-用户明确 Zcode 管理授权的 Supervisor fixed-head 终验、合并或退回；日常 Supervisor 默认不服务其 live
-队列且不等待。返修继续
-使用原 Issue/PR/branch，新 head 重新完整验收；不得另建“修复版”。
+PR target 为 `main`；C/E/M 按 frozen Issue target accepted mailbox。所有 Zcode PR 只由用户自然语言
+触发的 Supervisor 接口管理流程处理：普通单 PM 任务由 owning/integrating PM 验收、必要返修并合并；
+跨 PM、架构、ownership、阶段收敛或确需独立全局判断时才创建 fresh Reviewer。Supervisor 不亲自终验、
+返修或合并。只有预算内、合同有效、风险未升级、未出现重复 root finding 且没有终止接管标记的 finding
+才继续使用原 Zcode Issue/PR/branch；预算耗尽、合同失效、风险升级、重复 root finding 或已有终止接管
+标记时，PM 在 Issue 记录 Codex ownership并创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR，
+此后不再计入 Zcode 轮次且不得退回 Zcode。不得另建“修复版”。日常 Supervisor 默认不服务 live 队列且不等待。
+终止接管标记的封闭集合以 `ZCODE_COLLABORATION.md` 为准，接管包必须有 committed exact head。中断残留
+按 mirror 执行手册处理；无法确认的未提交残留保持 `zcode-review/state=blocked`，不进入外部验收接口。
 
 ## 层级映射
 
@@ -40,7 +45,7 @@ PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 
 - PR 标题包含 PM 和 Function ID，例如 `[PM05][C10-F01] build VLESS inbound IR`。
 - PR 必须关联 Worker issue，并链接 PM tracking issue。
 - PR 描述写明变更、原因、完成证据、已知限制、临时变通和技术债。
-- PM 负责本领域普通 PR review、返修闭环和 Ready handoff；Supervisor 在独立核验后负责合并与生命周期回收。跨 PM 契约变更同时通知 provider/consumer PM。
+- PM 负责本领域普通 PR review、返修闭环、Ready handoff 和集成；跨 PM、架构、ownership、阶段收敛或确需独立全局判断时由 Supervisor 创建 fresh Reviewer，结论交 integrating PM 执行。Supervisor 只核对短证据和生命周期收口。跨 PM 契约变更同时通知 provider/consumer PM。
 - Reviewer 只处理 ownership、共享架构、Wave 或全局契约冲突，不审批普通 PR。
 - 纯评审只在目标 PR 提交 Review/Comment，不创建分支。Reviewer 只有在确实产生必须合入主线的文档或修复时才创建分支，并必须同时创建对应 PR。
 
@@ -58,9 +63,9 @@ GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任�
 
 Worker 启动未 materialize、prompt conflict、`stopped`、`systemError`，或 bounded wait 后重查发现 Session 非 active 时，PM 必须把该链标为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。GitHub 状态是恢复记录，不得反向证明 Role Active；若 PM Session 也停止或不可见，由 Supervisor 恢复/替换 PM，不能越级处理 Worker。
 
-Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，`main` 上该 README 的启动前状态不代表任务可以重新启动。PM/Supervisor 必须用 `core/STATUS.md` 中的 exact head、live PR metadata 和 PR 分支 README 交叉核对；Supervisor 合并后再确认 README 已进入 `main`，并完成 Issue、分支、worktree 和 Role Session 回收。
+Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，`main` 上该 README 的启动前状态不代表任务可以重新启动。PM/Supervisor 必须用 `core/STATUS.md` 中的 exact head、live PR metadata 和 PR 分支 README 交叉核对；integrating PM 合并后，Supervisor 再确认 README 已进入 `main`，并核对 Issue、分支、worktree 和 Role Session 已回收。
 
-仓库启用 GitHub `delete_branch_on_merge`。Supervisor 在每批 Zcode 启动前和合并后核对远端分支、Open PR、worktree 与 PM Active Worker，确保不存在无 PR、无 Issue、无负责人或任务已经结束的分支。Dependabot 等自动分支只在对应 PR Open 时保留。
+仓库启用 GitHub `delete_branch_on_merge`。Supervisor 在每批 Zcode 启动前及 integrating PM 合并后核对远端分支、Open PR、worktree 与 PM Active Worker，确保不存在无 PR、无 Issue、无负责人或任务已经结束的分支。Dependabot 等自动分支只在对应 PR Open 时保留。
 
 关闭但未合并的 PR 必须先确认唯一提交已被新 PR、Issue 说明或补丁证据接管，再删除分支；禁止用强删掩盖未交接工作。
 
@@ -72,7 +77,7 @@ Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，
 - 与当前功能无关的测试、覆盖率、全量 lint、安全扫描、攻击防御、合规和形式化审计一律不做，也不得成为功能合并 Gate。安全只保留凭据不泄露、核心状态不被错误输入破坏、危险操作目标明确且可恢复的最低功能边界。
 - 暂时无法完成最优实现时，可合并可观察、可恢复的变通方案；必须建立或关联 `tech-debt` Issue，说明替换条件。
 - PR 必须优先保持最小修改并延续现有架构和代码风格，不得主动增加无需求抽象层、配置项、扩展机制、过度防御、无限重试、多层异常捕获、理论性输入校验或低概率复杂兜底。
-- PM Ready handoff 与 Supervisor 合并前核验都必须确认：修改链路完整、调用关系正确、数据流闭环、无无意义代码、主业务流程未被破坏。证据使用证明当前功能的最小编译、smoke、调用方或针对性状态验证，不扩张无关矩阵。
+- PM Ready handoff/验收以及按需 Reviewer 判断必须确认：修改链路完整、调用关系正确、数据流闭环、无无意义代码、主业务流程未被破坏。证据使用证明当前功能的最小编译、smoke、调用方或针对性状态验证，不扩张无关矩阵。
 
 ## Supervisor 视图
 

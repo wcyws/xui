@@ -2,7 +2,7 @@
 
 PM 从 `docs/README.md` 到本文件，再到自己的 README；默认不读取其他 PM 工作包。
 
-PM 开始或恢复任务前，必须把 `docs/core/STATUS.md` 顶部当前状态、自己 README 和 live GitHub Issue/PR metadata 交叉核对。Ready handoff 尚未合并时，PR 分支可能已经包含最新 PM README，而 `main` 上的副本仍短暂停留在启动前状态；此时以 `core/STATUS.md` 记录的 exact head、目标 PR metadata 和 PR 分支 README 为当前任务事实，不得据 `main` 的旧副本重复启动同一 Function。Supervisor 合并和生命周期回收后，同轮确认 PM README 已随 PR 回到 `main`。
+PM 开始或恢复任务前，必须把 `docs/core/STATUS.md` 顶部当前状态、自己 README 和 live GitHub Issue/PR metadata 交叉核对。Ready handoff 尚未合并时，PR 分支可能已经包含最新 PM README，而 `main` 上的副本仍短暂停留在启动前状态；此时以 `core/STATUS.md` 记录的 exact head、目标 PR metadata 和 PR 分支 README 为当前任务事实，不得据 `main` 的旧副本重复启动同一 Function。integrating PM 合并后，Supervisor 同轮核对 PM README 已随 PR 回到 `main` 且生命周期已收口。
 
 每个 PM 新任务由 Supervisor 创建独立 Session，固定使用 `gpt-5.6-sol`、reasoning `medium`。PM 为每个 Worker 新任务创建独立 Session，固定使用 `gpt-5.6-luna`、reasoning `max`。
 

@@ -1105,6 +1105,10 @@ Recovery Session 恢复 C02-F09；Recovery PM 管理新的 Worker（如需要）
 
 ## 2026-08-13 Zcode 独立线、固定口令与最大有效库存
 
+> 历史称谓说明（2026-08-16 覆盖）：本节及后续历史中的“Zcode-only Supervisor”“Zcode Supervisor”
+> “产品 Supervisor”“父会话/父角色”等只记录当时会话范围或旧实现，不定义现行角色。现行规则是
+> Supervisor 不分型；每个新建 Zcode 对话本身就是该轮唯一主对话。
+
 用户重新划分当前职责：Codex 主线由另一位 Supervisor 处理；本线只负责 Zcode 独立 sidecar，
 不得介入、验收或调度当前 Codex PM/Worker/产品主线。用户要求以后每次只输入同一句固定提示词，
 Zcode 就能自行读取协议和 GitHub mailbox，先处理原 PR 返修，再连续清空全部 ready 任务，不再由
@@ -1607,3 +1611,186 @@ M/E/C-only、candidate-first 方案作如下覆盖性纠正：
 用户随后再次强调“不要把问题复杂化，请牢记初衷”。因此最终架构只保留四个对用户可见原则：
 大量简单真实任务、同一项目标准、Codex 永不等待、Supervisor 默认不管 Zcode且仅在显式授权时管理。
 其余锁、Checker、状态机和返修预算都是内部防漂移实现，不增加用户日常操作。
+
+## 2026-08-16 用户纠正 Codex 与 Zcode 的真实隔离及 Supervisor 职责触发
+
+用户要求完整纠正现行 Zcode 协议，而不是只改一个句子，并明确以下事实覆盖同日早先“必须在启动
+提示词授权本次管理 Zcode”的规则：
+
+1. Codex 与 Zcode 是两个独立工具，互相看不到对方的对话、记忆、子 agent、运行状态或用户指令；双方
+   只能通过 Git、GitHub Issue/PR/label、协议文档、frozen task package 和机器状态字段逐步发现对方。
+2. Supervisor 只有一种，不分产品 Supervisor 或 Zcode Supervisor。新 Supervisor 对话默认管理 Codex；
+   但用户只要在当前对话自然提出安排、检查、继续、验收、返修、合入、收口或审计 Zcode，Supervisor
+   就应自行理解并承担本轮 Zcode 接口管理职责。不得要求用户在启动提示词预先授权、背诵口令或使用
+   固定句式。仅从历史文档看到 Zcode 不代表当前要管理 live Zcode，职责也不自动继承到下一对话。
+3. Zcode 固定提示词必须从 Zcode 自身可见事实和执行边界出发，不得写“用户已授权另一个 Supervisor”，
+   不得要求 Zcode 假设 Codex、Supervisor 或其他对话存在；只能要求读取公开协议、live 队列和 frozen
+   Issue。可复制文字由用户向 Zcode 下达，因此语法上必须使用第二人称“你”，不能让用户使用“我”
+   冒充 Zcode。
+4. `codex-review` label 可以保留兼容既有状态机，但语义是“外部验收接口”：Zcode 完成自身检查后停止
+   修改 fixed head，不需要知道由谁验收。双方不能直接通知、等待或共享上下文；未来运行只能从 live
+   GitHub 状态发现变化。
+5. Zcode 内部不承载 XUI 正式 Supervisor、PM、Reviewer 或 Worker 权力。用户每次新建的 Zcode 对话本身
+   就是本轮唯一主对话，不存在另一个父对话或位于 Coordinator 上方的父角色。Zcode 本体在当前对话中
+   担任 Run Coordinator，只管 readiness、队列、锁、冲突、子 agent 调度、PR 和状态；每任务一个全新
+   Task Builder；reinforced head 使用两个不同的全新只读 Spec Checker 与 Evidence Checker；只有确定性
+   M/静态 E 使用 Standard Checker。用户不为这些角色逐个新建对话，每个子 agent 只处理一个任务或一个
+   检查轴，结束后不复用。
+6. 简化用户工作不能取消管理。Supervisor 仍负责选题、冻结、排除 Codex 冲突、终验、返修决定、合入
+   和 Git 生命周期；Coordinator 只管理 Zcode 自身执行，不能选题、改合同、决定架构或合并。
+7. 用户初衷保持：利用 Zcode 近乎无限额度和高并发快速推进真实项目；主要投放大量简单、真实、低风险、
+   易机械验收的 P 类产品任务，C/E/M 只作补充；Zcode 与 Codex 遵守同一项目标准，但 Zcode 永远是辅助
+   角色，最终合并验收只能由 Codex 完成。
+8. 永久禁区保持：schema/migration/composition/shared contract、跨 PM 裁决、当前或下一主链前置、密钥、
+   危险删除恢复、事务、并发、生命周期、polling、Slot、traffic enforcement 和需要猜测语义的任务。
+9. 固定提示词继续保留 RUN_LOCK、TASK_LOCK、最小上下文、三阶段自检、negative control、父/子 head
+   证据、最多两轮返修熔断，以及 conflict keys、路径、合同和 branch/worktree/PR 生命周期隔离；不自行
+   找活、补语义、改合同、扩架构或合并。队列为空时如实结束，不制造 busywork。
+
+用户同时要求同轮同步 `ZCODE_COLLABORATION.md`、最终策略审计、Supervisor route/reminder、STATUS、
+USER_DIALOGUE 以及必要的 `origin/zcode/docs-mirror:zcode_docs/{WORKING_RULES,CHARTER,README}.md`；重新设计
+可原样粘贴的最终 Zcode 固定提示词；不要立即运行 Zcode或制造新任务。完成后必须交付历史要求汇总、
+旧方案错误、简单架构、日常操作、固定提示词、修改/commit/PR/验证证据和 fresh live 队列数量。
+
+本轮执行解释：现行“启动提示词显式授权”与固定授权句式失效；历史“双 Supervisor”“Zcode-only
+Supervisor”只保留为当时会话范围记录，不再是当前角色模型。当前 Supervisor 因用户本轮自然要求已
+承担 Zcode 接口协议纠偏职责，但不启动 Zcode、不 harvest 新任务。fresh live 查询为
+`zcode-claimed=0 / zcode-review=0 / zcode-ready=0 / codex-review=0 / zcode-reserve=5`；后续必须重新查询。
+
+## 2026-08-16 用户再次纠正 Zcode 提示词主体、唯一主对话和交互成本
+
+用户指出上一轮虽然纠正了工具隔离，却没有把日常交互逻辑审到底：用户把固定提示词粘贴给 Zcode 时，
+文字中的“我”语法上只能指用户本人，因此“我是 Zcode Delivery Runner”会让用户冒充 Zcode；“从 Zcode
+视角”只能表示提示词依赖 Zcode 自身可见的公开事实，不能改变发送者和接收者关系。最终固定提示词必须
+改为用户对 Zcode 的第二人称命令：“你是……”“请在当前对话内创建子 agent”。
+
+用户同时纠正：每次新建的 Zcode 对话本身就是本轮唯一主对话，不存在另一个父对话，也不存在位于
+Run Coordinator 上方的“父角色”。Zcode 本体在当前对话中担任 Run Coordinator；Task Builder、Spec
+Checker、Evidence Checker、Standard Checker 是它在当前对话内创建的一次性子 agent，用户不再为任何
+内部职责创建额外对话。“父/子 head”只可作为 Git baseline/candidate 证据概念，不能被误读为对话层级。
+
+用户再次强调需要认真复核完整历史要求和交互接口：Zcode 可以通过内部类似 PM/Worker/Reviewer 的
+执行分工推进项目，但这些子 agent 不取得 XUI 正式角色权力；Zcode 永远是辅助角色，最终 fixed-head
+验收、返修裁决、合并和 Git 生命周期收口只能由当前承担接口职责的 Codex Supervisor 完成。用户日常
+只需先自然要求当前 Supervisor 准备/继续 Zcode，由 Supervisor 选题、冻结、设置验收预算并排除 Codex
+冲突；然后新建一个 Zcode 对话粘贴固定提示词；Zcode 停止领取后再自然要求 Supervisor 检查，不需要
+复制 Zcode 对话或管理内部角色。
+
+为避免 Zcode 出错反而增加 Codex 阅读和纠偏成本，每个 frozen package 增加 `review_budget`，冻结最大
+changed paths、最大合理 diff、外部终验 exact commands 和固定短证据格式。字段缺失、合同无效或超过
+预算时，Zcode 不得修改 frozen package，必须进入
+`zcode-review/state=blocked/blocked_by=frozen-package-invalid`，只由外部任务冻结方修订后重新发布。
+
+本轮执行解释：主协议、策略审计、Supervisor route/reminder、STATUS 和 docs-mirror 执行文档必须同轮
+修正；两名独立 reviewer 已先扫描历史用户记录和现行框架，均把第一人称主体错误、虚构父级和 Codex
+独占终验/合并表述不足列为最高优先级问题。仍不启动 Zcode、不创建任务。
+
+## 2026-08-16 用户要求 Zcode 启动提示回归自然语言并禁止硬控制
+
+用户再次纠正：上一版继续越纠越偏。启动一个新的 Zcode 对话时，只需自然告诉 Zcode 要做什么、先读
+哪些公开文档和 live GitHub 状态、如何创建 Builder/Checker 子 agent、按什么质量要求交付，以及哪些
+产品边界不能跨。“不存在另一个父对话”“不存在位于你上方的角色”等解释不是执行所需信息，属于
+协议设计者的废话，必须从固定 prompt 删除。
+
+用户要求重新回顾全部历史要求并诚实判断是否做到位。执行结论是上一版只做到工具隔离、角色边界和
+终验权属，尚未做到自然、低维护成本的交互：它把 readiness 字段、逐标签原子迁移和完整状态行写成了
+启动仪式，增加阅读成本和漂移点。
+
+最新覆盖性规则：Zcode 协作仍保留 frozen Issue、路径/合同隔离、fresh Builder/Checker、三阶段自检、
+negative control、baseline/candidate 证据、最多两轮返修、`codex-review` 外部验收和 Zcode 永不合并；
+但这些以自然语言 brief、简短检查清单、Git/GitHub 状态和可复现证据落实。`RUN_LOCK`/`TASK_LOCK` 是
+短文字防漂移记录，不是操作系统锁或脚本 gate。不得为了治理另写 watchdog、自动杀进程、自动打断
+agent、常驻轮询器、机械状态机或其他硬控制脚本。工具只帮助查询、验证和写回证据，不能替代模型判断。
+
+固定 prompt 只保留：项目与必读入口；claimed→review→ready 顺序；在当前 Zcode 对话中统筹并创建一次性
+Builder/Checker 子 agent；只执行 frozen Issue；独立 branch/worktree/PR 与并发冲突隔离；修改前/提交前/
+交付前检查；最多两轮返修；通过后写短证据并停放 `codex-review`；空队列如实结束。仍不运行 Zcode、
+不创建新任务。
+
+## 2026-08-16 用户纠正 Supervisor 职责与 Zcode 五轮返修接管
+
+用户纠正上一轮结论中的严重职责错误：“最终验收、返修裁决和合并只能由 Codex Supervisor 完成”仍然
+把 Supervisor 写成亲自执行技术工作的角色，忘记了 Supervisor 的本职。正确做法是用户只向 Supervisor
+提出需求，由 Supervisor 创建和调度其他正式 Codex Role；Supervisor 自身保持长期、轻量、面向用户，
+只负责选题、冻结、冲突排除、Role 派遣、高层状态和生命周期协调，不亲自做 fixed-head 终验、技术
+返修、管理 Worker 或执行合并。
+
+本轮覆盖性职责链：Zcode 结果进入外部验收接口后，普通单 PM、合同清楚的任务由 Supervisor 指定
+owning/integrating PM；该 PM 负责 Codex 侧验收、必要返修和合并。只有跨 PM、架构、ownership、阶段
+收敛或确需独立全局判断时才创建 fresh Reviewer，Reviewer 结论交回 PM 执行。Zcode 预算内、合同仍
+有效、风险未升级且没有重复 root finding 或接管型 `blocked_by` 的 finding 可以退回原 Zcode
+Issue/PR/branch；预算耗尽、合同失效、风险升级、重复 root finding 或已有接管型 `blocked_by` 时，PM
+创建 fresh Worker，从交接 exact head 建立隔离 worktree并接管原 branch/PR，先写明 Codex ownership，
+此后不再计入 Zcode 返修轮数，也不得再退回 Zcode。Supervisor 只接收短证据包并核对 Role/GitHub
+生命周期是否闭合。
+
+用户把 Zcode 返修熔断从两轮改为最多五轮。初次实现不计入返修轮数；每一轮必须由一个 fresh Builder
+产出新 head，并由该 verification tier 所需的全部 fresh Checker 完成复验。frozen Issue 可以设置更低
+预算，但不能超过五轮；使用 `repair_round=used/budget` 在 Issue 状态和 TASK_LOCK 中跨对话持久计数。
+合同失效、风险升级或明显重复 root finding 可以提前转交，不必机械耗满预算。配置预算耗尽或提前
+熔断时，Zcode 都要写入真实 `blocked_by`，停止修改并留下原 Issue/PR/branch、exact head、实际历轮
+finding 摘要、最后失败证据和未解决问题，退出 Zcode 通道，由 Supervisor 派遣 Codex 正式 Role 接管。
+
+用户要求再派遣多个 Reviewer，从不同角度自主审查，不由 Supervisor 预设审查轴或引导结论。本轮四名
+独立只读 Reviewer 均自行判定现行方案 FAIL，并共同发现：Supervisor 职责越界、两轮规则错误、Codex
+接管链责任真空、`DELIVERY.md` 的旧授权口令、Issue #260 历史评论污染、PR #611/#612 元数据和旧 PASS
+声明过期，以及未合并 PR 导致 live canonical split-brain。上述问题必须同轮修正、复审并进入 live
+canonical 分支；不能继续把未合并 PR 描述成已生效协议。
+
+同轮后续自主复审又发现一处接口歧义：领取前发现的 frozen package 字段/hash/base 问题原本允许冻结方
+修订后重新发布，但“接管型 blocked_by”没有封闭定义，可能把可恢复 package blocker 错误解释为永久
+Codex 接管，或把真正终止项错误放回 Zcode。最新覆盖性规则将二者分开：
+`frozen-package-invalid` 是实现前的可恢复 blocker，不耗返修轮数；`orphaned-claim` 等也是恢复状态。
+只有在执行开始后写出完整接管包的 `zcode-repair-budget-exhausted`、
+`zcode-contract-invalid-after-start`、`risk-escalated`、`repeated-root-finding` 才是终止接管标记，之后
+不得再退回 Zcode。该区分只用自然语言、Issue 状态和证据表达，不增加硬控制脚本。
+
+Reviewer 随后进一步指出，“实现开始后”不是跨工具可恢复事实，且可恢复 blocker 若移出 ready 却不进入
+其他查询队列会丢失。最终规则改用 durable Git/GitHub 证据划界：没有 candidate commit/head 时，
+`frozen-package-invalid` 或 `orphaned-claim` 保持在 `zcode-review/state=blocked`；冻结方修订或 Coordinator
+恢复前必须重新核验合同，并确认没有残留 candidate head、PR、ownership 或冲突，再创建 fresh Builder。
+已有 candidate head 且合同失效影响该实现时，必须终止接管。为降低维护成本，终止标记封闭集合只在
+canonical 协议和镜像执行手册定义，route/reminder/status/Issue 只引用，不重复复制。
+
+最后一轮自主复审补充：没有 candidate commit/head 也不代表没有实现残留，Builder 可能已经创建
+branch/worktree 并留下未提交修改。恢复可恢复 blocker 前，Coordinator 必须只读核验 exact
+branch/worktree、dirty diff、独有 commit、PR、ownership 和路径冲突。存在 dirty diff、独有提交或 owner
+不明时保持 `zcode-review/state=blocked`，记录位置，不删除、不重置，也不另建冲突 worktree；只有无残留，
+或现有 branch/worktree 干净、位于 frozen base 且 ownership 已明确转交时，fresh Builder 才能创建或
+接管该隔离 worktree。该规则仍以自然语言和公开证据实现，不增加脚本 gate。
+
+最终复审指出上一条仍缺恢复出口：dirty worktree 被要求保持 blocked，却没有角色能安全接手。最终覆盖
+规则是：Coordinator 先记录 residue snapshot（exact branch/worktree、status、dirty diff hash、独有
+commits、PR、ownership、allowlist/contract 匹配）。能确认残留属于同一任务、合同/allowlist 有效且没有
+并发 owner 时，明确转交 ownership，由 fresh Builder 接管**原 worktree**，保全并复核残留后继续；发现
+独有 task commit 就更新 exact candidate head 后进入 check/repair。若来源、完整性或 ownership 无法确认，
+不无限 blocked，写 `zcode-recovery-integrity-unknown` 和完整 residue 接管包停放外部验收接口，由
+Supervisor 派 owning PM/Worker 接手。任何路径都不得删除、重置、丢弃残留或另建冲突 worktree。
+
+收口复审又指出：unknown dirty residue 只有 diff hash 而没有 commit 时，不能满足普通接管包的 exact-head
+要求。最终窄例外是 `zcode-recovery-integrity-unknown` 接管包允许 `head=none`，但必须记录 frozen base、
+原 branch/worktree、status、dirty diff hash、独有 commits 和可选 PR。Supervisor 仍不亲自处理，派
+owning PM；PM 明确取得原 task worktree ownership，创建 fresh Worker 在该原 worktree先把残留原样保全
+为可复现 commit，不夹带语义修复，形成 exact head 后再进入普通验收/返修流程。原 worktree 不可访问时
+只能记录真实 `residue-worktree-unavailable` blocker，不能虚报完整交接或丢弃残留。
+
+最终 Reviewer 复核否定了上述 `head=none/preservation commit` 方案：Codex 与 Zcode 不保证共享机器或
+worktree，diff hash 不能传递未提交内容，未知残留也不应被直接提交；该方案同时把低频恢复细节和 Codex
+内部 PM/Worker 身份泄露给 Zcode，违背自然、最短、低维护接口。最终覆盖规则回归简单边界：只有既无
+candidate commit/head、也无 dirty task residue 时，invalid package 才由冻结方修订后重新发布；能确认
+同任务、allowlist、合同和 ownership 的中断残留可由 fresh Builder 在原 Zcode worktree 接续；无法确认的
+未提交残留保全现场并保持 `zcode-review` blocker，不删除、不重置、不猜测，也不进入外部验收接口。
+所有外部接管都必须有 committed exact head。Zcode-facing prompt、Issue 和 mirror 不出现 Codex 内部
+Role；PM/Worker 分派只留在 Codex route。详细恢复规则仅由 mirror `WORKING_RULES.md` 维护，其余文档引用。
+
+后续 Reviewer 又发现 mirror 的旧章程/README/检查单仍残留 Codex、Supervisor、PM、Reviewer、Worker、
+Session、模型、HOME 和 `Codex/PM branch` 等内部身份；同时缺少“已有未提交 residue 但合同失效”的稳定
+状态。最终最小修正是：Zcode-facing mirror 统一改为外部工具、外部验收接口、其他所有者分支和后续产品
+消费者；未提交残留若合同失效，保持
+`zcode-review/state=blocked/blocked_by=zcode-residue-contract-invalid`，保全现场，不提交、不删除/重置，
+也不进入外部验收接口。Supervisor route 已确认只派遣正式 Role并核对短证据/生命周期，不亲自技术验收。
+
+最终入口复审还发现：mirror README 把 2026-08-13 `READINESS.md` 误写成当前批次回执，历史回执本身仍有
+旧内部角色词；STATUS 历史段也把 Supervisor 写进 Zcode 对话。现已把 READINESS 明确降级为历史证据，
+当前运行禁止读取并必须重新查询 live 环境/GitHub，同时中性化其中的外部内部身份；STATUS 改为用户
+新建 Zcode 对话后由 Zcode 本体统筹和创建一次性子 agent，Supervisor 不进入该对话。

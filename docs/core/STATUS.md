@@ -6,11 +6,34 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - **Supervisor 默认职责（2026-08-16，当前）**：Supervisor 只有一种。每个新对话默认只管理 Codex，
-  不读取或管理 live Zcode task/Session/worktree/队列，不承担 `codex-review`，也不等待。只有用户在该
-  新对话的启动提示词中明确授权“本次管理 Zcode”，Supervisor 才在当前对话增加 harvest、冻结、冲突
-  排除、terminal review、合入/退回和 Git 生命周期职责；授权不自动继承。Zcode 对话内部没有
-  Supervisor、PM 或正式 Reviewer。Zcode P 类合入 `main` 后成为普通 canonical Git 事实，日常 Codex
+  仅从历史文档看到 Zcode 不触发 live 管理。当用户在当前对话自然提出安排、检查、继续、验收、返修、
+  合入、收口或审计 Zcode 时，Supervisor 自行增加本轮 harvest、冻结、冲突排除、正式 Codex Role 派遣、
+  高层状态和 Git 生命周期协调职责；不得要求启动提示词授权口令或固定句式。职责不因历史自动继承到
+  下一对话。用户新建一个 Zcode 对话并粘贴固定 prompt；Zcode 在当前对话统筹工作并创建单任务/单检查轴
+  Builder/Checker 子 agent，不承载 XUI 正式角色权力。Supervisor 不亲自终验、技术返修或合并；普通
+  单 PM 任务由 owning/integrating PM 验收、必要返修和合并，跨 PM、架构、ownership、阶段收敛或确需
+  独立全局判断时才派 fresh Reviewer。Zcode P 类合入 `main` 后成为 canonical Git 事实，日常 Codex
   fresh fetch 后自然使用；C/E/M 只通过 accepted mailbox 按需零等待读取。
+- **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
+  独立工具，不共享对话、记忆、子 agent、运行状态或用户指令，只通过 Git、GitHub、协议、frozen Issue
+  和 `ZCODE_STATUS` 协作。`codex-review` 名称保留兼容既有 label，语义统一为外部验收接口；Zcode 不
+  需要知道由谁验收，也不能直接通知或等待外部工具。最新固定提示词已回归自然任务 brief：说明读取
+  入口、队列顺序、子 agent 分工、检查、交付和红线；不再解释不存在的对话层级或要求机械状态迁移。
+  RUN/TASK LOCK 只是短文字检查单，禁止治理 watchdog、自动杀进程、自动打断 agent 或常驻轮询脚本。
+  Zcode 返修上限为五轮；初次实现不计入，每轮必须是 fresh Builder 新 head + 对应 fresh Checker 复验。
+  状态中持续记录 `repair_round=used/budget`；预算耗尽或合同失效、风险升级、重复 root finding 导致提前
+  熔断时，写真实 `blocked_by`，留下 exact head、实际历轮 findings、最终失败证据和未解决问题并退出
+  Zcode，由 Supervisor 派遣 Codex 正式 Role 接管。
+  外部 finding 只有在合同内、风险未升级、未出现重复 root finding、没有终止接管标记，且预算未耗尽
+  时才可退回原 Zcode Issue/PR/branch；接管后由 owning PM 写明 Codex ownership并创建 fresh Worker，
+  从 exact head 继续原 branch/PR，且不再计入 Zcode 轮数。
+  终止接管标记按 `ZCODE_COLLABORATION.md` 解释，外部接管必须有 committed exact head。中断残留按
+  mirror 执行手册恢复；无法确认的未提交残留保持 `zcode-review` blocker，不虚构接管包。
+  Zcode-facing mirror 已统一只描述外部接口/其他所有者，不泄露 Codex 内部 Role、Session、模型或 HOME；
+  未提交残留若合同失效，保持 `zcode-residue-contract-invalid` blocker，不进入外部验收接口。
+  本轮纠偏开始时 fresh query 为
+  `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`；这只是本轮证据，
+  后续必须重新查询。当前没有启动 Zcode 或创建任务。
 - **CODEX PRODUCT SUPERVISOR STARTUP SNAPSHOT（2026-08-16，历史）**：新产品 Supervisor Session
   `01a0090d-a73a-71e0-9ac8-db428e351c65` 已完成 fresh/live gate并判定 GREEN：
   `gpt-5.6-sol / medium`，`uid=1002(capi)`，`HOME=/home/capi`，
@@ -34,7 +57,7 @@
 - **N03-F03 COMPLETE / PRODUCT CHAIN RECOVERED（2026-08-16）**：唯一 Worker Session
   `01a00915-6820-75e1-aadb-5dbcd852a42d` 由 PM01 创建和管理；产品 PR #596 accepted code head
   `4aab7a8a101d9146f5919f3ea7e5431bcd82ec81`、final head
-  `b0c560cb722ed2cff922c140025fab077fc87e2b`，经 Supervisor terminal fixed-head Standards/Spec
+  `b0c560cb722ed2cff922c140025fab077fc87e2b`，经正式 PM/Reviewer Role terminal fixed-head Standards/Spec
   `0/0` 后以 merge commit `84b9e6f013fbbca5b371f21272b3258927c725da` 合入，Issue #595
   CLOSED completed。merged-main `go test ./internal/node/state/core -run '^TestWithStateTx_' -count=1 -v`
   fresh PASS 6/6；callback rollback-failure 与 panic rollback/re-panic identity 各自 fresh ×20 PASS。
@@ -56,7 +79,7 @@
   legacy provenance。Issue #605 与
   `REVIEW_2026-08-16_N02_F01_LISTEN_UNIX_SOCKET.md` 是 exact docs-only合同；N02-F01、N01-F01、
   command protocol/router和用户可达 IPC flow均未实现，不得计入 Function完成数。
-- **ZCODE BATCH K COMPLETE / QUEUE EMPTY（2026-08-16）**：Zcode 已把 #578–#584 全部送入
+- **ZCODE BATCH K COMPLETE / QUEUE EMPTY（2026-08-16，历史）**：Zcode 已把 #578–#584 全部送入
   `codex-review`。Supervisor 对 exact heads `5054a113...`、`b7a2ea32...`、`8f336e77...`、
   `2d2354d7...`、`2c19d270...`、`f9c10de1...`、`066b05e3...` 逐项独立核对 PR base/head、单任务
   allowlist、`git diff --check`、输入 SHA pins、frozen-source checks、fail-closed negative gates、
@@ -71,13 +94,13 @@
   #287/#288/#289/#291/#292 及产品前置/架构推理工作继续排除。
 - **ZCODE DIRECT DELIVERY PROTOCOL（2026-08-16，当前裁决）**：用户再次纠正旧 M/E/C-only 方案。
   Zcode 的主要吞吐改为 P 类真实产品实现：只接合同冻结、路径独占、低状态风险、容易机械验收的单
-  Function 或不可分离最小组，PR target 为 `main`；当前获 Zcode 管理授权的 Supervisor 用与 Codex 相同的
-  Standards/Spec fresh 终验，合格即合入，不合格在原 Issue/PR/branch 退回。C/E/M 保留为 AMBER 补充，
+  Function 或不可分离最小组，PR target 为 `main`；承担本轮 Zcode 接口管理的 Supervisor 派遣合适的
+  正式 Codex Role 按同一 Standards/Spec 验收、返修和合入。C/E/M 保留为 AMBER 补充，
   不再是主要出口。schema/migration/composition/shared contract、跨 PM 裁决、当前/下一主链前置、密钥/
   删除/恢复、事务/并发/生命周期/polling/Slot/traffic enforcement 继续 RED。Zcode 内只有 Run
-  Coordinator、fresh Task Builder、fresh Spec/Evidence Checker；无内部 Supervisor、PM 或正式 Reviewer。
-  RUN_LOCK、TASK_LOCK、三阶段自检、父/子 head reproduction、negative control、最短 root chain 和两轮
-  repair 熔断共同防漂移。库存和并发无数字上限，但任务必须路径/合同/Git 生命周期互斥，claim/status
+  Coordinator、fresh Task Builder、fresh Spec/Evidence Checker；无内部 Supervisor、PM 或 Codex 正式 Reviewer。
+  RUN_LOCK、TASK_LOCK、三阶段自检、父/子 head reproduction、negative control、最短 root chain 和最多
+  最多五轮 repair 熔断共同防漂移；配置预算耗尽或提前风险熔断后转 Codex 正式 Role 链。库存和并发无数字上限，但任务必须路径/合同/Git 生命周期互斥，claim/status
   串行。完整裁决见 `ZCODE_COLLABORATION.md` 与 `REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`。
 - **双轴与综合进度（2026-08-16，历史基线）**：产品实现按已合入且可映射 active catalog 的 Function 计，
   当前 45/541 = 8.32%（points 为 117/1598 = 7.32%）；Zcode 按唯一、已准入 sidecar Task 计，
@@ -85,10 +108,11 @@
   产品 Function 与一个 Zcode Task 临时等权，则综合为 (45+125)/(541+125) = **25.53%**。此综合值
   只表示历史已交付工作单元，不代表当前产品可运行度。新协议下 P 类合入后直接增加产品 Function；
   C/E/M 仍单独计数，禁止再把两类任务简单相加冒充产品完成度。
-- **ZCODE CONSUMPTION（2026-08-16，当前）**：用户不需要以后逐任务提醒。P 类经获授权 Supervisor
-  终验合入 `main` 后，产品 Codex fresh fetch 会自动获得代码事实；C/E/M accepted artifact 仍由相关
-  产品角色按需零等待查找，不能自动进入 runtime。产品线禁止管理 live Zcode、等待 Zcode 或把它设为
-  gate；Zcode 若与已经启动的 Codex Function/路径重叠，Codex 优先，Zcode 项丢弃或转 evidence。
+- **ZCODE CONSUMPTION（2026-08-16，当前）**：用户不需要以后逐任务提醒。P 类经 Supervisor 派遣的
+  正式 Codex Role 验收合入 `main` 后，产品 Codex fresh fetch 会自动获得代码事实；C/E/M accepted artifact 仍由相关
+  产品角色按需零等待查找，不能自动进入 runtime。用户当轮未提出 Zcode 工作时，产品角色不管理 live
+  Zcode；用户自然提出后由同一个 Supervisor 承担本轮接口管理。任何情况下产品主线都不等待 Zcode 或
+  把它设为 gate；Zcode 若与已经启动的 Codex Function/路径重叠，Codex 优先，Zcode 项丢弃或转 evidence。
 
 ## 历史状态记录（非当前调度指令）
 
@@ -235,14 +259,10 @@
   归档，未创建 Worker/Function Issue/分支或实现。`none/tls/reality` kinds 已明确，但 Function
   缺 side 与 TLS/REALITY 最小产品字段/default；REALITY 不允许空 settings 且 server/client 输入
   不同，TLS server 还依赖证书策略。不得用空 typed arm 伪完成。证据已记入 tracking #298。
-- Zcode lifecycle：用户已明确重新启用独立 Zcode 线；Codex 主线的当前 Supervisor仍不启动、等待或
-  代管它。本 Zcode Supervisor只维护治理和 mailbox。每次 Zcode 使用一个 Batch Controller父会话，
-  每个任务使用全新 Worker subagent和不同的只读 Checker subagent；三者都不是Codex正式Role。
-  GitHub mailbox control为Issue #260；常驻握手Issue #262已关闭，继续采用离线批次接力。
-- Zcode dispatch hard boundary：只投放不在 critical path、不会解锁或阻塞 Codex 下一步的低推理
-  高工作量 sidecar 杂活；schema/migration/composition、共享 contract、production provider、
-  架构裁决和主链前置全部保留给 Codex。现有 33 个 Zcode repository PR 仅作为已返回 intake
-  审核，不构成未来分配范式，Codex 当前主线不等待其合并。
+- Zcode lifecycle（历史已覆盖）：旧版“独立 Zcode Supervisor / Batch Controller 父会话 / sidecar-only”
+  模型已被本文件顶部 2026-08-16 纠偏覆盖，只保留为审计记录。现行模型只有一种 Supervisor；用户新建
+  Zcode 对话后，由 Zcode 本体统筹本轮工作并创建一次性 Builder/Checker 子 agent，以 P 类真实产品任务
+  为主、C/E/M 补充；GitHub mailbox control 仍为 Issue #260，Codex 主线永不等待。
 - Zcode environment/mailbox：`zcode/docs-mirror` 已通过 PR #321 收敛掉完整 `docs` 镜像；详细
   Controller/Worker/Checker 准则只保留在该分支的 `zcode_docs/WORKING_RULES.md`。每批 runtime仍须
   live readiness，离线时一律视为 **RUNTIME UNVERIFIED**。2026-08-14 live 队列核对为 1 个
@@ -359,10 +379,13 @@
 
 ## 下一步
 
-1. 每个新 Supervisor 对话默认只管 Codex，不读取或管理 live Zcode。用户明确授权“本次管理 Zcode”
-   后，当前 Supervisor 才按 `docs/core/ZCODE_COLLABORATION.md` 准备 P 主力、C/E/M 补充任务，验收
-   `codex-review` 并合入/退回。Zcode 对话内部没有 Supervisor。日常 Codex 永不等待；P 合入 main 后
-   自然成为代码事实，C/E/M 继续按需零等待读取。
+1. 每个新 Supervisor 对话默认只管 Codex；仅从历史看到 Zcode 不触发 live 管理。用户在当前对话自然
+   提出安排、检查、继续、验收或收口 Zcode 时，当前 Supervisor 即按
+   `docs/core/ZCODE_COLLABORATION.md` 承担本轮接口管理，准备 P 主力、C/E/M 补充任务，并派遣
+   owning/integrating PM 等合适正式 Role 处理外部接口；Supervisor 只协调和收口，不要求授权口令。
+   Zcode 对话内部没有 Supervisor。日常 Codex 永不等待；P 合入 main 后
+   自然成为代码事实，C/E/M 继续按需零等待读取。当前 live claimed/review/ready/codex-review 均为 0，
+   Reserve 为 5；本轮不启动 Zcode或制造任务。
 
 2. 当前 ACTIVE DELIVERY，本 Codex 产品链只有 Supervisor
    `01a0090d-a73a-71e0-9ac8-db428e351c65` active；N03-F03 产品/closeout与全部下级生命周期已收敛，

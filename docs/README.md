@@ -43,10 +43,10 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 11. 所有 Role 在各自 Linux 开发容器内以 root 最高权限工作，并保留各自 Codex HOME、配置、认证和 token。功能需要时可自行安装/删除包、调整系统设置和修复环境，无需用户批准；普通权限或开发环境问题不得阻塞项目。
 12. 所有 Role 严格遵守唯一入口和角色路由，并阶段性整理各自权属文档；允许分层、去重和压缩，但不得丢失要求、事实、裁决、边界、Function/接口、证据、状态、阻塞、技术债或交接。整理后的文档必须让新 AI 能快速定位权威来源、恢复任务且不漂移；Supervisor 负责全局路由与一致性。
 13. Supervisor 发现自身历史上下文已经明显过多并开始妨碍当前需求理解时，必须停止新调度，先把用户要求、Git/GitHub、活动 Role、阻塞和下一步写入持久文档，再主动结束当前 Supervisor，由用户创建新的 Supervisor Session；不得带着已污染上下文继续推进。PM Session 的创建、保留、结束和重建仍由 Supervisor 控制，Worker 生命周期仍由所属 PM 控制。
-14. Zcode 分流启用时，双方按 [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md) 通过 GitHub mailbox 异步批次交接；Zcode 只用一个父会话和按任务隔离的 subagent，不使用 Codex 正式 Role/Session 体系。`zcode_docs` 只保留在 Zcode mailbox 分支，不成为第二文档入口，也不合入 `main`。
+14. Zcode 分流启用时，双方按 [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md) 通过 GitHub mailbox 异步批次交接；用户每轮只新建一个 Zcode 主对话，Zcode 本体在其中担任 Run Coordinator 并创建按任务/检查轴隔离的一次性 subagent，不使用 Codex 正式 Role/Session 体系。`zcode_docs` 只保留在 Zcode mailbox 分支，不成为第二文档入口，也不合入 `main`。
 
 ## Codex 启动语句
 
 ```text
-读取 docs/README.md。你是 Supervisor。以 docs/core/STATUS.md、真实 main 代码和 GitHub 状态接手；按当前依赖只启动一条 PM/Worker 链，验证并合并后再调度下一条。不要递归读取全部文档。
+读取 docs/README.md。你是 Supervisor。以 docs/core/STATUS.md、真实 main 代码和 GitHub 状态接手；按当前依赖派遣合适的 Reviewer/PM/Worker 链，由正式 Role 完成验证、返修和合并后再调度下一条。不要递归读取全部文档。
 ```
