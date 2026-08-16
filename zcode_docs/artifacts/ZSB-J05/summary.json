@@ -1,0 +1,224 @@
+{
+  "checks": {
+    "earlier_producer_base_ancestor_of_source_base_recomputed": "pass",
+    "earlier_producer_base_edges_byte_scope_compatible": "pass",
+    "earlier_producer_base_intervening_diff_docs_only_recomputed": "pass",
+    "frozen_inputs_present_hash_verified_strict_parse": "pass",
+    "g09_b01_tree_fully_reconstructed_at_declared_anchor": "pass",
+    "g09_commit_to_file_inversion_rebuilt_agrees": "pass",
+    "g09_file_records_assigned_exactly_once_in_commit_view": "pass",
+    "g09_file_records_unique_and_sorted": "pass",
+    "g09_subject_agreement_on_exact_sha_matches": "pass",
+    "i04_by_producer_presence_recomputed_agrees": "pass",
+    "i04_path_dossier_accounting_complete": "pass",
+    "i05_consumer_edges_accounted_exactly_once": "pass",
+    "i05_forward_equals_reverse_edges": "pass",
+    "i05_input_to_consumer_inversion_rebuilt_byte_equal": "pass",
+    "i05_lineage_record_counts_recomputed_agree": "pass",
+    "i05_unresolved_declarations_rebuilt_equal": "pass",
+    "input_base_is_head": "pass",
+    "negative_gate_no_colliding_duplicate_exact_paths": "pass",
+    "negative_gate_no_commit_edge_disagreement_b07_vs_b08": "pass",
+    "negative_gate_no_i04_g09_blob_identity_disagreement": "pass",
+    "negative_gate_no_i04_g09_last_touch_disagreement": "pass",
+    "negative_gate_no_i04_g09_pr_join_disagreement": "pass",
+    "negative_gate_no_unaccounted_records": "pass",
+    "outputs_round_trip_and_accounting_validated": "pass",
+    "producer_declared_bases_match_frozen_contract": "pass",
+    "representative_git_object_checks": "pass",
+    "union_path_sets_rebuilt_no_duplicates": "pass",
+    "worktree_clean_outside_self_outputs": "pass"
+  },
+  "counts": {
+    "commit_reverse_paths": {
+      "b08_commit_entries": 220,
+      "file_records_assigned": 348,
+      "last_touch_only_entries": 161
+    },
+    "cross_producer_identity_checks": {
+      "blob_identities_agree": 4,
+      "blob_identities_checked": 4,
+      "last_touch_tuples_agree": 75,
+      "last_touch_tuples_checked": 75,
+      "pr_joins_agree": 4,
+      "pr_joins_checked": 4
+    },
+    "earlier_producer_base_edges": 215,
+    "edge_source_bases": [
+      "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+      "8a6fb3575231df07d2950e98530421fdea3feac6",
+      "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+    ],
+    "g09": {
+      "commit_records": 220,
+      "distinct_last_touch_commits": 163,
+      "file_records": 348,
+      "last_touch_commits_absent_from_b08": 161,
+      "last_touch_commits_in_b08": 2,
+      "subject_agreement_on_exact_sha_matches": {
+        "agree": 39,
+        "matched": 39
+      }
+    },
+    "i04": {
+      "by_producer_combination": {
+        "ZSB-G08": 159,
+        "ZSB-G08|ZSB-H10": 23,
+        "ZSB-G08|ZSB-H10|ZSB-H11": 1,
+        "ZSB-H10": 50,
+        "ZSB-H10|ZSB-H11": 1,
+        "ZSB-H11": 2
+      },
+      "by_producer_presence": {
+        "ZSB-G08": 183,
+        "ZSB-H10": 75,
+        "ZSB-H11": 4
+      },
+      "path_dossiers": 236,
+      "record_ledger_total_producer_records": 1736
+    },
+    "i05": {
+      "consumer_paths_never_declared_input": 275,
+      "input_paths": 336,
+      "lineage_records": 451,
+      "lineage_status_counts": {
+        "base_only": 149,
+        "declared_unresolved": 2,
+        "none": 288,
+        "parsed": 12
+      },
+      "resolved_consumer_edges": 569,
+      "unresolved_declared_inputs": 594
+    },
+    "union_by_producer_view": {
+      "ZSB-G09": 348,
+      "ZSB-I04": 236,
+      "ZSB-I05": 336
+    },
+    "union_by_producer_view_combination": {
+      "ZSB-G09": 23,
+      "ZSB-G09|ZSB-I05": 91,
+      "ZSB-I04": 2,
+      "ZSB-I04|ZSB-G09": 224,
+      "ZSB-I04|ZSB-G09|ZSB-I05": 10,
+      "ZSB-I05": 235
+    },
+    "union_paths": 585
+  },
+  "git_object_checks": {
+    "edge_source_bases": [
+      "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+      "8a6fb3575231df07d2950e98530421fdea3feac6",
+      "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+    ],
+    "g09_anchor_last_touch_reproduced": 12,
+    "g09_b01_tree_fully_reconstructed_at_anchor": 348,
+    "g09_b08_commit_identities_verified": 8,
+    "g09_declared_inputs_hash_verified_at_mailbox_base": 5,
+    "i04_h11_blob_identities_verified_at_source_base": 2,
+    "i04_producer_artifacts_hash_verified_at_mailbox_base": 3,
+    "i04_union_paths_exist_at_source_base": 236,
+    "i05_edge_blobs_verified_by_declared_base": {
+      "147231777d3e84e2519df8f27f4166bd506cc8be": 2,
+      "772d0bb93401e62d52b9eaa272c89b810f413de6": 2,
+      "7eb22808a8b23309b3a0672a36fb3e179f7bdccf": 2,
+      "8a6fb3575231df07d2950e98530421fdea3feac6": 2,
+      "f6f51dc66ed19dd08b32d64231741a7752e895d3": 2
+    },
+    "i05_edge_blobs_verified_total": 10,
+    "i05_frozen_inputs_hash_verified_at_mailbox_base": 2,
+    "i05_lineage_record_blobs_verified": 10
+  },
+  "meta": {
+    "determinism": "sorted JSON keys, explicit stable sorts on every list, no timestamps, no host paths, no environment reads",
+    "earlier_producer_base": {
+      "ancestor_of_source_base": true,
+      "byte_scope_compatible": true,
+      "earlier_producer_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "i05_edges_declared_at_earlier_base": 215,
+      "i05_edges_resolving_into_intervening_diff": 0,
+      "intervening_diff_docs_only": true,
+      "intervening_diff_paths": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "issue_body_spelling": "772d0bb93401e62d52b9aa272c89b810f413de6",
+      "issue_body_spelling_note": "issue #569 spells the sha with one hex character dropped (39 chars); the 40-hex identity is fixed by the frozen I05 input bytes, which carry it verbatim on 215 declared-input edges"
+    },
+    "generator": "zcode_docs/tools/ZSB-J05",
+    "input_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-I04/repo_path_dossiers.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-I04/repo_path_dossiers.json",
+        "role": "exact-path evidence dossiers over the accepted ZSB-G08/ZSB-H10/ZSB-H11 producer snapshots (236 union paths)",
+        "sha256": "3b53374767ee8772069e43e865cb1317ff38e35d254ba43b78f8d5f08f671a30",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-I04"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-G09/files.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-G09/files.json",
+        "role": "accepted tracked-tree + per-path last-touch + exact-sha commit/PR file snapshot (348 file records)",
+        "sha256": "117f172bc75ce4d47676bb301d856f580e30a2ab348241697f84a02a6495794c",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-G09"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-G09/commits.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-G09/commits.json",
+        "role": "accepted B08 commit/PR map snapshot (220 commit records)",
+        "sha256": "612a07fc5262248d19e4bfaef925e78d5ee5620b80edfe2b07a8ce5d2b98652c",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-G09"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-I05/accepted_lineage_refresh.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-I05/accepted_lineage_refresh.json",
+        "role": "accepted mailbox artifact lineage (451 records, 569 resolved declared-input edges)",
+        "sha256": "4868ecd239f15a3679a73481e847ad86b3458ade496c6b29ed3c2dd56a8806c7",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-I05"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-I05/reverse_consumers.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-I05/reverse_consumers.json",
+        "role": "accepted input->consumer inversion of the I05 lineage (336 input entries, 594 unresolved declarations)",
+        "sha256": "fdbce273bd4dadb8f0ee3c7e512f1cd9dae622ad0e339b7d8b25cec9e82cdc2f",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-I05"
+      }
+    ],
+    "join_model": {
+      "explicit_absence": "a producer holding no record for a path is recorded as present=false on that path; G09 product-tree paths and I05 mailbox artifact/receipt paths may be disjoint namespaces and remain explicit",
+      "guessed_joins": "none",
+      "no_judgment": "no freshness, ownership, completeness, coverage or quality claim; navigation indices only",
+      "path_equality": "byte-for-byte repo-relative string equality only; no basename, case-folding, prefix, similarity or nearest-node join exists",
+      "producer_record_preservation": "each producer record is carried verbatim in exactly one location of exactly one view: G09 file records verbatim in path_history_lineage + assigned exactly once in commit_reverse_paths; G09 commit identity (subject, dates, pr, pr_source) copied only from the G09 exact records; I05 declared-input consumer edges copied only from I05 (rebuilt inversion gated byte-equal); I04 facts carried as per-path presence, record counts, declared last-touch tuples and declared blob identities, with the full dossier remaining in the frozen I04 artifact"
+    },
+    "producer_bases": {
+      "ZSB-G09": {
+        "b07_declared_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+      },
+      "ZSB-I04": {
+        "mailbox_base_commit": "4c1132bbde7e53c1d1a878986e899f23442e7c33",
+        "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+      },
+      "ZSB-I05": {
+        "h12_baseline_mailbox_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+        "mailbox_commit": "4c1132bbde7e53c1d1a878986e899f23442e7c33",
+        "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+      }
+    },
+    "role": "read-only repository path history and accepted-lineage neighborhood navigator joining the accepted ZSB-I04 path dossiers, ZSB-G09 file/commit snapshot and ZSB-I05 mailbox lineage; exact repo-relative path equality only; no ownership, blame, quality, freshness or completion claim",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "task_id": "ZSB-J05"
+  }
+}
