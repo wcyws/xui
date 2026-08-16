@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZSB-I06 offline browser (frozen inputs)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>ZSB-I06 &middot; Offline documentation and Function evidence browser</h1>
+  <p class="sub">Deterministic static build over the frozen ZSB-G08 navigation inputs. Opens directly by <code>file://</code>; all data, JS and CSS are local. No network, no server, no package runtime.</p>
+</header>
+
+<section id="provenance" class="panel" aria-label="Frozen provenance and counts">
+  <h2>Frozen provenance and counts</h2>
+  <div id="provenance-body"></div>
+  <p class="disclaimer" id="disclaimer">Counts and records below are rendered exactly as recorded in the frozen inputs at the pinned digests. No claim is made about the state, coverage, or freshness of the indexed material.</p>
+</section>
+
+<section id="controls" class="panel">
+  <div class="searchbar">
+    <label class="visually-hidden" for="q">Search</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Search exact path, Function ID, heading/anchor text, reference token, unresolved record &hellip;">
+    <button id="clear" type="button" title="Clear query">Clear</button>
+  </div>
+  <nav id="tabs" class="tabs" aria-label="Result groups">
+    <button type="button" data-filter="all" class="active">All</button>
+    <button type="button" data-filter="paths">Paths</button>
+    <button type="button" data-filter="functions">Functions</button>
+    <button type="button" data-filter="headings">Headings</button>
+    <button type="button" data-filter="reference_tokens">Reference tokens</button>
+    <button type="button" data-filter="unresolved">Unresolved</button>
+  </nav>
+</section>
+
+<main class="layout">
+  <section id="results" class="panel results" aria-live="polite"></section>
+  <aside id="detail" class="panel detail" aria-label="Record detail"><p class="hint">Select a result to view its full frozen record.</p></aside>
+</main>
+
+<footer class="app-footer">
+  <p>Static offline render of frozen inputs; a navigation aid only &mdash; not a gate, not product UI.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
