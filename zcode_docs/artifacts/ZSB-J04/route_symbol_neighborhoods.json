@@ -1,0 +1,1804 @@
+{
+  "meta": {
+    "artifact_kind": "web-route-symbol-neighborhoods",
+    "determinism": "output depends only on the frozen input bytes; no timestamps, no host paths, no environment data, no runtime versions; two fresh isolated runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-J04",
+    "identity_model": {
+      "joins": [
+        "path normalization: the already-frozen convention only \u2014 an E15 web-relative 'src/<...>' module path maps to the I03 repo-relative form 'web/src/<...>' by the exact 'web/' prefix rule; no other path rewriting",
+        "route identity: the E15 producer route_key '<module>:<line>:<column>' joined by exact string equality to the I03 position key (the I03 anchor convention for those positions is the producer route_key itself)",
+        "route table identity: the E15 (module, line, column, api) joined to the I03 call position key '<module>:<line>:<column>:<api>' where the I03 record's own (file, line, column, name) fields all equal the E15 fields; the I03-embedded g07_joins.e15_route_table.table_key must equal the E15 table_key",
+        "navigation identity: the E15 nav_key '<module>:<line>:<column>' (JSX '<' anchor) joined to the I03 JSX position key '<module>:<line>:<column>:<api>' where the I03 record's (file, line, column, tag) fields all equal the E15 (module, line, column, api) fields",
+        "router usage site identity: the E15 usage site (module, name, line, column) joined (a) to the I03 key '<module>:<line>:<column>:<name>' when a record there carries the identical (file, line, column, name), or (b) for a JSX opening tag to '<module>:<line>:<column-1>:<name>' when the I03-embedded E13 tag-identifier record (g07_site_record) equals the usage site's (file, line, column, tag) \u2014 the I03-declared relation 'the tag identifier sits exactly one column later'; closing-tag references have no counterpart and are preserved verbatim in unmatched.json",
+        "component symbol identity: '<component_module>::<component>' must exist as an exact I03 symbol key; the E15 component_line must equal every I03 declaring-section line (component / exports_local / type / hook_definition; re-export sections restate the identity at the re-export site and are never line-compared \u2014 frozen I03 rule); the I03 H07 joined_component.symbol_key and the H07/H08 echoed linked_component_key must equal 'web/'+symbol_key",
+        "consumer component identity: the I03 JSX record's verbatim g07_site_record (file, consumer_component) -> the exact I03 symbol key '<file>::<consumer_component>'",
+        "attribute evidence identity: I03 H09 sites whose verbatim f12_site (file, element_line, element_column, tag) agree with the nav site under the same declared '<'-anchor relation (element_column == nav column + 1); dynamic to-expressions must be byte-equal to the E15 to_expression",
+        "module identity: 'web/<web-relative module>' exact I03 module chapter key (router imports / import statements)"
+      ],
+      "no_fuzzy_matching": "no fuzzy symbol, basename or nearest-node matching; every join is exact-string/exact-field equality; facts without a counterpart keep every producer field and are listed in unmatched.json",
+      "no_quality_judgment": "static navigation evidence only; no route validity, reachability, UX, authorization, completeness or behavior conclusion is drawn",
+      "no_url_resolution": "route paths and Link/NavLink 'to' values are preserved verbatim and never matched to each other; no URL is resolved and the router is never executed; literal, dynamic, missing, nested and unresolved facts are kept as separate classes"
+    },
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-I03/web_symbol_dossier.json",
+        "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task": "ZSB-I03",
+        "sha256": "cb5cd17e235a1a5547fec22411950beb730794ea142523bff4a8a3e54eaabee5"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-E15/routes.json",
+        "producer_declared_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task": "ZSB-E15",
+        "sha256": "235d9cc55a7422c42dfdb9fc0b4d88f24bd71a53955a950bc52e7c1f9a188fda"
+      }
+    ],
+    "mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+    "scope_note": "route side: every ZSB-E15 route table and route declaration carried verbatim exactly once, joined to the exact ZSB-I03 position / component symbol / element JSX identities; navigation lookup only",
+    "sorting": "JSON keys sorted; every array stably sorted by its exact key string / record id",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "read-only source base (issue #570 frozen contract); declared by the ZSB-I03 input meta.source_base_commit",
+    "task_id": "ZSB-J04"
+  },
+  "neighborhoods": {
+    "src/App.tsx:11:3": {
+      "column": 3,
+      "component_symbol_join": {
+        "component": "AppShell",
+        "component_declaration": "local",
+        "component_line": 26,
+        "component_module": "src/AppShell.tsx",
+        "declaring_section_lines": {
+          "component": 26,
+          "exports_local": 26,
+          "type": 26
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:11:3"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:13:14:AppShell",
+          "ZSB-H07:route_elements:src/App.tsx:11:3",
+          "ZSB-H09:external_sites:src/AppShell.tsx:35:17",
+          "ZSB-H09:external_sites:src/AppShell.tsx:36:17",
+          "ZSB-H09:external_sites:src/AppShell.tsx:37:17",
+          "ZSB-H09:external_sites:src/AppShell.tsx:38:17",
+          "ZSB-H09:intrinsic_sites:src/AppShell.tsx:29:12",
+          "ZSB-H09:intrinsic_sites:src/AppShell.tsx:30:16",
+          "ZSB-H09:intrinsic_sites:src/AppShell.tsx:31:16",
+          "ZSB-H09:intrinsic_sites:src/AppShell.tsx:32:16",
+          "ZSB-H09:intrinsic_sites:src/AppShell.tsx:32:37",
+          "ZSB-H09:intrinsic_sites:src/AppShell.tsx:46:16",
+          "ZSB-H09:intrinsic_sites:src/AppShell.tsx:47:19",
+          "ZSB-H09:intrinsic_sites:src/AppShell.tsx:50:15"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/AppShell.tsx",
+        "normalized_symbol_key": "web/src/AppShell.tsx::AppShell",
+        "symbol_key": "src/AppShell.tsx::AppShell"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 3,
+        "depth": 0,
+        "element": {
+          "attributes": [],
+          "component": "AppShell",
+          "component_declaration": "local",
+          "component_line": 26,
+          "component_module": "src/AppShell.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 11,
+        "module": "src/App.tsx",
+        "parent_route_key": null,
+        "path": "/",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "children",
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:11:3",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:13:14:AppShell",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:13:14:AppShell",
+        "tag": "AppShell"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/AppShell.tsx::AppShell",
+        "h08_echoed_linked_component_key": "web/src/AppShell.tsx::AppShell",
+        "position_key": "src/App.tsx:11:3",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:11:3",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:11:3"
+        ]
+      },
+      "join_status": "joined",
+      "line": 11,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [
+          "src/App.tsx:15:7",
+          "src/App.tsx:16:7",
+          "src/App.tsx:17:7",
+          "src/App.tsx:18:7",
+          "src/App.tsx:20:7",
+          "src/App.tsx:21:7",
+          "src/App.tsx:22:7",
+          "src/App.tsx:23:7",
+          "src/App.tsx:24:7",
+          "src/App.tsx:25:7",
+          "src/App.tsx:26:7",
+          "src/App.tsx:27:7"
+        ],
+        "depth": 0,
+        "parent_route_key": null
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "/",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:11:3",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:15:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "DashboardPage",
+        "component_declaration": "local",
+        "component_line": 20,
+        "component_module": "src/pages/DashboardPage.tsx",
+        "declaring_section_lines": {
+          "component": 20,
+          "exports_local": 20,
+          "type": 20
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:15:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:15:31:DashboardPage",
+          "ZSB-H07:local_direct_calls:src/pages/DashboardPage.tsx:21:19:useDashboardSummary",
+          "ZSB-H07:local_direct_calls:src/pages/DashboardPage.tsx:22:17:useTasks",
+          "ZSB-H07:route_elements:src/App.tsx:15:7",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:27:9",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:28:9",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:31:35",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:33:21",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:33:43",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:37:105",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:37:21",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:37:42",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:38:21",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:38:38",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:38:72",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:39:21",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:39:37",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:39:70",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:40:21",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:40:38",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:41:21",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:41:43",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:41:77",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:42:21",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:42:45",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:42:81",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:51:35",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:52:36",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:52:56",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:56:25",
+          "ZSB-H09:assignment_sites:src/pages/DashboardPage.tsx:56:39",
+          "ZSB-H09:external_sites:src/pages/DashboardPage.tsx:49:17",
+          "ZSB-H09:external_sites:src/pages/DashboardPage.tsx:49:41",
+          "ZSB-H09:intrinsic_sites:src/pages/DashboardPage.tsx:25:10",
+          "ZSB-H09:intrinsic_sites:src/pages/DashboardPage.tsx:36:18",
+          "ZSB-H09:intrinsic_sites:src/pages/DashboardPage.tsx:36:40",
+          "ZSB-H09:intrinsic_sites:src/pages/DashboardPage.tsx:46:16",
+          "ZSB-H09:intrinsic_sites:src/pages/DashboardPage.tsx:46:34",
+          "ZSB-H09:intrinsic_sites:src/pages/DashboardPage.tsx:47:14",
+          "ZSB-H09:intrinsic_sites:src/pages/DashboardPage.tsx:54:16"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/DashboardPage.tsx",
+        "normalized_symbol_key": "web/src/pages/DashboardPage.tsx::DashboardPage",
+        "symbol_key": "src/pages/DashboardPage.tsx::DashboardPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [],
+          "component": "DashboardPage",
+          "component_declaration": "local",
+          "component_line": 20,
+          "component_module": "src/pages/DashboardPage.tsx",
+          "kind": "jsx"
+        },
+        "index": true,
+        "line": 15,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": null,
+        "path_kind": "none",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "index"
+        ],
+        "route_key": "src/App.tsx:15:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:15:31:DashboardPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:15:31:DashboardPage",
+        "tag": "DashboardPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/DashboardPage.tsx::DashboardPage",
+        "h08_echoed_linked_component_key": "web/src/pages/DashboardPage.tsx::DashboardPage",
+        "position_key": "src/App.tsx:15:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:15:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:15:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 15,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": true,
+        "path": null,
+        "path_kind": "none",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:15:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:16:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "NodesPage",
+        "component_declaration": "local",
+        "component_line": 17,
+        "component_module": "src/pages/NodesPage.tsx",
+        "declaring_section_lines": {
+          "component": 17,
+          "exports_local": 17,
+          "type": 17
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:16:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:16:33:NodesPage",
+          "ZSB-H07:local_direct_calls:src/pages/NodesPage.tsx:18:36:useNodes",
+          "ZSB-H07:route_elements:src/App.tsx:16:7",
+          "ZSB-H09:assignment_sites:src/pages/NodesPage.tsx:22:19",
+          "ZSB-H09:assignment_sites:src/pages/NodesPage.tsx:22:33",
+          "ZSB-H09:assignment_sites:src/pages/NodesPage.tsx:24:27",
+          "ZSB-H09:assignment_sites:src/pages/NodesPage.tsx:25:28",
+          "ZSB-H09:assignment_sites:src/pages/NodesPage.tsx:25:42",
+          "ZSB-H09:assignment_sites:src/pages/NodesPage.tsx:57:25",
+          "ZSB-H09:external_sites:src/pages/NodesPage.tsx:49:25",
+          "ZSB-H09:external_sites:src/pages/NodesPage.tsx:62:25",
+          "ZSB-H09:external_sites:src/pages/NodesPage.tsx:62:49",
+          "ZSB-H09:intrinsic_sites:src/pages/NodesPage.tsx:21:10",
+          "ZSB-H09:intrinsic_sites:src/pages/NodesPage.tsx:32:16",
+          "ZSB-H09:intrinsic_sites:src/pages/NodesPage.tsx:42:19",
+          "ZSB-H09:intrinsic_sites:src/pages/NodesPage.tsx:47:19",
+          "ZSB-H09:intrinsic_sites:src/pages/NodesPage.tsx:52:21"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/NodesPage.tsx",
+        "normalized_symbol_key": "web/src/pages/NodesPage.tsx::NodesPage",
+        "symbol_key": "src/pages/NodesPage.tsx::NodesPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [],
+          "component": "NodesPage",
+          "component_declaration": "local",
+          "component_line": 17,
+          "component_module": "src/pages/NodesPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 16,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "nodes",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:16:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:16:33:NodesPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:16:33:NodesPage",
+        "tag": "NodesPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/NodesPage.tsx::NodesPage",
+        "h08_echoed_linked_component_key": "web/src/pages/NodesPage.tsx::NodesPage",
+        "position_key": "src/App.tsx:16:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:16:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:16:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 16,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "nodes",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:16:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:17:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "XrayPage",
+        "component_declaration": "local",
+        "component_line": 20,
+        "component_module": "src/pages/XrayPage.tsx",
+        "declaring_section_lines": {
+          "component": 20,
+          "exports_local": 20,
+          "type": 20
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:17:7",
+          "src/App.tsx:18:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:17:46:XrayPage",
+          "ZSB-H07:jsx_references:src/App.tsx:18:32:XrayPage",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:22:16:useNode",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:23:16:useXrayConfig",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:24:17:useTasks",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:25:25:findRunningTaskForNode",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:26:19:useWatchTask",
+          "ZSB-H07:route_elements:src/App.tsx:17:7",
+          "ZSB-H07:route_elements:src/App.tsx:18:7",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:104:27",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:127:27",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:142:35",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:147:56",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:148:40",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:148:62",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:149:39",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:150:33",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:150:58",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:31:9",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:32:9",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:33:9",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:44:32",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:45:33",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:45:52",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:50:19",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:73:32",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:74:33",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:74:52",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:79:19",
+          "ZSB-H09:external_sites:src/pages/XrayPage.tsx:34:17",
+          "ZSB-H09:external_sites:src/pages/XrayPage.tsx:34:41",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:100:23",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:113:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:123:21",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:124:23",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:139:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:140:16",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:144:14",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:29:10",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:47:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:48:16",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:54:15",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:58:17",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:76:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:77:16",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:83:14",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:88:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:99:21"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/XrayPage.tsx",
+        "normalized_symbol_key": "web/src/pages/XrayPage.tsx::XrayPage",
+        "symbol_key": "src/pages/XrayPage.tsx::XrayPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [],
+          "component": "XrayPage",
+          "component_declaration": "local",
+          "component_line": 20,
+          "component_module": "src/pages/XrayPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 17,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "nodes/:nodeId/xray",
+        "path_kind": "literal",
+        "path_params": [
+          "nodeId"
+        ],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:17:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:17:46:XrayPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:17:46:XrayPage",
+        "tag": "XrayPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/XrayPage.tsx::XrayPage",
+        "h08_echoed_linked_component_key": "web/src/pages/XrayPage.tsx::XrayPage",
+        "position_key": "src/App.tsx:17:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:17:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:17:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 17,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "nodes/:nodeId/xray",
+        "path_kind": "literal",
+        "path_params": [
+          "nodeId"
+        ],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:17:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:18:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "XrayPage",
+        "component_declaration": "local",
+        "component_line": 20,
+        "component_module": "src/pages/XrayPage.tsx",
+        "declaring_section_lines": {
+          "component": 20,
+          "exports_local": 20,
+          "type": 20
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:17:7",
+          "src/App.tsx:18:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:17:46:XrayPage",
+          "ZSB-H07:jsx_references:src/App.tsx:18:32:XrayPage",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:22:16:useNode",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:23:16:useXrayConfig",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:24:17:useTasks",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:25:25:findRunningTaskForNode",
+          "ZSB-H07:local_direct_calls:src/pages/XrayPage.tsx:26:19:useWatchTask",
+          "ZSB-H07:route_elements:src/App.tsx:17:7",
+          "ZSB-H07:route_elements:src/App.tsx:18:7",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:104:27",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:127:27",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:142:35",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:147:56",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:148:40",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:148:62",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:149:39",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:150:33",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:150:58",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:31:9",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:32:9",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:33:9",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:44:32",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:45:33",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:45:52",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:50:19",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:73:32",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:74:33",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:74:52",
+          "ZSB-H09:assignment_sites:src/pages/XrayPage.tsx:79:19",
+          "ZSB-H09:external_sites:src/pages/XrayPage.tsx:34:17",
+          "ZSB-H09:external_sites:src/pages/XrayPage.tsx:34:41",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:100:23",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:113:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:123:21",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:124:23",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:139:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:140:16",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:144:14",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:29:10",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:47:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:48:16",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:54:15",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:58:17",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:76:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:77:16",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:83:14",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:88:18",
+          "ZSB-H09:intrinsic_sites:src/pages/XrayPage.tsx:99:21"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/XrayPage.tsx",
+        "normalized_symbol_key": "web/src/pages/XrayPage.tsx::XrayPage",
+        "symbol_key": "src/pages/XrayPage.tsx::XrayPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [],
+          "component": "XrayPage",
+          "component_declaration": "local",
+          "component_line": 20,
+          "component_module": "src/pages/XrayPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 18,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "xray",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:18:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:18:32:XrayPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:18:32:XrayPage",
+        "tag": "XrayPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/XrayPage.tsx::XrayPage",
+        "h08_echoed_linked_component_key": "web/src/pages/XrayPage.tsx::XrayPage",
+        "position_key": "src/App.tsx:18:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:18:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:18:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 18,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "xray",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:18:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:20:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "declaring_section_lines": {
+          "component": 15,
+          "exports_local": 15,
+          "type": 15
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:20:7",
+          "src/App.tsx:21:7",
+          "src/App.tsx:22:7",
+          "src/App.tsx:23:7",
+          "src/App.tsx:24:7",
+          "src/App.tsx:25:7",
+          "src/App.tsx:26:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:20:35:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:21:37:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:22:34:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:23:39:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:24:38:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:25:40:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:26:34:PlaceholderPage",
+          "ZSB-H07:route_elements:src/App.tsx:20:7",
+          "ZSB-H07:route_elements:src/App.tsx:21:7",
+          "ZSB-H07:route_elements:src/App.tsx:22:7",
+          "ZSB-H07:route_elements:src/App.tsx:23:7",
+          "ZSB-H07:route_elements:src/App.tsx:24:7",
+          "ZSB-H07:route_elements:src/App.tsx:25:7",
+          "ZSB-H07:route_elements:src/App.tsx:26:7",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:52",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:68",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:54",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:72",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:66",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:56",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:76",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:55",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:74",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:57",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:78",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:66",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:19",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:33",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:17:10",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:19:10"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/PlaceholderPage.tsx",
+        "normalized_symbol_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [
+            {
+              "kind": "literal",
+              "name": "title",
+              "value": "Clients"
+            },
+            {
+              "kind": "literal",
+              "name": "wave",
+              "value": "Wave 3"
+            }
+          ],
+          "component": "PlaceholderPage",
+          "component_declaration": "local",
+          "component_line": 15,
+          "component_module": "src/pages/PlaceholderPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 20,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "clients",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:20:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [
+        {
+          "kind": "literal",
+          "name": "title",
+          "value": "Clients"
+        },
+        {
+          "kind": "literal",
+          "name": "wave",
+          "value": "Wave 3"
+        }
+      ],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:20:35:PlaceholderPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:20:35:PlaceholderPage",
+        "tag": "PlaceholderPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "h08_echoed_linked_component_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "position_key": "src/App.tsx:20:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:20:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:20:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 20,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "clients",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:20:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:21:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "declaring_section_lines": {
+          "component": 15,
+          "exports_local": 15,
+          "type": 15
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:20:7",
+          "src/App.tsx:21:7",
+          "src/App.tsx:22:7",
+          "src/App.tsx:23:7",
+          "src/App.tsx:24:7",
+          "src/App.tsx:25:7",
+          "src/App.tsx:26:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:20:35:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:21:37:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:22:34:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:23:39:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:24:38:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:25:40:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:26:34:PlaceholderPage",
+          "ZSB-H07:route_elements:src/App.tsx:20:7",
+          "ZSB-H07:route_elements:src/App.tsx:21:7",
+          "ZSB-H07:route_elements:src/App.tsx:22:7",
+          "ZSB-H07:route_elements:src/App.tsx:23:7",
+          "ZSB-H07:route_elements:src/App.tsx:24:7",
+          "ZSB-H07:route_elements:src/App.tsx:25:7",
+          "ZSB-H07:route_elements:src/App.tsx:26:7",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:52",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:68",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:54",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:72",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:66",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:56",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:76",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:55",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:74",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:57",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:78",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:66",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:19",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:33",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:17:10",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:19:10"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/PlaceholderPage.tsx",
+        "normalized_symbol_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [
+            {
+              "kind": "literal",
+              "name": "title",
+              "value": "Templates"
+            },
+            {
+              "kind": "literal",
+              "name": "wave",
+              "value": "Wave 3"
+            }
+          ],
+          "component": "PlaceholderPage",
+          "component_declaration": "local",
+          "component_line": 15,
+          "component_module": "src/pages/PlaceholderPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 21,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "templates",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:21:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [
+        {
+          "kind": "literal",
+          "name": "title",
+          "value": "Templates"
+        },
+        {
+          "kind": "literal",
+          "name": "wave",
+          "value": "Wave 3"
+        }
+      ],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:21:37:PlaceholderPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:21:37:PlaceholderPage",
+        "tag": "PlaceholderPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "h08_echoed_linked_component_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "position_key": "src/App.tsx:21:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:21:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:21:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 21,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "templates",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:21:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:22:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "declaring_section_lines": {
+          "component": 15,
+          "exports_local": 15,
+          "type": 15
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:20:7",
+          "src/App.tsx:21:7",
+          "src/App.tsx:22:7",
+          "src/App.tsx:23:7",
+          "src/App.tsx:24:7",
+          "src/App.tsx:25:7",
+          "src/App.tsx:26:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:20:35:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:21:37:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:22:34:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:23:39:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:24:38:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:25:40:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:26:34:PlaceholderPage",
+          "ZSB-H07:route_elements:src/App.tsx:20:7",
+          "ZSB-H07:route_elements:src/App.tsx:21:7",
+          "ZSB-H07:route_elements:src/App.tsx:22:7",
+          "ZSB-H07:route_elements:src/App.tsx:23:7",
+          "ZSB-H07:route_elements:src/App.tsx:24:7",
+          "ZSB-H07:route_elements:src/App.tsx:25:7",
+          "ZSB-H07:route_elements:src/App.tsx:26:7",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:52",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:68",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:54",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:72",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:66",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:56",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:76",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:55",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:74",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:57",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:78",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:66",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:19",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:33",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:17:10",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:19:10"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/PlaceholderPage.tsx",
+        "normalized_symbol_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [
+            {
+              "kind": "literal",
+              "name": "title",
+              "value": "Export"
+            },
+            {
+              "kind": "literal",
+              "name": "wave",
+              "value": "Wave 4"
+            }
+          ],
+          "component": "PlaceholderPage",
+          "component_declaration": "local",
+          "component_line": 15,
+          "component_module": "src/pages/PlaceholderPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 22,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "export",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:22:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [
+        {
+          "kind": "literal",
+          "name": "title",
+          "value": "Export"
+        },
+        {
+          "kind": "literal",
+          "name": "wave",
+          "value": "Wave 4"
+        }
+      ],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:22:34:PlaceholderPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:22:34:PlaceholderPage",
+        "tag": "PlaceholderPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "h08_echoed_linked_component_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "position_key": "src/App.tsx:22:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:22:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:22:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 22,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "export",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:22:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:23:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "declaring_section_lines": {
+          "component": 15,
+          "exports_local": 15,
+          "type": 15
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:20:7",
+          "src/App.tsx:21:7",
+          "src/App.tsx:22:7",
+          "src/App.tsx:23:7",
+          "src/App.tsx:24:7",
+          "src/App.tsx:25:7",
+          "src/App.tsx:26:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:20:35:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:21:37:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:22:34:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:23:39:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:24:38:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:25:40:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:26:34:PlaceholderPage",
+          "ZSB-H07:route_elements:src/App.tsx:20:7",
+          "ZSB-H07:route_elements:src/App.tsx:21:7",
+          "ZSB-H07:route_elements:src/App.tsx:22:7",
+          "ZSB-H07:route_elements:src/App.tsx:23:7",
+          "ZSB-H07:route_elements:src/App.tsx:24:7",
+          "ZSB-H07:route_elements:src/App.tsx:25:7",
+          "ZSB-H07:route_elements:src/App.tsx:26:7",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:52",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:68",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:54",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:72",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:66",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:56",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:76",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:55",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:74",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:57",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:78",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:66",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:19",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:33",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:17:10",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:19:10"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/PlaceholderPage.tsx",
+        "normalized_symbol_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [
+            {
+              "kind": "literal",
+              "name": "title",
+              "value": "Deployments"
+            },
+            {
+              "kind": "literal",
+              "name": "wave",
+              "value": "Wave 4"
+            }
+          ],
+          "component": "PlaceholderPage",
+          "component_declaration": "local",
+          "component_line": 15,
+          "component_module": "src/pages/PlaceholderPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 23,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "deployments",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:23:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [
+        {
+          "kind": "literal",
+          "name": "title",
+          "value": "Deployments"
+        },
+        {
+          "kind": "literal",
+          "name": "wave",
+          "value": "Wave 4"
+        }
+      ],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:23:39:PlaceholderPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:23:39:PlaceholderPage",
+        "tag": "PlaceholderPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "h08_echoed_linked_component_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "position_key": "src/App.tsx:23:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:23:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:23:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 23,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "deployments",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:23:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:24:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "declaring_section_lines": {
+          "component": 15,
+          "exports_local": 15,
+          "type": 15
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:20:7",
+          "src/App.tsx:21:7",
+          "src/App.tsx:22:7",
+          "src/App.tsx:23:7",
+          "src/App.tsx:24:7",
+          "src/App.tsx:25:7",
+          "src/App.tsx:26:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:20:35:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:21:37:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:22:34:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:23:39:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:24:38:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:25:40:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:26:34:PlaceholderPage",
+          "ZSB-H07:route_elements:src/App.tsx:20:7",
+          "ZSB-H07:route_elements:src/App.tsx:21:7",
+          "ZSB-H07:route_elements:src/App.tsx:22:7",
+          "ZSB-H07:route_elements:src/App.tsx:23:7",
+          "ZSB-H07:route_elements:src/App.tsx:24:7",
+          "ZSB-H07:route_elements:src/App.tsx:25:7",
+          "ZSB-H07:route_elements:src/App.tsx:26:7",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:52",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:68",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:54",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:72",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:66",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:56",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:76",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:55",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:74",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:57",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:78",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:66",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:19",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:33",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:17:10",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:19:10"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/PlaceholderPage.tsx",
+        "normalized_symbol_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [
+            {
+              "kind": "literal",
+              "name": "title",
+              "value": "Statistics"
+            },
+            {
+              "kind": "literal",
+              "name": "wave",
+              "value": "Wave 4"
+            }
+          ],
+          "component": "PlaceholderPage",
+          "component_declaration": "local",
+          "component_line": 15,
+          "component_module": "src/pages/PlaceholderPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 24,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "statistics",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:24:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [
+        {
+          "kind": "literal",
+          "name": "title",
+          "value": "Statistics"
+        },
+        {
+          "kind": "literal",
+          "name": "wave",
+          "value": "Wave 4"
+        }
+      ],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:24:38:PlaceholderPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:24:38:PlaceholderPage",
+        "tag": "PlaceholderPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "h08_echoed_linked_component_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "position_key": "src/App.tsx:24:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:24:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:24:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 24,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "statistics",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:24:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:25:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "declaring_section_lines": {
+          "component": 15,
+          "exports_local": 15,
+          "type": 15
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:20:7",
+          "src/App.tsx:21:7",
+          "src/App.tsx:22:7",
+          "src/App.tsx:23:7",
+          "src/App.tsx:24:7",
+          "src/App.tsx:25:7",
+          "src/App.tsx:26:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:20:35:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:21:37:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:22:34:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:23:39:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:24:38:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:25:40:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:26:34:PlaceholderPage",
+          "ZSB-H07:route_elements:src/App.tsx:20:7",
+          "ZSB-H07:route_elements:src/App.tsx:21:7",
+          "ZSB-H07:route_elements:src/App.tsx:22:7",
+          "ZSB-H07:route_elements:src/App.tsx:23:7",
+          "ZSB-H07:route_elements:src/App.tsx:24:7",
+          "ZSB-H07:route_elements:src/App.tsx:25:7",
+          "ZSB-H07:route_elements:src/App.tsx:26:7",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:52",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:68",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:54",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:72",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:66",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:56",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:76",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:55",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:74",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:57",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:78",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:66",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:19",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:33",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:17:10",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:19:10"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/PlaceholderPage.tsx",
+        "normalized_symbol_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [
+            {
+              "kind": "literal",
+              "name": "title",
+              "value": "Certificates"
+            },
+            {
+              "kind": "literal",
+              "name": "wave",
+              "value": "Wave 5"
+            }
+          ],
+          "component": "PlaceholderPage",
+          "component_declaration": "local",
+          "component_line": 15,
+          "component_module": "src/pages/PlaceholderPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 25,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "certificates",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:25:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [
+        {
+          "kind": "literal",
+          "name": "title",
+          "value": "Certificates"
+        },
+        {
+          "kind": "literal",
+          "name": "wave",
+          "value": "Wave 5"
+        }
+      ],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:25:40:PlaceholderPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:25:40:PlaceholderPage",
+        "tag": "PlaceholderPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "h08_echoed_linked_component_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "position_key": "src/App.tsx:25:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:25:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:25:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 25,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "certificates",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:25:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:26:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "PlaceholderPage",
+        "component_declaration": "local",
+        "component_line": 15,
+        "component_module": "src/pages/PlaceholderPage.tsx",
+        "declaring_section_lines": {
+          "component": 15,
+          "exports_local": 15,
+          "type": 15
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:20:7",
+          "src/App.tsx:21:7",
+          "src/App.tsx:22:7",
+          "src/App.tsx:23:7",
+          "src/App.tsx:24:7",
+          "src/App.tsx:25:7",
+          "src/App.tsx:26:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:20:35:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:21:37:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:22:34:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:23:39:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:24:38:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:25:40:PlaceholderPage",
+          "ZSB-H07:jsx_references:src/App.tsx:26:34:PlaceholderPage",
+          "ZSB-H07:route_elements:src/App.tsx:20:7",
+          "ZSB-H07:route_elements:src/App.tsx:21:7",
+          "ZSB-H07:route_elements:src/App.tsx:22:7",
+          "ZSB-H07:route_elements:src/App.tsx:23:7",
+          "ZSB-H07:route_elements:src/App.tsx:24:7",
+          "ZSB-H07:route_elements:src/App.tsx:25:7",
+          "ZSB-H07:route_elements:src/App.tsx:26:7",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:52",
+          "ZSB-H09:assignment_sites:src/App.tsx:20:68",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:54",
+          "ZSB-H09:assignment_sites:src/App.tsx:21:72",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:22:66",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:56",
+          "ZSB-H09:assignment_sites:src/App.tsx:23:76",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:55",
+          "ZSB-H09:assignment_sites:src/App.tsx:24:74",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:57",
+          "ZSB-H09:assignment_sites:src/App.tsx:25:78",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:51",
+          "ZSB-H09:assignment_sites:src/App.tsx:26:66",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:19",
+          "ZSB-H09:assignment_sites:src/pages/PlaceholderPage.tsx:18:33",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:17:10",
+          "ZSB-H09:intrinsic_sites:src/pages/PlaceholderPage.tsx:19:10"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/PlaceholderPage.tsx",
+        "normalized_symbol_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [
+            {
+              "kind": "literal",
+              "name": "title",
+              "value": "System"
+            },
+            {
+              "kind": "literal",
+              "name": "wave",
+              "value": "Wave 5"
+            }
+          ],
+          "component": "PlaceholderPage",
+          "component_declaration": "local",
+          "component_line": 15,
+          "component_module": "src/pages/PlaceholderPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 26,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "system",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:26:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [
+        {
+          "kind": "literal",
+          "name": "title",
+          "value": "System"
+        },
+        {
+          "kind": "literal",
+          "name": "wave",
+          "value": "Wave 5"
+        }
+      ],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:26:34:PlaceholderPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:26:34:PlaceholderPage",
+        "tag": "PlaceholderPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "h08_echoed_linked_component_key": "web/src/pages/PlaceholderPage.tsx::PlaceholderPage",
+        "position_key": "src/App.tsx:26:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:26:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:26:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 26,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "system",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": false
+      },
+      "route_key": "src/App.tsx:26:7",
+      "route_table_key": "src/App.tsx:10:16"
+    },
+    "src/App.tsx:27:7": {
+      "column": 7,
+      "component_symbol_join": {
+        "component": "NotFoundPage",
+        "component_declaration": "local",
+        "component_line": 8,
+        "component_module": "src/pages/NotFoundPage.tsx",
+        "declaring_section_lines": {
+          "component": 8,
+          "exports_local": 8,
+          "type": 8
+        },
+        "i03_linked_route_keys": [
+          "src/App.tsx:27:7"
+        ],
+        "i03_site_record_refs": [
+          "ZSB-H07:jsx_references:src/App.tsx:27:29:NotFoundPage",
+          "ZSB-H07:route_elements:src/App.tsx:27:7",
+          "ZSB-H09:assignment_sites:src/pages/NotFoundPage.tsx:11:19",
+          "ZSB-H09:assignment_sites:src/pages/NotFoundPage.tsx:11:37",
+          "ZSB-H09:external_sites:src/pages/NotFoundPage.tsx:13:15",
+          "ZSB-H09:intrinsic_sites:src/pages/NotFoundPage.tsx:10:10"
+        ],
+        "line_agreement": true,
+        "normalized_component_module": "web/src/pages/NotFoundPage.tsx",
+        "normalized_symbol_key": "web/src/pages/NotFoundPage.tsx::NotFoundPage",
+        "symbol_key": "src/pages/NotFoundPage.tsx::NotFoundPage"
+      },
+      "declaration": {
+        "api": "createBrowserRouter",
+        "column": 7,
+        "depth": 1,
+        "element": {
+          "attributes": [],
+          "component": "NotFoundPage",
+          "component_declaration": "local",
+          "component_line": 8,
+          "component_module": "src/pages/NotFoundPage.tsx",
+          "kind": "jsx"
+        },
+        "index": false,
+        "line": 27,
+        "module": "src/App.tsx",
+        "parent_route_key": "src/App.tsx:11:3",
+        "path": "*",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": true,
+        "property_names": [
+          "element",
+          "path"
+        ],
+        "route_key": "src/App.tsx:27:7",
+        "route_table": "src/App.tsx:10:16"
+      },
+      "element_attributes": [],
+      "element_jsx_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "position_key": "src/App.tsx:27:29:NotFoundPage",
+        "record_id": "ZSB-H07:jsx_references:src/App.tsx:27:29:NotFoundPage",
+        "tag": "NotFoundPage"
+      },
+      "i03_position_join": {
+        "anchor_convention": "ZSB-E15 route declaration object start (producer route_key)",
+        "h07_joined_component_symbol_key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+        "h08_echoed_linked_component_key": "web/src/pages/NotFoundPage.tsx::NotFoundPage",
+        "position_key": "src/App.tsx:27:7",
+        "record_ids": [
+          "ZSB-H07:route_elements:src/App.tsx:27:7",
+          "ZSB-H08:routes.g07_route_identities:src/App.tsx:27:7"
+        ]
+      },
+      "join_status": "joined",
+      "line": 27,
+      "module": "src/App.tsx",
+      "nesting": {
+        "child_route_keys": [],
+        "depth": 1,
+        "parent_route_key": "src/App.tsx:11:3"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "path_facts": {
+        "index": false,
+        "path": "*",
+        "path_kind": "literal",
+        "path_params": [],
+        "path_splat": true
+      },
+      "route_key": "src/App.tsx:27:7",
+      "route_table_key": "src/App.tsx:10:16"
+    }
+  },
+  "route_tables": {
+    "src/App.tsx:10:16": {
+      "api": "createBrowserRouter",
+      "column": 16,
+      "i03_call_position_join": {
+        "anchor_convention": "F10 callee expression start (property calls anchor the receiver start)",
+        "g07_joins_e15_route_table_table_key": "src/App.tsx:10:16",
+        "position_key": "src/App.tsx:10:16:createBrowserRouter",
+        "record_id": "ZSB-H07:external_calls:src/App.tsx:10:16:createBrowserRouter"
+      },
+      "join_status": "joined",
+      "line": 10,
+      "module": "src/App.tsx",
+      "normalized_module": "web/src/App.tsx",
+      "record": {
+        "api": "createBrowserRouter",
+        "assigned_to": "router",
+        "column": 16,
+        "line": 10,
+        "module": "src/App.tsx",
+        "route_count_direct": 1,
+        "table_key": "src/App.tsx:10:16"
+      },
+      "route_keys": [
+        "src/App.tsx:11:3",
+        "src/App.tsx:15:7",
+        "src/App.tsx:16:7",
+        "src/App.tsx:17:7",
+        "src/App.tsx:18:7",
+        "src/App.tsx:20:7",
+        "src/App.tsx:21:7",
+        "src/App.tsx:22:7",
+        "src/App.tsx:23:7",
+        "src/App.tsx:24:7",
+        "src/App.tsx:25:7",
+        "src/App.tsx:26:7",
+        "src/App.tsx:27:7"
+      ],
+      "table_key": "src/App.tsx:10:16"
+    }
+  }
+}
