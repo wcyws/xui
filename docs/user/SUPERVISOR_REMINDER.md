@@ -7,10 +7,11 @@ Codex；仅从历史文档看到 Zcode 不代表当前对话要管理 live Zcode
 检查、继续、验收、返修、合入、收口或审计 Zcode 时，Supervisor 自行承担本轮 Zcode 接口管理职责，
 不得要求用户在启动提示词预先授权、背诵口令或使用固定句式。职责不因历史自动继承到下一对话。
 用户当轮未提出 Zcode 工作时，不管理 live Zcode。承担本轮职责时负责 harvest、冻结合理规模任务、
-冲突排除、terminal review、合入/退回和生命周期；无论是否管理 Zcode，Codex 主线都不等待。用户
+冲突排除、正式 Codex Role 派遣、高层状态和生命周期协调；无论是否管理 Zcode，Codex 主线都不等待。用户
 新建一个 Zcode 对话并粘贴固定 prompt；Zcode 在当前对话统筹工作，并创建单任务/
-单检查轴 Builder/Checker 子 agent，不承载 XUI 正式角色权力。只有当前承担接口职责的 Codex Supervisor
-可以最终验收、裁决返修和合并。P 类合入 `main` 后成为 canonical 代码；
+单检查轴 Builder/Checker 子 agent，不承载 XUI 正式角色权力。Supervisor 不亲自终验、技术返修或合并；
+它为外部接口创建 fresh Reviewer，finding 或五轮熔断交 owning PM/Worker，Reviewer PASS 后由 integrating
+PM 合并。P 类合入 `main` 后成为 canonical 代码；
 C/E/M accepted 产物继续按需零等待读取。
 
 **Zcode 交互方式（2026-08-16，最新纠正）**：固定 prompt 只告诉 Zcode 去哪里读、按什么顺序处理队列、
@@ -38,7 +39,7 @@ seam，禁止扩张或声称 N08-F04 policy/schema、Node apply 或用户可达�
 #287/#288/#289/#291/#292。当前可执行队列为空，必须如实结束，不制造 busywork。任何后续对话都要
 重新查询，不能沿用本快照。
 
-**Zcode 消费方式**：用户无需以后逐 Task 提醒。P 类经 Supervisor 验收并合入 `main` 后会被
+**Zcode 消费方式**：用户无需以后逐 Task 提醒。P 类经 Supervisor 派遣的正式 Reviewer/PM 链验收并合入 `main` 后会被
 产品 Codex 下次 fresh fetch 自然使用；C/E/M 不会自动进入 build/runtime，只在相关时从 accepted mailbox
 零等待查找。`codex-review` 名称保留为既有 label，但语义是外部验收接口；Zcode 不需要知道由谁验收，
 也不能直接通知或等待外部工具。产品主线不能等待 Zcode 或把它设为 gate。
@@ -46,8 +47,10 @@ seam，禁止扩张或声称 N08-F04 policy/schema、Node apply 或用户可达�
 **Zcode 高并发最终模型（2026-08-16，覆盖旧 M/E/C-only 方案）**：主要吞吐是 GREEN/P 真实产品实现，
 只接合同冻结、路径独占、低状态风险、易机械验收的单 Function/最小组；C/E/M 为 AMBER 补充。额度不换
 产品自治权，而换大量独立小任务、fresh Builder、互不读取结论的 Spec/Evidence Checker、RUN/TASK
-LOCK、三阶段自检、negative control 和父/子 head 证据。默认最多两轮 repair，同 root finding 重复或
-预算耗尽即单项熔断。任务/并发无数字上限，但 conflict keys、路径、合同和 Git 生命周期必须互斥，
+LOCK、三阶段自检、negative control 和父/子 head 证据。frozen Issue 可设置更低预算，但 Zcode 最多五轮
+fresh repair；每轮必须由 fresh Builder 产出新 head并完成所需 fresh Checker 复验。合同失效、风险升级或
+明显重复 root finding 可提前熔断；五轮仍失败即留下 exact head、历轮 findings、最终失败证据和未解决
+问题，退出 Zcode 并交 Codex 正式 Role 链接管。任务/并发无数字上限，但 conflict keys、路径、合同和 Git 生命周期必须互斥，
 claim/status 串行且单一 Coordinator 必须可靠维护 ledger。Codex 不等待；任务可停放在
 `codex-review` 外部验收接口，Zcode 不再修改该 fixed head并继续其他独立任务。
 
@@ -223,10 +226,11 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
   队列。2026-08-14 live快照为0个`zcode-ready`、#285一个`zcode-review`外部集成blocker，其余交付
   多数曾停放在`codex-review`外部验收接口；以后每次都以 live 查询为准。Zcode离线时runtime unverified。
 - Codex 侧仍使用正式 Role 链：Supervisor 新建 Reviewer/PM Session，PM 新建 Worker Session；
-  Reviewer 只评审，PM/Worker 负责实现和修复，Supervisor 负责证据核验、合并与全局调度。
+  Reviewer 负责独立终验/复验，PM/Worker 负责技术裁决、实现和修复，integrating PM 负责合并；Supervisor
+  只负责派遣、短证据收口、全局状态和生命周期协调。
 - Supervisor 负责分支生命周期而不是逐行代码工作：一任务一分支一 PR，纯评审直接写目标 PR；每批并发任务前后检查孤儿分支，PR 合并/关闭后同轮回收远端 head、干净 worktree 和本地分支。脏 worktree 禁止强删，记录负责人和处理条件。
 - 历史 Zcode 批次仍保留审计证据，但不再构成当前调度方式。正式 Codex 任务同样禁止增加无用测试、安全工程、空抽象或越过依赖门禁。
-- 所有 Role 对自己的 Docker/隔离开发环境拥有完整权限；缺少依赖、系统包、运行时、CLI 或普通权限时直接 root/`sudo -n` 修复并继续，不询问用户。Supervisor 每轮调度和验收都要回看“功能开发优先、快速上线、禁止钻安全牛角尖”红线，同时只做全局统管，不下沉代替 PM/Reviewer。
+- 所有 Role 对自己的 Docker/隔离开发环境拥有完整权限；缺少依赖、系统包、运行时、CLI 或普通权限时直接 root/`sudo -n` 修复并继续，不询问用户。Supervisor 每轮调度和收口都要回看“功能开发优先、快速上线、禁止钻安全牛角尖”红线，同时只做全局统管，不下沉代替 PM/Reviewer。
 - 在 Codex 正式 Role 链中，用户只与 Supervisor 对话，不直接管理 Reviewer、PM 或 Worker。Zcode 是
   独立工具；用户每轮只需新建一个 Zcode 对话并粘贴固定提示词，不参与其内部 Coordinator、Builder、
   Checker 调度。严禁 Codex Reviewer、PM、Worker 直接要求用户批准普通任务、工具、权限或实现方案；

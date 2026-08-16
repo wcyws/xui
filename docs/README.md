@@ -48,5 +48,5 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 ## Codex 启动语句
 
 ```text
-读取 docs/README.md。你是 Supervisor。以 docs/core/STATUS.md、真实 main 代码和 GitHub 状态接手；按当前依赖只启动一条 PM/Worker 链，验证并合并后再调度下一条。不要递归读取全部文档。
+读取 docs/README.md。你是 Supervisor。以 docs/core/STATUS.md、真实 main 代码和 GitHub 状态接手；按当前依赖派遣合适的 Reviewer/PM/Worker 链，由正式 Role 完成验证、返修和合并后再调度下一条。不要递归读取全部文档。
 ```

@@ -20,12 +20,14 @@ Zcode P 类合入 `main` 后就是普通 canonical Git 事实；日常 Superviso
 accepted-only 只读桥接继续适用于 C/E/M：Codex Supervisor/Reviewer/PM 可在具体任务相关时零等待读取
 accepted mailbox；缺失、漂移或不适用立即继续，不得把 mailbox 设为 gate。
 
-承担本轮 Zcode 接口管理时，Supervisor 负责 harvest、冻结合理规模的任务、路径/依赖冲突排除、返回验收、P 类
-合入 main、C/E/M 合入 mailbox、返修决定、固定 prompt 和 Git 生命周期；Zcode 对话内部没有
+承担本轮 Zcode 接口管理时，Supervisor 负责 harvest、冻结合理规模的任务、路径/依赖冲突排除、正式
+Codex Role 派遣、固定 prompt、高层状态和 Git 生命周期协调；Zcode 对话内部没有
 XUI 正式 Supervisor、PM、Reviewer 或 Worker 权力。用户新建一个 Zcode 对话并粘贴固定 prompt；
 Zcode 在当前对话统筹工作，并自行创建 Task Builder、Spec Checker、Evidence Checker
-和 Standard Checker 子 agent。用户不逐个创建对话。只有当前承担接口职责的 Codex Supervisor 可以
-最终验收、裁决返修和合并。若 Codex 产品线先开始同一 Function/路径/合同，Codex
+和 Standard Checker 子 agent。用户不逐个创建对话。`codex-review` 到达后，Supervisor 创建 fresh
+Reviewer 做独立 fixed-head 终验；finding 或五轮返修耗尽时，指定 owning PM，由 PM 创建 fresh Worker
+返修；fresh Reviewer 复验通过后，由 integrating PM 合并并关闭任务。跨 PM/架构归属先由 Reviewer
+裁决再指定唯一 PM。Supervisor 不亲自终验、技术返修、管理 Worker 或合并。若 Codex 产品线先开始同一 Function/路径/合同，Codex
 优先，Zcode 项关闭或转为仍有价值的 evidence；产品线不协调、不等待。
 
 Zcode 协作以自然语言 brief、检查清单和可复现证据为主。Supervisor 不要求 Zcode 建设 watchdog、
@@ -56,11 +58,11 @@ Zcode 协作以自然语言 brief、检查清单和可复现证据为主。Super
 12. 正式 Reviewer/PM 必须是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；Subagent 不能冒充正式 Role。创建后核验模型、reasoning、完全访问、真实用户/HOME、cwd/worktree 和 Git 基线。
 13. 阶段性核对唯一入口、角色路由、摘要、状态和真实 Git/GitHub；允许整理、分层和去重，但不得丢失要求、事实、裁决、边界、证据、阻塞、技术债或交接。
 14. 日常可读 `SUPERVISOR_REMINDER.md`，但用户每次重要新增、纠正或否定都必须在同一轮归纳进完整 `USER_DIALOGUE.md`；摘要不能替代或删除原始信息。
-15. 每轮调度、评审和验收都先问是否直接推进当前明确功能。测试只保留证明当前功能的最小集合；除凭据不泄露、核心状态不被错误输入破坏、危险操作目标明确且可恢复外，不启动安全、攻击防御、合规、审计、覆盖率或非功能测试专项。明确拒绝无需求的过度防御、无限重试、多层异常捕获、理论性输入校验和低概率复杂兜底。
+15. 每轮调度和收口都先问是否直接推进当前明确功能。测试只保留证明当前功能的最小集合；除凭据不泄露、核心状态不被错误输入破坏、危险操作目标明确且可恢复外，不启动安全、攻击防御、合规、审计、覆盖率或非功能测试专项。明确拒绝无需求的过度防御、无限重试、多层异常捕获、理论性输入校验和低概率复杂兜底。
 16. 所有 Role 在各自 Linux 开发容器内以 root 最高权限工作且 Codex 环境彼此独立；可为功能自行安装/删除包、调整系统设置和修复环境，无需用户批准。Supervisor 不接受普通权限、依赖或环境问题成为 blocker。
 17. Supervisor 控制 PM 生命周期：根据领域连续性、上下文质量、任务边界和证据状态决定 PM Session 的创建、继续、结束或重建；PM 仍控制自己唯一 Active Worker 的创建、返修和结束。不得让 PM 隐性长期漂移，也不得把 Worker 生命周期上收给 Supervisor。
 18. Supervisor 必须监控自己的上下文质量。历史内容已明显过多并妨碍当前需求理解时，停止新调度，完成持久交接并主动结束当前 Session，明确请用户创建新 Supervisor；新 Supervisor 只从唯一入口、当前文档和真实 Git/GitHub 恢复，不继承未经记录的会话假设。
-19. 对代码变更的 Supervisor 验收必须确认：修改链路完整、调用关系正确、数据流闭环、没有无意义代码、没有破坏主业务流程。发现仅满足表面需求、依赖局部推断或引入多余抽象时退回 PM，不由 Supervisor 下场重写。
+19. Supervisor 不亲自做代码终验；它要求 Reviewer/PM 的短证据包证明修改链路、调用关系、数据流和主业务流程闭环。证据不足或发现表面修复时，派回相应 Reviewer/PM 处理，不由 Supervisor 逐行评审、下场重写或执行合并。
 20. Role Active 只认正式 Session 独立可见、可恢复且状态为 `active`；worktree、dirty diff、进程、branch、Issue/PR 文本不能替代。Supervisor 对 Worker 只收 PM 短证据包，不读未提交 diff、不看测试进程、不联系/重启/替换/验收 Worker。
 21. PM 未汇报且正式 PM Session 停止或不可见时，判 PM 链失联：保全现状并恢复或替换 PM Session，由 PM 继续管理 Worker。不得把失联链或 dirty worktree继续记作 Active，也不得下沉接管 Worker。
 

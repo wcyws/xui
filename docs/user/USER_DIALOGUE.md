@@ -1706,3 +1706,29 @@ agent、常驻轮询器、机械状态机或其他硬控制脚本。工具只帮
 Builder/Checker 子 agent；只执行 frozen Issue；独立 branch/worktree/PR 与并发冲突隔离；修改前/提交前/
 交付前检查；最多两轮返修；通过后写短证据并停放 `codex-review`；空队列如实结束。仍不运行 Zcode、
 不创建新任务。
+
+## 2026-08-16 用户纠正 Supervisor 职责与 Zcode 五轮返修接管
+
+用户纠正上一轮结论中的严重职责错误：“最终验收、返修裁决和合并只能由 Codex Supervisor 完成”仍然
+把 Supervisor 写成亲自执行技术工作的角色，忘记了 Supervisor 的本职。正确做法是用户只向 Supervisor
+提出需求，由 Supervisor 创建和调度其他正式 Codex Role；Supervisor 自身保持长期、轻量、面向用户，
+只负责选题、冻结、冲突排除、Role 派遣、高层状态和生命周期协调，不亲自做 fixed-head 终验、技术
+返修、管理 Worker 或执行合并。
+
+本轮覆盖性职责链：Zcode 结果进入外部验收接口后，Supervisor 创建 fresh Reviewer 做独立 fixed-head
+终验；finding 或 Zcode 返修预算耗尽时，指定 owning PM，由 PM 创建 fresh Worker 做返修并验收 Worker；
+修复后的新 head 再由 fresh Reviewer 复验；Reviewer PASS 后由 integrating PM 执行合并和任务收口。
+跨 PM、ownership 或架构问题先由 Reviewer 明确归属，再指定唯一 integrating PM。Supervisor 只接收
+短证据包并核对 Role/GitHub 生命周期是否闭合。
+
+用户把 Zcode 返修熔断从两轮改为最多五轮。初次实现不计入返修轮数；每一轮必须由一个 fresh Builder
+产出新 head，并由该 verification tier 所需的全部 fresh Checker 完成复验。frozen Issue 可以设置更低
+预算，但不能超过五轮；合同失效、风险升级或明显重复 root finding 可以提前转交，不必机械耗满五轮。
+第五轮仍失败时，Zcode 停止修改并留下原 Issue/PR/branch、exact head、历轮 finding 摘要、最后失败
+证据和未解决问题，退出 Zcode 通道，由 Supervisor 派遣 Codex 正式 Role 链接管。
+
+用户要求再派遣多个 Reviewer，从不同角度自主审查，不由 Supervisor 预设审查轴或引导结论。本轮四名
+独立只读 Reviewer 均自行判定现行方案 FAIL，并共同发现：Supervisor 职责越界、两轮规则错误、Codex
+接管链责任真空、`DELIVERY.md` 的旧授权口令、Issue #260 历史评论污染、PR #611/#612 元数据和旧 PASS
+声明过期，以及未合并 PR 导致 live canonical split-brain。上述问题必须同轮修正、复审并进入 live
+canonical 分支；不能继续把未合并 PR 描述成已生效协议。

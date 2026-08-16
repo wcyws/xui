@@ -25,9 +25,10 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - 本表仅适用于 XUI；后续模型升级必须由用户明确通知。
 - 本表与本节只适用于 Codex 正式 Role。Zcode 是独立、非阻塞的并行交付线，不使用本表的模型/Session/
   Role 体系；它没有内部 Supervisor、PM 或正式 Reviewer，专属边界只见 `ZCODE_COLLABORATION.md`。
-  Zcode 的 P 类任务可形成目标为 `main` 的产品 PR，但只能由当前对话已获用户明确 Zcode 管理授权的
-  Supervisor 按本项目同一 Standards/Spec 终验、合并或退回。日常新 Supervisor 对话默认只管 Codex，
-  永不等待或管理 live Zcode。
+  Zcode 的 P 类任务可形成目标为 `main` 的产品 PR。用户在当前 Supervisor 对话自然提出 Zcode 工作时，
+  Supervisor 负责派遣 fresh Reviewer 做独立 fixed-head 终验；finding 或五轮熔断交给 owning PM，由 PM
+  创建 Worker 返修；Reviewer PASS 后由 integrating PM 合并。Supervisor 只协调 Role、冲突、状态和
+  生命周期，不亲自做终验、返修实现或合并。日常新 Supervisor 对话默认只管 Codex，永不等待 live Zcode。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
@@ -36,7 +37,7 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - 所有 Role 在各自 Linux Docker/隔离开发容器内以 root 最高权限工作，同时保留各自 Codex HOME、配置、认证和 token。缺少编译器、运行时、系统包、CLI 或依赖时直接安装；功能需要时可自行删除包、调整系统设置或修复环境，无需用户批准，不得因普通环境或权限问题停滞。交接只需简短记录对可复现开发环境有影响的变更。
 - 用户只与 Supervisor 对话。Reviewer、PM、Worker 不得把工具批准、权限批准、任务批准或实现选择直接交给用户；普通问题自行处理，真正涉及产品方向或授权范围扩张的 blocker 只上报 Supervisor，由 Supervisor 判断是否需要询问用户。
 - 当前开发容器权限充足。下级拿不准的普通执行事项先交 Supervisor；凡 Supervisor 能依据项目规则、实际代码、测试证据或 Reference 判断的，由 Supervisor 直接批准。只有 Supervisor 也无法判断、现有文档与 Reference 均无依据，并且确实需要产品方向或授权扩张裁决时，才询问用户。
-- 2026-08-08 用户仅临时授权 Supervisor 接手两个卡在批准界面的 Reviewer 收尾。该例外不改变长期职责：Supervisor 仍以全局调度、证据核验、合并和生命周期管理为主，不常态化代替 Reviewer 做领域评审。
+- 2026-08-08 用户仅临时授权 Supervisor 接手两个卡在批准界面的 Reviewer 收尾。该例外不改变长期职责：Supervisor 仍以全局调度、Role 派遣、证据收口和生命周期管理为主，不常态化代替 Reviewer、PM 或 Worker，也不亲自执行合并。
 - PM Session 的生命周期由 Supervisor 控制。Supervisor 根据领域连续性、当前任务、上下文质量和持久证据决定 PM 的创建、保留、结束或重建；PM 负责自己唯一 Active Worker 的完整生命周期，Worker 粒度和结束规则不变。
 - Supervisor 自身出现明显上下文过载、历史噪声开始影响当前需求理解时，不得继续调度来“撑完”任务。先暂停新工作，把用户要求、真实 Git/GitHub、活动 Role、阻塞和下一步同步到持久文档，然后主动结束当前 Supervisor，由用户创建新的 Supervisor Session。
 

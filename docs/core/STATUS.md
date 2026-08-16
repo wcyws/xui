@@ -7,11 +7,12 @@
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - **Supervisor 默认职责（2026-08-16，当前）**：Supervisor 只有一种。每个新对话默认只管理 Codex，
   仅从历史文档看到 Zcode 不触发 live 管理。当用户在当前对话自然提出安排、检查、继续、验收、返修、
-  合入、收口或审计 Zcode 时，Supervisor 自行增加本轮 harvest、冻结、冲突排除、terminal review、
-  合入/退回和 Git 生命周期职责；不得要求启动提示词授权口令或固定句式。职责不因历史自动继承到
+  合入、收口或审计 Zcode 时，Supervisor 自行增加本轮 harvest、冻结、冲突排除、正式 Codex Role 派遣、
+  高层状态和 Git 生命周期协调职责；不得要求启动提示词授权口令或固定句式。职责不因历史自动继承到
   下一对话。用户新建一个 Zcode 对话并粘贴固定 prompt；Zcode 在当前对话统筹工作并创建单任务/单检查轴
-  Builder/Checker 子 agent，不承载 XUI 正式角色权力。只有当前承担接口职责的
-  Codex Supervisor 可以最终验收和合并。Zcode P 类合入 `main` 后成为 canonical Git 事实，日常 Codex
+  Builder/Checker 子 agent，不承载 XUI 正式角色权力。Supervisor 不亲自终验、技术返修或合并；它派遣
+  fresh Reviewer 做独立 fixed-head 验收，finding 或五轮熔断交 owning PM/Worker，Reviewer PASS 后由
+  integrating PM 合并。Zcode P 类合入 `main` 后成为 canonical Git 事实，日常 Codex
   fresh fetch 后自然使用；C/E/M 只通过 accepted mailbox 按需零等待读取。
 - **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
   独立工具，不共享对话、记忆、子 agent、运行状态或用户指令，只通过 Git、GitHub、协议、frozen Issue
@@ -19,11 +20,12 @@
   需要知道由谁验收，也不能直接通知或等待外部工具。最新固定提示词已回归自然任务 brief：说明读取
   入口、队列顺序、子 agent 分工、检查、交付和红线；不再解释不存在的对话层级或要求机械状态迁移。
   RUN/TASK LOCK 只是短文字检查单，禁止治理 watchdog、自动杀进程、自动打断 agent 或常驻轮询脚本。
-  本轮 fresh fetch/query：
-  `main=origin/main=ad5839a1186c052b67786af7cfc79293455d7860`，
-  `origin/zcode/docs-mirror=4cf23599bfcee3109634f752dca9a6c4e20131bf`，
-  `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`。当前队列为空，
-  不创建任务、不制造 busywork；后续必须重新查询。
+  Zcode 返修上限为五轮；初次实现不计入，每轮必须是 fresh Builder 新 head + 对应 fresh Checker 复验。
+  第五轮仍失败或提前风险升级时，留下 exact head、历轮 findings、最终失败证据和未解决问题并退出 Zcode，
+  由 Supervisor 派遣 Codex 正式 Role 链接管。
+  本轮纠偏开始时 fresh query 为
+  `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`；这只是本轮证据，
+  后续必须重新查询。当前没有启动 Zcode 或创建任务。
 - **CODEX PRODUCT SUPERVISOR STARTUP SNAPSHOT（2026-08-16，历史）**：新产品 Supervisor Session
   `01a0090d-a73a-71e0-9ac8-db428e351c65` 已完成 fresh/live gate并判定 GREEN：
   `gpt-5.6-sol / medium`，`uid=1002(capi)`，`HOME=/home/capi`，
@@ -84,13 +86,13 @@
   #287/#288/#289/#291/#292 及产品前置/架构推理工作继续排除。
 - **ZCODE DIRECT DELIVERY PROTOCOL（2026-08-16，当前裁决）**：用户再次纠正旧 M/E/C-only 方案。
   Zcode 的主要吞吐改为 P 类真实产品实现：只接合同冻结、路径独占、低状态风险、容易机械验收的单
-  Function 或不可分离最小组，PR target 为 `main`；承担本轮 Zcode 接口管理的 Supervisor 用与 Codex 相同的
-  Standards/Spec fresh 终验，合格即合入，不合格在原 Issue/PR/branch 退回。C/E/M 保留为 AMBER 补充，
+  Function 或不可分离最小组，PR target 为 `main`；承担本轮 Zcode 接口管理的 Supervisor 派遣正式
+  Reviewer/PM/Worker 链按与 Codex 相同的 Standards/Spec 终验、返修和合入。C/E/M 保留为 AMBER 补充，
   不再是主要出口。schema/migration/composition/shared contract、跨 PM 裁决、当前/下一主链前置、密钥/
   删除/恢复、事务/并发/生命周期/polling/Slot/traffic enforcement 继续 RED。Zcode 内只有 Run
   Coordinator、fresh Task Builder、fresh Spec/Evidence Checker；无内部 Supervisor、PM 或 Codex 正式 Reviewer。
-  RUN_LOCK、TASK_LOCK、三阶段自检、父/子 head reproduction、negative control、最短 root chain 和两轮
-  repair 熔断共同防漂移。库存和并发无数字上限，但任务必须路径/合同/Git 生命周期互斥，claim/status
+  RUN_LOCK、TASK_LOCK、三阶段自检、父/子 head reproduction、negative control、最短 root chain 和最多
+  五轮 repair 熔断共同防漂移；五轮失败后转 Codex 正式 Role 链。库存和并发无数字上限，但任务必须路径/合同/Git 生命周期互斥，claim/status
   串行。完整裁决见 `ZCODE_COLLABORATION.md` 与 `REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`。
 - **双轴与综合进度（2026-08-16，历史基线）**：产品实现按已合入且可映射 active catalog 的 Function 计，
   当前 45/541 = 8.32%（points 为 117/1598 = 7.32%）；Zcode 按唯一、已准入 sidecar Task 计，
@@ -98,8 +100,8 @@
   产品 Function 与一个 Zcode Task 临时等权，则综合为 (45+125)/(541+125) = **25.53%**。此综合值
   只表示历史已交付工作单元，不代表当前产品可运行度。新协议下 P 类合入后直接增加产品 Function；
   C/E/M 仍单独计数，禁止再把两类任务简单相加冒充产品完成度。
-- **ZCODE CONSUMPTION（2026-08-16，当前）**：用户不需要以后逐任务提醒。P 类经 Supervisor
-  终验合入 `main` 后，产品 Codex fresh fetch 会自动获得代码事实；C/E/M accepted artifact 仍由相关
+- **ZCODE CONSUMPTION（2026-08-16，当前）**：用户不需要以后逐任务提醒。P 类经 Supervisor 派遣的
+  正式 Reviewer/PM 链验收合入 `main` 后，产品 Codex fresh fetch 会自动获得代码事实；C/E/M accepted artifact 仍由相关
   产品角色按需零等待查找，不能自动进入 runtime。用户当轮未提出 Zcode 工作时，产品角色不管理 live
   Zcode；用户自然提出后由同一个 Supervisor 承担本轮接口管理。任何情况下产品主线都不等待 Zcode 或
   把它设为 gate；Zcode 若与已经启动的 Codex Function/路径重叠，Codex 优先，Zcode 项丢弃或转 evidence。

@@ -31,8 +31,9 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
   应自行理解并在本轮承担 Zcode 接口管理职责。不得要求用户在启动提示词中预先授权，不得要求固定
   口令或特定句式。
 - 该职责范围只由用户当轮自然语言需求决定，不因历史任务自动继承到下一次新 Supervisor 对话。
-- 承担 Zcode 接口管理时，Supervisor 仍只做选题、冻结、冲突排除、终验、返修决定、合入和 Git 生命周期；
-  不进入 Zcode 执行角色，不代替其 Builder/Checker 实现。
+- 承担 Zcode 接口管理时，Supervisor 只做选题、冻结、冲突排除、正式 Codex Role 派遣、高层状态和
+  Git 生命周期协调；不亲自承担 fixed-head 终验、技术返修裁决、实现或合并，也不进入 Zcode 的
+  Builder/Checker 执行角色。
 - Supervisor 始终持续推进 Codex 主线。Zcode 未启动、失败、停在外部验收接口或永不返回，都不能成为
   Codex 的等待条件。
 
@@ -41,7 +42,9 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
 ```text
 用户
   ├─ 自然语言要求当前 Supervisor 安排/检查/验收 Zcode
-  │    └─ Supervisor：harvest → freeze → conflict check → terminal review → merge/return/close
+  │    └─ Supervisor：harvest → freeze → conflict check → dispatch Codex Roles → lifecycle closeout
+  │         ├─ fresh Reviewer：独立 fixed-head 终验/复验
+  │         └─ owning PM：返修与集成；由 PM 创建 fresh Worker
   └─ 在新的 Zcode 对话粘贴固定提示词
        └─ 当前 Zcode 对话：统筹本轮任务
             ├─ fresh Task Builder（每任务一个）
@@ -70,9 +73,12 @@ Builder/Checker 子 agent；每个子 agent 只处理一个任务或一个检查
 - 从当前 canonical 产品事实中选择大量简单、真实、低风险、可机械验收的任务；
 - 在发布前冻结任务合同和合理任务规模，并排除与 active Codex 的 Function、路径、合同和 Git 生命周期冲突；
 - 维护 `zcode-ready` 库存，但队列为空时接受为空，不制造 busywork；
-- 对进入外部验收接口的 exact fixed head 做独立 Standards/Spec/Function/调用链/验证终验；
-- 决定接受、具体返修、stale/close；只有当前承担接口职责的 **Codex Supervisor** 可以完成最终验收、
-  返修裁决、合并和产品/文档/Git 生命周期收口。Zcode 永远只是辅助执行者。
+- 对进入外部验收接口的任务选择并创建合适的正式 Codex Role Session，不把技术工作留在 Supervisor
+  本身：fresh Reviewer 负责独立 fixed-head 终验/复验；出现 finding 或五轮熔断时，任务归属 PM 负责
+  技术裁决和返修，并由 PM 创建 fresh Worker；Reviewer PASS 后由该 integrating PM 执行合并和任务收口；
+- 若任务跨 PM、ownership 或架构边界，先派 fresh Reviewer 明确归属和接口，再指定唯一 integrating PM；
+- Supervisor 只接收短证据包，核对 Role/GitHub 生命周期和高层状态是否闭合，不逐行评审、不越过 PM
+  管理 Worker，也不亲自合并。Zcode 永远只是辅助执行者。
 
 ### Zcode Run Coordinator
 
@@ -132,7 +138,8 @@ Builder/Checker 子 agent；每个子 agent 只处理一个任务或一个检查
 - allowed/forbidden paths 与 allowlist hash；
 - oracle、required focused verification 和至少一个能杀死空输出、硬编码、setup 失败或表面修复的
   `negative_control`；
-- `drift_keys`、`conflict_keys`、`verification_tier`、`repair_budget`、stop condition、remains/adoption note；
+- `drift_keys`、`conflict_keys`、`verification_tier`、`repair_budget`（1–5，未写时按 5）、stop condition、
+  remains/adoption note；
 - changed paths、预计 diff 规模、外部终验命令和短证据格式；任务必须小到 Codex 的独立终验成本明显
   低于从零实现，且不依赖任何外部主线完成。
 
@@ -167,8 +174,11 @@ P/C、Bug、返修与重要 E 必须证明：父 head reproduction 真实失败�
 错误传播闭环；negative control 能杀死错误实现；没有硬编码 fixture、吞错、放宽断言、匹配无关日志、
 删除检查或绕过 caller。
 
-首次实现后默认最多两轮 fresh repair Builder。同一 root finding 连续出现两次，或两轮仍未通过，写
-`blocked_by=repeated-root-finding` 或 `blocked_by=repair-budget-exhausted`，停止该项，禁止无限返工。
+首次实现不计入返修轮数。frozen Issue 可以设置更低预算，但 Zcode 最多进行五轮 fresh repair Builder；
+每轮以一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验为计数单位。合同失效、
+风险升级或明显重复 root finding 时可以提前停止，不必强行耗满五轮。第五轮仍未通过时，写
+`blocked_by=zcode-repair-budget-exhausted`，停止 Zcode 修改，并在外部验收接口留下原 Issue/PR/branch、
+exact head、五轮 finding 摘要、最后失败证据和未解决问题，供 Supervisor 派遣 Codex 正式 Role 接管。
 
 ## 队列和外部验收接口
 
@@ -179,16 +189,17 @@ zcode-ready -> zcode-claimed -> zcode-review -> codex-review -> done
 - `zcode-ready`：公开接口中已有完整 frozen task；
 - `zcode-claimed`：Coordinator 已领取，Builder 执行中；
 - `zcode-review`：Zcode 内部 check/repair 状态；
-- `codex-review`：Zcode 所需 Checker 已 PASS，fixed head 停止修改并停放于公开接口供后续外部验收；
+- `codex-review`：Zcode 所需 Checker 已 PASS，或五轮熔断的完整接管包已写回；fixed head 停止修改并
+  停放于公开接口供后续外部处理；
 - `done`：外部验收接受并完成合并/关闭后形成。
 
 ```text
 ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> contract=<sha256-or-none> blocked_by=<stable-id-or-none>
 ```
 
-对 Zcode 而言，`codex-review` 只是不需要识别验收者身份的外部验收接口；在项目职责模型中，最终
-fixed-head 验收、返修裁决、合并和 Git 生命周期收口只能由 Codex Supervisor 完成。Zcode 不读取、
-修改或合并 `codex-review`。只有原 Issue 被带着具体 finding 公开退回 `zcode-review` 后，
+对 Zcode 而言，`codex-review` 只是不需要识别验收者身份的外部验收接口。Zcode 不读取、修改或合并
+`codex-review`。Codex 内部由 Supervisor 派遣正式 Reviewer/PM/Worker 链完成验收、返修与集成，但这条
+内部 Role 链不属于 Zcode 执行合同。只有原 Issue 被带着具体 finding 公开退回 `zcode-review` 后，
 才在原 Issue/PR/branch 上使用 fresh repair Builder。任何工具都不依赖直接通知；下一次运行通过 live
 label 和状态行发现变化。
 
@@ -199,8 +210,9 @@ label 和状态行发现变化。
 - 一任务一 Issue、一 branch、一 worktree、一 PR；禁止堆叠任务 branch、共享 worktree、复用子 agent 或
   同时运行多个 claim Coordinator。
 - P PR target 为 `main`；C/E/M target 为 frozen mailbox base。Zcode 永不合并。
-- 进入外部验收接口后可回收干净本地 worktree并保留远端 branch。外部验收合并或关闭后，由 Supervisor
-  同轮回收远端 branch；脏 worktree 不强删，记录路径、head 和恢复条件。
+- 进入外部验收接口后可回收干净本地 worktree并保留远端 branch。正式 integrating PM 合并或关闭后，
+  Supervisor 核对远端 branch、worktree 和 Issue/PR 生命周期已同轮收口；脏 worktree 不强删，记录路径、
+  head 和恢复条件。
 - Coordinator 无法可靠维护 ledger 时，先把全部状态写回 GitHub，再停止新 claim。
 
 ## 用户日常怎么操作
@@ -214,8 +226,8 @@ label 和状态行发现变化。
 3. 用户新建一个 Zcode 对话，原样粘贴下方固定提示词。用户不逐任务
    转贴 Issue，也不为 Coordinator/Builder/Checker 另建对话。
 4. 当 Zcode 本轮停止领取任务后，回到当前 Supervisor 对话自然说“检查/验收 Zcode”即可，不需要复制
-   Zcode 的对话输出。若原 Supervisor 对话已经结束，可在新的 Supervisor 对话自然要求检查 Zcode；
-   新 Supervisor 从 live Git/GitHub 恢复。
+   Zcode 的对话输出。Supervisor 从 live Git/GitHub 发现结果并派遣正式 Reviewer/PM；若原 Supervisor
+   对话已经结束，可在新的 Supervisor 对话提出同样要求。
 
 ## 可直接复制的最终 Zcode 固定提示词
 
@@ -242,7 +254,10 @@ Standard Checker。每个子 agent 只处理一个任务或一个检查轴，完
 用简短的 RUN_LOCK、TASK_LOCK 检查清单确认运行环境和任务边界，只把每个子 agent 所需的最小上下文
 交给它；在修改前、提交前和交付前复核合同、路径、base/head、negative control 和验证结果。重要任务
 应证明 baseline 的问题真实存在、candidate head 修复有效。
-检查发现问题时使用新的 Builder 返修，最多两轮；仍失败就记录 blocker 并停止该任务。
+检查发现问题时使用新的 Builder 返修，最多五轮；一次 fresh Builder 产出新 head并完成全部所需
+fresh Checker 复验才算一轮。合同失效、风险升级或明显重复 root finding 可以提前停止。五轮后仍失败，
+就在外部验收接口写回原 Issue/PR/branch、exact head、历轮 finding 摘要、最后失败证据和未解决问题，
+记录 `blocked_by=zcode-repair-budget-exhausted` 并停止该任务，等待外部流程接管。
 
 内部检查通过后，把 exact fixed head、changed paths、验证命令和简短证据写回 Issue/PR，标记到
 codex-review 并停止修改。最终验收和合并不属于你的职责。
@@ -251,14 +266,7 @@ codex-review 并停止修改。最终验收和合并不属于你的职责。
 打断 agent、常驻轮询器或机械控制脚本。
 ```
 
-## 当前 live 队列
+## Live 队列
 
-本节只记录 2026-08-16 本轮纠偏时的 fresh 查询证据，不可当作常量：
-
-- `zcode-claimed=0`
-- `zcode-review=0`
-- `zcode-ready=0`
-- `codex-review=0`
-- `zcode-reserve=5`
-
-任何后续对话必须重新查询，不沿用本快照。
+协议不保存动态数量。每次 Supervisor、Reviewer、PM 或 Zcode 使用接口时都必须重新查询 GitHub labels；
+历史文档、Issue 评论、PR 评论和上一轮汇报中的数字都不能作为当前队列。
