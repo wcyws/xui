@@ -10,13 +10,15 @@ Issue。发生冲突时，权威顺序为：
 
 ## 目标
 
-Zcode 只处理已经冻结、低复杂度、机械重复、非关键路径的 sidecar 工作。角色划分只解决三件事：
+Zcode 只处理已经冻结、低复杂度、机械重复、非关键路径的 M/E/C 工作。M 是 mechanical sidecar，E 是
+evidence/reproduction，C 是 mailbox-only candidate implementation package。C 只保存对 exact accepted
+main 的 patch、manifest 和 evidence，不直接修改产品 branch 或 `main`。角色划分只解决三件事：
 
 - 每个 subagent 只看到一个任务，避免任务间上下文串扰；
 - 协调、实现、验收分离，避免弱模型自报完成；
 - 在路径、合同、依赖和 Git 生命周期完全隔离时并发执行。
 
-## 三个角色
+## 角色与验证级别
 
 ### Batch Controller（父会话，唯一）
 
@@ -28,7 +30,7 @@ Zcode 只处理已经冻结、低复杂度、机械重复、非关键路径的 s
 - 先清空 `zcode-review` 返修，再领取 `zcode-ready`；
 - 只把互不冲突的任务组成并发组，并为每项创建独立 branch/worktree；
 - 给 Worker 发送单任务 brief，接收短证据包；
-- 在 fixed head 上启动 Checker，依据 verdict 决定返修或回写 `codex-review`；
+- 在 fixed head 上按 verification tier 启动 Checker，依据 verdict 决定返修或回写 `codex-review`；
 - 维护 GitHub label、`ZCODE_STATUS`、PR 和批次总结；不合并 PR。
 
 Controller 不读取无关任务实现细节，不把一个任务的代码、推断或未提交状态带入另一个任务，
@@ -47,7 +49,7 @@ Worker 只实现一个 Issue：
 同一个 Worker subagent 完成后即退出，不复用于另一 Issue；返修也应使用针对原 Issue 的新 Worker
 上下文，以 live finding、原 branch 和原 PR 为唯一输入。
 
-### Task Checker（每任务一个新 subagent）
+### Standard Task Checker
 
 Checker 只在 Worker 已提交 fixed head 后验收，不修改代码：
 
@@ -60,20 +62,34 @@ Checker 只在 Worker 已提交 fixed head 后验收，不修改代码：
 Checker 不修代码、不扩大测试、不做安全/合规/覆盖率专项。出现 finding 时，Controller 把 finding
 交给新的返修 Worker；修复后必须对新的 exact head 再启动新的 Checker。
 
+### Reinforced Spec Checker 与 Evidence Checker
+
+C 类、Bug reproduction、返修项和会被产品 PM 复用的重要 E 类使用两个不同的全新只读 subagent：
+
+- Spec Checker 只核对 frozen contract、输入输出、root chain、禁止项和是否只修表面；
+- Evidence Checker 只重跑父/子 head、negative controls、patch apply、allowlist、命令和 deterministic
+  evidence；
+- 两者不读取 Worker 长解释，也不读取对方结论；任一 finding 都使 fixed head 失败；
+- 新 head 必须重新获得两个 fresh PASS。
+
+首次实现后默认最多两轮 fresh repair Worker。同一 root finding 连续出现两次，或两轮仍未通过，分别
+写 `blocked_by=repeated-root-finding` 或 `blocked_by=repair-budget-exhausted`，不得无限补丁。
+
 ## 并发准入
 
 只有同时满足以下条件的任务才可进入同一并发组：
 
 - 都是 live `zcode-review` 原分支返修，或都已被 Controller 从 live `zcode-ready` 原子 claim；
-- frozen base 已存在且未被替换；
+- frozen base、task class、verification tier、contract hash、oracle、negative controls、root chain、
+  drift keys、conflict keys、repair budget 和 adoption note 均存在且未被替换；
 - allowed paths 两两无交集，也不写共享生成物、索引、manifest、锁文件或 batch 状态文件；
 - 不涉及同一 Function、合同、schema、migration、composition、provider/consumer 或真实依赖链；
 - 每项都有独立 branch、worktree、Issue 和 PR 生命周期；
 - 任一项失败、永久不返回或被关闭都不影响其他项及 Codex 主线。
 
-不满足任一条件就串行。并发数量取当前 Zcode runtime 可稳定提供的 subagent 槽位，不为追求数量
-复用上下文、共享 worktree、跳过 Checker 或拆出 busywork。Controller 必须始终保留控制能力，不能
-把父会话变成某一项的 Worker。
+不满足任一条件就串行。ready 库存、历史任务数和并发不设人为固定数字上限；Controller 按 conflict
+keys 尽量填满当前 runtime，但 claim/label/status 仍串行且必须始终能准确维护 ledger。不为追求数量
+复用上下文、共享 worktree、跳过 Checker、同时运行多个 claim Controller 或拆出 busywork。
 
 ## 每任务状态机
 
@@ -83,9 +99,9 @@ zcode-ready
   -> Task Worker 在独立 worktree 实现并提交
   -> Controller 开或更新原 draft PR，固定 PR base/head
   -> Controller 原子写 label=zcode-review, state=check-pending, exact head
-  -> Task Checker 审核 fixed head
-  -> finding: 原 Issue/PR/branch 上返修并重新 Checker
-  -> PASS: 将原 PR 标为 ready，写 exact head/paths/verification/remains
+  -> 按 tier 启动 Standard Checker 或 Spec + Evidence Checkers
+  -> finding: 原 Issue/PR/branch 上返修并重新完成该 tier 全部 Checker
+  -> required PASS: 将原 PR 标为 ready，写 exact head/paths/verification/remains
   -> codex-review
 ```
 
@@ -103,12 +119,16 @@ blocker的转为`blocked`；没有提交且没有可恢复Worker证据的转为
 ```text
 Role: Task Worker; one Issue only; exit after returning evidence.
 Repo/Issue:
+Task class / verification tier:
 Original PR/branch (rework only):
 Frozen source base:
 Worktree/branch:
 Allowed paths:
 Forbidden paths:
 Inputs/outputs/direct dependencies:
+Contract source/hash:
+Oracle / negative controls / root chain:
+Drift keys / conflict keys / repair budget / adoption note:
 Required minimum verification:
 Known findings (rework only):
 Return only: changed paths, commands/results, commit, exact head, blocker/remains.
@@ -118,13 +138,16 @@ Do not change labels, open/merge PRs, inspect other tasks, or invent missing con
 ## Checker brief 最小模板
 
 ```text
-Role: Task Checker; read-only; one fixed head only; exit after verdict.
+Role: Standard Task Checker OR Reinforced Spec Checker OR Reinforced Evidence Checker;
+read-only; one fixed head only; exit after verdict.
 Repo/Issue:
+Task class / verification tier / assigned checker axis:
 Frozen source base:
 Fixed head:
 Allowed/forbidden paths:
+Contract hash / oracle / negative controls / root chain:
 Required minimum verification:
-Review axes: Standards and Spec.
+Review only the assigned axis. Do not read another Checker's conclusion.
 Return PASS or actionable findings with path/location, reason, expected result.
 Do not edit, expand scope, or accept evidence from a different head.
 ```
@@ -140,6 +163,8 @@ Controller、Worker、Checker 每次行动前都用明确事实回答，不允�
 - 这是非关键、非前置、低复杂度任务吗？Codex 永不收到它仍能推进吗？
 - 是否出现未冻结合同、路径交集、真实依赖或相互等待？
 - 验证命令来自 Issue 吗？结果来自当前 exact head 吗？
+- 父 head 的 reproduction 是否真实失败？negative control 是否能杀死空输出、硬编码、setup 失败和表面修复？
+- 是否通过吞错、放宽断言、匹配日志、删除检查或绕过 caller 让测试变绿？
 - GitHub label、PR、head 和 `ZCODE_STATUS` 是否一致？
 
 任一答案不明确：停止该任务，写 blocker，不猜测、不扩大权限、不转做别的任务。

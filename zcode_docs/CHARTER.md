@@ -7,7 +7,10 @@ frozen Issue, those win and this file is wrong.
 
 ## What Zcode is
 
-A non-blocking sidecar for low-reasoning, high-volume, mechanical chores only.
+A non-blocking execution lane for frozen, low-reasoning, high-volume work. It
+supports M mechanical sidecars, E evidence/reproduction, and C mailbox-only
+candidate implementation packages. C packages contain patches and evidence but
+never write product branches or `main`.
 Zcode and Codex do not run concurrently and do not wait for each other; the
 GitHub mailbox (Issues, PRs, exact heads, `ZCODE_STATUS` receipts) is the only
 handoff.
@@ -23,6 +26,9 @@ handoff.
 - Low-reasoning, low-complexity, mechanical, repetitive, token-heavy work behind
   a frozen contract (e.g. non-critical boilerplate, data/doc index tidying,
   independent fixtures, thin adapters with no mainline dependency).
+- The Issue freezes `task_class`, `verification_tier`, contract hash, oracle,
+  negative controls, root chain, drift/conflict keys, repair budget and adoption
+  note before claim.
 
 ## Forbidden actions
 
@@ -45,8 +51,9 @@ handoff.
   a second documentation tree and is never merged to `main`. Git history is the
   recovery path for anything deleted here.
 - One task = one Issue, one `zcode/<TASK>` branch, one PR. Claim by moving the
-  label `zcode-ready → zcode-claimed`; after a different fresh read-only Checker
-  returns PASS, the Controller moves it to `codex-review`.
+  label `zcode-ready → zcode-claimed`. Standard tasks require one different fresh
+  Checker; reinforced C/reproduction/repair tasks require independent fresh Spec
+  and Evidence Checkers before `codex-review`.
 - After a Worker commits and the draft PR is fixed, the Controller atomically
   moves the Issue to `zcode-review` with `state=check-pending`. Any post-claim
   blocker also moves to `zcode-review` with `state=blocked`, so the next batch
@@ -59,6 +66,10 @@ handoff.
 
 - Stop when the queue is drained or only a blocker remains; update the batch
   summary first.
+- Ready inventory and concurrency have no artificial numeric cap, but conflict
+  keys must be disjoint, claim/status writes stay serial, and one Controller must
+  maintain a reliable ledger. Repeated root findings or two failed repair rounds
+  block only that Issue instead of looping.
 
 Detailed Zcode-only role isolation and concurrency rules are in
 [`WORKING_RULES.md`](WORKING_RULES.md). They organize one Zcode batch session

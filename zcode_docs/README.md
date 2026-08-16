@@ -29,11 +29,13 @@ zcode_docs/
   READINESS.md           # this batch's runtime readiness receipt
   batches/<batch-id>.md  # batch Issue/PR/status index
   receipts/<task>.md     # optional offline receipts; GitHub Issue is authoritative
+  candidates/<task>/**   # mailbox-only patch/manifest/evidence; never product truth
 ```
 
 Sibling sidecar tasks add their own `tools/<TASK>/**`, `artifacts/<TASK>/**` and
-`receipts/<TASK>.md` under this directory; they do not appear in this minimal
-bootstrap tree.
+`receipts/<TASK>.md` under this directory. Accepted C tasks add
+`candidates/<TASK>/**`; a product PM may later perform a zero-wait read-only lookup,
+but must recheck source/contract drift and re-verify any adopted patch.
 
 The active batch is discovered from GitHub labels and Issue #260. Historical
 batch files are receipts, not a queue and not current product truth.
