@@ -82,13 +82,17 @@ independent tasks without needing to know who accepts it.
   Builder head and all required fresh Checker results. Contract drift, risk
   escalation or a clearly repeated root finding may stop earlier.
 - When the configured repair budget is exhausted or an earlier contract/risk/root-finding
-  stop applies, record the real `blocked_by`, stop modifying the task and leave the
+  stop applies, record one terminal takeover marker: `zcode-repair-budget-exhausted`,
+  `zcode-contract-invalid-after-start`, `risk-escalated`, or `repeated-root-finding`;
+  stop modifying the task and leave the
   original Issue/PR/branch, exact head, actual round findings, final failing evidence
   and unresolved problem at the external acceptance interface for takeover.
 - An invalid, drifted or oversized frozen package is never repaired by Zcode.
-  Explain the blocker, remove it from the ready queue and wait for the external
-  task freezer to revise and republish it. No transition-control script is
-  required.
+  Record `frozen-package-invalid`, remove it from the ready queue and wait for the
+  external task freezer to revise the contract/hash/base and republish it. This is a
+  recoverable pre-implementation blocker, not a terminal takeover and it consumes no
+  repair round. `orphaned-claim` and similar recovery states are also non-terminal.
+  No transition-control script is required.
 
 ## Natural-language coordination
 
