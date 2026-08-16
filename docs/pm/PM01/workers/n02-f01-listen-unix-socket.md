@@ -66,7 +66,7 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
   - `gofmt -l internal/node/ipc/common/*.go` 无输出；`git diff --check` → PASS；allowlist → PASS。
 - Final changed paths：`internal/node/ipc/common/listen_unix_socket.go`、`internal/node/ipc/common/listen_unix_socket_test.go`、本 note、`docs/pm/PM01/README.md`。未改 `go.mod`、core/catalog/source planning、其他 PM 或相邻产品路径。
 - Scope/boundaries：只完成 N02-F01 `ListenUnixSocket(path)`；不实现 N01-F01、N02-F02..F07、accepted connections、command protocol/router/handler registry、process composition、schema/policy 或用户可达 IPC；不 merge PR、不关闭 Issue、不启动下一 Function。deterministic bind-to-gate seam 仅存在于本 package proof；当前实现依赖 compliant Agent 共享 lifecycle lock，并在关键阶段以 parent pathname identity fail closed，未引入额外 dirfd/安全框架。
-- Prior reviewed/pushed head：`51060a8d1b770a70f6a51c246bd2a69768c4e85a`；prior final pushed branch head：`860cfcd048c17e5973170374fcf4d8497815d7be`；本 correction cycle 的 current product code head：`fa11ad93ff14ff903aaffb1d6ff68aeabe5a6f14`。current exact branch head 以 PR #610 metadata 与 PM final report 为 authoritative record。
+- Prior reviewed/pushed head：`51060a8d1b770a70f6a51c246bd2a69768c4e85a`；prior final pushed branch head：`79ab0c4c69294d23ff41c72104eb91d9db4e2cc3`；本 correction cycle 的 current product code head：`2d09ed3228cfdd9703886d950f35349ba33c0c7c`。current exact branch head 以 PR #610 metadata 与 PM final report 为 authoritative record。
 
 ## PM fixed-head RED 修复
 
@@ -122,3 +122,11 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
 - 新增 deterministic focused proof：`safe/link` 指向 `unsafe/sub` 时，`safe/link/../agent.sock` 的 effective parent `unsafe` 若 group-writable，必须在 `phase=parent` fail closed，且不创建 effective lock；另加 `.`/`..` direct lexical-parent cases。未引入 retained-dirfd、`/proc/self/fd` 或 alternating-parent attack framework，保留既有 cooperative-agent/lifecycle-lock adjudication。
 - Fresh verification at code head `0e3f8523c39c8338877d46f21129242c45353f15`：focused/subprocess（含 lexical parent、symlink+`..` unsafe-parent rejection）PASS；`go test ./internal/node/ipc/common -count=100` PASS；`go test -race ./internal/node/ipc/common -count=10` PASS；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` PASS；`go vet ./internal/node/ipc/common` PASS；gofmt、diff-check、strict four-path allowlist PASS。
 - PM adjudication retained：docs 不在自身 commit 内嵌该 commit 自有 SHA；current exact branch head 继续以 PR #610 metadata 与 PM final report 为 authoritative record。PR #610 保持 OPEN/Draft，Issue #609 保持 OPEN；不 merge、close 或启动下一 Function。
+
+## Latest PM P2 bound verification release correction
+
+- PM01 对 pushed head `79ab0c4c69294d23ff41c72104eb91d9db4e2cc3` 的 fresh gate 于 2026-08-16 判定 Standards RED：初始 bind 后 `boundInfo` 的 Lstat error 与 non-socket failure 手工 close/release，未复用现有 `failAfterBind`。
+- 同一 Worker/session/branch 修复至 product code head `2d09ed3228cfdd9703886d950f35349ba33c0c7c`：两处 initial bound verification failure 均以 phase=`listen` primary 进入 `failAfterBind`；listener close failure 现在作为 phase=`close` structured cause 加入，随后继续 unlock/lock-close 并保留 joined causes。ambiguous pathname 不做 inspect/rename/unlink cleanup。
+- 新增 minimal focused proof `TestFailAfterBindPreservesBoundVerificationAndCloseCauses`：验证 phase=`listen` primary、原始 verification cause、`EBADF`/phase=`close` cause 同时可观察，socket pathname 保留，后续调用取得 lock、stale-cleanup、bind/Close 成功；未新增生产 seam 或框架。
+- Fresh verification at code head `2d09ed3228cfdd9703886d950f35349ba33c0c7c`：focused/subprocess（含 initial bound verification + phase=close joined causes）PASS；`go test ./internal/node/ipc/common -count=100` PASS；`go test -race ./internal/node/ipc/common -count=10` PASS；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` PASS；`go vet ./internal/node/ipc/common` PASS；gofmt、diff-check、strict four-path allowlist PASS。
+- PM adjudication retained：不引入新 abstraction；docs 不在自身 commit 内嵌自有 SHA；current exact branch head 继续以 PR #610 metadata 与 PM final report 为 authoritative record。PR #610 保持 OPEN/Draft，Issue #609 保持 OPEN；不 merge、close 或启动下一 Function。
