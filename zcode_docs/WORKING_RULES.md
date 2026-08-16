@@ -93,7 +93,8 @@ subagent：
 
 首次实现不计入返修轮数。frozen Issue 可设置更低预算，但最多进行五轮 fresh repair Builder；每轮由
 一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验。Issue 状态和 TASK_LOCK
-持续记录 `repair_round=used/budget`。合同失效、风险升级或明显重复 root finding 可以提前停止。配置
+持续记录 `repair_round=used/budget`。已有 candidate head 后合同失效、风险升级或明显重复 root finding
+可以提前停止。配置
 预算耗尽或提前熔断时，写入终止接管标记：`zcode-repair-budget-exhausted`、
 `zcode-contract-invalid-after-start`、`risk-escalated` 或 `repeated-root-finding`，停止修改，并在外部验收接口留下
 原 Issue/PR/branch、exact head、实际历轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管；
@@ -138,14 +139,18 @@ zcode-ready
 `blocked` 且 blocker 未解除则记录并跳过。任何在 claim 后出现的 blocker 都必须从
 `zcode-claimed` 转为 `zcode-review + state=blocked`，避免下次批次丢失。
 
-frozen package 字段缺失、base 漂移、任务过大或仍需产品判断时，Zcode 不得修改合同。用自然语言说明
-具体 blocker，写 `blocked_by=frozen-package-invalid`，把任务移出 ready 队列并等待任务冻结方修订合同、
-更新 hash/base 后重新发布；这是实现前的可恢复 blocker，不消耗返修轮数，也不触发 Codex 接管。不为此
-编写状态迁移脚本。
+frozen package 字段缺失、base 漂移、任务过大或仍需产品判断时，Zcode 不得修改合同。尚无 candidate
+commit/head 时，用自然语言说明具体 blocker，保持
+`zcode-review/state=blocked/blocked_by=frozen-package-invalid/head=none`，等待任务冻结方修订合同、更新
+hash/base 后重新发布；Coordinator 重新核验且确认没有残留 candidate head、PR 或冲突后才用 fresh
+Builder 恢复。这不消耗返修轮数，也不触发 Codex 接管。若已有 candidate head 且合同失效影响该实现，
+必须使用 `zcode-contract-invalid-after-start` 和完整接管包。不为此编写状态迁移脚本。
 
 每次readiness后先查询live `zcode-claimed`：已有draft PR/exact head的转为`check-pending`；已有未解除
 blocker的转为`blocked`；没有提交且没有可恢复 Builder 证据的转为
-`zcode-review + blocked_by=orphaned-claim`。恢复完再查询`zcode-review`和`zcode-ready`。
+`zcode-review + state=blocked + blocked_by=orphaned-claim`。Coordinator 重新核验 frozen contract，并确认
+没有 candidate head/PR、残留 ownership 或路径冲突后，才可用 fresh Builder 恢复。恢复完再查询
+`zcode-review`和`zcode-ready`。
 
 ## Builder brief 最小模板
 
@@ -222,9 +227,9 @@ runtime 不可用、队列无可执行项或剩余项都有明确 blocker 时，
 下一轮 Zcode 重试，且预算不得超过五轮。交接包至少包含原 Issue/PR/branch、exact head、实际
 返修轮数、历轮 finding 摘要、最后失败命令/证据和未解决问题；写回外部验收接口后停止修改。
 
-终止接管标记是封闭集合：`zcode-repair-budget-exhausted`、`zcode-contract-invalid-after-start`、
-`risk-escalated`、`repeated-root-finding`，且必须伴随完整接管包。`frozen-package-invalid`、
-`orphaned-claim` 等可恢复 blocker 不在此集合；解除后可按 live 状态继续或由冻结方重新发布。
+终止接管标记使用上文定义的封闭集合，且必须伴随完整接管包。`frozen-package-invalid`、
+`orphaned-claim` 等可恢复 blocker 不在此集合；它们保持在 `zcode-review/state=blocked`，满足上述恢复条件
+后才继续或由冻结方重新发布。
 
 单项失败只阻塞该项。当前对话开始混淆任务时，先把已知状态和证据写回 GitHub，不再领取新任务；以后
 可由新的 Zcode 对话从公开状态恢复。不要使用脚本强制中断或杀死正在工作的 agent。
