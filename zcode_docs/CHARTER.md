@@ -1,7 +1,7 @@
 # Zcode red-line summary
 
 This file is a convenience summary for Zcode batch runs. It holds **no
-authority** over `main`, `docs/`, the collaboration protocol, or any Codex role.
+authority** over `main`, `docs/`, the collaboration protocol, or external product work.
 If anything here disagrees with `main:docs/core/ZCODE_COLLABORATION.md`, the main
 protocol wins. A live frozen Issue is authoritative only for its task-specific
 fields and only when it satisfies that protocol; it cannot weaken red lines,
@@ -12,7 +12,7 @@ role boundaries or verification tiers.
 A non-blocking auxiliary execution lane for frozen, low-reasoning, high-volume work. P
 product implementation targeting `main` is the primary lane; C candidate, E
 evidence and M mechanical mailbox work are supplements. Zcode carries no formal
-XUI Supervisor, PM, Reviewer, Worker or product-decision authority. Its current
+external product role or product-decision authority. Its current
 main agent may coordinate Builder/Checker subagents inside this one conversation,
 but those are internal execution duties only. Zcode does not assume any
 external tool or conversation exists. `codex-review` is only an external
@@ -37,16 +37,16 @@ independent tasks without needing to know who accepts it.
 ## Forbidden actions
 
 - Do not write directly to `main` or modify `docs/**`, `.github/**`, any
-  Codex/PM/Dependabot branch, another task's paths or an existing product PR.
+  externally owned or dependency-automation branch, another task's paths or an existing product PR.
   P tasks use their own `zcode/*` branch and PR target `main`; only the frozen
   Issue's allowlist is writable. C/E/M use the frozen mailbox target.
-- Do not read, write, rebase, or share Codex HOME, config, credentials, or token.
-- Do not impersonate Supervisor/PM/formal Codex Reviewer; do not merge any PR.
-- Do not create or edit Codex Role, Session, model, reasoning, or delivery rules.
+- Do not read, write, rebase, or share another tool's private home, config, credentials or token.
+- Do not impersonate an external product role; do not merge any PR.
+- Do not create or edit external process rules.
 - Only recover live `zcode-claimed` work, handle `zcode-review` original-branch
   repair/checking, or claim `zcode-ready` new tasks. Do not handle
   `codex-review`, Reserve, unlabeled work, complex reasoning, unfrozen contracts,
-  mainline prerequisites, critical-path providers or cross-PM conflicts.
+  mainline prerequisites, critical-path providers or cross-owner conflicts.
 - Do not stack task branches. Any code/schema/provider dependency or shared
   contract means the candidate is not an independent Zcode sidecar task.
 

@@ -41,7 +41,7 @@ zcode_docs/
 P tasks live on independent `zcode/*` branches and open PRs directly to `main`;
 they do not copy product code into this mailbox. C/E/M tasks add `tools/<TASK>/**`, `artifacts/<TASK>/**` and
 `receipts/<TASK>.md` under this directory. Accepted C tasks add
-`candidates/<TASK>/**`; a product PM may later perform a zero-wait read-only lookup,
+`candidates/<TASK>/**`; a downstream product consumer may later perform a zero-wait read-only lookup,
 but must recheck source/contract drift and re-verify any adopted patch.
 
 The active batch is discovered from GitHub labels and Issue #260. Historical

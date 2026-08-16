@@ -1,6 +1,6 @@
 # Zcode 单对话工作准则
 
-本文件说明 Zcode 在当前对话中如何统筹任务并创建 subagent。它不定义 Codex Role，不进入
+本文件说明 Zcode 在当前对话中如何统筹任务并创建 subagent。它不定义外部产品角色，不进入
 `main`，也不覆盖 `main:docs/core/ZCODE_COLLABORATION.md`、GitHub Issue #260 或单任务
 Issue。发生冲突时，权威顺序为：
 
@@ -10,7 +10,7 @@ Issue。发生冲突时，权威顺序为：
 
 ## 独立工具边界
 
-Zcode 不假设任何 Codex、Supervisor、外部对话、隐藏授权、共享记忆或运行状态存在。Zcode 无法直接
+Zcode 不假设任何外部工具、外部对话、隐藏授权、共享记忆或运行状态存在。Zcode 无法直接
 通知、等待或共享上下文给外部工具，只能通过 Git、GitHub Issue/PR/label/comment、公开协议、frozen
 Issue 和 `ZCODE_STATUS` 发现工作。`codex-review` 是兼容既有 label 的外部验收接口；进入该状态后，
 Zcode 停止修改 fixed head，不需要知道谁负责验收。
@@ -144,6 +144,9 @@ candidate commit/head、也无 dirty task residue 时，才保持
 `zcode-review/state=blocked/blocked_by=frozen-package-invalid`，等待任务冻结方修订合同、更新 hash/base
 后重新发布。这不消耗返修轮数。已有 committed candidate head 且合同失效影响该实现时，使用
 `zcode-contract-invalid-after-start` 和完整接管包。不为此编写状态迁移脚本。
+若存在未提交 task residue 且合同已经失效，保持
+`zcode-review/state=blocked/blocked_by=zcode-residue-contract-invalid`，保全现场；不得提交该残留，也不得
+在没有 committed exact head 时进入外部验收接口。
 
 每次readiness后先查询live `zcode-claimed`：已有draft PR/exact head的转为`check-pending`；已有未解除
 blocker的转为`blocked`；没有提交且没有可恢复 Builder 证据的转为
@@ -211,7 +214,7 @@ Coordinator、Builder、Checker 每次行动前都用明确事实回答，不允
 - 当前依据的 exact base/head 是什么？
 - 允许和禁止路径分别是什么？
 - P 类是否只通过独立 PR target `main` 修改 frozen allowlist？是否正在直写 `main`、修改 `docs/**`、
-  Codex/PM/Dependabot branch 或其他任务 worktree？
+  外部拥有或依赖自动化 branch，或其他任务 worktree？
 - 任务是否明确非关键、可丢弃且规模足够小？不得推测任何外部工具是否运行或会如何消费。
 - 是否出现未冻结合同、路径交集、真实依赖或相互等待？
 - 验证命令来自 Issue 吗？结果来自当前 exact head 吗？
