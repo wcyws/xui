@@ -19,10 +19,12 @@
   allowlist/Git 生命周期互斥，不消费其他 K 输出，可由 Zcode 最大并发处理。live 队列为
   `zcode-claimed=0 / zcode-review=0 / zcode-ready=7 / codex-review=0`。重复 browser、即时 lineage
   refresh、Reserve #287/#288/#289/#291/#292 及全部产品前置/架构推理工作继续排除。
-- **保守产品总进度（2026-08-16）**：只按已合入产品 PR 且能映射到 active catalog 的 Function ID
-  计数，不把 Reviewer/docs/closeout/Zcode sidecar 或口头完成算入，当前为 **约 8%**；可直接确认的
-  44/541 Function IDs、115/1598 points 分别为 8.13% 与 7.20%。该百分比是保守工程完成度，不代表
-  端到端可用度；完整用户主链仍未闭合。
+- **双轴与综合进度（2026-08-16）**：产品实现按已合入且可映射 active catalog 的 Function 计，
+  当前 44/541 = 8.13%（points 为 115/1598 = 7.20%）；Zcode 按唯一、已准入 sidecar Task 计，
+  已完成 118/125，当前 7 项 ready，完成率 94.40%。若为回应“算上 Zcode”的总工作量问题，把一个
+  产品 Function 与一个 Zcode Task 临时等权，则综合为 (44+118)/(541+125) = **24.32%**。此综合值
+  只表示已交付工作单元，不代表产品可运行度；Zcode 产物是有价值的代码/文档导航、provenance、
+  可复现验证与离线工具，但按协议不替代 production Function。
 - **ZCODE BATCH J PARTIAL ACCEPTANCE（2026-08-16）**：Zcode 已返回 Batch I #552–#557，经 Supervisor 对
   PR #559–#564 的 fixed head 独立核对 frozen base/input hashes、PR base/head、allowlist、
   `git diff --check`、negative gates、source checks 与 committed artifact equality 后全部接受；I06

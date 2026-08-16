@@ -1395,3 +1395,17 @@ allowlist，不消费其他 K 输出，可并发；live 队列为
 不把 Reviewer、docs/closeout、Zcode sidecar、仅有合同裁决或文档中提及但未实现的 Function 算作完成。
 当前可直接确认 44/541 Function IDs、115/1598 points，分别为 8.13% 与 7.20%，因此对用户汇报总进度
 为 **约 8%**。这不是端到端可用度声明；完整用户主链仍未闭合。
+
+## 2026-08-16 用户纠正：总进度必须体现 Zcode 实际产出
+
+用户指出只汇报约 8% 会造成“Zcode 工作是否多余”的错误印象，并要求计算包含 Zcode 的进度。后续
+必须区分但同时展示三种口径：产品 Function 完成度、Zcode sidecar 完成度、以及在明确说明等权假设
+后的综合工作量。不得把 Zcode 从总工作量中删除，也不得把 Zcode sidecar 伪装成已完成的 production
+Function 或端到端产品能力。
+
+2026-08-16 live GitHub 去重核算：Zcode sidecar 共 130 个唯一 Task ID，其中 118 个已完成、7 个
+已准入并处于 `zcode-ready`、5 个仍为未解锁 Reserve；因此已准入执行集合为 125，完成率
+118/125 = 94.40%。产品实现保持 44/541 Function IDs = 8.13%（115/1598 points = 7.20%）。
+若一个产品 Function 与一个 Zcode Task 临时等权，综合工作量为
+`(44+118)/(541+125)=162/666=24.32%`。对用户的“算上 Zcode”直接回答采用 **约 24.3%**，同时
+明确它是工作单元进度而不是产品可运行度。
