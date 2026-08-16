@@ -111,6 +111,34 @@ func TestWithStateTx_CallbackFailureRollsBackAndRetainsCauses(t *testing.T) {
 	}
 }
 
+func TestWithStateTx_CallbackRollbackFailureRetainsBothCauses(t *testing.T) {
+	db, _ := openStateTxTestDB(t)
+	createStateTxValuesTable(t, db)
+	callbackCause := &stateTxCallbackError{message: "callback cause"}
+
+	err := WithStateTx(db, func(tx *sql.Tx) error {
+		if err := tx.Rollback(); err != nil {
+			t.Fatalf("tx.Rollback() in callback: %v", err)
+		}
+		return callbackCause
+	})
+	assertStateTransactionError(t, err, "callback")
+	if !errors.Is(err, callbackCause) {
+		t.Fatalf("errors.Is(err, callbackCause) = false: %v", err)
+	}
+	if !errors.Is(err, sql.ErrTxDone) {
+		t.Fatalf("errors.Is(err, sql.ErrTxDone) = false: %v", err)
+	}
+
+	if _, err := db.Exec(
+		`INSERT INTO state_tx_values (key, value) VALUES (?, ?)`,
+		"after-rollback-failure",
+		"usable",
+	); err != nil {
+		t.Fatalf("caller-owned DB after rollback failure: %v", err)
+	}
+}
+
 func TestWithStateTx_CommitFailureLeavesNoPartialWriteAndDBRemainsUsable(t *testing.T) {
 	db, _ := openStateTxTestDB(t)
 	if _, err := db.Exec(`PRAGMA foreign_keys = ON`); err != nil {

@@ -50,9 +50,6 @@ func rollbackStateTransaction(tx *sql.Tx, phase string, primary error) error {
 }
 
 func stateTransactionFailure(phase string, cause error) error {
-	if cause == nil {
-		cause = errors.New("unknown node state transaction failure")
-	}
 	return derrors.New(CodeStateTransactionFailed, "node state transaction failed").
 		WithOp(stateTransactionOp).
 		WithContext("event", EventStateTransaction, "phase", phase).
