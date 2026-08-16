@@ -1,254 +1,195 @@
-# 2026-08-16 Zcode 高并发低可靠模型最终使用方案
+# 2026-08-16 Zcode 高并发协作方案审计与最终纠偏
 
-## 最终目标
+## 结论
 
-把 Zcode 接近无限的用量和高并发转换为 **实际产品 Function、可复用候选和可复算证据**，同时控制
-其中等推理模型容易犯错、漂移、返工、只修表面和修复不完整的问题。
+最终方案是：**Supervisor 一种角色 + 公开接口解耦 + Zcode 单父对话多子 agent + P 类真实产品任务为主 +
+外部终验与合并只由 Codex Supervisor 完成**。
 
-用户要求同时成立：
+Codex 与 Zcode 是互相不可见的独立工具，不是同一 agent 树，也不共享对话、记忆、用户指令或运行状态。
+双方只通过 Git、GitHub、协议、frozen Issue 和机器状态字段逐步发现工作。任何流程描述都必须从这个
+事实出发。
 
-1. Zcode 必须快速推进 XUI，而不是主要生产边缘索引；
-2. Zcode 与 Codex 遵守同一产品、架构、红线、Spec 和完成标准；
-3. Zcode 没有产品自治权，不能自行补合同、改架构或决定 ownership；
-4. Zcode 与 Codex 解耦并发，Zcode 可以少量等待 Codex，Codex 永不等待 Zcode；
-5. Supervisor 只有一种；新对话默认只管 Codex，用户明确授权本次管理 Zcode 后才管理其选题、终验和合入；
-6. 每次 Codex/Zcode 交互都是新对话，使用稳定固定提示词和 GitHub durable state 交接；
-7. Zcode 自身必须有防漂移机制，不能把所有质量责任推给终验 Codex。
+## 用户历来对 Zcode 的核心要求
 
-本方案覆盖同日较早的 M/E/C-only、candidate-first 裁决。历史 PR #602/#603 仍是审计事实，但旧结论不再
-是当前调度指令。
+按时间演变和覆盖关系，稳定要求可归纳为：
 
-## 项目核心不变
+1. 充分利用 Zcode 接近无限的额度和高并发，快速推进真实 XUI 项目，而不是主要生产边缘索引或虚假
+   工作量。
+2. 主要投放大量简单、真实、低风险、容易机械验收的 P 类产品任务；C/E/M 只是补充。
+3. Zcode 与 Codex 遵守同一产品、架构、Spec、红线和完成标准；“简单”不是降低质量。
+4. Zcode 没有产品自治权，不自行选题、补语义、改合同、扩架构、改变 ownership 或合并。
+5. Supervisor 仍负责选题、冻结、排除 Codex 冲突、终验、返修决定、合入和 Git 生命周期；Zcode
+   Coordinator 只管理 Zcode 自身执行。
+6. Codex 永不等待 Zcode。Zcode 任务必须可丢弃；即使未启动、失败或永不返回，Codex 主线仍继续。
+7. 禁止 schema/migration/composition/shared contract、跨 PM 裁决、当前或下一主链前置、密钥、危险
+   删除恢复、事务、并发、生命周期、polling、Slot、traffic enforcement 和需要猜测语义的任务。
+8. 用户不逐任务搬运 prompt；每次只需新建一个 Zcode 父对话并粘贴同一固定提示词。
+9. Zcode 父对话自行创建 Coordinator/Builder/Checker 子 agent；用户不为内部角色逐个新建对话。
+10. 每个任务和检查轴使用 fresh 子 agent；以 RUN_LOCK、TASK_LOCK、最小上下文、三阶段自检、
+    negative control、父/子 head 证据和最多两轮返修熔断防止漂移、表面修复与无限返工。
+11. 库存和并发没有人为数字上限，但路径、合同、conflict keys、branch/worktree/PR 生命周期必须隔离；
+    队列为空时如实结束，不制造 busywork。
+12. Zcode 最终结果只进入外部验收接口；最终验收、合并和产品完成认定只能由 Codex Supervisor 完成，
+    Zcode 永远是辅助执行角色。
 
-Zcode 不拥有另一套简化产品：
+## 历史语境中哪些内容仍有效
 
-- XUI 是 Controller 主动管理自治 Node；Node 不依赖 Controller 持续在线；
-- P0 inbound 只做 VLESS 与 Hysteria2；
-- Web 不直接构造 Xray JSON，Compiler 不执行 SSH；
-- Traffic/Quota state 与 Draft/Revision 分离；
-- 功能完整、快速交付和稳健优先；
-- 只保留凭据、错误输入、危险目标和核心状态的最低功能安全边界；
-- 禁止无需求抽象、配置、扩展、过度防御、低价值测试、安全/合规/覆盖率专项。
+早期记录曾出现“当前会话只负责 Zcode”“Zcode-only Supervisor”“产品 Supervisor 不碰 live Zcode”等
+临时双线隔离。这些记录说明当时具体会话的范围，仍可作为审计历史，但不能再定义 Supervisor 类型。
 
-“任务简单”只表示语义已冻结、状态风险低、容易机械验收，不表示可以降低功能正确性。
+同样，早期用户曾要求固定启动方式和强隔离，以避免新会话误接 live 队列。其持久价值是“职责不能从
+历史自动继承”和“Zcode 固定提示词必须自定位”；不应被解释为用户必须在 Supervisor 启动提示词输入
+授权口令。
 
-## 简单组织方式
+最新覆盖性纠正是：Supervisor 只有一种；新对话默认管 Codex，但用户只要在当前对话自然提出安排、
+检查、继续、验收或收口 Zcode，Supervisor 就承担本轮 Zcode 接口管理职责。历史看到 Zcode 本身不触发，
+职责也不自动继承到下一对话。
 
-### Supervisor
+## 旧方案具体错在哪里
 
-Supervisor 没有“产品型/Zcode 型”之分。每个新 Supervisor 对话默认只管理 Codex；只有用户在启动
-提示词中明确说本次管理 Zcode，才增加以下职责：
+### 1. 把职责触发误写成启动口令
 
-- fresh 读取 main、active product PR、Function catalogs、PM 状态和用户要求；
-- harvest 任务线索并做 GREEN/AMBER/RED 分类；
-- 冻结单任务 Issue、合同、路径、oracle、negative control、drift/conflict keys；
-- 排除与 Codex 当前/下一主链的重叠和依赖；
-- 对 `codex-review` fixed head 做 independent terminal review；
-- 合格则合入 main/mailbox，不合格则在原 Issue/PR/branch 给具体 finding；
-- 关闭、回收、更新状态和重新补充库存。
+旧文档要求“必须在新 Supervisor 启动提示词明确授权本次管理 Zcode”，并给用户规定固定句式。这把
+会话范围控制错误实现成口令协议，增加用户记忆和维护成本，也违背“当前自然语言需求即职责范围”。
 
-该授权只对当前对话有效，不自动继承到下一次新对话。管理 Zcode 时仍不进入 Zcode 执行角色；日常
-Codex 对话未获授权时完全不管 live Zcode。
+修正：默认只管 Codex；用户当轮自然提到安排、检查、继续、验收或收口 Zcode 即触发本轮职责，不限
+启动提示词和句式。仅从历史文档看到 Zcode 不触发。
 
-### Zcode 对话内部
+### 2. 固定 Zcode prompt 泄露另一个对话的隐藏事实
 
-Zcode 内部不设 Supervisor、PM 或正式 Reviewer，只设受控执行角色：
+旧 prompt 写“用户已在另一个 Supervisor 对话授权”。Zcode 无法看到或验证该对话，这会诱导它把隐藏
+上下文当事实，并把两个独立工具误画成同一控制树。
 
-- `Run Coordinator`：唯一父角色，只管理 readiness、队列、锁、冲突矩阵、subagent、PR 和状态；
-- `Task Builder`：每任务全新，只实现一个 frozen Issue；
-- `Spec Checker`：每 head 全新，只核对合同、root chain、输入输出、错误和禁止扩张；
-- `Evidence Checker`：另一个全新只读角色，只复验 parent/head、allowlist、commands、negative controls；
-- `Standard Checker`：仅用于完全确定性的 M 或静态 E。
+修正：固定 prompt 从 Zcode 第一人称执行视角编写，不假设外部工具、对话、角色、授权、记忆或运行
+状态存在；只读取公开协议、live labels、Issue #260 和 frozen Issue。
 
-Coordinator 不是下放的 Supervisor：它不能选题、改变优先级、解释缺失语义、修改合同或合并 PR。
+### 3. 把公开状态写成直接通知或等待
 
-### 日常 Codex 对话
+“Zcode 等 Supervisor”“通知 Codex”“Codex 等返回”等措辞暗示双方在线握手或共享运行状态。实际上
+双方只能把 fixed head 停放在 GitHub 状态中，由以后某次独立运行发现。
 
-Supervisor 默认继续正常推进 Codex 主链，不读取或管理 live Zcode 队列，不承担 `codex-review`，也不
-等待 Zcode。Zcode P 类合入 main 后，日常 Codex 只把新 main 当 canonical Git 事实；C/E/M 仅在相关时
-按 accepted mailbox 做零等待查找。
+修正：`codex-review` 解释为外部验收接口。Zcode 在这里停止修改，不需要知道谁验收；Supervisor 以后
+从 live GitHub 状态发现。Codex 主线从不等待。
 
-## 非对称并发
+### 4. 残留双 Supervisor 类型
+
+历史“产品 Supervisor”“Zcode-only Supervisor”“Zcode Supervisor 独占”等临时边界被抄入现行规则，
+造成同一正式角色被分型。
+
+修正：Supervisor 只有一种。不同对话的具体范围由用户当轮需求决定，不产生新角色类型。
+
+### 5. Zcode 内部角色落地方式不够明确
+
+旧文档虽然提到 subagent，但未在所有入口明确说明这些角色都由**同一个 Zcode 父对话**创建，容易让
+用户误以为要手工创建 Coordinator、Builder、Checker 多个对话。
+
+修正：用户只创建一个父对话。Run Coordinator 是父角色；每任务 fresh Task Builder；reinforced head
+使用两个互相独立的只读 Checker；确定性 M/静态 E 才使用 Standard Checker。完成即退出，不复用。
+
+### 6. “简化”一度滑向取消管理
+
+如果只强调“不复杂化”，可能误删 Supervisor 的选题、冻结、冲突排除、终验、返修、合并和生命周期
+职责，结果是把产品自治权交给 Zcode，反而增加 Codex 后续纠错成本。
+
+修正：简化的是用户操作和隐藏耦合，不是质量管理。Coordinator 只管执行，不能选题、改合同、做架构
+裁决或合并；Supervisor 仍承担全部产品接口责任。
+
+### 7. 历史 sidecar 重心偏离用户初衷
+
+早期大量 M 类索引帮助建立了 mailbox 和验证经验，但继续把额度投入同义索引、browser/refresh 或低
+价值矩阵会快速边际递减，无法有效推进产品。
+
+修正：P 类真实产品任务成为主要吞吐；C/E/M 只在确有价值时补充。禁止为并发制造 busywork。
+
+## 修正后的简单架构
+
+### 控制面
+
+Supervisor 从 canonical 产品事实中 harvest 候选，冻结 Issue，排除 active Codex 冲突，并在最终
+`codex-review` fixed head 上独立验收、退回或合并。
+
+### 执行面
+
+一个新的 Zcode 父对话运行 Run Coordinator。Coordinator 从公开队列恢复工作，在同一父对话中创建
+fresh Builder/Checker 子 agent，维护任务隔离、PR 与状态，但不做产品裁决或合并。
+
+### 交接面
+
+唯一交接面是 Git/GitHub 和机器状态：
 
 ```text
-Codex product line  ───────────────────────────────► continuous
-                           no wait / no gate
-Zcode tasks         harvest -> build -> check -> codex-review -> terminal review
-                                                        │
-                                                        ├─ merge
-                                                        └─ return finding
+frozen Issue -> zcode-ready -> zcode-claimed -> zcode-review -> codex-review
+                                                               external acceptance
 ```
 
-- Zcode 可以在 `codex-review` 等当前获授权 Supervisor，同时继续其他互斥任务；
-- Codex 不因 Zcode 未开始、失败、返修或未验收而暂停；
-- 若 Codex 先开始同一 Function、路径或合同，Codex 优先，Zcode 项关闭为 stale 或转成仍有价值的 E；
-- Zcode 任务失败或永不返回时，产品主线和下一项 Codex 工作仍可继续。
+没有直接消息、共享上下文或在线等待。`codex-review` 名称保留兼容既有 label，但语义是“外部验收接口”。
 
-这不是“完全没有依赖”，而是 **Zcode 可被丢弃，Codex 不被阻塞**。
+## 为什么这个架构适合 Zcode 特性
 
-## 工作组合
+- 近乎无限额度用于大量独立小任务和重复验证，不用于放大自治权；
+- 高并发通过 conflict keys、路径、合同和 Git 生命周期分片，而不是共享 worktree 或堆叠 branch；
+- 低可靠性通过 fresh Builder、独立 Checker、negative control、父/子 head、最小上下文和熔断控制；
+- 结果若错误，只阻塞单个 Issue；不会卡住 Codex 主线，也不会污染其他任务上下文；
+- Supervisor 只接收 fixed head 和短证据包，避免 Zcode 长解释把 Codex 拉入高成本阅读和纠偏。
 
-### GREEN / P — Product implementation
+## 用户日常操作
 
-P 是主要额度出口，PR target 为 `main`。适合：
+1. 平时直接使用 Codex Supervisor，不需要提 Zcode。
+2. 要准备、检查、继续、验收或收口 Zcode 时，直接对当前 Supervisor 自然说明需求；无需授权口令。
+3. 要真正运行 Zcode 时，只创建一个新的 Zcode 对话，粘贴
+   [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md) 末尾固定提示词。
+4. Zcode 结束后，不必复制其对话；只需自然要求任一当前 Supervisor 检查/继续 Zcode，Supervisor 会
+   从 live Git/GitHub 恢复。
+5. 队列为空时不需要做任何事；Supervisor 不造任务，Zcode 如实结束。
 
-- 冻结类型和错误语义上的纯函数、parser、formatter、normalizer、renderer；
-- 不改 schema 的普通 Get/List、薄 repository adapter、重复 handler；
-- DTO 与交互完全冻结的独立 UI 展示组件、mock-only 页面、只读面板；
-- read-only CLI、preview、help/version、静态 export/link；
-- 有准确 reproduction 与 expected behavior 的局部 Bug；
-- 同一稳定模式下路径互斥、可逐 Function 独立验收的大量机械实现。
+## 任务选择与防止反效果
 
-P 类仍需一个 Function ID 或有理由的不可分离最小组、完整调用/数据闭环、最小必要测试和同一项目红线。
-Zcode 不更新 canonical docs、catalog progress 或 PM 状态；获授权 Supervisor 在合入和收口时完成。
+为了避免“Zcode 做错反而让 Codex 花更多时间阅读/矫正”，候选必须同时满足：
 
-### AMBER / C — Candidate package
+- 单 Function 或有理由的不可分离最小组；
+- 合同、输入输出、错误、oracle、root chain 和 negative control 都已冻结；
+- allowlist 小、路径独占、没有 shared generated state；
+- focused verification 能机械判定，不依赖长篇解释；
+- 失败可直接丢弃，不影响下一条 Codex 主线；
+- expected review cost 明显低于 Codex 从零实现成本。
 
-合同完整但直接产品合入仍有集成不确定性时，生成 candidate patch、manifest 和 evidence 到 accepted
-mailbox。它不计产品完成，后续相关产品任务可重新验收采用，不能自动复制。
+若预计终验需要重新做产品设计、追踪跨 PM 语义、阅读大面积 diff 或修复复杂状态行为，该项直接保持
+RED，由正式 Codex Role 链处理。
 
-### AMBER / E — Evidence and reproduction
+## 验证层级
 
-生成 parent/head reproduction、fixture、Xray config-test、CLI dry-run、静态输出、negative controls 和
-可复算证据。它必须基于 frozen expected behavior，不能由 Zcode 发明 oracle。
+- P/C、Bug、返修、重要 E：reinforced，必须 fresh Spec Checker + fresh Evidence Checker；
+- 确定性 M / 静态 E：standard，可由一个 fresh Standard Checker完成；
+- 任一 finding 使 fixed head 失败；修复必须 fresh Builder，新 head重新完成全部对应检查；
+- 默认两轮修复预算；重复 root finding或预算耗尽即熔断。
 
-### AMBER / M — Mechanical sidecar
+## Git 与并发规则
 
-只保留有新输入或新消费价值的 provenance、导航和机械转换。当前索引已接近饱和，不再用同义 browser、
-aggregate、refresh 或低价值测试填充额度。
+- 一任务一 Issue、一 branch、一 worktree、一 PR；
+- 不堆叠任务 branch，不共享 worktree，不复用子 agent；
+- 只有 conflict keys、路径、合同、依赖和生命周期全隔离时才并发；
+- claim/label/status/ledger写入串行，由一个 Coordinator维护；
+- P target `main`，C/E/M target frozen mailbox；Zcode 永不合并；
+- Supervisor 接受/关闭后同轮回收远端 branch，脏 worktree不强删。
 
-### RED — 永不投放
+## Live 交叉验证（2026-08-16）
 
-- schema、migration 编号/注册、composition root、共享 contract；
-- ownership/架构裁决、跨 PM 协调、当前或下一主链 provider/consumer 前置；
-- 需要新增/扩张类型或猜错误语义才能实现的任务；
-- secrets、危险删除/恢复、事务一致性、并发、生命周期、polling、Slot apply；
-- traffic/quota enforcement 或其他高状态风险行为；
-- 空抽象、治理、安全/合规、覆盖率、fuzz、形式 gate、无价值 mock/asset/test 矩阵。
+本轮已 fresh fetch 并查询 `wcyws/xui`：
 
-## 任务工厂：大量但不放权
+- `main == origin/main == ad5839a1186c052b67786af7cfc79293455d7860`
+- `origin/zcode/docs-mirror == 4cf23599bfcee3109634f752dca9a6c4e20131bf`
+- `zcode-claimed=0`
+- `zcode-review=0`
+- `zcode-ready=0`
+- `codex-review=0`
+- `zcode-reserve=5`
 
-获授权 Supervisor 每轮按以下顺序产生库存：
-
-1. fresh fetch `main` 和 active product PR；
-2. 从未完成 Function、accepted provider、冻结 DTO/类型和准确 Bug 收集线索；
-3. 先剔除 critical path、active Codex overlap、共享文件、共享生成物、合同依赖和 RED；
-4. 对剩余项验证是否能在实现前写出 oracle、negative control、root chain 和 stop condition；
-5. 拆成一个 Function ID 或不可分离最小组，写一 Issue/branch/worktree/PR；
-6. 按 conflict keys 分片，一次发布全部合格项，不设置 8、15 或其他人为数量上限；
-7. main 前进后只重算被 drift keys 命中的任务，其他独立任务继续。
-
-这样把 Zcode 的优势用在“很多小而确定的真实任务”，而不是把一个大而模糊的任务交给它自由发挥。
-
-## 单任务冻结包
-
-每项在 `zcode-ready` 前必须写明：
-
-- `task_class=P|C|E|M`、Function ID、用户价值；
-- exact `source_base`、branch、PR target；
-- contract source/hash、输入、输出、错误、直接依赖；
-- 最短 `root_chain`；
-- allowed/forbidden paths 和 allowlist hash；
-- oracle、focused verification、至少一个 negative control；
-- drift keys、conflict keys；
-- verification tier、repair budget、stop condition；
-- non-critical-path/can-discard 证明和 remains/adoption note。
-
-缺任何字段、commit 不存在、合同漂移、需要猜测或 oracle 只能由实现者解释时，不得 claim。
-
-## Zcode 自防漂移
-
-### 1. RUN_LOCK
-
-每次新对话重新固定角色、环境、main/mailbox heads、协议 commit、Issue #260 和队列顺序。历史聊天或
-历史 receipt 不能证明本次 readiness。
-
-### 2. TASK_LOCK
-
-每个 Builder 启动前固定 Issue、class、Function ID、source base、contract hash、branch/target、allowlist
-hash、oracle、negative controls、drift/conflict keys 和 verification tier。Builder、Checker、commit 前和
-PR 前都重算；不一致立即 blocker。
-
-### 3. 最小上下文
-
-- Coordinator 只持有 ledger 和短证据，不吞入所有 diff/log；
-- Builder 只读一个 Issue、明确链接的 canonical 片段和相关代码；
-- Checker 只读 task lock、fixed head 和必要源码，不读 Builder 长解释；
-- 每个 subagent 只处理一项后退出，返修也用 fresh Builder。
-
-### 4. 三阶段自检
-
-Builder 在 edit 前、commit 前、return 前复核角色、合同、路径、root chain、oracle、negative controls 和
-forbidden paths。任何语义不确定都停止，不用更多代码掩盖。
-
-### 5. 反表面修复
-
-P/C、Bug 与返修必须证明：
-
-- parent head reproduction 真实失败；
-- child head 通过；
-- 从真实入口到输出/副作用与错误传播闭环；
-- negative control 能杀死空输出、硬编码或绕 caller 的错误实现；
-- 没有吞错、放宽/删除断言、匹配无关日志、只改报错文字或只修当前 fixture。
-
-### 6. 返修熔断
-
-首次实现后默认最多两轮 fresh repair。同一 root finding 连续出现两次即
-`repeated-root-finding`；两轮仍失败即 `repair-budget-exhausted`。只阻塞该 Issue，继续其他任务。
-
-## 并发规则
-
-库存和并发不设人为数字上限，但并发必须满足：
-
-1. allowlist、共享生成物、合同、依赖、branch/worktree/PR 生命周期无交集；
-2. 每项独立 Issue、branch、worktree、Builder 和 Checker；
-3. claim、label、status、最终转移串行写；
-4. 单一 Run Coordinator 能准确维护 ledger。
-
-Coordinator 一旦混淆 Issue/head/checker receipt，必须停止新 claim、持久化全部状态并结束；下一个全新
-Zcode 对话用同一固定 prompt 恢复。不得通过多个 claim Coordinator、共享 worktree 或复用 subagent
-追求表面并发。
-
-## 验收与合入
-
-- P/C、Bug、返修和重要 E 使用 reinforced：fresh Builder + fresh Spec Checker + fresh Evidence Checker；
-- M 和完全静态 E 可用 Standard Checker；
-- Checker PASS 只允许转 `codex-review`，不代表产品完成；
-- 获授权 Supervisor 对 exact fixed head 重新核对 Standards、Spec、Function contract、allowlist、
-  root chain、fresh commands 和与 active Codex 的 overlap；
-- 合格 P 合入 main，合格 C/E/M 合入 accepted mailbox；具体 finding 原路退回；
-- Zcode 永不合并自己的 PR。
-
-## 最终怎样帮助项目
-
-| 产物 | 进入哪里 | 对项目的实际作用 | 是否自动使用 |
-|---|---|---|---|
-| P | `main` | 直接完成真实 Function/局部 Bug | 合入后产品 Codex fresh fetch 自然使用 |
-| C | accepted mailbox | 减少后续编码和调查 | 否，相关任务重新验收后采用 |
-| E | accepted mailbox | 缩短诊断、复现和终验 | 否，按需零等待读取 |
-| M | accepted mailbox | 减少导航、provenance、机械检索 | 否，按需零等待读取 |
-
-用户不需要逐任务提醒 Codex“使用 Zcode”。需要运行 Zcode 时，只需在新的 Supervisor 对话明确授权
-“本次管理 Zcode”，再启动新的 Zcode 对话并发送固定提示词。已经合入 main 的 P 自动成为代码事实；
-未合入 main 的任何材料都不会自动改变产品 runtime。
-
-## 衡量效果
-
-分别记录：
-
-- P 类 merged Function 数、terminal reject/repair 数、合入后回归数；
-- C 实际采用/部分采用/漂移丢弃数；
-- E 为诊断和终验节省的重复工作；
-- M 的真实消费者与新输入；
-- repeated-root-finding、repair-budget-exhausted 和 drift discard。
-
-禁止再把 sidecar Task 与产品 Function 简单相加冒充产品完成度。核心指标是 **合格 P 合入 main 且未给
-Codex 制造返工**。
+GitHub 已启用 merged branch auto-delete。当前 `codex-review` label 仍存在；本轮将其文档语义统一为外部
+验收接口。上述队列只是本轮快照，后续必须重新查询。
 
 ## 最终裁决
 
-采用 `P 主力 + C/E/M 补充 + RED 禁止` 的非对称并行模型。Zcode 不拥有 Supervisor/PM/产品决策权；
-当前获用户授权管理 Zcode 的 Supervisor 冻结、终验和合入。Codex 永不等待，Zcode 可少量等待但继续
-其他独立任务。
-通过任务工厂、锁、fresh 角色、双 Checker、negative controls 和返修熔断，把近乎无限额度转成大量
-简单、真实、可验收、可丢弃的工作，而不是转成无限自治或无限返工。
+采用 `P 主力 + C/E/M 补充 + RED 禁区`。Supervisor 一种角色，根据用户当前自然语言需求决定本轮是否
+管理 Zcode 接口；不需要启动口令，也不从历史自动继承。Zcode 是独立辅助工具，只通过公开接口发现
+任务，在一个父对话内用 Coordinator/Builder/Checker 子 agent执行。Codex 永不等待；Zcode 永不合并；
+只有 Codex Supervisor 的外部终验和合入能把 P 类计为产品完成。

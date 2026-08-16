@@ -1607,3 +1607,45 @@ M/E/C-only、candidate-first 方案作如下覆盖性纠正：
 用户随后再次强调“不要把问题复杂化，请牢记初衷”。因此最终架构只保留四个对用户可见原则：
 大量简单真实任务、同一项目标准、Codex 永不等待、Supervisor 默认不管 Zcode且仅在显式授权时管理。
 其余锁、Checker、状态机和返修预算都是内部防漂移实现，不增加用户日常操作。
+
+## 2026-08-16 用户纠正 Codex 与 Zcode 的真实隔离及 Supervisor 职责触发
+
+用户要求完整纠正现行 Zcode 协议，而不是只改一个句子，并明确以下事实覆盖同日早先“必须在启动
+提示词授权本次管理 Zcode”的规则：
+
+1. Codex 与 Zcode 是两个独立工具，互相看不到对方的对话、记忆、子 agent、运行状态或用户指令；双方
+   只能通过 Git、GitHub Issue/PR/label、协议文档、frozen task package 和机器状态字段逐步发现对方。
+2. Supervisor 只有一种，不分产品 Supervisor 或 Zcode Supervisor。新 Supervisor 对话默认管理 Codex；
+   但用户只要在当前对话自然提出安排、检查、继续、验收、返修、合入、收口或审计 Zcode，Supervisor
+   就应自行理解并承担本轮 Zcode 接口管理职责。不得要求用户在启动提示词预先授权、背诵口令或使用
+   固定句式。仅从历史文档看到 Zcode 不代表当前要管理 live Zcode，职责也不自动继承到下一对话。
+3. Zcode 固定提示词必须从 Zcode 第一人称执行视角编写，不得写“用户已授权另一个 Supervisor”，不得
+   要求 Zcode 假设 Codex、Supervisor 或其他对话存在；只能要求读取公开协议、live 队列和 frozen Issue。
+4. `codex-review` label 可以保留兼容既有状态机，但语义是“外部验收接口”：Zcode 完成自身检查后停止
+   修改 fixed head，不需要知道由谁验收。双方不能直接通知、等待或共享上下文；未来运行只能从 live
+   GitHub 状态发现变化。
+5. Zcode 内部不设 Supervisor、PM 或 Codex 正式 Reviewer，但可在一个 Zcode 父对话中自行创建子 agent：
+   父角色 Run Coordinator 只管 readiness、队列、锁、冲突、子 agent 调度、PR 和状态；每任务一个全新
+   Task Builder；reinforced head 使用两个不同的全新只读 Spec Checker 与 Evidence Checker；只有确定性
+   M/静态 E 使用 Standard Checker。用户不为这些角色逐个新建对话，每个子 agent 只处理一个任务或一个
+   检查轴，结束后不复用。
+6. 简化用户工作不能取消管理。Supervisor 仍负责选题、冻结、排除 Codex 冲突、终验、返修决定、合入
+   和 Git 生命周期；Coordinator 只管理 Zcode 自身执行，不能选题、改合同、决定架构或合并。
+7. 用户初衷保持：利用 Zcode 近乎无限额度和高并发快速推进真实项目；主要投放大量简单、真实、低风险、
+   易机械验收的 P 类产品任务，C/E/M 只作补充；Zcode 与 Codex 遵守同一项目标准，但 Zcode 永远是辅助
+   角色，最终合并验收只能由 Codex 完成。
+8. 永久禁区保持：schema/migration/composition/shared contract、跨 PM 裁决、当前或下一主链前置、密钥、
+   危险删除恢复、事务、并发、生命周期、polling、Slot、traffic enforcement 和需要猜测语义的任务。
+9. 固定提示词继续保留 RUN_LOCK、TASK_LOCK、最小上下文、三阶段自检、negative control、父/子 head
+   证据、最多两轮返修熔断，以及 conflict keys、路径、合同和 branch/worktree/PR 生命周期隔离；不自行
+   找活、补语义、改合同、扩架构或合并。队列为空时如实结束，不制造 busywork。
+
+用户同时要求同轮同步 `ZCODE_COLLABORATION.md`、最终策略审计、Supervisor route/reminder、STATUS、
+USER_DIALOGUE 以及必要的 `origin/zcode/docs-mirror:zcode_docs/{WORKING_RULES,CHARTER,README}.md`；重新设计
+可原样粘贴的最终 Zcode 固定提示词；不要立即运行 Zcode或制造新任务。完成后必须交付历史要求汇总、
+旧方案错误、简单架构、日常操作、固定提示词、修改/commit/PR/验证证据和 fresh live 队列数量。
+
+本轮执行解释：现行“启动提示词显式授权”与固定授权句式失效；历史“双 Supervisor”“Zcode-only
+Supervisor”只保留为当时会话范围记录，不再是当前角色模型。当前 Supervisor 因用户本轮自然要求已
+承担 Zcode 接口协议纠偏职责，但不启动 Zcode、不 harvest 新任务。fresh live 查询为
+`zcode-claimed=0 / zcode-review=0 / zcode-ready=0 / codex-review=0 / zcode-reserve=5`；后续必须重新查询。

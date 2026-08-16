@@ -6,11 +6,20 @@
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
 - **Supervisor 默认职责（2026-08-16，当前）**：Supervisor 只有一种。每个新对话默认只管理 Codex，
-  不读取或管理 live Zcode task/Session/worktree/队列，不承担 `codex-review`，也不等待。只有用户在该
-  新对话的启动提示词中明确授权“本次管理 Zcode”，Supervisor 才在当前对话增加 harvest、冻结、冲突
-  排除、terminal review、合入/退回和 Git 生命周期职责；授权不自动继承。Zcode 对话内部没有
-  Supervisor、PM 或正式 Reviewer。Zcode P 类合入 `main` 后成为普通 canonical Git 事实，日常 Codex
+  仅从历史文档看到 Zcode 不触发 live 管理。当用户在当前对话自然提出安排、检查、继续、验收、返修、
+  合入、收口或审计 Zcode 时，Supervisor 自行增加本轮 harvest、冻结、冲突排除、terminal review、
+  合入/退回和 Git 生命周期职责；不得要求启动提示词授权口令或固定句式。职责不因历史自动继承到
+  下一对话。Zcode 对话内部没有 Supervisor、PM 或 Codex 正式 Reviewer；Coordinator/Builder/Checker
+  由同一个 Zcode 父对话创建为单任务/单检查轴子 agent。Zcode P 类合入 `main` 后成为 canonical Git 事实，日常 Codex
   fresh fetch 后自然使用；C/E/M 只通过 accepted mailbox 按需零等待读取。
+- **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
+  独立工具，不共享对话、记忆、子 agent、运行状态或用户指令，只通过 Git、GitHub、协议、frozen Issue
+  和 `ZCODE_STATUS` 协作。`codex-review` 名称保留兼容既有 label，语义统一为外部验收接口；Zcode 不
+  需要知道由谁验收，也不能直接通知或等待外部工具。本轮 fresh fetch/query：
+  `main=origin/main=ad5839a1186c052b67786af7cfc79293455d7860`，
+  `origin/zcode/docs-mirror=4cf23599bfcee3109634f752dca9a6c4e20131bf`，
+  `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`。当前队列为空，
+  不创建任务、不制造 busywork；后续必须重新查询。
 - **CODEX PRODUCT SUPERVISOR STARTUP SNAPSHOT（2026-08-16，历史）**：新产品 Supervisor Session
   `01a0090d-a73a-71e0-9ac8-db428e351c65` 已完成 fresh/live gate并判定 GREEN：
   `gpt-5.6-sol / medium`，`uid=1002(capi)`，`HOME=/home/capi`，
@@ -56,7 +65,7 @@
   legacy provenance。Issue #605 与
   `REVIEW_2026-08-16_N02_F01_LISTEN_UNIX_SOCKET.md` 是 exact docs-only合同；N02-F01、N01-F01、
   command protocol/router和用户可达 IPC flow均未实现，不得计入 Function完成数。
-- **ZCODE BATCH K COMPLETE / QUEUE EMPTY（2026-08-16）**：Zcode 已把 #578–#584 全部送入
+- **ZCODE BATCH K COMPLETE / QUEUE EMPTY（2026-08-16，历史）**：Zcode 已把 #578–#584 全部送入
   `codex-review`。Supervisor 对 exact heads `5054a113...`、`b7a2ea32...`、`8f336e77...`、
   `2d2354d7...`、`2c19d270...`、`f9c10de1...`、`066b05e3...` 逐项独立核对 PR base/head、单任务
   allowlist、`git diff --check`、输入 SHA pins、frozen-source checks、fail-closed negative gates、
@@ -71,11 +80,11 @@
   #287/#288/#289/#291/#292 及产品前置/架构推理工作继续排除。
 - **ZCODE DIRECT DELIVERY PROTOCOL（2026-08-16，当前裁决）**：用户再次纠正旧 M/E/C-only 方案。
   Zcode 的主要吞吐改为 P 类真实产品实现：只接合同冻结、路径独占、低状态风险、容易机械验收的单
-  Function 或不可分离最小组，PR target 为 `main`；当前获 Zcode 管理授权的 Supervisor 用与 Codex 相同的
+  Function 或不可分离最小组，PR target 为 `main`；承担本轮 Zcode 接口管理的 Supervisor 用与 Codex 相同的
   Standards/Spec fresh 终验，合格即合入，不合格在原 Issue/PR/branch 退回。C/E/M 保留为 AMBER 补充，
   不再是主要出口。schema/migration/composition/shared contract、跨 PM 裁决、当前/下一主链前置、密钥/
   删除/恢复、事务/并发/生命周期/polling/Slot/traffic enforcement 继续 RED。Zcode 内只有 Run
-  Coordinator、fresh Task Builder、fresh Spec/Evidence Checker；无内部 Supervisor、PM 或正式 Reviewer。
+  Coordinator、fresh Task Builder、fresh Spec/Evidence Checker；无内部 Supervisor、PM 或 Codex 正式 Reviewer。
   RUN_LOCK、TASK_LOCK、三阶段自检、父/子 head reproduction、negative control、最短 root chain 和两轮
   repair 熔断共同防漂移。库存和并发无数字上限，但任务必须路径/合同/Git 生命周期互斥，claim/status
   串行。完整裁决见 `ZCODE_COLLABORATION.md` 与 `REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`。
@@ -85,10 +94,11 @@
   产品 Function 与一个 Zcode Task 临时等权，则综合为 (45+125)/(541+125) = **25.53%**。此综合值
   只表示历史已交付工作单元，不代表当前产品可运行度。新协议下 P 类合入后直接增加产品 Function；
   C/E/M 仍单独计数，禁止再把两类任务简单相加冒充产品完成度。
-- **ZCODE CONSUMPTION（2026-08-16，当前）**：用户不需要以后逐任务提醒。P 类经获授权 Supervisor
+- **ZCODE CONSUMPTION（2026-08-16，当前）**：用户不需要以后逐任务提醒。P 类经 Supervisor
   终验合入 `main` 后，产品 Codex fresh fetch 会自动获得代码事实；C/E/M accepted artifact 仍由相关
-  产品角色按需零等待查找，不能自动进入 runtime。产品线禁止管理 live Zcode、等待 Zcode 或把它设为
-  gate；Zcode 若与已经启动的 Codex Function/路径重叠，Codex 优先，Zcode 项丢弃或转 evidence。
+  产品角色按需零等待查找，不能自动进入 runtime。用户当轮未提出 Zcode 工作时，产品角色不管理 live
+  Zcode；用户自然提出后由同一个 Supervisor 承担本轮接口管理。任何情况下产品主线都不等待 Zcode 或
+  把它设为 gate；Zcode 若与已经启动的 Codex Function/路径重叠，Codex 优先，Zcode 项丢弃或转 evidence。
 
 ## 历史状态记录（非当前调度指令）
 
@@ -359,10 +369,12 @@
 
 ## 下一步
 
-1. 每个新 Supervisor 对话默认只管 Codex，不读取或管理 live Zcode。用户明确授权“本次管理 Zcode”
-   后，当前 Supervisor 才按 `docs/core/ZCODE_COLLABORATION.md` 准备 P 主力、C/E/M 补充任务，验收
-   `codex-review` 并合入/退回。Zcode 对话内部没有 Supervisor。日常 Codex 永不等待；P 合入 main 后
-   自然成为代码事实，C/E/M 继续按需零等待读取。
+1. 每个新 Supervisor 对话默认只管 Codex；仅从历史看到 Zcode 不触发 live 管理。用户在当前对话自然
+   提出安排、检查、继续、验收或收口 Zcode 时，当前 Supervisor 即按
+   `docs/core/ZCODE_COLLABORATION.md` 承担本轮接口管理，准备 P 主力、C/E/M 补充任务，验收外部接口并
+   合入/退回；不要求授权口令。Zcode 对话内部没有 Supervisor。日常 Codex 永不等待；P 合入 main 后
+   自然成为代码事实，C/E/M 继续按需零等待读取。当前 live claimed/review/ready/codex-review 均为 0，
+   Reserve 为 5；本轮不启动 Zcode或制造任务。
 
 2. 当前 ACTIVE DELIVERY，本 Codex 产品链只有 Supervisor
    `01a0090d-a73a-71e0-9ac8-db428e351c65` active；N03-F03 产品/closeout与全部下级生命周期已收敛，
