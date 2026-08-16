@@ -1479,3 +1479,11 @@ Codex 角色在问题相关时应主动按需读取。它不是强制 gate，消
 本轮进度同步为：产品 45/541 Function = 8.32%，117/1598 points = 7.32%；Zcode 已准入 Task
 125/125 = 100%；把两类工作单元临时等权时为 `(45+125)/(541+125)=170/666=25.53%`。综合值只表示
 已交付工作单元，不代表端到端产品可运行度。
+
+同轮对现行双线边界再交叉检查后，必须补充限制：通用的“未来 Codex 角色按需读取 Zcode artifact”
+机制目前被用户已生效的强隔离规则覆盖；产品 Codex Supervisor/Role 不得读取、枚举、归因或消费
+Zcode mailbox、Issue、PR 或 backlog，所以当前不会自动使用这些产物。Zcode 产物仍真实帮助本线
+持续去重、选题、复算、导航、provenance 和形成可验证 handoff，但要进入产品线，需要用户一次性
+授权一个明确的可读范围/桥接规则，或指定 accepted artifact 由 Zcode Supervisor 生成产品线获准读取
+的 scoped handoff。用户不需要之后逐任务重复提示；在这项一次性授权进入 durable docs 前，任何
+Codex 产品 Role 都不能自行跨线消费。
