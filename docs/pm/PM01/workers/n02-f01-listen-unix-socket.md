@@ -66,7 +66,7 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
   - `gofmt -l internal/node/ipc/common/*.go` 无输出；`git diff --check` → PASS；allowlist → PASS。
 - Final changed paths：`internal/node/ipc/common/listen_unix_socket.go`、`internal/node/ipc/common/listen_unix_socket_test.go`、本 note、`docs/pm/PM01/README.md`。未改 `go.mod`、core/catalog/source planning、其他 PM 或相邻产品路径。
 - Scope/boundaries：只完成 N02-F01 `ListenUnixSocket(path)`；不实现 N01-F01、N02-F02..F07、accepted connections、command protocol/router/handler registry、process composition、schema/policy 或用户可达 IPC；不 merge PR、不关闭 Issue、不启动下一 Function。deterministic bind-to-gate seam 仅存在于本 package proof；当前实现依赖 compliant Agent 共享 lifecycle lock，并在关键阶段以 parent pathname identity fail closed，未引入额外 dirfd/安全框架。
-- Prior reviewed/pushed head：`51060a8d1b770a70f6a51c246bd2a69768c4e85a`；prior final pushed branch head：`bec0743a3b2a9aab90ad0f1359031cfd71529bc5`；本 correction cycle 的 current product code head：`0e3f8523c39c8338877d46f21129242c45353f15`。current exact branch head 以 PR #610 metadata 与 PM final report 为 authoritative record。
+- Prior reviewed/pushed head：`51060a8d1b770a70f6a51c246bd2a69768c4e85a`；prior final pushed branch head：`860cfcd048c17e5973170374fcf4d8497815d7be`；本 correction cycle 的 current product code head：`fa11ad93ff14ff903aaffb1d6ff68aeabe5a6f14`。current exact branch head 以 PR #610 metadata 与 PM final report 为 authoritative record。
 
 ## PM fixed-head RED 修复
 
@@ -106,6 +106,14 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
 - 同一 Worker/session/branch 修复至 product code head `3e448800fcab8d25f02cfecc0aceabb6cae68f30`：增加严格 package-private probe-dial seam，并在 close failure 返回 `socketProbeActive` 与原 close cause；caller 对 active+error 使用 `errors.Join(syscall.EADDRINUSE, probeErr)`，仍通过 phase=`probe` 的既有 structured diagnostic 保留 `errors.Is/As` cause。新增 focused proof 断言 phase、`EADDRINUSE` 与 close error 同时可观察；seam 由 `t.Cleanup` 恢复。
 - Fresh verification at code head `3e448800fcab8d25f02cfecc0aceabb6cae68f30`：focused/subprocess（含 active-probe close-failure causes）PASS；`go test ./internal/node/ipc/common -count=100` PASS；`go test -race ./internal/node/ipc/common -count=10` PASS；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` PASS；`go vet ./internal/node/ipc/common` PASS；gofmt、diff-check、strict four-path allowlist PASS。
 - PM adjudication retained：docs 不在自身 commit 内嵌该 commit 自有 SHA；current exact branch head 继续以 PR #610 metadata 与 PM final report 为 authoritative record。PR #610 保持 OPEN/Draft，Issue #609 保持 OPEN；不 merge、close 或启动下一 Function。
+
+## Latest Supervisor P1 bound-socket identity correction
+
+- Supervisor terminal gate 对 exact pushed head `860cfcd048c17e5973170374fcf4d8497815d7be` 于 2026-08-16 判定 Spec RED：post-bind hook 可能只替换 socket pathname entry，而 parent/lock 稳定，旧实现仍会返回一个 exact pathname 已不可达的 listener。
+- 同一 Worker/session/branch 修复至 product code head `fa11ad93ff14ff903aaffb1d6ff68aeabe5a6f14`：hook 后重新 `Lstat(path)`，要求当前 entry 为 Unix socket 且 `os.SameFile(boundInfo,current)`；missing/Lstat error/non-socket/identity change 均以 phase=`listen` 进入现有 `failAfterBind`，只关闭 listening fd，保留 ambiguous pathname，继续 structured unlock/lock-close 并 join causes。
+- 新增 deterministic focused proof：hook 仅将原 socket entry 移走并在同一 pathname 建立 replacement Unix socket，parent/lock 保持稳定；setup 必须失败，replacement inode/pathname 保留，后续稳定调用取得 lock、清理 stale replacement 并成功 bind/Close。既有 parent replacement proof 的 regular-file replacement 现在由更早的 socket gate 以 phase=`listen` fail closed。
+- Fresh verification at code head `fa11ad93ff14ff903aaffb1d6ff68aeabe5a6f14`：focused/subprocess（含 post-bind socket replacement retention/recovery）PASS；`go test ./internal/node/ipc/common -count=100` PASS；`go test -race ./internal/node/ipc/common -count=10` PASS；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` PASS；`go vet ./internal/node/ipc/common` PASS；gofmt、diff-check、strict four-path allowlist PASS。
+- PM adjudication retained：不引入 retained-dirfd、`/proc` 或 alternating-parent framework；docs 不在自身 commit 内嵌自有 SHA；current exact branch head 继续以 PR #610 metadata 与 PM final report 为 authoritative record。PR #610 保持 OPEN/Draft，Issue #609 保持 OPEN；不 merge、close 或启动下一 Function。
 
 ## Latest PM P1 lexical-parent correction
 
