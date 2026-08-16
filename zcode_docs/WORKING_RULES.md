@@ -142,14 +142,18 @@ zcode-ready
 frozen package 字段缺失、base 漂移、任务过大或仍需产品判断时，Zcode 不得修改合同。尚无 candidate
 commit/head 时，用自然语言说明具体 blocker，保持
 `zcode-review/state=blocked/blocked_by=frozen-package-invalid/head=none`，等待任务冻结方修订合同、更新
-hash/base 后重新发布；Coordinator 重新核验且确认没有残留 candidate head、PR 或冲突后才用 fresh
-Builder 恢复。这不消耗返修轮数，也不触发 Codex 接管。若已有 candidate head 且合同失效影响该实现，
+hash/base 后重新发布；Coordinator 重新核验合同，并只读检查 exact branch/worktree、dirty diff、独有
+commit、candidate head、PR、ownership 和路径冲突。存在 dirty diff、独有提交或 owner 不明时保持
+blocked，记录残留位置，不删除、不重置，也不另建冲突 worktree；只有不存在残留，或现有
+branch/worktree 干净、仍位于 frozen base 且 ownership 已明确转交时，fresh Builder 才能创建或接管该
+隔离 worktree。这不消耗返修轮数，也不触发 Codex 接管。若已有 candidate head 且合同失效影响该实现，
 必须使用 `zcode-contract-invalid-after-start` 和完整接管包。不为此编写状态迁移脚本。
 
 每次readiness后先查询live `zcode-claimed`：已有draft PR/exact head的转为`check-pending`；已有未解除
 blocker的转为`blocked`；没有提交且没有可恢复 Builder 证据的转为
 `zcode-review + state=blocked + blocked_by=orphaned-claim`。Coordinator 重新核验 frozen contract，并确认
-没有 candidate head/PR、残留 ownership 或路径冲突后，才可用 fresh Builder 恢复。恢复完再查询
+exact branch/worktree 没有 dirty diff、独有 commit、candidate head/PR、残留 ownership 或路径冲突后，
+才可用 fresh Builder 恢复；任何不明残留都保持 blocked，不删除或重置。恢复完再查询
 `zcode-review`和`zcode-ready`。
 
 ## Builder brief 最小模板

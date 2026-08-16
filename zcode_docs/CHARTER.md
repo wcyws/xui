@@ -89,7 +89,9 @@ independent tasks without needing to know who accepts it.
 - An invalid, drifted or oversized frozen package is never repaired by Zcode.
   With no candidate head, keep it at `zcode-review/state=blocked` and wait for the
   external task freezer to revise the contract/hash/base and republish it. Resume only
-  after the checks defined in `WORKING_RULES.md`. A contract invalidating an existing
+  after the branch/worktree, dirty-diff, commit, PR, ownership and conflict checks
+  defined in `WORKING_RULES.md`; unknown residue stays blocked and is not deleted or
+  reset. A contract invalidating an existing
   candidate head is a terminal takeover. No transition-control script is required.
 
 ## Natural-language coordination
