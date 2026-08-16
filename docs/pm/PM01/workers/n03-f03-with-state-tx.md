@@ -18,8 +18,8 @@
 
 完成证明：focused tests 覆盖 success/atomic visibility、callback failure rollback 与 `errors.Is`/`errors.As`、可复现 SQLite commit failure 与 no partial write、commit error 不含 synthetic `sql.ErrTxDone`、caller-owned DB 可继续使用；另行运行 `gofmt`、`git diff --check` 和允许路径审计。不得运行 full suite、coverage/security、Reference 调研，或实现 migration/schema/policy/其他 Function。
 
-Git：Worker task/session `01a00915-6820-75e1-aadb-5dbcd852a42d`；branch `codex/pm01-n03-f03-with-state-tx`；PM tracking issue `#21`；Function Issue `#595`；PR `#596`（OPEN、非 Draft、未合并）；code head `1a619080187ef83fcfd4a4756fa9f5d5628d4e48` 已修复 Supervisor terminal Standards judgement call，等待 PM fixed-head review。
+Git：Worker task/session `01a00915-6820-75e1-aadb-5dbcd852a42d`；branch `codex/pm01-n03-f03-with-state-tx`；PM tracking issue `#21`；Function Issue `#595`；PR `#596`（OPEN、非 Draft、未合并）；code head `1a619080187ef83fcfd4a4756fa9f5d5628d4e48` 已由 PM01 接受（Standards 0 / Spec 0），Ready for Supervisor terminal independent gate。
 
-当前证据（code head `1a619080187ef83fcfd4a4756fa9f5d5628d4e48`）：`go test ./internal/node/state/core -run '^TestWithStateTx_' -count=1` 通过 5 tests；`gofmt -l tx.go tx_test.go` 无输出，`git diff --check` / allowlist PASS；rollback-failure x20 本轮按指示未重跑；Supervisor terminal Standards judgement call 已 addressed，PM fixed-head review pending。
+当前证据（code head `1a619080187ef83fcfd4a4756fa9f5d5628d4e48`）：`go test ./internal/node/state/core -run '^TestWithStateTx_' -count=1` 通过 5 tests；`gofmt -l tx.go tx_test.go` 无输出，`git diff --check` / allowlist PASS；rollback-failure x20 未重跑，因为本 correction 仅移除未使用 phase 参数且 focused suite 已包含 rollback test；PM fixed-head review 为 Standards 0 / Spec 0。
 
-Handoff：PR #596 返回 PM fixed-head review；PM 不 merge/close PR/Issue，也不启动下一个 Function。
+Ready handoff：PR #596 交 Supervisor terminal independent gate；PM 不 merge/close PR/Issue，也不启动下一个 Function。
