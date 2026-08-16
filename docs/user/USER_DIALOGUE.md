@@ -1751,3 +1751,10 @@ Reviewer 随后进一步指出，“实现开始后”不是跨工具可恢复�
 恢复前必须重新核验合同，并确认没有残留 candidate head、PR、ownership 或冲突，再创建 fresh Builder。
 已有 candidate head 且合同失效影响该实现时，必须终止接管。为降低维护成本，终止标记封闭集合只在
 canonical 协议和镜像执行手册定义，route/reminder/status/Issue 只引用，不重复复制。
+
+最后一轮自主复审补充：没有 candidate commit/head 也不代表没有实现残留，Builder 可能已经创建
+branch/worktree 并留下未提交修改。恢复可恢复 blocker 前，Coordinator 必须只读核验 exact
+branch/worktree、dirty diff、独有 commit、PR、ownership 和路径冲突。存在 dirty diff、独有提交或 owner
+不明时保持 `zcode-review/state=blocked`，记录位置，不删除、不重置，也不另建冲突 worktree；只有无残留，
+或现有 branch/worktree 干净、位于 frozen base 且 ownership 已明确转交时，fresh Builder 才能创建或
+接管该隔离 worktree。该规则仍以自然语言和公开证据实现，不增加脚本 gate。

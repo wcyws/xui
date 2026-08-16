@@ -142,8 +142,11 @@ Builder/Checker 子 agent；每个子 agent 只处理一个任务或一个检查
 字段缺失、base 不存在、hash 漂移、oracle 不可定义、任务过大或仍需产品判断时，不得实现，也不得由
 Zcode 修改 frozen package。若尚无该任务的 candidate commit/head，说明具体缺口，保持在
 `zcode-review/state=blocked/blocked_by=frozen-package-invalid/head=none`，等待任务冻结方修订合同、更新
-hash/base 后重新发布；Coordinator 重新核验新合同且确认没有残留 candidate head、PR 或冲突后，才用
-fresh Builder 恢复。这是**可恢复 package blocker**，不是 Codex 接管，也不消耗返修轮数。若已经存在
+hash/base 后重新发布；Coordinator 重新核验新合同，并只读检查 exact branch/worktree、未提交修改、
+candidate commit/head、PR、ownership 和路径冲突。存在 dirty diff、独有提交或 owner 不明时保持 blocked，
+记录残留位置，不删除、不重置，也不另建冲突 worktree；只有不存在残留，或现有 branch/worktree 干净、
+仍位于 frozen base 且 ownership 已明确转交时，才由 fresh Builder 创建或接管该隔离 worktree。这是
+**可恢复 package blocker**，不是 Codex 接管，也不消耗返修轮数。若已经存在
 candidate head，且合同失效会影响该实现，则使用终止接管标记 `zcode-contract-invalid-after-start` 和完整
 接管包，不得把现有实现伪装成“尚未开始”。不得为此编写状态迁移脚本。
 
@@ -202,7 +205,8 @@ ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n
 `codex-review`。本协议中的**终止接管标记**仅指上文定义的封闭集合，并且必须带完整接管包；
 `frozen-package-invalid`、`orphaned-claim` 等可恢复 blocker 不属于该集合。
 `orphaned-claim` 保持在 `zcode-review/state=blocked`；Coordinator 只有在重新核验 frozen contract，确认
-没有 candidate head/PR、残留 ownership 或路径冲突后，才可恢复为 fresh Builder。若外部
+exact branch/worktree 没有 dirty diff、独有提交、candidate head/PR、残留 ownership 或路径冲突后，
+才可恢复为 fresh Builder；任何不明残留都保持 blocked，不做删除或重置。若外部
 finding 仍在 frozen contract 内、风险未升级、未出现重复 root finding、没有终止接管标记，且
 `repair_round` 尚未达到预算，原 Issue 可以带着具体 finding 退回
 `zcode-review`，继续在原 Issue/PR/branch 上使用 fresh repair Builder；预算耗尽、合同失效、风险升级、
@@ -257,7 +261,8 @@ Standard Checker。每个子 agent 只处理一个任务或一个检查轴，完
 扩展架构或合并 PR。
 
 若 frozen package 无效且还没有 candidate head，把它保留在 zcode-review 的 blocked 状态，等待冻结方
-修订后重新核验；若已有 candidate head且合同失效影响该实现，留下完整接管包并停止，不得伪装成未开始。
+修订后重新核验 branch/worktree、dirty diff、PR、ownership 和冲突；残留不明就继续 blocked，不删除或
+重置。若已有 candidate head且合同失效影响该实现，留下完整接管包并停止，不得伪装成未开始。
 
 用简短的 RUN_LOCK、TASK_LOCK 检查清单确认运行环境和任务边界，只把每个子 agent 所需的最小上下文
 交给它，并持续写回 `repair_round=used/budget`；在修改前、提交前和交付前复核合同、路径、base/head、

@@ -37,7 +37,8 @@ worktree并接管原 branch/PR，先在 Issue 写明 Codex ownership，此后不
 “终止接管标记”的封闭集合以 `docs/core/ZCODE_COLLABORATION.md` 为准。没有 candidate head 的
 `frozen-package-invalid` 保持在 `zcode-review/state=blocked`，由冻结方修订后可重新发布；
 `orphaned-claim` 等恢复状态也不自动触发 Codex 接管。已有 candidate head 且合同失效影响该实现时，
-必须走终止接管，不得重写为可恢复 package blocker。
+必须走终止接管，不得重写为可恢复 package blocker。恢复前还须按 canonical 协议只读核验残留
+branch/worktree、dirty diff、commit、PR 和 ownership；残留不明时保持 blocked，不删除、不重置。
 
 Zcode 协作以自然语言 brief、检查清单和可复现证据为主。Supervisor 不要求 Zcode 建设 watchdog、
 自动杀进程、自动打断 agent、常驻轮询或机械治理脚本；RUN/TASK LOCK 只是短文字防漂移记录。

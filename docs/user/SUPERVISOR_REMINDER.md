@@ -59,8 +59,9 @@ claim/status 串行且单一 Coordinator 必须可靠维护 ledger。Codex 不�
 `repair_round` 未耗尽时，才可以退回原 Zcode Issue/PR/branch；预算耗尽、合同失效、风险升级、重复 root
 finding 或已有终止接管标记后不得再退回。终止接管标记按 `ZCODE_COLLABORATION.md` 的封闭集合解释。
 没有 candidate head 的 `frozen-package-invalid` 保持在 `zcode-review/state=blocked`，可由冻结方修订后
-重新发布；`orphaned-claim` 等恢复状态不自动触发接管。已有 candidate head 且合同失效影响该实现时，
-必须终止接管。owning PM 必须先写明 Codex ownership，
+重新发布；`orphaned-claim` 等恢复状态不自动触发接管。恢复前只读核验 exact branch/worktree、dirty
+diff、独有 commit、PR、ownership 和冲突；残留不明时保持 blocked，不删除、不重置或另建冲突
+worktree。已有 candidate head 且合同失效影响该实现时，必须终止接管。owning PM 必须先写明 Codex ownership，
 再创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR；Codex 接管后的返修不计入
 Zcode 轮数。
 

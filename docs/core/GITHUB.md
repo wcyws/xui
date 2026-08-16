@@ -15,7 +15,8 @@ PR target 为 `main`；C/E/M 按 frozen Issue target accepted mailbox。所有 Z
 此后不再计入 Zcode 轮次且不得退回 Zcode。不得另建“修复版”。日常 Supervisor 默认不服务 live 队列且不等待。
 终止接管标记的封闭集合以 `ZCODE_COLLABORATION.md` 为准并须有完整接管包。没有 candidate head 的
 `frozen-package-invalid` 和 `orphaned-claim` 等可恢复状态不在此集合；它们保持在
-`zcode-review/state=blocked`，满足协议恢复条件后再继续。已有 candidate head 且合同失效影响该实现时
+`zcode-review/state=blocked`，只读核验 branch/worktree、dirty diff、commit、PR、ownership 和冲突并
+满足协议恢复条件后再继续；残留不明时不删除、不重置。已有 candidate head 且合同失效影响该实现时
 必须终止接管。
 
 ## 层级映射

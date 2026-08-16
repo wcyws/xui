@@ -29,7 +29,8 @@
   从 exact head 继续原 branch/PR，且不再计入 Zcode 轮数。
   终止接管标记按 `ZCODE_COLLABORATION.md` 的封闭集合解释并须有完整接管包。没有 candidate head 的
   `frozen-package-invalid` 与 `orphaned-claim` 等保持在 `zcode-review/state=blocked`，满足恢复条件后不会
-  永久关闭 Zcode 通道；已有 candidate head 且合同失效影响该实现时必须终止接管。
+  永久关闭 Zcode 通道；恢复前须核验 branch/worktree、dirty diff、commit、PR、ownership 和冲突，
+  残留不明时不删除或重置。已有 candidate head 且合同失效影响该实现时必须终止接管。
   本轮纠偏开始时 fresh query 为
   `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`；这只是本轮证据，
   后续必须重新查询。当前没有启动 Zcode 或创建任务。
