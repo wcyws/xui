@@ -39,6 +39,9 @@ const (
 
 const unixSocketProbeTimeout = 250 * time.Millisecond
 
+// postBindGateHook is a package-private seam for the bind-to-gate race proof.
+var postBindGateHook = func() {}
+
 // UnixListener owns a Unix-domain listener and its lifecycle lock.
 type UnixListener struct {
 	listener   *net.UnixListener
@@ -56,7 +59,7 @@ type UnixListener struct {
 // ListenUnixSocket binds an owned Unix-domain listener at the exact caller
 // supplied filesystem pathname.
 func ListenUnixSocket(path string) (*UnixListener, error) {
-	lockPath := path + ".lock"
+	lockPath := deriveLifecycleLockPath(path)
 	if path == "" {
 		return nil, listenFailure(phaseValidate, path, lockPath, errors.New("socket path must not be empty"))
 	}
@@ -140,6 +143,14 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 			err = errors.New("bound path is not a Unix socket")
 		}
 		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
+	}
+
+	postBindGateHook()
+	if err := ensureLockStable(lockFile, lockPath, lockInfo); err != nil {
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, boundInfo, listenFailure(phaseLockValidate, path, lockPath, err))
+	}
+	if err := ensureParentStable(parentPath, parentInfo); err != nil {
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, boundInfo, listenFailure(phaseParent, path, lockPath, err))
 	}
 
 	return &UnixListener{
@@ -228,14 +239,9 @@ func (l *UnixListener) Addr() net.Addr {
 // Close closes the listener, removes only its still-owned socket entry, and
 // releases the lifecycle lock. It is safe and idempotent for concurrent calls.
 func (l *UnixListener) Close() error {
-	if l == nil {
-		return nil
-	}
 	l.closeOnce.Do(func() {
 		var terminal error
-		if l.listener == nil {
-			terminal = closeFailure(phaseClose, l.path, l.lockPath, errors.New("Unix listener is unavailable"))
-		} else if err := l.listener.Close(); err != nil {
+		if err := l.listener.Close(); err != nil {
 			terminal = closeFailure(phaseClose, l.path, l.lockPath, err)
 		} else {
 			if err := ensureLockStable(l.lockFile, l.lockPath, l.lockInfo); err != nil {
@@ -273,6 +279,15 @@ func cleanupOwnedSocket(path string, expected os.FileInfo) error {
 		return errors.New("owned socket pathname changed inode")
 	}
 	return removeOwnedEntry(path, expected)
+}
+
+func failAfterBind(netListener *net.UnixListener, lockFile *os.File, path, lockPath string, socketInfo os.FileInfo, primary error) error {
+	if err := netListener.Close(); err != nil {
+		primary = errors.Join(primary, closeFailure(phaseClose, path, lockPath, err))
+	} else if err := cleanupOwnedSocket(path, socketInfo); err != nil {
+		primary = errors.Join(primary, closeFailure(phaseCleanup, path, lockPath, err))
+	}
+	return releaseLockedLock(lockFile, path, lockPath, primary)
 }
 
 func removeOwnedEntry(path string, expected os.FileInfo) error {
@@ -319,6 +334,10 @@ func reserveCleanupPath(path string) (string, error) {
 		return "", err
 	}
 	return temporaryPath, nil
+}
+
+func deriveLifecycleLockPath(path string) string {
+	return path + ".lock"
 }
 
 func renameNoReplace(oldPath, newPath string) error {

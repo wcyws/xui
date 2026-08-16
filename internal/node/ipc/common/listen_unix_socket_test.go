@@ -16,6 +16,7 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/node/install"
 )
 
 func TestListenUnixSocketRejectsEmptyPath(t *testing.T) {
@@ -124,6 +125,128 @@ func TestListenUnixSocketBindsExactOverrideAndCloseRetainsLock(t *testing.T) {
 	}
 }
 
+func TestDeriveLifecycleLockPathUsesCanonicalAndExactOverride(t *testing.T) {
+	cases := []struct {
+		name string
+		path string
+		want string
+	}{
+		{name: "canonical default", path: install.DefaultAgentUDSSocket, want: "/run/xui/agent.sock.lock"},
+		{name: "explicit override", path: "/tmp/ exact agent.sock ", want: "/tmp/ exact agent.sock .lock"},
+	}
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			if got := deriveLifecycleLockPath(testCase.path); got != testCase.want {
+				t.Fatalf("deriveLifecycleLockPath(%q) = %q, want %q", testCase.path, got, testCase.want)
+			}
+		})
+	}
+}
+
+func TestListenUnixSocketRejectsParentReplacementAfterBind(t *testing.T) {
+	root := t.TempDir()
+	originalParent := filepath.Join(root, "original")
+	replacementParent := filepath.Join(root, "replacement")
+	oldParent := filepath.Join(root, "old")
+	for _, parent := range []string{originalParent, replacementParent} {
+		if err := os.Mkdir(parent, 0700); err != nil {
+			t.Fatalf("Mkdir(%q) error = %v", parent, err)
+		}
+	}
+	path := filepath.Join(originalParent, "agent.sock")
+	replacementSocket := filepath.Join(replacementParent, "agent.sock")
+	replacementLock := replacementSocket + ".lock"
+	if err := os.WriteFile(replacementSocket, []byte("replacement"), 0600); err != nil {
+		t.Fatalf("WriteFile(replacement socket) error = %v", err)
+	}
+
+	previousHook := postBindGateHook
+	var hookErr error
+	postBindGateHook = func() {
+		if err := os.Link(path+".lock", replacementLock); err != nil {
+			hookErr = fmt.Errorf("link lifecycle lock replacement: %w", err)
+			return
+		}
+		if err := os.Rename(originalParent, oldParent); err != nil {
+			hookErr = fmt.Errorf("rename original parent: %w", err)
+			return
+		}
+		if err := os.Rename(replacementParent, originalParent); err != nil {
+			hookErr = fmt.Errorf("rename replacement parent: %w", err)
+		}
+	}
+	defer func() { postBindGateHook = previousHook }()
+
+	_, err := ListenUnixSocket(path)
+	if hookErr != nil {
+		t.Fatalf("post-bind replacement hook error = %v", hookErr)
+	}
+	if err == nil {
+		t.Fatal("ListenUnixSocket(parent replacement after bind) error = nil")
+	}
+	assertListenFailure(t, err, phaseParent, path)
+
+	contents, readErr := os.ReadFile(path)
+	if readErr != nil {
+		t.Fatalf("ReadFile(retained replacement socket) error = %v", readErr)
+	}
+	if string(contents) != "replacement" {
+		t.Fatalf("retained replacement socket contents = %q, want replacement", contents)
+	}
+
+	_, nextErr := ListenUnixSocket(path)
+	if nextErr == nil {
+		t.Fatal("ListenUnixSocket(after parent replacement) error = nil")
+	}
+	assertListenFailure(t, nextErr, phaseInspect, path)
+}
+
+func TestListenUnixSocketRejectsLockReplacementAfterBind(t *testing.T) {
+	path := filepath.Join(safeSocketParent(t), "lock-replacement-after-bind.sock")
+	lockPath := path + ".lock"
+	replacementLock := lockPath + ".replacement"
+	previousHook := postBindGateHook
+	var hookErr error
+	postBindGateHook = func() {
+		if err := os.Rename(lockPath, replacementLock); err != nil {
+			hookErr = fmt.Errorf("rename original lifecycle lock: %w", err)
+			return
+		}
+		if err := os.WriteFile(lockPath, []byte("replacement"), 0600); err != nil {
+			hookErr = fmt.Errorf("write replacement lifecycle lock: %w", err)
+		}
+	}
+	defer func() { postBindGateHook = previousHook }()
+
+	_, err := ListenUnixSocket(path)
+	if hookErr != nil {
+		t.Fatalf("post-bind lock replacement hook error = %v", hookErr)
+	}
+	if err == nil {
+		t.Fatal("ListenUnixSocket(lock replacement after bind) error = nil")
+	}
+	assertListenFailure(t, err, phaseLockValidate, path)
+	if _, socketErr := os.Lstat(path); !os.IsNotExist(socketErr) {
+		t.Fatalf("socket after post-bind lock replacement error = %v, want os.ErrNotExist", socketErr)
+	}
+	contents, readErr := os.ReadFile(lockPath)
+	if readErr != nil {
+		t.Fatalf("ReadFile(retained replacement lock) error = %v", readErr)
+	}
+	if string(contents) != "replacement" {
+		t.Fatalf("retained replacement lock contents = %q, want replacement", contents)
+	}
+	postBindGateHook = previousHook
+
+	next, nextErr := ListenUnixSocket(path)
+	if nextErr != nil {
+		t.Fatalf("ListenUnixSocket(after post-bind lock replacement) error = %v", nextErr)
+	}
+	if err := next.Close(); err != nil {
+		t.Fatalf("next.Close() error = %v", err)
+	}
+}
+
 func TestListenUnixSocketRejectsUnsafeParentAndLockEntries(t *testing.T) {
 	t.Run("group writable parent", func(t *testing.T) {
 		root := t.TempDir()
@@ -205,6 +328,16 @@ func TestListenUnixSocketRejectsUnsafeParentAndLockEntries(t *testing.T) {
 			t.Fatalf("lock mode after rejection = %#o, want 0644", got)
 		}
 	})
+}
+
+func TestValidationRejectsWrongOwnerParentAndLock(t *testing.T) {
+	wrongOwner := uint32(os.Geteuid()) + 1
+	if err := validateParentInfo(syntheticFileInfo{mode: os.ModeDir | 0700, uid: wrongOwner}); err == nil {
+		t.Fatal("validateParentInfo(wrong owner) error = nil")
+	}
+	if err := validateLockInfo(syntheticFileInfo{mode: 0600, uid: wrongOwner}); err == nil {
+		t.Fatal("validateLockInfo(wrong owner) error = nil")
+	}
 }
 
 func TestListenUnixSocketActiveListenerFailsClosed(t *testing.T) {
@@ -454,6 +587,49 @@ func TestUnixListenerCloseRetainsLockReplacement(t *testing.T) {
 	}
 }
 
+func TestUnixListenerCloseFailureRetainsSocketAndReleasesLock(t *testing.T) {
+	path := filepath.Join(safeSocketParent(t), "close-failure.sock")
+	listener, err := ListenUnixSocket(path)
+	if err != nil {
+		t.Fatalf("ListenUnixSocket() error = %v", err)
+	}
+
+	rawConn, err := listener.listener.SyscallConn()
+	if err != nil {
+		t.Fatalf("SyscallConn() error = %v", err)
+	}
+	var fdCloseErr error
+	if err := rawConn.Control(func(fd uintptr) { fdCloseErr = syscall.Close(int(fd)) }); err != nil {
+		t.Fatalf("SyscallConn().Control() error = %v", err)
+	}
+	if fdCloseErr != nil {
+		t.Fatalf("close listening fd for failure injection error = %v", fdCloseErr)
+	}
+
+	closeErr := listener.Close()
+	if closeErr == nil {
+		t.Fatal("listener.Close(closed listening fd) error = nil")
+	}
+	assertListenFailure(t, closeErr, phaseClose, path)
+	if _, err := os.Lstat(path); err != nil {
+		t.Fatalf("socket after listening-fd close failure error = %v", err)
+	}
+	if _, err := os.Lstat(path + ".lock"); err != nil {
+		t.Fatalf("lock after listening-fd close failure error = %v", err)
+	}
+
+	next, nextErr := ListenUnixSocket(path)
+	if nextErr != nil {
+		t.Fatalf("ListenUnixSocket(after listening-fd close failure) error = %v", nextErr)
+	}
+	if err := next.Close(); err != nil {
+		t.Fatalf("next.Close() error = %v", err)
+	}
+	if _, err := os.Lstat(path); !os.IsNotExist(err) {
+		t.Fatalf("socket after stale cleanup error = %v, want os.ErrNotExist", err)
+	}
+}
+
 func TestUnixListenerConcurrentCloseIsIdempotent(t *testing.T) {
 	path := filepath.Join(safeSocketParent(t), "concurrent-close.sock")
 	listener, err := ListenUnixSocket(path)
@@ -540,6 +716,18 @@ func contextValue(err *derrors.DomainError, key string) string {
 	}
 	return ""
 }
+
+type syntheticFileInfo struct {
+	mode os.FileMode
+	uid  uint32
+}
+
+func (i syntheticFileInfo) Name() string       { return "synthetic" }
+func (i syntheticFileInfo) Size() int64        { return 0 }
+func (i syntheticFileInfo) Mode() os.FileMode  { return i.mode }
+func (i syntheticFileInfo) ModTime() time.Time { return time.Time{} }
+func (i syntheticFileInfo) IsDir() bool        { return i.mode.IsDir() }
+func (i syntheticFileInfo) Sys() any           { return &syscall.Stat_t{Uid: i.uid} }
 
 func assertListenFailure(t *testing.T, err error, phase, path string) *derrors.DomainError {
 	t.Helper()
