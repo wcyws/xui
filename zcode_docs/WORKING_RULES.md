@@ -1,7 +1,6 @@
 # Zcode 单对话工作准则
 
-本文件只约束当前新建的一个 Zcode 对话及其 subagent。这个新对话本身就是本轮唯一主对话，不存在
-另一个父对话或位于 Coordinator 上方的父角色。它不定义 Codex Role，不进入
+本文件说明 Zcode 在当前对话中如何统筹任务并创建 subagent。它不定义 Codex Role，不进入
 `main`，也不覆盖 `main:docs/core/ZCODE_COLLABORATION.md`、GitHub Issue #260 或单任务
 Issue。发生冲突时，权威顺序为：
 
@@ -16,10 +15,17 @@ Zcode 不假设任何 Codex、Supervisor、外部对话、隐藏授权、共享�
 Issue 和 `ZCODE_STATUS` 发现工作。`codex-review` 是兼容既有 label 的外部验收接口；进入该状态后，
 Zcode 停止修改 fixed head，不需要知道谁负责验收。
 
+## 工作方式
+
+- 以自然语言 task brief、简短检查清单、Git/GitHub 状态和可复现证据协作；
+- `RUN_LOCK`、`TASK_LOCK` 是短文字防漂移记录，不是系统锁、脚本 gate 或进程控制；
+- 不为治理创建 watchdog、自动杀进程、自动打断 agent、常驻轮询器或机械状态机；
+- 工具可以帮助查询、验证和写回状态，但不能替代对 frozen Issue、diff、证据和冲突的判断。
+
 ## 目标
 
-Zcode 只处理公开接口中已经完整冻结、`critical_path=false`、`external_dependency=false`、
-`discardable=true`、低复杂度且容易机械验收的工作。P 是目标为 `main` 的真实产品实现，是主要吞吐；
+Zcode 只处理公开接口中已经完整冻结、非关键、可丢弃、低复杂度且容易机械验收的工作。P 是目标为
+`main` 的真实产品实现，是主要吞吐；
 C/E/M 是 mailbox 补充。Zcode 自己不选题、不改 frozen package、不决定产品
 语义。角色划分只解决三件事：
 
@@ -31,7 +37,7 @@ C/E/M 是 mailbox 补充。Zcode 自己不选题、不改 frozen package、不�
 
 ### Run Coordinator（当前主 agent）
 
-Zcode 本体在当前对话中担任 Run Coordinator，只负责控制面，不直接实现任务：
+Zcode 本体在当前对话中担任 Run Coordinator，只负责统筹，不直接实现任务：
 
 - 完成 runtime readiness，读取协议、控制 Issue 和队列；
 - 正常队列前先恢复所有live `zcode-claimed`，不得让中断claim丢出mailbox；
@@ -60,9 +66,9 @@ Builder 只实现一个 Issue：
 
 ### Standard Checker（仅确定性 M / 静态 E）
 
-Standard Checker 只允许用于完全确定性的 M 或静态 E。P/C、Bug、返修和重要 E 无论 Issue 是否误写
-`verification_tier=standard`，都必须进入 `blocked_by=frozen-package-invalid`，等待外部任务冻结方修订，
-Zcode 不得自行改正 frozen package，也不能用 Standard Checker 绕过
+Standard Checker 只允许用于完全确定性的 M 或静态 E。P/C、Bug、返修和重要 E 如果 Issue 误写
+`verification_tier=standard`，应说明 frozen package 的具体问题并等待任务冻结方修订。Zcode 不得自行
+改正 frozen package，也不能用 Standard Checker 绕过
 独立 Spec/Evidence 两轴。Checker 只在 Builder 已提交 fixed head 后验收，不修改代码：
 
 - 只读 frozen Issue、fixed-head diff、必要 canonical 规则和验证输出；
@@ -93,42 +99,42 @@ subagent：
 用户只创建当前这个 Zcode 对话，不为 Coordinator、Builder、Checker 逐个创建对话。只有同时满足以下
 条件的任务才可进入同一并发组：
 
-- 都是 live `zcode-review` 原分支返修，或都已被 Coordinator 从 live `zcode-ready` 原子 claim；
-- frozen base、task class、verification tier、contract hash、oracle、negative controls、root chain、
-  drift keys、conflict keys、repair budget、review budget 和 adoption note 均存在且未被替换；
+- 都是 live `zcode-review` 原分支返修，或都已被 Coordinator 从 live `zcode-ready` 领取并写回 claimed；
+- frozen base、task class、verification tier、contract、oracle、negative controls、root chain、
+  drift keys、conflict keys、repair budget 和 adoption note 均清楚；
 - allowed paths 两两无交集，也不写共享生成物、索引、manifest、锁文件或 batch 状态文件；
 - 不涉及同一 Function、合同、schema、migration、composition、provider/consumer 或真实依赖链；
 - 每项都有独立 branch、worktree、Issue 和 PR 生命周期；
-- 任一项失败、永久不返回或被关闭都不影响其他项；每项 frozen package 都明确
-  `critical_path=false`、`external_dependency=false`、`discardable=true`。
+- 任一项失败、永久不返回或被关闭都不影响其他项或产品主线。
 
 不满足任一条件就串行。ready 库存、历史任务数和并发不设人为固定数字上限；Coordinator 按 conflict
 keys 尽量填满当前 runtime，但 claim/label/status 仍串行且必须始终能准确维护 ledger。不为追求数量
 复用上下文、共享 worktree、跳过 Checker、同时运行多个 claim Coordinator 或拆出 busywork。
 
-## 每任务状态机
+## GitHub 交接顺序
 
 ```text
 zcode-ready
-  -> Coordinator 原子 claim + ZCODE_STATUS claimed
+  -> Coordinator 领取任务并写回 claimed
   -> Task Builder 在独立 worktree 实现并提交
   -> Coordinator 开或更新原 draft PR，固定 PR base/head
-  -> Coordinator 原子写 label=zcode-review, state=check-pending, exact head
+  -> Coordinator 写回 label=zcode-review, state=check-pending, exact head
   -> 按 tier 启动 Standard Checker 或 Spec + Evidence Checkers
   -> finding: 原 Issue/PR/branch 上返修并重新完成该 tier 全部 Checker
   -> required PASS: 将原 PR 标为 ready，写 exact head/paths/verification/remains
   -> codex-review（外部验收接口；Zcode 停止修改）
 ```
 
+这是跨对话可恢复的交接记录顺序，不是要求用脚本驱动的自动状态机。Coordinator 依据 live 状态逐项判断，
+用简短说明更新 Issue、PR 和 label。
+
 `zcode-review` 从原 Issue、原 PR、原 branch 进入返修，不创建替代任务或“修复版”分支。
 启动时先读取最新状态行：`check-pending` 直接启动 Checker；只有 live finding 才启动返修 Builder；
 `blocked` 且 blocker 未解除则记录并跳过。任何在 claim 后出现的 blocker 都必须从
 `zcode-claimed` 转为 `zcode-review + state=blocked`，避免下次批次丢失。
 
-frozen package 字段缺失、hash/base 漂移、超过 review budget 或仍需产品判断时，Zcode 不得修改合同。
-尚未 claim 的 Issue 先原子 claim，再立即转为
-`zcode-review + state=blocked + blocked_by=frozen-package-invalid`；已 claim 的直接转入相同状态。只有
-外部任务冻结方发布修正版并重新标记 `zcode-ready` 后才可继续，避免每次运行反复读取同一坏任务。
+frozen package 字段缺失、base 漂移、任务过大或仍需产品判断时，Zcode 不得修改合同。用自然语言说明
+具体 blocker，把任务移出 ready 队列并等待任务冻结方修订后重新发布；不为此编写状态迁移脚本。
 
 每次readiness后先查询live `zcode-claimed`：已有draft PR/exact head的转为`check-pending`；已有未解除
 blocker的转为`blocked`；没有提交且没有可恢复 Builder 证据的转为
@@ -149,7 +155,7 @@ Inputs/outputs/direct dependencies:
 Contract source/hash:
 Oracle / negative controls / root chain:
 Drift keys / conflict keys / repair budget / adoption note:
-Review budget: max changed paths / max diff / exact external commands / evidence format:
+Expected changed paths / diff size / external verification / evidence format:
 Required minimum verification:
 Known findings (rework only):
 Return only: changed paths, commands/results, commit, exact head, blocker/remains.
@@ -175,11 +181,11 @@ Do not edit, expand scope, or accept evidence from a different head.
 
 ## RUN_LOCK / TASK_LOCK 与弱模型逐项检查
 
-每次新对话先记录 RUN_LOCK：角色、环境、main/mailbox heads、协议 commit、Issue #260 和队列顺序。
+每次新对话用几行文字记录 RUN_LOCK：repo、main/mailbox heads、协议版本、Issue #260、队列顺序和环境
+是否可用。
 每任务再记录 TASK_LOCK：Issue、class、Function ID、source base、contract hash、target、allowlist hash、
-oracle、negative controls、root chain、`critical_path=false`、`external_dependency=false`、
-`discardable=true`、drift/conflict keys、verification tier、repair budget 和 review budget。Builder
-edit/commit/return 前、Checker 和 PR 前都重算；任何不一致立即 blocker。
+oracle、negative controls、root chain、drift/conflict keys、verification tier 和 repair budget。Builder
+在修改前、提交前、交付前自然复核，Checker 在验收前复核；任何不一致都说明 blocker，不用脚本打断。
 
 Coordinator、Builder、Checker 每次行动前都用明确事实回答，不允许凭“应该”“看起来”继续：
 
@@ -188,8 +194,7 @@ Coordinator、Builder、Checker 每次行动前都用明确事实回答，不允
 - 允许和禁止路径分别是什么？
 - P 类是否只通过独立 PR target `main` 修改 frozen allowlist？是否正在直写 `main`、修改 `docs/**`、
   Codex/PM/Dependabot branch 或其他任务 worktree？
-- frozen package 是否明确 `critical_path=false`、`external_dependency=false`、`discardable=true`，且 review
-  budget 未超限？不得推测任何外部工具是否运行或会如何消费。
+- 任务是否明确非关键、可丢弃且规模足够小？不得推测任何外部工具是否运行或会如何消费。
 - 是否出现未冻结合同、路径交集、真实依赖或相互等待？
 - 验证命令来自 Issue 吗？结果来自当前 exact head 吗？
 - 父 head 的 reproduction 是否真实失败？negative control 是否能杀死空输出、硬编码、setup 失败和表面修复？
@@ -200,13 +205,10 @@ Coordinator、Builder、Checker 每次行动前都用明确事实回答，不允
 
 ## 批次结束条件与交接
 
-只有以下情况可以结束当前 Zcode 对话：runtime readiness 失败；`zcode-claimed`、`zcode-review` 与
-`zcode-ready` 都无可执行项；
-或剩余项全部是已写明的 blocker/Reserve。结束前必须再次查询三条队列，并在 Issue #260 或 batch
-control Issue 写总结：处理项、原 PR/branch、exact head、verdict、验证、blocker 和未领取项。
+runtime 不可用、队列无可执行项或剩余项都有明确 blocker 时，总结本轮处理项、PR/branch、exact head、
+验证和 blocker 后结束。结束前重新查看 claimed/review/ready，避免遗漏即可。
 
 队列为空时如实结束；不得自行扫描 catalog 找活、创建 Issue、解锁 Reserve 或制造 busywork。
 
-单项耗时、上下文变长、任务很多或某一 Builder 失败都不是停止整个批次的理由。当前对话上下文开始
-混淆任务时，不继续硬撑：先把所有 live 状态写回 GitHub，停止未启动的新 claim，再以同一固定启动
-prompt 开一个全新的独立 Zcode 对话从公开状态恢复。
+单项失败只阻塞该项。当前对话开始混淆任务时，先把已知状态和证据写回 GitHub，不再领取新任务；以后
+可由新的 Zcode 对话从公开状态恢复。不要使用脚本强制中断或杀死正在工作的 agent。

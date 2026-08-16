@@ -22,11 +22,8 @@ removed during minimization (see `CHARTER.md` and `batches/`).
 
 Zcode cannot see any external conversation, memory, subagent, user instruction
 or runtime state. It discovers work only from these public sources, Git/GitHub
-state and `ZCODE_STATUS`. Each newly created Zcode conversation is itself the
-only top-level conversation for that run. Zcode's main agent acts as Run
-Coordinator and creates fresh per-task Builder and per-axis Checker subagents
-inside the current conversation; the user creates no other parent or role
-conversations.
+state and `ZCODE_STATUS`. In the current Zcode conversation, Zcode coordinates
+the run and creates fresh per-task Builder and per-axis Checker subagents.
 
 ## Layout
 
