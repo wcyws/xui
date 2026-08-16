@@ -8,6 +8,13 @@ Codex PM/Worker、产品实现或主线裁决。下文旧的“当前不管Zcode
 会话边界，不得覆盖本条。Zcode采用Batch Controller父会话 + 每任务全新Task Worker + 不同的只读
 Task Checker；详细规则见`core/ZCODE_COLLABORATION.md`及mailbox分支`zcode_docs/WORKING_RULES.md`。
 
+**当前 Zcode 快照（2026-08-16）**：Batch J 的两项返修 #567/#570 已由 Supervisor 独立 fixed-head
+验收并通过 PR #571/#572 合入，accepted mailbox 为
+`eb03d87ab816e15115adffad8e271519542c1aab`。Batch K #577 已冻结并发布全部 7 个当前合格任务
+#578–#584，live 目标队列 `zcode-ready=7`；任务之间写入路径、依赖与 Git 生命周期互斥，可最大并发。
+库存没有数量上限，但重复 browser/refresh、Reserve 和产品主线前置仍禁止。保守产品总进度约 8%，
+依据为已合入且可映射 catalog 的 44/541 Function IDs、115/1598 points；Zcode sidecar 不计产品进度。
+
 ## 产品
 
 XUI 是局域网/NAS/Docker 中心 Controller，管理少量 Debian 12/13 Xray Node。Controller 使用 Go 模块化单体、React/TypeScript/Vite 和 SQLite，通过 SSH/SFTP 主动连接 Node。Node 运行 Xray、`xnode-agent`、`xnode` CLI 和本地 SQLite，通过 UDS 通信，不提供公网 Controller API，也不主动回连。

@@ -8,6 +8,21 @@
 - **双线职责快照（2026-08-14）**：Codex 产品主线继续由另一位 Supervisor 管理，其历史段落中的
   “不管 Zcode”只约束该 Codex 会话；本线 Supervisor 只负责 Zcode 治理、mailbox、文档/Issue一致性，
   不介入 Codex PM/Worker、产品实现或主线裁决。两线通过 GitHub mailbox 异步交接，互不 gating。
+- **ZCODE BATCH J COMPLETE / BATCH K READY（2026-08-16）**：Zcode 对 #567/#570 的原分支返修已
+  返回。Supervisor 对 exact heads `391a4f7448306ac4d4e1307ff2064f976474c6e9` 与
+  `fcba37b0c504be06b37ee24d1a8eb297ca5026fb` 独立重跑 allowlist、`git diff --check`、输入 pins、
+  fail-closed negative gates、source checks、独立重建、两次隔离 deterministic rebuild 与 committed
+  artifact equality，结果均为 Standards 0 / Spec 0。PR #571/#572 已顺序合入，mailbox 前进到
+  `eb03d87ab816e15115adffad8e271519542c1aab`；Issue #567/#570 与 Batch J #565 已关闭，远端任务
+  branches 已回收。Batch K #577 已发布全部 7 个当前合格任务 #578–#584：callable/type signature、
+  test→callable、test→type、callable→path、type→path、test→path、Web route/navigation→path；各自
+  allowlist/Git 生命周期互斥，不消费其他 K 输出，可由 Zcode 最大并发处理。live 队列为
+  `zcode-claimed=0 / zcode-review=0 / zcode-ready=7 / codex-review=0`。重复 browser、即时 lineage
+  refresh、Reserve #287/#288/#289/#291/#292 及全部产品前置/架构推理工作继续排除。
+- **保守产品总进度（2026-08-16）**：只按已合入产品 PR 且能映射到 active catalog 的 Function ID
+  计数，不把 Reviewer/docs/closeout/Zcode sidecar 或口头完成算入，当前为 **约 8%**；可直接确认的
+  44/541 Function IDs、115/1598 points 分别为 8.13% 与 7.20%。该百分比是保守工程完成度，不代表
+  端到端可用度；完整用户主链仍未闭合。
 - **ZCODE BATCH J PARTIAL ACCEPTANCE（2026-08-16）**：Zcode 已返回 Batch I #552–#557，经 Supervisor 对
   PR #559–#564 的 fixed head 独立核对 frozen base/input hashes、PR base/head、allowlist、
   `git diff --check`、negative gates、source checks 与 committed artifact equality 后全部接受；I06

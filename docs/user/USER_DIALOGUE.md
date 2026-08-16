@@ -1368,3 +1368,30 @@ repair Worker，在原 branch 提交新 head，再由不同 fresh read-only Chec
 Issue/branch，也不得跳过 Checker。Batch #565 因两项返修保持 open。当前 live 队列为
 `zcode-claimed=0 / zcode-review=2 / zcode-ready=0 / codex-review=0`；没有新增合格 ready 库存，Reserve
 #287/#288/#289/#291/#292 的解锁条件仍未满足。
+
+## 2026-08-16 Zcode 返修验收、Batch K 最大合格库存与总进度口径
+
+用户指定当前会话是只负责 Zcode 对接的 Supervisor，并确认 Zcode 已返回；要求严格遵守既定文档、
+边界和规范，在给 Zcode 安排工作时尽可能最大化且不限制任务数量，同时给出当前项目总进度百分比。
+“不限制数量”不改变质量边界：必须发布全部真实有用、机械、低推理、非 critical-path 且写入/依赖/
+Git 生命周期互斥的任务，但不得为数量制造重复 aggregate、browser、立即自我失效的 refresh、Reserve、
+产品前置、共享 contract、schema/migration/composition 或架构/ownership 推理工作。
+
+Live mailbox 显示 #567/#570 已在原 branch/PR 完成 fresh Worker 返修与不同 Checker 复验，并重新进入
+`codex-review`。Supervisor 没有采信自报，而是对 J02 exact head `391a4f7...` 独立重跑 12/12
+fail-closed negative gates、26/26 independent verification、source checks 与双重 deterministic rebuild；
+对 J04 exact head `fcba37b...` 独立重跑 10/10 gates、114 source verifications、16 usage full records
+exactly once、6 个 closed-shape unmatched references、204-record census 与双重 rebuild。两项均通过
+allowlist、`git diff --check` 和 committed artifact equality，随后 PR #571/#572 顺序合入，mailbox
+前进到 `eb03d87ab816e15115adffad8e271519542c1aab`；Issue #567/#570 和 Batch J #565 关闭。
+
+基于新接受的 J 证据，Supervisor 去重后发布 Batch K #577 与全部 7 个当前合格任务 #578–#584：
+callable↔type signature、test→callable、test→type、callable→path history、type→path history、
+test→path history、Web route/navigation→path history。七项仅消费 immutable J artifact，拥有独占 K
+allowlist，不消费其他 K 输出，可并发；live 队列为
+`zcode-claimed=0 / zcode-review=0 / zcode-ready=7 / codex-review=0`。
+
+项目总进度采用保守、可复核口径：只统计已合入产品 PR 且能映射到 active catalog 的 Function ID，
+不把 Reviewer、docs/closeout、Zcode sidecar、仅有合同裁决或文档中提及但未实现的 Function 算作完成。
+当前可直接确认 44/541 Function IDs、115/1598 points，分别为 8.13% 与 7.20%，因此对用户汇报总进度
+为 **约 8%**。这不是端到端可用度声明；完整用户主链仍未闭合。
