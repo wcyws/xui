@@ -1,0 +1,197 @@
+{
+  "bases": {
+    "mailbox_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+  },
+  "determinism": "output depends only on the frozen input bytes; sorted JSON keys, frozen input list order for list sections, indent 2, trailing newline; no timestamps, no host paths, no environment data, no runtime versions; two fresh isolated runs are byte-identical",
+  "fact_class_preservation": {
+    "agrees": true,
+    "carried_census": {
+      "diagnostics": 0,
+      "dynamic_facts": 3,
+      "module_external_export_records": 150,
+      "navigation_to_dynamic": 3,
+      "navigation_to_literal": 3,
+      "navigation_to_missing": 0,
+      "reference_only_unmatched_shapes": 6,
+      "route_elements_jsx": 13,
+      "routes_index": 1,
+      "routes_nested": 12,
+      "routes_path_dynamic": 0,
+      "routes_path_literal": 12,
+      "routes_path_none": 1,
+      "routes_splat": 1,
+      "routes_with_params": 1,
+      "unresolved_facts": 0,
+      "usage_site_join_statuses": {
+        "joined": 10,
+        "no_i03_position_at_recorded_coordinates": 6
+      }
+    },
+    "input_census": {
+      "diagnostics": 0,
+      "dynamic_facts": 3,
+      "module_external_export_records": 150,
+      "navigation_to_dynamic": 3,
+      "navigation_to_literal": 3,
+      "navigation_to_missing": 0,
+      "reference_only_unmatched_shapes": 6,
+      "route_elements_jsx": 13,
+      "routes_index": 1,
+      "routes_nested": 12,
+      "routes_path_dynamic": 0,
+      "routes_path_literal": 12,
+      "routes_path_none": 1,
+      "routes_splat": 1,
+      "routes_with_params": 1,
+      "unresolved_facts": 0,
+      "usage_site_join_statuses": {
+        "joined": 10,
+        "no_i03_position_at_recorded_coordinates": 6
+      }
+    }
+  },
+  "gates": {
+    "duplicate_object_key_none": true,
+    "exact_byte_equal_path_joins": true,
+    "exactly_once_accounting": true,
+    "fact_class_preservation": true,
+    "input_sha256_pins_verified": true,
+    "j04_navigation_side_key_rebuild": true,
+    "j04_records_carried_verbatim": true,
+    "j04_route_side_key_rebuild": true,
+    "j04_unmatched_carried_verbatim": true,
+    "j04_unmatched_key_rebuild_and_reference_resolution": true,
+    "j05_path_records_carried_verbatim": true,
+    "j05_path_universe_rebuilt": true,
+    "mailbox_commit_pinned": true,
+    "normalization_rule_agreement": true
+  },
+  "generator": "zcode_docs/tools/ZSB-K07",
+  "input_census": {
+    "ZSB-J04:component_symbol_joins": 13,
+    "ZSB-J04:diagnostics": 0,
+    "ZSB-J04:dynamic_facts": 3,
+    "ZSB-J04:navigate_bindings": 0,
+    "ZSB-J04:navigate_calls": 0,
+    "ZSB-J04:navigation_sites": 6,
+    "ZSB-J04:other_router_module_imports": 0,
+    "ZSB-J04:route_neighborhoods": 13,
+    "ZSB-J04:route_tables": 1,
+    "ZSB-J04:router_import_statements": 6,
+    "ZSB-J04:router_imports": 9,
+    "ZSB-J04:router_symbol_usage_groups": 6,
+    "ZSB-J04:router_symbol_usage_sites": 16,
+    "ZSB-J04:unmatched_router_exports": 150,
+    "ZSB-J04:unmatched_usage_site_references": 6,
+    "ZSB-J04:unresolved_facts": 0,
+    "ZSB-J05:path_keys": 585
+  },
+  "inputs": [
+    {
+      "path": "zcode_docs/artifacts/ZSB-J04/route_symbol_neighborhoods.json",
+      "producer_task": "ZSB-J04",
+      "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J04/route_symbol_neighborhoods.json",
+      "sha256": "514caa8ed7f97e2ff59306cd8b91c95d56639b5baf93370fd023bf0efabc47d7",
+      "status": "present_hash_verified_strict_parse"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-J04/navigation_sites.json",
+      "producer_task": "ZSB-J04",
+      "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J04/navigation_sites.json",
+      "sha256": "446cdc014055da32f63635362e317f23f0986866d9a999f958f2a5d625c3ef8f",
+      "status": "present_hash_verified_strict_parse"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-J04/unmatched.json",
+      "producer_task": "ZSB-J04",
+      "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J04/unmatched.json",
+      "sha256": "fa9db301e68d99f6c41ddad982e8de16b37a0d534fba43c6794be6c4d8723ef9",
+      "status": "present_hash_verified_strict_parse"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+      "producer_task": "ZSB-J05",
+      "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+      "sha256": "be2cd743d5d196c97c0ceb7209a437b0b415fcd5ab8a8a0d08a6b704e067da4a",
+      "status": "present_hash_verified_strict_parse"
+    }
+  ],
+  "join_counts": {
+    "j04_unmatched_carried": {
+      "router_exports": 150,
+      "usage_site_references": 6
+    },
+    "j05_path_universe": {
+      "distinct_joined_repository_paths": 7,
+      "joined_repository_paths": [
+        "web/src/App.tsx",
+        "web/src/AppShell.tsx",
+        "web/src/pages/DashboardPage.tsx",
+        "web/src/pages/NodesPage.tsx",
+        "web/src/pages/NotFoundPage.tsx",
+        "web/src/pages/PlaceholderPage.tsx",
+        "web/src/pages/XrayPage.tsx"
+      ],
+      "navigation_side_joined_paths": 6,
+      "path_keys_total": 585,
+      "route_side_joined_paths": 7,
+      "web_src_path_keys": 26
+    },
+    "navigation_side": {
+      "diagnostics_joined": 0,
+      "diagnostics_total": 0,
+      "diagnostics_unmatched": 0,
+      "dynamic_facts_joined": 3,
+      "dynamic_facts_total": 3,
+      "dynamic_facts_unmatched": 0,
+      "joined_repository_paths": 6,
+      "module_path_attaches_joined": 40,
+      "module_path_attaches_total": 40,
+      "module_path_attaches_unmatched": 0,
+      "navigate_bindings_joined": 0,
+      "navigate_bindings_total": 0,
+      "navigate_bindings_unmatched": 0,
+      "navigate_calls_joined": 0,
+      "navigate_calls_total": 0,
+      "navigate_calls_unmatched": 0,
+      "other_router_module_imports_joined": 0,
+      "other_router_module_imports_total": 0,
+      "other_router_module_imports_unmatched": 0,
+      "router_import_statements_joined": 6,
+      "router_import_statements_total": 6,
+      "router_import_statements_unmatched": 0,
+      "router_imports_joined": 9,
+      "router_imports_total": 9,
+      "router_imports_unmatched": 0,
+      "router_symbol_usage_groups_all_sites_joined": 6,
+      "router_symbol_usage_groups_total": 6,
+      "router_symbol_usage_sites_joined": 16,
+      "router_symbol_usage_sites_total": 16,
+      "router_symbol_usage_sites_unmatched": 0,
+      "sites_joined": 6,
+      "sites_total": 6,
+      "sites_unmatched": 0,
+      "unresolved_facts_joined": 0,
+      "unresolved_facts_total": 0,
+      "unresolved_facts_unmatched": 0
+    },
+    "route_symbol_side": {
+      "component_module_joins_joined": 13,
+      "component_module_joins_total": 13,
+      "component_module_joins_unmatched": 0,
+      "joined_repository_paths": 7,
+      "module_path_attaches_joined": 27,
+      "module_path_attaches_total": 27,
+      "module_path_attaches_unmatched": 0,
+      "neighborhoods_joined": 13,
+      "neighborhoods_total": 13,
+      "neighborhoods_unmatched": 0,
+      "route_tables_joined": 1,
+      "route_tables_total": 1,
+      "route_tables_unmatched": 0
+    }
+  },
+  "scope_note": "navigation only: repository-path history attach for the frozen web route/navigation facts; no URL resolution, no router execution, no reachability, UX or change-risk judgment",
+  "task_id": "ZSB-K07"
+}

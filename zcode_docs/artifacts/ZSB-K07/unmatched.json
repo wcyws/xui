@@ -1,0 +1,1609 @@
+{
+  "counts": {
+    "e15_router_exports_without_web_identity": 150,
+    "e15_router_symbol_usage_sites_without_i03_position": 6,
+    "navigation_without_j05_path_history": 0,
+    "route_symbol_without_j05_path_history": 0
+  },
+  "j04_unmatched_carried": {
+    "e15_router_exports_without_web_identity": [
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "AbortedDeferredError",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "AbortedDeferredError"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "ActionFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "ActionFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "ActionFunctionArgs",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "ActionFunctionArgs"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Await",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Await"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "AwaitProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "AwaitProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Blocker",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Blocker"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "BlockerFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "BlockerFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "BrowserRouter",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "BrowserRouter"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "BrowserRouterProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "BrowserRouterProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "DataRouteMatch",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "DataRouteMatch"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "DataRouteObject",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "DataRouteObject"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "DataStrategyFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "DataStrategyFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "DataStrategyFunctionArgs",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "DataStrategyFunctionArgs"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "DataStrategyMatch",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "DataStrategyMatch"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "DataStrategyResult",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "DataStrategyResult"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "ErrorResponse",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "ErrorResponse"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Fetcher",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Fetcher"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "FetcherFormProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "FetcherFormProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "FetcherSubmitFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "FetcherSubmitFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "FetcherWithComponents",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "FetcherWithComponents"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Form",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Form"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "FormEncType",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "FormEncType"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "FormMethod",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "FormMethod"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "FormProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "FormProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "FutureConfig",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "FutureConfig"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "GetScrollRestorationKeyFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "GetScrollRestorationKeyFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Hash",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Hash"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "HashRouter",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "HashRouter"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "HashRouterProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "HashRouterProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "HistoryRouterProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "HistoryRouterProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "IndexRouteObject",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "IndexRouteObject"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "IndexRouteProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "IndexRouteProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "JsonFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "JsonFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "LayoutRouteProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "LayoutRouteProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "LazyRouteFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "LazyRouteFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Link",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Link"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "LinkProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "LinkProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "LoaderFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "LoaderFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "LoaderFunctionArgs",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "LoaderFunctionArgs"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Location",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Location"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "MemoryRouter",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "MemoryRouter"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "MemoryRouterProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "MemoryRouterProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "NavLink",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "NavLink"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "NavLinkProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "NavLinkProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "NavLinkRenderProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "NavLinkRenderProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Navigate",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Navigate"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "NavigateFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "NavigateFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "NavigateOptions",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "NavigateOptions"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "NavigateProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "NavigateProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Navigation",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Navigation"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "NavigationType",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "NavigationType"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Navigator",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Navigator"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "NonIndexRouteObject",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "NonIndexRouteObject"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Outlet",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Outlet"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "OutletProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "OutletProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "ParamKeyValuePair",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "ParamKeyValuePair"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "ParamParseKey",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "ParamParseKey"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Params",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Params"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "PatchRoutesOnNavigationFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "PatchRoutesOnNavigationFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "PatchRoutesOnNavigationFunctionArgs",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "PatchRoutesOnNavigationFunctionArgs"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Path",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Path"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "PathMatch",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "PathMatch"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "PathParam",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "PathParam"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "PathPattern",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "PathPattern"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "PathRouteProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "PathRouteProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Pathname",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Pathname"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "RedirectFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "RedirectFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "RelativeRoutingType",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "RelativeRoutingType"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Route",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Route"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "RouteMatch",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "RouteMatch"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "RouteObject",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "RouteObject"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "RouteProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "RouteProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Router",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Router"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "RouterProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "RouterProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "RouterProvider",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "RouterProvider"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "RouterProviderProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "RouterProviderProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Routes",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Routes"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "RoutesProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "RoutesProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "ScrollRestoration",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "ScrollRestoration"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "ScrollRestorationProps",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "ScrollRestorationProps"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "Search",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "Search"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "SetURLSearchParams",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "SetURLSearchParams"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "ShouldRevalidateFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "ShouldRevalidateFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "ShouldRevalidateFunctionArgs",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "ShouldRevalidateFunctionArgs"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "SubmitFunction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "SubmitFunction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "SubmitOptions",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "SubmitOptions"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "To",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "To"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UIMatch",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UIMatch"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_DataRouterContext",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_DataRouterContext"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_DataRouterStateContext",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_DataRouterStateContext"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_ErrorResponseImpl",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_ErrorResponseImpl"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_FetchersContext",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_FetchersContext"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_LocationContext",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_LocationContext"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_NavigationContext",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_NavigationContext"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_RouteContext",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_RouteContext"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_ViewTransitionContext",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_ViewTransitionContext"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_useRouteId",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_useRouteId"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "UNSAFE_useScrollRestoration",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "UNSAFE_useScrollRestoration"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "URLSearchParamsInit",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "URLSearchParamsInit"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "V7_FormMethod",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "V7_FormMethod"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "createBrowserRouter",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "createBrowserRouter"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "createHashRouter",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "createHashRouter"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "createMemoryRouter",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "createMemoryRouter"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "createPath",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "createPath"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "createRoutesFromChildren",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "createRoutesFromChildren"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "createRoutesFromElements",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "createRoutesFromElements"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "createSearchParams",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "createSearchParams"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "defer",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "defer"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "generatePath",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "generatePath"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "isRouteErrorResponse",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "isRouteErrorResponse"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "json",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "json"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "matchPath",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "matchPath"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "matchRoutes",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "matchRoutes"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "parsePath",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "parsePath"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "redirect",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "redirect"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "redirectDocument",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "redirectDocument"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "renderMatches",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "renderMatches"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "replace",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "replace"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "resolvePath",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "resolvePath"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "unstable_HistoryRouter",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "unstable_HistoryRouter"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "unstable_usePrompt",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "unstable_usePrompt"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useActionData",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useActionData"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useAsyncError",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useAsyncError"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useAsyncValue",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useAsyncValue"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useBeforeUnload",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useBeforeUnload"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useBlocker",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useBlocker"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useFetcher",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useFetcher"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useFetchers",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useFetchers"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useFormAction",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useFormAction"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useHref",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useHref"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useInRouterContext",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useInRouterContext"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useLinkClickHandler",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useLinkClickHandler"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useLoaderData",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useLoaderData"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useLocation",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useLocation"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useMatch",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useMatch"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useMatches",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useMatches"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useNavigate",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useNavigate"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useNavigation",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useNavigation"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useNavigationType",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useNavigationType"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useOutlet",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useOutlet"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useOutletContext",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useOutletContext"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useParams",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useParams"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useResolvedPath",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useResolvedPath"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useRevalidator",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useRevalidator"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useRouteError",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useRouteError"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useRouteLoaderData",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useRouteLoaderData"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useRoutes",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useRoutes"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useSearchParams",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useSearchParams"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useSubmit",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useSubmit"
+        }
+      },
+      {
+        "decl_key_resolved": true,
+        "k07_unmatched_reason": "ZSB-J04 unmatched carried verbatim (not resolved, not collapsed, not re-classified): react-router-dom package export, module-external by definition \u2014 no web/src module path exists or is expected, so there is no ZSB-J05 repository-relative path history to join",
+        "name": "useViewTransitionState",
+        "reason": "react-router-dom package export inventory: module-external by definition, no ZSB-I03 web/src module/symbol/position identity exists or is expected; producer fact preserved verbatim",
+        "record": {
+          "decl_key_resolved": true,
+          "name": "useViewTransitionState"
+        }
+      }
+    ],
+    "e15_router_symbol_usage_sites_without_i03_position": [
+      {
+        "canonical_artifact": "navigation_sites.json",
+        "canonical_site_key": "src/pages/DashboardPage.tsx:49:72",
+        "canonical_slot": "router_symbol_usage[name=Link].sites",
+        "join_status": "no_i03_position_at_recorded_coordinates",
+        "k07_unmatched_reason": "ZSB-J04 reference-only unmatched carried verbatim (not resolved, not collapsed, not re-classified): closed-shape reference to the single canonical navigation_sites.json record of a router usage site without an I03 position; the canonical record itself is joined to its repository path history independently in navigation_path_history.json"
+      },
+      {
+        "canonical_artifact": "navigation_sites.json",
+        "canonical_site_key": "src/pages/NodesPage.tsx:49:68",
+        "canonical_slot": "router_symbol_usage[name=Link].sites",
+        "join_status": "no_i03_position_at_recorded_coordinates",
+        "k07_unmatched_reason": "ZSB-J04 reference-only unmatched carried verbatim (not resolved, not collapsed, not re-classified): closed-shape reference to the single canonical navigation_sites.json record of a router usage site without an I03 position; the canonical record itself is joined to its repository path history independently in navigation_path_history.json"
+      },
+      {
+        "canonical_artifact": "navigation_sites.json",
+        "canonical_site_key": "src/pages/NodesPage.tsx:64:21",
+        "canonical_slot": "router_symbol_usage[name=Link].sites",
+        "join_status": "no_i03_position_at_recorded_coordinates",
+        "k07_unmatched_reason": "ZSB-J04 reference-only unmatched carried verbatim (not resolved, not collapsed, not re-classified): closed-shape reference to the single canonical navigation_sites.json record of a router usage site without an I03 position; the canonical record itself is joined to its repository path history independently in navigation_path_history.json"
+      },
+      {
+        "canonical_artifact": "navigation_sites.json",
+        "canonical_site_key": "src/pages/NotFoundPage.tsx:13:43",
+        "canonical_slot": "router_symbol_usage[name=Link].sites",
+        "join_status": "no_i03_position_at_recorded_coordinates",
+        "k07_unmatched_reason": "ZSB-J04 reference-only unmatched carried verbatim (not resolved, not collapsed, not re-classified): closed-shape reference to the single canonical navigation_sites.json record of a router usage site without an I03 position; the canonical record itself is joined to its repository path history independently in navigation_path_history.json"
+      },
+      {
+        "canonical_artifact": "navigation_sites.json",
+        "canonical_site_key": "src/pages/XrayPage.tsx:36:13",
+        "canonical_slot": "router_symbol_usage[name=Link].sites",
+        "join_status": "no_i03_position_at_recorded_coordinates",
+        "k07_unmatched_reason": "ZSB-J04 reference-only unmatched carried verbatim (not resolved, not collapsed, not re-classified): closed-shape reference to the single canonical navigation_sites.json record of a router usage site without an I03 position; the canonical record itself is joined to its repository path history independently in navigation_path_history.json"
+      },
+      {
+        "canonical_artifact": "navigation_sites.json",
+        "canonical_site_key": "src/AppShell.tsx:43:17",
+        "canonical_slot": "router_symbol_usage[name=NavLink].sites",
+        "join_status": "no_i03_position_at_recorded_coordinates",
+        "k07_unmatched_reason": "ZSB-J04 reference-only unmatched carried verbatim (not resolved, not collapsed, not re-classified): closed-shape reference to the single canonical navigation_sites.json record of a router usage site without an I03 position; the canonical record itself is joined to its repository path history independently in navigation_path_history.json"
+      }
+    ]
+  },
+  "meta": {
+    "artifact_kind": "web-route-navigation-path-history-unmatched",
+    "determinism": "output depends only on the frozen input bytes; sorted JSON keys, frozen input list order for list sections, indent 2, trailing newline; no timestamps, no host paths, no environment data, no runtime versions; two fresh isolated runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-K07",
+    "identity_model": {
+      "joins": [
+        "path normalization: frozen ZSB-J04 convention: a web-relative 'src/<...>' module path maps to the repository-relative form 'web/src/<...>' by the exact 'web/' prefix rule; no other rewriting",
+        "route/symbol join: each ZSB-J04 route neighborhood / route table record's own module path and each neighborhood's component-symbol module path join by exact byte-equal membership in the ZSB-J05 repository-relative path key universe; a neighborhood is joined only when both its own module and its component module join",
+        "navigation join: each ZSB-J04 navigation record (Link/NavLink site, dynamic fact, router import binding / statement, router symbol usage site) joins by exact byte-equal membership of its own module path; near-miss keys never join (no fuzzy, basename, suffix or nearest-key fallback)",
+        "unmatched: anything not exactly joined keeps its original ZSB-J04 shape plus an explicit reason; the two ZSB-J04 unmatched families (module-external export inventory, reference-only usage-site entries) are carried verbatim"
+      ],
+      "non_judgments": "no URL resolution; the router is never executed; no reachability, validity, UX, authorization or change-risk judgment; ZSB-J04 literal/dynamic/missing/nested/unresolved and reference-only shapes are preserved, never resolved, collapsed or re-classified"
+    },
+    "input_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-J04/route_symbol_neighborhoods.json",
+        "producer_task": "ZSB-J04",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J04/route_symbol_neighborhoods.json",
+        "sha256": "514caa8ed7f97e2ff59306cd8b91c95d56639b5baf93370fd023bf0efabc47d7",
+        "status": "present_hash_verified_strict_parse"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-J04/navigation_sites.json",
+        "producer_task": "ZSB-J04",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J04/navigation_sites.json",
+        "sha256": "446cdc014055da32f63635362e317f23f0986866d9a999f958f2a5d625c3ef8f",
+        "status": "present_hash_verified_strict_parse"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-J04/unmatched.json",
+        "producer_task": "ZSB-J04",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J04/unmatched.json",
+        "sha256": "fa9db301e68d99f6c41ddad982e8de16b37a0d534fba43c6794be6c4d8723ef9",
+        "status": "present_hash_verified_strict_parse"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+        "producer_task": "ZSB-J05",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+        "sha256": "be2cd743d5d196c97c0ceb7209a437b0b415fcd5ab8a8a0d08a6b704e067da4a",
+        "status": "present_hash_verified_strict_parse"
+      }
+    ],
+    "mailbox_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+    "note": "records keep their original ZSB-J04 shape plus an explicit k07_unmatched_reason; the two j04_unmatched_carried families are verbatim carries of ZSB-J04/unmatched.json and are never resolved, collapsed or re-classified here",
+    "sorting": "list sections in the frozen input order; JSON keys sorted",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "read-only source base (issue #584 frozen contract); representative joined module paths are verified to exist at this base by source-check.sh, never modified by this task",
+    "task_id": "ZSB-K07"
+  },
+  "navigation_without_j05_path_history": [],
+  "route_symbol_without_j05_path_history": []
+}
