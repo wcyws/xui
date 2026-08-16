@@ -2,16 +2,20 @@
 
 This file is a convenience summary for Zcode batch runs. It holds **no
 authority** over `main`, `docs/`, the collaboration protocol, or any Codex role.
-If anything here disagrees with `docs/core/ZCODE_COLLABORATION.md` or the live
-frozen Issue, those win and this file is wrong.
+If anything here disagrees with `main:docs/core/ZCODE_COLLABORATION.md`, the main
+protocol wins. A live frozen Issue is authoritative only for its task-specific
+fields and only when it satisfies that protocol; it cannot weaken red lines,
+role boundaries or verification tiers.
 
 ## What Zcode is
 
-A non-blocking execution lane for frozen, low-reasoning, high-volume work. P
+A non-blocking auxiliary execution lane for frozen, low-reasoning, high-volume work. P
 product implementation targeting `main` is the primary lane; C candidate, E
 evidence and M mechanical mailbox work are supplements. Zcode has no Supervisor,
-PM or product decision role. Codex never waits for Zcode; Zcode may wait in
-`codex-review` while continuing other independent tasks.
+PM, formal Codex Reviewer or product decision role. Zcode does not assume any
+external tool or conversation exists. `codex-review` is only an external
+acceptance interface: Zcode stops modifying that fixed head and continues other
+independent tasks without needing to know who accepts it.
 
 ## Hard boundaries — every task must satisfy all
 
@@ -35,7 +39,7 @@ PM or product decision role. Codex never waits for Zcode; Zcode may wait in
   P tasks use their own `zcode/*` branch and PR target `main`; only the frozen
   Issue's allowlist is writable. C/E/M use the frozen mailbox target.
 - Do not read, write, rebase, or share Codex HOME, config, credentials, or token.
-- Do not impersonate Supervisor/PM/formal Reviewer; do not merge any PR.
+- Do not impersonate Supervisor/PM/formal Codex Reviewer; do not merge any PR.
 - Do not create or edit Codex Role, Session, model, reasoning, or delivery rules.
 - Only handle live `zcode-review` original-branch repair/checking or
   `zcode-ready` new tasks. Do not handle `codex-review`, Reserve, unlabeled work,
@@ -51,26 +55,31 @@ PM or product decision role. Codex never waits for Zcode; Zcode may wait in
   recovery path for anything deleted here.
 - One task = one Issue, one `zcode/<TASK>` branch/worktree, one PR. P targets
   `main`; C/E/M target the frozen mailbox base. Claim by moving the
-  label `zcode-ready → zcode-claimed`. Standard tasks require one different fresh
-  Checker; reinforced P/C/reproduction/repair tasks require independent fresh Spec
-  and Evidence Checkers before `codex-review`.
-- After a Worker commits and the draft PR is fixed, the Controller atomically
+  label `zcode-ready → zcode-claimed`. Only deterministic M/static E may use one
+  fresh Standard Checker; P/C/bug/repair and important E require independent fresh
+  Spec and Evidence Checkers before `codex-review`, even if a malformed Issue says
+  `standard`.
+- After a Builder commits and the draft PR is fixed, the Coordinator atomically
   moves the Issue to `zcode-review` with `state=check-pending`. Any post-claim
   blocker also moves to `zcode-review` with `state=blocked`, so the next batch
   can always rediscover it.
 - Post the machine-readable receipt on the Issue/PR:
 
   ```
-  ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> blocked_by=<stable-id-or-none>
+  ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> contract=<sha256-or-none> blocked_by=<stable-id-or-none>
   ```
 
 - Stop when the queue is drained or only a blocker remains; update the batch
   summary first.
+- If the queue is empty, end truthfully. Do not invent work, create tasks,
+  unlock Reserve, or scan for busywork.
 - Ready inventory and concurrency have no artificial numeric cap, but conflict
-  keys must be disjoint, claim/status writes stay serial, and one Controller must
+  keys must be disjoint, claim/status writes stay serial, and one Coordinator must
   maintain a reliable ledger. Repeated root findings or two failed repair rounds
   block only that Issue instead of looping.
 
 Detailed Zcode-only execution isolation and concurrency rules are in
 [`WORKING_RULES.md`](WORKING_RULES.md). They organize one Zcode batch session
-and its subagents only; they do not define or modify any formal Role.
+and the subagents created inside that same parent conversation only; the user
+does not create a separate conversation for each role. They do not define or
+modify any formal Role.
