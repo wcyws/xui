@@ -1487,3 +1487,23 @@ Zcode mailbox、Issue、PR 或 backlog，所以当前不会自动使用这些产
 授权一个明确的可读范围/桥接规则，或指定 accepted artifact 由 Zcode Supervisor 生成产品线获准读取
 的 scoped handoff。用户不需要之后逐任务重复提示；在这项一次性授权进入 durable docs 前，任何
 Codex 产品 Role 都不能自行跨线消费。
+
+## 2026-08-16 用户授权 Zcode 到产品 Codex 的长期只读桥接
+
+用户明确回复“我授权”，并要求用直白方式说明后续如何操作。该指令覆盖同日此前“尚未授权桥接”
+状态，但不取消双线 ownership、非 gating 和产品正式任务边界。
+
+从本条起，用户不需要在后续每个产品任务中重复提示。产品 Codex Supervisor、Reviewer 和 PM 可在
+具体问题相关时，主动只读使用已经由 Zcode Supervisor fixed-head 验收、合入 accepted
+`zcode/docs-mirror` 的 artifact、tool、receipt，以及对应 closed Issue 和 merged PR。用途限于代码/
+文档导航、provenance、证据复算、减少重复调查和形成有来源的候选；读取前必须核对 accepted mailbox、
+artifact 声明的 frozen source/base 与当前产品代码是否已经漂移，旧 snapshot 不能冒充当前事实。
+
+授权不包括 live Zcode 队列、Reserve、Session、worktree、未验收 branch/head 或 mailbox 写权限。
+产品角色不得 claim/review/merge/close/回收 Zcode 工作，不得等待 Zcode，不得让 sidecar 成为产品 gate，
+也不得把 artifact 自动复制进产品。若某项成果要真正进入 `main`、正式 docs、产品测试、UI 或 runtime，
+仍必须由产品线创建明确的 PM/Function 任务，按当前合同、ownership 和用户价值重新实现或验收。Zcode
+Supervisor 继续独占 Zcode 生命周期与 mailbox 写操作，并负责把 accepted mailbox 状态保持可追溯。
+
+给用户的直白说明：现在授权已经完成，用户无需再操作；产品 Codex 以后遇到相关问题可以主动查已经
+验收的 Zcode 成果，但不能照搬、不能等它、不能碰正在运行的 Zcode。真正采用时仍走正常产品开发流程。

@@ -8,6 +8,8 @@
 - **双线职责快照（2026-08-14）**：Codex 产品主线继续由另一位 Supervisor 管理，其历史段落中的
   “不管 Zcode”只约束该 Codex 会话；本线 Supervisor 只负责 Zcode 治理、mailbox、文档/Issue一致性，
   不介入 Codex PM/Worker、产品实现或主线裁决。两线通过 GitHub mailbox 异步交接，互不 gating。
+  用户已于 2026-08-16 授权产品 Codex 对 **已验收并合入 accepted mailbox** 的成果做按需只读消费；
+  live 队列、Reserve、Zcode Session/worktree/branch 与 mailbox 写操作仍由本线独占。
 - **CODEX PRODUCT SUPERVISOR LIVE TAKEOVER（2026-08-16）**：新产品 Supervisor Session
   `01a0090d-a73a-71e0-9ac8-db428e351c65` 已完成 fresh/live gate并判定 GREEN：
   `gpt-5.6-sol / medium`，`uid=1002(capi)`，`HOME=/home/capi`，
@@ -46,6 +48,13 @@
   产品 Function 与一个 Zcode Task 临时等权，则综合为 (45+125)/(541+125) = **25.53%**。此综合值
   只表示已交付工作单元，不代表产品可运行度；Zcode 产物是有价值的代码/文档导航、provenance、
   可复现验证与离线工具，但按协议不替代 production Function。
+- **ZCODE READ-ONLY BRIDGE AUTHORIZED（2026-08-16）**：用户已完成一次性长期授权，不需要以后逐任务
+  提醒。产品 Codex Supervisor/Reviewer/PM 可在具体问题相关时读取 accepted mailbox 中已由 Zcode
+  Supervisor fixed-head 验收并合入的 artifact/tool/receipt，以及对应 closed Issue/merged PR，用于
+  导航、provenance、证据复算和减少重复调查。读取必须核对 accepted mailbox、artifact frozen
+  source/base 与当前产品代码漂移；不得读取或管理 live Zcode 队列、Reserve、Session/worktree、未验收
+  branch/head，不得写 mailbox、替 Zcode 审核/合并/关闭、等待 Zcode 或让产品主线被 sidecar gating。
+  任何成果真正进入 `main`/产品 runtime 仍需正式 PM/Function 任务。
 - **ZCODE BATCH J PARTIAL ACCEPTANCE（2026-08-16）**：Zcode 已返回 Batch I #552–#557，经 Supervisor 对
   PR #559–#564 的 fixed head 独立核对 frozen base/input hashes、PR base/head、allowlist、
   `git diff --check`、negative gates、source checks 与 committed artifact equality 后全部接受；I06
