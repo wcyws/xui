@@ -29,11 +29,12 @@ Reserve，也不值得制造立即过期的 lineage/browser refresh；因此当�
 busywork。进度必须三项并列：产品 Function 45/541 = 8.32%（117/1598 points = 7.32%），Zcode 已
 准入唯一 Task 125/125 = 100%；临时等权综合为 170/666 = 25.53%。Zcode 不替代 production Function。
 
-**Zcode 消费方式**：accepted sidecar 不会自动进入产品 build/runtime，也无需用户逐任务提醒 Codex。
-Zcode Supervisor 维护 mailbox/Issue/receipt；未来 Codex Reviewer/PM 在具体调查与 artifact 相关时应
-按需读取其机械索引、provenance、导航和复现工具，并核对 frozen source/base。若要把 artifact、asset、
-fixture、示例或实现真正迁入 `main`，必须由产品线另建明确 PM/Function 任务并重新验收；sidecar 永远
-不是产品 gate，过期或缺失也不能阻塞产品主线。
+**Zcode 消费方式**：accepted sidecar 不会自动进入产品 build/runtime。当前双线强隔离明确禁止产品
+Codex Supervisor/Role 读取、枚举、归因或消费 Zcode mailbox/Issue/PR，因此现在没有自动产品消费者；
+Zcode 产物先服务本线后续选题、复算、导航和 evidence handoff。用户不需要以后逐 Task 重复提醒，
+但若希望产品线开始使用，只需一次性明确授权可读范围/桥接规则，或指定某项 accepted artifact 由本
+Supervisor 形成允许产品线读取的 scoped handoff。授权落盘前不得跨线读取。真正迁入 `main` 仍必须
+由产品线另建明确 PM/Function 任务并重新验收；sidecar 不是产品 gate，过期或缺失不能阻塞产品主线。
 
 ## 产品
 

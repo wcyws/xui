@@ -120,8 +120,11 @@ Issue 和 exact main source base 为准；历史 batch/receipt 只用于追溯�
   sidecar Task 伪装成 production Function；产品运行时不会因为 mailbox 前进而自动改变。
 - 它们通过可复现工具、输入 SHA pin、exact source/mailbox base、机械索引、provenance、导航关系和
   离线浏览材料，减少未来 Codex Reviewer/PM 对仓库定位、交叉检索、证据复算和重复研究的时间。
-- 用户不需要在每个产品任务中手工提醒“使用 Zcode”。Zcode Supervisor 维护 accepted mailbox、Issue、
-  receipt 和当前状态；Codex 角色在具体问题与某项 sidecar 证据相关时，按任务需要主动读取和引用。
+- 一般机制不要求用户在每个产品任务中逐项转贴 Zcode prompt；Zcode Supervisor 维护 accepted mailbox、
+  Issue、receipt 和当前状态。但在 2026-08-16 生效的双线强隔离下，产品 Codex Supervisor/Role 被明确
+  禁止读取、枚举、归因或消费 Zcode mailbox/Issue/PR，因此当前不存在自动产品消费者。若用户希望
+  产品线开始利用 sidecar，只需一次性明确授权可读范围与桥接方式，或指定某项 accepted artifact 由
+  Zcode Supervisor 形成允许产品线读取的 scoped handoff；在授权落入 durable docs 前不得默认跨线读取。
 - sidecar 不是强制 gate。若某个产品任务不需要它，可以完全忽略；若 artifact 缺失、过期或 Zcode
   永不返回，产品主线仍必须继续。消费者必须核对 artifact 的 frozen source/base，不能把旧快照当
   当前代码事实。
