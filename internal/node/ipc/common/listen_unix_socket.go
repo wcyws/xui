@@ -77,50 +77,50 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 
 	lockInfo, err := validateLifecycleLock(lockFile, lockPath)
 	if err != nil {
-		return nil, closeUnheldLock(lockFile, listenFailure(phaseLockValidate, path, lockPath, err))
+		return nil, closeUnheldLock(lockFile, path, lockPath, listenFailure(phaseLockValidate, path, lockPath, err))
 	}
 
 	if err := syscall.Flock(int(lockFile.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
-		return nil, closeUnheldLock(lockFile, listenFailure(phaseLockAcquire, path, lockPath, err))
+		return nil, closeUnheldLock(lockFile, path, lockPath, listenFailure(phaseLockAcquire, path, lockPath, err))
 	}
 
 	if err := ensureLockStable(lockFile, lockPath, lockInfo); err != nil {
-		return nil, releaseLockedLock(lockFile, listenFailure(phaseLockValidate, path, lockPath, err))
+		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseLockValidate, path, lockPath, err))
 	}
 	if err := ensureParentStable(parentPath, parentInfo); err != nil {
-		return nil, releaseLockedLock(lockFile, listenFailure(phaseParent, path, lockPath, err))
+		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseParent, path, lockPath, err))
 	}
 
 	existing, err := inspectSocketPath(path)
 	if err != nil {
-		return nil, releaseLockedLock(lockFile, listenFailure(phaseInspect, path, lockPath, err))
+		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseInspect, path, lockPath, err))
 	}
 	if existing != nil {
 		probe, probeErr := probeSocket(path)
 		if probeErr != nil {
-			return nil, releaseLockedLock(lockFile, listenFailure(phaseProbe, path, lockPath, probeErr))
+			return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseProbe, path, lockPath, probeErr))
 		}
 		if probe == socketProbeActive {
-			return nil, releaseLockedLock(lockFile, listenFailure(phaseProbe, path, lockPath, syscall.EADDRINUSE))
+			return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseProbe, path, lockPath, syscall.EADDRINUSE))
 		}
 		if probe != socketProbeStale {
-			return nil, releaseLockedLock(lockFile, listenFailure(phaseProbe, path, lockPath, errors.New("Unix socket probe was inconclusive")))
+			return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseProbe, path, lockPath, errors.New("Unix socket probe was inconclusive")))
 		}
 		if err := removeStaleSocket(path, existing, lockFile, lockPath, parentPath, parentInfo); err != nil {
-			return nil, releaseLockedLock(lockFile, listenFailure(phaseRemove, path, lockPath, err))
+			return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseRemove, path, lockPath, err))
 		}
 	}
 
 	if err := ensureLockStable(lockFile, lockPath, lockInfo); err != nil {
-		return nil, releaseLockedLock(lockFile, listenFailure(phaseLockValidate, path, lockPath, err))
+		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseLockValidate, path, lockPath, err))
 	}
 	if err := ensureParentStable(parentPath, parentInfo); err != nil {
-		return nil, releaseLockedLock(lockFile, listenFailure(phaseParent, path, lockPath, err))
+		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseParent, path, lockPath, err))
 	}
 
 	netListener, err := net.ListenUnix("unix", &net.UnixAddr{Name: path, Net: "unix"})
 	if err != nil {
-		return nil, releaseLockedLock(lockFile, listenFailure(phaseListen, path, lockPath, err))
+		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
 	}
 	netListener.SetUnlinkOnClose(false)
 
@@ -130,7 +130,7 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 		if closeErr != nil {
 			err = errors.Join(err, joinedCause("close listener after bind verification failure", closeErr))
 		}
-		return nil, releaseLockedLock(lockFile, listenFailure(phaseListen, path, lockPath, err))
+		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
 	}
 	if boundInfo.Mode()&os.ModeSocket == 0 {
 		closeErr := netListener.Close()
@@ -139,7 +139,7 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 		} else {
 			err = errors.New("bound path is not a Unix socket")
 		}
-		return nil, releaseLockedLock(lockFile, listenFailure(phaseListen, path, lockPath, err))
+		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
 	}
 
 	return &UnixListener{
@@ -455,25 +455,25 @@ func fileOwnerUID(info os.FileInfo) (uint32, bool) {
 	return stat.Uid, true
 }
 
-func closeUnheldLock(file *os.File, primary error) error {
+func closeUnheldLock(file *os.File, path, lockPath string, primary error) error {
 	if file == nil {
 		return primary
 	}
 	if err := file.Close(); err != nil {
-		primary = errors.Join(primary, joinedCause("close lifecycle lock", err))
+		primary = errors.Join(primary, listenFailure(phaseLockClose, path, lockPath, err))
 	}
 	return primary
 }
 
-func releaseLockedLock(file *os.File, primary error) error {
+func releaseLockedLock(file *os.File, path, lockPath string, primary error) error {
 	if file == nil {
 		return primary
 	}
 	if err := syscall.Flock(int(file.Fd()), syscall.LOCK_UN); err != nil {
-		primary = errors.Join(primary, joinedCause("unlock lifecycle lock", err))
+		primary = errors.Join(primary, listenFailure(phaseUnlock, path, lockPath, err))
 	}
 	if err := file.Close(); err != nil {
-		primary = errors.Join(primary, joinedCause("close lifecycle lock", err))
+		primary = errors.Join(primary, listenFailure(phaseLockClose, path, lockPath, err))
 	}
 	return primary
 }
