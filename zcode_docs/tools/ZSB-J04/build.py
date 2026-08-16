@@ -26,9 +26,11 @@ Outputs (written only after every gate passes):
     to the exact I03 positions / module identities where the recorded
     fields agree.
   * unmatched.json                  — facts without a counterpart preserved
-    explicitly (verbatim records + reasons); carries the react-router-dom
-    export inventory (module-external, no web identity by definition) as its
-    canonical slot.
+    explicitly: carries the react-router-dom export inventory (module-
+    external, no web identity by definition) as its canonical slot, and
+    lists router usage sites without an I03 position ONLY as closed-shape
+    references to their single canonical navigation_sites.json records
+    (single census: no duplicate site records).
   * summary.json                    — input pins, join census, exactly-once
     accounting, gate results.
 
@@ -66,7 +68,9 @@ values are never matched to each other and the router is never executed):
                          — the I03-declared anchor relation "the tag
                          identifier sits exactly one column later". Usage
                          sites with neither counterpart (JSX closing tags)
-                         keep every fact and are listed in unmatched.json.
+                         keep every fact in their single canonical
+                         navigation_sites.json record and are referenced
+                         (never duplicated) from unmatched.json.
   * component symbol    = '<component_module>::<component>' must exist as
                          an exact I03 symbol key; the E15 component_line
                          must equal EVERY I03 declaring-section line
@@ -118,6 +122,12 @@ Hard gates (any failure exits 1 with NO output written or replaced):
      and params markers are recomputed from the carried facts and must
      equal the producer-declared meta.counts (silent loss or collapse of
      dynamic / unresolved / nested facts -> stop).
+  5b. single emitted representation for router usage sites: every usage
+     site appears as exactly one full record (its canonical
+     navigation_sites.json slot); the unmatched.json entries are
+     closed-shape references that resolve 1:1 to the canonical records
+     with no I03 position (any duplicate full record, dangling/duplicate
+     reference or dropped input site -> stop).
 
 Fault injection (gate proof only; always fails closed before any output):
   --fault duplicate-key | path-drift | position-disagreement |
@@ -170,6 +180,17 @@ WEB_REL_PREFIX = "src/"
 # re-export section restates the identity at the re-export site and is
 # never line-compared (frozen I03 identity model).
 I03_DECLARING_SECTIONS = ("component", "exports_local", "type", "hook_definition")
+
+# Single census for E15 router usage sites: join_status marking a site whose
+# full record lives in its one canonical slot (navigation_sites.json
+# router_symbol_usage) with no I03 counterpart; the unmatched.json index
+# entry for such a site is a closed-shape REFERENCE with exactly these
+# fields (any other shape is a duplicate-record stop condition).
+USAGE_UNMATCHED_STATUS = "no_i03_position_at_recorded_coordinates"
+USAGE_REF_FIELDS = ("canonical_artifact", "canonical_slot",
+                    "canonical_site_key", "join_status")
+USAGE_REF_SLOT_PREFIX = "router_symbol_usage[name="
+USAGE_REF_SLOT_SUFFIX = "].sites"
 
 # E15 families that must reconcile against meta.counts (recomputed -> equal).
 E15_COUNT_RULES = {
@@ -958,7 +979,8 @@ def run_join_gates(e15, i03):
                                 and gsr.get("column") == s["column"] and gsr.get("tag") == name:
                             joined = (cand_b, "jsx_opening_tag_identifier_column")
             # no counterpart is NOT an error: closing-tag references are
-            # preserved verbatim and listed in unmatched.json
+            # preserved verbatim in their canonical navigation_sites.json
+            # record and referenced (not duplicated) from unmatched.json
 
     # ---- module identities ----------------------------------------------------
     for module in sorted({m for (m, _l, _ln) in e15["imports"]} | {m for (m, _l) in e15["stmts"]}):
@@ -1223,19 +1245,21 @@ def build_outputs(e15, i03, earlier_base_info):
                 "column": s["column"],
                 "i03_position_key": joined_key,
                 "join_anchor": anchor,
-                "join_status": "joined" if joined_key else "no_i03_position_at_recorded_coordinates",
+                "join_status": "joined" if joined_key else USAGE_UNMATCHED_STATUS,
             }
             sites_out.append(entry)
             if joined_key:
                 usage_joined += 1
             else:
+                # single census: the full record lives ONLY in its canonical
+                # slot (navigation_sites.json router_symbol_usage); the
+                # unmatched.json index entry is a closed-shape REFERENCE to
+                # that record, never a second copy of the site facts
                 usage_unmatched.append({
-                    "name": name,
-                    "site": dict(s),
-                    "reason": ("no I03 position at the exact recorded coordinates; the I03 "
-                               "families anchor JSX opening tags ('<' anchor / tag identifier) "
-                               "and call callees, not closing-tag references — producer fact "
-                               "preserved verbatim, nothing guessed"),
+                    "canonical_artifact": "navigation_sites.json",
+                    "canonical_slot": "router_symbol_usage[name=%s].sites" % name,
+                    "canonical_site_key": "%s:%d:%d" % (s["module"], s["line"], s["column"]),
+                    "join_status": USAGE_UNMATCHED_STATUS,
                 })
         router_symbol_usage.append({
             "name": name,
@@ -1337,6 +1361,72 @@ def run_census_gate(built, e15_doc, e15):
 
 
 # ---------------------------------------------------------------------------
+# gate 5b — single emitted representation for router usage sites
+# ---------------------------------------------------------------------------
+
+def run_usage_single_census_gate(nav_doc, unmatched_doc, e15_doc):
+    """Every E15 router usage site is carried as exactly ONE full record: its
+    canonical slot in navigation_sites.json router_symbol_usage. The
+    unmatched.json index lists sites without an I03 position ONLY as
+    closed-shape references resolving 1:1 to those canonical records — never
+    as second copies of the site facts (issue #570 exactly-once requirement).
+    Fails closed on any duplicate full record, dangling/duplicate reference,
+    dropped input site or reference that points at a joined record."""
+
+    where = "gate 5b usage single census"
+    canonical = {}
+    for u in nav_doc["router_symbol_usage"]:
+        for s in u["sites"]:
+            key = (u["name"], s["module"], s["line"], s["column"])
+            if key in canonical:
+                fail("%s: usage site %r carried as a full record more than once "
+                     "(exactly-once stop condition)" % (where, key))
+            canonical[key] = s
+    input_sites = {(u["name"], s["module"], s["line"], s["column"])
+                   for u in e15_doc["router_symbol_usage"] for s in u["sites"]}
+    if set(canonical) != input_sites:
+        fail("%s: canonical usage-site set != E15 input usage-site set "
+             "(dropped %r, extra %r — exactly-once stop condition)"
+             % (where, sorted(input_sites - set(canonical)),
+                sorted(set(canonical) - input_sites)))
+
+    refs = set()
+    for e in unmatched_doc["e15_router_symbol_usage_sites_without_i03_position"]:
+        if not isinstance(e, dict) or sorted(e) != sorted(USAGE_REF_FIELDS):
+            fail("%s: unmatched usage entry is not a closed-shape reference %r "
+                 "(duplicate full-record stop condition)" % (where, e))
+        slot = e["canonical_slot"]
+        if e["canonical_artifact"] != "navigation_sites.json" or \
+                not (isinstance(slot, str) and slot.startswith(USAGE_REF_SLOT_PREFIX)
+                     and slot.endswith(USAGE_REF_SLOT_SUFFIX)):
+            fail("%s: reference does not point at the canonical navigation slot: %r"
+                 % (where, e))
+        name = slot[len(USAGE_REF_SLOT_PREFIX):len(slot) - len(USAGE_REF_SLOT_SUFFIX)]
+        parts = e["canonical_site_key"].rsplit(":", 2)
+        if len(parts) != 3 or not parts[1].isdigit() or not parts[2].isdigit():
+            fail("%s: canonical_site_key %r is not '<module>:<line>:<column>'"
+                 % (where, e["canonical_site_key"]))
+        key = (name, parts[0], int(parts[1]), int(parts[2]))
+        if key in refs:
+            fail("%s: duplicate reference %r (exactly-once stop condition)" % (where, key))
+        refs.add(key)
+        site = canonical.get(key)
+        if site is None:
+            fail("%s: reference %r resolves to no canonical record (dangling "
+                 "reference stop condition)" % (where, key))
+        if site["join_status"] != e["join_status"] or \
+                site["join_status"] != USAGE_UNMATCHED_STATUS:
+            fail("%s: reference %r disagrees with the canonical record join_status "
+                 "(reference must name a site without an I03 position)" % (where, key))
+    unmatched_canonical = {k for k, s in canonical.items() if s["join_status"] != "joined"}
+    if refs != unmatched_canonical:
+        fail("%s: unmatched references %r != canonical unmatched sites %r "
+             "(accounting stop condition)" % (where, sorted(refs),
+                                              sorted(unmatched_canonical)))
+    return len(refs)
+
+
+# ---------------------------------------------------------------------------
 # fault injection (gate proof only; always fails closed before any output)
 # ---------------------------------------------------------------------------
 
@@ -1379,7 +1469,7 @@ IDENTITY_MODEL = {
         "route identity: the E15 producer route_key '<module>:<line>:<column>' joined by exact string equality to the I03 position key (the I03 anchor convention for those positions is the producer route_key itself)",
         "route table identity: the E15 (module, line, column, api) joined to the I03 call position key '<module>:<line>:<column>:<api>' where the I03 record's own (file, line, column, name) fields all equal the E15 fields; the I03-embedded g07_joins.e15_route_table.table_key must equal the E15 table_key",
         "navigation identity: the E15 nav_key '<module>:<line>:<column>' (JSX '<' anchor) joined to the I03 JSX position key '<module>:<line>:<column>:<api>' where the I03 record's (file, line, column, tag) fields all equal the E15 (module, line, column, api) fields",
-        "router usage site identity: the E15 usage site (module, name, line, column) joined (a) to the I03 key '<module>:<line>:<column>:<name>' when a record there carries the identical (file, line, column, name), or (b) for a JSX opening tag to '<module>:<line>:<column-1>:<name>' when the I03-embedded E13 tag-identifier record (g07_site_record) equals the usage site's (file, line, column, tag) — the I03-declared relation 'the tag identifier sits exactly one column later'; closing-tag references have no counterpart and are preserved verbatim in unmatched.json",
+        "router usage site identity: the E15 usage site (module, name, line, column) joined (a) to the I03 key '<module>:<line>:<column>:<name>' when a record there carries the identical (file, line, column, name), or (b) for a JSX opening tag to '<module>:<line>:<column-1>:<name>' when the I03-embedded E13 tag-identifier record (g07_site_record) equals the usage site's (file, line, column, tag) — the I03-declared relation 'the tag identifier sits exactly one column later'; closing-tag references have no counterpart: they are preserved verbatim in their single canonical navigation_sites.json record and unmatched.json carries closed-shape references to it, never duplicate records",
         "component symbol identity: '<component_module>::<component>' must exist as an exact I03 symbol key; the E15 component_line must equal every I03 declaring-section line (component / exports_local / type / hook_definition; re-export sections restate the identity at the re-export site and are never line-compared — frozen I03 rule); the I03 H07 joined_component.symbol_key and the H07/H08 echoed linked_component_key must equal 'web/'+symbol_key",
         "consumer component identity: the I03 JSX record's verbatim g07_site_record (file, consumer_component) -> the exact I03 symbol key '<file>::<consumer_component>'",
         "attribute evidence identity: I03 H09 sites whose verbatim f12_site (file, element_line, element_column, tag) agree with the nav site under the same declared '<'-anchor relation (element_column == nav column + 1); dynamic to-expressions must be byte-equal to the E15 to_expression",
@@ -1387,8 +1477,10 @@ IDENTITY_MODEL = {
     ],
     "no_fuzzy_matching": ("no fuzzy symbol, basename or nearest-node matching; every join "
                           "is exact-string/exact-field equality; facts without a "
-                          "counterpart keep every producer field and are listed in "
-                          "unmatched.json"),
+                          "counterpart keep every producer field in exactly one "
+                          "canonical slot (router exports: unmatched.json; usage "
+                          "sites without an I03 position: navigation_sites.json, "
+                          "referenced — never duplicated — from unmatched.json)"),
     "no_url_resolution": ("route paths and Link/NavLink 'to' values are preserved "
                           "verbatim and never matched to each other; no URL is "
                           "resolved and the router is never executed; literal, "
@@ -1497,17 +1589,31 @@ def main(argv=None):
     unmatched_meta = dict(base_meta(docs))
     unmatched_meta["artifact_kind"] = "web-route-navigation-unmatched"
     unmatched_meta["note"] = ("facts without a ZSB-I03 counterpart preserved verbatim; "
-                              "router_symbol_usage sites whose canonical slot is "
-                              "navigation_sites.json are listed here as an additional "
-                              "unmatched index (I03 house convention); router_exports "
-                              "carry their canonical slot here (module-external by "
-                              "definition); no requiredness, correctness or quality "
+                              "router_exports carry their canonical slot here "
+                              "(module-external by definition); router_symbol_usage "
+                              "sites without an I03 position keep their single "
+                              "canonical record in navigation_sites.json and are "
+                              "listed here ONLY as closed-shape references to that "
+                              "record, never as duplicate site records (single "
+                              "census); no requiredness, correctness or quality "
                               "is inferred")
+    unmatched_meta["usage_site_reference_note"] = (
+        "router usage sites with no I03 position at the exact recorded "
+        "coordinates: the I03 families anchor JSX opening tags ('<' anchor / "
+        "tag identifier) and call callees, not closing-tag references; the "
+        "producer fact is preserved verbatim exactly once in the canonical "
+        "navigation_sites.json record (join_status %r); nothing is guessed "
+        "and no second full record is emitted anywhere" % USAGE_UNMATCHED_STATUS)
     unmatched_doc = {
         "meta": unmatched_meta,
         "e15_router_exports_without_web_identity": built["router_exports"],
         "e15_router_symbol_usage_sites_without_i03_position": built["usage_unmatched"],
     }
+
+    usage_ref_count = run_usage_single_census_gate(nav_doc, unmatched_doc, e15_doc)
+    if usage_ref_count != len(built["usage_unmatched"]):
+        fail("internal: usage reference count %d != unmatched index %d"
+             % (usage_ref_count, len(built["usage_unmatched"])))
 
     summary = {
         "task_id": TASK_ID,
@@ -1533,6 +1639,7 @@ def main(argv=None):
             "h07_echo_field_agreement": True,
             "fact_class_preservation_no_collapse": True,
             "exactly_once_census": True,
+            "usage_site_single_census_references": True,
         },
         "inputs": [
             {"path": p, "producer_task": t, "sha256": pin}

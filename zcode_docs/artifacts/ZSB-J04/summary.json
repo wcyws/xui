@@ -98,7 +98,8 @@
     "input_sha256_pins_verified": true,
     "mailbox_commit_pinned": true,
     "structural_integrity_e15": true,
-    "structural_integrity_i03_keys_rebuilt": true
+    "structural_integrity_i03_keys_rebuilt": true,
+    "usage_site_single_census_references": true
   },
   "generator": "zcode_docs/tools/ZSB-J04",
   "i03_index": {

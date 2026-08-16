@@ -228,17 +228,28 @@ for u in nav_doc["router_symbol_usage"]:
                 failures.append(("usage-unmatched", "closing tag %r not at %s:%d:%d"
                                  % (u["name"], s["normalized_module"], s["line"], s["column"])))
 
-# ---- unmatched listings agree with the join statuses --------------------------
-unmatched_sites = {(e["name"], e["site"]["module"], e["site"]["line"], e["site"]["column"])
-                   for e in unmatched_doc["e15_router_symbol_usage_sites_without_i03_position"]}
+# ---- unmatched references resolve 1:1 to the canonical unmatched sites ---------
+ref_sites = set()
+for e in unmatched_doc["e15_router_symbol_usage_sites_without_i03_position"]:
+    slot = e.get("canonical_slot", "")
+    ok = (e.get("canonical_artifact") == "navigation_sites.json"
+          and isinstance(slot, str)
+          and slot.startswith("router_symbol_usage[name=") and slot.endswith("].sites"))
+    parts = str(e.get("canonical_site_key", "")).rsplit(":", 2)
+    ok = ok and len(parts) == 3 and parts[1].isdigit() and parts[2].isdigit()
+    if not ok:
+        failures.append(("unmatched-ref", "malformed/dangling reference %r" % e))
+        continue
+    ref_sites.add((slot[len("router_symbol_usage[name="):-len("].sites")],
+                   parts[0], int(parts[1]), int(parts[2])))
 recomputed = {(u["name"], s["module"], s["line"], s["column"])
               for u in nav_doc["router_symbol_usage"] for s in u["sites"]
               if s["join_status"] != "joined"}
-if unmatched_sites == recomputed:
-    bump("unmatched_usage_sites_agree")
+if ref_sites == recomputed:
+    bump("unmatched_usage_references_resolve")
 else:
-    failures.append(("unmatched", "unmatched usage listing %s != recomputed %s"
-                     % (sorted(unmatched_sites), sorted(recomputed))))
+    failures.append(("unmatched", "unmatched references %s != recomputed canonical unmatched sites %s"
+                     % (sorted(ref_sites), sorted(recomputed))))
 
 # ---- router import statements -------------------------------------------------
 for st in nav_doc["router_import_statements"]:

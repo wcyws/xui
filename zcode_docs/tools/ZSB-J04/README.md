@@ -12,6 +12,11 @@ I03 module / symbol / position identities. Static navigation evidence only;
 no route validity, reachability, UX, authorization, completeness or behavior
 judgment; no URL resolution; the router is never executed.
 
+Single census: every E15 record is carried as exactly one full record.
+Router usage sites without an I03 position keep their canonical record in
+`navigation_sites.json`; `unmatched.json` lists them as closed-shape
+references only (gate 5b in `build.py` enforces the 1:1 resolution).
+
 ## Files
 
 * `build.py` — the gated deterministic build (see its module docstring for
