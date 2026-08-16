@@ -34,12 +34,15 @@ Standards/Spec `0/0`，merged-main focused tests fresh PASS 6/6，rollback-failu
 或 Worker。下一步重新做有界 live dependency review；N03-F03 只提供 caller-owned Node state DB 短事务
 seam，禁止扩张或声称 N08-F04 policy/schema、Node apply 或用户可达能力完成。
 
-**当前 Zcode 快照（2026-08-16 fresh 查询）**：
-`main=origin/main=ad5839a1186c052b67786af7cfc79293455d7860`，accepted mailbox
-`origin/zcode/docs-mirror=4cf23599bfcee3109634f752dca9a6c4e20131bf`；live
-`zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，另有 5 个未解锁 Reserve
-#287/#288/#289/#291/#292。当前可执行队列为空，必须如实结束，不制造 busywork。任何后续对话都要
-重新查询，不能沿用本快照。
+**当前 Zcode 快照（2026-08-16 fresh 查询与冻结后）**：source main
+`979e0115c90610768528b993d417e9cd33067633`，mailbox
+`origin/zcode/docs-mirror=ebff44299ca6f0638d4dcc3f5708d80c4d60e22a`；live
+`zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/1/0`，另有 5 个未解锁 Reserve
+#287/#288/#289/#291/#292。ready 为 Issue #613 / P / `C29-F10` bounded read-only deployment task
+history，branch `zcode/p-c29-f10-deployments-task-history`，target `main`，repair `0/5`。它远离当前 PM01
+N02-F01 PR #610；PM01/UDS/lifecycle/concurrency 路径全部排除。其余候选因合同、DTO/输出类型、依赖、
+shared contract/schema/composition 或价值不足未发布；库存“加满”只指全部真实 GREEN，不制造 busywork。
+本轮没有启动 Zcode。任何后续对话都必须重新查询，不能沿用本快照。
 
 **Zcode 消费方式**：用户无需以后逐 Task 提醒。P 类经 Supervisor 派遣的正式 Codex Role 验收并合入 `main` 后会被
 产品 Codex 下次 fresh fetch 自然使用；C/E/M 不会自动进入 build/runtime，只在相关时从 accepted mailbox

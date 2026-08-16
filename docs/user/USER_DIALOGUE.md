@@ -1794,3 +1794,31 @@ Session、模型、HOME 和 `Codex/PM branch` 等内部身份；同时缺少“�
 旧内部角色词；STATUS 历史段也把 Supervisor 写进 Zcode 对话。现已把 READINESS 明确降级为历史证据，
 当前运行禁止读取并必须重新查询 live 环境/GitHub，同时中性化其中的外部内部身份；STATUS 改为用户
 新建 Zcode 对话后由 Zcode 本体统筹和创建一次性子 agent，Supervisor 不进入该对话。
+
+## 2026-08-16 用户要求 Zcode 任务远离 Codex 并发布全部真实合格库存
+
+用户要求本轮 Zcode 选题尽量离 Codex 当前与近期工作更远，避免 Zcode 尚未完成时 Codex 已自行实现同一
+Function、路径或合同；同时要求尽量把真实任务加满，充分利用 Zcode，不浪费其额度。
+
+本轮执行将“加满”解释为发布全部符合现行 GREEN 条件的真实任务，不放宽永久 RED 禁区，也不为数量制造
+空壳、重复测试、低价值 sidecar 或不完整 shared contract。fresh Git/GitHub/Role 交叉核对显示：当前
+main/source base 为 `979e0115c90610768528b993d417e9cd33067633`；正式 PM01/Worker Session 均为
+`notLoaded`，但 N02-F01 PR #610 仍 OPEN，PM01 worktree 有未推送提交和 README 修改。Codex 优先，因此
+PM01、UDS、生命周期、并发及相邻下一跳全部排除。旧 Zcode stacked PR #195–#259 属历史 intake、堆叠链
+和 RED 类，不复用为新任务。
+
+对 active catalog、main 代码、现有 DTO/API、直接依赖和目标路径逐项筛选后，只发现一个完全可冻结且明显
+远离 Codex 的真实项：Issue #613，class P，Function ID `C29-F10 DeploymentsPage()` bounded product
+slice。它只消费已存在的 `ApiClient.listTasks()`、`Task[]`、hooks 和展示组件，把 Wave 4
+`/deployments` placeholder 替换成真实只读 task history；不新增 API/DTO/hook/component contract，不实现
+尚无合同的 revision/diff/compile/push/rollback，不计完整 C29-F10。Issue 冻结 exact source base、branch/
+target、contract manifest/hash、输入输出/error/root chain、allowlist、drift/conflict keys、oracle、baseline
+placeholder reproduction、hard-code negative control、reinforced verification、最大 4 paths/260 lines、短证据
+格式、stop condition 和 `repair_round=0/5`，并标记 `zcode-ready`。
+
+其余候选未发布的原因是：C14 renderer 当前 package types 不足以表达 canonical contract且具体 Go JSON
+输出类型未冻结；C03-F05 需要尚未存在的 Snapshot-derived `NodeSummary`；后续 Web pages 缺真实 DTO/API，
+或会共享 `App.tsx`/route/style conflict keys；C00/process 项可能成为近期 Codex 主线且会扩张 ControllerConfig。
+这些都不允许 Zcode 猜测。冻结后 fresh live 队列为
+`zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/1/0`，`zcode-reserve=5`。本轮不启动 Zcode，也不
+替用户创建 Zcode 对话。

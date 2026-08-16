@@ -14,6 +14,18 @@
   单 PM 任务由 owning/integrating PM 验收、必要返修和合并，跨 PM、架构、ownership、阶段收敛或确需
   独立全局判断时才派 fresh Reviewer。Zcode P 类合入 `main` 后成为 canonical Git 事实，日常 Codex
   fresh fetch 后自然使用；C/E/M 只通过 accepted mailbox 按需零等待读取。
+- **ZCODE READY HARVEST（2026-08-16，当前）**：本轮 fresh 查询与冻结后 live 队列为
+  `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/1/0`，`zcode-reserve=5`。唯一 ready 项为
+  Issue #613 / `C29-F10 DeploymentsPage()` / class P：在现有 Web API/mock contract 上把
+  `/deployments` placeholder 替换为真实只读 task history；source base
+  `979e0115c90610768528b993d417e9cd33067633`，branch
+  `zcode/p-c29-f10-deployments-task-history`，PR target `main`，repair `0/5`。该 bounded slice 不新增
+  API/DTO/hook/component contract，不实现 revision/diff/compile/push/rollback，也不计完整 C29-F10。
+  用户要求尽量远离 Codex 并发布全部真实合格库存：当前 Codex 遗留链为 PM01 N02-F01 PR #610，正式
+  PM/Worker Session 均 `notLoaded`，其 worktree 有未推送提交与 PM 文档改动，因此 PM01、UDS、生命周期、
+  并发和相邻下一跳全部排除。其他候选因缺已冻结 DTO/输出类型、依赖未完成 Snapshot/API、会改 shared
+  contract/schema/composition 或只是空壳/重复工作而未发布；“加满”解释为发布全部 GREEN，而非制造
+  busywork。未启动 Zcode，后续仍须重新查询 live labels。
 - **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
   独立工具，不共享对话、记忆、子 agent、运行状态或用户指令，只通过 Git、GitHub、协议、frozen Issue
   和 `ZCODE_STATUS` 协作。`codex-review` 名称保留兼容既有 label，语义统一为外部验收接口；Zcode 不
@@ -31,9 +43,8 @@
   mirror 执行手册恢复；无法确认的未提交残留保持 `zcode-review` blocker，不虚构接管包。
   Zcode-facing mirror 已统一只描述外部接口/其他所有者，不泄露 Codex 内部 Role、Session、模型或 HOME；
   未提交残留若合同失效，保持 `zcode-residue-contract-invalid` blocker，不进入外部验收接口。
-  本轮纠偏开始时 fresh query 为
-  `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`；这只是本轮证据，
-  后续必须重新查询。当前没有启动 Zcode 或创建任务。
+  该段的旧纠偏开始快照仅是历史证据；当前队列以上方 `ZCODE READY HARVEST` 为准，任何后续对话仍须
+  重新查询。
 - **CODEX PRODUCT SUPERVISOR STARTUP SNAPSHOT（2026-08-16，历史）**：新产品 Supervisor Session
   `01a0090d-a73a-71e0-9ac8-db428e351c65` 已完成 fresh/live gate并判定 GREEN：
   `gpt-5.6-sol / medium`，`uid=1002(capi)`，`HOME=/home/capi`，
