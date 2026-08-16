@@ -1,0 +1,308 @@
+{
+  "counts": {
+    "attachments": {
+      "zsb_e01_incoming_edges_attached": 676,
+      "zsb_e01_incoming_sites_attached": 984,
+      "zsb_e01_outgoing_edges_attached": 674,
+      "zsb_e01_outgoing_sites_attached": 974,
+      "zsb_e01_unresolved_call_facts_attached": 1030,
+      "zsb_e03_declarations_attached": 422,
+      "zsb_e03_references_attached": 1371,
+      "zsb_g05_callable_facet_records_attached": 422,
+      "zsb_g05_facet_records_attached": 148,
+      "zsb_i01_dossiers_verbatim": 422
+    },
+    "by_kind": {
+      "func": 305,
+      "method": 117
+    },
+    "input_accounting": {
+      "zsb_e01": {
+        "forward_caller_records": {
+          "attached": 237,
+          "synthetic_init_separate": 2,
+          "total": 239,
+          "unmatched_other": 0
+        },
+        "forward_edges": {
+          "attached_outgoing": 674,
+          "synthetic_init_outgoing_separate": 2,
+          "total": 676
+        },
+        "forward_sites": {
+          "attached_outgoing": 974,
+          "synthetic_init_outgoing_separate": 10,
+          "total": 984
+        },
+        "reverse_callee_records": {
+          "attached": 307,
+          "total": 307,
+          "unmatched": 0
+        },
+        "reverse_edges": {
+          "attached_incoming": 676,
+          "total": 676
+        },
+        "reverse_sites": {
+          "attached_incoming": 984,
+          "total": 984
+        },
+        "unresolved_items": {
+          "attached": 1030,
+          "synthetic_init_separate": 7,
+          "total": 1037,
+          "unmatched_other": 0
+        }
+      },
+      "zsb_e03_declarations": {
+        "attached": 422,
+        "references_attached": 1371,
+        "references_total": 3259,
+        "references_unmatched": 1888,
+        "total": 835,
+        "unmatched_non_callable": 413
+      },
+      "zsb_g05": {
+        "callable_records": {
+          "attached": 422,
+          "total": 422,
+          "unmatched": 0
+        },
+        "facet_records": {
+          "attached": 148,
+          "total": 148
+        },
+        "non_callable_sites": {
+          "separate": 31,
+          "total": 31
+        }
+      },
+      "zsb_i01_callable_dossiers": {
+        "keyed_once": 422,
+        "total": 422,
+        "unmatched": 0
+      }
+    },
+    "neighborhood_universe": "ZSB-I01 accepted production callables (exact canonical identity; every key rebuilt from the record fields before any join)",
+    "neighborhoods_keyed": 422,
+    "neighborhoods_with_incoming_edges": 307,
+    "neighborhoods_with_outgoing_edges": 237,
+    "neighborhoods_with_runtime_facets": 422,
+    "neighborhoods_with_test_references": 422,
+    "neighborhoods_with_unresolved_call_facts": 215,
+    "unmatched": {
+      "zsb_e01_forward_callers_without_callable_other": 0,
+      "zsb_e01_forward_edges_from_synthetic_init_callers": 2,
+      "zsb_e01_reverse_callees_without_callable": 0,
+      "zsb_e01_synthetic_package_init_callers": 2,
+      "zsb_e01_synthetic_package_init_unresolved_sites": 7,
+      "zsb_e01_unresolved_sites_without_callable_other": 0,
+      "zsb_e03_non_callable_declarations": 413,
+      "zsb_e03_references_in_non_callable_declarations": 1888,
+      "zsb_g05_callables_without_callable_identity": 0,
+      "zsb_g05_non_callable_sites": 31
+    }
+  },
+  "meta": {
+    "canonical_key_model": "package_path|receiver|name|kind|file:line:column — the exact ZSB-I01 canonical callable identity; every spine key is rebuilt from the record fields and compared before any join; ZSB-E01 endpoints join by the same 7-field identity, ZSB-E03 by package/receiver/name/kind + declaration file:line:column, ZSB-G05 by canonical fields + declaration position",
+    "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-J01",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-I01/callable_dossiers.json",
+        "artifact_sha256": "d26aae3a1c60c3bf871e0749208eac5307287c3fea443c0e225eb0879ff2088c",
+        "producer_generator": "zcode_docs/tools/ZSB-I01",
+        "producer_inputs_verbatim": [
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-H01/callable_signatures.json",
+            "artifact_sha256": "6f15e3b79e633611ad2fababfc0d107a9363c137b30ba6438c94eababd0feb61",
+            "producer_generator": "zcode_docs/tools/ZSB-H01",
+            "producer_inputs_verbatim": [
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-F06/callables.json",
+                "artifact_sha256": "d9654ca40e3ab62e4edc3c75bd5e590b071b54668b21016c56520a2a236c8987",
+                "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+                "producer_generator": "zcode_docs/tools/ZSB-F06",
+                "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+                "task_id": "ZSB-F06"
+              },
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+                "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+                "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+                "producer_generator": "zcode_docs/tools/ZSB-G01",
+                "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+                "task_id": "ZSB-G01"
+              }
+            ],
+            "task_id": "ZSB-H01"
+          },
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-H03/error_sites.json",
+            "artifact_sha256": "69b5c3c49f85864bdf22ffa09ed715961ed6ac9561d5ca01df15a82de835ad25",
+            "producer_generator": "zcode_docs/tools/ZSB-H03",
+            "producer_inputs_verbatim": [
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-F08/error_observations.json",
+                "artifact_sha256": "4e65f779bdf6efe3f99755187fc016ef6443c6b99a1457a9491badedffc0952a",
+                "producer_declared_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+                "producer_generator": "zcode_docs/tools/ZSB-F08",
+                "producer_mailbox_base": "3ec596f13d83687e4157691b767dabb9d5fd3dee",
+                "task_id": "ZSB-F08"
+              },
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+                "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+                "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+                "producer_generator": "zcode_docs/tools/ZSB-G01",
+                "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+                "task_id": "ZSB-G01"
+              }
+            ],
+            "task_id": "ZSB-H03"
+          },
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-H04/constant_uses.json",
+            "artifact_sha256": "9db18f225ce7f65e9d84e30de6ebfeeb2ce4d94659942f4fd49d721cb4eaa193",
+            "producer_generator": "zcode_docs/tools/ZSB-H04",
+            "producer_inputs_verbatim": [
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-G02/constants.json",
+                "artifact_sha256": "f582e07483e34c5a44f15de1fe6c646c2a77303cde7736b2443354f9b3212b5e",
+                "producer_declared_batch_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+                "producer_generator": "zcode_docs/tools/ZSB-G02",
+                "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+                "task_id": "ZSB-G02"
+              },
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-G02/unmatched.json",
+                "artifact_sha256": "c4c18e0731b06f6ea2bdd3a0f195696573367fe0cbd73874bc3f0aa4e57dcff7",
+                "producer_declared_batch_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+                "producer_generator": "zcode_docs/tools/ZSB-G02",
+                "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+                "task_id": "ZSB-G02"
+              },
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+                "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+                "producer_declared_source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+                "producer_generator": "zcode_docs/tools/ZSB-G01",
+                "producer_mailbox_base": "ca797b86661a501ec52a2206d69280186d3ec42c",
+                "task_id": "ZSB-G01"
+              }
+            ],
+            "task_id": "ZSB-H04"
+          },
+          {
+            "artifact_path": "zcode_docs/artifacts/ZSB-H10/declarations_provenance.json",
+            "artifact_sha256": "d6831da059d522972677b872b9484825be1457d8c2b07314d126b4d90109d78d",
+            "producer_generator": "zcode_docs/tools/ZSB-H10",
+            "producer_inputs_verbatim": [
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-G01/declarations.json",
+                "artifact_sha256": "68c0cd8a3fc687d8ef00312d64a1578593f88b55397092b678e0954721139ff2",
+                "producer_generator": "zcode_docs/tools/ZSB-G01",
+                "producer_mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+                "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+                "task_id": "ZSB-G01"
+              },
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-G09/files.json",
+                "artifact_sha256": "117f172bc75ce4d47676bb301d856f580e30a2ab348241697f84a02a6495794c",
+                "producer": {
+                  "b01_rows": 348,
+                  "b07_rows": 348,
+                  "b08_commits": 220,
+                  "generator": "zcode_docs/tools/ZSB-G09",
+                  "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+                  "producer_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+                  "producer_snapshot_note": "ZSB-G09 navigated the B01/B07/B08 snapshots anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3; ZSB-H10 copies those facts verbatim and re-anchors nothing",
+                  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+                  "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+                },
+                "task_id": "ZSB-G09"
+              },
+              {
+                "artifact_path": "zcode_docs/artifacts/ZSB-G09/commits.json",
+                "artifact_sha256": "612a07fc5262248d19e4bfaef925e78d5ee5620b80edfe2b07a8ce5d2b98652c",
+                "producer": {
+                  "b01_rows": 348,
+                  "b07_rows": 348,
+                  "b08_commits": 220,
+                  "generator": "zcode_docs/tools/ZSB-G09",
+                  "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+                  "producer_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+                  "producer_snapshot_note": "ZSB-G09 navigated the B01/B07/B08 snapshots anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3; ZSB-H10 copies those facts verbatim and re-anchors nothing",
+                  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+                  "unknown_pr_representation": "pr and pr_source are JSON null (the producer's explicit unknown)"
+                },
+                "task_id": "ZSB-G09"
+              }
+            ],
+            "task_id": "ZSB-H10"
+          }
+        ],
+        "task_id": "ZSB-I01"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E01/caller_to_callee.json",
+        "artifact_sha256": "85c614f0c1100d2de5f2f9c4cd370494aaac419c87b0c52f5b834d9ac9c88cad",
+        "producer_generator": "zcode_docs/tools/ZSB-E01",
+        "producer_meta_ref_verbatim": "summary.json#meta",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "task_id": "ZSB-E01"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E01/callee_to_caller.json",
+        "artifact_sha256": "c474a68be37700708844eee9b288f64c02fc62976b15a20d36bac5b7547feb49",
+        "producer_generator": "zcode_docs/tools/ZSB-E01",
+        "producer_meta_ref_verbatim": "summary.json#meta",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "task_id": "ZSB-E01"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E01/unresolved_dynamic.json",
+        "artifact_sha256": "0616b555116b0cb5fb2d87f8c0cccb6302c2ff88e86a71c28c4d7792d210a5a5",
+        "producer_generator": "zcode_docs/tools/ZSB-E01",
+        "producer_meta_ref_verbatim": "summary.json#meta",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "task_id": "ZSB-E01"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E03/test_references.json",
+        "artifact_sha256": "efd12c6f707cba14b8fb03e085e4a3c1f4dc95b5640057c58ae70edc085b615b",
+        "producer_generator": "zcode_docs/tools/ZSB-E03",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "task_id": "ZSB-E03"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G05/callable_facets.json",
+        "artifact_sha256": "a9637b0edd24ad4701425576d36f15392ac1e936f2326bfe43bee20d2c00405d",
+        "producer_generator": "zcode_docs/tools/ZSB-G05",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G05"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-G05/non_callable_sites.json",
+        "artifact_sha256": "7ff658f76458ce37c3be0a5c167940d3622178e5da9169198f0ded9543ae6bf2",
+        "producer_generator": "zcode_docs/tools/ZSB-G05",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "task_id": "ZSB-G05"
+      }
+    ],
+    "join_model": {
+      "duplicate_canonical_key": "hard stop (parse-time duplicate-key detection)",
+      "guessed_joins": "none",
+      "identity_disagreement": "same 4-field identity with a different declaration position (canonical-position conflict), a forward/reverse disagreement, or a producer count that the rebuild cannot reproduce is a hard stop: exit 1, no output",
+      "join_rule": "exact identity only: package path, receiver, name, kind and declaration position must all agree; ZSB-E01 forward/reverse must invert exactly (same edge set, same site lists); name-only or nearest-node matching is never performed",
+      "non_joins": "synthetic package-init callers and their unresolved facts, ZSB-E03 non-callable declarations (const/type/var), and ZSB-G05 non-callable sites stay separate in unmatched.json, preserved verbatim; unresolved calls remain unresolved"
+    },
+    "mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+    "runtime": "python3 stdlib only (pure join; no Go compilation)",
+    "scope_note": "navigation only; one exact-identity neighborhood per accepted production callable with its frozen ZSB-I01 dossier, direct static callers/callees, producer-attributed unresolved call facts, test reference sites and accepted runtime-facet records; adds no reachability, coverage, correctness, ownership or architecture conclusion",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_commit_role": "read-only source base for the ZSB-J01 frozen-source position checks (source-check.sh); ZSB-I01 and ZSB-G05 declare this exact base; ZSB-E01 and ZSB-E03 declare the earlier producer base 772d0bb93401e62d52b9eaa272c89b810f413de6, which scope-check.sh recomputes as an ancestor of 64499df with a docs-only intervening diff, so every production .go file the producers read is byte-identical at both bases",
+    "task_id": "ZSB-J01"
+  },
+  "task_id": "ZSB-J01"
+}
