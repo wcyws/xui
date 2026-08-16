@@ -27,12 +27,15 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
   Role 体系；它没有内部 Supervisor、PM 或正式 Reviewer，专属边界只见 `ZCODE_COLLABORATION.md`。
   Zcode 的 P 类任务可形成目标为 `main` 的产品 PR。用户在当前 Supervisor 对话自然提出 Zcode 工作时，
   Supervisor 为普通单 PM 任务指定 owning/integrating PM，由该 PM 完成 Codex 侧验收、必要返修和合并；
-  合同有效、预算未耗尽、风险未升级、没有重复 root finding 或接管型 `blocked_by` 的 finding 可以退回
-  原 Zcode Issue/PR/branch。预算耗尽、合同失效、风险升级、重复 root finding 或已有接管型 `blocked_by`
+  合同有效、预算未耗尽、风险未升级、未出现重复 root finding 且没有终止接管标记的 finding 可以退回
+  原 Zcode Issue/PR/branch。预算耗尽、合同失效、风险升级、重复 root finding 或已有终止接管标记
   时，PM 创建 fresh Worker，从原 exact head 在隔离 worktree 接管同一 branch/PR，此后不再计入 Zcode
   返修轮数。只有跨 PM、架构、ownership、阶段收敛或确需独立全局判断时，Supervisor 才创建 fresh Reviewer。
   Supervisor 只协调 Role、冲突、状态和生命周期，不亲自做终验、返修实现或合并。日常新 Supervisor
   对话默认只管 Codex，永不等待 live Zcode。
+  这里的终止接管标记仅为 `zcode-repair-budget-exhausted`、`zcode-contract-invalid-after-start`、
+  `risk-escalated`、`repeated-root-finding`，且必须伴随完整接管包。领取前的
+  `frozen-package-invalid` 可由冻结方修订合同后重新发布，`orphaned-claim` 等恢复状态也不是永久退出。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。

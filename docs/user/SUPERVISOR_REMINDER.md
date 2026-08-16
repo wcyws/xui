@@ -55,9 +55,12 @@ head、历轮 findings、最终失败证据和未解决问题，退出 Zcode 并
 claim/status 串行且单一 Coordinator 必须可靠维护 ledger。Codex 不等待；任务可停放在
 `codex-review` 外部验收接口，Zcode 不再修改该 fixed head并继续其他独立任务。
 
-外部 finding 只有在 frozen contract 内、风险未升级、没有重复 root finding 或接管型 `blocked_by`，且
+外部 finding 只有在 frozen contract 内、风险未升级、未出现重复 root finding、没有终止接管标记，且
 `repair_round` 未耗尽时，才可以退回原 Zcode Issue/PR/branch；预算耗尽、合同失效、风险升级、重复 root
-finding 或已有接管型 `blocked_by` 后不得再退回。owning PM 必须先写明 Codex ownership，
+finding 或已有终止接管标记后不得再退回。终止接管标记只包括带完整接管包的
+`zcode-repair-budget-exhausted`、`zcode-contract-invalid-after-start`、`risk-escalated`、
+`repeated-root-finding`；领取前的 `frozen-package-invalid` 可由冻结方修订后重新发布，`orphaned-claim`
+等恢复状态不自动触发接管。owning PM 必须先写明 Codex ownership，
 再创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR；Codex 接管后的返修不计入
 Zcode 轮数。
 

@@ -1736,3 +1736,11 @@ finding 摘要、最后失败证据和未解决问题，退出 Zcode 通道，�
 接管链责任真空、`DELIVERY.md` 的旧授权口令、Issue #260 历史评论污染、PR #611/#612 元数据和旧 PASS
 声明过期，以及未合并 PR 导致 live canonical split-brain。上述问题必须同轮修正、复审并进入 live
 canonical 分支；不能继续把未合并 PR 描述成已生效协议。
+
+同轮后续自主复审又发现一处接口歧义：领取前发现的 frozen package 字段/hash/base 问题原本允许冻结方
+修订后重新发布，但“接管型 blocked_by”没有封闭定义，可能把可恢复 package blocker 错误解释为永久
+Codex 接管，或把真正终止项错误放回 Zcode。最新覆盖性规则将二者分开：
+`frozen-package-invalid` 是实现前的可恢复 blocker，不耗返修轮数；`orphaned-claim` 等也是恢复状态。
+只有在执行开始后写出完整接管包的 `zcode-repair-budget-exhausted`、
+`zcode-contract-invalid-after-start`、`risk-escalated`、`repeated-root-finding` 才是终止接管标记，之后
+不得再退回 Zcode。该区分只用自然语言、Issue 状态和证据表达，不增加硬控制脚本。

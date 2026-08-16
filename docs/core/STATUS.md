@@ -24,9 +24,12 @@
   状态中持续记录 `repair_round=used/budget`；预算耗尽或合同失效、风险升级、重复 root finding 导致提前
   熔断时，写真实 `blocked_by`，留下 exact head、实际历轮 findings、最终失败证据和未解决问题并退出
   Zcode，由 Supervisor 派遣 Codex 正式 Role 接管。
-  外部 finding 只有在合同内、风险未升级、没有重复 root finding 或接管型 `blocked_by`，且预算未耗尽
+  外部 finding 只有在合同内、风险未升级、未出现重复 root finding、没有终止接管标记，且预算未耗尽
   时才可退回原 Zcode Issue/PR/branch；接管后由 owning PM 写明 Codex ownership并创建 fresh Worker，
   从 exact head 继续原 branch/PR，且不再计入 Zcode 轮数。
+  终止接管标记仅为 `zcode-repair-budget-exhausted`、`zcode-contract-invalid-after-start`、
+  `risk-escalated`、`repeated-root-finding`，并须有完整接管包；`frozen-package-invalid` 与
+  `orphaned-claim` 等是可恢复状态，不会永久关闭 Zcode 通道。
   本轮纠偏开始时 fresh query 为
   `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`；这只是本轮证据，
   后续必须重新查询。当前没有启动 Zcode 或创建任务。

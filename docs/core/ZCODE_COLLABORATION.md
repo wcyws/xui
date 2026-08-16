@@ -140,8 +140,9 @@ Builder/Checker 子 agent；每个子 agent 只处理一个任务或一个检查
   低于从零实现，且不依赖任何外部主线完成。
 
 字段缺失、base 不存在、hash 漂移、oracle 不可定义、任务过大或仍需产品判断时，不得实现，也不得由
-Zcode 修改 frozen package。说明具体缺口，把任务标记为 blocked 并移出 ready 队列，等待任务冻结方
-修订后重新发布；不需要为此编写状态迁移脚本。
+Zcode 修改 frozen package。说明具体缺口，写 `blocked_by=frozen-package-invalid` 并移出 ready 队列，等待
+任务冻结方修订合同、更新 hash/base 后重新发布；这是领取前或实现前的**可恢复 package blocker**，不是
+执行失败后的 Codex 接管，也不消耗返修轮数。不得为此编写状态迁移脚本。
 
 ## 防漂移机制
 
@@ -173,8 +174,8 @@ P/C、Bug、返修与重要 E 必须证明：父 head reproduction 真实失败�
 首次实现不计入返修轮数。frozen Issue 可以设置更低预算，但 Zcode 最多进行五轮 fresh repair Builder；
 每轮以一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验为计数单位。合同失效、
 风险升级或明显重复 root finding 时可以提前停止，不必强行耗满预算。配置预算耗尽或提前熔断时，停止
-Zcode 修改，在外部验收接口写入真实 `blocked_by`（如 `zcode-repair-budget-exhausted`、
-`frozen-contract-invalid`、`risk-escalated` 或 `repeated-root-finding`），并留下原 Issue/PR/branch、exact
+Zcode 修改，在外部验收接口写入真实的**终止接管标记**：`zcode-repair-budget-exhausted`、
+`zcode-contract-invalid-after-start`、`risk-escalated` 或 `repeated-root-finding`，并留下原 Issue/PR/branch、exact
 head、实际历轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管。
 
 ## 队列和外部验收接口
@@ -195,10 +196,13 @@ ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n
 ```
 
 对 Zcode 而言，`codex-review` 只是不需要识别验收者身份的外部验收接口。Zcode 不读取、修改或合并
-`codex-review`。若外部 finding 仍在 frozen contract 内、风险未升级、未出现重复 root finding、没有
-接管型 `blocked_by`，且 `repair_round` 尚未达到预算，原 Issue 可以带着具体 finding 退回
+`codex-review`。本协议中的**终止接管标记**仅指完成接管包后写入的
+`zcode-repair-budget-exhausted`、`zcode-contract-invalid-after-start`、`risk-escalated` 或
+`repeated-root-finding`；`frozen-package-invalid`、`orphaned-claim` 等可恢复 blocker 不属于该集合。若外部
+finding 仍在 frozen contract 内、风险未升级、未出现重复 root finding、没有终止接管标记，且
+`repair_round` 尚未达到预算，原 Issue 可以带着具体 finding 退回
 `zcode-review`，继续在原 Issue/PR/branch 上使用 fresh repair Builder；预算耗尽、合同失效、风险升级、
-重复 root finding 或已有接管型 `blocked_by` 的任务不得再退回 Zcode。任何工具都不依赖直接通知；
+重复 root finding 或已有终止接管标记的任务不得再退回 Zcode。任何工具都不依赖直接通知；
 下一次运行通过 live label 和状态行发现变化。
 
 ## 并发与 Git 生命周期

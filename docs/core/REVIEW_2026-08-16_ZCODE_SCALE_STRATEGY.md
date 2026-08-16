@@ -120,8 +120,10 @@ Zcode 可见事实，不表示用户要以 Zcode 第一人称说话。
 旧版只写“字段缺失时 blocker”，没有明确状态迁移和谁有权修合同，可能导致 Zcode 反复领取坏任务，
 甚至误改冻结合同。
 
-修正：Zcode 不得修改 frozen package；发现缺项时用自然语言说明具体 blocker，把任务移出 ready 队列，
-只由任务冻结方修订并重新发布。不要求为此建立自动状态迁移脚本。
+修正：Zcode 不得修改 frozen package；发现缺项时用自然语言说明具体 blocker，记录
+`frozen-package-invalid` 并把任务移出 ready 队列，只由任务冻结方修订合同、更新 hash/base 后重新发布。
+这是实现前的可恢复 blocker，不消耗返修轮数，也不等于执行失败后的 Codex 接管。不要求为此建立自动
+状态迁移脚本。
 
 ### 10. 重复规则增加维护成本
 
@@ -205,7 +207,9 @@ RED，由正式 Codex Role 链处理。
 - 任一 finding 使 fixed head 失败；修复必须 fresh Builder，新 head重新完成全部对应检查；
 - frozen Issue 可设置更低预算，但 Zcode 最多五轮修复；每轮是 fresh Builder 新 head + 对应 fresh Checker
   复验，`repair_round=used/budget` 跨对话持久记录。合同失效、风险升级或明显重复 root finding 可提前
-  熔断；配置预算耗尽即留下接管包并转 Codex Role。
+  熔断；配置预算耗尽即留下接管包并转 Codex Role。终止接管只使用
+  `zcode-repair-budget-exhausted`、`zcode-contract-invalid-after-start`、`risk-escalated`、
+  `repeated-root-finding` 四个标记；`frozen-package-invalid`、`orphaned-claim` 等恢复状态不在此集合。
 
 ## Git 与并发规则
 
