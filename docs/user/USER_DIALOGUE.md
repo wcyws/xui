@@ -1830,3 +1830,12 @@ finding 指出文档把 PM01 worktree 的旧 dirty/ahead 快照写成当前事�
 order；Issue #613 已增加只在候选外部临时副本运行的 `ApiProvider` 四态注入 harness，使用 repository
 中不存在的 sentinel task/error，分别证明 delayed loading、error、empty、任意 provider order，并强化
 hard-code negative grep。harness 不进入 PR，不扩大 allowlist；修订后需由新的 fresh Reviewer 复审。
+
+第二名 fresh Reviewer 在修订 head `70f12c605a8e17dfa1dfe9c54b4fcb9576a98b41` 判定 Standards 0 / Spec 1，
+指出仅在临时 `main.tsx` 外层注入 `ApiProvider` 会被 `AppShell` 内层默认 Provider 遮蔽，四态测试仍会读取
+`mockApiClient`；原示例 `err("verify", "sentinel", ...)` 也不符合现有错误联合类型。Issue #613 随即再次
+冻结为：临时副本的 entry 直接在 injected `ApiProvider` 下渲染 `DeploymentsPage`，明确禁止经过
+`App`/`AppShell`/Router 或嵌套 Provider；error 使用合法 `fetch/mock_fault`，并对 loading 的
+`role=status`、error 的 `role=alert`、empty state、两张 task card 的 provider order、sentinel phases/logs
+和所有其他 ApiClient 方法不得被调用给出明确 DOM 断言。candidate worktree 仍只读且 clean，harness
+不进入 PR、不改变 allowlist；需要第三名 fresh Reviewer 完整复审后才能合入。
