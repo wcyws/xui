@@ -87,6 +87,24 @@ func TestListenUnixSocketBindsExactOverrideAndCloseRetainsLock(t *testing.T) {
 	if got := listener.Addr().String(); got != path {
 		t.Fatalf("listener address = %q, want exact path %q", got, path)
 	}
+	if addr, ok := listener.Addr().(*net.UnixAddr); !ok || addr.Name != path || addr.Net != "unix" {
+		t.Fatalf("listener LocalAddr = %#v, want UnixAddr exact path %q", listener.Addr(), path)
+	}
+	client, err := net.DialUnix("unix", nil, &net.UnixAddr{Name: path, Net: "unix"})
+	if err != nil {
+		t.Fatalf("DialUnix(exact listener path) error = %v", err)
+	}
+	accepted, err := listener.Accept()
+	if err != nil {
+		_ = client.Close()
+		t.Fatalf("listener.Accept() after exact-path dial error = %v", err)
+	}
+	if err := client.Close(); err != nil {
+		t.Fatalf("client.Close() error = %v", err)
+	}
+	if err := accepted.Close(); err != nil {
+		t.Fatalf("accepted.Close() error = %v", err)
+	}
 
 	socketInfo, err := os.Lstat(path)
 	if err != nil {
@@ -354,6 +372,71 @@ func TestListenUnixSocketRejectsSocketReplacementAfterBind(t *testing.T) {
 	next, nextErr := ListenUnixSocket(path)
 	if nextErr != nil {
 		t.Fatalf("ListenUnixSocket(after socket replacement) error = %v", nextErr)
+	}
+	if err := next.Close(); err != nil {
+		t.Fatalf("next.Close() error = %v", err)
+	}
+	if _, statErr := os.Lstat(path); !os.IsNotExist(statErr) {
+		t.Fatalf("socket after stale replacement recovery error = %v, want os.ErrNotExist", statErr)
+	}
+}
+
+func TestListenUnixSocketRejectsSocketReplacementBeforeBoundIdentityCapture(t *testing.T) {
+	path := filepath.Join(safeSocketParent(t), "pre.sock")
+	previousHook := beforeBoundIdentityCaptureHook
+	var hookErr error
+	var replacementInfo os.FileInfo
+	beforeBoundIdentityCaptureHook = func() {
+		replacement, err := net.ListenUnix("unix", &net.UnixAddr{Name: path, Net: "unix"})
+		if err != nil {
+			hookErr = fmt.Errorf("listen replacement socket: %w", err)
+			return
+		}
+		replacement.SetUnlinkOnClose(false)
+		if err := replacement.Close(); err != nil {
+			hookErr = fmt.Errorf("close replacement socket: %w", err)
+			return
+		}
+		replacementInfo, err = os.Lstat(path)
+		if err != nil {
+			hookErr = fmt.Errorf("stat replacement socket: %w", err)
+		}
+	}
+	t.Cleanup(func() {
+		beforeBoundIdentityCaptureHook = previousHook
+		_ = os.Remove(path)
+	})
+
+	_, err := ListenUnixSocket(path)
+	if hookErr != nil {
+		t.Fatalf("before-bound-identity replacement hook error = %v", hookErr)
+	}
+	if err == nil {
+		t.Fatal("ListenUnixSocket(socket replacement before bound identity capture) error = nil")
+	}
+	assertListenFailure(t, err, phaseListen, path)
+	if !errors.Is(err, syscall.EEXIST) {
+		t.Fatalf("errors.Is(err, EEXIST) = false: %v", err)
+	}
+
+	current, statErr := os.Lstat(path)
+	if statErr != nil {
+		t.Fatalf("Lstat(retained replacement socket) error = %v", statErr)
+	}
+	if current.Mode()&os.ModeSocket == 0 {
+		t.Fatalf("retained replacement socket mode = %s, want socket", current.Mode())
+	}
+	if !os.SameFile(replacementInfo, current) {
+		t.Fatal("retained replacement socket inode changed")
+	}
+	if _, lockErr := os.Lstat(path + ".lock"); lockErr != nil {
+		t.Fatalf("Lstat(retained lifecycle lock) error = %v", lockErr)
+	}
+
+	beforeBoundIdentityCaptureHook = previousHook
+	next, nextErr := ListenUnixSocket(path)
+	if nextErr != nil {
+		t.Fatalf("ListenUnixSocket(after pre-capture replacement) error = %v", nextErr)
 	}
 	if err := next.Close(); err != nil {
 		t.Fatalf("next.Close() error = %v", err)

@@ -42,6 +42,9 @@ const unixSocketProbeTimeout = 250 * time.Millisecond
 // postBindGateHook is a package-private seam for the bind-to-gate race proof.
 var postBindGateHook = func() {}
 
+// beforeBoundIdentityCaptureHook is a package-private seam for the bind-to-first-identity proof.
+var beforeBoundIdentityCaptureHook = func() {}
+
 // dialUnixSocketProbe is a package-private seam for the probe close-failure proof.
 var dialUnixSocketProbe = func(path string, timeout time.Duration) (net.Conn, error) {
 	return net.DialTimeout("unix", path, timeout)
@@ -129,11 +132,29 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseParent, path, lockPath, err))
 	}
 
-	netListener, err := net.ListenUnix("unix", &net.UnixAddr{Name: path, Net: "unix"})
+	temporaryPath, err := reserveBindPath(path)
+	if err != nil {
+		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
+	}
+
+	netListener, err := net.ListenUnix("unix", &net.UnixAddr{Name: temporaryPath, Net: "unix"})
 	if err != nil {
 		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
 	}
 	netListener.SetUnlinkOnClose(false)
+	beforeBoundIdentityCaptureHook()
+
+	temporaryInfo, err := os.Lstat(temporaryPath)
+	if err != nil {
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
+	}
+	if temporaryInfo.Mode()&os.ModeSocket == 0 {
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, errors.New("bound temporary path is not a Unix socket")))
+	}
+	if err := renameNoReplace(temporaryPath, path); err != nil {
+		primary := listenFailure(phaseListen, path, lockPath, err)
+		return nil, failAfterBindWithOwnedPath(netListener, lockFile, temporaryPath, temporaryInfo, path, lockPath, primary)
+	}
 
 	boundInfo, err := os.Lstat(path)
 	if err != nil {
@@ -141,6 +162,9 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 	}
 	if boundInfo.Mode()&os.ModeSocket == 0 {
 		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, errors.New("bound path is not a Unix socket")))
+	}
+	if !os.SameFile(temporaryInfo, boundInfo) {
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, errors.New("bound socket pathname changed inode")))
 	}
 
 	postBindGateHook()
@@ -235,7 +259,7 @@ func (l *UnixListener) Accept() (net.Conn, error) {
 
 // Addr implements net.Listener.
 func (l *UnixListener) Addr() net.Addr {
-	return l.listener.Addr()
+	return &net.UnixAddr{Name: l.path, Net: "unix"}
 }
 
 // Close closes the listener, removes only its still-owned socket entry, and
@@ -290,6 +314,13 @@ func failAfterBind(netListener *net.UnixListener, lockFile *os.File, path, lockP
 	return releaseLockedLock(lockFile, path, lockPath, primary)
 }
 
+func failAfterBindWithOwnedPath(netListener *net.UnixListener, lockFile *os.File, ownedPath string, ownedInfo os.FileInfo, path, lockPath string, primary error) error {
+	if err := cleanupOwnedSocket(ownedPath, ownedInfo); err != nil {
+		primary = errors.Join(primary, listenFailure(phaseCleanup, path, lockPath, err))
+	}
+	return failAfterBind(netListener, lockFile, path, lockPath, primary)
+}
+
 func removeOwnedEntry(path string, expected os.FileInfo) error {
 	temporaryPath, err := reserveCleanupPath(path)
 	if err != nil {
@@ -322,6 +353,22 @@ func restoreMovedEntry(temporaryPath, path string) error {
 
 func reserveCleanupPath(path string) (string, error) {
 	temporary, err := os.CreateTemp(lexicalParent(path), ".xui-ipc-cleanup-*")
+	if err != nil {
+		return "", err
+	}
+	temporaryPath := temporary.Name()
+	if err := temporary.Close(); err != nil {
+		_ = os.Remove(temporaryPath)
+		return "", err
+	}
+	if err := os.Remove(temporaryPath); err != nil {
+		return "", err
+	}
+	return temporaryPath, nil
+}
+
+func reserveBindPath(path string) (string, error) {
+	temporary, err := os.CreateTemp(lexicalParent(path), ".x-*")
 	if err != nil {
 		return "", err
 	}
