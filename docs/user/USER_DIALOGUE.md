@@ -1446,3 +1446,36 @@ contract 无冲突，因此不创建 Reviewer。唯一正式 PM01 Session
 `/home/capi/.codex/worktrees/7e77/xui`、baseline `8aaeae8...` clean。PM 先纠正已 MERGED PR #70 的
 陈旧 lifecycle 状态并冻结 Worker note，之后最多创建一个 `gpt-5.6-luna / max` 正式 Worker；后续
 仍由 PM 独占 Worker 生命周期。
+
+## 2026-08-16 Batch K 完成、当前剩余任务与 Zcode 产物消费方式
+
+用户要求继续完成 Zcode 返回后的处理，并进一步询问 Zcode 的全部工作最终如何帮助项目推进：是由
+Codex 自动使用，还是需要用户后续逐次提示。用户再次要求 Zcode 投放最大化且不限制任务数量。
+
+Supervisor 以 live GitHub mailbox 为准确认 Batch K 七项均已进入 `codex-review`，没有采信 Zcode
+Checker 自报；对 PR #592/#588/#589/#587/#590/#591/#593 的 exact heads 逐项 fresh 验证 parent/base、
+allowlist、`git diff --check`、输入 SHA pins、frozen-source checks、fail-closed negative gates、独立
+rebuild 和 committed artifact byte equality。K01–K07 全部 Standards 0 / Spec 0，随后顺序合入
+`zcode/docs-mirror`；accepted mailbox 为 `d017ba389e77afcd034d092b87fac38c628c80c5`。Issue #578–#584
+与 Batch #577 已关闭，任务分支由 GitHub auto-delete 回收，live
+`claimed/review/ready/codex-review=0/0/0/0`。
+
+重新对最新 `main=84b9e6f013fbbca5b371f21272b3258927c725da`、当前 mailbox、历史候选与 Reserve
+做准入检查：main 新增的 N03-F03 是已合入产品 Function，不能改派给 Zcode；Reserve
+#287/#288/#289/#291/#292 的 Reference、DTO、asset brief、compiler/formatter 条件仍未满足。重复
+aggregate/browser、单个 Function 合入后立即生成会快速过期的全量 lineage refresh，以及任何产品前置、
+schema/migration/composition/shared-contract/architecture 工作仍不合格。因此“最大化”后的当前可执行
+剩余 Zcode Task 为 **0**；另有 5 个 conditional Reserve，但它们不是 ready、不是 blocker，也不能
+为了凑数量提前 claim。已准入执行集合 125/125 全部完成。
+
+Zcode sidecar 的项目价值与消费规则冻结如下：产物只进入 `zcode/docs-mirror`，不会自动编译、导入、
+发布或改变产品 runtime；其作用是以输入 hash、exact source/mailbox base、provenance、机械索引、
+交叉导航、离线浏览器和可复现工具，减少未来 Codex Reviewer/PM 的定位、复算和重复研究成本。用户
+不需要在每个产品任务里手动提醒；Zcode Supervisor 维护 accepted mailbox 和 durable receipts，具体
+Codex 角色在问题相关时应主动按需读取。它不是强制 gate，消费者必须核对 frozen source/base；若要
+把 artifact、fixture、asset、示例或代码真正迁入 `main`、正式 docs、产品测试/UI/runtime，必须由
+产品线另建明确的 PM/Function 任务，重新核对当前合同、ownership 和用户价值后实施，禁止自动提升。
+
+本轮进度同步为：产品 45/541 Function = 8.32%，117/1598 points = 7.32%；Zcode 已准入 Task
+125/125 = 100%；把两类工作单元临时等权时为 `(45+125)/(541+125)=170/666=25.53%`。综合值只表示
+已交付工作单元，不代表端到端产品可运行度。

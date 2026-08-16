@@ -19,14 +19,21 @@ PM01 Session `01a00913-3594-73e3-9061-4c46cff2608d` startup acceptance GREEN，w
 lifecycle 状态并冻结 Worker note，之后最多创建一个 Worker。N03-F03 只提供 Node state caller-owned
 DB 的短事务 seam，禁止扩张 N08-F04 policy/schema、migration 或 PM08 owned paths。
 
-**当前 Zcode 快照（2026-08-16）**：Batch J 的两项返修 #567/#570 已由 Supervisor 独立 fixed-head
-验收并通过 PR #571/#572 合入，accepted mailbox 为
-`eb03d87ab816e15115adffad8e271519542c1aab`。Batch K #577 已冻结并发布全部 7 个当前合格任务
-#578–#584，live 目标队列 `zcode-ready=7`；任务之间写入路径、依赖与 Git 生命周期互斥，可最大并发。
-库存没有数量上限，但重复 browser/refresh、Reserve 和产品主线前置仍禁止。进度必须三项并列：
-产品 Function 44/541 = 8.13%，Zcode 已准入唯一 Task 118/125 = 94.40%；把两类工作单元临时等权的
-综合工作量为 162/666 = 24.32%。Zcode 不替代 production Function，但其导航、证据、provenance、
-复现工具和离线浏览产物属于实际已完成工作，不能在“总工作量”汇报中隐去。
+**当前 Zcode 快照（2026-08-16）**：Batch K #577 的 #578–#584 已由 Supervisor 对 fixed heads
+独立重跑 allowlist、pins、source checks、negative gates、independent verification 和双重 deterministic
+rebuild，七项 Standards/Spec 均为 0/0；PR #592/#588/#589/#587/#590/#591/#593 已顺序合入，accepted
+mailbox 为 `d017ba389e77afcd034d092b87fac38c628c80c5`，任务与批次 Issue 已关闭，branches 已回收。
+live 队列 `claimed/review/ready/codex-review=0/0/0/0`。最新 main 只新增产品 Function N03-F03，不解锁
+Reserve，也不值得制造立即过期的 lineage/browser refresh；因此当前 Zcode 可执行剩余任务为 0，另有
+5 个未解锁 Reserve #287/#288/#289/#291/#292。库存没有数量上限，但没有合格任务时允许为空，禁止
+busywork。进度必须三项并列：产品 Function 45/541 = 8.32%（117/1598 points = 7.32%），Zcode 已
+准入唯一 Task 125/125 = 100%；临时等权综合为 170/666 = 25.53%。Zcode 不替代 production Function。
+
+**Zcode 消费方式**：accepted sidecar 不会自动进入产品 build/runtime，也无需用户逐任务提醒 Codex。
+Zcode Supervisor 维护 mailbox/Issue/receipt；未来 Codex Reviewer/PM 在具体调查与 artifact 相关时应
+按需读取其机械索引、provenance、导航和复现工具，并核对 frozen source/base。若要把 artifact、asset、
+fixture、示例或实现真正迁入 `main`，必须由产品线另建明确 PM/Function 任务并重新验收；sidecar 永远
+不是产品 gate，过期或缺失也不能阻塞产品主线。
 
 ## 产品
 

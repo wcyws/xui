@@ -28,21 +28,22 @@
   worktree `/home/capi/.codex/worktrees/7e77/xui`、`HEAD == origin/main == 8aaeae8...` 且 clean；PM 先
   修正 PM01 对已 MERGED PR #70 的陈旧 lifecycle 描述并冻结 N03-F03 Worker note，之后最多创建一个
   正式 Worker。
-- **ZCODE BATCH J COMPLETE / BATCH K READY（2026-08-16）**：Zcode 对 #567/#570 的原分支返修已
-  返回。Supervisor 对 exact heads `391a4f7448306ac4d4e1307ff2064f976474c6e9` 与
-  `fcba37b0c504be06b37ee24d1a8eb297ca5026fb` 独立重跑 allowlist、`git diff --check`、输入 pins、
-  fail-closed negative gates、source checks、独立重建、两次隔离 deterministic rebuild 与 committed
-  artifact equality，结果均为 Standards 0 / Spec 0。PR #571/#572 已顺序合入，mailbox 前进到
-  `eb03d87ab816e15115adffad8e271519542c1aab`；Issue #567/#570 与 Batch J #565 已关闭，远端任务
-  branches 已回收。Batch K #577 已发布全部 7 个当前合格任务 #578–#584：callable/type signature、
-  test→callable、test→type、callable→path、type→path、test→path、Web route/navigation→path；各自
-  allowlist/Git 生命周期互斥，不消费其他 K 输出，可由 Zcode 最大并发处理。live 队列为
-  `zcode-claimed=0 / zcode-review=0 / zcode-ready=7 / codex-review=0`。重复 browser、即时 lineage
-  refresh、Reserve #287/#288/#289/#291/#292 及全部产品前置/架构推理工作继续排除。
+- **ZCODE BATCH K COMPLETE / QUEUE EMPTY（2026-08-16）**：Zcode 已把 #578–#584 全部送入
+  `codex-review`。Supervisor 对 exact heads `5054a113...`、`b7a2ea32...`、`8f336e77...`、
+  `2d2354d7...`、`2c19d270...`、`f9c10de1...`、`066b05e3...` 逐项独立核对 PR base/head、单任务
+  allowlist、`git diff --check`、输入 SHA pins、frozen-source checks、fail-closed negative gates、
+  independent verification、两次隔离 deterministic rebuild 与 committed artifact byte equality；七项
+  Standards 0 / Spec 0。PR #592/#588/#589/#587/#590/#591/#593 已顺序合入，accepted mailbox 为
+  `d017ba389e77afcd034d092b87fac38c628c80c5`；Issue #578–#584 与 Batch K #577 已关闭，任务分支由
+  GitHub auto-delete 回收。live 队列为
+  `zcode-claimed=0 / zcode-review=0 / zcode-ready=0 / codex-review=0`。重新检查最新
+  `main=84b9e6f013fbbca5b371f21272b3258927c725da` 后，新增 N03-F03 是产品 Function，不属于 Zcode；
+  当前没有新的真实合格 sidecar。重复 browser、立即 lineage refresh、Reserve
+  #287/#288/#289/#291/#292 及产品前置/架构推理工作继续排除。
 - **双轴与综合进度（2026-08-16）**：产品实现按已合入且可映射 active catalog 的 Function 计，
-  当前 44/541 = 8.13%（points 为 115/1598 = 7.20%）；Zcode 按唯一、已准入 sidecar Task 计，
-  已完成 118/125，当前 7 项 ready，完成率 94.40%。若为回应“算上 Zcode”的总工作量问题，把一个
-  产品 Function 与一个 Zcode Task 临时等权，则综合为 (44+118)/(541+125) = **24.32%**。此综合值
+  当前 45/541 = 8.32%（points 为 117/1598 = 7.32%）；Zcode 按唯一、已准入 sidecar Task 计，
+  已完成 125/125，当前执行队列为 0，完成率 100%。若为回应“算上 Zcode”的总工作量问题，把一个
+  产品 Function 与一个 Zcode Task 临时等权，则综合为 (45+125)/(541+125) = **25.53%**。此综合值
   只表示已交付工作单元，不代表产品可运行度；Zcode 产物是有价值的代码/文档导航、provenance、
   可复现验证与离线工具，但按协议不替代 production Function。
 - **ZCODE BATCH J PARTIAL ACCEPTANCE（2026-08-16）**：Zcode 已返回 Batch I #552–#557，经 Supervisor 对
