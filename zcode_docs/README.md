@@ -32,11 +32,14 @@ zcode_docs/
   README.md              # this file — links only
   CHARTER.md             # red-line summary, no authority over main
   WORKING_RULES.md       # Zcode-only Coordinator/Builder/Checker rules
-  READINESS.md           # this batch's runtime readiness receipt
+  READINESS.md           # historical 2026-08-13 receipt; never current readiness
   batches/<batch-id>.md  # batch Issue/PR/status index
   receipts/<task>.md     # optional offline receipts; GitHub Issue is authoritative
   candidates/<task>/**   # mailbox-only patch/manifest/evidence; never product truth
 ```
+
+Current runs do not read `READINESS.md`; they query live GitHub and the current
+environment as required by `WORKING_RULES.md`.
 
 P tasks live on independent `zcode/*` branches and open PRs directly to `main`;
 they do not copy product code into this mailbox. C/E/M tasks add `tools/<TASK>/**`, `artifacts/<TASK>/**` and
