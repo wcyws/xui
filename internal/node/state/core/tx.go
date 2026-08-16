@@ -34,7 +34,7 @@ func WithStateTx(db *sql.DB, fn func(*sql.Tx) error) error {
 	}
 
 	if err := fn(tx); err != nil {
-		return rollbackStateTransaction(tx, "callback", err)
+		return rollbackStateTransaction(tx, err)
 	}
 	if err := tx.Commit(); err != nil {
 		return stateTransactionFailure("commit", err)
@@ -42,11 +42,11 @@ func WithStateTx(db *sql.DB, fn func(*sql.Tx) error) error {
 	return nil
 }
 
-func rollbackStateTransaction(tx *sql.Tx, phase string, primary error) error {
+func rollbackStateTransaction(tx *sql.Tx, primary error) error {
 	if rollbackErr := tx.Rollback(); rollbackErr != nil {
 		primary = errors.Join(primary, fmt.Errorf("rollback transaction: %w", rollbackErr))
 	}
-	return stateTransactionFailure(phase, primary)
+	return stateTransactionFailure("callback", primary)
 }
 
 func stateTransactionFailure(phase string, cause error) error {
