@@ -54,6 +54,12 @@ Provider、明确四态 DOM 断言和其余 API fail-fast。暂停产品 Supervi
 `/home/capi/.codex/worktrees/zcode-supervisor-20260816/xui`。必须由新的 fresh Reviewer 对修订 head 完整复审
 并负责合入。任何后续对话都必须重新查询，不能沿用本快照。
 
+**Zcode 启动/循环规则（2026-08-16 用户确认）**：每个新 Zcode 对话只粘贴一次
+`ZCODE_COLLABORATION.md` 当前固定提示词。一个任务交到 `codex-review` 后，Zcode 不等待 Supervisor、
+Codex 或其他外部工具，立即 fresh 查询 `zcode-claimed`、`zcode-review`、`zcode-ready` 并继续下一项；
+队列为空、命中 stop condition 或只能等待外部流程时才结束本轮。以后有新一轮库存时，创建新的 Zcode
+对话并粘贴当时 canonical 文档中的最新提示词，不逐任务重复粘贴，也不无限复用旧对话/旧协议快照。
+
 **Zcode 消费方式**：用户无需以后逐 Task 提醒。P 类经 Supervisor 派遣的正式 Codex Role 验收并合入 `main` 后会被
 产品 Codex 下次 fresh fetch 自然使用；C/E/M 不会自动进入 build/runtime，只在相关时从 accepted mailbox
 零等待查找。`codex-review` 名称保留为既有 label，但语义是外部验收接口；Zcode 不需要知道由谁验收，

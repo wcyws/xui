@@ -1884,3 +1884,16 @@ Issue #613 的 allowlist 仅为 Deployments Web page/index/App/style，Function�
 用户再次强调不能遗漏文档工作，也不能重复同类错误。因此本条纠偏必须在同轮同步
 `USER_DIALOGUE.md`、`SUPERVISOR_REMINDER.md` 与 `STATUS.md`，并由 fresh Reviewer 核对文档事实、live Role
 状态和 Git/worktree 隔离后才允许 #614 合入。
+
+## 2026-08-16 用户要求交付 Zcode 启动提示词并明确持续工作方式
+
+用户要求任务准备完成后提供可直接粘贴的 Zcode 启动提示词，并询问：Zcode 完成已指派任务后应等待
+Supervisor，还是重复使用启动提示词持续工作。
+
+本轮将接口明确为：每个新 Zcode 对话只原样粘贴一次 canonical 固定提示词；不需要为每个 Issue 重复
+粘贴。每个任务完成内部检查、写回 fixed head 并送到 `codex-review` 后，Zcode 不等待 Supervisor、Codex
+或其他外部工具，而是 fresh 查询 live `zcode-claimed`、`zcode-review`、`zcode-ready`，按既定顺序继续
+下一个任务。只有队列为空、命中 frozen stop condition、合同失效/风险升级而进入 blocker，或只能等待
+外部验收/接管时，才结束本轮并由用户回到 Supervisor 对话要求检查。以后出现新一轮 ready 库存时，
+新建 Zcode 对话并粘贴当时 `ZCODE_COLLABORATION.md` 中的最新固定提示词；不得无限复用旧对话或旧协议
+快照。

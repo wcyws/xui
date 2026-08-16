@@ -232,9 +232,13 @@ finding 仍在 frozen contract 内、风险未升级、未出现重复 root find
 2. Supervisor 负责选题、冻结合理规模的 Issue，并排除与 Codex 的冲突。
 3. 用户新建一个 Zcode 对话，原样粘贴下方固定提示词。用户不逐任务
    转贴 Issue，也不为 Coordinator/Builder/Checker 另建对话。
-4. 当 Zcode 本轮停止领取任务后，回到当前 Supervisor 对话自然说“检查/验收 Zcode”即可，不需要复制
+4. 固定提示词在这个新 Zcode 对话中只粘贴一次。每个任务交到 `codex-review` 后，Zcode 不等待
+   Supervisor、Codex 或其他外部工具，而是重新查询 live 队列，继续按 `zcode-claimed`、`zcode-review`、
+   `zcode-ready` 顺序处理下一项。队列为空、遇到 stop condition 或只能等待外部流程时，本轮才结束。
+5. 当 Zcode 本轮停止领取任务后，回到当前 Supervisor 对话自然说“检查/验收 Zcode”即可，不需要复制
    Zcode 的对话输出。Supervisor 从 live Git/GitHub 发现结果并安排外部处理；若原 Supervisor
-   对话已经结束，可在新的 Supervisor 对话提出同样要求。
+   对话已经结束，可在新的 Supervisor 对话提出同样要求。以后开始新一轮 Zcode 时，新建 Zcode 对话并
+   再次粘贴当时 canonical 文档中的最新固定提示词，不无限复用旧对话或旧协议快照。
 
 ## 可直接复制的最终 Zcode 固定提示词
 
@@ -249,6 +253,9 @@ finding 仍在 frozen contract 内、风险未升级、未出现重复 root find
 
 先恢复未完成的 zcode-claimed，再处理 zcode-review，最后领取 zcode-ready。队列为空就如实结束，不自行
 寻找或制造任务。
+
+每个任务交到 codex-review 后，不等待 Supervisor、Codex 或其他外部工具；立即重新查询 live 队列并按
+上述顺序继续处理下一项。只有队列为空、命中 stop condition 或只能等待外部流程时，才结束本轮。
 
 请在本对话中统筹工作。每个任务创建一个全新的 Task Builder 子 agent；P/C、Bug、返修和重要 E 完成
 后，再分别创建独立、只读的 Spec Checker 和 Evidence Checker。确定性的 M 或静态 E 可以使用一个
