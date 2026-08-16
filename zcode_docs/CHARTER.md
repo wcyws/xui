@@ -87,12 +87,14 @@ independent tasks without needing to know who accepts it.
   original Issue/PR/branch, exact head, actual round findings, final failing evidence
   and unresolved problem at the external acceptance interface for takeover.
 - An invalid, drifted or oversized frozen package is never repaired by Zcode.
-  With no candidate head, keep it at `zcode-review/state=blocked` and wait for the
+  With no candidate head or dirty task residue, keep it at `zcode-review/state=blocked` and wait for the
   external task freezer to revise the contract/hash/base and republish it. Resume only
-  after the branch/worktree, dirty-diff, commit, PR, ownership and conflict checks
-  defined in `WORKING_RULES.md`; unknown residue stays blocked and is not deleted or
-  reset. A contract invalidating an existing
-  candidate head is a terminal takeover. No transition-control script is required.
+  through the residue snapshot and ownership-transfer path in `WORKING_RULES.md`.
+  Verified same-task residue may be adopted in the original worktree by a fresh
+  Builder; residue with unknown integrity or ownership becomes a terminal takeover
+  package instead of remaining blocked forever. Nothing is deleted or reset. A
+  contract invalidating an existing candidate head or dirty task residue is a terminal
+  takeover. No transition-control script is required.
 
 ## Natural-language coordination
 
