@@ -1,0 +1,150 @@
+{
+  "checks": {
+    "delta_classification_one_to_one": "pass",
+    "delta_sets_independently_verified_by_tree_diff": "pass",
+    "f_base_ancestor_of_source_base_no_production_diff": "pass",
+    "forward_reverse_edge_counts_agree": "pass",
+    "frozen_inputs_present_and_hash_verified": "pass",
+    "h12_baseline_forward_reverse_edges_agree": "pass",
+    "h12_baseline_rescans_exactly_at_declared_base": "pass",
+    "h12_inputs_parse_and_agree_mechanically": "pass",
+    "mailbox_commit_exists_and_ancestor_of_head": "pass",
+    "no_accepted_input_drift_mailbox_to_head": "pass",
+    "worktree_clean_outside_self_outputs": "pass"
+  },
+  "counts": {
+    "added_by_producer": {
+      "ZSB-G08|artifact": 3,
+      "ZSB-G08|receipt": 1,
+      "ZSB-H01|artifact": 3,
+      "ZSB-H01|receipt": 1,
+      "ZSB-H02|artifact": 3,
+      "ZSB-H02|receipt": 1,
+      "ZSB-H03|artifact": 3,
+      "ZSB-H03|receipt": 1,
+      "ZSB-H04|artifact": 3,
+      "ZSB-H04|receipt": 1,
+      "ZSB-H05|artifact": 4,
+      "ZSB-H05|receipt": 1,
+      "ZSB-H06|artifact": 4,
+      "ZSB-H06|receipt": 1,
+      "ZSB-H07|artifact": 3,
+      "ZSB-H07|receipt": 1,
+      "ZSB-H08|artifact": 3,
+      "ZSB-H08|receipt": 1,
+      "ZSB-H09|artifact": 3,
+      "ZSB-H09|receipt": 1,
+      "ZSB-H10|artifact": 4,
+      "ZSB-H10|receipt": 1,
+      "ZSB-H11|artifact": 3,
+      "ZSB-H11|receipt": 1,
+      "ZSB-H12|artifact": 3,
+      "ZSB-H12|receipt": 1
+    },
+    "batch_hg_additions": 55,
+    "delta": {
+      "added": 55,
+      "changed": 0,
+      "removed": 0,
+      "unchanged": 396
+    },
+    "forward_equals_reverse": true,
+    "forward_resolved_edges": 569,
+    "forward_unresolved_declared": 594,
+    "h12_baseline_paths": 396,
+    "lineage_status_counts": {
+      "ambiguous": 0,
+      "base_only": 149,
+      "declared_unresolved": 2,
+      "none": 288,
+      "parsed": 12
+    },
+    "mailbox_artifact_files": 344,
+    "mailbox_paths": 451,
+    "mailbox_receipt_files": 107,
+    "producers": 107,
+    "reparsed_records": 55,
+    "resolved_input_edges_by_lineage_source": {
+      "zsb-h12-baseline-row": 569
+    },
+    "retained_baseline_records": 396,
+    "reverse_edges": 569,
+    "reverse_input_paths": 336,
+    "unknown_producers": [
+      "unknown"
+    ]
+  },
+  "meta": {
+    "cross_base_check": {
+      "ancestor_of_source_base": true,
+      "diff_file_count": 3,
+      "diff_paths": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "earlier_batch_f_source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "production_go_or_web_files_touched": []
+    },
+    "delta_model": "path classified added/removed/unchanged/changed by set membership (mailbox tree vs the accepted ZSB-H12 lineage baseline records) and sha256 equality; the sets are independently re-derived from git diff --name-status between the ZSB-H12 baseline commit and the mailbox commit; batch_hg_addition is true only for added paths whose producer task ID (parsed from the path) matches ZSB-Hnn or ZSB-Gnn",
+    "determinism": "sorted JSON keys, explicit stable sorts on every list, no timestamps, no host paths, no environment reads",
+    "frozen_input_status_model": "each declared frozen input must be present at the mailbox commit and hash exactly to its declared sha256 (any mismatch, missing file or malformed JSON aborts with no output)",
+    "frozen_inputs": [
+      {
+        "declared_sha256": "4a3d1630679e433a6dde12867896fd5f58c81ab9554f6003f12ff673942dcde6",
+        "mailbox_blob_sha1": "f21b32259cab5deb2e524b53bf064eb716333405",
+        "mailbox_sha256": "4a3d1630679e433a6dde12867896fd5f58c81ab9554f6003f12ff673942dcde6",
+        "path": "zcode_docs/artifacts/ZSB-H12/accepted_lineage_refresh.json",
+        "status": "present_hash_verified"
+      },
+      {
+        "declared_sha256": "930dfe4c5e599629e6db98e78c74a55ff0cf41d967e7df1b8ab7f69a1a4e1a83",
+        "mailbox_blob_sha1": "d954abbb44b7e8611b149904f31c6004391ced4c",
+        "mailbox_sha256": "930dfe4c5e599629e6db98e78c74a55ff0cf41d967e7df1b8ab7f69a1a4e1a83",
+        "path": "zcode_docs/artifacts/ZSB-H12/reverse_consumers.json",
+        "status": "present_hash_verified"
+      }
+    ],
+    "h12_baseline": {
+      "baseline_blob_hashes_reverified": true,
+      "baseline_forward_equals_reverse": true,
+      "baseline_forward_resolved_edges": 569,
+      "baseline_forward_unresolved_declared": 594,
+      "baseline_mailbox_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+      "baseline_record_count": 396,
+      "baseline_rescanned_at_declared_base": true,
+      "baseline_task_id": "ZSB-H12",
+      "source_artifacts": [
+        {
+          "path": "zcode_docs/artifacts/ZSB-H12/accepted_lineage_refresh.json",
+          "sha256": "4a3d1630679e433a6dde12867896fd5f58c81ab9554f6003f12ff673942dcde6"
+        },
+        {
+          "path": "zcode_docs/artifacts/ZSB-H12/reverse_consumers.json",
+          "sha256": "930dfe4c5e599629e6db98e78c74a55ff0cf41d967e7df1b8ab7f69a1a4e1a83"
+        }
+      ]
+    },
+    "lineage_model": {
+      "edge_sources": {
+        "zsb-h12-baseline-row": "declared inputs taken verbatim from the accepted ZSB-H12 lineage record of the identical blob (never re-interpreted; the original ZSB-H12 edge source is preserved as h12_lineage_source and every deeper prior source field is kept verbatim; input presence is refreshed against this mailbox commit)",
+        "zsb-i05-mailbox-parse": "the fixed ZSB-F01 allow-list provenance rules re-applied to artifact files whose blob is not in the ZSB-H12 baseline (added or changed)"
+      },
+      "parse_rules": "the ZSB-F01 provenance allow-list, verbatim",
+      "producer_rule": "producer task ID parsed from the path (zcode_docs/artifacts/(ZSB-Xnn)/... or zcode_docs/receipts/(ZSB-Xnn).md); non-matching -> unknown",
+      "resolution_rule": "declared path resolved against its declared frozen base by trying root candidates '', 'web/', 'zcode_docs/' (web/ only for webRel) and keeping the unique candidate whose blob hash equals the declared hash; no verifying candidate fails the gate; several verifying candidates are preserved unresolved",
+      "statuses": [
+        "parsed",
+        "base_only",
+        "declared_unresolved",
+        "ambiguous",
+        "none"
+      ],
+      "unresolved_model": "recognised declared-input containers without a recognised base key, ambiguous resolutions, and receipts (no mechanical parse rule) are preserved explicitly; lineage is never inferred from names"
+    },
+    "mailbox_commit": "4c1132bbde7e53c1d1a878986e899f23442e7c33",
+    "scope": "every git-tracked path under zcode_docs/artifacts/** and zcode_docs/receipts/** at the mailbox commit (git ls-tree -r, content read from the object store)",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "task_id": "ZSB-I05"
+  }
+}
