@@ -63,6 +63,8 @@ finding 或已有终止接管标记后不得再退回。终止接管标记按 `Z
 外部验收接口。外部接管必须有 committed exact head。owning PM 必须先写明 Codex ownership，
 再创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR；Codex 接管后的返修不计入
 Zcode 轮数。
+Zcode-facing mirror 只描述外部接口和其他所有者，不出现 Codex 内部 PM/Reviewer/Worker、Session、模型或
+HOME。未提交残留若合同已失效，保持 `zcode-residue-contract-invalid` blocker，不提交也不交外部验收。
 
 **协议历史激活记录**：旧版 canonical 方案曾由 PR #602 合入
 `main=5b06579e14040b29895dd052831e7807033184ab`，旧版 mailbox 执行手册曾由 PR #603 同步到

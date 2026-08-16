@@ -1782,3 +1782,10 @@ candidate commit/head、也无 dirty task residue 时，invalid package 才由�
 未提交残留保全现场并保持 `zcode-review` blocker，不删除、不重置、不猜测，也不进入外部验收接口。
 所有外部接管都必须有 committed exact head。Zcode-facing prompt、Issue 和 mirror 不出现 Codex 内部
 Role；PM/Worker 分派只留在 Codex route。详细恢复规则仅由 mirror `WORKING_RULES.md` 维护，其余文档引用。
+
+后续 Reviewer 又发现 mirror 的旧章程/README/检查单仍残留 Codex、Supervisor、PM、Reviewer、Worker、
+Session、模型、HOME 和 `Codex/PM branch` 等内部身份；同时缺少“已有未提交 residue 但合同失效”的稳定
+状态。最终最小修正是：Zcode-facing mirror 统一改为外部工具、外部验收接口、其他所有者分支和后续产品
+消费者；未提交残留若合同失效，保持
+`zcode-review/state=blocked/blocked_by=zcode-residue-contract-invalid`，保全现场，不提交、不删除/重置，
+也不进入外部验收接口。Supervisor route 已确认只派遣正式 Role并核对短证据/生命周期，不亲自技术验收。

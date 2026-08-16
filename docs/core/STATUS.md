@@ -29,6 +29,8 @@
   从 exact head 继续原 branch/PR，且不再计入 Zcode 轮数。
   终止接管标记按 `ZCODE_COLLABORATION.md` 解释，外部接管必须有 committed exact head。中断残留按
   mirror 执行手册恢复；无法确认的未提交残留保持 `zcode-review` blocker，不虚构接管包。
+  Zcode-facing mirror 已统一只描述外部接口/其他所有者，不泄露 Codex 内部 Role、Session、模型或 HOME；
+  未提交残留若合同失效，保持 `zcode-residue-contract-invalid` blocker，不进入外部验收接口。
   本轮纠偏开始时 fresh query 为
   `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`；这只是本轮证据，
   后续必须重新查询。当前没有启动 Zcode 或创建任务。
