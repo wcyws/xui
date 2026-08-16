@@ -39,7 +39,10 @@ task residue 的
 `frozen-package-invalid` 保持在 `zcode-review/state=blocked`，由冻结方修订后可重新发布；
 `orphaned-claim` 先按 canonical residue snapshot 路径恢复：可确认的同任务残留由 fresh Builder 接管原
 worktree；完整性或 ownership 无法确认时写完整终止接管包，由 Supervisor 派 owning PM 处理，不无限
-blocked。已有 candidate head 或 dirty task residue 且合同失效影响该实现时，必须走终止接管。
+blocked。`zcode-recovery-integrity-unknown` 是唯一可 `head=none` 的接管：owning PM 必须明确取得原 task
+worktree ownership，并派 fresh Worker 先把原样残留保全为可复现 commit；该 worktree 随即成为此 Worker
+唯一隔离 worktree，形成 exact head 后再按普通流程处理。原 worktree 不可访问时只记录真实 blocker，
+不得声称接管完成。已有 candidate head 或 dirty task residue 且合同失效影响该实现时，必须走终止接管。
 
 Zcode 协作以自然语言 brief、检查清单和可复现证据为主。Supervisor 不要求 Zcode 建设 watchdog、
 自动杀进程、自动打断 agent、常驻轮询或机械治理脚本；RUN/TASK LOCK 只是短文字防漂移记录。

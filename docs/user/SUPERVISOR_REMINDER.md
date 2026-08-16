@@ -61,8 +61,10 @@ finding 或已有终止接管标记后不得再退回。终止接管标记按 `Z
 没有 candidate head 或 dirty task residue 的 `frozen-package-invalid` 保持在
 `zcode-review/state=blocked`，可由冻结方修订后重新发布。`orphaned-claim` 按 canonical residue snapshot
 恢复：可确认的同任务残留由 fresh Builder 接管原 worktree；完整性或 ownership 无法确认时写完整
-终止接管包，不无限 blocked，也不删除、重置或另建冲突 worktree。已有 candidate head 或 dirty task
-residue 且合同失效影响该实现时，必须终止接管。owning PM 必须先写明 Codex ownership，
+终止接管包，不无限 blocked，也不删除、重置或另建冲突 worktree。该 residue 包是唯一可 `head=none`
+的例外：owning PM 明确取得原 task worktree ownership，派 fresh Worker 先形成原样 preservation commit，
+再回到 exact-head 流程；worktree 不可访问时不得宣称接管完成。已有 candidate head 或 dirty task residue
+且合同失效影响该实现时，必须终止接管。owning PM 必须先写明 Codex ownership，
 再创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR；Codex 接管后的返修不计入
 Zcode 轮数。
 

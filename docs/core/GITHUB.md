@@ -17,7 +17,10 @@ PR target 为 `main`；C/E/M 按 frozen Issue target accepted mailbox。所有 Z
 `frozen-package-invalid` 和 `orphaned-claim` 等可恢复状态不在此集合；它们保持在
 `zcode-review/state=blocked` 并按 canonical residue snapshot 路径处理：可确认的同任务残留由 fresh
 Builder 接管原 worktree；完整性或 ownership 无法确认时形成终止接管包，不无限 blocked，也不删除、
-重置或另建冲突 worktree。已有 candidate head 或 dirty task residue 且合同失效影响该实现时必须终止接管。
+重置或另建冲突 worktree。`zcode-recovery-integrity-unknown` 接管包可暂为 `head=none`，但须记录 base、原
+branch/worktree、status、diff hash 和 commits；owning PM 派 fresh Worker 取得原 worktree ownership，
+先形成 preservation commit，之后回到 exact-head 流程。已有 candidate head 或 dirty task residue 且
+合同失效影响该实现时必须终止接管。
 
 ## 层级映射
 

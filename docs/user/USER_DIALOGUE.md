@@ -1766,3 +1766,10 @@ commits、PR、ownership、allowlist/contract 匹配）。能确认残留属于�
 独有 task commit 就更新 exact candidate head 后进入 check/repair。若来源、完整性或 ownership 无法确认，
 不无限 blocked，写 `zcode-recovery-integrity-unknown` 和完整 residue 接管包停放外部验收接口，由
 Supervisor 派 owning PM/Worker 接手。任何路径都不得删除、重置、丢弃残留或另建冲突 worktree。
+
+收口复审又指出：unknown dirty residue 只有 diff hash 而没有 commit 时，不能满足普通接管包的 exact-head
+要求。最终窄例外是 `zcode-recovery-integrity-unknown` 接管包允许 `head=none`，但必须记录 frozen base、
+原 branch/worktree、status、dirty diff hash、独有 commits 和可选 PR。Supervisor 仍不亲自处理，派
+owning PM；PM 明确取得原 task worktree ownership，创建 fresh Worker 在该原 worktree先把残留原样保全
+为可复现 commit，不夹带语义修复，形成 exact head 后再进入普通验收/返修流程。原 worktree 不可访问时
+只能记录真实 `residue-worktree-unavailable` blocker，不能虚报完整交接或丢弃残留。
