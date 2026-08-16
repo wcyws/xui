@@ -216,8 +216,8 @@ runtime 不可用、队列无可执行项或剩余项都有明确 blocker 时，
 
 队列为空时如实结束；不得自行扫描 catalog 找活、创建 Issue、解锁 Reserve 或制造 busywork。
 
-配置返修预算耗尽的任务不再留给下一轮 Zcode 重试，且预算不得超过五轮。交接包至少包含原
-Issue/PR/branch、exact head、实际
+配置返修预算耗尽、合同失效、风险升级、重复 root finding 或已有接管型 `blocked_by` 的任务不再留给
+下一轮 Zcode 重试，且预算不得超过五轮。交接包至少包含原 Issue/PR/branch、exact head、实际
 返修轮数、历轮 finding 摘要、最后失败命令/证据和未解决问题；写回外部验收接口后停止修改。
 
 单项失败只阻塞该项。当前对话开始混淆任务时，先把已知状态和证据写回 GitHub，不再领取新任务；以后
