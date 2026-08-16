@@ -14,6 +14,10 @@
 - 5 个 Reserve #287/#288/#289/#291/#292 仍未解锁；
 - 125 个已准入 sidecar Task 已全部完成，继续机械细分现有导航/索引会迅速变成重复工作。
 
+方案随后通过 PR #602 合入 `main=5b06579e14040b29895dd052831e7807033184ab`，Zcode-only 执行手册
+通过 PR #603 合入 accepted mailbox `ac04170c308377dd9aa4d2938c8e6d54fb9c639b`。因此 M/E/C、分级
+Checker、返修熔断和 candidate layout 已在两侧同步生效。
+
 当前没有因本方案自动变成 `zcode-ready` 的任务。先改变准入和验收模型，再由 Zcode Supervisor 基于
 accepted main 冻结真实候选；不能让 Zcode 自己从 catalog 名称猜任务。
 
