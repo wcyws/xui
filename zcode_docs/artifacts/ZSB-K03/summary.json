@@ -1,0 +1,136 @@
+{
+  "base_compatibility": {
+    "earlier_producer_base_is_ancestor_of_source_base": true,
+    "go_mod_module_path": "github.com/wcyws/xui",
+    "intervening_diff_is_docs_only": true,
+    "intervening_diff_paths": [
+      "docs/core/STATUS.md",
+      "docs/user/SUPERVISOR_REMINDER.md",
+      "docs/user/USER_DIALOGUE.md"
+    ],
+    "j02_meta_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "j03_meta_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+  },
+  "distributions": {
+    "j03_production_declaration_kinds_helper": {
+      "const": 66,
+      "func": 39,
+      "method": 11,
+      "type": 140,
+      "var": 1
+    },
+    "j03_production_declaration_kinds_test": {
+      "const": 641,
+      "func": 813,
+      "method": 488,
+      "type": 846,
+      "var": 60
+    }
+  },
+  "input_rebuild": {
+    "j02_counts_block_matches_rebuild": true,
+    "j02_keys_rebuilt_byte_exact": 836,
+    "j02_spine_keys": 836,
+    "j03_helper_neighborhoods": 145,
+    "j03_helper_references": 257,
+    "j03_reference_site_identities_unique": true,
+    "j03_test_neighborhoods": 418,
+    "j03_test_references": 2848
+  },
+  "j02_type_record_universe": {
+    "distinct_named_types_referenced": 93,
+    "named_type_records": 163,
+    "named_type_records_e02_attached": 162,
+    "named_type_records_not_referenced_by_either_side": 70,
+    "named_type_records_without_e02_node": 1,
+    "note": "referenced/unreferenced is a property of the frozen ZSB-J03 reference set, never a completeness claim about the ZSB-J02 type universe",
+    "referenced_named_type_kinds": {
+      "alias": 2,
+      "basic": 6,
+      "interface": 7,
+      "signature": 1,
+      "struct": 77
+    },
+    "spine_declarations": 836
+  },
+  "join_accounting": {
+    "both_sides": {
+      "joined_type_references": 986,
+      "no_duplicate_attach": true,
+      "partition_exact": true,
+      "reference_total": 3105,
+      "unmatched": 2119
+    },
+    "helper_side": {
+      "enclosures_total": 145,
+      "enclosures_with_joined_type_references": 72,
+      "enclosures_without_joined_type_references": 73,
+      "joined_type_references": 140,
+      "partition_exact": true,
+      "reference_total": 257,
+      "unmatched": 117,
+      "unmatched_reasons": {
+        "callable_reference_not_a_type": 50,
+        "constant_reference_not_a_type": 66,
+        "value_reference_not_a_type": 1
+      }
+    },
+    "test_side": {
+      "enclosures_total": 418,
+      "enclosures_with_joined_type_references": 276,
+      "enclosures_without_joined_type_references": 142,
+      "joined_type_references": 846,
+      "partition_exact": true,
+      "reference_total": 2848,
+      "unmatched": 2002,
+      "unmatched_reasons": {
+        "callable_reference_not_a_type": 1301,
+        "constant_reference_not_a_type": 641,
+        "value_reference_not_a_type": 60
+      }
+    }
+  },
+  "meta": {
+    "determinism": "stable JSON: object keys sorted, lists sorted by stable record keys (enclosure file, name, line, column; then reference line, column and declaration identity), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh isolated runs are byte-identical",
+    "earlier_producer_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "generator": "zcode_docs/tools/ZSB-K03",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-J03/test_reference_neighborhoods.json",
+        "artifact_sha256": "7d05615367a39e1f106b6cf4e68b98a378ae2f6da6d3fd84633f39e5bb884858",
+        "producer_generator": "zcode_docs/tools/ZSB-J03",
+        "producer_mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task_id": "ZSB-J03"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-J03/helper_reference_neighborhoods.json",
+        "artifact_sha256": "32cdbc4aac6dfa4ad328eedf238ecb5a900c9c708a8e393104c7d68cef8a4e80",
+        "producer_generator": "zcode_docs/tools/ZSB-J03",
+        "producer_mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task_id": "ZSB-J03"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-J02/type_neighborhoods.json",
+        "artifact_sha256": "7ff1c7744eb362d4ce8293197a79267b5c5beeba7c9a9da1a266d792fddfd847",
+        "producer_generator": "zcode_docs/tools/ZSB-J02",
+        "producer_mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task_id": "ZSB-J02"
+      }
+    ],
+    "join_model": "exact identity join: a ZSB-J03 test/helper production reference joins a ZSB-J02 type record iff the J03 production_declaration kind is \"type\" with an empty receiver and its (package_path, name, declaration file:line:column) equals exactly one ZSB-J02 neighborhood canonical identity whose kind is in the J02 producer-recorded named-type kind set (alias, basic, interface, signature, struct, map, slice, array, pointer, chan); callable (func/method), constant (const) and non-type value (var) references never join a type record and stay explicit in unmatched.json with reasons; a \"type\" reference whose exact identity matches a J02 non-type record is a producer identity disagreement (hard stop); a \"type\" reference with no J02 record at the exact identity stays explicit unmatched; name-only, package-only and similarity joins are never performed",
+    "mailbox_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+    "module_path": "github.com/wcyws/xui",
+    "navigation_only": "navigation facts only: exact-identity attachments of already-recorded type evidence to already-recorded test/helper reference sites; no coverage, adequacy, causality, behavior, quality, type-relatedness or completeness claim",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "task_id": "ZSB-K03"
+  },
+  "source_checks": {
+    "enclosure_positions_checked": 563,
+    "failures": 0,
+    "joined_reference_site_positions_checked": 986,
+    "named_type_declaration_positions_checked": 163
+  }
+}
