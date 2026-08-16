@@ -91,8 +91,11 @@ subagent：
 - 两者不读取 Builder 长解释，也不读取对方结论；任一 finding 都使 fixed head 失败；
 - 新 head 必须重新获得两个 fresh PASS。
 
-首次实现后默认最多两轮 fresh repair Builder。同一 root finding 连续出现两次，或两轮仍未通过，分别
-写 `blocked_by=repeated-root-finding` 或 `blocked_by=repair-budget-exhausted`，不得无限补丁。
+首次实现不计入返修轮数。frozen Issue 可设置更低预算，但最多进行五轮 fresh repair Builder；每轮由
+一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验。合同失效、风险升级或明显
+重复 root finding 可以提前停止。第五轮仍未通过时写
+`blocked_by=zcode-repair-budget-exhausted`，停止修改，并在外部验收接口留下原 Issue/PR/branch、exact
+head、历轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管；不得无限补丁。
 
 ## 并发准入
 
@@ -101,7 +104,7 @@ subagent：
 
 - 都是 live `zcode-review` 原分支返修，或都已被 Coordinator 从 live `zcode-ready` 领取并写回 claimed；
 - frozen base、task class、verification tier、contract、oracle、negative controls、root chain、
-  drift keys、conflict keys、repair budget 和 adoption note 均清楚；
+  drift keys、conflict keys、repair budget（1–5，未写时按 5）和 adoption note 均清楚；
 - allowed paths 两两无交集，也不写共享生成物、索引、manifest、锁文件或 batch 状态文件；
 - 不涉及同一 Function、合同、schema、migration、composition、provider/consumer 或真实依赖链；
 - 每项都有独立 branch、worktree、Issue 和 PR 生命周期；
@@ -209,6 +212,9 @@ runtime 不可用、队列无可执行项或剩余项都有明确 blocker 时，
 验证和 blocker 后结束。结束前重新查看 claimed/review/ready，避免遗漏即可。
 
 队列为空时如实结束；不得自行扫描 catalog 找活、创建 Issue、解锁 Reserve 或制造 busywork。
+
+五轮返修耗尽的任务不再留给下一轮 Zcode 重试。交接包至少包含原 Issue/PR/branch、exact head、实际
+返修轮数、历轮 finding 摘要、最后失败命令/证据和未解决问题；写回外部验收接口后停止修改。
 
 单项失败只阻塞该项。当前对话开始混淆任务时，先把已知状态和证据写回 GitHub，不再领取新任务；以后
 可由新的 Zcode 对话从公开状态恢复。不要使用脚本强制中断或杀死正在工作的 agent。

@@ -29,8 +29,8 @@ independent tasks without needing to know who accepts it.
   pure transforms, parsers/formatters, ordinary Get/List, thin adapters,
   frozen-DTO UI, read-only CLI, exact local bugs and independent fixtures).
 - The Issue freezes `task_class`, `verification_tier`, contract hash, oracle,
-  negative controls, root chain, drift/conflict keys, repair budget and adoption
-  note before claim. It also gives expected changed paths/diff, exact external
+  negative controls, root chain, drift/conflict keys, repair budget (1–5,
+  defaulting to 5 when omitted) and adoption note before claim. It also gives expected changed paths/diff, exact external
   commands and the short evidence format so external review stays cheaper than
   reimplementation.
 
@@ -77,8 +77,13 @@ independent tasks without needing to know who accepts it.
   unlock Reserve, or scan for busywork.
 - Ready inventory and concurrency have no artificial numeric cap, but conflict
   keys must be disjoint, claim/status writes stay serial, and one Coordinator must
-  maintain a reliable ledger. Repeated root findings or two failed repair rounds
-  block only that Issue instead of looping.
+  maintain a reliable ledger. A frozen Issue may set a lower repair budget, but
+  Zcode performs no more than five fresh repair rounds. Each round requires a new
+  Builder head and all required fresh Checker results. Contract drift, risk
+  escalation or a clearly repeated root finding may stop earlier.
+- When the fifth repair round still fails, stop modifying the task and leave the
+  original Issue/PR/branch, exact head, round findings, final failing evidence and
+  unresolved problem at the external acceptance interface for takeover.
 - An invalid, drifted or oversized frozen package is never repaired by Zcode.
   Explain the blocker, remove it from the ready queue and wait for the external
   task freezer to revise and republish it. No transition-control script is
