@@ -1536,3 +1536,38 @@ Issue/merged PR；读取前核对 accepted mailbox、frozen source/base 与当�
 live Zcode 队列、Reserve、Session/worktree、未验收 branch/head，禁止写 mailbox、替 Zcode
 review/merge/close、等待 Zcode 或让 sidecar gating 产品主线；真正进入 main/docs/测试/UI/runtime 仍须
 正式 PM/Function 任务。该授权不改变 Supervisor 不越过 PM 管 Worker 的规则。
+
+## 2026-08-16 用户要求充分利用近乎无限、高并发但低可靠的 Zcode
+
+用户要求在此前方案上继续完善并形成最终方案，重新核对用户需求和项目核心。用户明确补充 Zcode 的
+真实特性：用量接近无限且拥有高并发，但容易犯错、漂移、反复返工、修复不到位并只处理表面。后续
+不能因为额度大就扩大 Zcode 的产品判断权，也不能继续主要依赖已经接近饱和的仓库索引 sidecar。
+
+最终裁决是把算力用于冗余和隔离，而不是大任务或自治：保留 M mechanical sidecar；新增 E
+evidence/reproduction；以 C mailbox-only candidate implementation package 作为未来主要额度出口。
+C 类只为 canonical main 已经冻结合同、oracle、root chain、allowlist 和 negative controls 的非
+critical-path Function 生成 `candidate.patch`、manifest 与 evidence，不直接修改产品 branch 或
+`main`，也不计产品 Function 完成。产品 PM 后续按 Function ID/path 对 accepted mailbox 做一次零等待
+只读查找；可用则应用后按正常产品流程重新验收，缺失、漂移或不合适就忽略，不等待 Zcode。
+
+为针对模型容易表面修复，C、Bug reproduction、返修和重要 E 使用 Reinforced verification：fresh
+Worker 后分别由互不读取结论的 fresh Spec Checker 和 fresh Evidence Checker 检查。必须证明父 head
+真实失败、子 head 通过、入口到输出/副作用的最短调用或数据链闭环、negative control 能杀死错误实现，
+且没有硬编码 fixture、吞错、放宽断言、匹配无关日志或绕过 caller。首次实现后默认最多两轮 fresh
+repair；同一 root finding 连续出现两次或两轮仍失败时只阻塞该 Issue，禁止无限补丁循环。
+
+ready 库存、历史任务数和 Zcode 并发不设人为固定数字上限；单一 Batch Controller 按 conflict keys
+分片并尽量填满 runtime，但 claim/label/status 必须串行，各任务仍独立 Issue/branch/worktree/PR/
+Worker/Checker。Controller 一旦无法可靠维护 ledger，先持久化全部状态再结束，由新父会话恢复；不得
+复用 subagent、共享 worktree 或同时使用多个 claim Controller 追求并发。
+
+项目核心与红线保持不变：优先完整可用功能、速度和稳健；XUI 仍是 Controller 主动管理自治 Node，
+P0 Inbound 仅 VLESS/Hysteria2，Web 不直接拼 Xray JSON，Traffic 不改 Draft，Node 不依赖 Controller；
+schema、migration、composition、shared contract、密钥/删除/恢复、事务/并发/生命周期、当前或下一主链
+provider/consumer 和任何需要产品语义裁决的工作仍禁止交给 Zcode。没有合格任务时队列允许为空，
+不得以低价值测试、重复索引、mock、资产或抽象填满额度。
+
+本轮 live 核对：`main=0d988e615528ef0d170a1899b7f8571f967a1a3e`，accepted mailbox
+`d017ba389e77afcd034d092b87fac38c628c80c5`，claimed/review/ready/codex-review 均为 0，5 个 Reserve
+#287/#288/#289/#291/#292 仍未解锁。最终方案本身不自动把任何 catalog Function 判为 ready；下一步
+应由 Zcode Supervisor 基于 accepted main 做一次 M/E/C 候选库存 harvest，再逐项冻结 Issue。

@@ -26,7 +26,7 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 
 ## 当前状态
 
-读取 [`core/STATUS.md`](core/STATUS.md)。早期阶段性 Reviewer 沙盘见 [`core/READINESS.md`](core/READINESS.md)，Repository Intake 与 P0 裁决见 [`core/REVIEW_2026-08-07.md`](core/REVIEW_2026-08-07.md)，Zcode 五条已返回 repository stacks 的 intake 结论见 [`core/REVIEW_2026-08-13_ZCODE_STACKS.md`](core/REVIEW_2026-08-13_ZCODE_STACKS.md)，非阻塞 Zcode 长批次候选与 Reserve 见 [`core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md`](core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md)。Wave 1 首批已落地 HTTP common、Node install、Neutral IR、最小 Bundle contract 和 Web shell；当前按真实 main 依赖选择 Wave 2 最小任务，以 [`core/STATUS.md`](core/STATUS.md) 为当前事实。
+读取 [`core/STATUS.md`](core/STATUS.md)。早期阶段性 Reviewer 沙盘见 [`core/READINESS.md`](core/READINESS.md)，Repository Intake 与 P0 裁决见 [`core/REVIEW_2026-08-07.md`](core/REVIEW_2026-08-07.md)，Zcode 五条已返回 repository stacks 的 intake 结论见 [`core/REVIEW_2026-08-13_ZCODE_STACKS.md`](core/REVIEW_2026-08-13_ZCODE_STACKS.md)，非阻塞 Zcode 长批次候选与 Reserve 见 [`core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md`](core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md)，高并发低可靠 Zcode 的最终扩容与强化验收方案见 [`core/REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`](core/REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md)。Wave 1 首批已落地 HTTP common、Node install、Neutral IR、最小 Bundle contract 和 Web shell；当前按真实 main 依赖选择 Wave 2 最小任务，以 [`core/STATUS.md`](core/STATUS.md) 为当前事实。
 
 ## 运行约定
 

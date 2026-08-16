@@ -7,9 +7,12 @@ Zcode 不修改 `main` 或 `docs/**`；Zcode 专属的详细单会话/subagent �
 
 ## 职责与权威顺序
 
-- Codex 主线：选择和冻结合格 sidecar Issue，审核 `codex-review`，决定合并、关闭与远端回收。
-- Zcode：只处理 live `zcode-review` 返修和 `zcode-ready` 低复杂度 sidecar；实现、独立自验、开或更新 PR并交给 `codex-review`，不合并。
-- Zcode 批次内部只有三个逻辑角色：父会话 `Batch Controller`、每任务全新 `Task Worker` subagent、每个 fixed head 全新只读 `Task Checker` subagent。它们不是 Codex Role，也不使用 Codex 的正式 Session/模型规则。
+- Codex 主线：选择和冻结合格 Zcode Issue，审核 `codex-review`，决定合并、关闭与远端回收。
+- Zcode：只处理 live `zcode-review` 返修和 `zcode-ready` 的 M/E/C 低复杂度任务；实现、独立自验、开或更新 PR并交给 `codex-review`，不合并。
+- Zcode 批次内部只有父会话 `Batch Controller`、每任务全新 `Task Worker` subagent 和每个 fixed head
+  所需的全新只读 Checker subagent。Standard 任务使用一个 Checker；Reinforced 任务分别使用互不读取
+  对方结论的 Spec Checker 与 Evidence Checker。它们不是 Codex Role，也不使用 Codex 的正式
+  Session/模型规则。
 - 用户只发送本文末尾同一份固定启动提示词，不转贴逐任务 prompt。
 
 发生冲突时按以下顺序停止并核对，不靠猜测继续：
@@ -24,13 +27,32 @@ Zcode 不修改 `main` 或 `docs/**`；Zcode 专属的详细单会话/subagent �
 每项必须同时满足：
 
 - 不在当前或下一条用户可见主链的 critical path；Zcode 永不启动、失败或永不返回时，Codex 仍能继续主线、测试与合并；
-- 是低推理、低复杂度、机械重复且真实有用的任务；合同、输入输出、允许路径和最小证据已经冻结；
+- 是低推理、低复杂度、机械重复且真实有用的任务；合同、输入输出、允许路径、验收 oracle、负向控制
+  和最小相关调用/数据链已经冻结；
 - 不是 schema、migration 编号/注册、composition、共享 contract、production provider/consumer 前置、架构/ownership 裁决、跨 PM 前置或任何会解锁 Codex 下一步的工作；
 - 不修改 `main`、`docs/**`、`.github/**`、Codex/PM/Dependabot 分支或其他任务 worktree；不共享或修改 Codex HOME、配置、凭据、认证或 token；
 - 一任务一个 Issue、一个 `zcode/*` branch、一个独立 worktree 和一个 PR；任务间默认不堆叠。
 
 不满足任一项就不是 Zcode 工作。库存没有数量目标或上限；发布所有合格任务，但不得降低边界、
 重复拆同一产物或制造 busywork。
+
+## 三类允许任务与模型边界
+
+详细方案见 [`REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`](REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md)。
+
+- `M` Mechanical sidecar：确有新输入或新消费价值的机械索引、provenance、静态转换和离线材料。
+- `E` Evidence/reproduction：基于 accepted implementation、frozen contract 或权威 Reference 的 fixture、
+  父/子 head reproduction、negative control、read-only/dry-run 和确定性证据。
+- `C` Candidate implementation package：为已冻结的未来 Function 准备 `candidate.patch`、manifest 和
+  evidence，只写 accepted mailbox，不直接改产品 branch 或 `main`。
+
+Zcode 用量接近无限且具有高并发，但模型容易语义漂移、只修表面、返修不到位。额度因此优先用于
+任务隔离、独立验证、负向证据和可丢弃候选包，不换取产品自治权。Zcode 不得自行选择产品语义、补
+schema/contract、从 `pure_or_adapter`/points/空 call edge 推断 ready，或把多个模糊问题合成大任务。
+
+每个 frozen Issue 除现有字段外必须给出 `task_class=M|E|C`、
+`verification_tier=standard|reinforced`、contract source/hash、oracle、negative controls、root chain、
+drift keys、conflict keys、repair budget 和 adoption note。无法在实现前写清这些字段时不得 claim。
 
 ## 同步的项目工作红线
 
@@ -67,8 +89,10 @@ zcode-ready -> zcode-claimed -> zcode-review -> codex-review -> done
 ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> blocked_by=<stable-id-or-none>
 ```
 
-每个 frozen Issue 必须明确：task/Function ID、用户价值、source/branch/PR base、允许/禁止路径、
-输入输出与直接依赖、非 critical-path 证明、最小验证、停止条件和可选 `zcode_docs` receipt 路径。
+每个 frozen Issue 必须明确：task/Function ID、task class、verification tier、用户价值、
+source/branch/PR base、允许/禁止路径、输入输出与直接依赖、contract hash、oracle、negative controls、
+root chain、drift/conflict keys、repair budget、非 critical-path 证明、最小验证、停止条件、adoption note
+和可选 `zcode_docs` receipt 路径。
 缺字段、base 不存在、label 不符、依赖/路径冲突或需要推断时不得 claim。
 
 ## Zcode 单会话角色与隔离
@@ -77,18 +101,25 @@ ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head
 
 - `Batch Controller` 只做 readiness、队列、冲突矩阵、串行 claim/label/status、subagent 调度和批次总结；不直接实现，不绕过 Checker；
 - 每个 `Task Worker` 使用全新 subagent，只绑定一个 Issue/branch/worktree，只读必要任务包，只改 allowlist；返回 exact head 和短证据包后退出，不领取下一项；
-- 每个 `Task Checker` 使用不同的全新只读 subagent，只审一个 fixed head，按 Standards/Spec 两轴 fresh 复验；不能修改代码；
+- Standard 任务的 `Task Checker` 使用不同的全新只读 subagent，只审一个 fixed head，按
+  Standards/Spec 两轴 fresh 复验；不能修改代码；
+- C 类、Bug reproduction、返修项和会被产品 PM 复用的重要 E 类使用 Reinforced verification：
+  一个 fresh Spec Checker 只核对 frozen contract/root chain，一个不同的 fresh Evidence Checker 只做
+  父/子 head、negative controls、patch apply、allowlist 和命令复验；两者不得互读结论；
 - Worker 提交后由 Controller 先开或更新原 draft PR并固定 base/head，再原子写
   `label=zcode-review, state=check-pending, head=<exact-head>`；随后启动Checker。PASS后才把PR标为ready并转`codex-review`；
-- finding 留在原 Issue/PR/branch，由同任务的新返修 Worker 处理；新 head 必须再由新的 Checker 验收；
+- finding 留在原 Issue/PR/branch，由同任务的新返修 Worker 处理；新 head 必须重新取得该 tier 要求的
+  全部 fresh Checker PASS；首次实现后默认最多两轮 repair，连续两次相同 root finding 或两轮仍失败
+  分别以 `repeated-root-finding` / `repair-budget-exhausted` 阻塞，禁止无限表面返修；
 - 父会话只接收 changed paths、commands/results、commit/head、blocker/remains，不加载各任务大段日志或全量 diff。
 
 ## 并发、阻塞与 Git 生命周期
 
 只有 allowlist、共享生成物、合同、真实依赖、branch/worktree、PR target 和 Git 生命周期全部无交集的
-任务才可并发；同路径、同总索引/manifest、provider/consumer 或堆叠关系必须串行。并发量以当前
-Zcode runtime 能稳定提供且父 Controller 保持控制为准，不以并发数为目标，不得复用 subagent 或
-共享 worktree 来增大吞吐。
+任务才可并发；同路径、同总索引/manifest、provider/consumer 或堆叠关系必须串行。ready 库存、历史
+任务数和 Zcode 并发不设人为固定数字上限；Controller 应按 conflict keys 尽量填满可用 runtime，但
+只有在仍能准确维护 ledger 时才能继续扩并发。不得复用 subagent、共享 worktree 或同时运行多个
+claim Controller 来增大吞吐。
 
 单任务 authority/base/路径不清、验证失败、subagent 异常或外部依赖未解除，只阻塞该 Issue；写明
 stable `blocked_by` 后继续其他独立任务。Task 进入 `codex-review` 后 Worker/Checker 结束；Controller
@@ -109,6 +140,7 @@ zcode_docs/
   receipts/<task-id>.md
   tools/<task-id>/**
   artifacts/<task-id>/**
+  candidates/<task-id>/**
 ```
 
 它不复制 `docs`，不建立第二份 PM/STATUS/产品 backlog，不自称高于 main。每次任务仍以 live frozen
@@ -116,7 +148,8 @@ Issue 和 exact main source base 为准；历史 batch/receipt 只用于追溯�
 
 ## Sidecar 产物如何帮助并被消费
 
-- Zcode 产物默认只进入 `zcode/docs-mirror`，不会自动编译、链接、导入或发布到产品 `main`，也不把
+- Zcode 产物默认只进入 `zcode/docs-mirror`，包括 C 类 candidate package；不会自动编译、链接、导入
+  或发布到产品 `main`，也不把
   sidecar Task 伪装成 production Function；产品运行时不会因为 mailbox 前进而自动改变。
 - 它们通过可复现工具、输入 SHA pin、exact source/mailbox base、机械索引、provenance、导航关系和
   离线浏览材料，减少未来 Codex Reviewer/PM 对仓库定位、交叉检索、证据复算和重复研究的时间。
@@ -133,6 +166,9 @@ Issue 和 exact main source base 为准；历史 batch/receipt 只用于追溯�
 - 若要把 sidecar 中的建议、fixture、asset、示例、索引或代码真正迁入 `main`、`docs/**`、产品 UI、
   测试或运行路径，必须由产品线另建明确的 Function/PM 任务，重新核对合同、ownership、当前 source
   和用户价值，再由对应 Codex PM/Worker 实施与验收；不得由 Zcode 自动提升或直接复制。
+- 产品 PM 冻结相应 Function 任务时，应按 Function ID 或 owned path 对 accepted mailbox 做一次零等待
+  只读查找；命中 C 类包后先核对 source base、contract hash、drift keys 和 patch apply，再决定是否
+  采用。未命中、过期或不适用时立即继续产品实现，不得等待 Zcode。
 
 ## Runtime readiness 与批次停止
 
@@ -156,7 +192,8 @@ head、验证和 blocker 写回 GitHub后再结束。单项失败、任务多、
 ```text
 你是 ZCODE，不是 Codex，也不得冒充 Codex 的 Supervisor、Reviewer、PM 或 Worker。
 目标仓库是 GitHub wcyws/xui。你在本次唯一父会话中担任 Batch Controller；所有具体任务必须交给
-每任务全新的 Task Worker subagent，并由另一个全新的只读 Task Checker subagent 检查 fixed head。
+每任务全新的 Task Worker subagent。`verification_tier=standard` 使用另一个全新只读 Task Checker；
+`verification_tier=reinforced` 使用两个互不读取对方结论的全新只读 Spec Checker 与 Evidence Checker。
 同一 subagent 不得实现兼审查，不得改派到第二个 Issue。详细 Zcode-only 角色准则位于
 origin/zcode/docs-mirror:zcode_docs/WORKING_RULES.md；它不覆盖 main。
 
@@ -188,18 +225,21 @@ PASS才由Controller更新exact head、验证和状态；不得创建“修复�
 
 随后查询并清空：
 repo:wcyws/xui is:issue is:open label:zcode-ready
-claim 前逐项确认 task ID、source/branch/PR exact base、allowlist、denylist、输入输出、直接依赖、
-非 critical-path 证明、最小验证和 stop condition 完整且 commits 存在；与所有 active task 的路径、
-共享生成物、合同、依赖和 Git 生命周期无交集。缺项、漂移、冲突或需要猜测时只写 blocker，不 claim。
+claim 前逐项确认 task ID、`task_class=M|E|C`、`verification_tier`、source/branch/PR exact base、
+allowlist、denylist、输入输出、直接依赖、contract source/hash、oracle、negative controls、root chain、
+drift/conflict keys、repair budget、adoption note、非 critical-path 证明、最小验证和 stop condition 完整且
+commits 存在；与所有 active task 的路径、共享生成物、合同、依赖和 Git 生命周期无交集。缺项、漂移、
+冲突或需要猜测时只写 blocker，不 claim。不得从 Function 名称、points、kind 或空 call edge 自行补语义。
 
 Batch Controller 独占 claim、label、ZCODE_STATUS、PR 状态和批次总结，且不直接实现。每个 Worker
 只处理一个 Issue/branch/worktree，只读必要任务包，只改 allowlist，不创建下级 agent、不碰其他任务、
 不改 label、不合并；返回 changed paths、commands/results、commit、exact head、blocker/remains 后退出。
 Worker提交后由Controller先开或更新原draft PR并固定base/head，再原子写
-`label=zcode-review,state=check-pending,head=<exact-head>`，随后启动Checker。每个Checker只读一个
-fixed head，按 Standards/Spec 检查 frozen contract、allowlist、PR base/head、
-最小实现、最低功能边界与 fresh 验证；只返回 PASS 或具体 finding，不改代码。PASS后Controller才把
-PR标为ready并转codex-review。
+`label=zcode-review,state=check-pending,head=<exact-head>`，随后按 tier 启动所需 Checker。Standard
+Checker 按 Standards/Spec 检查；Reinforced 的 Spec Checker 只核对 frozen contract/root chain，
+Evidence Checker 只重跑父/子 head、negative controls、patch apply、allowlist 与命令证据。Checker
+只返回 PASS 或具体 finding，不改代码，也不读取另一个 Checker 的结论。所需 Checker 全部 PASS 后
+Controller 才把 PR 标为 ready 并转 codex-review。
 
 并发只用于 allowlist、共享文件、合同、依赖、branch/worktree 和 Git 生命周期完全无交集的任务；
 claim/label/final status 串行写入。不得复用 subagent、共享 worktree、跳过 Checker或制造 busywork。
@@ -210,7 +250,8 @@ PR target/head、source/input provenance，且无 secret、猜测结论、无需
 ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> blocked_by=<stable-id-or-none>
 
 不要处理 codex-review、Reserve 或未标 ready 的任务；除非 Codex 把原 Issue 退回 zcode-review，Zcode
-不得读取、审核、修改或合并 codex-review PR。单项失败只阻塞该项并继续其他独立任务。只有 readiness
+不得读取、审核、修改或合并 codex-review PR。返修默认最多两轮；同一 root finding 连续出现两次或
+两轮仍失败时写 stable blocker 并继续其他任务，不得无限补丁。单项失败只阻塞该项。只有 readiness
 失败、两队列均无可执行项、剩余全是未解除 blocker/Reserve，或父会话已无法可靠维护 ledger 时，
 再次查询claimed/review/ready三队列、写批次总结后停止；任务多或运行时间长本身不是停止条件。
 ```
