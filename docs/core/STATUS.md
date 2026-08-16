@@ -30,6 +30,19 @@
   worktree `/home/capi/.codex/worktrees/7e77/xui`、`HEAD == origin/main == 8aaeae8...` 且 clean；PM 先
   修正 PM01 对已 MERGED PR #70 的陈旧 lifecycle 描述并冻结 N03-F03 Worker note，之后最多创建一个
   正式 Worker。
+- **N03-F03 COMPLETE / PRODUCT CHAIN RECOVERED（2026-08-16）**：唯一 Worker Session
+  `01a00915-6820-75e1-aadb-5dbcd852a42d` 由 PM01 创建和管理；产品 PR #596 accepted code head
+  `4aab7a8a101d9146f5919f3ea7e5431bcd82ec81`、final head
+  `b0c560cb722ed2cff922c140025fab077fc87e2b`，经 Supervisor terminal fixed-head Standards/Spec
+  `0/0` 后以 merge commit `84b9e6f013fbbca5b371f21272b3258927c725da` 合入，Issue #595
+  CLOSED completed。merged-main `go test ./internal/node/state/core -run '^TestWithStateTx_' -count=1 -v`
+  fresh PASS 6/6；callback rollback-failure 与 panic rollback/re-panic identity 各自 fresh ×20 PASS。
+  PM01 docs-only closeout PR #597 fixed head `f0696f2ab25a2aa8a4f9ff8aaea276e28e05206a`
+  以 merge commit `0d988e615528ef0d170a1899b7f8571f967a1a3e` 合入。Worker 与 PM01 Sessions 均已归档，
+  两个 worktree 及产品/closeout 本地、远端 branches 均在 clean/ancestor 核验后回收；当前产品正式链
+  只有 Supervisor `01a0090d-a73a-71e0-9ac8-db428e351c65` active，无 Active Reviewer、PM 或 Worker。
+  N03-F03 只完成 caller-owned Node state DB 短事务 seam；未来 N08-F04 仍须自行定义并实现
+  policy/schema，不能据此声称 Node policy apply 或用户可达能力完成。
 - **ZCODE BATCH K COMPLETE / QUEUE EMPTY（2026-08-16）**：Zcode 已把 #578–#584 全部送入
   `codex-review`。Supervisor 对 exact heads `5054a113...`、`b7a2ea32...`、`8f336e77...`、
   `2d2354d7...`、`2c19d270...`、`f9c10de1...`、`066b05e3...` 逐项独立核对 PR base/head、单任务
@@ -324,23 +337,14 @@
    #504–#513。每项继续使用全新 Worker 与不同的只读 Checker；时间和任务数量不是停止条件。
    Reserve #287/#288/#289/#291/#292 未解锁，不得 claim。
 
-2. 当前 ACTIVE DELIVERY，本 Codex 产品链为 Supervisor
-   `01a0090d-a73a-71e0-9ac8-db428e351c65` active；唯一 PM01
-   `01a00913-3594-73e3-9061-4c46cff2608d` startup acceptance GREEN，尚无 Active Reviewer 或 Worker。
-   当前唯一候选已冻结为 PM01 `N03-F03 WithStateTx(fn)`；PM 文档/Worker note 冻结后最多创建一个
-   `gpt-5.6-luna / max` 正式 Worker。该 Function 只提供 Node state caller-owned DB 的短事务 seam，
-   不实现 `N08-F04` policy document/schema，不新增 migration，不触碰 PM08 owned paths。Node create 已完成
-   `BuildController -> real Node repository/NodeCreator -> Services -> BuildRouter -> C02-F09` 内部
-   composition；C14-F03 transport validation 也已完成并为 C14-F04..F08 提供真实 provider。下一步只做
-   有界 live dependency review 已完成：没有 ownership/共享契约冲突，不创建 Reviewer；排除仍被
-   lifecycle/polling DAG 阻塞的 C00-F05，以及当前 typed config 缺合同字段、会迫使 type 扩张或空
-   renderer 的 C14-F04/F06/F07/F08。PM06 `C14-F05` preflight也已因 side/return/failure/empty-mode
-   wire合同不足返回 blocker，未创建Worker并已归档回收。PM02 `C01-F09 NodeRepo.Delete(ctx,nodeID)`
-   repository leaf现已完成产品/closeout合入与全部下级生命周期回收；它解除C03-F03 repository前置，
-   但不冻结C03-F03产品删除语义。下一步重新做一次有界live dependency review后再创建唯一PM；
-   C00-F05/cmd/process
-   仍受真实 lifecycle/polling 依赖阻塞，不得因 router 已接线就提前吞并 process 或声称用户可达 REST。
-   当前继续完全不管 Zcode。
+2. 当前 ACTIVE DELIVERY，本 Codex 产品链只有 Supervisor
+   `01a0090d-a73a-71e0-9ac8-db428e351c65` active；N03-F03 产品/closeout与全部下级生命周期已收敛，
+   无 Active Reviewer、PM 或 Worker。下一步先从最新 `main` 做一次新的有界 live dependency review，
+   只比较当前代码、相关 PM README、active ownership/call-edge 与精确产品 GitHub 事实，再创建至多一个
+   正式 PM。不得把 N03-F03 扩张为 N08-F04 policy/schema，也不得因 router 已接线就声称用户可达 REST。
+   accepted Zcode mailbox 的已验收 artifact/tool/receipt 仅在具体候选相关时按需只读消费；读取前核对
+   accepted mailbox、frozen source/base 与当前代码漂移，不读取或管理 live 队列/Reserve/Session/
+   worktree/未验收 head，不等待 Zcode，不让 sidecar gating 产品主线，真正采用仍走正式 PM/Function。
    C14-F01、C14-F03 与 C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
    字段/证书策略合同不足保持阻塞。`C15-F05 GenerateRealityKeyPair(nodeID)` 也不得机械启动：现有
    合同同时写目标节点、本地工具和通过节点 Xray 命令生成，执行位置/依赖 seam 尚不唯一。Reviewer
