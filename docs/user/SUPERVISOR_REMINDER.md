@@ -51,8 +51,9 @@ Provider、明确四态 DOM 断言和其余 API fail-fast。暂停产品 Supervi
 产品 Supervisor 已恢复；当前 Codex 唯一 active Function 是 PM01 `N02-F01`，独占
 `internal/node/ipc/common/listen_unix_socket.go`、对应 test、PM01 README、N02-F01 Worker note 及冻结合同，
 与 #613 Web allowlist 无重叠。`/work/xui` 已归还 clean `main`，#614 文档工作迁到独立 worktree
-`/home/capi/.codex/worktrees/zcode-supervisor-20260816/xui`。必须由新的 fresh Reviewer 对修订 head 完整复审
-并负责合入。任何后续对话都必须重新查询，不能沿用本快照。
+`/home/capi/.codex/worktrees/zcode-supervisor-20260816/xui`。#613 的 owning/integrating PM 固定为 PM16；
+fresh Reviewer 只做本次全局协议/漂移复审，Reviewer 0/0 后由 PM16 执行合入。Supervisor 不验收、不合并。
+任何后续对话都必须重新查询，不能沿用本快照。
 
 **Zcode 启动/循环规则（2026-08-16 用户确认）**：每个新 Zcode 对话只粘贴一次
 `ZCODE_COLLABORATION.md` 当前固定提示词。一个任务交到 `codex-review` 后，Zcode 不等待 Supervisor、

@@ -1897,3 +1897,11 @@ Supervisor，还是重复使用启动提示词持续工作。
 外部验收/接管时，才结束本轮并由用户回到 Supervisor 对话要求检查。以后出现新一轮 ready 库存时，
 新建 Zcode 对话并粘贴当时 `ZCODE_COLLABORATION.md` 中的最新固定提示词；不得无限复用旧对话或旧协议
 快照。
+
+后续 fresh Reviewer 对 head `8abfe2d64cb9d3bad4c55438e01a038c1feb3d56` 的独立审查为
+Standards 1 / Spec 1，未标 Ready、未合入。Spec finding 指出固定提示词本体虽然写了任务间继续查询，
+但没有逐字包含“本轮新对话只粘贴一次”和“以后新一轮使用新对话/最新提示词”；本轮已把这两句直接
+写入可复制固定提示词。Standards finding 指出 Reminder 错把合入责任交给 Reviewer；canonical
+`DELIVERY.md` 和 Supervisor route 要求 Reviewer 只做全局判断，普通 Zcode 外部验收/合入由指定的
+owning/integrating PM 执行。本轮因此固定 #613 的 owning/integrating PM 为 PM16：fresh Reviewer 完成本次
+全局协议/漂移复审并给出 0/0 后，由 PM16 执行合入；Supervisor 仍只协调，不技术验收、不合并。

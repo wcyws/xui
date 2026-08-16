@@ -245,6 +245,9 @@ finding 仍在 frozen contract 内、风险未升级、未出现重复 root find
 ```text
 你负责执行 wcyws/xui 中已经冻结并交给 Zcode 的任务。
 
+本固定提示词只在本轮新建的 Zcode 对话中粘贴一次。以后开始新一轮 Zcode 时，新建对话并粘贴当时
+canonical 文档中的最新固定提示词，不无限复用旧对话或旧协议快照。
+
 开始前请 fetch 最新远端，并阅读：
 - main:docs/README.md
 - main:docs/core/ZCODE_COLLABORATION.md

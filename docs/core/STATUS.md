@@ -39,6 +39,8 @@
   labels。用户进一步要求明确启动方式：每个新 Zcode 对话只粘贴一次 canonical 固定提示词；每个任务送到
   `codex-review` 后不等待外部工具，fresh 查询队列并继续下一项；队列为空、命中 stop condition 或只能
   等待外部流程时才结束本轮。以后新一轮使用新的 Zcode 对话和当时最新提示词，不无限复用旧对话。
+  #613 的 owning/integrating PM 固定为 PM16；fresh Reviewer 只做本次全局协议/漂移判断，Reviewer 0/0 后
+  由 PM16 完成 Codex 侧合入，Supervisor 不验收、不合并。
 - **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
   独立工具，不共享对话、记忆、子 agent、运行状态或用户指令，只通过 Git、GitHub、协议、frozen Issue
   和 `ZCODE_STATUS` 协作。`codex-review` 名称保留兼容既有 label，语义统一为外部验收接口；Zcode 不
