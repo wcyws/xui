@@ -93,9 +93,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01/F02/F04/F05 已分别通过 PR #56/#58/#60/#67 合入；N03-F01 root-portable test 基线维护已通过 PR #62 合入且 Function 完成数不变
-- 当前任务：既有 N00-F01 的 Node ID/state DB/default meta 合同补正；Stage 裁决见 [`../../core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md`](../../core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md)
-- Active Worker：`pm01/n00-f01-init-node-contract`；RED `52ee06a`、GREEN `77bacca`、真实 CLI 验收 `aac8ff2`、证据 `41655c4`、PR handoff `242bc99`；Ready PR [#70](https://github.com/wcyws/xui/pull/70) 已创建、非 Draft、OPEN、未合并。第一轮 review head `b52fb80` 的三项 findings 已在 code head `7c14d93` 修复；第二轮 review head `c61d96f` 的 Standards judgement call（删除无人读取的 `stateTestMeta.getCall` 及 append）已在 code head `750cf4d` 修复。该 correction 仍计同一个已完成 Function，不增加 Function 数或 points；不启动 N03-F03 或其他 Function
+- 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01/F02/F04/F05 已分别通过 PR #56/#58/#60/#67 合入；N03-F01 root-portable test 基线维护已通过 PR #62 合入且 Function 完成数不变；既有 N00-F01 correction 已通过 PR #70 合入 `main`，merge commit 为 `918106fe9e65fe53576392e7bb887e9984932343`
+- 当前任务：N03-F03 `WithStateTx(db, fn)`；唯一 Worker task/session 为 `01a00915-6820-75e1-aadb-5dbcd852a42d`
+- Active Worker：`pm01/n03-f03-with-state-tx`（N03-F03，task/session `01a00915-6820-75e1-aadb-5dbcd852a42d`）；旧 `n00-f01-init-node-contract` Worker 为历史记录，不再是 Active Worker；本轮不启动 N08-F04 或其他 Function
 - Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实；Stage Reviewer 仅为 N00-F01 补入 N03-F01/F02/F04/F05 四条生产编排边，不改变 Function ownership/count/points
 - 已完成能力：
   - `internal/node/state/core`：`OpenStateDB(path)` 打开 Node 本地 SQLite，DSN 对每个物理连接设置精确 5 秒 busy timeout，返回前在真实连接上建立并验证 WAL/timeout；失败关闭新 DB并返回 `node.db_open_failed`（含 phase/path/cause），成功记录 `NODE_DB_OPEN`；不运行 migration、不创建 schema。
@@ -120,8 +120,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 编排入口：`install.NewBootstrapper().InitNode(cfg)`（幂等，可重复执行）；升级入口 `install.NewUpgrader().Upgrade(path)`。
   - systemd unit 由 `install.RenderAgentUnit(AgentUnitSpec{})` 渲染，默认 `User=xui`、`UDSSocket=/run/xui/agent.sock`；不 enable/start、不创建系统用户、不设 capability（留给后续 PM01 Agent 任务）。
 - 限制/技术债：
-  - 已实现 N00 六个 Function、N03-F01 OpenStateDB、N03-F02 MigrateStateDB、N03-F04 GetMeta 与 N03-F05 SetMeta；N00-F01 correction 只补合同与生产编排，不改变 Function/points；未启动 N01 Agent 生命周期、N02 UDS、N03-F03 或任何领域 migration/schema。
+  - 已实现 N00 六个 Function、N03-F01 OpenStateDB、N03-F02 MigrateStateDB、N03-F04 GetMeta 与 N03-F05 SetMeta；N00-F01 correction 只补合同与生产编排，不改变 Function/points；N03-F03 `WithStateTx` 当前由唯一 Active Worker 实现中；N01 Agent 生命周期、N02 UDS 与领域 migration/schema 仍未启动。
   - PR #62 已合入 `main`；其改动仅将 N03-F01 失败清理测试改为 root/普通用户均真实失败的 SQLite `mode=ro` 输入并加强精确 context 断言，无 production 行为、schema、migration、repository 或 Function 计数变化。
   - unit 默认 service user 为 `xui` 但本任务不创建该系统用户；daemon-reload 注入但不在单元测试操作真实 systemd。
   - 无新增 Go 第三方依赖；新增 Go 1.25.0 工具链（官方 tarball）。
-- 建议下一项：停止在本 Worker 分支启动新 Function；等待该 correction 的 Ready PR 评审/合并生命周期，由 Supervisor/PM 再决定后续 Wave。PM03 后续应消费 `xnode init --json` seam，不得把 Controller orchestration或 N03-F05 generic provider计作本任务。
+- 当前交接：完成 N03-F03 focused implementation 与 fixed-head review 前不启动其他 Function。PM03 后续应消费 `xnode init --json` seam，不得把 Controller orchestration 或 N03-F05 generic provider 计作本任务。
