@@ -114,6 +114,21 @@ zcode_docs/
 它不复制 `docs`，不建立第二份 PM/STATUS/产品 backlog，不自称高于 main。每次任务仍以 live frozen
 Issue 和 exact main source base 为准；历史 batch/receipt 只用于追溯。
 
+## Sidecar 产物如何帮助并被消费
+
+- Zcode 产物默认只进入 `zcode/docs-mirror`，不会自动编译、链接、导入或发布到产品 `main`，也不把
+  sidecar Task 伪装成 production Function；产品运行时不会因为 mailbox 前进而自动改变。
+- 它们通过可复现工具、输入 SHA pin、exact source/mailbox base、机械索引、provenance、导航关系和
+  离线浏览材料，减少未来 Codex Reviewer/PM 对仓库定位、交叉检索、证据复算和重复研究的时间。
+- 用户不需要在每个产品任务中手工提醒“使用 Zcode”。Zcode Supervisor 维护 accepted mailbox、Issue、
+  receipt 和当前状态；Codex 角色在具体问题与某项 sidecar 证据相关时，按任务需要主动读取和引用。
+- sidecar 不是强制 gate。若某个产品任务不需要它，可以完全忽略；若 artifact 缺失、过期或 Zcode
+  永不返回，产品主线仍必须继续。消费者必须核对 artifact 的 frozen source/base，不能把旧快照当
+  当前代码事实。
+- 若要把 sidecar 中的建议、fixture、asset、示例、索引或代码真正迁入 `main`、`docs/**`、产品 UI、
+  测试或运行路径，必须由产品线另建明确的 Function/PM 任务，重新核对合同、ownership、当前 source
+  和用户价值，再由对应 Codex PM/Worker 实施与验收；不得由 Zcode 自动提升或直接复制。
+
 ## Runtime readiness 与批次停止
 
 每次启动都必须 live 核对并回写 Issue #260：当前载体确为 Zcode（不验证或假设模型档位）；
