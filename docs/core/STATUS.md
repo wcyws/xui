@@ -26,7 +26,11 @@
   因此这些 conflict keys 全部排除，不依赖瞬时 Session/worktree dirty 状态。其他候选因缺已冻结
   DTO/输出类型、依赖未完成 Snapshot/API、会改 shared
   contract/schema/composition 或只是空壳/重复工作而未发布；“加满”解释为发布全部 GREEN，而非制造
-  busywork。未启动 Zcode，后续仍须重新查询 live labels。
+  busywork。第三名 fresh Reviewer 发现 live Issue 的四态 harness 仍残留非法错误枚举及不完整注入约束，
+  并发现两个 active Supervisor 共用 `/work/xui`；Issue #613 已改为合法 `fetch/mock_fault`、entry 直接渲染
+  `DeploymentsPage`、禁止 App/router/嵌套 Provider、明确 role/DOM 断言和 fail-fast stubs。产品 Supervisor
+  已于 2026-08-16 停止并让出 `/work/xui`，PM01/Worker 保留在各自隔离 worktree 原状，不参与 #614。
+  未启动 Zcode；修订 head 必须由新的 fresh Reviewer 完整复审后才可合入，后续仍须重新查询 live labels。
 - **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
   独立工具，不共享对话、记忆、子 agent、运行状态或用户指令，只通过 Git、GitHub、协议、frozen Issue
   和 `ZCODE_STATUS` 协作。`codex-review` 名称保留兼容既有 label，语义统一为外部验收接口；Zcode 不

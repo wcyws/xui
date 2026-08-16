@@ -43,7 +43,12 @@ history，branch `zcode/p-c29-f10-deployments-task-history`，target `main`，re
 N02-F01 PR #610；PM01 Function、UDS owned paths、冻结合同、lifecycle/concurrency 语义和相邻下一跳
 全部按稳定 conflict keys 排除，不依赖瞬时 Session/worktree 状态。其余候选因合同、DTO/输出类型、依赖、
 shared contract/schema/composition 或价值不足未发布；库存“加满”只指全部真实 GREEN，不制造 busywork。
-本轮没有启动 Zcode。任何后续对话都必须重新查询，不能沿用本快照。
+本轮没有启动 Zcode。第三名 fresh Reviewer 已阻止 #614 合入：live #613 当时仍含非法
+`verify/sentinel` 错误枚举，harness 注入/DOM/fail-fast 约束不完整，同时存在两个 active Supervisor 共用
+`/work/xui`。现已把 live #613 修正为合法 `fetch/mock_fault`、直接渲染页面并绕过 App/router/全部嵌套
+Provider、明确四态 DOM 断言和其余 API fail-fast；产品 Supervisor 已停止并让出 `/work/xui`，PM01/Worker
+隔离保留原状。必须由新的 fresh Reviewer 对修订 head 完整复审并负责合入。任何后续对话都必须重新查询，
+不能沿用本快照。
 
 **Zcode 消费方式**：用户无需以后逐 Task 提醒。P 类经 Supervisor 派遣的正式 Codex Role 验收并合入 `main` 后会被
 产品 Codex 下次 fresh fetch 自然使用；C/E/M 不会自动进入 build/runtime，只在相关时从 accepted mailbox

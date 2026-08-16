@@ -1839,3 +1839,19 @@ hard-code negative grep。harness 不进入 PR，不扩大 allowlist；修订后
 `role=status`、error 的 `role=alert`、empty state、两张 task card 的 provider order、sentinel phases/logs
 和所有其他 ApiClient 方法不得被调用给出明确 DOM 断言。candidate worktree 仍只读且 clean，harness
 不进入 PR、不改变 allowlist；需要第三名 fresh Reviewer 完整复审后才能合入。
+
+第三名 fresh Reviewer 在固定 head `696e3cb565ba57457041bba97e41588ad0e718bd` 判定 Standards 4 / Spec 2，
+拒绝评论、Ready 和合入。Reviewer 复算确认 source/hash/allowlist、bounded slice、PM01 隔离、baseline
+placeholder 与修正后的四态浏览器对照本身成立，但发现 live Issue #613 并未实际保存上一轮声称的修订：
+仍使用不属于 `ApiErrorPhase`/`ApiErrorCause` 的 `err("verify", "sentinel", ...)`，仍写 inert stubs，且没有
+按字面冻结 role=status、role=alert、绕过 App/router/全部嵌套 Provider。Reviewer 同时发现当前对话与产品
+Supervisor 都 active 且共用 `/work/xui`，违反单 Supervisor 和 worktree 隔离规则。
+
+本轮已直接核对 live Issue 后完成最小修正：错误态固定为
+`err("fetch", "mock_fault", "sentinel deployment error")`；临时副本只替换 copied `src/main.tsx`，直接
+渲染 `<ApiProvider client={injectedClient}><DeploymentsPage /></ApiProvider>`，明确禁止 `App`、`AppShell`、
+`RouterProvider`、任何 router 或嵌套/default Provider；loading/error/empty/order 分别冻结精确 role/DOM/
+数量/顺序/phase/log 断言，其余 `ApiClient` 方法统一为抛出 `unexpected harness call` 的 typed fail-fast
+stub。产品 Supervisor 随后正式停止并让出 `/work/xui`，未评审或合并 #614；PM01/Worker 停止写入、验证
+和推送并保留各自隔离 worktree 原状。修订必须提交推送后再由新的 fresh Reviewer 完整复审，Supervisor
+仍不亲自技术验收或合并。
