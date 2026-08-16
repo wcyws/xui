@@ -65,5 +65,20 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
   - `GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` → PASS；`go vet ./internal/node/ipc/common` → PASS。
   - `gofmt -l internal/node/ipc/common/*.go` 无输出；`git diff --check` → PASS；allowlist → PASS。
 - Final changed paths：`internal/node/ipc/common/listen_unix_socket.go`、`internal/node/ipc/common/listen_unix_socket_test.go`、本 note、`docs/pm/PM01/README.md`。未改 `go.mod`、core/catalog/source planning、其他 PM 或相邻产品路径。
-- Scope/boundaries：只完成 N02-F01 `ListenUnixSocket(path)`；不实现 N01-F01、N02-F02..F07、accepted connections、command protocol/router/handler registry、process composition、schema/policy 或用户可达 IPC；不 merge PR、不关闭 Issue、不启动下一 Function。未加入 deterministic scheduler interleaving race harness；当前实现依赖 compliant Agent 共享 lifecycle lock，并在关键阶段以 parent pathname identity fail closed，未引入额外 dirfd/安全框架。
-- Final branch head：本次 docs 交接 commit 推送后由 PM final report 与 Issue/PR evidence 记录 exact SHA；Worker code head 固定为上列 `5e55dcb119801f1c1f3116b14a30c4ed7307c29b`。
+- Scope/boundaries：只完成 N02-F01 `ListenUnixSocket(path)`；不实现 N01-F01、N02-F02..F07、accepted connections、command protocol/router/handler registry、process composition、schema/policy 或用户可达 IPC；不 merge PR、不关闭 Issue、不启动下一 Function。deterministic bind-to-gate seam 仅存在于本 package proof；当前实现依赖 compliant Agent 共享 lifecycle lock，并在关键阶段以 parent pathname identity fail closed，未引入额外 dirfd/安全框架。
+- Final branch head：本次修复 docs 交接 commit 推送后由 PM final report 与 Issue/PR evidence 记录 exact SHA；Worker code head 固定为 `4d9531839032a41e6aad97f9d920c2470c879ef3`。
+
+## PM fixed-head RED 修复
+
+- PM01 对 pushed head `1e7feacf5f4237b30745a218b6adb274f206498f` 的 independent fixed-head gate 于 2026-08-16 判定 RED，确认：bind 前 parent/lock 检查后仍可 parent swap；P2 缺少 canonical/override、wrong-owner、post-bind interleaving、listening-fd close failure proof；PM README Active Worker 仍将 kickoff `0c98d4c` 写成 current/fresh head；`Close` 保留 unsupported nil/zero-value listener fallback。
+- 同一 Worker/session/branch 修复：
+  - 在 bound socket identity capture 后增加 post-bind `ensureLockStable` / `ensureParentStable` gate；失败时先关闭 listening fd，按 identity-safe cleanup 尝试只清理同一 owned socket、保留 replacement，再继续 structured unlock/lock-close 并 join causes。
+  - 增加严格 package-private `postBindGateHook` 仅用于 deterministic parent/lock interleaving proof；增加 exact `deriveLifecycleLockPath` seam 证明 canonical `/run/xui/agent.sock` 与 explicit override 均只派生 `path + ".lock"`。
+  - 增加 wrong-owner parent/lock synthetic `FileInfo` proof、post-bind parent/lock replacement proof、listening-fd close failure→lock release→下一次 stale cleanup/bind proof；移除 `Close` 的 nil/zero-value fallback。
+- 当前 product code head：`4d9531839032a41e6aad97f9d920c2470c879ef3`。startup kickoff/base history 保持不变：kickoff `0c98d4ceb7487bb7d9b547b7fa1a3fc59280be5e`，frozen base `ad5839a1186c052b67786af7cfc79293455d7860`。
+- 本次修复 changed product paths 仍仅为 `internal/node/ipc/common/listen_unix_socket.go` 与 `internal/node/ipc/common/listen_unix_socket_test.go`；docs 更新仍仅为本 Worker note 与 `docs/pm/PM01/README.md`。无 go.mod、catalog/source planning、其他 PM 或相邻 Function 修改。
+- Fresh minimum verification at code head `4d9531839032a41e6aad97f9d920c2470c879ef3`：
+  - `go test ./internal/node/ipc/common -run 'TestListenUnixSocket|TestUnixListener|TestDeriveLifecycleLockPath|TestValidation' -count=1 -v` → PASS，覆盖 existing focused/subprocess proof 与本次新增 four proof slices。
+  - `go test ./internal/node/ipc/common -count=100` → PASS。
+  - `go test -race ./internal/node/ipc/common -count=10` → PASS（11.623s）；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` → PASS。
+  - `go vet ./internal/node/ipc/common` → PASS；`gofmt -l internal/node/ipc/common/*.go` 无输出；`git diff --check` → PASS；exact four-path allowlist → PASS。
