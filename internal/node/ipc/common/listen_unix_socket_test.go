@@ -230,7 +230,7 @@ func TestListenUnixSocketRejectsParentReplacementAfterBind(t *testing.T) {
 	if err == nil {
 		t.Fatal("ListenUnixSocket(parent replacement after bind) error = nil")
 	}
-	assertListenFailure(t, err, phaseParent, path)
+	assertListenFailure(t, err, phaseListen, path)
 
 	contents, readErr := os.ReadFile(path)
 	if readErr != nil {
@@ -294,6 +294,72 @@ func TestListenUnixSocketRejectsLockReplacementAfterBind(t *testing.T) {
 	}
 	if err := next.Close(); err != nil {
 		t.Fatalf("next.Close() error = %v", err)
+	}
+}
+
+func TestListenUnixSocketRejectsSocketReplacementAfterBind(t *testing.T) {
+	path := filepath.Join(safeSocketParent(t), "socket-replacement.sock")
+	oldPath := path + ".old"
+	previousHook := postBindGateHook
+	var hookErr error
+	var replacementInfo os.FileInfo
+	postBindGateHook = func() {
+		if err := os.Rename(path, oldPath); err != nil {
+			hookErr = fmt.Errorf("rename original socket: %w", err)
+			return
+		}
+		replacement, err := net.ListenUnix("unix", &net.UnixAddr{Name: path, Net: "unix"})
+		if err != nil {
+			hookErr = fmt.Errorf("listen replacement socket: %w", err)
+			return
+		}
+		replacement.SetUnlinkOnClose(false)
+		if err := replacement.Close(); err != nil {
+			hookErr = fmt.Errorf("close replacement socket: %w", err)
+			return
+		}
+		replacementInfo, err = os.Lstat(path)
+		if err != nil {
+			hookErr = fmt.Errorf("stat replacement socket: %w", err)
+			return
+		}
+		if err := os.Remove(oldPath); err != nil {
+			hookErr = fmt.Errorf("remove moved original socket: %w", err)
+		}
+	}
+	defer func() { postBindGateHook = previousHook }()
+
+	listener, err := ListenUnixSocket(path)
+	if hookErr != nil {
+		t.Fatalf("post-bind socket replacement hook error = %v", hookErr)
+	}
+	if err == nil {
+		_ = listener.Close()
+		t.Fatal("ListenUnixSocket(socket replacement after bind) error = nil")
+	}
+	assertListenFailure(t, err, phaseListen, path)
+	postBindGateHook = previousHook
+
+	current, statErr := os.Lstat(path)
+	if statErr != nil {
+		t.Fatalf("Lstat(retained replacement socket) error = %v", statErr)
+	}
+	if current.Mode()&os.ModeSocket == 0 {
+		t.Fatalf("retained replacement socket mode = %s, want socket", current.Mode())
+	}
+	if !os.SameFile(replacementInfo, current) {
+		t.Fatal("retained replacement socket inode changed")
+	}
+
+	next, nextErr := ListenUnixSocket(path)
+	if nextErr != nil {
+		t.Fatalf("ListenUnixSocket(after socket replacement) error = %v", nextErr)
+	}
+	if err := next.Close(); err != nil {
+		t.Fatalf("next.Close() error = %v", err)
+	}
+	if _, statErr := os.Lstat(path); !os.IsNotExist(statErr) {
+		t.Fatalf("socket after stale replacement recovery error = %v, want os.ErrNotExist", statErr)
 	}
 }
 

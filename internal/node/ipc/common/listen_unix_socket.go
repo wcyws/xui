@@ -154,6 +154,16 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 	}
 
 	postBindGateHook()
+	currentBoundInfo, err := os.Lstat(path)
+	if err != nil {
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
+	}
+	if currentBoundInfo.Mode()&os.ModeSocket == 0 {
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, errors.New("bound socket pathname changed to a non-socket")))
+	}
+	if !os.SameFile(boundInfo, currentBoundInfo) {
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, errors.New("bound socket pathname changed inode")))
+	}
 	if err := ensureLockStable(lockFile, lockPath, lockInfo); err != nil {
 		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseLockValidate, path, lockPath, err))
 	}
