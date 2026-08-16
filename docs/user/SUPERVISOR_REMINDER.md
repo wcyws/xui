@@ -37,6 +37,16 @@ busywork。进度必须三项并列：产品 Function 45/541 = 8.32%（117/1598 
 live 队列、Reserve、Session/worktree、未验收 branch/head，不能写 mailbox、替 Zcode review/merge、
 等待 Zcode 或把 sidecar 设为 gate。真正迁入 `main` 仍需正式 PM/Function 任务重新验收。
 
+**Zcode 高并发最终模型（2026-08-16）**：用户明确 Zcode 用量接近无限、并发高，但容易语义漂移、
+只修表面、返工和修复不完整。额度不换自治权，换任务隔离、双 Checker、negative control 和可丢弃
+候选包。允许 M mechanical sidecar、E evidence/reproduction、C mailbox-only candidate implementation；
+C、返修、Bug reproduction 和重要 E 使用互不读取结论的 fresh Spec Checker + Evidence Checker，必须
+证明父 head 失败、子 head 通过、root chain 闭环且无硬编码/吞错/放宽断言。默认最多两轮 repair，
+重复 root finding 或预算耗尽即单项熔断。库存和并发不设人为数字上限，但路径/合同/conflict keys 必须
+互斥，claim/status 串行且单一 Controller 必须可靠维护 ledger。Zcode 不直接写 `main`；产品 PM 只对
+accepted candidate 做一次零等待查找与重新验收，未命中或漂移立即继续自己的实现。当前该方案尚未
+自动产生 ready task，队列仍为 0，5 个 Reserve 仍未解锁。
+
 ## 产品
 
 XUI 是局域网/NAS/Docker 中心 Controller，管理少量 Debian 12/13 Xray Node。Controller 使用 Go 模块化单体、React/TypeScript/Vite 和 SQLite，通过 SSH/SFTP 主动连接 Node。Node 运行 Xray、`xnode-agent`、`xnode` CLI 和本地 SQLite，通过 UDS 通信，不提供公网 Controller API，也不主动回连。

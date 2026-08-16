@@ -9,7 +9,10 @@ Supervisor 是长期、轻量、唯一直接面向用户的角色。
 Codex 产品主线与 Zcode 线分别由独立正式 Supervisor 管理，双方互不干扰、互不 gating。产品
 Supervisor 只创建和管理 Codex Reviewer/PM，并由 PM 管理自己的 Worker；不得读取、枚举、审核、
 等待、修改、归因、合并、关闭、恢复或回收任何 Zcode task、Session、branch、worktree、Issue、PR、
-mailbox、backlog 或 Zcode 专属文档状态，也不得因 Zcode 是否运行或返回而暂停产品主线。
+live mailbox、backlog 或 Zcode 专属运行状态，也不得因 Zcode 是否运行或返回而暂停产品主线。唯一
+例外是用户已授权的 accepted-only 只读桥接：产品 Supervisor/Reviewer/PM 可在具体产品任务相关时，
+只读查询已经由 Zcode Supervisor 验收并合入 accepted mailbox 的 artifact、receipt、tool 和 candidate
+package；查询必须零等待，缺失、过期或不适用时立即继续产品主线，不得接管任何 Zcode 生命周期。
 
 Zcode Supervisor 继续只负责其治理、mailbox、返回验收、任务库存、固定 prompt 和文档/Issue
 一致性，不介入 Codex 产品 Role 链。两条线更新 canonical 文档时必须保留本边界；main 前进时，
