@@ -1,0 +1,49 @@
+# N02-F01 — ListenUnixSocket(path)
+
+任务：只实现 PM01-owned `N02-F01 ListenUnixSocket(path)` 及证明该 Function 的 focused tests。
+
+包含的 Function ID：N02-F01（仅此一项）。
+
+产品 Issue：#609；PM tracking：#21；shared-contract 决策：#605 / merged PR #607。产品分支与 Draft PR 由 PM 创建和管理；PM 不自行 merge 产品 PR 或关闭产品 Issue。
+
+## 冻结输入、输出与调用边
+
+- 输入是 caller 已解析的 exact non-empty filesystem Unix socket pathname。canonical default producer 仍是 `internal/node/install.DefaultAgentUDSSocket = /run/xui/agent.sock`；本函数不二次 default、trim、clean、rewrite，也不创建 parent。
+- 输出是最小 owned listener wrapper。直接 caller 仍只有未来 N01-F01；本任务可以加入 N01-F01 caller-facing contract seam，但不得实现或编辑 N01-F01。
+- `lockPath` 必须精确为 `path + ".lock"`。
+
+## 必须实现的 lifecycle
+
+1. 在任何 socket inspect/probe/remove/bind 前，验证 immediate parent 是已存在的真实 directory、owner 为 effective Agent UID、group/other 不可写；不得 mkdir/chmod parent。
+2. 在该可信 parent 中以 Linux `O_RDWR|O_CREAT|O_CLOEXEC|O_NOFOLLOW`、create mode `0600` 打开 lock entry；`fstat` 验证 effective-Agent-owned exact `0600` regular file，再 `Lstat(lockPath)` 验证 pathname 仍指向同一 inode。symlink、非 regular、错误 owner/mode、replacement 或 unsafe parent均在 socket mutation前 fail closed。
+3. 在同一 fd 上 non-blocking `flock(LOCK_EX|LOCK_NB)`；竞争立即返回 `phase=lock_acquire` 并保留 `EWOULDBLOCK`/`EAGAIN`，无 wait/retry/poll/gating。
+4. 同一 lock fd 覆盖 socket inspect、bounded probe、stale cleanup、bind、listener lifetime、Close listening fd、owned socket cleanup、unlock和lock close。lock path正常永不 unlink/rename；process death依靠kernel释放flock。
+5. stale cleanup 仅在持锁、entry 是 exact Unix socket、bounded local probe 明确为 `ECONNREFUSED`、unlink前 identity 未变化且 lock identity 仍稳定时允许。active、non-socket、symlink、race、timeout、permission或其他 ambiguity全部保留路径并 fail closed。
+6. 禁用 Go `UnixListener` blind unlink-on-close。Close 必须并发安全、幂等且只执行一次，后续调用返回同一 terminal result；顺序为 listening close →（仅 close 成功且 identities稳定时）owned socket cleanup → unlock → lock-fd close。每一步失败仍继续其余 release；replacement不得删除，cleanup失败后仍释放lock。
+7. close、cleanup、unlock、lock-close 多个错误用 error chain 全部保留，后者不得覆盖 primary cause。
+
+## 稳定诊断
+
+- code：`node.ipc_listen_failed`
+- event：`NODE_IPC_LISTEN`
+- op：`ipc.ListenUnixSocket`；Close 可使用 `ipc.UnixListener.Close`
+- context：`phase`、`path`、`lock_path`
+- phase：`validate | parent | lock_open | lock_validate | lock_acquire | inspect | probe | remove | listen | close | cleanup | unlock | lock_close`
+- 所有 OS/network cause 必须可由 `errors.Is/errors.As` 观察；active listener 使用 `phase=probe` 并保留/归一 `EADDRINUSE`。
+
+## 允许路径与最小证明
+
+产品代码和 focused tests优先且限于 `internal/node/ipc/common/**`；只有真实 Go package layout需要时才向 PM 报告精确小调整。Worker 可更新本任务 note 与 `docs/pm/PM01/README.md` 的任务状态/交接，不得改其他 PM、core/catalog/source planning、go.mod或相邻产品路径。
+
+最低验证：default/override lock derivation与parent不创建；unsafe parent/lock entry；真实跨进程立即竞争；子进程死亡释放flock但保留lock file，后续stale cleanup/bind；active/stale/non-socket/probe ambiguity；Close ordering、owned cleanup、replacement retention、lock retention、cleanup失败后释放；joined causes；repeated/concurrent Close；相关 package focused tests与 race、gofmt、`git diff --check`、allowlist。只跑证明本 Function 的最小集合，不跑无关 full suite。
+
+## 明确不做
+
+N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted connections、process composition、schema/policy、用户可达 IPC、额外安全/coverage框架、Zcode查询或等待。
+
+## 启动状态
+
+- PM task/session：`01a009de-ab9c-76b3-bd7c-ade8dfc7636e`，`gpt-5.6-sol / medium`，startup acceptance GREEN。
+- PM baseline：`ad5839a1186c052b67786af7cfc79293455d7860 == main == origin/main`，startup worktree clean。
+- Worker task/session、worktree、baseline与Draft PR：由 PM 创建后，Worker首个提交必须在此记录 exact live facts。
+
