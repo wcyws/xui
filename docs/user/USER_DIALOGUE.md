@@ -1567,7 +1567,9 @@ schema、migration、composition、shared contract、密钥/删除/恢复、事�
 provider/consumer 和任何需要产品语义裁决的工作仍禁止交给 Zcode。没有合格任务时队列允许为空，
 不得以低价值测试、重复索引、mock、资产或抽象填满额度。
 
-本轮 live 核对：`main=0d988e615528ef0d170a1899b7f8571f967a1a3e`，accepted mailbox
-`d017ba389e77afcd034d092b87fac38c628c80c5`，claimed/review/ready/codex-review 均为 0，5 个 Reserve
-#287/#288/#289/#291/#292 仍未解锁。最终方案本身不自动把任何 catalog Function 判为 ready；下一步
-应由 Zcode Supervisor 基于 accepted main 做一次 M/E/C 候选库存 harvest，再逐项冻结 Issue。
+本轮最终 live 核对：canonical 方案已由 PR #602 合入
+`main=5b06579e14040b29895dd052831e7807033184ab`；Zcode-only WORKING_RULES/CHARTER/README 已由 PR #603
+同步到 accepted mailbox `ac04170c308377dd9aa4d2938c8e6d54fb9c639b`。claimed/review/ready/
+codex-review 均为 0，5 个 Reserve #287/#288/#289/#291/#292 仍未解锁。最终方案本身不自动把任何
+catalog Function 判为 ready；下一步应由 Zcode Supervisor 基于 accepted main 做一次 M/E/C 候选库存
+harvest，再逐项冻结 Issue。

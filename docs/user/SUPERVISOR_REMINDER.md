@@ -50,6 +50,11 @@ C、返修、Bug reproduction 和重要 E 使用互不读取结论的 fresh Spec
 accepted candidate 做一次零等待查找与重新验收，未命中或漂移立即继续自己的实现。当前该方案尚未
 自动产生 ready task，队列仍为 0，5 个 Reserve 仍未解锁。
 
+**协议激活状态**：canonical 方案已由 PR #602 合入
+`main=5b06579e14040b29895dd052831e7807033184ab`；mailbox 执行手册已由 PR #603 同步，当前 accepted
+mailbox 为 `ac04170c308377dd9aa4d2938c8e6d54fb9c639b`。此前 `d017ba3...` 仍是 Batch K 完成时的历史
+accepted head，不再是当前 mailbox head。
+
 ## 产品
 
 XUI 是局域网/NAS/Docker 中心 Controller，管理少量 Debian 12/13 Xray Node。Controller 使用 Go 模块化单体、React/TypeScript/Vite 和 SQLite，通过 SSH/SFTP 主动连接 Node。Node 运行 Xray、`xnode-agent`、`xnode` CLI 和本地 SQLite，通过 UDS 通信，不提供公网 Controller API，也不主动回连。

@@ -65,7 +65,10 @@
   finding 重复或预算耗尽即单项熔断。ready 库存和 Zcode 并发不设人为数字上限，但 claim/status 串行、
   conflict keys 必须互斥且 Controller 必须能可靠维护 ledger。产品 PM 可按 Function ID/path 对 accepted
   candidate 做一次零等待只读查找，过期或不适用即忽略，主线绝不等待。完整裁决见
-  `REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`。本方案不自动解锁任何任务，live 队列仍为 0、Reserve 为 5。
+  `REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`。PR #602 已把 canonical 方案合入
+  `main=5b06579e14040b29895dd052831e7807033184ab`；PR #603 已同步 Zcode-only WORKING_RULES/CHARTER/README，
+  当前 accepted mailbox 为 `ac04170c308377dd9aa4d2938c8e6d54fb9c639b`。本方案不自动解锁任何任务，
+  live 队列仍为 0、Reserve 为 5。
 - **双轴与综合进度（2026-08-16）**：产品实现按已合入且可映射 active catalog 的 Function 计，
   当前 45/541 = 8.32%（points 为 117/1598 = 7.32%）；Zcode 按唯一、已准入 sidecar Task 计，
   已完成 125/125，当前执行队列为 0，完成率 100%。若为回应“算上 Zcode”的总工作量问题，把一个
