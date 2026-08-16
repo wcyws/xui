@@ -12,8 +12,10 @@ Task Checker；详细规则见`core/ZCODE_COLLABORATION.md`及mailbox分支`zcod
 验收并通过 PR #571/#572 合入，accepted mailbox 为
 `eb03d87ab816e15115adffad8e271519542c1aab`。Batch K #577 已冻结并发布全部 7 个当前合格任务
 #578–#584，live 目标队列 `zcode-ready=7`；任务之间写入路径、依赖与 Git 生命周期互斥，可最大并发。
-库存没有数量上限，但重复 browser/refresh、Reserve 和产品主线前置仍禁止。保守产品总进度约 8%，
-依据为已合入且可映射 catalog 的 44/541 Function IDs、115/1598 points；Zcode sidecar 不计产品进度。
+库存没有数量上限，但重复 browser/refresh、Reserve 和产品主线前置仍禁止。进度必须三项并列：
+产品 Function 44/541 = 8.13%，Zcode 已准入唯一 Task 118/125 = 94.40%；把两类工作单元临时等权的
+综合工作量为 162/666 = 24.32%。Zcode 不替代 production Function，但其导航、证据、provenance、
+复现工具和离线浏览产物属于实际已完成工作，不能在“总工作量”汇报中隐去。
 
 ## 产品
 
