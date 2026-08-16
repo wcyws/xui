@@ -4,6 +4,13 @@ GitHub 仓库：`wcyws/xui`。GitHub 保存开发事实、讨论、代码差异�
 
 正式 Role 的新任务必须使用新 Session。Issue/PR 中需要记录 Role、Session 对应任务和 Function IDs；Subagent 不是 Role，不单独占用 PM/Worker tracking 层级。
 
+Zcode 是独立执行线，不把其 Coordinator/Builder/Checker 冒充本文件的正式 Role。Zcode P 类仍遵守
+一 Function ID（或有理由的不可分离最小组）、一 Issue、一 `zcode/*` branch、一独立 worktree、一 PR，
+PR target 为 `main`；C/E/M 按 frozen Issue target accepted mailbox。所有 Zcode PR 只由当前对话已获
+用户明确 Zcode 管理授权的 Supervisor fixed-head 终验、合并或退回；日常 Supervisor 默认不服务其 live
+队列且不等待。返修继续
+使用原 Issue/PR/branch，新 head 重新完整验收；不得另建“修复版”。
+
 ## 层级映射
 
 - Wave：GitHub Milestone。
@@ -27,6 +34,8 @@ PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 
 ## 分支与 PR
 
 - 分支建议：`pmXX/<function-id>-<slug>`；工程壳任务使用 `pmXX/<task>-<slug>`。
+- Zcode 分支固定为 `zcode/<function-id-or-task>-<slug>`，并在 Issue/PR 写明 `task_class=P|C|E|M`、
+  exact source base、contract hash、allowlist、oracle、negative controls、verification tier 和 conflict keys。
 - 一个正式任务只允许一个实现分支和一个 PR；不得为同一任务额外创建“评审记录”“最终版”“修复版”等旁支。需要修复时继续推送原 PR 分支，确需替换时先关闭旧 PR 并在 Issue 中记录继承关系。
 - PR 标题包含 PM 和 Function ID，例如 `[PM05][C10-F01] build VLESS inbound IR`。
 - PR 必须关联 Worker issue，并链接 PM tracking issue。

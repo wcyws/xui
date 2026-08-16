@@ -1573,3 +1573,37 @@ provider/consumer 和任何需要产品语义裁决的工作仍禁止交给 Zcod
 codex-review 均为 0，5 个 Reserve #287/#288/#289/#291/#292 仍未解锁。最终方案本身不自动把任何
 catalog Function 判为 ready；下一步应由 Zcode Supervisor 基于 accepted main 做一次 M/E/C 候选库存
 harvest，再逐项冻结 Issue。
+
+## 2026-08-16 用户纠正 Zcode 应直接推进产品且 Supervisor 不分型
+
+用户要求重新阅读全局文档并完善方案，强调不能丢失此前用户要求和项目核心。对同日早先
+M/E/C-only、candidate-first 方案作如下覆盖性纠正：
+
+1. 初衷是充分利用 Zcode 接近无限用量和高并发，快速推进真实项目；主要工作应是大量简单、真实、
+   不容易出错且容易验收的产品实现，而不是继续主要生产边缘 sidecar。
+2. Zcode 与 Codex 遵守同一产品、架构、红线、Spec 和完成标准；“简单任务”不等于低质量，也不授权
+   Zcode 自己决定产品语义、合同、架构或 ownership。
+3. Zcode 对话内部不设 Supervisor。只保留受控的 Run Coordinator、每任务 fresh Task Builder，以及
+   fresh Spec/Evidence Checker；这些是执行角色，不是 Codex 正式 Supervisor/PM/Reviewer/Worker。
+4. Supervisor 只有一种，不存在“产品 Supervisor”“Zcode-only Supervisor”两种类型。每个新
+   Supervisor 对话默认只管理 Codex；只有用户在该对话的启动提示词中明确授权“本次管理 Zcode”，
+   Supervisor 才在当前对话读取和管理 live Zcode、冻结任务、验收、返修、合入和回收。该授权不自动
+   继承到下一次新对话。
+5. Codex 与 Zcode 非对称解耦：Codex 永不等待 Zcode；Zcode 可以少量等待获授权 Supervisor 的终验，
+   但必须继续其他独立任务。若 Codex 先开始同一 Function/路径/合同，Codex 优先，Zcode 项可丢弃、
+   关闭为 stale 或转成仍有价值的 evidence。
+6. Zcode 的主要工作线改为 P 类真实产品实现：合同冻结、路径独占、低状态风险、可机械验收的单
+   Function 或不可分离最小组，PR target 为 main；获授权 Supervisor fixed-head 验收，合格直接合入，
+   不合格在原 Issue/PR/branch 返修。C/E/M 保留为补充，不再是主要额度出口。
+7. schema/migration/composition/shared contract、跨 PM 裁决、当前/下一主链前置、密钥/危险删除恢复、
+   事务/并发/生命周期/polling/Slot/traffic enforcement 和需要猜测产品语义的任务继续禁止交给 Zcode。
+8. 为防止 Zcode 漂移和表面修复，每次新对话使用相同固定提示词和 GitHub durable state；每任务冻结
+   exact base、contract hash、allowlist、oracle、negative control、root chain、drift/conflict keys；使用
+   RUN_LOCK、TASK_LOCK、三阶段自检、fresh Builder/Checker、父/子 head 证据和最多两轮 repair 熔断。
+9. 用户交互必须简单：日常 Codex Supervisor 不需要任何 Zcode 操作；需要运行 Zcode 时，用户只在新的
+   Supervisor 对话明确说“本次管理 Zcode”，再给新的 Zcode 对话发送固定提示词。P 类合入 main 后日常
+   Codex fresh fetch 会自然使用，不需要用户逐项提醒；C/E/M 仍是按需、非自动、非 gate。
+
+用户随后再次强调“不要把问题复杂化，请牢记初衷”。因此最终架构只保留四个对用户可见原则：
+大量简单真实任务、同一项目标准、Codex 永不等待、Supervisor 默认不管 Zcode且仅在显式授权时管理。
+其余锁、Checker、状态机和返修预算都是内部防漂移实现，不增加用户日常操作。
