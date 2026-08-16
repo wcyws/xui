@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "helper_file": 0,
+    "production_reference_path": 0,
+    "test_entrypoint_file": 0
+  },
+  "meta": {
+    "determinism": "stable JSON: object keys sorted, lists sorted by stable record keys (file, line, column, name; paths sorted by path), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh isolated runs are byte-identical",
+    "frozen_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "generator": "zcode_docs/tools/ZSB-K06",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-J03/test_reference_neighborhoods.json",
+        "artifact_sha256": "7d05615367a39e1f106b6cf4e68b98a378ae2f6da6d3fd84633f39e5bb884858",
+        "producer_task_id": "ZSB-J03",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J03/test_reference_neighborhoods.json",
+        "role": "418 test-entrypoint reference neighborhoods over the frozen 70-file *_test.go scope (entrypoint topology + joined production references)",
+        "status": "present_hash_verified_strict_parse"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-J03/helper_reference_neighborhoods.json",
+        "artifact_sha256": "32cdbc4aac6dfa4ad328eedf238ecb5a900c9c708a8e393104c7d68cef8a4e80",
+        "producer_task_id": "ZSB-J03",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J03/helper_reference_neighborhoods.json",
+        "role": "145 helper reference neighborhoods (helper records + joined production references + verbatim H06 helper lifecycle facts)",
+        "status": "present_hash_verified_strict_parse"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+        "artifact_sha256": "be2cd743d5d196c97c0ceb7209a437b0b415fcd5ab8a8a0d08a6b704e067da4a",
+        "producer_task_id": "ZSB-J05",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+        "role": "585 repository-relative path history records (verbatim G09 tracked-tree/last-touch/commit-join, I04 dossier, I05 consumer facts per path)",
+        "status": "present_hash_verified_strict_parse"
+      }
+    ],
+    "issue": 583,
+    "join_model": "exact byte-equal repository-relative path join only: (a) each ZSB-J03 test neighborhood joins the ZSB-J05 paths record keyed by its entrypoint file; (b) each ZSB-J03 helper neighborhood joins by its helper file; (c) each distinct production declaration file recorded in the J03 producers' production_references joins by its declaration_file; topology, sites, lifecycle facts and the attached ZSB-J05 history records are preserved verbatim; near-miss paths stay unmatched with explicit reasons",
+    "mailbox_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+    "navigation_only": "navigation facts only: topology, sites and history records copied verbatim from the frozen producers with exact-path joins added; no test quality, coverage, causality, change-risk, freshness or completeness claim",
+    "task_id": "ZSB-K06"
+  },
+  "unmatched": [],
+  "unmatched_count": 0,
+  "unmatched_model": "every ZSB-J03 neighborhood or production reference path with no byte-equal ZSB-J05 paths key, each with an explicit reason and its frozen producer evidence; nothing dropped, nothing guessed, no basename/prefix/case-fold/similarity fallback"
+}
