@@ -66,7 +66,7 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
   - `gofmt -l internal/node/ipc/common/*.go` 无输出；`git diff --check` → PASS；allowlist → PASS。
 - Final changed paths：`internal/node/ipc/common/listen_unix_socket.go`、`internal/node/ipc/common/listen_unix_socket_test.go`、本 note、`docs/pm/PM01/README.md`。未改 `go.mod`、core/catalog/source planning、其他 PM 或相邻产品路径。
 - Scope/boundaries：只完成 N02-F01 `ListenUnixSocket(path)`；不实现 N01-F01、N02-F02..F07、accepted connections、command protocol/router/handler registry、process composition、schema/policy 或用户可达 IPC；不 merge PR、不关闭 Issue、不启动下一 Function。deterministic bind-to-gate seam 仅存在于本 package proof；当前实现依赖 compliant Agent 共享 lifecycle lock，并在关键阶段以 parent pathname identity fail closed，未引入额外 dirfd/安全框架。
-- Prior reviewed/pushed head：`51060a8d1b770a70f6a51c246bd2a69768c4e85a`；prior final pushed branch head：`79ab0c4c69294d23ff41c72104eb91d9db4e2cc3`；本 correction cycle 的 current product code head：`8811a5af4548acce7395794e1c7ce198f25b7b5b`。current exact branch head 以 PR #610 metadata 与 PM final report 为 authoritative record。
+- Prior reviewed/pushed head：`51060a8d1b770a70f6a51c246bd2a69768c4e85a`；prior final pushed branch head：`79ab0c4c69294d23ff41c72104eb91d9db4e2cc3`；本 correction cycle 的 restored product code head：`5656f2fe73049ef862202591cc517ba71dd1fcab`（内容等同 Supervisor RED 基线 `ec288b2e6ef298ee582c865c0ab6fb974a91f0d2`）。current exact branch head 以 PR #610 metadata 与 PM final report 为 authoritative record。
 
 ## PM fixed-head RED 修复
 
@@ -137,3 +137,15 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
 - 同一 Worker/session/branch 修复至 product code head `8811a5af4548acce7395794e1c7ce198f25b7b5b`：仅删除零调用的 `joinedCause` helper；不新增 replacement abstraction，不改变业务或错误行为，不做相邻编辑。`fmt` 保留因文件其他位置仍有独立使用。
 - Fresh verification at code head `8811a5af4548acce7395794e1c7ce198f25b7b5b`：focused/subprocess PASS；`go test ./internal/node/ipc/common -count=100` PASS；`go test -race ./internal/node/ipc/common -count=10` PASS；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` PASS；`go vet ./internal/node/ipc/common` PASS；gofmt、diff-check、strict four-path allowlist PASS。
 - PM adjudication retained：current exact branch head 继续以 PR #610 metadata 与 PM final report 为 authoritative record；PR #610 保持 OPEN/Draft，Issue #609 保持 OPEN；不 merge、close 或启动下一 Function。
+
+## Latest PM adjudication: rejected temp-bind + renameat2 experiment
+
+- PM01 对 pushed head `8ed70f85791d5105b8b06adbc88736b551a1ad7b` 于 2026-08-16 判定 RED/BLOCKED：temp-bind + `renameat2(RENAME_NOREPLACE)` 不能满足冻结合同。不得 patch around、弱化 exact-path/accepted-connection scope，或继续推送该机制。
+- 同一 Worker/session/branch 通过普通 forward/revert commits 非破坏性恢复：`68d502126b2693a96348f681100a7c15d1261862` 撤回实验 docs，`5656f2fe73049ef862202591cc517ba71dd1fcab` 撤回实验 code/tests；恢复产品 code head `5656f2fe73049ef862202591cc517ba71dd1fcab` 的产品代码内容与 Supervisor RED 基线 `ec288b2e6ef298ee582c865c0ab6fb974a91f0d2` 一致，已知 bind→first-identity P1 保持 unresolved。
+- Reproducible blocker evidence：
+  1. Direct exact bind 在 bind 返回与首次 pathname stat 之间没有 allowed Linux primitive 可独立捕获 bind-created filesystem identity；replacement 可占据该窗口。
+  2. Listener-fd `fstat` inode 与 filesystem socket pathname `Lstat` inode 不匹配，不能把 fd identity 当作 pathname created identity；本次 Linux AF_UNIX bind probe 直接比较两者返回 `same_inode=false`。
+  3. Temp-bind 的临时 pathname 自身仍有同样的 bind→first-Lstat race；wrapper `Addr` 虽可伪装 exact path，但 accepted `net.UnixConn.LocalAddr` 仍返回 kernel temp bind address；near-limit 合法 caller path 还可能因生成 temp suffix 超限；`net.ListenUnix` 在 temp entry 创建后失败时没有已证明的 owned cleanup。
+  4. Allowed alternatives explicitly excluded：`/proc`、retained-dirfd/broad temp-name framework、accepted-connection verification machinery；contract weakening 也禁止。
+- Restored-head fresh verification：focused/subprocess suite PASS；`go test ./internal/node/ipc/common -count=100` PASS；`go test -race ./internal/node/ipc/common -count=10` PASS；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` PASS；`go vet ./internal/node/ipc/common` PASS；gofmt、`git diff --check`、strict four-path allowlist PASS。
+- Handoff/status：N02-F01 现在 RED/BLOCKED；PR #610 保持 OPEN/Draft，Issue #609 保持 OPEN；最终 exact branch head 以 PR metadata 与 PM final report 为 authoritative record，不在本 docs commit 内嵌自有 SHA。不 merge、close 或启动下一 Function，不触碰 PR #614/Issue #613，不读取/等待/评审 Zcode。
