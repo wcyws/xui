@@ -1,0 +1,121 @@
+{
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys (canonical declaration key, site key or pair key), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-I02",
+  "identity_model": {
+    "construction_placement": "each ZSB-H02 site record is carried verbatim exactly once: under its named-type dossier when ZSB-H02 joined a named type, else under its enclosing-callable dossier when ZSB-H02 joined a callable, else in unmatched.constructions_without_declaration_join; the other axis appears as a site-key reference only, never as a record copy",
+    "declaration_key": "ZSB-G01 canonical convention package_path|receiver|name|kind|file:line:column; every producer-recorded key is rebuilt from its own canonical block and byte-compared before any join",
+    "duplicate_key": "hard stop: a duplicate key inside any input object namespace (JSON parse rejects it); exit 1, no output",
+    "explicit_non_joins": "anonymous and named-external constructions (no declaration identity in the frozen inputs), package_init and func_lit enclosures (not Go declarations), satisfaction-pair type sides without a ZSB-G01 declaration join and methods without interface links are preserved explicitly with verbatim evidence; never guessed",
+    "guessed_joins": "none",
+    "identity_disagreement": "hard stop: the same canonical key with a differing kind, name, package_path, receiver or position across inputs (canonical-position conflict); exit 1, no output",
+    "interface_placement": "each ZSB-H05 interface record is carried verbatim exactly once under the dossier keyed by its record_keys.zsb_g01_declaration; satisfaction pairs stay verbatim inside it (never re-derived, never re-interpreted)",
+    "join_rule": "exact canonical declaration key equality only, plus exact agreement of kind, name, package_path, receiver and position (file, line, column) in every input recording the key; name-only, package-only or fuzzy joins never happen",
+    "method_placement": "each ZSB-H05 method record is carried verbatim exactly once under the dossier keyed by its own method canonical key; receiver-type dossiers and joined satisfaction-pair type sides receive method/pair key references only",
+    "spine": "every ZSB-H10 declarations key is a dossier (836 keys); no kind subset is selected and no product semantics are guessed"
+  },
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-H02/construction_sites.json",
+      "artifact_sha256": "911f2a9283878b64b4cd5295bb509427df92c95c01d53015a67f5584432d5741",
+      "producer_generator": "zcode_docs/tools/ZSB-H02",
+      "producer_mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "task_id": "ZSB-H02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-H05/interfaces.json",
+      "artifact_sha256": "1de85218d15bdd62d5910f08f4c3edfb1c3e146830c0ff28ad5f99a43df1f64a",
+      "producer_generator": "zcode_docs/tools/ZSB-H05",
+      "producer_mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "task_id": "ZSB-H05"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-H05/methods.json",
+      "artifact_sha256": "db95e4ecb52c61bfb74037b76fe028f63a17b5701e2892d2c5eb527c9eba0e41",
+      "producer_generator": "zcode_docs/tools/ZSB-H05",
+      "producer_mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "task_id": "ZSB-H05"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-H10/declarations_provenance.json",
+      "artifact_sha256": "d6831da059d522972677b872b9484825be1457d8c2b07314d126b4d90109d78d",
+      "producer_generator": "zcode_docs/tools/ZSB-H10",
+      "producer_mailbox_base_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "task_id": "ZSB-H10"
+    }
+  ],
+  "join_reconciliation": {
+    "constructions": {
+      "as_enclosing_callable_references": 314,
+      "as_named_type_references": 291,
+      "carried_total": 326,
+      "carried_under_enclosing_callable_dossier": 35,
+      "carried_under_named_type_dossier": 291,
+      "distinct_enclosing_callable_dossiers": 121,
+      "distinct_named_type_dossiers": 96,
+      "unmatched_no_declaration_join": 3,
+      "zsb_h02_site_records": 329
+    },
+    "gates": {
+      "canonical_position_conflicts": 0,
+      "duplicate_keys": 0,
+      "guessed_joins": 0,
+      "identity_disagreements": 0,
+      "input_sha256_pins": "verified (load-time)",
+      "key_reconstruction_failures": 0
+    },
+    "interfaces": {
+      "attached_to_interface_dossiers": 27,
+      "distinct_joined_type_side_dossiers": 46,
+      "pair_type_side_joined_references": 64,
+      "pair_type_side_without_declaration_join": 62,
+      "satisfaction_pairs_verbatim": 126,
+      "zsb_h05_interface_records": 27
+    },
+    "methods": {
+      "attached_to_method_dossiers": 117,
+      "distinct_receiver_type_dossiers": 48,
+      "interface_links_total": 83,
+      "methods_with_interface_links": 38,
+      "methods_without_interface_link": 79,
+      "receiver_type_references": 117,
+      "zsb_h05_method_records": 117
+    },
+    "spine": {
+      "by_kind": {
+        "alias": 2,
+        "basic": 10,
+        "const": 219,
+        "func": 305,
+        "interface": 27,
+        "method": 117,
+        "signature": 7,
+        "struct": 117,
+        "var": 32
+      },
+      "dossiers": 836
+    },
+    "zsb_h10": {
+      "declaration_records": 836,
+      "declaration_records_keyed_as_dossiers": 836,
+      "note": "the ZSB-H10 producer's unmatched cross-reference items point at declarations already keyed here (producer-verified); they stay verbatim in the ZSB-H10 input and are neither re-keyed nor double-counted",
+      "producer_unmatched_g01_cross_references": 1
+    }
+  },
+  "mailbox_base_commit": "4c1132bbde7e53c1d1a878986e899f23442e7c33",
+  "output_counts": {
+    "constructions_without_declaration_join": 3,
+    "constructions_without_named_type_join": 38,
+    "methods_without_interface_link": 79,
+    "satisfaction_pair_type_sides_without_declaration_join": 62,
+    "unmatched_items_total": 182
+  },
+  "runtime": "python3 stdlib only (pure join; no Go compilation)",
+  "scope_note": "navigation lookup only: which declaration each composite literal constructs and sits in, which interface and method facts the frozen inputs record for each declaration key, and the repository provenance ZSB-H10 carries for it; no ownership, contract, provider, consumer, satisfaction, completeness, coverage or architecture conclusion is drawn",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "source_base_commit_role": "read-only source base for ZSB-I02 source-checks (issue #553 frozen contract); identical to the producer-declared source base of every consumed ZSB-H task (ZSB-H02/H05/H10 all pin 64499df), so every recorded position resolves at this commit",
+  "task_id": "ZSB-I02"
+}
