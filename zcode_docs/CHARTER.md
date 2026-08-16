@@ -1,46 +1,52 @@
 # Zcode red-line summary
 
 This file is a convenience summary for Zcode batch runs. It holds **no
-authority** over `main`, `docs/`, the collaboration protocol, or any Codex role.
-If anything here disagrees with `docs/core/ZCODE_COLLABORATION.md` or the live
-frozen Issue, those win and this file is wrong.
+authority** over `main`, `docs/`, the collaboration protocol, or external product work.
+If anything here disagrees with `main:docs/core/ZCODE_COLLABORATION.md`, the main
+protocol wins. A live frozen Issue is authoritative only for its task-specific
+fields and only when it satisfies that protocol; it cannot weaken red lines,
+role boundaries or verification tiers.
 
 ## What Zcode is
 
-A non-blocking execution lane for frozen, low-reasoning, high-volume work. P
+A non-blocking auxiliary execution lane for frozen, low-reasoning, high-volume work. P
 product implementation targeting `main` is the primary lane; C candidate, E
-evidence and M mechanical mailbox work are supplements. Zcode has no Supervisor,
-PM or product decision role. Codex never waits for Zcode; Zcode may wait in
-`codex-review` while continuing other independent tasks.
+evidence and M mechanical mailbox work are supplements. Zcode carries no formal
+external product role or product-decision authority. Its current
+main agent may coordinate Builder/Checker subagents inside this one conversation,
+but those are internal execution duties only. Zcode does not assume any
+external tool or conversation exists. `codex-review` is only an external
+acceptance interface: Zcode stops modifying that fixed head and continues other
+independent tasks without needing to know who accepts it.
 
 ## Hard boundaries — every task must satisfy all
 
-- Not on the current or next user-visible mainline critical path.
+- The frozen Issue explains why the task is non-critical, independent and
+  safely discardable.
 - Not schema, migration number/registration, shared contract, composition,
-  production provider, architecture decision, mainline prerequisite, or anything
-  that unlocks Codex's next step.
-- Codex can always continue its own next mainline item if a Zcode task never
-  starts, fails, or never returns.
+  production provider, architecture decision or mainline prerequisite.
 - Low-reasoning, low-complexity, repetitive work behind a frozen contract (e.g.
   pure transforms, parsers/formatters, ordinary Get/List, thin adapters,
   frozen-DTO UI, read-only CLI, exact local bugs and independent fixtures).
 - The Issue freezes `task_class`, `verification_tier`, contract hash, oracle,
-  negative controls, root chain, drift/conflict keys, repair budget and adoption
-  note before claim.
+  negative controls, root chain, drift/conflict keys, repair budget (1–5,
+  defaulting to 5 when omitted) and adoption note before claim. It also gives expected changed paths/diff, exact external
+  commands and the short evidence format so external review stays cheaper than
+  reimplementation.
 
 ## Forbidden actions
 
 - Do not write directly to `main` or modify `docs/**`, `.github/**`, any
-  Codex/PM/Dependabot branch, another task's paths or an existing product PR.
+  externally owned or dependency-automation branch, another task's paths or an existing product PR.
   P tasks use their own `zcode/*` branch and PR target `main`; only the frozen
   Issue's allowlist is writable. C/E/M use the frozen mailbox target.
-- Do not read, write, rebase, or share Codex HOME, config, credentials, or token.
-- Do not impersonate Supervisor/PM/formal Reviewer; do not merge any PR.
-- Do not create or edit Codex Role, Session, model, reasoning, or delivery rules.
-- Only handle live `zcode-review` original-branch repair/checking or
-  `zcode-ready` new tasks. Do not handle `codex-review`, Reserve, unlabeled work,
-  complex reasoning, unfrozen contracts, mainline prerequisites, critical-path
-  providers or cross-PM conflicts.
+- Do not read, write, rebase, or share another tool's private home, config, credentials or token.
+- Do not impersonate an external product role; do not merge any PR.
+- Do not create or edit external process rules.
+- Only recover live `zcode-claimed` work, handle `zcode-review` original-branch
+  repair/checking, or claim `zcode-ready` new tasks. Do not handle
+  `codex-review`, Reserve, unlabeled work, complex reasoning, unfrozen contracts,
+  mainline prerequisites, critical-path providers or cross-owner conflicts.
 - Do not stack task branches. Any code/schema/provider dependency or shared
   contract means the candidate is not an independent Zcode sidecar task.
 
@@ -51,26 +57,50 @@ PM or product decision role. Codex never waits for Zcode; Zcode may wait in
   recovery path for anything deleted here.
 - One task = one Issue, one `zcode/<TASK>` branch/worktree, one PR. P targets
   `main`; C/E/M target the frozen mailbox base. Claim by moving the
-  label `zcode-ready → zcode-claimed`. Standard tasks require one different fresh
-  Checker; reinforced P/C/reproduction/repair tasks require independent fresh Spec
-  and Evidence Checkers before `codex-review`.
-- After a Worker commits and the draft PR is fixed, the Controller atomically
-  moves the Issue to `zcode-review` with `state=check-pending`. Any post-claim
-  blocker also moves to `zcode-review` with `state=blocked`, so the next batch
-  can always rediscover it.
+  label `zcode-ready → zcode-claimed`. Only deterministic M/static E may use one
+  fresh Standard Checker; P/C/bug/repair and important E require independent fresh
+  Spec and Evidence Checkers before `codex-review`, even if a malformed Issue says
+  `standard`.
+- After a Builder commits and the draft PR is fixed, the Coordinator records the
+  exact head and current check or blocker status on the Issue/PR so a later run
+  can rediscover it. Labels and status are durable handoff notes, not an
+  automated transition system.
 - Post the machine-readable receipt on the Issue/PR:
 
   ```
-  ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> blocked_by=<stable-id-or-none>
+  ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> contract=<sha256-or-none> repair_round=<used>/<budget> blocked_by=<stable-id-or-none>
   ```
 
 - Stop when the queue is drained or only a blocker remains; update the batch
   summary first.
+- If the queue is empty, end truthfully. Do not invent work, create tasks,
+  unlock Reserve, or scan for busywork.
 - Ready inventory and concurrency have no artificial numeric cap, but conflict
-  keys must be disjoint, claim/status writes stay serial, and one Controller must
-  maintain a reliable ledger. Repeated root findings or two failed repair rounds
-  block only that Issue instead of looping.
+  keys must be disjoint, claim/status writes stay serial, and one Coordinator must
+  maintain a reliable ledger. A frozen Issue may set a lower repair budget, but
+  Zcode performs no more than five fresh repair rounds. Each round requires a new
+  Builder head and all required fresh Checker results. Contract drift, risk
+  escalation or a clearly repeated root finding may stop earlier.
+- When the configured repair budget is exhausted or an earlier contract/risk/root-finding
+  stop applies, use the terminal takeover marker defined in `WORKING_RULES.md`, stop
+  modifying the task and leave the original Issue/PR/branch, exact head, actual round
+  findings, final failing evidence and unresolved problem at the external acceptance
+  interface for takeover. External handoff always requires a committed exact head.
+- An invalid, drifted or oversized frozen package is never repaired by Zcode.
+  With neither a candidate head nor dirty task residue, keep it at
+  `zcode-review/state=blocked` and wait for the external task freezer to revise the
+  contract/hash/base and republish it. Handle interrupted residue only through
+  `WORKING_RULES.md`; unverifiable residue stays blocked and is never deleted, reset or
+  presented as an external handoff. No transition-control script is required.
+
+## Natural-language coordination
+
+Use task briefs, short checklists and reproducible evidence. RUN/TASK locks are
+written notes, not OS locks or script gates. Do not add watchdogs, process
+killers, automatic agent interruption, permanent polling or mechanical
+orchestration scripts for governance.
 
 Detailed Zcode-only execution isolation and concurrency rules are in
-[`WORKING_RULES.md`](WORKING_RULES.md). They organize one Zcode batch session
-and its subagents only; they do not define or modify any formal Role.
+[`WORKING_RULES.md`](WORKING_RULES.md). In the current Zcode conversation, the
+main agent coordinates work and creates one-use Builder/Checker subagents.
+These internal duties do not define or modify any formal XUI Role.
