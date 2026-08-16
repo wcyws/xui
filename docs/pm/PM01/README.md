@@ -94,7 +94,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01/F02/F04/F05 已分别通过 PR #56/#58/#60/#67 合入；N03-F01 root-portable test 基线维护已通过 PR #62 合入且 Function 完成数不变；既有 N00-F01 correction 已通过 PR #70 合入 `main`，merge commit 为 `918106fe9e65fe53576392e7bb887e9984932343`
-- 当前任务：N03-F03 `WithStateTx(db, fn)` 已完成 merge 与生命周期收敛；本分支只记录 PM01 docs-only closeout，不实现或启动下一 Function。
+- 当前任务：N03-F03 `WithStateTx(db, fn)` 已完成 merge 与生命周期收敛；PM01 docs-only closeout PR #597（Draft、未合并）只记录本次 closeout，不实现或启动下一 Function。
 - Active Worker：无。原 Worker task/session `01a00915-6820-75e1-aadb-5dbcd852a42d` 已归档；其 worktree `/home/capi/.codex/worktrees/1110/xui` 已由归档流程回收，本地 merged branch `codex/pm01-n03-f03-with-state-tx` 已在 ancestor/clean 核验后删除。
 - Ownership 解释：活动 catalog 与阶段裁决将 Node state core 的 PM/Session 集成交给 PM01；历史 worker package `WP-PM00-015` 与旧 PM00 interface-owner 字段保留为来源事实；Stage Reviewer 仅为 N00-F01 补入 N03-F01/F02/F04/F05 四条生产编排边，不改变 Function ownership/count/points
 - 已完成能力：
