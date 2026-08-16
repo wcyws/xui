@@ -117,6 +117,13 @@
   满足。库存没有数量上限，但 schema/migration/composition、共享 contract、production
   provider/consumer 前置、架构/ownership 裁决、critical path、产品推理、重复 aggregate 和 busywork
   禁区均未放宽。
+
+## 历史状态记录（非当前调度指令）
+
+以下旧 Supervisor、Role、candidate、queue、handoff freeze 与“忽略 Zcode”描述仅保留审计时间线，
+不得作为当前执行依据。当前调度只认本文件顶部最新状态、`docs/routes/SUPERVISOR.md` 与下方
+`## 下一步`；发生漂移时以 fresh Git/GitHub 事实更新顶部，不复活历史链。
+
 - **NEW SUPERVISOR LIVE GATE（2026-08-13）**：当前正式 Supervisor Session
   `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` 已完成 fresh/live gate并判定 GREEN；使用当前 Linux 用户
   `wcyws` 自己的 HOME/CODEX_HOME/Codex/GitHub/token 状态与 full access。fresh fetch 后主 worktree
