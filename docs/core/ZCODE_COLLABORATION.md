@@ -140,9 +140,12 @@ Builder/Checker 子 agent；每个子 agent 只处理一个任务或一个检查
   低于从零实现，且不依赖任何外部主线完成。
 
 字段缺失、base 不存在、hash 漂移、oracle 不可定义、任务过大或仍需产品判断时，不得实现，也不得由
-Zcode 修改 frozen package。说明具体缺口，写 `blocked_by=frozen-package-invalid` 并移出 ready 队列，等待
-任务冻结方修订合同、更新 hash/base 后重新发布；这是领取前或实现前的**可恢复 package blocker**，不是
-执行失败后的 Codex 接管，也不消耗返修轮数。不得为此编写状态迁移脚本。
+Zcode 修改 frozen package。若尚无该任务的 candidate commit/head，说明具体缺口，保持在
+`zcode-review/state=blocked/blocked_by=frozen-package-invalid/head=none`，等待任务冻结方修订合同、更新
+hash/base 后重新发布；Coordinator 重新核验新合同且确认没有残留 candidate head、PR 或冲突后，才用
+fresh Builder 恢复。这是**可恢复 package blocker**，不是 Codex 接管，也不消耗返修轮数。若已经存在
+candidate head，且合同失效会影响该实现，则使用终止接管标记 `zcode-contract-invalid-after-start` 和完整
+接管包，不得把现有实现伪装成“尚未开始”。不得为此编写状态迁移脚本。
 
 ## 防漂移机制
 
@@ -196,9 +199,10 @@ ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n
 ```
 
 对 Zcode 而言，`codex-review` 只是不需要识别验收者身份的外部验收接口。Zcode 不读取、修改或合并
-`codex-review`。本协议中的**终止接管标记**仅指完成接管包后写入的
-`zcode-repair-budget-exhausted`、`zcode-contract-invalid-after-start`、`risk-escalated` 或
-`repeated-root-finding`；`frozen-package-invalid`、`orphaned-claim` 等可恢复 blocker 不属于该集合。若外部
+`codex-review`。本协议中的**终止接管标记**仅指上文定义的封闭集合，并且必须带完整接管包；
+`frozen-package-invalid`、`orphaned-claim` 等可恢复 blocker 不属于该集合。
+`orphaned-claim` 保持在 `zcode-review/state=blocked`；Coordinator 只有在重新核验 frozen contract，确认
+没有 candidate head/PR、残留 ownership 或路径冲突后，才可恢复为 fresh Builder。若外部
 finding 仍在 frozen contract 内、风险未升级、未出现重复 root finding、没有终止接管标记，且
 `repair_round` 尚未达到预算，原 Issue 可以带着具体 finding 退回
 `zcode-review`，继续在原 Issue/PR/branch 上使用 fresh repair Builder；预算耗尽、合同失效、风险升级、
@@ -252,12 +256,15 @@ Standard Checker。每个子 agent 只处理一个任务或一个检查轴，完
 路径、合同、依赖和 conflict keys 完全隔离的任务才并发。不要自行选题、补产品语义、修改冻结合同、
 扩展架构或合并 PR。
 
+若 frozen package 无效且还没有 candidate head，把它保留在 zcode-review 的 blocked 状态，等待冻结方
+修订后重新核验；若已有 candidate head且合同失效影响该实现，留下完整接管包并停止，不得伪装成未开始。
+
 用简短的 RUN_LOCK、TASK_LOCK 检查清单确认运行环境和任务边界，只把每个子 agent 所需的最小上下文
 交给它，并持续写回 `repair_round=used/budget`；在修改前、提交前和交付前复核合同、路径、base/head、
 negative control 和验证结果。重要任务
 应证明 baseline 的问题真实存在、candidate head 修复有效。
 检查发现问题时使用新的 Builder 返修，最多五轮；一次 fresh Builder 产出新 head并完成全部所需
-fresh Checker 复验才算一轮。配置预算耗尽，或合同失效、风险升级、明显重复 root finding 导致提前
+fresh Checker 复验才算一轮。配置预算耗尽，或已有 candidate head 后合同失效、风险升级、明显重复 root finding 导致提前
 熔断时，都在外部验收接口写回原 Issue/PR/branch、exact head、实际历轮 finding 摘要、最后失败证据和
 未解决问题，记录真实 `blocked_by` 并停止该任务，等待外部流程接管。
 

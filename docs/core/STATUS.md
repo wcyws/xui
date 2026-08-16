@@ -27,9 +27,9 @@
   外部 finding 只有在合同内、风险未升级、未出现重复 root finding、没有终止接管标记，且预算未耗尽
   时才可退回原 Zcode Issue/PR/branch；接管后由 owning PM 写明 Codex ownership并创建 fresh Worker，
   从 exact head 继续原 branch/PR，且不再计入 Zcode 轮数。
-  终止接管标记仅为 `zcode-repair-budget-exhausted`、`zcode-contract-invalid-after-start`、
-  `risk-escalated`、`repeated-root-finding`，并须有完整接管包；`frozen-package-invalid` 与
-  `orphaned-claim` 等是可恢复状态，不会永久关闭 Zcode 通道。
+  终止接管标记按 `ZCODE_COLLABORATION.md` 的封闭集合解释并须有完整接管包。没有 candidate head 的
+  `frozen-package-invalid` 与 `orphaned-claim` 等保持在 `zcode-review/state=blocked`，满足恢复条件后不会
+  永久关闭 Zcode 通道；已有 candidate head 且合同失效影响该实现时必须终止接管。
   本轮纠偏开始时 fresh query 为
   `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`；这只是本轮证据，
   后续必须重新查询。当前没有启动 Zcode 或创建任务。

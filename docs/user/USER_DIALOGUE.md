@@ -1744,3 +1744,10 @@ Codex 接管，或把真正终止项错误放回 Zcode。最新覆盖性规则�
 只有在执行开始后写出完整接管包的 `zcode-repair-budget-exhausted`、
 `zcode-contract-invalid-after-start`、`risk-escalated`、`repeated-root-finding` 才是终止接管标记，之后
 不得再退回 Zcode。该区分只用自然语言、Issue 状态和证据表达，不增加硬控制脚本。
+
+Reviewer 随后进一步指出，“实现开始后”不是跨工具可恢复事实，且可恢复 blocker 若移出 ready 却不进入
+其他查询队列会丢失。最终规则改用 durable Git/GitHub 证据划界：没有 candidate commit/head 时，
+`frozen-package-invalid` 或 `orphaned-claim` 保持在 `zcode-review/state=blocked`；冻结方修订或 Coordinator
+恢复前必须重新核验合同，并确认没有残留 candidate head、PR、ownership 或冲突，再创建 fresh Builder。
+已有 candidate head 且合同失效影响该实现时，必须终止接管。为降低维护成本，终止标记封闭集合只在
+canonical 协议和镜像执行手册定义，route/reminder/status/Issue 只引用，不重复复制。

@@ -13,9 +13,10 @@ PR target 为 `main`；C/E/M 按 frozen Issue target accepted mailbox。所有 Z
 才继续使用原 Zcode Issue/PR/branch；预算耗尽、合同失效、风险升级、重复 root finding 或已有终止接管
 标记时，PM 在 Issue 记录 Codex ownership并创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR，
 此后不再计入 Zcode 轮次且不得退回 Zcode。不得另建“修复版”。日常 Supervisor 默认不服务 live 队列且不等待。
-终止接管标记是带完整接管包的 `zcode-repair-budget-exhausted`、
-`zcode-contract-invalid-after-start`、`risk-escalated`、`repeated-root-finding`；领取前的
-`frozen-package-invalid` 和 `orphaned-claim` 等可恢复状态不在此集合。
+终止接管标记的封闭集合以 `ZCODE_COLLABORATION.md` 为准并须有完整接管包。没有 candidate head 的
+`frozen-package-invalid` 和 `orphaned-claim` 等可恢复状态不在此集合；它们保持在
+`zcode-review/state=blocked`，满足协议恢复条件后再继续。已有 candidate head 且合同失效影响该实现时
+必须终止接管。
 
 ## 层级映射
 
