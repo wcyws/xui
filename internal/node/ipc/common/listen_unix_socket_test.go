@@ -369,6 +369,40 @@ func TestListenUnixSocketActiveListenerFailsClosed(t *testing.T) {
 	}
 }
 
+func TestListenUnixSocketActiveProbeCloseFailurePreservesCauses(t *testing.T) {
+	path := filepath.Join(safeSocketParent(t), "active-close.sock")
+	rawListener, err := net.ListenUnix("unix", &net.UnixAddr{Name: path, Net: "unix"})
+	if err != nil {
+		t.Fatalf("net.ListenUnix() error = %v", err)
+	}
+	rawListener.SetUnlinkOnClose(false)
+	defer func() {
+		_ = rawListener.Close()
+		_ = os.Remove(path)
+	}()
+
+	probeConn, probePeer := net.Pipe()
+	defer probePeer.Close()
+	closeErr := errors.New("probe connection close failed")
+	previousDial := dialUnixSocketProbe
+	dialUnixSocketProbe = func(string, time.Duration) (net.Conn, error) {
+		return &closeFailConn{Conn: probeConn, err: closeErr}, nil
+	}
+	t.Cleanup(func() { dialUnixSocketProbe = previousDial })
+
+	_, err = ListenUnixSocket(path)
+	if err == nil {
+		t.Fatal("ListenUnixSocket(active probe close failure) error = nil")
+	}
+	assertListenFailure(t, err, phaseProbe, path)
+	if !errors.Is(err, syscall.EADDRINUSE) {
+		t.Fatalf("errors.Is(err, EADDRINUSE) = false: %v", err)
+	}
+	if !errors.Is(err, closeErr) {
+		t.Fatalf("errors.Is(err, probe close error) = false: %v", err)
+	}
+}
+
 func TestListenUnixSocketCleansStaleSocketAndBinds(t *testing.T) {
 	path := filepath.Join(safeSocketParent(t), "stale.sock")
 	rawListener, err := net.ListenUnix("unix", &net.UnixAddr{Name: path, Net: "unix"})
@@ -724,6 +758,16 @@ func contextValue(err *derrors.DomainError, key string) string {
 type syntheticFileInfo struct {
 	mode os.FileMode
 	uid  uint32
+}
+
+type closeFailConn struct {
+	net.Conn
+	err error
+}
+
+func (c *closeFailConn) Close() error {
+	_ = c.Conn.Close()
+	return c.err
 }
 
 func (i syntheticFileInfo) Name() string       { return "synthetic" }

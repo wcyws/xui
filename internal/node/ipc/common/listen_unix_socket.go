@@ -42,6 +42,11 @@ const unixSocketProbeTimeout = 250 * time.Millisecond
 // postBindGateHook is a package-private seam for the bind-to-gate race proof.
 var postBindGateHook = func() {}
 
+// dialUnixSocketProbe is a package-private seam for the probe close-failure proof.
+var dialUnixSocketProbe = func(path string, timeout time.Duration) (net.Conn, error) {
+	return net.DialTimeout("unix", path, timeout)
+}
+
 // UnixListener owns a Unix-domain listener and its lifecycle lock.
 type UnixListener struct {
 	listener   *net.UnixListener
@@ -101,6 +106,9 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 	if existing != nil {
 		probe, probeErr := probeSocket(path)
 		if probeErr != nil {
+			if probe == socketProbeActive {
+				probeErr = errors.Join(syscall.EADDRINUSE, probeErr)
+			}
 			return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseProbe, path, lockPath, probeErr))
 		}
 		if probe == socketProbeActive {
@@ -187,10 +195,10 @@ func inspectSocketPath(path string) (os.FileInfo, error) {
 }
 
 func probeSocket(path string) (socketProbeResult, error) {
-	conn, err := net.DialTimeout("unix", path, unixSocketProbeTimeout)
+	conn, err := dialUnixSocketProbe(path, unixSocketProbeTimeout)
 	if err == nil {
 		if closeErr := conn.Close(); closeErr != nil {
-			return 0, closeErr
+			return socketProbeActive, closeErr
 		}
 		return socketProbeActive, nil
 	}
