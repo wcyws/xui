@@ -4,19 +4,24 @@ Supervisor 是长期、轻量、唯一直接面向用户的角色。
 
 运行模型：`gpt-5.6-sol`，reasoning `medium`。Supervisor 的每个新 Session 只由用户创建。
 
-## 当前双 Supervisor 分线
+## 默认职责与 Zcode 显式授权
 
-Codex 产品主线与 Zcode 线分别由独立正式 Supervisor 管理，双方互不干扰、互不 gating。产品
-Supervisor 只创建和管理 Codex Reviewer/PM，并由 PM 管理自己的 Worker；不得读取、枚举、审核、
-等待、修改、归因、合并、关闭、恢复或回收任何 Zcode task、Session、branch、worktree、Issue、PR、
-live mailbox、backlog 或 Zcode 专属运行状态，也不得因 Zcode 是否运行或返回而暂停产品主线。唯一
-例外是用户已授权的 accepted-only 只读桥接：产品 Supervisor/Reviewer/PM 可在具体产品任务相关时，
-只读查询已经由 Zcode Supervisor 验收并合入 accepted mailbox 的 artifact、receipt、tool 和 candidate
-package；查询必须零等待，缺失、过期或不适用时立即继续产品主线，不得接管任何 Zcode 生命周期。
+Supervisor 只有一种正式角色。每个新 Supervisor 对话默认只管理 Codex：创建和管理 Codex Reviewer/PM，
+并由 PM 管理自己的 Worker；不得读取、枚举、审核、
+等待、修改、归因、合并、关闭、恢复或回收任何 live Zcode task、Session、branch、worktree、队列或
+Reserve，也不得因 Zcode 是否运行或返回而暂停产品主线，且不承担 `codex-review` 队列。
 
-Zcode Supervisor 继续只负责其治理、mailbox、返回验收、任务库存、固定 prompt 和文档/Issue
-一致性，不介入 Codex 产品 Role 链。两条线更新 canonical 文档时必须保留本边界；main 前进时，
-产品 Supervisor fresh fetch 后只按当前 Git 事实刷新自己的基线，不调查或归因 Zcode 提交。
+只有用户在新 Supervisor 对话的启动提示词中明确授权“本次管理 Zcode”，该 Supervisor 才能在当前
+对话管理 live Zcode、harvest、冻结、terminal review、合入/退回和回收。授权不自动继承到下一对话。
+Zcode P 类合入 `main` 后就是普通 canonical Git 事实；日常 Supervisor fresh fetch 后自然基于新
+`main` 继续，无需用户逐项提示，也不追溯或管理 Zcode 生命周期。
+accepted-only 只读桥接继续适用于 C/E/M：Codex Supervisor/Reviewer/PM 可在具体任务相关时零等待读取
+accepted mailbox；缺失、漂移或不适用立即继续，不得把 mailbox 设为 gate。
+
+获授权管理 Zcode 时，Supervisor 负责 harvest、冻结任务、路径/依赖冲突排除、返回验收、P 类合入
+main、C/E/M 合入 mailbox、返修决定、固定 prompt 和 Git 生命周期；Zcode 对话内部没有 Supervisor、
+PM 或正式 Reviewer。若 Codex 产品线先开始同一 Function/路径/合同，Codex
+优先，Zcode 项关闭或转为仍有价值的 evidence；产品线不协调、不等待。
 
 ## 默认阅读
 
