@@ -8,18 +8,22 @@
 - **双线职责快照（2026-08-14）**：Codex 产品主线继续由另一位 Supervisor 管理，其历史段落中的
   “不管 Zcode”只约束该 Codex 会话；本线 Supervisor 只负责 Zcode 治理、mailbox、文档/Issue一致性，
   不介入 Codex PM/Worker、产品实现或主线裁决。两线通过 GitHub mailbox 异步交接，互不 gating。
-- **ZCODE BATCH J READY（2026-08-16）**：Zcode 已返回 Batch I #552–#557，经 Supervisor 对
+- **ZCODE BATCH J PARTIAL ACCEPTANCE（2026-08-16）**：Zcode 已返回 Batch I #552–#557，经 Supervisor 对
   PR #559–#564 的 fixed head 独立核对 frozen base/input hashes、PR base/head、allowlist、
   `git diff --check`、negative gates、source checks 与 committed artifact equality 后全部接受；I06
   另以真实 Chromium `file://` 完成 41/41 检查，零非本地请求、零 console/page error。6 项已顺序合入
   `zcode/docs-mirror=f1bb635d31e3da06173821511014686e59c4bbea`，Issue 与 Batch I #551 已关闭，
   远端任务 branch 由 auto-delete 回收，clean 验收 worktree 已回收。
-  Batch J #565 已发布当前全部 5 个合格任务：#566 `ZSB-J01` callable call/test/runtime-facet
-  neighborhood、#567 `ZSB-J02` type dependency neighborhood、#568 `ZSB-J03` test topology→production
-  reference navigation、#569 `ZSB-J05` path history/accepted-lineage neighborhood、#570 `ZSB-J04` Web
-  route/symbol neighborhood。每项只消费 `f1bb635d...` 已接受 immutable artifacts，拥有独占 allowlist，
-  不互相消费且不 gating Codex；live 目标队列为
-  `zcode-claimed=0 / zcode-review=0 / zcode-ready=5 / codex-review=0`。
+  Batch J #565 的 5 项已全部由 Zcode 送入 `codex-review`，但 Supervisor 未直接采用 Checker 回执：
+  PR #573/#574/#575（#569 `ZSB-J05`、#566 `ZSB-J01`、#568 `ZSB-J03`）在 exact-head、parent/base、
+  allowlist、`git diff --check`、输入 pins、source/scope checks、negative gates、fresh 双重重算与 committed
+  artifact equality 上 Standards 0 / Spec 0，已顺序合入 mailbox；当前
+  `zcode/docs-mirror=a8efbae0e092d3ca5bd9ba161b3a54b56ca2c109`，对应 Issue 已关闭，远端任务 branch 已回收。
+  PR #571 / Issue #567 `ZSB-J02` 因 negative-gate harness 在 clone/setup 失败时仍可能接受后续无关
+  `GATE FAIL` 而误报 PASS，PR #572 / Issue #570 `ZSB-J04` 因 6 条 unmatched usage site 同时以完整记录
+  出现在 `navigation_sites.json` 与 `unmatched.json`、却仍声称 exactly-once，均被退回原 branch/PR，
+  转为 draft + `zcode-review`，等待 fresh repair Worker 与不同 fresh Checker。Batch #565 保持 open；
+  live 队列为 `zcode-claimed=0 / zcode-review=2 / zcode-ready=0 / codex-review=0`。
   库存没有数值上限；本轮明确拒绝重复 browser/explorer、立即自我失效的 mailbox refresh、未解锁
   Reserve #287/#288/#289/#291/#292，以及全部 critical-path/schema/migration/composition/shared-contract/
   provider-consumer/架构/产品推理工作。

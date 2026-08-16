@@ -1339,3 +1339,32 @@ negative/no-output gates、fresh 双运行与不同 Checker；均不 gating Code
 的 Reference、DTO、asset brief、compiler、formatter unlock 条件仍未满足。live 目标队列为
 `zcode-claimed=0 / zcode-review=0 / zcode-ready=5 / codex-review=0`；Zcode 应按固定 prompt 完成 runtime
 readiness、claimed recovery、review 队列后清空全部 ready，任务数量和运行时间不是停止条件。
+
+## 2026-08-16 Zcode Batch J 返回后的独立验收与两项返修
+
+用户要求继续当前 Zcode-only Supervisor 工作。Supervisor 先从 live GitHub、主 worktree 与持久文档
+恢复真实状态，没有把历史 `zcode-ready=5` 快照当作当前事实。Live 查询显示 Batch J #565 的
+#566–#570 已全部由 Zcode 送入 `codex-review`，对应 PR #571–#575 均以
+`f1bb635d31e3da06173821511014686e59c4bbea` 为 exact parent/base，五项 allowlist 互斥。
+
+Supervisor 没有按 Zcode Checker 的 PASS 直接合并，而是对五个 fixed head 分别执行 frozen Issue、
+exact head/parent/base、allowlist、`git diff --check`、input pins、producer/source compatibility、source
+checks、negative gates、两次隔离 fresh regeneration 与 committed artifact equality，并用独立只读
+evidence helpers 分开复核。PR #573 / #569 `ZSB-J05`、PR #574 / #566 `ZSB-J01`、PR #575 / #568
+`ZSB-J03` 均为 Standards 0 / Spec 0，顺序合入 `zcode/docs-mirror`；mailbox 前进到
+`a8efbae0e092d3ca5bd9ba161b3a54b56ca2c109`，三个 Issue 关闭，远端任务 branch 由 auto-delete 回收。
+
+两项未通过 Supervisor 验收。PR #571 / Issue #567 `ZSB-J02` 的 committed negative-gate harness 未对
+clone/checkout/tamper/commit setup fail closed，且只要求任意后续 stderr 包含 `GATE FAIL`；在有效
+partial/promisor clone 路径中，前置 clone/setup 失败后仍可能由无关 scope diagnostic 误报 PASS。
+完整对象 clone 下 12 个预期 gate 与正向重算虽通过，但不能修复该证明脚本的假阳性。PR #572 /
+Issue #570 `ZSB-J04` 将 16 条 router-symbol usage site 全部放入 `navigation_sites.json` 后，又把其中
+6 条 unmatched site 作为完整记录复制到 `unmatched.json`；census 只统计第一份，却在 summary 声称
+`exactly_once_census=true`，违反 frozen Issue 的“每条 E15 site carried once”。
+
+两项 finding 已同时写入原 Issue 与 PR；Issue 从 `codex-review` 转回 `zcode-review`，PR 转 draft，
+原 branch、PR、allowlist 与 exact finding 全部保留。Zcode 下一次必须先处理这两项：每项使用 fresh
+repair Worker，在原 branch 提交新 head，再由不同 fresh read-only Checker 验收；不得创建修复版
+Issue/branch，也不得跳过 Checker。Batch #565 因两项返修保持 open。当前 live 队列为
+`zcode-claimed=0 / zcode-review=2 / zcode-ready=0 / codex-review=0`；没有新增合格 ready 库存，Reserve
+#287/#288/#289/#291/#292 的解锁条件仍未满足。
