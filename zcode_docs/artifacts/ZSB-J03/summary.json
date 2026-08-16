@@ -1,0 +1,136 @@
+{
+  "base_compatibility": {
+    "e11_input_files_per_file_hashes_verified": 70,
+    "earlier_producer_base_is_ancestor_of_source_base": true,
+    "intervening_diff_is_docs_only": true,
+    "intervening_diff_paths": [
+      "docs/core/STATUS.md",
+      "docs/user/SUPERVISOR_REMINDER.md",
+      "docs/user/USER_DIALOGUE.md"
+    ],
+    "scoped_hash_matches_e03_meta": true,
+    "scoped_hash_matches_e11_meta": true,
+    "scoped_test_go_files_sha256": "5e0adc4443b4cdc9bde81420807b3428513e9de501a0ae7bb7345454bb2ce4e5",
+    "test_go_file_count": 70,
+    "test_go_files_byte_identical_across_bases": true
+  },
+  "distributions": {
+    "e03_enclosing_function_kinds": {
+      "example": 43,
+      "helper": 381,
+      "package_top_level": 30,
+      "test": 2805
+    },
+    "e03_reference_roles": {
+      "assign": 12,
+      "call": 1349,
+      "conversion": 9,
+      "read": 431,
+      "selector": 910,
+      "type": 548
+    },
+    "e03_test_kinds": {
+      "external": 1389,
+      "internal": 1870
+    },
+    "e11_site_name_kinds": {
+      "dynamic": 87,
+      "literal": 45,
+      "missing": 0,
+      "not_applicable": 0
+    }
+  },
+  "join_accounting": {
+    "duplicate_name_helper_enclosures_proven_by_extent": {
+      "note": "same-name top-level methods in one file are never joined by name; every join resolves the unique declaration by extent + declared-name position"
+    },
+    "e03_references_total": 3259,
+    "e11_entrypoints_accounted": 418,
+    "e11_entrypoints_with_references": 415,
+    "e11_entrypoints_without_references": 3,
+    "e11_non_testing_run_fuzz_calls_accounted_not_children": 1,
+    "e11_run_fuzz_sites_accounted_as_children": 132,
+    "h06_helper_records_accounted": 145,
+    "h06_helper_records_with_references": 77,
+    "h06_helper_records_without_references": 68,
+    "h06_test_records_accounted": 418,
+    "joined_to_entrypoint_enclosure": 2848,
+    "joined_to_helper_enclosure": 257,
+    "partition_exact": true,
+    "reference_identities_unique": true,
+    "unmatched_reasons": {
+      "helper_enclosure_not_producer_recorded": 124,
+      "package_top_level_enclosure": 30
+    },
+    "unmatched_total": 154
+  },
+  "meta": {
+    "determinism": "stable JSON: object keys sorted, lists sorted by stable record keys (file, line, column, then name/declaration key), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh isolated runs are byte-identical",
+    "earlier_producer_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+    "generator": "zcode_docs/tools/ZSB-J03",
+    "inputs": [
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E03/test_references.json",
+        "artifact_sha256": "efd12c6f707cba14b8fb03e085e4a3c1f4dc95b5640057c58ae70edc085b615b",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task_id": "ZSB-E03"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-E11/test_topology.json",
+        "artifact_sha256": "63f2e7819d46445ea75f584086dc77a56a0adb200e16b749deb759cdea003c59",
+        "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+        "producer_task_id": "ZSB-E11"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-H06/tests.json",
+        "artifact_sha256": "3632805073da9f55fb4b69f98f278964209d2940cfa184b3aeb223b7b868df37",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task_id": "ZSB-H06"
+      },
+      {
+        "artifact_path": "zcode_docs/artifacts/ZSB-H06/helpers.json",
+        "artifact_sha256": "b5b2b29b6af5317fac76570436333ac14b4198e9f71e6987163db86ae744e798",
+        "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+        "producer_task_id": "ZSB-H06"
+      }
+    ],
+    "join_model": "exact identity join: (a) reference file within the frozen 70-file *_test.go scope, byte-identical at the producer base 772d0bb93401e62d52b9eaa272c89b810f413de6 and the frozen source base 64499dfa7abd49c73d9ecd6303c161071d4614cb; (b) test package identity re-derived from the frozen source package clause and agreeing with the reference and the enclosure record; (c) enclosing function name/kind agreeing with the unique top-level declaration whose byte-exact extent (comments/strings/rune literals masked) contains the recorded reference position; (d) declared-name token position equal to the enclosure record's recorded position. Name-only, package-only, similarity and lexical-proximity joins are never performed; references are never attributed to subtests (no producer records a per-reference subtest chain; nested Run/Fuzz facts remain verbatim navigation children of their top-level entrypoint enclosure)",
+    "mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+    "module_path": "github.com/wcyws/xui",
+    "navigation_only": "navigation facts only: enclosure and reference-site identities with producer-recorded evidence; no coverage, adequacy, causality, behavior, quality, currentness or completeness claim",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "task_id": "ZSB-J03"
+  },
+  "position_checks": {
+    "e03_extent_attributions": 3259,
+    "e03_reference_identifier_positions": 3259,
+    "e11_entrypoint_declared_name_positions": 418,
+    "e11_non_testing_call_positions": 1,
+    "e11_run_fuzz_site_positions": 132,
+    "failures": 0,
+    "h06_helper_declared_name_positions": 145
+  },
+  "shared_topology_agreement": {
+    "e11_h06_entrypoint_field_agreement": true,
+    "e11_h06_entrypoint_identities_matching": 418,
+    "e11_h06_run_fuzz_site_sets_identical": true,
+    "e11_source_entrypoint_positions_matching": 418,
+    "h06_source_helper_positions_matching": 145,
+    "run_site_attribution_singletons": 132
+  },
+  "source_rebuild": {
+    "entrypoint_counts": {
+      "benchmark": 0,
+      "example": 10,
+      "fuzz": 0,
+      "test": 408
+    },
+    "external_test_files": 31,
+    "files_parsed": 70,
+    "helper_function_count": 351,
+    "internal_test_files": 39,
+    "matches_e11_meta_anchors": true,
+    "matches_h06_helper_model_anchors": true,
+    "top_level_function_count": 769
+  }
+}
