@@ -1,0 +1,88 @@
+{
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys (declaration key, edge counterpart key + role, site key), indent 2, trailing newline, UTF-8 with non-ASCII unescaped (the ZSB-J01 artifact serialization convention); no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-K01",
+  "identity_model": {
+    "callable_side": "the ZSB-J01 callable_neighborhoods key universe (accepted production callables, kinds func/method); its declared counts must equal the independent rebuild before any join",
+    "cross_edges": "the only verbatim callable-to-type evidence in the frozen inputs is an incoming_type_references entry under a named type whose source_declaration_key is the callable; each such entry with an exactly-joined source is carried verbatim (role, site_count, sites) into BOTH output views and the views are inversion-proven identical",
+    "declaration_key": "ZSB-G01 canonical convention package_path|receiver|name|kind|file:line:column; every ZSB-J01 spine key and every ZSB-J02 spine key is rebuilt from its own canonical block, and every edge source/referenced key is parsed and resolved to a spine record, before any join",
+    "duplicate_key": "hard stop: a duplicate key inside any input object namespace (JSON parse rejects it) or a duplicate (source, target, role) edge record inside one incoming list; exit 1, no output",
+    "explicit_non_joins": "callables without a J02 record, J02 records without a callable counterpart (with machine-readable per-record reasons) and type-to-type edges out of the callable join are preserved explicitly with verbatim evidence; never guessed, never dropped",
+    "guessed_joins": "none",
+    "identity_disagreement": "hard stop: a J01/J02 canonical block that does not rebuild to its own key, an input declared count the rebuild cannot reproduce, a cross-file key-set disagreement between the J02 spine and the J02 unmatched ledger, a referenced key of kind func/method, or a same-4-field identity with a different declaration position (canonical-position conflict); exit 1, no output",
+    "join_rule": "exact rebuilt-key equality only, plus exact agreement of kind, name, package_path, receiver and declaration position between the ZSB-J01 canonical block and the ZSB-J02 canonical block; a ZSB-J02 type or function-signature record attaches to a ZSB-J01 callable only at that identical identity; name-only, package-only, kind-loose or fuzzy joins never happen",
+    "out_of_scope_edges": "named-type-to-named-type edges are outside the callable cross-join by kind; they are preserved verbatim exactly once in unmatched.json, never dropped, never guessed",
+    "type_side": "the ZSB-J02 type_neighborhoods spine (836 declaration keys: 422 function-signature records, 162 named-type records, 252 non-callable records without an E02 node); statuses, kinds, per-record site counts and the J02 declared counts must equal the independent rebuild, and the ZSB-J02 unmatched ledger must agree exactly with the spine statuses (cross-file identity agreement)"
+  },
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-J01/callable_neighborhoods.json",
+      "artifact_sha256": "8d0793948eca015e9473d17272cb013009ef4faaf8bf2e0ff1db810aea84d133",
+      "producer_generator": "zcode_docs/tools/ZSB-J01",
+      "producer_mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "task_id": "ZSB-J01"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-J02/type_neighborhoods.json",
+      "artifact_sha256": "7ff1c7744eb362d4ce8293197a79267b5c5beeba7c9a9da1a266d792fddfd847",
+      "producer_generator": "zcode_docs/tools/ZSB-J02",
+      "producer_mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "task_id": "ZSB-J02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-J02/unmatched.json",
+      "artifact_sha256": "4e641357eb351242163e6facb2554b1780d61755703445d76af9c285ace35585",
+      "producer_generator": "zcode_docs/tools/ZSB-J02",
+      "producer_mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "task_id": "ZSB-J02"
+    }
+  ],
+  "join_reconciliation": {
+    "callable_side": {
+      "joined_to_j02_record": 422,
+      "without_j02_record": 0,
+      "zsb_j01_callables": 422
+    },
+    "cross_edges": {
+      "callable_sourced_incoming_records_carried": 452,
+      "callable_sourced_site_tuples_carried": 459,
+      "distinct_callables_with_references": 308,
+      "distinct_named_types_referenced_by_callables": 135,
+      "inversion_proof": "callable_to_types and type_to_callables rebuild to the identical (callable, type, role, site) edge set; every record carried exactly once per view",
+      "roles_carried": [
+        "element",
+        "parameter",
+        "receiver",
+        "result"
+      ]
+    },
+    "j02_edge_totals": {
+      "incoming_records_total": 602,
+      "incoming_site_tuples_total": 609,
+      "outgoing_site_tuples_total": 150
+    },
+    "out_of_scope_edges": {
+      "rule": "named-type sources are outside the callable cross-join by kind; preserved verbatim in unmatched.json, never dropped",
+      "type_to_type_incoming_records": 150,
+      "type_to_type_site_tuples": 150
+    },
+    "type_side": {
+      "by_reason": {
+        "function_signature_without_callable_counterpart": 0,
+        "named_type_kind_never_a_callable_kind": 162,
+        "non_callable_declaration_without_e02_node": 252
+      },
+      "joined_to_callable": 422,
+      "without_callable_counterpart": 414,
+      "zsb_j02_spine_records": 836
+    }
+  },
+  "mailbox_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+  "runtime": "python3 stdlib only (pure join; no Go compilation)",
+  "scope_note": "navigation lookup only: which frozen ZSB-J02 type-reference facts are recorded for each exactly-joined ZSB-J01 callable identity, and which joined callables reference each named type, with roles and sites verbatim; no transitive closure, no interface-satisfaction or compatibility inference, no layering, ownership, coverage or architecture judgment is drawn",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "source_base_commit_role": "read-only source base for the ZSB-K01 frozen-source position checks (source-check.sh); both inputs declare exactly this base in their own meta, so every recorded declaration and site position is checkable here",
+  "task_id": "ZSB-K01"
+}
