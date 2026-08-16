@@ -1726,9 +1726,9 @@ owning/integrating PM；该 PM 负责 Codex 侧验收、必要返修和合并。
 用户把 Zcode 返修熔断从两轮改为最多五轮。初次实现不计入返修轮数；每一轮必须由一个 fresh Builder
 产出新 head，并由该 verification tier 所需的全部 fresh Checker 完成复验。frozen Issue 可以设置更低
 预算，但不能超过五轮；使用 `repair_round=used/budget` 在 Issue 状态和 TASK_LOCK 中跨对话持久计数。
-合同失效、风险升级或明显重复 root finding 可以提前转交，不必机械耗满预算。配置预算耗尽时，Zcode
-停止修改并留下原 Issue/PR/branch、exact head、历轮 finding 摘要、最后失败证据和未解决问题，退出
-Zcode 通道，由 Supervisor 派遣 Codex 正式 Role 接管。
+合同失效、风险升级或明显重复 root finding 可以提前转交，不必机械耗满预算。配置预算耗尽或提前
+熔断时，Zcode 都要写入真实 `blocked_by`，停止修改并留下原 Issue/PR/branch、exact head、实际历轮
+finding 摘要、最后失败证据和未解决问题，退出 Zcode 通道，由 Supervisor 派遣 Codex 正式 Role 接管。
 
 用户要求再派遣多个 Reviewer，从不同角度自主审查，不由 Supervisor 预设审查轴或引导结论。本轮四名
 独立只读 Reviewer 均自行判定现行方案 FAIL，并共同发现：Supervisor 职责越界、两轮规则错误、Codex

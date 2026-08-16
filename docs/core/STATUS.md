@@ -21,8 +21,9 @@
   入口、队列顺序、子 agent 分工、检查、交付和红线；不再解释不存在的对话层级或要求机械状态迁移。
   RUN/TASK LOCK 只是短文字检查单，禁止治理 watchdog、自动杀进程、自动打断 agent 或常驻轮询脚本。
   Zcode 返修上限为五轮；初次实现不计入，每轮必须是 fresh Builder 新 head + 对应 fresh Checker 复验。
-  状态中持续记录 `repair_round=used/budget`；预算耗尽或提前风险升级时，留下 exact head、历轮 findings、
-  最终失败证据和未解决问题并退出 Zcode，由 Supervisor 派遣 Codex 正式 Role 接管。
+  状态中持续记录 `repair_round=used/budget`；预算耗尽或合同失效、风险升级、重复 root finding 导致提前
+  熔断时，写真实 `blocked_by`，留下 exact head、实际历轮 findings、最终失败证据和未解决问题并退出
+  Zcode，由 Supervisor 派遣 Codex 正式 Role 接管。
   外部 finding 在合同内、风险未升级且预算未耗尽时仍可退回原 Zcode Issue/PR/branch；接管后由 owning
   PM 写明 Codex ownership并创建 fresh Worker，从 exact head 继续原 branch/PR，且不再计入 Zcode 轮数。
   本轮纠偏开始时 fresh query 为
@@ -94,7 +95,7 @@
   删除/恢复、事务/并发/生命周期/polling/Slot/traffic enforcement 继续 RED。Zcode 内只有 Run
   Coordinator、fresh Task Builder、fresh Spec/Evidence Checker；无内部 Supervisor、PM 或 Codex 正式 Reviewer。
   RUN_LOCK、TASK_LOCK、三阶段自检、父/子 head reproduction、negative control、最短 root chain 和最多
-  五轮 repair 熔断共同防漂移；五轮失败后转 Codex 正式 Role 链。库存和并发无数字上限，但任务必须路径/合同/Git 生命周期互斥，claim/status
+  最多五轮 repair 熔断共同防漂移；配置预算耗尽或提前风险熔断后转 Codex 正式 Role 链。库存和并发无数字上限，但任务必须路径/合同/Git 生命周期互斥，claim/status
   串行。完整裁决见 `ZCODE_COLLABORATION.md` 与 `REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`。
 - **双轴与综合进度（2026-08-16，历史基线）**：产品实现按已合入且可映射 active catalog 的 Function 计，
   当前 45/541 = 8.32%（points 为 117/1598 = 7.32%）；Zcode 按唯一、已准入 sidecar Task 计，
@@ -375,8 +376,9 @@
 
 1. 每个新 Supervisor 对话默认只管 Codex；仅从历史看到 Zcode 不触发 live 管理。用户在当前对话自然
    提出安排、检查、继续、验收或收口 Zcode 时，当前 Supervisor 即按
-   `docs/core/ZCODE_COLLABORATION.md` 承担本轮接口管理，准备 P 主力、C/E/M 补充任务，验收外部接口并
-   合入/退回；不要求授权口令。Zcode 对话内部没有 Supervisor。日常 Codex 永不等待；P 合入 main 后
+   `docs/core/ZCODE_COLLABORATION.md` 承担本轮接口管理，准备 P 主力、C/E/M 补充任务，并派遣
+   owning/integrating PM 等合适正式 Role 处理外部接口；Supervisor 只协调和收口，不要求授权口令。
+   Zcode 对话内部没有 Supervisor。日常 Codex 永不等待；P 合入 main 后
    自然成为代码事实，C/E/M 继续按需零等待读取。当前 live claimed/review/ready/codex-review 均为 0，
    Reserve 为 5；本轮不启动 Zcode或制造任务。
 

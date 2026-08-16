@@ -172,9 +172,10 @@ P/C、Bug、返修与重要 E 必须证明：父 head reproduction 真实失败�
 
 首次实现不计入返修轮数。frozen Issue 可以设置更低预算，但 Zcode 最多进行五轮 fresh repair Builder；
 每轮以一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验为计数单位。合同失效、
-风险升级或明显重复 root finding 时可以提前停止，不必强行耗满预算。配置预算耗尽时，写
-`blocked_by=zcode-repair-budget-exhausted`，停止 Zcode 修改，并在外部验收接口留下原 Issue/PR/branch、
-exact head、五轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管。
+风险升级或明显重复 root finding 时可以提前停止，不必强行耗满预算。配置预算耗尽或提前熔断时，停止
+Zcode 修改，在外部验收接口写入真实 `blocked_by`（如 `zcode-repair-budget-exhausted`、
+`frozen-contract-invalid`、`risk-escalated` 或 `repeated-root-finding`），并留下原 Issue/PR/branch、exact
+head、实际历轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管。
 
 ## 队列和外部验收接口
 
@@ -185,7 +186,7 @@ zcode-ready -> zcode-claimed -> zcode-review -> codex-review -> done
 - `zcode-ready`：公开接口中已有完整 frozen task；
 - `zcode-claimed`：Coordinator 已领取，Builder 执行中；
 - `zcode-review`：Zcode 内部 check/repair 状态；
-- `codex-review`：Zcode 所需 Checker 已 PASS，或五轮熔断的完整接管包已写回；fixed head 停止修改并
+- `codex-review`：Zcode 所需 Checker 已 PASS，或预算耗尽/提前熔断的完整接管包已写回；fixed head 停止修改并
   停放于公开接口供后续外部处理；
 - `done`：外部验收接受并完成合并/关闭后形成。
 
@@ -251,9 +252,9 @@ Standard Checker。每个子 agent 只处理一个任务或一个检查轴，完
 negative control 和验证结果。重要任务
 应证明 baseline 的问题真实存在、candidate head 修复有效。
 检查发现问题时使用新的 Builder 返修，最多五轮；一次 fresh Builder 产出新 head并完成全部所需
-fresh Checker 复验才算一轮。合同失效、风险升级或明显重复 root finding 可以提前停止。配置预算耗尽时，
-就在外部验收接口写回原 Issue/PR/branch、exact head、历轮 finding 摘要、最后失败证据和未解决问题，
-记录 `blocked_by=zcode-repair-budget-exhausted` 并停止该任务，等待外部流程接管。
+fresh Checker 复验才算一轮。配置预算耗尽，或合同失效、风险升级、明显重复 root finding 导致提前
+熔断时，都在外部验收接口写回原 Issue/PR/branch、exact head、实际历轮 finding 摘要、最后失败证据和
+未解决问题，记录真实 `blocked_by` 并停止该任务，等待外部流程接管。
 
 内部检查通过后，把 exact fixed head、changed paths、验证命令和简短证据写回 Issue/PR，标记到
 codex-review 并停止修改。最终验收和合并不属于你的职责。

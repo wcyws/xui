@@ -28,8 +28,8 @@ Codex 与 Zcode 是互相不可见的独立工具，不是同一 agent 树，也
 9. Zcode 本体在当前对话担任 Run Coordinator，并自行创建 Builder/Checker 子 agent；用户不为内部
    角色逐个新建对话。
 10. 每个任务和检查轴使用 fresh 子 agent；以 RUN_LOCK、TASK_LOCK、最小上下文、三阶段自检、
-    negative control、父/子 head 证据和最多五轮返修熔断防止漂移、表面修复与无限返工；五轮失败后
-    退出 Zcode 通道并转交 Codex 正式 Role 链。
+    negative control、父/子 head 证据和最多五轮返修熔断防止漂移、表面修复与无限返工；配置预算
+    耗尽或提前风险熔断后退出 Zcode 通道并转交 Codex 正式 Role 链。
 11. 库存和并发没有人为数字上限，但路径、合同、conflict keys、branch/worktree/PR 生命周期必须隔离；
     队列为空时如实结束，不制造 busywork。
 12. Zcode 最终结果只进入外部验收接口；Supervisor 负责派遣正式 Codex Role，通常由 owning/integrating
