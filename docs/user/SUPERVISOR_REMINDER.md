@@ -21,7 +21,7 @@ readiness、label 迁移和状态字段写成启动仪式。RUN/TASK LOCK 是短
 用户新建 Zcode 对话后由 Zcode 本体统筹并创建一次性子 agent；mirror `READINESS.md` 仅是 2026-08-13
 历史回执，当前运行不得读取为 readiness，必须重新查询 live 环境和 GitHub。
 
-**当前产品链（2026-08-16）**：fresh/live gate GREEN；`gpt-5.6-sol / medium`、当前用户 `capi` 自有
+**产品链历史快照（2026-08-16，N03-F03 收口时）**：fresh/live gate GREEN；`gpt-5.6-sol / medium`、当前用户 `capi` 自有
 HOME/CODEX_HOME/GitHub、danger-full-access、approval never、cwd `/work/xui` 均已核验。N03-F03
 `WithStateTx(db, fn)` 产品 PR #596 已以 merge commit
 `84b9e6f013fbbca5b371f21272b3258927c725da` 合入，Issue #595 CLOSED；正式 PM/Reviewer Role terminal
@@ -30,16 +30,36 @@ Standards/Spec `0/0`，merged-main focused tests fresh PASS 6/6，rollback-failu
 `0d988e615528ef0d170a1899b7f8571f967a1a3e` 合入。PM01 Session
 `01a00913-3594-73e3-9061-4c46cff2608d` 与 Worker
 `01a00915-6820-75e1-aadb-5dbcd852a42d` 均已归档，worktrees 与产品/closeout branches 已安全回收。
-当前正式产品链只有 Supervisor `01a0090d-a73a-71e0-9ac8-db428e351c65` active，无 Active Reviewer、PM
-或 Worker。下一步重新做有界 live dependency review；N03-F03 只提供 caller-owned Node state DB 短事务
-seam，禁止扩张或声称 N08-F04 policy/schema、Node apply 或用户可达能力完成。
+该收口历史快照中正式产品链只有 Supervisor `01a0090d-a73a-71e0-9ac8-db428e351c65` active，无 Active
+Reviewer、PM 或 Worker；这不是当前 live Role 状态，后续必须重新查询。N03-F03 只提供 caller-owned
+Node state DB 短事务 seam，禁止扩张或声称 N08-F04 policy/schema、Node apply 或用户可达能力完成。
 
-**当前 Zcode 快照（2026-08-16 fresh 查询）**：
-`main=origin/main=ad5839a1186c052b67786af7cfc79293455d7860`，accepted mailbox
-`origin/zcode/docs-mirror=4cf23599bfcee3109634f752dca9a6c4e20131bf`；live
-`zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，另有 5 个未解锁 Reserve
-#287/#288/#289/#291/#292。当前可执行队列为空，必须如实结束，不制造 busywork。任何后续对话都要
-重新查询，不能沿用本快照。
+**当前 Zcode 快照（2026-08-16 fresh 查询与冻结后）**：source main
+`979e0115c90610768528b993d417e9cd33067633`，mailbox
+`origin/zcode/docs-mirror=ebff44299ca6f0638d4dcc3f5708d80c4d60e22a`；live
+`zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/1/0`，另有 5 个未解锁 Reserve
+#287/#288/#289/#291/#292。ready 为 Issue #613 / P / `C29-F10` bounded read-only deployment task
+history，branch `zcode/p-c29-f10-deployments-task-history`，target `main`，repair `0/5`。它远离当前 PM01
+N02-F01 PR #610；PM01 Function、UDS owned paths、冻结合同、lifecycle/concurrency 语义和相邻下一跳
+全部按稳定 conflict keys 排除，不依赖瞬时 Session/worktree 状态。其余候选因合同、DTO/输出类型、依赖、
+shared contract/schema/composition 或价值不足未发布；库存“加满”只指全部真实 GREEN，不制造 busywork。
+本轮没有启动 Zcode。第三名 fresh Reviewer 已阻止 #614 合入：live #613 当时仍含非法
+`verify/sentinel` 错误枚举，harness 注入/DOM/fail-fast 约束不完整，同时存在两个 active Supervisor 共用
+`/work/xui`。现已把 live #613 修正为合法 `fetch/mock_fault`、直接渲染页面并绕过 App/router/全部嵌套
+Provider、明确四态 DOM 断言和其余 API fail-fast。暂停既有 Codex 产品链及其 PM/Worker 是错误处置；用户于
+2026-08-16 明确纠偏为 Codex 产品链优先，任何冲突都由 Zcode 侧避让、重冻或撤回，不得暂停 Codex。
+Codex 产品链已恢复；当前唯一 active Function 是 PM01 `N02-F01`，独占
+`internal/node/ipc/common/listen_unix_socket.go`、对应 test、PM01 README、N02-F01 Worker note 及冻结合同，
+与 #613 Web allowlist 无重叠。`/work/xui` 已归还 clean `main`，#614 文档工作迁到独立 worktree
+`/home/capi/.codex/worktrees/zcode-supervisor-20260816/xui`。#613 的 owning/integrating PM 固定为 PM16；
+fresh Reviewer 只做本次全局协议/漂移复审，Reviewer 0/0 后由 PM16 执行合入。Supervisor 不验收、不合并。
+任何后续对话都必须重新查询，不能沿用本快照。
+
+**Zcode 启动/循环规则（2026-08-16 用户确认）**：每个新 Zcode 对话只粘贴一次
+`ZCODE_COLLABORATION.md` 当前固定提示词。一个任务交到 `codex-review` 后，Zcode 不等待 Supervisor、
+Codex 或其他外部工具，立即 fresh 查询 `zcode-claimed`、`zcode-review`、`zcode-ready` 并继续下一项；
+队列为空、命中 stop condition 或只能等待外部流程时才结束本轮。以后有新一轮库存时，创建新的 Zcode
+对话并粘贴当时 canonical 文档中的最新提示词，不逐任务重复粘贴，也不无限复用旧对话/旧协议快照。
 
 **Zcode 消费方式**：用户无需以后逐 Task 提醒。P 类经 Supervisor 派遣的正式 Codex Role 验收并合入 `main` 后会被
 产品 Codex 下次 fresh fetch 自然使用；C/E/M 不会自动进入 build/runtime，只在相关时从 accepted mailbox

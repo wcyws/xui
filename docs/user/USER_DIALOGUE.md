@@ -1794,3 +1794,126 @@ Session、模型、HOME 和 `Codex/PM branch` 等内部身份；同时缺少“�
 旧内部角色词；STATUS 历史段也把 Supervisor 写进 Zcode 对话。现已把 READINESS 明确降级为历史证据，
 当前运行禁止读取并必须重新查询 live 环境/GitHub，同时中性化其中的外部内部身份；STATUS 改为用户
 新建 Zcode 对话后由 Zcode 本体统筹和创建一次性子 agent，Supervisor 不进入该对话。
+
+## 2026-08-16 用户要求 Zcode 任务远离 Codex 并发布全部真实合格库存
+
+用户要求本轮 Zcode 选题尽量离 Codex 当前与近期工作更远，避免 Zcode 尚未完成时 Codex 已自行实现同一
+Function、路径或合同；同时要求尽量把真实任务加满，充分利用 Zcode，不浪费其额度。
+
+本轮执行将“加满”解释为发布全部符合现行 GREEN 条件的真实任务，不放宽永久 RED 禁区，也不为数量制造
+空壳、重复测试、低价值 sidecar 或不完整 shared contract。fresh Git/GitHub/Role 交叉核对显示：当前
+main/source base 为 `979e0115c90610768528b993d417e9cd33067633`，N02-F01 PR #610 OPEN。Codex 优先，
+因此 PM01 Function、UDS owned paths、冻结合同、生命周期/并发语义及相邻下一跳按稳定 conflict keys
+全部排除，不以瞬时 Session 或 worktree dirty 状态作为长期理由。旧 Zcode stacked PR #195–#259 属历史
+intake、堆叠链和 RED 类，不复用为新任务。
+
+对 active catalog、main 代码、现有 DTO/API、直接依赖和目标路径逐项筛选后，只发现一个完全可冻结且明显
+远离 Codex 的真实项：Issue #613，class P，Function ID `C29-F10 DeploymentsPage()` bounded product
+slice。它只消费已存在的 `ApiClient.listTasks()`、`Task[]`、hooks 和展示组件，把 Wave 4
+`/deployments` placeholder 替换成真实只读 task history；不新增 API/DTO/hook/component contract，不实现
+尚无合同的 revision/diff/compile/push/rollback，不计完整 C29-F10。Issue 冻结 exact source base、branch/
+target、contract manifest/hash、输入输出/error/root chain、allowlist、drift/conflict keys、oracle、baseline
+placeholder reproduction、hard-code negative control、reinforced verification、最大 4 paths/260 lines、短证据
+格式、stop condition 和 `repair_round=0/5`，并标记 `zcode-ready`。
+
+其余候选未发布的原因是：C14 renderer 当前 package types 不足以表达 canonical contract且具体 Go JSON
+输出类型未冻结；C03-F05 需要尚未存在的 Snapshot-derived `NodeSummary`；后续 Web pages 缺真实 DTO/API，
+或会共享 `App.tsx`/route/style conflict keys；C00/process 项可能成为近期 Codex 主线且会扩张 ControllerConfig。
+这些都不允许 Zcode 猜测。冻结后 fresh live 队列为
+`zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/1/0`，`zcode-reserve=5`。本轮不启动 Zcode，也不
+替用户创建 Zcode 对话。
+
+正式 Reviewer 对 PR #614 / Issue #613 的首轮 fixed-head 审查为 Standards 1 / Spec 1，未合并。Standards
+finding 指出文档把 PM01 worktree 的旧 dirty/ahead 快照写成当前事实，而 fresh worktree 已 clean 且与远端
+同步；本轮已把三份文档改为稳定的 Function/owned path/contract/lifecycle conflict 理由。Spec finding
+指出原 oracle 只覆盖默认三任务成功场景，不能机械证明 loading、structured error、empty 与 provider
+order；Issue #613 已增加只在候选外部临时副本运行的 `ApiProvider` 四态注入 harness，使用 repository
+中不存在的 sentinel task/error，分别证明 delayed loading、error、empty、任意 provider order，并强化
+hard-code negative grep。harness 不进入 PR，不扩大 allowlist；修订后需由新的 fresh Reviewer 复审。
+
+第二名 fresh Reviewer 在修订 head `70f12c605a8e17dfa1dfe9c54b4fcb9576a98b41` 判定 Standards 0 / Spec 1，
+指出仅在临时 `main.tsx` 外层注入 `ApiProvider` 会被 `AppShell` 内层默认 Provider 遮蔽，四态测试仍会读取
+`mockApiClient`；原示例 `err("verify", "sentinel", ...)` 也不符合现有错误联合类型。Issue #613 随即再次
+冻结为：临时副本的 entry 直接在 injected `ApiProvider` 下渲染 `DeploymentsPage`，明确禁止经过
+`App`/`AppShell`/Router 或嵌套 Provider；error 使用合法 `fetch/mock_fault`，并对 loading 的
+`role=status`、error 的 `role=alert`、empty state、两张 task card 的 provider order、sentinel phases/logs
+和所有其他 ApiClient 方法不得被调用给出明确 DOM 断言。candidate worktree 仍只读且 clean，harness
+不进入 PR、不改变 allowlist；需要第三名 fresh Reviewer 完整复审后才能合入。
+
+第三名 fresh Reviewer 在固定 head `696e3cb565ba57457041bba97e41588ad0e718bd` 判定 Standards 4 / Spec 2，
+拒绝评论、Ready 和合入。Reviewer 复算确认 source/hash/allowlist、bounded slice、PM01 隔离、baseline
+placeholder 与修正后的四态浏览器对照本身成立，但发现 live Issue #613 并未实际保存上一轮声称的修订：
+仍使用不属于 `ApiErrorPhase`/`ApiErrorCause` 的 `err("verify", "sentinel", ...)`，仍写 inert stubs，且没有
+按字面冻结 role=status、role=alert、绕过 App/router/全部嵌套 Provider。Reviewer 同时发现当前对话与产品
+Supervisor 都 active 且共用 `/work/xui`，违反单 Supervisor 和 worktree 隔离规则。
+
+本轮已直接核对 live Issue 后完成最小修正：错误态固定为
+`err("fetch", "mock_fault", "sentinel deployment error")`；临时副本只替换 copied `src/main.tsx`，直接
+渲染 `<ApiProvider client={injectedClient}><DeploymentsPage /></ApiProvider>`，明确禁止 `App`、`AppShell`、
+`RouterProvider`、任何 router 或嵌套/default Provider；loading/error/empty/order 分别冻结精确 role/DOM/
+数量/顺序/phase/log 断言，其余 `ApiClient` 方法统一为抛出 `unexpected harness call` 的 typed fail-fast
+stub。既有 Codex 产品链随后被错误停止并让出 `/work/xui`，未评审或合并 #614；PM01/Worker 停止写入、验证
+和推送并保留各自隔离 worktree 原状。修订必须提交推送后再由新的 fresh Reviewer 完整复审，Supervisor
+仍不亲自技术验收或合并。
+
+## 2026-08-16 用户纠偏：Codex 优先，冲突不得暂停 Codex
+
+用户指出：既然既定规则是 Codex 优先，发现 Role/worktree 或任务冲突时，不应为了 Zcode 冻结工作暂停
+正在推进的 Codex 产品链、PM 或 Worker。上一轮把“两个 active Supervisor Session 共用 `/work/xui`”错误升级为
+停止 Codex 产品链，含义和处置均错误。
+
+正确规则固定为：Codex 产品链始终优先；Zcode 不得成为 gate，也不得要求 Codex 等待或让路。若 Zcode
+Issue 与当前或新选择的 Codex Function、路径、合同、依赖、conflict keys 或 worktree/Role 占用冲突，
+由 Zcode 侧停止 claim、移出 ready、重冻到隔离范围或撤回任务；不得暂停、降级或改道 Codex 产品工作。
+Supervisor Session 的治理冲突也应通过让本轮 Zcode 接口文档工作使用独立 worktree、缩小本轮接口职责
+解决，而不是冻结已有产品链。
+
+本轮已向既有 Supervisor Session 发出恢复 Codex 产品链的指令，要求从保全的 exact PM01/Worker/PR #610 状态重新做 fresh gate 后
+恢复 N02-F01，并明确不等待、不审查、不合并 #614。`/work/xui` 已切回 clean `main`；Zcode 文档分支
+`codex/supervisor-zcode-ready-20260816` 已迁入独立 worktree
+`/home/capi/.codex/worktrees/zcode-supervisor-20260816/xui`。后续 #614 只在该隔离 worktree 修正文档和接受
+fresh Reviewer 审查；若 live Codex ownership 与 Issue #613 发生任何真实冲突，Issue #613 必须让路。
+
+Codex 产品链随后完成 fresh 恢复核验并确认：当前正式链唯一 active Function 是 PM01 `N02-F01`，产品
+分支为 `codex/pm01-n02-f01-listen-unix-socket`；owned paths 严格为
+`internal/node/ipc/common/listen_unix_socket.go`、`internal/node/ipc/common/listen_unix_socket_test.go`、
+`docs/pm/PM01/README.md`、`docs/pm/PM01/workers/n02-f01-listen-unix-socket.md` 及该 Function 冻结合同。
+Issue #613 的 allowlist 仅为 Deployments Web page/index/App/style，Function、路径和合同均无重叠，因此
+无需撤回 #613，也不得要求产品线读取、等待、评审或合并 #614/#613。
+
+用户再次强调不能遗漏文档工作，也不能重复同类错误。因此本条纠偏必须在同轮同步
+`USER_DIALOGUE.md`、`SUPERVISOR_REMINDER.md` 与 `STATUS.md`，并由 fresh Reviewer 核对文档事实、live Role
+状态和 Git/worktree 隔离后才允许 #614 合入。
+
+## 2026-08-16 用户要求交付 Zcode 启动提示词并明确持续工作方式
+
+用户要求任务准备完成后提供可直接粘贴的 Zcode 启动提示词，并询问：Zcode 完成已指派任务后应等待
+Supervisor，还是重复使用启动提示词持续工作。
+
+本轮将接口明确为：每个新 Zcode 对话只原样粘贴一次 canonical 固定提示词；不需要为每个 Issue 重复
+粘贴。每个任务完成内部检查、写回 fixed head 并送到 `codex-review` 后，Zcode 不等待 Supervisor、Codex
+或其他外部工具，而是 fresh 查询 live `zcode-claimed`、`zcode-review`、`zcode-ready`，按既定顺序继续
+下一个任务。只有队列为空、命中 frozen stop condition、合同失效/风险升级而进入 blocker，或只能等待
+外部验收/接管时，才结束本轮并由用户回到 Supervisor 对话要求检查。以后出现新一轮 ready 库存时，
+新建 Zcode 对话并粘贴当时 `ZCODE_COLLABORATION.md` 中的最新固定提示词；不得无限复用旧对话或旧协议
+快照。
+
+后续 fresh Reviewer 对 head `8abfe2d64cb9d3bad4c55438e01a038c1feb3d56` 的独立审查为
+Standards 1 / Spec 1，未标 Ready、未合入。Spec finding 指出固定提示词本体虽然写了任务间继续查询，
+但没有逐字包含“本轮新对话只粘贴一次”和“以后新一轮使用新对话/最新提示词”；本轮已把这两句直接
+写入可复制固定提示词。Standards finding 指出 Reminder 错把合入责任交给 Reviewer；canonical
+`DELIVERY.md` 和 Supervisor route 要求 Reviewer 只做全局判断，普通 Zcode 外部验收/合入由指定的
+owning/integrating PM 执行。本轮因此固定 #613 的 owning/integrating PM 为 PM16：fresh Reviewer 完成本次
+全局协议/漂移复审并给出 0/0 后，由 PM16 执行合入；Supervisor 仍只协调，不技术验收、不合并。
+
+下一名 fresh Reviewer 对 head `89b3443569a13abe4ef93f65b573a1e6ebdc055a` 判定 Standards 3 / Spec 0。
+Issue #613 hash、四态 oracle、固定提示词、PM16 ownership、PR 正文、路径隔离和产品优先规则均通过；
+三个 finding 全是旧文档事实漂移：`STATUS.md` 的旧“队列全零”与当前 `0/0/1/0` 冲突，旧“无 active
+PM/Worker”与 live PM01/Worker 冲突，且当前段仍使用“产品 Supervisor/Zcode Supervisor”两种称呼。
+本轮已把旧动态状态改为当前 fresh 队列和稳定的重新查询规则，并把当前措辞统一为单一 Supervisor 角色、
+Codex 产品链和本轮 Zcode 接口职责；历史旧称谓仍只按既有覆盖说明保留为审计记录。
+
+再次 fresh Reviewer 对 head `88a7951f6114bf2d949bef22529dd255a0b855c6` 判定 Standards 1 / Spec 0。
+唯一 finding 是 STATUS 当前“下一步”已确认 PM01/Worker 正在执行 N02-F01，却仍保留旧的“terminal 后重新
+创建 PM01/Worker”指令，可能重复启动同一 Function 链。本轮已改为继续现有 Session/branch/PR #610，
+明确禁止重复创建 PM01 或 N02-F01 Worker；其余冻结合同、范围和禁止扩张边界不变。
