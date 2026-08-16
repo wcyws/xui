@@ -52,3 +52,18 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
 - GitHub live metadata：Issue `#609` OPEN；Draft PR `#610` OPEN/Draft, `main` base, expected head branch and kickoff head。
 - Reproducible acceptance evidence：`printf '%s' "$CODEX_THREAD_ID"` → `01a009e2-8baa-7171-9451-8626c2cc4ab9`；`git status --short --branch` → clean `codex/pm01-n02-f01-listen-unix-socket...origin/codex/pm01-n02-f01-listen-unix-socket`；`git rev-parse HEAD`/remote → `0c98d4ceb7487bb7d9b547b7fa1a3fc59280be5e`；`gh auth status --hostname github.com` → active `wcyws`, HTTPS, `repo` scope；`gh issue view 609` → OPEN；`gh pr view 610` → OPEN, Draft, head `0c98d4ceb7487bb7d9b547b7fa1a3fc59280be5e`。
 - Startup timeline：首次验收发现 RED（同一 worktree 为 detached HEAD，虽 HEAD 为 kickoff head）；Worker 未改代码、未跑测试、未提交/推送。PM01 修复同一正式 Worker worktree/branch 后，第二次完整验收于 2026-08-16 GREEN；未创建第二 Worker、未切换分支、未读取/管理 Zcode 或 mailbox。
+
+## 恢复、fresh review 与最终交接
+
+- 继续使用同一 Worker task/session：`01a009e2-8baa-7171-9451-8626c2cc4ab9`；未创建替代 Worker、未切换/重置/清理 branch，未丢弃 PM 修复后的本地提交。上一 Worker turn 曾因用户额度不足触发 systemError 403；额度恢复后于 2026-08-16 在同一 worktree/branch 恢复。
+- 固定产品 base：`ad5839a1186c052b67786af7cfc79293455d7860`；kickoff：`0c98d4ceb7487bb7d9b547b7fa1a3fc59280be5e`；fresh code head：`5e55dcb119801f1c1f3116b14a30c4ed7307c29b`。
+- Fresh fixed-head self-review（本次恢复后重新执行，未假定旧辅助结果）：确认 `f1710f2` 已以 `renameat2(RENAME_NOREPLACE)` 防止原 pathname TOCTOU 删除 replacement，`AcceptUnix` 未保留，产品/文档改动仍在 allowlist；发现 setup 失败的 unlock/lock-close raw causes 未带合同 phase，已在 `5e55dcb` 结构化为 `phase=unlock` / `phase=lock_close` 并保留 `errors.Is/As` cause。未发现新的 scope creep 或产品路径越界。
+- Fresh verification at code head `5e55dcb`：
+  - `go test ./internal/node/ipc/common -run 'TestListenUnixSocket|TestUnixListener' -count=1 -v` → PASS（focused/subprocess proof tests及helper）。
+  - `go test ./internal/node/ipc/common -count=100` → PASS。
+  - `go test -race ./internal/node/ipc/common -count=10` → PASS。
+  - `GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` → PASS；`go vet ./internal/node/ipc/common` → PASS。
+  - `gofmt -l internal/node/ipc/common/*.go` 无输出；`git diff --check` → PASS；allowlist → PASS。
+- Final changed paths：`internal/node/ipc/common/listen_unix_socket.go`、`internal/node/ipc/common/listen_unix_socket_test.go`、本 note、`docs/pm/PM01/README.md`。未改 `go.mod`、core/catalog/source planning、其他 PM 或相邻产品路径。
+- Scope/boundaries：只完成 N02-F01 `ListenUnixSocket(path)`；不实现 N01-F01、N02-F02..F07、accepted connections、command protocol/router/handler registry、process composition、schema/policy 或用户可达 IPC；不 merge PR、不关闭 Issue、不启动下一 Function。未加入 deterministic scheduler interleaving race harness；当前实现依赖 compliant Agent 共享 lifecycle lock，并在关键阶段以 parent pathname identity fail closed，未引入额外 dirfd/安全框架。
+- Final branch head：本次 docs 交接 commit 推送后由 PM final report 与 Issue/PR evidence 记录 exact SHA；Worker code head 固定为上列 `5e55dcb119801f1c1f3116b14a30c4ed7307c29b`。
