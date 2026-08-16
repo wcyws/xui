@@ -52,7 +52,9 @@ be an ancestor of the source base with a docs-only intervening diff).
 * `source-check.sh` — representative frozen-source verification at the
   read-only source base (positions in range + fixed line/column samples).
 * `gate-test.sh` — negative gate tests (every stop condition fires with
-  exit 1 and no output).
+  exit 1 and no output; fail-closed setup — any failed
+  clone/checkout/tamper/commit step aborts the harness nonzero — and each
+  case asserts its intended case-specific GATE FAIL diagnostic).
 
 ## Gates (exit 1, no output on failure)
 

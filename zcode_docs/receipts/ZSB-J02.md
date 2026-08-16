@@ -91,3 +91,33 @@ zcode_docs/tools/ZSB-J02/gate-test.sh <repo> f1bb635d...
 python3 stdlib only; no network; no writes outside the out-dir; inputs are
 read as git blobs of the pinned mailbox commit, never from the working
 tree.
+
+## Repair (rework of `gate-test.sh`, Codex fixed-head review 2026-08-16T03:52Z)
+
+The committed harness was not fail-closed: it omitted `set -e`, did not
+check the case 1-2 setup steps (clone/checkout/tamper/commit), and
+`expect_fail` accepted any later `GATE FAIL` diagnostic instead of the
+intended case-specific gate, so a setup failure (e.g. a valid
+partial/promisor checkout) could yield a PASS-looking summary. Repaired
+in place, same 12 cases, no tool redesign and no artifact change:
+
+* `set -euo pipefail` plus an explicit `require` wrapper abort the whole
+  harness with exit 1 on ANY setup failure (clone, checkout, tamper,
+  add/commit, rev-parse), printing `SETUP FAIL: <step>`.
+* every case now asserts its intended diagnostic verbatim: cases 1-3 via
+  the strengthened `expect_fail <case> <expected-diagnostic> ...`
+  (case 1 `input drift for ZSB-E02 (zcode_docs/artifacts/ZSB-E02/nodes.json)`;
+  case 2 `referenced_to_type.json' does not exist in`; case 3
+  `but not in '0000000000000000000000000000000000000000'`), cases 4-12 via
+  a per-case marker checked against the fired diagnostic (the in-harness
+  Python asserts were already case-specific and are unchanged).
+
+Fresh results on the repaired head: all 12 negative gates PASS (intended
+gate fired, exit 1, empty out-dir); simulated setup failures (bad repo
+arg, unknown mailbox arg, broken tamper anchor) each abort with
+`SETUP FAIL` and exit 1 with no case results; a deliberately wrong
+expected marker makes the corresponding case FAIL and the harness exit 1
+(the previously accepted any-GATE-FAIL behavior is gone). Inputs,
+`build.py` and the four committed artifacts are untouched; two fresh
+isolated rebuilds remain byte-identical to the committed artifacts
+(hashes above) and `verify.py` still passes all 26 checks.

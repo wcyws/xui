@@ -17,11 +17,16 @@
 # 11 producer count drift (node_count != parsed size)          -> scope gate
 # 12 non-XUI duplicate fact                                   -> duplicate gate
 #
+# Fail-closed harness: `set -e` plus `require` abort the whole run with
+# exit 1 if ANY setup step (clone/checkout/tamper/commit) fails, and a
+# case only PASSes when the observed exit-1 diagnostic names the intended
+# case-specific gate (never merely any later GATE FAIL).
+#
 # Cases 1-3 run build.py end-to-end and additionally assert the out-dir
 # stays empty (no partial output). Cases 4-12 drive the gate code paths
 # directly on tampered copies of the real frozen bytes (hash pins fire
 # first end-to-end, which is exactly what case 1 proves).
-set -uo pipefail
+set -euo pipefail
 
 TOOL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="${1:-$(cd "$TOOL_DIR/../../.." && pwd)}"
@@ -32,21 +37,34 @@ I02_PATH="zcode_docs/artifacts/ZSB-I02/type_dossiers.json"
 
 FAILURES=0
 note() { printf '%s\n' "$*"; }
-expect_fail() { # expect_fail <case> <out-dir> <cmd...>
+require() { # require <desc> <cmd...> -- setup steps are fail-closed
+  local desc="$1"; shift
+  if ! "$@"; then
+    note "SETUP FAIL: $desc"
+    note "gate-test.sh: aborting; no case result is trustworthy"
+    exit 1
+  fi
+}
+expect_fail() { # expect_fail <case> <expected diagnostic> <out-dir> <cmd...>
   local case_name="$1"; shift
+  local marker="$1"; shift
   local out_dir="$1"; shift
   local stderr
   stderr="$(mktemp)"
   if "$@" > /dev/null 2>"$stderr"; then
-    note "FAIL [$case_name]: command unexpectedly succeeded"; FAILURES=1; return
+    note "FAIL [$case_name]: command unexpectedly succeeded"; FAILURES=1; rm -f "$stderr"; return
   fi
   if ! grep -q "GATE FAIL" "$stderr"; then
-    note "FAIL [$case_name]: no GATE FAIL diagnostic"; note "$(head -3 "$stderr")"; FAILURES=1; return
+    note "FAIL [$case_name]: no GATE FAIL diagnostic"; note "$(head -3 "$stderr")"; FAILURES=1; rm -f "$stderr"; return
+  fi
+  if ! grep -qF -- "$marker" "$stderr"; then
+    note "FAIL [$case_name]: GATE FAIL diagnostic is not the intended case gate: $marker"
+    note "$(head -3 "$stderr")"; FAILURES=1; rm -f "$stderr"; return
   fi
   if [ -e "$out_dir" ] && [ -n "$(ls -A "$out_dir" 2>/dev/null)" ]; then
-    note "FAIL [$case_name]: output written despite gate"; FAILURES=1; return
+    note "FAIL [$case_name]: output written despite gate"; FAILURES=1; rm -f "$stderr"; return
   fi
-  note "PASS [$case_name]: exit 1, no output -- $(head -1 "$stderr" | cut -c1-140)"
+  note "PASS [$case_name]: exit 1, intended gate fired, no output -- $(head -1 "$stderr" | cut -c1-140)"
   rm -f "$stderr"
 }
 
@@ -55,9 +73,11 @@ trap 'rm -rf "$SCRATCH"' EXIT
 
 # --- case 1: input drift (tampered copy committed) -------------------------
 CLONE1="$SCRATCH/drift"
-git clone -q --no-local "$REPO" "$CLONE1"
-git -C "$CLONE1" checkout -q --detach "$MAILBOX"
-python3 - "$CLONE1/$E02_NODES_PATH" <<'PY'
+require "clone scratch repo (case 1)" git clone -q --no-local "$REPO" "$CLONE1"
+require "detach scratch clone at the mailbox commit (case 1)" \
+  git -C "$CLONE1" checkout -q --detach "$MAILBOX"
+require "tamper nodes.json node_count (case 1)" \
+  python3 - "$CLONE1/$E02_NODES_PATH" <<'PY'
 import sys
 p = sys.argv[1]
 with open(p, "rb") as fh:
@@ -67,29 +87,38 @@ assert tampered != raw, "tamper anchor not found"
 with open(p, "wb") as fh:
     fh.write(tampered)
 PY
-git -C "$CLONE1" add "$E02_NODES_PATH"
-git -C "$CLONE1" -c user.name=zsb-j02-gate -c user.email=zsb-j02-gate@invalid \
+require "stage tampered nodes.json (case 1)" git -C "$CLONE1" add "$E02_NODES_PATH"
+require "commit tampered nodes.json (case 1)" git -C "$CLONE1" \
+  -c user.name=zsb-j02-gate -c user.email=zsb-j02-gate@invalid \
   commit -qm "tamper: input drift"
 TAMPERED_SHA="$(git -C "$CLONE1" rev-parse HEAD)"
 OUT1="$SCRATCH/out1"; mkdir -p "$OUT1"
-expect_fail "input drift (tampered copy committed)" "$OUT1" \
+expect_fail "input drift (tampered copy committed)" \
+  "input drift for ZSB-E02 (zcode_docs/artifacts/ZSB-E02/nodes.json)" \
+  "$OUT1" \
   python3 "$TOOL_DIR/build.py" --repo "$CLONE1" --mailbox "$TAMPERED_SHA" --out-dir "$OUT1"
 
 # --- case 2: missing input ---------------------------------------------------
 CLONE2="$SCRATCH/missing"
-git clone -q --no-local "$REPO" "$CLONE2"
-git -C "$CLONE2" checkout -q --detach "$MAILBOX"
-git -C "$CLONE2" rm -q "$E02_REV_PATH"
-git -C "$CLONE2" -c user.name=zsb-j02-gate -c user.email=zsb-j02-gate@invalid \
+require "clone scratch repo (case 2)" git clone -q --no-local "$REPO" "$CLONE2"
+require "detach scratch clone at the mailbox commit (case 2)" \
+  git -C "$CLONE2" checkout -q --detach "$MAILBOX"
+require "remove one frozen input (case 2)" git -C "$CLONE2" rm -q "$E02_REV_PATH"
+require "commit the removal (case 2)" git -C "$CLONE2" \
+  -c user.name=zsb-j02-gate -c user.email=zsb-j02-gate@invalid \
   commit -qm "remove: one frozen input"
 MISSING_SHA="$(git -C "$CLONE2" rev-parse HEAD)"
 OUT2="$SCRATCH/out2"; mkdir -p "$OUT2"
-expect_fail "missing input" "$OUT2" \
+expect_fail "missing input" \
+  "referenced_to_type.json' does not exist in" \
+  "$OUT2" \
   python3 "$TOOL_DIR/build.py" --repo "$CLONE2" --mailbox "$MISSING_SHA" --out-dir "$OUT2"
 
 # --- case 3: unknown mailbox commit -----------------------------------------
 OUT3="$SCRATCH/out3"; mkdir -p "$OUT3"
-expect_fail "unknown mailbox commit" "$OUT3" \
+expect_fail "unknown mailbox commit" \
+  "but not in '0000000000000000000000000000000000000000'" \
+  "$OUT3" \
   python3 "$TOOL_DIR/build.py" --repo "$REPO" \
   --mailbox 0000000000000000000000000000000000000000 --out-dir "$OUT3"
 
@@ -228,26 +257,41 @@ if case == "non-xui-duplicate":
 
 sys.exit("unknown case")
 PY
-for case in duplicate-key duplicate-node-entry key-reconstruction \
-            missing-endpoint edge-inversion role-drift scope-drift \
-            producer-count-drift non-xui-duplicate; do
-  OUTX="$SCRATCH/out-$case"; mkdir -p "$OUTX"
-  if python3 "$PYHARNESS" "$TOOL_DIR/build.py" "$REPO" "$MAILBOX" "$case" \
-       > "$SCRATCH/log-$case" 2>&1; then
-    if [ -n "$(ls -A "$OUTX" 2>/dev/null)" ]; then
-      note "FAIL [$case]: output written"; FAILURES=1
-    else
-      note "PASS [$case]: gate fired, no output -- $(head -1 "$SCRATCH/log-$case" | cut -c1-140)"
-    fi
-  else
-    note "FAIL [$case]: harness did not verify the gate"; FAILURES=1
-    sed -n '1,3p' "$SCRATCH/log-$case"
+run_case() { # run_case <case> <expected diagnostic>
+  local case_name="$1" marker="$2"
+  local out_dir="$SCRATCH/out-$case_name" log="$SCRATCH/log-$case_name"
+  mkdir -p "$out_dir"
+  if ! python3 "$PYHARNESS" "$TOOL_DIR/build.py" "$REPO" "$MAILBOX" "$case_name" \
+       > "$log" 2>&1; then
+    note "FAIL [$case_name]: harness did not verify the gate"; FAILURES=1
+    sed -n '1,3p' "$log"
+    return
   fi
-done
+  if ! grep -qF -- "$marker" "$log"; then
+    note "FAIL [$case_name]: gate diagnostic is not the intended case gate: $marker"
+    FAILURES=1
+    sed -n '1,3p' "$log"
+    return
+  fi
+  if [ -n "$(ls -A "$out_dir" 2>/dev/null)" ]; then
+    note "FAIL [$case_name]: output written"; FAILURES=1
+    return
+  fi
+  note "PASS [$case_name]: intended gate fired, no output -- $(head -1 "$log" | cut -c1-140)"
+}
+run_case duplicate-key "duplicate key"
+run_case duplicate-node-entry "duplicate node key"
+run_case key-reconstruction "key reconstruction mismatch"
+run_case missing-endpoint "missing endpoint: referenced type"
+run_case edge-inversion "edge inversion disagreement"
+run_case role-drift "role drift: forward-view edge"
+run_case scope-drift "scope drift: intervening diff 19fde47"
+run_case producer-count-drift "records node_count=583"
+run_case non-xui-duplicate "duplicate non-XUI fact"
 
 if [ "$FAILURES" -ne 0 ]; then
   note "gate-test.sh: FAILURES present"
   exit 1
 fi
-note "gate-test.sh: all negative gate cases PASS"
+note "gate-test.sh: all negative gate cases PASS (fail-closed setup; intended gate asserted per case)"
 exit 0
