@@ -1773,3 +1773,12 @@ Supervisor 派 owning PM/Worker 接手。任何路径都不得删除、重置、
 owning PM；PM 明确取得原 task worktree ownership，创建 fresh Worker 在该原 worktree先把残留原样保全
 为可复现 commit，不夹带语义修复，形成 exact head 后再进入普通验收/返修流程。原 worktree 不可访问时
 只能记录真实 `residue-worktree-unavailable` blocker，不能虚报完整交接或丢弃残留。
+
+最终 Reviewer 复核否定了上述 `head=none/preservation commit` 方案：Codex 与 Zcode 不保证共享机器或
+worktree，diff hash 不能传递未提交内容，未知残留也不应被直接提交；该方案同时把低频恢复细节和 Codex
+内部 PM/Worker 身份泄露给 Zcode，违背自然、最短、低维护接口。最终覆盖规则回归简单边界：只有既无
+candidate commit/head、也无 dirty task residue 时，invalid package 才由冻结方修订后重新发布；能确认
+同任务、allowlist、合同和 ownership 的中断残留可由 fresh Builder 在原 Zcode worktree 接续；无法确认的
+未提交残留保全现场并保持 `zcode-review` blocker，不删除、不重置、不猜测，也不进入外部验收接口。
+所有外部接管都必须有 committed exact head。Zcode-facing prompt、Issue 和 mirror 不出现 Codex 内部
+Role；PM/Worker 分派只留在 Codex route。详细恢复规则仅由 mirror `WORKING_RULES.md` 维护，其余文档引用。

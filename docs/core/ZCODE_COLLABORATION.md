@@ -140,24 +140,12 @@ Builder/Checker 子 agent；每个子 agent 只处理一个任务或一个检查
   低于从零实现，且不依赖任何外部主线完成。
 
 字段缺失、base 不存在、hash 漂移、oracle 不可定义、任务过大或仍需产品判断时，不得实现，也不得由
-Zcode 修改 frozen package。若尚无该任务的 candidate commit/head 或 dirty task residue，说明具体缺口，保持在
-`zcode-review/state=blocked/blocked_by=frozen-package-invalid/head=none`，等待任务冻结方修订合同、更新
-hash/base 后重新发布。这是**可恢复 package blocker**，不是 Codex 接管，也不消耗返修轮数。若已经存在
-candidate head 或 dirty task residue，且合同失效会影响该实现，则使用终止接管标记
-`zcode-contract-invalid-after-start` 和完整接管包，不得把现有实现伪装成“尚未开始”。不得为此编写
-状态迁移脚本。
-
-恢复 `frozen-package-invalid` 或 `orphaned-claim` 时，Coordinator 先写短 residue snapshot：exact
-branch/worktree、`git status`、dirty diff hash、独有 commits、PR、原 ownership、allowlist/contract
-匹配结果。若能确认残留属于同一任务、仍在 allowlist 内、合同有效且没有并发 owner，明确写回 ownership
-转交后，由 fresh Builder **接管原 worktree**，先复核并保全现有修改，再继续任务；不得另建冲突
-worktree。发现独有 task commit 时先更新 exact candidate head，再进入相应 check/repair 流程。若残留来源、
-完整性或 ownership 无法确认，不无限 blocked：写终止接管标记 `zcode-recovery-integrity-unknown`，留下
-residue snapshot 和完整接管包，停放外部验收接口。此特例允许 `head=none`，但必须写 frozen base、原
-branch/worktree 路径、`git status`、dirty diff hash、独有 commits 和可选 PR。外部 owning PM 明确取得
-原 task worktree ownership 后，派 fresh Worker 在该 worktree 先保全原样残留为可复现 commit，不夹带
-语义修复；形成 exact head 后再恢复普通验收/返修流程。原 worktree 不可访问时交接不算完成，只能记录
-真实 `residue-worktree-unavailable` blocker，不得声称已有可恢复 head。不得删除、重置或丢弃残留。
+Zcode 修改 frozen package。只有**既没有 candidate commit/head，也没有 dirty task residue**时，才记录
+`zcode-review/state=blocked/blocked_by=frozen-package-invalid`，等待任务冻结方修订合同并重新发布；这不
+消耗返修轮数。中断任务按 `zcode/docs-mirror:zcode_docs/WORKING_RULES.md` 恢复：可确认属于同一任务且
+合同/allowlist/ownership 清楚的残留可由 fresh Builder 接续；无法确认的未提交残留保全现场、记录
+blocker，保持在 `zcode-review`，不得删除、重置、猜测或声称已完成外部交接。外部接管一律要求 committed
+exact head。
 
 ## 防漂移机制
 
@@ -190,11 +178,9 @@ P/C、Bug、返修与重要 E 必须证明：父 head reproduction 真实失败�
 每轮以一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验为计数单位。合同失效、
 风险升级或明显重复 root finding 时可以提前停止，不必强行耗满预算。配置预算耗尽或提前熔断时，停止
 Zcode 修改，在外部验收接口写入真实的**终止接管标记**：`zcode-repair-budget-exhausted`、
-`zcode-contract-invalid-after-start`、`risk-escalated`、`repeated-root-finding` 或
-`zcode-recovery-integrity-unknown`，并留下原 Issue/PR/branch、exact head、实际历轮 finding 摘要、最后
-失败证据和未解决问题，供外部流程接管。通常接管包必须有 exact head；
-`zcode-recovery-integrity-unknown` 是唯一 `head=none` 例外，必须改用上文 residue snapshot，并由外部
-Role 先在原 task worktree形成 preservation commit。
+`zcode-contract-invalid-after-start`、`risk-escalated` 或 `repeated-root-finding`，并留下原
+Issue/PR/branch、committed exact head、实际历轮 finding 摘要、最后失败证据和未解决问题，供外部流程
+接管。没有 committed exact head 就不能声称已完成外部交接。
 
 ## 队列和外部验收接口
 
@@ -205,9 +191,8 @@ zcode-ready -> zcode-claimed -> zcode-review -> codex-review -> done
 - `zcode-ready`：公开接口中已有完整 frozen task；
 - `zcode-claimed`：Coordinator 已领取，Builder 执行中；
 - `zcode-review`：Zcode 内部 check/repair 状态；
-- `codex-review`：Zcode 所需 Checker 已 PASS，或预算耗尽/提前熔断的完整接管包已写回；通常 fixed head
-  停止修改并停放于公开接口。`zcode-recovery-integrity-unknown` 可暂为 `head=none`，但必须带可访问的原
-  task worktree residue snapshot，等待外部 Role 先形成 preservation commit；
+- `codex-review`：Zcode 所需 Checker 已 PASS，或预算耗尽/提前熔断且带 committed exact head 的完整
+  接管包已写回；fixed head 停止修改并停放于公开接口；
 - `done`：外部验收接受并完成合并/关闭后形成。
 
 ```text
@@ -217,8 +202,8 @@ ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n
 对 Zcode 而言，`codex-review` 只是不需要识别验收者身份的外部验收接口。Zcode 不读取、修改或合并
 `codex-review`。本协议中的**终止接管标记**仅指上文定义的封闭集合，并且必须带完整接管包；
 `frozen-package-invalid`、`orphaned-claim` 等可恢复 blocker 不属于该集合。
-`orphaned-claim` 保持在 `zcode-review/state=blocked`，并按上文 residue snapshot 路径恢复；可确认的同任务
-残留由 fresh Builder 接管原 worktree，无法确认完整性或 ownership 的残留转终止接管，不无限 blocked。
+`orphaned-claim` 保持在 `zcode-review/state=blocked`，按 mirror 执行手册恢复；无法确认的未提交残留继续
+保全现场并记录 blocker，不能进入 `codex-review`。
 若外部
 finding 仍在 frozen contract 内、风险未升级、未出现重复 root finding、没有终止接管标记，且
 `repair_round` 尚未达到预算，原 Issue 可以带着具体 finding 退回
@@ -273,19 +258,16 @@ Standard Checker。每个子 agent 只处理一个任务或一个检查轴，完
 路径、合同、依赖和 conflict keys 完全隔离的任务才并发。不要自行选题、补产品语义、修改冻结合同、
 扩展架构或合并 PR。
 
-若 frozen package 无效且还没有 candidate head 或 dirty task residue，把它保留在 zcode-review 的
-blocked 状态，等待冻结方修订。恢复 orphaned claim 时先记录 branch/worktree、status、diff hash、commits、
-PR 和 ownership；能确认是同任务且合同/allowlist 有效，就把原 worktree 明确转交 fresh Builder；无法
-确认完整性或 ownership 就留下允许 `head=none` 的 residue 接管包并停止；包内必须写 base、原
-branch/worktree、status、diff hash 和 commits，供外部 Role 接管原 worktree先形成 preservation commit。
-不要删除、重置或另建冲突 worktree。
+遇到无效 frozen package 或中断残留时，保全现场、写明 blocker，并按 WORKING_RULES 处理；不要删除、
+重置、猜测或把没有 committed exact head 的任务交到外部验收接口。
 
 用简短的 RUN_LOCK、TASK_LOCK 检查清单确认运行环境和任务边界，只把每个子 agent 所需的最小上下文
 交给它，并持续写回 `repair_round=used/budget`；在修改前、提交前和交付前复核合同、路径、base/head、
-negative control 和验证结果。重要任务
-应证明 baseline 的问题真实存在、candidate head 修复有效。
-检查发现问题时使用新的 Builder 返修，最多五轮；一次 fresh Builder 产出新 head并完成全部所需
-fresh Checker 复验才算一轮。配置预算耗尽，或已有 candidate head 后合同失效、风险升级、明显重复 root finding 导致提前
+negative control 和验证结果。P/C、Bug、返修和重要 E 必须证明 baseline 的问题真实存在、candidate
+head 修复有效。
+检查发现问题时使用新的 Builder 返修，不得超过 frozen `repair_budget`，绝对上限五轮；一次 fresh
+Builder 产出新 head并完成全部所需 fresh Checker 复验才算一轮。配置预算耗尽，或已有 candidate head
+后合同失效、风险升级、明显重复 root finding 导致提前
 熔断时，都在外部验收接口写回原 Issue/PR/branch、exact head、实际历轮 finding 摘要、最后失败证据和
 未解决问题，记录真实 `blocked_by` 并停止该任务，等待外部流程接管。
 

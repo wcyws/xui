@@ -27,12 +27,8 @@
   外部 finding 只有在合同内、风险未升级、未出现重复 root finding、没有终止接管标记，且预算未耗尽
   时才可退回原 Zcode Issue/PR/branch；接管后由 owning PM 写明 Codex ownership并创建 fresh Worker，
   从 exact head 继续原 branch/PR，且不再计入 Zcode 轮数。
-  终止接管标记按 `ZCODE_COLLABORATION.md` 的封闭集合解释并须有完整接管包。没有 candidate head 或
-  dirty task residue 的 `frozen-package-invalid` 与 `orphaned-claim` 等保持在
-  `zcode-review/state=blocked`；可确认的同任务残留由 fresh Builder 接管原 worktree，完整性或 ownership
-  无法确认时形成 residue 终止接管包，不无限 blocked。该包是唯一可 `head=none` 的例外，由 owning PM
-  派 fresh Worker 取得原 task worktree ownership并先形成 preservation commit；worktree 不可访问时不
-  宣称交接完成。已有 candidate head 或 dirty task residue 且合同失效影响该实现时必须终止接管。
+  终止接管标记按 `ZCODE_COLLABORATION.md` 解释，外部接管必须有 committed exact head。中断残留按
+  mirror 执行手册恢复；无法确认的未提交残留保持 `zcode-review` blocker，不虚构接管包。
   本轮纠偏开始时 fresh query 为
   `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`；这只是本轮证据，
   后续必须重新查询。当前没有启动 Zcode 或创建任务。
@@ -59,7 +55,7 @@
 - **N03-F03 COMPLETE / PRODUCT CHAIN RECOVERED（2026-08-16）**：唯一 Worker Session
   `01a00915-6820-75e1-aadb-5dbcd852a42d` 由 PM01 创建和管理；产品 PR #596 accepted code head
   `4aab7a8a101d9146f5919f3ea7e5431bcd82ec81`、final head
-  `b0c560cb722ed2cff922c140025fab077fc87e2b`，经 Supervisor terminal fixed-head Standards/Spec
+  `b0c560cb722ed2cff922c140025fab077fc87e2b`，经正式 PM/Reviewer Role terminal fixed-head Standards/Spec
   `0/0` 后以 merge commit `84b9e6f013fbbca5b371f21272b3258927c725da` 合入，Issue #595
   CLOSED completed。merged-main `go test ./internal/node/state/core -run '^TestWithStateTx_' -count=1 -v`
   fresh PASS 6/6；callback rollback-failure 与 panic rollback/re-panic identity 各自 fresh ×20 PASS。

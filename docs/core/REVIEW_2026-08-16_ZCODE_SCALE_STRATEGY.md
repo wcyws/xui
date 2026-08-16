@@ -133,6 +133,8 @@ candidate head 且合同失效影响该实现时必须终止接管。可恢复 b
 
 修正：canonical 协议只保留跨工具边界、职责、合同字段和固定 prompt；镜像 `WORKING_RULES` 是唯一详细
 执行手册；Issue #260 只保留入口与 live 状态；route/reminder/status 只保留职责触发和当前事实。
+中断 dirty residue 同样遵守这一分层：fixed prompt 和 Issue 只要求保全现场、写 blocker、按
+`WORKING_RULES` 处理；只有 committed exact head 才能进入外部验收接口。
 
 ### 11. 防歧义纠偏变成了启动废话和硬控制
 

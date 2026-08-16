@@ -22,7 +22,7 @@ readiness、label 迁移和状态字段写成启动仪式。RUN/TASK LOCK 是短
 **当前产品链（2026-08-16）**：fresh/live gate GREEN；`gpt-5.6-sol / medium`、当前用户 `capi` 自有
 HOME/CODEX_HOME/GitHub、danger-full-access、approval never、cwd `/work/xui` 均已核验。N03-F03
 `WithStateTx(db, fn)` 产品 PR #596 已以 merge commit
-`84b9e6f013fbbca5b371f21272b3258927c725da` 合入，Issue #595 CLOSED；Supervisor terminal
+`84b9e6f013fbbca5b371f21272b3258927c725da` 合入，Issue #595 CLOSED；正式 PM/Reviewer Role terminal
 Standards/Spec `0/0`，merged-main focused tests fresh PASS 6/6，rollback-failure 与 panic rollback/re-panic
 各自 ×20 PASS。PM01 docs-only closeout PR #597 已以 merge commit
 `0d988e615528ef0d170a1899b7f8571f967a1a3e` 合入。PM01 Session
@@ -58,13 +58,9 @@ claim/status 串行且单一 Coordinator 必须可靠维护 ledger。Codex 不�
 外部 finding 只有在 frozen contract 内、风险未升级、未出现重复 root finding、没有终止接管标记，且
 `repair_round` 未耗尽时，才可以退回原 Zcode Issue/PR/branch；预算耗尽、合同失效、风险升级、重复 root
 finding 或已有终止接管标记后不得再退回。终止接管标记按 `ZCODE_COLLABORATION.md` 的封闭集合解释。
-没有 candidate head 或 dirty task residue 的 `frozen-package-invalid` 保持在
-`zcode-review/state=blocked`，可由冻结方修订后重新发布。`orphaned-claim` 按 canonical residue snapshot
-恢复：可确认的同任务残留由 fresh Builder 接管原 worktree；完整性或 ownership 无法确认时写完整
-终止接管包，不无限 blocked，也不删除、重置或另建冲突 worktree。该 residue 包是唯一可 `head=none`
-的例外：owning PM 明确取得原 task worktree ownership，派 fresh Worker 先形成原样 preservation commit，
-再回到 exact-head 流程；worktree 不可访问时不得宣称接管完成。已有 candidate head 或 dirty task residue
-且合同失效影响该实现时，必须终止接管。owning PM 必须先写明 Codex ownership，
+既无 candidate head、也无 dirty residue 的 `frozen-package-invalid` 保持在 `zcode-review/state=blocked`，
+可由冻结方修订后重新发布。中断残留按 mirror 执行手册处理；无法确认的未提交残留保持 blocker，不进入
+外部验收接口。外部接管必须有 committed exact head。owning PM 必须先写明 Codex ownership，
 再创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR；Codex 接管后的返修不计入
 Zcode 轮数。
 
