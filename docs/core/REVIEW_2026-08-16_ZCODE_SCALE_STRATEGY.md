@@ -18,9 +18,9 @@ Codex 与 Zcode 是互相不可见的独立工具，不是同一 agent 树，也
 2. 主要投放大量简单、真实、低风险、容易机械验收的 P 类产品任务；C/E/M 只是补充。
 3. Zcode 与 Codex 遵守同一产品、架构、Spec、红线和完成标准；“简单”不是降低质量。
 4. Zcode 没有产品自治权，不自行选题、补语义、改合同、扩架构、改变 ownership 或合并。
-5. Supervisor 负责选题、冻结、排除 Codex 冲突、派遣正式 Reviewer/PM、核对高层状态和 Git 生命周期；
-   fixed-head 终验由 fresh Reviewer 完成，返修与集成由任务归属 PM/Worker 链完成。Zcode Coordinator
-   只管理 Zcode 自身执行。
+5. Supervisor 负责选题、冻结、排除 Codex 冲突、派遣正式 Role、核对高层状态和 Git 生命周期。普通
+   单 PM 任务由 owning/integrating PM 验收、返修和合并；只有跨 PM、架构、ownership、阶段收敛或确需
+   独立全局判断时才派 fresh Reviewer。Zcode Coordinator 只管理 Zcode 自身执行。
 6. Codex 永不等待 Zcode。Zcode 任务必须可丢弃；即使未启动、失败或永不返回，Codex 主线仍继续。
 7. 禁止 schema/migration/composition/shared contract、跨 PM 裁决、当前或下一主链前置、密钥、危险
    删除恢复、事务、并发、生命周期、polling、Slot、traffic enforcement 和需要猜测语义的任务。
@@ -32,8 +32,8 @@ Codex 与 Zcode 是互相不可见的独立工具，不是同一 agent 树，也
     退出 Zcode 通道并转交 Codex 正式 Role 链。
 11. 库存和并发没有人为数字上限，但路径、合同、conflict keys、branch/worktree/PR 生命周期必须隔离；
     队列为空时如实结束，不制造 busywork。
-12. Zcode 最终结果只进入外部验收接口；Supervisor 负责派遣正式 Codex Role，Reviewer 做独立终验，
-    owning PM/Worker 处理返修并由 integrating PM 完成合并。Supervisor 不亲自替代这些 Role；Zcode
+12. Zcode 最终结果只进入外部验收接口；Supervisor 负责派遣正式 Codex Role，通常由 owning/integrating
+    PM 验收、必要返修和合并，需要全局判断时才另派 Reviewer。Supervisor 不亲自替代这些 Role；Zcode
     永远是辅助执行角色。
 
 ## 历史语境中哪些内容仍有效
@@ -144,8 +144,9 @@ watchdog、自动杀进程、自动打断 agent、常驻轮询器或机械控制
 
 ### 控制面
 
-Supervisor 从 canonical 产品事实中 harvest 候选，冻结 Issue，排除 active Codex 冲突，并在最终
-`codex-review` fixed head 上独立验收、退回或合并。
+Supervisor 从 canonical 产品事实中 harvest 候选，冻结 Issue，排除 active Codex 冲突，并为最终
+`codex-review` 选择 owning/integrating PM；跨 PM、架构、ownership、阶段收敛或确需独立全局判断时才
+另派 fresh Reviewer。Supervisor 监督状态和生命周期，不亲自验收、返修或合并。
 
 ### 执行面
 
@@ -203,7 +204,8 @@ RED，由正式 Codex Role 链处理。
 - 确定性 M / 静态 E：standard，可由一个 fresh Standard Checker完成；
 - 任一 finding 使 fixed head 失败；修复必须 fresh Builder，新 head重新完成全部对应检查；
 - frozen Issue 可设置更低预算，但 Zcode 最多五轮修复；每轮是 fresh Builder 新 head + 对应 fresh Checker
-  复验。合同失效、风险升级或明显重复 root finding 可提前熔断；五轮仍失败即留下接管包并转 Codex Role。
+  复验，`repair_round=used/budget` 跨对话持久记录。合同失效、风险升级或明显重复 root finding 可提前
+  熔断；配置预算耗尽即留下接管包并转 Codex Role。
 
 ## Git 与并发规则
 
@@ -236,4 +238,4 @@ GitHub 已启用 merged branch auto-delete。当前 `codex-review` label 仍存�
 任务，在用户新建的 Zcode 对话内用 Coordinator/Builder/Checker 子 agent执行。治理以自然语言 brief、
 检查清单和证据为主，不建设脚本式硬控制。Codex 永不等待；
 Zcode 永不合并；
-只有 Supervisor 派遣的正式 Codex Reviewer/PM 链完成独立验收与合入后，P 类才能计为产品完成。
+只有 Supervisor 派遣的正式 Codex Role 完成验收与合入后，P 类才能计为产品完成。

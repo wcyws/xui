@@ -10,9 +10,9 @@
   合入、收口或审计 Zcode 时，Supervisor 自行增加本轮 harvest、冻结、冲突排除、正式 Codex Role 派遣、
   高层状态和 Git 生命周期协调职责；不得要求启动提示词授权口令或固定句式。职责不因历史自动继承到
   下一对话。用户新建一个 Zcode 对话并粘贴固定 prompt；Zcode 在当前对话统筹工作并创建单任务/单检查轴
-  Builder/Checker 子 agent，不承载 XUI 正式角色权力。Supervisor 不亲自终验、技术返修或合并；它派遣
-  fresh Reviewer 做独立 fixed-head 验收，finding 或五轮熔断交 owning PM/Worker，Reviewer PASS 后由
-  integrating PM 合并。Zcode P 类合入 `main` 后成为 canonical Git 事实，日常 Codex
+  Builder/Checker 子 agent，不承载 XUI 正式角色权力。Supervisor 不亲自终验、技术返修或合并；普通
+  单 PM 任务由 owning/integrating PM 验收、必要返修和合并，跨 PM、架构、ownership、阶段收敛或确需
+  独立全局判断时才派 fresh Reviewer。Zcode P 类合入 `main` 后成为 canonical Git 事实，日常 Codex
   fresh fetch 后自然使用；C/E/M 只通过 accepted mailbox 按需零等待读取。
 - **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
   独立工具，不共享对话、记忆、子 agent、运行状态或用户指令，只通过 Git、GitHub、协议、frozen Issue
@@ -21,8 +21,10 @@
   入口、队列顺序、子 agent 分工、检查、交付和红线；不再解释不存在的对话层级或要求机械状态迁移。
   RUN/TASK LOCK 只是短文字检查单，禁止治理 watchdog、自动杀进程、自动打断 agent 或常驻轮询脚本。
   Zcode 返修上限为五轮；初次实现不计入，每轮必须是 fresh Builder 新 head + 对应 fresh Checker 复验。
-  第五轮仍失败或提前风险升级时，留下 exact head、历轮 findings、最终失败证据和未解决问题并退出 Zcode，
-  由 Supervisor 派遣 Codex 正式 Role 链接管。
+  状态中持续记录 `repair_round=used/budget`；预算耗尽或提前风险升级时，留下 exact head、历轮 findings、
+  最终失败证据和未解决问题并退出 Zcode，由 Supervisor 派遣 Codex 正式 Role 接管。
+  外部 finding 在合同内、风险未升级且预算未耗尽时仍可退回原 Zcode Issue/PR/branch；接管后由 owning
+  PM 写明 Codex ownership并创建 fresh Worker，从 exact head 继续原 branch/PR，且不再计入 Zcode 轮数。
   本轮纠偏开始时 fresh query 为
   `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`；这只是本轮证据，
   后续必须重新查询。当前没有启动 Zcode 或创建任务。
@@ -86,8 +88,8 @@
   #287/#288/#289/#291/#292 及产品前置/架构推理工作继续排除。
 - **ZCODE DIRECT DELIVERY PROTOCOL（2026-08-16，当前裁决）**：用户再次纠正旧 M/E/C-only 方案。
   Zcode 的主要吞吐改为 P 类真实产品实现：只接合同冻结、路径独占、低状态风险、容易机械验收的单
-  Function 或不可分离最小组，PR target 为 `main`；承担本轮 Zcode 接口管理的 Supervisor 派遣正式
-  Reviewer/PM/Worker 链按与 Codex 相同的 Standards/Spec 终验、返修和合入。C/E/M 保留为 AMBER 补充，
+  Function 或不可分离最小组，PR target 为 `main`；承担本轮 Zcode 接口管理的 Supervisor 派遣合适的
+  正式 Codex Role 按同一 Standards/Spec 验收、返修和合入。C/E/M 保留为 AMBER 补充，
   不再是主要出口。schema/migration/composition/shared contract、跨 PM 裁决、当前/下一主链前置、密钥/
   删除/恢复、事务/并发/生命周期/polling/Slot/traffic enforcement 继续 RED。Zcode 内只有 Run
   Coordinator、fresh Task Builder、fresh Spec/Evidence Checker；无内部 Supervisor、PM 或 Codex 正式 Reviewer。
@@ -101,7 +103,7 @@
   只表示历史已交付工作单元，不代表当前产品可运行度。新协议下 P 类合入后直接增加产品 Function；
   C/E/M 仍单独计数，禁止再把两类任务简单相加冒充产品完成度。
 - **ZCODE CONSUMPTION（2026-08-16，当前）**：用户不需要以后逐任务提醒。P 类经 Supervisor 派遣的
-  正式 Reviewer/PM 链验收合入 `main` 后，产品 Codex fresh fetch 会自动获得代码事实；C/E/M accepted artifact 仍由相关
+  正式 Codex Role 验收合入 `main` 后，产品 Codex fresh fetch 会自动获得代码事实；C/E/M accepted artifact 仍由相关
   产品角色按需零等待查找，不能自动进入 runtime。用户当轮未提出 Zcode 工作时，产品角色不管理 live
   Zcode；用户自然提出后由同一个 Supervisor 承担本轮接口管理。任何情况下产品主线都不等待 Zcode 或
   把它设为 gate；Zcode 若与已经启动的 Codex Function/路径重叠，Codex 优先，Zcode 项丢弃或转 evidence。

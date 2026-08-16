@@ -1715,17 +1715,20 @@ Builder/Checker 子 agent；只执行 frozen Issue；独立 branch/worktree/PR �
 只负责选题、冻结、冲突排除、Role 派遣、高层状态和生命周期协调，不亲自做 fixed-head 终验、技术
 返修、管理 Worker 或执行合并。
 
-本轮覆盖性职责链：Zcode 结果进入外部验收接口后，Supervisor 创建 fresh Reviewer 做独立 fixed-head
-终验；finding 或 Zcode 返修预算耗尽时，指定 owning PM，由 PM 创建 fresh Worker 做返修并验收 Worker；
-修复后的新 head 再由 fresh Reviewer 复验；Reviewer PASS 后由 integrating PM 执行合并和任务收口。
-跨 PM、ownership 或架构问题先由 Reviewer 明确归属，再指定唯一 integrating PM。Supervisor 只接收
-短证据包并核对 Role/GitHub 生命周期是否闭合。
+本轮覆盖性职责链：Zcode 结果进入外部验收接口后，普通单 PM、合同清楚的任务由 Supervisor 指定
+owning/integrating PM；该 PM 负责 Codex 侧验收、必要返修和合并。只有跨 PM、架构、ownership、阶段
+收敛或确需独立全局判断时才创建 fresh Reviewer，Reviewer 结论交回 PM 执行。Zcode 预算内、合同仍
+有效且风险未升级的 finding 可以退回原 Zcode Issue/PR/branch；预算耗尽、合同失效或风险升级时，PM
+创建 fresh Worker，从交接 exact head 建立隔离 worktree并接管原 branch/PR，先写明 Codex ownership，
+此后不再计入 Zcode 返修轮数，也不得再退回 Zcode。Supervisor 只接收短证据包并核对 Role/GitHub
+生命周期是否闭合。
 
 用户把 Zcode 返修熔断从两轮改为最多五轮。初次实现不计入返修轮数；每一轮必须由一个 fresh Builder
 产出新 head，并由该 verification tier 所需的全部 fresh Checker 完成复验。frozen Issue 可以设置更低
-预算，但不能超过五轮；合同失效、风险升级或明显重复 root finding 可以提前转交，不必机械耗满五轮。
-第五轮仍失败时，Zcode 停止修改并留下原 Issue/PR/branch、exact head、历轮 finding 摘要、最后失败
-证据和未解决问题，退出 Zcode 通道，由 Supervisor 派遣 Codex 正式 Role 链接管。
+预算，但不能超过五轮；使用 `repair_round=used/budget` 在 Issue 状态和 TASK_LOCK 中跨对话持久计数。
+合同失效、风险升级或明显重复 root finding 可以提前转交，不必机械耗满预算。配置预算耗尽时，Zcode
+停止修改并留下原 Issue/PR/branch、exact head、历轮 finding 摘要、最后失败证据和未解决问题，退出
+Zcode 通道，由 Supervisor 派遣 Codex 正式 Role 接管。
 
 用户要求再派遣多个 Reviewer，从不同角度自主审查，不由 Supervisor 预设审查轴或引导结论。本轮四名
 独立只读 Reviewer 均自行判定现行方案 FAIL，并共同发现：Supervisor 职责越界、两轮规则错误、Codex

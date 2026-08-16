@@ -7,10 +7,11 @@ GitHub 仓库：`wcyws/xui`。GitHub 保存开发事实、讨论、代码差异�
 Zcode 是独立执行线，不把其 Coordinator/Builder/Checker 冒充本文件的正式 Role。Zcode P 类仍遵守
 一 Function ID（或有理由的不可分离最小组）、一 Issue、一 `zcode/*` branch、一独立 worktree、一 PR，
 PR target 为 `main`；C/E/M 按 frozen Issue target accepted mailbox。所有 Zcode PR 只由用户自然语言
-触发的 Supervisor 接口管理流程处理：Supervisor 派遣 fresh Reviewer 终验，finding 或
-五轮熔断交 owning PM/Worker，Reviewer PASS 后由 integrating PM 合并或关闭；Supervisor 不亲自终验、
-返修或合并。日常 Supervisor 默认不服务其 live 队列且不等待。返修继续
-使用原 Issue/PR/branch，新 head 重新完整验收；不得另建“修复版”。
+触发的 Supervisor 接口管理流程处理：普通单 PM 任务由 owning/integrating PM 验收、必要返修并合并；
+跨 PM、架构、ownership、阶段收敛或确需独立全局判断时才创建 fresh Reviewer。Supervisor 不亲自终验、
+返修或合并。Zcode 预算内 finding 继续使用原 Issue/PR/branch；预算耗尽、合同失效或风险升级时，PM 在
+Issue 记录 Codex ownership并创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR，
+此后不再计入 Zcode 轮次且不得退回 Zcode。不得另建“修复版”。日常 Supervisor 默认不服务 live 队列且不等待。
 
 ## 层级映射
 
@@ -41,7 +42,7 @@ PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 
 - PR 标题包含 PM 和 Function ID，例如 `[PM05][C10-F01] build VLESS inbound IR`。
 - PR 必须关联 Worker issue，并链接 PM tracking issue。
 - PR 描述写明变更、原因、完成证据、已知限制、临时变通和技术债。
-- PM 负责本领域普通 PR review、返修闭环、Ready handoff 和集成；需要独立终验时由 Supervisor 创建 fresh Reviewer，Reviewer PASS 后由 integrating PM 合并。Supervisor 只核对短证据和生命周期收口。跨 PM 契约变更同时通知 provider/consumer PM。
+- PM 负责本领域普通 PR review、返修闭环、Ready handoff 和集成；跨 PM、架构、ownership、阶段收敛或确需独立全局判断时由 Supervisor 创建 fresh Reviewer，结论交 integrating PM 执行。Supervisor 只核对短证据和生命周期收口。跨 PM 契约变更同时通知 provider/consumer PM。
 - Reviewer 只处理 ownership、共享架构、Wave 或全局契约冲突，不审批普通 PR。
 - 纯评审只在目标 PR 提交 Review/Comment，不创建分支。Reviewer 只有在确实产生必须合入主线的文档或修复时才创建分支，并必须同时创建对应 PR。
 
@@ -73,7 +74,7 @@ Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，
 - 与当前功能无关的测试、覆盖率、全量 lint、安全扫描、攻击防御、合规和形式化审计一律不做，也不得成为功能合并 Gate。安全只保留凭据不泄露、核心状态不被错误输入破坏、危险操作目标明确且可恢复的最低功能边界。
 - 暂时无法完成最优实现时，可合并可观察、可恢复的变通方案；必须建立或关联 `tech-debt` Issue，说明替换条件。
 - PR 必须优先保持最小修改并延续现有架构和代码风格，不得主动增加无需求抽象层、配置项、扩展机制、过度防御、无限重试、多层异常捕获、理论性输入校验或低概率复杂兜底。
-- PM Ready handoff 与 fresh Reviewer 终验必须确认：修改链路完整、调用关系正确、数据流闭环、无无意义代码、主业务流程未被破坏。证据使用证明当前功能的最小编译、smoke、调用方或针对性状态验证，不扩张无关矩阵。
+- PM Ready handoff/验收以及按需 Reviewer 判断必须确认：修改链路完整、调用关系正确、数据流闭环、无无意义代码、主业务流程未被破坏。证据使用证明当前功能的最小编译、smoke、调用方或针对性状态验证，不扩张无关矩阵。
 
 ## Supervisor 视图
 

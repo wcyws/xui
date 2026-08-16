@@ -26,9 +26,12 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - 本表与本节只适用于 Codex 正式 Role。Zcode 是独立、非阻塞的并行交付线，不使用本表的模型/Session/
   Role 体系；它没有内部 Supervisor、PM 或正式 Reviewer，专属边界只见 `ZCODE_COLLABORATION.md`。
   Zcode 的 P 类任务可形成目标为 `main` 的产品 PR。用户在当前 Supervisor 对话自然提出 Zcode 工作时，
-  Supervisor 负责派遣 fresh Reviewer 做独立 fixed-head 终验；finding 或五轮熔断交给 owning PM，由 PM
-  创建 Worker 返修；Reviewer PASS 后由 integrating PM 合并。Supervisor 只协调 Role、冲突、状态和
-  生命周期，不亲自做终验、返修实现或合并。日常新 Supervisor 对话默认只管 Codex，永不等待 live Zcode。
+  Supervisor 为普通单 PM 任务指定 owning/integrating PM，由该 PM 完成 Codex 侧验收、必要返修和合并；
+  合同有效且 Zcode 预算未耗尽的 finding 可以退回原 Zcode Issue/PR/branch。预算耗尽、合同失效或风险
+  升级时，PM 创建 fresh Worker，从原 exact head 在隔离 worktree 接管同一 branch/PR，此后不再计入 Zcode
+  返修轮数。只有跨 PM、架构、ownership、阶段收敛或确需独立全局判断时，Supervisor 才创建 fresh Reviewer。
+  Supervisor 只协调 Role、冲突、状态和生命周期，不亲自做终验、返修实现或合并。日常新 Supervisor
+  对话默认只管 Codex，永不等待 live Zcode。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
