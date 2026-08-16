@@ -73,7 +73,7 @@ base for source-checks `64499dfa7abd49c73d9ecd6303c161071d4614cb`
 * `gate-test.sh` — negative tests proving gates 1-4 fire with exit 1 and no
   output (tampered-copy clones and in-process tampered bytes).
 * `source-check.sh` — representative frozen-source verification at
-  `64499dfa` (75 spine files, 836 line ranges, 15 fixed line-content checks
+  `64499dfa` (75 spine files, 836 line ranges, 14 fixed line-content checks
   covering named/anonymous/external constructions, no-join constructions,
   interface + method facts and an unjoined test-only pair type side).
 

@@ -135,7 +135,7 @@ the rebuild; every reference resolves. **All 23 checks PASS.**
 
 `zcode_docs/tools/ZSB-I02/source-check.sh` verified from the `64499df` git
 blobs (working tree never consulted): all **75 spine declaration files
-exist** and all **836 recorded declaration lines are in range**, plus 15
+exist** and all **836 recorded declaration lines are in range**, plus 14
 fixed line-content checks covering the representative sample — named
 construction (empty + keyed form: `cmd/xnode/bootstrap.go:69` and `:71`
 `install.InitNodeConfig{…}`), its named type declaration
@@ -222,7 +222,7 @@ git diff --name-only 4c1132bbde7e53c1d1a878986e899f23442e7c33..HEAD
 zcode_docs/tools/ZSB-I02/run.sh            # regenerates the committed artifacts (same sha256s)
 zcode_docs/tools/ZSB-I02/verify.py --repo . --mailbox 4c1132bbde7e53c1d1a878986e899f23442e7c33 --artifacts zcode_docs/artifacts/ZSB-I02
 zcode_docs/tools/ZSB-I02/gate-test.sh      # 7 negative provenance cases, all PASS
-zcode_docs/tools/ZSB-I02/source-check.sh   # 75 files + 836 line ranges + 15 line checks at 64499df, 0 failures
+zcode_docs/tools/ZSB-I02/source-check.sh   # 75 files + 836 line ranges + 14 line checks at 64499df, 0 failures
 ```
 
 ## Permanent exclusions honored
