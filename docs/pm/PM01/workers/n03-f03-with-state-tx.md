@@ -18,6 +18,8 @@
 
 完成证明：focused tests 覆盖 success/atomic visibility、callback failure rollback 与 `errors.Is`/`errors.As`、可复现 SQLite commit failure 与 no partial write、commit error 不含 synthetic `sql.ErrTxDone`、caller-owned DB 可继续使用；另行运行 `gofmt`、`git diff --check` 和允许路径审计。不得运行 full suite、coverage/security、Reference 调研，或实现 migration/schema/policy/其他 Function。
 
-Git：Worker task/session `01a00915-6820-75e1-aadb-5dbcd852a42d`；branch `codex/pm01-n03-f03-with-state-tx`；PM tracking issue `#21`；Function Issue `#595`；PR `#596`（OPEN、非 Draft、未合并）。
+Git：Worker task/session `01a00915-6820-75e1-aadb-5dbcd852a42d`；branch `codex/pm01-n03-f03-with-state-tx`；PM tracking issue `#21`；Function Issue `#595`；PR `#596`（OPEN、非 Draft、未合并）；code head `31f042d6a208d84f864a1be735d6747303a562e0` 已由 PM01 接受（Standards 0 / Spec 0），Ready for Supervisor independent gate。
 
-当前证据：`go test ./internal/node/state/core -run 'TestWithStateTx' -count=1 -v` 通过 4/4；`go test ./internal/node/state/core -run '^TestWithStateTx_CommitFailureLeavesNoPartialWriteAndDBRemainsUsable$' -count=20` 通过 20/20；commit failure 保留真实 SQLite cause、无 synthetic `sql.ErrTxDone`，且 caller-owned DB 可继续使用；`gofmt` 与 `git diff --check` 通过。
+当前证据（code head `31f042d6a208d84f864a1be735d6747303a562e0`）：`go test ./internal/node/state/core -run 'TestWithStateTx' -count=1 -v` 通过 4/4；`go test ./internal/node/state/core -run '^TestWithStateTx_CommitFailureLeavesNoPartialWriteAndDBRemainsUsable$' -count=20` 通过 20/20；commit failure 保留真实 SQLite cause、无 synthetic `sql.ErrTxDone`，且 caller-owned DB 可继续使用；`gofmt`、`git diff --check` 与 allowlist 均通过；PM second-round fixed-head review 为 Standards 0 / Spec 0。
+
+Ready handoff：PR #596 交 Supervisor independent gate；PM 不 merge/close PR/Issue，也不启动下一个 Function。
