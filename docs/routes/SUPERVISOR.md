@@ -27,8 +27,9 @@ Zcode 在当前对话统筹工作，并自行创建 Task Builder、Spec Checker�
 和 Standard Checker 子 agent。用户不逐个创建对话。`codex-review` 到达后，Supervisor 指定唯一
 owning/integrating PM，由该 PM 完成 Codex 侧 fixed-head 验收、必要返修、合并和任务收口。只有跨 PM、
 架构、ownership、阶段收敛或确需独立全局判断时才创建 fresh Reviewer；Reviewer 结论交回 PM 执行。
-外部 finding 若仍在 frozen contract 内、风险未升级且 `repair_round` 未达到预算，可退回原 Zcode
-Issue/PR/branch；预算耗尽、合同失效或风险升级时，PM 创建 fresh Worker，从交接 exact head 建立隔离
+外部 finding 若仍在 frozen contract 内、风险未升级、未出现重复 root finding、没有接管型
+`blocked_by` 且 `repair_round` 未达到预算，可退回原 Zcode Issue/PR/branch；预算耗尽、合同失效、风险
+升级、重复 root finding 或已有接管型 `blocked_by` 时，PM 创建 fresh Worker，从交接 exact head 建立隔离
 worktree并接管原 branch/PR，先在 Issue 写明 Codex ownership，此后不再计入 Zcode 返修轮数，也不得再
 退回 Zcode。Supervisor 不亲自终验、技术返修、管理 Worker 或合并。若 Codex 产品线先开始同一 Function/路径/合同，Codex
 优先，Zcode 项关闭或转为仍有价值的 evidence；产品线不协调、不等待。

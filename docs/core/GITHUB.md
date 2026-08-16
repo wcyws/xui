@@ -9,8 +9,9 @@ Zcode 是独立执行线，不把其 Coordinator/Builder/Checker 冒充本文件
 PR target 为 `main`；C/E/M 按 frozen Issue target accepted mailbox。所有 Zcode PR 只由用户自然语言
 触发的 Supervisor 接口管理流程处理：普通单 PM 任务由 owning/integrating PM 验收、必要返修并合并；
 跨 PM、架构、ownership、阶段收敛或确需独立全局判断时才创建 fresh Reviewer。Supervisor 不亲自终验、
-返修或合并。Zcode 预算内 finding 继续使用原 Issue/PR/branch；预算耗尽、合同失效或风险升级时，PM 在
-Issue 记录 Codex ownership并创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR，
+返修或合并。只有预算内、合同有效、风险未升级、没有重复 root finding 或接管型 `blocked_by` 的 finding
+才继续使用原 Zcode Issue/PR/branch；预算耗尽、合同失效、风险升级、重复 root finding 或已有接管型
+`blocked_by` 时，PM 在 Issue 记录 Codex ownership并创建 fresh Worker，从交接 exact head 的隔离 worktree继续原 branch/PR，
 此后不再计入 Zcode 轮次且不得退回 Zcode。不得另建“修复版”。日常 Supervisor 默认不服务 live 队列且不等待。
 
 ## 层级映射

@@ -195,10 +195,11 @@ ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n
 ```
 
 对 Zcode 而言，`codex-review` 只是不需要识别验收者身份的外部验收接口。Zcode 不读取、修改或合并
-`codex-review`。若外部 finding 仍在 frozen contract 内、风险未升级且 `repair_round` 尚未达到预算，原
-Issue 可以带着具体 finding 退回 `zcode-review`，继续在原 Issue/PR/branch 上使用 fresh repair Builder；
-预算耗尽、合同失效或风险升级后的接管项不得再退回 Zcode。任何工具都不依赖直接通知；下一次运行通过
-live label 和状态行发现变化。
+`codex-review`。若外部 finding 仍在 frozen contract 内、风险未升级、未出现重复 root finding、没有
+接管型 `blocked_by`，且 `repair_round` 尚未达到预算，原 Issue 可以带着具体 finding 退回
+`zcode-review`，继续在原 Issue/PR/branch 上使用 fresh repair Builder；预算耗尽、合同失效、风险升级、
+重复 root finding 或已有接管型 `blocked_by` 的任务不得再退回 Zcode。任何工具都不依赖直接通知；
+下一次运行通过 live label 和状态行发现变化。
 
 ## 并发与 Git 生命周期
 

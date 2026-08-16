@@ -27,8 +27,9 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
   Role 体系；它没有内部 Supervisor、PM 或正式 Reviewer，专属边界只见 `ZCODE_COLLABORATION.md`。
   Zcode 的 P 类任务可形成目标为 `main` 的产品 PR。用户在当前 Supervisor 对话自然提出 Zcode 工作时，
   Supervisor 为普通单 PM 任务指定 owning/integrating PM，由该 PM 完成 Codex 侧验收、必要返修和合并；
-  合同有效且 Zcode 预算未耗尽的 finding 可以退回原 Zcode Issue/PR/branch。预算耗尽、合同失效或风险
-  升级时，PM 创建 fresh Worker，从原 exact head 在隔离 worktree 接管同一 branch/PR，此后不再计入 Zcode
+  合同有效、预算未耗尽、风险未升级、没有重复 root finding 或接管型 `blocked_by` 的 finding 可以退回
+  原 Zcode Issue/PR/branch。预算耗尽、合同失效、风险升级、重复 root finding 或已有接管型 `blocked_by`
+  时，PM 创建 fresh Worker，从原 exact head 在隔离 worktree 接管同一 branch/PR，此后不再计入 Zcode
   返修轮数。只有跨 PM、架构、ownership、阶段收敛或确需独立全局判断时，Supervisor 才创建 fresh Reviewer。
   Supervisor 只协调 Role、冲突、状态和生命周期，不亲自做终验、返修实现或合并。日常新 Supervisor
   对话默认只管 Codex，永不等待 live Zcode。
