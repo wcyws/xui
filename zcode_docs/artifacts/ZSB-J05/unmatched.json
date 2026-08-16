@@ -1,0 +1,2369 @@
+{
+  "counts": {
+    "commit_reverse_paths": {
+      "b08_commit_entries": 220,
+      "file_records_assigned": 348,
+      "last_touch_only_entries": 161
+    },
+    "cross_producer_identity_checks": {
+      "blob_identities_agree": 4,
+      "blob_identities_checked": 4,
+      "last_touch_tuples_agree": 75,
+      "last_touch_tuples_checked": 75,
+      "pr_joins_agree": 4,
+      "pr_joins_checked": 4
+    },
+    "earlier_producer_base_edges": 215,
+    "edge_source_bases": [
+      "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+      "8a6fb3575231df07d2950e98530421fdea3feac6",
+      "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+    ],
+    "g09": {
+      "commit_records": 220,
+      "distinct_last_touch_commits": 163,
+      "file_records": 348,
+      "last_touch_commits_absent_from_b08": 161,
+      "last_touch_commits_in_b08": 2,
+      "subject_agreement_on_exact_sha_matches": {
+        "agree": 39,
+        "matched": 39
+      }
+    },
+    "i04": {
+      "by_producer_combination": {
+        "ZSB-G08": 159,
+        "ZSB-G08|ZSB-H10": 23,
+        "ZSB-G08|ZSB-H10|ZSB-H11": 1,
+        "ZSB-H10": 50,
+        "ZSB-H10|ZSB-H11": 1,
+        "ZSB-H11": 2
+      },
+      "by_producer_presence": {
+        "ZSB-G08": 183,
+        "ZSB-H10": 75,
+        "ZSB-H11": 4
+      },
+      "path_dossiers": 236,
+      "record_ledger_total_producer_records": 1736
+    },
+    "i05": {
+      "consumer_paths_never_declared_input": 275,
+      "input_paths": 336,
+      "lineage_records": 451,
+      "lineage_status_counts": {
+        "base_only": 149,
+        "declared_unresolved": 2,
+        "none": 288,
+        "parsed": 12
+      },
+      "resolved_consumer_edges": 569,
+      "unresolved_declared_inputs": 594
+    },
+    "union_by_producer_view": {
+      "ZSB-G09": 348,
+      "ZSB-I04": 236,
+      "ZSB-I05": 336
+    },
+    "union_by_producer_view_combination": {
+      "ZSB-G09": 23,
+      "ZSB-G09|ZSB-I05": 91,
+      "ZSB-I04": 2,
+      "ZSB-I04|ZSB-G09": 224,
+      "ZSB-I04|ZSB-G09|ZSB-I05": 10,
+      "ZSB-I05": 235
+    },
+    "union_paths": 585
+  },
+  "git_object_checks": {
+    "edge_source_bases": [
+      "147231777d3e84e2519df8f27f4166bd506cc8be",
+      "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+      "8a6fb3575231df07d2950e98530421fdea3feac6",
+      "f6f51dc66ed19dd08b32d64231741a7752e895d3"
+    ],
+    "g09_anchor_last_touch_reproduced": 12,
+    "g09_b01_tree_fully_reconstructed_at_anchor": 348,
+    "g09_b08_commit_identities_verified": 8,
+    "g09_declared_inputs_hash_verified_at_mailbox_base": 5,
+    "i04_h11_blob_identities_verified_at_source_base": 2,
+    "i04_producer_artifacts_hash_verified_at_mailbox_base": 3,
+    "i04_union_paths_exist_at_source_base": 236,
+    "i05_edge_blobs_verified_by_declared_base": {
+      "147231777d3e84e2519df8f27f4166bd506cc8be": 2,
+      "772d0bb93401e62d52b9eaa272c89b810f413de6": 2,
+      "7eb22808a8b23309b3a0672a36fb3e179f7bdccf": 2,
+      "8a6fb3575231df07d2950e98530421fdea3feac6": 2,
+      "f6f51dc66ed19dd08b32d64231741a7752e895d3": 2
+    },
+    "i05_edge_blobs_verified_total": 10,
+    "i05_frozen_inputs_hash_verified_at_mailbox_base": 2,
+    "i05_lineage_record_blobs_verified": 10
+  },
+  "meta": {
+    "determinism": "sorted JSON keys, explicit stable sorts on every list, no timestamps, no host paths, no environment reads",
+    "earlier_producer_base": {
+      "ancestor_of_source_base": true,
+      "byte_scope_compatible": true,
+      "earlier_producer_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "i05_edges_declared_at_earlier_base": 215,
+      "i05_edges_resolving_into_intervening_diff": 0,
+      "intervening_diff_docs_only": true,
+      "intervening_diff_paths": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "issue_body_spelling": "772d0bb93401e62d52b9aa272c89b810f413de6",
+      "issue_body_spelling_note": "issue #569 spells the sha with one hex character dropped (39 chars); the 40-hex identity is fixed by the frozen I05 input bytes, which carry it verbatim on 215 declared-input edges"
+    },
+    "generator": "zcode_docs/tools/ZSB-J05",
+    "input_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-I04/repo_path_dossiers.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-I04/repo_path_dossiers.json",
+        "role": "exact-path evidence dossiers over the accepted ZSB-G08/ZSB-H10/ZSB-H11 producer snapshots (236 union paths)",
+        "sha256": "3b53374767ee8772069e43e865cb1317ff38e35d254ba43b78f8d5f08f671a30",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-I04"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-G09/files.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-G09/files.json",
+        "role": "accepted tracked-tree + per-path last-touch + exact-sha commit/PR file snapshot (348 file records)",
+        "sha256": "117f172bc75ce4d47676bb301d856f580e30a2ab348241697f84a02a6495794c",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-G09"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-G09/commits.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-G09/commits.json",
+        "role": "accepted B08 commit/PR map snapshot (220 commit records)",
+        "sha256": "612a07fc5262248d19e4bfaef925e78d5ee5620b80edfe2b07a8ce5d2b98652c",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-G09"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-I05/accepted_lineage_refresh.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-I05/accepted_lineage_refresh.json",
+        "role": "accepted mailbox artifact lineage (451 records, 569 resolved declared-input edges)",
+        "sha256": "4868ecd239f15a3679a73481e847ad86b3458ade496c6b29ed3c2dd56a8806c7",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-I05"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-I05/reverse_consumers.json",
+        "read_from": "git blob f1bb635d31e3da06173821511014686e59c4bbea:zcode_docs/artifacts/ZSB-I05/reverse_consumers.json",
+        "role": "accepted input->consumer inversion of the I05 lineage (336 input entries, 594 unresolved declarations)",
+        "sha256": "fdbce273bd4dadb8f0ee3c7e512f1cd9dae622ad0e339b7d8b25cec9e82cdc2f",
+        "status": "present_hash_verified_strict_parse",
+        "task_id": "ZSB-I05"
+      }
+    ],
+    "join_model": {
+      "explicit_absence": "a producer holding no record for a path is recorded as present=false on that path; G09 product-tree paths and I05 mailbox artifact/receipt paths may be disjoint namespaces and remain explicit",
+      "guessed_joins": "none",
+      "no_judgment": "no freshness, ownership, completeness, coverage or quality claim; navigation indices only",
+      "path_equality": "byte-for-byte repo-relative string equality only; no basename, case-folding, prefix, similarity or nearest-node join exists",
+      "producer_record_preservation": "each producer record is carried verbatim in exactly one location of exactly one view: G09 file records verbatim in path_history_lineage + assigned exactly once in commit_reverse_paths; G09 commit identity (subject, dates, pr, pr_source) copied only from the G09 exact records; I05 declared-input consumer edges copied only from I05 (rebuilt inversion gated byte-equal); I04 facts carried as per-path presence, record counts, declared last-touch tuples and declared blob identities, with the full dossier remaining in the frozen I04 artifact"
+    },
+    "producer_bases": {
+      "ZSB-G09": {
+        "b07_declared_snapshot_anchor": "f6f51dc66ed19dd08b32d64231741a7752e895d3",
+        "mailbox_base_commit": "ca797b86661a501ec52a2206d69280186d3ec42c",
+        "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+      },
+      "ZSB-I04": {
+        "mailbox_base_commit": "4c1132bbde7e53c1d1a878986e899f23442e7c33",
+        "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+      },
+      "ZSB-I05": {
+        "h12_baseline_mailbox_commit": "bb32a11bc4c29a29c67a3d7b8e388519db60f804",
+        "mailbox_commit": "4c1132bbde7e53c1d1a878986e899f23442e7c33",
+        "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+      }
+    },
+    "role": "read-only repository path history and accepted-lineage neighborhood navigator joining the accepted ZSB-I04 path dossiers, ZSB-G09 file/commit snapshot and ZSB-I05 mailbox lineage; exact repo-relative path equality only; no ownership, blame, quality, freshness or completion claim",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "task_id": "ZSB-J05"
+  },
+  "unmatched": {
+    "g09_paths_not_an_i05_declared_input": [
+      ".github/ISSUE_TEMPLATE/config.yml",
+      ".github/ISSUE_TEMPLATE/function-task.yml",
+      ".github/ISSUE_TEMPLATE/pm-tracking.yml",
+      ".github/pull_request_template.md",
+      ".gitignore",
+      "docs/README.md",
+      "docs/archive/README.md",
+      "docs/catalog/active_call_edges.csv",
+      "docs/catalog/active_function_ownership.csv",
+      "docs/catalog/active_module_map.yaml",
+      "docs/catalog/reference_manifest.yaml",
+      "docs/catalog/source_planning_v2.0.sha256",
+      "docs/core/ARCHITECTURE.md",
+      "docs/core/DELIVERY.md",
+      "docs/core/GITHUB.md",
+      "docs/core/PRODUCT.md",
+      "docs/core/READINESS.md",
+      "docs/core/REFERENCES.md",
+      "docs/core/REVIEW_2026-08-07.md",
+      "docs/core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md",
+      "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F01.md",
+      "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F05.md",
+      "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N08_F02.md",
+      "docs/core/REVIEW_2026-08-09_ROLE_SESSION_CONVERGENCE.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C00_F03.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F57.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F58.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F73.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F04.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F05.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md",
+      "docs/core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md",
+      "docs/core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md",
+      "docs/core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md",
+      "docs/core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md",
+      "docs/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+      "docs/core/REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md",
+      "docs/core/REVIEW_2026-08-13_C05_F02_POST_C01_F07.md",
+      "docs/core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md",
+      "docs/core/REVIEW_2026-08-13_ZCODE_STACKS.md",
+      "docs/core/STATUS.md",
+      "docs/core/ZCODE_COLLABORATION.md",
+      "docs/pm/PM00/README.md",
+      "docs/pm/PM00/c00-f02-open-controller-db-50.md",
+      "docs/pm/PM00/workers/c00-f02-foreign-keys-correction-130.md",
+      "docs/pm/PM00/workers/c00-f03-nodes-composition-140.md",
+      "docs/pm/PM00/workers/c00-f03-run-controller-migrations-78.md",
+      "docs/pm/PM00/workers/c00-f04-build-controller-172.md",
+      "docs/pm/PM00/workers/c01-f01-migrate-45.md",
+      "docs/pm/PM00/workers/c01-f02-withtx-52.md",
+      "docs/pm/PM00/workers/c01-f05-health-48.md",
+      "docs/pm/PM00/workers/c02-f01-build-router-165.md",
+      "docs/pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+      "docs/pm/PM00/workers/common-result-error.md",
+      "docs/pm/PM00/workers/http-common-adapters.md",
+      "docs/pm/PM01/README.md",
+      "docs/pm/PM01/workers/n00-f01-init-node-contract.md",
+      "docs/pm/PM01/workers/n03-f01-open-state-db.md",
+      "docs/pm/PM01/workers/n03-f01-root-portable-test.md",
+      "docs/pm/PM01/workers/n03-f02-migrate-state-db.md",
+      "docs/pm/PM01/workers/n03-f04-get-meta.md",
+      "docs/pm/PM01/workers/n03-f05-set-meta.md",
+      "docs/pm/PM01/workers/node-install-foundation.md",
+      "docs/pm/PM02/README.md",
+      "docs/pm/PM02/workers/C04-F06-F07-secret-codec.md",
+      "docs/pm/PM02/workers/c01-f06-node-repo-create-136.md",
+      "docs/pm/PM02/workers/c01-f07-node-repo-get-190.md",
+      "docs/pm/PM02/workers/c01-f10-node-repo-list-178.md",
+      "docs/pm/PM02/workers/c01-f57-credential-repo-create-75.md",
+      "docs/pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+      "docs/pm/PM02/workers/c01-f59-credential-repo-update-112.md",
+      "docs/pm/PM02/workers/c01-f60-list-94.md",
+      "docs/pm/PM02/workers/c01-f61-credential-repo-delete-125.md",
+      "docs/pm/PM02/workers/c01-f61-fk-conflict-145.md",
+      "docs/pm/PM02/workers/c02-f09-handle-create-node-314.md",
+      "docs/pm/PM02/workers/c02-f71-list-credentials-101.md",
+      "docs/pm/PM02/workers/c02-f72-handle-create-credential-109.md",
+      "docs/pm/PM02/workers/c02-f73-get-credential-92.md",
+      "docs/pm/PM02/workers/c02-f74-update-credential-122.md",
+      "docs/pm/PM02/workers/c02-f75-delete-credential-161.md",
+      "docs/pm/PM02/workers/c03-f01-create-node-311.md",
+      "docs/pm/PM02/workers/c04-f01-create-credential-106.md",
+      "docs/pm/PM02/workers/c04-f02-update-credential-117.md",
+      "docs/pm/PM02/workers/c04-f03-delete-credential-155.md",
+      "docs/pm/PM02/workers/c04-f04-resolve-auth-84.md",
+      "docs/pm/PM02/workers/c04-f05-mask-credential-87.md",
+      "docs/pm/PM02/workers/c04-f08-get-credential-89.md",
+      "docs/pm/PM02/workers/c04-f09-list-credentials-97.md",
+      "docs/pm/PM03/README.md",
+      "docs/pm/PM03/workers/C05-F01-SSH-DIAL-184.md",
+      "docs/pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md",
+      "docs/pm/PM04/README.md",
+      "docs/pm/PM05/README.md",
+      "docs/pm/PM05/workers/neutral-ir-foundation.md",
+      "docs/pm/PM06/README.md",
+      "docs/pm/PM06/workers/c14-f01-create-transport-299.md",
+      "docs/pm/PM06/workers/c15-f06-generate-reality-short-id-305.md",
+      "docs/pm/PM07/README.md",
+      "docs/pm/PM07/workers/bundle-contract.md",
+      "docs/pm/PM08/README.md",
+      "docs/pm/PM08/workers/N04-F01-test-config.md",
+      "docs/pm/PM08/workers/n08-f01-inspect-bundle.md",
+      "docs/pm/PM08/workers/n08-f02-validate-bundle-target.md",
+      "docs/pm/PM09/README.md",
+      "docs/pm/PM10/README.md",
+      "docs/pm/PM11/README.md",
+      "docs/pm/PM12/README.md",
+      "docs/pm/PM13/README.md",
+      "docs/pm/PM14/README.md",
+      "docs/pm/PM15/README.md",
+      "docs/pm/PM16/README.md",
+      "docs/pm/PM16/workers/web-scaffold.md",
+      "docs/pm/PM17/README.md",
+      "docs/prompts/ZCODE_BATCH_2026-08-07_LONG_RUNNING.md",
+      "docs/prompts/ZCODE_PM00_HTTP_COMMON_ADAPTERS.md",
+      "docs/prompts/ZCODE_PM01_NODE_INSTALL_FOUNDATION.md",
+      "docs/prompts/ZCODE_PM05_NEUTRAL_IR_FOUNDATION.md",
+      "docs/prompts/ZCODE_PM07_BUNDLE_CONTRACT.md",
+      "docs/prompts/ZCODE_PM16_WEB_FOUNDATION.md",
+      "docs/prompts/ZCODE_REVIEW_PM00_COMMON_RESULT_ERROR.md",
+      "docs/routes/PM_INDEX.md",
+      "docs/routes/REVIEWER.md",
+      "docs/routes/SUPERVISOR.md",
+      "docs/skills/xui-multi-agent-delivery/SKILL.md",
+      "docs/source/README.md",
+      "docs/source/planning_v2.0/00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md",
+      "docs/source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md",
+      "docs/source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+      "docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+      "docs/source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+      "docs/source/planning_v2.0/05_CROSS_MODULE_CALL_GRAPH.md",
+      "docs/source/planning_v2.0/06_CONTROL_STATE_SCHEMAS.md",
+      "docs/source/planning_v2.0/07_DEBUG_TEST_AND_ACCEPTANCE.md",
+      "docs/source/planning_v2.0/08_IMPLEMENTATION_WAVES.md",
+      "docs/source/planning_v2.0/09_REVIEW_REPORT.md",
+      "docs/source/planning_v2.0/10_API_AND_COMMAND_ADAPTER_CATALOG.md",
+      "docs/source/planning_v2.0/11_AGENT_BOOTSTRAP_PROMPTS.md",
+      "docs/source/planning_v2.0/AUDIT_RESULTS.txt",
+      "docs/source/planning_v2.0/PROJECT_LAYOUT.md",
+      "docs/source/planning_v2.0/README.md",
+      "docs/source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+      "docs/source/planning_v2.0/call_edges.csv",
+      "docs/source/planning_v2.0/function_catalog.csv",
+      "docs/source/planning_v2.0/function_catalog.json",
+      "docs/source/planning_v2.0/module_edges.csv",
+      "docs/source/planning_v2.0/program_manifest.yaml",
+      "docs/source/planning_v2.0/tools/audit_spec.py",
+      "docs/source/planning_v2.0/worker_packages.yaml",
+      "docs/user/SUPERVISOR_REMINDER.md",
+      "docs/user/USER_DIALOGUE.md",
+      "go.mod",
+      "go.sum",
+      "internal/contracts/bundle/bundle.go",
+      "internal/contracts/bundle/doc.go",
+      "internal/contracts/errors/doc.go",
+      "internal/contracts/errors/errors.go",
+      "internal/contracts/result/doc.go",
+      "internal/contracts/result/result.go",
+      "internal/controller/app/controller.go",
+      "internal/controller/app/database.go",
+      "internal/controller/app/migrations.go",
+      "internal/controller/credentials/codec.go",
+      "internal/controller/credentials/create.go",
+      "internal/controller/credentials/delete.go",
+      "internal/controller/credentials/doc.go",
+      "internal/controller/credentials/list.go",
+      "internal/controller/credentials/nil_like.go",
+      "internal/controller/credentials/reader.go",
+      "internal/controller/credentials/resolve_auth.go",
+      "internal/controller/credentials/types.go",
+      "internal/controller/credentials/update.go",
+      "internal/controller/credentials/view.go",
+      "internal/controller/httpapi/common/decode.go",
+      "internal/controller/httpapi/common/doc.go",
+      "internal/controller/httpapi/common/error.go",
+      "internal/controller/httpapi/common/map.go",
+      "internal/controller/httpapi/common/request_id.go",
+      "internal/controller/httpapi/common/response.go",
+      "internal/controller/httpapi/credentials/handler.go",
+      "internal/controller/httpapi/nodes/handler.go",
+      "internal/controller/httpapi/router.go",
+      "internal/controller/nodes/create.go",
+      "internal/controller/nodes/types.go",
+      "internal/controller/sshtransport/dial.go",
+      "internal/controller/sshtransport/manager.go",
+      "internal/controller/store/core/doc.go",
+      "internal/controller/store/core/health.go",
+      "internal/controller/store/core/migrate.go",
+      "internal/controller/store/core/transactor.go",
+      "internal/controller/store/credentials/delete.go",
+      "internal/controller/store/credentials/get.go",
+      "internal/controller/store/credentials/list.go",
+      "internal/controller/store/credentials/repository.go",
+      "internal/controller/store/credentials/update.go",
+      "internal/controller/store/nodes/get.go",
+      "internal/controller/store/nodes/list.go",
+      "internal/controller/store/nodes/repository.go",
+      "internal/node/deploy/bundle_target.go",
+      "internal/node/deploy/inspect_bundle.go",
+      "internal/node/install/agent_install.go",
+      "internal/node/install/bootstrap.go",
+      "internal/node/install/directories.go",
+      "internal/node/install/doc.go",
+      "internal/node/install/environment.go",
+      "internal/node/install/errors.go",
+      "internal/node/install/fs.go",
+      "internal/node/install/layout.go",
+      "internal/node/install/runner.go",
+      "internal/node/install/templates.go",
+      "internal/node/install/types.go",
+      "internal/node/install/units.go",
+      "internal/node/install/upgrade.go",
+      "internal/node/state/core/meta.go",
+      "internal/node/state/core/migrate.go",
+      "internal/node/state/core/state.go",
+      "internal/node/xray/test_config.go",
+      "internal/xraymodel/ir/doc.go",
+      "internal/xraymodel/ir/errors.go",
+      "internal/xraymodel/ir/fingerprint.go",
+      "internal/xraymodel/ir/normalize.go",
+      "internal/xraymodel/ir/resolve.go",
+      "internal/xraymodel/ir/testdata/normalize_golden.json",
+      "internal/xraymodel/ir/testdata/normalize_input.json",
+      "internal/xraymodel/ir/testdata/validate_golden.json",
+      "internal/xraymodel/ir/types.go",
+      "internal/xraymodel/ir/util.go",
+      "internal/xraymodel/ir/validate.go",
+      "internal/xraymodel/security/reality_short_id.go",
+      "internal/xraymodel/transport/transport.go",
+      "migrations/controller/core/doc.go",
+      "migrations/controller/core/metadata.go",
+      "migrations/controller/credentials/migrations.go",
+      "migrations/controller/nodes/migrations.go",
+      "migrations/node/core/metadata.go",
+      "reference_projects/.gitkeep",
+      "tools/install_xui_codex_skill.sh",
+      "web/.gitignore",
+      "web/README.md",
+      "web/index.html",
+      "web/public/favicon.svg",
+      "web/vite.config.ts"
+    ],
+    "g09_paths_without_i04_dossier": [
+      ".github/ISSUE_TEMPLATE/config.yml",
+      ".github/ISSUE_TEMPLATE/function-task.yml",
+      ".github/ISSUE_TEMPLATE/pm-tracking.yml",
+      ".github/pull_request_template.md",
+      ".gitignore",
+      "cmd/xnode/cli_test.go",
+      "docs/catalog/reference_manifest.yaml",
+      "docs/catalog/source_planning_v2.0.sha256",
+      "docs/source/planning_v2.0/AUDIT_RESULTS.txt",
+      "docs/source/planning_v2.0/function_catalog.json",
+      "docs/source/planning_v2.0/program_manifest.yaml",
+      "go.mod",
+      "go.sum",
+      "internal/contracts/bundle/bundle_test.go",
+      "internal/contracts/bundle/doc.go",
+      "internal/contracts/errors/errors_test.go",
+      "internal/contracts/result/example_test.go",
+      "internal/controller/app/controller_test.go",
+      "internal/controller/app/database_test.go",
+      "internal/controller/app/migrations_test.go",
+      "internal/controller/credentials/codec_test.go",
+      "internal/controller/credentials/create_test.go",
+      "internal/controller/credentials/delete_test.go",
+      "internal/controller/credentials/get_test.go",
+      "internal/controller/credentials/list_test.go",
+      "internal/controller/credentials/resolve_auth_test.go",
+      "internal/controller/credentials/types_test.go",
+      "internal/controller/credentials/update_test.go",
+      "internal/controller/credentials/view_test.go",
+      "internal/controller/httpapi/credentials/handler_test.go",
+      "internal/controller/httpapi/nodes/handler_integration_test.go",
+      "internal/controller/httpapi/nodes/handler_test.go",
+      "internal/controller/httpapi/router_test.go",
+      "internal/controller/nodes/create_integration_test.go",
+      "internal/controller/nodes/create_test.go",
+      "internal/controller/sshtransport/dial_external_test.go",
+      "internal/controller/sshtransport/dial_test.go",
+      "internal/controller/sshtransport/manager_test.go",
+      "internal/controller/store/core/doc.go",
+      "internal/controller/store/core/health_test.go",
+      "internal/controller/store/core/migrate_test.go",
+      "internal/controller/store/core/transactor_test.go",
+      "internal/controller/store/credentials/delete_test.go",
+      "internal/controller/store/credentials/get_test.go",
+      "internal/controller/store/credentials/list_driver_test.go",
+      "internal/controller/store/credentials/list_test.go",
+      "internal/controller/store/credentials/repository_test.go",
+      "internal/controller/store/credentials/update_test.go",
+      "internal/controller/store/nodes/get_test.go",
+      "internal/controller/store/nodes/list_driver_test.go",
+      "internal/controller/store/nodes/list_test.go",
+      "internal/controller/store/nodes/repository_test.go",
+      "internal/node/deploy/bundle_target_test.go",
+      "internal/node/deploy/inspect_bundle_test.go",
+      "internal/node/install/agent_install_test.go",
+      "internal/node/install/bootstrap_test.go",
+      "internal/node/install/directories_test.go",
+      "internal/node/install/environment_test.go",
+      "internal/node/install/units_test.go",
+      "internal/node/install/upgrade_test.go",
+      "internal/node/state/core/meta_test.go",
+      "internal/node/state/core/migrate_test.go",
+      "internal/node/state/core/state_test.go",
+      "internal/node/xray/test_config_test.go",
+      "internal/xraymodel/ir/fingerprint_test.go",
+      "internal/xraymodel/ir/golden_test.go",
+      "internal/xraymodel/ir/normalize_test.go",
+      "internal/xraymodel/ir/resolve_test.go",
+      "internal/xraymodel/ir/testdata/normalize_golden.json",
+      "internal/xraymodel/ir/testdata/normalize_input.json",
+      "internal/xraymodel/ir/testdata/validate_golden.json",
+      "internal/xraymodel/ir/validate_test.go",
+      "internal/xraymodel/security/reality_short_id_test.go",
+      "internal/xraymodel/transport/transport_external_test.go",
+      "internal/xraymodel/transport/transport_test.go",
+      "migrations/controller/core/doc.go",
+      "migrations/controller/credentials/migrations_test.go",
+      "migrations/controller/nodes/migrations_test.go",
+      "reference_projects/.gitkeep",
+      "web/.gitignore",
+      "web/README.md",
+      "web/index.html",
+      "web/package-lock.json",
+      "web/package.json",
+      "web/src/App.tsx",
+      "web/src/AppShell.tsx",
+      "web/src/api/ApiClient.ts",
+      "web/src/api/context.tsx",
+      "web/src/api/errors.ts",
+      "web/src/api/index.ts",
+      "web/src/api/mockApiClient.ts",
+      "web/src/api/mockData.ts",
+      "web/src/api/types.ts",
+      "web/src/components/Common.tsx",
+      "web/src/components/Errors.tsx",
+      "web/src/components/Logs.tsx",
+      "web/src/components/TaskCard.tsx",
+      "web/src/components/TaskPhases.tsx",
+      "web/src/components/index.ts",
+      "web/src/hooks/useApiData.ts",
+      "web/src/hooks/useAsync.ts",
+      "web/src/hooks/useWatchTask.ts",
+      "web/src/main.tsx",
+      "web/src/pages/DashboardPage.tsx",
+      "web/src/pages/NodesPage.tsx",
+      "web/src/pages/NotFoundPage.tsx",
+      "web/src/pages/PlaceholderPage.tsx",
+      "web/src/pages/XrayPage.tsx",
+      "web/src/pages/index.ts",
+      "web/src/styles.css",
+      "web/tsconfig.app.json",
+      "web/tsconfig.json",
+      "web/tsconfig.node.json",
+      "web/vite.config.ts"
+    ],
+    "i04_paths_not_an_i05_declared_input": [
+      "docs/README.md",
+      "docs/archive/README.md",
+      "docs/catalog/active_call_edges.csv",
+      "docs/catalog/active_function_ownership.csv",
+      "docs/catalog/active_module_map.yaml",
+      "docs/core/ARCHITECTURE.md",
+      "docs/core/DELIVERY.md",
+      "docs/core/GITHUB.md",
+      "docs/core/PRODUCT.md",
+      "docs/core/READINESS.md",
+      "docs/core/REFERENCES.md",
+      "docs/core/REVIEW_2026-08-07.md",
+      "docs/core/REVIEW_2026-08-08_WAVE2_NEXT_SLICE.md",
+      "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F01.md",
+      "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N03_F05.md",
+      "docs/core/REVIEW_2026-08-08_WAVE2_STAGE_N08_F02.md",
+      "docs/core/REVIEW_2026-08-09_ROLE_SESSION_CONVERGENCE.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C00_F03.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F57.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F58.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F73.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F01.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F02.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F04.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F05.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C04_F09.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N00_F01.md",
+      "docs/core/REVIEW_2026-08-09_WAVE2_STAGE_N08_F01.md",
+      "docs/core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md",
+      "docs/core/REVIEW_2026-08-11_C05_F01_SSH_DIAL.md",
+      "docs/core/REVIEW_2026-08-11_C05_F02_CONNECTION_POOL_SEAMS.md",
+      "docs/core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md",
+      "docs/core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md",
+      "docs/core/REVIEW_2026-08-11_PM02_C02_F75_DELETE_HTTP.md",
+      "docs/core/REVIEW_2026-08-13_C05_F02_POST_C01_F07.md",
+      "docs/core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md",
+      "docs/core/REVIEW_2026-08-13_ZCODE_STACKS.md",
+      "docs/core/STATUS.md",
+      "docs/core/ZCODE_COLLABORATION.md",
+      "docs/pm/PM00/README.md",
+      "docs/pm/PM00/c00-f02-open-controller-db-50.md",
+      "docs/pm/PM00/workers/c00-f02-foreign-keys-correction-130.md",
+      "docs/pm/PM00/workers/c00-f03-nodes-composition-140.md",
+      "docs/pm/PM00/workers/c00-f03-run-controller-migrations-78.md",
+      "docs/pm/PM00/workers/c00-f04-build-controller-172.md",
+      "docs/pm/PM00/workers/c01-f01-migrate-45.md",
+      "docs/pm/PM00/workers/c01-f02-withtx-52.md",
+      "docs/pm/PM00/workers/c01-f05-health-48.md",
+      "docs/pm/PM00/workers/c02-f01-build-router-165.md",
+      "docs/pm/PM00/workers/c02-f01-c00-f04-node-create-composition-320.md",
+      "docs/pm/PM00/workers/common-result-error.md",
+      "docs/pm/PM00/workers/http-common-adapters.md",
+      "docs/pm/PM01/README.md",
+      "docs/pm/PM01/workers/n00-f01-init-node-contract.md",
+      "docs/pm/PM01/workers/n03-f01-open-state-db.md",
+      "docs/pm/PM01/workers/n03-f01-root-portable-test.md",
+      "docs/pm/PM01/workers/n03-f02-migrate-state-db.md",
+      "docs/pm/PM01/workers/n03-f04-get-meta.md",
+      "docs/pm/PM01/workers/n03-f05-set-meta.md",
+      "docs/pm/PM01/workers/node-install-foundation.md",
+      "docs/pm/PM02/README.md",
+      "docs/pm/PM02/workers/C04-F06-F07-secret-codec.md",
+      "docs/pm/PM02/workers/c01-f06-node-repo-create-136.md",
+      "docs/pm/PM02/workers/c01-f07-node-repo-get-190.md",
+      "docs/pm/PM02/workers/c01-f10-node-repo-list-178.md",
+      "docs/pm/PM02/workers/c01-f57-credential-repo-create-75.md",
+      "docs/pm/PM02/workers/c01-f58-credential-repo-get-81.md",
+      "docs/pm/PM02/workers/c01-f59-credential-repo-update-112.md",
+      "docs/pm/PM02/workers/c01-f60-list-94.md",
+      "docs/pm/PM02/workers/c01-f61-credential-repo-delete-125.md",
+      "docs/pm/PM02/workers/c01-f61-fk-conflict-145.md",
+      "docs/pm/PM02/workers/c02-f09-handle-create-node-314.md",
+      "docs/pm/PM02/workers/c02-f71-list-credentials-101.md",
+      "docs/pm/PM02/workers/c02-f72-handle-create-credential-109.md",
+      "docs/pm/PM02/workers/c02-f73-get-credential-92.md",
+      "docs/pm/PM02/workers/c02-f74-update-credential-122.md",
+      "docs/pm/PM02/workers/c02-f75-delete-credential-161.md",
+      "docs/pm/PM02/workers/c03-f01-create-node-311.md",
+      "docs/pm/PM02/workers/c04-f01-create-credential-106.md",
+      "docs/pm/PM02/workers/c04-f02-update-credential-117.md",
+      "docs/pm/PM02/workers/c04-f03-delete-credential-155.md",
+      "docs/pm/PM02/workers/c04-f04-resolve-auth-84.md",
+      "docs/pm/PM02/workers/c04-f05-mask-credential-87.md",
+      "docs/pm/PM02/workers/c04-f08-get-credential-89.md",
+      "docs/pm/PM02/workers/c04-f09-list-credentials-97.md",
+      "docs/pm/PM03/README.md",
+      "docs/pm/PM03/workers/C05-F01-SSH-DIAL-184.md",
+      "docs/pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md",
+      "docs/pm/PM04/README.md",
+      "docs/pm/PM05/README.md",
+      "docs/pm/PM05/workers/neutral-ir-foundation.md",
+      "docs/pm/PM06/README.md",
+      "docs/pm/PM06/workers/c14-f01-create-transport-299.md",
+      "docs/pm/PM06/workers/c15-f06-generate-reality-short-id-305.md",
+      "docs/pm/PM07/README.md",
+      "docs/pm/PM07/workers/bundle-contract.md",
+      "docs/pm/PM08/README.md",
+      "docs/pm/PM08/workers/N04-F01-test-config.md",
+      "docs/pm/PM08/workers/n08-f01-inspect-bundle.md",
+      "docs/pm/PM08/workers/n08-f02-validate-bundle-target.md",
+      "docs/pm/PM09/README.md",
+      "docs/pm/PM10/README.md",
+      "docs/pm/PM11/README.md",
+      "docs/pm/PM12/README.md",
+      "docs/pm/PM13/README.md",
+      "docs/pm/PM14/README.md",
+      "docs/pm/PM15/README.md",
+      "docs/pm/PM16/README.md",
+      "docs/pm/PM16/workers/web-scaffold.md",
+      "docs/pm/PM17/README.md",
+      "docs/prompts/ZCODE_BATCH_2026-08-07_LONG_RUNNING.md",
+      "docs/prompts/ZCODE_PM00_HTTP_COMMON_ADAPTERS.md",
+      "docs/prompts/ZCODE_PM01_NODE_INSTALL_FOUNDATION.md",
+      "docs/prompts/ZCODE_PM05_NEUTRAL_IR_FOUNDATION.md",
+      "docs/prompts/ZCODE_PM07_BUNDLE_CONTRACT.md",
+      "docs/prompts/ZCODE_PM16_WEB_FOUNDATION.md",
+      "docs/prompts/ZCODE_REVIEW_PM00_COMMON_RESULT_ERROR.md",
+      "docs/routes/PM_INDEX.md",
+      "docs/routes/REVIEWER.md",
+      "docs/routes/SUPERVISOR.md",
+      "docs/skills/xui-multi-agent-delivery/SKILL.md",
+      "docs/source/README.md",
+      "docs/source/planning_v2.0/00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md",
+      "docs/source/planning_v2.0/01_THREE_ROLE_DELIVERY_SPEC.md",
+      "docs/source/planning_v2.0/02_PM_LANE_AND_MODULE_OWNERSHIP.md",
+      "docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md",
+      "docs/source/planning_v2.0/04_WORKER_PACKAGE_CATALOG.md",
+      "docs/source/planning_v2.0/05_CROSS_MODULE_CALL_GRAPH.md",
+      "docs/source/planning_v2.0/06_CONTROL_STATE_SCHEMAS.md",
+      "docs/source/planning_v2.0/07_DEBUG_TEST_AND_ACCEPTANCE.md",
+      "docs/source/planning_v2.0/08_IMPLEMENTATION_WAVES.md",
+      "docs/source/planning_v2.0/09_REVIEW_REPORT.md",
+      "docs/source/planning_v2.0/10_API_AND_COMMAND_ADAPTER_CATALOG.md",
+      "docs/source/planning_v2.0/11_AGENT_BOOTSTRAP_PROMPTS.md",
+      "docs/source/planning_v2.0/PROJECT_LAYOUT.md",
+      "docs/source/planning_v2.0/README.md",
+      "docs/source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md",
+      "docs/source/planning_v2.0/call_edges.csv",
+      "docs/source/planning_v2.0/function_catalog.csv",
+      "docs/source/planning_v2.0/module_edges.csv",
+      "docs/source/planning_v2.0/tools/audit_spec.py",
+      "docs/source/planning_v2.0/worker_packages.yaml",
+      "docs/user/SUPERVISOR_REMINDER.md",
+      "docs/user/USER_DIALOGUE.md",
+      "internal/contracts/bundle/bundle.go",
+      "internal/contracts/errors/doc.go",
+      "internal/contracts/errors/errors.go",
+      "internal/contracts/result/doc.go",
+      "internal/contracts/result/result.go",
+      "internal/controller/app/controller.go",
+      "internal/controller/app/database.go",
+      "internal/controller/app/migrations.go",
+      "internal/controller/credentials/codec.go",
+      "internal/controller/credentials/create.go",
+      "internal/controller/credentials/delete.go",
+      "internal/controller/credentials/doc.go",
+      "internal/controller/credentials/list.go",
+      "internal/controller/credentials/nil_like.go",
+      "internal/controller/credentials/reader.go",
+      "internal/controller/credentials/resolve_auth.go",
+      "internal/controller/credentials/types.go",
+      "internal/controller/credentials/update.go",
+      "internal/controller/credentials/view.go",
+      "internal/controller/httpapi/common/decode.go",
+      "internal/controller/httpapi/common/doc.go",
+      "internal/controller/httpapi/common/error.go",
+      "internal/controller/httpapi/common/map.go",
+      "internal/controller/httpapi/common/request_id.go",
+      "internal/controller/httpapi/common/response.go",
+      "internal/controller/httpapi/credentials/handler.go",
+      "internal/controller/httpapi/nodes/handler.go",
+      "internal/controller/httpapi/router.go",
+      "internal/controller/nodes/create.go",
+      "internal/controller/nodes/types.go",
+      "internal/controller/sshtransport/dial.go",
+      "internal/controller/sshtransport/manager.go",
+      "internal/controller/store/core/health.go",
+      "internal/controller/store/core/migrate.go",
+      "internal/controller/store/core/transactor.go",
+      "internal/controller/store/credentials/delete.go",
+      "internal/controller/store/credentials/get.go",
+      "internal/controller/store/credentials/list.go",
+      "internal/controller/store/credentials/repository.go",
+      "internal/controller/store/credentials/update.go",
+      "internal/controller/store/nodes/delete.go",
+      "internal/controller/store/nodes/get.go",
+      "internal/controller/store/nodes/list.go",
+      "internal/controller/store/nodes/repository.go",
+      "internal/node/deploy/bundle_target.go",
+      "internal/node/deploy/inspect_bundle.go",
+      "internal/node/install/agent_install.go",
+      "internal/node/install/bootstrap.go",
+      "internal/node/install/directories.go",
+      "internal/node/install/doc.go",
+      "internal/node/install/environment.go",
+      "internal/node/install/errors.go",
+      "internal/node/install/fs.go",
+      "internal/node/install/layout.go",
+      "internal/node/install/runner.go",
+      "internal/node/install/templates.go",
+      "internal/node/install/types.go",
+      "internal/node/install/units.go",
+      "internal/node/install/upgrade.go",
+      "internal/node/state/core/meta.go",
+      "internal/node/state/core/migrate.go",
+      "internal/node/state/core/state.go",
+      "internal/node/xray/test_config.go",
+      "internal/xraymodel/ir/doc.go",
+      "internal/xraymodel/ir/errors.go",
+      "internal/xraymodel/ir/fingerprint.go",
+      "internal/xraymodel/ir/normalize.go",
+      "internal/xraymodel/ir/resolve.go",
+      "internal/xraymodel/ir/types.go",
+      "internal/xraymodel/ir/util.go",
+      "internal/xraymodel/ir/validate.go",
+      "internal/xraymodel/security/reality_short_id.go",
+      "internal/xraymodel/transport/transport.go",
+      "internal/xraymodel/transport/validation.go",
+      "migrations/controller/core/metadata.go",
+      "migrations/controller/credentials/migrations.go",
+      "migrations/controller/nodes/migrations.go",
+      "migrations/node/core/metadata.go",
+      "tools/install_xui_codex_skill.sh",
+      "web/public/favicon.svg"
+    ],
+    "i04_paths_without_g09_file_record": [
+      {
+        "exists_at_i04_declared_source_base": true,
+        "i04_file_last_touch": null,
+        "note": "path is in the I04 union and exists at the I04-declared source base, but is outside the G09 snapshot scope (the G09 B01 manifest is anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3)",
+        "path": "internal/controller/store/nodes/delete.go"
+      },
+      {
+        "exists_at_i04_declared_source_base": true,
+        "i04_file_last_touch": null,
+        "note": "path is in the I04 union and exists at the I04-declared source base, but is outside the G09 snapshot scope (the G09 B01 manifest is anchored at f6f51dc66ed19dd08b32d64231741a7752e895d3)",
+        "path": "internal/xraymodel/transport/validation.go"
+      }
+    ],
+    "i05_consumer_paths_never_an_i05_declared_input": [
+      "zcode_docs/artifacts/ZSB-A12/provenance.json",
+      "zcode_docs/artifacts/ZSB-B04/generated_vendor_binary_inventory.tsv",
+      "zcode_docs/artifacts/ZSB-B05/fixture_golden_testdata_manifest.tsv",
+      "zcode_docs/artifacts/ZSB-B07/file_last_touch_provenance.tsv",
+      "zcode_docs/artifacts/ZSB-B15/error_surface.json",
+      "zcode_docs/artifacts/ZSB-B16/log_calls.json",
+      "zcode_docs/artifacts/ZSB-B17/index.json",
+      "zcode_docs/artifacts/ZSB-B17/index.md",
+      "zcode_docs/artifacts/ZSB-B18/source_test_pairing.json",
+      "zcode_docs/artifacts/ZSB-B19/depgraph.json",
+      "zcode_docs/artifacts/ZSB-B19/depgraph.md",
+      "zcode_docs/artifacts/ZSB-B20/matrix.json",
+      "zcode_docs/artifacts/ZSB-B20/matrix.md",
+      "zcode_docs/artifacts/ZSB-C01/references.json",
+      "zcode_docs/artifacts/ZSB-C01/references.tsv",
+      "zcode_docs/artifacts/ZSB-C02/interface_satisfaction.json",
+      "zcode_docs/artifacts/ZSB-C03/consumers.json",
+      "zcode_docs/artifacts/ZSB-E01/callee_to_caller.json",
+      "zcode_docs/artifacts/ZSB-E01/caller_to_callee.json",
+      "zcode_docs/artifacts/ZSB-E01/summary.json",
+      "zcode_docs/artifacts/ZSB-E01/unresolved_dynamic.json",
+      "zcode_docs/artifacts/ZSB-E02/nodes.json",
+      "zcode_docs/artifacts/ZSB-E02/non_xui_type_references.json",
+      "zcode_docs/artifacts/ZSB-E02/referenced_to_type.json",
+      "zcode_docs/artifacts/ZSB-E02/summary.json",
+      "zcode_docs/artifacts/ZSB-E02/type_to_referenced.json",
+      "zcode_docs/artifacts/ZSB-E03/test_references.json",
+      "zcode_docs/artifacts/ZSB-E03/test_references.tsv",
+      "zcode_docs/artifacts/ZSB-E04/fields.tsv",
+      "zcode_docs/artifacts/ZSB-E04/structs.json",
+      "zcode_docs/artifacts/ZSB-E05/interfaces.json",
+      "zcode_docs/artifacts/ZSB-E05/interfaces.tsv",
+      "zcode_docs/artifacts/ZSB-E06/context-surface.json",
+      "zcode_docs/artifacts/ZSB-E06/context-surface.tsv",
+      "zcode_docs/artifacts/ZSB-E07/concurrency_index.json",
+      "zcode_docs/artifacts/ZSB-E08/time-index.json",
+      "zcode_docs/artifacts/ZSB-E08/time-index.tsv",
+      "zcode_docs/artifacts/ZSB-E09/calls.json",
+      "zcode_docs/artifacts/ZSB-E09/calls.tsv",
+      "zcode_docs/artifacts/ZSB-E10/ast_scan_reconciliation.json",
+      "zcode_docs/artifacts/ZSB-E10/json_codec_type_flow.json",
+      "zcode_docs/artifacts/ZSB-E10/json_codec_type_flow.tsv",
+      "zcode_docs/artifacts/ZSB-E11/test_topology.json",
+      "zcode_docs/artifacts/ZSB-E11/test_topology.tsv",
+      "zcode_docs/artifacts/ZSB-E12/type_graph.json",
+      "zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json",
+      "zcode_docs/artifacts/ZSB-E14/hook_calls.tsv",
+      "zcode_docs/artifacts/ZSB-E14/hook_inventory.json",
+      "zcode_docs/artifacts/ZSB-E15/routes.json",
+      "zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json",
+      "zcode_docs/artifacts/ZSB-E16/css-class-crossindex.md",
+      "zcode_docs/artifacts/ZSB-F01/freshness.json",
+      "zcode_docs/artifacts/ZSB-F01/registry.json",
+      "zcode_docs/artifacts/ZSB-F01/registry.tsv",
+      "zcode_docs/artifacts/ZSB-F02/functions.json",
+      "zcode_docs/artifacts/ZSB-F02/functions.tsv",
+      "zcode_docs/artifacts/ZSB-F02/summary.json",
+      "zcode_docs/artifacts/ZSB-F03/interfaces.json",
+      "zcode_docs/artifacts/ZSB-F03/summary.json",
+      "zcode_docs/artifacts/ZSB-F04/data.js",
+      "zcode_docs/artifacts/ZSB-F04/explorer.css",
+      "zcode_docs/artifacts/ZSB-F04/explorer.js",
+      "zcode_docs/artifacts/ZSB-F04/index.html",
+      "zcode_docs/artifacts/ZSB-F04/summary.json",
+      "zcode_docs/artifacts/ZSB-F05/constants.json",
+      "zcode_docs/artifacts/ZSB-F05/constants.tsv",
+      "zcode_docs/artifacts/ZSB-F05/summary.json",
+      "zcode_docs/artifacts/ZSB-F05/unresolved_dynamic.json",
+      "zcode_docs/artifacts/ZSB-F06/callables.json",
+      "zcode_docs/artifacts/ZSB-F06/callables.tsv",
+      "zcode_docs/artifacts/ZSB-F06/summary.json",
+      "zcode_docs/artifacts/ZSB-F07/by_type.tsv",
+      "zcode_docs/artifacts/ZSB-F07/composite_literals.json",
+      "zcode_docs/artifacts/ZSB-F07/summary.json",
+      "zcode_docs/artifacts/ZSB-F08/error_observations.json",
+      "zcode_docs/artifacts/ZSB-F08/error_observations.tsv",
+      "zcode_docs/artifacts/ZSB-F08/summary.json",
+      "zcode_docs/artifacts/ZSB-F09/summary.json",
+      "zcode_docs/artifacts/ZSB-F09/test_lifecycle.json",
+      "zcode_docs/artifacts/ZSB-F09/test_lifecycle.tsv",
+      "zcode_docs/artifacts/ZSB-F10/call_graph.json",
+      "zcode_docs/artifacts/ZSB-F10/summary.json",
+      "zcode_docs/artifacts/ZSB-F11/async_surface.json",
+      "zcode_docs/artifacts/ZSB-F11/summary.json",
+      "zcode_docs/artifacts/ZSB-F12/props_index.json",
+      "zcode_docs/artifacts/ZSB-F12/summary.json",
+      "zcode_docs/artifacts/ZSB-F13/callables.json",
+      "zcode_docs/artifacts/ZSB-F13/summary.json",
+      "zcode_docs/artifacts/ZSB-F14/summary.json",
+      "zcode_docs/artifacts/ZSB-F14/types.json",
+      "zcode_docs/artifacts/ZSB-G01/declarations.json",
+      "zcode_docs/artifacts/ZSB-G01/summary.json",
+      "zcode_docs/artifacts/ZSB-G02/constants.json",
+      "zcode_docs/artifacts/ZSB-G02/summary.json",
+      "zcode_docs/artifacts/ZSB-G02/unmatched.json",
+      "zcode_docs/artifacts/ZSB-G03/interfaces.json",
+      "zcode_docs/artifacts/ZSB-G03/mismatches.json",
+      "zcode_docs/artifacts/ZSB-G03/summary.json",
+      "zcode_docs/artifacts/ZSB-G03/test_only.json",
+      "zcode_docs/artifacts/ZSB-G04/helpers.json",
+      "zcode_docs/artifacts/ZSB-G04/summary.json",
+      "zcode_docs/artifacts/ZSB-G04/tests.json",
+      "zcode_docs/artifacts/ZSB-G04/unmatched.json",
+      "zcode_docs/artifacts/ZSB-G05/callable_facets.json",
+      "zcode_docs/artifacts/ZSB-G05/non_callable_sites.json",
+      "zcode_docs/artifacts/ZSB-G05/summary.json",
+      "zcode_docs/artifacts/ZSB-G05/unmatched.json",
+      "zcode_docs/artifacts/ZSB-G06/accepted_delta.json",
+      "zcode_docs/artifacts/ZSB-G06/lineage.json",
+      "zcode_docs/artifacts/ZSB-G06/reverse_consumers.json",
+      "zcode_docs/artifacts/ZSB-G06/summary.json",
+      "zcode_docs/artifacts/ZSB-G07/summary.json",
+      "zcode_docs/artifacts/ZSB-G07/web-navigation-bundle.json",
+      "zcode_docs/artifacts/ZSB-G07/web-navigation-bundle.tsv",
+      "zcode_docs/artifacts/ZSB-G08/docs_navigation.json",
+      "zcode_docs/artifacts/ZSB-G08/summary.json",
+      "zcode_docs/artifacts/ZSB-G08/unresolved.json",
+      "zcode_docs/artifacts/ZSB-G09/commits.json",
+      "zcode_docs/artifacts/ZSB-G09/files.json",
+      "zcode_docs/artifacts/ZSB-G09/summary.json",
+      "zcode_docs/artifacts/ZSB-G09/unmatched.json",
+      "zcode_docs/artifacts/ZSB-G10/commands.json",
+      "zcode_docs/artifacts/ZSB-G10/scripts.json",
+      "zcode_docs/artifacts/ZSB-G10/summary.json",
+      "zcode_docs/artifacts/ZSB-G10/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H01/callable_signatures.json",
+      "zcode_docs/artifacts/ZSB-H01/summary.json",
+      "zcode_docs/artifacts/ZSB-H01/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H02/construction_sites.json",
+      "zcode_docs/artifacts/ZSB-H02/summary.json",
+      "zcode_docs/artifacts/ZSB-H02/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H03/error_sites.json",
+      "zcode_docs/artifacts/ZSB-H03/summary.json",
+      "zcode_docs/artifacts/ZSB-H03/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H04/constant_uses.json",
+      "zcode_docs/artifacts/ZSB-H04/summary.json",
+      "zcode_docs/artifacts/ZSB-H04/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H05/interfaces.json",
+      "zcode_docs/artifacts/ZSB-H05/methods.json",
+      "zcode_docs/artifacts/ZSB-H05/summary.json",
+      "zcode_docs/artifacts/ZSB-H05/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H06/helpers.json",
+      "zcode_docs/artifacts/ZSB-H06/summary.json",
+      "zcode_docs/artifacts/ZSB-H06/tests.json",
+      "zcode_docs/artifacts/ZSB-H06/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H07/summary.json",
+      "zcode_docs/artifacts/ZSB-H07/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H07/web_calls.json",
+      "zcode_docs/artifacts/ZSB-H08/summary.json",
+      "zcode_docs/artifacts/ZSB-H08/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H08/web_async.json",
+      "zcode_docs/artifacts/ZSB-H09/summary.json",
+      "zcode_docs/artifacts/ZSB-H09/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H09/web_props.json",
+      "zcode_docs/artifacts/ZSB-H10/commits.json",
+      "zcode_docs/artifacts/ZSB-H10/declarations_provenance.json",
+      "zcode_docs/artifacts/ZSB-H10/summary.json",
+      "zcode_docs/artifacts/ZSB-H10/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H11/commands_provenance.json",
+      "zcode_docs/artifacts/ZSB-H11/summary.json",
+      "zcode_docs/artifacts/ZSB-H11/unmatched.json",
+      "zcode_docs/artifacts/ZSB-H12/accepted_lineage_refresh.json",
+      "zcode_docs/artifacts/ZSB-H12/reverse_consumers.json",
+      "zcode_docs/artifacts/ZSB-H12/summary.json",
+      "zcode_docs/artifacts/ZSB-R01/site/app.js",
+      "zcode_docs/artifacts/ZSB-R01/site/data.js",
+      "zcode_docs/artifacts/ZSB-R01/site/index.html",
+      "zcode_docs/artifacts/ZSB-R01/site/style.css",
+      "zcode_docs/receipts/README.md",
+      "zcode_docs/receipts/ZSB-A00.md",
+      "zcode_docs/receipts/ZSB-A01.md",
+      "zcode_docs/receipts/ZSB-A02.md",
+      "zcode_docs/receipts/ZSB-A03.md",
+      "zcode_docs/receipts/ZSB-A04.md",
+      "zcode_docs/receipts/ZSB-A05.md",
+      "zcode_docs/receipts/ZSB-A06.md",
+      "zcode_docs/receipts/ZSB-A07.md",
+      "zcode_docs/receipts/ZSB-A08.md",
+      "zcode_docs/receipts/ZSB-A09.md",
+      "zcode_docs/receipts/ZSB-A10.md",
+      "zcode_docs/receipts/ZSB-A11.md",
+      "zcode_docs/receipts/ZSB-A12.md",
+      "zcode_docs/receipts/ZSB-B01.md",
+      "zcode_docs/receipts/ZSB-B02.md",
+      "zcode_docs/receipts/ZSB-B03.md",
+      "zcode_docs/receipts/ZSB-B04.md",
+      "zcode_docs/receipts/ZSB-B05.md",
+      "zcode_docs/receipts/ZSB-B06.md",
+      "zcode_docs/receipts/ZSB-B07.md",
+      "zcode_docs/receipts/ZSB-B08.md",
+      "zcode_docs/receipts/ZSB-B09.md",
+      "zcode_docs/receipts/ZSB-B10.md",
+      "zcode_docs/receipts/ZSB-B11.md",
+      "zcode_docs/receipts/ZSB-B12.md",
+      "zcode_docs/receipts/ZSB-B13.md",
+      "zcode_docs/receipts/ZSB-B14.md",
+      "zcode_docs/receipts/ZSB-B15.md",
+      "zcode_docs/receipts/ZSB-B16.md",
+      "zcode_docs/receipts/ZSB-B17.md",
+      "zcode_docs/receipts/ZSB-B18.md",
+      "zcode_docs/receipts/ZSB-B19.md",
+      "zcode_docs/receipts/ZSB-B20.md",
+      "zcode_docs/receipts/ZSB-B21.md",
+      "zcode_docs/receipts/ZSB-B22.md",
+      "zcode_docs/receipts/ZSB-B23.md",
+      "zcode_docs/receipts/ZSB-B24.md",
+      "zcode_docs/receipts/ZSB-B25.md",
+      "zcode_docs/receipts/ZSB-B26.md",
+      "zcode_docs/receipts/ZSB-B27.md",
+      "zcode_docs/receipts/ZSB-B28.md",
+      "zcode_docs/receipts/ZSB-B29.md",
+      "zcode_docs/receipts/ZSB-B30.md",
+      "zcode_docs/receipts/ZSB-B31.md",
+      "zcode_docs/receipts/ZSB-B32.md",
+      "zcode_docs/receipts/ZSB-B33.md",
+      "zcode_docs/receipts/ZSB-B34.md",
+      "zcode_docs/receipts/ZSB-B35.md",
+      "zcode_docs/receipts/ZSB-B36.md",
+      "zcode_docs/receipts/ZSB-C01.md",
+      "zcode_docs/receipts/ZSB-C02.md",
+      "zcode_docs/receipts/ZSB-C03.md",
+      "zcode_docs/receipts/ZSB-E01.md",
+      "zcode_docs/receipts/ZSB-E02.md",
+      "zcode_docs/receipts/ZSB-E03.md",
+      "zcode_docs/receipts/ZSB-E04.md",
+      "zcode_docs/receipts/ZSB-E05.md",
+      "zcode_docs/receipts/ZSB-E06.md",
+      "zcode_docs/receipts/ZSB-E07.md",
+      "zcode_docs/receipts/ZSB-E08.md",
+      "zcode_docs/receipts/ZSB-E09.md",
+      "zcode_docs/receipts/ZSB-E10.md",
+      "zcode_docs/receipts/ZSB-E11.md",
+      "zcode_docs/receipts/ZSB-E12.md",
+      "zcode_docs/receipts/ZSB-E13.md",
+      "zcode_docs/receipts/ZSB-E14.md",
+      "zcode_docs/receipts/ZSB-E15.md",
+      "zcode_docs/receipts/ZSB-E16.md",
+      "zcode_docs/receipts/ZSB-F01.md",
+      "zcode_docs/receipts/ZSB-F02.md",
+      "zcode_docs/receipts/ZSB-F03.md",
+      "zcode_docs/receipts/ZSB-F04.md",
+      "zcode_docs/receipts/ZSB-F05.md",
+      "zcode_docs/receipts/ZSB-F06.md",
+      "zcode_docs/receipts/ZSB-F07.md",
+      "zcode_docs/receipts/ZSB-F08.md",
+      "zcode_docs/receipts/ZSB-F09.md",
+      "zcode_docs/receipts/ZSB-F10.md",
+      "zcode_docs/receipts/ZSB-F11.md",
+      "zcode_docs/receipts/ZSB-F12.md",
+      "zcode_docs/receipts/ZSB-F13.md",
+      "zcode_docs/receipts/ZSB-F14.md",
+      "zcode_docs/receipts/ZSB-G01.md",
+      "zcode_docs/receipts/ZSB-G02.md",
+      "zcode_docs/receipts/ZSB-G03.md",
+      "zcode_docs/receipts/ZSB-G04.md",
+      "zcode_docs/receipts/ZSB-G05.md",
+      "zcode_docs/receipts/ZSB-G06.md",
+      "zcode_docs/receipts/ZSB-G07.md",
+      "zcode_docs/receipts/ZSB-G08.md",
+      "zcode_docs/receipts/ZSB-G09.md",
+      "zcode_docs/receipts/ZSB-G10.md",
+      "zcode_docs/receipts/ZSB-H01.md",
+      "zcode_docs/receipts/ZSB-H02.md",
+      "zcode_docs/receipts/ZSB-H03.md",
+      "zcode_docs/receipts/ZSB-H04.md",
+      "zcode_docs/receipts/ZSB-H05.md",
+      "zcode_docs/receipts/ZSB-H06.md",
+      "zcode_docs/receipts/ZSB-H07.md",
+      "zcode_docs/receipts/ZSB-H08.md",
+      "zcode_docs/receipts/ZSB-H09.md",
+      "zcode_docs/receipts/ZSB-H10.md",
+      "zcode_docs/receipts/ZSB-H11.md",
+      "zcode_docs/receipts/ZSB-H12.md",
+      "zcode_docs/receipts/ZSB-R01.md",
+      "zcode_docs/receipts/ZSB-R05.md"
+    ],
+    "i05_input_paths_without_g09_file_record": [
+      {
+        "namespace": "product",
+        "path": "internal/controller/store/nodes/delete_test.go"
+      },
+      {
+        "namespace": "product",
+        "path": "internal/xraymodel/transport/validation_test.go"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A01/function_inventory.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A01/function_inventory.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A01/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A02/callee_to_caller.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A02/caller_to_callee.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A02/cross_pm_edges.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A02/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A02/unique_pairs.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A03/module_to_pm.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A03/path_overlaps.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A03/path_to_pm.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A03/pm_to_modules.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A03/pm_to_owned_paths.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A03/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A04/edge_delta.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A04/function_delta.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A04/module_delta.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A04/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A05/run_report.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A06/ambiguous.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A06/links.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A06/links.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A06/missing.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A06/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A07/reverse_index.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A07/reverse_index.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A07/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A07/unknown_tokens.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A08/remote_snapshot.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A08/remote_snapshot.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A09/license_evidence.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A10/go_direct_deps.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A10/license_evidence/manifest.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/go/golang.org_x_crypto@v0.53.0/LICENSE"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/go/modernc.org_sqlite@v1.54.0/LICENSE"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/web/react-dom@18.3.1/LICENSE"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/web/react-router-dom@6.30.4/LICENSE.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/web/react@18.3.1/LICENSE"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A10/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A10/web_direct_deps.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A11/checkout_readiness.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-A11/clone_commands.sh"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B01/tracked-tree-manifest.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B02/binary-excluded.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B02/extension-summary.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B02/text-metrics.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B03/executable-files.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B03/shebang-files.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B06/binary_excluded.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B06/occurrences.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B06/reverse_index.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B06/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B06/verification.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B08/commit_pr_map.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B08/pr_to_commits.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B08/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B08/verification.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B09/package_inventory.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B09/package_inventory.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B09/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B10/import_graph.csv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B10/import_graph.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B10/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B11/exported_declarations.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B11/exported_declarations.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B11/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B12/run_report.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B12/test_inventory.csv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B13/build_constraints.csv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B13/run_report.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B14/directives.csv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B14/run_report.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B21/module_inventory.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B21/module_inventory.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B22/import_graph.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B22/import_graph.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B23/exports.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B23/exports.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B24/files.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B24/files.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B24/suites.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B24/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B24/tests.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B24/tests.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B25/bin_index.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B25/scripts.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B25/scripts.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B25/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B26/edges.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B26/edges.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B26/nodes.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B26/nodes.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B26/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B27/at_rules.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B27/custom_properties.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B27/custom_properties.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B27/keyframes.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B27/selectors.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B27/selectors.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B27/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B28/assets.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B28/assets.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B28/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B29/duplicates.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B29/headings.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B29/headings.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B29/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B30/domains.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B30/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B30/urls.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B30/urls.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B31/fenced.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B31/fenced.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B31/inline.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B31/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B32/failures.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B32/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B32/tables.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B32/tables.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B33/refs.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B33/refs.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B33/reverse_index.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B33/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B34/by_function.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B34/manifest.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B34/manifest.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B34/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B35/assets.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B35/images.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B35/images.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B35/missing.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B35/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B36/manifest.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B36/manifest.tsv"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-B36/summary.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/README.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/determinism.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run1.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run1.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run1.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run2.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run2.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run2.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run1.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run1.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run1.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run2.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run2.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run2.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run1.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run1.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run1.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run2.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run2.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run2.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run1.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run1.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run1.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run2.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run2.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run2.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run1.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run1.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run1.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run2.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run2.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run2.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run1.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run1.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run1.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run2.meta.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run2.stderr"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run2.stdout"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/manifest.json"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/artifacts/ZSB-R05/xnode/run_snapshots.sh"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A01/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A02/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A03/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A04/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A05/.gitignore"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A05/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A05/checksum_runner.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A06/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A06/fixtures/cases.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A07/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A08/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A09/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A10/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-A11/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B01/generate.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B02/generate.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B03/generate.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B06/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B06/fixtures/cases.txt"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B08/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B09/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B10/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B11/build.go"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B11/go.mod"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B12/README.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B12/go.mod"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B12/main.go"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B13/README.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B13/go.mod"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B13/main.go"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B14/README.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B14/go.mod"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B14/main.go"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B21/generate.mjs"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B22/generate.mjs"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B23/generate.mjs"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B24/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B24/fixtures/sample.test.ts"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B25/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B26/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B27/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B28/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B29/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B29/fixtures/cases.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B30/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B30/fixtures/cases.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B31/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B31/fixtures/cases.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B32/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B32/fixtures/cases.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B33/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B33/fixtures/cases.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B34/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B34/fixtures/cases.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B35/build.py"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B35/fixtures/cases.md"
+      },
+      {
+        "namespace": "mailbox",
+        "path": "zcode_docs/tools/ZSB-B36/build.py"
+      }
+    ],
+    "i05_input_paths_without_i04_dossier": [
+      "cmd/xnode/cli_test.go",
+      "internal/contracts/bundle/bundle_test.go",
+      "internal/contracts/errors/errors_test.go",
+      "internal/contracts/result/example_test.go",
+      "internal/controller/app/controller_test.go",
+      "internal/controller/app/database_test.go",
+      "internal/controller/app/migrations_test.go",
+      "internal/controller/credentials/codec_test.go",
+      "internal/controller/credentials/create_test.go",
+      "internal/controller/credentials/delete_test.go",
+      "internal/controller/credentials/get_test.go",
+      "internal/controller/credentials/list_test.go",
+      "internal/controller/credentials/resolve_auth_test.go",
+      "internal/controller/credentials/types_test.go",
+      "internal/controller/credentials/update_test.go",
+      "internal/controller/credentials/view_test.go",
+      "internal/controller/httpapi/credentials/handler_test.go",
+      "internal/controller/httpapi/nodes/handler_integration_test.go",
+      "internal/controller/httpapi/nodes/handler_test.go",
+      "internal/controller/httpapi/router_test.go",
+      "internal/controller/nodes/create_integration_test.go",
+      "internal/controller/nodes/create_test.go",
+      "internal/controller/sshtransport/dial_external_test.go",
+      "internal/controller/sshtransport/dial_test.go",
+      "internal/controller/sshtransport/manager_test.go",
+      "internal/controller/store/core/health_test.go",
+      "internal/controller/store/core/migrate_test.go",
+      "internal/controller/store/core/transactor_test.go",
+      "internal/controller/store/credentials/delete_test.go",
+      "internal/controller/store/credentials/get_test.go",
+      "internal/controller/store/credentials/list_driver_test.go",
+      "internal/controller/store/credentials/list_test.go",
+      "internal/controller/store/credentials/repository_test.go",
+      "internal/controller/store/credentials/update_test.go",
+      "internal/controller/store/nodes/delete_test.go",
+      "internal/controller/store/nodes/get_test.go",
+      "internal/controller/store/nodes/list_driver_test.go",
+      "internal/controller/store/nodes/list_test.go",
+      "internal/controller/store/nodes/repository_test.go",
+      "internal/node/deploy/bundle_target_test.go",
+      "internal/node/deploy/inspect_bundle_test.go",
+      "internal/node/install/agent_install_test.go",
+      "internal/node/install/bootstrap_test.go",
+      "internal/node/install/directories_test.go",
+      "internal/node/install/environment_test.go",
+      "internal/node/install/units_test.go",
+      "internal/node/install/upgrade_test.go",
+      "internal/node/state/core/meta_test.go",
+      "internal/node/state/core/migrate_test.go",
+      "internal/node/state/core/state_test.go",
+      "internal/node/xray/test_config_test.go",
+      "internal/xraymodel/ir/fingerprint_test.go",
+      "internal/xraymodel/ir/golden_test.go",
+      "internal/xraymodel/ir/normalize_test.go",
+      "internal/xraymodel/ir/resolve_test.go",
+      "internal/xraymodel/ir/validate_test.go",
+      "internal/xraymodel/security/reality_short_id_test.go",
+      "internal/xraymodel/transport/transport_external_test.go",
+      "internal/xraymodel/transport/transport_test.go",
+      "internal/xraymodel/transport/validation_test.go",
+      "migrations/controller/credentials/migrations_test.go",
+      "migrations/controller/nodes/migrations_test.go",
+      "web/package-lock.json",
+      "web/package.json",
+      "web/src/App.tsx",
+      "web/src/AppShell.tsx",
+      "web/src/api/ApiClient.ts",
+      "web/src/api/context.tsx",
+      "web/src/api/errors.ts",
+      "web/src/api/index.ts",
+      "web/src/api/mockApiClient.ts",
+      "web/src/api/mockData.ts",
+      "web/src/api/types.ts",
+      "web/src/components/Common.tsx",
+      "web/src/components/Errors.tsx",
+      "web/src/components/Logs.tsx",
+      "web/src/components/TaskCard.tsx",
+      "web/src/components/TaskPhases.tsx",
+      "web/src/components/index.ts",
+      "web/src/hooks/useApiData.ts",
+      "web/src/hooks/useAsync.ts",
+      "web/src/hooks/useWatchTask.ts",
+      "web/src/main.tsx",
+      "web/src/pages/DashboardPage.tsx",
+      "web/src/pages/NodesPage.tsx",
+      "web/src/pages/NotFoundPage.tsx",
+      "web/src/pages/PlaceholderPage.tsx",
+      "web/src/pages/XrayPage.tsx",
+      "web/src/pages/index.ts",
+      "web/src/styles.css",
+      "web/tsconfig.app.json",
+      "web/tsconfig.json",
+      "web/tsconfig.node.json",
+      "zcode_docs/artifacts/ZSB-A01/function_inventory.json",
+      "zcode_docs/artifacts/ZSB-A01/function_inventory.tsv",
+      "zcode_docs/artifacts/ZSB-A01/summary.json",
+      "zcode_docs/artifacts/ZSB-A02/callee_to_caller.json",
+      "zcode_docs/artifacts/ZSB-A02/caller_to_callee.json",
+      "zcode_docs/artifacts/ZSB-A02/cross_pm_edges.json",
+      "zcode_docs/artifacts/ZSB-A02/summary.json",
+      "zcode_docs/artifacts/ZSB-A02/unique_pairs.tsv",
+      "zcode_docs/artifacts/ZSB-A03/module_to_pm.json",
+      "zcode_docs/artifacts/ZSB-A03/path_overlaps.json",
+      "zcode_docs/artifacts/ZSB-A03/path_to_pm.json",
+      "zcode_docs/artifacts/ZSB-A03/pm_to_modules.json",
+      "zcode_docs/artifacts/ZSB-A03/pm_to_owned_paths.json",
+      "zcode_docs/artifacts/ZSB-A03/summary.json",
+      "zcode_docs/artifacts/ZSB-A04/edge_delta.json",
+      "zcode_docs/artifacts/ZSB-A04/function_delta.json",
+      "zcode_docs/artifacts/ZSB-A04/module_delta.json",
+      "zcode_docs/artifacts/ZSB-A04/summary.json",
+      "zcode_docs/artifacts/ZSB-A05/run_report.json",
+      "zcode_docs/artifacts/ZSB-A06/ambiguous.json",
+      "zcode_docs/artifacts/ZSB-A06/links.json",
+      "zcode_docs/artifacts/ZSB-A06/links.tsv",
+      "zcode_docs/artifacts/ZSB-A06/missing.json",
+      "zcode_docs/artifacts/ZSB-A06/summary.json",
+      "zcode_docs/artifacts/ZSB-A07/reverse_index.json",
+      "zcode_docs/artifacts/ZSB-A07/reverse_index.tsv",
+      "zcode_docs/artifacts/ZSB-A07/summary.json",
+      "zcode_docs/artifacts/ZSB-A07/unknown_tokens.json",
+      "zcode_docs/artifacts/ZSB-A08/remote_snapshot.json",
+      "zcode_docs/artifacts/ZSB-A08/remote_snapshot.tsv",
+      "zcode_docs/artifacts/ZSB-A09/license_evidence.json",
+      "zcode_docs/artifacts/ZSB-A10/go_direct_deps.json",
+      "zcode_docs/artifacts/ZSB-A10/license_evidence/manifest.json",
+      "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/go/golang.org_x_crypto@v0.53.0/LICENSE",
+      "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/go/modernc.org_sqlite@v1.54.0/LICENSE",
+      "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/web/react-dom@18.3.1/LICENSE",
+      "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/web/react-router-dom@6.30.4/LICENSE.md",
+      "zcode_docs/artifacts/ZSB-A10/license_evidence/raw/web/react@18.3.1/LICENSE",
+      "zcode_docs/artifacts/ZSB-A10/summary.json",
+      "zcode_docs/artifacts/ZSB-A10/web_direct_deps.json",
+      "zcode_docs/artifacts/ZSB-A11/checkout_readiness.json",
+      "zcode_docs/artifacts/ZSB-A11/clone_commands.sh",
+      "zcode_docs/artifacts/ZSB-B01/tracked-tree-manifest.tsv",
+      "zcode_docs/artifacts/ZSB-B02/binary-excluded.tsv",
+      "zcode_docs/artifacts/ZSB-B02/extension-summary.tsv",
+      "zcode_docs/artifacts/ZSB-B02/text-metrics.tsv",
+      "zcode_docs/artifacts/ZSB-B03/executable-files.tsv",
+      "zcode_docs/artifacts/ZSB-B03/shebang-files.tsv",
+      "zcode_docs/artifacts/ZSB-B06/binary_excluded.json",
+      "zcode_docs/artifacts/ZSB-B06/occurrences.tsv",
+      "zcode_docs/artifacts/ZSB-B06/reverse_index.json",
+      "zcode_docs/artifacts/ZSB-B06/summary.json",
+      "zcode_docs/artifacts/ZSB-B06/verification.json",
+      "zcode_docs/artifacts/ZSB-B08/commit_pr_map.json",
+      "zcode_docs/artifacts/ZSB-B08/commit_pr_map.tsv",
+      "zcode_docs/artifacts/ZSB-B08/pr_to_commits.json",
+      "zcode_docs/artifacts/ZSB-B08/summary.json",
+      "zcode_docs/artifacts/ZSB-B08/verification.json",
+      "zcode_docs/artifacts/ZSB-B09/package_inventory.json",
+      "zcode_docs/artifacts/ZSB-B09/package_inventory.tsv",
+      "zcode_docs/artifacts/ZSB-B09/summary.json",
+      "zcode_docs/artifacts/ZSB-B10/import_graph.csv",
+      "zcode_docs/artifacts/ZSB-B10/import_graph.json",
+      "zcode_docs/artifacts/ZSB-B10/summary.json",
+      "zcode_docs/artifacts/ZSB-B11/exported_declarations.json",
+      "zcode_docs/artifacts/ZSB-B11/exported_declarations.tsv",
+      "zcode_docs/artifacts/ZSB-B11/summary.json",
+      "zcode_docs/artifacts/ZSB-B12/run_report.json",
+      "zcode_docs/artifacts/ZSB-B12/test_inventory.csv",
+      "zcode_docs/artifacts/ZSB-B13/build_constraints.csv",
+      "zcode_docs/artifacts/ZSB-B13/run_report.json",
+      "zcode_docs/artifacts/ZSB-B14/directives.csv",
+      "zcode_docs/artifacts/ZSB-B14/run_report.json",
+      "zcode_docs/artifacts/ZSB-B21/module_inventory.json",
+      "zcode_docs/artifacts/ZSB-B21/module_inventory.md",
+      "zcode_docs/artifacts/ZSB-B22/import_graph.json",
+      "zcode_docs/artifacts/ZSB-B22/import_graph.md",
+      "zcode_docs/artifacts/ZSB-B23/exports.json",
+      "zcode_docs/artifacts/ZSB-B23/exports.md",
+      "zcode_docs/artifacts/ZSB-B24/files.json",
+      "zcode_docs/artifacts/ZSB-B24/files.tsv",
+      "zcode_docs/artifacts/ZSB-B24/suites.json",
+      "zcode_docs/artifacts/ZSB-B24/summary.json",
+      "zcode_docs/artifacts/ZSB-B24/tests.json",
+      "zcode_docs/artifacts/ZSB-B24/tests.tsv",
+      "zcode_docs/artifacts/ZSB-B25/bin_index.json",
+      "zcode_docs/artifacts/ZSB-B25/scripts.json",
+      "zcode_docs/artifacts/ZSB-B25/scripts.tsv",
+      "zcode_docs/artifacts/ZSB-B25/summary.json",
+      "zcode_docs/artifacts/ZSB-B26/edges.json",
+      "zcode_docs/artifacts/ZSB-B26/edges.tsv",
+      "zcode_docs/artifacts/ZSB-B26/nodes.json",
+      "zcode_docs/artifacts/ZSB-B26/nodes.tsv",
+      "zcode_docs/artifacts/ZSB-B26/summary.json",
+      "zcode_docs/artifacts/ZSB-B27/at_rules.json",
+      "zcode_docs/artifacts/ZSB-B27/custom_properties.json",
+      "zcode_docs/artifacts/ZSB-B27/custom_properties.tsv",
+      "zcode_docs/artifacts/ZSB-B27/keyframes.json",
+      "zcode_docs/artifacts/ZSB-B27/selectors.json",
+      "zcode_docs/artifacts/ZSB-B27/selectors.tsv",
+      "zcode_docs/artifacts/ZSB-B27/summary.json",
+      "zcode_docs/artifacts/ZSB-B28/assets.json",
+      "zcode_docs/artifacts/ZSB-B28/assets.tsv",
+      "zcode_docs/artifacts/ZSB-B28/summary.json",
+      "zcode_docs/artifacts/ZSB-B29/duplicates.json",
+      "zcode_docs/artifacts/ZSB-B29/headings.json",
+      "zcode_docs/artifacts/ZSB-B29/headings.tsv",
+      "zcode_docs/artifacts/ZSB-B29/summary.json",
+      "zcode_docs/artifacts/ZSB-B30/domains.json",
+      "zcode_docs/artifacts/ZSB-B30/summary.json",
+      "zcode_docs/artifacts/ZSB-B30/urls.json",
+      "zcode_docs/artifacts/ZSB-B30/urls.tsv",
+      "zcode_docs/artifacts/ZSB-B31/fenced.json",
+      "zcode_docs/artifacts/ZSB-B31/fenced.tsv",
+      "zcode_docs/artifacts/ZSB-B31/inline.json",
+      "zcode_docs/artifacts/ZSB-B31/summary.json",
+      "zcode_docs/artifacts/ZSB-B32/failures.json",
+      "zcode_docs/artifacts/ZSB-B32/summary.json",
+      "zcode_docs/artifacts/ZSB-B32/tables.json",
+      "zcode_docs/artifacts/ZSB-B32/tables.tsv",
+      "zcode_docs/artifacts/ZSB-B33/refs.json",
+      "zcode_docs/artifacts/ZSB-B33/refs.tsv",
+      "zcode_docs/artifacts/ZSB-B33/reverse_index.json",
+      "zcode_docs/artifacts/ZSB-B33/summary.json",
+      "zcode_docs/artifacts/ZSB-B34/by_function.json",
+      "zcode_docs/artifacts/ZSB-B34/manifest.json",
+      "zcode_docs/artifacts/ZSB-B34/manifest.tsv",
+      "zcode_docs/artifacts/ZSB-B34/summary.json",
+      "zcode_docs/artifacts/ZSB-B35/assets.json",
+      "zcode_docs/artifacts/ZSB-B35/images.json",
+      "zcode_docs/artifacts/ZSB-B35/images.tsv",
+      "zcode_docs/artifacts/ZSB-B35/missing.json",
+      "zcode_docs/artifacts/ZSB-B35/summary.json",
+      "zcode_docs/artifacts/ZSB-B36/manifest.json",
+      "zcode_docs/artifacts/ZSB-B36/manifest.tsv",
+      "zcode_docs/artifacts/ZSB-B36/summary.json",
+      "zcode_docs/artifacts/ZSB-R05/xnode/README.md",
+      "zcode_docs/artifacts/ZSB-R05/xnode/determinism.md",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run1.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run1.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run1.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run2.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run2.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/help/run2.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run1.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run1.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run1.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run2.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run2.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-help/run2.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run1.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run1.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run1.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run2.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run2.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/long-version/run2.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run1.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run1.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run1.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run2.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run2.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-h/run2.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run1.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run1.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run1.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run2.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run2.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/short-v/run2.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run1.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run1.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run1.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run2.meta.txt",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run2.stderr",
+      "zcode_docs/artifacts/ZSB-R05/xnode/invocations/version/run2.stdout",
+      "zcode_docs/artifacts/ZSB-R05/xnode/manifest.json",
+      "zcode_docs/artifacts/ZSB-R05/xnode/run_snapshots.sh",
+      "zcode_docs/tools/ZSB-A01/build.py",
+      "zcode_docs/tools/ZSB-A02/build.py",
+      "zcode_docs/tools/ZSB-A03/build.py",
+      "zcode_docs/tools/ZSB-A04/build.py",
+      "zcode_docs/tools/ZSB-A05/.gitignore",
+      "zcode_docs/tools/ZSB-A05/build.py",
+      "zcode_docs/tools/ZSB-A05/checksum_runner.py",
+      "zcode_docs/tools/ZSB-A06/build.py",
+      "zcode_docs/tools/ZSB-A06/fixtures/cases.md",
+      "zcode_docs/tools/ZSB-A07/build.py",
+      "zcode_docs/tools/ZSB-A08/build.py",
+      "zcode_docs/tools/ZSB-A09/build.py",
+      "zcode_docs/tools/ZSB-A10/build.py",
+      "zcode_docs/tools/ZSB-A11/build.py",
+      "zcode_docs/tools/ZSB-B01/generate.py",
+      "zcode_docs/tools/ZSB-B02/generate.py",
+      "zcode_docs/tools/ZSB-B03/generate.py",
+      "zcode_docs/tools/ZSB-B06/build.py",
+      "zcode_docs/tools/ZSB-B06/fixtures/cases.txt",
+      "zcode_docs/tools/ZSB-B08/build.py",
+      "zcode_docs/tools/ZSB-B09/build.py",
+      "zcode_docs/tools/ZSB-B10/build.py",
+      "zcode_docs/tools/ZSB-B11/build.go",
+      "zcode_docs/tools/ZSB-B11/go.mod",
+      "zcode_docs/tools/ZSB-B12/README.md",
+      "zcode_docs/tools/ZSB-B12/go.mod",
+      "zcode_docs/tools/ZSB-B12/main.go",
+      "zcode_docs/tools/ZSB-B13/README.md",
+      "zcode_docs/tools/ZSB-B13/go.mod",
+      "zcode_docs/tools/ZSB-B13/main.go",
+      "zcode_docs/tools/ZSB-B14/README.md",
+      "zcode_docs/tools/ZSB-B14/go.mod",
+      "zcode_docs/tools/ZSB-B14/main.go",
+      "zcode_docs/tools/ZSB-B21/generate.mjs",
+      "zcode_docs/tools/ZSB-B22/generate.mjs",
+      "zcode_docs/tools/ZSB-B23/generate.mjs",
+      "zcode_docs/tools/ZSB-B24/build.py",
+      "zcode_docs/tools/ZSB-B24/fixtures/sample.test.ts",
+      "zcode_docs/tools/ZSB-B25/build.py",
+      "zcode_docs/tools/ZSB-B26/build.py",
+      "zcode_docs/tools/ZSB-B27/build.py",
+      "zcode_docs/tools/ZSB-B28/build.py",
+      "zcode_docs/tools/ZSB-B29/build.py",
+      "zcode_docs/tools/ZSB-B29/fixtures/cases.md",
+      "zcode_docs/tools/ZSB-B30/build.py",
+      "zcode_docs/tools/ZSB-B30/fixtures/cases.md",
+      "zcode_docs/tools/ZSB-B31/build.py",
+      "zcode_docs/tools/ZSB-B31/fixtures/cases.md",
+      "zcode_docs/tools/ZSB-B32/build.py",
+      "zcode_docs/tools/ZSB-B32/fixtures/cases.md",
+      "zcode_docs/tools/ZSB-B33/build.py",
+      "zcode_docs/tools/ZSB-B33/fixtures/cases.md",
+      "zcode_docs/tools/ZSB-B34/build.py",
+      "zcode_docs/tools/ZSB-B34/fixtures/cases.md",
+      "zcode_docs/tools/ZSB-B35/build.py",
+      "zcode_docs/tools/ZSB-B35/fixtures/cases.md",
+      "zcode_docs/tools/ZSB-B36/build.py"
+    ],
+    "i05_unresolved_declared_inputs": {
+      "count": 594,
+      "distinct_consumers": [
+        "zcode_docs/artifacts/ZSB-F01/freshness.json",
+        "zcode_docs/artifacts/ZSB-F01/registry.json"
+      ],
+      "note": "declared-input declarations the accepted I05 lineage could not resolve (no recognized source base); preserved verbatim in artifact_consumers.json; never joined by guessing",
+      "resolutions": [
+        "no_recognized_source_base"
+      ]
+    },
+    "union_paths_by_producer_view_combination": {
+      "ZSB-G09": 23,
+      "ZSB-G09|ZSB-I05": 91,
+      "ZSB-I04": 2,
+      "ZSB-I04|ZSB-G09": 224,
+      "ZSB-I04|ZSB-G09|ZSB-I05": 10,
+      "ZSB-I05": 235
+    }
+  }
+}
