@@ -1912,3 +1912,8 @@ Issue #613 hash、四态 oracle、固定提示词、PM16 ownership、PR 正文�
 PM/Worker”与 live PM01/Worker 冲突，且当前段仍使用“产品 Supervisor/Zcode Supervisor”两种称呼。
 本轮已把旧动态状态改为当前 fresh 队列和稳定的重新查询规则，并把当前措辞统一为单一 Supervisor 角色、
 Codex 产品链和本轮 Zcode 接口职责；历史旧称谓仍只按既有覆盖说明保留为审计记录。
+
+再次 fresh Reviewer 对 head `88a7951f6114bf2d949bef22529dd255a0b855c6` 判定 Standards 1 / Spec 0。
+唯一 finding 是 STATUS 当前“下一步”已确认 PM01/Worker 正在执行 N02-F01，却仍保留旧的“terminal 后重新
+创建 PM01/Worker”指令，可能重复启动同一 Function 链。本轮已改为继续现有 Session/branch/PR #610，
+明确禁止重复创建 PM01 或 N02-F01 Worker；其余冻结合同、范围和禁止扩张边界不变。

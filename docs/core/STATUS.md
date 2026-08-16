@@ -429,10 +429,11 @@
    冻结 concrete NodeSnapshot schema。禁止 fake/no-op provider/schema/policy invention或用户可访问
    完成声明。未来 `cmd/xpanel-controller` 仍须闭合 config、Controller DB/migrations、real codec/
    repository/five services、built `web/dist` SPA handler、BuildRouter、HTTP server/lifecycle/error logging；
-   N02-F01 的 shared-contract blocker以Issue #605 / Reviewer cooperative-lock canonical decision为准；terminal 0/0后若Supervisor
-   选择该 leaf，必须创建 fresh PM01 Session，由 PM01再创建一个 N02-F01 Worker，只实现 listener、
-   adjacent lifetime lock、focused/subprocess tests与N01-F01 caller-contract test seam，不编辑N01实现。不得把docs-only裁决记作实现，不得顺手扩N01 Agent、
-   N02 command protocol/handler registry、schema/policy或用户可达 IPC完成声明。
+   N02-F01 的 shared contract 以 Issue #605 / Reviewer cooperative-lock canonical decision 为准；当前同一
+   PM01/Worker 链已经在隔离 worktree 实现该 leaf，必须继续现有 Session/branch/PR #610，不得重复创建
+   PM01 或 N02-F01 Worker。范围仍只含 listener、adjacent lifetime lock、focused/subprocess tests 与
+   N01-F01 caller-contract test seam，不编辑 N01 实现，不扩 N01 Agent、N02 command protocol/handler
+   registry、schema/policy 或用户可达 IPC 完成声明。
 3. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 4. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 5. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
