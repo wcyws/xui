@@ -6,12 +6,17 @@
 Codex；仅从历史文档看到 Zcode 不代表当前对话要管理 live Zcode。当用户在当前对话自然提出安排、
 检查、继续、验收、返修、合入、收口或审计 Zcode 时，Supervisor 自行承担本轮 Zcode 接口管理职责，
 不得要求用户在启动提示词预先授权、背诵口令或使用固定句式。职责不因历史自动继承到下一对话。
-用户当轮未提出 Zcode 工作时，不管理 live Zcode。承担本轮职责时负责 harvest、冻结和 review budget、
-冲突排除、terminal review、合入/退回和生命周期；无论是否管理 Zcode，Codex 主线都不等待。每次用户
-新建的 Zcode 对话就是本轮唯一主对话；Zcode 本体担任 Run Coordinator，并在当前对话内创建单任务/
+用户当轮未提出 Zcode 工作时，不管理 live Zcode。承担本轮职责时负责 harvest、冻结合理规模任务、
+冲突排除、terminal review、合入/退回和生命周期；无论是否管理 Zcode，Codex 主线都不等待。用户
+新建一个 Zcode 对话并粘贴固定 prompt；Zcode 在当前对话统筹工作，并创建单任务/
 单检查轴 Builder/Checker 子 agent，不承载 XUI 正式角色权力。只有当前承担接口职责的 Codex Supervisor
 可以最终验收、裁决返修和合并。P 类合入 `main` 后成为 canonical 代码；
 C/E/M accepted 产物继续按需零等待读取。
+
+**Zcode 交互方式（2026-08-16，最新纠正）**：固定 prompt 只告诉 Zcode 去哪里读、按什么顺序处理队列、
+如何派子 agent、如何检查和交付、哪些产品边界不能跨。不再解释“不存在的父对话/上级角色”，也不把
+readiness、label 迁移和状态字段写成启动仪式。RUN/TASK LOCK 是短文字检查单；禁止为治理另写 watchdog、
+自动杀进程、自动打断 agent、常驻轮询器或机械控制脚本。
 
 **当前产品链（2026-08-16）**：fresh/live gate GREEN；`gpt-5.6-sol / medium`、当前用户 `capi` 自有
 HOME/CODEX_HOME/GitHub、danger-full-access、approval never、cwd `/work/xui` 均已核验。N03-F03
@@ -196,7 +201,7 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
 - Zcode 分流已由用户启用；优先投放大量低推理、纯代码、真实有用、易验收且不与 Codex 在途工作
   互相 gating 的 P 类产品任务，C/E/M 只作补充。Codex 与 Zcode 互相看不到对方对话、记忆、子 agent、
   运行状态或用户指令，只通过 Git/GitHub/协议/frozen task/状态字段协作。Codex 永不等待；用户每次只
-  给新的 Zcode 对话固定提示词；该新对话就是本轮唯一主对话，不逐任务转贴 prompt。详见
+  给新的 Zcode 对话固定提示词，不逐任务转贴 prompt。详见
   [`../core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)。
 - Zcode 只能做不在 critical path、合同冻结、路径独占且可机械验收的简单任务；不分配
   schema/migration/composition、共享 contract、架构裁决、主链前置或任何会解锁 Codex 下一步的任务。即使

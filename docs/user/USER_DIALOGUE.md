@@ -1684,3 +1684,25 @@ changed paths、最大合理 diff、外部终验 exact commands 和固定短证�
 本轮执行解释：主协议、策略审计、Supervisor route/reminder、STATUS 和 docs-mirror 执行文档必须同轮
 修正；两名独立 reviewer 已先扫描历史用户记录和现行框架，均把第一人称主体错误、虚构父级和 Codex
 独占终验/合并表述不足列为最高优先级问题。仍不启动 Zcode、不创建任务。
+
+## 2026-08-16 用户要求 Zcode 启动提示回归自然语言并禁止硬控制
+
+用户再次纠正：上一版继续越纠越偏。启动一个新的 Zcode 对话时，只需自然告诉 Zcode 要做什么、先读
+哪些公开文档和 live GitHub 状态、如何创建 Builder/Checker 子 agent、按什么质量要求交付，以及哪些
+产品边界不能跨。“不存在另一个父对话”“不存在位于你上方的角色”等解释不是执行所需信息，属于
+协议设计者的废话，必须从固定 prompt 删除。
+
+用户要求重新回顾全部历史要求并诚实判断是否做到位。执行结论是上一版只做到工具隔离、角色边界和
+终验权属，尚未做到自然、低维护成本的交互：它把 readiness 字段、逐标签原子迁移和完整状态行写成了
+启动仪式，增加阅读成本和漂移点。
+
+最新覆盖性规则：Zcode 协作仍保留 frozen Issue、路径/合同隔离、fresh Builder/Checker、三阶段自检、
+negative control、baseline/candidate 证据、最多两轮返修、`codex-review` 外部验收和 Zcode 永不合并；
+但这些以自然语言 brief、简短检查清单、Git/GitHub 状态和可复现证据落实。`RUN_LOCK`/`TASK_LOCK` 是
+短文字防漂移记录，不是操作系统锁或脚本 gate。不得为了治理另写 watchdog、自动杀进程、自动打断
+agent、常驻轮询器、机械状态机或其他硬控制脚本。工具只帮助查询、验证和写回证据，不能替代模型判断。
+
+固定 prompt 只保留：项目与必读入口；claimed→review→ready 顺序；在当前 Zcode 对话中统筹并创建一次性
+Builder/Checker 子 agent；只执行 frozen Issue；独立 branch/worktree/PR 与并发冲突隔离；修改前/提交前/
+交付前检查；最多两轮返修；通过后写短证据并停放 `codex-review`；空队列如实结束。仍不运行 Zcode、
+不创建新任务。
