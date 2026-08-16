@@ -81,9 +81,10 @@ independent tasks without needing to know who accepts it.
   Zcode performs no more than five fresh repair rounds. Each round requires a new
   Builder head and all required fresh Checker results. Contract drift, risk
   escalation or a clearly repeated root finding may stop earlier.
-- When the configured repair budget is exhausted, stop modifying the task and leave the
-  original Issue/PR/branch, exact head, round findings, final failing evidence and
-  unresolved problem at the external acceptance interface for takeover.
+- When the configured repair budget is exhausted or an earlier contract/risk/root-finding
+  stop applies, record the real `blocked_by`, stop modifying the task and leave the
+  original Issue/PR/branch, exact head, actual round findings, final failing evidence
+  and unresolved problem at the external acceptance interface for takeover.
 - An invalid, drifted or oversized frozen package is never repaired by Zcode.
   Explain the blocker, remove it from the ready queue and wait for the external
   task freezer to revise and republish it. No transition-control script is

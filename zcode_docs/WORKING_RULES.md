@@ -94,9 +94,10 @@ subagent：
 首次实现不计入返修轮数。frozen Issue 可设置更低预算，但最多进行五轮 fresh repair Builder；每轮由
 一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验。Issue 状态和 TASK_LOCK
 持续记录 `repair_round=used/budget`。合同失效、风险升级或明显重复 root finding 可以提前停止。配置
-预算耗尽时写
-`blocked_by=zcode-repair-budget-exhausted`，停止修改，并在外部验收接口留下原 Issue/PR/branch、exact
-head、历轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管；不得无限补丁。
+预算耗尽或提前熔断时，写入真实 `blocked_by`（例如 `zcode-repair-budget-exhausted`、
+`frozen-contract-invalid`、`risk-escalated` 或 `repeated-root-finding`），停止修改，并在外部验收接口留下
+原 Issue/PR/branch、exact head、实际历轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管；
+不得无限补丁。
 
 ## 并发准入
 
