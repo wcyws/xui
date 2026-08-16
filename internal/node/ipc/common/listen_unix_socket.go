@@ -12,6 +12,7 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"golang.org/x/sys/unix"
 )
 
 const (
@@ -205,7 +206,7 @@ func removeStaleSocket(path string, observed os.FileInfo, lockFile *os.File, loc
 	if !os.SameFile(observed, current) {
 		return errors.New("stale socket pathname changed inode")
 	}
-	return os.Remove(path)
+	return removeOwnedEntry(path, observed)
 }
 
 // Accept implements net.Listener.
@@ -214,14 +215,6 @@ func (l *UnixListener) Accept() (net.Conn, error) {
 		return nil, net.ErrClosed
 	}
 	return l.listener.Accept()
-}
-
-// AcceptUnix accepts a Unix-domain connection from the owned listener.
-func (l *UnixListener) AcceptUnix() (*net.UnixConn, error) {
-	if l == nil || l.listener == nil {
-		return nil, net.ErrClosed
-	}
-	return l.listener.AcceptUnix()
 }
 
 // Addr implements net.Listener.
@@ -279,7 +272,57 @@ func cleanupOwnedSocket(path string, expected os.FileInfo) error {
 	if expected == nil || !os.SameFile(expected, current) {
 		return errors.New("owned socket pathname changed inode")
 	}
-	return os.Remove(path)
+	return removeOwnedEntry(path, expected)
+}
+
+func removeOwnedEntry(path string, expected os.FileInfo) error {
+	temporaryPath, err := reserveCleanupPath(path)
+	if err != nil {
+		return err
+	}
+	if err := renameNoReplace(path, temporaryPath); err != nil {
+		return err
+	}
+
+	movedInfo, err := os.Lstat(temporaryPath)
+	if err != nil {
+		return errors.Join(err, restoreMovedEntry(temporaryPath, path))
+	}
+	if expected == nil || !os.SameFile(expected, movedInfo) {
+		identityErr := errors.New("owned entry changed inode during atomic cleanup")
+		return errors.Join(identityErr, restoreMovedEntry(temporaryPath, path))
+	}
+	if err := os.Remove(temporaryPath); err != nil {
+		return errors.Join(err, restoreMovedEntry(temporaryPath, path))
+	}
+	return nil
+}
+
+func restoreMovedEntry(temporaryPath, path string) error {
+	if err := renameNoReplace(temporaryPath, path); err != nil {
+		return fmt.Errorf("restore moved Unix socket entry: %w", err)
+	}
+	return nil
+}
+
+func reserveCleanupPath(path string) (string, error) {
+	temporary, err := os.CreateTemp(filepath.Dir(path), ".xui-ipc-cleanup-*")
+	if err != nil {
+		return "", err
+	}
+	temporaryPath := temporary.Name()
+	if err := temporary.Close(); err != nil {
+		_ = os.Remove(temporaryPath)
+		return "", err
+	}
+	if err := os.Remove(temporaryPath); err != nil {
+		return "", err
+	}
+	return temporaryPath, nil
+}
+
+func renameNoReplace(oldPath, newPath string) error {
+	return unix.Renameat2(unix.AT_FDCWD, oldPath, unix.AT_FDCWD, newPath, unix.RENAME_NOREPLACE)
 }
 
 func validateParent(path string) (os.FileInfo, error) {
@@ -436,26 +479,19 @@ func releaseLockedLock(file *os.File, primary error) error {
 }
 
 func listenFailure(phase, path, lockPath string, cause error) error {
+	return diagnosticFailure(listenUnixSocketOp, phase, path, lockPath, cause)
+}
+
+func closeFailure(phase, path, lockPath string, cause error) error {
+	return diagnosticFailure(unixListenerCloseOp, phase, path, lockPath, cause)
+}
+
+func diagnosticFailure(op, phase, path, lockPath string, cause error) error {
 	if cause == nil {
 		cause = errors.New("unknown Unix socket listener failure")
 	}
 	return derrors.New(CodeUnixSocketListenFailed, "node Unix socket listener failed").
-		WithOp(listenUnixSocketOp).
-		WithContext(
-			"event", EventUnixSocketListen,
-			"phase", phase,
-			"path", path,
-			"lock_path", lockPath,
-		).
-		WithWrap(cause)
-}
-
-func closeFailure(phase, path, lockPath string, cause error) error {
-	if cause == nil {
-		cause = errors.New("unknown Unix socket close failure")
-	}
-	return derrors.New(CodeUnixSocketListenFailed, "node Unix socket listener failed").
-		WithOp(unixListenerCloseOp).
+		WithOp(op).
 		WithContext(
 			"event", EventUnixSocketListen,
 			"phase", phase,

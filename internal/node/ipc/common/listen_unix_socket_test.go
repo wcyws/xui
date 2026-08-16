@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"sync"
 	"syscall"
 	"testing"
@@ -393,6 +394,9 @@ func TestUnixListenerCloseRetainsSocketReplacementAndReleasesLock(t *testing.T) 
 		t.Fatal("listener.Close(replaced socket) error = nil")
 	}
 	assertListenFailure(t, closeErr, phaseCleanup, path)
+	if _, acceptErr := listener.listener.Accept(); acceptErr == nil {
+		t.Fatal("underlying listener accepted after Close cleanup failure")
+	}
 	contents, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("ReadFile(retained socket replacement) error = %v", err)
@@ -496,6 +500,11 @@ func TestUnixListenerCloseJoinsReleaseCausesAndReturnsTerminalResult(t *testing.
 	assertListenFailure(t, first, phaseCleanup, path)
 	if !errors.Is(first, syscall.EBADF) {
 		t.Fatalf("errors.Is(close error, EBADF) = false: %v", first)
+	}
+	for _, phase := range []string{"phase=cleanup", "phase=unlock", "phase=lock_close"} {
+		if !strings.Contains(first.Error(), phase) {
+			t.Fatalf("joined close error missing %q: %v", phase, first)
+		}
 	}
 	second := listener.Close()
 	if first != second {
