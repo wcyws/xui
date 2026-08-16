@@ -1,0 +1,473 @@
+package common
+
+import (
+	"errors"
+	"fmt"
+	"net"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"syscall"
+	"time"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+)
+
+const (
+	EventUnixSocketListen                   = "NODE_IPC_LISTEN"
+	CodeUnixSocketListenFailed derrors.Code = "node.ipc_listen_failed"
+
+	listenUnixSocketOp  = "ipc.ListenUnixSocket"
+	unixListenerCloseOp = "ipc.UnixListener.Close"
+
+	phaseValidate     = "validate"
+	phaseParent       = "parent"
+	phaseLockOpen     = "lock_open"
+	phaseLockValidate = "lock_validate"
+	phaseLockAcquire  = "lock_acquire"
+	phaseInspect      = "inspect"
+	phaseProbe        = "probe"
+	phaseRemove       = "remove"
+	phaseListen       = "listen"
+	phaseClose        = "close"
+	phaseCleanup      = "cleanup"
+	phaseUnlock       = "unlock"
+	phaseLockClose    = "lock_close"
+)
+
+const unixSocketProbeTimeout = 250 * time.Millisecond
+
+// UnixListener owns a Unix-domain listener and its lifecycle lock.
+type UnixListener struct {
+	listener   *net.UnixListener
+	path       string
+	lockPath   string
+	parentPath string
+	parentInfo os.FileInfo
+	lockFile   *os.File
+	lockInfo   os.FileInfo
+	socketInfo os.FileInfo
+	closeOnce  sync.Once
+	closeErr   error
+}
+
+// ListenUnixSocket binds an owned Unix-domain listener at the exact caller
+// supplied filesystem pathname.
+func ListenUnixSocket(path string) (*UnixListener, error) {
+	lockPath := path + ".lock"
+	if path == "" {
+		return nil, listenFailure(phaseValidate, path, lockPath, errors.New("socket path must not be empty"))
+	}
+	if strings.HasPrefix(path, "@") {
+		return nil, listenFailure(phaseValidate, path, lockPath, errors.New("abstract Unix socket names are not supported"))
+	}
+
+	parentPath := filepath.Dir(path)
+	parentInfo, err := validateParent(parentPath)
+	if err != nil {
+		return nil, listenFailure(phaseParent, path, lockPath, err)
+	}
+
+	lockFile, err := openLifecycleLock(lockPath)
+	if err != nil {
+		return nil, listenFailure(phaseLockOpen, path, lockPath, err)
+	}
+
+	lockInfo, err := validateLifecycleLock(lockFile, lockPath)
+	if err != nil {
+		return nil, closeUnheldLock(lockFile, listenFailure(phaseLockValidate, path, lockPath, err))
+	}
+
+	if err := syscall.Flock(int(lockFile.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+		return nil, closeUnheldLock(lockFile, listenFailure(phaseLockAcquire, path, lockPath, err))
+	}
+
+	if err := ensureLockStable(lockFile, lockPath, lockInfo); err != nil {
+		return nil, releaseLockedLock(lockFile, listenFailure(phaseLockValidate, path, lockPath, err))
+	}
+	if err := ensureParentStable(parentPath, parentInfo); err != nil {
+		return nil, releaseLockedLock(lockFile, listenFailure(phaseParent, path, lockPath, err))
+	}
+
+	existing, err := inspectSocketPath(path)
+	if err != nil {
+		return nil, releaseLockedLock(lockFile, listenFailure(phaseInspect, path, lockPath, err))
+	}
+	if existing != nil {
+		probe, probeErr := probeSocket(path)
+		if probeErr != nil {
+			return nil, releaseLockedLock(lockFile, listenFailure(phaseProbe, path, lockPath, probeErr))
+		}
+		if probe == socketProbeActive {
+			return nil, releaseLockedLock(lockFile, listenFailure(phaseProbe, path, lockPath, syscall.EADDRINUSE))
+		}
+		if probe != socketProbeStale {
+			return nil, releaseLockedLock(lockFile, listenFailure(phaseProbe, path, lockPath, errors.New("Unix socket probe was inconclusive")))
+		}
+		if err := removeStaleSocket(path, existing, lockFile, lockPath, parentPath, parentInfo); err != nil {
+			return nil, releaseLockedLock(lockFile, listenFailure(phaseRemove, path, lockPath, err))
+		}
+	}
+
+	if err := ensureLockStable(lockFile, lockPath, lockInfo); err != nil {
+		return nil, releaseLockedLock(lockFile, listenFailure(phaseLockValidate, path, lockPath, err))
+	}
+	if err := ensureParentStable(parentPath, parentInfo); err != nil {
+		return nil, releaseLockedLock(lockFile, listenFailure(phaseParent, path, lockPath, err))
+	}
+
+	netListener, err := net.ListenUnix("unix", &net.UnixAddr{Name: path, Net: "unix"})
+	if err != nil {
+		return nil, releaseLockedLock(lockFile, listenFailure(phaseListen, path, lockPath, err))
+	}
+	netListener.SetUnlinkOnClose(false)
+
+	boundInfo, err := os.Lstat(path)
+	if err != nil {
+		closeErr := netListener.Close()
+		if closeErr != nil {
+			err = errors.Join(err, joinedCause("close listener after bind verification failure", closeErr))
+		}
+		return nil, releaseLockedLock(lockFile, listenFailure(phaseListen, path, lockPath, err))
+	}
+	if boundInfo.Mode()&os.ModeSocket == 0 {
+		closeErr := netListener.Close()
+		if closeErr != nil {
+			err = errors.Join(errors.New("bound path is not a Unix socket"), joinedCause("close listener after bind verification failure", closeErr))
+		} else {
+			err = errors.New("bound path is not a Unix socket")
+		}
+		return nil, releaseLockedLock(lockFile, listenFailure(phaseListen, path, lockPath, err))
+	}
+
+	return &UnixListener{
+		listener:   netListener,
+		path:       path,
+		lockPath:   lockPath,
+		parentPath: parentPath,
+		parentInfo: parentInfo,
+		lockFile:   lockFile,
+		lockInfo:   lockInfo,
+		socketInfo: boundInfo,
+	}, nil
+}
+
+type socketProbeResult uint8
+
+const (
+	socketProbeStale socketProbeResult = iota + 1
+	socketProbeActive
+)
+
+func inspectSocketPath(path string) (os.FileInfo, error) {
+	info, err := os.Lstat(path)
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if info.Mode()&os.ModeSocket == 0 {
+		return nil, fmt.Errorf("socket path is not a Unix socket: mode=%s", info.Mode().String())
+	}
+	return info, nil
+}
+
+func probeSocket(path string) (socketProbeResult, error) {
+	conn, err := net.DialTimeout("unix", path, unixSocketProbeTimeout)
+	if err == nil {
+		if closeErr := conn.Close(); closeErr != nil {
+			return 0, closeErr
+		}
+		return socketProbeActive, nil
+	}
+	if errors.Is(err, syscall.ECONNREFUSED) {
+		return socketProbeStale, nil
+	}
+	return 0, err
+}
+
+func removeStaleSocket(path string, observed os.FileInfo, lockFile *os.File, lockPath, parentPath string, parentInfo os.FileInfo) error {
+	if err := ensureLockStable(lockFile, lockPath, nil); err != nil {
+		return err
+	}
+	if err := ensureParentStable(parentPath, parentInfo); err != nil {
+		return err
+	}
+	current, err := os.Lstat(path)
+	if err != nil {
+		return err
+	}
+	if current.Mode()&os.ModeSocket == 0 {
+		return errors.New("stale socket path changed to a non-socket")
+	}
+	if !os.SameFile(observed, current) {
+		return errors.New("stale socket pathname changed inode")
+	}
+	return os.Remove(path)
+}
+
+// Accept implements net.Listener.
+func (l *UnixListener) Accept() (net.Conn, error) {
+	if l == nil || l.listener == nil {
+		return nil, net.ErrClosed
+	}
+	return l.listener.Accept()
+}
+
+// AcceptUnix accepts a Unix-domain connection from the owned listener.
+func (l *UnixListener) AcceptUnix() (*net.UnixConn, error) {
+	if l == nil || l.listener == nil {
+		return nil, net.ErrClosed
+	}
+	return l.listener.AcceptUnix()
+}
+
+// Addr implements net.Listener.
+func (l *UnixListener) Addr() net.Addr {
+	if l == nil || l.listener == nil {
+		return nil
+	}
+	return l.listener.Addr()
+}
+
+// Close closes the listener, removes only its still-owned socket entry, and
+// releases the lifecycle lock. It is safe and idempotent for concurrent calls.
+func (l *UnixListener) Close() error {
+	if l == nil {
+		return nil
+	}
+	l.closeOnce.Do(func() {
+		var terminal error
+		if l.listener == nil {
+			terminal = closeFailure(phaseClose, l.path, l.lockPath, errors.New("Unix listener is unavailable"))
+		} else if err := l.listener.Close(); err != nil {
+			terminal = closeFailure(phaseClose, l.path, l.lockPath, err)
+		} else {
+			if err := ensureLockStable(l.lockFile, l.lockPath, l.lockInfo); err != nil {
+				terminal = closeFailure(phaseCleanup, l.path, l.lockPath, err)
+			} else if err := ensureParentStable(l.parentPath, l.parentInfo); err != nil {
+				terminal = closeFailure(phaseCleanup, l.path, l.lockPath, err)
+			} else if err := cleanupOwnedSocket(l.path, l.socketInfo); err != nil {
+				terminal = closeFailure(phaseCleanup, l.path, l.lockPath, err)
+			}
+		}
+
+		if err := syscall.Flock(int(l.lockFile.Fd()), syscall.LOCK_UN); err != nil {
+			terminal = errors.Join(terminal, closeFailure(phaseUnlock, l.path, l.lockPath, err))
+		}
+		if err := l.lockFile.Close(); err != nil {
+			terminal = errors.Join(terminal, closeFailure(phaseLockClose, l.path, l.lockPath, err))
+		}
+		l.closeErr = terminal
+	})
+	return l.closeErr
+}
+
+func cleanupOwnedSocket(path string, expected os.FileInfo) error {
+	current, err := os.Lstat(path)
+	if os.IsNotExist(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if current.Mode()&os.ModeSocket == 0 {
+		return errors.New("owned socket path changed to a non-socket")
+	}
+	if expected == nil || !os.SameFile(expected, current) {
+		return errors.New("owned socket pathname changed inode")
+	}
+	return os.Remove(path)
+}
+
+func validateParent(path string) (os.FileInfo, error) {
+	info, err := os.Lstat(path)
+	if err != nil {
+		return nil, err
+	}
+	if err := validateParentInfo(info); err != nil {
+		return nil, err
+	}
+	return info, nil
+}
+
+func validateParentInfo(info os.FileInfo) error {
+	if info == nil || !info.IsDir() {
+		return errors.New("socket parent is not a directory")
+	}
+	if info.Mode().Perm()&0022 != 0 {
+		return fmt.Errorf("socket parent is writable by group or other: mode=%#o", info.Mode().Perm())
+	}
+	uid, ok := fileOwnerUID(info)
+	if !ok {
+		return errors.New("socket parent owner is unavailable")
+	}
+	if uid != uint32(os.Geteuid()) {
+		return fmt.Errorf("socket parent owner uid=%d, want effective uid=%d", uid, os.Geteuid())
+	}
+	return nil
+}
+
+func openLifecycleLock(path string) (*os.File, error) {
+	fd, err := syscall.Open(
+		path,
+		syscall.O_RDWR|syscall.O_CREAT|syscall.O_CLOEXEC|syscall.O_NOFOLLOW,
+		0600,
+	)
+	if err != nil {
+		return nil, err
+	}
+	file := os.NewFile(uintptr(fd), path)
+	if file == nil {
+		_ = syscall.Close(fd)
+		return nil, errors.New("failed to wrap lifecycle lock file descriptor")
+	}
+	return file, nil
+}
+
+func validateLifecycleLock(file *os.File, path string) (os.FileInfo, error) {
+	info, err := file.Stat()
+	if err != nil {
+		return nil, err
+	}
+	if err := validateLockInfo(info); err != nil {
+		return nil, err
+	}
+	pathInfo, err := os.Lstat(path)
+	if err != nil {
+		return nil, err
+	}
+	if err := validateLockInfo(pathInfo); err != nil {
+		return nil, err
+	}
+	if !os.SameFile(info, pathInfo) {
+		return nil, errors.New("lifecycle lock pathname changed inode")
+	}
+	return info, nil
+}
+
+func validateLockInfo(info os.FileInfo) error {
+	if info == nil || !info.Mode().IsRegular() {
+		return errors.New("lifecycle lock is not a regular file")
+	}
+	mode := info.Mode() & (os.ModePerm | os.ModeSetuid | os.ModeSetgid | os.ModeSticky)
+	if mode != 0600 {
+		return fmt.Errorf("lifecycle lock mode=%#o, want 0600", mode)
+	}
+	uid, ok := fileOwnerUID(info)
+	if !ok {
+		return errors.New("lifecycle lock owner is unavailable")
+	}
+	if uid != uint32(os.Geteuid()) {
+		return fmt.Errorf("lifecycle lock owner uid=%d, want effective uid=%d", uid, os.Geteuid())
+	}
+	return nil
+}
+
+func ensureLockStable(file *os.File, path string, expected os.FileInfo) error {
+	current, err := file.Stat()
+	if err != nil {
+		return err
+	}
+	if err := validateLockInfo(current); err != nil {
+		return err
+	}
+	if expected != nil && !os.SameFile(current, expected) {
+		return errors.New("lifecycle lock descriptor inode changed")
+	}
+	pathInfo, err := os.Lstat(path)
+	if err != nil {
+		return err
+	}
+	if err := validateLockInfo(pathInfo); err != nil {
+		return err
+	}
+	if !os.SameFile(current, pathInfo) {
+		return errors.New("lifecycle lock pathname changed inode")
+	}
+	return nil
+}
+
+func ensureParentStable(path string, expected os.FileInfo) error {
+	current, err := os.Lstat(path)
+	if err != nil {
+		return err
+	}
+	if err := validateParentInfo(current); err != nil {
+		return err
+	}
+	if expected != nil && !os.SameFile(current, expected) {
+		return errors.New("socket parent pathname changed inode")
+	}
+	return nil
+}
+
+func fileOwnerUID(info os.FileInfo) (uint32, bool) {
+	stat, ok := info.Sys().(*syscall.Stat_t)
+	if !ok {
+		return 0, false
+	}
+	return stat.Uid, true
+}
+
+func closeUnheldLock(file *os.File, primary error) error {
+	if file == nil {
+		return primary
+	}
+	if err := file.Close(); err != nil {
+		primary = errors.Join(primary, joinedCause("close lifecycle lock", err))
+	}
+	return primary
+}
+
+func releaseLockedLock(file *os.File, primary error) error {
+	if file == nil {
+		return primary
+	}
+	if err := syscall.Flock(int(file.Fd()), syscall.LOCK_UN); err != nil {
+		primary = errors.Join(primary, joinedCause("unlock lifecycle lock", err))
+	}
+	if err := file.Close(); err != nil {
+		primary = errors.Join(primary, joinedCause("close lifecycle lock", err))
+	}
+	return primary
+}
+
+func listenFailure(phase, path, lockPath string, cause error) error {
+	if cause == nil {
+		cause = errors.New("unknown Unix socket listener failure")
+	}
+	return derrors.New(CodeUnixSocketListenFailed, "node Unix socket listener failed").
+		WithOp(listenUnixSocketOp).
+		WithContext(
+			"event", EventUnixSocketListen,
+			"phase", phase,
+			"path", path,
+			"lock_path", lockPath,
+		).
+		WithWrap(cause)
+}
+
+func closeFailure(phase, path, lockPath string, cause error) error {
+	if cause == nil {
+		cause = errors.New("unknown Unix socket close failure")
+	}
+	return derrors.New(CodeUnixSocketListenFailed, "node Unix socket listener failed").
+		WithOp(unixListenerCloseOp).
+		WithContext(
+			"event", EventUnixSocketListen,
+			"phase", phase,
+			"path", path,
+			"lock_path", lockPath,
+		).
+		WithWrap(cause)
+}
+
+func joinedCause(label string, cause error) error {
+	if cause == nil {
+		return nil
+	}
+	return fmt.Errorf("%s: %w", label, cause)
+}
