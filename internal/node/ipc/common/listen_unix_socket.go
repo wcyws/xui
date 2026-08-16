@@ -147,10 +147,10 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 
 	postBindGateHook()
 	if err := ensureLockStable(lockFile, lockPath, lockInfo); err != nil {
-		return nil, failAfterBind(netListener, lockFile, path, lockPath, boundInfo, listenFailure(phaseLockValidate, path, lockPath, err))
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseLockValidate, path, lockPath, err))
 	}
 	if err := ensureParentStable(parentPath, parentInfo); err != nil {
-		return nil, failAfterBind(netListener, lockFile, path, lockPath, boundInfo, listenFailure(phaseParent, path, lockPath, err))
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseParent, path, lockPath, err))
 	}
 
 	return &UnixListener{
@@ -222,17 +222,11 @@ func removeStaleSocket(path string, observed os.FileInfo, lockFile *os.File, loc
 
 // Accept implements net.Listener.
 func (l *UnixListener) Accept() (net.Conn, error) {
-	if l == nil || l.listener == nil {
-		return nil, net.ErrClosed
-	}
 	return l.listener.Accept()
 }
 
 // Addr implements net.Listener.
 func (l *UnixListener) Addr() net.Addr {
-	if l == nil || l.listener == nil {
-		return nil
-	}
 	return l.listener.Addr()
 }
 
@@ -281,11 +275,9 @@ func cleanupOwnedSocket(path string, expected os.FileInfo) error {
 	return removeOwnedEntry(path, expected)
 }
 
-func failAfterBind(netListener *net.UnixListener, lockFile *os.File, path, lockPath string, socketInfo os.FileInfo, primary error) error {
+func failAfterBind(netListener *net.UnixListener, lockFile *os.File, path, lockPath string, primary error) error {
 	if err := netListener.Close(); err != nil {
 		primary = errors.Join(primary, closeFailure(phaseClose, path, lockPath, err))
-	} else if err := cleanupOwnedSocket(path, socketInfo); err != nil {
-		primary = errors.Join(primary, closeFailure(phaseCleanup, path, lockPath, err))
 	}
 	return releaseLockedLock(lockFile, path, lockPath, primary)
 }
@@ -475,9 +467,6 @@ func fileOwnerUID(info os.FileInfo) (uint32, bool) {
 }
 
 func closeUnheldLock(file *os.File, path, lockPath string, primary error) error {
-	if file == nil {
-		return primary
-	}
 	if err := file.Close(); err != nil {
 		primary = errors.Join(primary, listenFailure(phaseLockClose, path, lockPath, err))
 	}
@@ -485,9 +474,6 @@ func closeUnheldLock(file *os.File, path, lockPath string, primary error) error 
 }
 
 func releaseLockedLock(file *os.File, path, lockPath string, primary error) error {
-	if file == nil {
-		return primary
-	}
 	if err := syscall.Flock(int(file.Fd()), syscall.LOCK_UN); err != nil {
 		primary = errors.Join(primary, listenFailure(phaseUnlock, path, lockPath, err))
 	}
@@ -506,9 +492,6 @@ func closeFailure(phase, path, lockPath string, cause error) error {
 }
 
 func diagnosticFailure(op, phase, path, lockPath string, cause error) error {
-	if cause == nil {
-		cause = errors.New("unknown Unix socket listener failure")
-	}
 	return derrors.New(CodeUnixSocketListenFailed, "node Unix socket listener failed").
 		WithOp(op).
 		WithContext(
@@ -521,8 +504,5 @@ func diagnosticFailure(op, phase, path, lockPath string, cause error) error {
 }
 
 func joinedCause(label string, cause error) error {
-	if cause == nil {
-		return nil
-	}
 	return fmt.Errorf("%s: %w", label, cause)
 }

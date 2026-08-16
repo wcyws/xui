@@ -226,8 +226,12 @@ func TestListenUnixSocketRejectsLockReplacementAfterBind(t *testing.T) {
 		t.Fatal("ListenUnixSocket(lock replacement after bind) error = nil")
 	}
 	assertListenFailure(t, err, phaseLockValidate, path)
-	if _, socketErr := os.Lstat(path); !os.IsNotExist(socketErr) {
-		t.Fatalf("socket after post-bind lock replacement error = %v, want os.ErrNotExist", socketErr)
+	socketInfo, socketErr := os.Lstat(path)
+	if socketErr != nil {
+		t.Fatalf("socket after post-bind lock replacement error = %v, want retained socket", socketErr)
+	}
+	if socketInfo.Mode()&os.ModeSocket == 0 {
+		t.Fatalf("socket after post-bind lock replacement mode = %s, want socket", socketInfo.Mode())
 	}
 	contents, readErr := os.ReadFile(lockPath)
 	if readErr != nil {
