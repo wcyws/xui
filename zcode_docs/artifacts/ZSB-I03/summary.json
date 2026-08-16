@@ -1,0 +1,53 @@
+{
+  "gates": {
+    "duplicate_exact_key_none": true,
+    "input_sha256_pins_verified": true,
+    "mailbox_commit_pinned": true,
+    "producer_identity_agreement": true,
+    "record_census_exactly_once": true,
+    "structural_integrity_g07": true,
+    "structural_integrity_h07": true,
+    "structural_integrity_h08": true,
+    "structural_integrity_h09": true
+  },
+  "generator": "zcode_docs/tools/ZSB-I03",
+  "identity_index": {
+    "g07_modules_without_producer_records": 1,
+    "modules": 26,
+    "positions": 633,
+    "symbols": 162,
+    "symbols_with_g07_anchor": 72,
+    "symbols_without_g07_anchor": 90
+  },
+  "record_census": {
+    "ZSB-H07:declarations": 122,
+    "ZSB-H07:dynamic_calls": 8,
+    "ZSB-H07:external_calls": 11,
+    "ZSB-H07:indirect_references": 2,
+    "ZSB-H07:intrinsic_calls": 66,
+    "ZSB-H07:jsx_references": 217,
+    "ZSB-H07:local_direct_calls": 93,
+    "ZSB-H07:modules": 25,
+    "ZSB-H07:route_elements": 13,
+    "ZSB-H08:facts": 32,
+    "ZSB-H08:hooks_crossed_by_async_facts": 2,
+    "ZSB-H08:modules_with_async_facts": 4,
+    "ZSB-H08:routes.g07_route_identities": 13,
+    "ZSB-H09:assignment_sites": 76,
+    "ZSB-H09:components": 19,
+    "ZSB-H09:external_sites": 14,
+    "ZSB-H09:intrinsic_sites": 102
+  },
+  "record_census_distinct_record_ids": 819,
+  "record_census_total": 819,
+  "task_id": "ZSB-I03",
+  "unmatched_summary": {
+    "h07_declarations_without_g07_symbol_identity": 90,
+    "h07_external_calls_without_site_join": 3,
+    "h07_local_direct_calls_without_hook_call_join": 75,
+    "h08_awaited_callees_without_g07_identity": 7,
+    "h08_facts_with_module_only_attachment": 2,
+    "h09_components_without_c03_local_export": 2,
+    "symbols_without_g07_anchor": 90
+  }
+}
