@@ -137,20 +137,10 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 
 	boundInfo, err := os.Lstat(path)
 	if err != nil {
-		closeErr := netListener.Close()
-		if closeErr != nil {
-			err = errors.Join(err, joinedCause("close listener after bind verification failure", closeErr))
-		}
-		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
 	}
 	if boundInfo.Mode()&os.ModeSocket == 0 {
-		closeErr := netListener.Close()
-		if closeErr != nil {
-			err = errors.Join(errors.New("bound path is not a Unix socket"), joinedCause("close listener after bind verification failure", closeErr))
-		} else {
-			err = errors.New("bound path is not a Unix socket")
-		}
-		return nil, releaseLockedLock(lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, err))
+		return nil, failAfterBind(netListener, lockFile, path, lockPath, listenFailure(phaseListen, path, lockPath, errors.New("bound path is not a Unix socket")))
 	}
 
 	postBindGateHook()

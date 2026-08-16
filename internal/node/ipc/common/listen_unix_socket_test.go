@@ -780,6 +780,59 @@ func TestUnixListenerCloseFailureRetainsSocketAndReleasesLock(t *testing.T) {
 	}
 }
 
+func TestFailAfterBindPreservesBoundVerificationAndCloseCauses(t *testing.T) {
+	path := filepath.Join(safeSocketParent(t), "bound.sock")
+	listener, err := ListenUnixSocket(path)
+	if err != nil {
+		t.Fatalf("ListenUnixSocket() error = %v", err)
+	}
+
+	rawConn, err := listener.listener.SyscallConn()
+	if err != nil {
+		t.Fatalf("SyscallConn() error = %v", err)
+	}
+	var fdCloseErr error
+	if err := rawConn.Control(func(fd uintptr) { fdCloseErr = syscall.Close(int(fd)) }); err != nil {
+		t.Fatalf("SyscallConn().Control() error = %v", err)
+	}
+	if fdCloseErr != nil {
+		t.Fatalf("close listening fd for failure injection error = %v", fdCloseErr)
+	}
+
+	primaryCause := errors.New("initial bound verification failure")
+	closeErr := failAfterBind(
+		listener.listener,
+		listener.lockFile,
+		path,
+		path+".lock",
+		listenFailure(phaseListen, path, path+".lock", primaryCause),
+	)
+	if closeErr == nil {
+		t.Fatal("failAfterBind() error = nil")
+	}
+	assertListenFailure(t, closeErr, phaseListen, path)
+	if !errors.Is(closeErr, primaryCause) {
+		t.Fatalf("errors.Is(bound verification cause) = false: %v", closeErr)
+	}
+	if !errors.Is(closeErr, syscall.EBADF) {
+		t.Fatalf("errors.Is(listening close cause, EBADF) = false: %v", closeErr)
+	}
+	if !strings.Contains(closeErr.Error(), "phase=close") {
+		t.Fatalf("bound verification failure missing phase=close cause: %v", closeErr)
+	}
+	if _, statErr := os.Lstat(path); statErr != nil {
+		t.Fatalf("socket after failAfterBind error = %v", statErr)
+	}
+
+	next, nextErr := ListenUnixSocket(path)
+	if nextErr != nil {
+		t.Fatalf("ListenUnixSocket(after failAfterBind) error = %v", nextErr)
+	}
+	if err := next.Close(); err != nil {
+		t.Fatalf("next.Close() error = %v", err)
+	}
+}
+
 func TestUnixListenerConcurrentCloseIsIdempotent(t *testing.T) {
 	path := filepath.Join(safeSocketParent(t), "concurrent-close.sock")
 	listener, err := ListenUnixSocket(path)
