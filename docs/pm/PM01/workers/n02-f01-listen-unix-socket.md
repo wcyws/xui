@@ -45,5 +45,9 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
 
 - PM task/session：`01a009de-ab9c-76b3-bd7c-ade8dfc7636e`，`gpt-5.6-sol / medium`，startup acceptance GREEN。
 - PM baseline：`ad5839a1186c052b67786af7cfc79293455d7860 == main == origin/main`，startup worktree clean。
-- Worker task/session、worktree、baseline与Draft PR：由 PM 创建后，Worker首个提交必须在此记录 exact live facts。
-
+- Worker task/session：`01a009e2-8baa-7171-9451-8626c2cc4ab9`，正式可见/可恢复、状态 `active`；模型 `gpt-5.6-luna`，reasoning `max`。
+- Worker live access：user `capi`，`uid=1002`、effective group `root`；`HOME=/home/capi`，`CODEX_HOME=/home/capi/.codex`；full/danger-full-access，filesystem unrestricted，sandbox disabled，approval `never`；GitHub CLI 已以 `wcyws` 登录，HTTPS remote，`repo` scope 可用。
+- Worker worktree/branch：`/home/capi/.codex/worktrees/2eb7/xui`，clean；branch `codex/pm01-n02-f01-listen-unix-socket`，upstream `origin/codex/pm01-n02-f01-listen-unix-socket`。
+- Worker baseline：kickoff `0c98d4ceb7487bb7d9b547b7fa1a3fc59280be5e == HEAD == origin/codex/pm01-n02-f01-listen-unix-socket`；frozen product base `ad5839a1186c052b67786af7cfc79293455d7860 == main == origin/main`；`ad5839a...` is an ancestor of kickoff HEAD。
+- GitHub live metadata：Issue `#609` OPEN；Draft PR `#610` OPEN/Draft, `main` base, expected head branch and kickoff head。
+- Startup timeline：首次验收发现 RED（同一 worktree 为 detached HEAD，虽 HEAD 为 kickoff head）；Worker 未改代码、未跑测试、未提交/推送。PM01 修复同一正式 Worker worktree/branch 后，第二次完整验收于 2026-08-16 GREEN；未创建第二 Worker、未切换分支、未读取/管理 Zcode 或 mailbox。
