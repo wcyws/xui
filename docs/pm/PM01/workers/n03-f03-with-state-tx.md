@@ -22,4 +22,4 @@ Git：Worker task/session `01a00915-6820-75e1-aadb-5dbcd852a42d`；PM tracking i
 
 最终证据：PM fixed-head review 与 Supervisor terminal independent gate 均为 Standards 0 / Spec 0；merged-main `go test ./internal/node/state/core -run '^TestWithStateTx_' -count=1 -v` PASS 6/6。交付包含 success/atomic visibility、callback rollback 与双重 cause、commit failure/no partial write、caller DB reuse，以及 callback panic rollback + 原 panic identity。
 
-生命周期 closeout：Worker task 已归档；其最后一次 PM 验收为 clean，归档后 exact worktree `/home/capi/.codex/worktrees/1110/xui` 已由 Codex 自动回收；本地 feature branch `codex/pm01-n03-f03-with-state-tx` 在确认 final head 为 merged `origin/main` 祖先后删除。PM docs-only closeout PR #597 为 Draft、未合并；无剩余 Worker/branch/worktree，PM 不启动下一 Function。
+生命周期 closeout：Worker task 已归档；其最后一次 PM 验收为 clean，归档后 exact worktree `/home/capi/.codex/worktrees/1110/xui` 已由 Codex 自动回收；本地 feature branch `codex/pm01-n03-f03-with-state-tx` 在确认 final head 为 merged `origin/main` 祖先后删除。PM docs-only closeout PR #597 为 OPEN Ready、非 Draft、未合并；无剩余 Worker/branch/worktree，PM 不启动下一 Function。
