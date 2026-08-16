@@ -10,9 +10,9 @@ Issue。发生冲突时，权威顺序为：
 
 ## 目标
 
-Zcode 只处理已经冻结、低复杂度、机械重复、非关键路径的 M/E/C 工作。M 是 mechanical sidecar，E 是
-evidence/reproduction，C 是 mailbox-only candidate implementation package。C 只保存对 exact accepted
-main 的 patch、manifest 和 evidence，不直接修改产品 branch 或 `main`。角色划分只解决三件事：
+Zcode 只处理已经由获用户明确授权管理 Zcode 的 Supervisor 冻结、低复杂度、非关键路径、容易机械
+验收的工作。P 是目标为 `main` 的真实产品实现，是主要吞吐；C/E/M 是 mailbox 补充。Zcode 自己不
+选题、不改档、不决定产品语义。角色划分只解决三件事：
 
 - 每个 subagent 只看到一个任务，避免任务间上下文串扰；
 - 协调、实现、验收分离，避免弱模型自报完成；
@@ -20,7 +20,7 @@ main 的 patch、manifest 和 evidence，不直接修改产品 branch 或 `main`
 
 ## 角色与验证级别
 
-### Batch Controller（父会话，唯一）
+### Run Coordinator（父会话，唯一）
 
 父会话只负责控制面，不直接实现任务：
 
@@ -36,9 +36,9 @@ main 的 patch、manifest 和 evidence，不直接修改产品 branch 或 `main`
 Controller 不读取无关任务实现细节，不把一个任务的代码、推断或未提交状态带入另一个任务，
 也不得自己绕过 Checker 宣布完成。
 
-### Task Worker（每任务一个新 subagent）
+### Task Builder（每任务一个新 subagent）
 
-Worker 只实现一个 Issue：
+Builder 只实现一个 Issue：
 
 - 只读该 Issue、它明确链接的必要 canonical 文档和 frozen base 代码；
 - 只使用分配给自己的 branch/worktree，只修改允许路径；
@@ -46,7 +46,7 @@ Worker 只实现一个 Issue：
 - 做最小实现、运行 Issue 指定验证、检查 diff 和允许路径、提交并返回 exact head；
 - 不改 label，不开/合并 PR，不管理其他 Worker，不读取其他 worktree，不领取下一任务。
 
-同一个 Worker subagent 完成后即退出，不复用于另一 Issue；返修也应使用针对原 Issue 的新 Worker
+同一个 Builder subagent 完成后即退出，不复用于另一 Issue；返修也应使用针对原 Issue 的新 Builder
 上下文，以 live finding、原 branch 和原 PR 为唯一输入。
 
 ### Standard Task Checker
@@ -64,7 +64,7 @@ Checker 不修代码、不扩大测试、不做安全/合规/覆盖率专项。�
 
 ### Reinforced Spec Checker 与 Evidence Checker
 
-C 类、Bug reproduction、返修项和会被产品 PM 复用的重要 E 类使用两个不同的全新只读 subagent：
+P/C、Bug reproduction、返修项和会被 Codex 复用的重要 E 类使用两个不同的全新只读 subagent：
 
 - Spec Checker 只核对 frozen contract、输入输出、root chain、禁止项和是否只修表面；
 - Evidence Checker 只重跑父/子 head、negative controls、patch apply、allowlist、命令和 deterministic
@@ -72,7 +72,7 @@ C 类、Bug reproduction、返修项和会被产品 PM 复用的重要 E 类使�
 - 两者不读取 Worker 长解释，也不读取对方结论；任一 finding 都使 fixed head 失败；
 - 新 head 必须重新获得两个 fresh PASS。
 
-首次实现后默认最多两轮 fresh repair Worker。同一 root finding 连续出现两次，或两轮仍未通过，分别
+首次实现后默认最多两轮 fresh repair Builder。同一 root finding 连续出现两次，或两轮仍未通过，分别
 写 `blocked_by=repeated-root-finding` 或 `blocked_by=repair-budget-exhausted`，不得无限补丁。
 
 ## 并发准入
@@ -96,7 +96,7 @@ keys 尽量填满当前 runtime，但 claim/label/status 仍串行且必须始�
 ```text
 zcode-ready
   -> Controller 原子 claim + ZCODE_STATUS claimed
-  -> Task Worker 在独立 worktree 实现并提交
+  -> Task Builder 在独立 worktree 实现并提交
   -> Controller 开或更新原 draft PR，固定 PR base/head
   -> Controller 原子写 label=zcode-review, state=check-pending, exact head
   -> 按 tier 启动 Standard Checker 或 Spec + Evidence Checkers
@@ -114,10 +114,10 @@ zcode-ready
 blocker的转为`blocked`；没有提交且没有可恢复Worker证据的转为
 `zcode-review + blocked_by=orphaned-claim`。恢复完再查询`zcode-review`和`zcode-ready`。
 
-## Worker brief 最小模板
+## Builder brief 最小模板
 
 ```text
-Role: Task Worker; one Issue only; exit after returning evidence.
+Role: Task Builder; one Issue only; exit after returning evidence.
 Repo/Issue:
 Task class / verification tier:
 Original PR/branch (rework only):
@@ -152,14 +152,20 @@ Return PASS or actionable findings with path/location, reason, expected result.
 Do not edit, expand scope, or accept evidence from a different head.
 ```
 
-## 弱模型逐项检查
+## RUN_LOCK / TASK_LOCK 与弱模型逐项检查
+
+每次新对话先记录 RUN_LOCK：角色、环境、main/mailbox heads、协议 commit、Issue #260 和队列顺序。
+每任务再记录 TASK_LOCK：Issue、class、Function ID、source base、contract hash、target、allowlist hash、
+oracle、negative controls、drift/conflict keys 和 verification tier。Builder edit/commit/return 前、Checker
+和 PR 前都重算；任何不一致立即 blocker。
 
 Controller、Worker、Checker 每次行动前都用明确事实回答，不允许凭“应该”“看起来”继续：
 
 - 当前角色是什么？唯一 Issue 是哪个？
 - 当前依据的 exact base/head 是什么？
 - 允许和禁止路径分别是什么？
-- 是否正在触碰 `main`、`docs/**`、Codex/PM/Dependabot branch、其他任务 worktree？
+- P 类是否只通过独立 PR target `main` 修改 frozen allowlist？是否正在直写 `main`、修改 `docs/**`、
+  Codex/PM/Dependabot branch 或其他任务 worktree？
 - 这是非关键、非前置、低复杂度任务吗？Codex 永不收到它仍能推进吗？
 - 是否出现未冻结合同、路径交集、真实依赖或相互等待？
 - 验证命令来自 Issue 吗？结果来自当前 exact head 吗？
@@ -176,6 +182,6 @@ Controller、Worker、Checker 每次行动前都用明确事实回答，不允�
 或剩余项全部是已写明的 blocker/Reserve。结束前必须再次查询三条队列，并在 Issue #260 或 batch
 control Issue 写总结：处理项、原 PR/branch、exact head、verdict、验证、blocker 和未领取项。
 
-单项耗时、上下文变长、任务很多或某一 Worker 失败都不是停止整个批次的理由。父会话上下文开始
+单项耗时、上下文变长、任务很多或某一 Builder 失败都不是停止整个批次的理由。父会话上下文开始
 混淆任务时，不继续硬撑：先把所有 live 状态写回 GitHub，停止未启动的新 claim，再以同一固定启动
 prompt 开一个全新的 Zcode 批次会话从 mailbox 恢复。

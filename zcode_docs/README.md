@@ -32,7 +32,8 @@ zcode_docs/
   candidates/<task>/**   # mailbox-only patch/manifest/evidence; never product truth
 ```
 
-Sibling sidecar tasks add their own `tools/<TASK>/**`, `artifacts/<TASK>/**` and
+P tasks live on independent `zcode/*` branches and open PRs directly to `main`;
+they do not copy product code into this mailbox. C/E/M tasks add `tools/<TASK>/**`, `artifacts/<TASK>/**` and
 `receipts/<TASK>.md` under this directory. Accepted C tasks add
 `candidates/<TASK>/**`; a product PM may later perform a zero-wait read-only lookup,
 but must recheck source/contract drift and re-verify any adopted patch.
