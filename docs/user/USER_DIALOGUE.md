@@ -1802,10 +1802,10 @@ Function、路径或合同；同时要求尽量把真实任务加满，充分利
 
 本轮执行将“加满”解释为发布全部符合现行 GREEN 条件的真实任务，不放宽永久 RED 禁区，也不为数量制造
 空壳、重复测试、低价值 sidecar 或不完整 shared contract。fresh Git/GitHub/Role 交叉核对显示：当前
-main/source base 为 `979e0115c90610768528b993d417e9cd33067633`；正式 PM01/Worker Session 均为
-`notLoaded`，但 N02-F01 PR #610 仍 OPEN，PM01 worktree 有未推送提交和 README 修改。Codex 优先，因此
-PM01、UDS、生命周期、并发及相邻下一跳全部排除。旧 Zcode stacked PR #195–#259 属历史 intake、堆叠链
-和 RED 类，不复用为新任务。
+main/source base 为 `979e0115c90610768528b993d417e9cd33067633`，N02-F01 PR #610 OPEN。Codex 优先，
+因此 PM01 Function、UDS owned paths、冻结合同、生命周期/并发语义及相邻下一跳按稳定 conflict keys
+全部排除，不以瞬时 Session 或 worktree dirty 状态作为长期理由。旧 Zcode stacked PR #195–#259 属历史
+intake、堆叠链和 RED 类，不复用为新任务。
 
 对 active catalog、main 代码、现有 DTO/API、直接依赖和目标路径逐项筛选后，只发现一个完全可冻结且明显
 远离 Codex 的真实项：Issue #613，class P，Function ID `C29-F10 DeploymentsPage()` bounded product
@@ -1822,3 +1822,11 @@ placeholder reproduction、hard-code negative control、reinforced verification�
 这些都不允许 Zcode 猜测。冻结后 fresh live 队列为
 `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/1/0`，`zcode-reserve=5`。本轮不启动 Zcode，也不
 替用户创建 Zcode 对话。
+
+正式 Reviewer 对 PR #614 / Issue #613 的首轮 fixed-head 审查为 Standards 1 / Spec 1，未合并。Standards
+finding 指出文档把 PM01 worktree 的旧 dirty/ahead 快照写成当前事实，而 fresh worktree 已 clean 且与远端
+同步；本轮已把三份文档改为稳定的 Function/owned path/contract/lifecycle conflict 理由。Spec finding
+指出原 oracle 只覆盖默认三任务成功场景，不能机械证明 loading、structured error、empty 与 provider
+order；Issue #613 已增加只在候选外部临时副本运行的 `ApiProvider` 四态注入 harness，使用 repository
+中不存在的 sentinel task/error，分别证明 delayed loading、error、empty、任意 provider order，并强化
+hard-code negative grep。harness 不进入 PR，不扩大 allowlist；修订后需由新的 fresh Reviewer 复审。

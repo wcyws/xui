@@ -40,7 +40,8 @@ seam，禁止扩张或声称 N08-F04 policy/schema、Node apply 或用户可达�
 `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/1/0`，另有 5 个未解锁 Reserve
 #287/#288/#289/#291/#292。ready 为 Issue #613 / P / `C29-F10` bounded read-only deployment task
 history，branch `zcode/p-c29-f10-deployments-task-history`，target `main`，repair `0/5`。它远离当前 PM01
-N02-F01 PR #610；PM01/UDS/lifecycle/concurrency 路径全部排除。其余候选因合同、DTO/输出类型、依赖、
+N02-F01 PR #610；PM01 Function、UDS owned paths、冻结合同、lifecycle/concurrency 语义和相邻下一跳
+全部按稳定 conflict keys 排除，不依赖瞬时 Session/worktree 状态。其余候选因合同、DTO/输出类型、依赖、
 shared contract/schema/composition 或价值不足未发布；库存“加满”只指全部真实 GREEN，不制造 busywork。
 本轮没有启动 Zcode。任何后续对话都必须重新查询，不能沿用本快照。
 

@@ -21,9 +21,10 @@
   `979e0115c90610768528b993d417e9cd33067633`，branch
   `zcode/p-c29-f10-deployments-task-history`，PR target `main`，repair `0/5`。该 bounded slice 不新增
   API/DTO/hook/component contract，不实现 revision/diff/compile/push/rollback，也不计完整 C29-F10。
-  用户要求尽量远离 Codex 并发布全部真实合格库存：当前 Codex 遗留链为 PM01 N02-F01 PR #610，正式
-  PM/Worker Session 均 `notLoaded`，其 worktree 有未推送提交与 PM 文档改动，因此 PM01、UDS、生命周期、
-  并发和相邻下一跳全部排除。其他候选因缺已冻结 DTO/输出类型、依赖未完成 Snapshot/API、会改 shared
+  用户要求尽量远离 Codex 并发布全部真实合格库存：当前 Codex 产品链为 PM01 N02-F01 PR #610；其
+  Function、UDS owned paths、冻结合同、生命周期/并发语义和相邻下一跳均与本批隔离，且 Codex 优先，
+  因此这些 conflict keys 全部排除，不依赖瞬时 Session/worktree dirty 状态。其他候选因缺已冻结
+  DTO/输出类型、依赖未完成 Snapshot/API、会改 shared
   contract/schema/composition 或只是空壳/重复工作而未发布；“加满”解释为发布全部 GREEN，而非制造
   busywork。未启动 Zcode，后续仍须重新查询 live labels。
 - **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
