@@ -8,6 +8,26 @@
 - **双线职责快照（2026-08-14）**：Codex 产品主线继续由另一位 Supervisor 管理，其历史段落中的
   “不管 Zcode”只约束该 Codex 会话；本线 Supervisor 只负责 Zcode 治理、mailbox、文档/Issue一致性，
   不介入 Codex PM/Worker、产品实现或主线裁决。两线通过 GitHub mailbox 异步交接，互不 gating。
+- **CODEX PRODUCT SUPERVISOR LIVE TAKEOVER（2026-08-16）**：新产品 Supervisor Session
+  `01a0090d-a73a-71e0-9ac8-db428e351c65` 已完成 fresh/live gate并判定 GREEN：
+  `gpt-5.6-sol / medium`，`uid=1002(capi)`，`HOME=/home/capi`，
+  `CODEX_HOME=/home/capi/.codex`，full/danger-full-access、filesystem unrestricted、sandbox disabled、
+  approval never，cwd `/work/xui`，GitHub active account `wcyws` 使用当前用户凭据。fresh fetch 后
+  主 worktree clean，`HEAD == main == origin/main == 8aaeae80368f6cb4d6f980f98bca442d6541e33f`；
+  该 live main 已越过交接基线，产品线不调查或归因推进来源。旧产品 Supervisor/PM06/PM02/C01-F09
+  Worker 的已知 Session 均不可加载，canonical terminal 状态保持 archived/`notLoaded`；C01-F09
+  #413/#407、PM02 closeout #421 和产品状态 #424 的 exact merge/closure 已复核，三条精确本地/远端
+  branch refs与已知 Worker worktree均已回收。merged-main focused
+  `go test ./internal/controller/store/nodes -run '^TestRepositoryDelete' -count=1` fresh PASS（`0.043s`）。
+  有界 dependency review 排除当前已记录的 Controller lifecycle/polling、Node typed patch/Snapshot/delete
+  semantics、Xray renderer/security contract 缺口后，选择 PM01 `N03-F03 WithStateTx(fn)`：仅在现有
+  Node state DB core 上提供 caller-owned DB 的真实短事务 seam，供未来 `N08-F04` 消费；不新增或猜测
+  policy/schema/migration，不触碰 PM08 owned paths。无 ownership/shared contract 冲突，因此不创建
+  Reviewer。唯一正式 PM01 Session `01a00913-3594-73e3-9061-4c46cff2608d` startup acceptance GREEN：
+  `gpt-5.6-sol / medium`、`uid=1002(capi)`、当前用户自有 HOME/CODEX_HOME/GitHub、full access、
+  worktree `/home/capi/.codex/worktrees/7e77/xui`、`HEAD == origin/main == 8aaeae8...` 且 clean；PM 先
+  修正 PM01 对已 MERGED PR #70 的陈旧 lifecycle 描述并冻结 N03-F03 Worker note，之后最多创建一个
+  正式 Worker。
 - **ZCODE BATCH J COMPLETE / BATCH K READY（2026-08-16）**：Zcode 对 #567/#570 的原分支返修已
   返回。Supervisor 对 exact heads `391a4f7448306ac4d4e1307ff2064f976474c6e9` 与
   `fcba37b0c504be06b37ee24d1a8eb297ca5026fb` 独立重跑 allowlist、`git diff --check`、输入 pins、
@@ -294,8 +314,12 @@
    #504–#513。每项继续使用全新 Worker 与不同的只读 Checker；时间和任务数量不是停止条件。
    Reserve #287/#288/#289/#291/#292 未解锁，不得 claim。
 
-2. 当前 ACTIVE DELIVERY，本 Codex 链仅新 Supervisor
-   `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` active，无 Active Reviewer、PM 或 Worker。Node create 已完成
+2. 当前 ACTIVE DELIVERY，本 Codex 产品链为 Supervisor
+   `01a0090d-a73a-71e0-9ac8-db428e351c65` active；唯一 PM01
+   `01a00913-3594-73e3-9061-4c46cff2608d` startup acceptance GREEN，尚无 Active Reviewer 或 Worker。
+   当前唯一候选已冻结为 PM01 `N03-F03 WithStateTx(fn)`；PM 文档/Worker note 冻结后最多创建一个
+   `gpt-5.6-luna / max` 正式 Worker。该 Function 只提供 Node state caller-owned DB 的短事务 seam，
+   不实现 `N08-F04` policy document/schema，不新增 migration，不触碰 PM08 owned paths。Node create 已完成
    `BuildController -> real Node repository/NodeCreator -> Services -> BuildRouter -> C02-F09` 内部
    composition；C14-F03 transport validation 也已完成并为 C14-F04..F08 提供真实 provider。下一步只做
    有界 live dependency review 已完成：没有 ownership/共享契约冲突，不创建 Reviewer；排除仍被

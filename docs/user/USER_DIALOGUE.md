@@ -1409,3 +1409,40 @@ Function 或端到端产品能力。
 若一个产品 Function 与一个 Zcode Task 临时等权，综合工作量为
 `(44+118)/(541+125)=162/666=24.32%`。对用户的“算上 Zcode”直接回答采用 **约 24.3%**，同时
 明确它是工作单元进度而不是产品可运行度。
+
+## 2026-08-16 新 Codex 产品 Supervisor 接手与双线强制隔离
+
+用户创建新的正式 Codex 产品 Supervisor Session
+`01a0090d-a73a-71e0-9ac8-db428e351c65`，固定使用 `gpt-5.6-sol / medium`、当前 Linux 用户
+`capi` 自己的 HOME/CODEX_HOME/Codex 配置/GitHub 凭据/token，以及 full/danger-full-access、
+filesystem unrestricted、sandbox disabled、approval never。Reviewer/PM 必须由 Supervisor 创建为
+独立可见、可恢复的新正式 Codex task；Worker 只能由所属 PM 创建和管理。用户不负责下级普通执行、
+权限或环境修复审批，Supervisor 不得越过 PM 联系、检查、重启、替换或验收 Worker。
+
+用户明确要求产品线与另一位正式 Zcode Supervisor 强制隔离、互不干扰、互不 gating。产品
+Supervisor 不得读取、枚举、审核、等待、修改、归因、合并、关闭、恢复或回收任何 Zcode task、
+Session、branch、worktree、Issue、PR、mailbox、backlog 或 Zcode 专属文档状态，不监控或覆盖 Zcode
+Supervisor，不因 Zcode 是否运行或返回暂停产品主线，也不使用会暴露 Zcode 状态的宽泛枚举。main
+前进时只 fresh fetch 并以当前 Git 事实刷新产品基线，不调查或归因 Zcode 提交；canonical 文档必须
+保留双线独立边界。
+
+本次 fresh/live gate 为 GREEN：Session/model/reasoning、`uid=1002(capi)`、HOME/CODEX_HOME、
+danger-full-access、approval never、cwd `/work/xui` 与当前用户 GitHub auth均已核验。fresh fetch 后主
+worktree clean 且 `HEAD == main == origin/main == 8aaeae80368f6cb4d6f980f98bca442d6541e33f`；live main
+已越过交接基线，产品线未调查推进来源。旧产品 Supervisor、PM06、PM02、C01-F09 Worker 的已知
+Session 在当前任务系统不可加载，canonical terminal 状态保持 archived/`notLoaded`；#413/#407、
+#421/#424 exact merge/closure、精确 branch/worktree 回收与 Standards/Spec `0/0` 已复核。merged-main
+focused `TestRepositoryDelete` fresh PASS（`0.043s`）。
+
+有界 dependency review 只比较当前代码、相关 PM README、active ownership/call-edge 与精确产品
+GitHub 事实。Controller lifecycle/polling/config、Node typed patch/Snapshot/delete 产品语义、Xray
+renderer/security 合同缺口继续排除。唯一新切片选择 PM01 `N03-F03 WithStateTx(fn)`：现有 N03-F01/
+F02/F04/F05 已存在，N03-F03 尚未实现；它只在 caller-owned Node state SQLite DB 上提供真实短事务
+seam，唯一直接 consumer 为未来 PM08 `N08-F04`。本切片不实现或猜测 policy document/schema，不新增
+migration，不触碰 PM08 owned paths。精确 GitHub 搜索未发现 N03-F03 在途 Issue/PR，ownership/shared
+contract 无冲突，因此不创建 Reviewer。唯一正式 PM01 Session
+`01a00913-3594-73e3-9061-4c46cff2608d` startup acceptance GREEN：`gpt-5.6-sol / medium`、
+`uid=1002(capi)`、当前用户自有 HOME/CODEX_HOME/GitHub、full access、独立 worktree
+`/home/capi/.codex/worktrees/7e77/xui`、baseline `8aaeae8...` clean。PM 先纠正已 MERGED PR #70 的
+陈旧 lifecycle 状态并冻结 Worker note，之后最多创建一个 `gpt-5.6-luna / max` 正式 Worker；后续
+仍由 PM 独占 Worker 生命周期。
