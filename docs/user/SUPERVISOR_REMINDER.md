@@ -5,9 +5,11 @@
 **当前职责分线（2026-08-16）**：Codex 产品主线与 Zcode 线由两位独立正式 Supervisor 分别负责，
 互不干扰、互不 gating。当前产品 Supervisor Session 为
 `01a0090d-a73a-71e0-9ac8-db428e351c65`，只管理 Codex Reviewer/PM 链；Worker 只能由所属 PM 管理。
-产品线不得读取、枚举、审核、等待、修改、归因或回收任何 Zcode task/Session/branch/worktree/
-Issue/PR/mailbox/backlog，也不得因 Zcode 状态暂停。Zcode Supervisor 继续独立负责既有治理与 mailbox，
-不介入产品 Role 链；下文 Zcode 快照只属于其线，产品 Supervisor 不据此采取动作。
+产品线仍不得读取或管理 live Zcode task/Session/branch/worktree/队列/Reserve，不得审核、等待、修改、
+合并、关闭或回收 Zcode 工作，也不得因 Zcode 状态暂停。用户已于 2026-08-16 授权唯一例外：产品
+Supervisor/Reviewer/PM 可按需只读消费已由 Zcode Supervisor 验收并合入 accepted mailbox 的成果、
+receipt 和对应 closed Issue/merged PR；读取前核对 frozen source/base 与当前代码漂移。Zcode
+Supervisor 继续独占 mailbox 写入和生命周期，不介入产品 Role 链。
 
 **当前产品链（2026-08-16）**：fresh/live gate GREEN；`gpt-5.6-sol / medium`、当前用户 `capi` 自有
 HOME/CODEX_HOME/GitHub、danger-full-access、approval never、cwd `/work/xui` 均已核验。fresh fetch 后
@@ -29,12 +31,11 @@ Reserve，也不值得制造立即过期的 lineage/browser refresh；因此当�
 busywork。进度必须三项并列：产品 Function 45/541 = 8.32%（117/1598 points = 7.32%），Zcode 已
 准入唯一 Task 125/125 = 100%；临时等权综合为 170/666 = 25.53%。Zcode 不替代 production Function。
 
-**Zcode 消费方式**：accepted sidecar 不会自动进入产品 build/runtime。当前双线强隔离明确禁止产品
-Codex Supervisor/Role 读取、枚举、归因或消费 Zcode mailbox/Issue/PR，因此现在没有自动产品消费者；
-Zcode 产物先服务本线后续选题、复算、导航和 evidence handoff。用户不需要以后逐 Task 重复提醒，
-但若希望产品线开始使用，只需一次性明确授权可读范围/桥接规则，或指定某项 accepted artifact 由本
-Supervisor 形成允许产品线读取的 scoped handoff。授权落盘前不得跨线读取。真正迁入 `main` 仍必须
-由产品线另建明确 PM/Function 任务并重新验收；sidecar 不是产品 gate，过期或缺失不能阻塞产品主线。
+**Zcode 消费方式**：一次性长期只读桥接已经授权，用户无需以后逐 Task 提醒。产品 Codex 在具体问题
+相关时可主动读取 accepted mailbox 中已验收成果，用于导航、provenance、复算和减少重复调查；它们
+不会自动进入 build/runtime。产品角色必须核对 frozen source/base 与当前代码漂移，不能读取或管理
+live 队列、Reserve、Session/worktree、未验收 branch/head，不能写 mailbox、替 Zcode review/merge、
+等待 Zcode 或把 sidecar 设为 gate。真正迁入 `main` 仍需正式 PM/Function 任务重新验收。
 
 ## 产品
 
