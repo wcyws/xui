@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "accounting_complete_no_silent_drop": "pass",
+    "cross_producer_file_last_touch_agreement": "pass",
+    "cross_producer_g09_join_agreement": "pass",
+    "frozen_inputs_present_hash_verified_strict_parse": "pass",
+    "near_miss_scan_clean": "pass",
+    "outputs_round_trip_and_accounting_validated": "pass",
+    "zsb_j01_key_universe_rebuilt_agrees": "pass",
+    "zsb_j05_path_universe_rebuilt_agrees": "pass"
+  },
+  "counts": {
+    "callables": {
+      "joined": 422,
+      "total": 422,
+      "unjoined": 0
+    },
+    "cross_producer_checks": {
+      "file_last_touch_agree": 410,
+      "file_last_touch_checked": 410,
+      "g09_file_join_agree": 422,
+      "g09_file_join_checked": 422,
+      "g09_no_record_agree": 12
+    },
+    "declaration_files": {
+      "distinct": 68,
+      "matched": 68,
+      "unmatched": 0
+    },
+    "paths": {
+      "matched": 68,
+      "total": 585,
+      "unmatched": 517
+    }
+  },
+  "inputs": [
+    {
+      "path": "zcode_docs/artifacts/ZSB-J01/callable_neighborhoods.json",
+      "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J01/callable_neighborhoods.json",
+      "role": "accepted production callable neighborhoods (422 callables, canonical declaration position per callable; the callable side of the join)",
+      "sha256": "8d0793948eca015e9473d17272cb013009ef4faaf8bf2e0ff1db810aea84d133",
+      "status": "present_hash_verified_strict_parse",
+      "task_id": "ZSB-J01"
+    },
+    {
+      "path": "zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+      "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+      "role": "accepted repository path-history/lineage union (585 repository-relative paths over the ZSB-G09/ZSB-I04/ZSB-I05 snapshots; the path side of the join)",
+      "sha256": "be2cd743d5d196c97c0ceb7209a437b0b415fcd5ab8a8a0d08a6b704e067da4a",
+      "status": "present_hash_verified_strict_parse",
+      "task_id": "ZSB-J05"
+    }
+  ],
+  "meta": {
+    "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys, indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-K04",
+    "input_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+    "join_rule": "a ZSB-J01 callable's declaration file joins a ZSB-J05 path key iff the two repository-relative path strings are byte-equal; no basename, prefix, case-fold, similarity or nearest-node join exists",
+    "no_judgment": "no ownership, churn, risk or freshness judgment anywhere; producer records are carried verbatim; navigation only",
+    "source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "task_id": "ZSB-K04"
+  }
+}
