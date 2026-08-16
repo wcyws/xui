@@ -92,8 +92,9 @@ subagent：
 - 新 head 必须重新获得两个 fresh PASS。
 
 首次实现不计入返修轮数。frozen Issue 可设置更低预算，但最多进行五轮 fresh repair Builder；每轮由
-一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验。合同失效、风险升级或明显
-重复 root finding 可以提前停止。第五轮仍未通过时写
+一个 fresh Builder 产出新 head，并由该 tier 的全部 fresh Checker 完成复验。Issue 状态和 TASK_LOCK
+持续记录 `repair_round=used/budget`。合同失效、风险升级或明显重复 root finding 可以提前停止。配置
+预算耗尽时写
 `blocked_by=zcode-repair-budget-exhausted`，停止修改，并在外部验收接口留下原 Issue/PR/branch、exact
 head、历轮 finding 摘要、最后失败证据和未解决问题，供外部流程接管；不得无限补丁。
 
@@ -157,7 +158,7 @@ Forbidden paths:
 Inputs/outputs/direct dependencies:
 Contract source/hash:
 Oracle / negative controls / root chain:
-Drift keys / conflict keys / repair budget / adoption note:
+Drift keys / conflict keys / repair_round=used/budget / adoption note:
 Expected changed paths / diff size / external verification / evidence format:
 Required minimum verification:
 Known findings (rework only):
@@ -187,7 +188,8 @@ Do not edit, expand scope, or accept evidence from a different head.
 每次新对话用几行文字记录 RUN_LOCK：repo、main/mailbox heads、协议版本、Issue #260、队列顺序和环境
 是否可用。
 每任务再记录 TASK_LOCK：Issue、class、Function ID、source base、contract hash、target、allowlist hash、
-oracle、negative controls、root chain、drift/conflict keys、verification tier 和 repair budget。Builder
+oracle、negative controls、root chain、drift/conflict keys、verification tier 和
+`repair_round=used/budget`。Builder
 在修改前、提交前、交付前自然复核，Checker 在验收前复核；任何不一致都说明 blocker，不用脚本打断。
 
 Coordinator、Builder、Checker 每次行动前都用明确事实回答，不允许凭“应该”“看起来”继续：
@@ -213,7 +215,8 @@ runtime 不可用、队列无可执行项或剩余项都有明确 blocker 时，
 
 队列为空时如实结束；不得自行扫描 catalog 找活、创建 Issue、解锁 Reserve 或制造 busywork。
 
-五轮返修耗尽的任务不再留给下一轮 Zcode 重试。交接包至少包含原 Issue/PR/branch、exact head、实际
+配置返修预算耗尽的任务不再留给下一轮 Zcode 重试，且预算不得超过五轮。交接包至少包含原
+Issue/PR/branch、exact head、实际
 返修轮数、历轮 finding 摘要、最后失败命令/证据和未解决问题；写回外部验收接口后停止修改。
 
 单项失败只阻塞该项。当前对话开始混淆任务时，先把已知状态和证据写回 GitHub，不再领取新任务；以后

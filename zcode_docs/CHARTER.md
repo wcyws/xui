@@ -68,7 +68,7 @@ independent tasks without needing to know who accepts it.
 - Post the machine-readable receipt on the Issue/PR:
 
   ```
-  ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> contract=<sha256-or-none> blocked_by=<stable-id-or-none>
+  ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> contract=<sha256-or-none> repair_round=<used>/<budget> blocked_by=<stable-id-or-none>
   ```
 
 - Stop when the queue is drained or only a blocker remains; update the batch
@@ -81,7 +81,7 @@ independent tasks without needing to know who accepts it.
   Zcode performs no more than five fresh repair rounds. Each round requires a new
   Builder head and all required fresh Checker results. Contract drift, risk
   escalation or a clearly repeated root finding may stop earlier.
-- When the fifth repair round still fails, stop modifying the task and leave the
+- When the configured repair budget is exhausted, stop modifying the task and leave the
   original Issue/PR/branch, exact head, round findings, final failing evidence and
   unresolved problem at the external acceptance interface for takeover.
 - An invalid, drifted or oversized frozen package is never repaired by Zcode.
