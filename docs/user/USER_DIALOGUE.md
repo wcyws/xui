@@ -1308,3 +1308,34 @@ source `64499dfa...`、mailbox `4c1132bb...`、输入 artifact SHA-256、独占 
 fresh 双运行/negative gate/独立 Checker 与 no-output-on-failure 停止条件；I 任务不互相消费，也不
 gating Codex。live 队列为 `zcode-claimed=0 / zcode-review=0 / zcode-ready=6 / codex-review=0`；
 任务数量和运行时间仍不是停止条件。
+
+## 2026-08-16 Zcode Batch I 返回验收与 Batch J 最大有效库存
+
+用户再次明确：当前 Supervisor 只负责 Zcode 对接；Zcode 已返回。必须先理清职责、用户需求与项目
+进度，严格按既有文档、边界和规范完成验收；随后给 Zcode 安排任务时尽量最大化，不限制任务数量。
+“最大化”继续解释为发布当前全部真实有用、低推理、非 critical-path、非前置且路径/合同/依赖/Git
+生命周期互斥的工作，不授权重复 aggregate、busywork，或放宽 schema、migration、composition、
+共享 contract、production provider/consumer 前置、架构/ownership 裁决与产品推理禁区。
+
+Live GitHub 显示 Batch I #552–#557 已全部进入 `codex-review`。Supervisor 没有按 Zcode Checker 回执
+直接接受，而是对 PR #559–#564 的 fixed head 分别核对 frozen Issue、exact base/head、allowlist 和
+`git diff --check`，执行输入 hash、独立 key/count rebuild、negative gates、source checks 与 fresh
+regeneration，并确认生成结果与 committed artifacts 相同。I06 另用真实 Chromium 从 `file://` 页面
+验证 path、Function ID、heading/anchor、reference token、unresolved 五轴，共 41/41 PASS，零非本地
+请求、零 console/page error。6 项随后顺序合入，mailbox 前进到
+`f1bb635d31e3da06173821511014686e59c4bbea`；对应 Issue 与 Batch I #551 关闭，远端任务 branch
+由 auto-delete 回收，Supervisor 的 6 个 clean 验收 worktree 全部回收。
+
+Supervisor 基于新 mailbox 的真实 artifact 图、全部历史 sidecar 标题和 Reserve 条件做去重盘点。
+Batch J 控制 Issue #565 已发布当前全部 5 个合格、互不消费的任务：#566 `ZSB-J01` Go callable
+call/test/runtime-facet neighborhood、#567 `ZSB-J02` Go type dependency evidence neighborhood、#568
+`ZSB-J03` Go test topology→production-reference navigation、#569 `ZSB-J05` repository path
+history/accepted-lineage neighborhood、#570 `ZSB-J04` Web route/symbol evidence neighborhood。每项冻结
+source `64499dfa...`、mailbox `f1bb635d...`、输入 SHA-256、独占 allowlist、exact-identity 输出合同、
+negative/no-output gates、fresh 双运行与不同 Checker；均不 gating Codex。
+
+为遵守“不制造 busywork”，本轮明确不发布另一个通用 offline browser/explorer（与 R01/F04/I06
+重复），也不建立每批合并后立即自我失效的 mailbox refresh 循环。Reserve #287/#288/#289/#291/#292
+的 Reference、DTO、asset brief、compiler、formatter unlock 条件仍未满足。live 目标队列为
+`zcode-claimed=0 / zcode-review=0 / zcode-ready=5 / codex-review=0`；Zcode 应按固定 prompt 完成 runtime
+readiness、claimed recovery、review 队列后清空全部 ready，任务数量和运行时间不是停止条件。

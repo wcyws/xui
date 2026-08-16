@@ -165,17 +165,19 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
 - 当前会话是独立的 Zcode-only Supervisor；历史“先不管 Zcode”只约束另一条 Codex 产品主线，不能
   用来冻结本线。用户于 2026-08-14 再次要求：Zcode 返回后先真实验收，再把全部合格任务给满，任务
   数量不设上限，但上述 sidecar 红线一项也不能放宽。
-- 最新 live handoff 以 Batch #551 为准：Zcode 返回 #511、#525–#536 共 13 项，Supervisor 对
-  PR #538–#550 的 exact heads 执行 frozen hash/base、allowlist、`git diff --check`、negative gate、
-  full source-check、fresh 双运行 byte identity 与 committed artifact equality 后全部接受；mailbox
-  已前进到 `4c1132bbde7e53c1d1a878986e899f23442e7c33`，Issue 已关闭且 13 条远端任务 branch
-  已回收。Batch I #551 已发布当前全部 6 个新合格任务 #552–#557：Go callable、Go
-  type/construction、Web symbol、repository-path evidence、current-mailbox lineage refresh 与离线
-  docs/Function browser；全部只消费已接受 immutable artifacts、拥有独占路径并互不依赖。当前
-  source base 为 `64499dfa7abd49c73d9ecd6303c161071d4614cb`；live 队列为
-  `zcode-claimed=0`、`zcode-review=0`、`zcode-ready=6`、`codex-review=0`。Zcode 应清空全部 ready；
-  任务多和运行时间长不是停止条件。#287/#288/#289/#291/#292 仍是未解锁 Reserve。以后必须重新
-  执行 live 查询，不把本快照当常量。
+- 最新 live handoff 以 Batch #565 为准：Zcode 返回 Batch I #552–#557 后，Supervisor 对
+  PR #559–#564 的 exact heads 执行 frozen hash/base、allowlist、`git diff --check`、negative gate、
+  source-check、fresh regeneration 与 committed artifact equality；I06 额外以真实 Chromium
+  `file://` 通过 41/41 检查。6 项全部接受，mailbox 已前进到
+  `f1bb635d31e3da06173821511014686e59c4bbea`，Issue 与 Batch I #551 已关闭，远端任务 branch 和
+  clean 验收 worktree 已回收。Batch J #565 已发布当前全部 5 个新合格任务：#566 callable
+  call/test/runtime-facet neighborhood、#567 type dependency neighborhood、#568 test topology→production
+  reference navigation、#569 path history/accepted-lineage neighborhood、#570 Web route/symbol
+  neighborhood；全部只消费已接受 immutable artifacts、拥有独占路径、互不依赖且不 gating Codex。
+  当前 source base 为 `64499dfa7abd49c73d9ecd6303c161071d4614cb`；live 队列为
+  `zcode-claimed=0`、`zcode-review=0`、`zcode-ready=5`、`codex-review=0`。库存没有数值上限，但重复
+  browser/refresh、busywork 和所有禁区不会为了数量放宽。#287/#288/#289/#291/#292 仍是未解锁
+  Reserve。以后必须重新执行 live 查询，不把本快照当常量。
 - 历史 Batch #272 曾发布 #273–#285 共13项和 Reserve #286–#292共7项；这些数量不得当作当前
   队列。2026-08-14 live快照为0个`zcode-ready`、#285一个`zcode-review`外部集成blocker，其余交付
   多数在`codex-review`等待Codex；以后每次都以两条live查询为准。Zcode离线时runtime unverified。
