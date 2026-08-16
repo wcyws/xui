@@ -101,9 +101,12 @@ Remnawave 是用户明确确认的全项目中心化、多节点 Xray 管理架�
 
 不设置 checkout/Worker/启动硬 gate。Reference 研究只需记录问题、Function IDs、commit、文件、采用/拒绝内容和许可证影响。
 
-## 当前真实状态
+## 历史状态记录（非当前调度指令）
 
-实时事实只在 [`../core/STATUS.md`](../core/STATUS.md) 维护，本摘要不复制逐 PR 历史。Repository Intake、Wave 1 首批基础能力和若干 Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
+当前事实只认本文件顶部“当前职责分线/当前产品链/Zcode 消费方式”与
+[`../core/STATUS.md`](../core/STATUS.md) 顶部、`## 下一步`。以下内容仅保留历史审计，不得作为当前
+Role、队列、handoff freeze、候选或“忽略 Zcode”指令。Repository Intake、Wave 1 首批基础能力和若干
+Wave 2 最小切片已有真实 Go/React 代码、GitHub PR 与 fresh 验证，但完整产品主链仍远未闭合。
 
 **2026-08-13 NEW SUPERVISOR LIVE GATE**：当前正式 Supervisor Session
 `019ffbbf-c8a2-7330-b17b-f1ff0ec51fa5` 已完成 fresh/live gate并判定 GREEN；当前用户、HOME、

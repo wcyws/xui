@@ -10,7 +10,7 @@
   不介入 Codex PM/Worker、产品实现或主线裁决。两线通过 GitHub mailbox 异步交接，互不 gating。
   用户已于 2026-08-16 授权产品 Codex 对 **已验收并合入 accepted mailbox** 的成果做按需只读消费；
   live 队列、Reserve、Zcode Session/worktree/branch 与 mailbox 写操作仍由本线独占。
-- **CODEX PRODUCT SUPERVISOR LIVE TAKEOVER（2026-08-16）**：新产品 Supervisor Session
+- **CODEX PRODUCT SUPERVISOR STARTUP SNAPSHOT（2026-08-16，历史）**：新产品 Supervisor Session
   `01a0090d-a73a-71e0-9ac8-db428e351c65` 已完成 fresh/live gate并判定 GREEN：
   `gpt-5.6-sol / medium`，`uid=1002(capi)`，`HOME=/home/capi`，
   `CODEX_HOME=/home/capi/.codex`，full/danger-full-access、filesystem unrestricted、sandbox disabled、
@@ -79,7 +79,7 @@
   source/base 与当前产品代码漂移；不得读取或管理 live Zcode 队列、Reserve、Session/worktree、未验收
   branch/head，不得写 mailbox、替 Zcode 审核/合并/关闭、等待 Zcode 或让产品主线被 sidecar gating。
   任何成果真正进入 `main`/产品 runtime 仍需正式 PM/Function 任务。
-- **ZCODE BATCH J PARTIAL ACCEPTANCE（2026-08-16）**：Zcode 已返回 Batch I #552–#557，经 Supervisor 对
+- **ZCODE BATCH J PARTIAL ACCEPTANCE（2026-08-16，历史快照）**：Zcode 已返回 Batch I #552–#557，经 Supervisor 对
   PR #559–#564 的 fixed head 独立核对 frozen base/input hashes、PR base/head、allowlist、
   `git diff --check`、negative gates、source checks 与 committed artifact equality 后全部接受；I06
   另以真实 Chromium `file://` 完成 41/41 检查，零非本地请求、零 console/page error。6 项已顺序合入
@@ -349,31 +349,29 @@
 
 2. 当前 ACTIVE DELIVERY，本 Codex 产品链只有 Supervisor
    `01a0090d-a73a-71e0-9ac8-db428e351c65` active；N03-F03 产品/closeout与全部下级生命周期已收敛，
-   无 Active Reviewer、PM 或 Worker。下一步先从最新 `main` 做一次新的有界 live dependency review，
-   只比较当前代码、相关 PM README、active ownership/call-edge 与精确产品 GitHub 事实，再创建至多一个
-   正式 PM。不得把 N03-F03 扩张为 N08-F04 policy/schema，也不得因 router 已接线就声称用户可达 REST。
-   accepted Zcode mailbox 的已验收 artifact/tool/receipt 仅在具体候选相关时按需只读消费；读取前核对
-   accepted mailbox、frozen source/base 与当前代码漂移，不读取或管理 live 队列/Reserve/Session/
-   worktree/未验收 head，不等待 Zcode，不让 sidecar gating 产品主线，真正采用仍走正式 PM/Function。
+   无 Active Reviewer、PM 或 Worker。下一步由 Supervisor 从最新 `main` 做一次新的有界 live dependency
+   review，只比较当前代码、相关 PM README、active ownership/call-edge 与精确产品 GitHub 事实。仅在
+   出现真实 ownership 或共享契约冲突时创建临时正式 Reviewer；否则直接选择并创建至多一个正式 PM。
+   不得把 N03-F03 扩张为 N08-F04 policy/schema，也不得因 router 已接线就声称用户可达 REST。
+   若已冻结 Function 与 accepted C 类 candidate package 匹配，所属产品 PM 可按 Function ID/owned path
+   做一次零等待只读查找，核对 source base、contract hash、drift keys 与 patch applicability，再独立
+   review/test；缺失、陈旧或不适用立即继续自己的实现。不得读取或管理 live Zcode，也不得等待或 gating。
    C14-F01、C14-F03 与 C15-F06 已完成；C14-F02 因真实产品 patch 合同缺口保持阻塞，C15-F01 因 security side/必填
    字段/证书策略合同不足保持阻塞。`C15-F05 GenerateRealityKeyPair(nodeID)` 也不得机械启动：现有
-   合同同时写目标节点、本地工具和通过节点 Xray 命令生成，执行位置/依赖 seam 尚不唯一。Reviewer
-   仅从当前代码、PM README、
-   GitHub 与 active dependency graph 选择一条能推进用户可运行主链的非阻塞 PM；Reviewer 完成裁决
-   即归档，不作为常驻审批层。C05-F03 已完成。
+   合同同时写目标节点、本地工具和通过节点 Xray 命令生成，执行位置/依赖 seam 尚不唯一。C05-F03 已完成。
    C05-F02 仍必须先由用户裁决首次 host-key
    enrollment 与 key/endpoint 变化后的 re-accept 规则；C05-F04 继续受 C05-F02 阻塞。PM09
    C22-F02/C22-F01 与 PM00 C00-F05 继续按 Issue #176 DAG 阻塞，durable requirements 尚不足以
    冻结 concrete NodeSnapshot schema。禁止 fake/no-op provider/schema/policy invention或用户可访问
    完成声明。未来 `cmd/xpanel-controller` 仍须闭合 config、Controller DB/migrations、real codec/
    repository/five services、built `web/dist` SPA handler、BuildRouter、HTTP server/lifecycle/error logging；
-2. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
-3. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
-4. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
-5. 活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。正式 Role 必须是独立可见、可恢复的新 Codex Session，Subagent 不得冒充 Role 或绕过总数、PM 数或 Active Worker 上限；
-6. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
-7. C02-F01 已作为 injected router composition 消费五个既有 credential handler seams与 Node create seam；C00-F04 已构造 real Node repository/NodeCreator。后续 C00-F05/cmd composition 只负责真实 lifecycle、SPA与HTTP/polling消费，不得重复 handler/repository/service/error分类、扩张SSH/event wiring或吞并相邻CRUD。
-8. C01-F06 同时提供PM02 nodes `Definitions()`但不接管PM00 app composition；provider合入后由PM00 C00-F03显式追加到`RunControllerMigrations`，不得用全局registry/`init()`或只在测试中迁移来声称production table已接入。
+3. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
+4. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
+5. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
+6. 活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。正式 Role 必须是独立可见、可恢复的新 Codex Session，Subagent 不得冒充 Role 或绕过总数、PM 数或 Active Worker 上限；
+7. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
+8. C02-F01 已作为 injected router composition 消费五个既有 credential handler seams与 Node create seam；C00-F04 已构造 real Node repository/NodeCreator。后续 C00-F05/cmd composition 只负责真实 lifecycle、SPA与HTTP/polling消费，不得重复 handler/repository/service/error分类、扩张SSH/event wiring或吞并相邻CRUD。
+9. C01-F06 同时提供PM02 nodes `Definitions()`但不接管PM00 app composition；provider合入后由PM00 C00-F03显式追加到`RunControllerMigrations`，不得用全局registry/`init()`或只在测试中迁移来声称production table已接入。
 
 ## 真实未完成项
 
