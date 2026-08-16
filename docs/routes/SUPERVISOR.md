@@ -20,11 +20,12 @@ Zcode P 类合入 `main` 后就是普通 canonical Git 事实；日常 Superviso
 accepted-only 只读桥接继续适用于 C/E/M：Codex Supervisor/Reviewer/PM 可在具体任务相关时零等待读取
 accepted mailbox；缺失、漂移或不适用立即继续，不得把 mailbox 设为 gate。
 
-承担本轮 Zcode 接口管理时，Supervisor 负责 harvest、冻结任务、路径/依赖冲突排除、返回验收、P 类
+承担本轮 Zcode 接口管理时，Supervisor 负责 harvest、冻结任务与 review budget、路径/依赖冲突排除、返回验收、P 类
 合入 main、C/E/M 合入 mailbox、返修决定、固定 prompt 和 Git 生命周期；Zcode 对话内部没有
-Supervisor、PM 或 Codex 正式 Reviewer。Zcode 的 Run Coordinator、Task Builder、Spec Checker、
-Evidence Checker 和 Standard Checker 都由同一个 Zcode 父对话自行创建为单任务/单检查轴子 agent，
-用户不逐个创建对话。若 Codex 产品线先开始同一 Function/路径/合同，Codex
+XUI 正式 Supervisor、PM、Reviewer 或 Worker 权力。用户每次新建的 Zcode 对话就是本轮唯一主对话；
+Zcode 本体在当前对话担任 Run Coordinator，并自行创建 Task Builder、Spec Checker、Evidence Checker
+和 Standard Checker 子 agent。用户不逐个创建对话。只有当前承担接口职责的 Codex Supervisor 可以
+最终验收、裁决返修和合并。若 Codex 产品线先开始同一 Function/路径/合同，Codex
 优先，Zcode 项关闭或转为仍有价值的 evidence；产品线不协调、不等待。
 
 ## 默认阅读

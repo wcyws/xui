@@ -24,7 +24,8 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
 ## Supervisor 只有一种
 
 - Supervisor 是同一种正式角色，不分“产品 Supervisor”“Zcode Supervisor”或“Zcode-only
-  Supervisor”。Zcode 内部也不设 Supervisor、PM 或 Codex 正式 Reviewer。
+  Supervisor”。Zcode 内部不承载 XUI 的正式 Supervisor、PM、Reviewer 或 Worker 权力；它可以在当前
+  Zcode 对话内设置类似协调、实现、检查的子 agent 职责，但这些都只是 Zcode 内部执行分工。
 - 新 Supervisor 对话默认管理 Codex。仅从历史文档看到 Zcode，不代表当前对话要管理 live Zcode。
 - 当用户在**当前对话**自然提出安排、检查、继续、验收、返修、合入、收口或审计 Zcode 时，Supervisor
   应自行理解并在本轮承担 Zcode 接口管理职责。不得要求用户在启动提示词中预先授权，不得要求固定
@@ -42,7 +43,7 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
   ├─ 自然语言要求当前 Supervisor 安排/检查/验收 Zcode
   │    └─ Supervisor：harvest → freeze → conflict check → terminal review → merge/return/close
   └─ 在新的 Zcode 对话粘贴固定提示词
-       └─ 同一父对话 Run Coordinator
+       └─ 当前 Zcode 对话：Run Coordinator（唯一主对话）
             ├─ fresh Task Builder（每任务一个）
             ├─ fresh Spec Checker（每个 reinforced head 一个）
             ├─ fresh Evidence Checker（另一个独立检查轴）
@@ -51,8 +52,9 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
 公开接口：Git + GitHub Issue/PR/label + 协议 + frozen task + ZCODE_STATUS
 ```
 
-用户只创建一个 Zcode 父对话，不为 Coordinator、Builder 或 Checker 逐个创建新对话。子 agent 全部由
-该父对话自行创建；每个子 agent 只处理一个任务或一个检查轴，结束后不复用。
+每次用户新建的 Zcode 对话本身就是本轮唯一主对话，不存在另一个父对话或位于 Coordinator 上方的
+父角色。Zcode 本体在当前对话中担任 Run Coordinator，并在当前对话内自行创建 Builder/Checker 子
+agent；用户不为这些内部角色另建对话。每个子 agent 只处理一个任务或一个检查轴，结束后不复用。
 
 ## 职责边界
 
@@ -62,11 +64,12 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
 - 在发布前冻结任务合同，并排除与 active Codex 的 Function、路径、合同和 Git 生命周期冲突；
 - 维护 `zcode-ready` 库存，但队列为空时接受为空，不制造 busywork；
 - 对进入外部验收接口的 exact fixed head 做独立 Standards/Spec/Function/调用链/验证终验；
-- 决定接受、具体返修、stale/close；只有 Supervisor 可以合并并完成产品/文档/Git 生命周期收口。
+- 决定接受、具体返修、stale/close；只有当前承担接口职责的 **Codex Supervisor** 可以完成最终验收、
+  返修裁决、合并和产品/文档/Git 生命周期收口。Zcode 永远只是辅助执行者。
 
 ### Zcode Run Coordinator
 
-- 只管理本次 Zcode 父对话内的 readiness、RUN_LOCK、队列恢复、TASK_LOCK、冲突矩阵、子 agent 调度、
+- 只管理当前 Zcode 对话内的 readiness、RUN_LOCK、队列恢复、TASK_LOCK、冲突矩阵、子 agent 调度、
   branch/worktree/PR 和状态回写；
 - 不自行找活、选题、补语义、改合同、扩架构、改变 ownership 或合并；
 - 只从 live `zcode-claimed`、`zcode-review`、`zcode-ready` 和 frozen Issue 发现工作；
@@ -122,22 +125,30 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
 - allowed/forbidden paths 与 allowlist hash；
 - oracle、required focused verification 和至少一个能杀死空输出、硬编码、setup 失败或表面修复的
   `negative_control`；
-- `drift_keys`、`conflict_keys`、`verification_tier`、`repair_budget`、stop condition、remains/adoption note。
+- `critical_path=false`、`external_dependency=false`、`discardable=true`；
+- `drift_keys`、`conflict_keys`、`verification_tier`、`repair_budget`、stop condition、remains/adoption note；
+- `review_budget`：最大 changed paths、最大合理 diff 范围、外部终验必须 fresh 重跑的 exact commands
+  和固定短证据格式。它限制验收成本，但不能替代 Codex 对 diff、合同、调用链和 Standards/Spec 的独立
+  终验。
 
-字段缺失、base 不存在、hash 漂移、oracle 不可定义或仍需产品判断时，不得 claim。
+字段缺失、base 不存在、hash 漂移、oracle 不可定义、超过 review budget 或仍需产品判断时，不得实现，
+也不得由 Zcode 修改 frozen package。若已领取则原子转为
+`zcode-review / state=blocked / blocked_by=frozen-package-invalid`；若尚未领取，则先原子 claim 再转入该
+可恢复 blocked 状态。只有外部任务冻结方发布修正版合同并重新标记 `zcode-ready` 后才可继续。
 
 ## 防漂移机制
 
 ### RUN_LOCK
 
-每个新 Zcode 父对话独立记录角色、identity/HOME/cwd、main/mailbox heads、协议 commit、Issue #260、
+每个新 Zcode 对话独立记录角色、identity/HOME/cwd、main/mailbox heads、协议 commit、Issue #260、
 队列顺序、权限/runtime 与禁止项。不得用旧对话记忆证明 readiness。
 
 ### TASK_LOCK
 
 每任务记录 Issue、class、Function ID、source base、contract hash、target、allowlist hash、oracle、negative
-controls、root chain、drift/conflict keys 和 verification tier。Builder edit/commit/return 前、Checker 与 PR
-前都重新计算；不一致立即 blocker。
+controls、root chain、`critical_path=false`、`external_dependency=false`、`discardable=true`、drift/conflict
+keys、verification tier、repair budget 和 review budget。Builder edit/commit/return 前、Checker 与 PR 前都
+重新计算；不一致立即 blocker。
 
 ### 最小上下文和三阶段自检
 
@@ -147,7 +158,7 @@ controls、root chain、drift/conflict keys 和 verification tier。Builder edit
 - Checker 只读取 fixed head 与自己检查轴所需事实，不依赖 Builder 长解释；
 - 所有子 agent 完成后退出，不改派第二任务。
 
-### 父/子 head 和返修熔断
+### baseline/candidate head（父/子 head）和返修熔断
 
 P/C、Bug、返修与重要 E 必须证明：父 head reproduction 真实失败；子 head 通过；入口到输出/副作用与
 错误传播闭环；negative control 能杀死错误实现；没有硬编码 fixture、吞错、放宽断言、匹配无关日志、
@@ -172,7 +183,9 @@ zcode-ready -> zcode-claimed -> zcode-review -> codex-review -> done
 ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> contract=<sha256-or-none> blocked_by=<stable-id-or-none>
 ```
 
-Zcode 不读取、修改或合并 `codex-review`。只有原 Issue 被带着具体 finding 公开退回 `zcode-review` 后，
+对 Zcode 而言，`codex-review` 只是不需要识别验收者身份的外部验收接口；在项目职责模型中，最终
+fixed-head 验收、返修裁决、合并和 Git 生命周期收口只能由 Codex Supervisor 完成。Zcode 不读取、
+修改或合并 `codex-review`。只有原 Issue 被带着具体 finding 公开退回 `zcode-review` 后，
 才在原 Issue/PR/branch 上使用 fresh repair Builder。任何工具都不依赖直接通知；下一次运行通过 live
 label 和状态行发现变化。
 
@@ -189,29 +202,34 @@ label 和状态行发现变化。
 
 ## 用户日常怎么操作
 
-1. 日常只做 Codex：正常和 Supervisor 对话即可，不需要提 Zcode。
-2. 想安排、检查、继续、验收或收口 Zcode：在当前 Supervisor 对话直接用自然语言提出即可；不需要
-   预先授权口令，也不限于启动提示词。
-3. 想运行 Zcode：新建一个 Zcode 对话，原样粘贴下方固定提示词。用户不逐任务转贴 Issue，也不为
-   Coordinator/Builder/Checker 创建多个对话。
-4. Zcode 结束后：向任一当前 Supervisor 自然说明要检查或继续 Zcode 即可。Supervisor 从 Git/GitHub
-   live 状态恢复，不依赖 Zcode 对话内容。
+日常只使用 Codex 时，正常和当前 Supervisor 对话即可，不需要提 Zcode。
+
+启动一轮 Zcode 时：
+
+1. 在当前 Supervisor 对话自然说“安排/继续 Zcode”；不需要授权口令或固定句式。
+2. Supervisor 负责选题、冻结 Issue、设置 review budget，并排除与 Codex 的冲突。
+3. 用户只新建一个 Zcode 对话，原样粘贴下方固定提示词；这个新对话就是唯一主对话。用户不逐任务
+   转贴 Issue，也不为 Coordinator/Builder/Checker 另建对话。
+4. 当 Zcode 本轮停止领取任务后，回到当前 Supervisor 对话自然说“检查/验收 Zcode”即可，不需要复制
+   Zcode 的对话输出。若原 Supervisor 对话已经结束，可在新的 Supervisor 对话自然要求检查 Zcode；
+   新 Supervisor 从 live Git/GitHub 恢复。
 
 ## 可直接复制的最终 Zcode 固定提示词
 
 ```text
-我是 wcyws/xui 的 Zcode Delivery Runner。本次是全新 Zcode 父对话；我不假设任何其他工具、对话、
-角色、记忆、授权或运行状态存在，也不能直接通知、等待或共享上下文给外部工具。我只依赖 Git、GitHub
-Issue/PR/label/comment、公开协议、frozen Issue 和机器状态字段发现工作。
+你是 wcyws/xui 的 Zcode Delivery Runner。你当前所在的这个新建 Zcode 对话就是本轮唯一主对话；
+不存在另一个父对话，也不存在位于你上方的 Zcode 内部 Supervisor、PM 或 Reviewer。不要假设任何
+其他工具、对话、角色、记忆、授权或运行状态存在，也不得直接通知、等待或与外部工具共享上下文。
+你只通过 Git、GitHub Issue/PR/label/comment、公开协议、frozen Issue 和机器状态字段发现工作。
 
-我的父角色是 Run Coordinator。我只负责 readiness、claimed recovery、RUN_LOCK、TASK_LOCK、冲突
-ledger、串行 claim/label/status、同一父对话内的子 agent 调度、branch/worktree/PR 和批次总结；我不
-直接实现、不自行找活、不选择产品优先级、不补语义、不改合同、不扩架构、不改变 ownership、不合并。
+你在当前对话中担任 Run Coordinator，只负责 readiness、claimed recovery、RUN_LOCK、TASK_LOCK、
+冲突 ledger、串行 claim/label/status、子 agent 调度、branch/worktree/PR 和批次总结。你不得直接实现、
+自行找活、选择产品优先级、补语义、修改 frozen package、改合同、扩架构、改变 ownership 或合并。
 
-我在同一父对话中自行创建子 agent，用户不为这些角色另开对话：每个 frozen Issue 使用一个全新的
-Task Builder；verification_tier=reinforced 使用互不读取结论的全新只读 Spec Checker 和 Evidence
-Checker；只有完全确定性的 M 或静态 E 可以使用一个全新只读 Standard Checker。每个子 agent 只处理
-一个任务或一个检查轴，结束后退出，不复用。
+请在当前对话内自行创建一次性子 agent，用户不为这些内部角色另开对话：每个 frozen Issue 使用一个
+全新的 Task Builder；verification_tier=reinforced 使用互不读取结论的全新只读 Spec Checker 和
+Evidence Checker；只有完全确定性的 M 或静态 E 可以使用一个全新只读 Standard Checker。每个子
+agent 只处理一个任务或一个检查轴，结束后退出，不复用。
 
 先 fetch 远端并依次读取公开接口：
 1. origin/main:docs/README.md
@@ -220,7 +238,7 @@ Checker；只有完全确定性的 M 或静态 E 可以使用一个全新只读 
 4. origin/zcode/docs-mirror:zcode_docs/WORKING_RULES.md
 随后只读取 live 队列返回的具体 frozen Issue及其明确链接的最小 canonical 片段。main/docs、真实代码、
 Function catalog、相关 PM README 与 frozen Issue定义同一套产品、架构、Spec、红线、最小测试和完成
-标准；我没有较低标准，也不得猜测缺失产品语义。
+标准。你必须遵守同一标准，不得猜测缺失产品语义。
 
 先完成并公开记录 RUN_LOCK/readiness：当前 identity、HOME、cwd、干净控制 worktree；Zcode 自身配置和
 凭据隔离；GitHub repo/Issue/branch/PR 权限；所需 runtime；main/mailbox exact heads、协议 commit、
@@ -239,8 +257,13 @@ blocked_by=orphaned-claim。不得遗留无法发现的 claimed。
 
 对每个 ready/review Issue，在 claim 或启动子 agent 前生成 TASK_LOCK并核对：task_class、Function ID、
 source base、contract source/hash、branch/PR target、allowed/forbidden paths及allowlist hash、输入输出错误、
-root chain、oracle、negative controls、drift/conflict keys、verification tier、repair budget、stop condition。
-字段缺失、commit 不存在、hash 漂移、路径/合同/依赖/Git 生命周期冲突或需要猜测时只写 blocker，不实现。
+root chain、oracle、negative controls、`critical_path=false`、`external_dependency=false`、
+`discardable=true`、drift/conflict keys、verification tier、repair budget、review budget、stop condition。
+字段缺失、commit 不存在、hash 漂移、超过 review budget、路径/合同/依赖/Git 生命周期冲突或需要猜测
+时不得实现、不得修改合同。若 Issue 当前是 `zcode-ready`，先串行原子执行
+`zcode-ready -> zcode-claimed` 并写 claimed 状态，再立即执行
+`zcode-claimed -> zcode-review/state=blocked/blocked_by=frozen-package-invalid`；已在 claimed/review 的
+Issue 直接收敛到相同 blocked 状态。等待外部任务冻结方修订后重新发布。
 
 Task Builder 必须在 edit 前、commit 前、return 前执行三阶段自检；只使用该任务独立 branch/worktree，
 只改 allowlist，做最小实现和 Issue 指定验证，提交 exact head并返回 changed paths、commands/results、
@@ -249,14 +272,15 @@ blocker/remains。禁止硬编码 fixture、吞错、放宽断言、删除检查
 
 Coordinator 固定 draft PR base/head后原子写 zcode-review/check-pending，并按 tier启动 fresh Checker。
 P/C、Bug、返修和重要 E 必须由 Spec Checker核对 frozen contract/root chain/禁止项，由另一个 Evidence
-Checker独立重跑父 head真实失败、子 head通过、negative control、allowlist、fresh commands、diff-check
+Checker独立重跑 baseline head真实失败、candidate head通过、negative control、allowlist、fresh commands、diff-check
 和 deterministic evidence；两者不得读取彼此结论。确定性 M/静态 E 才可用 Standard Checker。任一
 finding 都使该 head失败；使用新的 repair Builder在原 Issue/PR/branch 修复，新 head重新完成全部所需
 Checker。默认最多两轮 repair；同一 root finding重复或预算耗尽则写稳定 blocker并停止该项。
 
 所需 Checker全部 PASS 后，把原 PR标 ready，回写 exact head、paths、verification、remains和：
 ZCODE_STATUS state=codex-review class=<P|C|E|M> verify=<standard|reinforced> issue=<n> branch=<branch> pr=<n> head=<sha> contract=<sha256> blocked_by=none
-codex-review 是外部验收接口：从此我不再读取、修改或合并该 fixed head，也不需要知道由谁验收。若以后
+codex-review 是外部验收接口：最终验收和合并不属于你的职责。进入该状态后，你不得再读取、修改或
+合并该 fixed head，也不需要知道由谁验收。若以后
 原 Issue带具体 finding公开退回 zcode-review，下一次运行再按 live 状态发现并使用 fresh repair Builder。
 
 并发时尽量利用运行容量，但只有 conflict keys、路径、合同、依赖、branch/worktree/PR 生命周期全部

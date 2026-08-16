@@ -9,13 +9,16 @@
   仅从历史文档看到 Zcode 不触发 live 管理。当用户在当前对话自然提出安排、检查、继续、验收、返修、
   合入、收口或审计 Zcode 时，Supervisor 自行增加本轮 harvest、冻结、冲突排除、terminal review、
   合入/退回和 Git 生命周期职责；不得要求启动提示词授权口令或固定句式。职责不因历史自动继承到
-  下一对话。Zcode 对话内部没有 Supervisor、PM 或 Codex 正式 Reviewer；Coordinator/Builder/Checker
-  由同一个 Zcode 父对话创建为单任务/单检查轴子 agent。Zcode P 类合入 `main` 后成为 canonical Git 事实，日常 Codex
+  下一对话。每次新建的 Zcode 对话就是本轮唯一主对话；Zcode 本体担任 Run Coordinator 并在当前对话
+  内创建单任务/单检查轴 Builder/Checker 子 agent，不承载 XUI 正式角色权力。只有当前承担接口职责的
+  Codex Supervisor 可以最终验收和合并。Zcode P 类合入 `main` 后成为 canonical Git 事实，日常 Codex
   fresh fetch 后自然使用；C/E/M 只通过 accepted mailbox 按需零等待读取。
 - **ZCODE INTERFACE CORRECTION / LIVE QUEUE（2026-08-16，当前）**：Codex 与 Zcode 是互相不可见的
   独立工具，不共享对话、记忆、子 agent、运行状态或用户指令，只通过 Git、GitHub、协议、frozen Issue
   和 `ZCODE_STATUS` 协作。`codex-review` 名称保留兼容既有 label，语义统一为外部验收接口；Zcode 不
-  需要知道由谁验收，也不能直接通知或等待外部工具。本轮 fresh fetch/query：
+  需要知道由谁验收，也不能直接通知或等待外部工具。固定提示词必须由用户以第二人称“你”向 Zcode
+  下达，不得让用户用“我”冒充 Zcode；无效 frozen package 进入稳定 blocked 状态，由外部冻结方修订。
+  本轮 fresh fetch/query：
   `main=origin/main=ad5839a1186c052b67786af7cfc79293455d7860`，
   `origin/zcode/docs-mirror=4cf23599bfcee3109634f752dca9a6c4e20131bf`，
   `zcode-claimed/zcode-review/zcode-ready/codex-review=0/0/0/0`，`zcode-reserve=5`。当前队列为空，
@@ -245,14 +248,10 @@
   归档，未创建 Worker/Function Issue/分支或实现。`none/tls/reality` kinds 已明确，但 Function
   缺 side 与 TLS/REALITY 最小产品字段/default；REALITY 不允许空 settings 且 server/client 输入
   不同，TLS server 还依赖证书策略。不得用空 typed arm 伪完成。证据已记入 tracking #298。
-- Zcode lifecycle：用户已明确重新启用独立 Zcode 线；Codex 主线的当前 Supervisor仍不启动、等待或
-  代管它。本 Zcode Supervisor只维护治理和 mailbox。每次 Zcode 使用一个 Batch Controller父会话，
-  每个任务使用全新 Worker subagent和不同的只读 Checker subagent；三者都不是Codex正式Role。
-  GitHub mailbox control为Issue #260；常驻握手Issue #262已关闭，继续采用离线批次接力。
-- Zcode dispatch hard boundary：只投放不在 critical path、不会解锁或阻塞 Codex 下一步的低推理
-  高工作量 sidecar 杂活；schema/migration/composition、共享 contract、production provider、
-  架构裁决和主链前置全部保留给 Codex。现有 33 个 Zcode repository PR 仅作为已返回 intake
-  审核，不构成未来分配范式，Codex 当前主线不等待其合并。
+- Zcode lifecycle（历史已覆盖）：旧版“独立 Zcode Supervisor / Batch Controller 父会话 / sidecar-only”
+  模型已被本文件顶部 2026-08-16 纠偏覆盖，只保留为审计记录。现行模型是一个 Supervisor 角色、一个
+  新建 Zcode 对话作为唯一主对话、Run Coordinator + 一次性 Builder/Checker 子 agent、P 类真实产品
+  任务为主、C/E/M 补充；GitHub mailbox control 仍为 Issue #260，Codex 主线永不等待。
 - Zcode environment/mailbox：`zcode/docs-mirror` 已通过 PR #321 收敛掉完整 `docs` 镜像；详细
   Controller/Worker/Checker 准则只保留在该分支的 `zcode_docs/WORKING_RULES.md`。每批 runtime仍须
   live readiness，离线时一律视为 **RUNTIME UNVERIFIED**。2026-08-14 live 队列核对为 1 个

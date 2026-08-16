@@ -1105,6 +1105,10 @@ Recovery Session 恢复 C02-F09；Recovery PM 管理新的 Worker（如需要）
 
 ## 2026-08-13 Zcode 独立线、固定口令与最大有效库存
 
+> 历史称谓说明（2026-08-16 覆盖）：本节及后续历史中的“Zcode-only Supervisor”“Zcode Supervisor”
+> “产品 Supervisor”“父会话/父角色”等只记录当时会话范围或旧实现，不定义现行角色。现行规则是
+> Supervisor 不分型；每个新建 Zcode 对话本身就是该轮唯一主对话。
+
 用户重新划分当前职责：Codex 主线由另一位 Supervisor 处理；本线只负责 Zcode 独立 sidecar，
 不得介入、验收或调度当前 Codex PM/Worker/产品主线。用户要求以后每次只输入同一句固定提示词，
 Zcode 就能自行读取协议和 GitHub mailbox，先处理原 PR 返修，再连续清空全部 ready 任务，不再由
@@ -1619,13 +1623,16 @@ M/E/C-only、candidate-first 方案作如下覆盖性纠正：
    但用户只要在当前对话自然提出安排、检查、继续、验收、返修、合入、收口或审计 Zcode，Supervisor
    就应自行理解并承担本轮 Zcode 接口管理职责。不得要求用户在启动提示词预先授权、背诵口令或使用
    固定句式。仅从历史文档看到 Zcode 不代表当前要管理 live Zcode，职责也不自动继承到下一对话。
-3. Zcode 固定提示词必须从 Zcode 第一人称执行视角编写，不得写“用户已授权另一个 Supervisor”，不得
-   要求 Zcode 假设 Codex、Supervisor 或其他对话存在；只能要求读取公开协议、live 队列和 frozen Issue。
+3. Zcode 固定提示词必须从 Zcode 自身可见事实和执行边界出发，不得写“用户已授权另一个 Supervisor”，
+   不得要求 Zcode 假设 Codex、Supervisor 或其他对话存在；只能要求读取公开协议、live 队列和 frozen
+   Issue。可复制文字由用户向 Zcode 下达，因此语法上必须使用第二人称“你”，不能让用户使用“我”
+   冒充 Zcode。
 4. `codex-review` label 可以保留兼容既有状态机，但语义是“外部验收接口”：Zcode 完成自身检查后停止
    修改 fixed head，不需要知道由谁验收。双方不能直接通知、等待或共享上下文；未来运行只能从 live
    GitHub 状态发现变化。
-5. Zcode 内部不设 Supervisor、PM 或 Codex 正式 Reviewer，但可在一个 Zcode 父对话中自行创建子 agent：
-   父角色 Run Coordinator 只管 readiness、队列、锁、冲突、子 agent 调度、PR 和状态；每任务一个全新
+5. Zcode 内部不承载 XUI 正式 Supervisor、PM、Reviewer 或 Worker 权力。用户每次新建的 Zcode 对话本身
+   就是本轮唯一主对话，不存在另一个父对话或位于 Coordinator 上方的父角色。Zcode 本体在当前对话中
+   担任 Run Coordinator，只管 readiness、队列、锁、冲突、子 agent 调度、PR 和状态；每任务一个全新
    Task Builder；reinforced head 使用两个不同的全新只读 Spec Checker 与 Evidence Checker；只有确定性
    M/静态 E 使用 Standard Checker。用户不为这些角色逐个新建对话，每个子 agent 只处理一个任务或一个
    检查轴，结束后不复用。
@@ -1649,3 +1656,31 @@ USER_DIALOGUE 以及必要的 `origin/zcode/docs-mirror:zcode_docs/{WORKING_RULE
 Supervisor”只保留为当时会话范围记录，不再是当前角色模型。当前 Supervisor 因用户本轮自然要求已
 承担 Zcode 接口协议纠偏职责，但不启动 Zcode、不 harvest 新任务。fresh live 查询为
 `zcode-claimed=0 / zcode-review=0 / zcode-ready=0 / codex-review=0 / zcode-reserve=5`；后续必须重新查询。
+
+## 2026-08-16 用户再次纠正 Zcode 提示词主体、唯一主对话和交互成本
+
+用户指出上一轮虽然纠正了工具隔离，却没有把日常交互逻辑审到底：用户把固定提示词粘贴给 Zcode 时，
+文字中的“我”语法上只能指用户本人，因此“我是 Zcode Delivery Runner”会让用户冒充 Zcode；“从 Zcode
+视角”只能表示提示词依赖 Zcode 自身可见的公开事实，不能改变发送者和接收者关系。最终固定提示词必须
+改为用户对 Zcode 的第二人称命令：“你是……”“请在当前对话内创建子 agent”。
+
+用户同时纠正：每次新建的 Zcode 对话本身就是本轮唯一主对话，不存在另一个父对话，也不存在位于
+Run Coordinator 上方的“父角色”。Zcode 本体在当前对话中担任 Run Coordinator；Task Builder、Spec
+Checker、Evidence Checker、Standard Checker 是它在当前对话内创建的一次性子 agent，用户不再为任何
+内部职责创建额外对话。“父/子 head”只可作为 Git baseline/candidate 证据概念，不能被误读为对话层级。
+
+用户再次强调需要认真复核完整历史要求和交互接口：Zcode 可以通过内部类似 PM/Worker/Reviewer 的
+执行分工推进项目，但这些子 agent 不取得 XUI 正式角色权力；Zcode 永远是辅助角色，最终 fixed-head
+验收、返修裁决、合并和 Git 生命周期收口只能由当前承担接口职责的 Codex Supervisor 完成。用户日常
+只需先自然要求当前 Supervisor 准备/继续 Zcode，由 Supervisor 选题、冻结、设置验收预算并排除 Codex
+冲突；然后新建一个 Zcode 对话粘贴固定提示词；Zcode 停止领取后再自然要求 Supervisor 检查，不需要
+复制 Zcode 对话或管理内部角色。
+
+为避免 Zcode 出错反而增加 Codex 阅读和纠偏成本，每个 frozen package 增加 `review_budget`，冻结最大
+changed paths、最大合理 diff、外部终验 exact commands 和固定短证据格式。字段缺失、合同无效或超过
+预算时，Zcode 不得修改 frozen package，必须进入
+`zcode-review/state=blocked/blocked_by=frozen-package-invalid`，只由外部任务冻结方修订后重新发布。
+
+本轮执行解释：主协议、策略审计、Supervisor route/reminder、STATUS 和 docs-mirror 执行文档必须同轮
+修正；两名独立 reviewer 已先扫描历史用户记录和现行框架，均把第一人称主体错误、虚构父级和 Codex
+独占终验/合并表述不足列为最高优先级问题。仍不启动 Zcode、不创建任务。
