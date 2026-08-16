@@ -170,12 +170,17 @@ composition。Codex 不等待这些返修；详见 `core/REVIEW_2026-08-13_ZCODE
   source-check、fresh regeneration 与 committed artifact equality；I06 额外以真实 Chromium
   `file://` 通过 41/41 检查。6 项全部接受，mailbox 已前进到
   `f1bb635d31e3da06173821511014686e59c4bbea`，Issue 与 Batch I #551 已关闭，远端任务 branch 和
-  clean 验收 worktree 已回收。Batch J #565 已发布当前全部 5 个新合格任务：#566 callable
-  call/test/runtime-facet neighborhood、#567 type dependency neighborhood、#568 test topology→production
-  reference navigation、#569 path history/accepted-lineage neighborhood、#570 Web route/symbol
-  neighborhood；全部只消费已接受 immutable artifacts、拥有独占路径、互不依赖且不 gating Codex。
-  当前 source base 为 `64499dfa7abd49c73d9ecd6303c161071d4614cb`；live 队列为
-  `zcode-claimed=0`、`zcode-review=0`、`zcode-ready=5`、`codex-review=0`。库存没有数值上限，但重复
+  clean 验收 worktree 已回收。Batch J #565 的 5 项均已返回；Supervisor 对每个 fixed head 独立执行
+  exact parent/base、allowlist、`git diff --check`、输入 pins、source/scope checks、negative gates、fresh
+  双重重算与 committed artifact equality。PR #573/#574/#575（#569 J05、#566 J01、#568 J03）
+  Standards 0 / Spec 0，已顺序合入 mailbox；当前
+  `zcode/docs-mirror=a8efbae0e092d3ca5bd9ba161b3a54b56ca2c109`，Issue 已关闭，远端 task branch 已回收。
+  PR #571 / #567 J02 的 negative-gate harness 在 clone/setup 失败时可误接受无关 `GATE FAIL`；
+  PR #572 / #570 J04 将 6 条 unmatched usage site 作为完整记录重复输出却声称 exactly-once。两项均保留
+  原 branch/PR，转 draft + `zcode-review`，必须由 fresh repair Worker 修复并由不同 fresh Checker
+  验收新 exact head。Batch #565 保持 open；当前 source base 为
+  `64499dfa7abd49c73d9ecd6303c161071d4614cb`；live 队列为
+  `zcode-claimed=0`、`zcode-review=2`、`zcode-ready=0`、`codex-review=0`。库存没有数值上限，但重复
   browser/refresh、busywork 和所有禁区不会为了数量放宽。#287/#288/#289/#291/#292 仍是未解锁
   Reserve。以后必须重新执行 live 查询，不把本快照当常量。
 - 历史 Batch #272 曾发布 #273–#285 共13项和 Reserve #286–#292共7项；这些数量不得当作当前
