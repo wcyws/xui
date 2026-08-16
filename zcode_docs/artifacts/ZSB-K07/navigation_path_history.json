@@ -1,0 +1,2355 @@
+{
+  "diagnostics": [],
+  "dynamic_facts": [
+    {
+      "module": "src/AppShell.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/AppShell.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/AppShell.tsx"
+      },
+      "nav_key": "src/AppShell.tsx:34:15",
+      "normalized_module": "web/src/AppShell.tsx",
+      "record": {
+        "api": "NavLink",
+        "expression": "item.to",
+        "expression_kind": "PropertyAccessExpression",
+        "line": 34,
+        "module": "src/AppShell.tsx",
+        "nav_key": "src/AppShell.tsx:34:15",
+        "what": "navigation.to"
+      },
+      "site_i03_jsx_position_key": "src/AppShell.tsx:34:15:NavLink",
+      "site_nav_key": "src/AppShell.tsx:34:15",
+      "what": "navigation.to"
+    },
+    {
+      "module": "src/pages/NodesPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/NodesPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/NodesPage.tsx"
+      },
+      "nav_key": "src/pages/NodesPage.tsx:49:19",
+      "normalized_module": "web/src/pages/NodesPage.tsx",
+      "record": {
+        "api": "Link",
+        "expression": "`/nodes/${node.id}/xray`",
+        "expression_kind": "TemplateExpression",
+        "line": 49,
+        "module": "src/pages/NodesPage.tsx",
+        "nav_key": "src/pages/NodesPage.tsx:49:19",
+        "what": "navigation.to"
+      },
+      "site_i03_jsx_position_key": "src/pages/NodesPage.tsx:49:19:Link",
+      "site_nav_key": "src/pages/NodesPage.tsx:49:19",
+      "what": "navigation.to"
+    },
+    {
+      "module": "src/pages/NodesPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/NodesPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/NodesPage.tsx"
+      },
+      "nav_key": "src/pages/NodesPage.tsx:62:19",
+      "normalized_module": "web/src/pages/NodesPage.tsx",
+      "record": {
+        "api": "Link",
+        "expression": "`/nodes/${node.id}/xray`",
+        "expression_kind": "TemplateExpression",
+        "line": 62,
+        "module": "src/pages/NodesPage.tsx",
+        "nav_key": "src/pages/NodesPage.tsx:62:19",
+        "what": "navigation.to"
+      },
+      "site_i03_jsx_position_key": "src/pages/NodesPage.tsx:62:19:Link",
+      "site_nav_key": "src/pages/NodesPage.tsx:62:19",
+      "what": "navigation.to"
+    }
+  ],
+  "meta": {
+    "artifact_kind": "web-navigation-path-history",
+    "determinism": "output depends only on the frozen input bytes; sorted JSON keys, frozen input list order for list sections, indent 2, trailing newline; no timestamps, no host paths, no environment data, no runtime versions; two fresh isolated runs are byte-identical",
+    "generator": "zcode_docs/tools/ZSB-K07",
+    "identity_model": {
+      "joins": [
+        "path normalization: frozen ZSB-J04 convention: a web-relative 'src/<...>' module path maps to the repository-relative form 'web/src/<...>' by the exact 'web/' prefix rule; no other rewriting",
+        "route/symbol join: each ZSB-J04 route neighborhood / route table record's own module path and each neighborhood's component-symbol module path join by exact byte-equal membership in the ZSB-J05 repository-relative path key universe; a neighborhood is joined only when both its own module and its component module join",
+        "navigation join: each ZSB-J04 navigation record (Link/NavLink site, dynamic fact, router import binding / statement, router symbol usage site) joins by exact byte-equal membership of its own module path; near-miss keys never join (no fuzzy, basename, suffix or nearest-key fallback)",
+        "unmatched: anything not exactly joined keeps its original ZSB-J04 shape plus an explicit reason; the two ZSB-J04 unmatched families (module-external export inventory, reference-only usage-site entries) are carried verbatim"
+      ],
+      "non_judgments": "no URL resolution; the router is never executed; no reachability, validity, UX, authorization or change-risk judgment; ZSB-J04 literal/dynamic/missing/nested/unresolved and reference-only shapes are preserved, never resolved, collapsed or re-classified"
+    },
+    "input_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+    "inputs": [
+      {
+        "path": "zcode_docs/artifacts/ZSB-J04/route_symbol_neighborhoods.json",
+        "producer_task": "ZSB-J04",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J04/route_symbol_neighborhoods.json",
+        "sha256": "514caa8ed7f97e2ff59306cd8b91c95d56639b5baf93370fd023bf0efabc47d7",
+        "status": "present_hash_verified_strict_parse"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-J04/navigation_sites.json",
+        "producer_task": "ZSB-J04",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J04/navigation_sites.json",
+        "sha256": "446cdc014055da32f63635362e317f23f0986866d9a999f958f2a5d625c3ef8f",
+        "status": "present_hash_verified_strict_parse"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-J04/unmatched.json",
+        "producer_task": "ZSB-J04",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J04/unmatched.json",
+        "sha256": "fa9db301e68d99f6c41ddad982e8de16b37a0d534fba43c6794be6c4d8723ef9",
+        "status": "present_hash_verified_strict_parse"
+      },
+      {
+        "path": "zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+        "producer_task": "ZSB-J05",
+        "read_from": "git blob eb03d87ab816e15115adffad8e271519542c1aab:zcode_docs/artifacts/ZSB-J05/path_history_lineage.json",
+        "sha256": "be2cd743d5d196c97c0ceb7209a437b0b415fcd5ab8a8a0d08a6b704e067da4a",
+        "status": "present_hash_verified_strict_parse"
+      }
+    ],
+    "mailbox_base_commit": "eb03d87ab816e15115adffad8e271519542c1aab",
+    "scope_note": "static repository-path history navigation only: which frozen web navigation facts live on which repository paths and what the accepted ZSB-J05 lineage records say about those paths; empty producer sections are carried as empty so nothing is silently dropped",
+    "sorting": "sites / path_history_records sorted by key; list sections carried in the frozen input order; JSON keys sorted",
+    "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+    "source_base_role": "read-only source base (issue #584 frozen contract); representative joined module paths are verified to exist at this base by source-check.sh, never modified by this task",
+    "task_id": "ZSB-K07"
+  },
+  "navigate_bindings": [],
+  "navigate_calls": [],
+  "other_router_module_imports": [],
+  "path_history_records": {
+    "web/src/App.tsx": {
+      "producers": {
+        "ZSB-G09": {
+          "present": true,
+          "record": {
+            "b01_tree": {
+              "mode": "100644",
+              "object_sha": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "size": "1472",
+              "type": "blob"
+            },
+            "b07_last_touch": {
+              "author_date": "2026-08-07T21:57:40+08:00",
+              "commit_date": "2026-08-07T21:57:40+08:00",
+              "commit_sha": "f4c60284abf18cb9498e9278fc4a66953b8fa89b",
+              "subject": "[PM16][WEB-SCAFFOLD] add components, pages, and SPA router"
+            },
+            "b08_commit_join": {
+              "pr": null,
+              "pr_resolution": "unknown_no_b08_commit_record",
+              "pr_source": null,
+              "resolution": "no_b08_commit_record",
+              "subject_agrees_with_b07": null
+            }
+          }
+        },
+        "ZSB-I04": {
+          "present": false
+        },
+        "ZSB-I05": {
+          "consumer_count": 9,
+          "consumers": [
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-C03/consumers.json",
+              "consumer_producer_task_id": "ZSB-C03",
+              "container": "meta.input_files",
+              "declared_hash": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+              "declared_path": "src/App.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E12/type_graph.json",
+              "consumer_producer_task_id": "ZSB-E12",
+              "container": "meta.input_files",
+              "declared_hash": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+              "declared_path": "src/App.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json",
+              "consumer_producer_task_id": "ZSB-E13",
+              "container": "meta.input_files",
+              "declared_hash": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+              "declared_path": "src/App.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E14/hook_inventory.json",
+              "consumer_producer_task_id": "ZSB-E14",
+              "container": "meta.input_files",
+              "declared_hash": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+              "declared_path": "src/App.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E15/routes.json",
+              "consumer_producer_task_id": "ZSB-E15",
+              "container": "meta.input_files",
+              "declared_hash": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+              "declared_path": "src/App.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json",
+              "consumer_producer_task_id": "ZSB-E16",
+              "container": "meta.input_files",
+              "declared_hash": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+              "declared_path": "web/src/App.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "as-declared",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F10/call_graph.json",
+              "consumer_producer_task_id": "ZSB-F10",
+              "container": "meta.input_files",
+              "declared_hash": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+              "declared_path": "src/App.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F11/async_surface.json",
+              "consumer_producer_task_id": "ZSB-F11",
+              "container": "meta.input_files",
+              "declared_hash": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+              "declared_path": "src/App.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F12/props_index.json",
+              "consumer_producer_task_id": "ZSB-F12",
+              "container": "meta.input_files",
+              "declared_hash": "b6de5554e8112ecc6e71e704df00ecf640188c1e92d0a2a275fe8a17030f0f7a",
+              "declared_path": "src/App.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "534bf54dce0f91fdebc8a5aaee1207740003545a",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            }
+          ],
+          "present": true
+        }
+      }
+    },
+    "web/src/AppShell.tsx": {
+      "producers": {
+        "ZSB-G09": {
+          "present": true,
+          "record": {
+            "b01_tree": {
+              "mode": "100644",
+              "object_sha": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "size": "1776",
+              "type": "blob"
+            },
+            "b07_last_touch": {
+              "author_date": "2026-08-07T21:57:40+08:00",
+              "commit_date": "2026-08-07T21:57:40+08:00",
+              "commit_sha": "f4c60284abf18cb9498e9278fc4a66953b8fa89b",
+              "subject": "[PM16][WEB-SCAFFOLD] add components, pages, and SPA router"
+            },
+            "b08_commit_join": {
+              "pr": null,
+              "pr_resolution": "unknown_no_b08_commit_record",
+              "pr_source": null,
+              "resolution": "no_b08_commit_record",
+              "subject_agrees_with_b07": null
+            }
+          }
+        },
+        "ZSB-I04": {
+          "present": false
+        },
+        "ZSB-I05": {
+          "consumer_count": 9,
+          "consumers": [
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-C03/consumers.json",
+              "consumer_producer_task_id": "ZSB-C03",
+              "container": "meta.input_files",
+              "declared_hash": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+              "declared_path": "src/AppShell.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E12/type_graph.json",
+              "consumer_producer_task_id": "ZSB-E12",
+              "container": "meta.input_files",
+              "declared_hash": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+              "declared_path": "src/AppShell.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json",
+              "consumer_producer_task_id": "ZSB-E13",
+              "container": "meta.input_files",
+              "declared_hash": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+              "declared_path": "src/AppShell.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E14/hook_inventory.json",
+              "consumer_producer_task_id": "ZSB-E14",
+              "container": "meta.input_files",
+              "declared_hash": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+              "declared_path": "src/AppShell.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E15/routes.json",
+              "consumer_producer_task_id": "ZSB-E15",
+              "container": "meta.input_files",
+              "declared_hash": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+              "declared_path": "src/AppShell.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json",
+              "consumer_producer_task_id": "ZSB-E16",
+              "container": "meta.input_files",
+              "declared_hash": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+              "declared_path": "web/src/AppShell.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "as-declared",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F10/call_graph.json",
+              "consumer_producer_task_id": "ZSB-F10",
+              "container": "meta.input_files",
+              "declared_hash": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+              "declared_path": "src/AppShell.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F11/async_surface.json",
+              "consumer_producer_task_id": "ZSB-F11",
+              "container": "meta.input_files",
+              "declared_hash": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+              "declared_path": "src/AppShell.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F12/props_index.json",
+              "consumer_producer_task_id": "ZSB-F12",
+              "container": "meta.input_files",
+              "declared_hash": "dce41335b7c4ff2c0985b0235a0ab65a9e90aa0736be0f0c0d768283719d58af",
+              "declared_path": "src/AppShell.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "1f7f2cc9989b9a40681a0a5ea165d44cee8f7d31",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            }
+          ],
+          "present": true
+        }
+      }
+    },
+    "web/src/pages/DashboardPage.tsx": {
+      "producers": {
+        "ZSB-G09": {
+          "present": true,
+          "record": {
+            "b01_tree": {
+              "mode": "100644",
+              "object_sha": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "size": "2616",
+              "type": "blob"
+            },
+            "b07_last_touch": {
+              "author_date": "2026-08-07T21:57:40+08:00",
+              "commit_date": "2026-08-07T21:57:40+08:00",
+              "commit_sha": "f4c60284abf18cb9498e9278fc4a66953b8fa89b",
+              "subject": "[PM16][WEB-SCAFFOLD] add components, pages, and SPA router"
+            },
+            "b08_commit_join": {
+              "pr": null,
+              "pr_resolution": "unknown_no_b08_commit_record",
+              "pr_source": null,
+              "resolution": "no_b08_commit_record",
+              "subject_agrees_with_b07": null
+            }
+          }
+        },
+        "ZSB-I04": {
+          "present": false
+        },
+        "ZSB-I05": {
+          "consumer_count": 9,
+          "consumers": [
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-C03/consumers.json",
+              "consumer_producer_task_id": "ZSB-C03",
+              "container": "meta.input_files",
+              "declared_hash": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+              "declared_path": "src/pages/DashboardPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E12/type_graph.json",
+              "consumer_producer_task_id": "ZSB-E12",
+              "container": "meta.input_files",
+              "declared_hash": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+              "declared_path": "src/pages/DashboardPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json",
+              "consumer_producer_task_id": "ZSB-E13",
+              "container": "meta.input_files",
+              "declared_hash": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+              "declared_path": "src/pages/DashboardPage.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E14/hook_inventory.json",
+              "consumer_producer_task_id": "ZSB-E14",
+              "container": "meta.input_files",
+              "declared_hash": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+              "declared_path": "src/pages/DashboardPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E15/routes.json",
+              "consumer_producer_task_id": "ZSB-E15",
+              "container": "meta.input_files",
+              "declared_hash": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+              "declared_path": "src/pages/DashboardPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json",
+              "consumer_producer_task_id": "ZSB-E16",
+              "container": "meta.input_files",
+              "declared_hash": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+              "declared_path": "web/src/pages/DashboardPage.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "as-declared",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F10/call_graph.json",
+              "consumer_producer_task_id": "ZSB-F10",
+              "container": "meta.input_files",
+              "declared_hash": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+              "declared_path": "src/pages/DashboardPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F11/async_surface.json",
+              "consumer_producer_task_id": "ZSB-F11",
+              "container": "meta.input_files",
+              "declared_hash": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+              "declared_path": "src/pages/DashboardPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F12/props_index.json",
+              "consumer_producer_task_id": "ZSB-F12",
+              "container": "meta.input_files",
+              "declared_hash": "772df62831e0ee71cac4d4ea8ba819d4bc0f580bd307a352378efffe3c948199",
+              "declared_path": "src/pages/DashboardPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "47c88a80a6d3c6590570fe04b1379ffe08aa7602",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            }
+          ],
+          "present": true
+        }
+      }
+    },
+    "web/src/pages/NodesPage.tsx": {
+      "producers": {
+        "ZSB-G09": {
+          "present": true,
+          "record": {
+            "b01_tree": {
+              "mode": "100644",
+              "object_sha": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "size": "2268",
+              "type": "blob"
+            },
+            "b07_last_touch": {
+              "author_date": "2026-08-07T21:57:40+08:00",
+              "commit_date": "2026-08-07T21:57:40+08:00",
+              "commit_sha": "f4c60284abf18cb9498e9278fc4a66953b8fa89b",
+              "subject": "[PM16][WEB-SCAFFOLD] add components, pages, and SPA router"
+            },
+            "b08_commit_join": {
+              "pr": null,
+              "pr_resolution": "unknown_no_b08_commit_record",
+              "pr_source": null,
+              "resolution": "no_b08_commit_record",
+              "subject_agrees_with_b07": null
+            }
+          }
+        },
+        "ZSB-I04": {
+          "present": false
+        },
+        "ZSB-I05": {
+          "consumer_count": 9,
+          "consumers": [
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-C03/consumers.json",
+              "consumer_producer_task_id": "ZSB-C03",
+              "container": "meta.input_files",
+              "declared_hash": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+              "declared_path": "src/pages/NodesPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E12/type_graph.json",
+              "consumer_producer_task_id": "ZSB-E12",
+              "container": "meta.input_files",
+              "declared_hash": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+              "declared_path": "src/pages/NodesPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json",
+              "consumer_producer_task_id": "ZSB-E13",
+              "container": "meta.input_files",
+              "declared_hash": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+              "declared_path": "src/pages/NodesPage.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E14/hook_inventory.json",
+              "consumer_producer_task_id": "ZSB-E14",
+              "container": "meta.input_files",
+              "declared_hash": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+              "declared_path": "src/pages/NodesPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E15/routes.json",
+              "consumer_producer_task_id": "ZSB-E15",
+              "container": "meta.input_files",
+              "declared_hash": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+              "declared_path": "src/pages/NodesPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json",
+              "consumer_producer_task_id": "ZSB-E16",
+              "container": "meta.input_files",
+              "declared_hash": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+              "declared_path": "web/src/pages/NodesPage.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "as-declared",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F10/call_graph.json",
+              "consumer_producer_task_id": "ZSB-F10",
+              "container": "meta.input_files",
+              "declared_hash": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+              "declared_path": "src/pages/NodesPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F11/async_surface.json",
+              "consumer_producer_task_id": "ZSB-F11",
+              "container": "meta.input_files",
+              "declared_hash": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+              "declared_path": "src/pages/NodesPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F12/props_index.json",
+              "consumer_producer_task_id": "ZSB-F12",
+              "container": "meta.input_files",
+              "declared_hash": "032e3c1b2ca269019852386524b634c59269129f117a61e76ccd6d14ae8ae3ab",
+              "declared_path": "src/pages/NodesPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "ab260e25c744d57c5bb77eefc536425b3a548974",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            }
+          ],
+          "present": true
+        }
+      }
+    },
+    "web/src/pages/NotFoundPage.tsx": {
+      "producers": {
+        "ZSB-G09": {
+          "present": true,
+          "record": {
+            "b01_tree": {
+              "mode": "100644",
+              "object_sha": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "size": "392",
+              "type": "blob"
+            },
+            "b07_last_touch": {
+              "author_date": "2026-08-07T21:57:40+08:00",
+              "commit_date": "2026-08-07T21:57:40+08:00",
+              "commit_sha": "f4c60284abf18cb9498e9278fc4a66953b8fa89b",
+              "subject": "[PM16][WEB-SCAFFOLD] add components, pages, and SPA router"
+            },
+            "b08_commit_join": {
+              "pr": null,
+              "pr_resolution": "unknown_no_b08_commit_record",
+              "pr_source": null,
+              "resolution": "no_b08_commit_record",
+              "subject_agrees_with_b07": null
+            }
+          }
+        },
+        "ZSB-I04": {
+          "present": false
+        },
+        "ZSB-I05": {
+          "consumer_count": 9,
+          "consumers": [
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-C03/consumers.json",
+              "consumer_producer_task_id": "ZSB-C03",
+              "container": "meta.input_files",
+              "declared_hash": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+              "declared_path": "src/pages/NotFoundPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E12/type_graph.json",
+              "consumer_producer_task_id": "ZSB-E12",
+              "container": "meta.input_files",
+              "declared_hash": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+              "declared_path": "src/pages/NotFoundPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json",
+              "consumer_producer_task_id": "ZSB-E13",
+              "container": "meta.input_files",
+              "declared_hash": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+              "declared_path": "src/pages/NotFoundPage.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E14/hook_inventory.json",
+              "consumer_producer_task_id": "ZSB-E14",
+              "container": "meta.input_files",
+              "declared_hash": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+              "declared_path": "src/pages/NotFoundPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E15/routes.json",
+              "consumer_producer_task_id": "ZSB-E15",
+              "container": "meta.input_files",
+              "declared_hash": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+              "declared_path": "src/pages/NotFoundPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json",
+              "consumer_producer_task_id": "ZSB-E16",
+              "container": "meta.input_files",
+              "declared_hash": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+              "declared_path": "web/src/pages/NotFoundPage.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "as-declared",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F10/call_graph.json",
+              "consumer_producer_task_id": "ZSB-F10",
+              "container": "meta.input_files",
+              "declared_hash": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+              "declared_path": "src/pages/NotFoundPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F11/async_surface.json",
+              "consumer_producer_task_id": "ZSB-F11",
+              "container": "meta.input_files",
+              "declared_hash": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+              "declared_path": "src/pages/NotFoundPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F12/props_index.json",
+              "consumer_producer_task_id": "ZSB-F12",
+              "container": "meta.input_files",
+              "declared_hash": "5cbd66dabba228dc9895c9345810b5971f90587d7f49da9371c61d10a50ad042",
+              "declared_path": "src/pages/NotFoundPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "42c7a4058c8ff7ad459eee1eed593d752d218877",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            }
+          ],
+          "present": true
+        }
+      }
+    },
+    "web/src/pages/XrayPage.tsx": {
+      "producers": {
+        "ZSB-G09": {
+          "present": true,
+          "record": {
+            "b01_tree": {
+              "mode": "100644",
+              "object_sha": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "size": "5558",
+              "type": "blob"
+            },
+            "b07_last_touch": {
+              "author_date": "2026-08-07T21:57:40+08:00",
+              "commit_date": "2026-08-07T21:57:40+08:00",
+              "commit_sha": "f4c60284abf18cb9498e9278fc4a66953b8fa89b",
+              "subject": "[PM16][WEB-SCAFFOLD] add components, pages, and SPA router"
+            },
+            "b08_commit_join": {
+              "pr": null,
+              "pr_resolution": "unknown_no_b08_commit_record",
+              "pr_source": null,
+              "resolution": "no_b08_commit_record",
+              "subject_agrees_with_b07": null
+            }
+          }
+        },
+        "ZSB-I04": {
+          "present": false
+        },
+        "ZSB-I05": {
+          "consumer_count": 9,
+          "consumers": [
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-C03/consumers.json",
+              "consumer_producer_task_id": "ZSB-C03",
+              "container": "meta.input_files",
+              "declared_hash": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+              "declared_path": "src/pages/XrayPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "7eb22808a8b23309b3a0672a36fb3e179f7bdccf",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E12/type_graph.json",
+              "consumer_producer_task_id": "ZSB-E12",
+              "container": "meta.input_files",
+              "declared_hash": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+              "declared_path": "src/pages/XrayPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E13/jsx-consumer-graph.json",
+              "consumer_producer_task_id": "ZSB-E13",
+              "container": "meta.input_files",
+              "declared_hash": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+              "declared_path": "src/pages/XrayPage.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E14/hook_inventory.json",
+              "consumer_producer_task_id": "ZSB-E14",
+              "container": "meta.input_files",
+              "declared_hash": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+              "declared_path": "src/pages/XrayPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E15/routes.json",
+              "consumer_producer_task_id": "ZSB-E15",
+              "container": "meta.input_files",
+              "declared_hash": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+              "declared_path": "src/pages/XrayPage.tsx",
+              "g06_lineage_source": "zsb-f01-registry-row",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha",
+              "input_mailbox_blob_sha1": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "webRel",
+              "resolution": "web-prefixed",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-E16/css-class-crossindex.json",
+              "consumer_producer_task_id": "ZSB-E16",
+              "container": "meta.input_files",
+              "declared_hash": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+              "declared_path": "web/src/pages/XrayPage.tsx",
+              "g06_lineage_source": "zsb-g06-mailbox-parse",
+              "h12_lineage_source": "zsb-g06-baseline-row",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "as-declared",
+              "source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F10/call_graph.json",
+              "consumer_producer_task_id": "ZSB-F10",
+              "container": "meta.input_files",
+              "declared_hash": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+              "declared_path": "src/pages/XrayPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F11/async_surface.json",
+              "consumer_producer_task_id": "ZSB-F11",
+              "container": "meta.input_files",
+              "declared_hash": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+              "declared_path": "src/pages/XrayPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            },
+            {
+              "consumer": "zcode_docs/artifacts/ZSB-F12/props_index.json",
+              "consumer_producer_task_id": "ZSB-F12",
+              "container": "meta.input_files",
+              "declared_hash": "e6e0283791c41a511c1912b71d7c1960498714d3b8ed73e8ecea3c40e4605bad",
+              "declared_path": "src/pages/XrayPage.tsx",
+              "h12_lineage_source": "zsb-h12-mailbox-parse",
+              "hash_kind": "sha256",
+              "input_mailbox_blob_sha1": "eed7951dd3fc2e4383a28ee8f4a52d42e22a7a3d",
+              "input_present_at_mailbox_commit": true,
+              "lineage_source": "zsb-h12-baseline-row",
+              "path_key": "path",
+              "resolution": "web-prefixed",
+              "source_base": "147231777d3e84e2519df8f27f4166bd506cc8be",
+              "source_base_scope": "file"
+            }
+          ],
+          "present": true
+        }
+      }
+    }
+  },
+  "router_import_statements": [
+    {
+      "i03_module_key": "web/src/App.tsx",
+      "line": 6,
+      "module": "src/App.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/App.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/App.tsx"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "record": {
+        "line": 6,
+        "module": "src/App.tsx",
+        "module_symbol_resolved": true,
+        "specifier": "react-router-dom"
+      }
+    },
+    {
+      "i03_module_key": "web/src/AppShell.tsx",
+      "line": 9,
+      "module": "src/AppShell.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/AppShell.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/AppShell.tsx"
+      },
+      "normalized_module": "web/src/AppShell.tsx",
+      "record": {
+        "line": 9,
+        "module": "src/AppShell.tsx",
+        "module_symbol_resolved": true,
+        "specifier": "react-router-dom"
+      }
+    },
+    {
+      "i03_module_key": "web/src/pages/DashboardPage.tsx",
+      "line": 7,
+      "module": "src/pages/DashboardPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/DashboardPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/DashboardPage.tsx"
+      },
+      "normalized_module": "web/src/pages/DashboardPage.tsx",
+      "record": {
+        "line": 7,
+        "module": "src/pages/DashboardPage.tsx",
+        "module_symbol_resolved": true,
+        "specifier": "react-router-dom"
+      }
+    },
+    {
+      "i03_module_key": "web/src/pages/NodesPage.tsx",
+      "line": 6,
+      "module": "src/pages/NodesPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/NodesPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/NodesPage.tsx"
+      },
+      "normalized_module": "web/src/pages/NodesPage.tsx",
+      "record": {
+        "line": 6,
+        "module": "src/pages/NodesPage.tsx",
+        "module_symbol_resolved": true,
+        "specifier": "react-router-dom"
+      }
+    },
+    {
+      "i03_module_key": "web/src/pages/NotFoundPage.tsx",
+      "line": 5,
+      "module": "src/pages/NotFoundPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/NotFoundPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/NotFoundPage.tsx"
+      },
+      "normalized_module": "web/src/pages/NotFoundPage.tsx",
+      "record": {
+        "line": 5,
+        "module": "src/pages/NotFoundPage.tsx",
+        "module_symbol_resolved": true,
+        "specifier": "react-router-dom"
+      }
+    },
+    {
+      "i03_module_key": "web/src/pages/XrayPage.tsx",
+      "line": 10,
+      "module": "src/pages/XrayPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/XrayPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/XrayPage.tsx"
+      },
+      "normalized_module": "web/src/pages/XrayPage.tsx",
+      "record": {
+        "line": 10,
+        "module": "src/pages/XrayPage.tsx",
+        "module_symbol_resolved": true,
+        "specifier": "react-router-dom"
+      }
+    }
+  ],
+  "router_imports": [
+    {
+      "i03_module_key": "web/src/App.tsx",
+      "line": 6,
+      "local": "RouterProvider",
+      "module": "src/App.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/App.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/App.tsx"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "record": {
+        "clause": "named",
+        "imported": "RouterProvider",
+        "line": 6,
+        "local": "RouterProvider",
+        "module": "src/App.tsx",
+        "resolved_identity": true,
+        "resolved_to": "react-router-dom::RouterProvider",
+        "type_only": false
+      },
+      "router_export_name": "RouterProvider"
+    },
+    {
+      "i03_module_key": "web/src/App.tsx",
+      "line": 6,
+      "local": "createBrowserRouter",
+      "module": "src/App.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/App.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/App.tsx"
+      },
+      "normalized_module": "web/src/App.tsx",
+      "record": {
+        "clause": "named",
+        "imported": "createBrowserRouter",
+        "line": 6,
+        "local": "createBrowserRouter",
+        "module": "src/App.tsx",
+        "resolved_identity": true,
+        "resolved_to": "react-router-dom::createBrowserRouter",
+        "type_only": false
+      },
+      "router_export_name": "createBrowserRouter"
+    },
+    {
+      "i03_module_key": "web/src/AppShell.tsx",
+      "line": 9,
+      "local": "NavLink",
+      "module": "src/AppShell.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/AppShell.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/AppShell.tsx"
+      },
+      "normalized_module": "web/src/AppShell.tsx",
+      "record": {
+        "clause": "named",
+        "imported": "NavLink",
+        "line": 9,
+        "local": "NavLink",
+        "module": "src/AppShell.tsx",
+        "resolved_identity": true,
+        "resolved_to": "react-router-dom::NavLink",
+        "type_only": false
+      },
+      "router_export_name": "NavLink"
+    },
+    {
+      "i03_module_key": "web/src/AppShell.tsx",
+      "line": 9,
+      "local": "Outlet",
+      "module": "src/AppShell.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/AppShell.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/AppShell.tsx"
+      },
+      "normalized_module": "web/src/AppShell.tsx",
+      "record": {
+        "clause": "named",
+        "imported": "Outlet",
+        "line": 9,
+        "local": "Outlet",
+        "module": "src/AppShell.tsx",
+        "resolved_identity": true,
+        "resolved_to": "react-router-dom::Outlet",
+        "type_only": false
+      },
+      "router_export_name": "Outlet"
+    },
+    {
+      "i03_module_key": "web/src/pages/DashboardPage.tsx",
+      "line": 7,
+      "local": "Link",
+      "module": "src/pages/DashboardPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/DashboardPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/DashboardPage.tsx"
+      },
+      "normalized_module": "web/src/pages/DashboardPage.tsx",
+      "record": {
+        "clause": "named",
+        "imported": "Link",
+        "line": 7,
+        "local": "Link",
+        "module": "src/pages/DashboardPage.tsx",
+        "resolved_identity": true,
+        "resolved_to": "react-router-dom::Link",
+        "type_only": false
+      },
+      "router_export_name": "Link"
+    },
+    {
+      "i03_module_key": "web/src/pages/NodesPage.tsx",
+      "line": 6,
+      "local": "Link",
+      "module": "src/pages/NodesPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/NodesPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/NodesPage.tsx"
+      },
+      "normalized_module": "web/src/pages/NodesPage.tsx",
+      "record": {
+        "clause": "named",
+        "imported": "Link",
+        "line": 6,
+        "local": "Link",
+        "module": "src/pages/NodesPage.tsx",
+        "resolved_identity": true,
+        "resolved_to": "react-router-dom::Link",
+        "type_only": false
+      },
+      "router_export_name": "Link"
+    },
+    {
+      "i03_module_key": "web/src/pages/NotFoundPage.tsx",
+      "line": 5,
+      "local": "Link",
+      "module": "src/pages/NotFoundPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/NotFoundPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/NotFoundPage.tsx"
+      },
+      "normalized_module": "web/src/pages/NotFoundPage.tsx",
+      "record": {
+        "clause": "named",
+        "imported": "Link",
+        "line": 5,
+        "local": "Link",
+        "module": "src/pages/NotFoundPage.tsx",
+        "resolved_identity": true,
+        "resolved_to": "react-router-dom::Link",
+        "type_only": false
+      },
+      "router_export_name": "Link"
+    },
+    {
+      "i03_module_key": "web/src/pages/XrayPage.tsx",
+      "line": 10,
+      "local": "Link",
+      "module": "src/pages/XrayPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/XrayPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/XrayPage.tsx"
+      },
+      "normalized_module": "web/src/pages/XrayPage.tsx",
+      "record": {
+        "clause": "named",
+        "imported": "Link",
+        "line": 10,
+        "local": "Link",
+        "module": "src/pages/XrayPage.tsx",
+        "resolved_identity": true,
+        "resolved_to": "react-router-dom::Link",
+        "type_only": false
+      },
+      "router_export_name": "Link"
+    },
+    {
+      "i03_module_key": "web/src/pages/XrayPage.tsx",
+      "line": 10,
+      "local": "useParams",
+      "module": "src/pages/XrayPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/XrayPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/XrayPage.tsx"
+      },
+      "normalized_module": "web/src/pages/XrayPage.tsx",
+      "record": {
+        "clause": "named",
+        "imported": "useParams",
+        "line": 10,
+        "local": "useParams",
+        "module": "src/pages/XrayPage.tsx",
+        "resolved_identity": true,
+        "resolved_to": "react-router-dom::useParams",
+        "type_only": false
+      },
+      "router_export_name": "useParams"
+    }
+  ],
+  "router_symbol_usage": [
+    {
+      "name": "Link",
+      "site_count": 10,
+      "sites": [
+        {
+          "column": 12,
+          "i03_position_key": "src/pages/DashboardPage.tsx:49:11:Link",
+          "join_anchor": "jsx_opening_tag_identifier_column",
+          "join_status": "joined",
+          "line": 49,
+          "module": "src/pages/DashboardPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/DashboardPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/DashboardPage.tsx"
+          },
+          "normalized_module": "web/src/pages/DashboardPage.tsx"
+        },
+        {
+          "column": 72,
+          "i03_position_key": null,
+          "join_anchor": null,
+          "join_status": "no_i03_position_at_recorded_coordinates",
+          "line": 49,
+          "module": "src/pages/DashboardPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/DashboardPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/DashboardPage.tsx"
+          },
+          "normalized_module": "web/src/pages/DashboardPage.tsx"
+        },
+        {
+          "column": 20,
+          "i03_position_key": "src/pages/NodesPage.tsx:49:19:Link",
+          "join_anchor": "jsx_opening_tag_identifier_column",
+          "join_status": "joined",
+          "line": 49,
+          "module": "src/pages/NodesPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/NodesPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/NodesPage.tsx"
+          },
+          "normalized_module": "web/src/pages/NodesPage.tsx"
+        },
+        {
+          "column": 68,
+          "i03_position_key": null,
+          "join_anchor": null,
+          "join_status": "no_i03_position_at_recorded_coordinates",
+          "line": 49,
+          "module": "src/pages/NodesPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/NodesPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/NodesPage.tsx"
+          },
+          "normalized_module": "web/src/pages/NodesPage.tsx"
+        },
+        {
+          "column": 20,
+          "i03_position_key": "src/pages/NodesPage.tsx:62:19:Link",
+          "join_anchor": "jsx_opening_tag_identifier_column",
+          "join_status": "joined",
+          "line": 62,
+          "module": "src/pages/NodesPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/NodesPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/NodesPage.tsx"
+          },
+          "normalized_module": "web/src/pages/NodesPage.tsx"
+        },
+        {
+          "column": 21,
+          "i03_position_key": null,
+          "join_anchor": null,
+          "join_status": "no_i03_position_at_recorded_coordinates",
+          "line": 64,
+          "module": "src/pages/NodesPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/NodesPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/NodesPage.tsx"
+          },
+          "normalized_module": "web/src/pages/NodesPage.tsx"
+        },
+        {
+          "column": 10,
+          "i03_position_key": "src/pages/NotFoundPage.tsx:13:9:Link",
+          "join_anchor": "jsx_opening_tag_identifier_column",
+          "join_status": "joined",
+          "line": 13,
+          "module": "src/pages/NotFoundPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/NotFoundPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/NotFoundPage.tsx"
+          },
+          "normalized_module": "web/src/pages/NotFoundPage.tsx"
+        },
+        {
+          "column": 43,
+          "i03_position_key": null,
+          "join_anchor": null,
+          "join_status": "no_i03_position_at_recorded_coordinates",
+          "line": 13,
+          "module": "src/pages/NotFoundPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/NotFoundPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/NotFoundPage.tsx"
+          },
+          "normalized_module": "web/src/pages/NotFoundPage.tsx"
+        },
+        {
+          "column": 12,
+          "i03_position_key": "src/pages/XrayPage.tsx:34:11:Link",
+          "join_anchor": "jsx_opening_tag_identifier_column",
+          "join_status": "joined",
+          "line": 34,
+          "module": "src/pages/XrayPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/XrayPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/XrayPage.tsx"
+          },
+          "normalized_module": "web/src/pages/XrayPage.tsx"
+        },
+        {
+          "column": 13,
+          "i03_position_key": null,
+          "join_anchor": null,
+          "join_status": "no_i03_position_at_recorded_coordinates",
+          "line": 36,
+          "module": "src/pages/XrayPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/XrayPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/XrayPage.tsx"
+          },
+          "normalized_module": "web/src/pages/XrayPage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "NavLink",
+      "site_count": 2,
+      "sites": [
+        {
+          "column": 16,
+          "i03_position_key": "src/AppShell.tsx:34:15:NavLink",
+          "join_anchor": "jsx_opening_tag_identifier_column",
+          "join_status": "joined",
+          "line": 34,
+          "module": "src/AppShell.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/AppShell.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/AppShell.tsx"
+          },
+          "normalized_module": "web/src/AppShell.tsx"
+        },
+        {
+          "column": 17,
+          "i03_position_key": null,
+          "join_anchor": null,
+          "join_status": "no_i03_position_at_recorded_coordinates",
+          "line": 43,
+          "module": "src/AppShell.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/AppShell.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/AppShell.tsx"
+          },
+          "normalized_module": "web/src/AppShell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "Outlet",
+      "site_count": 1,
+      "sites": [
+        {
+          "column": 12,
+          "i03_position_key": "src/AppShell.tsx:51:11:Outlet",
+          "join_anchor": "jsx_opening_tag_identifier_column",
+          "join_status": "joined",
+          "line": 51,
+          "module": "src/AppShell.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/AppShell.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/AppShell.tsx"
+          },
+          "normalized_module": "web/src/AppShell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "RouterProvider",
+      "site_count": 1,
+      "sites": [
+        {
+          "column": 11,
+          "i03_position_key": "src/App.tsx:33:10:RouterProvider",
+          "join_anchor": "jsx_opening_tag_identifier_column",
+          "join_status": "joined",
+          "line": 33,
+          "module": "src/App.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/App.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/App.tsx"
+          },
+          "normalized_module": "web/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "createBrowserRouter",
+      "site_count": 1,
+      "sites": [
+        {
+          "column": 16,
+          "i03_position_key": "src/App.tsx:10:16:createBrowserRouter",
+          "join_anchor": "call_callee_or_node_start_column",
+          "join_status": "joined",
+          "line": 10,
+          "module": "src/App.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/App.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/App.tsx"
+          },
+          "normalized_module": "web/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "useParams",
+      "site_count": 1,
+      "sites": [
+        {
+          "column": 22,
+          "i03_position_key": "src/pages/XrayPage.tsx:21:22:useParams",
+          "join_anchor": "call_callee_or_node_start_column",
+          "join_status": "joined",
+          "line": 21,
+          "module": "src/pages/XrayPage.tsx",
+          "module_path_history_join": {
+            "j05_repository_path": "web/src/pages/XrayPage.tsx",
+            "join_status": "joined",
+            "normalized_module": "web/src/pages/XrayPage.tsx"
+          },
+          "normalized_module": "web/src/pages/XrayPage.tsx"
+        }
+      ]
+    }
+  ],
+  "sites": {
+    "src/AppShell.tsx:34:15": {
+      "api": "NavLink",
+      "column": 15,
+      "dynamic_fact_keys": [
+        "src/AppShell.tsx:34:15"
+      ],
+      "i03_attribute_sites": [
+        {
+          "assignment_kind": "expression",
+          "attribute": "key",
+          "consumer_component_key": "src/AppShell.tsx::AppShell",
+          "expression_kind": "property_access_expression",
+          "expression_text": "item.to",
+          "literal_kind": null,
+          "position_key": "src/AppShell.tsx:35:17",
+          "record_id": "ZSB-H09:external_sites:src/AppShell.tsx:35:17",
+          "value_text": null
+        },
+        {
+          "assignment_kind": "expression",
+          "attribute": "to",
+          "consumer_component_key": "src/AppShell.tsx::AppShell",
+          "expression_kind": "property_access_expression",
+          "expression_text": "item.to",
+          "literal_kind": null,
+          "position_key": "src/AppShell.tsx:36:17",
+          "record_id": "ZSB-H09:external_sites:src/AppShell.tsx:36:17",
+          "value_text": null
+        },
+        {
+          "assignment_kind": "expression",
+          "attribute": "end",
+          "consumer_component_key": "src/AppShell.tsx::AppShell",
+          "expression_kind": "binary_expression",
+          "expression_text": "item.to === '/'",
+          "literal_kind": null,
+          "position_key": "src/AppShell.tsx:37:17",
+          "record_id": "ZSB-H09:external_sites:src/AppShell.tsx:37:17",
+          "value_text": null
+        },
+        {
+          "assignment_kind": "expression",
+          "attribute": "className",
+          "consumer_component_key": "src/AppShell.tsx::AppShell",
+          "expression_kind": "arrow_function",
+          "expression_text": "({ isActive }) =>\n                  `app__nav-link${isActive ? ' app__nav-link--active' : ''}`",
+          "literal_kind": null,
+          "position_key": "src/AppShell.tsx:38:17",
+          "record_id": "ZSB-H09:external_sites:src/AppShell.tsx:38:17",
+          "value_text": null
+        }
+      ],
+      "i03_jsx_position_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "consumer_component_normalized_key": "web/src/AppShell.tsx::AppShell",
+        "consumer_component_source": "ZSB-H07 jsx_references g07_site_record (verbatim in I03)",
+        "consumer_component_symbol_key": "src/AppShell.tsx::AppShell",
+        "external_module": "react-router-dom",
+        "position_key": "src/AppShell.tsx:34:15:NavLink",
+        "record_ids": [
+          "ZSB-H07:jsx_references:src/AppShell.tsx:34:15:NavLink"
+        ],
+        "target_kind": "external"
+      },
+      "i03_to_attribute_site": {
+        "assignment_kind": "expression",
+        "attribute": "to",
+        "consumer_component_key": "src/AppShell.tsx::AppShell",
+        "expression_kind": "property_access_expression",
+        "expression_text": "item.to",
+        "literal_kind": null,
+        "position_key": "src/AppShell.tsx:36:17",
+        "record_id": "ZSB-H09:external_sites:src/AppShell.tsx:36:17",
+        "value_text": null
+      },
+      "join_status": "joined",
+      "line": 34,
+      "module": "src/AppShell.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/AppShell.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/AppShell.tsx"
+      },
+      "nav_key": "src/AppShell.tsx:34:15",
+      "normalized_module": "web/src/AppShell.tsx",
+      "record": {
+        "api": "NavLink",
+        "attribute_names": [
+          "className",
+          "end",
+          "key",
+          "to"
+        ],
+        "column": 15,
+        "line": 34,
+        "module": "src/AppShell.tsx",
+        "nav_key": "src/AppShell.tsx:34:15",
+        "to": null,
+        "to_expression": "item.to",
+        "to_expression_kind": "PropertyAccessExpression",
+        "to_kind": "dynamic"
+      },
+      "to_facts": {
+        "attribute_names": [
+          "className",
+          "end",
+          "key",
+          "to"
+        ],
+        "to": null,
+        "to_expression": "item.to",
+        "to_expression_kind": "PropertyAccessExpression",
+        "to_kind": "dynamic"
+      }
+    },
+    "src/pages/DashboardPage.tsx:49:11": {
+      "api": "Link",
+      "column": 11,
+      "dynamic_fact_keys": [],
+      "i03_attribute_sites": [
+        {
+          "assignment_kind": "literal",
+          "attribute": "className",
+          "consumer_component_key": "src/pages/DashboardPage.tsx::DashboardPage",
+          "expression_kind": null,
+          "expression_text": null,
+          "literal_kind": "string",
+          "position_key": "src/pages/DashboardPage.tsx:49:17",
+          "record_id": "ZSB-H09:external_sites:src/pages/DashboardPage.tsx:49:17",
+          "value_text": "\"panel__link\""
+        },
+        {
+          "assignment_kind": "literal",
+          "attribute": "to",
+          "consumer_component_key": "src/pages/DashboardPage.tsx::DashboardPage",
+          "expression_kind": null,
+          "expression_text": null,
+          "literal_kind": "string",
+          "position_key": "src/pages/DashboardPage.tsx:49:41",
+          "record_id": "ZSB-H09:external_sites:src/pages/DashboardPage.tsx:49:41",
+          "value_text": "\"/nodes\""
+        }
+      ],
+      "i03_jsx_position_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "consumer_component_normalized_key": "web/src/pages/DashboardPage.tsx::DashboardPage",
+        "consumer_component_source": "ZSB-H07 jsx_references g07_site_record (verbatim in I03)",
+        "consumer_component_symbol_key": "src/pages/DashboardPage.tsx::DashboardPage",
+        "external_module": "react-router-dom",
+        "position_key": "src/pages/DashboardPage.tsx:49:11:Link",
+        "record_ids": [
+          "ZSB-H07:jsx_references:src/pages/DashboardPage.tsx:49:11:Link"
+        ],
+        "target_kind": "external"
+      },
+      "i03_to_attribute_site": {
+        "assignment_kind": "literal",
+        "attribute": "to",
+        "consumer_component_key": "src/pages/DashboardPage.tsx::DashboardPage",
+        "expression_kind": null,
+        "expression_text": null,
+        "literal_kind": "string",
+        "position_key": "src/pages/DashboardPage.tsx:49:41",
+        "record_id": "ZSB-H09:external_sites:src/pages/DashboardPage.tsx:49:41",
+        "value_text": "\"/nodes\""
+      },
+      "join_status": "joined",
+      "line": 49,
+      "module": "src/pages/DashboardPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/DashboardPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/DashboardPage.tsx"
+      },
+      "nav_key": "src/pages/DashboardPage.tsx:49:11",
+      "normalized_module": "web/src/pages/DashboardPage.tsx",
+      "record": {
+        "api": "Link",
+        "attribute_names": [
+          "className",
+          "to"
+        ],
+        "column": 11,
+        "line": 49,
+        "module": "src/pages/DashboardPage.tsx",
+        "nav_key": "src/pages/DashboardPage.tsx:49:11",
+        "to": "/nodes",
+        "to_expression": null,
+        "to_expression_kind": null,
+        "to_kind": "literal"
+      },
+      "to_facts": {
+        "attribute_names": [
+          "className",
+          "to"
+        ],
+        "to": "/nodes",
+        "to_expression": null,
+        "to_expression_kind": null,
+        "to_kind": "literal"
+      }
+    },
+    "src/pages/NodesPage.tsx:49:19": {
+      "api": "Link",
+      "column": 19,
+      "dynamic_fact_keys": [
+        "src/pages/NodesPage.tsx:49:19"
+      ],
+      "i03_attribute_sites": [
+        {
+          "assignment_kind": "expression",
+          "attribute": "to",
+          "consumer_component_key": "src/pages/NodesPage.tsx::NodesPage",
+          "expression_kind": "template_expression",
+          "expression_text": "`/nodes/${node.id}/xray`",
+          "literal_kind": null,
+          "position_key": "src/pages/NodesPage.tsx:49:25",
+          "record_id": "ZSB-H09:external_sites:src/pages/NodesPage.tsx:49:25",
+          "value_text": null
+        }
+      ],
+      "i03_jsx_position_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "consumer_component_normalized_key": "web/src/pages/NodesPage.tsx::NodesPage",
+        "consumer_component_source": "ZSB-H07 jsx_references g07_site_record (verbatim in I03)",
+        "consumer_component_symbol_key": "src/pages/NodesPage.tsx::NodesPage",
+        "external_module": "react-router-dom",
+        "position_key": "src/pages/NodesPage.tsx:49:19:Link",
+        "record_ids": [
+          "ZSB-H07:jsx_references:src/pages/NodesPage.tsx:49:19:Link"
+        ],
+        "target_kind": "external"
+      },
+      "i03_to_attribute_site": {
+        "assignment_kind": "expression",
+        "attribute": "to",
+        "consumer_component_key": "src/pages/NodesPage.tsx::NodesPage",
+        "expression_kind": "template_expression",
+        "expression_text": "`/nodes/${node.id}/xray`",
+        "literal_kind": null,
+        "position_key": "src/pages/NodesPage.tsx:49:25",
+        "record_id": "ZSB-H09:external_sites:src/pages/NodesPage.tsx:49:25",
+        "value_text": null
+      },
+      "join_status": "joined",
+      "line": 49,
+      "module": "src/pages/NodesPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/NodesPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/NodesPage.tsx"
+      },
+      "nav_key": "src/pages/NodesPage.tsx:49:19",
+      "normalized_module": "web/src/pages/NodesPage.tsx",
+      "record": {
+        "api": "Link",
+        "attribute_names": [
+          "to"
+        ],
+        "column": 19,
+        "line": 49,
+        "module": "src/pages/NodesPage.tsx",
+        "nav_key": "src/pages/NodesPage.tsx:49:19",
+        "to": null,
+        "to_expression": "`/nodes/${node.id}/xray`",
+        "to_expression_kind": "TemplateExpression",
+        "to_kind": "dynamic"
+      },
+      "to_facts": {
+        "attribute_names": [
+          "to"
+        ],
+        "to": null,
+        "to_expression": "`/nodes/${node.id}/xray`",
+        "to_expression_kind": "TemplateExpression",
+        "to_kind": "dynamic"
+      }
+    },
+    "src/pages/NodesPage.tsx:62:19": {
+      "api": "Link",
+      "column": 19,
+      "dynamic_fact_keys": [
+        "src/pages/NodesPage.tsx:62:19"
+      ],
+      "i03_attribute_sites": [
+        {
+          "assignment_kind": "literal",
+          "attribute": "className",
+          "consumer_component_key": "src/pages/NodesPage.tsx::NodesPage",
+          "expression_kind": null,
+          "expression_text": null,
+          "literal_kind": "string",
+          "position_key": "src/pages/NodesPage.tsx:62:25",
+          "record_id": "ZSB-H09:external_sites:src/pages/NodesPage.tsx:62:25",
+          "value_text": "\"link-button\""
+        },
+        {
+          "assignment_kind": "expression",
+          "attribute": "to",
+          "consumer_component_key": "src/pages/NodesPage.tsx::NodesPage",
+          "expression_kind": "template_expression",
+          "expression_text": "`/nodes/${node.id}/xray`",
+          "literal_kind": null,
+          "position_key": "src/pages/NodesPage.tsx:62:49",
+          "record_id": "ZSB-H09:external_sites:src/pages/NodesPage.tsx:62:49",
+          "value_text": null
+        }
+      ],
+      "i03_jsx_position_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "consumer_component_normalized_key": "web/src/pages/NodesPage.tsx::NodesPage",
+        "consumer_component_source": "ZSB-H07 jsx_references g07_site_record (verbatim in I03)",
+        "consumer_component_symbol_key": "src/pages/NodesPage.tsx::NodesPage",
+        "external_module": "react-router-dom",
+        "position_key": "src/pages/NodesPage.tsx:62:19:Link",
+        "record_ids": [
+          "ZSB-H07:jsx_references:src/pages/NodesPage.tsx:62:19:Link"
+        ],
+        "target_kind": "external"
+      },
+      "i03_to_attribute_site": {
+        "assignment_kind": "expression",
+        "attribute": "to",
+        "consumer_component_key": "src/pages/NodesPage.tsx::NodesPage",
+        "expression_kind": "template_expression",
+        "expression_text": "`/nodes/${node.id}/xray`",
+        "literal_kind": null,
+        "position_key": "src/pages/NodesPage.tsx:62:49",
+        "record_id": "ZSB-H09:external_sites:src/pages/NodesPage.tsx:62:49",
+        "value_text": null
+      },
+      "join_status": "joined",
+      "line": 62,
+      "module": "src/pages/NodesPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/NodesPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/NodesPage.tsx"
+      },
+      "nav_key": "src/pages/NodesPage.tsx:62:19",
+      "normalized_module": "web/src/pages/NodesPage.tsx",
+      "record": {
+        "api": "Link",
+        "attribute_names": [
+          "className",
+          "to"
+        ],
+        "column": 19,
+        "line": 62,
+        "module": "src/pages/NodesPage.tsx",
+        "nav_key": "src/pages/NodesPage.tsx:62:19",
+        "to": null,
+        "to_expression": "`/nodes/${node.id}/xray`",
+        "to_expression_kind": "TemplateExpression",
+        "to_kind": "dynamic"
+      },
+      "to_facts": {
+        "attribute_names": [
+          "className",
+          "to"
+        ],
+        "to": null,
+        "to_expression": "`/nodes/${node.id}/xray`",
+        "to_expression_kind": "TemplateExpression",
+        "to_kind": "dynamic"
+      }
+    },
+    "src/pages/NotFoundPage.tsx:13:9": {
+      "api": "Link",
+      "column": 9,
+      "dynamic_fact_keys": [],
+      "i03_attribute_sites": [
+        {
+          "assignment_kind": "literal",
+          "attribute": "to",
+          "consumer_component_key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+          "expression_kind": null,
+          "expression_text": null,
+          "literal_kind": "string",
+          "position_key": "src/pages/NotFoundPage.tsx:13:15",
+          "record_id": "ZSB-H09:external_sites:src/pages/NotFoundPage.tsx:13:15",
+          "value_text": "\"/\""
+        }
+      ],
+      "i03_jsx_position_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "consumer_component_normalized_key": "web/src/pages/NotFoundPage.tsx::NotFoundPage",
+        "consumer_component_source": "ZSB-H07 jsx_references g07_site_record (verbatim in I03)",
+        "consumer_component_symbol_key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+        "external_module": "react-router-dom",
+        "position_key": "src/pages/NotFoundPage.tsx:13:9:Link",
+        "record_ids": [
+          "ZSB-H07:jsx_references:src/pages/NotFoundPage.tsx:13:9:Link"
+        ],
+        "target_kind": "external"
+      },
+      "i03_to_attribute_site": {
+        "assignment_kind": "literal",
+        "attribute": "to",
+        "consumer_component_key": "src/pages/NotFoundPage.tsx::NotFoundPage",
+        "expression_kind": null,
+        "expression_text": null,
+        "literal_kind": "string",
+        "position_key": "src/pages/NotFoundPage.tsx:13:15",
+        "record_id": "ZSB-H09:external_sites:src/pages/NotFoundPage.tsx:13:15",
+        "value_text": "\"/\""
+      },
+      "join_status": "joined",
+      "line": 13,
+      "module": "src/pages/NotFoundPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/NotFoundPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/NotFoundPage.tsx"
+      },
+      "nav_key": "src/pages/NotFoundPage.tsx:13:9",
+      "normalized_module": "web/src/pages/NotFoundPage.tsx",
+      "record": {
+        "api": "Link",
+        "attribute_names": [
+          "to"
+        ],
+        "column": 9,
+        "line": 13,
+        "module": "src/pages/NotFoundPage.tsx",
+        "nav_key": "src/pages/NotFoundPage.tsx:13:9",
+        "to": "/",
+        "to_expression": null,
+        "to_expression_kind": null,
+        "to_kind": "literal"
+      },
+      "to_facts": {
+        "attribute_names": [
+          "to"
+        ],
+        "to": "/",
+        "to_expression": null,
+        "to_expression_kind": null,
+        "to_kind": "literal"
+      }
+    },
+    "src/pages/XrayPage.tsx:34:11": {
+      "api": "Link",
+      "column": 11,
+      "dynamic_fact_keys": [],
+      "i03_attribute_sites": [
+        {
+          "assignment_kind": "literal",
+          "attribute": "className",
+          "consumer_component_key": "src/pages/XrayPage.tsx::XrayPage",
+          "expression_kind": null,
+          "expression_text": null,
+          "literal_kind": "string",
+          "position_key": "src/pages/XrayPage.tsx:34:17",
+          "record_id": "ZSB-H09:external_sites:src/pages/XrayPage.tsx:34:17",
+          "value_text": "\"link-button\""
+        },
+        {
+          "assignment_kind": "literal",
+          "attribute": "to",
+          "consumer_component_key": "src/pages/XrayPage.tsx::XrayPage",
+          "expression_kind": null,
+          "expression_text": null,
+          "literal_kind": "string",
+          "position_key": "src/pages/XrayPage.tsx:34:41",
+          "record_id": "ZSB-H09:external_sites:src/pages/XrayPage.tsx:34:41",
+          "value_text": "\"/nodes\""
+        }
+      ],
+      "i03_jsx_position_join": {
+        "anchor_convention": "F10 JSX opening '<' anchor (G07/E13 tag identifier sits exactly one column later)",
+        "consumer_component_normalized_key": "web/src/pages/XrayPage.tsx::XrayPage",
+        "consumer_component_source": "ZSB-H07 jsx_references g07_site_record (verbatim in I03)",
+        "consumer_component_symbol_key": "src/pages/XrayPage.tsx::XrayPage",
+        "external_module": "react-router-dom",
+        "position_key": "src/pages/XrayPage.tsx:34:11:Link",
+        "record_ids": [
+          "ZSB-H07:jsx_references:src/pages/XrayPage.tsx:34:11:Link"
+        ],
+        "target_kind": "external"
+      },
+      "i03_to_attribute_site": {
+        "assignment_kind": "literal",
+        "attribute": "to",
+        "consumer_component_key": "src/pages/XrayPage.tsx::XrayPage",
+        "expression_kind": null,
+        "expression_text": null,
+        "literal_kind": "string",
+        "position_key": "src/pages/XrayPage.tsx:34:41",
+        "record_id": "ZSB-H09:external_sites:src/pages/XrayPage.tsx:34:41",
+        "value_text": "\"/nodes\""
+      },
+      "join_status": "joined",
+      "line": 34,
+      "module": "src/pages/XrayPage.tsx",
+      "module_path_history_join": {
+        "j05_repository_path": "web/src/pages/XrayPage.tsx",
+        "join_status": "joined",
+        "normalized_module": "web/src/pages/XrayPage.tsx"
+      },
+      "nav_key": "src/pages/XrayPage.tsx:34:11",
+      "normalized_module": "web/src/pages/XrayPage.tsx",
+      "record": {
+        "api": "Link",
+        "attribute_names": [
+          "className",
+          "to"
+        ],
+        "column": 11,
+        "line": 34,
+        "module": "src/pages/XrayPage.tsx",
+        "nav_key": "src/pages/XrayPage.tsx:34:11",
+        "to": "/nodes",
+        "to_expression": null,
+        "to_expression_kind": null,
+        "to_kind": "literal"
+      },
+      "to_facts": {
+        "attribute_names": [
+          "className",
+          "to"
+        ],
+        "to": "/nodes",
+        "to_expression": null,
+        "to_expression_kind": null,
+        "to_kind": "literal"
+      }
+    }
+  },
+  "unresolved_facts": []
+}
