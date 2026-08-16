@@ -143,6 +143,52 @@ func TestDeriveLifecycleLockPathUsesCanonicalAndExactOverride(t *testing.T) {
 	}
 }
 
+func TestLexicalParentPreservesDotComponents(t *testing.T) {
+	cases := []struct {
+		path string
+		want string
+	}{
+		{path: "agent.sock", want: "."},
+		{path: "safe/./agent.sock", want: "safe/."},
+		{path: "safe/link/../agent.sock", want: "safe/link/.."},
+		{path: "/agent.sock", want: "/"},
+	}
+	for _, testCase := range cases {
+		if got := lexicalParent(testCase.path); got != testCase.want {
+			t.Fatalf("lexicalParent(%q) = %q, want %q", testCase.path, got, testCase.want)
+		}
+	}
+}
+
+func TestListenUnixSocketRejectsSymlinkDotDotUnsafeParent(t *testing.T) {
+	root := t.TempDir()
+	safe := filepath.Join(root, "safe")
+	unsafe := filepath.Join(root, "unsafe")
+	unsafeSubdir := filepath.Join(unsafe, "sub")
+	if err := os.Mkdir(safe, 0700); err != nil {
+		t.Fatalf("Mkdir(safe) error = %v", err)
+	}
+	if err := os.MkdirAll(unsafeSubdir, 0700); err != nil {
+		t.Fatalf("MkdirAll(unsafe subdir) error = %v", err)
+	}
+	if err := os.Chmod(unsafe, 0770); err != nil {
+		t.Fatalf("Chmod(unsafe parent) error = %v", err)
+	}
+	if err := os.Symlink("../unsafe/sub", filepath.Join(safe, "link")); err != nil {
+		t.Fatalf("Symlink(safe link) error = %v", err)
+	}
+
+	path := safe + "/link/../agent.sock"
+	_, err := ListenUnixSocket(path)
+	if err == nil {
+		t.Fatal("ListenUnixSocket(symlink + dot-dot unsafe parent) error = nil")
+	}
+	assertListenFailure(t, err, phaseParent, path)
+	if _, statErr := os.Lstat(filepath.Join(unsafe, "agent.sock.lock")); !os.IsNotExist(statErr) {
+		t.Fatalf("effective parent lock after rejected path error = %v, want os.ErrNotExist", statErr)
+	}
+}
+
 func TestListenUnixSocketRejectsParentReplacementAfterBind(t *testing.T) {
 	root := t.TempDir()
 	originalParent := filepath.Join(root, "original")

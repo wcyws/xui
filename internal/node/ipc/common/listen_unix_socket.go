@@ -72,7 +72,7 @@ func ListenUnixSocket(path string) (*UnixListener, error) {
 		return nil, listenFailure(phaseValidate, path, lockPath, errors.New("abstract Unix socket names are not supported"))
 	}
 
-	parentPath := filepath.Dir(path)
+	parentPath := lexicalParent(path)
 	parentInfo, err := validateParent(parentPath)
 	if err != nil {
 		return nil, listenFailure(phaseParent, path, lockPath, err)
@@ -321,7 +321,7 @@ func restoreMovedEntry(temporaryPath, path string) error {
 }
 
 func reserveCleanupPath(path string) (string, error) {
-	temporary, err := os.CreateTemp(filepath.Dir(path), ".xui-ipc-cleanup-*")
+	temporary, err := os.CreateTemp(lexicalParent(path), ".xui-ipc-cleanup-*")
 	if err != nil {
 		return "", err
 	}
@@ -338,6 +338,17 @@ func reserveCleanupPath(path string) (string, error) {
 
 func deriveLifecycleLockPath(path string) string {
 	return path + ".lock"
+}
+
+func lexicalParent(path string) string {
+	separator := strings.LastIndexByte(path, filepath.Separator)
+	if separator < 0 {
+		return "."
+	}
+	if separator == 0 {
+		return string(filepath.Separator)
+	}
+	return path[:separator]
 }
 
 func renameNoReplace(oldPath, newPath string) error {
