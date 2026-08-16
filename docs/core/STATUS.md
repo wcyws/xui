@@ -51,7 +51,7 @@
   Standards 0 / Spec 0。PR #592/#588/#589/#587/#590/#591/#593 已顺序合入，accepted mailbox 为
   `d017ba389e77afcd034d092b87fac38c628c80c5`；Issue #578–#584 与 Batch K #577 已关闭，任务分支由
   GitHub auto-delete 回收。live 队列为
-  `zcode-claimed=0 / zcode-review=0 / zcode-ready=0 / codex-review=0`。重新检查最新
+  `zcode-claimed=0 / zcode-review=0 / zcode-ready=0 / codex-review=0`。在 Batch K 验收时检查
   `main=84b9e6f013fbbca5b371f21272b3258927c725da` 后，新增 N03-F03 是产品 Function，不属于 Zcode；
   当前没有新的真实合格 sidecar。重复 browser、立即 lineage refresh、Reserve
   #287/#288/#289/#291/#292 及产品前置/架构推理工作继续排除。
@@ -330,12 +330,11 @@
 
 ## 下一步
 
-1. Zcode-only 本线只执行 mailbox 治理，不介入另一条 Codex 产品主线。按
-   `docs/core/ZCODE_COLLABORATION.md` 固定顺序先恢复 `zcode-claimed`，再处理全部
-   `zcode-review`，最后清空 `zcode-ready`。当前 live 队列为 claimed 0、review 6、ready 10、
-   codex-review 0：先在原路径修复 #479/#480/#481/#483/#484/#485，再执行 Batch G #503 的
-   #504–#513。每项继续使用全新 Worker 与不同的只读 Checker；时间和任务数量不是停止条件。
-   Reserve #287/#288/#289/#291/#292 未解锁，不得 claim。
+1. Zcode-only 的 live mailbox、队列、Reserve 与任务生命周期继续由 Zcode Supervisor 独占；产品
+   Supervisor 不枚举、不执行、不等待，也不在本产品 next-step 中复制可能漂移的 live 数量或任务清单。
+   Zcode 线按 `docs/core/ZCODE_COLLABORATION.md` 和其自身最新 canonical 状态执行。产品线唯一允许的
+   交互是：具体问题相关时按长期桥接规则只读消费已进入 accepted mailbox 的验收成果；sidecar 永不
+   gating 产品主线，真正采用仍须正式 PM/Function 任务。
 
 2. 当前 ACTIVE DELIVERY，本 Codex 产品链只有 Supervisor
    `01a0090d-a73a-71e0-9ac8-db428e351c65` active；N03-F03 产品/closeout与全部下级生命周期已收敛，

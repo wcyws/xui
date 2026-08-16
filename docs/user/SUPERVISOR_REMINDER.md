@@ -137,8 +137,9 @@ PM06/Worker Sessions 均已归档，worktrees 与 branches 已安全回收。当
 `main == origin/main == c3b64c131016033eb8239ce69698cdf32cfc066a`，本 Codex 正式链只有 Supervisor
 active，无 Active Reviewer、PM 或 Worker。`C00-F05`、cmd/process、HTTP server、polling 与
 C14-F04..F08 renderer 仍未完成，不能声称用户可达 REST 或最终 Xray JSON；下一步先有界复核当前
-依赖图，选择一条不依赖现有产品裁决缺口的最小主线。若具体候选与 accepted Zcode artifact 直接
-相关，可按长期桥接规则只读核对其 frozen source/base 与当前漂移；不得触碰 live Zcode 或让其 gating。
+依赖图，选择一条不依赖现有产品裁决缺口的最小主线。该段是 2026-08-13 历史快照，当时产品线继续
+完全不管 Zcode；现行 accepted-mailbox 窄只读例外以本文件顶部“Zcode 消费方式”为准，live Zcode
+仍不得触碰或成为 gate。
 
 截至 2026-08-13，Codex 的 C05-F03 产品 PR #294 与 PM03 closeout PR #295 已合入
 `main`（最新 closeout merge `bd63492bff9fed88463a941d4a8b941822988318`），merged-main
