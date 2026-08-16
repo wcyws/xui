@@ -1852,29 +1852,29 @@ Supervisor 都 active 且共用 `/work/xui`，违反单 Supervisor 和 worktree 
 渲染 `<ApiProvider client={injectedClient}><DeploymentsPage /></ApiProvider>`，明确禁止 `App`、`AppShell`、
 `RouterProvider`、任何 router 或嵌套/default Provider；loading/error/empty/order 分别冻结精确 role/DOM/
 数量/顺序/phase/log 断言，其余 `ApiClient` 方法统一为抛出 `unexpected harness call` 的 typed fail-fast
-stub。产品 Supervisor 随后正式停止并让出 `/work/xui`，未评审或合并 #614；PM01/Worker 停止写入、验证
+stub。既有 Codex 产品链随后被错误停止并让出 `/work/xui`，未评审或合并 #614；PM01/Worker 停止写入、验证
 和推送并保留各自隔离 worktree 原状。修订必须提交推送后再由新的 fresh Reviewer 完整复审，Supervisor
 仍不亲自技术验收或合并。
 
 ## 2026-08-16 用户纠偏：Codex 优先，冲突不得暂停 Codex
 
 用户指出：既然既定规则是 Codex 优先，发现 Role/worktree 或任务冲突时，不应为了 Zcode 冻结工作暂停
-正在推进的 Codex 产品 Supervisor、PM 或 Worker。上一轮把“两个 Supervisor 共用 `/work/xui`”错误升级为
+正在推进的 Codex 产品链、PM 或 Worker。上一轮把“两个 active Supervisor Session 共用 `/work/xui`”错误升级为
 停止 Codex 产品链，含义和处置均错误。
 
 正确规则固定为：Codex 产品链始终优先；Zcode 不得成为 gate，也不得要求 Codex 等待或让路。若 Zcode
 Issue 与当前或新选择的 Codex Function、路径、合同、依赖、conflict keys 或 worktree/Role 占用冲突，
 由 Zcode 侧停止 claim、移出 ready、重冻到隔离范围或撤回任务；不得暂停、降级或改道 Codex 产品工作。
-Supervisor 的治理冲突也应通过让 Zcode 文档工作使用独立 worktree、缩小当前 Zcode Supervisor 权限边界
+Supervisor Session 的治理冲突也应通过让本轮 Zcode 接口文档工作使用独立 worktree、缩小本轮接口职责
 解决，而不是冻结已有产品链。
 
-本轮已向产品 Supervisor 发出恢复指令，要求从保全的 exact PM01/Worker/PR #610 状态重新做 fresh gate 后
+本轮已向既有 Supervisor Session 发出恢复 Codex 产品链的指令，要求从保全的 exact PM01/Worker/PR #610 状态重新做 fresh gate 后
 恢复 N02-F01，并明确不等待、不审查、不合并 #614。`/work/xui` 已切回 clean `main`；Zcode 文档分支
 `codex/supervisor-zcode-ready-20260816` 已迁入独立 worktree
 `/home/capi/.codex/worktrees/zcode-supervisor-20260816/xui`。后续 #614 只在该隔离 worktree 修正文档和接受
 fresh Reviewer 审查；若 live Codex ownership 与 Issue #613 发生任何真实冲突，Issue #613 必须让路。
 
-产品侧随后完成 fresh 恢复核验并确认：当前 Codex 正式链唯一 active Function 是 PM01 `N02-F01`，产品
+Codex 产品链随后完成 fresh 恢复核验并确认：当前正式链唯一 active Function 是 PM01 `N02-F01`，产品
 分支为 `codex/pm01-n02-f01-listen-unix-socket`；owned paths 严格为
 `internal/node/ipc/common/listen_unix_socket.go`、`internal/node/ipc/common/listen_unix_socket_test.go`、
 `docs/pm/PM01/README.md`、`docs/pm/PM01/workers/n02-f01-listen-unix-socket.md` 及该 Function 冻结合同。
@@ -1905,3 +1905,10 @@ Standards 1 / Spec 1，未标 Ready、未合入。Spec finding 指出固定提�
 `DELIVERY.md` 和 Supervisor route 要求 Reviewer 只做全局判断，普通 Zcode 外部验收/合入由指定的
 owning/integrating PM 执行。本轮因此固定 #613 的 owning/integrating PM 为 PM16：fresh Reviewer 完成本次
 全局协议/漂移复审并给出 0/0 后，由 PM16 执行合入；Supervisor 仍只协调，不技术验收、不合并。
+
+下一名 fresh Reviewer 对 head `89b3443569a13abe4ef93f65b573a1e6ebdc055a` 判定 Standards 3 / Spec 0。
+Issue #613 hash、四态 oracle、固定提示词、PM16 ownership、PR 正文、路径隔离和产品优先规则均通过；
+三个 finding 全是旧文档事实漂移：`STATUS.md` 的旧“队列全零”与当前 `0/0/1/0` 冲突，旧“无 active
+PM/Worker”与 live PM01/Worker 冲突，且当前段仍使用“产品 Supervisor/Zcode Supervisor”两种称呼。
+本轮已把旧动态状态改为当前 fresh 队列和稳定的重新查询规则，并把当前措辞统一为单一 Supervisor 角色、
+Codex 产品链和本轮 Zcode 接口职责；历史旧称谓仍只按既有覆盖说明保留为审计记录。

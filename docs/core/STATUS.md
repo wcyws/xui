@@ -28,12 +28,12 @@
   contract/schema/composition 或只是空壳/重复工作而未发布；“加满”解释为发布全部 GREEN，而非制造
   busywork。第三名 fresh Reviewer 发现 live Issue 的四态 harness 仍残留非法错误枚举及不完整注入约束，
   并发现两个 active Supervisor 共用 `/work/xui`；Issue #613 已改为合法 `fetch/mock_fault`、entry 直接渲染
-  `DeploymentsPage`、禁止 App/router/嵌套 Provider、明确 role/DOM 断言和 fail-fast stubs。产品 Supervisor
+  `DeploymentsPage`、禁止 App/router/嵌套 Provider、明确 role/DOM 断言和 fail-fast stubs。既有 Codex 产品链
   曾被错误暂停；用户于 2026-08-16 明确纠偏：Codex 产品链优先，路径、Function、合同或 Role/worktree
-  冲突必须由 Zcode 侧避让、重冻或撤回，不得暂停 Codex。产品 Supervisor 已恢复；当前 Codex 唯一 active
+  冲突必须由 Zcode 侧避让、重冻或撤回，不得暂停 Codex。Codex 产品链已恢复；当前唯一 active
   Function 为 PM01 `N02-F01`，其 Go/test/PM docs owned paths 与冻结合同均不和 #613 Web allowlist 重叠。
   `/work/xui` 已
-  归还 clean `main`，本轮 Zcode Supervisor 文档工作迁入独立 worktree
+  归还 clean `main`，本轮 Zcode 接口文档工作迁入独立 worktree
   `/home/capi/.codex/worktrees/zcode-supervisor-20260816/xui`，PM01/Worker 继续使用各自隔离 worktree且不参与
   #614。未启动 Zcode；修订 head 必须由新的 fresh Reviewer 完整复审后才可合入，后续仍须重新查询 live
   labels。用户进一步要求明确启动方式：每个新 Zcode 对话只粘贴一次 canonical 固定提示词；每个任务送到
@@ -233,8 +233,8 @@
   Supervisor Standards 0 / Spec 0，merged-main focused transport test fresh PASS。PM06 Session
   `019ffb7b-b057-7e43-bd17-9e9e55610e5b` 与 Worker
   `019ffb7e-8ebc-7b43-9147-f08f952d32ee` 均已归档，所属 worktrees 与产品/closeout branches 已安全
-  回收；当前 `main == origin/main == c3b64c131016033eb8239ce69698cdf32cfc066a`，本 Codex 正式链只有
-  Supervisor active，无 Active Reviewer、PM 或 Worker。C00-F05/cmd/process/HTTP lifecycle 与 polling
+  回收；在该 2026-08-13 历史快照中，`main == origin/main == c3b64c131016033eb8239ce69698cdf32cfc066a`，
+  Codex 正式链只有 Supervisor active，无 Active Reviewer、PM 或 Worker。C00-F05/cmd/process/HTTP lifecycle 与 polling
   仍未完成，不能声称用户可达 REST；C14-F04..F08 renderer 也仍未实现。下一步先有界复核 live
   dependency graph，选择不依赖现有产品裁决缺口的最小主线。当前继续完全不管 Zcode。
 - 产品代码：PR #29 PM00 HTTP common adapters、PR #31 PM01 Node install foundation、PR #30 PM05 Neutral IR、PR #40 PM02 SecretCodec provider、PR #43 PM08 Xray TestConfig tracer、PR #46 PM00 Controller migration core、PR #49 PM00 Controller DB Health、PR #51 PM00 Controller DB open、PR #53 PM00 transaction runner、PR #56 PM01 Node state DB open、PR #58 PM01 Node state migration core、PR #60 PM01 read-only Meta repository、PR #62 N03-F01 root-portable baseline repair、PR #64 PM08 Bundle target validation、PR #67 PM01 Meta write repository、PR #70 N00-F01 identity/state lifecycle contract correction、PR #73 PM08 Bundle inspection、PR #76 PM02 Credential repository create、PR #79 PM00 Controller migration composition、PR #82 PM02 Credential repository get、PR #85 PM02 ResolveAuth、PR #88 PM02 MaskCredential、PR #90 PM02 GetCredential、PR #93 PM02 Get Credential HTTP handler、PR #95 PM02 Credential repository list、PR #98 PM02 ListCredentials service、PR #102 PM02 List Credentials HTTP handler、PR #107 PM02 CreateCredential service、PR #110 PM02 Create Credential HTTP handler、PR #113 PM02 Credential repository update、PR #118 PM02 UpdateCredential service、PR #123 PM02 Update Credential HTTP handler、PR #156 PM02 DeleteCredential service、PR #162 PM02 Delete Credential HTTP handler、PR #166 PM00 BuildRouter、PR #173 PM00 BuildController、PR #179 PM02 NodeRepo.List、PR #185 PM03 SSH Dial、PR #294 PM03 per-node SSH connection eviction 与 PR #300 PM06 CreateTransport 均已合入 `main`；PR #80/#83/#86/#91/#96/#105/#116/#121 Stage Review 已合入且不修改产品代码
@@ -411,15 +411,12 @@
    `docs/core/ZCODE_COLLABORATION.md` 承担本轮接口管理，准备 P 主力、C/E/M 补充任务，并派遣
    owning/integrating PM 等合适正式 Role 处理外部接口；Supervisor 只协调和收口，不要求授权口令。
    Zcode 对话内部没有 Supervisor。日常 Codex 永不等待；P 合入 main 后
-   自然成为代码事实，C/E/M 继续按需零等待读取。当前 live claimed/review/ready/codex-review 均为 0，
-   Reserve 为 5；本轮不启动 Zcode或制造任务。
+   自然成为代码事实，C/E/M 继续按需零等待读取。2026-08-16 本轮 fresh live
+   claimed/review/ready/codex-review 为 `0/0/1/0`，Reserve 为 5；唯一 ready 为 #613，本轮不启动 Zcode。
 
-2. 当前 ACTIVE DELIVERY，本 Codex 产品链只有 Supervisor
-   `01a0090d-a73a-71e0-9ac8-db428e351c65` active；N03-F03 产品/closeout与全部下级生命周期已收敛，
-   无 Active Reviewer、PM 或 Worker。下一步由 Supervisor 从最新 `main` 做一次新的有界 live dependency
-   review，只比较当前代码、相关 PM README、active ownership/call-edge 与精确产品 GitHub 事实。仅在
-   出现真实 ownership 或共享契约冲突时创建临时正式 Reviewer；否则直接选择并创建至多一个正式 PM。
-   不得把 N03-F03 扩张为 N08-F04 policy/schema，也不得因 router 已接线就声称用户可达 REST。
+2. 当前 Codex 产品链继续 PM01 `N02-F01`，PM01/Worker 使用各自隔离 worktree，PR #610 只占用其四个
+   owned paths；Role active 状态必须每次从 app 重新查询，不复用 N03-F03 收口历史快照。Codex 不等待
+   #613/#614；如后续 Function、路径、合同或依赖发生真实重叠，由 #613 让路。
    若已冻结 Function 与 accepted C 类 candidate package 匹配，所属 Codex PM 可按 Function ID/owned path
    做一次零等待只读查找，核对 source base、contract hash、drift keys 与 patch applicability，再独立
    review/test；缺失、陈旧或不适用立即继续自己的实现。不得读取或管理 live Zcode，也不得等待或 gating。

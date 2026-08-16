@@ -46,9 +46,9 @@ shared contract/schema/composition 或价值不足未发布；库存“加满”
 本轮没有启动 Zcode。第三名 fresh Reviewer 已阻止 #614 合入：live #613 当时仍含非法
 `verify/sentinel` 错误枚举，harness 注入/DOM/fail-fast 约束不完整，同时存在两个 active Supervisor 共用
 `/work/xui`。现已把 live #613 修正为合法 `fetch/mock_fault`、直接渲染页面并绕过 App/router/全部嵌套
-Provider、明确四态 DOM 断言和其余 API fail-fast。暂停产品 Supervisor/PM/Worker 是错误处置；用户于
+Provider、明确四态 DOM 断言和其余 API fail-fast。暂停既有 Codex 产品链及其 PM/Worker 是错误处置；用户于
 2026-08-16 明确纠偏为 Codex 产品链优先，任何冲突都由 Zcode 侧避让、重冻或撤回，不得暂停 Codex。
-产品 Supervisor 已恢复；当前 Codex 唯一 active Function 是 PM01 `N02-F01`，独占
+Codex 产品链已恢复；当前唯一 active Function 是 PM01 `N02-F01`，独占
 `internal/node/ipc/common/listen_unix_socket.go`、对应 test、PM01 README、N02-F01 Worker note 及冻结合同，
 与 #613 Web allowlist 无重叠。`/work/xui` 已归还 clean `main`，#614 文档工作迁到独立 worktree
 `/home/capi/.codex/worktrees/zcode-supervisor-20260816/xui`。#613 的 owning/integrating PM 固定为 PM16；
