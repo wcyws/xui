@@ -521,7 +521,3 @@ func diagnosticFailure(op, phase, path, lockPath string, cause error) error {
 		).
 		WithWrap(cause)
 }
-
-func joinedCause(label string, cause error) error {
-	return fmt.Errorf("%s: %w", label, cause)
-}
