@@ -1,0 +1,188 @@
+{
+  "determinism": "output depends only on the frozen input bytes: JSON with all object keys sorted, arrays sorted by exact identity keys (canonical declaration key, edge counterpart key + role, site key), indent 2, trailing newline; no timestamps, host paths, environment data or runtime versions; two fresh runs are byte-identical",
+  "generator": "zcode_docs/tools/ZSB-J02",
+  "identity_model": {
+    "attachment_rule": "only E02 named-type nodes (kind in the E02 recorded named-type kind set) are attached as neighborhoods carrying outgoing and incoming type-reference facts; E02 function-signature nodes (kind func/method) join the spine but are never attached as neighborhoods",
+    "declaration_key": "ZSB-G01 canonical convention package_path|receiver|name|kind|file:line:column; every ZSB-I02 spine key is rebuilt from its own canonical block and every ZSB-E02 node key is rebuilt from its own identity block with the same convention before any join",
+    "duplicate_key": "hard stop: a duplicate key inside any input object namespace (JSON parse rejects it), a duplicate identity key across E02 node-list entries, or a duplicate verbatim item in the non-XUI list; exit 1, no output",
+    "edge_placement": "each edge is the verbatim (role, site_count, sites) record from the frozen E02 views: named-type-source edges are carried in both views (outgoing under the source neighborhood and incoming under the target neighborhood, proven byte-equal), function-signature-source edges are carried exactly once, as incoming records under the target neighborhood, with the source side explicit in unmatched.json",
+    "explicit_non_joins": "function-signature nodes (never attached as neighborhoods), spine declarations with no E02 node, E02 nodes with no spine declaration and non-XUI sources with no spine declaration are preserved explicitly with verbatim evidence; never guessed, never dropped",
+    "guessed_joins": "none",
+    "identity_disagreement": "hard stop: a spine key and the E02 node joining it disagree on kind, name, package_path, receiver or position (canonical-position conflict); exit 1, no output",
+    "join_rule": "exact rebuilt-key equality only, plus exact agreement of kind, name, package_path, receiver and position between the spine canonical block and the joining E02 node; name-only, package-only or fuzzy joins never happen",
+    "missing_endpoint": "hard stop: an edge endpoint (source or referenced type) whose rebuilt key is not in the E02 node universe, or a non-XUI item whose source is not an E02 node; exit 1, no output",
+    "non_xui_placement": "non-XUI type references are facts, never edges; each item is carried verbatim exactly once, grouped under its joined source declaration key in non_xui_references.json",
+    "spine": "every ZSB-I02 dossier key is a neighborhood entry (836 keys); no kind subset is selected and no product semantics are guessed"
+  },
+  "inputs": [
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-I02/type_dossiers.json",
+      "artifact_sha256": "4bf941b11ba52aeffd850c431d2a059741e9138aa8bd36da1a7deee612ef9622",
+      "producer_generator": "zcode_docs/tools/ZSB-I02",
+      "producer_mailbox_base_commit": "4c1132bbde7e53c1d1a878986e899f23442e7c33",
+      "producer_source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+      "task_id": "ZSB-I02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-E02/nodes.json",
+      "artifact_sha256": "c4686ad0dcabc9816b66f76709421a68adedc50074e6253f0b233281edc51720",
+      "producer_generator": "zcode_docs/tools/ZSB-E02",
+      "producer_mailbox_base_commit": null,
+      "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "task_id": "ZSB-E02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-E02/type_to_referenced.json",
+      "artifact_sha256": "3b3ba95fe7b60ea235818ab32dc5f4f655445349f4b3431fd5881832533116a3",
+      "producer_generator": "zcode_docs/tools/ZSB-E02",
+      "producer_mailbox_base_commit": null,
+      "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "task_id": "ZSB-E02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-E02/referenced_to_type.json",
+      "artifact_sha256": "e1c4f7a0fde684e8af3f5d0c204c284bc6accbe664f5e92c1acad894f2b401e0",
+      "producer_generator": "zcode_docs/tools/ZSB-E02",
+      "producer_mailbox_base_commit": null,
+      "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "task_id": "ZSB-E02"
+    },
+    {
+      "artifact_path": "zcode_docs/artifacts/ZSB-E02/non_xui_type_references.json",
+      "artifact_sha256": "5076cfa3c0b5045c0a69455878949e6ca671f0c1da5c0c3f7e6eb1d447e9fe09",
+      "producer_generator": "zcode_docs/tools/ZSB-E02",
+      "producer_mailbox_base_commit": null,
+      "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "task_id": "ZSB-E02"
+    }
+  ],
+  "join_reconciliation": {
+    "absent_counterparts": {
+      "by_kind": {
+        "const": 219,
+        "interface": 1,
+        "var": 32
+      },
+      "spine_declarations_without_e02_node": 252
+    },
+    "attached_neighborhoods": {
+      "count": 162,
+      "incoming_site_edges_carried": 609,
+      "outgoing_site_edges_carried": 150,
+      "with_incoming_references": 154,
+      "with_outgoing_references": 80
+    },
+    "e02_nodes": {
+      "function_signature_joined_not_attached": 422,
+      "function_signature_without_spine_declaration": 0,
+      "joined_to_spine": 584,
+      "named_type_attached": 162,
+      "named_type_without_spine_declaration": 0,
+      "without_spine_declaration": 0,
+      "zsb_e02_nodes": 584
+    },
+    "edges": {
+      "distinct_named_type_targets": 154,
+      "distinct_node_pair_count": 582,
+      "forward_view_equals_reverse_view": true,
+      "from_function_signature_sources": 459,
+      "from_named_type_sources": 150,
+      "roles": {
+        "element": 157,
+        "embedded": 3,
+        "field": 88,
+        "parameter": 158,
+        "receiver": 117,
+        "result": 84,
+        "underlying": 2
+      },
+      "site_edge_count": 609
+    },
+    "gates": {
+      "duplicate_keys": 0,
+      "edge_inversion_disagreements": 0,
+      "guessed_joins": 0,
+      "identity_disagreements": 0,
+      "input_sha256_pins": "verified (load-time)",
+      "key_reconstruction_failures": 0,
+      "missing_endpoints": 0,
+      "producer_count_fields": "verified",
+      "role_vocabulary_violations": 0,
+      "scope_compat_recomputed": true,
+      "silent_drops": 0
+    },
+    "non_xui": {
+      "by_category": {
+        "external": 147,
+        "predeclared": 931,
+        "type_param": 32
+      },
+      "carried_under_joined_source_declarations": 1110,
+      "carried_under_spine_less_sources": 0,
+      "distinct_sources": 492,
+      "reference_items": 1110,
+      "sources_without_spine_declaration": 0
+    },
+    "scope": {
+      "intervening_diff_is_docs_only": true,
+      "intervening_diff_paths": [
+        "docs/core/STATUS.md",
+        "docs/user/SUPERVISOR_REMINDER.md",
+        "docs/user/USER_DIALOGUE.md"
+      ],
+      "producer_source_base": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+      "source_base": "64499dfa7abd49c73d9ecd6303c161071d4614cb"
+    },
+    "spine": {
+      "by_kind": {
+        "alias": 2,
+        "basic": 10,
+        "const": 219,
+        "func": 305,
+        "interface": 27,
+        "method": 117,
+        "signature": 7,
+        "struct": 117,
+        "var": 32
+      },
+      "zsb_i02_dossiers": 836
+    }
+  },
+  "mailbox_base_commit": "f1bb635d31e3da06173821511014686e59c4bbea",
+  "output_counts": {
+    "non_xui_references.json": {
+      "by_category": {
+        "external": 147,
+        "predeclared": 931,
+        "type_param": 32
+      },
+      "distinct_source_declarations": 492,
+      "reference_items": 1110,
+      "sources_without_spine_declaration": 0
+    },
+    "type_neighborhoods.json": {
+      "function_signature_nodes_joined_not_attached": 422,
+      "incoming_site_edges_carried": 609,
+      "named_type_neighborhoods_attached": 162,
+      "non_xui_reference_facts": 1110,
+      "outgoing_site_edges_carried": 150,
+      "spine_declarations": 836,
+      "spine_declarations_without_e02_node": 252
+    },
+    "unmatched.json": {
+      "e02_function_signature_nodes_without_spine_declaration": 0,
+      "e02_named_type_nodes_without_spine_declaration": 0,
+      "function_signature_nodes_not_attached": 422,
+      "non_xui_reference_sources_without_spine_declaration": 0,
+      "spine_declarations_without_e02_node": 252,
+      "unmatched_items_total": 674
+    }
+  },
+  "producer_source_base_commit": "772d0bb93401e62d52b9eaa272c89b810f413de6",
+  "producer_source_base_relation": "ancestor of the source base with a docs-only intervening diff (recomputed at build time from the repository; intervening paths: docs/core/STATUS.md, docs/user/SUPERVISOR_REMINDER.md, docs/user/USER_DIALOGUE.md)",
+  "runtime": "python3 stdlib only (pure join; no Go compilation)",
+  "scope_note": "navigation lookup only: which direct incoming/outgoing type-reference facts the frozen ZSB-E02 graph records for each ZSB-I02 declaration key, with roles and sites verbatim; no transitive closure, no interface-satisfaction inference, no layering, ownership, compatibility, cycle or API judgment is drawn",
+  "source_base_commit": "64499dfa7abd49c73d9ecd6303c161071d4614cb",
+  "source_base_commit_role": "read-only source base for ZSB-J02 source checks (issue #567 frozen contract); the ZSB-E02 producer pinned source base 772d0bb93401e62d52b9eaa272c89b810f413de6 is recomputed at build time to be an ancestor of this commit with a docs-only intervening diff, so every production Go source byte E02 walked is identical at both commits and every recorded position resolves here",
+  "task_id": "ZSB-J02"
+}
