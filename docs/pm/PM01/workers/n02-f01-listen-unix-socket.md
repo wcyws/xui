@@ -138,7 +138,7 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
 - Fresh verification at code head `8811a5af4548acce7395794e1c7ce198f25b7b5b`：focused/subprocess PASS；`go test ./internal/node/ipc/common -count=100` PASS；`go test -race ./internal/node/ipc/common -count=10` PASS；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` PASS；`go vet ./internal/node/ipc/common` PASS；gofmt、diff-check、strict four-path allowlist PASS。
 - PM adjudication retained：current exact branch head 继续以 PR #610 metadata 与 PM final report 为 authoritative record；PR #610 保持 OPEN/Draft，Issue #609 保持 OPEN；不 merge、close 或启动下一 Function。
 
-## Latest PM adjudication: rejected temp-bind + renameat2 experiment
+## Historical PM adjudication: rejected temp-bind + renameat2 experiment
 
 - PM01 对 pushed head `8ed70f85791d5105b8b06adbc88736b551a1ad7b` 于 2026-08-16 判定 RED/BLOCKED：temp-bind + `renameat2(RENAME_NOREPLACE)` 不能满足冻结合同。不得 patch around、弱化 exact-path/accepted-connection scope，或继续推送该机制。
 - 同一 Worker/session/branch 通过普通 forward/revert commits 非破坏性恢复：`68d502126b2693a96348f681100a7c15d1261862` 撤回实验 docs，`5656f2fe73049ef862202591cc517ba71dd1fcab` 撤回实验 code/tests；恢复产品 code head `5656f2fe73049ef862202591cc517ba71dd1fcab` 的产品代码内容与 Supervisor RED 基线 `ec288b2e6ef298ee582c865c0ab6fb974a91f0d2` 一致，已知 bind→first-identity P1 保持 unresolved。
@@ -148,4 +148,11 @@ N01-F01、N02-F02..F07、command protocol/router/handler registry、accepted con
   3. Temp-bind 的临时 pathname 自身仍有同样的 bind→first-Lstat race；wrapper `Addr` 虽可伪装 exact path，但 accepted `net.UnixConn.LocalAddr` 仍返回 kernel temp bind address；near-limit 合法 caller path 还可能因生成 temp suffix 超限；`net.ListenUnix` 在 temp entry 创建后失败时没有已证明的 owned cleanup。
   4. Allowed alternatives explicitly excluded：`/proc`、retained-dirfd/broad temp-name framework、accepted-connection verification machinery；contract weakening 也禁止。
 - Restored-head fresh verification：focused/subprocess suite PASS；`go test ./internal/node/ipc/common -count=100` PASS；`go test -race ./internal/node/ipc/common -count=10` PASS；`GOFLAGS=-mod=readonly go test ./internal/node/ipc/common -count=1` PASS；`go vet ./internal/node/ipc/common` PASS；gofmt、`git diff --check`、strict four-path allowlist PASS。
-- Handoff/status：N02-F01 现在 RED/BLOCKED；PR #610 保持 OPEN/Draft，Issue #609 保持 OPEN；最终 exact branch head 以 PR metadata 与 PM final report 为 authoritative record，不在本 docs commit 内嵌自有 SHA。不 merge、close 或启动下一 Function，不触碰 PR #614/Issue #613，不读取/等待/评审 Zcode。
+- Historical handoff/status：该实验在 2026-08-16 被拒绝并普通 revert；恢复产品代码 head 为 `5656f2fe73049ef862202591cc517ba71dd1fcab`，内容等价于 `ec288b2e6ef298ee582c865c0ab6fb974a91f0d2`。历史 RED/BLOCKED 评论保留，不删除，但已由后续产品风险裁决 supersede。
+
+## 2026-08-17 product risk adjudication and terminal handoff
+
+- Canonical adjudication commit：`99da61aa5faca60186cf4d807fb35431ffec5e4f`。独立容器部署中没有正常复杂进程争抢或替换 UDS pathname；direct bind→首次 `Lstat` 的恶意/异常微秒级精准替换不属于当前产品风险模型，因此不再是 blocker。
+- Accepted product boundary：保留 lifecycle flock、exact-path direct bind、立即 identity capture、后续 identity gates，以及 Close 只清理 identity 一致 socket并保留正常 replacement。禁止恢复 temp-bind + renameat2，禁止自连接/accepted-connection verification、`/proc`、retained-dirfd 或其他复杂框架。
+- 2026-08-18 PM fresh minimum verification：focused `-count=1` PASS；focused race `-count=1` PASS；gofmt 无输出；`git diff --check` 与 strict four-path allowlist PASS。未修改产品代码。
+- Terminal handoff：N02-F01 listener leaf 由 PM01 接受为 GREEN/merge-ready。Worker task/session `01a009e2-8baa-7171-9451-8626c2cc4ab9` terminal，worktree clean、local=origin；PM 在 PR #610 merge 后归档 Worker并回收 branch/worktree。Issue #609 随 merge closeout 关闭；不启动下一 Function，不触碰 PR #614/Issue #613 或 live Zcode。
