@@ -14,6 +14,25 @@ Codex；仅从历史文档看到 Zcode 不代表当前对话要管理 live Zcode
 确需独立全局判断时才派 fresh Reviewer。P 类合入 `main` 后成为 canonical 代码；
 C/E/M accepted 产物继续按需零等待读取。
 
+**2026-08-18 N02-F01 接手与最小原则纠偏（当前）**：fresh fetch 后 `/work/xui` clean，
+`HEAD == main == origin/main == 65179c3f757ad13eca14ce72cead14ce45cd03a1`。PR #610 仍为
+Draft/Open/MERGEABLE，exact head `720963fdc5b172f7d808d74afe5f7be3769cc9ac`，Issue #609 OPEN，
+变更严格为 N02-F01 两个 Go 文件与两份 PM01 文档。用户于 2026-08-17 明确补充真实部署模型：中心 UI
+运行在独立容器，除 ssh/crond 等基础服务外没有正常进程争抢或替换该 UDS pathname。因此 direct bind
+成功到首次 `Lstat` 之间被恶意或异常进程精准替换的微秒级理论竞争不属于当前产品风险模型，不再是
+合并 blocker。接受现有最小实现：lifecycle flock、exact path 直接 bind、立即记录 identity、后续
+identity gate、Close 仅清理身份一致的 socket；必须保留正常 replacement preservation。禁止恢复已普通
+revert 的 temp-bind + renameat2 实验，也不增加自连接/accepted-connection verification、`/proc`、
+retained-dirfd 或其他复杂框架。PR、Issue 与 PM docs 中的 RED/BLOCKED 是漂移，必须由原 PM01 链纠正。
+
+**偏移原因与永久纠偏**：前任把局部代码层面“可构造的理论窗口”越权升级成产品 blocker，没有先用
+独立容器部署事实判断实际影响；又把 Reviewer finding 当成永久审批结论，Supervisor 下沉逐行终验并以
+重复 Reviewer/实验累积来强化错误前提。今后顺序固定为：先核对用户目标、业务流程、部署模型和真实
+影响，再判断代码风险；低概率且不在部署模型内的理论场景不得驱动复杂设计。Reviewer 只提供阶段性
+判断，普通 Function 由 PM 验收；Supervisor 只收 PM 短证据包，不逐行代码终验、不管理 Worker、不把
+可自行按既定产品原则裁决的问题再次提交用户。用户本轮未要求管理 live Zcode，禁止读取、枚举、等待
+或操作 live Zcode。
+
 **Zcode 交互方式（2026-08-16，最新纠正）**：固定 prompt 只告诉 Zcode 去哪里读、按什么顺序处理队列、
 如何派子 agent、如何检查和交付、哪些产品边界不能跨。不再解释“不存在的父对话/上级角色”，也不把
 readiness、label 迁移和状态字段写成启动仪式。RUN/TASK LOCK 是短文字检查单；禁止为治理另写 watchdog、

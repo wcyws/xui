@@ -1917,3 +1917,43 @@ Codex 产品链和本轮 Zcode 接口职责；历史旧称谓仍只按既有覆�
 唯一 finding 是 STATUS 当前“下一步”已确认 PM01/Worker 正在执行 N02-F01，却仍保留旧的“terminal 后重新
 创建 PM01/Worker”指令，可能重复启动同一 Function 链。本轮已改为继续现有 Session/branch/PR #610，
 明确禁止重复创建 PM01 或 N02-F01 Worker；其余冻结合同、范围和禁止扩张边界不变。
+
+## 2026-08-17 用户撤销 N02-F01 理论竞争 blocker，并纠正 Supervisor 反复偏移
+
+用户补充真实部署事实：中心 UI 在独立容器中运行，除 ssh/crond 等基础服务外没有其他复杂正常进程，
+不存在其他正常进程争抢或替换 Agent UDS pathname。产品风险必须按这一部署模型判断，而不是按任意恶意
+或异常进程都可精确介入的理论模型判断。用户再次强调最小原则：“不要为基本不会发生的事情做复杂兜底。”
+
+据此，exact-path direct bind 成功到首次 `Lstat` 之间，被恶意或异常进程在微秒级窗口精准替换 pathname
+的理论竞争不再是合并 blocker。当前产品接受现有最小实现：lifecycle flock 覆盖 listener lifetime；在
+caller exact path 直接 bind；bind 后立即记录 filesystem identity；后续 operation 继续 identity gate；
+Close 只清理身份一致的 owned socket，同时保留正常 replacement entry。该裁决只撤销首次 identity
+capture 前理论窗口的产品 blocker，不弱化正常 replacement preservation，也不改变其他已冻结的
+listener/lock/diagnostic/Close 合同。
+
+已经普通 revert 的 temp bind + `renameat2(RENAME_NOREPLACE)` 实验不得恢复。不得为此引入自连接或
+accepted-connection verification、`/proc`、retained-dirfd、额外 framework 或其他复杂机制。PR #610、
+Issue #609 和 PM branch docs 中把该理论窗口写成 RED/BLOCKED 的结论是事实漂移，必须由原 PM01 task
+`01a009de-ab9c-76b3-bd7c-ade8dfc7636e` 纠正；不得创建新 PM 或新 Worker。Worker
+`01a009e2-8baa-7171-9451-8626c2cc4ab9` 仍只能由 PM01 管理。PM 只需保留 temp-bind 实验被拒绝并普通
+revert 的历史事实，运行证明 N02-F01 的最小测试，提交短证据包，不再启动多轮 Reviewer或扩张机制。
+
+用户指出前任 Supervisor 已多次收到项目红线却仍反复偏移，要求解释原因并形成纠偏。根因不是红线缺失，
+而是执行顺序错误：先从局部代码与攻击性并发模型寻找“理论上不能完全证明”的窗口，再把它越权升级成
+产品风险；没有先核对独立容器部署事实、业务目标和实际影响。随后又把 Reviewer finding 当成永久审批
+gate，Supervisor 越过轻量职责亲自逐行终验、重复创建 Standards/Spec 审查、探索 fstat/temp-bind/
+renameat2/自连接等方案，以更多技术证据强化了错误前提。最后把可按既定最小原则自行判断的问题再次提交
+用户，说明 Role 边界和用户优先级没有真正进入每次决策的第一步。
+
+永久纠偏顺序固定为：每个 finding 先同时核对用户目标、业务流程、系统架构、部署模型和真实影响；只在
+当前产品风险模型内判断是否阻塞。低概率且部署模型中基本不会发生的理论场景，不得驱动复杂兜底。
+Reviewer 是临时全局判断角色，不是永久审批层；普通 Function 由 PM 管 Worker并验收。Supervisor 只做
+fresh gate、canonical 同步、PM 生命周期和短证据包协调，不直接检查/联系/重启/替换/验收 Worker，不逐行
+终验实现，也不因证据数量增加而扩大产品边界。只有验证后仍存在真正的产品方向或授权缺口才询问用户。
+
+本次接手发生于 2026-08-18。fresh fetch 确认 `/work/xui` clean，
+`HEAD == main == origin/main == 65179c3f757ad13eca14ce72cead14ce45cd03a1`；PR #610 Draft/Open/
+MERGEABLE，head `720963fdc5b172f7d808d74afe5f7be3769cc9ac`，Issue #609 OPEN，changed paths 精确为
+两个 N02-F01 Go 文件和两份 PM01 文档。用户本轮未要求管理 live Zcode；不得读取、枚举、等待或操作
+live Zcode。本链只完成 N02-F01 listener leaf；N01 Agent lifecycle、N02 command protocol/handler
+registry、process composition 和用户可达 IPC 仍未完成。本链完成前不启动下一 Function。
