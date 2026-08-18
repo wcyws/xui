@@ -1957,3 +1957,21 @@ MERGEABLE，head `720963fdc5b172f7d808d74afe5f7be3769cc9ac`，Issue #609 OPEN，
 两个 N02-F01 Go 文件和两份 PM01 文档。用户本轮未要求管理 live Zcode；不得读取、枚举、等待或操作
 live Zcode。本链只完成 N02-F01 listener leaf；N01 Agent lifecycle、N02 command protocol/handler
 registry、process composition 和用户可达 IPC 仍未完成。本链完成前不启动下一 Function。
+
+## 2026-08-18 用户要求 Supervisor 在可能发生上下文污染时主动移交
+
+用户根据本次偏移根因确认：当 Supervisor 的历史上下文、跨产品线信息、实现细节、重复审查或错误前提
+开始可能污染当前判断时，合理动作是主动移交给新的正式 Supervisor，而不是等用户反复指出偏移或等到
+理解已经明显受损。该职责由 Supervisor 自己承担，用户不需要重复提醒。
+
+触发标准采用“可能开始影响”而非“已经严重失真”：出现难以稳定区分当前事实与历史快照、Supervisor
+开始反复下沉 PM/Worker 实现、同一 finding 被多轮审查放大、旧错误前提持续占据决策、或无法简洁复述
+当前唯一产品链与完成边界时，立即停止新调度。先 fresh 核验 Git、GitHub 和正式 Role 状态，再把用户
+最新裁决、exact main/PR/Issue/branch/head、活动 Role、完成与未完成边界、真实 blocker、禁止事项和
+唯一下一步同步到 `USER_DIALOGUE.md`、`SUPERVISOR_REMINDER.md` 与 `STATUS.md`。
+
+随后 Supervisor 必须给用户一段完整、可直接复制的新 Supervisor 启动 prompt，明确唯一入口、模型/
+reasoning、权限、当前日期、fresh gate 要求、当前产品链、Role 边界、exact Git/GitHub 状态、最新用户
+裁决、已知漂移、最短下一步、完成边界和禁止事项。prompt 不得把历史 SHA、队列或 STATUS 快照冒充当前
+事实，也不得夹带未经验证的会话推断。旧 Supervisor 在移交点后不再创建 Reviewer/PM、不继续实现细节
+探索、不直接接触 Worker；新正式 Supervisor 仍由用户创建，旧 Supervisor不能自行创建替代 Session。

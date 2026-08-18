@@ -33,6 +33,15 @@ retained-dirfd 或其他复杂框架。PR、Issue 与 PM docs 中的 RED/BLOCKED
 可自行按既定产品原则裁决的问题再次提交用户。用户本轮未要求管理 live Zcode，禁止读取、枚举、等待
 或操作 live Zcode。
 
+**Supervisor 主动防污染移交（2026-08-18，当前）**：不需要用户重复提醒。当历史长度、多个产品线内容、
+PM/Worker 实现细节、重复 Reviewer 结论或先前错误前提开始可能影响当前需求理解和边界判断时，Supervisor
+必须在造成实际偏移前停止新调度；完成 fresh Git/GitHub/Role 核验，把用户最新裁决、exact main/PR/Issue/
+branch/head、活动 Role、已完成与未完成边界、真实 blocker、禁止事项和唯一下一步同步到
+`USER_DIALOGUE.md`、本文件与 `STATUS.md`，随后给用户一段可直接复制的新 Supervisor 启动 prompt 并请求
+新开独立 task。移交 prompt 必须以唯一入口和 fresh facts 为准，不夹带未经验证的旧会话推断。移交前可
+完成当前安全的持久化动作，但不得继续创建 Reviewer/PM、扩张方案或下沉 Worker；新 Supervisor 由用户
+创建，旧 Supervisor 不自行创建替代者。
+
 **Zcode 交互方式（2026-08-16，最新纠正）**：固定 prompt 只告诉 Zcode 去哪里读、按什么顺序处理队列、
 如何派子 agent、如何检查和交付、哪些产品边界不能跨。不再解释“不存在的父对话/上级角色”，也不把
 readiness、label 迁移和状态字段写成启动仪式。RUN/TASK LOCK 是短文字检查单；禁止为治理另写 watchdog、

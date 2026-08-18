@@ -27,6 +27,12 @@
   又由 Supervisor 越权深入实现并用重复审查/复杂实验强化错误前提。后续必须先按用户目标、业务流程、
   架构和部署事实判断真实风险；“不要为基本不会发生的事情做复杂兜底”。本轮不读取、枚举、等待或操作
   live Zcode。
+- **SUPERVISOR PROACTIVE CONTEXT HANDOFF（2026-08-18，当前）**：用户不需要反复提醒。只要历史长度、
+  多产品线内容、实现细节、重复审查或旧错误前提开始可能污染当前需求理解，Supervisor 就必须在实际
+  偏移发生前停止新调度，fresh 核验 Git/GitHub/Role，把最新裁决、exact 状态、完成/未完成边界、真实
+  blocker、禁止事项和唯一下一步同步到三份 canonical 文档，并交付可直接复制的新 Supervisor prompt。
+  prompt 从 `docs/README.md` 和当前 `docs/routes/SUPERVISOR.md` 起步，要求新 task 使用 fresh facts，不继承
+  未验证会话假设。旧 Supervisor 不再创建 Reviewer/PM或深入 Worker；只有用户创建新的正式 Supervisor。
 - **Supervisor 默认职责（2026-08-16，当前）**：Supervisor 只有一种。每个新对话默认只管理 Codex，
   仅从历史文档看到 Zcode 不触发 live 管理。当用户在当前对话自然提出安排、检查、继续、验收、返修、
   合入、收口或审计 Zcode 时，Supervisor 自行增加本轮 harvest、冻结、冲突排除、正式 Codex Role 派遣、
@@ -464,6 +470,8 @@
 4. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 5. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；
 6. 活动正式 Session 总数最多 5 个：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。正式 Role 必须是独立可见、可恢复的新 Codex Session，Subagent 不得冒充 Role 或绕过总数、PM 数或 Active Worker 上限；
+   Supervisor 一旦判断当前上下文开始可能污染需求理解，必须主动执行上述 canonical handoff 并提供新
+   Supervisor prompt，不等待用户提醒，也不得带着风险上下文继续调度。
 7. PM02、PM04、PM17 后续只贡献领域 migration，不得自行创建 `schema_migrations`、第二套 runner、DB lifecycle 或 driver policy。
 8. C02-F01 已作为 injected router composition 消费五个既有 credential handler seams与 Node create seam；C00-F04 已构造 real Node repository/NodeCreator。后续 C00-F05/cmd composition 只负责真实 lifecycle、SPA与HTTP/polling消费，不得重复 handler/repository/service/error分类、扩张SSH/event wiring或吞并相邻CRUD。
 9. C01-F06 同时提供PM02 nodes `Definitions()`但不接管PM00 app composition；provider合入后由PM00 C00-F03显式追加到`RunControllerMigrations`，不得用全局registry/`init()`或只在测试中迁移来声称production table已接入。
