@@ -1975,3 +1975,33 @@ reasoning、权限、当前日期、fresh gate 要求、当前产品链、Role �
 裁决、已知漂移、最短下一步、完成边界和禁止事项。prompt 不得把历史 SHA、队列或 STATUS 快照冒充当前
 事实，也不得夹带未经验证的会话推断。旧 Supervisor 在移交点后不再创建 Reviewer/PM、不继续实现细节
 探索、不直接接触 Worker；新正式 Supervisor 仍由用户创建，旧 Supervisor不能自行创建替代 Session。
+
+## 2026-08-18 PM01 完成 N02-F01 最小实现收口
+
+原 PM01 task `01a009de-ab9c-76b3-bd7c-ade8dfc7636e` 按用户 2026-08-17 裁决恢复并完成收口。PM fresh
+核验指出 Supervisor 下发时手写的裁决 SHA `99da61a811e...` 不存在；准确 canonical commit 是
+`99da61aa5faca60186cf4d807fb35431ffec5e4f`，且为当前 main ancestor。该记录错误没有改变 branch、代码、
+GitHub 或验收结果。
+
+产品 frozen base 为 `ad5839a1186c052b67786af7cfc79293455d7860`；恢复产品代码 commit
+`5656f2fe73049ef862202591cc517ba71dd1fcab` 的 code/test 内容等价于
+`ec288b2e6ef298ee582c865c0ab6fb974a91f0d2`。PM 仅纠正两份 PM01 文档与 GitHub 当前 RED/BLOCKED 漂移，
+没有在裁决/收口周期修改产品代码。accepted/final product head 为
+`5f5d53a708ab91e80c13a06ca50aaedaf952229c`；PR #610 以 merge commit
+`9e68f0bf7e1722aacc036b15c8ad5925f02fe1b3` 合入，Issue #609 CLOSED；PM closeout 后 main 为
+`992efe8599e8583f00f38da0b36b1ecb3ad8417f`。exact changed paths 始终只有 N02-F01 implementation、
+对应 test、PM01 README 与 Worker note。
+
+PM fresh one-pass focused/subprocess、focused race、gofmt、diff-check 与 strict four-path allowlist 全部 PASS。
+最终产品边界是 lifecycle flock + exact-path direct bind + immediate identity capture + later identity gates +
+replacement-preserving Close。temp-bind/rename 实验仍为被拒绝并普通 revert 的历史；未增加 self-connect、
+accepted-connection verification、`/proc`、retained-dirfd 或复杂 framework。
+
+唯一 Worker `01a009e2-8baa-7171-9451-8626c2cc4ab9` 已由 PM 核验 terminal/clean，未被唤醒或替换，并由
+PM 归档；Worker worktree已移除，本地/远端产品 branch已删除。PM task随后 idle/completed，由 Supervisor
+归档；clean detached PM worktree `/home/capi/.codex/worktrees/b47d/xui` 已精确移除。未宽泛枚举其他
+worktree，未启动下一 Function，也未读取、等待或操作 live Zcode。
+
+完成边界仍只包括 N02-F01 listener leaf。N01 Agent lifecycle、N02 command protocol/handler registry、
+process composition、schema/policy 与用户可达 IPC 均未完成。当前正式产品链只剩 Supervisor，无 Active
+Reviewer、PM 或 Worker。

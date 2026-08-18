@@ -5,24 +5,20 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
-- **N02-F01 FRESH TAKEOVER / PRODUCT RISK CORRECTION（2026-08-18，当前）**：fresh fetch gate GREEN。
-  当前用户 `capi` 使用自己的 `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex` 和 GitHub 账户
-  `wcyws`；cwd `/work/xui`，主 worktree clean，
-  `HEAD == main == origin/main == 65179c3f757ad13eca14ce72cead14ce45cd03a1`。当前唯一产品链仍为
-  PM01 `N02-F01 ListenUnixSocket(path)`：PM task `01a009de-ab9c-76b3-bd7c-ade8dfc7636e`，Worker 只由
-  PM 管理；产品 branch `codex/pm01-n02-f01-listen-unix-socket`、PR #610 exact head
-  `720963fdc5b172f7d808d74afe5f7be3769cc9ac`，PR Draft/Open/MERGEABLE，Issue #609 OPEN，exact changed
-  paths 仅为 `listen_unix_socket.go`、对应 test、PM01 README 与 N02-F01 Worker note。产品代码内容等价于
-  `ec288b2e6ef298ee582c865c0ab6fb974a91f0d2`；temp-bind + `renameat2` 实验已通过普通 commit revert，
-  不得恢复。
-  用户 2026-08-17 裁决：中心 UI 位于独立容器，没有其他正常复杂进程争抢或替换该 UDS pathname；
-  direct bind 到首次 `Lstat` 前被恶意/异常进程精准替换的微秒级理论竞争不属于当前产品风险模型，撤销
-  该理论 blocker。接受 lifecycle flock、exact-path direct bind、立即 identity capture、后续 identity
-  gate、Close 仅清理同一 identity socket 的最小实现，并保留正常 replacement preservation；禁止新增
-  temp bind、renameat2、自连接/accepted-connection verification、`/proc`、retained-dirfd 或其他复杂
-  框架。PR #610、Issue #609 与 PM branch docs 当前 RED/BLOCKED 为错误漂移，由原 PM01 Session 纠正并
-  运行证明本 Function 的最小测试；不创建新 PM/Worker，不再启动多轮 Reviewer。Supervisor 只收 PM
-  短证据包，按 canonical Role 路由完成合入与 closeout，不逐行终验、不直接管理 Worker。
+- **N02-F01 COMPLETE（2026-08-18，当前）**：fresh Supervisor gate GREEN；当前用户 `capi` 使用自己的
+  HOME/CODEX_HOME/GitHub 凭据，cwd `/work/xui`。原 PM01 按用户 2026-08-17 独立容器部署事实和最小
+  原则撤销理论 blocker：接受 lifecycle flock、exact-path direct bind、立即 identity capture、后续
+  identity gates、replacement-preserving Close；不恢复 temp-bind + `renameat2`，不增加自连接、
+  accepted-connection verification、`/proc`、retained-dirfd 或复杂框架。产品代码在裁决/收口周期未改动。
+  accepted product head `5f5d53a708ab91e80c13a06ca50aaedaf952229c`，exact four paths 为
+  `internal/node/ipc/common/listen_unix_socket.go`、对应 test、PM01 README、N02-F01 Worker note；PR #610
+  已以 merge commit `9e68f0bf7e1722aacc036b15c8ad5925f02fe1b3` 合入，Issue #609 CLOSED。PM fresh
+  一轮 focused/subprocess、race、gofmt、diff-check、strict four-path allowlist 全部 PASS。PM closeout 后
+  `HEAD == main == origin/main == 992efe8599e8583f00f38da0b36b1ecb3ad8417f`；用户裁决 canonical commit
+  的准确 SHA 是 `99da61aa5faca60186cf4d807fb35431ffec5e4f`，此前 Supervisor 手写的
+  `99da61a811e...` 不存在，PM 已自行核验纠正且未影响交付。唯一 Worker由 PM 归档、其 worktree回收；
+  PM task已归档，PM worktree、本地/远端产品 branch均精确回收。当前正式链只有 Supervisor，无 Active
+  Reviewer、PM 或 Worker；不启动下一 Function。
   偏移根因已固定：此前用局部技术可能性替代部署模型和产品影响判断，把 Reviewer finding 永久 gate 化，
   又由 Supervisor 越权深入实现并用重复审查/复杂实验强化错误前提。后续必须先按用户目标、业务流程、
   架构和部署事实判断真实风险；“不要为基本不会发生的事情做复杂兜底”。本轮不读取、枚举、等待或操作
@@ -443,9 +439,9 @@
    自然成为代码事实，C/E/M 继续按需零等待读取。2026-08-16 本轮 fresh live
    claimed/review/ready/codex-review 为 `0/0/1/0`，Reserve 为 5；唯一 ready 为 #613，本轮不启动 Zcode。
 
-2. 当前 Codex 产品链继续 PM01 `N02-F01`，PM01/Worker 使用各自隔离 worktree，PR #610 只占用其四个
-   owned paths；Role active 状态必须每次从 app 重新查询，不复用 N03-F03 收口历史快照。Codex 不等待
-   #613/#614；如后续 Function、路径、合同或依赖发生真实重叠，由 #613 让路。
+2. PM01 `N02-F01` 已完成：PR #610 MERGED、Issue #609 CLOSED、PM/Worker task及精确 worktree/branch已
+   回收。当前不启动下一 Function；后续恢复产品推进时先 fresh 查询 main、GitHub 与 Role 状态，不复用
+   本次收口快照。Codex 不等待 #613/#614；本轮未读取、等待、评审或操作 live Zcode。
    若已冻结 Function 与 accepted C 类 candidate package 匹配，所属 Codex PM 可按 Function ID/owned path
    做一次零等待只读查找，核对 source base、contract hash、drift keys 与 patch applicability，再独立
    review/test；缺失、陈旧或不适用立即继续自己的实现。不得读取或管理 live Zcode，也不得等待或 gating。
@@ -458,14 +454,8 @@
    冻结 concrete NodeSnapshot schema。禁止 fake/no-op provider/schema/policy invention或用户可访问
    完成声明。未来 `cmd/xpanel-controller` 仍须闭合 config、Controller DB/migrations、real codec/
    repository/five services、built `web/dist` SPA handler、BuildRouter、HTTP server/lifecycle/error logging；
-   N02-F01 的 shared contract 以 Issue #605 / Reviewer cooperative-lock canonical decision 为准；当前同一
-   PM01/Worker 链已经在隔离 worktree 实现该 leaf，必须继续现有 Session/branch/PR #610，不得重复创建
-   PM01 或 N02-F01 Worker。范围仍只含 listener、adjacent lifetime lock、focused/subprocess tests 与
-   N01-F01 caller-contract test seam，不编辑 N01 实现，不扩 N01 Agent、N02 command protocol/handler
-   registry、schema/policy 或用户可达 IPC 完成声明。原 PM01 必须按 2026-08-17 产品裁决删除/改正 PR、
-   Issue 和 PM docs 的 RED/BLOCKED 结论，保留 temp-bind 实验被拒绝并普通 revert 的历史事实，只运行
-   N02-F01 最小证明。PM 短证据包充分后完成 PR #610、Issue #609、PM docs closeout 与 canonical 状态同步；
-   Worker 由 PM01 回收，再精确回收 PM task、branch/worktree。本链完成前不启动下一 Function。
+   N02-F01 只完成 listener leaf；N01 Agent lifecycle、N02 command protocol/handler registry、process
+   composition、schema/policy 和用户可达 IPC 仍未完成，不得扩大完成声明。
 3. C04-F05 的 `CredentialView` 精确只有 name/type/updated_at，不含 ID、username、ciphertext/secret、createdAt；未来 C04-F08与 HTTP consumer复用唯一类型，若真实 UI证明 ID 必需再做跨 PM/API contract纠偏；
 4. PR #79 `C00-F03` 已在 db-only app composition root显式聚合 PR #76 credentials provider；未来新增领域 `Definitions()` 仍只在 app显式追加，禁止空列表伪完成、全局 registry或领域 `init()`自注册，真实 Controller process entrypoint仍缺；
 5. 领域 PM 只提供 migration，不得重建 DB core；写 Repository 必须消费 C01-F02，C01-F58 等只读 Repository 直接消费 caller-owned DB且不得制造 transaction；

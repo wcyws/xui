@@ -14,16 +14,18 @@ Codex；仅从历史文档看到 Zcode 不代表当前对话要管理 live Zcode
 确需独立全局判断时才派 fresh Reviewer。P 类合入 `main` 后成为 canonical 代码；
 C/E/M accepted 产物继续按需零等待读取。
 
-**2026-08-18 N02-F01 接手与最小原则纠偏（当前）**：fresh fetch 后 `/work/xui` clean，
-`HEAD == main == origin/main == 65179c3f757ad13eca14ce72cead14ce45cd03a1`。PR #610 仍为
-Draft/Open/MERGEABLE，exact head `720963fdc5b172f7d808d74afe5f7be3769cc9ac`，Issue #609 OPEN，
-变更严格为 N02-F01 两个 Go 文件与两份 PM01 文档。用户于 2026-08-17 明确补充真实部署模型：中心 UI
-运行在独立容器，除 ssh/crond 等基础服务外没有正常进程争抢或替换该 UDS pathname。因此 direct bind
-成功到首次 `Lstat` 之间被恶意或异常进程精准替换的微秒级理论竞争不属于当前产品风险模型，不再是
-合并 blocker。接受现有最小实现：lifecycle flock、exact path 直接 bind、立即记录 identity、后续
-identity gate、Close 仅清理身份一致的 socket；必须保留正常 replacement preservation。禁止恢复已普通
-revert 的 temp-bind + renameat2 实验，也不增加自连接/accepted-connection verification、`/proc`、
-retained-dirfd 或其他复杂框架。PR、Issue 与 PM docs 中的 RED/BLOCKED 是漂移，必须由原 PM01 链纠正。
+**2026-08-18 N02-F01 COMPLETE（当前）**：用户 2026-08-17 的独立容器部署事实与最小原则已由原 PM01
+链纠正落地。PR #610 accepted head `5f5d53a708ab91e80c13a06ca50aaedaf952229c` 已以 merge commit
+`9e68f0bf7e1722aacc036b15c8ad5925f02fe1b3` 合入；Issue #609 CLOSED；PM closeout 后
+`main == origin/main == 992efe8599e8583f00f38da0b36b1ecb3ad8417f`。exact changed paths 仅为
+N02-F01 两个 Go 文件与两份 PM01 文档。产品接受 lifecycle flock、exact path direct bind、立即记录
+identity、后续 identity gate、Close 仅清理身份一致 socket并保留正常 replacement；bind 到首次
+`Lstat` 前的恶意/异常精准替换理论窗口不属于当前产品风险模型。temp-bind + renameat2 实验仍为被拒绝并
+普通 revert 的历史事实；未增加自连接/accepted-connection verification、`/proc`、retained-dirfd 或
+复杂框架。PM fresh 单轮 focused/subprocess、race、gofmt、diff-check、四路径 allowlist 全部 PASS，未在
+裁决/收口周期修改产品代码。唯一 Worker 已由 PM 归档且 worktree 回收；PM task 已归档，PM worktree与
+本地/远端产品 branch均精确回收。当前只有 Supervisor，无 Active Reviewer、PM 或 Worker；不启动下一
+Function。
 
 **偏移原因与永久纠偏**：前任把局部代码层面“可构造的理论窗口”越权升级成产品 blocker，没有先用
 独立容器部署事实判断实际影响；又把 Reviewer finding 当成永久审批结论，Supervisor 下沉逐行终验并以
