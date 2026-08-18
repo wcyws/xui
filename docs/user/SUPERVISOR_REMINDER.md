@@ -2,6 +2,15 @@
 
 本文件供 Supervisor 日常读取。完整要求在 `USER_DIALOGUE.md`，不得为了缩短 Supervisor 上下文而删短完整文件。
 
+**2026-08-18 SUPERVISOR HANDOFF FREEZE（当前）**：本 Supervisor 在 N02-F01 完成后遗漏用户明确要求的
+可复制移交 prompt；该执行遗漏已满足“上下文可能开始影响指令完整执行”的主动移交标准。现已停止新
+调度。fresh gate：`/work/xui` clean，
+`HEAD == main == origin/main == ce26deee4aa6946b9356e85a13316e45012dc3f1`；PR #610 MERGED，merge
+`9e68f0bf7e1722aacc036b15c8ad5925f02fe1b3`；Issue #609 CLOSED；PM01/Worker均归档，精确
+worktree/branch已回收，当前只有本 Supervisor，无 Active Reviewer、PM 或 Worker。新 Supervisor 必须从
+唯一入口 fresh 接手；不得继承旧会话假设，不启动 live Zcode，不立即启动下一 Function，先核对当前
+main/GitHub/Role与 canonical 下一步。旧 Supervisor 不再调度。
+
 **当前 Supervisor 作用域（2026-08-16）**：Supervisor 只有一种。每个新 Supervisor 对话默认只管理
 Codex；仅从历史文档看到 Zcode 不代表当前对话要管理 live Zcode。当用户在当前对话自然提出安排、
 检查、继续、验收、返修、合入、收口或审计 Zcode 时，Supervisor 自行承担本轮 Zcode 接口管理职责，

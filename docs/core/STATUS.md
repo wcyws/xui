@@ -5,6 +5,14 @@
 - 当前阶段：Wave 1 首批基础能力已合并；Wave 2 先做不依赖尚缺 Store/State core 的最小可运行切片
 - GitHub：已在认证账户 `wcyws` 下创建私有仓库 `wcyws/xui`
 - Git：`main` 与 `origin/main` 的 exact commit 以实时 `git rev-parse` 为准；状态更新后必须保持两者对齐并记录实际验证
+- **SUPERVISOR HANDOFF FREEZE（2026-08-18，当前）**：本 Supervisor 在 N02-F01 完成后遗漏用户明确要求
+  的可复制移交 prompt，说明执行完整性已开始受上下文影响；现按主动防污染规则停止新调度并移交。
+  fresh 状态：`/work/xui` clean，
+  `HEAD == main == origin/main == ce26deee4aa6946b9356e85a13316e45012dc3f1`；PR #610 MERGED（merge
+  `9e68f0bf7e1722aacc036b15c8ad5925f02fe1b3`），Issue #609 CLOSED；N02-F01 PM/Worker均归档，精确
+  worktree/branch已回收。当前无 Active Reviewer、PM 或 Worker。新 Supervisor 由用户创建，必须从
+  `docs/README.md` 与 `docs/routes/SUPERVISOR.md` fresh 接手；本 Supervisor 不再创建 Role、不启动下一
+  Function，也不读取、枚举、等待或操作 live Zcode。
 - **N02-F01 COMPLETE（2026-08-18，当前）**：fresh Supervisor gate GREEN；当前用户 `capi` 使用自己的
   HOME/CODEX_HOME/GitHub 凭据，cwd `/work/xui`。原 PM01 按用户 2026-08-17 独立容器部署事实和最小
   原则撤销理论 blocker：接受 lifecycle flock、exact-path direct bind、立即 identity capture、后续

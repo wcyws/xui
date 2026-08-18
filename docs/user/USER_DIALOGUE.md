@@ -2005,3 +2005,25 @@ worktree，未启动下一 Function，也未读取、等待或操作 live Zcode�
 完成边界仍只包括 N02-F01 listener leaf。N01 Agent lifecycle、N02 command protocol/handler registry、
 process composition、schema/policy 与用户可达 IPC 均未完成。当前正式产品链只剩 Supervisor，无 Active
 Reviewer、PM 或 Worker。
+
+## 2026-08-18 用户指出 Supervisor 再次遗漏主动移交提示词
+
+N02-F01 完成后，Supervisor 只汇报了产品、GitHub、Role 与 worktree/branch 收口，没有按用户上一条明确
+要求同时交付可复制的新 Supervisor 启动 prompt。用户追问“移交提示词？你咋又忘了”。这不是需要用户
+再次提醒的可选收尾，而是已固化的主动防污染职责；遗漏本身说明当前上下文已经开始影响指令完整执行，
+应立即触发移交，而不是继续调度。
+
+本 Supervisor 已停止新调度并完成 fresh handoff freeze：`/work/xui` clean，
+`HEAD == main == origin/main == ce26deee4aa6946b9356e85a13316e45012dc3f1`；PR #610 MERGED，merge
+`9e68f0bf7e1722aacc036b15c8ad5925f02fe1b3`；Issue #609 CLOSED。N02-F01 PM/Worker task已归档，精确
+worktree与本地/远端产品 branch已回收；当前没有 Active Reviewer、PM 或 Worker。N02-F01 只完成
+listener leaf，N01 Agent lifecycle、N02 protocol/handler registry、process composition、schema/policy与
+用户可达 IPC仍未完成。用户本轮没有要求管理 live Zcode；新旧 Supervisor均不得据历史文档读取、枚举、
+等待或操作 live Zcode。
+
+新 Supervisor 由用户创建为独立可见、可恢复的正式 task，使用 `gpt-5.6-sol / medium` 和当前 Linux 用户
+自己的 HOME、CODEX_HOME、配置及 GitHub 凭据，权限为 danger-full-access、filesystem unrestricted、
+sandbox disabled、approval never。新 task 必须从 `docs/README.md` 唯一入口和当前
+`docs/routes/SUPERVISOR.md` 开始，fresh fetch 并核验真实 Git/GitHub/Role 状态；不得把本段 SHA、状态
+或历史队列无条件当成当前事实。接手后先确认 canonical 状态一致与下一条产品主线，再按最短路径调度；
+不要继承本 Supervisor 未记录的会话假设，也不要继续本 Supervisor 的任何新调度。
