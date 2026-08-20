@@ -87,26 +87,25 @@ func TestBuildController(t *testing.T) {
 			wantDependency: "http_server",
 		},
 		{
-			name: "nil polling scheduler",
+			name: "nil polling scheduler is optional",
 			mutate: func(deps Dependencies) Dependencies {
 				deps.NodePollingScheduler = nil
 				return deps
 			},
-			wantDependency: "node_polling_scheduler",
 		},
 		{
-			name: "typed nil polling scheduler",
+			name: "typed nil polling scheduler is optional",
 			mutate: func(deps Dependencies) Dependencies {
 				deps.NodePollingScheduler = typedNilScheduler
 				return deps
 			},
-			wantDependency: "node_polling_scheduler",
 		},
 	}
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			controller, err := BuildController(test.mutate(deps))
+			mutatedDeps := test.mutate(deps)
+			controller, err := BuildController(mutatedDeps)
 			if test.wantDependency == "" {
 				if err != nil {
 					t.Fatalf("BuildController() error = %v", err)
@@ -114,7 +113,7 @@ func TestBuildController(t *testing.T) {
 				if controller == nil {
 					t.Fatal("BuildController() controller is nil")
 				}
-				assertBuildControllerServices(t, controller, deps, db, spa, server, scheduler)
+				assertBuildControllerServices(t, controller, mutatedDeps, db, spa, server, scheduler)
 				return
 			}
 
