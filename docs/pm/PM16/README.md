@@ -101,9 +101,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 Web Foundation、`WEB-PROD-HONESTY` 与 `C29-F01` bounded Dashboard REST consumer 已实现；Ready handoff pending PM acceptance
+- 状态：Wave 1 Web Foundation、`WEB-PROD-HONESTY` 与 `C29-F01` bounded Dashboard REST consumer 已实现；PM fixed-head acceptance GREEN
 - 当前任务：tracking #5 / implementation #629；baseline `origin/main=e56b93445e7c5dfc731a66c8a2e035a177a94da1`；branch `codex/pm16-dashboard-rest-consumer-629`
-- Active Worker：正式 Worker 已启动；task/session `01a01e8b-ba84-79f1-9ecb-32b1de99879b`；worktree `/root/.codex/worktrees/56d6/xui`；固定 `gpt-5.6-luna / max`、root/full access；`HOME=/root`、`CODEX_HOME=/root/.codex`；GitHub `wcyws`；source branch `codex/pm16-dashboard-rest-consumer-629`，source head `2ea6860`
+- Active Worker：无；唯一正式 Worker task/session `01a01e8b-ba84-79f1-9ecb-32b1de99879b`（`gpt-5.6-luna / max`，root/full access，worktree `/root/.codex/worktrees/56d6/xui`）已完成 terminal handoff；accepted code head `5c7eba2c1dedc3539575f35fd451606ab6ad764f`，待 PR lifecycle 收口后归档回收
 - 已完成能力：
   - React 18 + TypeScript + Vite 工程壳（`web/`）
   - SPA 路由（Dashboard / Nodes / Xray / Deployments / NotFound + 其余 Wave 3–5 预留空路由）
@@ -113,7 +113,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - Dashboard / Nodes / Xray 最小页面骨架；初始阶段的 mock 注入仅用于显式 dev/test/demo
   - `/deployments` 只读展示 `ApiClient.listTasks()` 返回的 task history，覆盖 loading/error/empty/non-empty provider order，并复用 `TaskCard`、phase/progress 与 logs；没有 mutation/action control
   - production `ApiProvider` 默认使用同源 REST client；Dashboard 只消费 `GET /api/v1/dashboard/summary` 的 readiness/provenance/freshness，REST client 的其他方法继续委托 `unavailableApiClient`；`mockApiClient` 仅保留给显式 dev/test/demo 注入
-- #629 Dashboard REST consumer Ready handoff pending PM acceptance：wire `snake_case` 精确映射为 exact browser DTO，严格验证 `request_id`、state、RFC3339 timestamps、可信 source kind 与 503 `UNAVAILABLE` envelope；Dashboard 删除旧 counts/recent tasks UI，Nodes、Deployments、Xray 无新增 REST 请求
+- #629 Dashboard REST consumer fixed-head GREEN：wire `snake_case` 精确映射为 exact browser DTO，严格验证 `request_id`、state、RFC3339 timestamps、可信 source kind 与 503 `UNAVAILABLE` envelope；Dashboard 删除旧 counts/recent tasks UI，Nodes、Deployments、Xray 无新增 REST 请求；PM fresh `npm ci`/typecheck/build（59 modules）、12-path allowlist、source assertions、diff-check 与受控真实浏览器三态/其他页面边界全部 PASS
 - C29-F10 bounded slice 验证（PM16 独立复现）：冻结 contract/allowlist hash、source parent、3-path diff 与 `git diff --check` ✓；fresh `npm ci`、`npm run typecheck`、`npm run build`（57 modules）✓；扩展 forbidden-literal `rg` 按预期 exit 1；采用 Zcode fixed-head normal + loading/error/empty/order browser oracle，未因重做而重做
 - WEB-PROD-HONESTY PM16 fixed-head 验证：13-path allowlist、`git diff --check`、fresh `npm ci`、`npm run typecheck`、`npm run build`（58 modules）、no-mock/no-I/O source assertions全部 PASS；Playwright real-browser snapshot 对 Dashboard、Nodes、Deployments、Xray 均只见 `API unavailable` / `Network/unreachable`，零 fixture/mock label
 - 阻塞/待协作：Dashboard summary contract 已由 PM09/PM00 提供并由 #629 消费；concrete HTTP lifecycle/provider、节点卡、总体流量、最近任务及其他操作 routes 仍不在本切片范围

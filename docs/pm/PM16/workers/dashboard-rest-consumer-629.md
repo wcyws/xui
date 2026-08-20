@@ -57,14 +57,15 @@
 
 ## Worker 交付记录
 
-- 状态：Ready handoff pending PM acceptance；实现仅修改上述 12 exact paths，未修改 Go、PM09、PM00 或 protected global docs。
+- 状态：PM fixed-head acceptance GREEN；实现仅修改上述 12 exact paths，未修改 Go、PM09、PM00 或 protected global docs。
 - PM 批准的 allowlist 扩展：仅增加 `web/src/api/mockData.ts` 与 `web/src/api/mockApiClient.ts`，因为它们是显式 dev/test/demo mock 的定义与返回点；移除 production contract 的 legacy counts 需要同步这两个点。
 - production wiring：`ApiProvider` 默认 `restApiClient`；唯一 REST I/O 为同源 `GET /api/v1/dashboard/summary`；其他 `ApiClient` methods 委托 `unavailableApiClient`。
 - wire parsing：严格接受 200 `ok:true` + 非空 `request_id` + `ready|not_ready` + RFC3339 timestamps + `persisted_node_snapshots`；严格识别 503 `ok:false` + 非空 `request_id` + `UNAVAILABLE`；network、invalid、503 均返回 `Dashboard unavailable`。
 - DOM：ready 显示 `Ready`、generated/observed time 与 `persisted_node_snapshots`；not_ready 显示 `Not ready` 与同样合同字段；unavailable 不显示 summary；Dashboard 无旧 counts/recent tasks。
 - 浏览器 fixture：临时受控 HTTP server + Playwright 已证明 ready、not_ready、503；Nodes、Deployments、Xray 页面只保留现有 unavailable/no-node 语义，fixture server 除三次 Dashboard GET 外无 API 请求。
-- 验证：fresh `npm ci`、`npm run typecheck`、`npm run build`、`git diff --check`、strict allowlist 与 source no-mock/no-old-dashboard assertions 均通过。
-- 提交：exact commit head 在 Worker handoff 返回；source branch：`codex/pm16-dashboard-rest-consumer-629`。
+- Worker 验证：fresh `npm ci`、`npm run typecheck`、`npm run build`、`git diff --check`、strict allowlist 与 source no-mock/no-old-dashboard assertions 均通过。
+- PM fixed-head 复验：accepted code head `5c7eba2c1dedc3539575f35fd451606ab6ad764f`；fresh `npm ci`、typecheck、build（59 modules）、12-path allowlist、source assertions、`git diff --check` 与临时受控 Playwright ready/not_ready/503、Nodes/Deployments/Xray 边界全部通过；server 日志仅有三次 `GET /api/v1/dashboard/summary`。
+- source branch：`codex/pm16-dashboard-rest-consumer-629`。
 
 不在本任务处理：
 
