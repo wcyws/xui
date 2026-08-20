@@ -50,3 +50,10 @@ GitHub：PM tracking #5；实现 Issue #623；唯一 PR 已创建为 [#624](http
 - Standards review: PASS with no hard findings; the only noted Fowler smell was a non-actionable repeated adapter method shape in the unavailable client.
 - Implementation commit: `5100131dc587889676136daea8253896c1188a8b`.
 - Pull request: [#624](https://github.com/wcyws/xui/pull/624), draft, base `main`, head `codex/pm16-web-production-honesty-623`; closes #623 and tracks #5.
+
+## PM16 fixed-head acceptance
+
+- PM independently accepted code head `5100131dc587889676136daea8253896c1188a8b` and Worker evidence head `9649796468194dc19147c9d81bbcbe1a2eeb0f54` with no finding.
+- Fresh PM reproduction: 13-path allowlist, `git diff --check`, `npm ci`, `npm run typecheck`, `npm run build` (58 modules), and focused no-mock/no-I/O source assertions all PASS.
+- Real-browser Playwright snapshots of Dashboard, Nodes, Deployments, and Xray show `API unavailable` / `Network/unreachable` alerts and no fixture/mock label.
+- Real REST transport remains blocked on the PM09 exact method/path, ready/not-ready wire DTO, and HTTP 503 `UNAVAILABLE` response contract; this slice does not invent them.
