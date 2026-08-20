@@ -19,12 +19,20 @@ A formal session is an independently visible and resumable Codex task/session cr
 ## Authority
 
 1. Latest direct user instruction.
-2. `docs/user/USER_DIALOGUE.md`.
+2. `docs/user/USER_REQUIREMENTS.md` (the current thematic requirements summary).
 3. `docs/core/PRODUCT.md` and `docs/core/ARCHITECTURE.md`.
 4. Current role route, PM README and catalogs.
 5. Original planning under `docs/source/planning_v2.0/` when more detail is needed.
 
 Start at `docs/README.md`. Do not recursively read all documentation.
+Every role must read `docs/user/USER_REQUIREMENTS.md`, the lightweight `docs/user/USER_DIALOGUE.md` index, and the
+lightweight `docs/archive/README.md` index. The original conversation/history files referenced by those indexes are not
+default intake: read one specific item only when it is relevant to the current task, the summary is insufficient, a fact
+conflict exists, or an explicit old commit/Issue/PR/residue must be recovered. Never read raw history wholesale or rebuild
+the summary every turn.
+If a current document is missing, conflicts with another current source, is ambiguous, or disagrees with fresh code,
+Git/GitHub, or Role state, do not invent the missing product meaning. Report the exact document and impact up the Role
+chain; Supervisor reports it to the user. Synchronize an existing user decision into canonical docs before implementation.
 
 ## Role model
 
@@ -55,13 +63,23 @@ Responsibilities:
 - maintain concise product status;
 - invoke Reviewer for global decomposition, ownership conflicts, Reference selection, wave changes, or final convergence;
 - coordinate PMs at capability level, not function-log level.
-- record every important user addition or correction in the full dialogue, reminder, and status during the same turn;
+- preserve each important user addition/correction as raw indexed data and incrementally update the thematic requirements,
+  reminder, and status in the same turn; never reread the full dialogue or rebuild all summaries by default;
 - keep at most five active formal sessions: one Supervisor, at most two PMs, and at most one Worker under each active PM. Reviewer also counts toward the five-session total. Two complete PM/Worker chains may run only when paths, contracts, dependencies, and Git lifecycle do not conflict;
 - control each PM session's creation, continuation, ending, and replacement; PMs continue to control their own Worker lifecycle;
 - count a Role as Active only when its formal Session is independently visible/resumable and reports `active`; worktrees, dirty diffs, processes, branches, and Issue/PR text are not substitutes;
 - if a PM stops reporting and its formal Session is stopped or missing, preserve the chain and restore/replace the PM Session; never descend to contacting, restarting, replacing, diff-reading, process-watching, or accepting its Worker;
 - monitor Supervisor context quality and, when accumulated history materially harms current-requirement understanding, stop new dispatch, persist a complete handoff, end the current Supervisor session, and ask the user to create a new Supervisor;
 - use GitHub milestones and PM tracking issues for high-level progress without following every function log.
+- assign each Zcode branch/package to an owning/integrating PM. Treat Zcode as that PM's special high-token "large
+  Worker": the PM manages freeze, branch/PR, returned evidence, acceptance/repair, and document curation; Supervisor
+  receives only a short control-plane handoff and does not absorb Builder/Checker implementation detail.
+- keep Supervisor lightweight and curate by relevance rather than mechanically on every state change: retain directly
+  relevant or soon-consumed requirements/facts/evidence/blockers/next steps; move weakly related, unrelated, superseded,
+  or not-soon-consumed material losslessly to indexed history. Restore it by index if it becomes relevant again. Verify
+  downstream Roles curate their own documents instead of moving their details into Supervisor context.
+- when the user explicitly prioritizes document synchronization, hold new product/Zcode dispatch until the current
+  requirements, raw-expression index, role routes, and status are consistent; then resume the product mainline.
 
 Do not load all function contracts, study every reference repository, or manage Workers directly.
 
@@ -84,6 +102,10 @@ Responsibilities:
 - resolve cross-PM ownership or architecture conflicts;
 - maintain shared Reference versions when source inspection is needed;
 - return a short global conclusion and exit.
+- report document gaps/conflicts with exact paths and impact instead of inventing contracts.
+- before returning, curate affected documents by relevance: keep live or soon-consumed conclusions current, and move
+  weakly related, unrelated, superseded, or not-soon-consumed analysis to indexed history. Do not archive mechanically on
+  every change, but appending while leaving irrelevant old conclusions current is not completion.
 
 Reviewer does not implement product code, supervise daily Workers, or approve every task.
 
@@ -109,6 +131,14 @@ PM responsibilities:
 - maintain the PM GitHub tracking issue and ensure Worker PRs link Function IDs, evidence, unfinished work, and technical debt.
 - after creating a Worker, accept startup by recording the exact task/session ID, model/reasoning, access, cwd/worktree, and baseline; non-materialization, prompt conflict, `stopped`, or `systemError` is startup failure;
 - wait with a bounded call and recheck terminal Session state after timeout/error; on conflict or stop, preserve the worktree, start no replacement Worker, update README/tracking, and return a blocker to Supervisor.
+- curate the PM README/PLAN/Worker notes by relevance. Keep active or soon-consumed contracts/evidence/blockers/next
+  steps current; move weakly related, unrelated, superseded, or not-soon-consumed snapshots losslessly to indexed history.
+  Do not archive mechanically on every state change. Require the Worker to apply the same relevance test before acceptance.
+- when assigned a Zcode branch/package, manage it as a special large Worker through public Git/GitHub interfaces: own the
+  domain contract, branch/PR lifecycle, acceptance/repair, and concise handoff to Supervisor without forwarding long
+  implementation or Checker transcripts.
+- block affected work and report document gaps/conflicts to Supervisor with exact paths and impact; require Workers to
+  report such conflicts to the PM instead of guessing.
 
 The PM workspace is durable; the Agent session is disposable. A later session can resume from the README and code without preserving hidden context.
 
@@ -127,6 +157,12 @@ The task note should contain:
 - exact Reference files, only when needed.
 
 Worker does not redesign PM ownership or broad architecture.
+Worker does not invent missing or conflicting contracts. It reports the exact document/code conflict to its PM and keeps
+the affected task blocked until the Role chain resolves it.
+Before returning, Worker must curate its task note and handoff: keep the final result, remaining work, evidence, blockers,
+and anything the next step will soon consume concise; move weakly related, unrelated, superseded, or not-soon-consumed
+attempts/status to the PM-designated indexed history. Do not archive mechanically, but merely appending another progress
+block while leaving irrelevant material current is not a valid handoff.
 
 ## Reference projects
 

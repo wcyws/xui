@@ -13,6 +13,10 @@ Supervisor（长期、轻量、面向用户）
 
 Reviewer 不是审批流水线。文档负责传递边界和上下文，模型依据实际代码状态做判断。
 
+所有 Role 启动先执行 [`docs/README.md`](../README.md) 的首读硬规则：读取 current 用户要求摘要、原始
+对话索引和历史索引，原文只按需展开。发现文档缺失、冲突、歧义或与 fresh 事实不一致时，禁止自行补造
+合同；沿 Worker → PM → Supervisor 或 Reviewer → Supervisor 上报，最终由 Supervisor 直接反馈用户。
+
 ## Role 模型与 Session 生命周期
 
 | Role | 固定模型 | Reasoning | 新 Session 创建者 |
@@ -116,7 +120,8 @@ Reviewer查看真实仓库、工具链和现有代码，建立 Git 基线，确�
 - PM00：Controller 启动、SQLite core、Task、HTTP common。
 - PM01：Node install/agent/UDS/state core。
 - PM05：Xray Neutral IR、Inbound、Outbound 和基础校验。
-- PM16：仅建立 React/Vite 壳、路由、API client 边界和 mock 数据，完成后暂停到 Wave 3。
+- PM16：历史 Wave 1 仅建立 React/Vite 壳、路由和 API client 边界；production mock 已移除。测试 fixture
+  只能用于验证，不得进入生产 read path 或冒充真实状态。
 
 推荐顺序：PM00先明确 Go module、result/error/task 的最小形态；PM01、PM05 可并行。PM16 的前端壳独立进行，不等待后端 API。
 
@@ -143,7 +148,8 @@ Reviewer查看真实仓库、工具链和现有代码，建立 Git 基线，确�
 - PM10：Traffic/Quota/Node autonomy。
 - PM16 里程碑 A：SPA shell、Dashboard、Node、Xray 配置页面。
 
-UI 可以先使用稳定 DTO 示例或 mock，后端接口成熟后替换真实调用。
+UI 的开发预览/测试可以使用隔离 fixture，但 production 必须消费真实 API；provider 暂缺或状态未就绪时
+如实显示 unavailable，不得使用 mock/fake 状态填充。
 
 ### Wave 4 — 扩展核心能力
 
@@ -240,7 +246,10 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 
 ## Role 文档更新责任
 
-- Supervisor：用户新增/纠正同轮更新 `USER_DIALOGUE.md`、`SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`；只维护产品方向、全局状态、PM 生命周期、并发、阻塞和分支生命周期，不下沉代替 PM/Reviewer 做实现或逐行评审。Supervisor 同时监督 Reviewer/PM 防漂移，并要求 PM 监督自己的 Worker 防漂移。
+- Supervisor：用户新增/纠正同轮把原始表达写入 `USER_DIALOGUE.md` 索引指向的数据文件，并增量更新
+  `USER_REQUIREMENTS.md`、`SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`；只维护产品方向、全局状态、PM
+  生命周期、并发、阻塞和分支生命周期，不下沉代替 PM/Reviewer 做实现或逐行评审。Supervisor 同时监督
+  Reviewer/PM 防漂移，并要求 PM 监督自己的 Worker 防漂移；文档问题必须直接反馈用户。
 - Reviewer：每个阶段性任务更新受影响的 core 架构/评审/状态文档和 GitHub architecture issue；不修改无关 PM 日常状态。结论、证据和遗留风险写清后退出。
 - PM：每完成或接收一个 Worker，更新自己的 README/PLAN/函数视图、PM tracking issue、Active Worker/branch/PR、已完成能力、阻塞、接口交接和技术债；不得修改其他 PM 的状态记录。
 - Worker：维护自己的 Worker note、Function Issue 和 PR 证据；不改全局架构、ownership 或其他 PM 文档。完成后向 PM 返回代码、验证、未完成项和风险。
