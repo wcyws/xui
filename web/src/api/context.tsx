@@ -2,26 +2,27 @@
  * React binding for the ApiClient boundary.
  *
  * Components consume the client via `useApiClient()` and the data hooks in
- * `src/hooks`. The default provider is the mock client; swapping to a real
- * REST client is a one-line change at the provider site.
+ * `src/hooks`. The production default is an honest unavailable client until a
+ * real REST client exists. Development, test, and demo callers can explicitly
+ * pass another client.
  */
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import type { ApiClient } from './ApiClient';
-import { mockApiClient } from './mockApiClient';
+import { unavailableApiClient } from './unavailableApiClient';
 
 const ApiClientContext = createContext<ApiClient | null>(null);
 
 export interface ApiProviderProps {
   children: ReactNode;
   /**
-   * Optional override. Defaults to the mock client so the shell works
-   * standalone. Real REST wiring passes a `restApiClient` here later.
+   * Optional explicit injection. Defaults to the no-I/O unavailable client;
+   * real REST or mock clients must be supplied by the caller.
    */
   client?: ApiClient;
 }
 
-export function ApiProvider({ children, client = mockApiClient }: ApiProviderProps) {
+export function ApiProvider({ children, client = unavailableApiClient }: ApiProviderProps) {
   const value = useMemo(() => client, [client]);
   return <ApiClientContext.Provider value={value}>{children}</ApiClientContext.Provider>;
 }

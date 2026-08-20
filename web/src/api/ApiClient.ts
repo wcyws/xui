@@ -1,9 +1,11 @@
 /**
  * The swappable data-access boundary for XUI web.
  *
- * The UI talks ONLY to an `ApiClient`. Today the default provider is the mock
- * implementation (`mockApiClient`); a real REST implementation can later be
- * supplied through `ApiProvider` without changing any component.
+ * The UI talks ONLY to an `ApiClient`. Production currently uses the explicit
+ * unavailable implementation because no real REST provider exists yet. A
+ * mock implementation may be supplied explicitly for development, tests, or
+ * demos, and a real REST implementation can later be supplied through
+ * `ApiProvider` without changing any component.
  *
  * Design rules:
  *  - Every method returns a `Result<T>`. No method throws for expected
@@ -32,7 +34,7 @@ export interface TaskObserver {
 }
 
 export interface ApiClient {
-  readonly kind: 'mock' | 'rest';
+  readonly kind: 'mock' | 'rest' | 'unavailable';
 
   // --- Dashboard ---
   getDashboardSummary(): Promise<Result<DashboardSummary>>;

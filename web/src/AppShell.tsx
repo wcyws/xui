@@ -44,7 +44,7 @@ export function AppShell() {
             ))}
           </nav>
           <div className="app__sidebar-footer">
-            <span className="pill pill--neutral">mock data</span>
+            <span className="pill pill--neutral">API unavailable</span>
           </div>
         </aside>
         <main className="app__main">

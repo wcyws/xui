@@ -101,9 +101,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 Web Foundation 已完成；C29-F10 的只读部署任务历史 bounded slice 已合入，完整 C29-F10 仍未完成
-- 当前任务：无；Issue #613 / PR #615 已由 PM16 在 fixed head `14e08cddd63077d4c623a8dd5e7e675bfbb477cb` 验收并以 merge commit `f6787d040cfa9fc0c145f19870d7f65bb7bae4db` 合入 `main`
-- Active Worker：无；本次是 Zcode 已返回切片的 PM 收尾，验收 GREEN，未创建返修 Worker
+- 状态：Wave 1 Web Foundation 已完成；`WEB-PROD-HONESTY` fixed-head 验收 GREEN，production SPA 已解除隐式 mock honesty blocker
+- 当前任务：tracking #5 / implementation #623 / PR #624；accepted code head `5100131dc587889676136daea8253896c1188a8b`，Worker evidence head `9649796468194dc19147c9d81bbcbe1a2eeb0f54`
+- Active Worker：无；唯一正式 Worker task `01a01e40-9716-77f0-8849-e56fb1a32a9d`（`gpt-5.6-luna / max`，root，full access，worktree `/root/.codex/worktrees/7123/xui`）已完成 terminal handoff，PM 验收后归档并回收 branch/worktree
 - 已完成能力：
   - React 18 + TypeScript + Vite 工程壳（`web/`）
   - SPA 路由（Dashboard / Nodes / Xray / Deployments / NotFound + 其余 Wave 3–5 预留空路由）
@@ -112,13 +112,15 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 基础展示组件：Task 阶段、错误、日志
   - Dashboard / Nodes / Xray 最小页面骨架，消费 mock 数据
   - `/deployments` 只读展示 `ApiClient.listTasks()` 返回的 task history，覆盖 loading/error/empty/non-empty provider order，并复用 `TaskCard`、phase/progress 与 logs；没有 mutation/action control
+  - production `ApiProvider` 默认使用无 I/O `unavailableApiClient`；Dashboard、Nodes、Deployments、Xray 在 real provider 缺失时只显示结构化 unavailable error，不渲染 fixture；`mockApiClient` 仅保留给显式 dev/test/demo 注入
 - C29-F10 bounded slice 验证（PM16 独立复现）：冻结 contract/allowlist hash、source parent、3-path diff 与 `git diff --check` ✓；fresh `npm ci`、`npm run typecheck`、`npm run build`（57 modules）✓；扩展 forbidden-literal `rg` 按预期 exit 1；采用 Zcode fixed-head normal + loading/error/empty/order browser oracle，未因重做而重做
-- 阻塞/待协作：无
+- WEB-PROD-HONESTY PM16 fixed-head 验证：13-path allowlist、`git diff --check`、fresh `npm ci`、`npm run typecheck`、`npm run build`（58 modules）、no-mock/no-I/O source assertions全部 PASS；Playwright real-browser snapshot 对 Dashboard、Nodes、Deployments、Xray 均只见 `API unavailable` / `Network/unreachable`，零 fixture/mock label
+- 阻塞/待协作：PM09 当前没有 telemetry/dashboard provider、route、wire DTO、snapshot/read-model 或 readiness payload；本切片只把 production 默认改为诚实 `unavailable`，不得发明 endpoint/DTO。后续 PM09 必须交付 exact method/path、ready/not-ready DTO 与 HTTP 503 `UNAVAILABLE` wire error，PM16 才能接 real REST transport。
 - 技术债（已登记）：
   - 仅 mock 数据层；真实 REST 接入延后（替换 `<ApiProvider client>` 即可）
   - 最小样式，无设计系统
   - `npm audit`：fresh `npm ci` 当前报告 3 moderate + 2 high；依赖升级不在本次 bounded slice，故保留
   - `mockApiClient` `runScript` 计时器在最后一个观察者退订后最多残留 ≤1 tick（有 `runningScripts` 守卫，无调用泄漏；非阻塞 Minor）
 - 剩余边界：C29-F10 的 revisions、diff、compile、push、rollback 仍须等待真实 API/合同后由 PM16 实现；不得把本次 bounded slice 计为完整 C29-F10
-- 下一项建议：由 Supervisor 依据 live 依赖重新选择 PM16 的下一个 bounded slice；本 PM 不自行启动新 Worker
+- 下一项：真实 REST 接入继续等待 PM09 exact route/DTO；不得据本切片声称 telemetry/dashboard ready/not-ready 已实现
 - 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成；里程碑 C 的 C29-F10 仅完成只读 task-history 子集

@@ -14,7 +14,7 @@ export function DeploymentsPage() {
     <div className="page">
       <PageHeader
         title="Deployments"
-        subtitle="Deployment task history (mock data)"
+        subtitle="Deployment task history"
       />
 
       {loading ? <Spinner label="Loading deployments…" /> : null}

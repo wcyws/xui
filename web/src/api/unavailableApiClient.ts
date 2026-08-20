@@ -1,0 +1,56 @@
+/**
+ * Honest production default while no real REST provider exists.
+ *
+ * Every read returns a structured unavailable result and no fixture data. The
+ * task observer has no stream to subscribe to, so it returns a no-op
+ * unsubscribe function without invoking the observer or scheduling work.
+ */
+
+import type { ApiClient, TaskObserver } from './ApiClient';
+import { err, type Result } from './errors';
+import type {
+  DashboardSummary,
+  NodeDetail,
+  NodeSummary,
+  Task,
+  XrayConfigSnapshot,
+} from './types';
+
+const unavailable = <T>(): Promise<Result<T>> =>
+  Promise.resolve(
+    err('network', 'unreachable', 'API unavailable: no real REST provider is configured.'),
+  );
+
+class UnavailableApiClient implements ApiClient {
+  readonly kind = 'unavailable' as const;
+
+  getDashboardSummary(): Promise<Result<DashboardSummary>> {
+    return unavailable();
+  }
+
+  listNodes(): Promise<Result<NodeSummary[]>> {
+    return unavailable();
+  }
+
+  getNode(_id: string): Promise<Result<NodeDetail>> {
+    return unavailable();
+  }
+
+  getXrayConfig(_nodeId: string): Promise<Result<XrayConfigSnapshot>> {
+    return unavailable();
+  }
+
+  listTasks(): Promise<Result<Task[]>> {
+    return unavailable();
+  }
+
+  getTask(_id: string): Promise<Result<Task>> {
+    return unavailable();
+  }
+
+  watchTask(_id: string, _observer: TaskObserver): () => void {
+    return () => undefined;
+  }
+}
+
+export const unavailableApiClient: ApiClient = new UnavailableApiClient();
