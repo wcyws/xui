@@ -86,8 +86,9 @@ Allowed product paths are only `internal/controller/store/nodes/update.go` and
 ### Delivery metadata
 
 - Branch: `pm02/c01-f08-node-repo-update`.
-- Commit/head: pending final allowlist commit.
-- PR: pending push and one Ready/non-draft PR with `Closes #617` and `Refs #38`.
+- Initial product commit/head: `5099bcdbdd7ab92af8afaee4ff22e24e5850c4d6`.
+- PR: [#618](https://github.com/wcyws/xui/pull/618), OPEN, Ready/non-draft, with `Closes #617` and `Refs #38`; the PR was created once after read-only empty-PR verification.
+- The final branch head may advance by this note-only handoff commit; no product path changes after the initial product head.
 - No merge, issue close, or next Function was started.
 
 ### Remaining boundary
