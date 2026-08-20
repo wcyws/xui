@@ -91,6 +91,13 @@ Allowed product paths are only `internal/controller/store/nodes/update.go` and
 - The final branch head may advance by this note-only handoff commit; no product path changes after the initial product head.
 - No merge, issue close, or next Function was started.
 
+### PM fixed-head review and docs remediation
+
+- PM reviewed exact pre-remediation head `d9495db5fbb260fcf44f3980f3418294b242be9b`: product Standards `0` / Spec `0`; fresh PM focused `TestRepositoryUpdate` PASS (`0.036s`), touched Go `gofmt` empty, `git diff --check` PASS, and initial exact four-path allowlist PASS.
+- The sole actionable P2 finding was stale truth in the current C01-F08 README recovery bullet: it still described Worker/branch/PR creation as pending or absent after Worker `01a01d81-c973-7110-a28d-eeaeb9561da0`, branch `pm02/c01-f08-node-repo-update`, product commit `5099bcdbdd7ab92af8afaee4ff22e24e5850c4d6`, and PR #618 already existed.
+- This same-PR remediation changes only the current README status and this note; the old startup RED/blocked entry remains as history. No product/tests/global docs were touched, and no product test was rerun.
+- The remediation must leave the PR Ready/non-draft and OPEN/unmerged, preserve `Closes #617` / `Refs #38`, and audit exactly these two paths: `docs/pm/PM02/README.md` and this Worker note.
+
 ### Remaining boundary
 
 This delivery contains only `NodeRepo.Update(ctx,node)` on the existing internal repository seam. It does not add

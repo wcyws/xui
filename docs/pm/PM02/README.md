@@ -101,19 +101,21 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- C01-F08 recovery gate GREEN（2026-08-20，当前）：Supervisor 已显式重新调度 Issue
+- C01-F08 recovery/startup acceptance GREEN（2026-08-20，已完成）：Supervisor 已显式重新调度 Issue
   [#617](https://github.com/wcyws/xui/issues/617)。正式 PM02 task
-  `01a01d5c-7f3d-7953-bf6f-72ee4a7fff1f` fresh fetch 后确认；当前正式 Worker
-  task/session 为 `01a01d81-c973-7110-a28d-eeaeb9561da0`。
-  `HEAD == main == origin/main == a91f0e67ebe4f6ca15db67bcb779b4abf309345b`，当前 PM worktree 已
-  materialize 本 README 的 C01-F08 freeze 与唯一
-  [`workers/c01-f08-node-repo-update-617.md`](workers/c01-f08-node-repo-update-617.md)；root 自有
-  `HOME=/root`、`CODEX_HOME=/root/.codex`、GitHub account `wcyws` auth PASS，Node 产品路径零改动，
-  同名 local/remote `pm02/c01-f08-node-repo-update` branch 不存在，exact-head PR 查询为空，Issue #617
-  唯一且 OPEN。旧 RED Worker task `01a01d60-5be9-7612-bd23-08b89b75eea5` 不恢复。全部 recovery
-  prerequisite 已 GREEN；PM 现可创建并管理一个全新的正式 Worker。Worker 必须先从本 PM worktree 的
-  exact README diff 与 Worker note materialize 自己的两份 PM-owned 文件并验证 byte identity，才可报告
-  startup GREEN；三份 Supervisor-owned global handoff继续禁止修改、stage、commit或push。
+  `01a01d5c-7f3d-7953-bf6f-72ee4a7fff1f` 与正式 Worker task/session
+  `01a01d81-c973-7110-a28d-eeaeb9561da0` 均已完成启动核验；fresh fetch 时
+  `HEAD == main == origin/main == a91f0e67ebe4f6ca15db67bcb779b4abf309345b`，PM-owned README freeze 与唯一
+  Worker note 已 materialize 并通过 byte identity，root 自有 `HOME=/root`、`CODEX_HOME=/root/.codex`、
+  GitHub account `wcyws` auth PASS，Node 产品路径零改动。Worker 已创建
+  `pm02/c01-f08-node-repo-update` branch，产品 commit `5099bcdbdd7ab92af8afaee4ff22e24e5850c4d6` 已推送，
+  并创建唯一 [Ready/non-draft PR #618](https://github.com/wcyws/xui/pull/618)（当前 OPEN、未合并，Closes
+  #617、Refs #38）。PM fixed-head review at `d9495db5fbb260fcf44f3980f3418294b242be9b` 为 Standards `0` /
+  Spec `0`；PM fresh focused `TestRepositoryUpdate` PASS（`0.036s`）、touched Go `gofmt` empty、
+  `git diff --check` PASS、初始 exact four-path allowlist PASS。C01-F08 当前只交付现有 internal
+  `NodeRepo.Update(ctx,node)` repository seam；schema/migration/entity/shared contract、C03-F02 patch/change
+  detection/invalidation、C05-F03、HTTP/router/process、用户可达完成、相邻 Function、fake/no-op provider 与
+  Reference 均未实现；本 PR 仍等待 PM/Supervisor 收口，不得据此声称已合入 main。
 
 - C01-F08 `NodeRepo.Update(ctx,node)` startup RED / BLOCKED（2026-08-20）：Function Issue
   [#617](https://github.com/wcyws/xui/issues/617) 与 tracking [#38](https://github.com/wcyws/xui/issues/38)
