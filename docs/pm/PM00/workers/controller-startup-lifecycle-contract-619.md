@@ -67,6 +67,7 @@ Do not modify global governance/status/catalog/source planning, PM09/PM16 paths,
 - C00-F04 is implemented minimally: `NodePollingScheduler` may be nil or typed-nil while DB, SecretCodec, SPA, and HTTPServer validation remains unchanged. No scheduler/provider, fake/no-op, router, or caller-owned resource lifecycle was added.
 - C00-F05 and C00-F06 remain contract-frozen but code-blocked in this slice. The existing `HTTPServer.Start(ctx, handler) error` seam provides no externally owned child-cancel or active-start wait handle; implementing either lifecycle function would require persistent lifecycle state/policy or an extended HTTPServer seam. Per PM guardrail, no `StartController`, `ShutdownController`, mutex, readiness state, extra interface, or new file was added.
 - Focused proof: `go test ./internal/controller/app -run '^TestBuildController$' -count=1` passed, including nil/typed-nil optional scheduler cases and all existing hard-dependency rejection cases.
+- PM acceptance: initial product head `9d1bed4269273a473c994cc34094b1a3d31c15c1` received Spec 0 findings and one Standards finding for the stale `Dependencies` comment. The same Worker corrected only that comment; accepted code head `5c5345f402e96b20f8b6504888de7799c440bb06` is terminal Standards 0 / Spec 0. PM independently reran the focused test, gofmt, diff-check, and strict four-path allowlist successfully. Ready PR: [#620](https://github.com/wcyws/xui/pull/620).
 
 ## Stop conditions
 
