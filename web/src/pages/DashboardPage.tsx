@@ -25,7 +25,7 @@ export function DashboardPage() {
     <div className="page">
       <PageHeader
         title="Dashboard"
-        subtitle="Fleet overview and recent activity (mock data)"
+        subtitle="Fleet overview and recent activity"
       />
 
       {summary.loading ? <Spinner label="Loading summary…" /> : null}

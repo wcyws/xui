@@ -19,7 +19,7 @@ export function NodesPage() {
 
   return (
     <div className="page">
-      <PageHeader title="Nodes" subtitle="Fleet nodes and health (mock data)" />
+      <PageHeader title="Nodes" subtitle="Fleet nodes and health" />
 
       {loading ? <Spinner label="Loading nodes…" /> : null}
       {error ? <ErrorBlock error={error} title="Failed to load nodes" /> : null}

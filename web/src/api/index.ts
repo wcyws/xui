@@ -29,5 +29,6 @@ export type {
   TaskState,
   XrayConfigSnapshot,
 } from './types';
+export { unavailableApiClient } from './unavailableApiClient';
 export { mockApiClient } from './mockApiClient';
 export { ApiProvider, useApiClient } from './context';

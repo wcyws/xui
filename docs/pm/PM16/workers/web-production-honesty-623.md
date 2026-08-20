@@ -36,3 +36,15 @@ Reference：无。
 GitHub：PM tracking #5；实现 Issue #623；唯一 PR 待 Worker 创建。
 
 不在本任务处理：real REST transport、credential UI、Node create UI、Node list/detail route、PM09 provider/readiness、telemetry/dashboard route/DTO、HTTP/process lifecycle、backend/router、测试矩阵。
+
+## Completion evidence
+
+- Production wiring: `ApiProvider` defaults to the no-I/O `unavailableApiClient`; `AppShell` does not select `mockApiClient`; all unavailable reads return structured `Result<ApiError>` failures and no fixture data. `mockApiClient` remains an explicit public injection export.
+- User-visible behavior: the shell and Dashboard, Nodes, Deployments, and Xray pages no longer claim `mock data`; unavailable reads flow through the existing hooks and `ErrorBlock` path.
+- Fresh install: from `web/`, `npm ci` passed (`added 74 packages`; npm reported the existing audit result of 5 vulnerabilities and an esbuild install-script warning).
+- `npm run typecheck`: PASS.
+- `npm run build`: PASS (Vite transformed 58 modules and emitted the production bundle).
+- Source assertions: PASS — production wiring has no `mockApiClient` reference, the explicit mock export remains, unavailable default/error wiring is present, user-facing mock labels are absent, and the unavailable client adds no fetch/timer/retry/backoff/poll behavior.
+- `git diff --check`: PASS.
+- Strict allowlist: PASS — only the listed Worker paths changed, including the allowed new `web/src/api/unavailableApiClient.ts`.
+- Standards review: PASS with no hard findings; the only noted Fowler smell was a non-actionable repeated adapter method shape in the unavailable client.

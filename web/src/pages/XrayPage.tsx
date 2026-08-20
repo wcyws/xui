@@ -29,7 +29,7 @@ export function XrayPage() {
     <div className="page">
       <PageHeader
         title="Xray"
-        subtitle={nodeId ? `Config snapshot for ${nodeId} (mock data)` : 'Select a node'}
+        subtitle={nodeId ? `Config snapshot for ${nodeId}` : 'Select a node'}
         actions={
           <Link className="link-button" to="/nodes">
             &larr; Nodes
@@ -141,9 +141,6 @@ export function XrayPage() {
             <h2>Live task {runningTaskId}</h2>
             {watched.task ? <Pill tone="warn">{watched.task.state}</Pill> : null}
           </div>
-          <p className="muted">
-            This task is observed live from the mock layer; phases advance on a timer.
-          </p>
           {watched.loading && !watched.task ? <Spinner label="Watching task…" /> : null}
           {watched.error ? <ErrorBlock error={watched.error} title="Task failure" /> : null}
           {watched.task ? <TaskPhases task={watched.task} /> : null}
