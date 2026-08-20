@@ -8,7 +8,8 @@
 ## 当前执行锁
 
 - 本轮唯一 active Supervisor 是 `01a01ee3-422e-77f3-8151-6acd97a104d8`。用户最新指令是先把此前要求
-  同步给所有 Role、完成全部文档工作；文档链闭环前不创建 PM/Worker，不启动或等待 Zcode。
+  同步给所有 Role、完成全部文档工作；该内容同步与校验已完成，通过唯一 docs-only PR #633进入 canonical
+  Git 生命周期。本轮未创建 PM/Worker，未启动或等待 Zcode；等待用户下一步指令。
 - current turn context：`gpt-5.6-sol / medium`；`HOME=/root`，`CODEX_HOME=/root/.codex`，GitHub `wcyws`。
 - fresh fetch 时本地 `main@75f10bf985328e5b8d18e7846c3d32ee8a6c66d5` 落后 34 个提交，
   `origin/main@132512b1db8b8d560c490f2c8f501c2ddd7c90d1`。受保护的 10 modified + 5 untracked 文档重组
@@ -16,6 +17,8 @@
   未 reset/覆盖。
 - 更早 PM01、PM06、PM08 preflight 与 Reviewer 均已结束且无 Active Worker；旧 task ID 和完整 blocker
   证据按索引进入历史，不在本摘要重复。动态 Role/Zcode 状态每次使用前必须 fresh 查询。
+- PR #633 包含本次唯一入口、current requirements、两份索引、Role 路由、core 状态/产品/架构/delivery
+  和相关 PM ownership 同步；其 live merge/check 状态使用前 fresh 查询，不从本摘要猜测。
 
 ## 永久防漂移动作
 

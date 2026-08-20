@@ -2,12 +2,12 @@
 
 - 文档版本：v3.6 P0
 - 更新时间：2026-08-20
-- 当前阶段：先完成用户要求与所有 Role 文档同步；完成后继续 runnable Controller 最小产品链。
+- 当前阶段：用户要求与所有 Role 文档同步已完成；等待用户确认下一步，再继续 runnable Controller 最小产品链。
 - GitHub：`wcyws/xui`
 
 ## Fresh gate
 
-- 结果：**GREEN，文档同步进行中**。
+- 结果：**GREEN，文档同步完成**。
 - 本轮唯一 active Supervisor task 是 `01a01ee3-422e-77f3-8151-6acd97a104d8`；用户要求先完成所有文档
   工作，当前没有 Active Reviewer/PM/Worker，也不启动或等待 Zcode。
 - `gpt-5.6-sol / medium`，`uid=0(root)`，`HOME=/root`，`CODEX_HOME=/root/.codex`，cwd `/work/xui`，
@@ -17,7 +17,7 @@
   `origin/main == 132512b1db8b8d560c490f2c8f501c2ddd7c90d1`，本地 `main` 落后 34 个提交。
 - 接手时受保护的 10 modified + 5 untracked 文档重组已完整保全到
   `codex/docs-role-sync-20260820`，并 rebase 到 current `origin/main`；本地 `main` ref 未改写，未 reset/覆盖。
-  文档校验与公开 Git 生命周期仍在本轮完成中。
+  内容与链接校验已完成，唯一 docs-only integration 是 PR #633；其 live merge/check 状态使用前 fresh 查询。
 
 ## Active Role 与冲突
 
@@ -42,9 +42,9 @@
 
 ## 当前下一步
 
-1. 完成 current 用户要求、原始表达索引、入口、所有 Role 路由、Supervisor 摘要、状态与相关 ownership
-   文档同步；文档缺失/冲突/歧义直接反馈用户，完成前不启动产品 Role。
-2. 文档完成后创建正式 PM00，先冻结 runnable Controller startup/config contract：HTTP/HTTPS 独立开关、
+1. 用户要求、原始表达索引、入口、所有 Role 路由、Supervisor 摘要、core 产品/架构/delivery/状态与相关
+   ownership 文档已经同步并通过 PR #633公开；本轮未启动产品 Role，等待用户下一步指令。
+2. 用户确认继续后创建正式 PM00，先冻结 runnable Controller startup/config contract：HTTP/HTTPS 独立开关、
    默认端口、至少启用一个、SecretCodec file/env 输入及校验、embedded SPA boundary、HTTPS certificate/key
    输入与失败行为。已裁决项和未决项必须分开；关键选择仍缺时只报 bounded blocker，不创建 Worker。
 3. PM00 合同 canonical 且完整后，才创建最小 Worker 实现真实 `cmd/xpanel-controller`；polling/telemetry
