@@ -19,8 +19,8 @@ const (
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
-// the existing credential and Node create service seams plus the injected SPA
-// handler.
+// the existing credential and Node create service seams, the optional
+// dashboard summary reader, and the injected SPA handler.
 type Services struct {
 	CredentialReader       credentialhttp.CredentialReader
 	CredentialListReader   credentialhttp.CredentialListReader

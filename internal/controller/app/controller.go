@@ -38,8 +38,8 @@ type NodePollingScheduler interface {
 }
 
 // Dependencies contains the already-prepared hard resources required to
-// compose a Controller plus the optional NodePollingScheduler. The caller
-// owns every resource's lifecycle.
+// compose a Controller plus the optional dashboard summary reader and
+// NodePollingScheduler. The caller owns every resource's lifecycle.
 type Dependencies struct {
 	DB                     *sql.DB
 	SecretCodec            domaincredentials.SecretCodec
@@ -50,8 +50,9 @@ type Dependencies struct {
 }
 
 // Controller retains the five real credential service seams, the real Node
-// creator, the caller-owned SPA handler, and the caller-owned server and
-// polling consumer seams. It owns none of their lifecycle.
+// creator, the optional dashboard summary reader, the caller-owned SPA
+// handler, and the caller-owned server and polling consumer seams. It owns
+// none of their lifecycle.
 type Controller struct {
 	Services             httpapi.Services
 	HTTPServer           HTTPServer
