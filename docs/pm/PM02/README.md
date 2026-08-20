@@ -101,21 +101,20 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- C01-F08 recovery/startup acceptance GREEN（2026-08-20，已完成）：Supervisor 已显式重新调度 Issue
-  [#617](https://github.com/wcyws/xui/issues/617)。正式 PM02 task
-  `01a01d5c-7f3d-7953-bf6f-72ee4a7fff1f` 与正式 Worker task/session
-  `01a01d81-c973-7110-a28d-eeaeb9561da0` 均已完成启动核验；fresh fetch 时
-  `HEAD == main == origin/main == a91f0e67ebe4f6ca15db67bcb779b4abf309345b`，PM-owned README freeze 与唯一
-  Worker note 已 materialize 并通过 byte identity，root 自有 `HOME=/root`、`CODEX_HOME=/root/.codex`、
-  GitHub account `wcyws` auth PASS，Node 产品路径零改动。Worker 已创建
-  `pm02/c01-f08-node-repo-update` branch，产品 commit `5099bcdbdd7ab92af8afaee4ff22e24e5850c4d6` 已推送，
-  并创建唯一 [Ready/non-draft PR #618](https://github.com/wcyws/xui/pull/618)（当前 OPEN、未合并，Closes
-  #617、Refs #38）。PM fixed-head review at `d9495db5fbb260fcf44f3980f3418294b242be9b` 为 Standards `0` /
-  Spec `0`；PM fresh focused `TestRepositoryUpdate` PASS（`0.036s`）、touched Go `gofmt` empty、
-  `git diff --check` PASS、初始 exact four-path allowlist PASS。C01-F08 当前只交付现有 internal
-  `NodeRepo.Update(ctx,node)` repository seam；schema/migration/entity/shared contract、C03-F02 patch/change
-  detection/invalidation、C05-F03、HTTP/router/process、用户可达完成、相邻 Function、fake/no-op provider 与
-  Reference 均未实现；本 PR 仍等待 PM/Supervisor 收口，不得据此声称已合入 main。
+- C01-F08 post-merge closeout（2026-08-20，当前）：唯一 [PR #618](https://github.com/wcyws/xui/pull/618)
+  accepted head `9b7eec5ff4cd7f710023115eeea72e7d964f8a85` 已由 owning/integrating PM02 以 merge commit
+  `0e16ef7bf2e35353b36c3df55fdb554b3d5ca8a0` 合入 `main`，Function Issue
+  [#617](https://github.com/wcyws/xui/issues/617) 已 CLOSED；tracking [#38](https://github.com/wcyws/xui/issues/38)
+  因 PM02 remaining scope 保持 OPEN。terminal PM review 为 Standards `0` / Spec `0`；pre-merge focused
+  `TestRepositoryUpdate` PASS（`0.036s`），merged-main同一命令 PASS（`0.050s`），且
+  `main == origin/main == 0e16ef7bf2e35353b36c3df55fdb554b3d5ca8a0`（closeout docs commit前）。正式
+  Worker task `01a01d81-c973-7110-a28d-eeaeb9561da0` 已完成并归档；远端/本地产品 branch均已删除，新
+  Worker worktree `/root/.codex/worktrees/e600/xui` 已回收。旧 startup-RED worktree
+  `/root/.codex/worktrees/ccd4/xui` 仍含三份 Supervisor-owned dirty handoff，故按规则原样保全并报告，未删除。
+  已合入能力只关闭现有 internal `NodeRepo.Update(ctx,node)` repository leaf：一次 transaction、stored
+  CreatedAt、repository UTC UpdatedAt、stable not-found/cause、rollback/FK failure与close/reopen persistence；
+  schema/migration/entity/shared contract、C03-F02 patch/change detection/invalidation、C05-F03、HTTP/router/
+  process、用户可达完成与相邻 Function均未实现，本 closeout不启动下一 Function。
 
 - C01-F08 `NodeRepo.Update(ctx,node)` startup RED / BLOCKED（2026-08-20）：Function Issue
   [#617](https://github.com/wcyws/xui/issues/617) 与 tracking [#38](https://github.com/wcyws/xui/issues/38)
