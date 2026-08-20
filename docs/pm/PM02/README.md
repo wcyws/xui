@@ -101,6 +101,36 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- C01-F08 recovery gate GREEN（2026-08-20，当前）：Supervisor 已显式重新调度 Issue
+  [#617](https://github.com/wcyws/xui/issues/617)。正式 PM02 task
+  `01a01d5c-7f3d-7953-bf6f-72ee4a7fff1f` fresh fetch 后确认；当前正式 Worker
+  task/session 为 `01a01d81-c973-7110-a28d-eeaeb9561da0`。
+  `HEAD == main == origin/main == a91f0e67ebe4f6ca15db67bcb779b4abf309345b`，当前 PM worktree 已
+  materialize 本 README 的 C01-F08 freeze 与唯一
+  [`workers/c01-f08-node-repo-update-617.md`](workers/c01-f08-node-repo-update-617.md)；root 自有
+  `HOME=/root`、`CODEX_HOME=/root/.codex`、GitHub account `wcyws` auth PASS，Node 产品路径零改动，
+  同名 local/remote `pm02/c01-f08-node-repo-update` branch 不存在，exact-head PR 查询为空，Issue #617
+  唯一且 OPEN。旧 RED Worker task `01a01d60-5be9-7612-bd23-08b89b75eea5` 不恢复。全部 recovery
+  prerequisite 已 GREEN；PM 现可创建并管理一个全新的正式 Worker。Worker 必须先从本 PM worktree 的
+  exact README diff 与 Worker note materialize 自己的两份 PM-owned 文件并验证 byte identity，才可报告
+  startup GREEN；三份 Supervisor-owned global handoff继续禁止修改、stage、commit或push。
+
+- C01-F08 `NodeRepo.Update(ctx,node)` startup RED / BLOCKED（2026-08-20）：Function Issue
+  [#617](https://github.com/wcyws/xui/issues/617) 与 tracking [#38](https://github.com/wcyws/xui/issues/38)
+  均保持 OPEN。PM preflight 在 fresh
+  `HEAD/main/origin/main == a91f0e67ebe4f6ca15db67bcb779b4abf309345b` 上确认 repository 合同充分并在
+  本 PM worktree 冻结 README 与
+  [`workers/c01-f08-node-repo-update-617.md`](workers/c01-f08-node-repo-update-617.md)，但唯一正式 Worker
+  task `01a01d60-5be9-7612-bd23-08b89b75eea5` 的 worktree
+  `/root/.codex/worktrees/ccd4/xui` 未 materialize 这两份 PM-owned freeze 文件，只继承三份
+  Supervisor-owned global handoff；首次 `gh auth status` 同时超时。因此 startup acceptance 为 RED，Worker
+  保持 detached `HEAD=a91f0e67`，未创建 branch、未测试、未修改产品代码、未 stage/commit/push、未创建 PR。
+  PM 曾发出同 Worker recovery 指令，但在 Supervisor lifecycle correction 到达后立即撤销；Worker确认只做
+  只读查看，未补写任何文件。当前停止整条 Worker 链，不重启、不替换、不新建 Worker，保全其 worktree 与
+  三份 global handoff。恢复条件是未来由 Supervisor 显式重新调度，并先保证新 Worker worktree 在启动验收时
+  已实际 materialize PM02 README freeze 与唯一 Worker note、GitHub auth 可验证；此前 C01-F08 无产品实现，
+  C03-F02/C05-F03/HTTP/router/process/schema/policy 与相邻 Function 均未启动。
+
 - C01-F09 `NodeRepo.Delete(ctx,nodeID)` post-merge closeout：唯一产品 PR [#413](https://github.com/wcyws/xui/pull/413) accepted head `1dd96c647577eb6e228d83bdc50b7f282fc3afd5` 已由 Supervisor 以 merge commit `b57c1b21c8af5377bf033f58552f66a8dbbee90d` 合入 `main`，Function Issue [#407](https://github.com/wcyws/xui/issues/407) 已 CLOSED，tracking [#38](https://github.com/wcyws/xui/issues/38) 因 PM02 remaining scope 保持 OPEN。Supervisor terminal Standards/Spec 为 `0/0`，exact-head focused `TestRepositoryDelete` PASS（`0.033s`）；merged-main 同一 focused test PASS（`0.041s`），且 `main == origin/main == b57c1b21c8af5377bf033f58552f66a8dbbee90d`、主 worktree clean。已合入能力只关闭 future `C03-F03 -> C01-F09` repository leaf：exact node ID、一次 TxRunner、一次参数化 DELETE、not-found/cause、事务失败 rollback/cause、安全 `NODE_REPO_DELETE` diagnostics 与 target-only close/reopen persistence；C03-F03 的 Draft/Revision association、用户选择和 `DeleteReport`，以及 HTTP/router/process 仍未完成。Worker Session `019ffbcd-7e0f-70b1-a9fc-7c31fb5177a4` 已正常完成并归档，terminal `notLoaded`，当前无 Active Worker；其 clean worktree `/home/wcyws/.codex/worktrees/ace2/xui` 与本地已合并产品分支已由 PM02 非强制安全回收，远端产品分支由 GitHub 删除。详细证据见 [`workers/c01-f09-node-repo-delete-407.md`](workers/c01-f09-node-repo-delete-407.md)；本 closeout 不启动下一 Function。
 
 - C02-F09 `HandleCreateNode(w,r)` post-merge closeout：accepted product head
