@@ -88,3 +88,18 @@ Stop and return to PM00 if implementation requires a config/default port,
 state machine, polling/telemetry/SummaryReader provider, fake/no-op dependency,
 Web/embed/filesystem work, another route/DTO, N02, PM06, N08-F03, or any
 protected global path.
+
+## Completion handoff
+
+- Implemented `NetHTTPServer` with the unchanged `HTTPServer` interface, one
+  real caller-address TCP listener, blocking `Serve`, context-driven fixed
+  `5 * time.Second` graceful shutdown, forced close on timeout, and preserved
+  startup/shutdown causes.
+- Added the minimum real-listener `BuildRouter` smoke for injected SPA output,
+  nil `SummaryReader` `503 UNAVAILABLE`, cancellation exit, and listener stop;
+  occupied-address and bounded-shutdown cases are covered separately.
+- Focused validation passed: `go test ./internal/controller/app -run
+  '^TestNetHTTPServer' -count=1`, touched-file `gofmt -l`, `git diff --check`,
+  and the exact three-path allowlist audit.
+- No controller command, config/default port, SPA provider, polling/provider,
+  mutex, state machine, retry, fake/no-op dependency, or other path was added.
