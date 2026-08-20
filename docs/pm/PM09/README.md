@@ -109,10 +109,44 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Issue #621 合同已冻结；PM09 provider/read model 尚未实现
-- 当前任务：冻结 C22-F01 polling/provider availability boundary
-- 已完成能力：仅完成 PM09-owned provider seam、readiness source 和下游 consumer contract 的文档边界
-- 阻塞/待协作：PM00、PM16 按本合同消费；实现仍不得越权补齐未裁决的 schema、route 或生命周期
+- 状态：Issue #621 provider boundary 已冻结；Issue #625 的 `C28-F01/C02-F58` dashboard read-side contract 已由 PR #626 落地，PR #626 合入时关闭 Issue #625
+- 当前任务：无新的 Active Worker；下一步由 PM00/PM16 按下方 canonical contract 接手
+- Last/delivered Worker：Session `01a01e56-d230-7f11-a009-2a7b92c551ac`，`gpt-5.6-luna/max`，`root`，worktree `/root/.codex/worktrees/8c47/xui`，starting head `a405f9d198e18a3ab5eb1cc358db8394fa7e5eb4`
+- 已完成能力：PR #626 提供 PM09 dashboard summary service DTO、`SummaryReader` seam 与 HTTP handler contract；没有 production provider、route registration 或 HTTP lifecycle
+- 阻塞/待协作：PM00 后续 wiring shared router/composition；PM16 后续实现 real REST client；当前 concrete HTTP lifecycle 仍不存在
+
+### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
+
+这是 Issue #625 的 canonical PM09 consumer contract；PR #626 合入时关闭 Issue #625。PM09 本次只冻结真实 read-side 边界，不伪造 provider、snapshot、统计或用户可达 endpoint。
+
+#### Contract IDs
+
+- `PM09-DASHBOARD-SUMMARY-HTTP`
+- `PM09-DASHBOARD-SUMMARY-DTO`
+- `PM09-DASHBOARD-STATE-MACHINE`
+- `PM09-DASHBOARD-READER-SEAM`
+- `PM16-DASHBOARD-REST-HANDOFF`
+
+#### HTTP and DTO contract
+
+- Exact route: `GET /api/v1/dashboard/summary`。
+- Success uses the existing common success envelope and HTTP 200. `data` contains only `state` (`ready` or `not_ready`), `generated_at`, and `source.kind` / `source.observed_at` provenance. The only legal first-version source kind is `persisted_node_snapshots`; times are Go `time.Time` on the seam and RFC3339/RFC3339Nano on the wire.
+- `offline` is a future single-node/read-model input state. A trusted aggregate containing an offline node becomes `not_ready`; it is not exposed as a top-level DTO state and does not justify fabricated node counts.
+- Missing/typed-nil reader, provider/read-model failure, or missing/untrusted provenance is domain `CodeUnavailable`, written by the existing common envelope as HTTP 503 with `error.code=UNAVAILABLE`. `ready`/`not_ready` are trusted 200 states; `offline` maps into trusted `not_ready`; `unavailable` maps to 503 and never to an empty or fake success.
+
+#### Signatures
+
+```go
+dashboard.SummaryReader.GetDashboardSummary(context.Context) (dashboard.Summary, error)
+httpapi/dashboard.NewSummaryHandler(reader)
+(*SummaryHandler).HandleDashboardSummary(http.ResponseWriter, *http.Request) error
+```
+
+#### Handoffs and reachability
+
+- PM00 must inject the `SummaryReader` into shared `Services` and register `GET /api/v1/dashboard/summary` in `BuildRouter`; PM00 retains HTTPServer lifecycle, composition, cancel/wait, and resource ownership.
+- PM16 calls `GET /api/v1/dashboard/summary` and parses the existing common envelope. A 200 `data` payload is readiness-only and must not be decoded as the existing mock count DTO. A 503 with `error.code=UNAVAILABLE` renders visible `unavailable`; PM16 adds no fallback and invents no polling or retry.
+- The handler is not registered, and no concrete `HTTPServer`/`cmd`/lifecycle wiring exists yet; therefore this endpoint is not user reachable until PM00 completes the handoff.
 
 ### C22-F01 polling/provider availability contract — Issue #621
 
