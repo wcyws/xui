@@ -109,10 +109,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Issue #621 合同已冻结；PM09 provider/read model 尚未实现
-- 当前任务：冻结 C22-F01 polling/provider availability boundary
+- 状态：Issue #621 provider boundary 已冻结；Issue #625 正在落第一条 dashboard read-side HTTP contract
+- 当前任务：`C28-F01/C02-F58` Dashboard summary service DTO/reader seam + handler contract
+- Active Worker：待创建；任务说明 `workers/dashboard-summary-read-contract-625.md`
 - 已完成能力：仅完成 PM09-owned provider seam、readiness source 和下游 consumer contract 的文档边界
-- 阻塞/待协作：PM00、PM16 按本合同消费；实现仍不得越权补齐未裁决的 schema、route 或生命周期
+- 阻塞/待协作：PM00 后续 wiring shared router/composition；PM16 后续实现 real REST client；当前 concrete HTTP lifecycle 仍不存在
 
 ### C22-F01 polling/provider availability contract — Issue #621
 
