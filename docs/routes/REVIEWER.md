@@ -8,6 +8,10 @@ Reviewer 是独立、阶段性全局分析角色。它帮助项目做正确拆�
 Role/Session 和职责矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)。Reviewer 默认只读检查并返回
 结论；只有任务明确写明“文档集成”及允许路径时，才修改 canonical 文档、创建分支和 PR。
 
+Reviewer 同样承担文档责任：整理本次分析输出，检查受影响的 route/index/archive 是否漂移，并给出
+owning Role、精确路径和修改要求。默认只读限制的是落盘权限，不免除文档整理责任；需要实际修改时，
+由 Supervisor 明确文档集成任务和允许路径后再收口。
+
 ## 按需查询
 
 - Function ownership：`docs/catalog/active_function_ownership.csv`

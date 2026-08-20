@@ -18,10 +18,10 @@ Supervisor（长期、轻量、面向用户）
 
 | Role | 创建/管理对象 | 负责 | 不负责 |
 |---|---|---|---|
-| Supervisor | 创建 Reviewer/PM，管理其 Session 生命周期 | 用户裁决、产品方向、高层状态、跨 PM 冲突、阶段性 Reviewer、全局生命周期核对 | 创建或管理 Worker、实现、代码终验、返修、普通 PR 合并 |
-| Reviewer | 无下级 Role | 默认只读的阶段性全局分析；显式文档集成任务才修改允许的 canonical 文档 | 普通 PR 审批、PM 日常进度、Worker 管理、领域实现 |
-| PM | 创建并管理自己的 Worker | 领域拆解、Worker 启动/指导/返修/验收、本领域集成、普通产品 PR 合并与收口、PM README/tracking | 其他 PM 状态、把 Worker 管理上交 Supervisor |
-| Worker | 无正式下级 Role | 自己的最小任务、实现、最小验证、任务文件和证据 | PM README/tracking、ownership、其他 PM 或全局 canonical 状态 |
+| Supervisor | 创建 Reviewer/PM，管理其 Session 生命周期 | 用户裁决、产品方向、高层状态、跨 PM 冲突、全局路由/索引一致性、下级文档责任提醒与生命周期核对 | 创建或管理 Worker、包办领域文档、实现、代码终验、返修、普通 PR 合并 |
+| Reviewer | 无下级 Role | 阶段性全局分析；整理本次分析输出并指出受影响 route/index/archive；允许路径明确时落盘文档集成 | 普通 PR 审批、PM 日常进度、Worker 管理、领域实现、越权修改未授权文档 |
+| PM | 创建并管理自己的 Worker | 领域拆解、Worker 启动/指导/返修/验收、本领域集成、普通产品 PR 合并与收口、领域 current/route/index/archive、PM README/tracking | 其他 PM 状态、把 Worker 管理或领域文档整理上交 Supervisor |
+| Worker | 无正式下级 Role | 自己的最小任务、实现、最小验证、任务 current/证据；在允许路径内标记和整理本任务历史/索引 | PM tracking、ownership、其他 PM 或全局 canonical 状态、越权迁移历史 |
 
 用户只与 Supervisor 对话。普通工具、权限、环境、拆分和实现选择由对应 Role 在职责内解决；只有会改变
 产品方向或扩大授权范围的 blocker 沿 Worker → PM → Supervisor 或 Reviewer → Supervisor 上报。
@@ -39,6 +39,9 @@ Supervisor（长期、轻量、面向用户）
 - 本表与本节只适用于 Codex 正式 Role。仅当用户明确启用 Zcode 时，才读取并执行
   [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)；本文件不复制其协议。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
+- 创建者必须在每个 Reviewer/PM/Worker 启动提示中显式写明：唯一启动链、Role route、权属 current、
+  允许的代码与文档路径、阶段性整理责任、按相关性归档及同步索引责任、需要展开的历史对象和冲突上报链。
+  口头假设“下级会自行知道”不算完成启动交接。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
 - Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
@@ -221,10 +224,17 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 
 ## 文档与完成责任
 
-- Supervisor 更新用户裁决、Supervisor current 和高层状态。
-- Reviewer 默认只读；显式文档集成任务才更新允许的 canonical 文档并走独立分支/PR。
-- PM 更新自己的 README/PLAN、tracking issue、Active Worker/branch/PR、领域状态、交接和技术债。
-- Worker 只更新自己的任务文件、实现、Function Issue/PR 证据，不改 PM tracking 或全局状态。
+- 所有 Role 都必须在启动、执行关键节点和收口时检查自己 ownership 内的 current、route/index、历史迁移
+  与交接：去重、修正过时“当前”、保留有效事实，并按 [`archive/README.md`](../archive/README.md#维护规则)
+  判断是否迁移历史。文档责任不扩大路径权限；跨 ownership 问题必须给 owning Role 精确交接。
+- Supervisor 更新用户裁决、Supervisor current、高层状态和全局路由/索引一致性，并检查创建的 Reviewer/PM
+  是否完成各自文档收口；不替它们整理领域细节。
+- Reviewer 整理本次分析输出，列出需要修正的 route/index/archive 和 owning Role。普通只读 Review 不直接
+  改未授权文件；若结论需要落盘，创建者必须明确文档集成任务和允许路径后再结束该链。
+- PM 更新自己的 README/PLAN、tracking issue、Active Worker/branch/PR、领域状态、领域路由/索引、交接
+  和技术债；验收 Worker 时负责完成超出 Worker 允许路径的迁移、去重和索引更新。
+- Worker 更新自己的任务文件、实现、Function Issue/PR 证据，并在允许文档路径内标记 current/历史边界。
+  若迁移需要修改领域或全局索引，Worker 给 PM 精确位置和建议，PM 在验收时完成。
 - Subagent 只向父 Session 返回结果，不拥有独立 Role 状态。
 
 任何“完成”声明都必须有实际差异、GitHub 状态和可复现验证证据。普通产品 PR 由 integrating PM 合并并

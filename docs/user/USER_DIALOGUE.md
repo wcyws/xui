@@ -12,7 +12,8 @@
 - **全局实现准则与最小原则**：最短路径、最小边界、先验证再设计、禁止无需求抽象和低概率复杂兜底；
   删除业务 fallback、备用流程或降级逻辑前必须询问用户。
 - **文档优先与防漂移**：开始新工作前先整理非具体工作文档；保持唯一入口、Role 路由、current/history
-  分层和按需读取，文档冲突或歧义直接沿 Role 链反馈用户。
+  分层和按需读取；所有 Role 维护各自权属文档，创建下级 Role 时显式提醒文档责任，文档冲突或歧义
+  直接沿 Role 链反馈用户。
 - **Supervisor 与正式 Role 边界**：Supervisor 保持轻量，PM 管理 Worker；正式 Role、模型、权限、并发和
   生命周期以 current 路由与交付规则为准，不从旧 task 快照恢复动态状态。
 - **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、

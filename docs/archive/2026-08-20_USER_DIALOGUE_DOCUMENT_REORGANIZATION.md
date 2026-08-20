@@ -65,3 +65,15 @@
 执行含义：P0 仍只实现 Xray，但保留未来接入 sing-box 的最小 Core Adapter 接口；旧大型测试清单不是
 Gate，功能测试满足明确需求即可；本轮只审核用户/产品要求、Role 守则、路由、状态与索引等通用文档，
 不得进入具体 PM/Worker/Function 工作文件。
+
+## 所有 Role 的文档责任纠正
+
+用户原文：
+
+> 补充一点, 你偏移了: 文档整理工作应该是所有role都要负责的, (路由/索引/归档等等), 不仅是supervisor一个人的职责. supervisor启动PM/Reviewer, PM启动worker的时候应该明确提醒
+> 另外请注意逐条核对用户信息, 看还有哪些偏移
+
+执行含义：Supervisor、Reviewer、PM、Worker 都维护各自 ownership 内的 current、route/index、历史迁移
+和交接；Supervisor 对全局一致性负首要责任但不包办领域整理。Supervisor 创建 Reviewer/PM、PM 创建
+Worker 时，启动提示必须显式写明文档责任和允许路径。逐条核对后同时恢复：用户原文无损保留、项目文档
+统一位于 `docs/`、已完成但仍相关的能力/合同不因完成而归档、STATUS 不保留已结束工作的进行时。

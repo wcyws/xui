@@ -60,12 +60,13 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
     不计入进度。
 11. PM 是 Worker 的唯一直接管理者。发现 Worker 扩张范围、增加无需求防御或偏离用户目标时，由 PM
     纠正、返修、停止或替换，并向 Supervisor 只返回短证据和真实 blocker。
-12. PM 按当前工作相关性整理自己的 README/PLAN/workers：active 或近期仍消费的 Function、合同、依赖
-    证据、阻塞和下一步留 current；关联弱/无关联、被替代或短期不再消费的快照无损迁入领域历史或
-    `docs/archive/` 并登记对象/关键词/读取条件。不是每次状态变化都机械归档，但禁止只追加不优化。
-13. 用户明确启用并由 Supervisor 指派 Zcode 时，PM 只按
+12. PM 创建 Worker 时，必须显式提醒其文档责任，并完整采用
+    [`docs/core/DELIVERY.md`](../core/DELIVERY.md#role-模型与-session-生命周期) 的启动提示清单；不得只给实现目标。
+13. PM 按 [`docs/core/DELIVERY.md`](../core/DELIVERY.md#文档与完成责任) 维护领域文档责任，按
+    [`docs/archive/README.md`](../archive/README.md#维护规则) 判断归档；禁止只追加不优化。
+14. 用户明确启用并由 Supervisor 指派 Zcode 时，PM 只按
     [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 执行；本路由不复制协议。
-14. PM 或 Worker 发现 current 文档缺失、互相冲突、语义不明或与 fresh 代码/GitHub 不一致时，不得自行
+15. PM 或 Worker 发现 current 文档缺失、互相冲突、语义不明或与 fresh 代码/GitHub 不一致时，不得自行
     猜测产品合同或关键业务行为。Worker 立即报 PM，PM 写明路径、影响和待裁决项并报 Supervisor，最终
     由 Supervisor 反馈用户；受影响实现保持 blocked。
 
@@ -79,6 +80,8 @@ PM 在 `docs/pm/<PM>/workers/` 下写一个简短任务文件即可：
 包含的 Function IDs：
 输入/输出与调用接口：
 主要代码路径：
+允许修改的代码路径：
+允许修改的文档路径：
 需要保持的错误/日志行为：
 Reference 文件（没有则写无）：
 完成后如何证明行为：
@@ -86,7 +89,7 @@ Reference 文件（没有则写无）：
 GitHub PM issue / Worker issue：
 允许的临时变通和后续技术债：
 不在本任务处理：
-文档整理：当前结论保留位置、完成/失效内容的历史位置与索引：
+文档整理：本任务 current/证据保留位置；仅有相关内容需要迁移时填写历史位置与索引：
 上下文规则：遵守 docs/README.md“唯一启动链”；本任务需要展开的历史对象：
 文档冲突：无；如有，写明路径、冲突事实、影响和已上报对象，不自行猜测：
 ```
