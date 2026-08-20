@@ -109,7 +109,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Issue #621 provider boundary 已冻结；Issue #625 的 `C28-F01/C02-F58` dashboard read-side contract 已由 PR #626 落地，等待 PR 关闭 Issue
+- 状态：Issue #621 provider boundary 已冻结；Issue #625 的 `C28-F01/C02-F58` dashboard read-side contract 已由 PR #626 落地，PR #626 合入时关闭 Issue #625
 - 当前任务：无新的 Active Worker；下一步由 PM00/PM16 按下方 canonical contract 接手
 - Last/delivered Worker：Session `01a01e56-d230-7f11-a009-2a7b92c551ac`，`gpt-5.6-luna/max`，`root`，worktree `/root/.codex/worktrees/8c47/xui`，starting head `a405f9d198e18a3ab5eb1cc358db8394fa7e5eb4`
 - 已完成能力：PR #626 提供 PM09 dashboard summary service DTO、`SummaryReader` seam 与 HTTP handler contract；没有 production provider、route registration 或 HTTP lifecycle
@@ -117,7 +117,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
 
-这是 Issue #625 的 canonical PM09 consumer contract；Issue #625 保持 open，直到 PR #626 close。PM09 本次只冻结真实 read-side 边界，不伪造 provider、snapshot、统计或用户可达 endpoint。
+这是 Issue #625 的 canonical PM09 consumer contract；PR #626 合入时关闭 Issue #625。PM09 本次只冻结真实 read-side 边界，不伪造 provider、snapshot、统计或用户可达 endpoint。
 
 #### Contract IDs
 
