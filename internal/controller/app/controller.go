@@ -36,8 +36,9 @@ type NodePollingScheduler interface {
 	ScheduleNodePolling(context.Context) error
 }
 
-// Dependencies contains only the already-prepared resources required to
-// compose a Controller. The caller owns every resource's lifecycle.
+// Dependencies contains the already-prepared hard resources required to
+// compose a Controller plus the optional NodePollingScheduler. The caller
+// owns every resource's lifecycle.
 type Dependencies struct {
 	DB                   *sql.DB
 	SecretCodec          domaincredentials.SecretCodec
