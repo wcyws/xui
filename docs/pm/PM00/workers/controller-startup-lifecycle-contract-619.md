@@ -61,6 +61,13 @@ Do not modify global governance/status/catalog/source planning, PM09/PM16 paths,
 - If C00-F06 is implemented: repeated shutdown is safe and waiting is bounded by the caller context.
 - Run only: focused `go test ./internal/controller/app -run '<exact affected tests>' -count=1`, `gofmt -l` on changed Go files, `git diff --check`, and strict allowed-path audit.
 
+## Worker result
+
+- First startup gate attempt stopped before any repository change because the worktree was detached at `50964ba2ad42d340ed5cc69c3386dd8e90f28581`; PM then checked out `codex/pm00-controller-startup-lifecycle-619` in the same clean worktree, preserving the kickoff HEAD and upstream branch.
+- C00-F04 is implemented minimally: `NodePollingScheduler` may be nil or typed-nil while DB, SecretCodec, SPA, and HTTPServer validation remains unchanged. No scheduler/provider, fake/no-op, router, or caller-owned resource lifecycle was added.
+- C00-F05 and C00-F06 remain contract-frozen but code-blocked in this slice. The existing `HTTPServer.Start(ctx, handler) error` seam provides no externally owned child-cancel or active-start wait handle; implementing either lifecycle function would require persistent lifecycle state/policy or an extended HTTPServer seam. Per PM guardrail, no `StartController`, `ShutdownController`, mutex, readiness state, extra interface, or new file was added.
+- Focused proof: `go test ./internal/controller/app -run '^TestBuildController$' -count=1` passed, including nil/typed-nil optional scheduler cases and all existing hard-dependency rejection cases.
+
 ## Stop conditions
 
 Stop and return to PM00 if implementation would require a new API route/DTO, a PM09 or PM16 edit, a polling provider, a production fake/no-op, a new config switch, a generic lifecycle abstraction, or a change to caller-owned resource policy.

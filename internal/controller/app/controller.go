@@ -96,8 +96,6 @@ func invalidBuildDependency(deps Dependencies) (string, error) {
 		return "spa", errors.New("spa dependency must not be nil")
 	case isNilLike(deps.HTTPServer):
 		return "http_server", errors.New("http server dependency must not be nil")
-	case isNilLike(deps.NodePollingScheduler):
-		return "node_polling_scheduler", errors.New("node polling scheduler dependency must not be nil")
 	default:
 		return "", nil
 	}
