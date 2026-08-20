@@ -9,6 +9,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
+	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
@@ -40,11 +41,12 @@ type NodePollingScheduler interface {
 // compose a Controller plus the optional NodePollingScheduler. The caller
 // owns every resource's lifecycle.
 type Dependencies struct {
-	DB                   *sql.DB
-	SecretCodec          domaincredentials.SecretCodec
-	SPA                  http.Handler
-	HTTPServer           HTTPServer
-	NodePollingScheduler NodePollingScheduler
+	DB                     *sql.DB
+	SecretCodec            domaincredentials.SecretCodec
+	DashboardSummaryReader controllerdashboard.SummaryReader
+	SPA                    http.Handler
+	HTTPServer             HTTPServer
+	NodePollingScheduler   NodePollingScheduler
 }
 
 // Controller retains the five real credential service seams, the real Node
@@ -69,13 +71,14 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	repository := storecredentials.NewRepository(deps.DB, transactor)
 	nodeRepository := storenodes.NewRepository(deps.DB, transactor)
 	services := httpapi.Services{
-		CredentialReader:     domaincredentials.NewCredentialReader(repository),
-		CredentialListReader: domaincredentials.NewCredentialListReader(repository),
-		CredentialCreator:    domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),
-		CredentialUpdater:    domaincredentials.NewCredentialUpdater(repository, deps.SecretCodec),
-		CredentialDeleter:    domaincredentials.NewCredentialDeleter(repository),
-		NodeCreator:          domainnodes.NewNodeCreator(nodeRepository),
-		SPA:                  deps.SPA,
+		CredentialReader:       domaincredentials.NewCredentialReader(repository),
+		CredentialListReader:   domaincredentials.NewCredentialListReader(repository),
+		CredentialCreator:      domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),
+		CredentialUpdater:      domaincredentials.NewCredentialUpdater(repository, deps.SecretCodec),
+		CredentialDeleter:      domaincredentials.NewCredentialDeleter(repository),
+		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
+		DashboardSummaryReader: deps.DashboardSummaryReader,
+		SPA:                    deps.SPA,
 	}
 
 	return &Controller{
