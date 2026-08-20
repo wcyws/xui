@@ -13,10 +13,11 @@
 - `gpt-5.6-sol / medium`，`uid=0(root)`，`HOME=/root`，`CODEX_HOME=/root/.codex`，cwd `/work/xui`，
   GitHub active account `wcyws`；danger-full-access / filesystem unrestricted / sandbox disabled /
   approval never。
-- fresh fetch 后 root checkout `HEAD == main == 75f10bf985328e5b8d18e7846c3d32ee8a6c66d5`，
-  `origin/main == 132512b1db8b8d560c490f2c8f501c2ddd7c90d1`，本地落后 34 个提交；`git diff --check` PASS。
-- 接手时 10 modified + 5 untracked 是受保护的文档重组；当前在该基础上继续同步用户要求，未 reset、覆盖、
-  merge/rebase 或推送。文档最终状态必须基于 current `origin/main` 再校验。
+- fresh fetch 时本地 `main == 75f10bf985328e5b8d18e7846c3d32ee8a6c66d5`，
+  `origin/main == 132512b1db8b8d560c490f2c8f501c2ddd7c90d1`，本地 `main` 落后 34 个提交。
+- 接手时受保护的 10 modified + 5 untracked 文档重组已完整保全到
+  `codex/docs-role-sync-20260820`，并 rebase 到 current `origin/main`；本地 `main` ref 未改写，未 reset/覆盖。
+  文档校验与公开 Git 生命周期仍在本轮完成中。
 
 ## Active Role 与冲突
 

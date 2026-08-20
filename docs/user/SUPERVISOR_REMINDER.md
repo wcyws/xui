@@ -10,9 +10,10 @@
 - 本轮唯一 active Supervisor 是 `01a01ee3-422e-77f3-8151-6acd97a104d8`。用户最新指令是先把此前要求
   同步给所有 Role、完成全部文档工作；文档链闭环前不创建 PM/Worker，不启动或等待 Zcode。
 - current turn context：`gpt-5.6-sol / medium`；`HOME=/root`，`CODEX_HOME=/root/.codex`，GitHub `wcyws`。
-- fresh fetch 后 root checkout 为 `main@75f10bf985328e5b8d18e7846c3d32ee8a6c66d5`，
-  `origin/main@132512b1db8b8d560c490f2c8f501c2ddd7c90d1`，本地 `main` 落后 34 个提交；PR #632 已在
-  `origin/main`。接手时 10 modified + 5 untracked 是用户要求保全的文档重组，未 reset/覆盖。
+- fresh fetch 时本地 `main@75f10bf985328e5b8d18e7846c3d32ee8a6c66d5` 落后 34 个提交，
+  `origin/main@132512b1db8b8d560c490f2c8f501c2ddd7c90d1`。受保护的 10 modified + 5 untracked 文档重组
+  已完整保全到 `codex/docs-role-sync-20260820`，并 rebase 到 current `origin/main`；本地 `main` ref 未改写，
+  未 reset/覆盖。
 - 更早 PM01、PM06、PM08 preflight 与 Reviewer 均已结束且无 Active Worker；旧 task ID 和完整 blocker
   证据按索引进入历史，不在本摘要重复。动态 Role/Zcode 状态每次使用前必须 fresh 查询。
 

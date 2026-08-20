@@ -97,6 +97,24 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### 2026-08-20 authoritative current handoff
+
+- 当前无 Active PM00 Worker。PR #620、#622、#628 与 #632 已合入 `origin/main`；最新 concrete HTTP
+  lifecycle merge 是 `132512b1db8b8d560c490f2c8f501c2ddd7c90d1`。真实 listener 已证明 SPA `200`、
+  Dashboard provider 缺失时 `503 UNAVAILABLE`、取消与 bounded graceful shutdown；仍没有用户可运行的
+  `cmd/xpanel-controller`。
+- 下一正式 PM00 只先冻结 runnable Controller configuration/startup contract，不直接创建 Worker：HTTP 与
+  HTTPS 独立开关，至少启用一个，默认 HTTP `80` 开、HTTPS `443` 关；SecretCodec key 的 file/env 名称、
+  优先级、编码、长度和校验；compile-time embedded SPA build/provider boundary；HTTPS certificate/key
+  输入及失败行为。
+- 已裁决与未决必须分开。SecretCodec key 必须可跨容器 rebuild 迁移，缺失/无效不得静默换钥匙；生产
+  SPA 必须嵌入 executable；HTTPS 证书/私钥来源仍未裁决，禁止 fake。若 bind address、配置名称或证书/
+  密钥细节仍会改变产品行为，PM00 只返回精确 blocker，由 Supervisor 反馈用户，不发明默认值。
+- polling/telemetry 是 optional capability：缺失、初始化失败或尚未实现均不得阻塞 HTTP/API/SPA；read side
+  必须诚实 unavailable/not-ready。合同完整并进入 canonical main 后，才派最小 Worker实现真实 command。
+- 下列 Issue/PR 小节保留为历史交付证据；其中旧“当前”、旧 branch/lifecycle 或旧 blocker 描述不得覆盖
+  本节与 fresh Git/GitHub/Role。
+
 ### 历史完成记录
 
 - 历史状态：既有 C00-F03 Nodes composition correction 已由 Supervisor 独立核验，并通过 [PR #142](https://github.com/wcyws/xui/pull/142) 以 merge commit `3a553cfd50896a9ed83e5bfca789408a1e98584c` 合入 `main`；Worker Issue [#140](https://github.com/wcyws/xui/issues/140) 已关闭，远端实现分支 `pm00/c00-f03-nodes-composition` 已删除。Function ID 仍为 C00-F03，不新增 Function/points。
@@ -114,7 +132,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 历史交接/技术债：本 correction 当前无新增技术债；DB 仍 caller-owned，repository 继续使用既有 `core.NewTransactor(db)`。真实 `cmd/xpanel-controller` 仍是后续 remaining gate。
 - 历史 Active 项：无；C00-F02 FK correction #130 / PR #134 已完成合并与生命周期回收。本 closeout 只同步 PM00 权属状态，不启动 C01-F06 或任何相邻 Function。
 
-### 当前 C02-F01 post-merge closeout — Issue #165
+### 历史 C02-F01 post-merge closeout — Issue #165
 
 - 当前任务：仅执行 C02-F01 合并后 docs/lifecycle closeout；不启动 C00-F05 或任何相邻 Function。`BuildRouter(services) -> http.Handler` 已由 [PR #166](https://github.com/wcyws/xui/pull/166) 以 merge commit `a8cfd342bc1d49b437b570297ddf486ecc36aa96` 合入 `main`，[Issue #165](https://github.com/wcyws/xui/issues/165) 已 `CLOSED/completed`，live `main == origin/main` 为同一 exact commit。
 - 启动事实：`gpt-5.6-luna/max`; cwd `/home/wcyws/.codex/worktrees/f71a/xui`; `uid=1001(wcyws) gid=0(root) groups=0(root),10(uucp),27(sudo)`; `HOME=/home/wcyws`; `CODEX_HOME=/home/wcyws/.codex`; danger-full-access, unrestricted filesystem, approval `never`, isolated worktree.
@@ -122,13 +140,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Lifecycle / evidence：正式 Worker Session `019fefd2-d517-7922-8a8a-ccc7ebe9e41b` 已由 PM00 接受并归档，当前 live task list 中不存在该 Worker；没有 Active Worker。Supervisor 在 merged `main` fresh 执行 `go test ./internal/controller/httpapi -run '^TestBuildRouter' -count=1` PASS（`ok github.com/wcyws/xui/internal/controller/httpapi 0.003s`）。Worker note：[`workers/c02-f01-build-router-165.md`](workers/c02-f01-build-router-165.md)。本 closeout 无 blocker、无产品代码或测试修改。
 - 下游限制/交接：`BuildRouter` 现已存在，但 user-accessible credential REST 仍受 C00-F05 与未来 `cmd/xpanel-controller` 的 config、五个真实 credential services、built `web/dist` concrete SPA handler、HTTP server start/lifecycle/error logging composition 阻塞；本 closeout 不启动或伪造这些能力，不声称 live process。
 
-### Reviewer-frozen next slice — Issue #169
+### 历史 Reviewer-frozen slice — Issue #169
 
 - 2026-08-11 Reviewer 结论见 [`core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md`](../../core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md)：C00-F04 必须先于 C00-F05；下一 PM 为 PM00，第一 Function/slice 为 C00-F04 minimal real composition。
 - C00-F04 只构造 `Controller`、required Dependencies、PM00-owned `HTTPServer.Start(ctx, handler) error` 与 `NodePollingScheduler.ScheduleNodePolling(ctx) error` consumer seams，以及同一 migrated caller-owned DB 上的唯一 transactor/repository/五个 real credential services；不启动 HTTP/polling，不实现 command/config/static filesystem/C00-F05/C22-F01/SSH/Compiler/TaskRunner。
 - C00-F05 继续被 C00-F04 与 PM09 real C22-F01 provider 阻塞；不得注入 production no-op polling，也不得在 StartController 重复构造 service/repository。user-accessible REST 只有在后续 command/config/DB+migrations/real codec/SPA/server lifecycle 全链闭合后才可声明。
 
-### 当前 C00-F04 post-merge closeout — Issue #172 / PR #173
+### 历史 C00-F04 post-merge closeout — Issue #172 / PR #173
 
 - 当前任务仅同步 C00-F04 合并后 PM00 docs/GitHub truth；不修改产品代码/测试/global STATUS/user docs，不创建 Worker、不启动新 Function、不合并本 closeout PR。`BuildController(deps) -> *Controller` 已由 [PR #173](https://github.com/wcyws/xui/pull/173) 以 exact merge commit `3c082ee6f30def67a11634566a33f0375f5a8a24` 合入 `main`，[Issue #172](https://github.com/wcyws/xui/issues/172) 已 `CLOSED/completed`；closeout 启动时 `/work/xui main == origin/main` 为同一 commit。
 - 已完成能力保持不变：caller-owned 已 open/migrate DB、real `SecretCodec`、concrete SPA handler、PM00-owned HTTP server/scheduler consumer seams；同一 DB 上唯一 transactor、唯一 credential repository 与五个 real credential services，并保留 `httpapi.Services`、server、scheduler。`BuildController` 不调用 BuildRouter/server/polling，不 open/migrate/close DB，不实现 C00-F05/C22-F01/C00-F01、command/config/static filesystem 或其他相邻能力。
@@ -143,7 +161,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Lifecycle：唯一正式 Worker Session `019ffb53-96d0-79f3-b9fb-b01e1157016e`（`gpt-5.6-luna/max`）已由 PM00 归档；其 clean worktree `/home/wcyws/.codex/worktrees/0cd1/xui` 在 accepted head 祖先与 worktree clean 检查后安全移除，本地产品分支以非 force `git branch -d` 删除，远端产品分支已由 GitHub 删除。当前无 Active Worker；closeout 分支为 `pm00/c02-f01-c00-f04-node-create-composition-closeout`。
 - 边界保持：本合入只闭合真实 Controller composition 到 router/handler；C00-F05/cmd/process 尚未完成，未启动 HTTP/polling，不能声称用户可达 REST。其他 Node CRUD、SSH/deploy/probe/snapshot/telemetry 与 shared abstraction 均未扩张；C00-F05/C22 DAG、C05-F02、C14-F02、C15-F01/F05 blockers 保持不变，无新增技术债。
 
-### 当前 Controller startup/lifecycle contract — Issue #619
+### 已合并 Controller startup/lifecycle contract — Issue #619 / PR #620
 
 - 当前任务：基于用户最新产品裁决，冻结 C00-F04 consumer correction、C00-F05/C00-F06 lifecycle contract 与 PM09 C22-F01 provider boundary。HTTP/API/SPA 启动不再被 polling/telemetry 阻塞；polling 是 optional capability，缺失或初始化失败必须保持 unavailable/not-ready，禁止 production fake/no-op 或伪造 ready/snapshot。
 - PM task/session：`01a01e0e-9608-7ea3-9bec-2810f0bb71f2`，`gpt-5.6-sol/medium`，root 自有 HOME/CODEX_HOME/GitHub，完全访问；isolated worktree `/root/.codex/worktrees/da16/xui`；baseline `75f10bf985328e5b8d18e7846c3d32ee8a6c66d5`；branch `codex/pm00-controller-startup-lifecycle-619`。
@@ -160,12 +178,18 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Worker/lifecycle：唯一正式 Worker task `01a01e72-ddfd-7343-b79a-2edcd832833a`（`gpt-5.6-luna/max`，root 完全访问，isolated worktree `/root/.codex/worktrees/be9c/xui`）从 brief head `804b94a73bcc3c6c272ed060a0a3594e8e348f3a` 启动；RED `fd9f989376f488a8b0971ffa7a7f3cb700340a8b`、GREEN `8e0569fe93817ed63e5d15d39d5c06a5fe34fb5a`。PM fixed-head review 在 `586f0a6df20fdb295ba41a3876ad376cae05db75` 得到 Spec 0 / Standards 2；同一 Worker 已把唯一产品 finding（stale `BuildRouter` comment）窄修到 product head `c0273fc455dcb061296f752657325b84f8c92229`，PM-owned lifecycle finding 由本记录收口。最终 PR-head 验收与 merge/lifecycle 证据记录在 #627/#17；没有第二 Worker。
 - 可达性与 handoff：本 slice 只证明 router-level endpoint；concrete HTTPServer/cmd/Start/Shutdown 仍不存在，C00-F05/F06 external cancel/wait handle blocker 保持。PM16 后续只消费真实 REST，并区分 `503 unavailable` 与 `200 not_ready`。
 
-### 当前 concrete net/http lifecycle server — Issue #631
+### 已合并 concrete net/http lifecycle server — Issue #631 / PR #632
 
 - 目标：只交付 PM00-owned `NetHTTPServer`，实现既有 `HTTPServer.Start(ctx, handler) error` 的真实 listen/Serve、ctx cancel、bounded graceful Shutdown 与 Serve wait。concrete server 内部 lifecycle 足以解除旧 external cancel/wait handle seam gap，不扩接口、不增加 Controller mutex/state machine，也不声明 C00-F05/C00-F06 catalog Function 或用户可达进程已完成。
 - PM task/session：`01a01eb2-665f-7b70-adad-a537c2b78975`，`gpt-5.6-sol/medium`，root，`HOME=/root`，`CODEX_HOME=/root/.codex`，GitHub `wcyws`，完全访问；isolated worktree `/root/.codex/worktrees/1832/xui`；baseline `3cdac276e46286b8f0991523369433d59cab60e7`；branch `codex/pm00-concrete-http-server-631`。
 - GitHub/contract：tracking [#17](https://github.com/wcyws/xui/issues/17) 保持 open；唯一 Worker Issue [#631](https://github.com/wcyws/xui/issues/631)。重复搜索未发现同义 active Issue；exact signatures/allowlist/smoke 见 [`workers/concrete-http-server-631.md`](workers/concrete-http-server-631.md)。不接 polling/telemetry/SummaryReader provider。
-- cmd 真实边界：当前代码/文档没有 production listen address/port 裁决，且缺 `LoadControllerConfig`、SecretCodec key source 与 concrete SPA provider；`web/dist` 被忽略且当前不存在。因此禁止创建半成品 `cmd/xpanel-controller`。已有真实 DB open/migrations、SecretCodec constructor、BuildController/BuildRouter、production Dashboard REST consumer 与 nil-reader `503 UNAVAILABLE` contract 保持可供后续 composition 消费。
+- cmd 真实边界：用户已裁决 HTTP/HTTPS 独立开关、默认端口和 embedded SPA，但 bind address、完整配置
+  wire、SecretCodec key source 细节与 HTTPS certificate/key source 仍未形成完整 canonical contract。因此
+  禁止创建半成品 `cmd/xpanel-controller`。已有真实 DB open/migrations、SecretCodec constructor、
+  BuildController/BuildRouter、production Dashboard REST consumer 与 nil-reader `503 UNAVAILABLE` contract
+  保持可供后续 composition 消费。
 - Worker/acceptance：唯一正式 Worker task `01a01eb6-df6d-7e43-b9bd-750867ce230c`（`gpt-5.6-luna/max`，root 完全访问，isolated worktree `/root/.codex/worktrees/169e/xui`）在首次 clean detached gate 后由 PM 释放分支，并由同一 Worker 在原 worktree 重验 GREEN；没有替代 Worker。Worker fixed head `420ca0f2806d9dd6c57817d562d0aa0fd6e418ff` 已 push，exact paths 为两个新 Go 文件与既有 Worker note。PM fresh fixed-head `go test ./internal/controller/app -run '^TestNetHTTPServer' -count=1` PASS（5.033s），gofmt、diff-check、strict allowlist PASS，Standards 0 / Spec 0。
 - 已完成边界：`NetHTTPServer.Start` 对 exact caller-provided address 打开真实 TCP listener，阻塞 Serve；ctx cancel 后以内部固定 5 秒 bound 执行 graceful `Shutdown`，timeout 时只 force-close 自有 server，并等待 Serve 返回。occupied address 保留 `*net.OpError` / `EADDRINUSE` cause；nil SummaryReader 且无 polling 时真实 listener 上的 Dashboard 返回 `503 UNAVAILABLE`，SPA fallback 返回注入内容，cancel 后 listener 停止接受。既有 `HTTPServer` interface 未扩张，无 mutex/state machine/retry/fake/provider。
-- Lifecycle：Worker 已完成 fixed-head handoff，worktree clean 并 detach 保留用于必要的同一 Worker返修；PM 正在创建唯一 Ready PR。真实 `cmd/xpanel-controller` 仍因 production listen address/port、config/key source 与 concrete SPA provider 缺失而 blocked，本 slice 不声称用户可达。
+- Lifecycle：Worker fixed head 已由 PR #632 合入，merge
+  `132512b1db8b8d560c490f2c8f501c2ddd7c90d1`；Issue #631 已关闭。真实 `cmd/xpanel-controller` 仍因
+  runnable config/key/certificate/embedded-SPA provider 合同未完整而 blocked，本 slice 不声称用户可达。
