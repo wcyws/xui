@@ -2,14 +2,18 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strings"
 	"testing"
+	"time"
 
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
+	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 )
 
@@ -169,9 +173,120 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=7") {
+	if !strings.Contains(logs.String(), "route_count=8") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
+}
+
+func TestBuildRouterDashboardSummary(t *testing.T) {
+	generatedAt := time.Date(2026, time.August, 20, 10, 11, 12, 123456789, time.UTC)
+	observedAt := time.Date(2026, time.August, 20, 10, 0, 0, 0, time.UTC)
+	validSummary := func(state controllerdashboard.State) controllerdashboard.Summary {
+		return controllerdashboard.Summary{
+			State:       state,
+			GeneratedAt: generatedAt,
+			Source: controllerdashboard.Source{
+				Kind:       controllerdashboard.SourceKindPersistedNodeSnapshots,
+				ObservedAt: observedAt,
+			},
+		}
+	}
+	var typedNil *routerSummaryReader
+
+	for _, tc := range []struct {
+		name            string
+		reader          controllerdashboard.SummaryReader
+		wantStatus      int
+		wantUnavailable bool
+		wantSummary     controllerdashboard.Summary
+		wantCalls       int
+	}{
+		{
+			name:            "nil reader",
+			reader:          nil,
+			wantStatus:      http.StatusServiceUnavailable,
+			wantUnavailable: true,
+		},
+		{
+			name:            "typed nil reader",
+			reader:          typedNil,
+			wantStatus:      http.StatusServiceUnavailable,
+			wantUnavailable: true,
+		},
+		{
+			name:        "ready reader",
+			reader:      &routerSummaryReader{summary: validSummary(controllerdashboard.StateReady)},
+			wantStatus:  http.StatusOK,
+			wantSummary: validSummary(controllerdashboard.StateReady),
+			wantCalls:   1,
+		},
+		{
+			name:        "not ready reader",
+			reader:      &routerSummaryReader{summary: validSummary(controllerdashboard.StateNotReady)},
+			wantStatus:  http.StatusOK,
+			wantSummary: validSummary(controllerdashboard.StateNotReady),
+			wantCalls:   1,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			router := BuildRouter(Services{
+				DashboardSummaryReader: tc.reader,
+				SPA:                    http.NotFoundHandler(),
+			})
+			recorder := httptest.NewRecorder()
+			router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/v1/dashboard/summary", nil))
+
+			if recorder.Code != tc.wantStatus {
+				t.Fatalf("status = %d, want %d; body=%s", recorder.Code, tc.wantStatus, recorder.Body.String())
+			}
+
+			if tc.wantUnavailable {
+				var envelope struct {
+					OK    bool `json:"ok"`
+					Error struct {
+						Code string `json:"code"`
+					} `json:"error"`
+				}
+				if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+					t.Fatalf("decode unavailable envelope: %v", err)
+				}
+				if envelope.OK || envelope.Error.Code != "UNAVAILABLE" {
+					t.Fatalf("envelope = %#v, want ok=false and UNAVAILABLE", envelope)
+				}
+			} else {
+				var envelope struct {
+					OK   bool                         `json:"ok"`
+					Data *controllerdashboard.Summary `json:"data"`
+				}
+				if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+					t.Fatalf("decode summary envelope: %v", err)
+				}
+				if !envelope.OK || envelope.Data == nil {
+					t.Fatalf("envelope = %#v, want ok=true with data", envelope)
+				}
+				if !reflect.DeepEqual(*envelope.Data, tc.wantSummary) {
+					t.Fatalf("summary = %#v, want %#v", *envelope.Data, tc.wantSummary)
+				}
+			}
+
+			if reader, ok := tc.reader.(*routerSummaryReader); ok && reader != nil && reader.calls != tc.wantCalls {
+				t.Fatalf("reader calls = %d, want %d", reader.calls, tc.wantCalls)
+			}
+		})
+	}
+}
+
+type routerSummaryReader struct {
+	summary controllerdashboard.Summary
+	calls   int
+}
+
+func (r *routerSummaryReader) GetDashboardSummary(context.Context) (controllerdashboard.Summary, error) {
+	if r == nil {
+		panic("typed-nil summary reader must not be called")
+	}
+	r.calls++
+	return r.summary, nil
 }
 
 type routerTestServices struct {

@@ -11,6 +11,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
+	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	_ "modernc.org/sqlite"
 )
@@ -26,6 +27,7 @@ func TestBuildController(t *testing.T) {
 	var typedNilSPA *buildControllerSPA
 	var typedNilServer *buildControllerServer
 	var typedNilScheduler *buildControllerScheduler
+	var typedNilDashboardSummaryReader *buildControllerSummaryReader
 
 	tests := []struct {
 		name           string
@@ -100,6 +102,20 @@ func TestBuildController(t *testing.T) {
 				return deps
 			},
 		},
+		{
+			name: "nil dashboard summary reader is optional",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.DashboardSummaryReader = nil
+				return deps
+			},
+		},
+		{
+			name: "typed nil dashboard summary reader is optional",
+			mutate: func(deps Dependencies) Dependencies {
+				deps.DashboardSummaryReader = typedNilDashboardSummaryReader
+				return deps
+			},
+		},
 	}
 
 	for _, test := range tests {
@@ -159,11 +175,12 @@ func buildControllerTestDependencies(t *testing.T) (Dependencies, *sql.DB, *buil
 	server := &buildControllerServer{}
 	scheduler := &buildControllerScheduler{}
 	return Dependencies{
-		DB:                   db,
-		SecretCodec:          codec.Value(),
-		SPA:                  spa,
-		HTTPServer:           server,
-		NodePollingScheduler: scheduler,
+		DB:                     db,
+		SecretCodec:            codec.Value(),
+		SPA:                    spa,
+		HTTPServer:             server,
+		NodePollingScheduler:   scheduler,
+		DashboardSummaryReader: &buildControllerSummaryReader{},
 	}, db, spa, server, scheduler
 }
 
@@ -180,6 +197,9 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 	}
 	if controller.Services.SPA != deps.SPA {
 		t.Fatal("Controller.Services.SPA is not the injected SPA")
+	}
+	if controller.Services.DashboardSummaryReader != deps.DashboardSummaryReader {
+		t.Fatal("Controller.Services.DashboardSummaryReader is not the injected reader")
 	}
 	if controller.HTTPServer != deps.HTTPServer {
 		t.Fatal("Controller.HTTPServer is not the injected server")
@@ -359,4 +379,10 @@ type buildControllerScheduler struct {
 func (s *buildControllerScheduler) ScheduleNodePolling(context.Context) error {
 	s.calls++
 	return errBuildControllerSchedulerCalled
+}
+
+type buildControllerSummaryReader struct{}
+
+func (*buildControllerSummaryReader) GetDashboardSummary(context.Context) (controllerdashboard.Summary, error) {
+	return controllerdashboard.Summary{}, nil
 }
