@@ -33,7 +33,7 @@ Reference：无。
 
 修改链路：`AppShell -> ApiProvider default -> unavailable ApiClient -> existing hooks/useAsync -> ErrorBlock`，所有 data 分支保持 `null`，因此无 fixture 渲染。
 
-GitHub：PM tracking #5；实现 Issue #623；唯一 PR 待 Worker 创建。
+GitHub：PM tracking #5；实现 Issue #623；唯一 PR 已创建为 [#624](https://github.com/wcyws/xui/pull/624)，target `main`。
 
 不在本任务处理：real REST transport、credential UI、Node create UI、Node list/detail route、PM09 provider/readiness、telemetry/dashboard route/DTO、HTTP/process lifecycle、backend/router、测试矩阵。
 
@@ -48,3 +48,5 @@ GitHub：PM tracking #5；实现 Issue #623；唯一 PR 待 Worker 创建。
 - `git diff --check`: PASS.
 - Strict allowlist: PASS — only the listed Worker paths changed, including the allowed new `web/src/api/unavailableApiClient.ts`.
 - Standards review: PASS with no hard findings; the only noted Fowler smell was a non-actionable repeated adapter method shape in the unavailable client.
+- Implementation commit: `5100131dc587889676136daea8253896c1188a8b`.
+- Pull request: [#624](https://github.com/wcyws/xui/pull/624), draft, base `main`, head `codex/pm16-web-production-honesty-623`; closes #623 and tracks #5.
