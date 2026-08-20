@@ -28,13 +28,6 @@ func NewSummaryHandler(reader controllerdashboard.SummaryReader) *SummaryHandler
 	return &SummaryHandler{reader: reader}
 }
 
-// ServeHTTP makes SummaryHandler usable as a standard library http.Handler.
-// Callers that need the returned write error should invoke
-// HandleDashboardSummary directly.
-func (h *SummaryHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	_ = h.HandleDashboardSummary(w, r)
-}
-
 // HandleDashboardSummary implements GET /api/v1/dashboard/summary once a
 // caller wires the handler into a router. The method passes the exact request
 // context to the reader and writes both success and failure through the shared
