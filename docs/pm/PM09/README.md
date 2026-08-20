@@ -109,16 +109,75 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：无
-- 建议第一项：`N03-F18`
+- 状态：Issue #621 合同已冻结；PM09 provider/read model 尚未实现
+- 当前任务：冻结 C22-F01 polling/provider availability boundary
+- 已完成能力：仅完成 PM09-owned provider seam、readiness source 和下游 consumer contract 的文档边界
+- 阻塞/待协作：PM00、PM16 按本合同消费；实现仍不得越权补齐未裁决的 schema、route 或生命周期
 
-### C00-F05 cross-PM provider contract — Issue #169
+### C22-F01 polling/provider availability contract — Issue #621
 
-- 2026-08-11 Reviewer 结论见 [`core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md`](../../core/REVIEW_2026-08-11_C00_F04_F05_STARTUP_SEAM.md)：C22-F01 active owner 保持 PM09；PM00 只拥有 `NodePollingScheduler.ScheduleNodePolling(context.Context) error` consumer seam。
-- C22-F01 concrete scheduler 由 PM09 封装 node source、固定 default 30-second interval 与真实 C22-F02 dependency。同步 startup/registration failure 返回 error 供 C00-F05 终止启动；后台单节点 failure 仍按 C22-F02 offline 语义处理。
-- Issue #176 的 fresh dependency review 取代“C22-F01 是候选第一切片”的旧判断，见 [`core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md`](../../core/REVIEW_2026-08-11_C22_F01_DEPENDENCY_SEAMS.md)。C22-F01 还直接依赖未实现的 PM02 C01-F10 node source；C22-F02 又依赖未实现的 PM03 C05-F04、PM09 C22-F03/C22-F04，C22-F04 依赖未实现的 C01-F35，真实 node producer N10-F06/N10-F07/N02-F08 也不存在。
-- 当前 durable requirements 只冻结了 version validation、raw JSON 可供 debug、各采集段 duration/error、poll failure 标记 offline 且不影响其他节点；没有冻结具体 NodeSnapshot 字段、JSON key/type、version encoding 或 parsed/raw persistence shape。不得据此发明 concrete schema，也不得先实现 production fake/no-op producer、parser、store 或 polling。
-- 下一实现切片是 PM02 C01-F10 的 unfiltered/all-node repository path，先解除 scheduler 的真实 node-source leaf；C22-F01 仍保持 blocked，直到 transport、NodeSnapshot contract/producer/parser/store/repository 与 C22-F02 均真实可构造。
+本节是 PM09 对 C22-F01 的唯一当前合同。Issue #621 是本合同唯一 tracking；本节不新增 route、DTO 或 schema，也不把未裁决的 `NodeSnapshot` 字段、JSON key/type、版本编码或 persistence shape 变成隐含设计。
+
+#### Contract IDs
+
+- `C22-F01-PROVIDER-SEAM`：provider 的同步初始化/注册 seam。
+- `PM09-READINESS-SOURCE`：PM09 provider/read-model 的真实可用性来源。
+- `PM09-CONSUMER-CONTRACT`：PM00 与 PM16 的最小消费边界。
+
+#### C22-F01-PROVIDER-SEAM
+
+- seam 精确为 `ScheduleNodePolling(context.Context) error`。传入的 `context.Context` 是 caller-owned lifecycle context；provider 只观察其取消，不取得额外的生命周期所有权。
+- 返回值只报告同步初始化/注册结果。返回 `nil` 仅表示 provider 已接受该 context，真实 node source 与 poll dependency 已完成同步初始化/注册，后台工作已开始，并由该 context 的取消驱动停止。
+- 返回 `nil` 不表示已有 snapshot、任一节点 online、telemetry fresh 或 dashboard ready。
+- provider 不新增生命周期 handle；HTTP lifecycle、cancel、wait 和 resource close 仍由 PM00 的既有边界处理。
+
+#### Provider availability and failure semantics
+
+- **Provider missing**：可选 dependency 为 `nil` 或 typed-nil。Controller、HTTP、API 和 SPA 仍可启动；telemetry/dashboard read side 必须真实报告 `unavailable`。
+- **Initialization failure**：provider 调用返回非 `nil` error。该错误不能阻止 Controller、HTTP、API 或 SPA 启动；composition/startup diagnostics 必须保留原始 cause，read side 同样为 `unavailable`。
+- **单节点运行期 poll failure**：由未来 C22-F02 形成该节点的真实 `offline`/`not-ready` 状态，并继续处理其他节点；本合同不定义具体 node-state schema。
+- **Provider-wide runtime failure**：若该失败使 read side 无法提供可信的已持久化 read model，则 `PM09-READINESS-SOURCE` 标记为 `unavailable`，API 返回 domain `CodeUnavailable`。本合同不定义恢复策略。
+- 本合同不发明 retry、backoff、timer 或额外 lifecycle handle，也不实现 full polling。
+
+#### PM09-READINESS-SOURCE
+
+- 唯一真实来源是 PM09-owned provider/read-model state，加上 persistence 已实现后的 persisted snapshot provenance/freshness。
+- 只有 provider 自身成功初始化，且 read model 存在真实、可服务状态时，readiness 才是 `ready`。
+- `not-ready` 必须对应可识别的真实 node/read-model state，例如 C22-F02 报告的单节点 offline 状态；它不是用空结果代替数据。
+- `unavailable` 表示 provider 或 read side 缺失、失败或不可信；不得用 empty snapshot、mock/no-op、fake ready 或其他伪造状态代替。
+- API/domain `CodeUnavailable` 沿现有 PM00 common mapping 映射为 HTTP 503，wire code 为 `UNAVAILABLE`。PM16 production UI 必须按真实 API error 显示 `unavailable`/`not-ready`，不得回退 mock data。
+
+#### Ownership boundary
+
+**PM09 owned**
+
+- C22-F01 provider orchestration contract。
+- 未来 C22-F02 runtime node state。
+- C22-F03 parser。
+- C22-F04/C01-F35 persistence、read-model provenance 与 readiness source。
+
+**明确不属于 PM09 provider ownership**
+
+- PM00 composition root，以及 HTTP lifecycle、cancel、wait、resource close。
+- PM16 mock removal 与 UI implementation。
+- PM03 SSH。
+- C00-F05/C00-F06 属于 PM00 lifecycle 边界，当前仍未实现：现有 `HTTPServer.Start(ctx, handler)` 没有 external cancel/wait handle，因此二者不能在当前 seam 上落地；PM09 不能越权扩展 Controller lifecycle state machine。
+
+**本合同不实现或冻结**
+
+- timer、retry、backoff 和 full polling implementation；本任务只冻结 provider seam 与 availability boundary，不在此处实现或冻结这些机制。
+
+#### PM09-CONSUMER-CONTRACT
+
+下一步 PM00/PM16 只消费以下最小合同：
+
+- PM00 以可选 provider dependency 注入并调用 `ScheduleNodePolling(context.Context) error`；缺失或同步初始化失败都不阻塞 HTTP/API/SPA，结果只作为 PM09 read-side availability 的输入。
+- telemetry endpoint 只读 PM09 状态；unavailable 严格返回 HTTP 503 / `UNAVAILABLE`。本合同不新增 route、DTO 或 schema。
+- PM16 UI 区分 `ready`、`not-ready`、`unavailable`，只显示真实 API 结果，不使用 mock fallback。
+
+#### Current baseline facts
+
+- 当前相关 baseline 只有 PM00 consumer seam（`NodePollingScheduler.ScheduleNodePolling(context.Context) error`）和通用错误映射（`CodeUnavailable` → HTTP 503 / `UNAVAILABLE`）。PM00 #619、PR #620 及 merge `36f172102f5708af395dfb2aa67b6e25a46fba82`（`36f1721`）是 canonical。
+- 当前不存在 PM09 provider、`NodeSnapshot` type、snapshot store/parser 或 PM09 dashboard backend/route。
+- Web 仍是独立 mock shell；现有 mock data/client 不是 PM09 readiness 或 production telemetry 的证据。
+- Issue #621 是本合同唯一 tracking；本节不借用或展开历史索引。
