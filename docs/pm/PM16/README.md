@@ -101,9 +101,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 Web Foundation 已完成；C29-F10 的只读部署任务历史 bounded slice 已合入，完整 C29-F10 仍未完成
-- 当前任务：无；Issue #613 / PR #615 已由 PM16 在 fixed head `14e08cddd63077d4c623a8dd5e7e675bfbb477cb` 验收并以 merge commit `f6787d040cfa9fc0c145f19870d7f65bb7bae4db` 合入 `main`
-- Active Worker：无；本次是 Zcode 已返回切片的 PM 收尾，验收 GREEN，未创建返修 Worker
+- 状态：Wave 1 Web Foundation 已完成；正在解除 production SPA 隐式 mock honesty blocker
+- 当前任务：`WEB-PROD-HONESTY`，tracking #5 / implementation #623；baseline `6805b6d3b4a2f62bbeb42ec72199d1cf733e8864`
+- Active Worker：待创建唯一正式 `gpt-5.6-luna / max` Worker；启动后补齐 exact task/session、branch/worktree 与权限 gate
 - 已完成能力：
   - React 18 + TypeScript + Vite 工程壳（`web/`）
   - SPA 路由（Dashboard / Nodes / Xray / Deployments / NotFound + 其余 Wave 3–5 预留空路由）
@@ -113,12 +113,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - Dashboard / Nodes / Xray 最小页面骨架，消费 mock 数据
   - `/deployments` 只读展示 `ApiClient.listTasks()` 返回的 task history，覆盖 loading/error/empty/non-empty provider order，并复用 `TaskCard`、phase/progress 与 logs；没有 mutation/action control
 - C29-F10 bounded slice 验证（PM16 独立复现）：冻结 contract/allowlist hash、source parent、3-path diff 与 `git diff --check` ✓；fresh `npm ci`、`npm run typecheck`、`npm run build`（57 modules）✓；扩展 forbidden-literal `rg` 按预期 exit 1；采用 Zcode fixed-head normal + loading/error/empty/order browser oracle，未因重做而重做
-- 阻塞/待协作：无
+- 阻塞/待协作：PM09 当前没有 telemetry/dashboard provider、route、wire DTO、snapshot/read-model 或 readiness payload；本切片只把 production 默认改为诚实 `unavailable`，不得发明 endpoint/DTO。后续 PM09 必须交付 exact method/path、ready/not-ready DTO 与 HTTP 503 `UNAVAILABLE` wire error，PM16 才能接 real REST transport。
 - 技术债（已登记）：
   - 仅 mock 数据层；真实 REST 接入延后（替换 `<ApiProvider client>` 即可）
   - 最小样式，无设计系统
   - `npm audit`：fresh `npm ci` 当前报告 3 moderate + 2 high；依赖升级不在本次 bounded slice，故保留
   - `mockApiClient` `runScript` 计时器在最后一个观察者退订后最多残留 ≤1 tick（有 `runningScripts` 守卫，无调用泄漏；非阻塞 Minor）
 - 剩余边界：C29-F10 的 revisions、diff、compile、push、rollback 仍须等待真实 API/合同后由 PM16 实现；不得把本次 bounded slice 计为完整 C29-F10
-- 下一项建议：由 Supervisor 依据 live 依赖重新选择 PM16 的下一个 bounded slice；本 PM 不自行启动新 Worker
+- 下一项：完成 #623 的 production no-mock wiring；真实 REST 接入继续等待 PM09 exact route/DTO
 - 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成；里程碑 C 的 C29-F10 仅完成只读 task-history 子集
