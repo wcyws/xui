@@ -43,9 +43,6 @@ export function AppShell() {
               </NavLink>
             ))}
           </nav>
-          <div className="app__sidebar-footer">
-            <span className="pill pill--neutral">API unavailable</span>
-          </div>
         </aside>
         <main className="app__main">
           <Outlet />

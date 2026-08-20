@@ -1,11 +1,9 @@
 /**
  * REST DTO types consumed by the XUI web shell.
  *
- * These describe the shape of data the real backend will eventually serve over
- * REST. They are intentionally backend-agnostic: the mock layer
- * (`mockApiClient`) implements the `ApiClient` interface against in-memory
- * fixtures that conform to these types, and a real REST client can be dropped
- * in later behind the same interface without touching the UI.
+ * These describe the shape of data the backend serves over REST. They are
+ * intentionally backend-agnostic: explicit development/test/demo providers
+ * can still use the same `ApiClient` boundary without changing the UI.
  *
  * Scope note: the UI never assembles Xray JSON. `XrayConfigSnapshot` is a
  * read-only view of the last applied config summary surfaced by the backend.
@@ -130,16 +128,18 @@ export interface XrayConfigSnapshot {
   valid: boolean;
 }
 
-/** Aggregate counts for the Dashboard header. */
+/** Trusted readiness state exposed by the Dashboard summary contract. */
+export type DashboardState = 'ready' | 'not_ready';
+
+/** Provenance and conservative freshness for a Dashboard summary. */
+export interface DashboardSource {
+  kind: 'persisted_node_snapshots';
+  observedAt: string;
+}
+
+/** Exact browser DTO mapped from the Dashboard summary REST response. */
 export interface DashboardSummary {
-  nodeTotal: number;
-  nodeOnline: number;
-  nodeDegraded: number;
-  nodeOffline: number;
-  inboundTotal: number;
-  runningTasks: number;
-  /** Tasks that ended in failure within the recent window. */
-  recentFailures: number;
-  /** ISO-8601 timestamp this summary was generated. */
+  state: DashboardState;
   generatedAt: string;
+  source: DashboardSource;
 }
