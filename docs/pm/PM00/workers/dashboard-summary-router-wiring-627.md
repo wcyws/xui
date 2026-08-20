@@ -38,3 +38,11 @@ Reference：无。现有 main 代码和 PM09 merged contract 足够。
 不在本任务处理：PM09 provider/store/snapshot/polling 实现；fake/no-op/mock/empty Summary；Web/PM16 client；concrete HTTPServer；cmd；Start/Shutdown；C00-F05/F06 external cancel/wait handle；任何 lifecycle/config/retry/state machine/新抽象。不得声称 endpoint 用户可达。
 
 交接：PM16 可在未来 production client 消费该 exact route，并同时处理 `503 unavailable` 与 `200 not_ready`；下一 PM00 server/lifecycle slice 仍须独立闭合 concrete listener/cmd/Start/Shutdown 和既有 C00-F05/F06 blocker。
+
+## Worker delivery evidence
+
+- RED head: `fd9f989376f488a8b0971ffa7a7f3cb700340a8b` — test-only changes; both focused commands failed before production wiring existed.
+- GREEN head: `8e0569fe93817ed63e5d15d39d5c06a5fe34fb5a` — minimal wiring and route registration; both focused commands passed.
+- Call chain: `Dependencies.DashboardSummaryReader -> BuildController -> Services.DashboardSummaryReader -> BuildRouter -> GET /api/v1/dashboard/summary -> http.HandlerFunc -> dashboardhttp.NewSummaryHandler(reader).HandleDashboardSummary(w, r)`.
+- Changed implementation/test paths: `internal/controller/httpapi/router.go`, `internal/controller/httpapi/router_test.go`, `internal/controller/app/controller.go`, `internal/controller/app/controller_test.go`.
+- `gofmt`, `git diff --check`, strict allowlist, and both focused commands passed. `go test ./... -count=1` passed for all other packages but has the pre-existing root-only `internal/node/ipc/common` `permission_probe` failure; that package is unchanged by this task.
