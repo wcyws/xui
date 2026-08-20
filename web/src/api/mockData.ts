@@ -241,12 +241,10 @@ export const mockFailedTask: Task = {
 export const mockTasks: Task[] = [mockRunningTask, mockSucceededTask, mockFailedTask];
 
 export const mockDashboardSummary: DashboardSummary = {
-  nodeTotal: mockNodes.length,
-  nodeOnline: mockNodes.filter((n) => n.online).length,
-  nodeDegraded: mockNodes.filter((n) => n.health === 'degraded').length,
-  nodeOffline: mockNodes.filter((n) => n.health === 'offline').length,
-  inboundTotal: mockNodes.reduce((acc, n) => acc + n.inboundCount, 0),
-  runningTasks: mockTasks.filter((t) => t.state === 'running').length,
-  recentFailures: mockTasks.filter((t) => t.state === 'failed').length,
+  state: 'ready',
   generatedAt: MOCK_NOW,
+  source: {
+    kind: 'persisted_node_snapshots',
+    observedAt: MOCK_NOW,
+  },
 };

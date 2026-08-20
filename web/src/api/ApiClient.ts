@@ -1,11 +1,9 @@
 /**
  * The swappable data-access boundary for XUI web.
  *
- * The UI talks ONLY to an `ApiClient`. Production currently uses the explicit
- * unavailable implementation because no real REST provider exists yet. A
- * mock implementation may be supplied explicitly for development, tests, or
- * demos, and a real REST implementation can later be supplied through
- * `ApiProvider` without changing any component.
+ * The UI talks ONLY to an `ApiClient`. Production uses the real REST
+ * implementation. A mock implementation may be supplied explicitly for
+ * development, tests, or demos without changing any component.
  *
  * Design rules:
  *  - Every method returns a `Result<T>`. No method throws for expected

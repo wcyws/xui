@@ -144,12 +144,8 @@ class MockApiClient implements ApiClient {
 
   async getDashboardSummary(): Promise<Result<DashboardSummary>> {
     await delay(READ_LATENCY_MS);
-    // Recompute live counts from the current task store.
-    const tasks = [...this.tasks.values()];
     const summary: DashboardSummary = {
       ...mockDashboardSummary,
-      runningTasks: tasks.filter((t) => t.state === 'running').length,
-      recentFailures: tasks.filter((t) => t.state === 'failed').length,
       generatedAt: nowIso(),
     };
     return ok(summary);

@@ -101,26 +101,27 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 Web Foundation 与 `WEB-PROD-HONESTY` 已完成；当前启动 `C29-F01` bounded Dashboard REST consumer
+- 状态：Wave 1 Web Foundation、`WEB-PROD-HONESTY` 与 `C29-F01` bounded Dashboard REST consumer 已实现；Ready handoff pending PM acceptance
 - 当前任务：tracking #5 / implementation #629；baseline `origin/main=e56b93445e7c5dfc731a66c8a2e035a177a94da1`；branch `codex/pm16-dashboard-rest-consumer-629`
-- Active Worker：pending formal startup；固定 `gpt-5.6-luna / max`、root/full access、独立 task/worktree，启动验收后补 exact task/worktree
+- Active Worker：正式 Worker 已启动；task/session `01a01e8b-ba84-79f1-9ecb-32b1de99879b`；worktree `/root/.codex/worktrees/56d6/xui`；固定 `gpt-5.6-luna / max`、root/full access；`HOME=/root`、`CODEX_HOME=/root/.codex`；GitHub `wcyws`；source branch `codex/pm16-dashboard-rest-consumer-629`，source head `2ea6860`
 - 已完成能力：
   - React 18 + TypeScript + Vite 工程壳（`web/`）
   - SPA 路由（Dashboard / Nodes / Xray / Deployments / NotFound + 其余 Wave 3–5 预留空路由）
-  - `web/src/api`：可替换 `ApiClient` 边界 + DTO 类型 + 结构化错误（`Result<T>`/`ApiError`）+ mock 默认 provider（真实 REST seam 就位）
+  - `web/src/api`：可替换 `ApiClient` 边界 + REST DTO 类型 + 结构化错误（`Result<T>`/`ApiError`）+ production REST provider；mock 仅作显式注入
   - mock DTO / mock 数据 / 可观察 Task 阶段与日志
   - 基础展示组件：Task 阶段、错误、日志
-  - Dashboard / Nodes / Xray 最小页面骨架，消费 mock 数据
+  - Dashboard / Nodes / Xray 最小页面骨架；初始阶段的 mock 注入仅用于显式 dev/test/demo
   - `/deployments` 只读展示 `ApiClient.listTasks()` 返回的 task history，覆盖 loading/error/empty/non-empty provider order，并复用 `TaskCard`、phase/progress 与 logs；没有 mutation/action control
-  - production `ApiProvider` 默认使用无 I/O `unavailableApiClient`；Dashboard、Nodes、Deployments、Xray 在 real provider 缺失时只显示结构化 unavailable error，不渲染 fixture；`mockApiClient` 仅保留给显式 dev/test/demo 注入
+  - production `ApiProvider` 默认使用同源 REST client；Dashboard 只消费 `GET /api/v1/dashboard/summary` 的 readiness/provenance/freshness，REST client 的其他方法继续委托 `unavailableApiClient`；`mockApiClient` 仅保留给显式 dev/test/demo 注入
+- #629 Dashboard REST consumer Ready handoff pending PM acceptance：wire `snake_case` 精确映射为 exact browser DTO，严格验证 `request_id`、state、RFC3339 timestamps、可信 source kind 与 503 `UNAVAILABLE` envelope；Dashboard 删除旧 counts/recent tasks UI，Nodes、Deployments、Xray 无新增 REST 请求
 - C29-F10 bounded slice 验证（PM16 独立复现）：冻结 contract/allowlist hash、source parent、3-path diff 与 `git diff --check` ✓；fresh `npm ci`、`npm run typecheck`、`npm run build`（57 modules）✓；扩展 forbidden-literal `rg` 按预期 exit 1；采用 Zcode fixed-head normal + loading/error/empty/order browser oracle，未因重做而重做
 - WEB-PROD-HONESTY PM16 fixed-head 验证：13-path allowlist、`git diff --check`、fresh `npm ci`、`npm run typecheck`、`npm run build`（58 modules）、no-mock/no-I/O source assertions全部 PASS；Playwright real-browser snapshot 对 Dashboard、Nodes、Deployments、Xray 均只见 `API unavailable` / `Network/unreachable`，零 fixture/mock label
-- 阻塞/待协作：PM09 当前没有 telemetry/dashboard provider、route、wire DTO、snapshot/read-model 或 readiness payload；本切片只把 production 默认改为诚实 `unavailable`，不得发明 endpoint/DTO。后续 PM09 必须交付 exact method/path、ready/not-ready DTO 与 HTTP 503 `UNAVAILABLE` wire error，PM16 才能接 real REST transport。
+- 阻塞/待协作：Dashboard summary contract 已由 PM09/PM00 提供并由 #629 消费；concrete HTTP lifecycle/provider、节点卡、总体流量、最近任务及其他操作 routes 仍不在本切片范围
 - 技术债（已登记）：
-  - 仅 mock 数据层；真实 REST 接入延后（替换 `<ApiProvider client>` 即可）
+  - 非 Dashboard routes 仍由 `unavailableApiClient` 显式返回 unavailable，待各自真实合同
   - 最小样式，无设计系统
   - `npm audit`：fresh `npm ci` 当前报告 3 moderate + 2 high；依赖升级不在本次 bounded slice，故保留
   - `mockApiClient` `runScript` 计时器在最后一个观察者退订后最多残留 ≤1 tick（有 `runningScripts` 守卫，无调用泄漏；非阻塞 Minor）
 - 剩余边界：C29-F10 的 revisions、diff、compile、push、rollback 仍须等待真实 API/合同后由 PM16 实现；不得把本次 bounded slice 计为完整 C29-F10
-- 下一项：真实 REST 接入继续等待 PM09 exact route/DTO；不得据本切片声称 telemetry/dashboard ready/not-ready 已实现
+- 下一项：等待其他 PM 提供各自真实 API 合同；本切片只声称 Dashboard summary readiness/provenance/freshness 已接入
 - 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成；里程碑 C 的 C29-F10 仅完成只读 task-history 子集
