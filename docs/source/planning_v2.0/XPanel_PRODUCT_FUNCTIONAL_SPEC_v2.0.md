@@ -1,4 +1,10 @@
 # XPanel Autonomous Xray Node Manager
+
+> **历史规划证据，不是 current canonical。** 本文件保留原始规划与细节追溯，不定义 current Role、PM
+> ownership、启动、Git、合并或并发规范。当前权威入口与覆盖关系只认
+> [`docs/source/README.md`](../README.md)、[`docs/user/USER_REQUIREMENTS.md`](../../user/USER_REQUIREMENTS.md)
+> 和 [`docs/core/PRODUCT.md`](../../core/PRODUCT.md)。下方历史正文保持原样，仅作证据。
+
 ## 产品功能规格书（Product Functional Specification）
 
 - 文档版本：2.0

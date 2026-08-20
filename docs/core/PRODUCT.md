@@ -1,6 +1,7 @@
 # XUI 产品基线
 
-本文件供 Reviewer 使用；Supervisor 默认读取摘要，PM 从自己的工作包获取相关片段。完整原始规格保存在 `docs/source/planning_v2.0/`。
+本文件是 current 规范化产品合同，所有 Role 以此判断产品行为。`docs/source/planning_v2.0/` 只保留原始
+规划与细节证据；与本文件冲突时，不得用旧 source 覆盖 current 裁决。
 
 ## 产品定义
 
@@ -15,10 +16,11 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 
 - HTTP 与 HTTPS 独立启用：允许只启用一个或同时启用，但至少启用一个；默认 HTTP `80` 开、HTTPS
   `443` 关。
-- Controller HTTP/API/SPA 可在 polling/telemetry 缺失、初始化失败或尚未实现时启动；相关状态必须真实
-  显示 unavailable/not-ready，不得使用 mock/no-op/fake 数据冒充可用。
+- Controller HTTP/API/SPA 可在 polling/telemetry 等非关键后台组件缺失、初始化失败或尚未实现时启动；
+  相关状态必须真实显示 unavailable/not-ready，不得使用 mock/no-op/fake 数据冒充可用。
 - `SecretCodec` 密钥必须可通过持久化文件和/或环境变量跨容器 rebuild 复用；缺失或无效必须失败，不得
-  静默生成或替换。具体名称、优先级、编码、长度和校验仍待 canonical contract。
+  静默生成或替换。正式 P0 不得使用 `PlainCodec` 持久化 secret。具体名称、优先级、编码、长度和校验
+  仍待 canonical contract。
 - 生产 SPA 编译时嵌入 Controller executable，运行时不依赖单独部署的 `web/dist`。
 - Controller HTTPS 证书/私钥来源尚未裁决；不得生成或信任 fake certificate。该输入合同与 Node 的
   ACME/证书自治是不同边界，未获明确合同前不得自行绑定。
@@ -40,11 +42,19 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 13. Xray 更新、系统升级、Kernel、命令执行、备份、DD/Reinstall 与状态恢复。
 14. UI 可查看最终 JSON、Diff、Task 阶段和日志。
 
+## Core 扩展边界
+
+P0 运行实现只做 Xray，但必须保留未来接入 sing-box 的最小 Core Adapter 接口。只保留当前架构真正需要
+的 seam/边界，不实现 sing-box，不为未知第三种 Core 提前增加抽象、字段或扩展框架。
+
 ## 非目标
 
 不做支付、套餐、经销商、工单、TG 通知、企业 RBAC/审计/SIEM、复杂路由、GeoIP/GeoSite、Balancer、多 Controller、节点 Web Panel、公网订阅或节点主动回连。
 
 项目标准要求测试保持最小、最简，并且只证明当前明确功能行为；不做与功能无关的测试、覆盖率工程或形式 Gate。安全仅保留直接影响功能正确性与推进的最低边界：凭据不泄露、错误输入不破坏核心状态、危险操作目标明确且可恢复；其余安全、攻击防御、合规和审计专项一律不做，不得延迟功能交付。
+
+旧 source 中的大型测试清单只作为按当前功能选取案例的参考，不是固定 DoD 或全量验收矩阵。功能测试
+满足当前需求即可，不为复杂性、理论风险或兜底目的扩张测试。
 
 代码实现以清晰、完整的主业务链路为第一标准：主流程与支线逻辑分离，以最少且清晰的代码实现正确业务，不提前设计低概率场景。禁止无需求引入过度防御、无限重试、多层异常捕获、理论性输入校验、低概率复杂兜底、抽象层、配置项或扩展机制。最终结果必须逻辑自洽、调用正确、数据流闭环，不能只满足表面需求。
 
@@ -58,3 +68,8 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 - Template 更新不自动覆盖 Node Draft。
 - 中心 Push 覆盖节点手工配置，不做反向合并。
 - 配额、到期和证书续签不得依赖 Controller 在线。
+
+## 未决事项
+
+- `SecretCodec` 密钥输入的名称、优先级、编码、长度和校验规则，以及 Controller HTTPS 证书/私钥来源，
+  仍需单独冻结合同。

@@ -1,19 +1,25 @@
-# XUI 原始用户对话索引
+# XUI 用户原始表达专题导航
 
-本文件是所有 Role 默认必读的轻量索引，但它指向的原始用户对话只作为按需查找的数据，不得每轮通读、
-重新摘要或重复分离。启动时先读 [`USER_REQUIREMENTS.md`](USER_REQUIREMENTS.md) 当前要求摘要、本索引和
-[`../archive/README.md`](../archive/README.md) 历史索引；只有当前任务相关、摘要不足或事实冲突时才精确
-读取对应原始内容。
+本文件是所有 Role 默认必读的轻量专题导航，不保存文件级历史清单，也不替代
+[`USER_REQUIREMENTS.md`](USER_REQUIREMENTS.md) 的 current 要求摘要。历史与原始证据文件的唯一清单、
+关键词和读取条件维护在 [`../archive/README.md`](../archive/README.md)。
 
-当前原始数据集：
+启动时先读 current 要求摘要和本导航；只有当前任务相关、摘要不足或与 fresh 事实冲突时，才到 archive
+索引按专题、日期、Function ID、Issue/PR 或关键词精确读取原始内容，禁止默认通读历史。
 
-- [`../archive/2026-08-20_USER_DIALOGUE_FULL_PRE_HISTORY_SPLIT.md`](../archive/2026-08-20_USER_DIALOGUE_FULL_PRE_HISTORY_SPLIT.md)：
-  2026-08-20 历史分层前的完整用户要求与关键对话汇总。
-- [`../archive/2026-08-20_SUPERVISOR_BEHAVIOR_CORRECTIONS.md`](../archive/2026-08-20_SUPERVISOR_BEHAVIOR_CORRECTIONS.md)：
-  Supervisor 轻量、相关性归档、原始对话索引和 Zcode 经 PM 管理的最新原始纠正。
-- [`../archive/2026-08-20_USER_DIALOGUE_POST_HISTORY_SPLIT.md`](../archive/2026-08-20_USER_DIALOGUE_POST_HISTORY_SPLIT.md)：
-  历史分层后的 Controller 启动裁决，以及用户要求 Supervisor 不漂移、文档问题直接反馈、先完成所有
-  Role 文档同步的原始表达。
+## 专题入口
 
-以后新增原始对话数据时，只追加到按日期分段的历史数据文件并更新本索引；同时把仍有效含义增量合并到
-`USER_REQUIREMENTS.md` 和 Supervisor 摘要。禁止为了整理而反复读取全部历史或每轮重建摘要。
+- **全局实现准则与最小原则**：最短路径、最小边界、先验证再设计、禁止无需求抽象和低概率复杂兜底；
+  删除业务 fallback、备用流程或降级逻辑前必须询问用户。
+- **文档优先与防漂移**：开始新工作前先整理非具体工作文档；保持唯一入口、Role 路由、current/history
+  分层和按需读取，文档冲突或歧义直接沿 Role 链反馈用户。
+- **Supervisor 与正式 Role 边界**：Supervisor 保持轻量，PM 管理 Worker；正式 Role、模型、权限、并发和
+  生命周期以 current 路由与交付规则为准，不从旧 task 快照恢复动态状态。
+- **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、
+  HTTPS、IPC、Xray IR/compiler、deployment 与自治能力。
+- **Zcode 协作裁决**：只有用户当轮明确要求时才管理 live Zcode；历史队列、计数和称谓不构成当前授权。
+- **历史 Function 与交付证据**：按 Function ID、日期、Issue/PR、commit 或模块关键词读取 Reviewer、PM、
+  Worker 和状态快照；读取后仍须以 fresh 代码/Git/GitHub/Role 事实为准。
+
+以后新增用户原始表达时，按日期写入 archive 数据文件并登记到 archive 唯一索引；同时只把仍有效含义
+增量合并到 `USER_REQUIREMENTS.md` 和相关 current 文档，不在本文件复制文件清单或重建完整历史摘要。
