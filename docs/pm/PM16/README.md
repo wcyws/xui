@@ -101,9 +101,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 Web Foundation 已完成；`WEB-PROD-HONESTY` fixed-head 验收 GREEN，production SPA 已解除隐式 mock honesty blocker
-- 当前任务：tracking #5 / implementation #623 / PR #624；accepted code head `5100131dc587889676136daea8253896c1188a8b`，Worker evidence head `9649796468194dc19147c9d81bbcbe1a2eeb0f54`
-- Active Worker：无；唯一正式 Worker task `01a01e40-9716-77f0-8849-e56fb1a32a9d`（`gpt-5.6-luna / max`，root，full access，worktree `/root/.codex/worktrees/7123/xui`）已完成 terminal handoff，PM 验收后归档并回收 branch/worktree
+- 状态：Wave 1 Web Foundation 与 `WEB-PROD-HONESTY` 已完成；当前启动 `C29-F01` bounded Dashboard REST consumer
+- 当前任务：tracking #5 / implementation #629；baseline `origin/main=e56b93445e7c5dfc731a66c8a2e035a177a94da1`；branch `codex/pm16-dashboard-rest-consumer-629`
+- Active Worker：pending formal startup；固定 `gpt-5.6-luna / max`、root/full access、独立 task/worktree，启动验收后补 exact task/worktree
 - 已完成能力：
   - React 18 + TypeScript + Vite 工程壳（`web/`）
   - SPA 路由（Dashboard / Nodes / Xray / Deployments / NotFound + 其余 Wave 3–5 预留空路由）
