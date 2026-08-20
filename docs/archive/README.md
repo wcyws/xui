@@ -1,17 +1,29 @@
 # XUI 历史与原始证据索引
 
-`docs/archive/` 是非默认读取的历史与原始证据库，保存已完成、被替代、失效、短期不相关或需要保留原貌
-的要求、状态、裁决和快照。进入 archive 不等于内容全部失效；其中可能仍有有效产品事实或可复核证据，
+`docs/archive/` 是非默认读取的历史与原始证据库，保存与当前工作关联弱/无关联、被替代、失效、过时、
+短期不再消费或需要保留原貌的要求、状态、裁决和快照。已完成不是独立归档条件；进入 archive 不等于
+内容全部失效，其中可能仍有有效产品事实或可复核证据，
 但不得直接当作 live 状态。只有追溯具体裁决、Function、commit、Issue/PR、Role 生命周期、恢复残留或解决
 事实冲突时，才按本索引精确读取，并以用户最新裁决和 fresh 代码/Git/GitHub/Role 事实校验。
 
 本文件是文件级历史清单的唯一维护位置。`docs/user/USER_DIALOGUE.md` 只提供专题导航，不重复清单。
 
+## 返回 current 链
+
+- 唯一入口：[`../README.md`](../README.md)
+- 当前用户要求：[`../user/USER_REQUIREMENTS.md`](../user/USER_REQUIREMENTS.md)
+- 当前产品合同：[`../core/PRODUCT.md`](../core/PRODUCT.md)
+- 高层状态与最近观察：[`../core/STATUS.md`](../core/STATUS.md)
+- Role 路由：[`../routes/SUPERVISOR.md`](../routes/SUPERVISOR.md)、
+  [`../routes/REVIEWER.md`](../routes/REVIEWER.md)、[`../routes/PM_INDEX.md`](../routes/PM_INDEX.md)
+
+读取历史后必须回到对应 current 文档和 fresh 客观事实；历史文件不能成为第二启动入口。
+
 ## 2026-08-20 用户表达与历史分层
 
 - [`2026-08-20_USER_DIALOGUE_DOCUMENT_REORGANIZATION.md`](2026-08-20_USER_DIALOGUE_DOCUMENT_REORGANIZATION.md)：
-  本轮 AGENTS 全局准则摘要，以及“开始新工作之前”文档整理请求的逐字原文；核对本轮工作锁、最小实现
-  原则或文档整理范围时读取。
+  本轮 AGENTS 全局准则，以及文档范围、所有 Role 文档责任、sing-box/最小测试等纠正的逐字原文；核对
+  本轮文档规则时读取。
 - [`2026-08-20_USER_DIALOGUE_FULL_PRE_HISTORY_SPLIT.md`](2026-08-20_USER_DIALOGUE_FULL_PRE_HISTORY_SPLIT.md)：
   历史分层前完整用户要求与对话；追溯早期用户纠正、旧 Zcode 批次或核对 current 摘要遗漏时读取。
 - [`2026-08-20_SUPERVISOR_REMINDER_FULL_PRE_HISTORY_SPLIT.md`](2026-08-20_SUPERVISOR_REMINDER_FULL_PRE_HISTORY_SPLIT.md)：
@@ -56,9 +68,11 @@ Function/主题关键词筛选，再打开精确文件；例如查 `C01-F61` 只
 
 ## 维护规则
 
-1. current 文件只保留当前直接相关或近期仍会消费的要求、事实、依赖证据、阻塞和下一步。
-2. 关联弱、被替代、已完成或短期不再消费的内容无损进入历史；归档不自动判定全部失效。
+1. current 文件保留当前直接相关或近期仍会消费的要求、事实、依赖证据、阻塞和下一步；内容已完成但
+   仍是当前能力、近期依赖或产品基线时继续留在 current。
+2. 只有关联弱/无关联、被替代、失效、过时或短期不再消费的内容才无损进入历史；归档不自动判定全部失效。
 3. 迁入历史时保留原文和证据，不删除用户要求、Function/接口、commit/Issue/PR、验证、阻塞或技术债。
-4. 每个历史文件必须在本索引写明范围、关键词和读取条件；禁止无索引堆放或在其他导航重复文件清单。
+4. 迁移或创建历史文件的 Role 必须同步在本索引写明范围、关键词和读取条件；禁止无索引堆放或在其他
+   导航重复文件清单。跨出允许路径时向 owning Role 提交精确索引更新，由 owning Role 在收口前完成。
 5. 历史内容重新相关时，先 fresh 验证，再把仍有效结论提炼回 current 文件；不能复制旧“当前”快照。
 6. 归档是按相关性进行的增量维护，不是每轮通读、全量分离或重建摘要。

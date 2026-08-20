@@ -10,8 +10,8 @@
 ## 当前工作锁
 
 用户最新要求是在开始新工作前，先按语义整理所有非具体工作相关文档。本轮只做文档整理、索引、导航
-和机械修复，不启动产品 PM、Worker 或 Zcode。该通用文档链现已完成语义整理与一致性验收，工作锁解除；
-后续按用户当前明确任务推进。
+和机械修复，不启动产品 PM、Worker 或 Zcode。“所有 Role 共同承担文档责任”和启动提醒纠偏已完成双轴
+审查与验证，交付见 PR #635；工作锁随该 PR 合并自动解除，合并前保持有效。
 
 任何旧状态、task ID、commit、Issue、PR、Role 或队列记录都只是历史证据。产品行为和优先级服从用户
 最新裁决；代码、Git、GitHub、Role 等客观运行状态必须在执行前 fresh 查询，旧快照与 fresh 客观事实
@@ -19,8 +19,8 @@
 
 ## 当前 blocker 与下一步
 
-1. 当前无通用文档 blocker。唯一启动链、权威顺序、用户/产品 canonical、Role/Session 责任、路由、
-   current/history 边界和历史索引已经收口；本轮未审查或修改具体 PM/Worker/Function 工作文件。
+1. 当前无外部 blocker；通用文档纠偏已在 PR #635 完成审查与验证，待合并。本轮未审查或修改具体
+   PM/Worker/Function 工作文件。
 2. 后续产品主线的最短下一步是冻结 runnable Controller startup/config contract，再实现真实
    `cmd/xpanel-controller`。已裁决边界包括 HTTP/HTTPS 可独立启用且至少启用一个、默认 HTTP 80 / HTTPS
    443、SPA 编译时嵌入、密钥必须可持久迁移且缺失或无效时不得静默替换。
@@ -37,7 +37,7 @@
   成功状态。
 - Node 已具备 state DB/meta、初始化写入 `node.id`、Bundle inspect/target validation 等基础叶子；
   `ListenUnixSocket` listener leaf 已完成，但不代表 N01 lifecycle、N02 protocol/composition 或用户可达 IPC 完成。
-- 文档已建立唯一入口、Role 路由、current/history 分层和按需读取原则；本轮继续修复剩余索引与返链闭环。
+- 文档已建立唯一入口、Role 路由、current/history 分层、所有 Role 文档责任和按需读取原则。
 
 ## 截至 2026-08-20 的最近观察
 
@@ -45,9 +45,8 @@
   但缺少真实可运行 entrypoint、SecretCodec 输入合同、HTTPS certificate/key 合同和 polling/NodeSnapshot 闭环。
 - 最近合同观察显示 N02 后续 command 链、PM06 transport arms 与 N08 staging/apply 边界仍不足以安全派发实现；
   不得把单个基础叶子或历史 Reviewer 结论升级为整条能力完成。
-- 最近文档观察显示历史文件、Reviewer 报告和原始用户表达已有数据，但入口、唯一索引职责和部分相对链接
-  仍需本轮收敛。具体 PM/Worker/Function 文件不属于本轮审核范围。上述观察不是 live 状态替代品，开始
-  后续工作前必须 fresh 验证。
+- 最近文档整理已收口入口、索引、返回链、Role 文档 ownership 与启动提醒，交付见 PR #635。具体
+  PM/Worker/Function 文件不属于本轮审核范围。上述观察不是 live 状态替代品，开始后续工作前必须 fresh 验证。
 
 ## 状态维护规则
 

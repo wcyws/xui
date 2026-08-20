@@ -26,6 +26,9 @@
   残留时按索引精确读取，不得让旧文档中的“当前”覆盖 fresh 事实。
 - current 文档按相关性持续去重、压缩和归档；不得丢失用户裁决、产品合同、架构边界、接口、阻塞、
   验证证据或可恢复交接。
+- current 摘要可以压缩，但用户原始表达必须在对话/历史层无损保留并可通过索引定位，不得用摘要替换
+  或删除原文。
+- 项目文档统一放在 `docs/`；仓库根目录只保留代码、工具、配置和非文档资源。
 - `docs/source/planning_v2.0/` 只保存原始规划与细节证据，不定义 current Role、PM ownership、启动、
   Git、合并或并发规范；与 current canonical 冲突时，以本文件、`PRODUCT.md`、Role 路由和 fresh 状态为准。
 - 任一 Role 发现文档缺失、冲突、歧义或与 fresh 代码/Git/GitHub/Role 不一致时，不得补造产品含义；
@@ -39,6 +42,10 @@
   不亲自实现、终验、返修或合并产品代码。
 - PM 管理并验收自己的 Worker；Reviewer 只用于真实的跨 PM、架构、ownership、Reference 或阶段收敛
   问题。subagent 只能辅助父 Session 的既有范围，不能冒充正式 Role 或改变 ownership。
+- Supervisor、Reviewer、PM、Worker 都必须阶段性整理各自权属文档、路由内容、索引和历史交接；
+  Supervisor 对全局一致性负首要责任，但不得包办其他 Role 的领域整理。
+- Supervisor 创建 Reviewer/PM、PM 创建 Worker 时，必须在启动提示中明确提醒文档责任；具体清单以
+  `DELIVERY.md` 的正式 Codex Role 规则为准。
 - 用户只与 Supervisor 对话。正式 Role 必须是独立、可见、可恢复的 Session，并使用当前 Linux 用户自己
   的环境、凭据和 token；具体模型、并发和活动状态以 current Role 路由及 fresh 状态为准。
 
