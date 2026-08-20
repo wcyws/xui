@@ -35,7 +35,8 @@
 ## 输入与交付
 
 **主要输入：**
-- Foundation：无后端前置，使用 mock API 建立 SPA shell、路由和 API client 约定。
+- Foundation（历史阶段）：无后端前置，以隔离 mock fixture 建立 SPA shell、路由和 API client 约定；
+  production path 已移除 mock fallback。
 - 里程碑 A：PM00 HTTP conventions、PM02 Node API、PM17 Draft API、PM06 validation DTO、PM09 Dashboard DTO。
 - 里程碑 B：PM04 Client API、PM15 Template/Export API。
 - 里程碑 C：PM07 Deployment、PM10 Traffic、PM12 Certificate、PM13 System、PM14 Recovery API。
@@ -64,7 +65,7 @@
 ## 协作关系
 
 **实现依赖：**
-- Foundation：无；使用 mock 数据。
+- Foundation（历史阶段）：无；mock 仅限显式 dev/test/demo fixture，不进入 production provider。
 - 里程碑 A：PM00、PM02、PM17、PM06、PM09。
 - 里程碑 B：PM04、PM15。
 - 里程碑 C：PM07、PM10、PM12、PM13、PM14。
@@ -84,7 +85,8 @@
 
 ## 建议起步
 
-0. `WEB-SCAFFOLD` — 建立 React/TypeScript/Vite、路由、API client 边界和 mock 数据；这是最小内聚工程任务，不占用 Function ID。
+0. `WEB-SCAFFOLD` — 历史完成：建立 React/TypeScript/Vite、路由、API client 边界和隔离 fixture；
+   production provider 不使用 mock。本项不占用 Function ID。
 1. `C29-F01` — `DashboardPage()`
 2. `C29-F02` — `NodesPage()`
 3. `C29-F04` — `NodeXrayEditor(nodeID)`
@@ -101,9 +103,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 Web Foundation、`WEB-PROD-HONESTY` 与 `C29-F01` bounded Dashboard REST consumer 已实现；PM fixed-head acceptance GREEN
-- 当前任务：tracking #5 / implementation #629；baseline `origin/main=e56b93445e7c5dfc731a66c8a2e035a177a94da1`；branch `codex/pm16-dashboard-rest-consumer-629`
-- Active Worker：无；唯一正式 Worker task/session `01a01e8b-ba84-79f1-9ecb-32b1de99879b`（`gpt-5.6-luna / max`，root/full access，worktree `/root/.codex/worktrees/56d6/xui`）已完成 terminal handoff；accepted code head `5c7eba2c1dedc3539575f35fd451606ab6ad764f`，待 PR lifecycle 收口后归档回收
+- 状态：Wave 1 Web Foundation、`WEB-PROD-HONESTY` 与 Dashboard production REST consumer 已实现；PR #630
+  已合入。PR #632 又完成 concrete HTTP lifecycle，但真实 command 与 embedded SPA composition 尚未完成。
+- 当前任务：无。下一次恢复只消费已冻结的真实 API 或与 PM00对齐 compile-time embedded SPA build/provider
+  boundary；不得恢复 production mock。
+- Active Worker：无；#629/#630 对应 Worker/PR lifecycle 已结束，旧 task/branch/head 只作历史证据。
 - 已完成能力：
   - React 18 + TypeScript + Vite 工程壳（`web/`）
   - SPA 路由（Dashboard / Nodes / Xray / Deployments / NotFound + 其余 Wave 3–5 预留空路由）
@@ -116,7 +120,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - #629 Dashboard REST consumer fixed-head GREEN：wire `snake_case` 精确映射为 exact browser DTO，严格验证 `request_id`、state、RFC3339 timestamps、可信 source kind 与 503 `UNAVAILABLE` envelope；Dashboard 删除旧 counts/recent tasks UI，Nodes、Deployments、Xray 无新增 REST 请求；PM fresh `npm ci`/typecheck/build（59 modules）、12-path allowlist、source assertions、diff-check 与受控真实浏览器三态/其他页面边界全部 PASS
 - C29-F10 bounded slice 验证（PM16 独立复现）：冻结 contract/allowlist hash、source parent、3-path diff 与 `git diff --check` ✓；fresh `npm ci`、`npm run typecheck`、`npm run build`（57 modules）✓；扩展 forbidden-literal `rg` 按预期 exit 1；采用 Zcode fixed-head normal + loading/error/empty/order browser oracle，未因重做而重做
 - WEB-PROD-HONESTY PM16 fixed-head 验证：13-path allowlist、`git diff --check`、fresh `npm ci`、`npm run typecheck`、`npm run build`（58 modules）、no-mock/no-I/O source assertions全部 PASS；Playwright real-browser snapshot 对 Dashboard、Nodes、Deployments、Xray 均只见 `API unavailable` / `Network/unreachable`，零 fixture/mock label
-- 阻塞/待协作：Dashboard summary contract 已由 PM09/PM00 提供并由 #629 消费；concrete HTTP lifecycle/provider、节点卡、总体流量、最近任务及其他操作 routes 仍不在本切片范围
+- 阻塞/待协作：Dashboard summary contract 已由 PM09/PM00提供并由 #630消费；concrete HTTP lifecycle 已由
+  #632落地。生产 SPA 已裁决为编译时嵌入 executable，但 PM16 build output 与 PM00 Go embed/provider 的
+  精确合同仍待 PM00冻结；节点卡、总体流量、最近任务及其他操作 routes 仍等待各自真实 API。
 - 技术债（已登记）：
   - 非 Dashboard routes 仍由 `unavailableApiClient` 显式返回 unavailable，待各自真实合同
   - 最小样式，无设计系统

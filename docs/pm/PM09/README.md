@@ -109,11 +109,15 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Issue #621 provider boundary 已冻结；Issue #625 的 `C28-F01/C02-F58` dashboard read-side contract 已由 PR #626 落地，PR #626 合入时关闭 Issue #625
-- 当前任务：无新的 Active Worker；下一步由 PM00/PM16 按下方 canonical contract 接手
+- 状态：Issue #621 provider boundary 已冻结；PR #626、#628、#630、#632 已分别完成 Dashboard read-side、
+  shared route、production REST consumer 与 concrete HTTP lifecycle。当前无 Active PM09 Worker。
+- 当前任务：无。polling/provider 仍未实现，但它是 optional capability，不阻塞 runnable Controller；下一步
+  先由 PM00冻结并实现 command/config startup chain，PM09只在真实 provider leaf 合同完整时恢复。
 - Last/delivered Worker：Session `01a01e56-d230-7f11-a009-2a7b92c551ac`，`gpt-5.6-luna/max`，`root`，worktree `/root/.codex/worktrees/8c47/xui`，starting head `a405f9d198e18a3ab5eb1cc358db8394fa7e5eb4`
-- 已完成能力：PR #626 提供 PM09 dashboard summary service DTO、`SummaryReader` seam 与 HTTP handler contract；没有 production provider、route registration 或 HTTP lifecycle
-- 阻塞/待协作：PM00 后续 wiring shared router/composition；PM16 后续实现 real REST client；当前 concrete HTTP lifecycle 仍不存在
+- 已完成能力：PR #626 提供 PM09 dashboard summary service DTO、`SummaryReader` seam 与 HTTP handler；
+  PR #628 完成 route/composition，PR #630 完成 PM16 real REST consumer，PR #632 完成 concrete HTTP lifecycle。
+- 阻塞/待协作：真实 PM09 provider、`NodeSnapshot`、snapshot parser/store 仍不存在；缺失状态继续通过既有
+  `503 UNAVAILABLE` 诚实呈现，不得用 mock/no-op/fake 填补。
 
 ### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
 
@@ -146,7 +150,8 @@ httpapi/dashboard.NewSummaryHandler(reader)
 
 - PM00 must inject the `SummaryReader` into shared `Services` and register `GET /api/v1/dashboard/summary` in `BuildRouter`; PM00 retains HTTPServer lifecycle, composition, cancel/wait, and resource ownership.
 - PM16 calls `GET /api/v1/dashboard/summary` and parses the existing common envelope. A 200 `data` payload is readiness-only and must not be decoded as the existing mock count DTO. A 503 with `error.code=UNAVAILABLE` renders visible `unavailable`; PM16 adds no fallback and invents no polling or retry.
-- The handler is not registered, and no concrete `HTTPServer`/`cmd`/lifecycle wiring exists yet; therefore this endpoint is not user reachable until PM00 completes the handoff.
+- 该历史合同随后已由 PR #628 注册 route、PR #630 接入 production Web consumer、PR #632 接入 concrete
+  HTTP lifecycle；仍需真实 `cmd/xpanel-controller` 才形成用户可运行进程。
 
 ### C22-F01 polling/provider availability contract — Issue #621
 
@@ -193,9 +198,10 @@ httpapi/dashboard.NewSummaryHandler(reader)
 **明确不属于 PM09 provider ownership**
 
 - PM00 composition root，以及 HTTP lifecycle、cancel、wait、resource close。
-- PM16 mock removal 与 UI implementation。
+- PM16 production REST consumer 与 UI；mock removal 已完成。
 - PM03 SSH。
-- C00-F05/C00-F06 属于 PM00 lifecycle 边界，当前仍未实现：现有 `HTTPServer.Start(ctx, handler)` 没有 external cancel/wait handle，因此二者不能在当前 seam 上落地；PM09 不能越权扩展 Controller lifecycle state machine。
+- C00-F05/C00-F06 与 concrete HTTP lifecycle 属于 PM00；PR #632 已让 concrete server 自有 cancel/shutdown/
+  wait，但真实 command/config 仍未完成。PM09 不能越权扩展 Controller lifecycle state machine。
 
 **本合同不实现或冻结**
 
@@ -212,6 +218,8 @@ httpapi/dashboard.NewSummaryHandler(reader)
 #### Current baseline facts
 
 - 当前相关 baseline 只有 PM00 consumer seam（`NodePollingScheduler.ScheduleNodePolling(context.Context) error`）和通用错误映射（`CodeUnavailable` → HTTP 503 / `UNAVAILABLE`）。PM00 #619、PR #620 及 merge `36f172102f5708af395dfb2aa67b6e25a46fba82`（`36f1721`）是 canonical。
-- 当前不存在 PM09 provider、`NodeSnapshot` type、snapshot store/parser 或 PM09 dashboard backend/route。
-- Web 仍是独立 mock shell；现有 mock data/client 不是 PM09 readiness 或 production telemetry 的证据。
+- 当前不存在 PM09 provider、`NodeSnapshot` type 或 snapshot store/parser；Dashboard backend/route 与
+  production REST consumer 已存在，provider 缺失时诚实返回/显示 unavailable。
+- Web production path 已移除 mock fallback；显式 dev/test fixture 不是 PM09 readiness 或 production
+  telemetry 的证据。
 - Issue #621 是本合同唯一 tracking；本节不借用或展开历史索引。

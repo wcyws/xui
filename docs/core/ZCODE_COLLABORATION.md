@@ -31,9 +31,11 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
   应自行理解并在本轮承担 Zcode 接口管理职责。不得要求用户在启动提示词中预先授权，不得要求固定
   口令或特定句式。
 - 该职责范围只由用户当轮自然语言需求决定，不因历史任务自动继承到下一次新 Supervisor 对话。
-- 承担 Zcode 接口管理时，Supervisor 只做选题、冻结、冲突排除、正式 Codex Role 派遣、高层状态和
-  Git 生命周期协调；不亲自承担 fixed-head 终验、技术返修裁决、实现或合并，也不进入 Zcode 的
-  Builder/Checker 执行角色。
+- 承担 Zcode 接口管理时，Supervisor 按领域 ownership 与冲突指派 owning/integrating PM 管理每个
+  Zcode branch/package。Zcode 对该 PM 是能承担大量 token 工作的特殊“大 Worker”：PM 负责 harvest、
+  冻结、branch/PR、返回验收、预算内返修/终止接管与权属文档；Supervisor 只管理 PM、跨链冲突、固定
+  prompt 和高层生命周期短证据，不亲自承担 fixed-head 终验、技术返修、实现或合并，也不进入 Zcode
+  Builder/Checker 细节。
 - Supervisor 始终持续推进 Codex 主线。Zcode 未启动、失败、停在外部验收接口或永不返回，都不能成为
   Codex 的等待条件。
 
@@ -42,7 +44,8 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
 ```text
 用户
   ├─ 自然语言要求当前 Supervisor 安排/检查/验收 Zcode
-  │    └─ Supervisor：harvest → freeze → conflict check → external handoff → lifecycle closeout
+  │    └─ Supervisor：选择 owning/integrating PM → 核对跨链冲突 → 接收短证据
+  │         └─ PM：harvest → freeze → 管理 Zcode branch/PR → 验收/返修 → lifecycle closeout
   └─ 在新的 Zcode 对话粘贴固定提示词
        └─ 当前 Zcode 对话：统筹本轮任务
             ├─ fresh Task Builder（每任务一个）
@@ -68,13 +71,21 @@ Builder/Checker 子 agent；每个子 agent 只处理一个任务或一个检查
 
 ### Supervisor
 
-- 从当前 canonical 产品事实中选择大量简单、真实、低风险、可机械验收的任务；
-- 在发布前冻结任务合同和合理任务规模，并排除与 active Codex 的 Function、路径、合同和 Git 生命周期冲突；
-- 维护 `zcode-ready` 库存，但队列为空时接受为空，不制造 busywork；
-- 对进入外部验收接口的任务安排后续处理，不把技术工作留在 Supervisor 本身；具体外部职责分派不属于
-  Zcode 执行合同；
+- 按产品领域、active Codex 路径/合同和 Git 生命周期选择 owning/integrating PM；
+- 核对 PM 间 conflict keys、总并发、Codex 优先和 Zcode 固定 prompt，不直接维护实现级队列细节；
+- 从 PM 短证据得知 `zcode-ready`/外部验收接口与生命周期；队列为空时接受为空，不制造 busywork；
 - Supervisor 只接收短证据包，核对 Role/GitHub 生命周期和高层状态是否闭合，不逐行评审、不越过 PM
   管理 Worker，也不亲自合并。Zcode 永远只是辅助执行者。
+
+### Owning/integrating PM
+
+- 从自己领域的 canonical 产品事实中 harvest 简单、真实、低风险、可机械验收的任务，冻结合理规模与
+  contract，并排除 owned paths、直接依赖、shared contract 与 active Codex/Zcode 冲突；
+- 把 Zcode 当特殊的大 Worker管理：负责 frozen Issue、branch/worktree/PR、返回证据、fixed-head 最小
+  独立验收、预算内返修、终止接管和权属文档整理；
+- 只向 Supervisor 返回 Function/路径/conflict keys、Issue/branch/PR/exact head、核心验证、阻塞、预算
+  和生命周期短证据，不转贴 Builder/Checker 长上下文；
+- 仍遵守 PM 管 Worker边界。需要 Codex 技术返修时才创建正式 Worker；验收通过不创建 Worker。
 
 ### Zcode Run Coordinator
 
@@ -98,6 +109,22 @@ Builder/Checker 子 agent；每个子 agent 只处理一个任务或一个检查
   deterministic evidence 和工作树；不读取 Spec Checker 结论；
 - `Standard Checker`：只用于完全确定性的 M 或静态 E，可合并两个机械检查轴；
 - Checker 不修改代码。任何 finding 都必须交给新的 repair Builder；新 head 重新完成所需全部检查。
+
+## 效率约束（不改变质量与职责边界）
+
+- Zcode-ready 只从已经清楚的 canonical 合同和真实代码中提取；冻结方只补任务身份、base/head、路径、
+  冲突、最小 oracle/negative control 和交接字段，不为填满 package 另做架构设计、实现实验、重复 Reviewer
+  或大段治理文档。若仍需这些工作才能冻结，该任务尚未 ready，应留在 Codex 产品链。
+- 冻结与外部收口必须明显轻于从零实现。若准备成本已经接近预计实现成本，或需要多轮修改冻结合同，
+  停止发布给 Zcode，改由 owning PM 按普通产品任务处理；不得为了维持队列制造额外工作。
+- Zcode 已按 frozen tier 提供 fixed-head Checker 证据后，owning/integrating PM 只做最小独立验收：核对
+  exact head、合同/路径、关键调用链，并 fresh 运行足以证明当前功能的核心命令。已有证据与实现无疑点时，
+  不重复完整 Checker、browser harness 或同义测试；发现具体疑点时才定向补验。
+- 普通单 PM 返回不增加 Reviewer；只有既有跨 PM、架构、ownership、阶段收敛条件真实出现时才创建。
+  fixed head 验收通过时不创建 Worker；只有需要技术返修或终止接管时才按既有规则创建。
+- 协作效果按“冻结开始到合入/accepted 的端到端时间、总 token/返工、返修率和真实合入产出”评估，
+  不按 frozen package 长度、检查次数、Role 数量或队列占用评估。该效率约束不得削弱现有永久禁区、
+  negative control、返修预算、终止接管、Codex 优先和产品完成标准。
 
 ## 工作类型
 
@@ -229,14 +256,16 @@ finding 仍在 frozen contract 内、风险未升级、未出现重复 root find
 启动一轮 Zcode 时：
 
 1. 在当前 Supervisor 对话自然说“安排/继续 Zcode”；不需要授权口令或固定句式。
-2. Supervisor 负责选题、冻结合理规模的 Issue，并排除与 Codex 的冲突。
+2. Supervisor 指派 owning/integrating PM；PM 负责选题、冻结合理规模的 Issue、管理 Zcode branch/PR，
+   并排除与 Codex 的冲突。Supervisor 只接收短证据。
 3. 用户新建一个 Zcode 对话，原样粘贴下方固定提示词。用户不逐任务
    转贴 Issue，也不为 Coordinator/Builder/Checker 另建对话。
 4. 固定提示词在这个新 Zcode 对话中只粘贴一次。每个任务交到 `codex-review` 后，Zcode 不等待
    Supervisor、Codex 或其他外部工具，而是重新查询 live 队列，继续按 `zcode-claimed`、`zcode-review`、
    `zcode-ready` 顺序处理下一项。队列为空、遇到 stop condition 或只能等待外部流程时，本轮才结束。
 5. 当 Zcode 本轮停止领取任务后，回到当前 Supervisor 对话自然说“检查/验收 Zcode”即可，不需要复制
-   Zcode 的对话输出。Supervisor 从 live Git/GitHub 发现结果并安排外部处理；若原 Supervisor
+   Zcode 的对话输出。Supervisor 指派或恢复 owning/integrating PM 从 live Git/GitHub 处理结果，并只收
+   PM 短证据；若原 Supervisor
    对话已经结束，可在新的 Supervisor 对话提出同样要求。以后开始新一轮 Zcode 时，新建 Zcode 对话并
    再次粘贴当时 canonical 文档中的最新固定提示词，不无限复用旧对话或旧协议快照。
 

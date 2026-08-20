@@ -21,6 +21,24 @@ Browser
 - Controller 离线后，Node 继续维护 Xray、Active Slot、流量、配额、到期、证书续签和恢复。
 - 不引入 Redis、消息队列、PostgreSQL、微服务或分布式一致性系统。
 
+### Controller process 与 runtime delivery
+
+- `cmd/xpanel-controller` 是唯一用户可运行的 Controller composition root。它必须消费 canonical config，
+  打开/迁移 DB，构造既有真实 services/router，提供真实 HTTP/HTTPS listener，并按 context 完成 bounded
+  shutdown；不得使用 fake/no-op provider制造启动完成。
+- HTTP/HTTPS 是两个独立 transport，至少启用一个；默认 HTTP 端口 `80` 开、HTTPS 端口 `443` 关。具体 bind
+  address、配置字段/文件/env wire 尚未冻结时不得自行猜测。
+- polling/telemetry 是 optional capability，不是 HTTP/API/SPA startup hard dependency。缺失或失败只改变
+  read-side availability，并保留真实诊断；不得阻止主 listener，也不得伪造 ready。
+- `SecretCodec` key 由 startup/config 边界从持久化文件和/或环境变量取得；同一 key 必须可跨容器 rebuild
+  复用，缺失/无效时 fail closed，不得换钥匙。输入名称、优先级、编码、长度与校验待 PM00 canonical
+  contract，codec/repository 不自行加载配置。
+- production SPA build artifacts 通过 compile-time embedding 进入 Go executable；PM16 拥有 Web build，
+  PM00 拥有 Controller embed/provider/composition，精确 build-provider seam 待合同冻结。运行时不读取外置
+  `web/dist`。
+- HTTPS certificate/key 是显式 production input；来源尚未裁决，禁止 fake/self-signed 自动兜底。PM12 的
+  Node certificate autonomy 不自动成为 Controller HTTPS certificate provider。
+
 ## 代码组织原则
 
 ### 1. 共享内核保持很小

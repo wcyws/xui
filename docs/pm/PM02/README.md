@@ -101,6 +101,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- SecretCodec portable-key handoff（2026-08-20）：用户要求同一加密密钥可通过持久化文件和/或环境变量
+  跨容器 rebuild 迁移，缺失或无效不得静默生成/替换。PM00拥有 runnable config/startup 输入合同；PM02
+  只核对该合同与现有 `SecretCodec` constructor/既有密文兼容，不自行发明 file/env 名称、优先级、编码、
+  长度或校验，也不把 key loading 扩张进 repository/service。
+
 - C01-F08 post-merge closeout（2026-08-20，当前）：唯一 [PR #618](https://github.com/wcyws/xui/pull/618)
   accepted head `9b7eec5ff4cd7f710023115eeea72e7d964f8a85` 已由 owning/integrating PM02 以 merge commit
   `0e16ef7bf2e35353b36c3df55fdb554b3d5ca8a0` 合入 `main`，Function Issue

@@ -11,6 +11,18 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 - Controller 主动连接 Node；Node 不主动回连，不提供公网 HTTP 管理 API。
 - Controller 离线后，Node 必须继续运行 Xray，并独立完成流量、配额、到期、证书续签、重启恢复和 Active Slot 保持。
 
+## Controller 运行与交付裁决
+
+- HTTP 与 HTTPS 独立启用：允许只启用一个或同时启用，但至少启用一个；默认 HTTP `80` 开、HTTPS
+  `443` 关。
+- Controller HTTP/API/SPA 可在 polling/telemetry 缺失、初始化失败或尚未实现时启动；相关状态必须真实
+  显示 unavailable/not-ready，不得使用 mock/no-op/fake 数据冒充可用。
+- `SecretCodec` 密钥必须可通过持久化文件和/或环境变量跨容器 rebuild 复用；缺失或无效必须失败，不得
+  静默生成或替换。具体名称、优先级、编码、长度和校验仍待 canonical contract。
+- 生产 SPA 编译时嵌入 Controller executable，运行时不依赖单独部署的 `web/dist`。
+- Controller HTTPS 证书/私钥来源尚未裁决；不得生成或信任 fake certificate。该输入合同与 Node 的
+  ACME/证书自治是不同边界，未获明确合同前不得自行绑定。
+
 ## P0 功能
 
 1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate、Slot；Traffic Policy/Binding 是独立状态，不属于 Draft。

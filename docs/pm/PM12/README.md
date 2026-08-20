@@ -109,5 +109,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 状态：未启动
 - 当前任务：无
 - 已完成能力：无
-- 阻塞/待协作：无
+- 阻塞/待协作：Controller HTTPS 证书/私钥输入来源尚未由用户裁决。PM00拥有 Controller startup/config
+  contract；PM12未来的域名/ACME/Node证书自治不得被默认当作 Controller HTTPS 证书来源，也不得生成或
+  信任 fake certificate。只有显式跨 PM 合同冻结后才对齐。
 - 建议第一项：`C01-F50`
