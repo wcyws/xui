@@ -101,22 +101,24 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 Web Foundation 进行中（首个 Worker `WEB-SCAFFOLD` 完成，等待合并）
-- 当前任务：`WEB-SCAFFOLD` 已完成 review + PM16 独立验证，PR 待合并后暂停至 Wave 3
-- Active Worker：`WEB-SCAFFOLD`（Worker issue #9，分支 `pm16/web-scaffold-shell`，PR 见 #5 评论）
+- 状态：Wave 1 Web Foundation 已完成；C29-F10 的只读部署任务历史 bounded slice 已合入，完整 C29-F10 仍未完成
+- 当前任务：无；Issue #613 / PR #615 已由 PM16 在 fixed head `14e08cddd63077d4c623a8dd5e7e675bfbb477cb` 验收并以 merge commit `f6787d040cfa9fc0c145f19870d7f65bb7bae4db` 合入 `main`
+- Active Worker：无；本次是 Zcode 已返回切片的 PM 收尾，验收 GREEN，未创建返修 Worker
 - 已完成能力：
   - React 18 + TypeScript + Vite 工程壳（`web/`）
-  - SPA 路由（Dashboard / Nodes / Xray / NotFound + Wave 3–5 预留空路由）
+  - SPA 路由（Dashboard / Nodes / Xray / Deployments / NotFound + 其余 Wave 3–5 预留空路由）
   - `web/src/api`：可替换 `ApiClient` 边界 + DTO 类型 + 结构化错误（`Result<T>`/`ApiError`）+ mock 默认 provider（真实 REST seam 就位）
   - mock DTO / mock 数据 / 可观察 Task 阶段与日志
   - 基础展示组件：Task 阶段、错误、日志
   - Dashboard / Nodes / Xray 最小页面骨架，消费 mock 数据
-- 验证证据（PM16 独立复现）：`npm install` ✓、`npm run build`（`tsc -b && vite build`，strict）✓、`npm run typecheck` ✓、`npm run dev` 启动并返回 SPA（`GET /`、`/nodes` 均 200，`<title>XUI</title>`）✓；Worker 另用 headless Chromium 渲染检查 6/6 路由渲染 mock 数据
+  - `/deployments` 只读展示 `ApiClient.listTasks()` 返回的 task history，覆盖 loading/error/empty/non-empty provider order，并复用 `TaskCard`、phase/progress 与 logs；没有 mutation/action control
+- C29-F10 bounded slice 验证（PM16 独立复现）：冻结 contract/allowlist hash、source parent、3-path diff 与 `git diff --check` ✓；fresh `npm ci`、`npm run typecheck`、`npm run build`（57 modules）✓；扩展 forbidden-literal `rg` 按预期 exit 1；采用 Zcode fixed-head normal + loading/error/empty/order browser oracle，未因重做而重做
 - 阻塞/待协作：无
 - 技术债（已登记）：
   - 仅 mock 数据层；真实 REST 接入延后（替换 `<ApiProvider client>` 即可）
   - 最小样式，无设计系统
-  - `npm audit`：3 moderate + 1 high（esbuild 经 vite、react-router 6）；修复需 major bump 到 React 19 / Vite 8 / RR7，违反本轮 pin，故保留
+  - `npm audit`：fresh `npm ci` 当前报告 3 moderate + 2 high；依赖升级不在本次 bounded slice，故保留
   - `mockApiClient` `runScript` 计时器在最后一个观察者退订后最多残留 ≤1 tick（有 `runningScripts` 守卫，无调用泄漏；非阻塞 Minor）
-- 下一项建议：合并 `WEB-SCAFFOLD` PR 后暂停，等 Wave 3 再启动里程碑 A 的 C29-F01/F02/F04（Dashboard/Nodes/NodeXrayEditor）Worker
-- 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成
+- 剩余边界：C29-F10 的 revisions、diff、compile、push、rollback 仍须等待真实 API/合同后由 PM16 实现；不得把本次 bounded slice 计为完整 C29-F10
+- 下一项建议：由 Supervisor 依据 live 依赖重新选择 PM16 的下一个 bounded slice；本 PM 不自行启动新 Worker
+- 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成；里程碑 C 的 C29-F10 仅完成只读 task-history 子集
