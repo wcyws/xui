@@ -2,13 +2,29 @@
 
 Reference 用来回答具体产品或实现问题，不是第二套需求，也不是每个 PM 的必备阅读材料。
 
+## 入链与返回路径
+
+Reference 的默认入链是 [`../routes/REVIEWER.md`](../routes/REVIEWER.md)；PM 先从
+[`../routes/PM_INDEX.md`](../routes/PM_INDEX.md) 进入自己的工作包，再依据本文件的功能映射提出具体研究问题。
+项目总入口 [`../README.md`](../README.md) 不要求默认加载 Reference。
+
+完成定向研究后，返回 [`../catalog/reference_manifest.yaml`](../catalog/reference_manifest.yaml) 核对实际
+checkout/commit，并把采用或不采用的结论落到 owning PM 文档或对应 current contract；历史 Reviewer 结论
+按 [`../archive/README.md`](../archive/README.md) 精确追溯。Reference 观察不能直接覆盖用户最新裁决、
+current catalog、fresh 代码或 Git/GitHub 事实。
+
+如果问题来自原始 v2.0 函数合同或调用图，先回到
+[`../source/README.md`](../source/README.md) 按 Function ID 查询原始事实，再用本文件选择外部项目；
+原始规划与外部 Reference 都是证据来源，不是 current 执行状态。
+
 ## 源码位置
 
 ```text
 reference_projects/<owner>__<repository>/
 ```
 
-外部源码不提交到 XUI Git。共享 checkout 的实际版本记录在 `docs/catalog/reference_manifest.yaml`。
+外部源码不提交到 XUI Git。共享 checkout 的实际版本记录在
+[`../catalog/reference_manifest.yaml`](../catalog/reference_manifest.yaml)。
 
 ## 谁负责什么
 

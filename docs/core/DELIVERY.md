@@ -11,11 +11,20 @@ Supervisor（长期、轻量、面向用户）
        └─ Worker（一个函数或最小内聚任务的短会话）
 ```
 
-Reviewer 不是审批流水线。文档负责传递边界和上下文，模型依据实际代码状态做判断。
+本文件是 Role、Session、责任、并发和交付矩阵的唯一 canonical。启动顺序只在
+[`docs/README.md`](../README.md#唯一启动链) 定义，routes 只补充各 Role 特有动作。
 
-所有 Role 启动先执行 [`docs/README.md`](../README.md) 的首读硬规则：读取 current 用户要求摘要、原始
-对话索引和历史索引，原文只按需展开。发现文档缺失、冲突、歧义或与 fresh 事实不一致时，禁止自行补造
-合同；沿 Worker → PM → Supervisor 或 Reviewer → Supervisor 上报，最终由 Supervisor 直接反馈用户。
+## 责任矩阵
+
+| Role | 创建/管理对象 | 负责 | 不负责 |
+|---|---|---|---|
+| Supervisor | 创建 Reviewer/PM，管理其 Session 生命周期 | 用户裁决、产品方向、高层状态、跨 PM 冲突、阶段性 Reviewer、全局生命周期核对 | 创建或管理 Worker、实现、代码终验、返修、普通 PR 合并 |
+| Reviewer | 无下级 Role | 默认只读的阶段性全局分析；显式文档集成任务才修改允许的 canonical 文档 | 普通 PR 审批、PM 日常进度、Worker 管理、领域实现 |
+| PM | 创建并管理自己的 Worker | 领域拆解、Worker 启动/指导/返修/验收、本领域集成、普通产品 PR 合并与收口、PM README/tracking | 其他 PM 状态、把 Worker 管理上交 Supervisor |
+| Worker | 无正式下级 Role | 自己的最小任务、实现、最小验证、任务文件和证据 | PM README/tracking、ownership、其他 PM 或全局 canonical 状态 |
+
+用户只与 Supervisor 对话。普通工具、权限、环境、拆分和实现选择由对应 Role 在职责内解决；只有会改变
+产品方向或扩大授权范围的 blocker 沿 Worker → PM → Supervisor 或 Reviewer → Supervisor 上报。
 
 ## Role 模型与 Session 生命周期
 
@@ -27,27 +36,14 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 | Worker | `gpt-5.6-luna` | `max` | 所属 PM |
 
 - 本表仅适用于 XUI；后续模型升级必须由用户明确通知。
-- 本表与本节只适用于 Codex 正式 Role。Zcode 是独立、非阻塞的并行交付线，不使用本表的模型/Session/
-  Role 体系；它没有内部 Supervisor、PM 或正式 Reviewer，专属边界只见 `ZCODE_COLLABORATION.md`。
-  Zcode 的 P 类任务可形成目标为 `main` 的产品 PR。用户在当前 Supervisor 对话自然提出 Zcode 工作时，
-  Supervisor 为普通单 PM 任务指定 owning/integrating PM，由该 PM 完成 Codex 侧验收、必要返修和合并；
-  合同有效、预算未耗尽、风险未升级、未出现重复 root finding 且没有终止接管标记的 finding 可以退回
-  原 Zcode Issue/PR/branch。预算耗尽、合同失效、风险升级、重复 root finding 或已有终止接管标记
-  时，PM 创建 fresh Worker，从原 exact head 在隔离 worktree 接管同一 branch/PR，此后不再计入 Zcode
-  返修轮数。只有跨 PM、架构、ownership、阶段收敛或确需独立全局判断时，Supervisor 才创建 fresh Reviewer。
-  Supervisor 只协调 Role、冲突、状态和生命周期，不亲自做终验、返修实现或合并。日常新 Supervisor
-  对话默认只管 Codex，永不等待 live Zcode。
-  终止接管标记的封闭集合以 `ZCODE_COLLABORATION.md` 为准；外部接管必须有 committed exact head。
-  中断残留按 mirror 执行手册恢复；无法确认的未提交残留保持 blocked，不虚构接管包。
+- 本表与本节只适用于 Codex 正式 Role。仅当用户明确启用 Zcode 时，才读取并执行
+  [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)；本文件不复制其协议。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
 - Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
 - 新建正式 Session 时必须在创建界面选择“完全访问”，启动后由创建者核验真实用户、HOME、cwd/worktree、filesystem/sandbox 与 approval 状态；无法确认完全访问则不启动该 Role。
 - 所有 Role 在各自 Linux Docker/隔离开发容器内以 root 最高权限工作，同时保留各自 Codex HOME、配置、认证和 token。缺少编译器、运行时、系统包、CLI 或依赖时直接安装；功能需要时可自行删除包、调整系统设置或修复环境，无需用户批准，不得因普通环境或权限问题停滞。交接只需简短记录对可复现开发环境有影响的变更。
-- 用户只与 Supervisor 对话。Reviewer、PM、Worker 不得把工具批准、权限批准、任务批准或实现选择直接交给用户；普通问题自行处理，真正涉及产品方向或授权范围扩张的 blocker 只上报 Supervisor，由 Supervisor 判断是否需要询问用户。
-- 当前开发容器权限充足。下级拿不准的普通执行事项先交 Supervisor；凡 Supervisor 能依据项目规则、实际代码、测试证据或 Reference 判断的，由 Supervisor 直接批准。只有 Supervisor 也无法判断、现有文档与 Reference 均无依据，并且确实需要产品方向或授权扩张裁决时，才询问用户。
-- 2026-08-08 用户仅临时授权 Supervisor 接手两个卡在批准界面的 Reviewer 收尾。该例外不改变长期职责：Supervisor 仍以全局调度、Role 派遣、证据收口和生命周期管理为主，不常态化代替 Reviewer、PM 或 Worker，也不亲自执行合并。
 - PM Session 的生命周期由 Supervisor 控制。Supervisor 根据领域连续性、当前任务、上下文质量和持久证据决定 PM 的创建、保留、结束或重建；PM 负责自己唯一 Active Worker 的完整生命周期，Worker 粒度和结束规则不变。
 - Supervisor 自身出现明显上下文过载、历史噪声开始影响当前需求理解时，不得继续调度来“撑完”任务。先暂停新工作，把用户要求、真实 Git/GitHub、活动 Role、阻塞和下一步同步到持久文档，然后主动结束当前 Supervisor，由用户创建新的 Supervisor Session。
 
@@ -60,7 +56,7 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - 若 PM 未汇报且正式 PM Session 已停止或不可见，Supervisor 判定 PM 链失联，保全 branch/worktree/Issue 状态并恢复或替换 PM Session；恢复后的 PM 再处理 Worker。Supervisor 不因链失联而越级成为 Worker 控制者。
 - 以上是轻量文档规则：不增加脚本硬 gate、后台轮询、审计专项或逐次启动 Reviewer。Reviewer 仍只在全局边界或阶段收敛时临时创建，结论后退出。
 
-## 为什么收敛为 18 个 PM
+## PM 划分
 
 21 PM 方案把 16 个前端函数拆成了 4 个 PM，协调成本高于实现成本；同时出现 PM README 内容串位，说明拆分过细后文档维护反而更容易漂移。
 
@@ -72,32 +68,8 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - Telemetry 与 Traffic/Quota 分开，避免“观察状态”和“改变状态”混在一起；
 - UI 合并为一个 PM，但按 Wave 分里程碑执行，PM Agent 会话可重建，不需要长期保留隐藏上下文。
 
-当前最大范围为 43 个 Function ID / 127 Points，最小范围为 16 个 Function ID / 38 Points。
-
-## PM 列表
-
-| PM | 领域 | 函数 | 点数 | 建议波次 |
-|---|---|---:|---:|---|
-| PM00 | Controller Platform, Store Core & Task Runtime | 40 | 111 | Wave 1 |
-| PM01 | Node Platform Foundation | 24 | 68 | Wave 1 |
-| PM02 | Node Inventory, Credentials & Repositories | 41 | 113 | Wave 2 |
-| PM03 | SSH Transport & Node Bootstrap | 20 | 65 | Wave 2 |
-| PM04 | Clients, Node Bindings & Repositories | 29 | 77 | Wave 2 |
-| PM05 | Xray Domain & Protocol Model | 29 | 74 | Wave 1 |
-| PM06 | Xray Stream, Security & Compiler | 37 | 108 | Wave 2 |
-| PM07 | Controller Deployment & Slot Planning | 22 | 83 | Wave 3 |
-| PM08 | Node Xray, Slots & Deployment Apply | 34 | 110 | Wave 2 |
-| PM09 | Telemetry, Events & Dashboard Read Models | 42 | 113 | Wave 3 |
-| PM10 | Traffic, Quota & Node Autonomy | 43 | 127 | Wave 3 |
-| PM11 | Encrypted Relay & Repository | 23 | 63 | Wave 4 |
-| PM12 | Domain, Cloudflare & Certificate Autonomy | 39 | 109 | Wave 4 |
-| PM13 | System Operations | 30 | 90 | Wave 4 |
-| PM14 | DD/Reinstall & Backup/Restore | 16 | 93 | Wave 5 |
-| PM15 | Reuse, Static Export & Template Repository | 33 | 91 | Wave 4 |
-| PM16 | Web Application & Operations UI | 16 | 38 | Wave 1 建壳；Wave 3–5 页面 |
-| PM17 | Drafts, Revisions & Configuration Workspace | 23 | 65 | Wave 2 |
-
-详细路由见 `docs/routes/PM_INDEX.md`。
+当前最大范围为 43 个 Function ID / 127 Points，最小范围为 16 个 Function ID / 38 Points。唯一 PM 列表
+和领域路由见 [`docs/routes/PM_INDEX.md`](../routes/PM_INDEX.md)，本文件不复制。
 
 ## 实施顺序
 
@@ -110,6 +82,9 @@ Reviewer 不是审批流水线。文档负责传递边界和上下文，模型�
 - 每个 PM 仍只维护一个 Active Worker。不同 PM 的 Worker 可以并行，前提是不会修改同一文件或等待彼此尚未定义的契约。
 - Wave 1 推荐分批：PM00先建立最小共享 contracts；随后在依赖和路径隔离时从 PM01、PM05、PM16 中选择最多 2 个 PM 并行，不得同时激活 3 个 PM。
 - 并发用于加快能力交付，不得用并发数量替代端到端集成。
+
+以上是 current 并发 canonical。`source/planning_v2.0/` 中旧的 Role、PM、路径 ownership、合并和并发
+规则不执行。
 
 ### Repository Intake
 
@@ -244,25 +219,25 @@ Type/interface/DTO/command：
 
 GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 
-## Role 文档更新责任
+## 文档与完成责任
 
-- Supervisor：用户新增/纠正同轮把原始表达写入 `USER_DIALOGUE.md` 索引指向的数据文件，并增量更新
-  `USER_REQUIREMENTS.md`、`SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`；只维护产品方向、全局状态、PM
-  生命周期、并发、阻塞和分支生命周期，不下沉代替 PM/Reviewer 做实现或逐行评审。Supervisor 同时监督
-  Reviewer/PM 防漂移，并要求 PM 监督自己的 Worker 防漂移；文档问题必须直接反馈用户。
-- Reviewer：每个阶段性任务更新受影响的 core 架构/评审/状态文档和 GitHub architecture issue；不修改无关 PM 日常状态。结论、证据和遗留风险写清后退出。
-- PM：每完成或接收一个 Worker，更新自己的 README/PLAN/函数视图、PM tracking issue、Active Worker/branch/PR、已完成能力、阻塞、接口交接和技术债；不得修改其他 PM 的状态记录。
-- Worker：维护自己的 Worker note、Function Issue 和 PR 证据；不改全局架构、ownership 或其他 PM 文档。完成后向 PM 返回代码、验证、未完成项和风险。
-- Subagent：只向父 Session 返回结果，不拥有独立 Role 状态；由父 Role 决定如何写入正式记录。
+- Supervisor 更新用户裁决、Supervisor current 和高层状态。
+- Reviewer 默认只读；显式文档集成任务才更新允许的 canonical 文档并走独立分支/PR。
+- PM 更新自己的 README/PLAN、tracking issue、Active Worker/branch/PR、领域状态、交接和技术债。
+- Worker 只更新自己的任务文件、实现、Function Issue/PR 证据，不改 PM tracking 或全局状态。
+- Subagent 只向父 Session 返回结果，不拥有独立 Role 状态。
 
-任何“完成”声明都必须同时具备：实际代码或文档差异、GitHub Issue/PR 状态、可复现验证证据。Supervisor 不依据口头百分比判断进度。
+任何“完成”声明都必须有实际差异、GitHub 状态和可复现验证证据。普通产品 PR 由 integrating PM 合并并
+同步收口 Issue、PM current、Worker/PM Session、远端分支和 worktree；Supervisor 只核对高层生命周期，
+不执行合并或代码终验。
 
-## Supervisor 全局统管方式
+## Supervisor 高层核对
 
 1. 以 `core/STATUS.md`、Milestone 和 PM tracking issue 建立全局能力视图；
 2. 依据 owned paths、共享 contract 和调用边选择最多 2 个无冲突 PM，每个 PM 最多运行 1 个 Worker；
-3. 对照 PR diff、Function IDs 和验证证据确认真实完成度；
+3. 对照 PM 短证据、PR、Function IDs 和验证结果确认真实完成度，不做逐行终验；
 4. 检查 provider/consumer 交接是否已经被实际调用方消费，而不是只定义空接口；
 5. 出现 ownership、共享状态、Wave 或产品范围冲突时，新建阶段性 Reviewer Session；
-6. 每批任务启动前和 PR 结束后核对 Open PR、远端分支、worktree、本地分支与 Active Worker；合并分支同轮回收，脏 worktree 只登记阻塞、不强删；
+6. 每批任务启动前和 integrating PM 收口后核对 Open PR、远端分支、worktree、本地分支与正式 Role；
+   脏 worktree 只登记阻塞、不强删；
 7. 每个 Wave 结束验证可运行的端到端用户能力，不以函数数量或 PR 数量代替产品进度。

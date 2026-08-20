@@ -1,47 +1,64 @@
-# XUI 历史文档索引
+# XUI 历史与原始证据索引
 
-`docs/archive/` 只保存已完成、被替代、失效或过时的要求、状态、裁决和快照。它不是启动入口，任何 Role
-不得默认通读。只有追溯具体旧 task/commit/Issue/PR、解决 current 文档中的事实冲突、恢复残留或审计
-某次裁决时，才按本索引精确读取相关文件。
+`docs/archive/` 是非默认读取的历史与原始证据库，保存已完成、被替代、失效、短期不相关或需要保留原貌
+的要求、状态、裁决和快照。进入 archive 不等于内容全部失效；其中可能仍有有效产品事实或可复核证据，
+但不得直接当作 live 状态。只有追溯具体裁决、Function、commit、Issue/PR、Role 生命周期、恢复残留或解决
+事实冲突时，才按本索引精确读取，并以用户最新裁决和 fresh 代码/Git/GitHub/Role 事实校验。
 
-## 2026-08-20 历史分层基线
+本文件是文件级历史清单的唯一维护位置。`docs/user/USER_DIALOGUE.md` 只提供专题导航，不重复清单。
 
+## 2026-08-20 用户表达与历史分层
+
+- [`2026-08-20_USER_DIALOGUE_DOCUMENT_REORGANIZATION.md`](2026-08-20_USER_DIALOGUE_DOCUMENT_REORGANIZATION.md)：
+  本轮 AGENTS 全局准则摘要，以及“开始新工作之前”文档整理请求的逐字原文；核对本轮工作锁、最小实现
+  原则或文档整理范围时读取。
 - [`2026-08-20_USER_DIALOGUE_FULL_PRE_HISTORY_SPLIT.md`](2026-08-20_USER_DIALOGUE_FULL_PRE_HISTORY_SPLIT.md)：
-  分层前完整用户要求与对话；仅在追溯历史用户纠正、旧 Zcode 批次或验证当前要求是否遗漏时读取。
+  历史分层前完整用户要求与对话；追溯早期用户纠正、旧 Zcode 批次或核对 current 摘要遗漏时读取。
 - [`2026-08-20_SUPERVISOR_REMINDER_FULL_PRE_HISTORY_SPLIT.md`](2026-08-20_SUPERVISOR_REMINDER_FULL_PRE_HISTORY_SPLIT.md)：
-  分层前完整 Supervisor 摘要；仅在追溯旧 Supervisor task、handoff freeze、旧队列或旧产品快照时读取。
+  分层前完整 Supervisor 摘要；追溯旧 Supervisor task、handoff freeze、旧队列或旧产品快照时读取。
 - [`2026-08-20_STATUS_FULL_PRE_HISTORY_SPLIT.md`](2026-08-20_STATUS_FULL_PRE_HISTORY_SPLIT.md)：
-  分层前完整状态与交付时间线；仅在追溯旧 Function、PR/Issue、验证证据、Role 生命周期或历史 blocker 时读取。
+  分层前完整状态与交付时间线；追溯旧 Function、PR/Issue、验证证据、Role 生命周期或历史 blocker 时读取。
 - [`2026-08-20_SUPERVISOR_BEHAVIOR_CORRECTIONS.md`](2026-08-20_SUPERVISOR_BEHAVIOR_CORRECTIONS.md)：
-  关键词 `Supervisor轻量`、`原始对话索引`、`相关性归档`、`Zcode大Worker`；仅在核对这四项用户原始
-  措辞或 current 摘要是否偏移时读取。
+  关键词 `Supervisor轻量`、`原始对话索引`、`相关性归档`、`Zcode大Worker`；核对这些用户原始措辞时读取。
 - [`2026-08-20_USER_DIALOGUE_POST_HISTORY_SPLIT.md`](2026-08-20_USER_DIALOGUE_POST_HISTORY_SPLIT.md)：
-  关键词 `HTTP/HTTPS独立`、`SecretCodec密钥迁移`、`embedded SPA`、`证书未裁决`、`文档优先`、
-  `文档问题反馈用户`；仅在核对这些最新裁决的原始表达或 current 摘要是否遗漏时读取。
+  关键词 `HTTP/HTTPS独立`、`SecretCodec密钥迁移`、`embedded SPA`、`证书未裁决`、`文档优先`；核对
+  历史分层后的 Controller startup 裁决和文档要求时读取。
 
-## 旧阶段分析索引
+## `docs/core/REVIEW_*.md` 模式化索引
 
-以下文件仍在 `docs/core/` 保存，但不属于默认 current intake：
+这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
+Function/主题关键词筛选，再打开精确文件；例如查 `C01-F61` 只读取匹配该 Function 的报告，不通读同日
+或全部 Reviewer 文件。
+
+- `REVIEW_2026-08-07.md`：初始 Repository Intake、P0 架构与 ownership 基线。
+- `REVIEW_2026-08-08_WAVE2_*.md`：Wave 2 next-slice/stage 裁决；按 `N03-F01`、`N03-F05`、`N08-F02`
+  等 Function 关键词读取。
+- `REVIEW_2026-08-09_ROLE_SESSION_CONVERGENCE.md`：正式 Role/Session 与交付规则的历史收敛证据。
+- `REVIEW_2026-08-09_WAVE2_STAGE_*.md`：Wave 2 Function 合同、ownership、API/call-edge 裁决；按
+  `C00-F03`、`C01-F06/F57/F58`、`C02-F73/F74`、`C04-F01/F02/F04/F05/F09`、`N00-F01`、`N08-F01`
+  等精确关键词读取。
+- `REVIEW_2026-08-11_C*.md`：Controller startup、SSH transport/pool、NodeSnapshot dependency seams；按
+  `C00-F04/F05`、`C05-F01/F02`、`C22-F01` 读取。
+- `REVIEW_2026-08-11_PM02_*.md`：PM02 SQLite FK 与 credential HTTP 合同；按 `C01-F61` 或 `C02-F75` 读取。
+- `REVIEW_2026-08-13_C05_F02_POST_C01_F07.md`：C01-F07 后的 SSH trust/pool lifecycle 复核。
+- `REVIEW_2026-08-13_ZCODE_*.md`：历史 Zcode stacks 与 sidecar backlog；只审计对应旧方案或候选来源，
+  不作为 live 队列。
+- `REVIEW_2026-08-16_N02_F01_LISTEN_UNIX_SOCKET.md`：N02-F01 Unix socket listener 合同与边界。
+- `REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`：历史 Zcode 协作扩容方案与纠偏；不构成当前启动授权。
+
+覆盖性规则：新增任何 `docs/core/REVIEW_*.md` 时，必须在本节加入日期/主题模式或精确条目；读取时先按
+`REVIEW_<YYYY-MM-DD>_*<Function-or-topic>*` 搜索，再依据标题和检查范围确认命中，禁止按目录全量读取。
+可从仓库根目录使用 `rg --files docs/core | rg 'REVIEW_<日期>.*<Function或主题>'` 定位候选文件。
+
+## 其他旧阶段入口
 
 - [`../core/READINESS.md`](../core/READINESS.md)：早期 Reviewer 沙盘；仅追溯初始 readiness 裁决时读取。
-- [`../core/REVIEW_2026-08-07.md`](../core/REVIEW_2026-08-07.md)：Repository Intake 与 P0 裁决；仅追溯
-  初始代码/波次基线时读取。
-- [`../core/REVIEW_2026-08-13_ZCODE_STACKS.md`](../core/REVIEW_2026-08-13_ZCODE_STACKS.md)：历史 Zcode
-  repository stacks intake；仅核对对应旧 stack 时读取。
-- [`../core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md`](../core/REVIEW_2026-08-13_ZCODE_SIDECAR_BACKLOG.md)：
-  历史 sidecar backlog/Reserve；仅追溯旧候选来源，不作为 live 队列。
-- [`../core/REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`](../core/REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md)：
-  历史扩容/验收方案；仅处理对应协议演进或审计时读取。
 
 ## 维护规则
 
-1. current 文件保留与当前工作直接相关或近期仍会消费的要求、事实、依赖证据、阻塞和下一步。
-2. 与当前工作关联弱/无关联、被替代或短期不再消费时主动归档；不是每次状态变化都机械迁移。
+1. current 文件只保留当前直接相关或近期仍会消费的要求、事实、依赖证据、阻塞和下一步。
+2. 关联弱、被替代、已完成或短期不再消费的内容无损进入历史；归档不自动判定全部失效。
 3. 迁入历史时保留原文和证据，不删除用户要求、Function/接口、commit/Issue/PR、验证、阻塞或技术债。
-4. 每个历史文件必须在本索引写明内容范围、对象/关键词和读取条件；禁止无索引堆放。以后工作重新相关
-   时按索引精确恢复，不重新猜测。
-5. Role 收口时检查相关性并整理自己的权属文档，再返回上级；不得把“持续追加、以后再整理”当成交接。
-6. 历史内容需要重新生效时，先用 fresh 代码/Git/GitHub验证，再把仍有效结论提炼回 current 文件；
-   不能直接复制旧“当前”快照。
-7. 归档是相关性下降时的增量维护，不是每轮通读全部文档后重新分离。已有索引可直接复用；没有具体追溯
-   目标时不打开历史文件，避免重复 token 消耗。
+4. 每个历史文件必须在本索引写明范围、关键词和读取条件；禁止无索引堆放或在其他导航重复文件清单。
+5. 历史内容重新相关时，先 fresh 验证，再把仍有效结论提炼回 current 文件；不能复制旧“当前”快照。
+6. 归档是按相关性进行的增量维护，不是每轮通读、全量分离或重建摘要。

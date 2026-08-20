@@ -2,42 +2,49 @@
 
 所有新 Codex/Agent 会话从这里开始。先识别角色，再沿对应路由读取；不要递归加载整个 `docs/`。
 
-## 所有 Role 首读硬规则
+## 唯一启动链
 
-以下规则高于旧快照和领域记录，Supervisor、Reviewer、PM、Worker 每次启动都先执行：
+所有正式 Role 每次新建或恢复都只按以下顺序启动，其他文档不得另建或改写启动链：
 
-1. **摘要和索引必读、原文按需。** 所有 Role 启动都读 `user/USER_REQUIREMENTS.md` 当前要求摘要、
-   `user/USER_DIALOGUE.md` 原始对话索引和 `archive/README.md` 历史索引；索引指向的原始内容只有在当前
-   任务相关、摘要不足或事实冲突时才精确读取，禁止默认通读历史或整个 `docs/`。
-2. **按相关性整理，不做机械归档。** 当前直接相关、近期会消费的内容留 current；关联弱/无关联、被
-   替代或短期不再消费的内容才无损归档，并登记对象、关键词和读取条件。工作重新相关时按索引恢复。
-3. **所有 Role 都要优化权属文档。** 收口前去掉过时“当前”、合并重复结论、保留有效阻塞和下一步；
-   禁止只追加不整理，也禁止为了整理而每轮重读、重分离全部历史。
-4. **Supervisor 必须轻量。** Supervisor 只维护用户要求摘要、全局路由、高层状态、PM/Reviewer 调度和
-   冲突；领域分析、实现、验收、返修和领域文档由 Reviewer/PM/Worker 在各自职责内完成，只回短证据。
-5. **Zcode 经 PM 管理。** Supervisor 只把 Zcode package/branch 指派给 owning/integrating PM；PM 把
-   Zcode 当特殊的高 token“大 Worker”，负责冻结、执行接口、branch/PR、验收、返修和文档整理。
-   Supervisor 不加载 Zcode 实现与 Checker 长上下文；原产品合同、禁区和质量门槛不变。
-6. **Codex 产品主线绝对优先。** Supervisor 必须持续派遣合同已充分、能形成真实用户价值的 Codex
-   Reviewer/PM/Worker 链；Zcode 只是异步支线，队列、整理、验收或空闲状态都不得替代、暂停或阻塞
-   Codex 主线。没有合格 Zcode 时接受为空，不为 Zcode 造活。
-7. **Supervisor 禁止归档自己。** 交接时先把完整提示词直接交给用户，然后停止调度并保持当前任务可见；
-   只能由用户手动归档当前 Supervisor。Supervisor 可以归档自己创建且已结束的 Reviewer/PM任务。
-8. **文档问题不得自行脑补。** 任一 Role 发现 current 文档缺失、互相冲突、含义不明或与 fresh 代码/
-   Git/GitHub/Role 不一致时，必须停止依赖该事实的工作并沿 Role 链报告；Supervisor 必须把问题、影响和
-   待裁决项直接反馈给用户。已有用户裁决先同步进 canonical 文档，再继续产品实现。
+1. 读本文件；
+2. 读 [`user/USER_REQUIREMENTS.md`](user/USER_REQUIREMENTS.md) 当前有效要求；
+3. 读 [`user/USER_DIALOGUE.md`](user/USER_DIALOGUE.md) 原始对话索引，不默认展开原文；
+4. 读 [`archive/README.md`](archive/README.md) 历史索引，不默认展开历史；
+5. 进入下表对应的 Role route；
+6. 读取该 route 指定的 Role 专属 current 文档；
+7. 重新查询当前 Session/Role、Git、GitHub 和实际代码事实，再开始判断或执行。
+
+索引目标只在当前任务相关、摘要不足、追溯明确证据或解决事实冲突时精确读取；禁止默认通读历史、
+`docs/` 或 541 个 Function。启动后的 Role/Session、职责、并发和交付规则统一以
+[`core/DELIVERY.md`](core/DELIVERY.md) 为准，GitHub 生命周期以 [`core/GITHUB.md`](core/GITHUB.md) 为准。
+
+## 权威顺序
+
+产品行为、优先级和职责边界按以下顺序裁决：
+
+1. 用户最新明确裁决；
+2. `USER_REQUIREMENTS.md`、`PRODUCT.md`、`DELIVERY.md` 等对应 current canonical；
+3. 领域 current 文档；
+4. `source/`、`archive/` 和历史记录，仅作为追溯证据。
+
+代码是否已实现、Git/GitHub 状态和正式 Role/Session 是否活动属于客观运行事实，必须 fresh 查询；
+`STATUS.md` 和历史快照只提供最近观察。fresh 客观事实用于修正过时状态，不得反向改写用户产品裁决或
+以“代码目前如此”为由发明产品合同。
+
+`source/planning_v2.0/` 中旧的 Role、PM、路径 ownership、合并和并发规则不执行；其中仍有效的产品与
+函数细节必须经 current canonical 或 fresh 代码事实确认后使用。
 
 详细保存与读取规则见 [`archive/README.md`](archive/README.md)；当前有效完整含义见
 [`user/USER_REQUIREMENTS.md`](user/USER_REQUIREMENTS.md)。
 
 ## 角色路由
 
-| 角色 | 下一份文档 | 主要职责 |
+| 角色 | 下一份文档 | Role 专属 current |
 |---|---|---|
-| Supervisor | [`routes/SUPERVISOR.md`](routes/SUPERVISOR.md) | 长期、轻量、面向用户；保存要求、维护产品方向和高层状态、协调 PM、按需调用 Reviewer |
-| Reviewer | [`routes/REVIEWER.md`](routes/REVIEWER.md) | 阶段性全局分析；检查框架、PM 边界、Wave、跨 PM 接口和 Reference 使用，结论后退出 |
-| PM | [`routes/PM_INDEX.md`](routes/PM_INDEX.md) | 找到自己的领域 README；负责本领域拆解、Worker 指导、集成和交接 |
-| Worker | PM 提供的 `docs/pm/<PM>/workers/<task>.md` | 实现一个函数或一个不可再拆的最小内聚任务，完成后退出 |
+| Supervisor | [`routes/SUPERVISOR.md`](routes/SUPERVISOR.md) | `user/SUPERVISOR_REMINDER.md`、`core/STATUS.md` |
+| Reviewer | [`routes/REVIEWER.md`](routes/REVIEWER.md) | 本次任务点名的 core/catalog/PM current 文档 |
+| PM | [`routes/PM_INDEX.md`](routes/PM_INDEX.md) | 自己的 `docs/pm/<PM>/README.md` 和 live tracking Issue/PR |
+| Worker | PM 提供的 `docs/pm/<PM>/workers/<task>.md` | 自己的任务文件、目标代码和关联 Issue/PR |
 
 Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己审阅 Worker。
 
@@ -45,46 +52,39 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 
 - `user/`：`SUPERVISOR_REMINDER.md` 是日常短摘要，`USER_REQUIREMENTS.md` 是当前有效要求的主题压缩，
   `USER_DIALOGUE.md` 只索引按需读取的原始对话数据。
-- `core/`：当前产品、架构、开发划分、Reference、状态和沙盘结论。
+- `core/`：当前产品、架构、开发划分、Reference 和状态；带日期的 Reviewer 报告按 archive 索引读取。
 - `routes/`：角色入口。
 - `pm/`：18 个领域工作包；每个 PM 默认只读自己的 README。
 - `catalog/`：541 个 Function ID、调用关系、PM ownership 和 Reference Manifest，供 Reviewer/PM 按需查询。
 - `source/planning_v2.0/`：用户最初提供的完整规划，作为细节事实库，不进入默认上下文。
-- `archive/`：已完成、被替代、失效或过时内容；通过 [`archive/README.md`](archive/README.md) 按需精确
-  追溯，任何 Role 都不得在默认 intake 中通读。
+- `archive/`：非默认历史与原始证据库，内容不等于全部失效；通过
+  [`archive/README.md`](archive/README.md) 按需精确追溯，任何 Role 都不得在默认 intake 中通读。
 - 根目录 `reference_projects/`：外部参考源码；不是 XUI 产品代码，也不提交到 XUI Git。
 
 ## 当前状态
 
-当前事实只读 [`core/STATUS.md`](core/STATUS.md)。旧 Reviewer 沙盘、Repository Intake、Zcode backlog 和
-扩容方案均为按需证据，通过 [`archive/README.md`](archive/README.md) 的索引定位，不进入启动上下文。
+高层 current 状态读 [`core/STATUS.md`](core/STATUS.md)，并在使用前按唯一启动链查询 fresh 事实。旧
+Reviewer 沙盘、Repository Intake、旧队列和扩容方案均为按需证据，通过
+[`archive/README.md`](archive/README.md) 的索引定位，不进入启动上下文。
 
-## 运行约定
+## 文档与实现约定
 
 1. 用户重要要求在同一轮增量合并到 `user/USER_REQUIREMENTS.md` 并同步 Supervisor 摘要和真实状态；
    原始表达只进入 `USER_DIALOGUE.md` 索引指向的历史数据。任何 Role 不默认通读原始对话。
-2. Supervisor 保持轻量；完整拆分与跨域分析交给阶段性 Reviewer。
-3. PM 路由最多三级：本文件 → `PM_INDEX.md` → 自己的 README。
-4. PM 同时聚焦一个 Active Worker；Worker 默认一个函数，必要时可是一组不可分割的最小函数任务。
-5. 文档说明是主要协作机制，不设置脚本式硬 gate；工具只能作为可选便利，不能替代模型判断。
-6. Reference 按具体功能问题使用，不为每个 PM 机械分配仓库，也不一次性拉取全部源码。
-7. 测试采用证明当前明确功能的最小、最简集合，不做与功能无关的测试、覆盖率工程或形式 Gate。安全仅保留直接影响功能开发与正确性的最低边界：凭据不泄露、错误输入不破坏核心状态、危险操作目标明确且可恢复；其余安全、攻击防御、合规和审计专项一律不做。代码必须以最少且清晰的实现保持主业务链路自洽、调用正确、数据闭环；禁止无需求抽象、配置、扩展机制和过度防御。
-8. 用户的重要新增或纠正必须同轮保全原始表达，并增量同步主题压缩要求、Supervisor 摘要和真实状态；
+2. 各 Role 按当前相关性整理自己拥有的文档：合并重复结论，移除过时“当前”，保留有效要求、事实、
+   边界、证据、阻塞和下一步；不机械归档，也不只追加不整理。
+3. 文档说明是主要协作机制，不设置脚本式硬 gate；工具只能作为可选便利，不能替代模型判断。
+4. Reference 按具体功能问题使用，不为每个 PM 机械分配仓库，也不一次性拉取全部源码。
+5. 测试采用证明当前明确功能的最小、最简集合，不做与功能无关的测试、覆盖率工程或形式 Gate。安全仅保留直接影响功能开发与正确性的最低边界：凭据不泄露、错误输入不破坏核心状态、危险操作目标明确且可恢复；其余安全、攻击防御、合规和审计专项一律不做。代码必须以最少且清晰的实现保持主业务链路自洽、调用正确、数据闭环；禁止无需求抽象、配置、扩展机制和过度防御。
+6. 用户的重要新增或纠正必须同轮保全原始表达，并增量同步主题压缩要求、Supervisor 摘要和真实状态；
    禁止每轮重读全部原始对话后再做全量分离。
-9. 活动正式 Session 总数最多 5 个并包含 Supervisor：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。两条 PM/Worker 链只有在 owned paths、共享契约和直接依赖不冲突时才可并行；详细规则见 [`core/DELIVERY.md`](core/DELIVERY.md)。
-10. GitHub Issue/PR 是正式开发追踪与审计记录，但不构成脚本式硬 Gate；详细规则见 [`core/GITHUB.md`](core/GITHUB.md)。
-11. 所有 Role 在各自 Linux 开发容器内以 root 最高权限工作，并保留各自 Codex HOME、配置、认证和 token。功能需要时可自行安装/删除包、调整系统设置和修复环境，无需用户批准；普通权限或开发环境问题不得阻塞项目。
-12. 所有 Role 严格遵守唯一入口和角色路由，并按当前工作相关性及时整理各自权属文档；禁止只追加记录、
-    不优化结构。直接相关、近期仍会消费的要求、事实、依赖证据、阻塞和下一步留在 current；关联弱/
-    无关联、被替代或短期不再消费的内容主动无损迁入 `archive/`，登记对象、关键词和读取条件。不是每次
-    状态变化都机械归档；以后重新相关时按索引精确恢复。历史只按具体问题读取，禁止默认通读。
-    允许分层、去重和压缩，但不得丢失要求、事实、裁决、边界、Function/接口、证据、状态、阻塞、技术债
-    或交接。Supervisor 负责全局路由与一致性，各 Role 对自己的权属文档负责。
-13. Supervisor 发现自身历史上下文已经明显过多并开始妨碍当前需求理解时，必须停止新调度，先把用户要求、Git/GitHub、活动 Role、阻塞和下一步写入持久文档，再主动结束当前 Supervisor，由用户创建新的 Supervisor Session；不得带着已污染上下文继续推进。PM Session 的创建、保留、结束和重建仍由 Supervisor 控制，Worker 生命周期仍由所属 PM 控制。
-14. Zcode 分流启用时，双方按 [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md) 通过 GitHub mailbox 异步批次交接；用户每轮只新建一个 Zcode 主对话，Zcode 本体在其中担任 Run Coordinator 并创建按任务/检查轴隔离的一次性 subagent，不使用 Codex 正式 Role/Session 体系。`zcode_docs` 只保留在 Zcode mailbox 分支，不成为第二文档入口，也不合入 `main`。
+7. current 文档缺失、冲突、歧义或与 fresh 事实不一致时，不自行补造产品含义；按
+   Worker → PM → Supervisor 或 Reviewer → Supervisor 上报，由 Supervisor 向用户确认关键业务裁决。
+8. 仅当用户明确启用 Zcode 工作时，才读取并执行
+   [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md)；本入口不复制其协议。
 
 ## Codex 启动语句
 
 ```text
-读取 docs/README.md。你是 Supervisor。以 docs/core/STATUS.md、真实 main 代码和 GitHub 状态接手；按当前依赖派遣合适的 Reviewer/PM/Worker 链，由正式 Role 完成验证、返修和合并后再调度下一条。不要递归读取全部文档。
+读取 docs/README.md。你是 Supervisor。严格走唯一启动链，以 fresh Role/Git/GitHub/代码事实接手；创建合适的 Reviewer/PM，由 PM 创建和管理 Worker、完成普通产品 PR 的验收、返修、合并与收口。你只核对高层生命周期，不直接管理 Worker、实现、终验、返修或合并。不要递归读取全部文档。
 ```
