@@ -32,9 +32,9 @@ type Services struct {
 	SPA                    http.Handler
 }
 
-// BuildRouter composes the credential and Node create API routes with the
-// caller-owned SPA fallback without constructing services, repositories,
-// databases, or other process dependencies.
+// BuildRouter composes the credential, Node create, and dashboard summary API
+// routes with the caller-owned SPA fallback without constructing services,
+// repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
 	api.Handle("GET /api/v1/credentials", credentialhttp.NewListHandler(services.CredentialListReader))
