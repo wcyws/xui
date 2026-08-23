@@ -24,6 +24,8 @@
 
 > 我没让你停吧？
 
+> 除非需要我决策或者你要交接，不然不停
+
 ## 当前有效含义
 
 - 项目 Role 与 Linux 用户名没有映射关系。
@@ -32,3 +34,4 @@
 - 新 Supervisor 必须实际完成 fresh 接管和 Issue #636 / PR #637 生命周期，不能只给工作预告后停止。
 - 接管本轮不自动启动下一 Function；下一项产品工作只能先由正式 PM00 冻结 runnable Controller
   configuration/startup contract，合同冻结前不得创建 Worker。
+- Supervisor 在不需要用户产品决策且无需正式交接时持续推进，不以阶段汇报代替执行或自行停下。
