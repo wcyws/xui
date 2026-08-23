@@ -11,7 +11,7 @@
 - 产品 baseline：`8b245f25e285f819ab8720701f57498eeac56aa5`
 - setup head：`b016093809b00a1bda185f76725511e6271dcd0b`
 - 当前唯一分支：`pm08/n04-f05-runtime-status-692`，已由 detached setup worktree 挂接，当前 clean
-- 实现提交：`880f7650e5ec522ff7d1d4ba8d580e98a7e7f8ea`
+- 实现提交：`b03935b7b5c83a700b1f63bc8114a1af5db2131f`
 - Function Issue：[#692](https://github.com/wcyws/xui/issues/692)
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)
 - PR：[#693](https://github.com/wcyws/xui/pull/693) OPEN、非 Draft，包含实现与文档收口提交；PR 关闭 #692 并链接 tracking #41。
@@ -58,7 +58,7 @@ sing-box adapter、第三 Core registry；不增加配置、fallback、retry、�
 
 ## Ready handoff
 
-- exact implementation head：`880f7650e5ec522ff7d1d4ba8d580e98a7e7f8ea`；Ready handoff 文档证据提交：`cffab59747abb738622ffc71b090155c6e85acd6`；PR #693 与返修均继续同一分支。
+- exact implementation head：`b03935b7b5c83a700b1f63bc8114a1af5db2131f`；此前 Ready handoff 文档证据提交：`cffab59747abb738622ffc71b090155c6e85acd6`；PR #693 与返修均继续同一分支。
 - exact changed paths：`internal/node/xray/runtime_status.go`、`internal/node/xray/runtime_status_test.go`、`docs/pm/PM08/README.md`、`docs/pm/PM08/workers/n04-f05-get-runtime-status.md`；严格 allowlist 通过。
 - 生产数据源：`systemctl show xray.service` 的 `MainPID`、`ExecMainStartTimestamp`、`ExecMainStatus`；active PID 的 `/proc/<PID>/status` `VmRSS`；仅读。
 - 行为：active 返回 PID/RSS bytes/started_at/exit status；inactive/exited 的 PID 0 与 systemd 退出事实正常返回，不读 `/proc/0`；命令、文件或解析失败返回带 module/function/unit/phase 且保留 cause 的 contextual error。
