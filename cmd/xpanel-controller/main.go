@@ -19,13 +19,13 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	if err := run(ctx, os.Args[1:], os.Environ()); err != nil {
+	if err := runController(ctx, os.Args[1:], os.Environ()); err != nil {
 		_, _ = fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
-func run(ctx context.Context, args, environment []string) error {
+func runController(ctx context.Context, args, environment []string) error {
 	configPath, err := parseConfigPath(args)
 	if err != nil {
 		return err

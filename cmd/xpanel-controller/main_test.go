@@ -49,23 +49,23 @@ func TestRunFailsClosedBeforeDatabaseWhenEmbeddedIndexIsMissing(t *testing.T) {
 	}
 
 	databasePath := filepath.Join(t.TempDir(), "controller.db")
-	err := run(context.Background(), nil, []string{
+	err := runController(context.Background(), nil, []string{
 		"XUI_CONTROLLER_HTTP_BIND_ADDRESS=127.0.0.1",
 		"XUI_CONTROLLER_DB_PATH=" + databasePath,
 		"XUI_CONTROLLER_SECRET_KEY=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
 	})
 	if err == nil {
-		t.Fatal("run() error = nil, want missing embedded index failure")
+		t.Fatal("runController() error = nil, want missing embedded index failure")
 	}
 	var domainErr *derrors.DomainError
 	if !errors.As(err, &domainErr) {
-		t.Fatalf("run() error = %T, want *DomainError", err)
+		t.Fatalf("runController() error = %T, want *DomainError", err)
 	}
 	if domainErr.Code != app.CodeAppConfigFailed {
-		t.Fatalf("run() code = %q, want %q", domainErr.Code, app.CodeAppConfigFailed)
+		t.Fatalf("runController() code = %q, want %q", domainErr.Code, app.CodeAppConfigFailed)
 	}
 	if got := configErrorContext(domainErr, "phase"); got != "spa_embed" {
-		t.Fatalf("run() phase = %q, want spa_embed", got)
+		t.Fatalf("runController() phase = %q, want spa_embed", got)
 	}
 	if _, err := os.Stat(databasePath); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("database stat error = %v, want database to remain unopened", err)
