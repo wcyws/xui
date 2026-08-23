@@ -63,8 +63,8 @@
   executable、P0 inbound 仅 VLESS/Hysteria2。
 - P0 实现只做 Xray，但必须保留未来接入 sing-box 的最小 Core Adapter 接口；不实现 sing-box，也不为
   未知 Core 预建复杂扩展框架。
-- 下一项产品工作必须先由正式 PM00 冻结 runnable Controller configuration/startup contract；合同冻结前
-  不得直接创建 Worker 或开始实现。
+- runnable Controller configuration/startup contract 与实现已完成；当前主线按 `STATUS.md` 的 fresh
+  依赖选择继续推进，不恢复旧 PM00/PM16/Worker，也不重复启动已完成合同或 bounded slice。
 - 测试保持最小化，功能测试满足当前明确需求即可。旧 source 的大型测试清单只作候选案例参考，不是
   固定 DoD、全量矩阵或额外 Gate。
 - Codex 产品主线优先。Zcode 仅在用户明确启用且存在合同冻结、路径独占、低状态风险、易机械验收、

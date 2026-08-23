@@ -19,11 +19,15 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 - Controller HTTP/API/SPA 可在 polling/telemetry 等非关键后台组件缺失、初始化失败或尚未实现时启动；
   相关状态必须真实显示 unavailable/not-ready，不得使用 mock/no-op/fake 数据冒充可用。
 - `SecretCodec` 密钥必须可通过持久化文件和/或环境变量跨容器 rebuild 复用；缺失或无效必须失败，不得
-  静默生成或替换。正式 P0 不得使用 `PlainCodec` 持久化 secret。具体名称、优先级、编码、长度和校验
-  仍待 canonical contract。
+  静默生成或替换。正式 P0 不得使用 `PlainCodec` 持久化 secret。环境变量
+  `XUI_CONTROLLER_SECRET_KEY` 优先于 `XUI_CONTROLLER_SECRET_KEY_FILE`/JSON `secret_codec.key_file`，
+  文件默认 `/run/secrets/xui-controller-secret-key`；内容使用严格 RFC 4648 padded Base64，解码后必须恰为
+  32 bytes。环境值不允许空白，文件只允许一个末尾 LF 或 CRLF。
 - 生产 SPA 编译时嵌入 Controller executable，运行时不依赖单独部署的 `web/dist`。
-- Controller HTTPS 证书/私钥来源尚未裁决；不得生成或信任 fake certificate。该输入合同与 Node 的
-  ACME/证书自治是不同边界，未获明确合同前不得自行绑定。
+- Controller HTTPS 使用显式 PEM certificate/private-key 文件，分别由 JSON
+  `https.certificate_file`/`https.private_key_file` 或环境变量
+  `XUI_CONTROLLER_HTTPS_CERTIFICATE_FILE`/`XUI_CONTROLLER_HTTPS_PRIVATE_KEY_FILE` 提供；HTTPS 启用时必须
+  同时存在且匹配，否则启动失败。不得生成或信任 fake certificate，也不隐式消费 Node ACME/证书自治。
 
 ## P0 功能
 
@@ -71,5 +75,5 @@ P0 运行实现只做 Xray，但必须保留未来接入 sing-box 的最小 Core
 
 ## 未决事项
 
-- `SecretCodec` 密钥输入的名称、优先级、编码、长度和校验规则，以及 Controller HTTPS 证书/私钥来源，
-  仍需单独冻结合同。
+- 当前没有与 runnable Controller startup 相关的未决产品事项；其他领域出现会改变产品行为的选择时，
+  由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。

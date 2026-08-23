@@ -48,8 +48,9 @@
   当前 main。PR #659 已关闭且未合并，不得恢复。
 - 产品进度继续使用保守口径：50/541 Functions（9.24%）、131/1598 points（8.20%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
-- 最近合同观察显示 N02 后续 command 链、PM06 transport arms 与 N08 staging/apply 边界仍不足以安全派发实现；
-  不得把单个基础叶子或历史 Reviewer 结论升级为整条能力完成。
+- 最近合同观察显示 N02-F02 registry leaf 已可独立派发；N02 command wire/version 与其余 handler chain、PM06
+  transport arms、N08 staging/apply 边界仍不足以整体派发。不得把单个基础叶子或历史 Reviewer 结论升级为
+  整条能力完成。
 - 最近文档整理已收口入口、索引、返回链、Role 文档 ownership 与启动提醒，交付见 PR #635。具体
   PM/Worker/Function 文件不属于本轮审核范围。上述观察不是 live 状态替代品，开始后续工作前必须 fresh 验证。
 - 2026-08-23 本次 fresh 接管时，当前 `capi` 环境只有 Supervisor Session 为 Active；没有 Active PM、
