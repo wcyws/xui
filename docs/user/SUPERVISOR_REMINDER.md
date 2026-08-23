@@ -41,6 +41,12 @@ contract 与不兼容时稳定错误，不代表 framing、dispatch 或用户可
 合并到 `main@37333dc9fb6760e05cda5af89223562c21c69efd`。它只完成 handler panic 到稳定结构化错误与安全 debug
 stack 的转换，不代表 dispatch、Agent lifecycle 或用户可达 IPC；PM01 与 Worker 生命周期已收口。
 
-下一条产品工作选择 PM01-owned `N01-F04 AgentHealth()`：其唯一 catalog 前置 N03-F01 已完成，产出将直接
-供 N02-F07 health handler 消费。完成边界只包含从 caller-owned Node state DB 提供真实 Agent health；不实现
-N02-F07、Agent process lifecycle、scheduler、command dispatch/framing、CLI 或用户可达 IPC。
+`N01-F04 AgentHealth()` 已通过 Issue #673 / PR #674 合入，PM current closeout PR #675 也已合并到
+`main@38d7b234caa5bcfcf4a0219345b4799b1251338f`。它只完成 caller-owned Node DB、uptime、goroutine 与真实
+Xray systemd probe 的只读 health provider，不代表 N02 handler、Agent lifecycle 或用户可达 IPC；PM01 与
+Worker 生命周期已收口。
+
+下一条产品工作选择 PM01-owned `N02-F07 HandleAgentHealth(req)`：其真实 provider N01-F04 与共享
+`command.AgentHealth` DTO 已完成。完成边界只包含经注入 callback 调用 provider 并返回稳定 command response/
+error；N02 不反向 import N01。不实现 N02-F03、Agent process lifecycle、scheduler、command framing/serve
+loop、CLI 或用户可达 IPC。
