@@ -99,15 +99,22 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ### 2026-08-23 C00-F05/C00-F06 StartController lifecycle — Issue #646
 
-- 当前唯一任务为不可分割的 `C00-F05 + C00-F06` blocking `StartController(ctx, controller)` lifecycle；Worker
-  Issue [#646](https://github.com/wcyws/xui/issues/646)，branch
+- 不可分割的 `C00-F05 + C00-F06` blocking `StartController(ctx, controller)` lifecycle 已由唯一正式 Worker
+  Session `01a02c94-5c3d-7b81-8602-4b7407057155`（`gpt-5.6-luna/max`，`capi` 自有
+  `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、root group 且 `sudo -n id` 返回 uid 0、完全访问）在
+  独立 worktree `/home/capi/.codex/worktrees/5e24/xui` 完成；Worker 当前 idle，无第二 Worker。
+- Worker Issue [#646](https://github.com/wcyws/xui/issues/646)，branch
   `pm00/c00-f05-f06-start-controller-646`，baseline
-  `ba884d8c56d765a7177efa559c3d3b7c02fcc841`，任务说明见
+  `ba884d8c56d765a7177efa559c3d3b7c02fcc841`；实现 commit
+  `ee4bc56eb7bcbc2a27cc179acd8c99534f829088`，Worker 交付 head
+  `ef1135a3df50c783595eed131ce3eab15cf174b3`，Ready PR
+  [#647](https://github.com/wcyws/xui/pull/647)。任务与证据见
   [`workers/c00-f05-f06-start-controller-646.md`](workers/c00-f05-f06-start-controller-646.md)。
-- 本 slice 只组合现有 `Controller`、`BuildRouter`、optional `NodePollingScheduler` 与单一 `HTTPServer`：router
-  构造一次、polling 缺失/初始化失败不阻断、server hard failure 取消 child context 并保留 cause、parent
-  cancellation 走既有 bounded server exit。无 separate shutdown、资源 close、TLS/coordinator/embed/cmd。
-- formal Worker 正在创建，materialize 且 PM 验收前不计 Active；当前无产品 blocker，也不创建第二 Worker。
+- 已完成现有 `Controller` → `BuildRouter` once → optional scheduler once → blocking `HTTPServer.Start` once：
+  polling 缺失/初始化失败不阻断；server hard failure 取消共享 child context、返回 `APP_START` 并保留 cause；
+  parent cancellation 走既有 bounded server exit 与 `APP_SHUTDOWN`。Controller 不关闭 caller-owned 资源。
+- PM fresh focused StartController、app package、BuildRouter tests，gofmt、diff-check、strict allowlist 均 PASS；
+  PM 双轴验收 Standards 0 / Spec 0。下一最小 slice 在本 PR 合并收口后继续 TLS/coordinator；当前无产品 blocker。
 
 ### 2026-08-23 C00-F01 Controller configuration — Issue #644
 
