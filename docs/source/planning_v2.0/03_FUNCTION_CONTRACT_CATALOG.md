@@ -6613,13 +6613,13 @@ None; module is a leaf/provider.
 | Kind | `pure_or_adapter` |
 | Logical input | Revision/JSON/策略 |
 | Logical output | Bundle |
-| Responsibility | 生成 manifest、config、policy、slot metadata。 |
+| Responsibility | 生成 core-neutral manifest、`core/config.json`、policy、slot metadata；P0 `core_type=xray`，不向 consumer 暴露 `XrayJSON`。 |
 | Preconditions | Controller 已启动；输入实体/ID 已通过 DTO 基础校验。 |
 | Direct caller(s) | `C19-F01` PrepareDeployment |
 | Direct callee(s) | `C17-F08` RenderCanonicalJSON |
 | State/side effect | No persistent side effect. UI functions may update local React/query state only. |
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
-| Error/debug contract | `Bundle 不承载 SSH 凭据`; always include request/task/node/module/function context when available. |
+| Error/debug contract | `Bundle 不承载 SSH 凭据；core_type/core_version 必须明确`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
 | Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
@@ -9618,16 +9618,16 @@ None; process/user/scheduler entry module.
 | Implementation owner | `Worker` / `WP-PM01-006` |
 | Function points | 3 |
 | Kind | `service` |
-| Logical input | 配置文件 |
+| Logical input | 必需文件 `/etc/xui/agent/config.json` |
 | Logical output | AgentConfig |
-| Responsibility | 读取间隔、API 地址、路径。 |
+| Responsibility | 严格解码 traffic/path 与 nested `core.type`/`core.api_address`，形成 core-neutral AgentConfig；P0 只接受 Xray。 |
 | Preconditions | 节点布局已初始化；本地路径和 state.db 可访问。 |
 | Direct caller(s) | `N01-F01` RunAgent |
 | Direct callee(s) | none |
 | State/side effect | Read-only or returns a derived view unless an injected dependency performs the documented operation. |
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
-| Error/debug contract | `默认 traffic 5 秒`; always include request/task/node/module/function context when available. |
-| Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
+| Error/debug contract | traffic 默认 `5s`；state/IPC 路径使用既有默认；Core type/API address 必填，API loopback `host:port` 无默认端口；失败 `node.agent_config_load_failed` / `NODE_AGENT_CONFIG_FAILED`，成功 `NODE_AGENT_CONFIG_LOADED`。 |
+| Required verification | 单元测试 + 至少一个调用方集成测试；覆盖 defaults、必填 Core、严格 unknown-field、无效 duration/address、缺失/不可读文件与稳定错误。 |
 | Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
@@ -9662,7 +9662,7 @@ None; process/user/scheduler entry module.
 | Kind | `service` |
 | Logical input | 无 |
 | Logical output | AgentHealth |
-| Responsibility | 返回 uptime、goroutine、DB/Xray 状态。 |
+| Responsibility | 返回 uptime、goroutine、DB 与 active Core 状态；公共字段为 `core_type`/`core_healthy`，P0 adapter 检查 `xray.service`。 |
 | Preconditions | 节点布局已初始化；本地路径和 state.db 可访问。 |
 | Direct caller(s) | Actor: systemd xnode-agent service |
 | Direct callee(s) | `N03-F01` OpenStateDB |
@@ -11656,7 +11656,7 @@ None; module is a leaf/provider.
 | Kind | `service` |
 | Logical input | bundle path |
 | Logical output | BundleManifest |
-| Responsibility | 读取 schema/node/revision。 |
+| Responsibility | 读取 schema/node/revision/core type/version，保持共享 Bundle consumer core-neutral。 |
 | Preconditions | 节点布局已初始化；本地路径和 state.db 可访问。 |
 | Direct caller(s) | `N02-F09` HandleDeployApply |
 | Direct callee(s) | none |

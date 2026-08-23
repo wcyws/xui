@@ -47,6 +47,9 @@
 - [`2026-08-23_USER_DIALOGUE_REFERENCE_FIRST_AGENT_CONFIG.md`](2026-08-23_USER_DIALOGUE_REFERENCE_FIRST_AGENT_CONFIG.md)：
   关键词 `参考项目`、`xboard`、`v2-node`、`sing-box一键脚本`、`N01-F02`、`Agent配置`；核对产品合同缺口
   应先做同类项目调查、再让用户裁决的纠正及本次结论时读取。
+- [`2026-08-23_USER_DIALOGUE_CORE_REUSE_AND_ADAPTER.md`](2026-08-23_USER_DIALOGUE_CORE_REUSE_AND_ADAPTER.md)：
+  关键词 `官方core`、`外围`、`选1`、`core.api_address`、`Xray`、`sing-box`、`Core Adapter`；核对官方
+  二进制复用、Agent 配置最终裁决、P0 Xray-only 与未来 sing-box 最小接入边界时读取。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 

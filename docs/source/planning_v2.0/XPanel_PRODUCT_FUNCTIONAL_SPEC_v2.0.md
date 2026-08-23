@@ -40,7 +40,9 @@
 4. 节点常驻进程允许：`xray`、轻量 `xnode-agent`、系统自带服务。
 5. Controller 与节点只通过 SSH/SFTP 交互；Controller 主动连接节点。
 6. 节点使用两个完整 Xray 运行槽 Slot A/Slot B，同一时间只运行一个；切换由 UI 手动触发。
-7. 第一批只支持 Xray，不支持 TUIC 或第二 Core；结构必须预留 Core Adapter，但不为未实现 Core 增加复杂度。
+7. 第一批只支持 Xray，不支持 TUIC 或第二 Core；XUI 复用官方 Core 二进制并只做外围。公共合同
+   core-neutral，通过最小 capability adapters 隔离配置渲染/测试、服务控制/健康以及后续专用 API；
+   sing-box 未实现前返回 unsupported，不为未知 Core 增加复杂度。
 8. 中心 UI 能配置单节点完整 Xray 运行配置并 Push，也能复制节点配置、复用客户端和模板后再修改。
 9. Client 身份全局共享；每个节点上的用量、配额、到期、重置、启停状态独立。
 10. 节点总流量计算模式支持：`inbound_plus_outbound` 与 `outbound_only`。用户配额始终使用用户 uplink + downlink。
@@ -920,7 +922,7 @@ QUIC Params：
 | CompileLocalAPI(ir) | API 监听参数 | api/inbound/rule JSON | Xray gRPC API 仅监听 127.0.0.1。 | 端口由 Node 配置固定。 |
 | ApplyRawPatch(config, patch) | 编译 JSON/patch | JSON | 最后应用用户高级 patch。 | patch 后重新结构验证。 |
 | RenderCanonicalJSON(config) | JSON tree | []byte | 稳定缩进与键顺序（可选）。 | 便于 Diff。 |
-| BuildDeploymentBundle(revision, compiled) | Revision/JSON/策略 | Bundle | 生成 manifest、config、policy、slot metadata。 | Bundle 不承载 SSH 凭据。 |
+| BuildDeploymentBundle(revision, compiled) | Revision/JSON/策略 | Bundle | 生成 core-neutral manifest、`core/config.json`、policy、slot metadata；P0 `core_type=xray`。 | Bundle 不承载 SSH 凭据，不暴露 `XrayJSON` consumer API。 |
 | BuildCompileTrace(ir, config) | IR/JSON | TraceMap | 记录 UI object -> JSON path。 | 用于 Debug 和错误定位。 |
 
 ### 模块验收
@@ -1317,11 +1319,29 @@ AND node-client not expired
 | 函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误 |
 |---|---|---|---|---|
 | RunAgent(ctx, cfg) | NodeConfig | error | 打开 DB、启动 UDS、启动周期任务。 | AGENT_START。 |
-| LoadAgentConfig() | 配置文件 | AgentConfig | 读取间隔、API 地址、路径。 | 默认 traffic 5 秒。 |
+| LoadAgentConfig() | `/etc/xui/agent/config.json` | AgentConfig | 严格读取 traffic/path 与 `core.type`、`core.api_address`；P0 只接受 Xray。 | traffic 默认 `5s`；API loopback `host:port` 必填且无默认端口；失败 `node.agent_config_load_failed`。 |
 | StartSchedulers(ctx) | Agent deps | error | 启动 traffic/health/cert/cleanup ticker。 | 每个 job 独立 recover。 |
-| AgentHealth() | 无 | AgentHealth | 返回 uptime、goroutine、DB/Xray 状态。 | 供 snapshot。 |
+| AgentHealth() | 无 | AgentHealth | 返回 uptime、goroutine、DB 与 active Core 状态。 | 公共字段为 `core_type`/`core_healthy`；P0 adapter 检查 `xray.service`。 |
 | ReloadAgentConfig() | 无 | error | 配置变更后重载非关键参数。 | 无需重启 Xray。 |
 | ShutdownAgent(ctx) | 信号 | error | 停止接单、提交当前 delta、关闭 UDS/DB。 | AGENT_STOP。 |
+
+### Agent 配置与 Core Adapter 冻结合同
+
+- `xnode-agent` 只读取必需文件 `/etc/xui/agent/config.json`；缺失、不可读或无效即启动失败，不读取
+  env/CLI 替代值，也不搜索其他路径。
+- 根字段固定为 `traffic_interval`、`state_db_path`、`ipc_socket_path`、`core`；`core` 固定为 `type`、
+  `api_address`。两层对象都拒绝未知字段。
+- `traffic_interval` 使用 Go duration string，缺省 `5s`；两个路径缺省分别为 `/var/lib/xui/state.db` 与
+  `/run/xui/agent.sock`。
+- `core.type`、`core.api_address` 必填。P0 只接受 `type=xray`；`api_address` 必须是显式 loopback
+  `host:port`，没有默认端口。`127.0.0.1:10085` 只可作为示例。
+- load 失败使用 code `node.agent_config_load_failed`、event `NODE_AGENT_CONFIG_FAILED`、op
+  `agent.LoadAgentConfig`，附 phase/path/field（适用时）并保留 cause；成功事件为
+  `NODE_AGENT_CONFIG_LOADED`，不记录配置内容。
+- XUI 使用官方发布的 Core 二进制。“Compiler”只将规范化模型渲染为 Core 配置，不编译 Core 源码。
+  公共 AgentConfig、AgentHealth、Bundle 和编排合同使用 core-neutral 命名；Xray 细节位于 adapter 内。
+- 最小 adapter 以能力拆分：配置渲染/测试、服务 start/stop/reload/status/health；stats、用户变更等仅在
+  实现时增加专用 capability。P0 只注册 Xray adapter；sing-box 预留稳定类型但未实现时返回 unsupported。
 
 
 ## N02 Unix Socket Command Router
@@ -1484,7 +1504,7 @@ AND node-client not expired
 
 | 函数/方法 | 输入 | 输出 | 主要行为 | 可观察点与错误 |
 |---|---|---|---|---|
-| InspectBundle(path) | bundle path | BundleManifest | 读取 schema/node/revision。 | 不做密码学验证。 |
+| InspectBundle(path) | bundle path | BundleManifest | 读取 schema/node/revision/core type/version。 | 不做密码学验证。 |
 | ValidateBundleTarget(manifest) | node_id/schema | error | 防止明显推错节点或版本。 | 功能性校验。 |
 | ExtractBundle(path, staging) | bundle | ExtractReport | 解包到临时目录。 | 失败清理 staging。 |
 | ApplyPolicyDocument(policy) | 流量/客户端策略 | PolicyApplyResult | 事务写 state DB。 | 不清零 usage。 |
@@ -1833,7 +1853,7 @@ PLANNED
 ```text
 bundle.tar.gz
 ├── manifest.json
-├── xray/config.json
+├── core/config.json
 ├── policy/traffic-policy.json
 ├── slot/slot.json
 ├── cert/certificate-policy.json
@@ -1848,13 +1868,16 @@ bundle.tar.gz
   "node_id": "node_xxx",
   "revision_id": "rev_xxx",
   "target_slot": "B",
-  "xray_version": "vX.Y.Z",
+  "core_type": "xray",
+  "core_version": "vX.Y.Z",
   "switch_after_apply": false,
   "created_at": "RFC3339"
 }
 ```
 
-不要求签名/checksum；解包失败或 node_id 明显不匹配时拒绝。
+共享 Bundle 合同使用 `core_type`/`core_version` 与 `core/config.json`，不得向 consumer 暴露 `XrayJSON`
+专有 API。P0 builder 只生成 `core_type=xray`；未来 sing-box adapter 复用同一 envelope。Bundle 不要求
+签名/checksum；解包失败或 node_id 明显不匹配时拒绝。
 
 ## 13.2 xnode CLI
 

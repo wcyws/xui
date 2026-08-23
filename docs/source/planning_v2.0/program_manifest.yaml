@@ -97,7 +97,7 @@ roles:
     - W-F14
     - W-F15
 metrics:
-  requirements: 58
+  requirements: 60
   modules: 43
   functions: 541
   function_points: 1598
@@ -486,6 +486,12 @@ requirements:
 - id: RQ-058
   text: 任何用户新约束先进入 Requirement Baseline，再传播到受影响 PM/函数/Worker 包。
   trace: 交付治理
+- id: RQ-059
+  text: XUI 复用官方 Core 二进制并只做外围；P0 只实现 Xray，公共合同 core-neutral，保留未来 sing-box 的最小真实 Adapter seam。
+  trace: C17,C18,C19,N01,N04,N05,N06,N07,N08
+- id: RQ-060
+  text: Agent 配置固定为必需的 /etc/xui/agent/config.json 严格 JSON；Core 类型/API 地址显式配置，API 端口无默认值。
+  trace: N01,N02,N03,N04
 documents:
 - 00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md
 - 01_THREE_ROLE_DELIVERY_SPEC.md

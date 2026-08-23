@@ -190,7 +190,7 @@ C17-F05,C17,PM02,CompilePolicyStats(ir),service,4,Worker,WP-PM02-011,流量/用�
 C17-F06,C17,PM02,CompileLocalAPI(ir),service,4,Worker,WP-PM02-011,API 监听参数,api/inbound/rule JSON,,C17-F01,端口由 Node 配置固定,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/xraymodel/compiler
 C17-F07,C17,PM02,"ApplyRawPatch(config, patch)",service,3,Worker,WP-PM02-012,编译 JSON/patch,JSON,,C17-F01,patch 后重新结构验证,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/xraymodel/compiler
 C17-F08,C17,PM02,RenderCanonicalJSON(config),pure_or_adapter,2,Worker,WP-PM02-012,JSON tree,[]byte,,C17-F01;C17-F09,便于 Diff,表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。,internal/xraymodel/compiler
-C17-F09,C17,PM02,"BuildDeploymentBundle(revision, compiled)",pure_or_adapter,8,PM,,Revision/JSON/策略,Bundle,C17-F08,C19-F01,Bundle 不承载 SSH 凭据,表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。,internal/xraymodel/compiler
+C17-F09,C17,PM02,"BuildDeploymentBundle(revision, compiled)",pure_or_adapter,8,PM,,Revision/JSON/策略,Bundle,C17-F08,C19-F01,core-neutral manifest + core/config.json；P0 core_type=xray；不承载 SSH 凭据或暴露 XrayJSON consumer API,表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。,internal/xraymodel/compiler
 C17-F10,C17,PM02,"BuildCompileTrace(ir, config)",pure_or_adapter,4,Worker,WP-PM02-012,IR/JSON,TraceMap,,C10-F06;C17-F01,用于 Debug 和错误定位,表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。,internal/xraymodel/compiler
 C18-F01,C18,PM03,ListConfiguredXrayVersions(),service,3,Worker,WP-PM03-001,无,[]CoreVersion,,Core/slot HTTP API,允许手工输入版本,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/controller/coreversions
 C18-F02,C18,PM03,FetchOfficialVersionList(),service,3,Worker,WP-PM03-001,官方 release 地址,[]CoreVersion,,Core/slot HTTP API,失败不影响已有版本,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/controller/coreversions
@@ -309,9 +309,9 @@ N00-F04,N00,PM01,CreateNodeDirectories(),service,3,Worker,WP-PM01-004,无,Layout
 N00-F05,N00,PM01,DetectNodeEnvironment(),service,3,Worker,WP-PM01-005,无,EnvironmentReport,,xnode bootstrap CLI,供 bootstrap,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,cmd/xnode; internal/node/install
 N00-F06,N00,PM01,UpgradeNodePackage(binary),service,3,Worker,WP-PM01-005,新二进制,UpgradeResult,,xnode bootstrap CLI,版本可回显,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,cmd/xnode; internal/node/install
 N01-F01,N01,PM01,"RunAgent(ctx, cfg)",orchestrator,5,PM,,NodeConfig,error,N01-F02;N03-F01;N03-F02;N02-F01;N01-F03,systemd xnode-agent service,AGENT_START,编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。,cmd/xnode-agent; internal/node/agent
-N01-F02,N01,PM01,LoadAgentConfig(),service,3,Worker,WP-PM01-006,配置文件,AgentConfig,,N01-F01,默认 traffic 5 秒,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,cmd/xnode-agent; internal/node/agent
+N01-F02,N01,PM01,LoadAgentConfig(),service,3,Worker,WP-PM01-006,/etc/xui/agent/config.json,AgentConfig,,N01-F01,strict JSON；traffic 默认 5s；core.type=xray 与 loopback core.api_address 必填且无默认端口；失败 node.agent_config_load_failed,单元测试 + 调用方集成测试；覆盖 defaults、必填/unknown/invalid/missing/unreadable 与稳定错误。,cmd/xnode-agent; internal/node/agent
 N01-F03,N01,PM01,StartSchedulers(ctx),service,3,PM,,Agent deps,error,N05-F01;N06-F01;N09-F04;N12-F06,N01-F01,每个 job 独立 recover,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,cmd/xnode-agent; internal/node/agent
-N01-F04,N01,PM01,AgentHealth(),service,3,PM,,无,AgentHealth,N03-F01,systemd xnode-agent service,供 snapshot,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,cmd/xnode-agent; internal/node/agent
+N01-F04,N01,PM01,AgentHealth(),service,3,PM,,无,AgentHealth,N03-F01,systemd xnode-agent service,core-neutral core_type/core_healthy；P0 Xray probe；供 snapshot,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,cmd/xnode-agent; internal/node/agent
 N01-F05,N01,PM01,ReloadAgentConfig(),service,3,Worker,WP-PM01-006,无,error,,systemd xnode-agent service,无需重启 Xray,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,cmd/xnode-agent; internal/node/agent
 N01-F06,N01,PM01,ShutdownAgent(ctx),service,3,PM,,信号,error,N05-F01,systemd xnode-agent service,AGENT_STOP,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,cmd/xnode-agent; internal/node/agent
 N02-F01,N02,PM00,ListenUnixSocket(path),service,3,Worker,WP-PM00-014,socket path,listener,,N01-F01,启动时清理旧 socket,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/node/ipc; internal/contracts/command
@@ -380,7 +380,7 @@ N07-F05,N07,PM03,MarkStandby(slot),service,3,Worker,WP-PM03-006,槽,error,,deplo
 N07-F06,N07,PM03,RollbackActive(),service,3,PM,,无,SwitchResult,N07-F04,deployment command and slot command,UI 明确操作,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/node/slots
 N07-F07,N07,PM03,DeleteSlotContent(slot),service,3,PM,,非 Active 槽,error,N03-F07,deployment command and slot command,Active 禁止,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/node/slots
 N07-F08,N07,PM03,RepairSlotState(),service,3,PM,,systemd + DB,RepairReport,N04-F05;N03-F08,deployment command and slot command,仅修复明显状态,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/node/slots
-N08-F01,N08,PM03,InspectBundle(path),service,3,Worker,WP-PM03-007,bundle path,BundleManifest,,N02-F09,不做密码学验证,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/node/deploy
+N08-F01,N08,PM03,InspectBundle(path),service,3,Worker,WP-PM03-007,bundle path,BundleManifest,,N02-F09,读取 schema/node/revision/core type/version；不做密码学验证,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/node/deploy
 N08-F02,N08,PM03,ValidateBundleTarget(manifest),pure_or_adapter,2,PM,,node_id/schema,error,N03-F04,N02-F09,功能性校验,表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。,internal/node/deploy
 N08-F03,N08,PM03,"ExtractBundle(path, staging)",service,3,Worker,WP-PM03-007,bundle,ExtractReport,,N02-F09,失败清理 staging,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/node/deploy
 N08-F04,N08,PM03,ApplyPolicyDocument(policy),service,3,PM,,流量/客户端策略,PolicyApplyResult,N03-F03,N02-F09,不清零 usage,单元测试 + 至少一个调用方集成测试；验证副作用和错误码。,internal/node/deploy

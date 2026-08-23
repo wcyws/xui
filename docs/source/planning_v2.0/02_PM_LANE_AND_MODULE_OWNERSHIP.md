@@ -266,7 +266,7 @@ These functions contain public/module interfaces, cross-module calls, orchestrat
 | C07-F09 | RunOneClickBootstrap(nodeID, options) | C07 | 8 | C07-F01, C07-F02, C07-F03, C07-F04, C07-F05, C07-F06, C07-F07, C07-F08, C06-F01 | 任一步失败保留日志，允许重试 |
 | N01-F01 | RunAgent(ctx, cfg) | N01 | 5 | N01-F02, N03-F01, N03-F02, N02-F01, N01-F03 | AGENT_START |
 | N01-F03 | StartSchedulers(ctx) | N01 | 3 | N05-F01, N06-F01, N09-F04, N12-F06 | 每个 job 独立 recover |
-| N01-F04 | AgentHealth() | N01 | 3 | N03-F01 | 供 snapshot |
+| N01-F04 | AgentHealth() | N01 | 3 | N03-F01 | core-neutral health；P0 Xray probe；供 snapshot |
 | N01-F06 | ShutdownAgent(ctx) | N01 | 3 | N05-F01 | AGENT_STOP |
 | C04-F08 | GetCredential(id) | C04 | 3 | C01-F58, C04-F05 | CREDENTIAL_GET |
 | C04-F09 | ListCredentials() | C04 | 3 | C01-F60 | CREDENTIAL_LIST |

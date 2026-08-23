@@ -19,9 +19,10 @@
 
 ## 当前 blocker 与下一步
 
-1. `N01-F02 LoadAgentConfig()` 经 Xray-install、3x-ui、Remnawave/RemnaNode、v2node、Xboard-Node、XrayR、
-   V2bX 与 sing-box 安装脚本定向复核后，只剩 Xray API 端口策略需用户冻结：配置中必填 loopback
-   `host:port`，或采用 XUI 默认 `127.0.0.1:10085`。正式 PM01 已停止，尚未创建 Issue、Worker 或产品分支。
+1. 用户已冻结 N01-F02 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
+   `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
+   P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。产品 blocker 已解除；
+   正式 PM01 将从尚无 Issue/Worker/产品分支的 clean gate 恢复 N01-F02。
 2. N01-F04 AgentHealth provider、N02-F07 handler 与 N02-F02/F04/F06 command common leaves 已闭环；下一项为
    PM01-owned `N01-F02 LoadAgentConfig()`。它无 direct callee，并直接解除 N01-F01 的一个阻塞边；不声称
    N01-F01/F03、scheduler、command framing/serve loop 或用户可达 IPC 完成。
@@ -46,7 +47,7 @@
 
 ## 截至 2026-08-23 的最近观察
 
-- `main == origin/main == adbfdb997e7051f5935e39c05209bf238a32304b`；PR #657 已合并为
+- 本轮裁决写入前 fresh 核验 `main == origin/main == c895214174a713028b01f6b3092c209cbe976fef`；PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
 - 产品进度继续使用保守口径：55/541 Functions（10.17%）、145/1598 points（9.07%）；合同、纠错、文档、
@@ -70,8 +71,8 @@
   整条能力完成。
 - 最近文档整理已收口入口、索引、返回链、Role 文档 ownership 与启动提醒，交付见 PR #635。具体
   PM/Worker/Function 文件不属于本轮审核范围。上述观察不是 live 状态替代品，开始后续工作前必须 fresh 验证。
-- 2026-08-23 本次 fresh 接管时，当前 `capi` 环境只有 Supervisor Session 为 Active；没有 Active PM、
-  Reviewer 或 Worker。后续每次派遣和收口仍须重新查询，不能把本段观察当作 live truth。
+- 2026-08-23 当前正式 PM01 N01-F02 Session 已创建并停在产品裁决 gate；没有 Active Worker。裁决已完成，
+  发布 spec 后恢复该 PM。后续每次派遣和收口仍须重新查询，不能把本段观察当作 live truth。
 
 ## 状态维护规则
 
