@@ -101,7 +101,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 - Active PM00 task：仅冻结 runnable Controller configuration/startup contract；唯一 Issue
   [#640](https://github.com/wcyws/xui/issues/640)，branch `codex/pm00-runnable-controller-contract-640`，baseline
-  `2a7b0e7017f44f6a2063eacfa7e550d18d4cee93`。本任务无 Worker、无产品代码、无 Zcode。
+  `2a7b0e7017f44f6a2063eacfa7e550d18d4cee93`，唯一 PR
+  [#641](https://github.com/wcyws/xui/pull/641)。本任务无 Worker、无产品代码、无 Zcode。
 - Frozen contract：[`workers/controller-runnable-config-startup-contract-640.md`](workers/controller-runnable-config-startup-contract-640.md)。
   它固定 JSON < environment precedence、HTTP/HTTPS 独立开关、显式 bind address 与 `80` / `443` 默认端口、
   32-byte Base64 SecretCodec key 的 env-first/file-fallback fail-closed 规则、显式 PEM certificate/key file、PM16

@@ -4,6 +4,7 @@
 
 - PM tracking: [#17](https://github.com/wcyws/xui/issues/17)
 - Contract Issue: [#640](https://github.com/wcyws/xui/issues/640)
+- Contract PR: [#641](https://github.com/wcyws/xui/pull/641)
 - Branch: `codex/pm00-runnable-controller-contract-640`
 - Baseline: `2a7b0e7017f44f6a2063eacfa7e550d18d4cee93`
 - Function scope: C00-F01 plus the minimum C00-F05/C00-F06 process composition needed for a runnable Controller.
