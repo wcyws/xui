@@ -2,7 +2,7 @@
 
 ## Current
 
-- 状态：进行中；唯一正式 Worker，等待本 Session fresh 验收与实现。
+- 状态：实现与本地验证完成；唯一正式 Worker，待首次 push、创建 PR 和 PM08 review。
 - exact Session/task ID：`01a02f29-16cb-7223-aab1-e5c6f5abc54b`
 - 模型：`gpt-5.6-luna`；reasoning：`max`
 - Linux 用户/HOME：`capi` / `/home/capi`
@@ -10,7 +10,7 @@
 - 产品分支：`pm08/n04-f11-read-recent-logs-701`
 - cwd/worktree：`/home/capi/.codex/worktrees/ff1f/xui`
 - 产品 baseline：启动时 HEAD/local branch/`origin/main` 均为 `b17be6afb056efb116b687ba043aa8b1a2bfb334`；当前
-  `origin/main` 仍为该 baseline，本地实现 head 为 `f866365`。
+  `origin/main` 仍为该 baseline，本地实现 head 为 `f866365`，当前文档同步 head 为 `70e1957`。
 - upstream：当前首个提交尚未 push，尚未建立；首次 push 按要求使用
   `git push -u origin pm08/n04-f11-read-recent-logs-701`
 - 工作树：仅本任务两份 PM08 文档与 `internal/node/xray/recent_logs.go`、
@@ -64,7 +64,7 @@
 - `go test ./internal/node/xray -count=100`、`go test -race ./internal/node/xray -count=1`、
   `go vet ./internal/node/xray`、`go test ./...`、`go vet ./...`、gofmt 检查和 `git diff --check` 均通过。
 - 当前实现路径：`internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go`；实现提交
-  `f866365`，尚未 push。
+  `f866365`，文档同步提交 `70e1957`，均尚未 push。
 
 ## GitHub 与交付
 

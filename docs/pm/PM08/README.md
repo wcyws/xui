@@ -113,9 +113,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   为 `workers/n04-f11-read-recent-logs.md`；Linux 用户/HOME `capi` / `/home/capi`；filesystem
   `unrestricted`、approval `disabled/never`；启动时 HEAD/local branch/`origin/main` 均为
   `b17be6afb056efb116b687ba043aa8b1a2bfb334`，当前 `origin/main` 仍为该 baseline，本地实现 head 为
-  `f866365`；upstream 尚未建立，待首次 push；当前工作树仅有本任务两份文档与
+  `f866365`、当前文档同步 head 为 `70e1957`；upstream 尚未建立，待首次 push；当前工作树仅有本任务两份文档与
   `internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go` 授权变更；focused
-  repeat/race、affected/all vet、`go test ./...`、gofmt 和 diff-check 已通过，尚未 commit/push。本任务只允许
+  repeat/race、affected/all vet、`go test ./...`、gofmt 和 diff-check 已通过；实现与文档已提交，尚未 push。本任务只允许
   `internal/node/xray/**` 与上述两份 PM08 文档，未修改 shared contract/global schema，不触碰真实 host service。
 - 状态：N04-F04 `RestartActive()` 已完成并通过产品 PR [#699](https://github.com/wcyws/xui/pull/699) 合入 `main`，merge commit `b7fcf94381192443ef37b6763ed099b76a3c4b16`；Function Issue [#698](https://github.com/wcyws/xui/issues/698) 已关闭。
 - Active Worker：N04-F11 唯一正式 Worker Session/task `01a02f29-16cb-7223-aab1-e5c6f5abc54b`；N04-F04 Worker 已归档，模型 `gpt-5.6-luna` / reasoning `max`；原 worktree `/home/capi/.codex/worktrees/601d/xui` 已在确认 clean 后回收。
