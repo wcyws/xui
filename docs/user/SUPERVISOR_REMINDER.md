@@ -54,7 +54,8 @@ Worker 生命周期已收口。
 阻塞边。完成边界只包含读取 Agent 配置并形成最小稳定 AgentConfig（traffic 默认 5 秒及合同已有 API/路径）；
 不实现 RunAgent、scheduler、reload、shutdown、IPC composition、CLI 或用户可达能力。
 
-正式 PM01 fresh gate 已确认该 Function 存在真实产品合同缺口，当前停止且尚未创建 Issue、Worker 或产品分支：
-需要用户冻结默认配置文件路径、JSON exact fields/structure、interval 与 API address 编码、配置文件缺失语义、
-稳定 error code/event。现有可复用事实只有 `/etc/xui/agent` 配置目录、`/var/lib/xui/state.db` state 默认路径、
-`/run/xui/agent.sock` UDS 默认路径与 traffic 默认 5 秒；不得由 PM/Worker 发明其余兼容面。
+正式 PM01 fresh gate 后因产品合同缺口停止，尚未创建 Issue、Worker 或产品分支。按用户纠正补查
+Xray-install、3x-ui、Remnawave/RemnaNode、v2node、Xboard-Node、XrayR、V2bX 与 sing-box 安装脚本后，
+可收敛为独立 `/etc/xui/agent/config.json`、严格 flat JSON、Go duration `traffic_interval`、缺文件/无效文件
+失败及单一 load error。XUI source 已要求 Xray API 使用 loopback TCP；参考项目没有统一端口，因此只剩
+`xray_api_address` 必填或冻结默认 `127.0.0.1:10085` 需要用户选择。
