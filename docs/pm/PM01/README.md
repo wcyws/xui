@@ -93,6 +93,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- 当前任务：N02-F06 `RecoverCommandPanic(handler)` 是唯一 Active Function。Function Issue #669、产品分支 `pm01/n02-f06-recover-command-panic`，baseline `b1544f7a705f46a116caa243c0a5d191c94bb9fb`；合同只允许现有 `command.Handler` 的最小 recovery wrapper：正常 response/error 原样透传，panic 返回稳定 `node.ipc_command_panic` / `COMMAND_PANIC` 结构化错误并以 debug stack 供诊断，且不泄漏 panic 值或 opaque payload。直接 consumer 仍是未来 N02-F03；不实现 framing、serve loop、N02-F05、领域 handler、N01 lifecycle、CLI 或用户可达 IPC。
+- Worker lifecycle：N02-F06 Worker 尚未创建；kickoff 文档为 `docs/pm/PM01/workers/n02-f06-recover-command-panic.md`。PM01 将只创建一个 `gpt-5.6-luna / max` 正式 Worker，并在 materialize 后记录 Session、worktree、环境与 exact kickoff head。
 - 状态：N00 Node Install Foundation（N00-F01..F06）已通过 PR #31 合入 `main`；N03-F01/F02/F04/F05 已分别通过 PR #56/#58/#60/#67 合入；N03-F01 root-portable test 基线维护已通过 PR #62 合入且 Function 完成数不变；既有 N00-F01 correction 已通过 PR #70 合入 `main`，merge commit 为 `918106fe9e65fe53576392e7bb887e9984932343`
 - 当前任务：N02-F04 `ValidateCommandVersion(req)` 已完成。PM01 在固定 head `43f824d9462e161ffc9ce7fd7f64af1632b0e544` 双轴验收为 Standards/Spec 0/0 findings，并由产品 PR #666 以 merge commit `75b7d739be7b258fd7f0d83f667666514cac0de6` 合入 `main`；Function Issue #665 已按 completed 收口。实现只提供 `command.CommandRequest{SchemaVersion}`、`command.SchemaVersionV1 = "command.xui/v1"` 与纯校验 seam；不实现 N02-F03、framing/serialization、连接循环、N02-F05/F06、领域 handlers、N01 lifecycle、CLI 或用户可达 IPC。
 - Worker lifecycle：N02-F04 唯一正式 Worker Session `01a02df6-9b5b-70b3-bf66-94434421e1a8` 使用 `gpt-5.6-luna / max`、独立 worktree `/home/capi/.codex/worktrees/3eb4/xui` 和当前 capi 用户自己的完全访问环境；PM01 验收后已归档。唯一产品 branch 的远端已随 merge 删除，本地 branch 与 Worker worktree 已精确回收。上一 N02-F02 Worker Session `01a02de0-d8e2-72f1-94f1-b4a73052a019` 保持归档，不得恢复。
