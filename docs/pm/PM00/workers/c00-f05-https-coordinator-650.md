@@ -100,3 +100,11 @@ mutex, retry, reload, readiness, signal handling, or separate shutdown API was a
 enabled server's existing bounded lifecycle; it does not impose a second lifecycle policy. PM00 next verifies the exact
 allowlist/diff and PR metadata, then owns ordinary acceptance, merge, Issue #650 closure, and branch/worktree cleanup;
 this Worker does not merge the PR.
+
+### Delivery record
+
+- Implementation commit: `aed2cc9194d013b2fd31c79478420784670855ee`; branch pushed to origin.
+- Non-draft PR: [#651](https://github.com/wcyws/xui/pull/651), base `main`, head branch
+  `pm00/c00-f05-https-coordinator-650`; fresh state is OPEN, `draft=false`, mergeable `clean`, and not merged.
+- The PR body contains `Closes #650` and `Refs #17`. Issue #650 remains open pending PM00 acceptance and ordinary
+  merge; no GitHub check runs are configured at this handoff.
