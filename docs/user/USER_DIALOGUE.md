@@ -22,6 +22,9 @@
 - **Zcode 协作裁决**：只有用户当轮明确要求时才管理 live Zcode；历史队列、计数和称谓不构成当前授权。
 - **历史 Function 与交付证据**：按 Function ID、日期、Issue/PR、commit 或模块关键词读取 Reviewer、PM、
   Worker 和状态快照；读取后仍须以 fresh 代码/Git/GitHub/Role 事实为准。
+- **进度量化与 Supervisor 交接**：产品进度按已合入且边界完整的 active-catalog Function/points 复算，
+  Zcode sidecar 与临时综合值分列且不得冒充产品可用度；除真实用户决策或正式交接外持续推进。2026-08-23
+  本轮原始要求和交接边界按 archive 索引精确读取。
 
 以后新增用户原始表达时，按日期写入 archive 数据文件并登记到 archive 唯一索引；同时只把仍有效含义
 增量合并到 `USER_REQUIREMENTS.md` 和相关 current 文档，不在本文件复制文件清单或重建完整历史摘要。

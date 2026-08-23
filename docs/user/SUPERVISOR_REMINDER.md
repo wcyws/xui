@@ -23,9 +23,14 @@
 
 ## 下一消费点
 
-下一条产品工作先消费 `PRODUCT.md` 的 Controller 启动、SecretCodec、SPA 与 P0 inbound 合同，并检查
-“未决事项”；P0 只实现 Xray 但保留 sing-box 的最小 Core Adapter 接口，测试只做满足明确需求的最小
-功能测试。新 Supervisor 已完成 fresh 接管；接管时只有 Supervisor 为 Active，先前排队的当前用户环境
-PM00 创建请求未 materialize。下一项产品工作只能先创建正式 PM00 冻结 runnable Controller
-configuration/startup contract，合同冻结前不得创建 Worker；本轮不自动启动。阻塞和计划从 `STATUS.md`
-获取，branch、PR、Role 和代码状态仍必须 fresh 查询。
+Controller runnable configuration/startup、embedded SPA production build 与 retained deterministic binary 已
+完成真实 consumer smoke；当前只证明现有 Controller composition，不代表 polling/telemetry、Node IPC、
+Xray compiler/runtime、deployment 或自治主链完成。保守产品进度为 `50/541 Function = 9.24%`、
+`131/1598 points = 8.20%`；不得把合同、纠错、docs/closeout、build helper 或 C29-F10 bounded slice
+重复计入。
+
+下一 Supervisor 先按唯一启动链 fresh 核对 `main`、GitHub、Role 与本口径，再从 `PRODUCT.md`、
+`DELIVERY.md`、active catalog 和 owning PM current 中识别下一条真实依赖链。不得自动启动下一 Function；
+选题涉及用户优先级或需新的产品授权时向用户给出最小明确选择。获得授权后持续推进，除真实用户决策或
+正式 Supervisor 交接外不得停在计划或中间汇报。P0 只实现 Xray 并保留 sing-box 最小 Core Adapter seam；
+Zcode 未获当轮明确启用时不得读取或管理 live Zcode。

@@ -36,6 +36,10 @@
 - 上下文开始影响需求理解时，停止新调度，持久化当前状态、阻塞和下一步，向用户提供完整可复制的
   Supervisor 交接提示词；Supervisor task 保持可见，由用户决定归档。
 - Supervisor 在不需要用户产品决策且无需正式交接时持续推进，不以中间汇报代替执行或自行停止。
+- 项目总进度采用可复算的保守口径：产品完成度只统计已合入且完成边界可映射到 active catalog 的
+  Function ID，并同时报告 points；合同、纠错、docs/closeout、构建辅助和 bounded slice 不重复计数。
+  已结束的 Zcode sidecar 如需展示，必须与产品 Function 分列；任何临时等权综合值都必须明确不代表
+  产品完成度或端到端可用度。
 
 ## Role 与委派原则
 

@@ -42,6 +42,12 @@
   关键词 `root级权限`、`Linux用户`、`项目Role`、`自己的环境`、`Supervisor交接`；核对正式 Role 的环境
   含义或本次交接触发原因时读取。
 
+## 2026-08-23 项目进度量化与下一 Supervisor 交接
+
+- [`2026-08-23_USER_DIALOGUE_PROGRESS_AND_SUPERVISOR_HANDOFF.md`](2026-08-23_USER_DIALOGUE_PROGRESS_AND_SUPERVISOR_HANDOFF.md)：
+  关键词 `总进度百分比`、`50/541`、`131/1598`、`下一 Supervisor 提示词`、`不要反复提醒`、`不要停止`；
+  核对本轮量化口径、完成边界和交接要求时读取。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
