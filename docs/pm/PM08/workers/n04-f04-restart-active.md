@@ -2,14 +2,19 @@
 
 ## Current
 
-- 状态：Function Issue 已创建，唯一正式 Worker 待启动。
+- 状态：唯一正式 Worker 已通过修复后的启动验收，N04-F04 实现进行中。
 - 产品 baseline：`b5ced4c6df08026e4bfd51a284864116fb640baa`。
 - 产品分支：`pm08/n04-f04-restart-active-698`。
 - Function Issue：[#698](https://github.com/wcyws/xui/issues/698)。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)。
-- startup branch/head：待启动提交后记录。
-- Worker Session、模型、权限、cwd/worktree：待启动验收后记录。
+- startup branch/head：`pm08/n04-f04-restart-active-698` / `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`；本地与 `origin` 均精确指向该 head。
+- Worker Session、模型、权限、cwd/worktree：`01a02f07-9616-7ac1-915d-25d392993ff1`（active），`gpt-5.6-luna` / `max`；Linux `capi` / `/home/capi`；filesystem `unrestricted`、approval `disabled/never`；uid `1002`、gid `0`、groups `root uucp sudo`；`/home/capi/.codex/worktrees/601d/xui`。
 - PR：待创建。
+
+## 启动验收证据
+
+- 首次 fresh gate：本 Worker worktree `/home/capi/.codex/worktrees/601d/xui` 为 detached `HEAD`，HEAD=`b2807f4e25f307cd548087f9f8f24d389a9d5e1d`；目标分支当时由 PM08 app-owned worktree `/home/capi/.codex/worktrees/a4ca/xui` 占用，因此按规则停止并报告 PM08；未修改文件、未创建替代分支、未触碰真实 systemd/Xray。
+- PM08 修复后 fresh gate：PM08 将 `/home/capi/.codex/worktrees/a4ca/xui` 切回同一 head 的 detached worktree，未删除 worktree；目标分支不再被占用。本 Worker 随后在同一 Session/worktree checkout 既有 `pm08/n04-f04-restart-active-698`，当前 status 为 clean、tracking `origin/pm08/n04-f04-restart-active-698`，HEAD 与 local/origin 均为 `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`。
 
 ## 任务
 
