@@ -97,6 +97,26 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### 2026-08-23 C00-F01 Controller configuration — Issue #644
+
+- `C00-F01 LoadControllerConfig(path, env)` 已由唯一正式 Worker Session
+  `01a02c7e-c087-7c70-bcb2-6d4e48d86ddc`（`gpt-5.6-luna/max`，`capi` 自有
+  `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、root group/`sudo -n`、完全访问）在独立 worktree
+  `/home/capi/.codex/worktrees/8eef/xui` 实现；Worker 当前已完成并 idle，无第二 Worker。
+- Worker Issue [#644](https://github.com/wcyws/xui/issues/644)，branch
+  `pm00/c00-f01-controller-config-644`，产品 baseline
+  `e81d60d99aadb260254ba6c7ea049d198ead6a66`；实现 commit
+  `1c15712a0c9486bc496d24b54cf7c61ff259d8b8`，Worker 交付 head
+  `0d0f61e1c8071d2d9607d855afff6c6d0f201e75`，Ready PR
+  [#645](https://github.com/wcyws/xui/pull/645)。任务说明与证据见
+  [`workers/c00-f01-controller-config-644.md`](workers/c00-f01-controller-config-644.md)。
+- 已完成 defaults → optional strict JSON → present environment override、数据库/HTTP/HTTPS/TLS path/
+  SecretCodec source 字段、最小 validation、`APP_CONFIG_LOADED` / structured `APP_CONFIG_FAILED`；既有
+  `OpenControllerDB` 直接消费相同数据库字段。PM fresh focused 与 app package tests、gofmt、diff-check、
+  strict allowlist 均 PASS；PM 双轴验收为 Standards 0 / Spec 0。
+- 边界保持：不读取/解码 secret 或 TLS 文件，不实现 embed、listener coordinator、`StartController`、
+  signal、DB startup 或 `cmd/xpanel-controller`。下一最小 slice 在本 PR 合并收口后继续；当前无产品 blocker。
+
 ### 2026-08-23 runnable Controller configuration/startup contract — Issue #640
 
 - PM00 contract task：仅冻结 runnable Controller configuration/startup contract；唯一 Issue

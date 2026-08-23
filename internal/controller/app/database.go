@@ -25,11 +25,21 @@ const (
 	CodeDBOpenFailed derrors.Code = "DB_OPEN_FAILED"
 )
 
-// ControllerConfig is the minimal PM00-owned configuration consumed while
-// opening the Controller database.
+// ControllerConfig is the PM00-owned configuration shared by the process
+// configuration loader and Controller database opener.
 type ControllerConfig struct {
-	DatabasePath        string
-	DatabaseBusyTimeout time.Duration
+	DatabasePath         string
+	DatabaseBusyTimeout  time.Duration
+	HTTPEnabled          bool
+	HTTPBindAddress      string
+	HTTPPort             int
+	HTTPSEnabled         bool
+	HTTPSBindAddress     string
+	HTTPSPort            int
+	HTTPSCertificateFile string
+	HTTPSPrivateKeyFile  string
+	SecretKeyFile        string
+	SecretKeyValue       string
 }
 
 // OpenControllerDB opens and configures the Controller SQLite database, then
