@@ -66,8 +66,8 @@ do not merge it. PM16 performs review,返修, merge, Issue/branch/worktree/Sessi
 
 ## Current implementation and handoff
 
-- Worker role/session: `PM16 Worker WEB-PROD-BUILD #653`, thread `01a02ced-b74a-7c81-8ec5-fbd0a6d5ee3f`, active
-  `gpt-5.6-luna / max`; branch `pm16/web-production-build-653` is attached to the independent Worker worktree.
+- Worker role/session: `PM16 Worker WEB-PROD-BUILD #653`, thread `01a02ced-b74a-7c81-8ec5-fbd0a6d5ee3f`,
+  `gpt-5.6-luna / max`; implementation delivered from its independent Worker worktree.
 - Exact implementation path: executable `web/build-production.sh` only. It resolves the repository root, runs
   `npm --prefix web ci` and `npm --prefix web run build`, preserves PM00's tracked `spa/dist/.gitignore` and
   `spa/dist/.gitkeep` markers while removing all other staging contents, copies `web/dist/.` to
@@ -93,3 +93,6 @@ do not merge it. PM16 performs review,返修, merge, Issue/branch/worktree/Sessi
 - Scope accounting: Worker delta relative to brief head `90234262f11f480c32be3d5d4a82c41cfbfa7d8c` is exactly two
   paths, `web/build-production.sh` and this task note. PR #655 relative to `main` contains three paths because it also
   carries PM-owned `docs/pm/PM16/README.md` preparation commits; Worker did not modify that README.
+- PM16 acceptance: implementation head `4e8efd72e036ea3ac5efd12e5128c8616c4f64f1` plus Worker evidence correction
+  `fa9dce0fd2e86ad54fc7675bdaae3f473a71dcc6` passed the independent positive/negative build proof, focused Web/Go
+  checks, strict allowlist, and Standards/Spec review. PM16 added only final current/handoff integration afterward.
