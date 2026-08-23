@@ -96,7 +96,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前任务：N01-F02 `LoadAgentConfig()`，唯一 Function Issue #684，产品分支
   `codex/pm01-n01-f02-load-agent-config`，基线 `3ce06d858bd9230ddcad10d63f9bb38917d86d65`。精确合同、
   允许路径、provider/consumer、验证和禁止边界见
-  [`workers/n01-f02-load-agent-config.md`](workers/n01-f02-load-agent-config.md)。Active Worker 尚未启动。
+  [`workers/n01-f02-load-agent-config.md`](workers/n01-f02-load-agent-config.md)。唯一正式 Worker Session
+  `01a02e88-6bc3-7172-abc9-d739b8490114`（`gpt-5.6-luna / max`）在独立 worktree
+  `/home/capi/.codex/worktrees/506e/xui` 完成实现并 handback；PR #686 以 candidate head
+  `c481127aa21408ef5db056b0a2d0fb232e71cc1a` 等待 PM fixed-head 终验，Worker 保留但当前 idle。
 - N01-F02 冻结合同：required `/etc/xui/agent/config.json` 严格 JSON；根字段仅
   `traffic_interval/state_db_path/ipc_socket_path/core`，`core` 仅 `type/api_address`。traffic 缺省 `5s`，
   state/IPC 缺省 `/var/lib/xui/state.db` 与 `/run/xui/agent.sock`；`core.type=xray` 和显式 loopback
