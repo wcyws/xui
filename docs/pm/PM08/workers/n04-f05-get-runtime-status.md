@@ -2,7 +2,7 @@
 
 ## Current
 
-- 状态：实现已完成，Ready handoff；等待 PM08 在固定 head 做 Standards + Spec 双轴验收；唯一正式 Worker。
+- 状态：PM08 fixed-head 双轴验收已通过，product-merge-pending；唯一正式 Worker。
 - exact Session/task ID：`01a02ecc-f74e-7652-850a-b637d230b548`
 - 模型：`gpt-5.6-luna`；reasoning：`max`
 - Linux 用户/HOME：`capi` / `/home/capi`
@@ -59,11 +59,13 @@ sing-box adapter、第三 Core registry；不增加配置、fallback、retry、�
 ## Ready handoff
 
 - exact implementation head：`b03935b7b5c83a700b1f63bc8114a1af5db2131f`；此前 Ready handoff 文档证据提交：`cffab59747abb738622ffc71b090155c6e85acd6`；PR #693 与返修均继续同一分支。
+- PM08 acceptance：reviewed code head 固定为 `85845af63232905d9f1d54c38b89f383124e9e0b`；Standards 0（hard 0、judgement-call smells 0），Spec 0。
+- PM fresh verification：`go test -race -count=1 ./internal/node/xray`、`go vet ./...`、`go test -count=1 ./...`、gofmt、`git diff --check`、严格四路径 allowlist，全部通过。
 - exact changed paths：`internal/node/xray/runtime_status.go`、`internal/node/xray/runtime_status_test.go`、`docs/pm/PM08/README.md`、`docs/pm/PM08/workers/n04-f05-get-runtime-status.md`；严格 allowlist 通过。
 - 生产数据源：`systemctl show xray.service` 的 `MainPID`、`ExecMainStartTimestamp`、`ExecMainStatus`；active PID 的 `/proc/<PID>/status` `VmRSS`；仅读。
 - 行为：active 返回 PID/RSS bytes/started_at/exit status；inactive/exited 的 PID 0 与 systemd 退出事实正常返回，不读 `/proc/0`；命令、文件或解析失败返回带 module/function/unit/phase 且保留 cause 的 contextual error。
 - 验证：`go test -race ./internal/node/xray`、`go vet ./...`、`go test ./...`、gofmt、`git diff --check` 均通过；focused tests 覆盖 active、inactive/exited、systemd failure、systemd parse failure、`/proc` read failure，并经 exported provider API 调用。
-- 边界：未实现任何 production caller、lifecycle mutation、stats、user/slot/deployment、scheduler/compiler、Agent wiring、sing-box/第三 Core、配置、fallback、retry；无 planned technical debt。PM08 请在最终 exact head 做双轴 review，返修继续本分支和 PR #693。
+- 边界：未实现任何 production caller、lifecycle mutation、stats、user/slot/deployment、scheduler/compiler、Agent wiring、sing-box/第三 Core、配置、fallback、retry；无 planned technical debt。PM08 acceptance 后状态为 product-merge-pending；不在本 Worker Session 合并、关闭 Issue 或删除 branch/worktree。此次文档更新仅为 docs-only head，不宣称其为 reviewed code head。
 
 ## 文档责任与历史
 
