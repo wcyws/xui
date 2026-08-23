@@ -1,0 +1,91 @@
+package app
+
+import (
+	"context"
+	"errors"
+	"log/slog"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/controller/httpapi"
+)
+
+const (
+	// EventAppComponentUnavailable identifies an optional Controller component
+	// that could not be made available during startup.
+	EventAppComponentUnavailable = "APP_COMPONENT_UNAVAILABLE"
+	// EventAppStart identifies a hard Controller listener start failure.
+	EventAppStart = "APP_START"
+	// EventAppShutdown identifies normal or failed context-driven shutdown.
+	EventAppShutdown = "APP_SHUTDOWN"
+
+	// CodeAppStart identifies a hard Controller listener start failure.
+	CodeAppStart derrors.Code = "APP_START"
+	// CodeAppShutdown identifies a Controller shutdown failure after caller
+	// context cancellation.
+	CodeAppShutdown derrors.Code = "APP_SHUTDOWN"
+)
+
+var errNodePollingUnavailable = errors.New("node polling scheduler is unavailable")
+
+// StartController builds the Controller router once, starts the optional
+// polling scheduler, and blocks in the caller-owned HTTP server until it
+// exits. The derived child context is the shared cancellation boundary for
+// both consumers.
+func StartController(ctx context.Context, controller *Controller) error {
+	childCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	handler := httpapi.BuildRouter(controller.Services)
+	if isNilLike(controller.NodePollingScheduler) {
+		logNodePollingUnavailable(errNodePollingUnavailable)
+	} else if cause := controller.NodePollingScheduler.ScheduleNodePolling(childCtx); cause != nil {
+		logNodePollingUnavailable(cause)
+	}
+
+	serverErr := controller.HTTPServer.Start(childCtx, handler)
+	if ctx.Err() != nil {
+		if serverErr == nil {
+			slog.Info(EventAppShutdown, "component", "http")
+			return nil
+		}
+		slog.Error(EventAppShutdown, "component", "http", "cause", serverErr)
+		return shutdownControllerError(serverErr)
+	}
+	if serverErr == nil {
+		return nil
+	}
+
+	cancel()
+	slog.Error(EventAppStart, "component", "http", "cause", serverErr)
+	return startControllerError(serverErr)
+}
+
+func logNodePollingUnavailable(cause error) {
+	slog.Error(
+		EventAppComponentUnavailable,
+		"component", "node_polling",
+		"cause", cause,
+	)
+}
+
+func startControllerError(cause error) error {
+	return derrors.New(CodeAppStart, "controller start failed").
+		WithOp("app.StartController").
+		WithContext(
+			"event", EventAppStart,
+			"phase", "http_server",
+			"component", "http",
+		).
+		WithWrap(cause)
+}
+
+func shutdownControllerError(cause error) error {
+	return derrors.New(CodeAppShutdown, "controller shutdown failed").
+		WithOp("app.StartController").
+		WithContext(
+			"event", EventAppShutdown,
+			"phase", "http_server",
+			"component", "http",
+		).
+		WithWrap(cause)
+}
