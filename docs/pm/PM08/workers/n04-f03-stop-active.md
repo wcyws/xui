@@ -17,7 +17,7 @@
 
 ## Ready handoff
 
-- exact implementation/PR head：`3c14cd61ae2c37467dfdb2af6cb81aa94cbc32f9`。
+- exact implementation head：`3c14cd61ae2c37467dfdb2af6cb81aa94cbc32f9`。
 - API：`(*RuntimeStatusProvider).StopActive(ctx) (RuntimeStatus, error)`；先执行 `systemctl stop xray.service`，成功后直接复用 `GetRuntimeStatus(ctx)` 返回 stop 后可观察状态。
 - stop 失败返回零值并保留真实 cause，错误包含 `module=xray function=StopActive unit="xray.service" phase=stop`；status 阶段失败原样保留既有 `GetRuntimeStatus` 的 cause/context。
 - 已 inactive 服务遵循真实 systemd stop 成功语义；不增加 retry/fallback。唯一运行副作用是请求停止固定 `xray.service`；不修改 Slot metadata、DB、symlink 或其他状态。
