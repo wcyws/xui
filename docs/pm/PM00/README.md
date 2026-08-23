@@ -97,6 +97,16 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### 2026-08-23 C00-F05 HTTPS server/coordinator — Issue #650
+
+- 当前唯一任务为 `C00-F05` listener composition：real HTTPS server + fixed HTTP/HTTPS coordinator；Worker Issue
+  [#650](https://github.com/wcyws/xui/issues/650)，branch `pm00/c00-f05-https-coordinator-650`，baseline
+  `a7fd4e4c44e8bd7f96d14929ae03f4b016e01fb2`，任务见
+  [`workers/c00-f05-https-coordinator-650.md`](workers/c00-f05-https-coordinator-650.md)。
+- 本 slice 只复用现有 bounded server lifecycle，让一个或两个 real transports 共享 handler/context，并让
+  failure component/cause 准确进入 `StartController`；不实现 cmd、embed/build、DB composition 或 provider。
+- formal Worker 正在创建，materialize 且 PM 验收前不计 Active；当前无产品 blocker，也不创建第二 Worker。
+
 ### 2026-08-23 C00-F05 secret/TLS startup preflight — Issue #648
 
 - `C00-F05` startup preflight 已由唯一正式 Worker Session
