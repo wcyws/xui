@@ -59,7 +59,7 @@ catalog/core/user/routes/archive, other PM docs, unrelated controller packages, 
 
 ## Current implementation and evidence
 
-- 2026-08-23 Worker implementation is delivered on the attached existing branch at head `2da9c627776d643238aa54c3d9e6d35130532eee`;
+- 2026-08-23 Worker implementation is delivered on the attached existing branch at PR head `108e512fa4b35deb4e9aad58affbb5a7dc1b7ca2`;
   non-draft PR [#654](https://github.com/wcyws/xui/pull/654) targets `main` and remains unmerged. The fresh checkout
   compiles with only tracked staging markers; `LoadEmbeddedSPA` returns structured `APP_CONFIG_FAILED` at
   `phase=spa_embed` when `index.html` is absent, before `OpenControllerDB`.
@@ -79,7 +79,31 @@ catalog/core/user/routes/archive, other PM docs, unrelated controller packages, 
   and no DB file; focused SPA/app/cmd tests pass; real PM16 `npm --prefix web ci` and `npm --prefix web run build`
   output was copied only to ignored staging and a real command binary built; HTTP-only smoke served the real SPA and
   returned API unknown `404` before clean SIGTERM exit; HTTPS-only and HTTP+HTTPS smokes served successfully and exited
-  cleanly on SIGTERM; occupied-listener smoke returned non-zero `APP_START` with the original bind cause.
+  cleanly on SIGTERM; occupied-listener smoke returned non-zero `APP_START` with the original bind cause. The frozen
+  #640 dashboard acceptance was also run against that real staged binary, without product-code or harness changes:
+
+  ```sh
+  npm --prefix web ci && npm --prefix web run build
+  cp -a web/dist/. internal/controller/app/spa/dist/
+  go build -o /tmp/xui-c00-f06-dashboard.jLS3ZK/xpanel-controller ./cmd/xpanel-controller
+  XUI_CONTROLLER_DB_PATH=/tmp/xui-c00-f06-dashboard.jLS3ZK/controller.db \
+  XUI_CONTROLLER_HTTP_ENABLED=true XUI_CONTROLLER_HTTP_BIND_ADDRESS=127.0.0.1 \
+  XUI_CONTROLLER_HTTP_PORT=18084 XUI_CONTROLLER_HTTPS_ENABLED=false \
+  XUI_CONTROLLER_SECRET_KEY=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8= \
+  /tmp/xui-c00-f06-dashboard.jLS3ZK/xpanel-controller \
+  >/tmp/xui-c00-f06-dashboard.jLS3ZK/command.log 2>&1 &
+  controller_pid=$!
+  curl --fail http://127.0.0.1:18084/ -o /dev/null
+  curl --output /tmp/xui-c00-f06-dashboard.jLS3ZK/dashboard.json \
+    --write-out '%{http_code}' http://127.0.0.1:18084/api/v1/dashboard/summary
+  jq -r '.error.code // empty' /tmp/xui-c00-f06-dashboard.jLS3ZK/dashboard.json
+  kill -TERM "$controller_pid"; wait "$controller_pid"
+  ```
+
+  The command returned `503`; the response was `{"ok":false,"request_id":"70225568ff7bbf5a4075fc191edbd07f","error":{"code":"UNAVAILABLE","message":"dashboard summary HTTP handler is unavailable"}}`;
+  `jq -r '.error.code // empty' /tmp/xui-c00-f06-dashboard.jLS3ZK/dashboard.json` returned `UNAVAILABLE`, the root probe returned `200`, and SIGTERM
+  returned exit `0`. Generated assets were removed afterward, leaving only tracked `.gitignore`/`.gitkeep` staging
+  markers.
 - Boundary remains strict: no `web/**`, build script, catalog/core/user/routes/archive, other PM docs, polling provider,
   fake/no-op/mock production dependency, retry/reload/readiness/daemon/state-machine/plugin/sing-box work. PM16's
   production clean/copy/index preflight/build script remains the outstanding #5 handoff and is not claimed here.
