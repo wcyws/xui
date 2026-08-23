@@ -2,7 +2,7 @@
 
 ## Current
 
-- 状态：PM08 fixed-head 双轴验收已通过，product-merge-pending；唯一正式 Worker。
+- 状态：已交付并完成生命周期收口；无 Active Worker。
 - exact Session/task ID：`01a02ecc-f74e-7652-850a-b637d230b548`
 - 模型：`gpt-5.6-luna`；reasoning：`max`
 - Linux 用户/HOME：`capi` / `/home/capi`
@@ -10,12 +10,12 @@
 - cwd/worktree：`/home/capi/.codex/worktrees/e41f/xui`
 - 产品 baseline：`8b245f25e285f819ab8720701f57498eeac56aa5`
 - setup head：`b016093809b00a1bda185f76725511e6271dcd0b`
-- 当前唯一分支：`pm08/n04-f05-runtime-status-692`，已由 detached setup worktree 挂接，当前 clean
+- 产品分支：`pm08/n04-f05-runtime-status-692`，已从远端和本地删除
 - 实现提交：`b03935b7b5c83a700b1f63bc8114a1af5db2131f`
-- Function Issue：[#692](https://github.com/wcyws/xui/issues/692)
+- Function Issue：[#692](https://github.com/wcyws/xui/issues/692)，已关闭
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)
-- PR：[#693](https://github.com/wcyws/xui/pull/693) OPEN、非 Draft，包含实现与文档收口提交；PR 关闭 #692 并链接 tracking #41。
-- fresh GitHub uniqueness：启动时 #692 为 OPEN、无 assignee且目标分支无 PR；当前仅有 #693，按 `N04-F05` 查询未发现其他同 Function Issue/PR/Worker；未发现其他同名 branch。
+- PR：[#693](https://github.com/wcyws/xui/pull/693) 已合并，merge commit `7bb9f2bbd0ab8fd156384a263a3ced097e4526b0`；PR 关闭 #692 并链接 tracking #41。
+- fresh GitHub uniqueness：启动时 #692 为 OPEN、无 assignee且目标分支无 PR；最终仅有 #693，按 `N04-F05` 查询未发现其他同 Function Issue/PR/Worker 或同名 branch。
 
 ## 任务
 
@@ -56,7 +56,7 @@ sing-box adapter、第三 Core registry；不增加配置、fallback、retry、�
 - Worker 提交并推送唯一分支，创建唯一非 Draft PR，PR 同时关联 #692 与 tracking #41；PM08 在固定 head
   做 Standards + Spec 双轴 review，所有返修继续使用同一 Worker/分支/PR。
 
-## Ready handoff
+## 验收与收口
 
 - exact implementation head：`b03935b7b5c83a700b1f63bc8114a1af5db2131f`；此前 Ready handoff 文档证据提交：`cffab59747abb738622ffc71b090155c6e85acd6`；PR #693 与返修均继续同一分支。
 - PM08 acceptance：reviewed code head 固定为 `85845af63232905d9f1d54c38b89f383124e9e0b`；Standards 0（hard 0、judgement-call smells 0），Spec 0。
@@ -65,7 +65,8 @@ sing-box adapter、第三 Core registry；不增加配置、fallback、retry、�
 - 生产数据源：`systemctl show xray.service` 的 `MainPID`、`ExecMainStartTimestamp`、`ExecMainStatus`；active PID 的 `/proc/<PID>/status` `VmRSS`；仅读。
 - 行为：active 返回 PID/RSS bytes/started_at/exit status；inactive/exited 的 PID 0 与 systemd 退出事实正常返回，不读 `/proc/0`；命令、文件或解析失败返回带 module/function/unit/phase 且保留 cause 的 contextual error。
 - 验证：`go test -race ./internal/node/xray`、`go vet ./...`、`go test ./...`、gofmt、`git diff --check` 均通过；focused tests 覆盖 active、inactive/exited、systemd failure、systemd parse failure、`/proc` read failure，并经 exported provider API 调用。
-- 边界：未实现任何 production caller、lifecycle mutation、stats、user/slot/deployment、scheduler/compiler、Agent wiring、sing-box/第三 Core、配置、fallback、retry；无 planned technical debt。PM08 acceptance 后状态为 product-merge-pending；不在本 Worker Session 合并、关闭 Issue 或删除 branch/worktree。此次文档更新仅为 docs-only head，不宣称其为 reviewed code head。
+- 边界：未实现任何 production caller、lifecycle mutation、stats、user/slot/deployment、scheduler/compiler、Agent wiring、sing-box/第三 Core、配置、fallback、retry；无 planned technical debt。
+- 生命周期：产品 PR #693 合并后 #692 已关闭；Worker Session `01a02ecc-f74e-7652-850a-b637d230b548` 已归档，clean worktree 已回收，远端/本地产品分支已删除。最终 closeout 仅通过 `pm08/n04-f05-closeout-692` 更新本文件与 PM08 README，未启动下一 Function。
 
 ## 文档责任与历史
 
