@@ -109,7 +109,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   （`gpt-5.6-luna / max`）已归档；独立 worktree `/home/capi/.codex/worktrees/506e/xui`、local/remote 产品分支
   均已精确回收，Active Worker 为 none。PM fresh focused/race、affected vet、gofmt/diff-check、strict allowlist
   与全仓 `go test ./... -count=1` 全部 PASS；完整证据见
-  [`workers/n01-f02-load-agent-config.md`](workers/n01-f02-load-agent-config.md)。不启动下一 Function。
+  [`workers/n01-f02-load-agent-config.md`](workers/n01-f02-load-agent-config.md)，领域 closeout PR #687。不启动
+  下一 Function。
 - 当前任务：N02-F07 `HandleAgentHealth(req)` 已完成。产品实现 commit `df93c5d0cbb7930c2258c82806fa34916e505280`、accepted head `c114b28ba163aead269c6da0c4f415cab7ce1bec` 经 PM01 Standards/Spec 双轴终验为 0/0 findings，并由 PR #678 以 merge commit `ead4967999aabede16ae13c9d16c056aa51f6f79` 合入 `main`；唯一 Function Issue #677 已关闭，tracking #21 保持 OPEN。
 - N02-F07 accepted capability：`internal/node/ipc/common.NewAgentHealthHandler(AgentHealthProvider)` 把已完成的 N01-F04 `HealthService.AgentHealth(ctx)` 适配为现有 `command.Handler`。请求只解码 `command.CommandRequest` JSON、不重复 N02-F04 version validation；provider 恰调用一次；成功或 partial health 均按共享 `command.AgentHealth` DTO 确定性编码，provider error identity 原样透传；malformed JSON 返回 nil response 与 `node.ipc_agent_health_request_invalid` / `CMD_AGENT_HEALTH` / `ipc.HandleAgentHealth`，保留 JSON cause、不调用 provider、不回显 payload。生产 N02 不 import `internal/node/agent`，真实 provider 仅在 boundary test 组装。
 - N02-F07 PM acceptance：fixed-head focused/affected tests、focused race、affected vet、gofmt、`git diff --check`、strict allowlist 与全仓 `go test ./... -count=1` 全部 PASS；修改链路、调用关系、数据流与只读性闭环，无新增 schema/API/DB owner、配置、retry、fallback 或无需求抽象。

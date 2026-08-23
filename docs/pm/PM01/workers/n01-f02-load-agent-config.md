@@ -103,6 +103,7 @@ Session/Git/GitHub/code facts. Expand only the two 2026-08-23 Agent-config/Core 
   focused tests, focused race, affected vet, full `go test ./... -count=1`, gofmt, diff-check and strict nine-path allowlist
   all passed.
 - Product PR #686 merged as `53370ec3c92ff9c7f2bf1349fa233c26cbf9697e`; Issue #684 closed automatically.
+- PM01 lifecycle/documentation closeout is published through PR #687.
 - Worker Session `01a02e88-6bc3-7172-abc9-d739b8490114` was archived after clean merged handback. Worker worktree
   `/home/capi/.codex/worktrees/506e/xui`, local product branch and auto-deleted remote product branch were all precisely
   removed. Active Worker is none; no next Function was started.
