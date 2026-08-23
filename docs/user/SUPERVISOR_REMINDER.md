@@ -28,8 +28,12 @@ PR #657/#658 已合并，Issue #656 已关闭，PR #659 已关闭且未合并，
 HTTP/HTTPS lifecycle、compile-time embedded SPA 和 retained production binary 已完成真实 smoke；PM00、
 PM16 与旧 Worker 已结束，接管时只有本 Supervisor 为 Active。
 
-下一条产品工作选择 PM01-owned `N02-F02 RegisterCommand(name, handler)`：它是无外部前置、直接解锁
-`N02-F03` 与领域 handler composition 的最小 registry leaf。完成边界只包含稳定的命令注册及重复注册失败；
-不扩张为 command wire/version、connection serving、N01 Agent lifecycle、领域 handler 或用户可达 IPC。
-正式 PM01 必须先 fresh 核验合同、Issue/PR、代码与路径，再创建和管理唯一 Worker。完成后 Supervisor
-继续选择下一项；除真实产品裁决或正式交接外不停在中间状态。
+`N02-F02 RegisterCommand(name, handler)` 已通过 Issue #661 / PR #663 合入
+`main@69334d48e173bb0e08eb25a438fba2296b7af440`；它只完成并发安全注册/查找、重复注册失败及最小 Handler
+seam，不代表 command wire、connection serving、Agent lifecycle 或用户可达 IPC。PM01 与 Worker 生命周期已
+收口。
+
+下一条产品工作选择 PM01-owned `N02-F04 ValidateCommandVersion(req)`：它是 `N02-F03` 的直接前置，且
+没有其他 Function 前置。完成边界只包含最小 request/version contract 与不兼容时稳定
+`COMMAND_VERSION_UNSUPPORTED` 结果；不实现 framing、dispatch/connection loop、日志流、panic recovery、
+领域 handler、Agent lifecycle 或 CLI。正式 PM01 必须重新创建并 fresh 核验；完成后 Supervisor 继续下一项。
