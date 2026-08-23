@@ -51,8 +51,8 @@ branch, worktree, Session, tracking, and current closeout.
 
 ## Worker current / evidence (2026-08-23)
 
-Status: implementation, Worker proof, and PM16 fixed-head acceptance are complete. PR #657 carries the delivery;
-PM16 is performing merge, Issue, branch/worktree, Session, tracking, and cross-PM handoff closeout.
+Status: complete. PR #657 carries the accepted delivery; PM16 completed merge, Issue, branch/worktree, Session,
+tracking, and cross-PM handoff closeout without starting another Function.
 
 Exact changed paths:
 
@@ -88,5 +88,5 @@ of scope. No SPA/API behavior, PM00 Go path, runtime `web/dist` read, or new con
 
 Handoff: non-draft PR #657 (`Closes #656`, `Refs #5`, links #655/#654) is published. PM16 independently reproduced
 the positive build, controlled missing-index path, retained-binary HTTP/SPA/API/SIGTERM smoke, focused checks, exact
-allowlist, and Standards/Spec review. PM16 owns the remaining lifecycle and records final closure on the linked GitHub
-objects and cross-PM handoffs.
+allowlist, and Standards/Spec review. Final merge SHA, lifecycle cleanup, and cross-PM delivery evidence are preserved
+on PR #657, Issue #656, tracking #5, and the PM00/Supervisor handoffs.

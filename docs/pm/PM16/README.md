@@ -104,11 +104,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：Wave 1 Web Foundation、`WEB-PROD-HONESTY`、Dashboard production REST consumer 与
-  `WEB-PROD-BUILD` 已实现；#656 的 `WEB-PROD-ARTIFACT` 实现和 PM16 验收已完成，交付在 PR #657。
-- 当前任务：`WEB-PROD-ARTIFACT` Issue #656 / PR #657；代码与 PM fixed-head 验收已完成，PM16 正在执行
-  merge、Issue、branch、worktree、Session、tracking 与跨 PM handoff 收口。
-- Active Worker：无；#656 Worker Session `01a02d03-74bd-7873-abd6-cc259aff7f5f` 已交付、当前 idle，
-  保留到 integrating-PM lifecycle 收口后归档。
+  `WEB-PROD-BUILD` 已实现；#656 的 `WEB-PROD-ARTIFACT` corrective leaf 由 PR #657 完成交付。
+- 当前任务：无。#656 已完成代码、PM fixed-head 验收与 integrating-PM lifecycle 收口；未启动下一 Function。
+- Active Worker：无；#656 Worker Session `01a02d03-74bd-7873-abd6-cc259aff7f5f` 已交付并归档。
   #653 Worker Session `01a02ced-b74a-7c81-8ec5-fbd0a6d5ee3f` 已归档。
   #629/#630 对应 Worker/PR lifecycle 已结束，旧 task/branch/head 只作历史证据。
 - 已完成能力：
@@ -132,12 +130,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - WEB-PROD-HONESTY PM16 fixed-head 验证：13-path allowlist、`git diff --check`、fresh `npm ci`、`npm run typecheck`、`npm run build`（58 modules）、no-mock/no-I/O source assertions全部 PASS；Playwright real-browser snapshot 对 Dashboard、Nodes、Deployments、Xray 均只见 `API unavailable` / `Network/unreachable`，零 fixture/mock label
 - 阻塞/待协作：Dashboard summary contract 已由 PM09/PM00提供并由 #630消费；concrete HTTP lifecycle 已由
   #632落地。生产 SPA 的 #640/#641 build/provider 合同已冻结，#652/#654 已交付真实 PM00 embed provider 与
-  `cmd/xpanel-controller`；#656 无实现 blocker，当前只余 integrating-PM lifecycle 收口。节点卡、总体流量、最近任务及其他操作 routes 仍等待各自真实 API。
+  `cmd/xpanel-controller`；#656 corrective lifecycle 已收口。节点卡、总体流量、最近任务及其他操作 routes 仍等待各自真实 API。
 - 技术债（已登记）：
   - 非 Dashboard routes 仍由 `unavailableApiClient` 显式返回 unavailable，待各自真实合同
   - 最小样式，无设计系统
   - `npm audit`：fresh `npm ci` 当前报告 3 moderate + 2 high；依赖升级不在本次 bounded slice，故保留
   - `mockApiClient` `runScript` 计时器在最后一个观察者退订后最多残留 ≤1 tick（有 `runningScripts` 守卫，无调用泄漏；非阻塞 Minor）
 - 剩余边界：C29-F10 的 revisions、diff、compile、push、rollback 仍须等待真实 API/合同后由 PM16 实现；不得把本次 bounded slice 计为完整 C29-F10
-- 下一项：收口 #656/#657 后，等待其他 PM 提供节点卡、总体流量、最近任务及其他操作 routes 的真实 API 合同；不恢复 production mock。
+- 下一项：等待其他 PM 提供节点卡、总体流量、最近任务及其他操作 routes 的真实 API 合同；不恢复 production mock。
 - 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成；里程碑 C 的 C29-F10 仅完成只读 task-history 子集
