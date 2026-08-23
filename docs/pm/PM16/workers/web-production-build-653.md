@@ -63,3 +63,30 @@ Maintain this task with exact changed paths, call/data flow, commands/results, l
 and apply archive relevance rules within the allowed documentation path; report any required PM/global index change to
 PM16 precisely. Commit/push this one branch, open one non-draft PR that `Closes #653`, `Refs #5`, and links merged #652;
 do not merge it. PM16 performs review,返修, merge, Issue/branch/worktree/Session cleanup, and final tracking/current update.
+
+## Current implementation and handoff
+
+- Worker role/session: `PM16 Worker WEB-PROD-BUILD #653`, thread `01a02ced-b74a-7c81-8ec5-fbd0a6d5ee3f`, active
+  `gpt-5.6-luna / max`; branch `pm16/web-production-build-653` is attached to the independent Worker worktree.
+- Exact implementation path: executable `web/build-production.sh` only. It resolves the repository root, runs
+  `npm --prefix web ci` and `npm --prefix web run build`, preserves PM00's tracked `spa/dist/.gitignore` and
+  `spa/dist/.gitkeep` markers while removing all other staging contents, copies `web/dist/.` to
+  `internal/controller/app/spa/dist/`, requires staged `index.html`, then runs
+  `go build -o <temporary>/xpanel-controller ./cmd/xpanel-controller`. The temporary binary directory is removed on
+  exit; generated Web and PM00 staging assets remain ignored and are not delivery files.
+- Call/data flow: fresh npm install/build → clear generated PM00 staging → exact asset copy → staged index preflight →
+  real PM00 Controller command build. The check is before the `go build` invocation and does not alter the merged
+  `internal/controller/app/spa/**` or `cmd/xpanel-controller/**` contract.
+- Positive evidence (2026-08-23): `./web/build-production.sh` PASS; fresh npm install added 74 packages, Vite
+  production build transformed 59 modules, and the real `cmd/xpanel-controller` build exited 0. A stale
+  `internal/controller/app/spa/dist/stale-before-production-build.html` was removed; staged `index.html` exists;
+  `diff -qr --exclude=.gitignore --exclude=.gitkeep web/dist internal/controller/app/spa/dist` PASS.
+- Negative evidence (2026-08-23): controlled npm wrapper produced only `web/dist/not-index.txt`; the command exited 1
+  with `production SPA staging is missing index.html`. The controlled Go wrapper was not called and produced no
+  binary marker. The real script was rerun afterward and restored the exact staged tree.
+- Scope/limits: no SPA/API/runtime behavior change, runtime `web/dist` read, PM00 Go edit, generated asset commit,
+  mock/fallback, configuration, retry, plugin, sing-box, Zcode, or unrelated test/security/coverage work. Fresh npm
+  audit reports the existing `3 moderate + 2 high` vulnerabilities; dependency remediation is outside #653.
+- Handoff: PM16 must review this exact two-path delivery, update README/tracking/acceptance, create the single
+  non-draft PR with `Closes #653`, `Refs #5`, and a link to merged #654/#652, then own merge and lifecycle cleanup.
+  Worker does not edit PM16 README/tracking or merge the PR.
