@@ -2,7 +2,7 @@
 
 ## Current
 
-- 状态：实现与本地验证完成；唯一正式 Worker，待首次 push、创建 PR 和 PM08 review。
+- 状态：实现与本地验证完成；唯一正式 Worker，PR #702 已开放并等待 PM08 review/返修。
 - exact Session/task ID：`01a02f29-16cb-7223-aab1-e5c6f5abc54b`
 - 模型：`gpt-5.6-luna`；reasoning：`max`
 - Linux 用户/HOME：`capi` / `/home/capi`
@@ -10,14 +10,13 @@
 - 产品分支：`pm08/n04-f11-read-recent-logs-701`
 - cwd/worktree：`/home/capi/.codex/worktrees/ff1f/xui`
 - 产品 baseline：启动时 HEAD/local branch/`origin/main` 均为 `b17be6afb056efb116b687ba043aa8b1a2bfb334`；当前
-  `origin/main` 仍为该 baseline，本地实现 head 为 `f866365`，当前文档同步 head 为 `70e1957`。
-- upstream：当前首个提交尚未 push，尚未建立；首次 push 按要求使用
-  `git push -u origin pm08/n04-f11-read-recent-logs-701`
-- 工作树：仅本任务两份 PM08 文档与 `internal/node/xray/recent_logs.go`、
-  `internal/node/xray/recent_logs_test.go` 有授权变更。
+  `origin/main` 仍为该 baseline，本地与远端产品 head 为 `140c802554159def3016a612ed61cd19f61164a8`。
+- upstream：`origin/pm08/n04-f11-read-recent-logs-701` 已建立。
+- 工作树：本任务四个允许路径已提交并 push，当前 clean。
 - Function Issue：[#701](https://github.com/wcyws/xui/issues/701)，OPEN
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)，OPEN
-- fresh GitHub uniqueness：#701/#41 均为 OPEN；按 N04-F11 与目标分支查询无现有 PR；本任务唯一 Worker/branch。
+- fresh GitHub uniqueness：#701/#41 均为 OPEN；唯一产品 PR 为 [#702](https://github.com/wcyws/xui/pull/702)，
+  状态 OPEN、Ready-for-review、head 为 `140c802554159def3016a612ed61cd19f61164a8`。
 
 ## 任务与目标
 
@@ -63,12 +62,13 @@
   `go test ./internal/node/xray -run 'TestRuntimeStatusProviderReadRecentLogs' -count=1` 通过。
 - `go test ./internal/node/xray -count=100`、`go test -race ./internal/node/xray -count=1`、
   `go vet ./internal/node/xray`、`go test ./...`、`go vet ./...`、gofmt 检查和 `git diff --check` 均通过。
-- 当前实现路径：`internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go`；实现提交
-  `f866365`，文档同步提交 `70e1957`，均尚未 push。
+- 当前实现路径：`internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go`；提交范围
+  `f866365..140c802`，已 push 到 PR #702。
 
 ## GitHub 与交付
 
-- PR 标题必须含 `[PM08][N04-F11]`，body 关联 `Closes #701` 和 tracking `#41`，列出验证与边界。
+- PR：[ #702](https://github.com/wcyws/xui/pull/702) 已创建为 Ready-for-review；标题含 `[PM08][N04-F11]`，
+  body 关联 `Closes #701` 和 tracking `#41`，列出验证与边界。
 - 不合并 PR、不关闭 Issue；完成后等待 PM08 review/返修，不自行开始下一 Function。
 - 任一 current、代码、Git、GitHub 或产品语义冲突，立即报告 PM08，不自行猜测。
 
