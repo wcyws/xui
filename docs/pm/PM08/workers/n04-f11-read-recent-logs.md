@@ -9,8 +9,10 @@
 - 权限事实：filesystem `unrestricted`；approval `disabled/never`
 - 产品分支：`pm08/n04-f11-read-recent-logs-701`
 - cwd/worktree：`/home/capi/.codex/worktrees/ff1f/xui`
-- 产品 baseline：HEAD/local branch/`origin/main` 均为 `b17be6afb056efb116b687ba043aa8b1a2bfb334`
-- upstream：首个提交前尚未建立；首次 push 按要求使用 `git push -u origin pm08/n04-f11-read-recent-logs-701`
+- 产品 baseline：启动时 HEAD/local branch/`origin/main` 均为 `b17be6afb056efb116b687ba043aa8b1a2bfb334`；当前
+  `origin/main` 仍为该 baseline，本地实现 head 为 `f866365`。
+- upstream：当前首个提交尚未 push，尚未建立；首次 push 按要求使用
+  `git push -u origin pm08/n04-f11-read-recent-logs-701`
 - 工作树：仅本任务两份 PM08 文档与 `internal/node/xray/recent_logs.go`、
   `internal/node/xray/recent_logs_test.go` 有授权变更。
 - Function Issue：[#701](https://github.com/wcyws/xui/issues/701)，OPEN
@@ -61,7 +63,8 @@
   `go test ./internal/node/xray -run 'TestRuntimeStatusProviderReadRecentLogs' -count=1` 通过。
 - `go test ./internal/node/xray -count=100`、`go test -race ./internal/node/xray -count=1`、
   `go vet ./internal/node/xray`、`go test ./...`、`go vet ./...`、gofmt 检查和 `git diff --check` 均通过。
-- 当前实现路径：`internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go`；尚未提交或 push。
+- 当前实现路径：`internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go`；实现提交
+  `f866365`，尚未 push。
 
 ## GitHub 与交付
 
