@@ -1,0 +1,133 @@
+# N01-F04 — AgentHealth()
+
+## Task
+
+- Function ID: `N01-F04`
+- PM: PM01 — Node Platform Foundation
+- Function Issue: #673
+- PM tracking Issue: #21
+- Product branch: `pm01/n01-f04-agent-health`
+- Baseline: `51a4c94f0a80fa9d599bb4fe5cd8a5b660a9dca1`
+
+## Goal and frozen contract
+
+Implement the real read-only Agent health service required by the current
+product contract.
+
+- Add the minimum stable `AgentHealth` output DTO under
+  `internal/contracts/command`, with JSON-ready values for uptime seconds,
+  current goroutine count, DB health, and Xray health. This shared DTO is the
+  future injection boundary for N02-F07; do not implement that handler.
+- Add `HealthService.AgentHealth(ctx)` under `internal/node/agent`. The service
+  receives an already-open caller-owned Node state `*sql.DB`, an Agent start
+  time, and a narrow Xray health probe.
+- DB health must use that exact handle and only a read-only liveness/query
+  probe. It must not call `OpenStateDB`, open a second DB, migrate, write,
+  replace, or close the caller-owned handle.
+- Xray health must use the injected narrow probe. Provide a concrete production
+  systemd Xray probe in `internal/node/agent`; tests may inject deterministic
+  probes, but production must not be fake or no-op.
+- On success, uptime is non-negative whole seconds derived from the supplied
+  start time, goroutines come from the Go runtime, and both health flags are
+  true.
+- A DB or Xray probe failure returns the observed partial result and one stable
+  structured error with code `node.agent_health_unhealthy`, operation
+  `agent.HealthService.AgentHealth`, component context (`db` or `xray`), and
+  the original cause preserved. Keep the probe order DB then Xray; do not add
+  retry, fallback, aggregation framework, monitoring, or configuration.
+
+The PM has adjudicated the DTO placement, Go seam, dependency injection and
+error identity within the delegated contract. Stop and report only if the
+implementation requires a new shared schema beyond this DTO, a new API/route,
+different DB ownership, a cross-PM path, or changed product behavior.
+
+## Provider and consumer
+
+- Provider: `internal/node/agent`.
+- Shared output: `internal/contracts/command.AgentHealth`.
+- Direct dependency: completed N03-F01 `OpenStateDB(path)` supplies the
+  caller-owned `*sql.DB`; this Function consumes but does not reopen it.
+- Future direct consumer: N02-F07 `HandleAgentHealth(req)`, injected during N01
+  startup so N02 does not import N01. N02-F07 remains unimplemented.
+
+## Allowed paths
+
+Product code and tests:
+
+- `cmd/xnode/**`
+- `cmd/xnode-agent/**`
+- `internal/contracts/command/**`
+- `internal/node/install/**`
+- `internal/node/agent/**`
+- `internal/node/ipc/common/**`
+- `internal/node/state/core/**`
+- `migrations/node/core/**`
+
+Worker documentation and delivery evidence:
+
+- `docs/pm/PM01/workers/n01-f04-agent-health.md`
+- Function Issue #673 and the single product PR
+
+PM01 alone maintains `docs/pm/PM01/README.md`, tracking Issue #21, Worker
+lifecycle, acceptance, merge and closeout. Any path or ownership conflict goes
+to PM01; the Worker does not contact Supervisor or the user.
+
+## Minimum proof
+
+- Unit tests prove stable uptime/goroutine/DB/Xray output and exact structured
+  DB/Xray error identity with preserved cause.
+- Tests prove the health call does not write schema/business state and does not
+  close the caller-owned DB.
+- At least one boundary integration test opens a real temporary Node state DB
+  through `state/core.OpenStateDB`, calls the exported Agent health seam, and
+  consumes the shared output DTO. A fake/no-op production provider is not
+  acceptable.
+- Exercise the concrete systemd Xray probe at its command boundary without
+  requiring a host Xray service.
+- Run focused tests, focused race, affected-package vet, gofmt, diff check,
+  strict allowlist, and final `go test ./... -count=1` before Ready handoff.
+- Update this task file with exact commits, changed paths, commands/results,
+  provider/consumer boundary, and real remainder. Create one PR linked to #673
+  and tracking #21; do not merge or close the Issue.
+
+## Explicit exclusions
+
+Do not implement N02-F07, N02-F03, RunAgent/N01-F01, LoadAgentConfig,
+StartSchedulers, Reload, Shutdown, scheduler, command dispatch/framing/serve
+loop, CLI, user-reachable IPC, Xray lifecycle management, new DB schema/policy,
+retry, fallback, cache, background monitoring, configuration, new dependency,
+or unrelated abstraction. Do not read, restore, or manage Zcode.
+
+## Startup and documentation rules
+
+Follow this unique Worker startup chain in order:
+
+1. `docs/README.md`
+2. `docs/user/USER_REQUIREMENTS.md`
+3. `docs/user/USER_DIALOGUE.md` index
+4. `docs/archive/README.md` index
+5. `docs/pm/PM01/workers/n01-f04-agent-health.md`
+6. fresh Session/Git/GitHub/worktree/code facts
+
+Expand only these task-relevant objects when needed:
+
+- active N01-F04 and N03-F01 entries in
+  `docs/catalog/active_function_ownership.csv`
+- active N01-F04 → N03-F01 edge in
+  `docs/catalog/active_call_edges.csv`
+- N01-F04 and N02-F07 entries in
+  `docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md`
+- current N03-F01 implementation under `internal/node/state/core`
+
+Keep this task current concise and preserve its final evidence. Move material
+to history only when the archive relevance rules require it and report any
+needed index change to PM01 rather than editing outside the allowlist. If docs,
+catalog, code, or GitHub conflict in a way that changes product behavior,
+ownership, or scope, stop and report the exact conflict to PM01.
+
+## Delivery evidence
+
+- Status: Prepared by PM01; Worker not yet started.
+- PR: none yet.
+- Accepted head / merge SHA: none yet.
+- Blocker: none.
