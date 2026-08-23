@@ -1,0 +1,59 @@
+# N04-F05 — GetRuntimeStatus
+
+## Current
+
+- 状态：Worker 启动准备；正式 Session 信息由 PM08 完成启动验收后补齐。
+- Function Issue：[#692](https://github.com/wcyws/xui/issues/692)
+- PM tracking：[#41](https://github.com/wcyws/xui/issues/41)
+- 产品基线：`8b245f25e285f819ab8720701f57498eeac56aa5`
+- 唯一分支：`pm08/n04-f05-runtime-status-692`
+
+## 任务
+
+只实现 N04-F05 `GetRuntimeStatus()`：P0 读取真实 Linux/systemd/process 事实，返回
+`xray.service` 的 main PID、当前 RSS bytes、started_at 和最新 main-process exit status。
+该 API 是只读 snapshot provider，不改变服务或进程状态。
+
+## 接口与调用关系
+
+- 输入：provider/context 之外无业务输入。
+- 输出：稳定的 `RuntimeStatus`，包含 PID、RSS、started_at、exit status。
+- direct callee：无。
+- 后续 direct caller：N04-F02、N04-F04、N07-F04、N07-F08、N10-F02；本任务不实现这些调用方。
+- 默认生产实现固定观察 P0 `xray.service`；只保留让 focused test 可替换命令/文件事实源的最小 seam。
+- inactive/exited 是可观察运行状态，不等同于查询失败；无法取得或解析所需 systemd/process 事实才返回保留 cause 的 contextual error。
+
+## 允许路径
+
+- 产品与测试：`internal/node/xray/**`
+- 文档：`docs/pm/PM08/README.md`
+- Worker current/history：`docs/pm/PM08/workers/n04-f05-get-runtime-status.md`
+
+禁止修改 `PRODUCT`、`STATUS`、catalog、user docs、共享 contract、全局配置/schema、production consumer
+或其他 PM 路径。若实际实现必须越界，立即停止并向 PM08 报告精确路径、原因和影响，不自行扩权。
+
+## 明确不做
+
+不实现 start/stop/restart/reload、stats、用户变更、Slot、deployment、scheduler、compiler、Agent wiring、
+sing-box adapter、第三 Core registry；不增加配置、fallback、retry、复杂抽象或低概率理论防御。
+
+## 验证与完成证据
+
+- focused unit tests 覆盖 active process facts、inactive/exited facts、事实源失败和解析失败；至少一条通过
+  exported provider API 的 caller-shaped integration test。
+- 保持错误 cause 可由 `errors.Is`/`errors.As` 追溯，并包含 module/function/unit/phase 等可用上下文。
+- `gofmt`、`go test -race ./internal/node/xray`、`go vet ./...`、`go test ./...`。
+- 列出 exact changed paths，证明 allowlist、调用链、数据流和无副作用边界。
+- Worker 提交并推送唯一分支，创建唯一非 Draft PR，PR 同时关联 #692 与 tracking #41；PM08 在固定 head
+  做 Standards + Spec 双轴 review，所有返修继续使用同一 Worker/分支/PR。
+
+## 文档责任与历史
+
+Worker 在本文件保存任务 current、实现/测试/PR/提交证据，并同步 PM08 README 的 Active Worker/Ready
+状态。按相关性去重、修正过时 current；本任务无需要默认展开的旧历史，仅在 N04-F05/Core runtime 当前
+合同与 fresh 事实冲突时按 `docs/archive/README.md` 精确读取。需要跨出上述文档路径迁移历史或更新索引时，
+只把精确位置与建议交给 PM08，不自行修改。
+
+## 冲突
+
+当前无。任何 current 文档、代码、GitHub 或产品语义冲突均立即报 PM08，不自行猜测。
