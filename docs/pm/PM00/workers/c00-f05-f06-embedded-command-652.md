@@ -59,21 +59,23 @@ catalog/core/user/routes/archive, other PM docs, unrelated controller packages, 
 
 ## Current implementation and evidence
 
-- 2026-08-23 Worker implementation is in progress on the attached existing branch. The fresh checkout now compiles with
-  only tracked staging markers; `LoadEmbeddedSPA` returns structured `APP_CONFIG_FAILED` at `phase=spa_embed` when
-  `index.html` is absent, before `OpenControllerDB`.
+- 2026-08-23 Worker implementation is delivered on the attached existing branch at head `2da9c627776d643238aa54c3d9e6d35130532eee`;
+  non-draft PR [#654](https://github.com/wcyws/xui/pull/654) targets `main` and remains unmerged. The fresh checkout
+  compiles with only tracked staging markers; `LoadEmbeddedSPA` returns structured `APP_CONFIG_FAILED` at
+  `phase=spa_embed` when `index.html` is absent, before `OpenControllerDB`.
 - Exact implementation diff: `internal/controller/app/spa/handler.go` owns `embed.FS` over only `spa/dist/**`, exact
   asset serving, non-API browser fallback and API 404 separation; `internal/controller/app/startup_preflight.go` wraps
   that provider as the pre-DB structured preflight; `cmd/xpanel-controller/main.go` owns signal/config/key/TLS/embed →
   DB/migrations → fixed real HTTP/HTTPS coordinator → `BuildController` once → `StartController` once → deferred
-  caller DB close; `internal/controller/app/spa/handler_test.go` proves the provider behavior; `spa/dist/.gitignore`
-  and `.gitkeep` keep generated staging ignored while preserving honest fresh-checkout compilation.
+  caller DB close; `internal/controller/app/spa/handler_test.go` proves the provider behavior and
+  `cmd/xpanel-controller/main_test.go` proves command argument handling plus pre-DB fail-closed ordering;
+  `spa/dist/.gitignore` and `.gitkeep` keep generated staging ignored while preserving honest fresh-checkout compilation.
 - Call/data flow: `signal.NotifyContext(SIGINT,SIGTERM)` → `LoadControllerConfig` → `LoadControllerSecretCodec` →
   `LoadControllerTLSCertificate` → `LoadEmbeddedSPA` → `OpenControllerDB` → `RunControllerMigrations` → configured
   `NewNetHTTPServer`/`NewNetHTTPSServer` and `NewHTTPServerCoordinator` → `BuildController` with nil optional dashboard/
   polling → `StartController`; signal cancellation reaches the existing bounded server lifecycle and the command's
   deferred DB close runs after `StartController` returns.
-- Initial proof is complete: fresh no-index binary build fails closed with exit 1, `APP_CONFIG_FAILED phase=spa_embed`,
+- Verification is complete: fresh no-index binary build fails closed with exit 1, `APP_CONFIG_FAILED phase=spa_embed`,
   and no DB file; focused SPA/app/cmd tests pass; real PM16 `npm --prefix web ci` and `npm --prefix web run build`
   output was copied only to ignored staging and a real command binary built; HTTP-only smoke served the real SPA and
   returned API unknown `404` before clean SIGTERM exit; HTTPS-only and HTTP+HTTPS smokes served successfully and exited
@@ -81,6 +83,11 @@ catalog/core/user/routes/archive, other PM docs, unrelated controller packages, 
 - Boundary remains strict: no `web/**`, build script, catalog/core/user/routes/archive, other PM docs, polling provider,
   fake/no-op/mock production dependency, retry/reload/readiness/daemon/state-machine/plugin/sing-box work. PM16's
   production clean/copy/index preflight/build script remains the outstanding #5 handoff and is not claimed here.
+- Dual-axis fixed-head review used brief head `eba66941b2a862391985862ae932b6deae8ca392`: Standards found no hard
+  violation; Spec found no runtime mismatch after the extra event was removed and command preflight proof was added.
+  The full HTTP/HTTPS/signal/listener command proof is retained as reproducible real-binary smoke evidence rather than
+  a committed integration harness; adding a staging-test harness remains unnecessary technical debt unless PM00 requires
+  automated command-level coverage beyond this contract's minimum smoke.
 
 ## Documentation and delivery
 
