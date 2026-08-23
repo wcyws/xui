@@ -28,7 +28,7 @@
 //     in particular nothing under internal/controller/** or internal/node/**.
 //     The dependency direction is strictly contracts <- business code.
 //
-// This package contains NO business logic. It does not parse Xray config
+// This package contains NO business logic. It does not parse Core config
 // semantics, Traffic semantics, Draft structure, or slot state. All payloads
 // are opaque [json.RawMessage] so the v1 field set stays stable while the
 // typed accessors can evolve later (e.g. PM10 owns the Traffic domain's typed

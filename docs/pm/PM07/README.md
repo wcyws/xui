@@ -113,6 +113,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - 构造/解析示例与 round-trip 测试；依赖方向：仅 stdlib，不 import 任何 Controller/Node 业务包
 - 阻塞/待协作：无实现 blocker；PM08 继续评审该 public seam，合并后再进入后续编排
 - Ready handoff：focused/full tests 与 `git diff --check` 已通过；无 production consumer 行为变更或产品合同冲突。合并后再进入后续编排，不自行进入 Wave 3 Controller deployment 编排
+- 历史任务证据：`docs/pm/PM07/workers/bundle-contract.md` 保留原始 `BUNDLE-CONTRACT` 交付记录；其中 Xray-named seam 已由 Correction Issue #689、PR #690 与本 README 当前 API 取代。该旧 Worker 文件不在本 correction 修改范围内，不需要 archive/index move。
 
 ### PM08 交接（Bundle contract 消费说明）
 

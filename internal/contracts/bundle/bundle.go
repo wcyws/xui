@@ -271,7 +271,7 @@ const (
 	StageExtract StageName = "extract"
 	// StageApplyPolicy applies the TrafficPolicyDocument.
 	StageApplyPolicy StageName = "apply-policy"
-	// StageStageSlot stages the Xray artifact into the target slot.
+	// StageStageSlot stages the target Core artifact into the target slot.
 	StageStageSlot StageName = "stage-slot"
 	// StageSwitch performs the atomic slot switch (when requested).
 	StageSwitch StageName = "switch"

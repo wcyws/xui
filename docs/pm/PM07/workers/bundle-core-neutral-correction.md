@@ -78,6 +78,7 @@ production 只消费 `Manifest()`，Xray 专名直接调用集中在 Bundle 与 
 - 验证：`go test ./internal/contracts/bundle ./internal/node/deploy`、`go test ./...`、`git diff --check` 均通过。
 - 实际 modified paths：`internal/contracts/bundle/bundle.go`、`internal/contracts/bundle/bundle_test.go`、`internal/contracts/bundle/doc.go`、`internal/node/deploy/bundle_target_test.go`、`internal/node/deploy/inspect_bundle_test.go`、`docs/pm/PM07/README.md`、本文件。
 - 残留/冲突：无 production consumer 行为变更、无产品合同冲突；provider、deployment orchestration、Node runtime、service control、stats、user mutation、sing-box adapter 与第三 Core 抽象均未实现。
+- 文档治理：`docs/pm/PM07/workers/bundle-contract.md` 保留为历史任务证据；其中 Xray-named seam 已由 #689、PR #690 与 PM07 README 当前 API 取代。该 forbidden 旧 Worker 文件不修改，也不需要 archive/index move。
 
 ## 不在本任务处理
 
