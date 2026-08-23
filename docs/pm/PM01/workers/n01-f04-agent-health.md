@@ -127,15 +127,17 @@ ownership, or scope, stop and report the exact conflict to PM01.
 
 ## Delivery evidence
 
-- Status: Ready handoff to PM01 after the requested PM review repair; PR is
-  open as draft and remains unmerged.
+- Status: Accepted, merged, and lifecycle closed by PM01.
 - Product commits: `f49aaefe31394ff68397477b1efb15cdcaa99bf2` (implementation),
   `948fa076b9abbd0be066d44fc2b9180e046e7045` (review repair; product head).
 - Documentation evidence commits: `fbab1b580ac434430bca382f30d59924fb1a802e`
   (initial Ready handoff) and `f8acaa4bfd047a3b3aeddc6f67148989cd25303a`
   (review-repair evidence); the final branch/PR head is freshly verified in
   the Worker handoff.
-- PR: [#674](https://github.com/wcyws/xui/pull/674), linked to #673 and #21.
+- PR: [#674](https://github.com/wcyws/xui/pull/674), accepted at
+  `287014114f45be052b20474dfc07a0e7e2ec7272` and merged as
+  `3fd6f3dcf9e37ab7ffc59223032f9470bcb5e875`; Function Issue #673 is closed
+  completed and tracking #21 remains open.
 - PM review repair: the Standards finding identified the contract-unrequired
   theoretical `s.db == nil` and `s.xray == nil` guards in
   `internal/node/agent/health.go`. Removed both guards and the now-unused
@@ -159,10 +161,15 @@ ownership, or scope, stop and report the exact conflict to PM01.
   - `git diff --check`
   - strict changed-path allowlist check
   - `go test ./... -count=1`
-  - PM fixed-head review: Spec 0 findings; the one Standards product-code
-    finding was fixed in `948fa076...` and reverified.
+  - PM final fixed-head review: Standards 0 hard findings / 0 judgement-call
+    smells; Spec 0 findings. The first-round Standards product-code finding was
+    fixed in `948fa076...` and reverified at the accepted head.
+  - merged-main focused, race, and `go test ./... -count=1` all PASS at
+    `3fd6f3dcf9e37ab7ffc59223032f9470bcb5e875`.
 - Real remainder: N02-F07 transport/handler, N01 startup wiring and all
   explicitly excluded lifecycle, scheduler, CLI, IPC, schema/policy and Xray
-  lifecycle work remain for their owning Functions. Issue #673 and #21 remain
-  open; no merge SHA exists.
+  lifecycle work remain for their owning Functions. Tracking #21 remains open.
+- Lifecycle: formal Worker Session
+  `01a02e20-b4aa-7ef2-afa1-027439255ceb` is archived; its clean worktree and
+  local/remote product branch were removed. Active Worker is none.
 - Blocker: none.
