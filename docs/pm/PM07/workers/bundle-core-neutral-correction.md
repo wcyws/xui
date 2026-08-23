@@ -69,6 +69,16 @@ production 只消费 `Manifest()`，Xray 专名直接调用集中在 Bundle 与 
 行为、测试和边界。把本文件与 PM07 README 更新为可恢复的 Ready handoff，写明 exact head、验证结果、
 实际 modified paths、残留项。
 
+## Ready handoff（2026-08-23）
+
+- PR：[#690](https://github.com/wcyws/xui/pull/690)，`Closes #689`、`Refs #7`；PR 创建时 exact implementation head：`ef8634fb9a446d422ea7c21332a8a3f50f39ffd2`。
+- Live PR 状态：OPEN、非 draft、`mergeStateStatus=CLEAN`；创建时 branch head 与 implementation head 一致，未报告 GitHub checks。
+- API/wire：`Manifest.CoreType`/`CoreVersion` 使用 `core_type`/`core_version`；`KindCoreConfig`=`core-config`、`MediaTypeCoreConfig`=`application/vnd.xui.core-config.v1+json`、`Bundle.CoreConfig()`；旧 Xray-named symbols 无 compatibility alias。
+- 保持：`SchemaVersionV1`、`{"manifest": ..., "components": [...]}`、opaque `json.RawMessage`、TrafficPolicy、`AddComponent` 校验/同-kind 替换、Marshal/Unmarshal、ApplyResult/StageResult。
+- 验证：`go test ./internal/contracts/bundle ./internal/node/deploy`、`go test ./...`、`git diff --check` 均通过。
+- 实际 modified paths：`internal/contracts/bundle/bundle.go`、`internal/contracts/bundle/bundle_test.go`、`internal/contracts/bundle/doc.go`、`internal/node/deploy/bundle_target_test.go`、`internal/node/deploy/inspect_bundle_test.go`、`docs/pm/PM07/README.md`、本文件。
+- 残留/冲突：无 production consumer 行为变更、无产品合同冲突；provider、deployment orchestration、Node runtime、service control、stats、user mutation、sing-box adapter 与第三 Core 抽象均未实现。
+
 ## 不在本任务处理
 
 compiler、deployment orchestration、Node runtime、service control、stats、user mutation、sing-box adapter、

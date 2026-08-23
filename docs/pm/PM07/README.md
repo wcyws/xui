@@ -101,10 +101,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：进行中（原始 `BUNDLE-CONTRACT` 已实现；`BUNDLE-CORE-NEUTRAL-CORRECTION` 已完成实现与验证，Ready handoff 待 PR 建立）
+- 状态：进行中（原始 `BUNDLE-CONTRACT` 已实现；`BUNDLE-CORE-NEUTRAL-CORRECTION` 已达到 Ready handoff）
 - 当前任务：`BUNDLE-CORE-NEUTRAL-CORRECTION` — bounded correction，不对应独立 Function ID
 - Active Worker：`BUNDLE-CORE-NEUTRAL-CORRECTION`（任务说明 `docs/pm/PM07/workers/bundle-core-neutral-correction.md`）
-- Active branch/PR：`codex/pm07-bundle-core-neutral` → PR 待开（`Closes #689`, `Refs #7`）
+- Active branch/PR：`codex/pm07-bundle-core-neutral` → [PR #690](https://github.com/wcyws/xui/pull/690)，exact implementation head `ef8634fb9a446d422ea7c21332a8a3f50f39ffd2`（OPEN、非 draft、CLEAN；`Closes #689`, `Refs #7`）
 - 已完成能力：`internal/contracts/bundle` 最小 v1 contract 落盘
   - `Bundle`（core-neutral opaque 容器，同时携带目标 Core JSON artifact 与独立 `TrafficPolicyDocument`，均为 `json.RawMessage`，Traffic 不回写 Draft）
   - `Manifest`（`SchemaVersion`=`bundle.xui/v1`、`CoreType`/`CoreVersion` wire 为 `core_type`/`core_version`、`NodeID`、`Slot` A/B、`SwitchAfterApply`、`Components`）
@@ -112,7 +112,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - `ApplyResult`/`StageResult`（逐阶段：validate/extract/apply-policy/stage-slot/switch/record；状态：pending/running/succeeded/failed/skipped）
   - 构造/解析示例与 round-trip 测试；依赖方向：仅 stdlib，不 import 任何 Controller/Node 业务包
 - 阻塞/待协作：无实现 blocker；PM08 继续评审该 public seam，合并后再进入后续编排
-- 建议下一项：完成本 correction PR handoff；不自行进入 Wave 3 Controller deployment 编排
+- Ready handoff：focused/full tests 与 `git diff --check` 已通过；无 production consumer 行为变更或产品合同冲突。合并后再进入后续编排，不自行进入 Wave 3 Controller deployment 编排
 
 ### PM08 交接（Bundle contract 消费说明）
 
