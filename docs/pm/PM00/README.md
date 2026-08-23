@@ -97,6 +97,24 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### 2026-08-23 runnable Controller configuration/startup contract — Issue #640
+
+- Active PM00 task：仅冻结 runnable Controller configuration/startup contract；唯一 Issue
+  [#640](https://github.com/wcyws/xui/issues/640)，branch `codex/pm00-runnable-controller-contract-640`，baseline
+  `2a7b0e7017f44f6a2063eacfa7e550d18d4cee93`。本任务无 Worker、无产品代码、无 Zcode。
+- Frozen contract：[`workers/controller-runnable-config-startup-contract-640.md`](workers/controller-runnable-config-startup-contract-640.md)。
+  它固定 JSON < environment precedence、HTTP/HTTPS 独立开关、显式 bind address 与 `80` / `443` 默认端口、
+  32-byte Base64 SecretCodec key 的 env-first/file-fallback fail-closed 规则、显式 PEM certificate/key file、PM16
+  `web/dist` 到 PM00 compile-time embed provider seam，以及 DB/migrations/BuildController/BuildRouter/real
+  listeners/context cancellation/bounded shutdown 的唯一最短链。
+- 已裁决与边界：polling/telemetry 继续 optional 且 read side 诚实 `503 UNAVAILABLE`；production SPA 不在运行时
+  读取 `web/dist`；不使用 fake/no-op/mock provider。P0 只实现 Xray，本 startup/config 不增加 core selector、
+  sing-box 实现、plugin registry 或通用扩展框架。
+- 当前无用户产品 blocker。`active_function_ownership.csv` 的 C00-F05/C00-F06 仍保留旧 hard-polling 与
+  Controller-close-DB wording，超出 PM00 本任务允许路径；已在合同末尾给出 owning Role 的精确收口要求。
+  合同进入 `main` 且 Supervisor 另行授权前，不创建最小 Worker。
+- 下列历史记录继续作为实现证据，不覆盖本节与 fresh Git/GitHub/代码事实。
+
 ### 2026-08-20 authoritative current handoff
 
 - 当前无 Active PM00 Worker。PR #620、#622、#628 与 #632 已合入 `origin/main`；最新 concrete HTTP
