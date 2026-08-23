@@ -2,7 +2,7 @@
 
 ## Current
 
-- 状态：Worker 已完成启动验收，正在实现；唯一正式 Worker。
+- 状态：实现已完成，Ready handoff；等待 PM08 在固定 head 做 Standards + Spec 双轴验收；唯一正式 Worker。
 - exact Session/task ID：`01a02ecc-f74e-7652-850a-b637d230b548`
 - 模型：`gpt-5.6-luna`；reasoning：`max`
 - Linux 用户/HOME：`capi` / `/home/capi`
@@ -11,11 +11,13 @@
 - 产品 baseline：`8b245f25e285f819ab8720701f57498eeac56aa5`
 - setup head：`b016093809b00a1bda185f76725511e6271dcd0b`
 - 当前唯一分支：`pm08/n04-f05-runtime-status-692`，已由 detached setup worktree 挂接，当前 clean
+- 实现提交：`880f7650e5ec522ff7d1d4ba8d580e98a7e7f8ea`
 - Function Issue：[#692](https://github.com/wcyws/xui/issues/692)
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)
 - 产品基线：`8b245f25e285f819ab8720701f57498eeac56aa5`
 - 唯一分支：`pm08/n04-f05-runtime-status-692`
-- fresh GitHub uniqueness：#692 为 OPEN、无 assignee；目标分支当前无 PR；按 `N04-F05` 查询未发现其他同 Function Issue/PR/Worker；未发现其他同名 branch。
+- PR：[#693](https://github.com/wcyws/xui/pull/693) OPEN、非 Draft，当前 head 为实现提交；PR 关闭 #692 并链接 tracking #41。
+- fresh GitHub uniqueness：启动时 #692 为 OPEN、无 assignee且目标分支无 PR；当前仅有 #693，按 `N04-F05` 查询未发现其他同 Function Issue/PR/Worker；未发现其他同名 branch。
 
 ## 任务
 
@@ -55,6 +57,15 @@ sing-box adapter、第三 Core registry；不增加配置、fallback、retry、�
 - 列出 exact changed paths，证明 allowlist、调用链、数据流和无副作用边界。
 - Worker 提交并推送唯一分支，创建唯一非 Draft PR，PR 同时关联 #692 与 tracking #41；PM08 在固定 head
   做 Standards + Spec 双轴 review，所有返修继续使用同一 Worker/分支/PR。
+
+## Ready handoff
+
+- 当前交付 head：文档收口提交后再记录 exact commit；当前实现 head 为 `880f7650e5ec522ff7d1d4ba8d580e98a7e7f8ea`，PR #693 将跟随同一分支前进。
+- exact changed paths：`internal/node/xray/runtime_status.go`、`internal/node/xray/runtime_status_test.go`、`docs/pm/PM08/README.md`、`docs/pm/PM08/workers/n04-f05-get-runtime-status.md`；严格 allowlist 通过。
+- 生产数据源：`systemctl show xray.service` 的 `MainPID`、`ExecMainStartTimestamp`、`ExecMainStatus`；active PID 的 `/proc/<PID>/status` `VmRSS`；仅读。
+- 行为：active 返回 PID/RSS bytes/started_at/exit status；inactive/exited 的 PID 0 与 systemd 退出事实正常返回，不读 `/proc/0`；命令、文件或解析失败返回带 module/function/unit/phase 且保留 cause 的 contextual error。
+- 验证：`go test -race ./internal/node/xray`、`go vet ./...`、`go test ./...`、gofmt、`git diff --check` 均通过；focused tests 覆盖 active、inactive/exited、systemd failure、systemd parse failure、`/proc` read failure，并经 exported provider API 调用。
+- 边界：未实现任何 production caller、lifecycle mutation、stats、user/slot/deployment、scheduler/compiler、Agent wiring、sing-box/第三 Core、配置、fallback、retry；无 planned technical debt。PM08 请在最终 exact head 做双轴 review，返修继续本分支和 PR #693。
 
 ## 文档责任与历史
 
