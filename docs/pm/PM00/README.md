@@ -99,13 +99,22 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ### 2026-08-23 C00-F05 HTTPS server/coordinator — Issue #650
 
-- 当前唯一任务为 `C00-F05` listener composition：real HTTPS server + fixed HTTP/HTTPS coordinator；Worker Issue
-  [#650](https://github.com/wcyws/xui/issues/650)，branch `pm00/c00-f05-https-coordinator-650`，baseline
-  `a7fd4e4c44e8bd7f96d14929ae03f4b016e01fb2`，任务见
+- `C00-F05` listener composition 已由唯一正式 Worker Session
+  `01a02cb6-d798-7a13-923f-d79376738a1a`（`gpt-5.6-luna/max`，`capi` 自有
+  `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、`sudo -n id` 返回 uid 0、完全访问）在独立 worktree
+  `/home/capi/.codex/worktrees/7c42/xui` 完成；Worker 当前 idle，无第二 Worker。
+- Worker Issue [#650](https://github.com/wcyws/xui/issues/650)，branch
+  `pm00/c00-f05-https-coordinator-650`，baseline
+  `a7fd4e4c44e8bd7f96d14929ae03f4b016e01fb2`；实现 commit
+  `aed2cc9194d013b2fd31c79478420784670855ee`，Worker 交付 head
+  `7893b7ab45acb0b1ae930a17752cc226af65682f`，Ready PR
+  [#651](https://github.com/wcyws/xui/pull/651)。任务与证据见
   [`workers/c00-f05-https-coordinator-650.md`](workers/c00-f05-https-coordinator-650.md)。
-- 本 slice 只复用现有 bounded server lifecycle，让一个或两个 real transports 共享 handler/context，并让
-  failure component/cause 准确进入 `StartController`；不实现 cmd、embed/build、DB composition 或 provider。
-- formal Worker 正在创建，materialize 且 PM 验收前不计 Active；当前无产品 blocker，也不创建第二 Worker。
+- 已完成 real HTTPS transport 与固定 HTTP/HTTPS coordinator：一个或两个 transport 共享 handler/child
+  context，首个 hard error 取消并等待 sibling，`StartController` 的 `APP_START` 保留精确 component/cause；
+  caller-owned DB/codec/SPA/certificate 均不关闭。
+- PM fresh focused/race/full Go tests、gofmt、diff-check 与 strict allowlist 均 PASS；双轴验收 Standards 0 /
+  Spec 0。下一最小 slice 在本 PR 合并收口后处理 production embed/build 与 cmd composition；当前无产品 blocker。
 
 ### 2026-08-23 C00-F05 secret/TLS startup preflight — Issue #648
 
