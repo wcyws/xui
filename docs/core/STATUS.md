@@ -11,7 +11,8 @@
 
 PR #635 已于 2026-08-20 合并，先前的通用文档整理工作锁已经解除。2026-08-23 用户要求纠正“root 级
 权限”与 Linux 用户名的混淆并交接新的 Supervisor；当前进入交接冻结，不再创建 Reviewer、PM、Worker
-或 Zcode。下一位 Supervisor 必须先 fresh 查询 Role/Session，不能把尚未 materialize 的创建请求计为 Active。
+或 Zcode。本次纠偏由 Issue #636 / PR #637 交付；下一位 Supervisor 必须先 fresh 查询 PR 与 Role/Session，
+不能把尚未 materialize 的创建请求计为 Active。
 
 任何旧状态、task ID、commit、Issue、PR、Role 或队列记录都只是历史证据。产品行为和优先级服从用户
 最新裁决；代码、Git、GitHub、Role 等客观运行状态必须在执行前 fresh 查询，旧快照与 fresh 客观事实
