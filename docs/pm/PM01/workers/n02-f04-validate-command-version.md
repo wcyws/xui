@@ -15,6 +15,11 @@
 - GitHub facts: Issue #665 (`[PM01][N02-F04] Validate command schema version`) is OPEN; PM tracking Issue #21 is OPEN; no existing PR was found for this branch or the N02-F04/`ValidateCommandVersion` search.
 - Actual provider facts: `internal/contracts/command/command.go` currently contains only the opaque `command.Handler`; `internal/node/ipc/common/command_registry.go` contains the process-local registry and `internal/node/ipc/common/listen_unix_socket.go` contains the Unix listener. No command request/version contract or version validator exists. Structured errors use `internal/contracts/errors.DomainError` with stable `Code`, `Op`, and ordered `Context` fields.
 
+## Test-first evidence
+
+- Intentional focused RED captured before implementation: `go test ./internal/node/ipc/common -run '^TestValidateCommandVersion$' -count=1` exited `1` because `CommandRequest`, `SchemaVersionV1`, `ValidateCommandVersion`, and the version error constants were not yet defined.
+- The RED test is an external `common_test` caller of the future exported seam and covers the supported version, zero value, older version, and future version.
+
 ## Goal and contract
 
 Implement the minimal version-validation leaf `ValidateCommandVersion(req)`.
