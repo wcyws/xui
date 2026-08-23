@@ -1,0 +1,65 @@
+# N04-F04 — RestartActive
+
+## Current
+
+- 状态：Function Issue 已创建，唯一正式 Worker 待启动。
+- 产品 baseline：`b5ced4c6df08026e4bfd51a284864116fb640baa`。
+- 产品分支：`pm08/n04-f04-restart-active-698`。
+- Function Issue：[#698](https://github.com/wcyws/xui/issues/698)。
+- PM tracking：[#41](https://github.com/wcyws/xui/issues/41)。
+- startup branch/head：待启动提交后记录。
+- Worker Session、模型、权限、cwd/worktree：待启动验收后记录。
+- PR：待创建。
+
+## 任务
+
+只实现 N04-F04 `RestartActive()`：P0 对固定单元 `xray.service` 执行真实 systemd restart，随后通过已完成的
+N04-F05 `RuntimeStatusProvider.GetRuntimeStatus(ctx)` 返回可观察 `RuntimeStatus`。
+
+## 接口与调用关系
+
+- 输入：provider/context 之外无业务输入。
+- 输出：restart 成功后的 `RuntimeStatus`。
+- direct callee：N04-F05 `GetRuntimeStatus(ctx)`。
+- 后续 direct callers：N04-F09 `ReplaceHysteriaUsers(config)`、N09-F06 `ReloadXrayAfterRenew()`；本任务不实现调用方。
+- production 固定控制 `xray.service`；restart 失败不继续查询或伪造结果。
+- restart 失败保留真实 cause，错误包含 module/function/unit/phase；status 失败保留既有 N04-F05 cause/context。
+
+## 允许路径
+
+- 产品与测试：`internal/node/xray/**`
+- PM current：`docs/pm/PM08/README.md`
+- Worker current/history：`docs/pm/PM08/workers/n04-f04-restart-active.md`
+
+禁止修改 `PRODUCT`、`STATUS`、catalog、user docs、共享 contract、全局配置/schema、production consumer
+或其他 PM 路径。若实际实现必须越界，立即停止并向 PM08 报告精确路径、原因和影响，不自行扩权。
+
+## 明确不做
+
+不实现 StartSlot、StopActive 返修、reload 独立语义、stats、user mutation、Slot DB/symlink/metadata、
+deployment、Agent wiring、compiler、sing-box adapter、第三 Core registry；不增加配置、retry、fallback、
+多层异常或低概率理论防御；不得调用真实 host systemd/Xray。
+
+## 验证与完成证据
+
+- 测试通过既有 fake command seam 证明 exact `systemctl restart xray.service`、restart → status 顺序、返回状态、
+  restart failure 保留 cause/context 且失败后不调用 status；不得触碰真实 systemd/Xray。
+- 通过 exported provider API 的 caller-shaped test 证明 restart → status 数据流。
+- `gofmt`、focused 重复测试、`go test -race -count=1 ./internal/node/xray`、affected `go vet`、
+  `go vet ./...`、`go test -count=1 ./...`、`git diff --check`。
+- 列出 exact changed paths，证明严格四路径 allowlist、调用链、数据流和 Slot/consumer 无修改边界。
+- Worker 提交并推送唯一分支，创建唯一非 Draft PR；PR 同时关联 #698 与 tracking #41。PM08 在固定 head
+  做 Standards + Spec 双轴 review，所有返修继续使用同一 Worker/分支/PR。
+
+## 文档责任与历史
+
+Worker 在本文件保存 Session、实现、测试、PR、提交和收口前证据，并同步 PM08 README 的 Active Worker/
+Ready 状态；按相关性去重、修正过时 current。启动时依唯一链读取 `docs/README.md`、用户要求/对话索引、
+archive 索引、Worker 本文件，再读 Worker route 指定的 DELIVERY/GITHUB/PRODUCT、PM08 current、active catalog
+中 N04-F04/N04-F05/N04-F09/N09-F06 与实际代码。需要展开的历史仅限 N04 runtime 事实冲突、
+`docs/archive/2026-08-23_USER_DIALOGUE_CORE_REUSE_AND_ADAPTER.md`、N04-F05 与 N04-F03 Worker current；不得读取 Zcode。
+需要跨出允许文档路径迁移历史或更新索引时，只把精确位置与建议交给 PM08，不自行修改。
+
+## 冲突
+
+当前无。任何 current 文档、代码、GitHub 或产品语义冲突均立即报 PM08，不自行猜测。

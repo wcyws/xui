@@ -105,9 +105,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- 状态：N04-F04 `RestartActive()` 正在交付；Function Issue [#698](https://github.com/wcyws/xui/issues/698)，唯一产品分支 `pm08/n04-f04-restart-active-698`。
+- 当前任务：只实现 `RuntimeStatusProvider.RestartActive(ctx)`，exact 执行 `systemctl restart xray.service` 后复用 N04-F05 返回 `RuntimeStatus`；不实现调用方或相邻 lifecycle 能力。
+- Active Worker：待正式 Session 启动验收；任务 current 为 [`workers/n04-f04-restart-active.md`](workers/n04-f04-restart-active.md)。
 - 状态：`N04-F01` 已通过 PR #43、`N08-F02` 已通过 PR #64、`N08-F01` 已通过 PR #73、N04-F05 已通过产品 PR [#693](https://github.com/wcyws/xui/pull/693)；N04-F03 已通过产品 PR [#696](https://github.com/wcyws/xui/pull/696) 以 merge commit `11d1797b4e23245f8ffa812936fd884e30471949` 合入 `main`。
-- 当前任务：无；N04-F03 Function Issue [#695](https://github.com/wcyws/xui/issues/695) 已关闭，PM tracking [#41](https://github.com/wcyws/xui/issues/41) 保持开放。
-- Active Worker 启动证据：Session/task `01a02eed-0dc4-7763-9a55-683f2b17465e`；模型 `gpt-5.6-luna` / reasoning `max`；Linux 用户/HOME `capi` / `/home/capi`；filesystem `unrestricted`、approval `disabled/never`、uid `1002`/gid `0`/groups 含 `sudo`；cwd/worktree `/home/capi/.codex/worktrees/b802/xui`；baseline `fb0c70c434483035e24522fccd6d8d5f8008e038`；startup head `e0a7683c0b017e8f5e57c77ee86ff286f5aba77a`，已 checkout 且与远端目标分支一致。
+- N04-F03 Function Issue [#695](https://github.com/wcyws/xui/issues/695) 已关闭，PM tracking [#41](https://github.com/wcyws/xui/issues/41) 保持开放。
+- N04-F03 Worker 启动证据：Session/task `01a02eed-0dc4-7763-9a55-683f2b17465e`；模型 `gpt-5.6-luna` / reasoning `max`；Linux 用户/HOME `capi` / `/home/capi`；filesystem `unrestricted`、approval `disabled/never`；cwd/worktree `/home/capi/.codex/worktrees/b802/xui`；baseline `fb0c70c434483035e24522fccd6d8d5f8008e038`；startup head `e0a7683c0b017e8f5e57c77ee86ff286f5aba77a`。
 - N04-F03 边界：对固定 P0 `xray.service` 执行真实 systemd stop，随后复用既有状态能力返回可观察 `RuntimeStatus`；不修改 Slot metadata，不实现 N07-F04 caller 或相邻 lifecycle 能力。
 - N04-F03 已完成能力：API 为 `(*RuntimeStatusProvider).StopActive(ctx) (RuntimeStatus, error)`，先 exact 执行 `systemctl stop xray.service`，成功后调用既有 `GetRuntimeStatus(ctx)`。stop 失败保留真实 cause 并包含 module/function/unit/phase，status 失败保留既有 `GetRuntimeStatus` cause/context；inactive 服务按 systemd 成功语义处理，无 retry/fallback。唯一副作用为停止固定 service，不修改 Slot metadata/DB/symlink。
 - N04-F03 验收：accepted head `0cdff0539d477966b5f8ebfd2bf3e76abd23469d`；Standards 0 hard findings，1 个低风险 duplicated-error-format judgement call（按最小修改原则不抽象），Spec 0 findings。PM fresh `go test -count=100 ./internal/node/xray`、`go test -race -count=1 ./internal/node/xray`、`go vet ./...`、`go test -count=1 ./...`、gofmt、`git diff --check` 和严格四路径 allowlist 全部通过。
