@@ -52,6 +52,9 @@
   二进制复用、Agent 配置最终裁决、P0 Xray-only 与未来 sing-box 最小接入边界时读取。
 - [`2026-08-23_USER_DIALOGUE_SUPERVISOR_CONTEXT_HANDOFF.md`](2026-08-23_USER_DIALOGUE_SUPERVISOR_CONTEXT_HANDOFF.md)：
   关键词 `接近被污染`、`收尾这轮`、`交接提示词`；核对本 Supervisor 停止新调度并正式交接的触发原因。
+- [`2026-08-23_USER_DIALOGUE_CONTINUOUS_EXECUTION_AND_CLOSEOUT.md`](2026-08-23_USER_DIALOGUE_CONTINUOUS_EXECUTION_AND_CLOSEOUT.md)：
+  关键词 `停下来只有两种情况`、`本轮完成收尾交接`、`不要催促`、`等待完成`；核对 Supervisor 不得停在
+  计划/中间汇报，以及用户要求等待当前工作自然完成后停止新调度并正式交接的原始表达。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 
