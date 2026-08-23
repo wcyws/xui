@@ -14,8 +14,9 @@
 - **文档优先与防漂移**：开始新工作前先整理非具体工作文档；保持唯一入口、Role 路由、current/history
   分层和按需读取；所有 Role 维护各自权属文档，创建下级 Role 时显式提醒文档责任，文档冲突或歧义
   直接沿 Role 链反馈用户。
-- **Supervisor 与正式 Role 边界**：Supervisor 保持轻量，PM 管理 Worker；正式 Role、模型、权限、并发和
-  生命周期以 current 路由与交付规则为准，不从旧 task 快照恢复动态状态。
+- **Supervisor 与正式 Role 边界**：Supervisor 保持轻量，PM 管理 Worker；项目 Role 不绑定 Linux 用户名，
+  root 级权限是能力要求，Session 保留当前用户自己的环境；正式 Role、模型、权限、并发和生命周期以
+  current 路由与交付规则为准，不从旧 task 快照恢复动态状态。
 - **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、
   HTTPS、IPC、Xray IR/compiler、deployment 与自治能力。
 - **Zcode 协作裁决**：只有用户当轮明确要求时才管理 live Zcode；历史队列、计数和称谓不构成当前授权。

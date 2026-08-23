@@ -36,6 +36,12 @@
   关键词 `HTTP/HTTPS独立`、`SecretCodec密钥迁移`、`embedded SPA`、`证书未裁决`、`文档优先`；核对
   历史分层后的 Controller startup 裁决和文档要求时读取。
 
+## 2026-08-23 Role 环境纠偏与 Supervisor 交接
+
+- [`2026-08-23_USER_DIALOGUE_ROLE_ENVIRONMENT_CLARIFICATION.md`](2026-08-23_USER_DIALOGUE_ROLE_ENVIRONMENT_CLARIFICATION.md)：
+  关键词 `root级权限`、`Linux用户`、`项目Role`、`自己的环境`、`Supervisor交接`；核对正式 Role 的环境
+  含义或本次交接触发原因时读取。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和

@@ -46,7 +46,12 @@ Supervisor（长期、轻量、面向用户）
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
 - Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
 - 新建正式 Session 时必须在创建界面选择“完全访问”，启动后由创建者核验真实用户、HOME、cwd/worktree、filesystem/sandbox 与 approval 状态；无法确认完全访问则不启动该 Role。
-- 所有 Role 在各自 Linux Docker/隔离开发容器内以 root 最高权限工作，同时保留各自 Codex HOME、配置、认证和 token。缺少编译器、运行时、系统包、CLI 或依赖时直接安装；功能需要时可自行删除包、调整系统设置或修复环境，无需用户批准，不得因普通环境或权限问题停滞。交接只需简短记录对可复现开发环境有影响的变更。
+- 所有 Role 在各自 Linux Docker/隔离开发容器内必须具备 root 级系统操作能力，同时保留当前 Linux 用户
+  自己的 HOME、Codex HOME、配置、认证和 token。这里约束的是权限能力，不把 Supervisor/Reviewer/PM/
+  Worker 映射到特定 Linux 用户名，也不要求有效 UID 必须为 `root`；当前用户通过完全访问、sudo 等方式
+  具备所需能力即可。缺少编译器、运行时、系统包、CLI 或依赖时直接安装；功能需要时可自行删除包、
+  调整系统设置或修复环境，无需用户批准，不得因普通环境或权限问题停滞。交接只需简短记录对可复现
+  开发环境有影响的变更。
 - PM Session 的生命周期由 Supervisor 控制。Supervisor 根据领域连续性、当前任务、上下文质量和持久证据决定 PM 的创建、保留、结束或重建；PM 负责自己唯一 Active Worker 的完整生命周期，Worker 粒度和结束规则不变。
 - Supervisor 自身出现明显上下文过载、历史噪声开始影响当前需求理解时，不得继续调度来“撑完”任务。先暂停新工作，把用户要求、真实 Git/GitHub、活动 Role、阻塞和下一步同步到持久文档，然后主动结束当前 Supervisor，由用户创建新的 Supervisor Session。
 
