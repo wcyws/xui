@@ -130,8 +130,11 @@ ownership, or scope, stop and report the exact conflict to PM01.
 - Status: Ready handoff to PM01 after the requested PM review repair; PR is
   open as draft and remains unmerged.
 - Product commits: `f49aaefe31394ff68397477b1efb15cdcaa99bf2` (implementation),
-  `948fa076b9abbd0be066d44fc2b9180e046e7045` (review repair); exact current
-  head: `948fa076b9abbd0be066d44fc2b9180e046e7045`.
+  `948fa076b9abbd0be066d44fc2b9180e046e7045` (review repair; product head).
+- Documentation evidence commits: `fbab1b580ac434430bca382f30d59924fb1a802e`
+  (initial Ready handoff) and `f8acaa4bfd047a3b3aeddc6f67148989cd25303a`
+  (review-repair evidence); the final branch/PR head is freshly verified in
+  the Worker handoff.
 - PR: [#674](https://github.com/wcyws/xui/pull/674), linked to #673 and #21.
 - PM review repair: the Standards finding identified the contract-unrequired
   theoretical `s.db == nil` and `s.xray == nil` guards in
