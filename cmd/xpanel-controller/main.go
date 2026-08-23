@@ -4,7 +4,7 @@ import (
 	"context"
 	"crypto/tls"
 	"errors"
-	"log/slog"
+	"fmt"
 	"net"
 	"os"
 	"os/signal"
@@ -20,7 +20,7 @@ func main() {
 	defer stop()
 
 	if err := run(ctx, os.Args[1:], os.Environ()); err != nil {
-		slog.Error("CONTROLLER_START_FAILED", "error", err)
+		_, _ = fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
