@@ -6,7 +6,25 @@
 - Function ID：N02-F07（3 points）。
 - GitHub：Function Issue #677；PM tracking #21。
 - 产品分支：`pm01/n02-f07-agent-health-handler`；一任务一分支一 PR，PR 必须关联 `Closes #677` 和 tracking #21。
-- 状态：合同已冻结，等待 Worker 启动；baseline 为 `7c3563baa6e80aec93fd53edc3669bf1611720a1` 加本任务 kickoff 文档提交。
+- 状态：Ready handoff；产品实现 commit `df93c5d0cbb7930c2258c82806fa34916e505280` 已 push，PR #678 open，等待 PM01 在固定 head 做 Standards/Spec 双轴验收。baseline 为 `7c3563baa6e80aec93fd53edc3669bf1611720a1` 加本任务 kickoff 文档提交。
+
+## Ready handoff（2026-08-23）
+
+- Worker Session：`01a02e42-336a-77e3-96bb-2b10755b0346`，`gpt-5.6-luna / max`，当前用户 `capi` 的完全访问环境；cwd/worktree `/home/capi/.codex/worktrees/2880/xui`。
+- Branch：`pm01/n02-f07-agent-health-handler`；PM kickoff/current head `4746386f1829e2ed9f4986fb5ea148e445c4d6ba`；产品实现 commit：`df93c5d0cbb7930c2258c82806fa34916e505280`；产品 PR：[PR #678](https://github.com/wcyws/xui/pull/678)，标题 `[PM01][N02-F07] Add Agent health command handler`，描述含 `Closes #677` 并关联 tracking #21。
+- Changed paths：`internal/node/ipc/common/agent_health_handler.go`、`internal/node/ipc/common/agent_health_handler_test.go`、本 Worker 文档 `docs/pm/PM01/workers/n02-f07-handle-agent-health.md`；未修改 `internal/contracts/command`、PM01 README、tracking/core/catalog/source/其他 PM 文档或任何 Zcode 路径。
+- Provider / adapter / consumer：已完成 N01-F04 `internal/node/agent.HealthService.AgentHealth(ctx)` → 本任务 `common.AgentHealthProvider` / `NewAgentHealthHandler` → 未来 N02-F03 dispatch/registration。生产 handler 只 import `internal/contracts/command` 与 shared errors；N01 agent 仅在真实 boundary test 中组装。
+- 行为证据：请求只用 `encoding/json.Unmarshal` 解码 `command.CommandRequest`，不重复 N02-F04 version validation；成功与 partial `command.AgentHealth` 均按现有 DTO JSON 返回；provider 调用一次；partial structured provider error identity 原样返回；malformed JSON 返回 nil response 与 `node.ipc_agent_health_request_invalid` / `CMD_AGENT_HEALTH` / `ipc.HandleAgentHealth`，保留 JSON cause、不调用 provider、不回显 payload。
+- Verification（均 PASS）：
+  - `go test ./internal/node/ipc/common -run 'TestNewAgentHealthHandler' -count=1`
+  - `go test ./internal/contracts/command ./internal/node/ipc/common ./internal/node/agent -count=1`
+  - `go test -race ./internal/contracts/command ./internal/node/ipc/common ./internal/node/agent -count=1`
+  - `go vet ./internal/contracts/command ./internal/node/ipc/common ./internal/node/agent ./internal/node/state/core`
+  - `gofmt -l`（目标 Go 文件无输出）与 `git diff --check`
+  - strict allowlist（仅上述两个 common 代码文件及本 Worker 文档）
+  - `go test ./... -count=1`
+- 未实现边界：N02-F03、framing/envelope、connection serve loop、registry composition/startup wiring、N01 lifecycle/scheduler/CLI、用户可达 IPC、DB/Xray/schema/migration/HTTP/streaming/retry/fallback/config 改造均未触及。
+- Blocker：无产品/合同 blocker。PM01 仍需在该 branch/PR 的最终 head 做固定 head Standards/Spec 双轴 review、普通验收与 merge/closeout；Worker 不自行合并或修改 PM-owned 文档。
 
 ## 唯一启动链
 
