@@ -2,18 +2,18 @@
 
 ## Current
 
-- 状态：Ready for PM review；PR [#696](https://github.com/wcyws/xui/pull/696) 已创建并保持 OPEN、非 Draft；未合并、未关闭、未回收。
+- 状态：已交付并完成产品生命周期收口；无 Active Worker。
 - exact Session/task ID：`01a02eed-0dc4-7763-9a55-683f2b17465e`
 - 模型：`gpt-5.6-luna`；reasoning：`max`。
 - Linux 用户/HOME：`capi` / `/home/capi`。
 - 权限：filesystem `unrestricted`；approval `disabled/never`；uid `1002`，gid `0`，groups 包含 `sudo`，具备所需 root 级系统操作能力。
 - cwd/worktree：`/home/capi/.codex/worktrees/b802/xui`。
 - 产品 baseline：`fb0c70c434483035e24522fccd6d8d5f8008e038`。
-- 产品分支：`pm08/n04-f03-stop-active-695`。
-- Function Issue：[#695](https://github.com/wcyws/xui/issues/695)。
+- 产品分支：`pm08/n04-f03-stop-active-695`，已从远端和本地删除。
+- Function Issue：[#695](https://github.com/wcyws/xui/issues/695)，已关闭。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)。
-- startup branch/head：目标分支已 checkout，startup exact head `e0a7683c0b017e8f5e57c77ee86ff286f5aba77a`，与 `origin/pm08/n04-f03-stop-active-695` 一致；该 head 仅包含 Worker 启动文档提交，领先产品 baseline 一提交。
-- PR：[#696](https://github.com/wcyws/xui/pull/696)（唯一产品 PR，OPEN、非 Draft）；返修继续使用同一分支和 PR。
+- startup branch/head：startup exact head `e0a7683c0b017e8f5e57c77ee86ff286f5aba77a`；该 head 仅包含 Worker 启动文档提交，领先产品 baseline 一提交。
+- PR：[#696](https://github.com/wcyws/xui/pull/696) 已合并，merge commit `11d1797b4e23245f8ffa812936fd884e30471949`。
 
 ## Ready handoff
 
@@ -25,6 +25,13 @@
 - 验证：`gofmt`、`go test -race -count=1 ./internal/node/xray`、`go vet ./...`、`go test -count=1 ./...`、`git diff --check`、严格 allowlist 均通过；focused fake-runner tests 覆盖 exact stop、stop→status、stop/status cause/context 和 already-inactive success，不触碰真实 host systemd/Xray。
 - review：fixed point `025a39b673ed947e37506a2a235e2a2cc42c3e67`；Standards 无 hard finding，Spec 无 finding；Standards 仅记录 operation-specific error formatter 重复的低风险 judgement call。
 - PR body 已关联 `Closes #695` 与 tracking `#41`；无 planned technical debt。
+
+## PM 验收与收口
+
+- accepted head：`0cdff0539d477966b5f8ebfd2bf3e76abd23469d`；产品 merge commit：`11d1797b4e23245f8ffa812936fd884e30471949`。
+- Standards：0 hard findings；1 个低风险 duplicated contextual-error formatting judgement call，按最小修改原则不为两个 operation-specific message 增加抽象。Spec：0 findings。
+- PM fresh 验证：`go test -count=100 ./internal/node/xray`、`go test -race -count=1 ./internal/node/xray`、`go vet ./...`、`go test -count=1 ./...`、gofmt、`git diff --check`、严格四路径 allowlist，全部通过。
+- 生命周期：#695 CLOSED；唯一 Worker Session `01a02eed-0dc4-7763-9a55-683f2b17465e` 已归档；clean Worker worktree 已回收；远端和本地产品分支已删除。未启动下一 Function。
 
 ## 任务
 
