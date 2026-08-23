@@ -105,9 +105,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- 当前任务：N04-F11 `ReadRecentLogs(lines)` 进行中；唯一正式 Worker Session/task
+  `01a02f29-16cb-7223-aab1-e5c6f5abc54b`，模型 `gpt-5.6-luna` / reasoning `max`；产品分支
+  `pm08/n04-f11-read-recent-logs-701`，worktree `/home/capi/.codex/worktrees/ff1f/xui`；PM08 fresh
+  baseline `b17be6afb056efb116b687ba043aa8b1a2bfb334`；Function Issue [#701](https://github.com/wcyws/xui/issues/701)
+  OPEN，tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN；当前无 N04-F11 PR。Worker current
+  为 `workers/n04-f11-read-recent-logs.md`；Linux 用户/HOME `capi` / `/home/capi`；filesystem
+  `unrestricted`、approval `disabled/never`；HEAD/local branch/`origin/main` 均为
+  `b17be6afb056efb116b687ba043aa8b1a2bfb334`；upstream 尚未建立，待首次 push；当前工作树仅有本任务两份
+  文档与 `internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go` 授权变更；focused
+  repeat/race、affected/all vet、`go test ./...`、gofmt 和 diff-check 已通过，尚未 commit/push。本任务只允许
+  `internal/node/xray/**` 与上述两份 PM08 文档，未修改 shared contract/global schema，不触碰真实 host service。
 - 状态：N04-F04 `RestartActive()` 已完成并通过产品 PR [#699](https://github.com/wcyws/xui/pull/699) 合入 `main`，merge commit `b7fcf94381192443ef37b6763ed099b76a3c4b16`；Function Issue [#698](https://github.com/wcyws/xui/issues/698) 已关闭。
-- 当前任务：无；PM tracking [#41](https://github.com/wcyws/xui/issues/41) 保持开放，未启动下一 Function。
-- Active Worker：无。N04-F04 唯一正式 Worker Session/task `01a02f07-9616-7ac1-915d-25d392993ff1` 已归档；模型 `gpt-5.6-luna` / reasoning `max`；原 worktree `/home/capi/.codex/worktrees/601d/xui` 已在确认 clean 后回收。
+- Active Worker：N04-F11 唯一正式 Worker Session/task `01a02f29-16cb-7223-aab1-e5c6f5abc54b`；N04-F04 Worker 已归档，模型 `gpt-5.6-luna` / reasoning `max`；原 worktree `/home/capi/.codex/worktrees/601d/xui` 已在确认 clean 后回收。
 - N04-F04 启动 gate：首次 fresh 核验发现 Worker worktree detached、目标分支被 PM08 app-owned worktree `/home/capi/.codex/worktrees/a4ca/xui` 占用，Worker 已停止并报告；PM08 随后将该 app-owned worktree 切回 detached `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`，未删除 worktree。修复后 Worker 在同一 Session/worktree checkout 既有唯一分支 `pm08/n04-f04-restart-active-698`，clean tracking `origin`，local/origin/HEAD 均为 `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`。
 - N04-F04 已完成能力：`(*RuntimeStatusProvider).RestartActive(ctx)` exact 执行 `systemctl restart xray.service`，成功后复用 N04-F05 `GetRuntimeStatus(ctx)` 返回可观察状态；restart 失败保留真实 cause 与 module/function/unit/phase，失败后不查询 status；status 失败保留既有 N04-F05 cause/context。未实现 N04-F09/N09-F06 caller 或相邻能力。
 - N04-F04 验收：accepted head `7f8162da9a632150de108c06f527c5b06d397052`；Standards 0 hard findings，1 个低风险 duplicated-code judgement call（按最小修改原则不抽象），Spec 0 findings。PM fresh `go test -count=100 ./internal/node/xray`、`go test -race -count=1 ./internal/node/xray`、`go vet ./internal/node/xray`、`go vet ./...`、`go test -count=1 ./...`、gofmt、fixed-point diff-check 和严格四路径 allowlist 全部通过。
