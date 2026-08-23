@@ -97,6 +97,31 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### 2026-08-23 runnable Controller production consumer acceptance — PR #657 handoff
+
+- Replacement PM00 从 clean `main == origin/main == 30c8bf4934848e264953566c880442f9d7a9fc2a`
+  fresh 消费 PM16 corrective handoff：[#657](https://github.com/wcyws/xui/pull/657) 已合并，final head
+  `cfe5193278d9329b89d48309ade38a0991fde032`，[#656](https://github.com/wcyws/xui/issues/656) 已关闭。
+  本次只做 consumer-side acceptance 与 PM00 生命周期收口，无 Worker、产品代码修改、`web/**` 修改、Zcode
+  或下一 Function。
+- `./web/build-production.sh` PASS：fresh npm install/build 完成 59 modules，stale PM00 staging 被清理，
+  `web/dist/**` 与 `internal/controller/app/spa/dist/**` 精确一致；随后生成确定路径
+  `web/xpanel-controller`（SHA-256
+  `6dea54db2ea6ec898e5dd607ff53ed31e3554364ba865278bda6f7b6ec021904`），文件存在且可执行，
+  `web/.gitignore:13` 明确忽略，`git ls-files` 确认未提交。
+- PM00 在启动前移除外置 `web/dist` 与 staged `index.html`，再以 retained binary、临时 SQLite、HTTP-only
+  `127.0.0.1` 高端口及冻结的 32-byte Base64 key 运行真实 smoke：`GET /` 为 `200`；
+  `GET /api/v1/dashboard/summary` 为 `503` 且 envelope `error.code=UNAVAILABLE`；未知
+  `/api/v1/unknown` 为 `404`；`SIGTERM` 后 `APP_SHUTDOWN component=http` 且进程退出 `0`。这同时证明 runtime
+  使用 compile-time embedded staged SPA，不读取 `web/dist` 或 staging filesystem。
+- 验收后测试进程、临时 DB/log、`web/dist`、staged generated assets 与 ignored
+  `web/xpanel-controller` 均已清理；tracked worktree clean，无生成物进入 Git。fresh task list 仅有 Supervisor
+  与本 PM00，无 Active Worker；#654/#657 head branches 已由 merge 自动删除。
+- #657 只修复并证明 retained deterministic production binary leaf；不扩大为 polling/telemetry provider、
+  更广 Controller 能力或下一 Function。PM00 tracking [#17](https://github.com/wcyws/xui/issues/17) 继续作为
+  领域长期 tracking 保持 open；本轮真实下一动作仅为 Supervisor 核对本验收、文档 PR 与 PM00 Session
+  生命周期，任何下一 Function 必须另行明确授权。
+
 ### 2026-08-23 C00-F05/F06 embedded SPA and runnable command — Issue #652
 
 - 剩余最小 `C00-F05/C00-F06` startup composition 已由唯一正式 Worker Session
