@@ -102,8 +102,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Replacement PM00 从 clean `main == origin/main == 30c8bf4934848e264953566c880442f9d7a9fc2a`
   fresh 消费 PM16 corrective handoff：[#657](https://github.com/wcyws/xui/pull/657) 已合并，final head
   `cfe5193278d9329b89d48309ade38a0991fde032`，[#656](https://github.com/wcyws/xui/issues/656) 已关闭。
-  本次只做 consumer-side acceptance 与 PM00 生命周期收口，无 Worker、产品代码修改、`web/**` 修改、Zcode
-  或下一 Function。
+  本次 closeout branch 为 `pm00/controller-runnable-final-closeout`，唯一 docs PR
+  [#658](https://github.com/wcyws/xui/pull/658)；只做 consumer-side acceptance 与 PM00 生命周期收口，
+  无 Worker、产品代码修改、`web/**` 修改、Zcode 或下一 Function。
 - `./web/build-production.sh` PASS：fresh npm install/build 完成 59 modules，stale PM00 staging 被清理，
   `web/dist/**` 与 `internal/controller/app/spa/dist/**` 精确一致；随后生成确定路径
   `web/xpanel-controller`（SHA-256
