@@ -33,7 +33,10 @@ PM16 与旧 Worker 已结束，接管时只有本 Supervisor 为 Active。
 seam，不代表 command wire、connection serving、Agent lifecycle 或用户可达 IPC。PM01 与 Worker 生命周期已
 收口。
 
-下一条产品工作选择 PM01-owned `N02-F04 ValidateCommandVersion(req)`：它是 `N02-F03` 的直接前置，且
-没有其他 Function 前置。完成边界只包含最小 request/version contract 与不兼容时稳定
-`COMMAND_VERSION_UNSUPPORTED` 结果；不实现 framing、dispatch/connection loop、日志流、panic recovery、
-领域 handler、Agent lifecycle 或 CLI。正式 PM01 必须重新创建并 fresh 核验；完成后 Supervisor 继续下一项。
+`N02-F04 ValidateCommandVersion(req)` 已通过 Issue #665 / PR #666 合入，PM current closeout PR #667 也已
+合并到 `main@a282bfd24bd88373ec585a88ae9544fe4d15a3bf`。它只完成单一 `command.xui/v1` request/version
+contract 与不兼容时稳定错误，不代表 framing、dispatch 或用户可达 IPC；PM01 与 Worker 生命周期已收口。
+
+下一条产品工作选择 PM01-owned `N02-F06 RecoverCommandPanic(handler)`：它是 `N02-F03` 的另一个直接
+前置，且现有 N02-F02 Handler seam 足以提供输入。完成边界只包含把 handler panic 转换为稳定错误响应并保留
+必要 debug stack；不实现 dispatch/framing/connection loop、日志流、领域 handler、Agent lifecycle 或 CLI。
