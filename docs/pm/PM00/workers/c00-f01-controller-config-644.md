@@ -111,3 +111,18 @@ the exact head SHA, changed paths, verification, remaining work, and any technic
   load TLS pairs, provide embedded SPA/build behavior, implement listeners/coordinator/`StartController`/signal/DB
   startup, or modify `cmd/xpanel-controller`. PM00 must perform final acceptance and the next startup slice must
   consume this config while owning those separate contract areas.
+
+## Delivery handoff — 2026-08-23
+
+- Implementation commit `1c15712a0c9486bc496d24b54cf7c61ff259d8b8` is pushed to
+  `origin/pm00/c00-f01-controller-config-644`. Non-draft PR [#645](https://github.com/wcyws/xui/pull/645) is open
+  against `main`, is not merged, closes [#644](https://github.com/wcyws/xui/issues/644), and references [#17](https://github.com/wcyws/xui/issues/17).
+- Final changed paths are `internal/controller/app/config.go`, `internal/controller/app/config_test.go`,
+  `internal/controller/app/database.go`, and this Worker task note. No other path is part of the implementation PR.
+- PM-facing handoff: call `LoadControllerConfig(path, env)` before mutable startup; consume its database fields
+  directly with `OpenControllerDB`; consume its raw SecretCodec source and HTTPS file paths in the later startup
+  slice, which remains responsible for secret decoding, TLS loading, embedded SPA, listener/process lifecycle, and
+  caller-owned DB startup/cleanup.
+- Review outcome: Standards found no hard violation; the only smell note was a non-blocking possible duplicated
+  helper/HTTP-HTTPS branch shape. Spec review found no remaining issue after strict JSON-object handling was fixed;
+  no scope creep was identified.
