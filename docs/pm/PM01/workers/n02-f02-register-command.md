@@ -61,7 +61,7 @@ Maintain current evidence and history only inside the allowed documentation path
 
 ## Ready handoff — 2026-08-23
 
-- Status: Ready for PM01 acceptance; implementation commit: `e1a65bc` (`feat(pm01): add N02-F02 command registry`). Final delivery head and PR are recorded here after publication.
+- Status: Ready for PM01 acceptance; implementation commit: `e1a65bc` (`feat(pm01): add N02-F02 command registry`); delivery docs commit: `af65b32`; unique product PR: #663 (draft), targeting `main`, with published head `af65b32` at creation.
 - Session/environment: `CODEX_THREAD_ID=01a02de0-d8e2-72f1-94f1-b4a73052a019`; cwd `/home/capi/.codex/worktrees/ef72/xui`; independent worktree; user `capi`; `HOME=/home/capi`; `CODEX_HOME=/home/capi/.codex`; read/write/execute and `sudo -n` available. Branch `pm01/n02-f02-register-command` tracks `origin/pm01/n02-f02-register-command`; kickoff HEAD was `c96de0a42e1736a6f3ceedc0940b99e97f76dd2a`.
 - Changed paths: `internal/contracts/command/command.go`, `internal/node/ipc/common/command_registry.go`, `internal/node/ipc/common/command_registry_test.go`.
 - Public seam: `command.Handler` is `func(context.Context, []byte) ([]byte, error)` over opaque payload/response bytes. `common.NewCommandRegistry()` creates an explicit process-local registry; `RegisterCommand` stores an exact name once, and `LookupCommand` returns the typed handler for later invocation. Duplicate registration returns `node.ipc_command_already_registered` with `NODE_IPC_COMMAND_REGISTER`, exact `name` context, and the original handler remains installed.
