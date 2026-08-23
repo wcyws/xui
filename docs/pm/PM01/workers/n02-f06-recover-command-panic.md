@@ -114,5 +114,12 @@ Do not read, restore, or manage Zcode.
 - Fixed-point review: Spec pass; Standards had no hard findings. A minor
   test-assertion duplication observation was retained as-is because the tests
   prove separate passthrough contracts without adding production abstraction.
-- Remainder: PM owns final repository test suite and the Function PR/Issue
-  lifecycle; N02-F03 and all user-reachable IPC remain future work.
+- PM acceptance: fixed-head Standards had no production finding and Spec had
+  zero findings; PM fresh focused, race x10, affected vet, formatting, diff,
+  strict allowlist, and full repository tests passed.
+- Product PR #670 merged as
+  `5aed6467e047d83dbad4c808d7ab975049098f15`; Function Issue #669 closed
+  completed. The Worker Session was archived and its worktree and product
+  branches were removed.
+- Remainder: N02-F03 and all user-reachable IPC remain future work; no new
+  technical debt or blocker was introduced.
