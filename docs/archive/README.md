@@ -50,6 +50,8 @@
 - [`2026-08-23_USER_DIALOGUE_CORE_REUSE_AND_ADAPTER.md`](2026-08-23_USER_DIALOGUE_CORE_REUSE_AND_ADAPTER.md)：
   关键词 `官方core`、`外围`、`选1`、`core.api_address`、`Xray`、`sing-box`、`Core Adapter`；核对官方
   二进制复用、Agent 配置最终裁决、P0 Xray-only 与未来 sing-box 最小接入边界时读取。
+- [`2026-08-23_USER_DIALOGUE_SUPERVISOR_CONTEXT_HANDOFF.md`](2026-08-23_USER_DIALOGUE_SUPERVISOR_CONTEXT_HANDOFF.md)：
+  关键词 `接近被污染`、`收尾这轮`、`交接提示词`；核对本 Supervisor 停止新调度并正式交接的触发原因。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 
