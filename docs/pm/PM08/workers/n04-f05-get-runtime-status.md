@@ -2,11 +2,20 @@
 
 ## Current
 
-- 状态：Worker 启动准备；正式 Session 信息由 PM08 完成启动验收后补齐。
+- 状态：Worker 已完成启动验收，正在实现；唯一正式 Worker。
+- exact Session/task ID：`01a02ecc-f74e-7652-850a-b637d230b548`
+- 模型：`gpt-5.6-luna`；reasoning：`max`
+- Linux 用户/HOME：`capi` / `/home/capi`
+- 权限事实：filesystem `unrestricted`；approval `disabled/never`
+- cwd/worktree：`/home/capi/.codex/worktrees/e41f/xui`
+- 产品 baseline：`8b245f25e285f819ab8720701f57498eeac56aa5`
+- setup head：`b016093809b00a1bda185f76725511e6271dcd0b`
+- 当前唯一分支：`pm08/n04-f05-runtime-status-692`，已由 detached setup worktree 挂接，当前 clean
 - Function Issue：[#692](https://github.com/wcyws/xui/issues/692)
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)
 - 产品基线：`8b245f25e285f819ab8720701f57498eeac56aa5`
 - 唯一分支：`pm08/n04-f05-runtime-status-692`
+- fresh GitHub uniqueness：#692 为 OPEN、无 assignee；目标分支当前无 PR；按 `N04-F05` 查询未发现其他同 Function Issue/PR/Worker；未发现其他同名 branch。
 
 ## 任务
 

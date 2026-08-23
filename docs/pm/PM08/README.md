@@ -105,8 +105,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`N04-F01` 已通过 PR #43、`N08-F02` 已通过 PR #64、`N08-F01` 已通过 PR #73 以 merge commit `b10cf67` 合入 `main`
-- 当前任务：无；Worker issue [#72](https://github.com/wcyws/xui/issues/72) 已由 PR [#73](https://github.com/wcyws/xui/pull/73) 合并关闭，PM tracking #41 保持开放
+- 状态：`N04-F01` 已通过 PR #43、`N08-F02` 已通过 PR #64、`N08-F01` 已通过 PR #73 以 merge commit `b10cf67` 合入 `main`；当前 Active Worker 为 N04-F05。
+- Active Worker：N04-F05 `GetRuntimeStatus()`，唯一 Session/task `01a02ecc-f74e-7652-850a-b637d230b548`，模型 `gpt-5.6-luna` / reasoning `max`，Linux 用户/HOME `capi` / `/home/capi`，cwd/worktree `/home/capi/.codex/worktrees/e41f/xui`。
+- 启动事实：filesystem `unrestricted`、approval `disabled/never`；产品 baseline `8b245f25e285f819ab8720701f57498eeac56aa5`；setup head `b016093809b00a1bda185f76725511e6271dcd0b`；唯一分支 `pm08/n04-f05-runtime-status-692`，已挂接且当前 clean。
+- fresh GitHub：Issue [#692](https://github.com/wcyws/xui/issues/692) OPEN、无 assignee；目标分支无 PR；`N04-F05` 查询未发现其他同 Function Issue/PR/Worker；未发现其他同名 branch。PM tracking [#41](https://github.com/wcyws/xui/issues/41) 保持开放。
 - 已完成能力：N08-F02 复用 `bundle.Manifest`，依次校验 v1 schema、非空 Node ID、Slot A/B，再恰好一次读取 deploy-owned `node.id` 并 exact match；N08-F01 读取并完整解码 public `bundle.Bundle` wire JSON，返回 `Manifest()`，保留 opaque descriptors；两者均不读取 payload、不拥有 DB 生命周期或任何写入副作用，且稳定保留各自错误的 `errors.Is`/`errors.As` 链
 - 验收证据：N08-F01 先记录 RED（实现缺失导致 focused build failure），再由 `134622a` GREEN；覆盖真实 v1 wire、opaque descriptors、全部稳定 path/read/decode errors、trailing whitespace/second value、N08-F02 显式 deferral，以及 production `InitNode` temp Root + real executable + `DryRun=true`、state DB reopen、exact/different target validation 和 metadata/file 不变。初审 head `9b466f5` 为 Standards 0 hard findings、Spec 1 文档状态漂移；`70a5e48` 修正首个 Ready 状态后，`495c847` 提交 close-handoff 状态，PM 在该 head 才发现 chronology finding；`f6f482e` 修正 chronology 时又留下短 reviewed-head hash，最终由 `1bf321d7b63de07ced85f82632fcaeabfcea2b23` 修正 exact hash并达到 Standards/Spec 0/0，两个 inline threads 均已回复/resolved。fresh focused `-count=100`、race、gofmt/diff/path、source audit 22/22、23/23 hash、541/1598/645、`go vet ./...`、全量测试均锚定该最终 head通过，详见 `workers/n08-f01-inspect-bundle.md`
 - 阻塞/待协作：无 blocker；PR #70 已由 production `xnode init --json` 生命周期写入 exact `node.id`，N08-F02 的 identity provider blocker 已解除；N02-F09、N08-F03..F08、Slot migration/state、完整 Apply stages 与 IPC caller 仍未完成
