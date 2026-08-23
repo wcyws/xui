@@ -97,6 +97,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### 2026-08-23 C00-F01 Controller configuration — Issue #644
+
+- 当前唯一任务为 `C00-F01 LoadControllerConfig(path, env)`，实现已合并 #640/#641 合同中的最小配置边界；
+  Worker Issue [#644](https://github.com/wcyws/xui/issues/644)，branch
+  `pm00/c00-f01-controller-config-644`，baseline
+  `e81d60d99aadb260254ba6c7ea049d198ead6a66`，任务说明见
+  [`workers/c00-f01-controller-config-644.md`](workers/c00-f01-controller-config-644.md)。
+- 本 slice 只做 defaults → optional JSON → present environment override、字段校验、`APP_CONFIG_LOADED` /
+  `APP_CONFIG_FAILED` 与最小测试；不读取 secret/TLS 文件，不实现 embed、listener coordinator、
+  `StartController`、signal、DB startup 或 `cmd/xpanel-controller`。
+- formal Worker 正在创建，materialize 且 PM 验收前不计 Active；本节随后补充 exact Session/权限/worktree
+  与启动结果。当前无产品 blocker，也不创建第二 Worker。
+
 ### 2026-08-23 runnable Controller configuration/startup contract — Issue #640
 
 - PM00 contract task：仅冻结 runnable Controller configuration/startup contract；唯一 Issue
