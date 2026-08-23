@@ -11,8 +11,9 @@
 
 PR #635 已于 2026-08-20 合并，先前的通用文档整理工作锁已经解除。2026-08-23 用户要求纠正“root 级
 权限”与 Linux 用户名的混淆并交接新的 Supervisor；纠偏文档生命周期见 Issue #636 / PR #637。新
-Supervisor 已完成 fresh 接管，交接冻结解除；本轮按用户要求不自动创建 Reviewer、PM、Worker 或 Zcode，
-也不启动下一 Function。尚未 materialize 的创建请求不能计为 Active。
+Supervisor 已完成 fresh 接管，交接冻结解除。用户随后要求：除非需要用户产品决策或正式 Supervisor
+交接，否则持续推进；中间汇报不得成为停点。尚未 materialize 的创建请求不能计为 Active，未经 fresh
+查询不得重复创建；未经用户明确要求仍不得启动 Zcode。
 
 任何旧状态、task ID、commit、Issue、PR、Role 或队列记录都只是历史证据。产品行为和优先级服从用户
 最新裁决；代码、Git、GitHub、Role 等客观运行状态必须在执行前 fresh 查询，旧快照与 fresh 客观事实
@@ -20,9 +21,9 @@ Supervisor 已完成 fresh 接管，交接冻结解除；本轮按用户要求�
 
 ## 当前 blocker 与下一步
 
-1. 当前无外部产品 blocker，也没有 Active PM。接管本轮只完成 Issue #636 / PR #637 文档生命周期，不
-   自动启动下一 Function。
-2. 后续产品主线的最短下一步是创建正式 PM00，由其先冻结 runnable Controller startup/config contract；
+1. 当前无外部产品 blocker。正式 PM00 的单一创建请求已提交到当前 `capi` 项目环境；materialize 前不计
+   Active，Supervisor 持续 fresh 查询且不重复创建。
+2. 产品主线的当前动作是由该正式 PM00 先冻结 runnable Controller startup/config contract；
    合同冻结前不得创建 Worker 或开始实现。之后才实现真实 `cmd/xpanel-controller`。已裁决边界包括
    HTTP/HTTPS 可独立启用且至少启用一个、默认 HTTP 80 / HTTPS 443、SPA 编译时嵌入、密钥必须可持久
    迁移且缺失或无效时不得静默替换。
