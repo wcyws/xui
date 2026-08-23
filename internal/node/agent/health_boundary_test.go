@@ -22,14 +22,15 @@ func TestAgentHealthBoundaryUsesOpenStateDBAndSharedDTO(t *testing.T) {
 	service := agent.NewHealthService(
 		db,
 		time.Now().Add(-time.Second),
-		agent.XrayHealthProbeFunc(func(context.Context) error { return nil }),
+		agent.CoreTypeXray,
+		agent.CoreHealthProbeFunc(func(context.Context) error { return nil }),
 	)
 	health, err := service.AgentHealth(context.Background())
 	if err != nil {
 		t.Fatalf("AgentHealth() error = %v", err)
 	}
-	if !health.DBHealthy || !health.XrayHealthy {
-		t.Fatalf("health = %+v, want both flags true", health)
+	if health.CoreType != agent.CoreTypeXray || !health.DBHealthy || !health.CoreHealthy {
+		t.Fatalf("health = %+v, want xray Core and both flags true", health)
 	}
 
 	payload, err := json.Marshal(health)
