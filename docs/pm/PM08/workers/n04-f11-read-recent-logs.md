@@ -9,14 +9,29 @@
 - 权限事实：filesystem `unrestricted`；approval `disabled/never`
 - 产品分支：`pm08/n04-f11-read-recent-logs-701`
 - cwd/worktree：`/home/capi/.codex/worktrees/ff1f/xui`
-- 产品 baseline：启动时 HEAD/local branch/`origin/main` 均为 `b17be6afb056efb116b687ba043aa8b1a2bfb334`；当前
-  `origin/main` 仍为该 baseline。
+- 启动验收：经历下方两次 stop/recovery 后，fresh recheck 才确认 HEAD/local branch/`origin/main` 均为
+  `b17be6afb056efb116b687ba043aa8b1a2bfb334`；当前 `origin/main` 仍为该 baseline。
 - upstream：`origin/pm08/n04-f11-read-recent-logs-701` 已建立。
 - 工作树：本任务四个允许路径已提交并 push，当前 clean。
 - Function Issue：[#701](https://github.com/wcyws/xui/issues/701)，OPEN
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)，OPEN
 - fresh GitHub uniqueness：#701/#41 均为 OPEN；唯一产品 PR 为 [#702](https://github.com/wcyws/xui/pull/702)，
   状态 OPEN、Ready-for-review；最终 exact PR head 以 closeout fresh Git/PR 查询为准。
+
+## 启动 gate 与恢复记录
+
+1. 首次启动在读取 core/Git/code facts 前停止：owned Worker current
+   `docs/pm/PM08/workers/n04-f11-read-recent-logs.md` 缺失，且 PM README 仍写着“当前任务无/Active Worker 无”。
+   当时未修改产品代码。PM08 随后明确授权，提供 exact current 内容与 fresh facts，并指示同一 Worker 创建 Worker
+   current、最小更新 PM README 后继续；未创建第二 Worker。
+2. 第二次启动 fresh Git gate 停止：`/home/capi/.codex/worktrees/ff1f/xui` detached 在
+   `b17be6afb056efb116b687ba043aa8b1a2bfb334`；既有唯一本地分支
+   `pm08/n04-f11-read-recent-logs-701` 也指向该 baseline，但当时未 checkout。此前授权的两份文档修改被保留。
+   PM08 核验没有其他 worktree 占用该分支，并将同一 worktree attach 到既有分支；未创建第二 Issue、branch、PR
+   或 Worker。
+3. 仅在上述恢复后的 fresh recheck 通过后才开始实现：HEAD/local branch/`origin/main` 均为该 baseline；首个 push
+   前 upstream 缺失属于正常状态，完成实现并 push 后建立
+   `origin/pm08/n04-f11-read-recent-logs-701`。
 
 ## 任务与目标
 
