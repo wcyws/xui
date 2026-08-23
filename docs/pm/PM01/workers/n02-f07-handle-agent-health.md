@@ -6,7 +6,16 @@
 - Function ID：N02-F07（3 points）。
 - GitHub：Function Issue #677；PM tracking #21。
 - 产品分支：`pm01/n02-f07-agent-health-handler`；一任务一分支一 PR，PR 必须关联 `Closes #677` 和 tracking #21。
-- 状态：Ready handoff；产品实现 commit `df93c5d0cbb7930c2258c82806fa34916e505280` 已 push，PR #678 open，等待 PM01 在固定 head 做 Standards/Spec 双轴验收。baseline 为 `7c3563baa6e80aec93fd53edc3669bf1611720a1` 加本任务 kickoff 文档提交。
+- 状态：Completed；产品实现 commit `df93c5d0cbb7930c2258c82806fa34916e505280`、accepted head `c114b28ba163aead269c6da0c4f415cab7ce1bec` 已由 PR #678 以 merge commit `ead4967999aabede16ae13c9d16c056aa51f6f79` 合入 `main`，Issue #677 已关闭。baseline 为 `7c3563baa6e80aec93fd53edc3669bf1611720a1`。
+
+## PM01 acceptance / closeout（2026-08-23）
+
+- Fixed-head Standards/Spec 双轴 review：0 个 hard findings / 0 个 judgement-call smells；0 个 Spec findings，无返修。
+- PM fresh verification：focused handler tests、affected package tests、focused race、affected vet、gofmt、`git diff --check`、strict allowlist、`go test ./... -count=1` 全部 PASS。
+- GitHub：PR #678 MERGED，merge commit `ead4967999aabede16ae13c9d16c056aa51f6f79`；Issue #677 CLOSED，tracking #21 保持 OPEN。
+- Lifecycle：Worker Session `01a02e42-336a-77e3-96bb-2b10755b0346` 已停止并归档；worktree `/home/capi/.codex/worktrees/2880/xui` 已删除；local/remote `pm01/n02-f07-agent-health-handler` 已删除；Active Worker 为 none。
+- Provider/consumer：N01-F04 provider → N02-F07 adapter 已由真实 boundary test 证明；未来 N02-F03 consumer 尚未实现。本 Function 不声称 framing、serve loop、registry/startup composition、lifecycle、CLI 或用户可达 IPC 完成。
+- Blocker：无。本 Worker 不启动下一 Function。
 
 ## Ready handoff（2026-08-23）
 
