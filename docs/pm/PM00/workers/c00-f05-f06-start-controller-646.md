@@ -109,8 +109,12 @@ inside tests. Run focused app tests, touched-Go `gofmt`, and `git diff --check`;
 - Focused proof covers router/server once, nil and typed-nil polling, polling initialization failure without listener
   blockage, hard HTTP cause plus child cancellation, and parent cancellation reaching the server seam with
   `APP_SHUTDOWN`. No new technical debt was introduced; process/config/TLS/embed/coordinator integration remains the
-  explicit downstream boundary. Next handoff is PM00's exact-head acceptance and the required non-draft PR for #646
-  with `Closes #646` and `Refs #17`; this Worker will commit and push the single branch before handoff.
+  explicit downstream boundary.
+- Worker implementation commit `ee4bc56eb7bcbc2a27cc179acd8c99534f829088` is pushed to the single branch
+  `pm00/c00-f05-f06-start-controller-646`. Non-draft PR [#647](https://github.com/wcyws/xui/pull/647) is open,
+  unmerged, based on `main@ba884d8c56d765a7177efa559c3d3b7c02fcc841`, and carries `Closes #646` plus `Refs #17`.
+  The kickoff branch's pre-existing PM-owned README materialization remains unchanged by the Worker commit. Next
+  handoff is PM00's exact-head acceptance and final PR lifecycle; this Worker does not merge it.
 
 ## Documentation and completion responsibility
 
