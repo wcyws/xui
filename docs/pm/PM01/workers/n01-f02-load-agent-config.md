@@ -66,3 +66,31 @@ head, PR, paths, reproducible evidence, provider/consumer boundary, deviations, 
 The Worker starts through `docs/README.md` unique chain, then reads `USER_REQUIREMENTS`, `USER_DIALOGUE`, archive index,
 `routes/PM_INDEX.md`, this task file, PM01 README, `DELIVERY`, `PRODUCT`, `STATUS`, Issue #684/tracking #21, and fresh
 Session/Git/GitHub/code facts. Expand only the two 2026-08-23 Agent-config/Core archive records named by PM when needed.
+
+## Worker handback evidence (2026-08-23)
+
+- Session: `01a02e88-6bc3-7172-abc9-d739b8490114`; model `gpt-5.6-luna / max`; user `capi`; HOME `/home/capi`.
+- Actual cwd/worktree: `/home/capi/.codex/worktrees/506e/xui`; filesystem fully accessible; branch
+  `codex/pm01-n01-f02-load-agent-config`; baseline and initial HEAD
+  `3e60c430d304b35aca542ace2dbe35af26689000`; `main`/`origin/main` baseline
+  `3ce06d858bd9230ddcad10d63f9bb38917d86d65`.
+- Candidate implementation head: `beffaf4` (`feat(node): load strict agent config`); PR is pending publication and will be
+  the unique product PR for Issue #684, with `Closes #684` and `Refs #21`.
+- Changed implementation/test paths: `internal/contracts/command/health.go`, `internal/node/agent/config.go`,
+  `internal/node/agent/config_test.go`, `internal/node/agent/health.go`, `internal/node/agent/health_test.go`,
+  `internal/node/agent/health_boundary_test.go`, `internal/node/ipc/common/agent_health_handler_test.go`.
+  No `cmd/xnode-agent` package existed on the baseline, so no lifecycle/CLI shell was added.
+- Evidence: `go test ./internal/node/agent ./internal/node/ipc/common -count=1`; focused race for both packages with
+  `-count=10`; affected `go vet`; `gofmt`; `git diff --check`; and `go test ./... -count=1` all passed. The config tests
+  read actual temporary files, verify defaults/explicit values, strict root/core fields, trailing JSON, invalid/missing/
+  unreadable input, stable context/cause, no value leakage, and unchanged file bytes/mode. The public
+  `LoadAgentConfig()` remains fixed-path only; the test-only internal path helper exists solely to exercise a real file
+  without introducing an alternate-file production API. Health boundary tests prove core-neutral DTO JSON and N01→N02
+  propagation; the concrete P0 probe still asserts `systemctl is-active --quiet xray.service`.
+- Review: Standards found no implementation finding; Spec found no behavior or scope finding. The only review note was
+  the required current-task evidence, recorded here. The review source had no `docs/agents/issue-tracker.md`; no out-of-
+  scope setup change was made.
+- Limitations/remaining scope: no N01-F01/F03/F05/F06, N02-F03, scheduler, serve loop, CLI, user-reachable IPC,
+  Bundle/compiler/runtime, sing-box adapter, env/CLI/fallback/retry, or broad Core interface was implemented. The
+  working tree is dirty only while this evidence/PR publication is being finalized; PM handback follows after push and
+  PR creation.
