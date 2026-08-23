@@ -112,8 +112,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   OPEN，tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN；当前无 N04-F11 PR。Worker current
   为 `workers/n04-f11-read-recent-logs.md`；Linux 用户/HOME `capi` / `/home/capi`；filesystem
   `unrestricted`、approval `disabled/never`；启动时 HEAD/local branch/`origin/main` 均为
-  `b17be6afb056efb116b687ba043aa8b1a2bfb334`，当前 `origin/main` 仍为该 baseline，本地与远端产品 head 为
-  `140c802554159def3016a612ed61cd19f61164a8`；upstream `origin/pm08/n04-f11-read-recent-logs-701` 已建立；当前工作树仅有本任务两份文档与
+  `b17be6afb056efb116b687ba043aa8b1a2bfb334`，当前 `origin/main` 仍为该 baseline；upstream
+  `origin/pm08/n04-f11-read-recent-logs-701` 已建立；当前工作树仅有本任务两份文档与
   `internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go` 授权变更；focused
   repeat/race、affected/all vet、`go test ./...`、gofmt 和 diff-check 已通过；实现与文档已提交并 push；唯一产品 PR
   [#702](https://github.com/wcyws/xui/pull/702) OPEN、Ready-for-review。本任务只允许

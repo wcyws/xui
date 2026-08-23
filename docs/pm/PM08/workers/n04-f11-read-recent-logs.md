@@ -10,13 +10,13 @@
 - 产品分支：`pm08/n04-f11-read-recent-logs-701`
 - cwd/worktree：`/home/capi/.codex/worktrees/ff1f/xui`
 - 产品 baseline：启动时 HEAD/local branch/`origin/main` 均为 `b17be6afb056efb116b687ba043aa8b1a2bfb334`；当前
-  `origin/main` 仍为该 baseline，本地与远端产品 head 为 `140c802554159def3016a612ed61cd19f61164a8`。
+  `origin/main` 仍为该 baseline。
 - upstream：`origin/pm08/n04-f11-read-recent-logs-701` 已建立。
 - 工作树：本任务四个允许路径已提交并 push，当前 clean。
 - Function Issue：[#701](https://github.com/wcyws/xui/issues/701)，OPEN
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)，OPEN
 - fresh GitHub uniqueness：#701/#41 均为 OPEN；唯一产品 PR 为 [#702](https://github.com/wcyws/xui/pull/702)，
-  状态 OPEN、Ready-for-review、head 为 `140c802554159def3016a612ed61cd19f61164a8`。
+  状态 OPEN、Ready-for-review；最终 exact PR head 以 closeout fresh Git/PR 查询为准。
 
 ## 任务与目标
 
@@ -62,12 +62,12 @@
   `go test ./internal/node/xray -run 'TestRuntimeStatusProviderReadRecentLogs' -count=1` 通过。
 - `go test ./internal/node/xray -count=100`、`go test -race ./internal/node/xray -count=1`、
   `go vet ./internal/node/xray`、`go test ./...`、`go vet ./...`、gofmt 检查和 `git diff --check` 均通过。
-- 当前实现路径：`internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go`；提交范围
-  `f866365..140c802`，已 push 到 PR #702。
+- 当前实现路径：`internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go`；实现提交
+  `f866365` 与后续 PM08 文档证据提交均已 push 到 PR #702。
 
 ## GitHub 与交付
 
-- PR：[ #702](https://github.com/wcyws/xui/pull/702) 已创建为 Ready-for-review；标题含 `[PM08][N04-F11]`，
+- PR：[PR #702](https://github.com/wcyws/xui/pull/702) 已创建为 Ready-for-review；标题含 `[PM08][N04-F11]`，
   body 关联 `Closes #701` 和 tracking `#41`，列出验证与边界。
 - 不合并 PR、不关闭 Issue；完成后等待 PM08 review/返修，不自行开始下一 Function。
 - 任一 current、代码、Git、GitHub 或产品语义冲突，立即报告 PM08，不自行猜测。
