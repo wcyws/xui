@@ -109,7 +109,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `01a02f29-16cb-7223-aab1-e5c6f5abc54b`，模型 `gpt-5.6-luna` / reasoning `max`；产品分支
   `pm08/n04-f11-read-recent-logs-701`，worktree `/home/capi/.codex/worktrees/ff1f/xui`；PM08 fresh
   baseline `b17be6afb056efb116b687ba043aa8b1a2bfb334`；Function Issue [#701](https://github.com/wcyws/xui/issues/701)
-  OPEN，tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN；当前无 N04-F11 PR。Worker current
+  OPEN，tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN；唯一 N04-F11 PR 为
+  [#702](https://github.com/wcyws/xui/pull/702)。Worker current
   为 `workers/n04-f11-read-recent-logs.md`；Linux 用户/HOME `capi` / `/home/capi`；filesystem
   `unrestricted`、approval `disabled/never`；启动时 HEAD/local branch/`origin/main` 均为
   `b17be6afb056efb116b687ba043aa8b1a2bfb334`，当前 `origin/main` 仍为该 baseline；upstream
