@@ -97,6 +97,18 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### 2026-08-23 C00-F05/C00-F06 StartController lifecycle — Issue #646
+
+- 当前唯一任务为不可分割的 `C00-F05 + C00-F06` blocking `StartController(ctx, controller)` lifecycle；Worker
+  Issue [#646](https://github.com/wcyws/xui/issues/646)，branch
+  `pm00/c00-f05-f06-start-controller-646`，baseline
+  `ba884d8c56d765a7177efa559c3d3b7c02fcc841`，任务说明见
+  [`workers/c00-f05-f06-start-controller-646.md`](workers/c00-f05-f06-start-controller-646.md)。
+- 本 slice 只组合现有 `Controller`、`BuildRouter`、optional `NodePollingScheduler` 与单一 `HTTPServer`：router
+  构造一次、polling 缺失/初始化失败不阻断、server hard failure 取消 child context 并保留 cause、parent
+  cancellation 走既有 bounded server exit。无 separate shutdown、资源 close、TLS/coordinator/embed/cmd。
+- formal Worker 正在创建，materialize 且 PM 验收前不计 Active；当前无产品 blocker，也不创建第二 Worker。
+
 ### 2026-08-23 C00-F01 Controller configuration — Issue #644
 
 - `C00-F01 LoadControllerConfig(path, env)` 已由唯一正式 Worker Session
