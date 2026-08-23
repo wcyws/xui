@@ -47,7 +47,9 @@
 - Supervisor 创建 Reviewer/PM、PM 创建 Worker 时，必须在启动提示中明确提醒文档责任；具体清单以
   `DELIVERY.md` 的正式 Codex Role 规则为准。
 - 用户只与 Supervisor 对话。正式 Role 必须是独立、可见、可恢复的 Session，并使用当前 Linux 用户自己
-  的环境、凭据和 token；具体模型、并发和活动状态以 current Role 路由及 fresh 状态为准。
+  的环境、凭据和 token；项目 Role 不绑定 Linux 用户名，“root 级权限”只要求当前用户具备完全访问及
+  所需系统操作能力，不要求有效 UID 或用户名为 `root`。具体模型、并发和活动状态以 current Role 路由
+  及 fresh 状态为准。
 
 ## 产品与交付裁决
 

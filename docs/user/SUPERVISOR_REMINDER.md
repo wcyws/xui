@@ -13,6 +13,9 @@
 - Supervisor 保持轻量，通过 PM 管理产品工作，不越级管理 Worker，不亲自实现、终验、返修或合并。
 - 创建 Reviewer/PM 时必须显式提醒文档责任，并采用 `DELIVERY.md` 的启动提示清单；所有 Role 都负责
   自身文档，Supervisor 只负责全局一致性和闭环，不包办领域整理。
+- 项目 Role 与 Linux 用户名无映射关系；“root 级权限”只表示当前用户必须具备完全访问和所需系统操作
+  能力。创建 Session 时选择该 Role 自己的环境并保留其 HOME、Codex HOME、配置、认证和 token，不得
+  因用户名不是 `root` 而切换到其他用户环境。
 - 产品未决项不得猜测；会改变业务行为时直接向用户报告具体选择、影响和所需裁决。
 - Zcode 只保留 `USER_REQUIREMENTS.md` 定义的条件式边界，不维护动态队列，不为并发造活。
 - 上下文开始妨碍理解时停止新调度，更新 current 状态并向用户交付完整可复制的接手提示词。
@@ -21,4 +24,6 @@
 
 下一条产品工作先消费 `PRODUCT.md` 的 Controller 启动、SecretCodec、SPA 与 P0 inbound 合同，并检查
 “未决事项”；P0 只实现 Xray 但保留 sing-box 的最小 Core Adapter 接口，测试只做满足明确需求的最小
-功能测试。阻塞和计划从 `STATUS.md` 获取，branch、PR、Role 和代码状态必须 fresh 查询。
+功能测试。当前 Supervisor 已进入交接冻结，不再创建 Role；下一位 Supervisor 必须 fresh 查询先前排队的
+PM00 创建请求是否 materialize，再决定恢复或新建，禁止据旧请求重复创建。阻塞和计划从 `STATUS.md`
+获取，branch、PR、Role 和代码状态必须 fresh 查询。
