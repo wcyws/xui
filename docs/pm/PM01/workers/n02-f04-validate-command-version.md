@@ -19,6 +19,13 @@
 
 - Intentional focused RED captured before implementation: `go test ./internal/node/ipc/common -run '^TestValidateCommandVersion$' -count=1` exited `1` because `CommandRequest`, `SchemaVersionV1`, `ValidateCommandVersion`, and the version error constants were not yet defined.
 - The RED test is an external `common_test` caller of the future exported seam and covers the supported version, zero value, older version, and future version.
+- Minimal GREEN: after adding the provider contract and validator, the same focused command exited `0`.
+
+## Implementation boundary
+
+- `internal/contracts/command` now provides `CommandRequest{SchemaVersion string}` with JSON field `schema_version` and the single supported literal `SchemaVersionV1 = "command.xui/v1"`.
+- `internal/node/ipc/common` now provides the exported pure `ValidateCommandVersion(req command.CommandRequest) error`. The supported literal returns `nil`; all other values, including zero, return `*errors.DomainError` with code `node.ipc_command_version_unsupported`, event `COMMAND_VERSION_UNSUPPORTED`, operation `ipc.ValidateCommandVersion`, and the rejected `schema_version` context.
+- The direct consumer seam is ready for future N02-F03 `HandleCommand`; no consumer wiring, framing, serialization, accept/serve loop, lifecycle, CLI, or user-reachable IPC was added.
 
 ## Goal and contract
 
