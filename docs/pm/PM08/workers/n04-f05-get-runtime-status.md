@@ -60,7 +60,7 @@ sing-box adapter、第三 Core registry；不增加配置、fallback、retry、�
 
 ## Ready handoff
 
-- 当前交付 head：文档收口提交后再记录 exact commit；当前实现 head 为 `880f7650e5ec522ff7d1d4ba8d580e98a7e7f8ea`，PR #693 将跟随同一分支前进。
+- exact implementation head：`880f7650e5ec522ff7d1d4ba8d580e98a7e7f8ea`；Ready handoff 文档证据提交：`cffab59747abb738622ffc71b090155c6e85acd6`；PR #693 与返修均继续同一分支。
 - exact changed paths：`internal/node/xray/runtime_status.go`、`internal/node/xray/runtime_status_test.go`、`docs/pm/PM08/README.md`、`docs/pm/PM08/workers/n04-f05-get-runtime-status.md`；严格 allowlist 通过。
 - 生产数据源：`systemctl show xray.service` 的 `MainPID`、`ExecMainStartTimestamp`、`ExecMainStatus`；active PID 的 `/proc/<PID>/status` `VmRSS`；仅读。
 - 行为：active 返回 PID/RSS bytes/started_at/exit status；inactive/exited 的 PID 0 与 systemd 退出事实正常返回，不读 `/proc/0`；命令、文件或解析失败返回带 module/function/unit/phase 且保留 cause 的 contextual error。
