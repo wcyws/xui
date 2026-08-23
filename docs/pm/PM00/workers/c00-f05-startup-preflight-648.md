@@ -71,3 +71,46 @@ Maintain this task current with exact diff, call/data flow, verification, limita
 obsolete interim statements. Apply archive relevance rules, and give PM exact cross-path index edits rather than
 modifying outside the allowlist. Commit/push this one branch, open one non-draft PR that Closes #648 and Refs #17, do
 not merge, and report exact head/paths/evidence/technical debt to PM00.
+
+## Worker implementation current — 2026-08-23
+
+### Exact implementation diff
+
+- `internal/controller/app/config.go`: retained `LoadControllerConfig` behavior and factored structured
+  `APP_CONFIG_FAILED` construction into `configFailureFor(op, phase, cause)` so startup-input helpers identify their
+  operation while preserving the safe wrapped cause and existing loader phases.
+- `internal/controller/app/startup_preflight.go`: added `LoadControllerSecretCodec` and
+  `LoadControllerTLSCertificate`. The secret helper selects non-empty `SecretKeyValue` exclusively, rejects any
+  whitespace, uses one strict standard padded Base64 decode, requires exactly 32 decoded bytes, and calls the real
+  `credentials.NewSecretCodec`; the file path is read only when the value is empty, with one optional terminal LF or
+  CRLF accepted. The TLS helper returns `(nil, nil)` before touching paths when HTTPS is disabled and otherwise uses
+  one `tls.LoadX509KeyPair` call for the explicit matching PEM pair.
+- `internal/controller/app/startup_preflight_test.go`: focused proof for env precedence/no fallback, file fallback with
+  no line ending/LF/CRLF, malformed/whitespace/missing/wrong-size selected key inputs, safe logs/errors and
+  `errors.As` causes, real TLS pair success, invalid/missing TLS pair failure, and disabled HTTPS no-read behavior.
+
+### Call and data flow
+
+The later process consumer calls `LoadControllerConfig`, then calls `LoadControllerSecretCodec` and
+`LoadControllerTLSCertificate` while no DB/listener side effect exists. On success it passes the real codec and the
+optional preloaded certificate into the subsequent Controller composition; on failure the structured
+`APP_CONFIG_FAILED` result stops startup. The current slice does not add that `cmd` caller, DB/migration work, listener,
+TLS coordinator, or `StartController` behavior.
+
+### Verification and limits
+
+- `gofmt` completed for all touched Go files.
+- `go test ./internal/controller/app -run 'TestLoadControllerSecretCodec|TestLoadControllerTLSCertificate' -count=1`
+  passed.
+- `go test ./internal/controller/app -count=1` passed.
+- `git diff --check` passed for tracked changes; final PR verification also includes the added files and strict path
+  allowlist.
+- No key/certificate generation, PlainCodec, fallback/retry/reload/provider framework, TLS listener/coordinator,
+  process entrypoint, DB startup, or unrelated path changes are part of this slice.
+
+### Next handoff to PM00
+
+PM00 can consume the two helpers in the future process composition immediately after config load and before
+`OpenControllerDB`; retain the returned codec/certificate as caller-owned resources, and treat a nil TLS certificate as
+the disabled-HTTPS result. PM00 owns README/#17/merge/lifecycle and any later `cmd` wiring. No cross-path catalog edit is
+requested from this Worker; #642/#643 already aligned C00-F05/C00-F06.

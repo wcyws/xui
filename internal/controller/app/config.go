@@ -352,12 +352,16 @@ func logLoadedConfig(path string, cfg ControllerConfig) {
 }
 
 func configFailure(phase string, cause error) error {
+	return configFailureFor("app.LoadControllerConfig", phase, cause)
+}
+
+func configFailureFor(op, phase string, cause error) error {
 	if cause == nil {
 		cause = errors.New("unknown controller configuration failure")
 	}
 	slog.Error(EventAppConfigFailed, "phase", phase, "error", cause)
 	return derrors.New(CodeAppConfigFailed, "controller configuration failed").
-		WithOp("app.LoadControllerConfig").
+		WithOp(op).
 		WithContext("event", EventAppConfigFailed, "phase", phase).
 		WithWrap(cause)
 }
