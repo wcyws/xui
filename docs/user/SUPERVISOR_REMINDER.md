@@ -24,6 +24,7 @@
 
 下一条产品工作先消费 `PRODUCT.md` 的 Controller 启动、SecretCodec、SPA 与 P0 inbound 合同，并检查
 “未决事项”；P0 只实现 Xray 但保留 sing-box 的最小 Core Adapter 接口，测试只做满足明确需求的最小
-功能测试。当前 Supervisor 已进入交接冻结，不再创建 Role；下一位 Supervisor 必须 fresh 查询先前排队的
-PM00 创建请求是否 materialize，并核验 Issue #636 / PR #637，再决定恢复或新建，禁止据旧请求重复创建。
-阻塞和计划从 `STATUS.md` 获取，branch、PR、Role 和代码状态必须 fresh 查询。
+功能测试。新 Supervisor 已完成 fresh 接管；接管时只有 Supervisor 为 Active，先前排队的当前用户环境
+PM00 创建请求未 materialize。下一项产品工作只能先创建正式 PM00 冻结 runnable Controller
+configuration/startup contract，合同冻结前不得创建 Worker；本轮不自动启动。阻塞和计划从 `STATUS.md`
+获取，branch、PR、Role 和代码状态仍必须 fresh 查询。
