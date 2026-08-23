@@ -3,8 +3,8 @@ set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 staging_dir="$repo_root/internal/controller/app/spa/dist"
-binary_dir=$(mktemp -d)
-trap 'rm -rf -- "$binary_dir"' EXIT
+binary_path="$repo_root/web/xpanel-controller"
+rm -f -- "$binary_path"
 
 cd -- "$repo_root"
 
@@ -23,4 +23,4 @@ if [[ ! -f "$staging_dir/index.html" ]]; then
   exit 1
 fi
 
-go build -o "$binary_dir/xpanel-controller" ./cmd/xpanel-controller
+go build -o "$binary_path" ./cmd/xpanel-controller
