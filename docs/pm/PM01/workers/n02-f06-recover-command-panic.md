@@ -95,3 +95,24 @@ Expand only the task-relevant historical contract entries:
 
 Do not read, restore, or manage Zcode.
 
+## Delivery evidence
+
+- Implementation commit: `5b2a97b83345016e0f44044bb044d06978971dbd`
+- Actual paths:
+  - `internal/node/ipc/common/recover_command_panic.go`
+  - `internal/node/ipc/common/recover_command_panic_test.go`
+- Provider: `common.RecoverCommandPanic` wraps the existing
+  `command.Handler` directly; it has no direct callees or state mutation.
+- Consumer boundary: future N02-F03 `HandleCommand`; this delivery does not
+  implement or integrate that consumer.
+- Verification passed:
+  - `go test ./internal/node/ipc/common`
+  - `go test -race ./internal/node/ipc/common`
+  - `go vet ./internal/contracts/command ./internal/node/ipc/common`
+  - `go test ./internal/contracts/command`
+  - `gofmt` check and staged diff check
+- Fixed-point review: Spec pass; Standards had no hard findings. A minor
+  test-assertion duplication observation was retained as-is because the tests
+  prove separate passthrough contracts without adding production abstraction.
+- Remainder: PM owns final repository test suite and the Function PR/Issue
+  lifecycle; N02-F03 and all user-reachable IPC remain future work.
