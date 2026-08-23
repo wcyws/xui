@@ -46,7 +46,10 @@ stack 的转换，不代表 dispatch、Agent lifecycle 或用户可达 IPC；PM0
 Xray systemd probe 的只读 health provider，不代表 N02 handler、Agent lifecycle 或用户可达 IPC；PM01 与
 Worker 生命周期已收口。
 
-下一条产品工作选择 PM01-owned `N02-F07 HandleAgentHealth(req)`：其真实 provider N01-F04 与共享
-`command.AgentHealth` DTO 已完成。完成边界只包含经注入 callback 调用 provider 并返回稳定 command response/
-error；N02 不反向 import N01。不实现 N02-F03、Agent process lifecycle、scheduler、command framing/serve
-loop、CLI 或用户可达 IPC。
+`N02-F07 HandleAgentHealth(req)` 已通过 Issue #677 / PR #678 合入，PM current closeout PR #679 也已合并到
+`main@adbfdb997e7051f5935e39c05209bf238a32304b`。它只完成注入 provider 到 command.Handler 的只读适配，
+不代表 N02-F03、framing/serve loop、startup wiring 或用户可达 IPC；PM01 与 Worker 生命周期已收口。
+
+下一条产品工作选择 PM01-owned `N01-F02 LoadAgentConfig()`：它无 direct callee，且直接解除 N01-F01 的一个
+阻塞边。完成边界只包含读取 Agent 配置并形成最小稳定 AgentConfig（traffic 默认 5 秒及合同已有 API/路径）；
+不实现 RunAgent、scheduler、reload、shutdown、IPC composition、CLI 或用户可达能力。
