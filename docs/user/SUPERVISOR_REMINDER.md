@@ -23,51 +23,26 @@
 
 ## 下一消费点
 
-2026-08-23 fresh 接管基线为 `main == origin/main == 7d1e997536c1ee7fd4ab5dde9767b960498820ff`；
-PR #657/#658 已合并，Issue #656 已关闭，PR #659 已关闭且未合并，不得恢复。runnable Controller、独立
-HTTP/HTTPS lifecycle、compile-time embedded SPA 和 retained production binary 已完成真实 smoke；PM00、
-PM16 与旧 Worker 已结束，接管时只有本 Supervisor 为 Active。
+2026-08-23 本轮已自然完成并进入正式交接；产品与 PM closeout 的已核验基线为
+`598bfd8f4235d27b1768a1d5943fb7dd66494643`，交接文档发布前只有本 Supervisor Active。不得恢复已归档
+PM07/PM08 或其 Worker，不得自动启动下一 Function；新 Supervisor 完成唯一启动链和 fresh gate 后重新选择。
 
-`N02-F02 RegisterCommand(name, handler)` 已通过 Issue #661 / PR #663 合入
-`main@69334d48e173bb0e08eb25a438fba2296b7af440`；它只完成并发安全注册/查找、重复注册失败及最小 Handler
-seam，不代表 command wire、connection serving、Agent lifecycle 或用户可达 IPC。PM01 与 Worker 生命周期已
-收口。
+- PM07 Bundle correction（不计 Function）：Issue #689、产品 PR #690、closeout PR #691 已闭环；Bundle
+  manifest 已改为 `CoreType/CoreVersion`（wire `core_type/core_version`），通用 API 为 `KindCoreConfig`、
+  `MediaTypeCoreConfig`、`Bundle.CoreConfig()`，Xray-named API 已删除且无 alias。closeout merge
+  `8b245f25e285f819ab8720701f57498eeac56aa5`。
+- PM08 N04-F05：Issue #692、产品 PR #693、closeout PR #694 已闭环；新增 Xray systemd/process
+  `GetRuntimeStatus`。closeout merge `fb0c70c434483035e24522fccd6d8d5f8008e038`。
+- PM08 N04-F03：Issue #695、产品 PR #696、closeout PR #697 已闭环；新增固定 `xray.service` 的
+  `StopActive`。closeout merge `b5ced4c6df08026e4bfd51a284864116fb640baa`。
+- PM08 N04-F04：Issue #698、产品 PR #699、closeout PR #700 已闭环；新增 `RestartActive` 并复用状态读取。
+  closeout merge `b17be6afb056efb116b687ba043aa8b1a2bfb334`。
+- PM08 N04-F11：Issue #701、产品 PR #702、closeout PR #703 已闭环；新增只读
+  `ReadRecentLogs(ctx, lines)`，精确执行 `journalctl -u xray.service -n {lines} --no-pager`。产品 merge
+  `424ce04043a992ddfd89f4656e1ea1e5a0ff9a8a`，closeout merge `598bfd8f4235d27b1768a1d5943fb7dd66494643`。
 
-`N02-F04 ValidateCommandVersion(req)` 已通过 Issue #665 / PR #666 合入，PM current closeout PR #667 也已
-合并到 `main@a282bfd24bd88373ec585a88ae9544fe4d15a3bf`。它只完成单一 `command.xui/v1` request/version
-contract 与不兼容时稳定错误，不代表 framing、dispatch 或用户可达 IPC；PM01 与 Worker 生命周期已收口。
-
-`N02-F06 RecoverCommandPanic(handler)` 已通过 Issue #669 / PR #670 合入，PM current closeout PR #671 也已
-合并到 `main@37333dc9fb6760e05cda5af89223562c21c69efd`。它只完成 handler panic 到稳定结构化错误与安全 debug
-stack 的转换，不代表 dispatch、Agent lifecycle 或用户可达 IPC；PM01 与 Worker 生命周期已收口。
-
-`N01-F04 AgentHealth()` 已通过 Issue #673 / PR #674 合入，PM current closeout PR #675 也已合并到
-`main@38d7b234caa5bcfcf4a0219345b4799b1251338f`。它只完成 caller-owned Node DB、uptime、goroutine 与真实
-Xray systemd probe 的只读 health provider，不代表 N02 handler、Agent lifecycle 或用户可达 IPC；PM01 与
-Worker 生命周期已收口。
-
-`N02-F07 HandleAgentHealth(req)` 已通过 Issue #677 / PR #678 合入，PM current closeout PR #679 也已合并到
-`main@adbfdb997e7051f5935e39c05209bf238a32304b`。它只完成注入 provider 到 command.Handler 的只读适配，
-不代表 N02-F03、framing/serve loop、startup wiring 或用户可达 IPC；PM01 与 Worker 生命周期已收口。
-
-PM01-owned `N01-F02 LoadAgentConfig()` 已完成并解除 N01-F01 的一个阻塞边；它只提供 Agent 配置读取与
-core-neutral health 合同纠正，不代表 RunAgent、scheduler、reload、shutdown、IPC composition、CLI 或
-用户可达能力完成。
-
-用户已在参考项目复核后完成裁决：官方 Xray/sing-box Core 二进制直接复用，XUI 只做外围；P0 只实现
-Xray，公共合同 core-neutral，必须留下未来 sing-box 的最小真实 adapter seam。精确合同已由 PR #683 合入
-`main@3ce06d858bd9230ddcad10d63f9bb38917d86d65`。
-
-N01-F02 已完整闭环：Issue #684 CLOSED；产品 PR #686 accepted head
-`819bd84d4e533d88962ea899038d3ab51a5042ea`、merge `53370ec3c92ff9c7f2bf1349fa233c26cbf9697e`；
-PM closeout PR #687 merge/current main `2137cce51d2dccbe3180e30cc4778b773ed196a7`。required strict Agent
-JSON、默认路径/traffic、必填 Xray loopback API、稳定错误与 core-neutral AgentHealth 均已完成；N01-F01/F03、
-scheduler、serve loop、Bundle/compiler/runtime 与用户可达 IPC 仍未实现。PM01/Worker、worktree、产品与
-closeout branches 均已回收；PM app-owned worktree 保持 clean detached；tracking #21 保持 OPEN。
-
-PM07 Bundle correction 的 read-only gate 已完成，Session `01a02e88-6ba1-7d61-a22b-58f6b3d7434f` 已归档，
-没有 Issue/branch/Worker/文件修改。下一任 Supervisor fresh 核对并发后可恢复 PM07；它只
-负责 `internal/contracts/bundle` 的 core-neutral 最小纠正，不计 Function，不实现 compiler/runtime/sing-box。
-
-用户已因当前 Supervisor 上下文质量风险要求正式交接。本 Supervisor 不再创建 Role、恢复 PM07 或选择下一
-Function；新 Supervisor 必须从唯一启动链和 fresh facts 接手。
+本轮四个 N04 Function 均已完成 PM fixed-head review、测试和生命周期回收；tracking #41 保持 OPEN。
+N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，不得从现有 stop/restart/status API
+反推。N01-F01/F03/F05/F06、N02-F03 与 serve loop/用户可达 IPC、N08-F03 staging、compiler、runtime
+编排、scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。下一项必须依据 `PRODUCT.md`、
+`DELIVERY.md`、active catalog、调用依赖、owning PM current 与实际代码重新 fresh 选择。

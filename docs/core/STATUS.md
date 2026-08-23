@@ -19,15 +19,17 @@
 
 ## 当前 blocker 与下一步
 
-1. 用户已要求当前 Supervisor 因上下文质量风险停止新调度并正式交接。N01-F02 已在交接期间自然完成并
-   完整回收；本 Supervisor 不再恢复 PM07 或选择下一 Function，由下一任 Supervisor fresh 接手。
-2. 用户已冻结 N01-F02 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
+1. 用户已要求本轮等待当前工作自然完成后正式交接。N04-F11 已完整闭环；当前不再启动下一 Function，
+   由新 Supervisor 从唯一启动链和 fresh facts 接手。
+2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
-   P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。N01-F02 已闭环，
-   Issue #684 CLOSED，产品 PR #686 与 PM closeout PR #687 已合并。
-3. N01-F02/F04、N02-F07 与 N02-F02/F04/F06 command common leaves 已闭环；这些基础叶子不代表
+   P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。Bundle core-neutral
+   correction 与 N01-F02 均已闭环。
+3. N04-F03/F04/F05/F11 已完成固定 `xray.service` 的 stop/restart/status/log leaves；N04-F02 `StartSlot`
+   仍缺真实 CoreSlot/systemd environment/symlink 合同，不得猜测或把单个叶子升级为完整 runtime 编排。
+4. N01-F02/F04、N02-F07 与 N02-F02/F04/F06 command common leaves 已闭环；这些基础叶子不代表
    N01-F01/F03、scheduler、command framing/serve loop 或用户可达 IPC 完成。
-4. N02 command wire/version、PM06 transport IR 的字段/side/auth/wire、N08 Bundle staging 映射等仍需 owning
+5. N02 command wire、PM06 transport IR 的字段/side/auth/wire、N08 Bundle staging 映射等仍需 owning
    contract 或真实 provider/consumer；不得由实现猜测，也不得启动 Zcode。
 
 ## 已完成能力
@@ -48,11 +50,11 @@
 
 ## 截至 2026-08-23 的最近观察
 
-- Core/Agent spec PR #683 已合并为 `3ce06d858bd9230ddcad10d63f9bb38917d86d65`；N01-F02 closeout 后
-  `main == origin/main == 2137cce51d2dccbe3180e30cc4778b773ed196a7`。PR #657 已合并为
+- Core/Agent spec PR #683 已合并为 `3ce06d858bd9230ddcad10d63f9bb38917d86d65`；本轮产品与 PM closeout
+  已核验基线为 `598bfd8f4235d27b1768a1d5943fb7dd66494643`。PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
-- 产品进度继续使用保守口径：56/541 Functions（10.35%）、148/1598 points（9.26%）；合同、纠错、文档、
+- 产品进度继续使用保守口径：60/541 Functions（11.09%）、160/1598 points（10.01%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
 - N02-F02 已通过 Issue #661 / PR #663 合入 `main@69334d48e173bb0e08eb25a438fba2296b7af440`；
   PM fixed-head 验收与 merged-main focused test 通过，Worker/产品分支/worktree 和 PM Session 已收口。
@@ -82,10 +84,13 @@
   closeout merge/main `2137cce51d2dccbe3180e30cc4778b773ed196a7`。Issue #684 CLOSED，tracking #21
   保持 OPEN；PM01 与 Worker 均已归档，Worker worktree 以及 local/remote 产品/closeout branches 已回收；
   PM app-owned worktree 保持 clean detached，不由 Supervisor 手工删除。
-- PM07 Bundle correction Session `01a02e88-6ba1-7d61-a22b-58f6b3d7434f` 只完成 read-only gate 后已归档；
-  未创建 Issue/branch/Worker、未修改文件。下一任 Supervisor fresh 核对并发后可恢复该 PM；其范围
-  是 `internal/contracts/bundle` 的 `core_type/core_version`、通用 `core-config`/`CoreConfig()` 最小纠正，
-  不计 Function，不涉及 compiler/runtime/sing-box 实现。
+- PM07 Bundle core-neutral correction 已通过 Issue #689 / PR #690 合入
+  `6e0861f37db0a62d0d57ec473cfbd5b7c68d774e`，closeout PR #691 合入
+  `8b245f25e285f819ab8720701f57498eeac56aa5`；不计 Function，未实现 compiler/runtime/sing-box。
+- PM08 N04-F05/F03/F04/F11 已依次通过 Issue #692/#695/#698/#701 与产品 PR #693/#696/#699/#702
+  完成；对应 closeout PR #694/#697/#700/#703 均已合并。当前 Xray runtime leaf 提供真实 systemd/process
+  status、stop、restart 与只读 journal logs；不包含 StartSlot、deployment、Agent wiring、stats 或 user mutation。
+  全部 PM/Worker Session、Worker worktree 和产品/closeout branch 已回收，tracking #41 保持 OPEN。
 
 ## 状态维护规则
 
