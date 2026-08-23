@@ -37,6 +37,10 @@ seam，不代表 command wire、connection serving、Agent lifecycle 或用户�
 合并到 `main@a282bfd24bd88373ec585a88ae9544fe4d15a3bf`。它只完成单一 `command.xui/v1` request/version
 contract 与不兼容时稳定错误，不代表 framing、dispatch 或用户可达 IPC；PM01 与 Worker 生命周期已收口。
 
-下一条产品工作选择 PM01-owned `N02-F06 RecoverCommandPanic(handler)`：它是 `N02-F03` 的另一个直接
-前置，且现有 N02-F02 Handler seam 足以提供输入。完成边界只包含把 handler panic 转换为稳定错误响应并保留
-必要 debug stack；不实现 dispatch/framing/connection loop、日志流、领域 handler、Agent lifecycle 或 CLI。
+`N02-F06 RecoverCommandPanic(handler)` 已通过 Issue #669 / PR #670 合入，PM current closeout PR #671 也已
+合并到 `main@37333dc9fb6760e05cda5af89223562c21c69efd`。它只完成 handler panic 到稳定结构化错误与安全 debug
+stack 的转换，不代表 dispatch、Agent lifecycle 或用户可达 IPC；PM01 与 Worker 生命周期已收口。
+
+下一条产品工作选择 PM01-owned `N01-F04 AgentHealth()`：其唯一 catalog 前置 N03-F01 已完成，产出将直接
+供 N02-F07 health handler 消费。完成边界只包含从 caller-owned Node state DB 提供真实 Agent health；不实现
+N02-F07、Agent process lifecycle、scheduler、command dispatch/framing、CLI 或用户可达 IPC。
