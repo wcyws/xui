@@ -19,8 +19,9 @@
 
 ## 当前 blocker 与下一步
 
-1. 当前无外部产品 blocker。fresh Session 查询显示只有本 Supervisor 为 Active；PM00、PM16 与旧 Worker
-   均已结束，不恢复旧 Role。
+1. `N01-F02 LoadAgentConfig()` 存在必须由用户冻结的产品合同：默认配置路径、JSON exact schema、interval/API
+   address 编码、文件缺失语义及稳定错误 code/event。正式 PM01 已完成 fresh gate 后停止，尚未创建 Issue、
+   Worker 或产品分支；当前只有 Supervisor 与该 PM Active。
 2. N01-F04 AgentHealth provider、N02-F07 handler 与 N02-F02/F04/F06 command common leaves 已闭环；下一项为
    PM01-owned `N01-F02 LoadAgentConfig()`。它无 direct callee，并直接解除 N01-F01 的一个阻塞边；不声称
    N01-F01/F03、scheduler、command framing/serve loop 或用户可达 IPC 完成。

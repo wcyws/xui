@@ -53,3 +53,8 @@ Worker 生命周期已收口。
 下一条产品工作选择 PM01-owned `N01-F02 LoadAgentConfig()`：它无 direct callee，且直接解除 N01-F01 的一个
 阻塞边。完成边界只包含读取 Agent 配置并形成最小稳定 AgentConfig（traffic 默认 5 秒及合同已有 API/路径）；
 不实现 RunAgent、scheduler、reload、shutdown、IPC composition、CLI 或用户可达能力。
+
+正式 PM01 fresh gate 已确认该 Function 存在真实产品合同缺口，当前停止且尚未创建 Issue、Worker 或产品分支：
+需要用户冻结默认配置文件路径、JSON exact fields/structure、interval 与 API address 编码、配置文件缺失语义、
+稳定 error code/event。现有可复用事实只有 `/etc/xui/agent` 配置目录、`/var/lib/xui/state.db` state 默认路径、
+`/run/xui/agent.sock` UDS 默认路径与 traffic 默认 5 秒；不得由 PM/Worker 发明其余兼容面。
