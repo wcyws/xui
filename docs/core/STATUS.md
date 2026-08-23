@@ -21,9 +21,9 @@
 
 1. 当前无外部产品 blocker。fresh Session 查询显示只有本 Supervisor 为 Active；PM00、PM16 与旧 Worker
    均已结束，不恢复旧 Role。
-2. N02-F02、N02-F04 与 N02-F06 三个 command common leaves 已闭环；下一项为 PM01-owned
-   `N01-F04 AgentHealth()`。其唯一前置 N03-F01 已完成，产出供 N02-F07 消费；不声称 N02-F07、Agent
-   process lifecycle、scheduler、command dispatch/framing 或用户可达 IPC 完成。
+2. N01-F04 AgentHealth provider 与 N02-F02/F04/F06 command common leaves 已闭环；下一项为 PM01-owned
+   `N02-F07 HandleAgentHealth(req)`，只把已完成的 N01-F04 provider 注入为 read-only command handler；不声称
+   N02-F03、Agent process lifecycle、scheduler、command framing/serve loop 或用户可达 IPC 完成。
 3. N02 command wire/version、PM06 transport IR 的字段/side/auth/wire、N08 Bundle staging 映射等仍需 owning
    contract 或真实 provider/consumer；不得由实现猜测，也不得启动 Zcode。
 
@@ -39,15 +39,16 @@
   `SIGTERM` 退出 `0` 的真实 smoke。
 - Node 已具备 state DB/meta、初始化写入 `node.id`、Bundle inspect/target validation 等基础叶子；
   `ListenUnixSocket`、N02-F02 command registry、N02-F04 version validation 与 N02-F06 panic recovery leaves
-  已完成，但不代表 N01 lifecycle、N02 protocol/composition 或用户可达 IPC 完成。
+  以及 N01-F04 AgentHealth provider 已完成，但不代表 N01 lifecycle、N02 protocol/composition 或用户可达
+  IPC 完成。
 - 文档已建立唯一入口、Role 路由、current/history 分层、所有 Role 文档责任和按需读取原则。
 
 ## 截至 2026-08-23 的最近观察
 
-- `origin/main == 37333dc9fb6760e05cda5af89223562c21c69efd`；PR #657 已合并为
+- `main == origin/main == 38d7b234caa5bcfcf4a0219345b4799b1251338f`；PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
-- 产品进度继续使用保守口径：53/541 Functions（9.80%）、139/1598 points（8.70%）；合同、纠错、文档、
+- 产品进度继续使用保守口径：54/541 Functions（9.98%）、142/1598 points（8.89%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
 - N02-F02 已通过 Issue #661 / PR #663 合入 `main@69334d48e173bb0e08eb25a438fba2296b7af440`；
   PM fixed-head 验收与 merged-main focused test 通过，Worker/产品分支/worktree 和 PM Session 已收口。
@@ -57,6 +58,9 @@
 - N02-F06 已通过 Issue #669 / PR #670 合入 `5aed6467e047d83dbad4c808d7ab975049098f15`，PM closeout
   PR #671 合入当前 main；fixed-head Standards/Spec 0/0 与 merged-main focused test 通过，Worker/产品分支/
   worktree 和 PM Session 已收口。
+- N01-F04 已通过 Issue #673 / PR #674 合入 `3fd6f3dcf9e37ab7ffc59223032f9470bcb5e875`，PM closeout
+  PR #675 合入当前 main；最终 fixed-head Standards/Spec 0/0 与 merged-main focused/race/full tests 通过，
+  Worker/产品分支/worktree 和 PM Session 已收口。
 - 最近合同观察显示 N02-F02 registry leaf 已可独立派发；N02 command wire/version 与其余 handler chain、PM06
   transport arms、N08 staging/apply 边界仍不足以整体派发。不得把单个基础叶子或历史 Reviewer 结论升级为
   整条能力完成。
