@@ -77,3 +77,37 @@ edit. Conflicts route Worker → PM00 → Supervisor; do not invent product beha
 
 Commit and push one implementation branch, then open one non-draft PR linked to #644 and #17. Do not merge it. Report
 the exact head SHA, changed paths, verification, remaining work, and any technical debt to PM00.
+
+## Current implementation state — 2026-08-23
+
+- Startup gate passed before implementation: active Worker Session `01a02c7e-c087-7c70-bcb2-6d4e48d86ddc`,
+  independent worktree `/home/capi/.codex/worktrees/8eef/xui`, target branch
+  `pm00/c00-f01-controller-config-644`, and clean brief head
+  `aec1a21a6522ca90b7c95116fe475d4592f2ec8d`. Its merge-base with product baseline is
+  `e81d60d99aadb260254ba6c7ea049d198ead6a66`. The current Linux user is `capi` (uid 1002, root group and sudo
+  capability), with `HOME=/home/capi` and `CODEX_HOME=/home/capi/.codex`; GitHub authentication is available as
+  `wcyws`. Startup facts were reported to PM00 before code changes.
+- Implemented exact diff paths are `internal/controller/app/config.go`,
+  `internal/controller/app/config_test.go`, and the minimal `ControllerConfig` extension in
+  `internal/controller/app/database.go`. The task note is the only documentation path changed by this Worker.
+- Data flow is `LoadControllerConfig(path, env)` → built-in defaults → optional strict JSON object → present
+  environment overrides → validation → returned `ControllerConfig`; `DatabasePath` and `DatabaseBusyTimeout` flow
+  directly from that struct into the existing `OpenControllerDB` and unchanged SQLite DSN/health path. No adapter or
+  database lifecycle change was introduced.
+- Implemented fields and behavior cover database path/timeout, independent HTTP/HTTPS enable/bind/port settings,
+  HTTPS certificate/private-key paths, and SecretCodec key-file/raw environment source fields. Validation covers
+  positive DB timeout compatible with the existing DB consumer, ports `1..65535`, at least one enabled transport,
+  enabled-transport host/IP bind addresses without ports, enabled HTTPS certificate/private-key presence, and empty
+  SecretCodec source selection. Disabled transport address/certificate values are not validated or read.
+- `APP_CONFIG_LOADED` is emitted once after success with config path, enabled transports, resolved enabled listen
+  addresses, and DB path. `APP_CONFIG_FAILED` is logged and returned as structured code `APP_CONFIG_FAILED` with
+  `phase`; the wrapped file/parser/environment cause remains reachable through `errors.Is`/`errors.As`. Secret
+  values and private-key contents are not logged or read.
+- Focused verification currently passes: `go test ./internal/controller/app -run '^TestLoadControllerConfig_' -count=1`
+  and `go test ./internal/controller/app -count=1`. The table covers defaults plus required HTTP bind, JSON→env
+  precedence, environment-only load, disabled transports, and malformed present environment input; it also proves a
+  loaded config is consumed by the existing DB opener and that the success log does not contain a raw secret.
+- Remaining boundary is intentional: this slice does not decode/read secret bytes, call `credentials.NewSecretCodec`,
+  load TLS pairs, provide embedded SPA/build behavior, implement listeners/coordinator/`StartController`/signal/DB
+  startup, or modify `cmd/xpanel-controller`. PM00 must perform final acceptance and the next startup slice must
+  consume this config while owning those separate contract areas.
