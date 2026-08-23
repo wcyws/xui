@@ -94,3 +94,15 @@ Session/Git/GitHub/code facts. Expand only the two 2026-08-23 Agent-config/Core 
 - Limitations/remaining scope: no N01-F01/F03/F05/F06, N02-F03, scheduler, serve loop, CLI, user-reachable IPC,
   Bundle/compiler/runtime, sing-box adapter, env/CLI/fallback/retry, or broad Core interface was implemented. The final
   local worktree is clean after the PR push; PM handback is ready.
+
+## PM acceptance and closeout (2026-08-23)
+
+- First fixed-head review at `c481127aa21408ef5db056b0a2d0fb232e71cc1a`: Spec 0 findings; Standards found one
+  PM-owned stale current statement and no product-code or smell finding. PM corrected only `docs/pm/PM01/README.md`.
+- Accepted head `819bd84d4e533d88962ea899038d3ab51a5042ea`: Standards 0 findings; Spec 0 findings. PM fresh
+  focused tests, focused race, affected vet, full `go test ./... -count=1`, gofmt, diff-check and strict nine-path allowlist
+  all passed.
+- Product PR #686 merged as `53370ec3c92ff9c7f2bf1349fa233c26cbf9697e`; Issue #684 closed automatically.
+- Worker Session `01a02e88-6bc3-7172-abc9-d739b8490114` was archived after clean merged handback. Worker worktree
+  `/home/capi/.codex/worktrees/506e/xui`, local product branch and auto-deleted remote product branch were all precisely
+  removed. Active Worker is none; no next Function was started.
