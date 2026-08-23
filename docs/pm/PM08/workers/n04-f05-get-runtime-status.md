@@ -66,7 +66,7 @@ sing-box adapter、第三 Core registry；不增加配置、fallback、retry、�
 - 行为：active 返回 PID/RSS bytes/started_at/exit status；inactive/exited 的 PID 0 与 systemd 退出事实正常返回，不读 `/proc/0`；命令、文件或解析失败返回带 module/function/unit/phase 且保留 cause 的 contextual error。
 - 验证：`go test -race ./internal/node/xray`、`go vet ./...`、`go test ./...`、gofmt、`git diff --check` 均通过；focused tests 覆盖 active、inactive/exited、systemd failure、systemd parse failure、`/proc` read failure，并经 exported provider API 调用。
 - 边界：未实现任何 production caller、lifecycle mutation、stats、user/slot/deployment、scheduler/compiler、Agent wiring、sing-box/第三 Core、配置、fallback、retry；无 planned technical debt。
-- 生命周期：产品 PR #693 合并后 #692 已关闭；Worker Session `01a02ecc-f74e-7652-850a-b637d230b548` 已归档，clean worktree 已回收，远端/本地产品分支已删除。最终 closeout 仅通过 `pm08/n04-f05-closeout-692` 更新本文件与 PM08 README，未启动下一 Function。
+- 生命周期：产品 PR #693 合并后 #692 已关闭；Worker Session `01a02ecc-f74e-7652-850a-b637d230b548` 已归档，clean worktree 已回收，远端/本地产品分支已删除。最终 closeout PR [#694](https://github.com/wcyws/xui/pull/694) 仅更新本文件与 PM08 README，未启动下一 Function。
 
 ## 文档责任与历史
 
