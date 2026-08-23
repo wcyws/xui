@@ -87,6 +87,9 @@ do not merge it. PM16 performs review,返修, merge, Issue/branch/worktree/Sessi
 - Scope/limits: no SPA/API/runtime behavior change, runtime `web/dist` read, PM00 Go edit, generated asset commit,
   mock/fallback, configuration, retry, plugin, sing-box, Zcode, or unrelated test/security/coverage work. Fresh npm
   audit reports the existing `3 moderate + 2 high` vulnerabilities; dependency remediation is outside #653.
-- Handoff: PM16 must review this exact two-path delivery, update README/tracking/acceptance, create the single
-  non-draft PR with `Closes #653`, `Refs #5`, and a link to merged #654/#652, then own merge and lifecycle cleanup.
+- Handoff: Worker created non-draft PR #655 at head `4e8efd72e036ea3ac5efd12e5128c8616c4f64f1` with `Closes #653`,
+  `Refs #5`, and links to merged #654/#652. PM16 owns review, merge, and Issue/branch/worktree/Session closeout;
   Worker does not edit PM16 README/tracking or merge the PR.
+- Scope accounting: Worker delta relative to brief head `90234262f11f480c32be3d5d4a82c41cfbfa7d8c` is exactly two
+  paths, `web/build-production.sh` and this task note. PR #655 relative to `main` contains three paths because it also
+  carries PM-owned `docs/pm/PM16/README.md` preparation commits; Worker did not modify that README.
