@@ -2,14 +2,14 @@
 
 ## Current
 
-- 状态：唯一正式 Worker 已通过修复后的启动验收，N04-F04 实现进行中。
+- 状态：唯一正式 Worker 已完成实现与验证，Ready handoff 已交付；产品 PR #699 open、非 Draft，待 PM08 review/merge。
 - 产品 baseline：`b5ced4c6df08026e4bfd51a284864116fb640baa`。
 - 产品分支：`pm08/n04-f04-restart-active-698`。
 - Function Issue：[#698](https://github.com/wcyws/xui/issues/698)。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)。
 - startup branch/head：`pm08/n04-f04-restart-active-698` / `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`；本地与 `origin` 均精确指向该 head。
 - Worker Session、模型、权限、cwd/worktree：`01a02f07-9616-7ac1-915d-25d392993ff1`（active），`gpt-5.6-luna` / `max`；Linux `capi` / `/home/capi`；filesystem `unrestricted`、approval `disabled/never`；uid `1002`、gid `0`、groups `root uucp sudo`；`/home/capi/.codex/worktrees/601d/xui`。
-- PR：待创建。
+- PR：[#699](https://github.com/wcyws/xui/pull/699)，open、非 Draft；head `ad5ff47702bb82e63f1a2bdf54e38bdbeea7a505`。
 
 ## 启动验收证据
 
@@ -18,7 +18,7 @@
 
 ## 实现与 Ready 证据
 
-- 实现提交：`d85ccd4b09cecd84cc748e23981b4200dc877371`；以固定 startup head `b2807f4e25f307cd548087f9f8f24d389a9d5e1d` 做 review，当前 PR 尚待创建。
+- 实现提交：`d85ccd4b09cecd84cc748e23981b4200dc877371`；Ready 文档提交及当前实现 head：`ad5ff47702bb82e63f1a2bdf54e38bdbeea7a505`；以固定 startup head `b2807f4e25f307cd548087f9f8f24d389a9d5e1d` 做 review；PR [#699](https://github.com/wcyws/xui/pull/699) 已 open、非 Draft。
 - API/数据流：`(*RuntimeStatusProvider).RestartActive(ctx)` 通过既有 `runner.Output` exact 执行 `systemctl restart xray.service`；成功后直接调用 `GetRuntimeStatus(ctx)` 并返回其 `RuntimeStatus`。restart 失败返回零值、`%w` 保留 cause，错误含 `module=xray/function=RestartActive/unit="xray.service"/phase=restart`；status 失败原样保留 N04-F05 cause/context。
 - focused 证据：`go test ./internal/node/xray`、`go test -count=100 ./internal/node/xray`、`go test -race -count=1 ./internal/node/xray`、`go vet ./internal/node/xray` 全部通过；测试覆盖 exact restart、restart→status 顺序、RuntimeStatus 数据流、restart failure 无 status、cause/context 保留及 status failure context 保留。
 - 全量证据：`go vet ./...`、`go test -count=1 ./...`、gofmt、`git diff --cached --check` 全部通过；测试只使用注入 fake seam，未调用真实 systemd/Xray。
