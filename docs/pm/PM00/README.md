@@ -99,16 +99,22 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ### 2026-08-23 C00-F05/F06 embedded SPA and runnable command — Issue #652
 
-- 当前唯一任务是剩余最小 `C00-F05/C00-F06` startup composition：real fail-closed compile-time SPA provider 与
-  `cmd/xpanel-controller`；Worker Issue [#652](https://github.com/wcyws/xui/issues/652)，branch
+- 剩余最小 `C00-F05/C00-F06` startup composition 已由唯一正式 Worker Session
+  `01a02cca-3060-7243-9a32-1f62c4445941`（`gpt-5.6-luna/max`，`capi` 自有 HOME/CODEX_HOME、
+  `sudo -n id` 返回 uid 0、完全访问）完成：real fail-closed compile-time SPA provider 与
+  `cmd/xpanel-controller`。Worker Issue [#652](https://github.com/wcyws/xui/issues/652)，branch
   `pm00/c00-f05-f06-embedded-command-652`，baseline
-  `b85b3fc0faf44cf255931e16763d7000bd473890`，任务见
+  `b85b3fc0faf44cf255931e16763d7000bd473890`，Worker 交付 head
+  `3ce766266bbd2755ba47ac460cda72b35bc2dd1f`，Ready PR
+  [#654](https://github.com/wcyws/xui/pull/654)，任务见
   [`workers/c00-f05-f06-embedded-command-652.md`](workers/c00-f05-f06-embedded-command-652.md)。
 - PM16-owned production build-script 精确交接已写入 PM16 tracking #5 与 PM00 #17：PM16 只负责 fresh web build、
   clean/copy 到 ignored PM00 staging、校验 `index.html` 后 build real command；PM00 Worker 不修改 `web/**`。
-- 本 slice 只闭合 config/key/TLS/embed preflight → DB/migrations → `BuildController` once → fixed transports →
+- 本 slice 已闭合 config/key/TLS/embed preflight → DB/migrations → `BuildController` once → fixed transports →
   `StartController` once → signal cancellation/caller DB close；polling/dashboard 保持 optional nil，不添加 fake、
-  retry、reload、readiness、plugin 或 sing-box。formal Worker 正在创建，materialize 前不计 Active。
+  retry、reload、readiness、plugin 或 sing-box。PM fresh managed Go tests/race/vet、no-index pre-DB failure、real
+  staged binary SPA/API/SIGTERM smoke 与 strict allowlist 均 PASS；双轴验收 Standards 0 / Spec 0，Dashboard
+  command-level `503 UNAVAILABLE` 证据已补齐。仅余 PM16 production build-script handoff 完成后做最终整链证明。
 
 ### 2026-08-23 C00-F05 HTTPS server/coordinator — Issue #650
 
