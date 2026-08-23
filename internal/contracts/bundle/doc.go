@@ -8,10 +8,10 @@
 //     (schema/version, Node, Slot, switch-after-apply, components).
 //   - ComponentDescriptor: one named artifact inside the Bundle, carried as
 //     opaque JSON. Two well-known kinds are defined here as constants:
-//     the final Xray JSON config artifact (KindXrayConfig) and an independent
+//     the final target Core JSON config artifact (KindCoreConfig) and an independent
 //     TrafficPolicyDocument (KindTrafficPolicy).
 //   - Bundle: the opaque container for a Manifest plus its components. It
-//     carries BOTH the final Xray JSON artifact AND an independent
+//     carries BOTH the final target Core JSON artifact AND an independent
 //     TrafficPolicyDocument as opaque [json.RawMessage] payloads. The
 //     TrafficPolicyDocument is INDEPENDENT: it is applied verbatim by the
 //     Node and never rewrites any Traffic Draft on either side.
@@ -28,7 +28,7 @@
 //     in particular nothing under internal/controller/** or internal/node/**.
 //     The dependency direction is strictly contracts <- business code.
 //
-// This package contains NO business logic. It does not parse Xray config
+// This package contains NO business logic. It does not parse Core config
 // semantics, Traffic semantics, Draft structure, or slot state. All payloads
 // are opaque [json.RawMessage] so the v1 field set stays stable while the
 // typed accessors can evolve later (e.g. PM10 owns the Traffic domain's typed

@@ -24,12 +24,14 @@ func TestInspectBundleReadsRealWireBundleAndReturnsExactManifest(t *testing.T) {
 		NodeID:           "node-7",
 		Slot:             bundle.SlotB,
 		SwitchAfterApply: true,
+		CoreType:         "xray",
+		CoreVersion:      "25.8.3",
 	}
 	decoded := bundle.NewBundle(manifest)
 	if err := decoded.AddComponent(bundle.ComponentDescriptor{
-		Name:      "opaque-xray",
-		Kind:      bundle.KindXrayConfig,
-		MediaType: bundle.MediaTypeXrayConfig,
+		Name:      "opaque-core",
+		Kind:      bundle.KindCoreConfig,
+		MediaType: bundle.MediaTypeCoreConfig,
 		Digest:    "sha256:descriptive-only",
 		JSON:      json.RawMessage(`{"opaque-secret":"preserve","nested":[1,true,null]}`),
 	}); err != nil {
@@ -103,6 +105,8 @@ func TestInspectBundleAcceptsExactPathWithoutTrimming(t *testing.T) {
 		SchemaVersion: bundle.SchemaVersionV1,
 		NodeID:        "node-with-spaces-in-parent-path",
 		Slot:          bundle.SlotA,
+		CoreType:      "xray",
+		CoreVersion:   "25.8.3",
 	})
 	if err := os.WriteFile(path, wire, 0o600); err != nil {
 		t.Fatalf("WriteFile(%q): %v", path, err)
@@ -387,11 +391,13 @@ func TestInspectBundleProductionInitReopenInspectThenValidateIsReadOnly(t *testi
 		NodeID:           nodeID,
 		Slot:             bundle.SlotA,
 		SwitchAfterApply: true,
+		CoreType:         "xray",
+		CoreVersion:      "25.8.3",
 	}
 	built := bundle.NewBundle(manifest)
 	if err := built.AddComponent(bundle.ComponentDescriptor{
-		Name: "opaque-xray",
-		Kind: bundle.KindXrayConfig,
+		Name: "opaque-core",
+		Kind: bundle.KindCoreConfig,
 		JSON: json.RawMessage(`{"xray-secret":"opaque"}`),
 	}); err != nil {
 		t.Fatalf("AddComponent(): %v", err)

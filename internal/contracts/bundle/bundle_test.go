@@ -5,12 +5,12 @@ import (
 	"testing"
 )
 
-// TestBundleRoundTrip builds a Bundle carrying the final Xray JSON artifact
-// plus an independent TrafficPolicyDocument, marshals it to JSON, unmarshals
-// it back, and asserts both artifacts are recoverable and that the manifest
-// fields (SchemaVersion, NodeID, Slot, SwitchAfterApply) round-trip intact.
+// TestBundleRoundTrip builds a Bundle carrying the P0 Xray JSON artifact
+// through the generic Core config component plus an independent
+// TrafficPolicyDocument, marshals it to JSON, unmarshals it back, and asserts
+// both artifacts and the manifest's core identity are recoverable.
 func TestBundleRoundTrip(t *testing.T) {
-	// Final Xray JSON artifact (opaque to this package).
+	// P0 Xray JSON artifact (opaque to this package).
 	xrayArtifact := json.RawMessage(`{"inbounds":[{"port":443}],"outbounds":[{"protocol":"vless"}]}`)
 	// Independent TrafficPolicyDocument (opaque; does NOT rewrite any Draft).
 	trafficPolicy := json.RawMessage(`{"rules":[{"match":{"inbound":"vless"},"action":"allow"}]}`)
@@ -21,15 +21,17 @@ func TestBundleRoundTrip(t *testing.T) {
 		NodeID:           "node-7",
 		Slot:             SlotB,
 		SwitchAfterApply: true,
+		CoreType:         "xray",
+		CoreVersion:      "25.8.3",
 	})
 	if err := orig.AddComponent(ComponentDescriptor{
-		Name:      "xray-config",
-		Kind:      KindXrayConfig,
-		MediaType: MediaTypeXrayConfig,
+		Name:      "core-config",
+		Kind:      KindCoreConfig,
+		MediaType: MediaTypeCoreConfig,
 		Digest:    "sha256:deadbeef",
 		JSON:      xrayArtifact,
 	}); err != nil {
-		t.Fatalf("AddComponent(xray-config): %v", err)
+		t.Fatalf("AddComponent(core-config): %v", err)
 	}
 	if err := orig.AddComponent(ComponentDescriptor{
 		Name:      "traffic-policy",
@@ -64,14 +66,20 @@ func TestBundleRoundTrip(t *testing.T) {
 	if !m.SwitchAfterApply {
 		t.Errorf("SwitchAfterApply = false, want true")
 	}
+	if m.CoreType != "xray" {
+		t.Errorf("CoreType = %q, want %q", m.CoreType, "xray")
+	}
+	if m.CoreVersion != "25.8.3" {
+		t.Errorf("CoreVersion = %q, want %q", m.CoreVersion, "25.8.3")
+	}
 
 	// Both opaque artifacts are recoverable and byte-for-byte equal.
-	gotXray := got.XrayJSON()
-	if gotXray == nil {
-		t.Fatal("XrayJSON() = nil, want the Xray artifact")
+	gotCore := got.CoreConfig()
+	if gotCore == nil {
+		t.Fatal("CoreConfig() = nil, want the Core artifact")
 	}
-	if !jsonEqual(gotXray, xrayArtifact) {
-		t.Errorf("XrayJSON() = %s, want %s", gotXray, xrayArtifact)
+	if !jsonEqual(gotCore, xrayArtifact) {
+		t.Errorf("CoreConfig() = %s, want %s", gotCore, xrayArtifact)
 	}
 
 	gotTraffic := got.TrafficPolicy()
@@ -97,6 +105,22 @@ func TestBundleRoundTrip(t *testing.T) {
 	}
 	if _, ok := raw["components"]; !ok {
 		t.Error(`wire JSON missing top-level "components" key`)
+	}
+	var manifestWire map[string]json.RawMessage
+	if err := json.Unmarshal(raw["manifest"], &manifestWire); err != nil {
+		t.Fatalf("unmarshal manifest wire: %v", err)
+	}
+	if _, ok := manifestWire["core_type"]; !ok {
+		t.Error(`wire manifest missing "core_type" key`)
+	}
+	if _, ok := manifestWire["core_version"]; !ok {
+		t.Error(`wire manifest missing "core_version" key`)
+	}
+	if _, ok := manifestWire["coreType"]; ok {
+		t.Error(`wire manifest unexpectedly contains legacy "coreType" key`)
+	}
+	if _, ok := manifestWire["coreVersion"]; ok {
+		t.Error(`wire manifest unexpectedly contains legacy "coreVersion" key`)
 	}
 }
 
@@ -145,20 +169,26 @@ func deepEqual(a, b any) bool {
 }
 
 // TestBundleReplaceKind verifies that adding a second component of the same
-// well-known Kind replaces the first, keeping the one-Xray/one-Traffic
+// well-known Kind replaces the first, keeping the one-Core/one-Traffic
 // invariant tight.
 func TestBundleReplaceKind(t *testing.T) {
-	b := NewBundle(Manifest{SchemaVersion: SchemaVersionV1, NodeID: "n", Slot: SlotA})
+	b := NewBundle(Manifest{
+		SchemaVersion: SchemaVersionV1,
+		NodeID:        "n",
+		Slot:          SlotA,
+		CoreType:      "xray",
+		CoreVersion:   "25.8.3",
+	})
 	first := json.RawMessage(`{"v":1}`)
 	second := json.RawMessage(`{"v":2}`)
-	if err := b.AddComponent(ComponentDescriptor{Name: "xray", Kind: KindXrayConfig, JSON: first}); err != nil {
+	if err := b.AddComponent(ComponentDescriptor{Name: "core", Kind: KindCoreConfig, JSON: first}); err != nil {
 		t.Fatal(err)
 	}
-	if err := b.AddComponent(ComponentDescriptor{Name: "xray-2", Kind: KindXrayConfig, JSON: second}); err != nil {
+	if err := b.AddComponent(ComponentDescriptor{Name: "core-2", Kind: KindCoreConfig, JSON: second}); err != nil {
 		t.Fatal(err)
 	}
-	if got := b.XrayJSON(); !jsonEqual(got, second) {
-		t.Errorf("XrayJSON() = %s, want %s (replacement)", got, second)
+	if got := b.CoreConfig(); !jsonEqual(got, second) {
+		t.Errorf("CoreConfig() = %s, want %s (replacement)", got, second)
 	}
 	if comps := b.Components(); len(comps) != 1 {
 		t.Errorf("Components() has %d entries, want 1 after replace", len(comps))
@@ -173,9 +203,9 @@ func TestBundleAddComponentErrors(t *testing.T) {
 		d    ComponentDescriptor
 		want string
 	}{
-		{"nil payload", ComponentDescriptor{Name: "x", Kind: KindXrayConfig, JSON: nil}, "nil"},
+		{"nil payload", ComponentDescriptor{Name: "x", Kind: KindCoreConfig, JSON: nil}, "nil"},
 		{"empty kind", ComponentDescriptor{Name: "x", Kind: "", JSON: json.RawMessage(`{}`)}, "empty"},
-		{"invalid json", ComponentDescriptor{Name: "x", Kind: KindXrayConfig, JSON: json.RawMessage(`{not-json`)}, "not valid JSON"},
+		{"invalid json", ComponentDescriptor{Name: "x", Kind: KindCoreConfig, JSON: json.RawMessage(`{not-json`)}, "not valid JSON"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -194,7 +224,7 @@ func TestBundleAddComponentErrors(t *testing.T) {
 // caller cannot mutate the Bundle's internal state.
 func TestBundleManifestDefensiveCopy(t *testing.T) {
 	b := NewBundle(Manifest{SchemaVersion: SchemaVersionV1, NodeID: "n", Slot: SlotA, SwitchAfterApply: true})
-	if err := b.AddComponent(ComponentDescriptor{Name: "x", Kind: KindXrayConfig, JSON: json.RawMessage(`{}`)}); err != nil {
+	if err := b.AddComponent(ComponentDescriptor{Name: "core", Kind: KindCoreConfig, JSON: json.RawMessage(`{}`)}); err != nil {
 		t.Fatal(err)
 	}
 	m1 := b.Manifest()
@@ -250,7 +280,7 @@ func TestNewBundleManifestComponentsCleared(t *testing.T) {
 		SchemaVersion: SchemaVersionV1,
 		NodeID:        "n",
 		Slot:          SlotA,
-		Components:    []ComponentDescriptor{{Name: "stale", Kind: KindXrayConfig, JSON: json.RawMessage(`{}`)}},
+		Components:    []ComponentDescriptor{{Name: "stale", Kind: KindCoreConfig, JSON: json.RawMessage(`{}`)}},
 	}
 	b := NewBundle(pre)
 	if m := b.Manifest(); len(m.Components) != 0 {

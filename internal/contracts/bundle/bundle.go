@@ -42,9 +42,9 @@ func (s Slot) String() string { return string(s) }
 type Kind string
 
 const (
-	// KindXrayConfig is the final compiled Xray JSON config artifact. It is
-	// carried as opaque JSON; this package does not parse Xray semantics.
-	KindXrayConfig Kind = "xray-config"
+	// KindCoreConfig is the final target Core JSON config artifact. It is
+	// carried as opaque JSON; this package does not parse Core semantics.
+	KindCoreConfig Kind = "core-config"
 	// KindTrafficPolicy is an independent TrafficPolicyDocument. It is applied
 	// verbatim by the Node and does NOT rewrite any Traffic Draft.
 	KindTrafficPolicy Kind = "traffic-policy"
@@ -53,8 +53,8 @@ const (
 // Default media types for the well-known kinds. Callers are free to override
 // ComponentDescriptor.MediaType when constructing a component.
 const (
-	// MediaTypeXrayConfig is the default media type for KindXrayConfig.
-	MediaTypeXrayConfig = "application/vnd.xui.xray-config.v1+json"
+	// MediaTypeCoreConfig is the default media type for KindCoreConfig.
+	MediaTypeCoreConfig = "application/vnd.xui.core-config.v1+json"
 	// MediaTypeTrafficPolicy is the default media type for KindTrafficPolicy.
 	MediaTypeTrafficPolicy = "application/vnd.xui.traffic-policy.v1+json"
 )
@@ -70,6 +70,11 @@ type Manifest struct {
 	// SchemaVersion is the bundle schema version. Always SchemaVersionV1 for
 	// bundles produced by the current code.
 	SchemaVersion string `json:"schemaVersion"`
+	// CoreType identifies the target Core. P0 uses "xray"; future adapters can
+	// reuse the envelope without changing the Bundle shape.
+	CoreType string `json:"core_type"`
+	// CoreVersion is the explicit target Core version.
+	CoreVersion string `json:"core_version"`
 	// NodeID is the target Node identifier for this Bundle.
 	NodeID string `json:"nodeId"`
 	// Slot is the blue/green slot the Bundle stages into ("A" or "B").
@@ -91,7 +96,7 @@ type Manifest struct {
 // interpret its contents.
 type ComponentDescriptor struct {
 	// Name is a short human-readable name for the component, e.g.
-	// "xray-config" or "traffic-policy".
+	// "core-config" or "traffic-policy".
 	Name string `json:"name"`
 	// Kind classifies the component. Use the Kind* constants for the two
 	// well-known kinds; other values are allowed for forward compatibility.
@@ -124,7 +129,7 @@ type wireBundle struct {
 // A Bundle carries exactly one Manifest plus its component payloads. Two
 // well-known components are surfaced through typed accessors:
 //
-//   - XrayJSON: the final compiled Xray config artifact (KindXrayConfig).
+//   - CoreConfig: the final target Core config artifact (KindCoreConfig).
 //   - TrafficPolicy: an independent TrafficPolicyDocument (KindTrafficPolicy).
 //
 // The TrafficPolicyDocument is INDEPENDENT: it is applied verbatim and does
@@ -156,7 +161,7 @@ func (b *Bundle) Manifest() Manifest {
 
 // AddComponent attaches a component payload to the Bundle and records its
 // descriptor in the Manifest. Adding a second component with the same Kind as
-// a well-known kind (KindXrayConfig / KindTrafficPolicy) replaces the
+// a well-known kind (KindCoreConfig / KindTrafficPolicy) replaces the
 // previous one of that kind.
 func (b *Bundle) AddComponent(d ComponentDescriptor) error {
 	if d.JSON == nil {
@@ -193,10 +198,11 @@ func (b *Bundle) Components() []ComponentDescriptor {
 	return out
 }
 
-// XrayJSON returns the final Xray JSON config artifact (KindXrayConfig) as
-// opaque JSON. It returns nil if no such component is present.
-func (b *Bundle) XrayJSON() json.RawMessage {
-	if c := b.find(KindXrayConfig); c != nil {
+// CoreConfig returns the final target Core JSON config artifact
+// (KindCoreConfig) as opaque JSON. It returns nil if no such component is
+// present.
+func (b *Bundle) CoreConfig() json.RawMessage {
+	if c := b.find(KindCoreConfig); c != nil {
 		return c.JSON
 	}
 	return nil
@@ -236,7 +242,7 @@ func (b *Bundle) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON decodes a Bundle from its wire shape. It does not parse the
-// Xray or Traffic payloads; they remain opaque [json.RawMessage].
+// Core or Traffic payloads; they remain opaque [json.RawMessage].
 func (b *Bundle) UnmarshalJSON(data []byte) error {
 	var w wireBundle
 	if err := json.Unmarshal(data, &w); err != nil {
@@ -265,7 +271,7 @@ const (
 	StageExtract StageName = "extract"
 	// StageApplyPolicy applies the TrafficPolicyDocument.
 	StageApplyPolicy StageName = "apply-policy"
-	// StageStageSlot stages the Xray artifact into the target slot.
+	// StageStageSlot stages the target Core artifact into the target slot.
 	StageStageSlot StageName = "stage-slot"
 	// StageSwitch performs the atomic slot switch (when requested).
 	StageSwitch StageName = "switch"

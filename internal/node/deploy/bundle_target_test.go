@@ -207,8 +207,8 @@ func TestBundleTargetValidator_ReaderErrorsRetainCauseAndNeverBecomeMismatch(t *
 	manifest := testManifest("node-7", bundle.SlotA)
 	manifest.Components = []bundle.ComponentDescriptor{
 		{
-			Name: "xray-config",
-			Kind: bundle.KindXrayConfig,
+			Name: "core-config",
+			Kind: bundle.KindCoreConfig,
 			JSON: json.RawMessage(`{"xray-secret":"do-not-leak"}`),
 		},
 		{
@@ -399,10 +399,12 @@ func testManifest(nodeID string, slot bundle.Slot) bundle.Manifest {
 		NodeID:           nodeID,
 		Slot:             slot,
 		SwitchAfterApply: true,
+		CoreType:         "xray",
+		CoreVersion:      "25.8.3",
 		Components: []bundle.ComponentDescriptor{
 			{
-				Name: "opaque-xray",
-				Kind: bundle.KindXrayConfig,
+				Name: "opaque-core",
+				Kind: bundle.KindCoreConfig,
 				JSON: json.RawMessage(`{"inbounds":[{"port":443}]}`),
 			},
 		},
