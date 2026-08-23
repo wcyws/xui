@@ -97,6 +97,24 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### 2026-08-23 C00-F05 secret/TLS startup preflight — Issue #648
+
+- `C00-F05` startup preflight 已由唯一正式 Worker Session
+  `01a02ca6-0cc9-7d23-b94a-dacb5b2405dc`（`gpt-5.6-luna/max`，`capi` 自有
+  `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、`sudo -n id` 返回 uid 0、完全访问）在独立 worktree
+  `/home/capi/.codex/worktrees/e383/xui` 完成；Worker 当前 idle，无第二 Worker。
+- Worker Issue [#648](https://github.com/wcyws/xui/issues/648)，branch
+  `pm00/c00-f05-startup-preflight-648`，baseline
+  `48135402e2c6f58da9b42eb360888b97bf3681ea`；实现 commit `46229c1`，Worker 交付 head
+  `ced2498e947b435c0cd02300c7a8058be5fbc4fd`，Ready PR
+  [#649](https://github.com/wcyws/xui/pull/649)。任务与证据见
+  [`workers/c00-f05-startup-preflight-648.md`](workers/c00-f05-startup-preflight-648.md)。
+- 已完成真实 SecretCodec env-first/file-fallback 严格 Base64/32-byte 解码与构造，以及 enabled HTTPS
+  matching PEM pair 预载；disabled HTTPS 不读文件。所有失败为 `APP_CONFIG_FAILED` precise phase + safe
+  wrapped cause，且 secret 不进入 error/log/context。
+- PM fresh focused preflight 与 app package tests、gofmt、diff-check、strict allowlist 均 PASS；双轴验收
+  Standards 0 / Spec 0。下一最小 slice 在本 PR 合并收口后继续 TLS listener/coordinator；当前无产品 blocker。
+
 ### 2026-08-23 C00-F05/C00-F06 StartController lifecycle — Issue #646
 
 - 不可分割的 `C00-F05 + C00-F06` blocking `StartController(ctx, controller)` lifecycle 已由唯一正式 Worker
