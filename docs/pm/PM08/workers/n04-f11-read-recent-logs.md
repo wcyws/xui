@@ -2,21 +2,23 @@
 
 ## Current
 
-- 状态：实现与本地验证完成；唯一正式 Worker，PR #702 已开放并等待 PM08 review/返修。
+- 状态：已完成并收口；唯一产品 PR #702 已合并，Function Issue #701 已关闭，Worker 已归档并回收。
 - exact Session/task ID：`01a02f29-16cb-7223-aab1-e5c6f5abc54b`
 - 模型：`gpt-5.6-luna`；reasoning：`max`
 - Linux 用户/HOME：`capi` / `/home/capi`
 - 权限事实：filesystem `unrestricted`；approval `disabled/never`
-- 产品分支：`pm08/n04-f11-read-recent-logs-701`
-- cwd/worktree：`/home/capi/.codex/worktrees/ff1f/xui`
+- 产品分支：`pm08/n04-f11-read-recent-logs-701`（本地/远端均已删除）
+- cwd/worktree：`/home/capi/.codex/worktrees/ff1f/xui`（确认 clean 后已回收）
 - 启动验收：经历下方两次 stop/recovery 后，fresh recheck 才确认 HEAD/local branch/`origin/main` 均为
   `b17be6afb056efb116b687ba043aa8b1a2bfb334`；当前 `origin/main` 仍为该 baseline。
-- upstream：`origin/pm08/n04-f11-read-recent-logs-701` 已建立。
-- 工作树：本任务四个允许路径已提交并 push，当前 clean。
-- Function Issue：[#701](https://github.com/wcyws/xui/issues/701)，OPEN
+- upstream：`origin/pm08/n04-f11-read-recent-logs-701` 曾建立，产品合并后已删除。
+- 工作树：本任务四个允许路径已提交并合入，Worker worktree 确认 clean 后已回收。
+- Function Issue：[#701](https://github.com/wcyws/xui/issues/701)，CLOSED
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)，OPEN
-- fresh GitHub uniqueness：#701/#41 均为 OPEN；唯一产品 PR 为 [#702](https://github.com/wcyws/xui/pull/702)，
-  状态 OPEN、Ready-for-review；最终 exact PR head 以 closeout fresh Git/PR 查询为准。
+- fresh GitHub closeout：#701 CLOSED、#41 OPEN；唯一产品 PR
+  [#702](https://github.com/wcyws/xui/pull/702) 已合并，accepted head
+  `ceccc6b326d6b4519c57ca93aeddf51dce888ca6`，merge commit
+  `424ce04043a992ddfd89f4656e1ea1e5a0ff9a8a`。
 
 ## 启动 gate 与恢复记录
 
@@ -77,14 +79,17 @@
   `go test ./internal/node/xray -run 'TestRuntimeStatusProviderReadRecentLogs' -count=1` 通过。
 - `go test ./internal/node/xray -count=100`、`go test -race ./internal/node/xray -count=1`、
   `go vet ./internal/node/xray`、`go test ./...`、`go vet ./...`、gofmt 检查和 `git diff --check` 均通过。
+- PM08 在 accepted head `ceccc6b326d6b4519c57ca93aeddf51dce888ca6` 独立重跑上述 focused/race/vet/full、
+  gofmt、fixed-point diff-check 与严格四路径 allowlist，全部通过。最终 review：Standards 0 hard findings，保留
+  1 个低风险 duplicated-test-assertion judgement call；Spec 0 findings。
 - 当前实现路径：`internal/node/xray/recent_logs.go`、`internal/node/xray/recent_logs_test.go`；实现提交
   `f866365` 与后续 PM08 文档证据提交均已 push 到 PR #702。
 
 ## GitHub 与交付
 
-- PR：[PR #702](https://github.com/wcyws/xui/pull/702) 已创建为 Ready-for-review；标题含 `[PM08][N04-F11]`，
-  body 关联 `Closes #701` 和 tracking `#41`，列出验证与边界。
-- 不合并 PR、不关闭 Issue；完成后等待 PM08 review/返修，不自行开始下一 Function。
+- PR：[PR #702](https://github.com/wcyws/xui/pull/702) 已合并；标题含 `[PM08][N04-F11]`，body 关联
+  `Closes #701` 和 tracking `#41`，验证与边界完整。
+- PM08 已完成 review/返修、合并、Issue 关闭与 Worker/产品分支/worktree 回收；未启动下一 Function。
 - 任一 current、代码、Git、GitHub 或产品语义冲突，立即报告 PM08，不自行猜测。
 
 ## 历史读取边界
