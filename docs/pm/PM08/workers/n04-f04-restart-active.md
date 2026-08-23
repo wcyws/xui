@@ -2,14 +2,14 @@
 
 ## Current
 
-- 状态：唯一正式 Worker 已完成实现与验证，Ready handoff 已交付；产品 PR #699 open、非 Draft，待 PM08 review/merge。
+- 状态：已交付并完成产品生命周期收口；无 Active Worker。
 - 产品 baseline：`b5ced4c6df08026e4bfd51a284864116fb640baa`。
-- 产品分支：`pm08/n04-f04-restart-active-698`。
-- Function Issue：[#698](https://github.com/wcyws/xui/issues/698)。
+- 产品分支：`pm08/n04-f04-restart-active-698`，已从远端和本地删除。
+- Function Issue：[#698](https://github.com/wcyws/xui/issues/698)，已关闭。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)。
 - startup branch/head：`pm08/n04-f04-restart-active-698` / `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`；本地与 `origin` 均精确指向该 head。
-- Worker Session、模型、权限、cwd/worktree：`01a02f07-9616-7ac1-915d-25d392993ff1`（active），`gpt-5.6-luna` / `max`；Linux `capi` / `/home/capi`；filesystem `unrestricted`、approval `disabled/never`；uid `1002`、gid `0`、groups `root uucp sudo`；`/home/capi/.codex/worktrees/601d/xui`。
-- PR：[#699](https://github.com/wcyws/xui/pull/699)，open、非 Draft；parent reviewed head `4bac991091a023e91c9e097672e2929fc9bd4f73`，本次文档修正提交将成为 push 后的 final candidate/PR head，exact SHA 以 push 后 fresh local/origin/PR metadata 为准。
+- Worker Session、模型、权限、cwd/worktree：`01a02f07-9616-7ac1-915d-25d392993ff1`（已归档），`gpt-5.6-luna` / `max`；Linux `capi` / `/home/capi`；filesystem `unrestricted`、approval `disabled/never`；uid `1002`、gid `0`、groups `root uucp sudo`；原 worktree `/home/capi/.codex/worktrees/601d/xui` 已在确认 clean 后回收。
+- PR：[#699](https://github.com/wcyws/xui/pull/699) 已合并；accepted head `7f8162da9a632150de108c06f527c5b06d397052`；merge commit `b7fcf94381192443ef37b6763ed099b76a3c4b16`。
 
 ## 启动验收证据
 
@@ -18,12 +18,18 @@
 
 ## 实现与 Ready 证据
 
-- 提交分层：`d85ccd4b09cecd84cc748e23981b4200dc877371` 为 implementation code commit，`ad5ff47702bb82e63f1a2bdf54e38bdbeea7a505` 为 prior Ready-evidence 文档提交，`4bac991091a023e91c9e097672e2929fc9bd4f73` 为 parent reviewed handoff head；本次只修正文档，修正提交将成为 push 后的 final candidate/PR head，exact SHA 以 push 后 fresh local/origin/PR metadata 为准。固定 startup head `b2807f4e25f307cd548087f9f8f24d389a9d5e1d` 做 review；PR [#699](https://github.com/wcyws/xui/pull/699) 已 open、非 Draft。
+- 提交分层：`d85ccd4b09cecd84cc748e23981b4200dc877371` 为 implementation code commit，`ad5ff47702bb82e63f1a2bdf54e38bdbeea7a505` 为 prior Ready-evidence 文档提交，`4bac991091a023e91c9e097672e2929fc9bd4f73` 为首次 PM reviewed handoff head，文档返修后的 accepted/PR head 为 `7f8162da9a632150de108c06f527c5b06d397052`。固定 startup head `b2807f4e25f307cd548087f9f8f24d389a9d5e1d` 做最终 review；PR [#699](https://github.com/wcyws/xui/pull/699) 已合并。
 - API/数据流：`(*RuntimeStatusProvider).RestartActive(ctx)` 通过既有 `runner.Output` exact 执行 `systemctl restart xray.service`；成功后直接调用 `GetRuntimeStatus(ctx)` 并返回其 `RuntimeStatus`。restart 失败返回零值、`%w` 保留 cause，错误含 `module=xray/function=RestartActive/unit="xray.service"/phase=restart`；status 失败原样保留 N04-F05 cause/context。
 - focused 证据：`go test ./internal/node/xray`、`go test -count=100 ./internal/node/xray`、`go test -race -count=1 ./internal/node/xray`、`go vet ./internal/node/xray` 全部通过；测试覆盖 exact restart、restart→status 顺序、RuntimeStatus 数据流、restart failure 无 status、cause/context 保留及 status failure context 保留。
 - 全量证据：`go vet ./...`、`go test -count=1 ./...`、gofmt、`git diff --check b2807f4e25f307cd548087f9f8f24d389a9d5e1d...HEAD` 全部通过；测试只使用注入 fake seam，未调用真实 systemd/Xray。该 fixed-point diff-check 覆盖 startup head 到当前提交的完整变更。
 - 双轴 review（fixed point `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`）：Standards `0` hard findings、`1` 个非阻塞 duplicated-code judgement call；Spec `0` findings。重复的 runtime wrapper/fake 与 `StopActive` 同形，但按最小实现原则不抽象。
 - 当前 changed paths 严格为：`internal/node/xray/restart_active.go`、`internal/node/xray/restart_active_test.go`、`docs/pm/PM08/README.md`、本 Worker current；未修改 caller、shared contract、schema/config、Slot/DB/symlink、deployment、Agent、compiler 或其他 PM 路径。
+
+## PM 验收与收口
+
+- 最终 fixed-head review：Standards 0 hard findings、1 个低风险 duplicated-code judgement call（不建议为相邻薄 adapter 增加抽象）；Spec 0 findings。
+- PM fresh 验证锚定 accepted head `7f8162da9a632150de108c06f527c5b06d397052`：focused `-count=100`、race、affected/full vet、`go test -count=1 ./...`、gofmt、fixed-point diff-check 与严格四路径 allowlist全部通过。
+- 生命周期：产品 PR #699 已合并为 `b7fcf94381192443ef37b6763ed099b76a3c4b16`；#698 CLOSED；唯一 Worker Session 已归档；clean Worker worktree 已回收；远端/本地产品分支已删除。未启动下一 Function。
 
 ## 任务
 
