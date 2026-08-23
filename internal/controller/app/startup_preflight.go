@@ -4,10 +4,12 @@ import (
 	"crypto/tls"
 	"encoding/base64"
 	"errors"
+	"net/http"
 	"os"
 	"strings"
 	"unicode"
 
+	embeddedspa "github.com/wcyws/xui/internal/controller/app/spa"
 	"github.com/wcyws/xui/internal/controller/credentials"
 )
 
@@ -84,6 +86,18 @@ func LoadControllerTLSCertificate(cfg ControllerConfig) (*tls.Certificate, error
 		return nil, configFailureFor(op, "tls_pair", err)
 	}
 	return &certificate, nil
+}
+
+// LoadEmbeddedSPA constructs the compile-time embedded production SPA before
+// the process opens its database or starts any listener.
+func LoadEmbeddedSPA() (http.Handler, error) {
+	const op = "app.LoadEmbeddedSPA"
+
+	handler, err := embeddedspa.NewHandler()
+	if err != nil {
+		return nil, configFailureFor(op, "spa_embed", err)
+	}
+	return handler, nil
 }
 
 func normalizeSecretKeyFile(data []byte) ([]byte, error) {
