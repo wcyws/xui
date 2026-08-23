@@ -36,7 +36,7 @@
 - Formatting and hygiene: `gofmt -l internal/contracts/command/ internal/node/ipc/common/` empty; `git diff --check a53e6a66936d2bd730377495855a11f89a54f282..HEAD` — PASS.
 - Strict allowed-path audit from baseline — PASS; changed product paths are `internal/contracts/command/command.go`, `internal/node/ipc/common/command_version.go`, and `internal/node/ipc/common/command_version_test.go`, plus this Worker current and the PM01 README.
 - Full regression: `go test ./... -count=1` — PASS.
-- Commits through implementation: `771fefd` startup facts, `a30a3a8` intentional RED seam, `30a68bf` minimal GREEN implementation. Product PR creation is the remaining delivery action; no merge or Issue closure is performed by this Worker.
+- Delivery commits through the pushed PR head: `771fefd` startup facts, `a30a3a8` intentional RED seam, `30a68bf` minimal GREEN implementation, and `8bcc349` Ready handoff/documentation. Product PR #666 is OPEN; no merge or Issue closure is performed by this Worker.
 
 ## Ready handoff
 
