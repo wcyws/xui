@@ -1702,7 +1702,7 @@ PMs may change the package only by issuing a superseding directive.
 - Module: `N01`
 - Contract gate: `PM01-CONTRACTS-ACCEPTED`
 - Quantified size: **6 function points**
-- Allowed paths: `cmd/xnode-agent`, `internal/node/agent`
+- Allowed paths: `cmd/xnode-agent`, `internal/contracts/command`, `internal/node/agent`, `internal/node/ipc/common`
 - Suggested primary file: `cmd/xnode-agent/load_agent_config_slice.go`
 - Package dependencies: none after contract gate
 - Integration target: `integration/pm01-node-access` — Worker must not write it.
@@ -1711,12 +1711,12 @@ PMs may change the package only by issuing a superseding directive.
 
 | Function | Logical name | Points | Exact direct calls | Debug event | Verification |
 |---|---|---|---|---|---|
-| N01-F02 | LoadAgentConfig() | 3 | none | 默认 traffic 5 秒 | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
+| N01-F02 | LoadAgentConfig() | 3 | none | required `/etc/xui/agent/config.json`; strict JSON; traffic default `5s`; required Xray loopback API; `node.agent_config_load_failed` | 单元测试 + 调用方集成测试；覆盖 defaults、必填/unknown/invalid/missing/unreadable 与稳定错误。 |
 | N01-F05 | ReloadAgentConfig() | 3 | none | 无需重启 Xray | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
 
 ## Forbidden scope
 
-- 不得修改跨模块接口、共享 DTO、数据库 schema、API 路由、错误码或函数调用图
+- 除 PM 指令明确列出的 core-neutral AgentHealth 合同纠正外，不得修改跨模块接口、共享 DTO、数据库 schema、API 路由、错误码或函数调用图
 - 不得增加任何直接函数调用；有连接需求立即停止并交 PM
 - 不得改动其他 PM lane 拥有的路径
 - 不得直接合并 PM integration target

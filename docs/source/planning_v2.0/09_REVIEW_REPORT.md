@@ -118,7 +118,7 @@ Resolved through 1/2/3/4/5/8 function-point classes, lane totals and 55 bounded 
 
 ## RV-09 — User conversation constraints could be lost
 
-Resolved through RQ-001…RQ-058 and the rule that every new user instruction must update the baseline before PM/Worker propagation.
+Resolved through RQ-001…RQ-060 and the rule that every new user instruction must update the baseline before PM/Worker propagation.
 
 ## RV-10 — Debug expectations were too generic
 

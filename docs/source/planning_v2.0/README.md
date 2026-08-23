@@ -41,7 +41,7 @@
 
 ## Scale
 
-- Requirements: 58
+- Requirements: 60
 - Modules: 43
 - Product/API/IPC functions: 541
 - Direct call edges: 641

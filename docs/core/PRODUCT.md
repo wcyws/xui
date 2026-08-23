@@ -48,8 +48,48 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 
 ## Core 扩展边界
 
-P0 运行实现只做 Xray，但必须保留未来接入 sing-box 的最小 Core Adapter 接口。只保留当前架构真正需要
-的 seam/边界，不实现 sing-box，不为未知第三种 Core 提前增加抽象、字段或扩展框架。
+XUI 直接复用官方发布的 Xray/sing-box Core 二进制，只做外围管理。“Compiler”是把 XUI 的规范化模型
+渲染为目标 Core 的配置文件，不是编译、fork 或修改 Core 源码。
+
+P0 运行实现只做 Xray。公共 Agent 配置、健康结果、Bundle 元数据和上层编排必须使用 core-neutral 命名；
+Xray 专有配置与 API 只能留在 Xray adapter 内。为未来 sing-box 保留的最小真实 seam 由以下独立能力组成：
+
+- 配置渲染与配置测试；
+- 服务 start/stop/reload/status 与 health probe；
+- 需要时再由流量统计、用户变更等专用 capability 接口扩展，因为两个 Core 的 API 语义并不相同。
+
+不得建立一个预判所有 Core 能力的巨大接口。P0 只注册 Xray adapter；`sing-box` 可作为稳定 Core 类型保留，
+但 adapter 未实现时必须返回明确 unsupported，不能生成配置、启动服务或对外宣称支持。未知第三种 Core
+不预留字段或框架。
+
+Bundle 的共享边界使用 Core 类型判别和通用 Core 配置组件，不以 `XrayJSON` 作为跨模块 API；现有 Xray
+compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大为完整多 Core 能力。
+
+## Agent 配置合同
+
+`xnode-agent` 必须从 `/etc/xui/agent/config.json` 读取配置；文件缺失、不可读或无效时启动失败，不从环境
+变量、CLI 或其他文件回退。JSON 根对象和 `core` 对象均拒绝未知字段，固定 schema 为：
+
+```json
+{
+  "traffic_interval": "5s",
+  "state_db_path": "/var/lib/xui/state.db",
+  "ipc_socket_path": "/run/xui/agent.sock",
+  "core": {
+    "type": "xray",
+    "api_address": "127.0.0.1:10085"
+  }
+}
+```
+
+示例端口 `10085` 不是默认值。`core.type` 与 `core.api_address` 必填；P0 只接受 `xray`，API 地址必须是
+显式 loopback `host:port`。`traffic_interval` 为 Go duration string，缺省 `5s`；state DB 与 IPC socket
+路径缺省分别为 `/var/lib/xui/state.db` 和 `/run/xui/agent.sock`。稳定失败 code 为
+`node.agent_config_load_failed`，事件为 `NODE_AGENT_CONFIG_FAILED`，成功事件为 `NODE_AGENT_CONFIG_LOADED`；
+失败上下文包含 phase/path/field（适用时）并保留底层 cause，不回显配置内容。
+
+公共 `AgentHealth` 返回 active `core_type` 与 `core_healthy`，不得以 `xray_healthy` 固化消费者；P0 的具体
+health adapter 仍检查 `xray.service`。
 
 ## 非目标
 

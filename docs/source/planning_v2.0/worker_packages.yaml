@@ -1115,16 +1115,18 @@
   - N01-F05
   allowed_paths:
   - cmd/xnode-agent
+  - internal/contracts/command
   - internal/node/agent
+  - internal/node/ipc/common
   suggested_primary_file: cmd/xnode-agent/load_agent_config_slice.go
   forbidden:
-  - 不得修改跨模块接口、共享 DTO、数据库 schema、API 路由、错误码或函数调用图
+  - 除 PM 指令明确列出的 core-neutral AgentHealth 合同纠正外，不得修改跨模块接口、共享 DTO、数据库 schema、API 路由、错误码或函数调用图
   - 不得增加任何直接函数调用；有连接需求立即停止并交 PM
   - 不得改动其他 PM lane 拥有的路径
   - 不得直接合并 PM integration target
   - 发现契约不足时停止并提交 DeviationRequest
   verification:
-  - 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。
+  - 单元测试 + 调用方集成测试；覆盖 Agent config defaults、必填/unknown/invalid/missing/unreadable、稳定错误与 core-neutral health contract。
   handback:
   - candidate commit/range
   - changed paths

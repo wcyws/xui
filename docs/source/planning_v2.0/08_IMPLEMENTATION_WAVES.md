@@ -9,7 +9,7 @@ The Global Agent may open multiple PM lanes only when their modules, paths and i
 - establish repository/worktree/git/test entrypoints;
 - create `program.yaml`;
 - confirm program integration writer;
-- import RQ-001…RQ-058;
+- import RQ-001…RQ-060;
 - open PM00 and PM02 contract design first;
 - publish error/result/command/revision/snapshot contract registry.
 

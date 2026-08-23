@@ -82,6 +82,8 @@ The Global Agent updates this file before propagating any user-visible Spec chan
 | RQ-056 | 配置字段参考优先级：目标 Xray 官方结构/源码，其次当前 3x-ui，再参考其他活跃项目。 | C11-C17 |
 | RQ-057 | DD 实现置于独立 Adapter/分支模块，可参考成熟重装项目，但不污染普通部署。 | C26,N11 |
 | RQ-058 | 任何用户新约束先进入 Requirement Baseline，再传播到受影响 PM/函数/Worker 包。 | 交付治理 |
+| RQ-059 | XUI 复用官方 Core 二进制并只做外围；P0 只实现 Xray，公共合同 core-neutral，保留未来 sing-box 的最小真实 Adapter seam。 | C17,C18,C19,N01,N04,N05,N06,N07,N08 |
+| RQ-060 | Agent 配置固定为必需的 `/etc/xui/agent/config.json` 严格 JSON；Core 类型/API 地址显式配置，API 端口无默认值。 | N01,N02,N03,N04 |
 
 ## 2. Fixed non-goals
 
