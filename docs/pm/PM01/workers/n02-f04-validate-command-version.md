@@ -43,6 +43,13 @@
 - Function `N02-F04` is ready for PM01 acceptance. Provider is `internal/contracts/command` plus `internal/node/ipc/common`; only future direct consumer is N02-F03 `HandleCommand`.
 - No blocker or workaround. Remaining limitations are intentional: one supported version only, no negotiation/range/fallback/registry/configuration/retry/compatibility layer, and no N02-F03 or user-reachable IPC implementation.
 
+## PM01 acceptance and closeout — 2026-08-23
+
+- PM01 accepted fixed PR head `43f824d9462e161ffc9ce7fd7f64af1632b0e544`; two-axis review returned Standards 0 findings and Spec 0 findings.
+- PM fresh affected tests, focused race with `-count=10`, affected `go vet`, `gofmt`, `git diff --check`, strict allowed-path audit, and full `go test ./... -count=1` all passed.
+- Product PR #666 merged as `75b7d739be7b258fd7f0d83f667666514cac0de6`; Function Issue #665 closed completed. The Worker Session was archived, and its clean worktree plus merged local/remote product branch were reclaimed.
+- Final boundary remains the N02-F04 validation leaf. N02-F03 and all framing, serving, logging, panic recovery, lifecycle, domain-handler, CLI, and user-reachable IPC work remain unimplemented.
+
 ## Goal and contract
 
 Implement the minimal version-validation leaf `ValidateCommandVersion(req)`.
