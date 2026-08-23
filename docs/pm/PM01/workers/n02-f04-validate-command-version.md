@@ -27,6 +27,22 @@
 - `internal/node/ipc/common` now provides the exported pure `ValidateCommandVersion(req command.CommandRequest) error`. The supported literal returns `nil`; all other values, including zero, return `*errors.DomainError` with code `node.ipc_command_version_unsupported`, event `COMMAND_VERSION_UNSUPPORTED`, operation `ipc.ValidateCommandVersion`, and the rejected `schema_version` context.
 - The direct consumer seam is ready for future N02-F03 `HandleCommand`; no consumer wiring, framing, serialization, accept/serve loop, lifecycle, CLI, or user-reachable IPC was added.
 
+## Verification and delivery evidence
+
+- Focused: `go test ./internal/node/ipc/common -run '^TestValidateCommandVersion$' -count=1` — PASS.
+- Affected: `go test ./internal/contracts/command ./internal/node/ipc/common -count=1` — PASS.
+- Race: `go test -race ./internal/node/ipc/common -run '^TestValidateCommandVersion$' -count=1` — PASS.
+- Vet: `go vet ./internal/contracts/command ./internal/node/ipc/common` — PASS.
+- Formatting and hygiene: `gofmt -l internal/contracts/command/ internal/node/ipc/common/` empty; `git diff --check a53e6a66936d2bd730377495855a11f89a54f282..HEAD` — PASS.
+- Strict allowed-path audit from baseline — PASS; changed product paths are `internal/contracts/command/command.go`, `internal/node/ipc/common/command_version.go`, and `internal/node/ipc/common/command_version_test.go`, plus this Worker current and the PM01 README.
+- Full regression: `go test ./... -count=1` — PASS.
+- Commits through implementation: `771fefd` startup facts, `a30a3a8` intentional RED seam, `30a68bf` minimal GREEN implementation. Product PR creation is the remaining delivery action; no merge or Issue closure is performed by this Worker.
+
+## Ready handoff
+
+- Function `N02-F04` is ready for PM01 acceptance. Provider is `internal/contracts/command` plus `internal/node/ipc/common`; only future direct consumer is N02-F03 `HandleCommand`.
+- No blocker or workaround. Remaining limitations are intentional: one supported version only, no negotiation/range/fallback/registry/configuration/retry/compatibility layer, and no N02-F03 or user-reachable IPC implementation.
+
 ## Goal and contract
 
 Implement the minimal version-validation leaf `ValidateCommandVersion(req)`.
