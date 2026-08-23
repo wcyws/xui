@@ -23,9 +23,13 @@
 
 ## 下一消费点
 
-下一条产品工作先消费 `PRODUCT.md` 的 Controller 启动、SecretCodec、SPA 与 P0 inbound 合同，并检查
-“未决事项”；P0 只实现 Xray 但保留 sing-box 的最小 Core Adapter 接口，测试只做满足明确需求的最小
-功能测试。新 Supervisor 已完成 fresh 接管；接管时只有 Supervisor 为 Active，先前排队的当前用户环境
-PM00 创建请求未 materialize。下一项产品工作只能先创建正式 PM00 冻结 runnable Controller
-configuration/startup contract，合同冻结前不得创建 Worker；本轮不自动启动。阻塞和计划从 `STATUS.md`
-获取，branch、PR、Role 和代码状态仍必须 fresh 查询。
+2026-08-23 fresh 接管基线为 `main == origin/main == 7d1e997536c1ee7fd4ab5dde9767b960498820ff`；
+PR #657/#658 已合并，Issue #656 已关闭，PR #659 已关闭且未合并，不得恢复。runnable Controller、独立
+HTTP/HTTPS lifecycle、compile-time embedded SPA 和 retained production binary 已完成真实 smoke；PM00、
+PM16 与旧 Worker 已结束，接管时只有本 Supervisor 为 Active。
+
+下一条产品工作选择 PM01-owned `N02-F02 RegisterCommand(name, handler)`：它是无外部前置、直接解锁
+`N02-F03` 与领域 handler composition 的最小 registry leaf。完成边界只包含稳定的命令注册及重复注册失败；
+不扩张为 command wire/version、connection serving、N01 Agent lifecycle、领域 handler 或用户可达 IPC。
+正式 PM01 必须先 fresh 核验合同、Issue/PR、代码与路径，再创建和管理唯一 Worker。完成后 Supervisor
+继续选择下一项；除真实产品裁决或正式交接外不停在中间状态。

@@ -41,6 +41,9 @@
 - [`2026-08-23_USER_DIALOGUE_ROLE_ENVIRONMENT_CLARIFICATION.md`](2026-08-23_USER_DIALOGUE_ROLE_ENVIRONMENT_CLARIFICATION.md)：
   关键词 `root级权限`、`Linux用户`、`项目Role`、`自己的环境`、`Supervisor交接`；核对正式 Role 的环境
   含义或本次交接触发原因时读取。
+- [`2026-08-23_USER_DIALOGUE_FRESH_SUPERVISOR_CONTINUOUS_DELIVERY.md`](2026-08-23_USER_DIALOGUE_FRESH_SUPERVISOR_CONTINUOUS_DELIVERY.md)：
+  关键词 `fresh Supervisor`、`持续推进`、`Supervisor边界`、`防漂移`、`50/541`、`PR #659`；核对本次
+  Supervisor 接管、普通 Function 自主派遣、历史线索与停止条件时读取。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 
