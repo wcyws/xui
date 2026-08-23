@@ -19,14 +19,16 @@
 
 ## 当前 blocker 与下一步
 
-1. 用户已冻结 N01-F02 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
+1. 用户已要求当前 Supervisor 因上下文质量风险停止新调度并正式交接。现有 PM01/Worker 不强停：由下一任
+   Supervisor 从 fresh 状态继续监督 N01-F02 到自然闭环；交接完成前不得恢复 PM07 或选择下一 Function。
+2. 用户已冻结 N01-F02 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
-   P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。产品 blocker 已解除；
-   正式 PM01 将从尚无 Issue/Worker/产品分支的 clean gate 恢复 N01-F02。
-2. N01-F04 AgentHealth provider、N02-F07 handler 与 N02-F02/F04/F06 command common leaves 已闭环；下一项为
+   P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。产品 blocker 已解除。
+   N01-F02 Issue #684 已创建；唯一 Worker 正在实现，尚无产品 PR。
+3. N01-F04 AgentHealth provider、N02-F07 handler 与 N02-F02/F04/F06 command common leaves 已闭环；当前为
    PM01-owned `N01-F02 LoadAgentConfig()`。它无 direct callee，并直接解除 N01-F01 的一个阻塞边；不声称
    N01-F01/F03、scheduler、command framing/serve loop 或用户可达 IPC 完成。
-3. N02 command wire/version、PM06 transport IR 的字段/side/auth/wire、N08 Bundle staging 映射等仍需 owning
+4. N02 command wire/version、PM06 transport IR 的字段/side/auth/wire、N08 Bundle staging 映射等仍需 owning
    contract 或真实 provider/consumer；不得由实现猜测，也不得启动 Zcode。
 
 ## 已完成能力
@@ -47,7 +49,8 @@
 
 ## 截至 2026-08-23 的最近观察
 
-- 本轮裁决写入前 fresh 核验 `main == origin/main == c895214174a713028b01f6b3092c209cbe976fef`；PR #657 已合并为
+- Core/Agent spec PR #683 已合并为 `3ce06d858bd9230ddcad10d63f9bb38917d86d65`；本次交接写入前
+  `main == origin/main == 3ce06d858bd9230ddcad10d63f9bb38917d86d65`。PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
 - 产品进度继续使用保守口径：55/541 Functions（10.17%）、145/1598 points（9.07%）；合同、纠错、文档、
@@ -71,8 +74,17 @@
   整条能力完成。
 - 最近文档整理已收口入口、索引、返回链、Role 文档 ownership 与启动提醒，交付见 PR #635。具体
   PM/Worker/Function 文件不属于本轮审核范围。上述观察不是 live 状态替代品，开始后续工作前必须 fresh 验证。
-- 2026-08-23 当前正式 PM01 N01-F02 Session 已创建并停在产品裁决 gate；没有 Active Worker。裁决已完成，
-  发布 spec 后恢复该 PM。后续每次派遣和收口仍须重新查询，不能把本段观察当作 live truth。
+- 2026-08-23 交接 checkpoint：Issue #684 OPEN，tracking #21 OPEN；唯一产品 branch
+  `codex/pm01-n01-f02-load-agent-config` 已推送，当前 head `3e60c430d304b35aca542ace2dbe35af26689000`
+  只含 PM/Worker 合同，尚无产品 PR。PM01 Session `01a02e56-a7a0-7891-9fcf-18451b850c80` active；唯一 Worker
+  `01a02e88-6bc3-7172-abc9-d739b8490114` active，worktree `/home/capi/.codex/worktrees/506e/xui` dirty，
+  仅有未跟踪实现文件 `internal/node/agent/config.go` 与 `config_test.go`；Worker 已报告第一段 config TDD 通过，
+  正在完成 core-neutral health correction，尚未 commit/handback。下一任 Supervisor 只监督 PM，不得越级读取、
+  管理或验收 Worker。
+- PM07 Bundle correction Session `01a02e88-6ba1-7d61-a22b-58f6b3d7434f` 只完成 read-only gate 后已归档；
+  未创建 Issue/branch/Worker、未修改文件。待 PM01/Worker 全部收口且 fresh 并发允许后，可恢复该 PM；其范围
+  是 `internal/contracts/bundle` 的 `core_type/core_version`、通用 `core-config`/`CoreConfig()` 最小纠正，
+  不计 Function，不涉及 compiler/runtime/sing-box 实现。
 
 ## 状态维护规则
 

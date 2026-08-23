@@ -54,9 +54,20 @@ Worker 生命周期已收口。
 阻塞边。完成边界只包含读取 Agent 配置并形成最小稳定 AgentConfig（traffic 默认 5 秒及合同已有 API/路径）；
 不实现 RunAgent、scheduler、reload、shutdown、IPC composition、CLI 或用户可达能力。
 
-正式 PM01 fresh gate 后因产品合同缺口停止，尚未创建 Issue、Worker 或产品分支。用户已在参考项目复核后
-完成裁决：官方 Xray/sing-box Core 二进制直接复用，XUI 只做外围；P0 只实现 Xray，公共合同 core-neutral，
-必须留下未来 sing-box 的最小真实 adapter seam。N01-F02 从必需的 `/etc/xui/agent/config.json` 读取严格
-JSON；`core.type=xray` 和 loopback `core.api_address` 必填且无默认端口，traffic 使用 Go duration string
-并默认 `5s`，state DB/IPC 路径使用既有默认值；缺失或无效配置失败，不做 env/CLI/fallback。发布本轮
-source/spec 更新后立即恢复现有正式 PM01，由 PM 创建唯一 Worker 并完成普通交付。
+用户已在参考项目复核后完成裁决：官方 Xray/sing-box Core 二进制直接复用，XUI 只做外围；P0 只实现
+Xray，公共合同 core-neutral，必须留下未来 sing-box 的最小真实 adapter seam。精确合同已由 PR #683 合入
+`main@3ce06d858bd9230ddcad10d63f9bb38917d86d65`。
+
+当前正式 PM01 正在交付 N01-F02：Issue #684 OPEN、tracking #21 OPEN；唯一产品 branch
+`codex/pm01-n01-f02-load-agent-config` 当前 head `3e60c430d304b35aca542ace2dbe35af26689000` 只含合同，
+尚无产品 PR。PM Session `01a02e56-a7a0-7891-9fcf-18451b850c80` 与唯一 Worker
+`01a02e88-6bc3-7172-abc9-d739b8490114` active；Worker worktree `/home/capi/.codex/worktrees/506e/xui`
+当前只有未跟踪的 `internal/node/agent/config.go`、`config_test.go`，尚未 commit/handback。下一任 Supervisor
+只通过 PM 监督，不能越级读取或管理 Worker。
+
+PM07 Bundle correction 的 read-only gate 已完成，Session `01a02e88-6ba1-7d61-a22b-58f6b3d7434f` 已归档，
+没有 Issue/branch/Worker/文件修改。必须等 PM01/Worker 生命周期闭环并 fresh 核对并发后再恢复 PM07；它只
+负责 `internal/contracts/bundle` 的 core-neutral 最小纠正，不计 Function，不实现 compiler/runtime/sing-box。
+
+用户已因当前 Supervisor 上下文质量风险要求正式交接。本 Supervisor 不再创建 Role、恢复 PM07 或选择下一
+Function；新 Supervisor 必须从唯一启动链和 fresh facts 接手。
