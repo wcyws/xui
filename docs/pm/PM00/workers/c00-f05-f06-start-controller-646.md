@@ -26,6 +26,22 @@ baseline, branch, GitHub authentication, and actual code. Report startup facts t
 branch cannot be checked out, the Session is not live active, or canonical documents conflict, stop and report the
 exact conflict; do not create another branch or widen scope.
 
+## Startup gate evidence
+
+- Current Worker Session `01a02c94-5c3d-7b81-8602-4b7407057155` is live/active under source PM00 task
+  `01a02c7b-b13b-7903-abd4-5ea20be26196`; role is PM00 Worker, model `gpt-5.6-luna/max`, and GitHub auth is
+  `wcyws`.
+- Fresh Linux capability: `uid=1002(capi) gid=0(root) groups=0(root),10(uucp),27(sudo)`; `sudo -n true` exits
+  `0`; `sudo -n id` returns `uid=0(root) gid=0(root) groups=0(root)`. This supersedes the Worker's earlier
+  incorrect observation that `sudo -n` required a password.
+- Fresh environment/worktree: `HOME=/home/capi`, `CODEX_HOME=/home/capi/.codex`, cwd and worktree
+  `/home/capi/.codex/worktrees/5e24/xui`; the worktree is independent and clean.
+- Fresh Git gate: branch `pm00/c00-f05-f06-start-controller-646` is attached and tracks the same-named origin
+  branch; HEAD/brief head is `472ba1cf28de68c534afa1032c425c550260d1e7`, and `origin/main`/product baseline is
+  `ba884d8c56d765a7177efa559c3d3b7c02fcc841`.
+- The startup gate is GREEN. No prompt or canonical-document conflict was found; implementation remains limited to
+  `internal/controller/app/**` and this task file.
+
 ## Required behavior and data flow
 
 Implement `StartController(ctx context.Context, controller *Controller) error` as the blocking lifecycle boundary:
@@ -65,6 +81,36 @@ inside tests. Run focused app tests, touched-Go `gofmt`, and `git diff --check`;
 - config/key/TLS/embed preflight, PM16 build changes, signals, DB open/migrations, or `cmd/xpanel-controller`;
 - polling/telemetry provider implementation or fabricated availability;
 - separate `ShutdownController`, mutex/state machine, retries, readiness/plugin/process frameworks, sing-box.
+
+## Implementation current
+
+- Exact product diff is limited to [`internal/controller/app/start_controller.go`](../../../../internal/controller/app/start_controller.go),
+  [`internal/controller/app/start_controller_test.go`](../../../../internal/controller/app/start_controller_test.go), and this
+  task document. `StartController` derives one child context, builds the router once from `controller.Services`, invokes
+  an existing non-nil/non-typed-nil scheduler once, and then invokes the existing `HTTPServer.Start` once with the same
+  child context.
+- Missing or synchronously failing polling is logged as `APP_COMPONENT_UNAVAILABLE` with
+  `component=node_polling` and a cause; it never prevents the server call. A non-parent HTTP failure cancels the child
+  context, logs `APP_START`, and returns a `DomainError` with `event=APP_START`, `component=http`, and the original cause
+  reachable through `errors.Is`/`errors.As`. Parent cancellation is treated as normal shutdown: the concrete server's
+  bounded exit is awaited by its existing `Start`, `APP_SHUTDOWN` is logged, and a server shutdown error is wrapped with
+  its original cause when present.
+- Call/data flow is `caller ctx → one child ctx/cancel → BuildRouter(Services) → optional
+  ScheduleNodePolling(child ctx) → HTTPServer.Start(child ctx, handler) → bounded server exit`; Controller does not
+  close DB, codec, SPA, reader, scheduler, certificate, server, or any other caller-owned resource.
+
+## Verification and handoff
+
+- `go test ./internal/controller/app -run '^TestStartController' -count=1` — PASS.
+- `go test ./internal/controller/app -count=1` — PASS.
+- `go test ./internal/controller/httpapi -run '^TestBuildRouter' -count=1` — PASS.
+- `gofmt -l internal/controller/app/start_controller.go internal/controller/app/start_controller_test.go` — no output;
+  `git diff --check` — PASS.
+- Focused proof covers router/server once, nil and typed-nil polling, polling initialization failure without listener
+  blockage, hard HTTP cause plus child cancellation, and parent cancellation reaching the server seam with
+  `APP_SHUTDOWN`. No new technical debt was introduced; process/config/TLS/embed/coordinator integration remains the
+  explicit downstream boundary. Next handoff is PM00's exact-head acceptance and the required non-draft PR for #646
+  with `Closes #646` and `Refs #17`; this Worker will commit and push the single branch before handoff.
 
 ## Documentation and completion responsibility
 
