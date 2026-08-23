@@ -106,8 +106,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 状态：Wave 1 Web Foundation、`WEB-PROD-HONESTY` 与 Dashboard production REST consumer 已实现；PR #630
   已合入。PR #632 又完成 concrete HTTP lifecycle，但真实 command 与 embedded SPA composition 尚未完成。
 - 当前任务：`WEB-PROD-BUILD` Issue #653，准备 PM16-owned production build command；冻结合同为 #640/#641，
-  PM00 provider/cmd 依赖为 #652。依赖 PR 合并进 `main` 前不得创建 Worker 或修改产品代码。
-- Active Worker：无；#653 当前仅有 brief/Issue，等待 #652 对应 PM00 provider/cmd PR 合并后 fresh 启动唯一 Worker。
+  PM00 provider/cmd 依赖 #652 已由 PR #654 合并进 `main@15bd64835ea711ed7a6d66901f34b30684b8241e`。
+- Active Worker：无；#653 brief 已 rebase 到 merged provider/cmd baseline，下一步 fresh 启动唯一 Worker。
   #629/#630 对应 Worker/PR lifecycle 已结束，旧 task/branch/head 只作历史证据。
 - 已完成能力：
   - React 18 + TypeScript + Vite 工程壳（`web/`）
@@ -122,15 +122,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - C29-F10 bounded slice 验证（PM16 独立复现）：冻结 contract/allowlist hash、source parent、3-path diff 与 `git diff --check` ✓；fresh `npm ci`、`npm run typecheck`、`npm run build`（57 modules）✓；扩展 forbidden-literal `rg` 按预期 exit 1；采用 Zcode fixed-head normal + loading/error/empty/order browser oracle，未因重做而重做
 - WEB-PROD-HONESTY PM16 fixed-head 验证：13-path allowlist、`git diff --check`、fresh `npm ci`、`npm run typecheck`、`npm run build`（58 modules）、no-mock/no-I/O source assertions全部 PASS；Playwright real-browser snapshot 对 Dashboard、Nodes、Deployments、Xray 均只见 `API unavailable` / `Network/unreachable`，零 fixture/mock label
 - 阻塞/待协作：Dashboard summary contract 已由 PM09/PM00提供并由 #630消费；concrete HTTP lifecycle 已由
-  #632落地。生产 SPA 的 #640/#641 build/provider 合同已冻结；#653 只等待 #652 的真实 PM00 embed provider
-  与 `cmd/xpanel-controller` 合并后启动，不是产品 blocker。节点卡、总体流量、最近任务及其他操作 routes
-  仍等待各自真实 API。
+  #632落地。生产 SPA 的 #640/#641 build/provider 合同已冻结，#652/#654 已交付真实 PM00 embed provider 与
+  `cmd/xpanel-controller`；#653 无依赖 blocker。节点卡、总体流量、最近任务及其他操作 routes 仍等待各自真实 API。
 - 技术债（已登记）：
   - 非 Dashboard routes 仍由 `unavailableApiClient` 显式返回 unavailable，待各自真实合同
   - 最小样式，无设计系统
   - `npm audit`：fresh `npm ci` 当前报告 3 moderate + 2 high；依赖升级不在本次 bounded slice，故保留
   - `mockApiClient` `runScript` 计时器在最后一个观察者退订后最多残留 ≤1 tick（有 `runningScripts` 守卫，无调用泄漏；非阻塞 Minor）
 - 剩余边界：C29-F10 的 revisions、diff、compile、push、rollback 仍须等待真实 API/合同后由 PM16 实现；不得把本次 bounded slice 计为完整 C29-F10
-- 下一项：fresh 确认 #652 对应 PR 合并后，为 #653 创建唯一 `gpt-5.6-luna / max` Worker，完成并验收
-  `web/**` 内单一 production build command；在此之前保持无 Worker、无产品代码修改。
+- 下一项：为 #653 创建唯一 `gpt-5.6-luna / max` Worker，完成并验收 `web/**` 内单一 production build command。
 - 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成；里程碑 C 的 C29-F10 仅完成只读 task-history 子集

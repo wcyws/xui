@@ -6,12 +6,13 @@
 - Worker Issue: [#653](https://github.com/wcyws/xui/issues/653)
 - Function ID: none; bounded production build seam
 - Branch: `pm16/web-production-build-653`
-- Preparation baseline: `b85b3fc0faf44cf255931e16763d7000bd473890`
-- Provider/command dependency: PM00 [#652](https://github.com/wcyws/xui/issues/652) and its future single PR
+- Product baseline: `15bd64835ea711ed7a6d66901f34b30684b8241e`
+- Provider/command dependency: PM00 [#652](https://github.com/wcyws/xui/issues/652), merged by
+  [PR #654](https://github.com/wcyws/xui/pull/654)
 
-Do not create the Worker or modify product code until the #652 PR is merged into `main` and fresh verification confirms
-the real provider, staging path, command path, and build behavior. Waiting is an active dependency wait, not a product
-blocker. Rebase this branch onto that merged `main` before Worker startup.
+Dependency gate satisfied: PR #654 merged as `15bd64835ea711ed7a6d66901f34b30684b8241e`; Issue #652 is closed. Fresh
+verification confirmed `cmd/xpanel-controller/**`, `internal/controller/app/spa/**`, and the ignored staging markers on
+that exact `main`. Implement only against these merged facts.
 
 ## Startup chain and Role
 
