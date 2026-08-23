@@ -51,8 +51,8 @@ branch, worktree, Session, tracking, and current closeout.
 
 ## Worker current / evidence (2026-08-23)
 
-Status: implementation and Worker proof complete; PM16 acceptance, review, merge, Issue closeout, and cleanup remain
-with PM16.
+Status: implementation, Worker proof, and PM16 fixed-head acceptance are complete. PR #657 carries the delivery;
+PM16 is performing merge, Issue, branch/worktree, Session, tracking, and cross-PM handoff closeout.
 
 Exact changed paths:
 
@@ -86,6 +86,7 @@ Limitations: `web/xpanel-controller`, `web/dist/**`, PM00 staging assets, and `w
 ignored outputs; they are not delivery files. Existing fresh-install audit findings (3 moderate, 2 high) remain out
 of scope. No SPA/API behavior, PM00 Go path, runtime `web/dist` read, or new configuration was added.
 
-Handoff: PM16 should review the two-path diff and the evidence above, recheck the existing
-`pm16/web-production-artifact-656` ref before publishing, create the required non-draft PR with `Closes #656`,
-`Refs #5`, and links to #655/#654, then own acceptance, merge, Issue/README/tracking updates, and lifecycle cleanup.
+Handoff: non-draft PR #657 (`Closes #656`, `Refs #5`, links #655/#654) is published. PM16 independently reproduced
+the positive build, controlled missing-index path, retained-binary HTTP/SPA/API/SIGTERM smoke, focused checks, exact
+allowlist, and Standards/Spec review. PM16 owns the remaining lifecycle and records final closure on the linked GitHub
+objects and cross-PM handoffs.

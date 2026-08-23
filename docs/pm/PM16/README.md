@@ -103,12 +103,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Wave 1 Web Foundation、`WEB-PROD-HONESTY` 与 Dashboard production REST consumer 已实现；
-  `WEB-PROD-BUILD` 的 staging/build 链已由 #655 合入，但成功后删除二进制的交付缺陷待 #656 修复。
-- 当前任务：`WEB-PROD-ARTIFACT` Issue #656；在 `main@fd9cf4b95e78826ef16f8511ddc0e044b2934eea`
-  上最小修复 production build，使成功路径保留一个确定位置的 runnable Controller binary。
-- Active Worker：无；#656 brief 准备中，随后启动唯一 Worker。#653 Worker Session
-  `01a02ced-b74a-7c81-8ec5-fbd0a6d5ee3f` 已归档。
+- 状态：Wave 1 Web Foundation、`WEB-PROD-HONESTY`、Dashboard production REST consumer 与
+  `WEB-PROD-BUILD` 已实现；#656 的 `WEB-PROD-ARTIFACT` 实现和 PM16 验收已完成，交付在 PR #657。
+- 当前任务：`WEB-PROD-ARTIFACT` Issue #656 / PR #657；代码与 PM fixed-head 验收已完成，PM16 正在执行
+  merge、Issue、branch、worktree、Session、tracking 与跨 PM handoff 收口。
+- Active Worker：无；#656 Worker Session `01a02d03-74bd-7873-abd6-cc259aff7f5f` 已交付、当前 idle，
+  保留到 integrating-PM lifecycle 收口后归档。
+  #653 Worker Session `01a02ced-b74a-7c81-8ec5-fbd0a6d5ee3f` 已归档。
   #629/#630 对应 Worker/PR lifecycle 已结束，旧 task/branch/head 只作历史证据。
 - 已完成能力：
   - React 18 + TypeScript + Vite 工程壳（`web/`）
@@ -120,19 +121,23 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   - `/deployments` 只读展示 `ApiClient.listTasks()` 返回的 task history，覆盖 loading/error/empty/non-empty provider order，并复用 `TaskCard`、phase/progress 与 logs；没有 mutation/action control
   - production `ApiProvider` 默认使用同源 REST client；Dashboard 只消费 `GET /api/v1/dashboard/summary` 的 readiness/provenance/freshness，REST client 的其他方法继续委托 `unavailableApiClient`；`mockApiClient` 仅保留给显式 dev/test/demo 注入
 - `web/build-production.sh`：fresh npm install/build → 清理 PM00 ignored staging → 精确复制 `web/dist/**` →
-  staged `index.html` fail-closed gate → 构建真实 `cmd/xpanel-controller`；但 #655 版本把 binary 放入 EXIT 时
-  删除的临时目录，不能视为完整 production artifact 交付
+  staged `index.html` fail-closed gate → 构建真实 `cmd/xpanel-controller` 到 ignored、确定的
+  `web/xpanel-controller`；运行时不读取 `web/dist`
+- #656 PM16 fixed-head 验收：Standards/Spec 双轴复核在 current 时态修正后 0 finding；fresh production
+  build（59 modules）、stale-clean、exact asset diff、missing-index exit 1 且 Go 未调用/旧 binary 被清除、
+  retained executable、typecheck、PM00 SPA/app/cmd tests、真实 HTTP/SPA/API/SIGTERM smoke、`bash -n`、
+  strict allowlist 与 `git diff --check` 全部 PASS
 - #629 Dashboard REST consumer fixed-head GREEN：wire `snake_case` 精确映射为 exact browser DTO，严格验证 `request_id`、state、RFC3339 timestamps、可信 source kind 与 503 `UNAVAILABLE` envelope；Dashboard 删除旧 counts/recent tasks UI，Nodes、Deployments、Xray 无新增 REST 请求；PM fresh `npm ci`/typecheck/build（59 modules）、12-path allowlist、source assertions、diff-check 与受控真实浏览器三态/其他页面边界全部 PASS
 - C29-F10 bounded slice 验证（PM16 独立复现）：冻结 contract/allowlist hash、source parent、3-path diff 与 `git diff --check` ✓；fresh `npm ci`、`npm run typecheck`、`npm run build`（57 modules）✓；扩展 forbidden-literal `rg` 按预期 exit 1；采用 Zcode fixed-head normal + loading/error/empty/order browser oracle，未因重做而重做
 - WEB-PROD-HONESTY PM16 fixed-head 验证：13-path allowlist、`git diff --check`、fresh `npm ci`、`npm run typecheck`、`npm run build`（58 modules）、no-mock/no-I/O source assertions全部 PASS；Playwright real-browser snapshot 对 Dashboard、Nodes、Deployments、Xray 均只见 `API unavailable` / `Network/unreachable`，零 fixture/mock label
 - 阻塞/待协作：Dashboard summary contract 已由 PM09/PM00提供并由 #630消费；concrete HTTP lifecycle 已由
   #632落地。生产 SPA 的 #640/#641 build/provider 合同已冻结，#652/#654 已交付真实 PM00 embed provider 与
-  `cmd/xpanel-controller`；#656 无外部依赖 blocker。节点卡、总体流量、最近任务及其他操作 routes 仍等待各自真实 API。
+  `cmd/xpanel-controller`；#656 无实现 blocker，当前只余 integrating-PM lifecycle 收口。节点卡、总体流量、最近任务及其他操作 routes 仍等待各自真实 API。
 - 技术债（已登记）：
   - 非 Dashboard routes 仍由 `unavailableApiClient` 显式返回 unavailable，待各自真实合同
   - 最小样式，无设计系统
   - `npm audit`：fresh `npm ci` 当前报告 3 moderate + 2 high；依赖升级不在本次 bounded slice，故保留
   - `mockApiClient` `runScript` 计时器在最后一个观察者退订后最多残留 ≤1 tick（有 `runningScripts` 守卫，无调用泄漏；非阻塞 Minor）
 - 剩余边界：C29-F10 的 revisions、diff、compile、push、rollback 仍须等待真实 API/合同后由 PM16 实现；不得把本次 bounded slice 计为完整 C29-F10
-- 下一项：完成 #656 的确定性 binary artifact 修复与真实 startup smoke；之后等待其他 PM 的真实 API 合同。
+- 下一项：收口 #656/#657 后，等待其他 PM 提供节点卡、总体流量、最近任务及其他操作 routes 的真实 API 合同；不恢复 production mock。
 - 里程碑参考：建议起步第 0 步 `WEB-SCAFFOLD` 已完成；里程碑 C 的 C29-F10 仅完成只读 task-history 子集
