@@ -127,9 +127,17 @@ ownership, or scope, stop and report the exact conflict to PM01.
 
 ## Delivery evidence
 
-- Status: Ready handoff to PM01; PR is open as draft and remains unmerged.
-- Product commit: `f49aaefe31394ff68397477b1efb15cdcaa99bf2`
+- Status: Ready handoff to PM01 after the requested PM review repair; PR is
+  open as draft and remains unmerged.
+- Product commits: `f49aaefe31394ff68397477b1efb15cdcaa99bf2` (implementation),
+  `948fa076b9abbd0be066d44fc2b9180e046e7045` (review repair); exact current
+  head: `948fa076b9abbd0be066d44fc2b9180e046e7045`.
 - PR: [#674](https://github.com/wcyws/xui/pull/674), linked to #673 and #21.
+- PM review repair: the Standards finding identified the contract-unrequired
+  theoretical `s.db == nil` and `s.xray == nil` guards in
+  `internal/node/agent/health.go`. Removed both guards and the now-unused
+  `errors` import only; no fallback, replacement validation, abstraction, or
+  success/failure contract behavior changed.
 - Changed paths:
   - `internal/contracts/command/health.go`
   - `internal/node/agent/health.go`
@@ -148,8 +156,8 @@ ownership, or scope, stop and report the exact conflict to PM01.
   - `git diff --check`
   - strict changed-path allowlist check
   - `go test ./... -count=1`
-  - dual-axis code review: no Standards hard findings and no remaining Spec
-    findings after the DB-cause identity assertion was added.
+  - PM fixed-head review: Spec 0 findings; the one Standards product-code
+    finding was fixed in `948fa076...` and reverified.
 - Real remainder: N02-F07 transport/handler, N01 startup wiring and all
   explicitly excluded lifecycle, scheduler, CLI, IPC, schema/policy and Xray
   lifecycle work remain for their owning Functions. Issue #673 and #21 remain
