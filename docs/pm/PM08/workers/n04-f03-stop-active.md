@@ -2,7 +2,7 @@
 
 ## Current
 
-- 状态：Worker active；启动证据已记录，正在实现 N04-F03。
+- 状态：Ready for PM review；PR [#696](https://github.com/wcyws/xui/pull/696) 已创建并保持 OPEN、非 Draft；未合并、未关闭、未回收。
 - exact Session/task ID：`01a02eed-0dc4-7763-9a55-683f2b17465e`
 - 模型：`gpt-5.6-luna`；reasoning：`max`。
 - Linux 用户/HOME：`capi` / `/home/capi`。
@@ -12,8 +12,19 @@
 - 产品分支：`pm08/n04-f03-stop-active-695`。
 - Function Issue：[#695](https://github.com/wcyws/xui/issues/695)。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)。
-- fresh branch/head：目标分支已 checkout，当前 exact head `e0a7683c0b017e8f5e57c77ee86ff286f5aba77a`，与 `origin/pm08/n04-f03-stop-active-695` 一致；该 head 仅包含 Worker 启动文档提交，领先产品 baseline 一提交。
-- PR：待创建；本任务只允许一个产品 PR，返修继续使用同一分支和 PR。
+- startup branch/head：目标分支已 checkout，startup exact head `e0a7683c0b017e8f5e57c77ee86ff286f5aba77a`，与 `origin/pm08/n04-f03-stop-active-695` 一致；该 head 仅包含 Worker 启动文档提交，领先产品 baseline 一提交。
+- PR：[#696](https://github.com/wcyws/xui/pull/696)（唯一产品 PR，OPEN、非 Draft）；返修继续使用同一分支和 PR。
+
+## Ready handoff
+
+- exact implementation/PR head：`3c14cd61ae2c37467dfdb2af6cb81aa94cbc32f9`。
+- API：`(*RuntimeStatusProvider).StopActive(ctx) (RuntimeStatus, error)`；先执行 `systemctl stop xray.service`，成功后直接复用 `GetRuntimeStatus(ctx)` 返回 stop 后可观察状态。
+- stop 失败返回零值并保留真实 cause，错误包含 `module=xray function=StopActive unit="xray.service" phase=stop`；status 阶段失败原样保留既有 `GetRuntimeStatus` 的 cause/context。
+- 已 inactive 服务遵循真实 systemd stop 成功语义；不增加 retry/fallback。唯一运行副作用是请求停止固定 `xray.service`；不修改 Slot metadata、DB、symlink 或其他状态。
+- changed paths（严格 allowlist）：`internal/node/xray/stop_active.go`、`internal/node/xray/stop_active_test.go`、`docs/pm/PM08/README.md`、本文件。
+- 验证：`gofmt`、`go test -race -count=1 ./internal/node/xray`、`go vet ./...`、`go test -count=1 ./...`、`git diff --check`、严格 allowlist 均通过；focused fake-runner tests 覆盖 exact stop、stop→status、stop/status cause/context 和 already-inactive success，不触碰真实 host systemd/Xray。
+- review：fixed point `025a39b673ed947e37506a2a235e2a2cc42c3e67`；Standards 无 hard finding，Spec 无 finding；Standards 仅记录 operation-specific error formatter 重复的低风险 judgement call。
+- PR body 已关联 `Closes #695` 与 tracking `#41`；无 planned technical debt。
 
 ## 任务
 
