@@ -7,6 +7,14 @@
 - Branch: `pm01/n02-f04-validate-command-version`
 - Baseline: `a53e6a66936d2bd730377495855a11f89a54f282`
 
+## Fresh startup facts — 2026-08-23
+
+- `CODEX_THREAD_ID=01a02df6-9b5b-70b3-bf66-94434421e1a8`; cwd is the independent worktree `/home/capi/.codex/worktrees/3eb4/xui`.
+- Current Linux user is `capi`; `HOME=/home/capi`, `CODEX_HOME=/home/capi/.codex`; the worktree is readable and writable under the fully-accessible environment. Non-interactive `sudo` validation is unavailable (`sudo_noninteractive=no`); no sudo operation is required for this leaf.
+- The worktree was initially detached at `b57fef0ee89ab24e77c3c218f7cba387897fabc9`; it is now on the only product branch `pm01/n02-f04-validate-command-version`, tracking `origin/pm01/n02-f04-validate-command-version`. `HEAD` remains `b57fef0ee89ab24e77c3c218f7cba387897fabc9`, and its merge-base with the required baseline is `a53e6a66936d2bd730377495855a11f89a54f282`.
+- GitHub facts: Issue #665 (`[PM01][N02-F04] Validate command schema version`) is OPEN; PM tracking Issue #21 is OPEN; no existing PR was found for this branch or the N02-F04/`ValidateCommandVersion` search.
+- Actual provider facts: `internal/contracts/command/command.go` currently contains only the opaque `command.Handler`; `internal/node/ipc/common/command_registry.go` contains the process-local registry and `internal/node/ipc/common/listen_unix_socket.go` contains the Unix listener. No command request/version contract or version validator exists. Structured errors use `internal/contracts/errors.DomainError` with stable `Code`, `Op`, and ordered `Context` fields.
+
 ## Goal and contract
 
 Implement the minimal version-validation leaf `ValidateCommandVersion(req)`.
