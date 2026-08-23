@@ -119,19 +119,11 @@ func parseRuntimeStartTime(value string) (time.Time, error) {
 		return time.Time{}, nil
 	}
 
-	var parseErr error
-	for _, layout := range []string{
-		"Mon 2006-01-02 15:04:05 MST",
-		"Mon 2006-01-02 15:04:05 -0700",
-		time.RFC3339Nano,
-	} {
-		parsed, err := time.ParseInLocation(layout, value, time.Local)
-		if err == nil {
-			return parsed, nil
-		}
-		parseErr = err
+	parsed, err := time.ParseInLocation("Mon 2006-01-02 15:04:05 MST", value, time.Local)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("parse ExecMainStartTimestamp %q: %w", value, err)
 	}
-	return time.Time{}, fmt.Errorf("parse ExecMainStartTimestamp %q: %w", value, parseErr)
+	return parsed, nil
 }
 
 func readRuntimeRSS(readFile func(string) ([]byte, error), pid int) (uint64, error) {

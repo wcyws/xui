@@ -14,9 +14,7 @@
 - 实现提交：`880f7650e5ec522ff7d1d4ba8d580e98a7e7f8ea`
 - Function Issue：[#692](https://github.com/wcyws/xui/issues/692)
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)
-- 产品基线：`8b245f25e285f819ab8720701f57498eeac56aa5`
-- 唯一分支：`pm08/n04-f05-runtime-status-692`
-- PR：[#693](https://github.com/wcyws/xui/pull/693) OPEN、非 Draft，当前 head 为实现提交；PR 关闭 #692 并链接 tracking #41。
+- PR：[#693](https://github.com/wcyws/xui/pull/693) OPEN、非 Draft，包含实现与文档收口提交；PR 关闭 #692 并链接 tracking #41。
 - fresh GitHub uniqueness：启动时 #692 为 OPEN、无 assignee且目标分支无 PR；当前仅有 #693，按 `N04-F05` 查询未发现其他同 Function Issue/PR/Worker；未发现其他同名 branch。
 
 ## 任务
