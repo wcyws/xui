@@ -44,6 +44,9 @@
 - [`2026-08-23_USER_DIALOGUE_FRESH_SUPERVISOR_CONTINUOUS_DELIVERY.md`](2026-08-23_USER_DIALOGUE_FRESH_SUPERVISOR_CONTINUOUS_DELIVERY.md)：
   关键词 `fresh Supervisor`、`持续推进`、`Supervisor边界`、`防漂移`、`50/541`、`PR #659`；核对本次
   Supervisor 接管、普通 Function 自主派遣、历史线索与停止条件时读取。
+- [`2026-08-23_USER_DIALOGUE_REFERENCE_FIRST_AGENT_CONFIG.md`](2026-08-23_USER_DIALOGUE_REFERENCE_FIRST_AGENT_CONFIG.md)：
+  关键词 `参考项目`、`xboard`、`v2-node`、`sing-box一键脚本`、`N01-F02`、`Agent配置`；核对产品合同缺口
+  应先做同类项目调查、再让用户裁决的纠正及本次结论时读取。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 
