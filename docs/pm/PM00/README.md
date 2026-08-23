@@ -99,7 +99,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ### 2026-08-23 runnable Controller configuration/startup contract — Issue #640
 
-- Active PM00 task：仅冻结 runnable Controller configuration/startup contract；唯一 Issue
+- PM00 contract task：仅冻结 runnable Controller configuration/startup contract；唯一 Issue
   [#640](https://github.com/wcyws/xui/issues/640)，branch `codex/pm00-runnable-controller-contract-640`，baseline
   `2a7b0e7017f44f6a2063eacfa7e550d18d4cee93`，唯一 PR
   [#641](https://github.com/wcyws/xui/pull/641)。本任务无 Worker、无产品代码、无 Zcode。
@@ -113,7 +113,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   sing-box 实现、plugin registry 或通用扩展框架。
 - 当前无用户产品 blocker。`active_function_ownership.csv` 的 C00-F05/C00-F06 仍保留旧 hard-polling 与
   Controller-close-DB wording，超出 PM00 本任务允许路径；已在合同末尾给出 owning Role 的精确收口要求。
-  合同进入 `main` 且 Supervisor 另行授权前，不创建最小 Worker。
+  当前无 Active Worker；合同进入 `main` 且 Supervisor 另行授权前，不创建最小 Worker。
 - 下列历史记录继续作为实现证据，不覆盖本节与 fresh Git/GitHub/代码事实。
 
 ### 2026-08-20 authoritative current handoff
