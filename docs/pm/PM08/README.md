@@ -106,7 +106,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：`N04-F01` 已通过 PR #43、`N08-F02` 已通过 PR #64、`N08-F01` 已通过 PR #73；N04-F05 已通过产品 PR [#693](https://github.com/wcyws/xui/pull/693) 以 merge commit `7bb9f2bbd0ab8fd156384a263a3ced097e4526b0` 合入 `main`。
-- 当前任务：N04-F03 `StopActive()`；Function Issue [#695](https://github.com/wcyws/xui/issues/695)，产品分支 `pm08/n04-f03-stop-active-695`，唯一正式 Worker 正在启动。PM tracking [#41](https://github.com/wcyws/xui/issues/41) 保持开放。
+- 当前任务：N04-F03 `StopActive()`；Function Issue [#695](https://github.com/wcyws/xui/issues/695)，产品分支 `pm08/n04-f03-stop-active-695`，唯一正式 Worker 已 active。PM tracking [#41](https://github.com/wcyws/xui/issues/41) 保持开放。
+- Active Worker 启动证据：Session/task `01a02eed-0dc4-7763-9a55-683f2b17465e`；模型 `gpt-5.6-luna` / reasoning `max`；Linux 用户/HOME `capi` / `/home/capi`；filesystem `unrestricted`、approval `disabled/never`、uid `1002`/gid `0`/groups 含 `sudo`；cwd/worktree `/home/capi/.codex/worktrees/b802/xui`；baseline `fb0c70c434483035e24522fccd6d8d5f8008e038`；fresh head `e0a7683c0b017e8f5e57c77ee86ff286f5aba77a`，已 checkout 且与远端目标分支一致。
 - N04-F03 边界：对固定 P0 `xray.service` 执行真实 systemd stop，随后复用既有状态能力返回可观察 `RuntimeStatus`；不修改 Slot metadata，不实现 N07-F04 caller 或相邻 lifecycle 能力。
 - N04-F05 已完成能力：`RuntimeStatusProvider.GetRuntimeStatus(ctx)` 仅读取 P0 `xray.service`；以 `systemctl show` 的 `MainPID`、`ExecMainStartTimestamp`、`ExecMainStatus` 和 active PID 的 `/proc/<PID>/status` `VmRSS` 返回 PID、RSS bytes、started_at、exit status。PID 0 的 inactive/exited 状态正常返回且不读 `/proc/0`；命令、文件和解析失败返回带 module/function/unit/phase 且保留 cause 的错误。
 - N04-F05 验收：reviewed code head `85845af63232905d9f1d54c38b89f383124e9e0b`，Standards 0（hard 0、judgement-call smells 0），Spec 0；PM fresh `go test -race -count=1 ./internal/node/xray`、`go vet ./...`、`go test -count=1 ./...`、gofmt、`git diff --check` 和严格四路径 allowlist 全部通过。

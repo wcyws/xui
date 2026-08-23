@@ -2,14 +2,17 @@
 
 ## Current
 
-- 状态：Worker 启动准备中。
-- exact Session/task ID：待正式 Worker materialize 后填写。
+- 状态：Worker active；启动证据已记录，正在实现 N04-F03。
+- exact Session/task ID：`01a02eed-0dc4-7763-9a55-683f2b17465e`
 - 模型：`gpt-5.6-luna`；reasoning：`max`。
-- Linux 用户/HOME、权限、cwd/worktree：待 Worker fresh 核验。
+- Linux 用户/HOME：`capi` / `/home/capi`。
+- 权限：filesystem `unrestricted`；approval `disabled/never`；uid `1002`，gid `0`，groups 包含 `sudo`，具备所需 root 级系统操作能力。
+- cwd/worktree：`/home/capi/.codex/worktrees/b802/xui`。
 - 产品 baseline：`fb0c70c434483035e24522fccd6d8d5f8008e038`。
 - 产品分支：`pm08/n04-f03-stop-active-695`。
 - Function Issue：[#695](https://github.com/wcyws/xui/issues/695)。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)。
+- fresh branch/head：目标分支已 checkout，当前 exact head `e0a7683c0b017e8f5e57c77ee86ff286f5aba77a`，与 `origin/pm08/n04-f03-stop-active-695` 一致；该 head 仅包含 Worker 启动文档提交，领先产品 baseline 一提交。
 - PR：待创建；本任务只允许一个产品 PR，返修继续使用同一分支和 PR。
 
 ## 任务
