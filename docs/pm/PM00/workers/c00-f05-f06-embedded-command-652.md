@@ -57,6 +57,31 @@ catalog/core/user/routes/archive, other PM docs, unrelated controller packages, 
   smoke; remove it from the submitted diff and do not claim the absent PM16 production script is complete;
 - focused tests, managed Go packages, relevant race test, touched-Go gofmt, `git diff --check`, and strict allowlist.
 
+## Current implementation and evidence
+
+- 2026-08-23 Worker implementation is in progress on the attached existing branch. The fresh checkout now compiles with
+  only tracked staging markers; `LoadEmbeddedSPA` returns structured `APP_CONFIG_FAILED` at `phase=spa_embed` when
+  `index.html` is absent, before `OpenControllerDB`.
+- Exact implementation diff: `internal/controller/app/spa/handler.go` owns `embed.FS` over only `spa/dist/**`, exact
+  asset serving, non-API browser fallback and API 404 separation; `internal/controller/app/startup_preflight.go` wraps
+  that provider as the pre-DB structured preflight; `cmd/xpanel-controller/main.go` owns signal/config/key/TLS/embed →
+  DB/migrations → fixed real HTTP/HTTPS coordinator → `BuildController` once → `StartController` once → deferred
+  caller DB close; `internal/controller/app/spa/handler_test.go` proves the provider behavior; `spa/dist/.gitignore`
+  and `.gitkeep` keep generated staging ignored while preserving honest fresh-checkout compilation.
+- Call/data flow: `signal.NotifyContext(SIGINT,SIGTERM)` → `LoadControllerConfig` → `LoadControllerSecretCodec` →
+  `LoadControllerTLSCertificate` → `LoadEmbeddedSPA` → `OpenControllerDB` → `RunControllerMigrations` → configured
+  `NewNetHTTPServer`/`NewNetHTTPSServer` and `NewHTTPServerCoordinator` → `BuildController` with nil optional dashboard/
+  polling → `StartController`; signal cancellation reaches the existing bounded server lifecycle and the command's
+  deferred DB close runs after `StartController` returns.
+- Initial proof is complete: fresh no-index binary build fails closed with exit 1, `APP_CONFIG_FAILED phase=spa_embed`,
+  and no DB file; focused SPA/app/cmd tests pass; real PM16 `npm --prefix web ci` and `npm --prefix web run build`
+  output was copied only to ignored staging and a real command binary built; HTTP-only smoke served the real SPA and
+  returned API unknown `404` before clean SIGTERM exit; HTTPS-only and HTTP+HTTPS smokes served successfully and exited
+  cleanly on SIGTERM; occupied-listener smoke returned non-zero `APP_START` with the original bind cause.
+- Boundary remains strict: no `web/**`, build script, catalog/core/user/routes/archive, other PM docs, polling provider,
+  fake/no-op/mock production dependency, retry/reload/readiness/daemon/state-machine/plugin/sing-box work. PM16's
+  production clean/copy/index preflight/build script remains the outstanding #5 handoff and is not claimed here.
+
 ## Documentation and delivery
 
 Maintain this task as current with exact diff, call/data flow, verification, limits and PM16 handoff. Consolidate stale
