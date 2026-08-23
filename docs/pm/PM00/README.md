@@ -97,6 +97,17 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### 2026-08-23 C00-F05 secret/TLS startup preflight — Issue #648
+
+- 当前唯一任务为 `C00-F05` startup preflight：真实 SecretCodec key 选择/解码/构造与 enabled HTTPS PEM
+  key-pair 预载；Worker Issue [#648](https://github.com/wcyws/xui/issues/648)，branch
+  `pm00/c00-f05-startup-preflight-648`，baseline
+  `48135402e2c6f58da9b42eb360888b97bf3681ea`，任务见
+  [`workers/c00-f05-startup-preflight-648.md`](workers/c00-f05-startup-preflight-648.md)。
+- 本 slice 在 DB/listener 前 fail closed，不生成或替换 key/certificate，不 fallback，不记录 secret；不实现
+  TLS listener/coordinator、embed/build、signal/DB composition 或 cmd。
+- formal Worker 正在创建，materialize 且 PM 验收前不计 Active；当前无产品 blocker，也不创建第二 Worker。
+
 ### 2026-08-23 C00-F05/C00-F06 StartController lifecycle — Issue #646
 
 - 不可分割的 `C00-F05 + C00-F06` blocking `StartController(ctx, controller)` lifecycle 已由唯一正式 Worker
