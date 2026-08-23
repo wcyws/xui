@@ -16,6 +16,15 @@
 - 首次 fresh gate：本 Worker worktree `/home/capi/.codex/worktrees/601d/xui` 为 detached `HEAD`，HEAD=`b2807f4e25f307cd548087f9f8f24d389a9d5e1d`；目标分支当时由 PM08 app-owned worktree `/home/capi/.codex/worktrees/a4ca/xui` 占用，因此按规则停止并报告 PM08；未修改文件、未创建替代分支、未触碰真实 systemd/Xray。
 - PM08 修复后 fresh gate：PM08 将 `/home/capi/.codex/worktrees/a4ca/xui` 切回同一 head 的 detached worktree，未删除 worktree；目标分支不再被占用。本 Worker 随后在同一 Session/worktree checkout 既有 `pm08/n04-f04-restart-active-698`，当前 status 为 clean、tracking `origin/pm08/n04-f04-restart-active-698`，HEAD 与 local/origin 均为 `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`。
 
+## 实现与 Ready 证据
+
+- 实现提交：`d85ccd4b09cecd84cc748e23981b4200dc877371`；以固定 startup head `b2807f4e25f307cd548087f9f8f24d389a9d5e1d` 做 review，当前 PR 尚待创建。
+- API/数据流：`(*RuntimeStatusProvider).RestartActive(ctx)` 通过既有 `runner.Output` exact 执行 `systemctl restart xray.service`；成功后直接调用 `GetRuntimeStatus(ctx)` 并返回其 `RuntimeStatus`。restart 失败返回零值、`%w` 保留 cause，错误含 `module=xray/function=RestartActive/unit="xray.service"/phase=restart`；status 失败原样保留 N04-F05 cause/context。
+- focused 证据：`go test ./internal/node/xray`、`go test -count=100 ./internal/node/xray`、`go test -race -count=1 ./internal/node/xray`、`go vet ./internal/node/xray` 全部通过；测试覆盖 exact restart、restart→status 顺序、RuntimeStatus 数据流、restart failure 无 status、cause/context 保留及 status failure context 保留。
+- 全量证据：`go vet ./...`、`go test -count=1 ./...`、gofmt、`git diff --cached --check` 全部通过；测试只使用注入 fake seam，未调用真实 systemd/Xray。
+- 双轴 review（fixed point `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`）：Standards `0` hard findings、`1` 个非阻塞 duplicated-code judgement call；Spec `0` findings。重复的 runtime wrapper/fake 与 `StopActive` 同形，但按最小实现原则不抽象。
+- 当前 changed paths 严格为：`internal/node/xray/restart_active.go`、`internal/node/xray/restart_active_test.go`、`docs/pm/PM08/README.md`、本 Worker current；未修改 caller、shared contract、schema/config、Slot/DB/symlink、deployment、Agent、compiler 或其他 PM 路径。
+
 ## 任务
 
 只实现 N04-F04 `RestartActive()`：P0 对固定单元 `xray.service` 执行真实 systemd restart，随后通过已完成的
