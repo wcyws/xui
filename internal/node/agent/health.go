@@ -4,7 +4,6 @@ package agent
 import (
 	"context"
 	"database/sql"
-	"errors"
 	"os/exec"
 	"runtime"
 	"time"
@@ -91,17 +90,11 @@ func (s HealthService) AgentHealth(ctx context.Context) (command.AgentHealth, er
 		GoroutineCount: runtime.NumGoroutine(),
 	}
 
-	if s.db == nil {
-		return health, agentHealthUnhealthy("db", errors.New("state database is nil"))
-	}
 	if err := s.db.PingContext(ctx); err != nil {
 		return health, agentHealthUnhealthy("db", err)
 	}
 	health.DBHealthy = true
 
-	if s.xray == nil {
-		return health, agentHealthUnhealthy("xray", errors.New("xray health probe is nil"))
-	}
 	if err := s.xray.Probe(ctx); err != nil {
 		return health, agentHealthUnhealthy("xray", err)
 	}
