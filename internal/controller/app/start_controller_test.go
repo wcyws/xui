@@ -15,6 +15,7 @@ import (
 
 var (
 	errStartControllerHTTP    = errors.New("start controller HTTP failure")
+	errStartControllerHTTPS   = errors.New("start controller HTTPS failure")
 	errStartControllerPolling = errors.New("start controller polling failure")
 )
 
@@ -155,6 +156,59 @@ func TestStartControllerParentCancellationLogsShutdown(t *testing.T) {
 	}
 	if !strings.Contains(logs.String(), "msg="+EventAppShutdown) {
 		t.Fatalf("shutdown log = %q, want %s", logs.String(), EventAppShutdown)
+	}
+}
+
+func TestStartControllerCoordinatorFailurePreservesHTTPSComponentAndWaitsSibling(t *testing.T) {
+	logs := captureStartControllerLogs(t)
+	release := make(chan struct{})
+	httpServer := newCoordinatorTestServer()
+	httpServer.cancelObserved = make(chan struct{})
+	httpServer.release = release
+	httpsServer := newCoordinatorTestServer()
+	httpsServer.err = errStartControllerHTTPS
+
+	coordinator, err := NewHTTPServerCoordinator(httpServer, httpsServer)
+	if err != nil {
+		t.Fatalf("NewHTTPServerCoordinator() error = %v", err)
+	}
+	result := make(chan error, 1)
+	go func() {
+		result <- StartController(context.Background(), startControllerTestController(coordinator, nil))
+	}()
+	waitForCoordinatorCall(t, httpServer)
+	waitForCoordinatorCall(t, httpsServer)
+
+	select {
+	case <-httpServer.cancelObserved:
+	case <-time.After(time.Second):
+		t.Fatal("HTTPS failure did not cancel the HTTP sibling")
+	}
+	select {
+	case err := <-result:
+		t.Fatalf("StartController returned before HTTP sibling exited: %v", err)
+	default:
+	}
+
+	close(release)
+	var startErr error
+	select {
+	case startErr = <-result:
+	case <-time.After(time.Second):
+		t.Fatal("StartController did not wait for the HTTP sibling")
+	}
+	if !errors.Is(startErr, errStartControllerHTTPS) {
+		t.Fatalf("StartController() error = %v, want HTTPS cause", startErr)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(startErr, &domainErr) {
+		t.Fatalf("StartController() error = %T, want *DomainError: %v", startErr, startErr)
+	}
+	if got := buildControllerContext(domainErr, "component"); got != "https" {
+		t.Fatalf("StartController() component = %q, want https", got)
+	}
+	if !strings.Contains(logs.String(), "msg="+EventAppStart) || !strings.Contains(logs.String(), "component=https") {
+		t.Fatalf("APP_START log = %q, want HTTPS component", logs.String())
 	}
 }
 
