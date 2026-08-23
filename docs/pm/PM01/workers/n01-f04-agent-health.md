@@ -127,7 +127,31 @@ ownership, or scope, stop and report the exact conflict to PM01.
 
 ## Delivery evidence
 
-- Status: Prepared by PM01; Worker not yet started.
-- PR: none yet.
-- Accepted head / merge SHA: none yet.
+- Status: Ready handoff to PM01; PR is open as draft and remains unmerged.
+- Product commit: `f49aaefe31394ff68397477b1efb15cdcaa99bf2`
+- PR: [#674](https://github.com/wcyws/xui/pull/674), linked to #673 and #21.
+- Changed paths:
+  - `internal/contracts/command/health.go`
+  - `internal/node/agent/health.go`
+  - `internal/node/agent/health_test.go`
+  - `internal/node/agent/health_boundary_test.go`
+- Provider/consumer boundary: `internal/node/agent` provides the exported
+  `HealthService.AgentHealth(ctx)` seam and concrete systemd Xray probe;
+  `internal/contracts/command.AgentHealth` is the shared output for future
+  injected N02-F07 consumption. N03-F01 `OpenStateDB(path)` remains the
+  caller-owned DB provider; this Function only pings that exact handle.
+- Verification (all PASS):
+  - `go test ./internal/contracts/command ./internal/node/agent`
+  - `go test -race ./internal/contracts/command ./internal/node/agent`
+  - `go vet ./internal/contracts/command ./internal/node/agent ./internal/node/state/core`
+  - `gofmt -d` on all changed Go files; no output
+  - `git diff --check`
+  - strict changed-path allowlist check
+  - `go test ./... -count=1`
+  - dual-axis code review: no Standards hard findings and no remaining Spec
+    findings after the DB-cause identity assertion was added.
+- Real remainder: N02-F07 transport/handler, N01 startup wiring and all
+  explicitly excluded lifecycle, scheduler, CLI, IPC, schema/policy and Xray
+  lifecycle work remain for their owning Functions. Issue #673 and #21 remain
+  open; no merge SHA exists.
 - Blocker: none.
