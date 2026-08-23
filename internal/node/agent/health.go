@@ -21,19 +21,19 @@ const (
 	agentHealthXrayUnit = "xray.service"
 )
 
-// XrayHealthProbe is the narrow dependency used to determine whether Xray is
-// healthy. It is deliberately smaller than an Xray lifecycle or management
-// interface so health checks cannot mutate Xray state.
-type XrayHealthProbe interface {
+// CoreHealthProbe is the narrow dependency used to determine whether the
+// active Core is healthy. It is deliberately smaller than a Core lifecycle or
+// management interface so health checks cannot mutate Core state.
+type CoreHealthProbe interface {
 	Probe(context.Context) error
 }
 
-// XrayHealthProbeFunc adapts a function into an XrayHealthProbe for tests and
+// CoreHealthProbeFunc adapts a function into a CoreHealthProbe for tests and
 // other callers that already have a deterministic probe function.
-type XrayHealthProbeFunc func(context.Context) error
+type CoreHealthProbeFunc func(context.Context) error
 
-// Probe implements XrayHealthProbe.
-func (f XrayHealthProbeFunc) Probe(ctx context.Context) error {
+// Probe implements CoreHealthProbe.
+func (f CoreHealthProbeFunc) Probe(ctx context.Context) error {
 	return f(ctx)
 }
 
@@ -50,8 +50,9 @@ func (execSystemdCommandRunner) Run(ctx context.Context, name string, args ...st
 	return exec.CommandContext(ctx, name, args...).Run()
 }
 
-// SystemdXrayProbe checks the active state of the installed xray.service unit.
-// It performs no lifecycle operation and returns the command's original error.
+// SystemdXrayProbe is the P0 concrete Core adapter. It checks the active state
+// of the installed xray.service unit, performs no lifecycle operation, and
+// returns the command's original error.
 type SystemdXrayProbe struct {
 	runner systemdCommandRunner
 }
@@ -62,7 +63,7 @@ func NewSystemdXrayProbe() *SystemdXrayProbe {
 	return &SystemdXrayProbe{runner: execSystemdCommandRunner{}}
 }
 
-// Probe implements XrayHealthProbe by checking whether xray.service is active.
+// Probe implements CoreHealthProbe by checking whether xray.service is active.
 func (p *SystemdXrayProbe) Probe(ctx context.Context) error {
 	return p.runner.Run(ctx, "systemctl", "is-active", "--quiet", agentHealthXrayUnit)
 }
@@ -72,22 +73,25 @@ func (p *SystemdXrayProbe) Probe(ctx context.Context) error {
 type HealthService struct {
 	db        *sql.DB
 	startedAt time.Time
-	xray      XrayHealthProbe
+	coreType  string
+	core      CoreHealthProbe
 }
 
 // NewHealthService constructs a health service over an already-open caller-
-// owned state database and an injected Xray health probe.
-func NewHealthService(db *sql.DB, startedAt time.Time, xray XrayHealthProbe) *HealthService {
-	return &HealthService{db: db, startedAt: startedAt, xray: xray}
+// owned state database, the active Core type, and an injected Core health
+// probe.
+func NewHealthService(db *sql.DB, startedAt time.Time, coreType string, core CoreHealthProbe) *HealthService {
+	return &HealthService{db: db, startedAt: startedAt, coreType: coreType, core: core}
 }
 
 // AgentHealth returns the current derived health view. Probes run in the
-// stable order DB then Xray; a failed probe returns the partial view and one
+// stable order DB then Core; a failed probe returns the partial view and one
 // structured error retaining the original cause.
 func (s HealthService) AgentHealth(ctx context.Context) (command.AgentHealth, error) {
 	health := command.AgentHealth{
 		UptimeSeconds:  uptimeSeconds(s.startedAt),
 		GoroutineCount: runtime.NumGoroutine(),
+		CoreType:       s.coreType,
 	}
 
 	if err := s.db.PingContext(ctx); err != nil {
@@ -95,10 +99,10 @@ func (s HealthService) AgentHealth(ctx context.Context) (command.AgentHealth, er
 	}
 	health.DBHealthy = true
 
-	if err := s.xray.Probe(ctx); err != nil {
-		return health, agentHealthUnhealthy("xray", err)
+	if err := s.core.Probe(ctx); err != nil {
+		return health, agentHealthUnhealthy("core", err)
 	}
-	health.XrayHealthy = true
+	health.CoreHealthy = true
 	return health, nil
 }
 

@@ -12,12 +12,12 @@ import (
 	statecore "github.com/wcyws/xui/internal/node/state/core"
 )
 
-type recordingXrayProbe struct {
+type recordingCoreProbe struct {
 	calls int
 	err   error
 }
 
-func (p *recordingXrayProbe) Probe(context.Context) error {
+func (p *recordingCoreProbe) Probe(context.Context) error {
 	p.calls++
 	return p.err
 }
@@ -34,8 +34,8 @@ func openHealthDB(t *testing.T) *sql.DB {
 
 func TestHealthServiceAgentHealthReturnsStableHealthyOutput(t *testing.T) {
 	db := openHealthDB(t)
-	probe := &recordingXrayProbe{}
-	service := NewHealthService(db, time.Now().Add(-2*time.Second), probe)
+	probe := &recordingCoreProbe{}
+	service := NewHealthService(db, time.Now().Add(-2*time.Second), CoreTypeXray, probe)
 
 	got, err := service.AgentHealth(context.Background())
 	if err != nil {
@@ -47,11 +47,11 @@ func TestHealthServiceAgentHealthReturnsStableHealthyOutput(t *testing.T) {
 	if got.GoroutineCount <= 0 {
 		t.Errorf("GoroutineCount = %d, want a positive current count", got.GoroutineCount)
 	}
-	if !got.DBHealthy || !got.XrayHealthy {
-		t.Errorf("health = %+v, want both probes healthy", got)
+	if got.CoreType != CoreTypeXray || !got.DBHealthy || !got.CoreHealthy {
+		t.Errorf("health = %+v, want xray Core and both probes healthy", got)
 	}
 	if probe.calls != 1 {
-		t.Errorf("Xray probe calls = %d, want 1", probe.calls)
+		t.Errorf("Core probe calls = %d, want 1", probe.calls)
 	}
 }
 
@@ -64,7 +64,7 @@ func TestHealthServiceAgentHealthDoesNotWriteOrCloseCallerDB(t *testing.T) {
 		t.Fatalf("seed state: %v", err)
 	}
 
-	service := NewHealthService(db, time.Now(), XrayHealthProbeFunc(func(context.Context) error { return nil }))
+	service := NewHealthService(db, time.Now(), CoreTypeXray, CoreHealthProbeFunc(func(context.Context) error { return nil }))
 	if _, err := service.AgentHealth(context.Background()); err != nil {
 		t.Fatalf("AgentHealth() error = %v", err)
 	}
@@ -93,31 +93,31 @@ func TestHealthServiceAgentHealthReturnsDBFailureAndStopsBeforeXray(t *testing.T
 	if cause == nil {
 		t.Fatal("closed database PingContext() error = nil")
 	}
-	probe := &recordingXrayProbe{}
-	service := NewHealthService(db, time.Now(), probe)
+	probe := &recordingCoreProbe{}
+	service := NewHealthService(db, time.Now(), CoreTypeXray, probe)
 
 	got, err := service.AgentHealth(context.Background())
 	assertUnhealthyError(t, err, "db")
 	if !errors.Is(err, cause) {
 		t.Errorf("error = %v, want preserved DB cause %v", err, cause)
 	}
-	if got.DBHealthy || got.XrayHealthy {
+	if got.DBHealthy || got.CoreHealthy {
 		t.Errorf("health = %+v, want both flags false", got)
 	}
 	if probe.calls != 0 {
-		t.Errorf("Xray probe calls = %d, want 0 after DB failure", probe.calls)
+		t.Errorf("Core probe calls = %d, want 0 after DB failure", probe.calls)
 	}
 }
 
-func TestHealthServiceAgentHealthReturnsXrayFailureWithDBHealthy(t *testing.T) {
+func TestHealthServiceAgentHealthReturnsCoreFailureWithDBHealthy(t *testing.T) {
 	db := openHealthDB(t)
-	cause := errors.New("xray is not active")
-	service := NewHealthService(db, time.Now(), XrayHealthProbeFunc(func(context.Context) error { return cause }))
+	cause := errors.New("Core is not healthy")
+	service := NewHealthService(db, time.Now(), CoreTypeXray, CoreHealthProbeFunc(func(context.Context) error { return cause }))
 
 	got, err := service.AgentHealth(context.Background())
-	assertUnhealthyError(t, err, "xray")
-	if !got.DBHealthy || got.XrayHealthy {
-		t.Errorf("health = %+v, want DB healthy and Xray unhealthy", got)
+	assertUnhealthyError(t, err, "core")
+	if !got.DBHealthy || got.CoreHealthy {
+		t.Errorf("health = %+v, want DB healthy and Core unhealthy", got)
 	}
 	if !errors.Is(err, cause) {
 		t.Errorf("error = %v, want preserved cause %v", err, cause)
@@ -126,7 +126,7 @@ func TestHealthServiceAgentHealthReturnsXrayFailureWithDBHealthy(t *testing.T) {
 
 func TestHealthServiceAgentHealthClampsFutureStartTime(t *testing.T) {
 	db := openHealthDB(t)
-	service := NewHealthService(db, time.Now().Add(time.Hour), XrayHealthProbeFunc(func(context.Context) error { return nil }))
+	service := NewHealthService(db, time.Now().Add(time.Hour), CoreTypeXray, CoreHealthProbeFunc(func(context.Context) error { return nil }))
 
 	got, err := service.AgentHealth(context.Background())
 	if err != nil {

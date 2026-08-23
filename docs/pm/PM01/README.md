@@ -93,6 +93,21 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- 当前任务：N01-F02 `LoadAgentConfig()`，唯一 Function Issue #684，产品分支
+  `codex/pm01-n01-f02-load-agent-config`，基线 `3ce06d858bd9230ddcad10d63f9bb38917d86d65`。精确合同、
+  允许路径、provider/consumer、验证和禁止边界见
+  [`workers/n01-f02-load-agent-config.md`](workers/n01-f02-load-agent-config.md)。唯一正式 Worker Session
+  `01a02e88-6bc3-7172-abc9-d739b8490114`（`gpt-5.6-luna / max`）在独立 worktree
+  `/home/capi/.codex/worktrees/506e/xui` 完成实现并 handback；PR #686 以 candidate head
+  `c481127aa21408ef5db056b0a2d0fb232e71cc1a` 等待 PM fixed-head 终验，Worker 保留但当前 idle。
+- N01-F02 冻结合同：required `/etc/xui/agent/config.json` 严格 JSON；根字段仅
+  `traffic_interval/state_db_path/ipc_socket_path/core`，`core` 仅 `type/api_address`。traffic 缺省 `5s`，
+  state/IPC 缺省 `/var/lib/xui/state.db` 与 `/run/xui/agent.sock`；`core.type=xray` 和显式 loopback
+  `host:port` 必填且端口无默认。失败稳定为 `node.agent_config_load_failed` / `NODE_AGENT_CONFIG_FAILED` /
+  `agent.LoadAgentConfig`，成功事件 `NODE_AGENT_CONFIG_LOADED`；不读取 env/CLI/其他文件，不 fallback。
+- 同一交付最小纠正既有共享 health 合同：`AgentHealth` 的 `xray_healthy` 改为
+  `core_type/core_healthy`，N01 使用窄 `CoreHealthProbe`，P0 concrete adapter 仍只检查 `xray.service`；该纠正
+  不另计 Function，不实现 sing-box、Bundle/compiler/runtime 或统一大接口。直接 consumer 仍为未来 N01-F01。
 - 当前任务：N02-F07 `HandleAgentHealth(req)` 已完成。产品实现 commit `df93c5d0cbb7930c2258c82806fa34916e505280`、accepted head `c114b28ba163aead269c6da0c4f415cab7ce1bec` 经 PM01 Standards/Spec 双轴终验为 0/0 findings，并由 PR #678 以 merge commit `ead4967999aabede16ae13c9d16c056aa51f6f79` 合入 `main`；唯一 Function Issue #677 已关闭，tracking #21 保持 OPEN。
 - N02-F07 accepted capability：`internal/node/ipc/common.NewAgentHealthHandler(AgentHealthProvider)` 把已完成的 N01-F04 `HealthService.AgentHealth(ctx)` 适配为现有 `command.Handler`。请求只解码 `command.CommandRequest` JSON、不重复 N02-F04 version validation；provider 恰调用一次；成功或 partial health 均按共享 `command.AgentHealth` DTO 确定性编码，provider error identity 原样透传；malformed JSON 返回 nil response 与 `node.ipc_agent_health_request_invalid` / `CMD_AGENT_HEALTH` / `ipc.HandleAgentHealth`，保留 JSON cause、不调用 provider、不回显 payload。生产 N02 不 import `internal/node/agent`，真实 provider 仅在 boundary test 组装。
 - N02-F07 PM acceptance：fixed-head focused/affected tests、focused race、affected vet、gofmt、`git diff --check`、strict allowlist 与全仓 `go test ./... -count=1` 全部 PASS；修改链路、调用关系、数据流与只读性闭环，无新增 schema/API/DB owner、配置、retry、fallback 或无需求抽象。

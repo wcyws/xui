@@ -31,7 +31,8 @@ func TestNewAgentHealthHandlerReturnsDeterministicJSONAndCallsProviderOnce(t *te
 			UptimeSeconds:  12,
 			GoroutineCount: 34,
 			DBHealthy:      true,
-			XrayHealthy:    false,
+			CoreType:       "xray",
+			CoreHealthy:    false,
 		}, nil
 	})
 
@@ -39,7 +40,7 @@ func TestNewAgentHealthHandlerReturnsDeterministicJSONAndCallsProviderOnce(t *te
 	if err != nil {
 		t.Fatalf("handler error = %v, want nil", err)
 	}
-	if got, want := string(response), `{"uptime_seconds":12,"goroutine_count":34,"db_healthy":true,"xray_healthy":false}`; got != want {
+	if got, want := string(response), `{"uptime_seconds":12,"goroutine_count":34,"db_healthy":true,"core_type":"xray","core_healthy":false}`; got != want {
 		t.Fatalf("handler response = %q, want deterministic JSON %q", got, want)
 	}
 	if calls != 1 {
@@ -48,16 +49,17 @@ func TestNewAgentHealthHandlerReturnsDeterministicJSONAndCallsProviderOnce(t *te
 }
 
 func TestNewAgentHealthHandlerReturnsPartialHealthAndPreservesProviderError(t *testing.T) {
-	wantCause := errors.New("xray probe failed")
+	wantCause := errors.New("Core probe failed")
 	wantErr := derrors.New(agent.CodeAgentHealthUnhealthy, "agent health check failed").
 		WithOp(agent.AgentHealthOperation).
-		WithContext("component", "xray").
+		WithContext("component", "core").
 		WithWrap(wantCause)
 	wantHealth := command.AgentHealth{
 		UptimeSeconds:  7,
 		GoroutineCount: 9,
 		DBHealthy:      true,
-		XrayHealthy:    false,
+		CoreType:       "xray",
+		CoreHealthy:    false,
 	}
 	var calls int
 
@@ -132,7 +134,8 @@ func TestNewAgentHealthHandlerUsesN01F04ProviderAndSharedDTO(t *testing.T) {
 	service := agent.NewHealthService(
 		db,
 		time.Now().Add(-time.Second),
-		agent.XrayHealthProbeFunc(func(context.Context) error { return nil }),
+		agent.CoreTypeXray,
+		agent.CoreHealthProbeFunc(func(context.Context) error { return nil }),
 	)
 	handler := common.NewAgentHealthHandler(service.AgentHealth)
 
@@ -144,8 +147,8 @@ func TestNewAgentHealthHandlerUsesN01F04ProviderAndSharedDTO(t *testing.T) {
 	if err := json.Unmarshal(response, &health); err != nil {
 		t.Fatalf("decode handler response: %v", err)
 	}
-	if !health.DBHealthy || !health.XrayHealthy {
-		t.Fatalf("handler health = %+v, want DB and Xray healthy", health)
+	if health.CoreType != agent.CoreTypeXray || !health.DBHealthy || !health.CoreHealthy {
+		t.Fatalf("handler health = %+v, want xray Core and DB/Core healthy", health)
 	}
 	if health.GoroutineCount <= 0 {
 		t.Fatalf("handler goroutine count = %d, want positive runtime count", health.GoroutineCount)
