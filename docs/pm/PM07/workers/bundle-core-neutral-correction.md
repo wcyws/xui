@@ -5,8 +5,19 @@
 - Tracking Issue：[#7](https://github.com/wcyws/xui/issues/7)
 - Correction Issue：[#689](https://github.com/wcyws/xui/issues/689)
 - Branch：`codex/pm07-bundle-core-neutral`
-- Baseline：`ff1b3a41499fee6140c57abb822965aa15484c3a`
-- Worker Session：启动后由 Worker 写入 exact task/session ID、模型、reasoning、权限、cwd/worktree
+- Baseline：`1cdd356fa81be3f312bf04d0d424e513de789370`
+- Worker Session：`01a02eaf-eabc-7f03-8632-5dc9e063b769`
+
+## 启动验收（2026-08-23 fresh）
+
+- Formal task/session ID：`01a02eaf-eabc-7f03-8632-5dc9e063b769`（由 PM07 回填并经当前环境核对）
+- 实际模型/reasoning：`gpt-5.6-luna / max`
+- 权限/approval：`:danger-full-access`；approval policy `never`
+- Linux 用户/HOME：`capi` / `/home/capi`（UID `1002`）
+- cwd/worktree：`/home/capi/.codex/worktrees/3781/xui`
+- 分支：`codex/pm07-bundle-core-neutral`（已从 detached worktree attach，未在其他 worktree 使用）
+- fresh baseline：`1cdd356fa81be3f312bf04d0d424e513de789370`；任务文件原记的 `ff1b3a41499fee6140c57abb822965aa15484c3a` 为 `origin/main` 当前父提交，不作为本 Worker baseline
+- fresh Git/GitHub：`origin/main=ff1b3a41499fee6140c57abb822965aa15484c3a`；Issue #689 与 tracking #7 均 OPEN；目标分支尚无远端 PR
 
 ## 目标与接口
 

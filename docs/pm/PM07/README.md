@@ -35,13 +35,13 @@
 
 **主要交付：**
 - 实现版本发现、部署计划、Bundle、Push、Revision rollback 和 Controller Slot API。
-- 在 PM08 Bundle Apply 前先落盘最小 `manifest/apply-result` contract，包含 schema/version、目标 Node/Slot、最终 Xray JSON、可选 `TrafficPolicyDocument` 和逐阶段 Apply result。
+- 在 PM08 Bundle Apply 前先落盘最小 `manifest/apply-result` contract，包含 schema/version、目标 Node/Slot、目标 Core metadata、opaque Core JSON、可选 `TrafficPolicyDocument` 和逐阶段 Apply result。
 - 自有路径中的接口、实现、迁移和必要验证说明。
 - 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
 
 ## 开发分段
 
-0. **共享 Bundle contract** — 不新增 Function ID；PM07 落盘，PM08 评审，必须早于 PM08 的 N08 Apply 实现
+0. **共享 Bundle contract** — core-neutral、不新增 Function ID；PM07 落盘，PM08 评审，必须早于 PM08 的 N08 Apply 实现
 1. **Xray 版本与 Slot 计划** — C18-F01, C18-F02, C18-F03, C18-F04, C18-F05, C18-F06, C18-F07, C18-F08
 2. **部署编排与回滚** — C19-F01, C19-F02, C19-F03, C19-F04, C19-F05, C19-F06, C19-F07, C19-F08
 3. **Deployment/Slot REST adapters** — C02-F22, C02-F24, C02-F33, C02-F34, C02-F35, C02-F36
@@ -101,18 +101,18 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：进行中（`BUNDLE-CONTRACT` 已实现，待 PM08 在 PR 中评审可消费性）
-- 当前任务：`BUNDLE-CONTRACT` — Active Worker 已完成，branch `pm07/bundle-contract`，待 PM08 PR 评审后合并
-- Active Worker：`BUNDLE-CONTRACT`（最小共享契约工程任务，不对应独立 Function ID；任务说明 `docs/pm/PM07/workers/bundle-contract.md`）
-- Active branch/PR：`pm07/bundle-contract` → PR 待开（关联 Issue #7 与架构 Issue #3）
+- 状态：进行中（原始 `BUNDLE-CONTRACT` 已实现；`BUNDLE-CORE-NEUTRAL-CORRECTION` 已完成实现与验证，Ready handoff 待 PR 建立）
+- 当前任务：`BUNDLE-CORE-NEUTRAL-CORRECTION` — bounded correction，不对应独立 Function ID
+- Active Worker：`BUNDLE-CORE-NEUTRAL-CORRECTION`（任务说明 `docs/pm/PM07/workers/bundle-core-neutral-correction.md`）
+- Active branch/PR：`codex/pm07-bundle-core-neutral` → PR 待开（`Closes #689`, `Refs #7`）
 - 已完成能力：`internal/contracts/bundle` 最小 v1 contract 落盘
-  - `Bundle`（opaque 容器，同时携带最终 Xray JSON artifact 与独立 `TrafficPolicyDocument`，均为 `json.RawMessage`，Traffic 不回写 Draft）
-  - `Manifest`（`SchemaVersion`=`bundle.xui/v1`、`NodeID`、`Slot` A/B、`SwitchAfterApply`、`Components`）
-  - `ComponentDescriptor`（`Name`/`Kind`/`MediaType`/`Digest`/`JSON`）；well-known kind：`xray-config`、`traffic-policy`
+  - `Bundle`（core-neutral opaque 容器，同时携带目标 Core JSON artifact 与独立 `TrafficPolicyDocument`，均为 `json.RawMessage`，Traffic 不回写 Draft）
+  - `Manifest`（`SchemaVersion`=`bundle.xui/v1`、`CoreType`/`CoreVersion` wire 为 `core_type`/`core_version`、`NodeID`、`Slot` A/B、`SwitchAfterApply`、`Components`）
+  - `ComponentDescriptor`（`Name`/`Kind`/`MediaType`/`Digest`/`JSON`）；well-known kind：`core-config`、`traffic-policy`
   - `ApplyResult`/`StageResult`（逐阶段：validate/extract/apply-policy/stage-slot/switch/record；状态：pending/running/succeeded/failed/skipped）
   - 构造/解析示例与 round-trip 测试；依赖方向：仅 stdlib，不 import 任何 Controller/Node 业务包
-- 阻塞/待协作：等待 PM08 在 PR 中确认字段可满足 Node Apply（`N08-F01..F08`）后合并
-- 建议下一项：合并后暂停；不自行进入 Wave 3 Controller deployment 编排
+- 阻塞/待协作：无实现 blocker；PM08 继续评审该 public seam，合并后再进入后续编排
+- 建议下一项：完成本 correction PR handoff；不自行进入 Wave 3 Controller deployment 编排
 
 ### PM08 交接（Bundle contract 消费说明）
 
@@ -121,10 +121,10 @@ Consumer/Reviewer：PM08（Node Bundle Apply）
 
 消费方式（供 PM08 `N08-F01..F08`）：
 - `bundle.NewBundle(Manifest{...})` + `Bundle.AddComponent(...)` 组装；`json.Marshal(bundle)` 得到稳定 wire shape `{"manifest":{...},"components":[...]}`。
-- Node 侧 `json.Unmarshal` 回 `*bundle.Bundle`，`Bundle.Manifest()` 读目标 Node/Slot/`SwitchAfterApply`，`Bundle.XrayJSON()` 取最终 Xray config，`Bundle.TrafficPolicy()` 取独立 `TrafficPolicyDocument`（opaque，Node 原样应用，不回写 Draft）。
+- Node 侧 `json.Unmarshal` 回 `*bundle.Bundle`，`Bundle.Manifest()` 读 `CoreType`/`CoreVersion`、目标 Node/Slot/`SwitchAfterApply`，`Bundle.CoreConfig()` 取 generic Core config，`Bundle.TrafficPolicy()` 取独立 `TrafficPolicyDocument`（均 opaque，Node 原样应用，不回写 Draft）。
 - `N08-F02 ValidateBundleTarget` 校验 `Manifest.SchemaVersion`/`NodeID`/`Slot`；`N08-F04 ApplyPolicyDocument` 消费 `TrafficPolicy()`；逐阶段结果填入 `bundle.ApplyResult` + `StageResult`（用 `Stage*`/`Status*` 常量）。
 
 兼容性说明：
-- v1 字段集冻结（`SchemaVersionV1`）；新增字段须为 optional，不得改名/删除，否则升 schema 版本。
+- `SchemaVersionV1` 保持 `bundle.xui/v1`；Core metadata 使用明确的 `core_type`/`core_version` wire 字段，P0 样例填 `xray` 与明确版本；sing-box adapter 不在本任务实现。
 - `Digest` 仅描述，不做密码学验证（与 `N08-F01` 一致）；`TrafficPolicyDocument` 内部结构由 PM10 定义，本 contract 不固化。
 - 后续 typed accessor 由 PM07 在 PM08/PM10 评审下增加；PM08 不得直接修改 PM07-owned 文件。
