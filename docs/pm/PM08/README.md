@@ -106,7 +106,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：`N04-F01` 已通过 PR #43、`N08-F02` 已通过 PR #64、`N08-F01` 已通过 PR #73；N04-F05 已通过产品 PR [#693](https://github.com/wcyws/xui/pull/693) 以 merge commit `7bb9f2bbd0ab8fd156384a263a3ced097e4526b0` 合入 `main`。
-- 当前任务：无；N04-F05 Function Issue [#692](https://github.com/wcyws/xui/issues/692) 已关闭，PM tracking [#41](https://github.com/wcyws/xui/issues/41) 保持开放。
+- 当前任务：N04-F03 `StopActive()`；Function Issue [#695](https://github.com/wcyws/xui/issues/695)，产品分支 `pm08/n04-f03-stop-active-695`，唯一正式 Worker 正在启动。PM tracking [#41](https://github.com/wcyws/xui/issues/41) 保持开放。
+- N04-F03 边界：对固定 P0 `xray.service` 执行真实 systemd stop，随后复用既有状态能力返回可观察 `RuntimeStatus`；不修改 Slot metadata，不实现 N07-F04 caller 或相邻 lifecycle 能力。
 - N04-F05 已完成能力：`RuntimeStatusProvider.GetRuntimeStatus(ctx)` 仅读取 P0 `xray.service`；以 `systemctl show` 的 `MainPID`、`ExecMainStartTimestamp`、`ExecMainStatus` 和 active PID 的 `/proc/<PID>/status` `VmRSS` 返回 PID、RSS bytes、started_at、exit status。PID 0 的 inactive/exited 状态正常返回且不读 `/proc/0`；命令、文件和解析失败返回带 module/function/unit/phase 且保留 cause 的错误。
 - N04-F05 验收：reviewed code head `85845af63232905d9f1d54c38b89f383124e9e0b`，Standards 0（hard 0、judgement-call smells 0），Spec 0；PM fresh `go test -race -count=1 ./internal/node/xray`、`go vet ./...`、`go test -count=1 ./...`、gofmt、`git diff --check` 和严格四路径 allowlist 全部通过。
 - N04-F05 生命周期：唯一 Worker Session `01a02ecc-f74e-7652-850a-b637d230b548` 已归档，clean Worker worktree 已回收；远端和本地产品分支 `pm08/n04-f05-runtime-status-692` 已删除。仅本 README 与 Worker current 通过 closeout PR [#694](https://github.com/wcyws/xui/pull/694) 发布最终记录；未启动下一 Function。
