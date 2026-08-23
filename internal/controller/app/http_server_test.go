@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"errors"
 	"io"
@@ -72,6 +73,169 @@ func TestNetHTTPServerBuildRouterLifecycle(t *testing.T) {
 		t.Fatal("Start did not return after context cancellation")
 	}
 	waitForTCPClosed(t, address)
+}
+
+func TestNetHTTPSServerTLSLifecycle(t *testing.T) {
+	certificate, err := tls.X509KeyPair([]byte(startupPreflightTestCertificate), []byte(startupPreflightTestPrivateKey))
+	if err != nil {
+		t.Fatalf("load test certificate: %v", err)
+	}
+
+	address := freeTCPAddress(t)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	startErr := make(chan error, 1)
+	go func() {
+		startErr <- NewNetHTTPSServer(address, certificate).Start(ctx, http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			_, _ = io.WriteString(w, "tls")
+		}))
+	}()
+
+	response := waitForHTTPS(t, "https://"+address)
+	body, err := io.ReadAll(response.Body)
+	if err != nil {
+		response.Body.Close()
+		t.Fatalf("read HTTPS response: %v", err)
+	}
+	if err := response.Body.Close(); err != nil {
+		t.Fatalf("close HTTPS response: %v", err)
+	}
+	if response.StatusCode != http.StatusOK || string(body) != "tls" {
+		t.Fatalf("HTTPS response = status %d body %q, want 200 and %q", response.StatusCode, body, "tls")
+	}
+
+	cancel()
+	select {
+	case err := <-startErr:
+		if err != nil {
+			t.Fatalf("HTTPS Start after context cancellation = %v, want nil", err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("HTTPS Start did not return after context cancellation")
+	}
+	waitForTCPClosed(t, address)
+}
+
+func TestHTTPServerCoordinatorStartsEnabledTransportsOnce(t *testing.T) {
+	testHandler := &coordinatorTestHandler{}
+	for _, test := range []struct {
+		name         string
+		httpEnabled  bool
+		httpsEnabled bool
+	}{
+		{name: "HTTP only", httpEnabled: true},
+		{name: "HTTPS only", httpsEnabled: true},
+		{name: "HTTP and HTTPS", httpEnabled: true, httpsEnabled: true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			var httpServer, httpsServer *coordinatorTestServer
+			if test.httpEnabled {
+				httpServer = newCoordinatorTestServer()
+			}
+			if test.httpsEnabled {
+				httpsServer = newCoordinatorTestServer()
+			}
+
+			coordinator, err := NewHTTPServerCoordinator(httpServer, httpsServer)
+			if err != nil {
+				t.Fatalf("NewHTTPServerCoordinator() error = %v", err)
+			}
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			startErr := make(chan error, 1)
+			go func() {
+				startErr <- coordinator.Start(ctx, testHandler)
+			}()
+
+			if httpServer != nil {
+				waitForCoordinatorCall(t, httpServer)
+				if httpServer.calls != 1 {
+					t.Fatalf("HTTP Start calls = %d, want 1", httpServer.calls)
+				}
+				if httpServer.handler != testHandler {
+					t.Fatal("HTTP transport did not receive the shared handler")
+				}
+			}
+			if httpsServer != nil {
+				waitForCoordinatorCall(t, httpsServer)
+				if httpsServer.calls != 1 {
+					t.Fatalf("HTTPS Start calls = %d, want 1", httpsServer.calls)
+				}
+				if httpsServer.handler != testHandler {
+					t.Fatal("HTTPS transport did not receive the shared handler")
+				}
+			}
+			if httpServer != nil && httpsServer != nil && httpServer.ctx != httpsServer.ctx {
+				t.Fatal("HTTP and HTTPS transports did not receive the same child context")
+			}
+
+			cancel()
+			select {
+			case err := <-startErr:
+				if err != nil {
+					t.Fatalf("coordinator after context cancellation = %v, want nil", err)
+				}
+			case <-time.After(time.Second):
+				t.Fatal("coordinator did not wait for enabled transports to exit")
+			}
+		})
+	}
+}
+
+func TestHTTPServerCoordinatorRequiresTransport(t *testing.T) {
+	if _, err := NewHTTPServerCoordinator(nil, nil); err == nil {
+		t.Fatal("NewHTTPServerCoordinator(nil, nil) = nil error, want validation error")
+	}
+}
+
+func TestHTTPServerCoordinatorParentCancellationWaitsForBoth(t *testing.T) {
+	release := make(chan struct{})
+	httpServer := newCoordinatorTestServer()
+	httpServer.cancelObserved = make(chan struct{})
+	httpServer.release = release
+	httpsServer := newCoordinatorTestServer()
+	httpsServer.cancelObserved = make(chan struct{})
+	httpsServer.release = release
+
+	coordinator, err := NewHTTPServerCoordinator(httpServer, httpsServer)
+	if err != nil {
+		t.Fatalf("NewHTTPServerCoordinator() error = %v", err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	startErr := make(chan error, 1)
+	go func() {
+		startErr <- coordinator.Start(ctx, &coordinatorTestHandler{})
+	}()
+	waitForCoordinatorCall(t, httpServer)
+	waitForCoordinatorCall(t, httpsServer)
+
+	cancel()
+	select {
+	case <-httpServer.cancelObserved:
+	case <-time.After(time.Second):
+		t.Fatal("HTTP transport did not observe parent cancellation")
+	}
+	select {
+	case <-httpsServer.cancelObserved:
+	case <-time.After(time.Second):
+		t.Fatal("HTTPS transport did not observe parent cancellation")
+	}
+	select {
+	case err := <-startErr:
+		t.Fatalf("coordinator returned before both transports were released: %v", err)
+	default:
+	}
+
+	close(release)
+	select {
+	case err := <-startErr:
+		if err != nil {
+			t.Fatalf("coordinator after releasing both transports = %v, want nil", err)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("coordinator did not return after both transports exited")
+	}
 }
 
 func TestNetHTTPServerOccupiedAddressPreservesListenError(t *testing.T) {
@@ -166,6 +330,25 @@ func waitForHTTP(t *testing.T, url string) *http.Response {
 	return nil
 }
 
+func waitForHTTPS(t *testing.T, url string) *http.Response {
+	t.Helper()
+	transport := &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}
+	t.Cleanup(transport.CloseIdleConnections)
+	client := &http.Client{Transport: transport}
+	deadline := time.Now().Add(2 * time.Second)
+	var lastErr error
+	for time.Now().Before(deadline) {
+		response, err := client.Get(url)
+		if err == nil {
+			return response
+		}
+		lastErr = err
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatalf("GET %s did not become reachable: %v", url, lastErr)
+	return nil
+}
+
 func waitForTCPClosed(t *testing.T, address string) {
 	t.Helper()
 	deadline := time.Now().Add(2 * time.Second)
@@ -194,6 +377,51 @@ func dialTCP(t *testing.T, address string) net.Conn {
 	}
 	t.Fatalf("dial %s: %v", address, lastErr)
 	return nil
+}
+
+type coordinatorTestHandler struct{}
+
+func (*coordinatorTestHandler) ServeHTTP(http.ResponseWriter, *http.Request) {}
+
+type coordinatorTestServer struct {
+	calls          int
+	ctx            context.Context
+	handler        http.Handler
+	called         chan struct{}
+	cancelObserved chan struct{}
+	release        <-chan struct{}
+	err            error
+}
+
+func newCoordinatorTestServer() *coordinatorTestServer {
+	return &coordinatorTestServer{called: make(chan struct{})}
+}
+
+func (s *coordinatorTestServer) Start(ctx context.Context, handler http.Handler) error {
+	s.calls++
+	s.ctx = ctx
+	s.handler = handler
+	close(s.called)
+	if s.err != nil {
+		return s.err
+	}
+	<-ctx.Done()
+	if s.cancelObserved != nil {
+		close(s.cancelObserved)
+	}
+	if s.release != nil {
+		<-s.release
+	}
+	return nil
+}
+
+func waitForCoordinatorCall(t *testing.T, server *coordinatorTestServer) {
+	t.Helper()
+	select {
+	case <-server.called:
+	case <-time.After(time.Second):
+		t.Fatal("coordinator did not call transport Start")
+	}
 }
 
 func readBody(t *testing.T, response *http.Response) string {

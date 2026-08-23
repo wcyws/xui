@@ -56,3 +56,47 @@ embed/build, web/catalog/core/user/routes/archive, DB/migrations, polling provid
 Maintain this task current with exact diff, call/data flow, verification, limits, and next handoff; consolidate stale
 interim text, apply archive relevance rules, and only propose exact cross-path index edits. Commit/push one branch, open
 one non-draft PR that Closes #650 and Refs #17, do not merge, and report exact head/paths/evidence/technical debt.
+
+## Worker current — 2026-08-23 implementation
+
+### Exact diff
+
+- `internal/controller/app/http_server.go`: reused the existing concrete net/http lifecycle through one private helper;
+  added `NetHTTPSServer`/`NewNetHTTPSServer(address, tls.Certificate)` with exact-address TLS listener setup, and the
+  fixed `HTTPServerCoordinator`/`NewHTTPServerCoordinator(http, https)` with one or two optional slots.
+- `internal/controller/app/start_controller.go`: extracts the coordinator's `http`/`https` component for `APP_START`
+  while retaining the existing `APP_SHUTDOWN` behavior and default `http` component for direct servers.
+- `internal/controller/app/http_server_test.go`: real TLS serving/cancellation smoke; HTTP-only, HTTPS-only and both
+  coordinator startup-once/shared handler/context proof; at-least-one validation; parent cancellation wait proof.
+- `internal/controller/app/start_controller_test.go`: HTTPS hard-failure proof that preserves the original cause,
+  cancels/waits the HTTP sibling, and reaches `APP_START component=https`.
+- No changes were made to config, key/TLS file preflight, cmd, web/embed/build, DB/migrations, polling provider,
+  catalog, or other PM paths.
+
+### Call and data flow
+
+Existing preflight provides the caller-owned loaded `*tls.Certificate`; the future process caller dereferences it when
+constructing `NewNetHTTPSServer`. `BuildController` receives one coordinator implementing `HTTPServer`. `StartController`
+builds the router once, runs optional polling on its existing child context, and calls the coordinator once. The
+coordinator derives one shared transport child context and starts each enabled concrete server exactly once with the
+same handler and that context. Each server opens its own exact TCP address, serves HTTP or TLS, and on cancellation
+uses the fixed five-second graceful shutdown, force-closes only its own listener/server on timeout, then waits for
+`Serve` to exit. A hard transport error is wrapped with its `http` or `https` component, cancels the shared transport
+context, waits for the sibling, and returns through `StartController` with the original cause reachable by unwrapping.
+Parent cancellation follows the same cancel-and-wait path and does not close caller-owned DB, codec, SPA, reader,
+scheduler, certificate, or other resources.
+
+### Verification
+
+- `go test ./internal/controller/app -count=1` — PASS.
+- `go test -race ./internal/controller/app -run '^(TestNetHTTP|TestHTTPServerCoordinator|TestStartController)' -count=1` — PASS.
+- Touched Go files are gofmt-clean; `git diff --check` — PASS.
+- The existing five-second graceful-timeout regression remains covered by `TestNetHTTPServerGracefulShutdownTimeoutReturnsCause`.
+
+### Limits and next handoff
+
+This is intentionally a fixed two-transport composition: no slice/registry/plugin abstraction, lifecycle state machine,
+mutex, retry, reload, readiness, signal handling, or separate shutdown API was added. The coordinator waits on each
+enabled server's existing bounded lifecycle; it does not impose a second lifecycle policy. PM00 next verifies the exact
+allowlist/diff and PR metadata, then owns ordinary acceptance, merge, Issue #650 closure, and branch/worktree cleanup;
+this Worker does not merge the PR.

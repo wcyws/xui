@@ -56,7 +56,7 @@ func StartController(ctx context.Context, controller *Controller) error {
 	}
 
 	cancel()
-	slog.Error(EventAppStart, "component", "http", "cause", serverErr)
+	slog.Error(EventAppStart, "component", serverErrorComponent(serverErr), "cause", serverErr)
 	return startControllerError(serverErr)
 }
 
@@ -74,7 +74,7 @@ func startControllerError(cause error) error {
 		WithContext(
 			"event", EventAppStart,
 			"phase", "http_server",
-			"component", "http",
+			"component", serverErrorComponent(cause),
 		).
 		WithWrap(cause)
 }
@@ -88,4 +88,12 @@ func shutdownControllerError(cause error) error {
 			"component", "http",
 		).
 		WithWrap(cause)
+}
+
+func serverErrorComponent(cause error) string {
+	var componentErr *serverComponentError
+	if errors.As(cause, &componentErr) {
+		return componentErr.component
+	}
+	return "http"
 }
