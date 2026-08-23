@@ -1,0 +1,50 @@
+# PM16 Worker task — retain production Controller artifact (#656)
+
+## Identity and startup
+
+- PM tracking: [#5](https://github.com/wcyws/xui/issues/5)
+- Worker Issue: [#656](https://github.com/wcyws/xui/issues/656)
+- Function ID: none; corrective leaf for the production build seam
+- Branch: `pm16/web-production-artifact-656`
+- Baseline: `fd9cf4b95e78826ef16f8511ddc0e044b2934eea`
+
+Follow `docs/README.md` -> `docs/user/USER_REQUIREMENTS.md` -> `docs/user/USER_DIALOGUE.md` index ->
+`docs/archive/README.md` -> `docs/routes/PM_INDEX.md` -> this task -> `docs/pm/PM16/README.md`. Expand #640/#641,
+#652/#654, #653/#655, live #5/#656, and actual `web/build-production.sh`, PM00 staging/provider, and command code.
+Fresh-check Session/Worker Role, `capi` user/root capability, HOME/CODEX_HOME, isolated worktree, branch/baseline,
+GitHub, and code facts before writing. Conflicts route Worker -> PM16 -> Supervisor.
+
+## Defect and goal
+
+Merged #655 builds into `mktemp -d` and deletes that directory on EXIT, so success leaves no runnable Controller. Make the
+smallest change under `web/**` so a successful command retains exactly one deterministic runnable binary artifact.
+Choose the simplest fixed output under PM16 ownership, keep it ignored/uncommitted, and document it. Do not add a new
+configuration surface.
+
+Preserve this exact chain: fresh npm install/build -> clean PM00 generated staging -> exact `web/dist/**` copy -> staged
+`index.html` gate -> real `cmd/xpanel-controller` build. Missing index must fail before Go invocation and before any
+deterministic output artifact exists, including removal of an artifact left by an earlier successful run.
+
+## Allowed paths and exclusions
+
+- Product: `web/**`
+- Documentation: this task file
+
+PM16 owns README/tracking/acceptance/merge/cleanup. Do not edit PM00 Go paths, generated staging assets, core/user/routes/
+archive/catalog, other PM docs, or source planning. No SPA/API behavior, runtime `web/dist`, mock/fallback, new config,
+retry/framework/coverage/security work, sing-box, or Zcode.
+
+## Minimum proof and delivery
+
+- fresh `npm --prefix web ci` and production Web build;
+- stale staging removed, exact assets copied, staged `index.html` present;
+- missing-index exits non-zero before Go invocation and leaves no deterministic binary, even if one existed before;
+- success leaves exactly one deterministic executable, which is ignored/uncommitted;
+- execute the retained real binary with minimum valid inputs, observe the expected startup/API behavior, and terminate it
+  cleanly;
+- focused Web/PM00 checks, `bash -n`, strict allowed-path diff, and `git diff --check` pass.
+
+Maintain this task with exact changed paths, call/data flow, commands/results, limitations, and handoff. Apply archive
+relevance rules within allowed docs; report cross-ownership index needs precisely. Commit/push this one branch and open
+one non-draft PR that `Closes #656`, `Refs #5`, and links #655/#654; do not merge. PM16 owns review,返修, merge, Issue,
+branch, worktree, Session, tracking, and current closeout.
