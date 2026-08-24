@@ -9,18 +9,16 @@
 
 ## 当前工作锁
 
-2026-08-24 当前 Supervisor 已从 `origin/main@89af487d45c47034a6865223abe048a5ee8b7f4f`
-完成唯一启动链和 fresh Role/Git/GitHub/catalog/代码核验并正式接管。N04-F06、N03-F12 与 N05-F04 的
-bounded leaves 已收口，但 fresh PM10 与跨 PM Reviewer 复核确认，旧“N05-F01 全部直接 provider 已闭合”
-结论不成立：真实代码尚不能持久读取/原子写回 raw baseline 与 boot ID，N04-F10 仍只是需要调用方传入
-PID/starttime 的 formatter，本地 TrafficPolicy reader、稳定 user→client identity seam 与最小 report DTO
-也未闭合。
+2026-08-24 fresh Reviewer 已在独立 worktree 从 `origin/main@a8c4f6a919fcb076e004aa09cd22e38171294ee0`
+核验 Git/GitHub/catalog/代码。Issue #759 / PR #760 已闭环 N03-F12/N05-F04 raw+boot 原子写回，PM08
+N04-F10 production provider 与 N05-F05 三种节点流量计量模式也已完成；当前真实产品代码仍没有 node-local
+TrafficPolicy store/provider、稳定 user→client identity seam 与最小 report DTO，因此不得启动或宣称 N05-F01。
 
-正式 PM10 Session 保持 active，但尚未创建 N05-F01 Issue/branch/Worker。用户已明确每台 VPS/Node 支持
-`MAX(in,out)`、`SUM(in,out)`、仅 outbound 三种模式；中心 UI 必填且默认 `SUM(in,out)`，下发 policy
-必须显式携带该值，节点缺失/非法配置直接失败，不做 Agent runtime fallback。产品 blocker 已解除；现有
-N05-F05 仅支持 sum/outbound，仍需补 MAX，并按已确认的 prerequisite/contract corrections 继续交付。
-未经用户明确要求仍不得读取、恢复或管理 Zcode。
+active catalog 现将 PM10-owned shared `TrafficPolicyDocument`/`NodeUsageMode` 和 singleton current-policy
+lifecycle 收敛为 N03-F23 replace/store 与 N03-F24 `CurrentNodeUsageMode(ctx)` 两个 repository Function。
+N08-F04 必须 decode/validate 后调用 N03-F23；N05-F01 必须首先调用 N03-F24。生产 policy 显式携带有效
+三值；缺失/非法直接失败且不做 Agent runtime fallback。上述两个 Function 仅完成 catalog/contract 分配，
+尚未实现。未经用户明确要求仍不得读取、恢复或管理 Zcode。
 
 本次交接以仓库 current 文档为主载体：职责、状态、阻塞、依赖和下一步必须能从 current 与 fresh 事实
 独立恢复；启动提示只作入口和核验对象路由，不作为唯一事实来源。
@@ -46,10 +44,9 @@ N05-F05 仅支持 sum/outbound，仍需补 MAX，并按已确认的 prerequisite
 4. N01-F02/F04、N02-F02/F03/F04/F06/F07 已闭环；N02-F03 只完成一个 accepted connection 的 unary
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
 5. N01-F01 仍 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。N05-F01
-   继续冻结：需先补 N03-F10 baseline read；把 N03-F12/N05-F04 原子扩展为累加 delta 同时写回 current
-   raw/boot ID；由 PM08 补真实零输入 N04-F10 process identity provider；补 PM10 本地 policy reader；并
-   固化 Client ID→Xray user email 与最小 report DTO。用户已明确逐 Node 三模式、中心 UI 必填且默认 SUM、
-   policy 显式下发、节点缺失/非法值直接失败且不做 runtime fallback；产品 blocker 已解除。
+   的 N03-F10 baseline read、N03-F12/N05-F04 raw+boot 原子写回、PM08 N04-F10 production provider 与
+   N05-F05 三模式计算已完成；仍需实现 N03-F23/N03-F24 node-local policy store/provider，并固化
+   Client ID→Xray user email 与最小 report DTO。产品语义已明确，无用户裁决 blocker。
 
 ## 已完成能力
 
@@ -123,7 +120,7 @@ N05-F05 仅支持 sum/outbound，仍需补 MAX，并按已确认的 prerequisite
   已核验基线为 `598bfd8f4235d27b1768a1d5943fb7dd66494643`。PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
-- 产品进度继续使用保守口径：68/541 Functions（12.57%）、186/1598 points（11.64%）；合同、纠错、文档、
+- 产品进度继续使用保守口径：68/543 Functions（12.52%）、186/1602 points（11.61%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
 - N02-F02 已通过 Issue #661 / PR #663 合入 `main@69334d48e173bb0e08eb25a438fba2296b7af440`；
   PM fixed-head 验收与 merged-main focused test 通过，Worker/产品分支/worktree 和 PM Session 已收口。

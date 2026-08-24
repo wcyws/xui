@@ -20,7 +20,7 @@ owning Role、精确路径和修改要求。默认只读限制的是落盘权限
 - Reference 清单：`docs/catalog/reference_manifest.yaml`
 - 详细函数契约：`docs/source/planning_v2.0/`
 
-不要一次性加载 541 个函数，只查询受影响 PM、模块或 Function ID。
+不要一次性加载 543 个 active Function，只查询受影响 PM、模块或 Function ID。
 `source/planning_v2.0/` 只提供历史产品/函数细节证据，其中旧 Role、PM、路径、合并和并发规则不执行。
 
 ## 适用场景
