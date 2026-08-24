@@ -140,11 +140,14 @@ INSERT INTO traffic_counters (
     xray_boot_id,
     updated_at
 )
-VALUES (?, ?, ?, ?, ? + ?, 0, 0, '', ?)
+VALUES (?, ?, ?, ?, ? + ?, ?, ?, ?, ?)
 ON CONFLICT(scope_type, scope_id) DO UPDATE SET
     uplink_total = traffic_counters.uplink_total + excluded.uplink_total,
     downlink_total = traffic_counters.downlink_total + excluded.downlink_total,
     cycle_usage = traffic_counters.cycle_usage + excluded.uplink_total + excluded.downlink_total,
+    last_raw_uplink = excluded.last_raw_uplink,
+    last_raw_downlink = excluded.last_raw_downlink,
+    xray_boot_id = excluded.xray_boot_id,
     updated_at = excluded.updated_at
 RETURNING
     scope_type,
@@ -158,9 +161,8 @@ RETURNING
     updated_at`
 
 // AddDelta atomically creates or increments the exact scope row and returns
-// the row committed by the same SQLite statement. Raw baselines and the Xray
-// boot identity are initialized only on first creation and are never changed.
-func (r *CounterRepo) AddDelta(scope TrafficScope, delta TrafficDelta) (TrafficCounter, error) {
+// the row committed by the same SQLite statement.
+func (r *CounterRepo) AddDelta(scope TrafficScope, delta TrafficDelta, rawUplink, rawDownlink int64, xrayBootID string) (TrafficCounter, error) {
 	if r == nil {
 		return TrafficCounter{}, counterRepoDeltaFailure(scope, "dependencies", errors.New("counter repository must not be nil"))
 	}
@@ -170,11 +172,11 @@ func (r *CounterRepo) AddDelta(scope TrafficScope, delta TrafficDelta) (TrafficC
 
 	updatedAt := time.Now().UTC().Format(time.RFC3339Nano)
 	var (
-		counter      TrafficCounter
-		scopeType    string
-		scopeID      string
-		xrayBootID   string
-		updatedAtRaw string
+		counter            TrafficCounter
+		scopeType          string
+		scopeID            string
+		returnedXrayBootID string
+		updatedAtRaw       string
 	)
 	err := r.db.QueryRow(
 		addDeltaSQL,
@@ -184,6 +186,9 @@ func (r *CounterRepo) AddDelta(scope TrafficScope, delta TrafficDelta) (TrafficC
 		delta.Downlink,
 		delta.Uplink,
 		delta.Downlink,
+		rawUplink,
+		rawDownlink,
+		xrayBootID,
 		updatedAt,
 	).Scan(
 		&scopeType,
@@ -193,7 +198,7 @@ func (r *CounterRepo) AddDelta(scope TrafficScope, delta TrafficDelta) (TrafficC
 		&counter.CycleUsage,
 		&counter.LastRawUplink,
 		&counter.LastRawDownlink,
-		&xrayBootID,
+		&returnedXrayBootID,
 		&updatedAtRaw,
 	)
 	if err != nil {
@@ -205,7 +210,7 @@ func (r *CounterRepo) AddDelta(scope TrafficScope, delta TrafficDelta) (TrafficC
 		return TrafficCounter{}, counterRepoDeltaFailure(scope, "return", err)
 	}
 	counter.Scope = TrafficScope{Type: scopeType, ID: scopeID}
-	counter.XrayBootID = xrayBootID
+	counter.XrayBootID = returnedXrayBootID
 
 	slog.Debug(
 		EventCounterRepoDelta,

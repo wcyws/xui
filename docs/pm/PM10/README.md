@@ -117,28 +117,26 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`N03-F10 CounterRepo.Get(scope)` Worker implementation、fixed-head review、Ready handoff 与 PM fixed-head acceptance 已完成，产品 PR #758 已创建并进入合并验收；上一项 N05-F05 三模式 correction 已通过
-  Issue #752 / 产品 PR #756 合入 `main@57813c539946bb7922dd91a783c1e65ef4b408fe`
+- 状态：`N03-F10 CounterRepo.Get(scope)` 已通过 Issue #757 / 产品 PR #758 合入
+  `main@e1b9588de93ce26d446d5388b2edc7b2056e164c` 并完成 Worker/branch/worktree 回收；当前串行处理 N03-F12/N05-F04 原子 raw+boot baseline correction
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：N03-F10；Function Issue [#757](https://github.com/wcyws/xui/issues/757)；唯一 branch
-  `pm10/n03-f10-counter-get-757`；唯一产品 PR [#758](https://github.com/wcyws/xui/pull/758)
-- Active Worker：正式 Session `01a032cf-3af3-7313-a39d-9c43700d4c92`，model/reasoning `gpt-5.6-luna/max`，cwd/worktree `/root/.codex/worktrees/4f84/xui`，permissions `filesystem unrestricted; approval never; root-level capability`，startup head `14c3e5a16d9ddcbd1d25b2ec3dd084b50a4709cc`；已完成 fresh 启动验收，保持 active
-- 当前 baseline：`origin/main@57813c539946bb7922dd91a783c1e65ef4b408fe`
+- 当前任务：N03-F12/N05-F04 cohesive correction；Function Issue [#759](https://github.com/wcyws/xui/issues/759)；唯一 branch
+  `pm10/n03-f12-n05-f04-raw-boot-759`；唯一产品 PR [#760](https://github.com/wcyws/xui/pull/760) 已创建并进入合并验收
+- Active Worker：正式 Session `01a032ee-5c17-7943-93f6-24a6f78b703d`，model/reasoning `gpt-5.6-luna/max`，allocated cwd/worktree `/root/.codex/worktrees/dd55/xui`，startup head `e4fe74df49afe96fc91a7b37210810d3777b4d62`；Ready handoff 已完成，保持 active 至 PM 合并回收
+- 当前 baseline：`origin/main@e1b9588de93ce26d446d5388b2edc7b2056e164c`
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
   thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
 - 阻塞/待协作：N05-F01 产品行为 blocker 已解除，但实现前仍需串行完成 N03-F12/N05-F04 原子 raw+boot 写回、
   本地 policy reader、稳定 user→client adapter/report contract；
   PM08 N04-F10 production provider 已通过 Issue #753 / PR #754 完成，PM10 后续消费
   `(*xray.RuntimeStatusProvider).GetXrayBootID(ctx) (string, error)`，无需自行提供 PID/starttime
-- 当前合同：N03-F10 输入 exact `TrafficScope`，返回同一 row 的完整 persisted `TrafficCounter`；not-found
-  使用既有 domain not-found identity 并保留 SQLite cause，其他读取失败保留 cause
-- 实现：Worker 已完成 `internal/node/state/counters/repository.go` 的 exact persisted counter read 与对应最小 SQLite tests；不修改 schema/migration，不接入 N05-F01
-- 验收/验证：focused test/vet、gofmt、diff/path check 已 PASS；Worker fixed-head review 的 reviewed code head 为 `a740c185aafdb48ce0d212f9d06bb2415075eada`，Standards 0 hard/1 judgement-call smell、Spec 0；其后仅有 docs-only handoff commits；PM 已在 final branch head 独立复核并接受
+- 当前合同：一次成功 collection 的 directional delta、新 raw uplink/downlink baseline 与当前 Xray boot ID 必须通过 N05-F04 → N03-F12 在同一 SQLite statement 原子提交，并返回同一 committed row；不得 separate update 或 fallback
+- 实现：existing N03-F12/N05-F04 seam 已在 scope/delta 后追加 explicit raw uplink/downlink 与 boot ID；TrafficScope/TrafficDelta/TrafficCounter 表示保持不变；单条 SQLite insert/upsert/returning 在 insert/update 都提交 delta totals/cycle 与 raw/boot
+- 验收/验证：Worker implementation/review head `7b471acec525f868b16f74d6509ee2f0761f2636`，final handoff head `694e37971fdb80c3bafd88fd35f4f7fd4e63a6ff`；Standards 0 hard/0 smell、Spec 0；PM 独立 focused test/vet、gofmt、diff/path/data-flow 复核 PASS
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
-- 下游交接：未来 N05-F01 以 exact scope 调用 `CounterRepo.Get` 获取 last raw 与 boot identity baseline；
-  当前任务只交付 repository read
+- 下游交接：N03-F10 已提供 persisted baseline read；当前 correction 负责把 N05-F01 计算后的 delta 与新 raw/boot baseline 原子写回
 - 遗留：N05-F01 prerequisites 按上述顺序逐项交付；旧 source ownership 只作历史线索，不覆盖 active catalog
-- 生命周期：N05-F05 Worker 已归档、clean worktree 与产品 branch 已回收；当前唯一产品 branch 为
-  `pm10/n03-f10-counter-get-757`，Worker Session 保持 active 至 PM Ready handoff；未修改共享 `/work/xui`
-- 当前边界：本任务只实现 N03-F10 repository read，不实现或宣称 N05-F01、raw/boot writeback、policy reader、scheduler、
+- 生命周期：N03-F10 Worker 已归档、clean worktree 与产品 branch 已回收；当前唯一产品 branch为
+  `pm10/n03-f12-n05-f04-raw-boot-759`；未修改共享 `/work/xui`
+- 当前边界：本任务只修正 N03-F12/N05-F04 原子 raw+boot writeback，不实现或宣称 N05-F01、policy reader、scheduler、
   quota、enforcement、Controller、Agent wiring 或 shared migration composition；不读取或管理 Zcode
