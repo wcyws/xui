@@ -127,7 +127,7 @@
 - 状态：已完成的 N03-F10 baseline read、N03-F12/N05-F04 raw+boot 原子写回及 N05-F02/F03/F05 leaves 仍是 N05-F01 的直接 prerequisite；当前执行 N03-F23/N03-F24 node-local current-policy deep module。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：Function Issue [#768](https://github.com/wcyws/xui/issues/768)；唯一 branch `pm10/n03-f23-n03-f24-current-policy-768`；产品 PR 待 Worker Ready handoff 与 PM acceptance 后创建。
-- Active Worker：无；先完成并验收本 README/current/history 整理，再创建唯一 `gpt-5.6-luna/max` Worker。
+- Active Worker：正式 Session `01a0333a-5e82-7302-af9f-6152147fb4a5`，model/reasoning `gpt-5.6-luna/max`，allocated cwd/worktree `/root/.codex/worktrees/4d3c/xui`，detached startup head `f43aaf3dee60d7d4c13fd4e6616a92381a249c4c`；使用当前 Linux 用户自己的 HOME/CODEX_HOME/认证，filesystem unrestricted、approval never、具备 root 级能力；保持 active 至 PM 合并回收。
 - 当前 baseline：`origin/main@7998e8fdfcf9e3607c0560792805e7c2f89b2920`。
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
   thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
