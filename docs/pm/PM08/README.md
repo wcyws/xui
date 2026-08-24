@@ -130,7 +130,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   并复用既有 formatter；focused、identity stability/change、package race、package/global vet、gofmt、diff/path
   checks 通过。全仓仅失败于未改动的 N02-F01 root permission-probe；失败包相对 baseline 无 diff，未发现 N04-F10
   regression。唯一产品 PR [#754](https://github.com/wcyws/xui/pull/754) 已创建，当前 OPEN、非 Draft、
-  `MERGEABLE/CLEAN`，head `e3f819a0b522657e18d0ffc82cca40ade2795071`；Issue #753 与 tracking #41 未关闭。
+  `MERGEABLE/CLEAN`，head `5d5f813815a8c1d5de9dd1e891594823f918e6db`；Issue #753 与 tracking #41 未关闭。
   PM10/N05-F01 caller 仍不在本任务范围，待 PM08 review/merge/closeout。
 
 - 最近完成任务：N04-F06 `QueryStats(pattern, reset) -> []RawStat`；Function Issue
