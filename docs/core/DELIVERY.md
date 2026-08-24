@@ -30,7 +30,7 @@ Supervisor（长期、轻量、面向用户）
 
 | Role | 固定模型 | Reasoning | 新 Session 创建者 |
 |---|---|---|---|
-| Supervisor | `gpt-5.6-sol` | `medium` | 用户 |
+| Supervisor | `gpt-5.6-sol` | `medium` | 用户；或当前 Supervisor（正式交接） |
 | Reviewer | `gpt-5.6-sol` | `medium` | Supervisor |
 | PM | `gpt-5.6-sol` | `medium` | Supervisor |
 | Worker | `gpt-5.6-luna` | `max` | 所属 PM |
@@ -39,9 +39,11 @@ Supervisor（长期、轻量、面向用户）
 - 本表与本节只适用于 Codex 正式 Role。仅当用户明确启用 Zcode 时，才读取并执行
   [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)；本文件不复制其协议。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
-- 创建者必须在每个 Reviewer/PM/Worker 启动提示中显式写明：唯一启动链、Role route、权属 current、
+- 创建者必须在每个 Supervisor/Reviewer/PM/Worker 启动提示中显式写明：唯一启动链、Role route、权属 current、
   允许的代码与文档路径、阶段性整理责任、按相关性归档及同步索引责任、需要展开的历史对象和冲突上报链。
-  口头假设“下级会自行知道”不算完成启动交接。
+  新 Supervisor 的提示还必须明确其轻量职责边界、主动监控上下文污染、与 Reviewer/PM 多轮通信后的
+  职责漂移自检，以及以 fresh Role/Git/GitHub/catalog/代码事实接管；口头假设“对方会自行知道”不算
+  完成启动交接。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
 - Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
@@ -53,7 +55,10 @@ Supervisor（长期、轻量、面向用户）
   调整系统设置或修复环境，无需用户批准，不得因普通环境或权限问题停滞。交接只需简短记录对可复现
   开发环境有影响的变更。
 - PM Session 的生命周期由 Supervisor 控制。Supervisor 根据领域连续性、当前任务、上下文质量和持久证据决定 PM 的创建、保留、结束或重建；PM 负责自己唯一 Active Worker 的完整生命周期，Worker 粒度和结束规则不变。
-- Supervisor 自身出现明显上下文过载、历史噪声开始影响当前需求理解时，不得继续调度来“撑完”任务。先暂停新工作，把用户要求、真实 Git/GitHub、活动 Role、阻塞和下一步同步到持久文档，然后主动结束当前 Supervisor，由用户创建新的 Supervisor Session。
+- Supervisor 自身出现明显上下文过载、历史噪声开始影响当前需求理解时，不得继续调度来“撑完”任务。
+  先暂停新工作，把用户要求、真实 Git/GitHub、活动 Role、阻塞和下一步同步到持久文档，再由当前
+  Supervisor 创建新的正式 Supervisor，或提供完整提示词由用户创建。只有确认继任者已完成 fresh 接管后，
+  旧 Supervisor 才能归档自己。
 
 ### Role lifecycle truth
 
