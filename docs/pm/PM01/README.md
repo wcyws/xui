@@ -93,6 +93,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- 当前任务：N02-F03 `HandleCommand(conn)` 已按 Supervisor frozen wire contract 启动。唯一 Function Issue
+  [#707](https://github.com/wcyws/xui/issues/707)，唯一产品分支 `pm01/n02-f03-handle-command`，baseline
+  `0bccb4b3502bf0a32bd320b715ae74114b7b3141`；正式 Worker 待创建。范围只包含单连接单请求 NDJSON
+  decode/version/lookup/panic-safe dispatch/final response/close 以及 PM01-owned command wire DTO；不包含 accept/serve
+  loop、持久连接、多路复用、N02-F05 logs、CLI/startup composition、TCP/HTTP 或其他 PM payload contract。任务合同与
+  验证要求见 [`workers/n02-f03-handle-command.md`](workers/n02-f03-handle-command.md)。
 - 当前任务：N01-F02 `LoadAgentConfig()` 已完成。唯一 Function Issue #684 已关闭；产品 PR #686 的 accepted
   head `819bd84d4e533d88962ea899038d3ab51a5042ea` 经 PM01 Standards/Spec 双轴终验为 0/0 findings，并以 merge
   commit `53370ec3c92ff9c7f2bf1349fa233c26cbf9697e` 合入 `main`。
