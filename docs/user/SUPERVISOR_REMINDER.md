@@ -31,11 +31,14 @@ loopback Xray gRPC `QueryStats(ctx, pattern, reset)`，失败不返回 success-s
 N03-F12 已通过 Issue #742、产品 PR #743、closeout PR #744 完整闭环；产品 merge
 `ff8b7bda2ced85f7678f9170a7c4821665f0e9a2`，closeout/main
 `52c0b5f918300e7bf0edf41e54d0cc06c4ddf0b5`，正式 PM10/Worker、branches 与 Worker worktree 已收口。
-它提供真实 SQLite `CounterRepo.AddDelta(scope, delta)`，N05-F04 的唯一 provider 依赖现已解除。下一项选择
-3-point N05-F04；其完成前不得启动 N05-F01。共享 `/work/xui` 保持 clean
+它提供真实 SQLite `CounterRepo.AddDelta(scope, delta)`。N05-F04 也已通过 Issue #746、产品 PR #747、
+closeout PR #748 完整闭环；产品 merge `b647199092504ec06691835f81097ae32960bbdd`，closeout/main
+`07dff0bab7922f20af331b423e9863db53c4cb7a`，正式 PM10/Worker、branches 与 Worker worktree 已收口。
+N05-F01 的全部直接 provider 依赖现已闭合。用户要求本轮完成后正式交接，当前冻结新 Function 调度且无
+待返回产品 Role；继任 Supervisor fresh 接管后再核验并选择 N05-F01。共享 `/work/xui` 保持 clean
 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh origin/main 且未被修改；精确远端 SHA 和距离
 必须在消费时重新查询。
-Zcode 未启用。保守进度为 67/541 Functions（12.38%）、183/1598 points（11.45%）。
+Zcode 未启用。保守进度为 68/541 Functions（12.57%）、186/1598 points（11.64%）。
 
 - PM10 N05-F02：Issue #716、产品 PR #717、closeout PR #718 已闭环；新增 pure
   `ParseXrayStatName(name)`，识别 user/inbound/outbound uplink/downlink，返回 typed scope/direction/id 与
@@ -57,7 +60,11 @@ Zcode 未启用。保守进度为 67/541 Functions（12.38%）、183/1598 points
   `CounterRepo.AddDelta(scope, delta)`，以单条 SQLite upsert/returning 按复合 scope 原子创建或累加 totals/cycle，
   返回已提交 `TrafficCounter` 并保留 raw baselines/boot ID。accepted head
   `c1876bcfce99303cd4419503ea76ed322691d2d4` 的 Standards/Spec 为 0/0；tracking #715 OPEN，PM/Worker、
-  Worker worktree 与产品/closeout branches 已收口。下一消费者为 N05-F04。
+  Worker worktree 与产品/closeout branches 已收口，已由 N05-F04 消费。
+- PM10 N05-F04：Issue #746、产品 PR #747、closeout PR #748 已闭环；新增 thin
+  `CounterService.ApplyCounterDelta`，直接转发 exact scope/delta 到 N03-F12 并返回 committed counter，
+  保留 provider error identity/cause。accepted head `8f438e8e30062f6a0c5b44d4c6b8778cf8497bbc` 的
+  Standards/Spec 为 0/0；tracking #715 OPEN，PM/Worker、Worker worktree 与产品/closeout branches 已收口。
 
 - PM07 Bundle correction（不计 Function）：Issue #689、产品 PR #690、closeout PR #691 已闭环；Bundle
   manifest 已改为 `CoreType/CoreVersion`（wire `core_type/core_version`），通用 API 为 `KindCoreConfig`、
@@ -86,5 +93,5 @@ N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，�
 scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
 N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现；
 N04-F10、N04-F06、N05-F02、N05-F03、N05-F05 已解除 N05-F01 的 boot identity、stats provider、
-stat-name parser、delta 和 node-usage 依赖；N03-F12 已解除 N05-F04 的 provider 依赖。当前下一项为 N05-F04；
-其完成前不得启动 N05-F01。
+stat-name parser、delta 和 node-usage 依赖；N03-F12 与 N05-F04 已完成，N05-F01 的全部直接 provider 依赖
+现已闭合。因用户要求本轮后正式交接，当前不启动 N05-F01；继任 Supervisor 必须 fresh 核验后再调度。
