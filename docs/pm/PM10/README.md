@@ -106,13 +106,13 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 建议起步
+## 当前执行顺序
 
-1. `N03-F10` — `CounterRepo.Get(scope)`
-2. `N05-F02` — `ParseXrayStatName(name)`
-3. `N05-F03` — `ComputeDelta(lastRaw, currentRaw, bootChanged)`
+1. `N03-F23` / `N03-F24` — shared TrafficPolicy contract、singleton current-policy replace/read provider；
+2. stable user→client identity seam 与最小 report DTO；
+3. 依赖 fresh 闭合后再启动 `N05-F01 CollectTrafficOnce()`。
 
-PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一个简短任务说明。任务完成后更新本文件的状态区。
+每项开始前重新核对 active catalog、真实代码和 GitHub；同一时间只保持一个 Active Worker。
 
 ## 完成定义
 
@@ -124,20 +124,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N03-F10 与 N03-F12/N05-F04 raw+boot 原子 correction 均已合入；当前没有 Active Worker 或产品 branch。N05-F01 继续等待 node-local TrafficPolicy store/provider、稳定 user→client adapter/report contract 等 prerequisite 实现。
+- 状态：已完成的 N03-F10 baseline read、N03-F12/N05-F04 raw+boot 原子写回及 N05-F02/F03/F05 leaves 仍是 N05-F01 的直接 prerequisite；当前执行 N03-F23/N03-F24 node-local current-policy deep module。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 最近产品任务：Issue [#759](https://github.com/wcyws/xui/issues/759) CLOSED；唯一产品 PR [#760](https://github.com/wcyws/xui/pull/760) MERGED 为 `main@a8c4f6a919fcb076e004aa09cd22e38171294ee0`；产品 branch 已由 merge lifecycle 回收。
-- Active Worker：无；#759 的正式 Worker、branch/worktree lifecycle 已由 PM10 收口。
-- 当前 baseline：Reviewer fresh 核验 `origin/main@a8c4f6a919fcb076e004aa09cd22e38171294ee0`；后续 PM 启动前仍须重新查询。
+- 当前任务：Function Issue [#768](https://github.com/wcyws/xui/issues/768)；唯一 branch `pm10/n03-f23-n03-f24-current-policy-768`；产品 PR 待 Worker Ready handoff 与 PM acceptance 后创建。
+- Active Worker：无；先完成并验收本 README/current/history 整理，再创建唯一 `gpt-5.6-luna/max` Worker。
+- 当前 baseline：`origin/main@7998e8fdfcf9e3607c0560792805e7c2f89b2920`。
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
   thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
-- 阻塞/待协作：N05-F01 产品行为 blocker 已解除；N03-F12/N05-F04 原子 raw+boot 写回已完成。实现前仍需交付
-  N03-F23/N03-F24 node-local policy store/provider 与稳定 user→client adapter/report contract；
+- 阻塞/依赖：本任务无产品 blocker；N05-F01 在本任务之后仍等待稳定 user→client adapter/report contract；
   PM08 N04-F10 production provider 已通过 Issue #753 / PR #754 完成，PM10 后续消费
   `(*xray.RuntimeStatusProvider).GetXrayBootID(ctx) (string, error)`，无需自行提供 PID/starttime
 - 当前 TrafficPolicy 合同：`internal/contracts/trafficpolicy` 由 PM10 唯一落盘；`TrafficPolicyDocument` 的 `node_usage_mode` 在生产文档中必填且只能是 `max_in_out`、`sum_in_out`、`outbound_only`。N08-F04 decode/validate 后调用 N03-F23；N05-F01 首先调用 N03-F24；缺失/非法直接失败，无 runtime fallback。
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
-- 下游交接：N03-F10 已提供 persisted baseline read；N03-F12/N05-F04 已把 delta 与新 raw/boot baseline 原子写回。N03-F23/N03-F24 仅完成 active catalog 分配，尚未实现。
-- 遗留：N05-F01 prerequisites 按上述顺序逐项交付；旧 source ownership 只作历史线索，不覆盖 active catalog。
-- 生命周期：当前无 PM10 产品 branch、Worker 或 Worker worktree 待回收；Reviewer 文档 Issue/PR 属于本次跨 PM catalog 集成，不是 PM10 普通产品生命周期。
-- 当前边界：不得把下一任务扩张为 scheduler、quota enforcement 或 Controller/UI；不读取或管理 Zcode。
+- 下游交接：N08-F04 将严格 decode/validate 后调用 N03-F23；N05-F01 将在任何 stats/counter 操作前调用 N03-F24。两者都不在本任务实现。
+- 历史/current 判断：已收口 Worker 文档仍直接定义 N05-F01 即将消费的 provider 行为，暂不迁移 archive；README 已移除旧“建议起步”和已收口 #759 lifecycle 流水，保留能力与依赖事实。
+- 生命周期：#759/#760 Worker、branch/worktree 已收口；当前只有 #768 与唯一产品 branch，尚无 Worker/worktree/PR。
+- 当前边界：只实现 shared trafficpolicy contract、Node-local singleton replace/read 与 migration；不启动 N08-F04、Controller policy、identity/report、N05-F01、scheduler、quota enforcement、Controller/UI；不读取或管理 Zcode。
