@@ -24,12 +24,12 @@
 ## 下一消费点
 
 2026-08-24 继任 Supervisor 已从 `origin/main@e669bb9b86590141dfee851af5af90658237579d`
-重新走唯一启动链并 fresh 核验 Role/Git/GitHub/catalog/代码。当前唯一产品链 N04-F06 已由正式 PM08
-返回明确 blocker：真实 Xray Stats gRPC client 需要新增 grpc/protobuf 依赖并修改共享 `go.mod`/`go.sum`，
-超出 PM08 当前路径授权；手写 transport 属于过度设计，fake/no-op 不可接受。Issue #734、tracking #41、
-唯一 branch 与 blocker head `98f6c21731fc57eae4059a3aaf1462e4ef89b20f` 已保全，Worker/worktree clean、
-idle、可恢复，未创建产品 PR。下一步只创建正式 Reviewer 收敛共享依赖 ownership/Reference，结论后恢复
-同一 PM/Worker 链，不派发新 Function。共享 `/work/xui` 保持 clean
+重新走唯一启动链并 fresh 核验 Role/Git/GitHub/catalog/代码。当前唯一产品链 N04-F06 的共享依赖 blocker
+已由正式 Reviewer 收敛，无需用户产品裁决：PM08 获得本 Function 唯一、临时的 `go.mod`/`go.sum`
+shared-path ownership，长期 catalog ownership 仍归 PM00；只直 pin grpc `v1.82.1`、protobuf `v1.36.11`，
+并原样同步 Xray Reference commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的官方 Stats proto/generated
+client 到 PM08 私有子包。禁止引入 Xray module、手写 transport、fake/no-op 或 retry。恢复同一 Issue #734、
+branch、PM08/Worker 链，不创建替代对象或新 Function。共享 `/work/xui` 保持 clean
 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh origin/main 且未被修改；精确远端 SHA 和距离
 必须在消费时重新查询。
 N05-F04 仍需先完成 N03-F12；N04-F06 与 N05-F04 均完成前不得启动 N05-F01。Zcode 未启用。保守进度仍为
