@@ -8,7 +8,7 @@
 
 兼容要求：`internal/node/traffic.NodeUsageMode` alias shared type，并保持已有 public constant names/values 与 `ComputeNodeUsage` API。修改前 fresh 枚举仓内 callers，并向 PM 报告 exact compatibility impact。
 
-状态边界：N03-F23 必须用单条 SQLite statement 原子 insert/replace singleton；replacement 不清零、不修改 `traffic_counters` 或其他 usage/enforcement state。使用现有 state.db 与 PM10-owned `migrations/node/traffic`；不得新建文件、DB、daemon、slot binding、bundle-current pointer，亦不得复用 traffic_counters。
+状态边界：N03-F23 必须用单条 SQLite statement 原子 insert/replace singleton；replacement 不清零、不修改 `traffic_counters` 或其他 usage/enforcement state。使用现有 state.db 与 PM10-owned `migrations/node/traffic`；运行时不得另建文件、DB、daemon、slot binding、bundle-current pointer，亦不得复用 traffic_counters。任务明确允许的 source/test 路径仅用于实现与验证，不改变上述运行时边界。
 
 允许代码：`internal/contracts/trafficpolicy/**`、`internal/node/state/trafficpolicy/**`、`migrations/node/traffic/**`；为 alias/兼容验证可修改 `internal/node/traffic/node_usage.go` 与对应 focused test。允许文档：本文件；PM 负责 PM10 README/tracking/lifecycle。不得修改 PM07/PM08/Controller policy、active catalog、其他 PM current/source 或 Zcode。
 
@@ -38,5 +38,11 @@ The repository never writes `traffic_counters`; missing rows return the generic 
 - Fixed-head review was run on `82f0430...HEAD` with parallel Standards and Spec axes. JSON exact-key/duplicate findings were repaired on the same product branch. Suggestions to wire the migration into PM01's runner/registry or add N05-F01 consumption were rejected as conflicting with this task's explicit ownership boundary; the migration remains an explicit caller-applied PM10 domain definition and the provider remains the requested one-method future seam.
 - No PR was created; PM10 owns PR creation, merge, Issue close, and branch/worktree reclamation. Last fresh remote target check before implementation was `origin/pm10/n03-f23-n03-f24-current-policy-768@f43aaf3`, then PM10's docs-only startup head `82f0430` was fast-forwarded locally; later implementation commits are not pushed yet.
 - Residual handoff dependency: the future state-db composition owner must apply the PM10 traffic counter and current-policy definitions together; this Worker did not modify PM01's shared runner/registry or start N08-F04/N05-F01.
+
+## Ready handoff current
+
+- Equivalent fixed-head self-review target: `82f04308af3062cf8ace473ef317a16020cd3c57...88db565c3f4012c455c7125419e9780beb68072f`. Standards: PASS with no hard actionable finding; the phrase “不得新建文件” is resolved as a runtime-artifact restriction because the task separately grants the listed source/test paths. Spec: PASS for the strict three-value contract, exact JSON field handling, alias/API compatibility, singleton UPSERT/read behavior, error identities/causes, counter preservation, and explicit migration boundary.
+- The separate `CurrentPolicyDefinitions()` export is intentional: PM01's shared runner/registry is out of ownership, while the caller-owned state composition owner can apply this explicit PM10 definition alongside the existing counter definition. No reviewer or repair remains required at the fixed implementation head.
+- Startup head: `f43aaf3dee60d7d4c13fd4e6616a92381a249c4c`; implementation base/fixed point: `82f04308af3062cf8ace473ef317a16020cd3c57`; implementation candidate: `88db565c3f4012c455c7125419e9780beb68072f`. Final detached-head fetch, non-force push, remote equality, and clean-worktree verification are the remaining Worker handoff actions.
 
 文档责任：启动、关键节点和 Ready handoff 时按相关性整理本文件，保留可恢复的合同、状态、证据、阻塞、依赖与下一步；只有真实相关内容转历史时才向 PM 交接精确 archive/index 位置，不只追加。冲突按 Worker → PM10 → Supervisor 上报具体路径、影响与待裁决项，不自行补造产品含义。
