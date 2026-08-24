@@ -30,4 +30,13 @@ Implemented the PM10-owned shared `NodeUsageMode`/`TrafficPolicyDocument` contra
 
 The repository never writes `traffic_counters`; missing rows return the generic not-found identity, invalid stored modes return the policy-invalid identity, and database failures retain the read/replace operation identity and underlying cause. Focused tests prove strict values, singleton insert/replace, reopen persistence, counter state preservation, invalid/missing failures, repository causes, and alias/API compatibility.
 
+## Verification and review current
+
+- Base/fixed point: `82f04308af3062cf8ace473ef317a16020cd3c57`; implementation commit: `49c0b04feb30f7e2b10dbd18baafaaa378874889`; same-branch strict JSON repairs: `27f146339542b4d0634c0a5630bb5564d1b9a20e` and `4fd7eb856263d71cbb2d6513870effbef8e94e89`.
+- Final focused validation: `go test -count=1 ./internal/contracts/trafficpolicy ./internal/node/state/trafficpolicy ./internal/node/traffic` PASS; matching `go vet` PASS; `gofmt` and `git diff --check` PASS. The broader affected-package validation also passed before the final strict JSON repair.
+- One full-suite run at implementation head `49c0b04` passed every package except the known root `permission_probe` case in `internal/node/ipc/common/listen_unix_socket_test.go`; no task package failed.
+- Fixed-head review was run on `82f0430...HEAD` with parallel Standards and Spec axes. JSON exact-key/duplicate findings were repaired on the same product branch. Suggestions to wire the migration into PM01's runner/registry or add N05-F01 consumption were rejected as conflicting with this task's explicit ownership boundary; the migration remains an explicit caller-applied PM10 domain definition and the provider remains the requested one-method future seam.
+- No PR was created; PM10 owns PR creation, merge, Issue close, and branch/worktree reclamation. Last fresh remote target check before implementation was `origin/pm10/n03-f23-n03-f24-current-policy-768@f43aaf3`, then PM10's docs-only startup head `82f0430` was fast-forwarded locally; later implementation commits are not pushed yet.
+- Residual handoff dependency: the future state-db composition owner must apply the PM10 traffic counter and current-policy definitions together; this Worker did not modify PM01's shared runner/registry or start N08-F04/N05-F01.
+
 文档责任：启动、关键节点和 Ready handoff 时按相关性整理本文件，保留可恢复的合同、状态、证据、阻塞、依赖与下一步；只有真实相关内容转历史时才向 PM 交接精确 archive/index 位置，不只追加。冲突按 Worker → PM10 → Supervisor 上报具体路径、影响与待裁决项，不自行补造产品含义。
