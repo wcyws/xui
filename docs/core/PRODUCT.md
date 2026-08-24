@@ -56,6 +56,7 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 
 ## Node usage 计量模式
 
+- 本节只定义流量用量统计口径，不是余额、账单、价格、套餐或支付等商业计费功能。
 - 计量模式按每台 VPS/Node 独立配置，不是全局默认算法。
 - 必须支持三种模式：`max_in_out` 取 `MAX(inbound, outbound)`；`sum_in_out` 取
   `SUM(inbound, outbound)`；`outbound_only` 只取 outbound。

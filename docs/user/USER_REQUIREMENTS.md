@@ -43,6 +43,9 @@
   尚未返回的已指派 PM 返回后，再 fresh 持久化状态并启动正式 Supervisor 交接；判断依据是 PM 是否向
   Supervisor 返回最终短证据包或明确 blocker，不是某一时刻是否显示 running。没有待返回 PM 时可直接
   完成持久化和交接。
+- Supervisor 会话一旦发生上下文压缩，或用户指出一次需求理解/关键术语漂移，即视为正式交接触发器；
+  不再用“当前还能继续”作主观豁免。立即冻结新 Function 调度，按上一条等待已派 Role 返回、fresh 持久化
+  current 并创建继任 Supervisor。是否交接由 Supervisor 主动判断和执行，不得等待或要求用户提醒。
 - Supervisor 可以启动新的 Supervisor；必须在启动提示中明确职责、防漂移和自检要求，确认对方成功启动
   并完成接管后再归档自己。也可以提供完整可复制提示词并保持任务可见，由用户手动归档。
 - Supervisor 在不需要用户产品决策且无需正式交接时持续推进，不以中间汇报代替执行或自行停止。
@@ -88,6 +91,8 @@
 - 每台 VPS/Node 独立选择 node usage 计量模式，必须支持 `MAX(inbound, outbound)`、
   `SUM(inbound, outbound)` 和仅 `outbound` 三种。中心 UI 必填该配置并默认 `SUM(inbound, outbound)`；
   下发 policy 必须显式携带该值，节点缺失或收到非法值时直接失败，不增加运行时 fallback。
+- 上述模式只表示节点流量用量的统计/计量口径，不是商业计费。XUI 不实现余额、订单、价格、套餐、支付、
+  经销商等商业计费能力；不得因文档、Issue、PR 或 Role 通信中的“计费”措辞扩大产品范围。
 - P0 只实现 Xray。公共配置、健康、Bundle 与编排合同必须 core-neutral，并保留未来接入 sing-box 的
   最小真实 Core Adapter seam；sing-box adapter 未实现前必须明确返回不支持，不得假装可用，也不为未知
   第三 Core 预建复杂框架。

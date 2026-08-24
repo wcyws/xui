@@ -70,6 +70,10 @@
 - [`2026-08-24_USER_DIALOGUE_SUPERVISOR_SELF_HANDOFF_AND_DRIFT.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_SELF_HANDOFF_AND_DRIFT.md)：
   关键词 `启动新的supervisor`、`归档自己`、`污染`、`漂移抑制`、`PM`、`reviewer`；核对 Supervisor
   主动识别上下文问题、通信后职责自检，以及确认新 Supervisor 接管后自行归档或由用户手动归档的要求。
+- [`2026-08-24_USER_DIALOGUE_SUPERVISOR_AUTOMATIC_HANDOFF_AND_TRAFFIC_TERMINOLOGY.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_AUTOMATIC_HANDOFF_AND_TRAFFIC_TERMINOLOGY.md)：
+  关键词 `计费功能`、`流量计算方式`、`Supervisor交接`、`不要我每次提醒`、`文档不起效果`；核对商业计费
+  仍为非目标、三种模式只是节点流量统计/计量口径，以及上下文压缩或用户指出需求/关键术语漂移时必须
+  由 Supervisor 自动冻结并换届，不得等待用户提醒的最新纠正。
 - [`2026-08-24_USER_DIALOGUE_MULTI_USER_ENVIRONMENT_CORRECTION.md`](2026-08-24_USER_DIALOGUE_MULTI_USER_ENVIRONMENT_CORRECTION.md)：
   关键词 `多位linux用户`、`root权限`、`自己用户环境`、`账号锁`；核对多人共同开发时 root 只是权限能力、
   各用户继续使用自己的环境且不得扩大解释为同一账号锁的纠正。

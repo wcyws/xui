@@ -9,6 +9,15 @@
 
 ## 当前工作锁
 
+2026-08-24 当前 Supervisor Session `01a03293-25ca-79e0-9c75-b5c4988f631c` 已因上下文压缩及一次关键术语
+漂移冻结新 Function 调度并启动正式换届。Issue #761 / PR #762 已把 TrafficPolicy provider catalog 集成
+合入 `main@d69c03d5fb62e1b0db2f841a90451ce6bd0fd453`；Reviewer 已归档。当前无 Active Reviewer/Worker；正式
+PM10 Session `01a03296-14e6-7c12-8735-1b27786a2abe` 已返回 catalog ownership blocker 后 idle，未创建
+N03-F23/N03-F24 Issue、产品 branch 或 Worker。继任 Supervisor fresh 接管前不得恢复新 Function 调度。
+
+XUI 明确没有商业计费、余额、订单、价格、套餐或支付功能；三种 mode 仅是节点流量用量的统计/计量口径。
+不得再用“计费功能”描述或扩大这一能力。
+
 2026-08-24 fresh Reviewer 已在独立 worktree 从 `origin/main@a8c4f6a919fcb076e004aa09cd22e38171294ee0`
 核验 Git/GitHub/catalog/代码。Issue #759 / PR #760 已闭环 N03-F12/N05-F04 raw+boot 原子写回，PM08
 N04-F10 production provider 与 N05-F05 三种节点流量计量模式也已完成；当前真实产品代码仍没有 node-local
@@ -68,10 +77,10 @@ N08-F04 必须 decode/validate 后调用 N03-F23；N05-F01 必须首先调用 N0
 - PM10 N05-F03 已提供 pure `ComputeDelta(lastRaw, currentRaw, bootChanged)`：正常递增返回差值；Xray boot
   改变或同 boot 原始 counter 意外回退时返回 `currentRaw`，保留既有历史累计并计入清零后新增流量；用户
   主动 cycle reset 仍是独立流程。该 leaf 尚未接入 N05-F01/N05-F04，不代表完整 traffic collector。
-- PM10 N05-F05 已提供两值 `NodeUsageMode`、`NodeUsageDeltas` 与 pure `ComputeNodeUsage`，只计算
-  inbound+outbound 或 outbound-only 两种本地 policy 用量；用户已明确还必须支持每 Node 的
-  `MAX(inbound, outbound)`，且中心 UI 必填/默认 SUM、节点不得 fallback，因此该 leaf 需要合同纠正。
-  它无 callee、尚未接入 N05-F01，不代表完整 traffic collector。
+- PM10 N05-F05 已通过 Issue #752 / PR #756 合入
+  `57813c539946bb7922dd91a783c1e65ef4b408fe`，提供三值 `NodeUsageMode`、`NodeUsageDeltas` 与 pure
+  `ComputeNodeUsage`，支持 `MAX(inbound, outbound)`、`SUM(inbound, outbound)` 与仅 outbound。它无 callee、
+  尚未接入 N05-F01，不代表完整 traffic collector。
 - PM08 N04-F06 已提供真实 `StatsProvider.QueryStats(ctx, pattern, reset)`：通过 loopback Xray gRPC Stats API
   原样转发 pattern/reset，映射 `[]RawStat{Name, Value}`；失败返回 nil stats 并保留 cause/context，不读取、
   修改或清空 XUI 本地计量。该 provider 尚未接入 N05-F01，不代表完整 traffic collector。
@@ -86,6 +95,14 @@ N08-F04 必须 decode/validate 后调用 N03-F23；N05-F01 必须首先调用 N0
 
 ## 截至 2026-08-24 的最近观察
 
+- N05-F05 三模式 correction 已通过 Issue #752 / PR #756 合入
+  `57813c539946bb7922dd91a783c1e65ef4b408fe`；N03-F10 已通过 Issue #757 / PR #758 合入
+  `e1b9588de93ce26d446d5388b2edc7b2056e164c`；raw/boot 原子写回 correction 已通过 Issue #759 / PR #760
+  合入 `a8c4f6a919fcb076e004aa09cd22e38171294ee0`。对应 Worker、branch 与 worktree 均已回收。
+- TrafficPolicy catalog 集成已通过 Issue #761 / PR #762 合入
+  `d69c03d5fb62e1b0db2f841a90451ce6bd0fd453`：新增 N03-F23/N03-F24 各 2 points，active catalog 为
+  543 Functions / 1602 points / 649 call edges；fixed-head Standards/Spec 均 0 findings。该 PR 只分配合同，
+  两个 Function 均尚未实现。
 - N05-F02 已通过 Issue #716、产品 PR #717 和 closeout PR #718 闭环；产品 merge
   `32231e1b4690da3c9ec67814e84cfb8e49f1c7d1`，closeout/main
   `9c339a4b146277000b3a3b1f6ef6958b1903cc31`。fixed head `760fc77b7e819af9078490f2e9bd13451a535361`
