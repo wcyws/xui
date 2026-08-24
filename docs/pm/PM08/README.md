@@ -105,27 +105,26 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 当前任务：N04-F06 `QueryStats(pattern, reset) -> []RawStat`；Function Issue
-  [#734](https://github.com/wcyws/xui/issues/734)，唯一产品分支
-  `pm08/n04-f06-query-stats-734`，baseline
+- 最近完成任务：N04-F06 `QueryStats(pattern, reset) -> []RawStat`；Function Issue
+  [#734](https://github.com/wcyws/xui/issues/734) 已关闭，唯一产品分支
+  `pm08/n04-f06-query-stats-734` 已回收，baseline
   `origin/main@e669bb9b86590141dfee851af5af90658237579d`（含 PR #733）。Worker current 为
   [`workers/n04-f06-query-stats.md`](workers/n04-f06-query-stats.md)；正式 Worker Session/task
-  `01a03210-1dc0-7171-aba2-f0db5953cc65` 已 active/materialized，模型/reasoning 为
+  `01a03210-1dc0-7171-aba2-f0db5953cc65` 已归档，模型/reasoning 为
   `gpt-5.6-luna` / `max`，当前用户为 `root`，`HOME=/root`、`CODEX_HOME=/root/.codex`，配置与认证文件
   存在但不记录 secret；filesystem unrestricted/full access、approval `never`，assigned
-  cwd/worktree 为 `/root/.codex/worktrees/3208/xui`，branch/upstream 为
-  `pm08/n04-f06-query-stats-734` / `origin/pm08/n04-f06-query-stats-734`，startup head 为
+  cwd/worktree 为 `/root/.codex/worktrees/3208/xui`（现已回收），branch/upstream 为
+  `pm08/n04-f06-query-stats-734` / `origin/pm08/n04-f06-query-stats-734`（现均已删除），startup head 为
   `3664b4420a6ca063c17ffea5c5d845f39a9a8e6e`；随后已将 fresh
   `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa`（PR #738）以 merge 方式同步到本 branch，未 rebase。
 - N04-F06 边界：向显式 loopback Xray gRPC Stats API 转发 `pattern/reset`，返回最小
   `RawStat{Name string, Value int64}` 列表；失败保留真实 cause 与 QueryStats context，不拥有、修改或清空
   XUI 本地计量。直接 consumer 为 PM10/N05-F01；N05-F01 仍另等 N05-F04→N03-F12，本 leaf 不代表完整
   traffic collector、Agent wiring、counter persistence、quota 或 scheduler 已完成。
-- Active Worker：Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65` active；tracking
-  [#41](https://github.com/wcyws/xui/issues/41) 为 RESUMED/OPEN，Function Issue #734 为 OPEN；accepted product
-  head 为 `6386ce2a7619efbff6fad37d87e583d50207a20c`，唯一产品 PR 为
-  [#739](https://github.com/wcyws/xui/pull/739)（base `main`，ready for merge，未合并）；fresh GitHub 未发现重复
-  N04-F06 Function Issue。
+- Active Worker：无；tracking [#41](https://github.com/wcyws/xui/issues/41) 保持 OPEN，Function Issue #734
+  已关闭；accepted product head 为 `6386ce2a7619efbff6fad37d87e583d50207a20c`，唯一产品 PR
+  [#739](https://github.com/wcyws/xui/pull/739) 已以 merge commit
+  `1083beb9786406b8e63a55d0717af282b7a62faf` 合入 `main`；fresh GitHub 未发现重复 N04-F06 Function Issue。
 - N04-F06 startup gate：首次 fresh 检查发现 assigned worktree detached，PM08 在确认无其他 worktree
   占用后将同一 worktree attach 到既有唯一 branch；复验通过，未创建第二 Worker、branch、Issue 或 PR。
 - N04-F06 dependency decision：Reference `XTLS/Xray-core` `v26.7.28` /
@@ -134,7 +133,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `go.sum` 和两份 PM08 current，固定直 pin gRPC `v1.82.1`、protobuf `v1.36.11`，并原样同步官方
   `command.proto`、`command.pb.go`、`command_grpc.pb.go` 到 PM08 私有子包；不引入 Xray module、手写
   transport、retry 或 fake/no-op。accepted product head 为 `6386ce2a7619efbff6fad37d87e583d50207a20c`，Issue #734
-  OPEN、tracking #41 RESUMED/OPEN，产品 PR #739 ready for merge 且未合并，branch/worktree 保持 clean recovery state。
+  已关闭、tracking #41 保持 OPEN，产品 PR #739 已合并。
 - N04-F06 implementation evidence：fixed point 为 `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`，accepted product
   head 为 `6386ce2a7619efbff6fad37d87e583d50207a20c`（实现 `00d4db1`、current evidence `8ad7019`、PR/current
   link `a5e1f20`、reset proof `8ea4f2d`、accepted current `6386ce2`）。
@@ -149,7 +148,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   PM validation 通过 `git diff --check`、exact allowlist、focused `-count=100`、race、command package tests、
   `go vet ./...`、`go mod verify`、gofmt 和 pinned generated-file byte comparison。`go test ./...` 仅有 clean
   `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa` 可复现的既有 N02-F01 root permission-probe failure，
-  未发现 N04-F06 regression。PR #739 ready for merge，未合并。
+  未发现 N04-F06 regression。PR #739 已合并。
+- N04-F06 生命周期：唯一正式 Worker Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65` 已归档；clean
+  Worker worktree `/root/.codex/worktrees/3208/xui` 已回收；远端与本地产品分支
+  `pm08/n04-f06-query-stats-734` 已删除。下游 PM10/N05-F01 可消费 `NewStatsProvider(endpoint)` 与
+  `QueryStats(ctx, pattern, reset)`；N05-F01 仍另等 N05-F04→N03-F12，未宣称完整 traffic collector。
 - 最近完成任务：N04-F10 `GetXrayBootID(pid, starttime)` 已通过唯一产品 PR
   [#712](https://github.com/wcyws/xui/pull/712) 合入 `main`，merge commit
   `ba79692402de28ecf0452212ca772cb0193cf7ab`；Function Issue
