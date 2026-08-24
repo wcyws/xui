@@ -11,7 +11,8 @@
 - Fresh main sync: `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa` (PR #738) was merged into this
   branch with no rebase before this governance update.
 - Product PR: [#739](https://github.com/wcyws/xui/pull/739), base `main`, accepted product head
-  `6386ce2a7619efbff6fad37d87e583d50207a20c`; ready for merge, not merged
+  `6386ce2a7619efbff6fad37d87e583d50207a20c`; merged as
+  `1083beb9786406b8e63a55d0717af282b7a62faf`
 
 ## Goal and contract
 
@@ -69,8 +70,8 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 
 ## Startup status
 
-- Worker Session/task: `01a03210-1dc0-7171-aba2-f0db5953cc65`; `active` and materialized at
-  `/root/.codex/worktrees/3208/xui`.
+- Worker Session/task: `01a03210-1dc0-7171-aba2-f0db5953cc65`; archived after merge. Its clean worktree
+  `/root/.codex/worktrees/3208/xui` was reclaimed.
 - Model/reasoning: `gpt-5.6-luna` / `max`.
 - Linux environment: user `root` (UID 0), `HOME=/root`, `CODEX_HOME=/root/.codex`; the user's
   `config.toml` and `auth.json` are present, with no credential values read or recorded.
@@ -88,8 +89,7 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   ancestry, Issue #734 and tracking #41 OPEN, and no task product PR.
 - Accepted implementation: commits `00d4db1` (product implementation), `8ad7019` (current evidence),
   `a5e1f20` (PR/current link), `8ea4f2d` (both reset forwarding proof), and `6386ce2` (accepted current evidence)
-  implement the real QueryStats gRPC client/service boundary and focused proof; product PR #739 is ready for merge,
-  not merged.
+  implement the real QueryStats gRPC client/service boundary and focused proof; product PR #739 is merged.
 - Document conflict: none.
 - Reference checkout: local ignored checkout at `reference_projects/Xray-core`, exact commit
   `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`); it is not tracked or submitted.
@@ -108,8 +108,8 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   the exact registered Reference proto/generated client files into a PM08-private subpackage under
   `internal/node/xray`. Do not import the Xray module, hand-write HTTP/2/gRPC/protobuf transport, add retry,
   or use fake/no-op behavior.
-- The governance-only blocker is resolved. Issue #734 is OPEN and tracking #41 is RESUMED/OPEN; product PR #739 is
-  open against `main`, and the branch remains the same unique Worker branch.
+- The governance-only blocker is resolved. Issue #734 is CLOSED and tracking #41 remains OPEN; product PR #739 is
+  merged into `main`.
 
 ## Implementation evidence (accepted)
 
@@ -143,6 +143,20 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 - Full-suite boundary: `go test ./...` has only the pre-existing N02-F01 root permission-probe failure; PM reproduced
   the same failure unchanged on clean `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa`. This is not an
   N04-F06 regression.
-- Product PR #739 is the only task PR and is ready for merge, not merged; no Issue/tracking lifecycle was changed.
+- Product PR #739 is the only product PR and was merged as
+  `1083beb9786406b8e63a55d0717af282b7a62faf`; Function Issue #734 closed and tracking #41 remains OPEN.
 - Remaining boundary: PM10/N05-F01 still owns stat-name parsing, delta/counter/collector orchestration and caller
   wiring; this leaf only provides raw Xray stats.
+
+## Lifecycle closeout
+
+- Final PR head after acceptance current sync: `3aff2ffa3c226296740060371dbf38d4ddb1139b`.
+- Product merge: PR #739 -> `main` at `1083beb9786406b8e63a55d0717af282b7a62faf`.
+- Function Issue #734: CLOSED; PM08 tracking #41: OPEN.
+- Worker Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65`: archived.
+- Worker worktree `/root/.codex/worktrees/3208/xui`: clean before removal and reclaimed.
+- Product branch `pm08/n04-f06-query-stats-734`: remote and local refs deleted after merge ancestry verification.
+- Downstream handoff: PM10/N05-F01 may consume `NewStatsProvider(endpoint)` and
+  `QueryStats(ctx, pattern, reset)` for raw Xray name/value records. N05-F01 still separately waits for
+  N05-F04 -> N03-F12; no complete traffic collector is claimed.
+- No next Function was started.
