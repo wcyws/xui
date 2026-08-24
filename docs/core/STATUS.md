@@ -9,15 +9,16 @@
 
 ## 当前工作锁
 
-2026-08-24 新 Supervisor 已按唯一启动链完成 fresh 接管。用户要求：普通 Function 选择、PM 派遣、技术
-执行与生命周期收口不逐项申请；除非需要真实产品裁决或正式 Supervisor 交接，否则持续推进。未经用户
-明确要求仍不得读取、恢复或管理 Zcode。
+2026-08-24 继任 Supervisor 已从 `origin/main@e669bb9b86590141dfee851af5af90658237579d`
+重新完成唯一启动链和 fresh Role/Git/GitHub/catalog/代码核验，恢复正常持续交付。普通 Function 选择、
+PM 派遣、技术执行与生命周期收口不逐项申请；除非需要真实产品裁决或正式 Supervisor 交接，否则持续
+推进。未经用户明确要求仍不得读取、恢复或管理 Zcode。
 
-PM 或一轮 Function 完成本身不触发 Supervisor 交接；无污染时收口后继续 fresh 选择下一项。当前 Supervisor
-已察觉上下文污染可能影响需求理解，因此已冻结新 Function 调度。不催促、不打断或强停已指派 PM/Worker，
-允许 PM 完成当前指派任务，并等待冻结时全部尚未返回的已指派 PM 返回；判断依据不是某一时刻是否
-running。生命周期异常时只可恢复/替换同一任务链，不得新派 Function。PM 返回是指最终短证据包或明确 blocker；阶段汇报不结束
-等待。冻结时尚未返回的 PM 已全部返回；当前只完成 fresh 持久化并启动 Supervisor 交接。
+当前唯一已指派产品链 N04-F06 的共享依赖 blocker 已由正式 Reviewer 收敛，无需用户产品裁决：PM08 获得
+本 Function 唯一、临时的 `go.mod`/`go.sum` shared-path ownership，长期 catalog ownership 仍归 PM00。
+最小方案只 vendoring pinned Xray Reference 的官方 Stats proto/generated client 到 PM08 私有子包，并直 pin
+兼容 Go 1.25 的 grpc/protobuf；禁止引入 Xray module、手写 transport、fake/no-op 或 retry。恢复同一
+Issue #734、branch、PM08/Worker 链，不创建替代对象或新 Function。
 
 本次交接以仓库 current 文档为主载体：职责、状态、阻塞、依赖和下一步必须能从 current 与 fresh 事实
 独立恢复；启动提示只作入口和核验对象路由，不作为唯一事实来源。
@@ -28,9 +29,13 @@ running。生命周期异常时只可恢复/替换同一任务链，不得新派
 
 ## 当前 blocker 与下一步
 
-1. PM10 已返回 N05-F05 最终短证据包并完成全部生命周期收口；正式 PM/Worker 已归档，产品/closeout branch
-   与 Worker worktree 已回收。共享 `/work/xui` clean，`main == origin/main ==
-   06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`。当前 Supervisor 不再启动 Function，只完成正式交接。
+1. 正式 Reviewer 已授权 PM08 在 N04-F06 唯一分支中修改 `internal/node/xray/**`、`go.mod`、`go.sum` 和
+   PM08 current；直 pin `google.golang.org/grpc v1.82.1`、`google.golang.org/protobuf v1.36.11`，并原样
+   同步 Xray commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `command.proto`、
+   `command.pb.go`、`command_grpc.pb.go`。PM08 先让 existing branch 吸收 fresh main，再恢复同一 Worker。
+   shared `/work/xui` 保持 clean
+   `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh `origin/main`；Supervisor 未修改共享
+   checkout，精确远端 SHA 和距离必须在消费时重新查询。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
    P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。Bundle core-neutral
@@ -40,9 +45,9 @@ running。生命周期异常时只可恢复/替换同一任务链，不得新派
 4. N01-F02/F04、N02-F02/F03/F04/F06/F07 已闭环；N02-F03 只完成一个 accepted connection 的 unary
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
 5. N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。
-   N04-F10、N05-F02、N05-F03 已解除 N05-F01 的 boot identity、stat-name parser 和 delta 依赖；N04-F06、
-   N05-F04 仍未完成，N05-F05 已解除 node-usage 依赖，但不得提前启动 N05-F01 orchestrator。下一 Supervisor
-   必须 fresh 核验，再判断 N04-F06 QueryStats 或 N05-F04→N03-F12 provider 链，不从旧状态直接启动。
+   N04-F10、N05-F02、N05-F03、N05-F05 已分别解除 N05-F01 的 boot identity、stat-name parser、delta 和
+   node-usage 依赖；N04-F06 正在交付。N05-F04 仍需先完成 8-point N03-F12 provider；在两条依赖都完成前
+   不得启动 N05-F01 orchestrator。
 
 ## 已完成能力
 
