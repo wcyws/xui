@@ -19,9 +19,9 @@
 
 ## 当前 blocker 与下一步
 
-1. 当前 Supervisor 已完成 fresh 接管并交付 N05-F02；正式 PM10 与 Worker 已归档，主 worktree clean，
-   `main == origin/main == 9c339a4b146277000b3a3b1f6ef6958b1903cc31`，Zcode 未启用。普通 Function
-   在无需用户产品裁决时继续按真实依赖推进。
+1. 用户已要求等待当前 PM 完成后正式交接且不要催促；当前 N05-F03 已自然闭环，Supervisor 已停止新调度。
+   正式 PM10 与 Worker 均已归档，主 worktree clean，`main == origin/main ==
+   6c4161f9e2771a08e38f6f295b9e5eaf52f090ae`，Zcode 未启用。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
    P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。Bundle core-neutral
@@ -31,9 +31,9 @@
 4. N01-F02/F04、N02-F02/F03/F04/F06/F07 已闭环；N02-F03 只完成一个 accepted connection 的 unary
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
 5. N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。
-   N04-F10 与 N05-F02 已解除 N05-F01 的 boot identity 和 stat-name parser 依赖；N04-F06、N05-F03/F04/F05
-   仍未完成，不得提前启动 N05-F01 orchestrator。用户已裁决 N05-F03：同一 Xray boot 内
-   `currentRaw < lastRaw` 时保留历史累计并取 `delta=currentRaw`；下一步由 fresh PM10 按该合同实现并收口。
+   N04-F10、N05-F02、N05-F03 已解除 N05-F01 的 boot identity、stat-name parser 和 delta 依赖；N04-F06、
+   N05-F04/F05 仍未完成，不得提前启动 N05-F01 orchestrator。下一 Supervisor 先 fresh 核验，再判断
+   N05-F05 pure leaf、N04-F06 QueryStats 或 N05-F04→N03-F12 provider 链，不从旧状态直接启动。
 
 ## 已完成能力
 
@@ -52,6 +52,9 @@
 - PM10 N05-F02 已提供 pure `ParseXrayStatName`：识别 Xray user/inbound/outbound 的 uplink/downlink traffic
   名称，返回 typed scope/direction/id 与 recognized bool，保留 identifier 内的 `>>>`；未知或畸形名称只做
   debug-ignore。该 leaf 尚未接入 N05-F01，不代表完整 traffic collector。
+- PM10 N05-F03 已提供 pure `ComputeDelta(lastRaw, currentRaw, bootChanged)`：正常递增返回差值；Xray boot
+  改变或同 boot 原始 counter 意外回退时返回 `currentRaw`，保留既有历史累计并计入清零后新增流量；用户
+  主动 cycle reset 仍是独立流程。该 leaf 尚未接入 N05-F01/N05-F04，不代表完整 traffic collector。
 - 文档已建立唯一入口、Role 路由、current/history 分层、所有 Role 文档责任和按需读取原则。
 
 ## 截至 2026-08-24 的最近观察
@@ -61,11 +64,11 @@
   `9c339a4b146277000b3a3b1f6ef6958b1903cc31`。fixed head `760fc77b7e819af9078490f2e9bd13451a535361`
   的 Standards/Spec 均为 0 findings，merged-main focused test、package vet、gofmt 与 diff check 通过。
   tracking #715 保持 OPEN；正式 PM10/Worker、产品/closeout branches 与 Worker worktree 已收口。
-- N05-F03 fresh 调查已确认：使用 Xray `Stat.Value` 对齐 `int64`，正常递增取 `currentRaw-lastRaw`，
-  `bootChanged=true` 时取 `currentRaw`；但 Xray 支持同一进程 reset counter，因此仅凭 boot identity 无法解释
-  `currentRaw < lastRaw && !bootChanged`。用户现已裁决该场景同样取 `currentRaw`，保留历史累计并计入清零后
-  已产生流量；主动 cycle reset 仍不修改 Xray raw counter/baseline。调查 PM 未创建 Function Issue、branch、
-  PR、Worker 或假接口，Session 已归档；实现由新的正式 PM10 Session 接续。
+- N05-F03 已通过 Issue #722 / PR #723 合入 `main@6c4161f9e2771a08e38f6f295b9e5eaf52f090ae`；稳定
+  implementation commit `58f4d6ab2a178a22259f7dceaf52b49d0ebce3c5`，fixed head
+  `c02bcf5acf3fee987f8f09f82f81d3e6debad867` 的 Standards/Spec 均为 0 findings。merged-main focused test、
+  package vet、gofmt 与 diff check 通过；全仓只复现既有 root permission-probe baseline failure。tracking #715
+  保持 OPEN 且无 blocker；正式 PM10/Worker、唯一产品 branch 与 Worker worktree 已收口，未启动下一 Function。
 - GitHub tracking #7、#21、#41、#715 保持 OPEN；fresh 非 Zcode 产品 PR 为空。实际代码仍没有 `cmd/xnode-agent`；
   N02-F03 已形成单连接 unary dispatch，但尚无 accept/serve loop、startup composition 或用户可达 IPC，
   不得误判为完整 Agent runtime。
@@ -74,7 +77,7 @@
   已核验基线为 `598bfd8f4235d27b1768a1d5943fb7dd66494643`。PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
-- 产品进度继续使用保守口径：63/541 Functions（11.65%）、168/1598 points（10.51%）；合同、纠错、文档、
+- 产品进度继续使用保守口径：64/541 Functions（11.83%）、170/1598 points（10.64%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
 - N02-F02 已通过 Issue #661 / PR #663 合入 `main@69334d48e173bb0e08eb25a438fba2296b7af440`；
   PM fixed-head 验收与 merged-main focused test 通过，Worker/产品分支/worktree 和 PM Session 已收口。
