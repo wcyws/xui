@@ -67,7 +67,8 @@ PM10 README、DELIVERY/GITHUB，以及 catalog 中 N05-F04/N03-F12/N05-F01 精�
 - 环境/Git：当前用户 `root`（uid/gid `0:0`），使用自己的 `HOME=/root`、`CODEX_HOME=/root/.codex`；
   filesystem 为 unrestricted、permission profile 为 `danger-full-access`、approval 为 `never`，具备 root
   级能力。allocated checkout 保持 detached，HEAD 与唯一远端分支
-  `pm10/n05-f04-apply-counter-delta-746` 同为 `b5a958d9`；本地 branch 由 PM worktree 占用，未切换或 reset。
+  `pm10/n05-f04-apply-counter-delta-746` 在实现提交时同为 `b5a958d9`；Worker 整理 current 后的最终 handoff
+  head 为 `233617a4df707c00b67881277678057ed137d96d`。本地 branch 由 PM worktree 占用，未切换或 reset。
 - 实现：在 `internal/node/traffic/counter_service.go` 增加 `CounterService`；
   `NewCounterService` 注入现有 `*counters.CounterRepo`，`ApplyCounterDelta(scope, delta)` 直接调用并返回
   `CounterRepo.AddDelta` 的 committed `counters.TrafficCounter`，不增加 wrapper、日志、重试或输入校验。
