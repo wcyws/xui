@@ -20,9 +20,16 @@
 
 ## 下一消费点
 
-2026-08-24 当前 Supervisor 因上下文已开始影响判断进入正式交接并停止新调度。主 worktree clean，
-`main == origin/main == 9ada45c705da73cd8b9cd4b9b410f9062750d90a`；正式 PM01/PM08 与全部 Worker 已归档，
-Zcode 未启用。保守进度为 62/541 Functions（11.46%）、166/1598 points（10.39%）。
+2026-08-24 当前 Supervisor 已完成 fresh 接管并交付 N05-F02。主 worktree clean，
+`main == origin/main == 9c339a4b146277000b3a3b1f6ef6958b1903cc31`；正式 PM10 与 Worker 已归档，
+Zcode 未启用。保守进度为 63/541 Functions（11.65%）、168/1598 points（10.51%）。
+
+- PM10 N05-F02：Issue #716、产品 PR #717、closeout PR #718 已闭环；新增 pure
+  `ParseXrayStatName(name)`，识别 user/inbound/outbound uplink/downlink，返回 typed scope/direction/id 与
+  recognized bool，保留 identifier 内的 `>>>`，未知或畸形项 debug-ignore。产品 merge
+  `32231e1b4690da3c9ec67814e84cfb8e49f1c7d1`，closeout/main
+  `9c339a4b146277000b3a3b1f6ef6958b1903cc31`；tracking #715 保持 OPEN。该 leaf 尚未接入 N05-F01，
+  不代表完整 traffic collector。
 
 - PM07 Bundle correction（不计 Function）：Issue #689、产品 PR #690、closeout PR #691 已闭环；Bundle
   manifest 已改为 `CoreType/CoreVersion`（wire `core_type/core_version`），通用 API 为 `KindCoreConfig`、
@@ -50,5 +57,6 @@ N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，�
 反推。N01-F01/F03/F05/F06、N02 serve loop/用户可达 IPC、N08-F03 staging、compiler、runtime 编排、
 scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
 N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现；
-N04-F10 仅解除 N05-F01 的 boot identity 依赖。下一 Supervisor 先 fresh 核验 Role/main/tracking/open work、
-调用依赖和代码，再排序剩余 provider；不把 N02-F03 或 N04 leaves 误判为完整 runtime。
+N04-F10 与 N05-F02 已分别解除 N05-F01 的 boot identity 和 stat-name parser 依赖；N04-F06、N05-F03/F04/F05
+仍未完成，不得提前启动 N05-F01。继续 fresh 排序剩余 provider；不把 N02-F03、N04 leaves 或 N05-F02
+误判为完整 runtime/traffic 主链。
