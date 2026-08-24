@@ -55,13 +55,10 @@
   `DELIVERY.md` 的正式 Codex Role 规则为准。
 - 产品合同出现缺口时，先定向检查已登记 Reference；样本不足则抽查同类高关注项目（包括相关节点程序
   与安装脚本），先收敛可复用事实和架构差异，再把确实无依据的产品选择交给用户。
-- 用户只与 Supervisor 对话。多个 Linux 账号可共同开发，各自保留自己的 HOME、Codex HOME、配置、认证
-  和 token。用户启动新 Supervisor 时可选择任一账号及其 Codex 环境；Supervisor 一旦启动，该账号与
-  Codex 环境即锁定本 Supervisor 的整条正式 Role 链。此后新建、恢复、替换或 handoff Reviewer/PM/Worker
-  都必须继续使用 Supervisor 所在账号自己的 Codex 环境，直到用户明确在另一账号环境中启动新的
-  Supervisor。不得因保存项目路径同为 `/work/xui` 而跨账号任选环境。“root 级权限”只表示工作所需的
-  系统权限能力；普通账号通过完全访问、`sudo` 或等效方式提权后仍保留自己的 Codex 环境，不得因此切换
-  到 `/root` 或其他账号身份。具体模型、并发和活动状态以 current Role 路由及 fresh 状态为准。
+- 用户只与 Supervisor 对话。正式 Role 必须是独立、可见、可恢复的 Session，并使用当前 Linux 用户自己
+  的环境、凭据和 token；项目 Role 不绑定 Linux 用户名，“root 级权限”只要求当前用户具备完全访问及
+  所需系统操作能力，不要求有效 UID 或用户名为 `root`。具体模型、并发和活动状态以 current Role 路由
+  及 fresh 状态为准。
 
 ## 产品与交付裁决
 
