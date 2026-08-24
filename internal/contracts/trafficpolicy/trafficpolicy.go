@@ -54,14 +54,10 @@ func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
 		return errors.New("traffic policy document must not be nil")
 	}
 
-	type wireDocument struct {
-		NodeUsageMode *NodeUsageMode `json:"node_usage_mode"`
-	}
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 
-	var wire wireDocument
-	if err := decoder.Decode(&wire); err != nil {
+	var fields map[string]json.RawMessage
+	if err := decoder.Decode(&fields); err != nil {
 		return err
 	}
 	var extra any
@@ -71,11 +67,21 @@ func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
 		}
 		return err
 	}
-	if wire.NodeUsageMode == nil {
+	if len(fields) == 0 {
 		return errors.New("node_usage_mode is required")
 	}
+	for field := range fields {
+		if field != "node_usage_mode" {
+			return fmt.Errorf("unknown traffic policy field %q", field)
+		}
+	}
 
-	document := TrafficPolicyDocument{NodeUsageMode: *wire.NodeUsageMode}
+	var mode NodeUsageMode
+	if err := json.Unmarshal(fields["node_usage_mode"], &mode); err != nil {
+		return err
+	}
+
+	document := TrafficPolicyDocument{NodeUsageMode: mode}
 	if err := document.Validate(); err != nil {
 		return err
 	}
