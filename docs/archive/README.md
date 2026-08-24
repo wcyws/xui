@@ -64,6 +64,9 @@
 - [`2026-08-24_USER_DIALOGUE_SUPERVISOR_CLOSEOUT_AFTER_PM.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_CLOSEOUT_AFTER_PM.md)：
   关键词 `等待当前PM完成后交接`、`不要催促`、`N05-F03`；核对本轮停止新调度、等待当前 PM 自然完成并
   进行 Supervisor 正式交接的最新触发。
+- [`2026-08-24_USER_DIALOGUE_SUPERVISOR_SELF_HANDOFF_AND_DRIFT.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_SELF_HANDOFF_AND_DRIFT.md)：
+  关键词 `启动新的supervisor`、`归档自己`、`污染`、`漂移抑制`、`PM`、`reviewer`；核对 Supervisor
+  主动识别上下文问题、通信后职责自检，以及确认新 Supervisor 接管后自行归档或由用户手动归档的要求。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 
