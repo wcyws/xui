@@ -16,6 +16,14 @@
 - 不得产生负 delta，不得把清零前历史流量重复加入 delta。
 - 用户主动 reset 是独立流程：只清 XUI cycle usage，不清历史 total，不重置 Xray raw counter，也不修改 raw baseline；本任务不实现 reset。
 
+## 当前实现与交接证据
+
+- 状态：Ready handoff；本任务只交付 pure delta provider，不代表完整 traffic 主链。
+- 稳定实现锚点：`58f4d6ab2a178a22259f7dceaf52b49d0ebce3c5`；唯一产品 PR [#723](https://github.com/wcyws/xui/pull/723)。动态 branch head 以 fresh 查询为准。
+- 正式 Worker Session：`01a031d6-5430-7dd1-a589-482763e135d3`，模型/reasoning 为 `gpt-5.6-luna / max`；root 环境，cwd/worktree 为 `/root/.codex/worktrees/f4a3/xui`，唯一 branch 为 `pm10/n05-f03-compute-delta`，baseline 为 `main@38ba9eb74217fc342bce40adcc0007477d367ba2`。
+- 实际修改路径：`internal/node/traffic/delta.go`、`internal/node/traffic/delta_test.go`。
+- 验证：`go test ./internal/node/traffic`、`go vet ./internal/node/traffic`、`gofmt` 与 `git diff --check` 通过；`go test ./...` 仅复现无关的 `internal/node/ipc/common` root permission-probe 基线失败，N05-F03 包通过。
+
 主要代码路径：`internal/node/traffic`。
 
 允许修改的代码路径：`internal/node/traffic`。
