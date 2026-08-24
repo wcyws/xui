@@ -19,19 +19,18 @@
 
 ## 当前 blocker 与下一步
 
-1. 新 Supervisor fresh gate 已完成；root 环境正式 PM01 Session `01a03113-8a73-7541-92f9-1f46fa2a8f33` Active，
-   正在从 `main@a4c1661a43d7bbad19a07e7f8631278b26862943` 收拢 N02-F03 command dispatch/connection
-   最小真实能力。旧 PM/Worker 未恢复，Zcode 未启用。
+1. 新 Supervisor fresh gate 已完成；N02-F03 已闭环，正式 PM01 与 Worker 均已归档。当前 root 环境只有
+   本 Supervisor Active，`main == origin/main == c8acc103eb421a5a4d7abc496fb7ec16b037fdfe`，Zcode 未启用。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
    P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。Bundle core-neutral
    correction 与 N01-F02 均已闭环。
 3. N04-F03/F04/F05/F11 已完成固定 `xray.service` 的 stop/restart/status/log leaves；N04-F02 `StartSlot`
    仍缺真实 CoreSlot/systemd environment/symlink 合同，不得猜测或把单个叶子升级为完整 runtime 编排。
-4. N01-F02/F04、N02-F07 与 N02-F02/F04/F06 command common leaves 已闭环；这些基础叶子不代表
-   N01-F01/F03、scheduler、command framing/serve loop 或用户可达 IPC 完成。
-5. N02 command wire、PM06 transport IR 的字段/side/auth/wire、N08 Bundle staging 映射等仍需 owning
-   contract 或真实 provider/consumer；不得由实现猜测，也不得启动 Zcode。
+4. N01-F02/F04、N02-F02/F03/F04/F06/F07 已闭环；N02-F03 只完成一个 accepted connection 的 unary
+   NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
+5. 下一项必须依据 N01-F01 的真实依赖与现有代码 fresh 收拢；PM06 transport IR 的字段/side/auth/wire、
+   N08 Bundle staging 映射等仍需 owning contract 或真实 provider/consumer，不得由实现猜测，也不得启动 Zcode。
 
 ## 已完成能力
 
@@ -44,26 +43,24 @@
   binary 已在移除外置 `web/dist` 后完成 SPA `200`、Dashboard `503 UNAVAILABLE`、未知路由 `404` 与
   `SIGTERM` 退出 `0` 的真实 smoke。
 - Node 已具备 state DB/meta、初始化写入 `node.id`、Bundle inspect/target validation 等基础叶子；
-  `ListenUnixSocket`、N02-F02 command registry、N02-F04 version validation 与 N02-F06 panic recovery leaves
-  以及 N01-F04 AgentHealth provider、N02-F07 health handler 已完成，但不代表 N01 lifecycle、N02
-  protocol/composition 或用户可达 IPC 完成。
+  `ListenUnixSocket`、command registry/version/panic leaves、N01-F04 AgentHealth provider、N02-F07 handler 与
+  N02-F03 单连接 unary dispatch 已完成，但不代表 N01 lifecycle、accept/serve loop、startup composition 或
+  用户可达 IPC 完成。
 - 文档已建立唯一入口、Role 路由、current/history 分层、所有 Role 文档责任和按需读取原则。
 
 ## 截至 2026-08-24 的最近观察
 
-- fresh Session 列表只有本 Supervisor 与 root 环境新 PM01 Active；PM01 worktree 为
-  `/root/.codex/worktrees/db32/xui`。错误派到 capi 的启动失败 Session
-  `01a0310f-18dd-7732-9436-14b9f77c7a89` 已归档且不继承。主 worktree clean，`main == origin/main ==
-  a4c1661a43d7bbad19a07e7f8631278b26862943`。
-- GitHub tracking #7、#41 保持 OPEN；fresh 非 Zcode 产品 PR 为空。实际代码没有 `cmd/xnode-agent`，
-  `CommandRequest` 目前只有 `schema_version`；现有 N02 listener/registry/version/panic/health leaves 尚未形成
-  dispatch、serve loop、startup composition 或用户可达 IPC，不得误判为完整 Agent runtime。
+- fresh Session 列表只有本 Supervisor Active；正式 PM01 与全部 Worker 已归档。主 worktree clean，
+  `main == origin/main == c8acc103eb421a5a4d7abc496fb7ec16b037fdfe`。
+- GitHub tracking #7、#21、#41 保持 OPEN；fresh 非 Zcode 产品 PR 为空。实际代码仍没有 `cmd/xnode-agent`；
+  N02-F03 已形成单连接 unary dispatch，但尚无 accept/serve loop、startup composition 或用户可达 IPC，
+  不得误判为完整 Agent runtime。
 
 - Core/Agent spec PR #683 已合并为 `3ce06d858bd9230ddcad10d63f9bb38917d86d65`；本轮产品与 PM closeout
   已核验基线为 `598bfd8f4235d27b1768a1d5943fb7dd66494643`。PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
-- 产品进度继续使用保守口径：60/541 Functions（11.09%）、160/1598 points（10.01%）；合同、纠错、文档、
+- 产品进度继续使用保守口径：61/541 Functions（11.28%）、163/1598 points（10.20%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
 - N02-F02 已通过 Issue #661 / PR #663 合入 `main@69334d48e173bb0e08eb25a438fba2296b7af440`；
   PM fixed-head 验收与 merged-main focused test 通过，Worker/产品分支/worktree 和 PM Session 已收口。
@@ -83,9 +80,10 @@
   PR #687 合入当前 main。它实现 required strict Agent JSON、冻结 defaults/required Core API 与稳定错误，
   同时完成 AgentHealth core-neutral 合同纠正；accepted-head 与 merged-main tests/review 全通过，Worker、
   产品/closeout branches、Worker worktree 和 Role Session 已收口。未实现 N01-F01/F03/F05/F06 或用户可达 IPC。
-- 最近合同观察显示 N02-F02 registry leaf 已可独立派发；N02 command wire/version 与其余 handler chain、PM06
-  transport arms、N08 staging/apply 边界仍不足以整体派发。不得把单个基础叶子或历史 Reviewer 结论升级为
-  整条能力完成。
+- N02-F03 已通过 Issue #707 / PR #708 合入 `067bbf8dc79059a9870de8dbf2f314bde80ed6a8`，closeout
+  PR #709 合入当前 main。accepted head `8d2c812e3d5725e74f4ecf35f98fdd334f964c1e` 的 Standards/Spec
+  终验均为 0 findings；focused、race ×10、affected vet 与格式检查通过。全仓仅有 baseline 同样复现的
+  N02-F01 root permission probe 既有失败。PM/Worker、worktree 与产品/closeout branches 均已收口。
 - 最近文档整理已收口入口、索引、返回链、Role 文档 ownership 与启动提醒，交付见 PR #635。具体
   PM/Worker/Function 文件不属于本轮审核范围。上述观察不是 live 状态替代品，开始后续工作前必须 fresh 验证。
 - 2026-08-23 最终交接 checkpoint：N01-F02 accepted head
