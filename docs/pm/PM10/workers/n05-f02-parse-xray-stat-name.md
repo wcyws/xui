@@ -47,7 +47,7 @@
 
 - Session：`01a0318e-ebd1-7e81-8fcf-ced6781e72a6`；startup acceptance 已通过，完成后已归档。
 - 模型：`gpt-5.6-luna` / `max`。
-- 正式账号锁：`root`，`HOME=/root`，`CODEX_HOME=/root/.codex`，filesystem/sandbox 完全访问，approval 不阻塞。
+- 正式启动环境：`root`，`HOME=/root`，`CODEX_HOME=/root/.codex`，filesystem/sandbox 完全访问，approval 不阻塞。
 - cwd/worktree：`/root/.codex/worktrees/e21f/xui`；branch `pm10/n05-f02-parse-xray-stat-name`；完成后 clean worktree 与 local/remote branch 已回收。
 - baseline：`62873375dc8b8fdd88f80b3da3b65ada46b55a08`；implementation commit：`7a642639950fe6c606aeae7ec7199d79dae70597`；PR head 由 GitHub fresh 查询。
 

@@ -67,6 +67,9 @@
 - [`2026-08-24_USER_DIALOGUE_SUPERVISOR_SELF_HANDOFF_AND_DRIFT.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_SELF_HANDOFF_AND_DRIFT.md)：
   关键词 `启动新的supervisor`、`归档自己`、`污染`、`漂移抑制`、`PM`、`reviewer`；核对 Supervisor
   主动识别上下文问题、通信后职责自检，以及确认新 Supervisor 接管后自行归档或由用户手动归档的要求。
+- [`2026-08-24_USER_DIALOGUE_MULTI_USER_ENVIRONMENT_CORRECTION.md`](2026-08-24_USER_DIALOGUE_MULTI_USER_ENVIRONMENT_CORRECTION.md)：
+  关键词 `多位linux用户`、`root权限`、`自己用户环境`、`账号锁`；核对多人共同开发时 root 只是权限能力、
+  各用户继续使用自己的环境且不得扩大解释为同一账号锁的纠正。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 
