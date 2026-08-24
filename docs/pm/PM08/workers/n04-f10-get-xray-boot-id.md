@@ -2,7 +2,7 @@
 
 ## Current
 
-- 状态：Ready handoff；唯一 Function Issue [#711](https://github.com/wcyws/xui/issues/711)，唯一产品分支
+- 状态：PM accepted，等待产品合并；唯一 Function Issue [#711](https://github.com/wcyws/xui/issues/711)，唯一产品分支
   `pm08/n04-f10-get-xray-boot-id-711`，唯一 Draft PR
   [#712](https://github.com/wcyws/xui/pull/712)。
 - Function：N04-F10 `GetXrayBootID(pid, starttime)`。
@@ -33,6 +33,20 @@
   未新增 I/O、hash、随机值、host boot ID、fallback、校验或抽象。
 - 遗留项：N05-F01 consumer wiring 与 active catalog 的真实 caller integration 由 PM10 后续交付；本 PR/Issue/
   tracking 收口由 PM08 负责。Worker 未合并 PR、关闭 Issue、修改 tracking 或回收 branch/worktree。
+
+## PM fixed-head 验收
+
+- accepted candidate head：`56c8ef667183d4be7da894d3afea1d46fcbc1f71`；该 head 含产品实现、Worker
+  handoff 与 PM current/ownership 修正；后续提交只记录本验收证据。
+- 两轴 review：Standards 0 findings；Spec 0 findings。初审发现 PM README 残留“待创建/当前任务无”旧状态，
+  PM 在 accepted candidate head 前完成去重与 lifecycle/consumer ownership 修正；复审通过。
+- PM fresh focused `-count=100`、race、package/global vet、gofmt、diff-check、四路径 allowlist 全部通过。
+- `go test -count=1 ./...` 唯一失败为 N02-F01 已知 root permission probe：
+  `TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 报
+  `ListenUnixSocket(permission probe) error = nil`；同一 focused/full 测试已在 clean baseline
+  `b8069d6026ac3dff0f95aedda7f31be01a47fd30` 精确复现，未绕过。
+- 完成边界：修改链为 PID/starttime → exported deterministic identity → PM10/N05-F01 handoff；当前数据流对
+  provider leaf 闭环，不含真实 caller integration、stats 或 traffic orchestration，不声称完整 runtime/traffic。
 
 ## 目标与冻结接口
 

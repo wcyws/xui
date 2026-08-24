@@ -105,8 +105,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 当前任务：N04-F10 `GetXrayBootID(pid, starttime)` 已由唯一 Worker Ready handoff，正在 PM fixed-head
-  验收；Function Issue
+- 当前任务：N04-F10 `GetXrayBootID(pid, starttime)` 已通过 PM fixed-head 验收，等待产品合并；Function Issue
   [#711](https://github.com/wcyws/xui/issues/711)，唯一产品分支
   `pm08/n04-f10-get-xray-boot-id-711`，唯一 Draft PR
   [#712](https://github.com/wcyws/xui/pull/712)。冻结接口为
@@ -123,6 +122,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `GetXrayBootID(pid int, starttime uint64) string`，以十进制 `pid:starttime` 标识 Xray counter lifecycle。
   当前 leaf 只证明 exported consumer boundary；active catalog 要求的真实 caller integration 由 PM10 在
   N05-F01 接入时完成，不得据此声称 traffic delta 主链已完成。
+- N04-F10 验收：accepted candidate head
+  `56c8ef667183d4be7da894d3afea1d46fcbc1f71`；双轴 review 为 Standards 0 findings、Spec 0 findings。
+  PM fresh `go test ./internal/node/xray -run '^TestGetXrayBootIDIsStableAndChangesWithProcessIdentity$' -count=100`、
+  `go test -race -count=1 ./internal/node/xray`、`go vet ./internal/node/xray`、`go vet ./...`、gofmt、
+  `git diff --check` 和四路径 allowlist 均通过。`go test -count=1 ./...` 仅失败于既有 N02-F01 root
+  permission probe：`TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 的
+  `ListenUnixSocket(permission probe) error = nil`；同一 focused/full 命令已在 clean baseline
+  `b8069d6026ac3dff0f95aedda7f31be01a47fd30` 精确复现，未绕过。
 - N04-F11 历史能力：`ReadRecentLogs(lines)` 已通过唯一产品 PR
   [#702](https://github.com/wcyws/xui/pull/702) 合入 `main`，merge commit
   `424ce04043a992ddfd89f4656e1ea1e5a0ff9a8a`；Function Issue
