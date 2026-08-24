@@ -28,7 +28,8 @@
 `QueryStats(pattern, reset)`；选择依据是它只有 3 points、无上游 Function 依赖，并直接解除 N05-F01 的
 跨 PM stats provider 阻塞。PM08 负责自己的唯一 Worker、产品 PR、领域文档和完整收口；Supervisor 只收
 最终短证据包或明确 blocker，不读取、联系或验收 Worker。共享 `/work/xui` 保持 clean
-`main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，只读核验时落后 origin/main 4 个提交且未被修改。
+`main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh origin/main 且未被修改；精确远端 SHA 和距离
+必须在消费时重新查询。
 N05-F04 仍需先完成 N03-F12；N04-F06 与 N05-F04 均完成前不得启动 N05-F01。Zcode 未启用。保守进度仍为
 65/541 Functions（12.01%）、172/1598 points（10.76%）。
 
