@@ -25,25 +25,7 @@ func TestCommandRegistryHandleCommandDispatchesOneRequestAndCloses(t *testing.T)
 		t.Fatalf("RegisterCommand() error = %v", err)
 	}
 
-	server, client := net.Pipe()
-	done := make(chan error, 1)
-	go func() {
-		done <- registry.HandleCommand(server)
-	}()
-
-	if _, err := client.Write(append(request, '\n')); err != nil {
-		t.Fatalf("client.Write() error = %v", err)
-	}
-	response, err := io.ReadAll(client)
-	if err != nil {
-		t.Fatalf("io.ReadAll() error = %v", err)
-	}
-	if err := client.Close(); err != nil {
-		t.Fatalf("client.Close() error = %v", err)
-	}
-	if err := <-done; err != nil {
-		t.Fatalf("HandleCommand() error = %v", err)
-	}
+	response := executeCommand(t, registry, request)
 
 	if string(gotRequest) != string(request) {
 		t.Fatalf("handler request = %q, want %q", gotRequest, request)
@@ -54,6 +36,47 @@ func TestCommandRegistryHandleCommandDispatchesOneRequestAndCloses(t *testing.T)
 	}
 	if bytes.Count(response, []byte{'\n'}) != 1 || !bytes.HasSuffix(response, []byte{'\n'}) {
 		t.Fatalf("response framing = %q, want exactly one terminating newline", response)
+	}
+}
+
+func TestCommandRegistryHandleCommandDispatchesRealAgentHealthHandler(t *testing.T) {
+	registry := NewCommandRegistry()
+	wantHealth := command.AgentHealth{
+		UptimeSeconds:  42,
+		GoroutineCount: 7,
+		DBHealthy:      true,
+		CoreType:       "xray",
+		CoreHealthy:    true,
+	}
+	providerCalls := 0
+	if err := registry.RegisterCommand("agent.health", NewAgentHealthHandler(func(context.Context) (command.AgentHealth, error) {
+		providerCalls++
+		return wantHealth, nil
+	})); err != nil {
+		t.Fatalf("RegisterCommand() error = %v", err)
+	}
+
+	response := executeCommand(t, registry, []byte(`{"schema_version":"command.xui/v1","request_id":"req-health","command":"agent.health","payload":{}}`))
+	var got command.CommandResponse
+	decodeResponse(t, response, &got)
+	if got.Type != command.ResponseType {
+		t.Fatalf("response type = %q, want %q", got.Type, command.ResponseType)
+	}
+	if got.RequestID != "req-health" {
+		t.Fatalf("request_id = %q, want req-health", got.RequestID)
+	}
+	if !got.OK || got.Error != nil {
+		t.Fatalf("response = %+v, want unary success", got)
+	}
+	var gotHealth command.AgentHealth
+	if err := json.Unmarshal(got.Data, &gotHealth); err != nil {
+		t.Fatalf("json.Unmarshal(data) error = %v; data = %q", err, got.Data)
+	}
+	if gotHealth != wantHealth {
+		t.Fatalf("health = %+v, want %+v", gotHealth, wantHealth)
+	}
+	if providerCalls != 1 {
+		t.Fatalf("provider calls = %d, want 1", providerCalls)
 	}
 }
 
