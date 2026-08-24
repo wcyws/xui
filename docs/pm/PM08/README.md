@@ -105,7 +105,52 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 当前任务：无；N04-F10 `GetXrayBootID(pid, starttime)` 已通过唯一产品 PR
+- 当前任务：N04-F06 `QueryStats(pattern, reset) -> []RawStat`；Function Issue
+  [#734](https://github.com/wcyws/xui/issues/734)，唯一产品分支
+  `pm08/n04-f06-query-stats-734`，baseline
+  `origin/main@e669bb9b86590141dfee851af5af90658237579d`（含 PR #733）。Worker current 为
+  [`workers/n04-f06-query-stats.md`](workers/n04-f06-query-stats.md)；正式 Worker Session/task
+  `01a03210-1dc0-7171-aba2-f0db5953cc65` 已 active/materialized，模型/reasoning 为
+  `gpt-5.6-luna` / `max`，当前用户为 `root`，`HOME=/root`、`CODEX_HOME=/root/.codex`，配置与认证文件
+  存在但不记录 secret；filesystem unrestricted/full access、approval `never`，assigned
+  cwd/worktree 为 `/root/.codex/worktrees/3208/xui`，branch/upstream 为
+  `pm08/n04-f06-query-stats-734` / `origin/pm08/n04-f06-query-stats-734`，startup head 为
+  `3664b4420a6ca063c17ffea5c5d845f39a9a8e6e`；随后已将 fresh
+  `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa`（PR #738）以 merge 方式同步到本 branch，未 rebase。
+- N04-F06 边界：向显式 loopback Xray gRPC Stats API 转发 `pattern/reset`，返回最小
+  `RawStat{Name string, Value int64}` 列表；失败保留真实 cause 与 QueryStats context，不拥有、修改或清空
+  XUI 本地计量。直接 consumer 为 PM10/N05-F01；N05-F01 仍另等 N05-F04→N03-F12，本 leaf 不代表完整
+  traffic collector、Agent wiring、counter persistence、quota 或 scheduler 已完成。
+- Active Worker：Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65` active；tracking
+  [#41](https://github.com/wcyws/xui/issues/41) 为 RESUMED/OPEN，Function Issue #734 为 OPEN；accepted product
+  head 为 `6386ce2a7619efbff6fad37d87e583d50207a20c`，唯一产品 PR 为
+  [#739](https://github.com/wcyws/xui/pull/739)（base `main`，ready for merge，未合并）；fresh GitHub 未发现重复
+  N04-F06 Function Issue。
+- N04-F06 startup gate：首次 fresh 检查发现 assigned worktree detached，PM08 在确认无其他 worktree
+  占用后将同一 worktree attach 到既有唯一 branch；复验通过，未创建第二 Worker、branch、Issue 或 PR。
+- N04-F06 dependency decision：Reference `XTLS/Xray-core` `v26.7.28` /
+  `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 Stats API wire 已核验；详见 Worker current 的 exact
+  files 与结论。Reviewer/Supervisor 已临时授权本 Function 使用 `internal/node/xray/**`、`go.mod`、
+  `go.sum` 和两份 PM08 current，固定直 pin gRPC `v1.82.1`、protobuf `v1.36.11`，并原样同步官方
+  `command.proto`、`command.pb.go`、`command_grpc.pb.go` 到 PM08 私有子包；不引入 Xray module、手写
+  transport、retry 或 fake/no-op。accepted product head 为 `6386ce2a7619efbff6fad37d87e583d50207a20c`，Issue #734
+  OPEN、tracking #41 RESUMED/OPEN，产品 PR #739 ready for merge 且未合并，branch/worktree 保持 clean recovery state。
+- N04-F06 implementation evidence：fixed point 为 `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`，accepted product
+  head 为 `6386ce2a7619efbff6fad37d87e583d50207a20c`（实现 `00d4db1`、current evidence `8ad7019`、PR/current
+  link `a5e1f20`、reset proof `8ea4f2d`、accepted current `6386ce2`）。
+  `NewStatsProvider(endpoint)` 通过显式 endpoint 建立真实 blocking gRPC client，精确转发
+  `pattern/reset`，把 Reference `Stat{Name,Value}` 映射为 `[]RawStat`；失败返回 nil stats，保留 cause
+  及 `module=xray/function=QueryStats/endpoint/phase` context，不修改本地计量。改动仅为 `go.mod`、
+  `go.sum`、`internal/node/xray/stats.go`、`stats_test.go` 和 `internal/node/xray/stats/command/` 三个
+  Reference wire 文件；direct pins 为 grpc `v1.82.1`、protobuf `v1.36.11`，无 Xray module。focused test、
+  `-count=100`、race、nested package test/vet、gofmt、diff-check 和三文件 byte comparison 均通过；PM10
+  stat parsing/delta/counter/collector/caller wiring 仍为明确边界；success proof 已覆盖 reset true/false。
+- N04-F06 fixed-head acceptance：独立 Standards review `0 hard / 0 smell`，独立 Spec review `PASS / 0 blockers`；
+  PM validation 通过 `git diff --check`、exact allowlist、focused `-count=100`、race、command package tests、
+  `go vet ./...`、`go mod verify`、gofmt 和 pinned generated-file byte comparison。`go test ./...` 仅有 clean
+  `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa` 可复现的既有 N02-F01 root permission-probe failure，
+  未发现 N04-F06 regression。PR #739 ready for merge，未合并。
+- 最近完成任务：N04-F10 `GetXrayBootID(pid, starttime)` 已通过唯一产品 PR
   [#712](https://github.com/wcyws/xui/pull/712) 合入 `main`，merge commit
   `ba79692402de28ecf0452212ca772cb0193cf7ab`；Function Issue
   [#711](https://github.com/wcyws/xui/issues/711) 已关闭，tracking #41 保持 OPEN，未启动下一 Function。
@@ -161,7 +206,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   未创建第二 Issue/branch/PR/Worker。仅在第三次 fresh recheck 通过后才开始实现；首个 push 前 upstream 缺失正常，
   实现/push 后建立 `origin/pm08/n04-f11-read-recent-logs-701`。
 - 状态：N04-F04 `RestartActive()` 已完成并通过产品 PR [#699](https://github.com/wcyws/xui/pull/699) 合入 `main`，merge commit `b7fcf94381192443ef37b6763ed099b76a3c4b16`；Function Issue [#698](https://github.com/wcyws/xui/issues/698) 已关闭。
-- Active Worker：无。N04-F11 唯一正式 Worker 已归档并完成 worktree/产品分支回收。
+- N04-F11 历史 Worker：唯一正式 Worker 已归档并完成 worktree/产品分支回收。
 - N04-F04 启动 gate：首次 fresh 核验发现 Worker worktree detached、目标分支被 PM08 app-owned worktree `/home/capi/.codex/worktrees/a4ca/xui` 占用，Worker 已停止并报告；PM08 随后将该 app-owned worktree 切回 detached `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`，未删除 worktree。修复后 Worker 在同一 Session/worktree checkout 既有唯一分支 `pm08/n04-f04-restart-active-698`，clean tracking `origin`，local/origin/HEAD 均为 `b2807f4e25f307cd548087f9f8f24d389a9d5e1d`。
 - N04-F04 已完成能力：`(*RuntimeStatusProvider).RestartActive(ctx)` exact 执行 `systemctl restart xray.service`，成功后复用 N04-F05 `GetRuntimeStatus(ctx)` 返回可观察状态；restart 失败保留真实 cause 与 module/function/unit/phase，失败后不查询 status；status 失败保留既有 N04-F05 cause/context。未实现 N04-F09/N09-F06 caller 或相邻能力。
 - N04-F04 验收：accepted head `7f8162da9a632150de108c06f527c5b06d397052`；Standards 0 hard findings，1 个低风险 duplicated-code judgement call（按最小修改原则不抽象），Spec 0 findings。PM fresh `go test -count=100 ./internal/node/xray`、`go test -race -count=1 ./internal/node/xray`、`go vet ./internal/node/xray`、`go vet ./...`、`go test -count=1 ./...`、gofmt、fixed-point diff-check 和严格四路径 allowlist 全部通过。
