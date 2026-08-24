@@ -24,10 +24,12 @@
 ## 下一消费点
 
 2026-08-24 继任 Supervisor 已从 `origin/main@e669bb9b86590141dfee851af5af90658237579d`
-重新走唯一启动链并 fresh 核验 Role/Git/GitHub/catalog/代码。当前唯一产品链是正式 PM08 交付 N04-F06
-`QueryStats(pattern, reset)`；选择依据是它只有 3 points、无上游 Function 依赖，并直接解除 N05-F01 的
-跨 PM stats provider 阻塞。PM08 负责自己的唯一 Worker、产品 PR、领域文档和完整收口；Supervisor 只收
-最终短证据包或明确 blocker，不读取、联系或验收 Worker。共享 `/work/xui` 保持 clean
+重新走唯一启动链并 fresh 核验 Role/Git/GitHub/catalog/代码。当前唯一产品链 N04-F06 已由正式 PM08
+返回明确 blocker：真实 Xray Stats gRPC client 需要新增 grpc/protobuf 依赖并修改共享 `go.mod`/`go.sum`，
+超出 PM08 当前路径授权；手写 transport 属于过度设计，fake/no-op 不可接受。Issue #734、tracking #41、
+唯一 branch 与 blocker head `98f6c21731fc57eae4059a3aaf1462e4ef89b20f` 已保全，Worker/worktree clean、
+idle、可恢复，未创建产品 PR。下一步只创建正式 Reviewer 收敛共享依赖 ownership/Reference，结论后恢复
+同一 PM/Worker 链，不派发新 Function。共享 `/work/xui` 保持 clean
 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh origin/main 且未被修改；精确远端 SHA 和距离
 必须在消费时重新查询。
 N05-F04 仍需先完成 N03-F12；N04-F06 与 N05-F04 均完成前不得启动 N05-F01。Zcode 未启用。保守进度仍为
