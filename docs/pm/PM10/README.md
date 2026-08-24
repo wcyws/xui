@@ -117,11 +117,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Ready handoff 待 PM fixed-head review（provider-first；不代表 traffic 主链完成）
+- 状态：N05-F02 已完成并合入 main（provider-first；不代表 traffic 主链完成）
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：`N05-F02 ParseXrayStatName`（Function Issue [#716](https://github.com/wcyws/xui/issues/716)）
-- Active Worker：Session `01a0318e-ebd1-7e81-8fcf-ced6781e72a6`；模型 `gpt-5.6-luna` / `max`；账号 `root`；`HOME=/root`；`CODEX_HOME=/root/.codex`；filesystem/sandbox 完全访问；approval 不阻塞；cwd/worktree `/root/.codex/worktrees/e21f/xui`；branch `pm10/n05-f02-parse-xray-stat-name`；baseline `62873375dc8b8fdd88f80b3da3b65ada46b55a08`；implementation commit `7a642639950fe6c606aeae7ec7199d79dae70597`；PR [#717](https://github.com/wcyws/xui/pull/717)；PR head 由 GitHub fresh 查询
-- 已完成能力：N05-F02 parser 与 focused table-driven tests 已在 Worker 分支实现；Ready handoff 已准备，待 PM fixed-head review、返修决定与合并
+- Active Worker：无；Session `01a0318e-ebd1-7e81-8fcf-ced6781e72a6` 已归档，干净 Worker worktree 与产品分支已回收
+- 已完成能力：N05-F02 parser 已通过 [PR #717](https://github.com/wcyws/xui/pull/717) 合入 `main@32231e1b4690da3c9ec67814e84cfb8e49f1c7d1`；implementation commit `7a642639950fe6c606aeae7ec7199d79dae70597`；三类 scope、两类 direction、id 内分隔符与未知项 debug-ignore 均有 focused 证据
 - 阻塞/待协作：无
+- 验收：fixed-head `760fc77b7e819af9078490f2e9bd13451a535361` 的 Standards/Spec 均 0 findings；merged-main focused test、package vet、gofmt 与 diff check 通过
 - Reference：`XTLS/Xray-core v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；本 slice 仅采用官方 traffic stat 命名语义
 - 当前边界：只实现 pure parser；不实现或宣称 N05-F01 traffic collection、QueryStats、scheduler、quota、counter persistence 或 Agent wiring
