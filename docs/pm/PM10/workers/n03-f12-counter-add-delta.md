@@ -42,4 +42,4 @@ GitHub：PM tracking [#715](https://github.com/wcyws/xui/issues/715)；Function 
 
 上下文规则：从分配 cwd 的 `docs/README.md` 严格走唯一启动链，读取 Worker task/current、目标 code/migration 与 catalog 中 N03-F12/N05-F04 精确行；archive/source 只按本任务已经点名的 contract 片段使用。只在 Codex 实际分配的 cwd/worktree 工作，不得切换或修改共享 `/work/xui`。
 
-生命周期：正式 Worker Session、模型/reasoning、权限和实际 cwd/worktree 由 PM 启动验收后补充。Worker 首轮只做 intake/env/baseline/current 报告并等待 PM 明确允许实现。
+生命周期：正式 Worker Session `01a0324f-47b1-7691-8f5b-10441836fcbc`，`gpt-5.6-luna` / `max`，状态 active；root 用户自己的 `HOME=/root`、`CODEX_HOME=/root/.codex` 与 GitHub 认证，filesystem unrestricted、approval never，具备 root 级权限；allocated worktree `/root/.codex/worktrees/b194/xui`，detached clean `44e8f4f258eb4eb6d0d386130aa4d858488f729c`。baseline `go test -count=1 ./internal/node/state/core ./internal/node/traffic ./migrations/node/core` 与对应 `go vet` 均通过，未发现合同冲突。PM 已验收 materialize/active/env/baseline/current，下一轮可按 PM 指令同步 branch head 后实现。

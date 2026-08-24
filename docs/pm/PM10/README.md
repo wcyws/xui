@@ -117,14 +117,15 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`N03-F12 CounterRepo.AddDelta(scope, delta)` 已进入唯一正式 Worker 启动链；实现尚未开始
+- 状态：`N03-F12 CounterRepo.AddDelta(scope, delta)` 唯一正式 Worker 已通过启动验收，等待同步 current head 后实现
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：`N03-F12`；Function Issue [#742](https://github.com/wcyws/xui/issues/742)，唯一产品 branch `pm10/n03-f12-counter-add-delta-742`，baseline `origin/main@3642e1396ded5ddc0f37744e8d3792f1725df189`
-- Active Worker：materialization pending；正式 Worker Session、模型/reasoning、权限与 allocated cwd/worktree 在 PM 启动验收后记录
+- Active Worker：正式 Session `01a0324f-47b1-7691-8f5b-10441836fcbc`，`gpt-5.6-luna` / `max`，active；root 自有 Codex/GitHub 环境、filesystem unrestricted、approval never；allocated worktree `/root/.codex/worktrees/b194/xui`，detached clean `44e8f4f258eb4eb6d0d386130aa4d858488f729c`
 - 最近稳定实现锚点：N05-F05 commit `e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`；产品 PR [#729](https://github.com/wcyws/xui/pull/729) 已合并
 - 已完成能力：N05-F02 parser、N05-F03 delta provider 与 N05-F05 node usage provider；N05-F05 只按本地 policy 提供的两值 mode 计算 inbound+outbound 或 outbound-only bytes，未读取 policy、未接入 caller
 - 阻塞/待协作：N04-F06 已在 PR #739/#740 完整交付，不再是 blocker；N05-F01 现在只等待同域 N03-F12 → N05-F04，本 slice 仅交付 N03-F12
 - 当前合同：exact `(scope_type, scope_id)` SQLite 唯一行；directional delta 原子累加 lifetime totals 与 cycle usage，返回已提交 `TrafficCounter`；不修改 raw baseline/boot identity
 - 验收计划：fixed-head Standards/Spec 双轴 review；SQLite 临时文件验证原子累加、唯一约束、重开库持久化和返回/持久状态一致；focused test、vet、gofmt、path/diff check
+- 启动验收：Worker 已完成唯一启动链、task/current/catalog/code 与 env/baseline 核对；baseline focused test/vet PASS，尚未实现或修改
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
 - 当前边界：不实现或宣称 N05-F04/N05-F01、scheduler、quota、enforcement、Controller、Agent wiring 或 shared migration composition；不读取或管理 Zcode
