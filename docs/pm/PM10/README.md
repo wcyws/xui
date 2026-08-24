@@ -121,13 +121,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   Issue #752 / 产品 PR #756 合入 `main@57813c539946bb7922dd91a783c1e65ef4b408fe`
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：N03-F10；Function Issue [#757](https://github.com/wcyws/xui/issues/757)；唯一 branch
-  `pm10/n03-f10-counter-get-757`；产品 PR 待 Worker 实现后创建
+  `pm10/n03-f10-counter-get-757`；产品 PR 待 PM fixed-head review/Ready handoff 后按流程创建
 - Active Worker：正式 Session `01a032cf-3af3-7313-a39d-9c43700d4c92`，model/reasoning `gpt-5.6-luna/max`，cwd `/root/.codex/worktrees/4f84/xui`，startup head `14c3e5a16d9ddcbd1d25b2ec3dd084b50a4709cc`；已完成 fresh 启动验收，保持 active
 - 当前 baseline：`origin/main@57813c539946bb7922dd91a783c1e65ef4b408fe`
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
   thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
-- 阻塞/待协作：N05-F01 产品行为 blocker 已解除，但实现前仍需串行完成 N03-F10 baseline
-  read、N03-F12/N05-F04 原子 raw+boot 写回、本地 policy reader、稳定 user→client adapter/report contract；
+- 阻塞/待协作：N05-F01 产品行为 blocker 已解除，但实现前仍需串行完成 N03-F12/N05-F04 原子 raw+boot 写回、
+  本地 policy reader、稳定 user→client adapter/report contract；
   PM08 N04-F10 production provider 已通过 Issue #753 / PR #754 完成，PM10 后续消费
   `(*xray.RuntimeStatusProvider).GetXrayBootID(ctx) (string, error)`，无需自行提供 PID/starttime
 - 当前合同：N03-F10 输入 exact `TrafficScope`，返回同一 row 的完整 persisted `TrafficCounter`；not-found
@@ -139,6 +139,6 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   当前任务只交付 repository read
 - 遗留：N05-F01 prerequisites 按上述顺序逐项交付；旧 source ownership 只作历史线索，不覆盖 active catalog
 - 生命周期：N05-F05 Worker 已归档、clean worktree 与产品 branch 已回收；当前唯一产品 branch 为
-  `pm10/n03-f10-counter-get-757`，Worker 待创建；未修改共享 `/work/xui`
+  `pm10/n03-f10-counter-get-757`，Worker Session 保持 active 至 PM Ready handoff；未修改共享 `/work/xui`
 - 当前边界：本任务只实现 N03-F10 repository read，不实现或宣称 N05-F01、raw/boot writeback、policy reader、scheduler、
   quota、enforcement、Controller、Agent wiring 或 shared migration composition；不读取或管理 Zcode
