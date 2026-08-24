@@ -107,7 +107,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 - 当前任务：N04-F10 `GetXrayBootID(pid, starttime)`；Function Issue
   [#711](https://github.com/wcyws/xui/issues/711)，唯一产品分支
-  `pm08/n04-f10-get-xray-boot-id-711`，Draft PR 待创建。冻结接口为
+  `pm08/n04-f10-get-xray-boot-id-711`，唯一 Draft PR
+  [#712](https://github.com/wcyws/xui/pull/712)。冻结接口为
   `GetXrayBootID(pid int, starttime uint64) string`：以 PID 与 Linux process starttime 形成稳定生命周期
   identity，供 N05-F01 判断 Xray 重启并避免跨生命周期 delta 错算；不在本任务实现 consumer、stats、traffic
   或 runtime orchestration。

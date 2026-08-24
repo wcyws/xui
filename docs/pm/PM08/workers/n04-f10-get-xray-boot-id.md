@@ -3,7 +3,8 @@
 ## Current
 
 - 状态：Active；唯一 Function Issue [#711](https://github.com/wcyws/xui/issues/711)，唯一产品分支
-  `pm08/n04-f10-get-xray-boot-id-711`，产品 PR 待创建。
+  `pm08/n04-f10-get-xray-boot-id-711`，唯一 Draft PR
+  [#712](https://github.com/wcyws/xui/pull/712)。
 - Function：N04-F10 `GetXrayBootID(pid, starttime)`。
 - PM tracking：[PM08 #41](https://github.com/wcyws/xui/issues/41)，保持 OPEN。
 - baseline：`b8069d6026ac3dff0f95aedda7f31be01a47fd30`。
@@ -59,7 +60,7 @@ Worker 必须阶段性整理自己 ownership 内的 current 与证据，保留�
 
 启动时 fresh 核验并回报：正式 Session/task ID、模型 `gpt-5.6-luna` / reasoning `max`、Linux 用户/HOME/
 `CODEX_HOME`、完全访问与 approval、cwd/worktree、branch、baseline/HEAD、upstream、clean status、Issue #711/
-Draft PR/tracking #41、没有第二 Active Worker；核验通过后才实现。
+Draft PR #712/tracking #41、没有第二 Active Worker；核验通过后才实现。
 
 ## Reference 与历史
 
