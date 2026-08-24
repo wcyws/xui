@@ -21,7 +21,7 @@
 - 修改链路、调用关系与数据流闭环：local-policy mode + inbound/outbound deltas → pure sum/select → bytes；
   只交付未来 N05-F01 可调用 provider，不宣称 traffic 主链完成。
 - GitHub PM issue / Worker issue：#715 / #727
-- 唯一 branch / PR：`pm10/n05-f05-compute-node-usage` / 尚未创建；只允许该分支和一个产品 PR。
+- 唯一 branch / PR：`pm10/n05-f05-compute-node-usage` / [#729](https://github.com/wcyws/xui/pull/729)；只允许该分支和一个产品 PR。
 - 基线 commit：`f360021b26563ef99414282a1a8d531dd5c8353c`
 - 允许的临时变通和后续技术债：无。
 - 不在本任务处理：N05-F01、N04-F06、N05-F04、N03-F12、scheduler、持久化、quota、Agent wiring、
@@ -43,7 +43,6 @@
 - 验证：`go test -count=1 ./internal/node/traffic` 通过；`go vet ./internal/node/traffic` 通过；
   新增代码已执行 `gofmt`；`git diff --check f360021b26563ef99414282a1a8d531dd5c8353c...HEAD`、
   baseline diff allowlist 和 clean worktree 复核通过。
-- Commit：`e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`（`[PM10][N05-F05] implement node usage computation`）。
 - Commit：实现 commit 为 `e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`；验证证据 commit 为
   `e0e39fc4473f780a941899fceebf6dbb62221026`。
 - PR：[#729](https://github.com/wcyws/xui/pull/729)，branch 为
