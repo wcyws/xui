@@ -112,9 +112,16 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce` 已确认 active catalog 的零输入 service 与现有
   `GetXrayBootID(pid, starttime)` formatter 不闭合；本次保留 formatter，仅新增由 PM08 自行读取固定
   `xray.service` MainPID 与 `/proc/<pid>/stat` starttime 的 context-aware production seam。
-- Active Worker：正式 Worker Session 正在创建，尚未 materialize；创建成功前不计 Active。模型/reasoning
-  固定为 `gpt-5.6-luna` / `max`，只允许 `internal/node/xray/**`、本 README 与上述 Worker current；不得修改
-  PM10 code/current、global canonical、StartSlot/deployment/stats/traffic/Agent wiring，也不得读取或管理 Zcode。
+- Active Worker：正式 Worker Session/task `01a032ad-ba82-7340-b962-e0f4529b31e1` 已 materialize，Role 为
+  Worker，模型/reasoning 为 `gpt-5.6-luna` / `max`。当前 Linux 用户为 `root`，使用自己的 `HOME=/root`、
+  `CODEX_HOME=/root/.codex`；`/root/.codex/config.toml` 与 `/root/.codex/auth.json` 存在但未记录 secret/token；
+  filesystem unrestricted、sandbox disabled、approval `never`，UID 0，具备完全访问与 root 级权限能力。assigned
+  cwd/worktree 为 `/root/.codex/worktrees/c406/xui`，branch/upstream 为
+  `pm08/n04-f10-production-provider-753` / `origin/pm08/n04-f10-production-provider-753`，startup head 为
+  `86c2ef043bf7811c82050419c57259b91ec9e7e8`，baseline 为
+  `origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce`；startup fresh worktree clean，目标 branch 未被其他 worktree
+  占用。只允许 `internal/node/xray/**`、本 README 与上述 Worker current；不得修改 PM10 code/current、global
+  canonical、StartSlot/deployment/stats/traffic/Agent wiring，也不得读取或管理 Zcode。
 - N04-F10 correction 下游交接目标：Provider PM08；consumer PM10/N05-F01；PM10 只传 context 并取得
   `(string, error)`，process discovery 保留在 PM08。本任务测试只证明 process identity 读取、boot ID 稳定性和
   error cause/context；不宣称 N05-F01 caller 或完整 traffic 主链已闭合。

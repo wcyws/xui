@@ -36,4 +36,6 @@ GitHub PM issue / Worker issue：PM tracking #41；Worker Issue #753；唯一产
 
 文档冲突：fresh 已确认 active contract 的零输入 service 与现有 formatter 不闭合；本任务按用户最新明确纠正新增 provider seam。若需要删除/替换既有 exported business API、修改 PM10/shared code 或扩大 ownership，立即停止并向 PM08 精确上报作用、原因、影响，由 PM08 报 Supervisor 取得确认。
 
-启动基线：`origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce`；PM08 启动时同 SHA clean。正式 Worker Session、assigned cwd/worktree、实际用户/HOME/Codex HOME、权限与 startup head 由 Worker materialize 后 fresh 写回本文件和 PM08 README/tracking #41。
+启动验收（fresh，2026-08-24）：正式 Worker Session/task 为 `01a032ad-ba82-7340-b962-e0f4529b31e1`，Role 为 Worker，实际模型/reasoning 为 `gpt-5.6-luna` / `max`。当前 Linux 用户为 `root`，使用自己的 `HOME=/root`、`CODEX_HOME=/root/.codex`；`/root/.codex/config.toml` 与 `/root/.codex/auth.json` 均存在，仅核验存在性，未记录任何 secret/token。filesystem 为 unrestricted、sandbox disabled、approval `never`，当前用户 UID 0，具备完全访问与 root 级权限能力。
+
+assigned cwd/worktree 为 `/root/.codex/worktrees/c406/xui`；fresh 复验为 clean，branch/upstream 为 `pm08/n04-f10-production-provider-753` / `origin/pm08/n04-f10-production-provider-753`，两者均指向 startup head `86c2ef043bf7811c82050419c57259b91ec9e7e8`，且该 branch 未被其他 worktree 占用。baseline 为 `origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce`；唯一 remote 为 `origin`。此前 detached gate 已由 PM08 在同一 assigned worktree attach 到既有唯一 branch，未创建替代对象。
