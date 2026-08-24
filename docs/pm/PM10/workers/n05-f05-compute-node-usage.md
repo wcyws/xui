@@ -34,8 +34,8 @@
 - 文档冲突：发现 current/catalog/code 不一致时立即停止受影响实现，按 Worker → PM10 → Supervisor 报告
   精确位置、影响与待裁决项，不自行猜测。
 
-状态：Ready handoff；正式 Worker Session `01a032ab-7bce-7033-8251-30b865d4bfda` 已完成实现、返修与
-fixed-head review，最终远端 head 为 `3f84630e2f2001143792de023da53a561816172f`；PM 验收/PR/合并待完成。
+状态：PM 已验收并创建唯一产品 PR [#756](https://github.com/wcyws/xui/pull/756)；正式 Worker Session
+`01a032ab-7bce-7033-8251-30b865d4bfda` 已完成实现、返修与 fixed-head review；合并与生命周期回收待完成。
 
 ## Prior delivery history
 

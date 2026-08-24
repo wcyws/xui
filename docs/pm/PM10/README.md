@@ -121,7 +121,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   MAX(in,out)、SUM(in,out)、outbound-only，中心 UI 必填并默认 SUM，节点不得 runtime fallback
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：N05-F05 correction；Function Issue [#752](https://github.com/wcyws/xui/issues/752)；唯一 branch
-  `pm10/n05-f05-modes-752`；Worker 已 Ready，产品 PR 待 PM 创建
+  `pm10/n05-f05-modes-752`；Worker 已 Ready，唯一产品 PR [#756](https://github.com/wcyws/xui/pull/756)
 - Active Worker：正式 Session `01a032ab-7bce-7033-8251-30b865d4bfda`（`gpt-5.6-luna` / `max`）已
   Ready handoff，allocated clean detached worktree `/root/.codex/worktrees/423d/xui`，最终 accepted candidate
   `3f84630e2f2001143792de023da53a561816172f`
@@ -132,7 +132,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   thin service 已交付；N05-F05 correction 已实现 MAX/SUM/outbound 三模式，保留旧 SUM alias，待产品 PR 合并
 - 阻塞/待协作：N05-F01 产品行为 blocker 已解除，但实现前仍需串行完成 N05-F05 三模式、N03-F10 baseline
   read、N03-F12/N05-F04 原子 raw+boot 写回、本地 policy reader、稳定 user→client adapter/report contract；
-  PM08 N04-F10 production provider 由 Supervisor 另行管理，PM10 不越权修改
+  PM08 N04-F10 production provider 已通过 Issue #753 / PR #754 完成，PM10 后续消费
+  `(*xray.RuntimeStatusProvider).GetXrayBootID(ctx) (string, error)`，无需自行提供 PID/starttime
 - 当前合同：`NodeUsageMode` 显式值为 `max_in_out`、`sum_in_out`、`outbound_only`；未来 policy reader
   负责必填/未知校验与用户可见错误，pure leaf 的 invalid typed direct call fail-fast，不做静默 fallback
 - 实现：`internal/node/traffic/node_usage.go` 使用 string-backed typed mode，分别计算 MAX、SUM 与 outbound；
