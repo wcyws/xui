@@ -108,9 +108,8 @@
 
 ## 当前执行顺序
 
-1. `N03-F23` / `N03-F24` — shared TrafficPolicy contract、singleton current-policy replace/read provider；
-2. stable user→client identity seam 与最小 report DTO；
-3. 依赖 fresh 闭合后再启动 `N05-F01 CollectTrafficOnce()`。
+1. stable user→client identity seam 与最小 report DTO；
+2. 依赖 fresh 闭合后再启动 `N05-F01 CollectTrafficOnce()`。
 
 每项开始前重新核对 active catalog、真实代码和 GitHub；同一时间只保持一个 Active Worker。
 
@@ -124,9 +123,9 @@
 
 ## 当前状态
 
-- 状态：已完成的 N03-F10 baseline read、N03-F12/N05-F04 raw+boot 原子写回及 N05-F02/F03/F05 leaves 仍是 N05-F01 的直接 prerequisite；当前执行 N03-F23/N03-F24 node-local current-policy deep module。
+- 状态：N03-F23/N03-F24 node-local current-policy deep module 已完成实现与 PM fixed-head 验收，产品 PR #769 待合并；N03-F10 baseline read、N03-F12/N05-F04 raw+boot 原子写回及 N05-F02/F03/F05 leaves 仍是 N05-F01 的直接 prerequisite。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：Function Issue [#768](https://github.com/wcyws/xui/issues/768)；唯一 branch `pm10/n03-f23-n03-f24-current-policy-768`；产品 PR 待 Worker Ready handoff 与 PM acceptance 后创建。
+- 当前任务：Function Issue [#768](https://github.com/wcyws/xui/issues/768)；唯一 branch `pm10/n03-f23-n03-f24-current-policy-768`；唯一产品 PR [#769](https://github.com/wcyws/xui/pull/769)，accepted Worker head `a4e6e9990e13e8c1d30f79aa6ddd7cadb1d45b7f`。
 - Active Worker：正式 Session `01a0333a-5e82-7302-af9f-6152147fb4a5`，model/reasoning `gpt-5.6-luna/max`，allocated cwd/worktree `/root/.codex/worktrees/4d3c/xui`，detached startup head `f43aaf3dee60d7d4c13fd4e6616a92381a249c4c`；使用当前 Linux 用户自己的 HOME/CODEX_HOME/认证，filesystem unrestricted、approval never、具备 root 级能力；保持 active 至 PM 合并回收。
 - 当前 baseline：`origin/main@7998e8fdfcf9e3607c0560792805e7c2f89b2920`。
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
@@ -138,5 +137,5 @@
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
 - 下游交接：N08-F04 将严格 decode/validate 后调用 N03-F23；N05-F01 将在任何 stats/counter 操作前调用 N03-F24。两者都不在本任务实现。
 - 历史/current 判断：已收口 Worker 文档仍直接定义 N05-F01 即将消费的 provider 行为，暂不迁移 archive；README 已移除旧“建议起步”和已收口 #759 lifecycle 流水，保留能力与依赖事实。
-- 生命周期：#759/#760 Worker、branch/worktree 已收口；当前只有 #768 与唯一产品 branch，尚无 Worker/worktree/PR。
+- 生命周期：#769 已通过 PM fixed-head Standards/Spec 复核与 focused test/vet；#768、产品 branch 和正式 Worker 保持 active，待本 PR 合并后统一关闭/归档/回收。
 - 当前边界：只实现 shared trafficpolicy contract、Node-local singleton replace/read 与 migration；不启动 N08-F04、Controller policy、identity/report、N05-F01、scheduler、quota enforcement、Controller/UI；不读取或管理 Zcode。
