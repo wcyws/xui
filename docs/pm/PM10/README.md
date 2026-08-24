@@ -122,7 +122,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：N03-F10；Function Issue [#757](https://github.com/wcyws/xui/issues/757)；唯一 branch
   `pm10/n03-f10-counter-get-757`；产品 PR 待 PM fixed-head review/Ready handoff 后按流程创建
-- Active Worker：正式 Session `01a032cf-3af3-7313-a39d-9c43700d4c92`，model/reasoning `gpt-5.6-luna/max`，cwd `/root/.codex/worktrees/4f84/xui`，startup head `14c3e5a16d9ddcbd1d25b2ec3dd084b50a4709cc`；已完成 fresh 启动验收，保持 active
+- Active Worker：正式 Session `01a032cf-3af3-7313-a39d-9c43700d4c92`，model/reasoning `gpt-5.6-luna/max`，cwd/worktree `/root/.codex/worktrees/4f84/xui`，permissions `filesystem unrestricted; approval never; root-level capability`，startup head `14c3e5a16d9ddcbd1d25b2ec3dd084b50a4709cc`；已完成 fresh 启动验收，保持 active
 - 当前 baseline：`origin/main@57813c539946bb7922dd91a783c1e65ef4b408fe`
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
   thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
