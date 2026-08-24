@@ -108,9 +108,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-### Active task
+### Latest completed task
 
-- Function：N08-F04 `ApplyPolicyDocument(policy)`；PM tracking
+- Function：N08-F04 `ApplyPolicyDocument(policy)`；Function Issue
+  [#778](https://github.com/wcyws/xui/issues/778) 已关闭，唯一产品 PR
+  [#779](https://github.com/wcyws/xui/pull/779) 已以 merge commit
+  `106b315aec1abda09ea28c20306b3b8f21bb692d` 合入 `main`；PM tracking
   [#41](https://github.com/wcyws/xui/issues/41) 保持 OPEN。
 - 2026-08-24 fresh baseline：本 PM Session/task
   `01a03382-c3a4-7b80-8d94-f8c501b8ed9a` 为 active，分配 cwd/worktree
@@ -121,10 +124,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   （`gpt-5.6-luna` / reasoning `max`）在 assigned worktree `/root/.codex/worktrees/1d5d/xui` 完成产品 commit
   `9682c10e8f92e3fb840878fabb5a95800b6f6c24` 后，因账户 usage-limit `systemError` 无法 push/Ready handoff；
   同一 Session 恢复再次得到相同 systemError。PM08 未创建第二 Worker，已保全 clean branch/worktree，并从
-  exact commit 完成 fixed-head review 与验证。Function Issue
-  [#778](https://github.com/wcyws/xui/issues/778) 保持 OPEN；唯一 branch
-  `pm08/n08-f04-apply-policy-778`；唯一产品 PR
-  [#779](https://github.com/wcyws/xui/pull/779) 为 OPEN。Worker current 为
+  exact commit 完成 fixed-head review 与验证。Worker task 已归档；clean assigned worktree 已回收；远端和
+  本地实现 branch `pm08/n08-f04-apply-policy-778` 均已删除。Worker current 为
   [`workers/n08-f04-apply-policy-document.md`](workers/n08-f04-apply-policy-document.md)。
 - 当前 blocker：无产品 blocker。旧 source catalog 的 `N08-F04 → N03-F03` 属于过时线索；active catalog
   已明确为 `N08-F04 → N03-F23`，不得恢复通用 transaction 路径。
@@ -167,7 +168,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - docs-only intake checkpoint 已通过 PR #777 合入 `main`（merge
   `32247dccf7f6efb3c18d12a69199a21f70d995ba`）。PM fixed-head review 已接受 `9682c10`：Standards
   `0 hard / 2 low-risk judgement calls`，Spec `PASS / 0 findings`；focused/race/dependency/global vet 通过，
-  全仓仅有 baseline 可复现的 N02-F01 root permission-probe failure。唯一产品 PR #779 已创建；下一步由
-  PM08 核对 exact PR head/checks 后合并，并收口 Issue/branch/worktree/Worker/current/tracking。
+  全仓仅有 baseline 可复现的 N02-F01 root permission-probe failure。产品 PR #779 已合并，Issue #778、
+  Worker task、branch 与 worktree 已回收；无 workaround、functional technical debt 或遗留 blocker。
+- 下一步：N08-F04 lifecycle 已闭环，不自动启动下一 Function；等待 Supervisor 后续领域指派。
 - 领域恢复入口：本 README 保存 current；[`archive/README.md`](archive/README.md) 保存已完成任务索引；
   `workers/` 保存函数级合同与证据。global PM route 与 active catalog 当前无须修改。

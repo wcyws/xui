@@ -10,6 +10,10 @@ Worker current，避免在 PM README 和 archive 重复全文。
   [`../workers/n08-f01-inspect-bundle.md`](../workers/n08-f01-inspect-bundle.md)。
 - N08-F02 `ValidateBundleTarget(manifest)`：产品 PR #64；合同、identity provider 解除和验证见
   [`../workers/n08-f02-validate-bundle-target.md`](../workers/n08-f02-validate-bundle-target.md)。
+- N08-F04 `ApplyPolicyDocument(policy)`：Function Issue #778、产品 PR #779，merge commit
+  `106b315aec1abda09ea28c20306b3b8f21bb692d`；严格 PM10 contract decode/validate、N03-F23 singleton
+  replacement、usage/counter 不变、fixed-head review 与 Worker systemError recovery 证据见
+  [`../workers/n08-f04-apply-policy-document.md`](../workers/n08-f04-apply-policy-document.md)。
 
 ## Xray runtime foundation
 
@@ -35,4 +39,3 @@ Worker current，避免在 PM README 和 archive 重复全文。
 
 仅在恢复上述 Function、核对 exact commit/验证/lifecycle，或 current 与 fresh 事实冲突时读取对应 Worker
 current。旧 README 的长流水状态已由本索引取代；需要逐字追溯时使用 Git 历史，不把旧动态结论恢复为 current。
-
