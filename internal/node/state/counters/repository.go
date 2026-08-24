@@ -11,6 +11,14 @@ import (
 )
 
 const (
+	// EventCounterRepoGet identifies the read traffic counter operation in
+	// Node state diagnostics.
+	EventCounterRepoGet = "COUNTER_REPO_GET"
+	// CodeCounterRepoGetFailed identifies a failed traffic counter read
+	// operation while preserving its database or returned-row cause.
+	CodeCounterRepoGetFailed derrors.Code = "node.counter_repo_get_failed"
+	operationGet                          = "counters.CounterRepo.Get"
+
 	// EventCounterRepoDelta identifies the atomic traffic counter delta
 	// operation in Node state diagnostics.
 	EventCounterRepoDelta = "COUNTER_REPO_DELTA"
@@ -53,6 +61,71 @@ type CounterRepo struct {
 // NewCounterRepo binds db without taking ownership of its lifecycle.
 func NewCounterRepo(db *sql.DB) *CounterRepo {
 	return &CounterRepo{db: db}
+}
+
+const getCounterSQL = `
+SELECT
+    scope_type,
+    scope_id,
+    uplink_total,
+    downlink_total,
+    cycle_usage,
+    last_raw_uplink,
+    last_raw_downlink,
+    xray_boot_id,
+    updated_at
+FROM traffic_counters
+WHERE scope_type = ? AND scope_id = ?`
+
+// Get reads the exact persisted counter row for scope from the caller-owned,
+// already-open and migrated Node state database.
+func (r *CounterRepo) Get(scope TrafficScope) (TrafficCounter, error) {
+	if r == nil {
+		return TrafficCounter{}, counterRepoGetFailure(scope, "dependencies", errors.New("counter repository must not be nil"))
+	}
+	if r.db == nil {
+		return TrafficCounter{}, counterRepoGetFailure(scope, "dependencies", errors.New("database must not be nil"))
+	}
+
+	var (
+		counter      TrafficCounter
+		scopeType    string
+		scopeID      string
+		xrayBootID   string
+		updatedAtRaw string
+	)
+	err := r.db.QueryRow(getCounterSQL, scope.Type, scope.ID).Scan(
+		&scopeType,
+		&scopeID,
+		&counter.UplinkTotal,
+		&counter.DownlinkTotal,
+		&counter.CycleUsage,
+		&counter.LastRawUplink,
+		&counter.LastRawDownlink,
+		&xrayBootID,
+		&updatedAtRaw,
+	)
+	if errors.Is(err, sql.ErrNoRows) {
+		return TrafficCounter{}, counterRepoGetNotFound(scope, err)
+	}
+	if err != nil {
+		return TrafficCounter{}, counterRepoGetFailure(scope, "read", err)
+	}
+
+	counter.UpdatedAt, err = time.Parse(time.RFC3339Nano, updatedAtRaw)
+	if err != nil {
+		return TrafficCounter{}, counterRepoGetFailure(scope, "parse_updated_at", err)
+	}
+	counter.Scope = TrafficScope{Type: scopeType, ID: scopeID}
+	counter.XrayBootID = xrayBootID
+
+	slog.Debug(
+		EventCounterRepoGet,
+		"op", operationGet,
+		"scope_type", scope.Type,
+		"scope_id", scope.ID,
+	)
+	return counter, nil
 }
 
 const addDeltaSQL = `
@@ -148,6 +221,29 @@ func counterRepoDeltaFailure(scope TrafficScope, phase string, cause error) erro
 		WithOp(operationAddDelta).
 		WithContext(
 			"event", EventCounterRepoDelta,
+			"phase", phase,
+			"scope_type", scope.Type,
+			"scope_id", scope.ID,
+		).
+		WithWrap(cause)
+}
+
+func counterRepoGetNotFound(scope TrafficScope, cause error) error {
+	return derrors.NotFound(
+		"traffic counter not found",
+		operationGet,
+		"event", EventCounterRepoGet,
+		"phase", "lookup",
+		"scope_type", scope.Type,
+		"scope_id", scope.ID,
+	).WithWrap(cause)
+}
+
+func counterRepoGetFailure(scope TrafficScope, phase string, cause error) error {
+	return derrors.New(CodeCounterRepoGetFailed, "traffic counter get failed").
+		WithOp(operationGet).
+		WithContext(
+			"event", EventCounterRepoGet,
 			"phase", phase,
 			"scope_type", scope.Type,
 			"scope_id", scope.ID,

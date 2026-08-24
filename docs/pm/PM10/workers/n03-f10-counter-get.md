@@ -28,5 +28,10 @@
 - 冲突上报：current/catalog/schema/error 语义出现冲突时立即停止受影响实现，按 Worker → PM10 → Supervisor
   报告精确位置、影响与待裁决项，不自行猜测或扩张 shared contract。
 
-状态：正式 Worker 待 PM 创建与启动验收；baseline 为
+状态：正式 Worker Session `01a032cf-3af3-7313-a39d-9c43700d4c92` 已完成启动验收并保持 active；baseline 为
 `origin/main@57813c539946bb7922dd91a783c1e65ef4b408fe`。
+
+- 启动核验：当前用户自己的 `HOME=/root`、`CODEX_HOME=/root/.codex`，filesystem unrestricted、approval never、root-level capability；实际 cwd/worktree 为本文件所在 `/root/.codex/worktrees/4f84/xui`，clean detached startup head 为 `14c3e5a16d9ddcbd1d25b2ec3dd084b50a4709cc`。PM branch 由另一 worktree 占用，本 Worker 未切换或修改共享 `/work/xui`、PM worktree 或 Zcode。
+- 实现：`CounterRepo.Get(scope)` 已完成；使用参数化 `(scope_type, scope_id)` SELECT，返回 `TrafficCounter` 全部持久字段；nil dependency、not-found cause/identity、read/parse failure identity/context 与 success debug 已按现有 repository 风格实现。
+- 验证：`go test -count=1 ./internal/node/state/counters ./migrations/node/traffic`、`go vet ./internal/node/state/counters ./migrations/node/traffic`、gofmt、`git diff --check` 与允许路径检查通过。
+- Ready handoff：固定 head 两轴 code-review、提交和唯一远端 branch fast-forward push 完成后，向 PM 返回 exact commit/head、路径、测试、review、provider→consumer 数据流和遗留项。

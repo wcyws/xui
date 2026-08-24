@@ -193,6 +193,178 @@ func TestCounterRepoAddDelta_PreservesDatabaseCause(t *testing.T) {
 	}
 }
 
+func TestCounterRepoGetReadsExactScopeAndAllPersistedFields(t *testing.T) {
+	db := openCounterTestDB(t)
+	target := TrafficScope{Type: "client", ID: "same-id"}
+	adjacent := TrafficScope{Type: "node", ID: "same-id"}
+	const targetUpdatedAtRaw = "2026-08-24T12:13:14.123456789Z"
+
+	for _, row := range []struct {
+		scope                          TrafficScope
+		uplink, downlink, cycle        int64
+		lastRawUplink, lastRawDownlink int64
+		bootID, updatedAt              string
+	}{
+		{target, 101, 202, 303, 404, 505, "boot-target", targetUpdatedAtRaw},
+		{adjacent, 1, 2, 3, 4, 5, "boot-adjacent", "2026-08-24T01:02:03Z"},
+	} {
+		_, err := db.Exec(`
+INSERT INTO traffic_counters (
+    scope_type, scope_id, uplink_total, downlink_total, cycle_usage,
+    last_raw_uplink, last_raw_downlink, xray_boot_id, updated_at
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			row.scope.Type,
+			row.scope.ID,
+			row.uplink,
+			row.downlink,
+			row.cycle,
+			row.lastRawUplink,
+			row.lastRawDownlink,
+			row.bootID,
+			row.updatedAt,
+		)
+		if err != nil {
+			t.Fatalf("seed %s/%s: %v", row.scope.Type, row.scope.ID, err)
+		}
+	}
+
+	updatedAt, err := time.Parse(time.RFC3339Nano, targetUpdatedAtRaw)
+	if err != nil {
+		t.Fatalf("parse expected updated_at: %v", err)
+	}
+	want := TrafficCounter{
+		Scope:           target,
+		UplinkTotal:     101,
+		DownlinkTotal:   202,
+		CycleUsage:      303,
+		LastRawUplink:   404,
+		LastRawDownlink: 505,
+		XrayBootID:      "boot-target",
+		UpdatedAt:       updatedAt,
+	}
+
+	got, err := NewCounterRepo(db).Get(target)
+	if err != nil {
+		t.Fatalf("Get() error = %v", err)
+	}
+	if got != want {
+		t.Fatalf("Get() = %#v, want %#v", got, want)
+	}
+}
+
+func TestCounterRepoGetNotFoundPreservesIdentityAndCause(t *testing.T) {
+	db := openCounterTestDB(t)
+	scope := TrafficScope{Type: "client", ID: "missing"}
+
+	got, err := NewCounterRepo(db).Get(scope)
+	if got != (TrafficCounter{}) {
+		t.Fatalf("Get() result = %#v, want zero value", got)
+	}
+	if !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("Get() error = %v, want not-found identity", err)
+	}
+	if !errors.Is(err, sql.ErrNoRows) {
+		t.Fatalf("Get() error = %v, want sql.ErrNoRows cause", err)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("Get() error = %T %v, want DomainError", err, err)
+	}
+	if domainErr.Code != derrors.CodeNotFound || domainErr.Err == nil {
+		t.Fatalf("Get() DomainError = %#v, want not-found code with cause", domainErr)
+	}
+	if len(domainErr.Context) < 2 || domainErr.Context[0].Key != "event" || domainErr.Context[0].Value != EventCounterRepoGet || domainErr.Context[1].Key != "phase" || domainErr.Context[1].Value != "lookup" {
+		t.Fatalf("Get() error context = %#v, want event/lookup", domainErr.Context)
+	}
+}
+
+func TestCounterRepoGetPreservesDatabaseCause(t *testing.T) {
+	db, err := statecore.OpenStateDB(filepath.Join(t.TempDir(), "state.db"))
+	if err != nil {
+		t.Fatalf("OpenStateDB(): %v", err)
+	}
+	t.Cleanup(func() { _ = db.Close() })
+
+	_, err = NewCounterRepo(db).Get(TrafficScope{Type: "node", ID: "node-a"})
+	if err == nil {
+		t.Fatal("Get() error = nil on database without traffic migration")
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("Get() error = %T %v, want DomainError", err, err)
+	}
+	if domainErr.Code != CodeCounterRepoGetFailed || domainErr.Err == nil {
+		t.Fatalf("Get() DomainError = %#v, want failed code with cause", domainErr)
+	}
+	if domainErr.Context[0].Key != "event" || domainErr.Context[0].Value != EventCounterRepoGet {
+		t.Fatalf("Get() error context = %#v, want event %q", domainErr.Context, EventCounterRepoGet)
+	}
+}
+
+func TestCounterRepoGetPersistsAcrossReopen(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "state.db")
+	first, err := statecore.OpenStateDB(path)
+	if err != nil {
+		t.Fatalf("OpenStateDB(first): %v", err)
+	}
+	t.Cleanup(func() { _ = first.Close() })
+	applyTrafficMigration(t, first)
+	scope := TrafficScope{Type: "outbound", ID: "outbound-a"}
+	if _, err := NewCounterRepo(first).AddDelta(scope, TrafficDelta{Uplink: 23, Downlink: 29}); err != nil {
+		t.Fatalf("seed AddDelta() error = %v", err)
+	}
+	const updatedAtRaw = "2026-08-24T15:16:17.123456789Z"
+	if _, err := first.Exec(`
+UPDATE traffic_counters
+SET uplink_total = ?, downlink_total = ?, cycle_usage = ?,
+    last_raw_uplink = ?, last_raw_downlink = ?, xray_boot_id = ?, updated_at = ?
+WHERE scope_type = ? AND scope_id = ?`,
+		231,
+		293,
+		524,
+		701,
+		809,
+		"boot-reopened",
+		updatedAtRaw,
+		scope.Type,
+		scope.ID,
+	); err != nil {
+		t.Fatalf("seed persisted counter: %v", err)
+	}
+	if err := first.Close(); err != nil {
+		t.Fatalf("close first database: %v", err)
+	}
+
+	reopened, err := statecore.OpenStateDB(path)
+	if err != nil {
+		t.Fatalf("OpenStateDB(reopened): %v", err)
+	}
+	t.Cleanup(func() { _ = reopened.Close() })
+	updatedAt, err := time.Parse(time.RFC3339Nano, updatedAtRaw)
+	if err != nil {
+		t.Fatalf("parse expected updated_at: %v", err)
+	}
+	want := TrafficCounter{
+		Scope:           scope,
+		UplinkTotal:     231,
+		DownlinkTotal:   293,
+		CycleUsage:      524,
+		LastRawUplink:   701,
+		LastRawDownlink: 809,
+		XrayBootID:      "boot-reopened",
+		UpdatedAt:       updatedAt,
+	}
+
+	got, err := NewCounterRepo(reopened).Get(scope)
+	if err != nil {
+		t.Fatalf("Get() after reopen error = %v", err)
+	}
+	if got != want {
+		t.Fatalf("Get() after reopen = %#v, want %#v", got, want)
+	}
+}
+
 func openCounterTestDB(t *testing.T) *sql.DB {
 	db, err := statecore.OpenStateDB(filepath.Join(t.TempDir(), "state.db"))
 	if err != nil {
