@@ -14,9 +14,10 @@
 PM 派遣、技术执行与生命周期收口不逐项申请；除非需要真实产品裁决或正式 Supervisor 交接，否则持续
 推进。未经用户明确要求仍不得读取、恢复或管理 Zcode。
 
-当前唯一已指派产品链是正式 PM08 交付 N04-F06 `QueryStats(pattern, reset)`；PM08 管理自己的唯一 Worker、
-产品 PR、领域文档和完整收口，Supervisor 只等待最终短证据包或明确 blocker，并监控高层 lifecycle。
-N04-F06 收口前不为并发另造工作；PM 或 Function 完成本身不是停点，收口后继续 fresh 选择下一项。
+当前唯一已指派产品链 N04-F06 已由正式 PM08 返回明确 blocker：真实 Xray Stats gRPC client 需要新增
+grpc/protobuf 依赖并修改共享 `go.mod`/`go.sum`，超出 PM08 当前路径授权；手写 transport 属于过度设计，
+fake/no-op 不可接受。Issue #734、tracking #41 和唯一 branch 已持久化恢复条件，产品实现与 PR 尚未开始。
+Supervisor 先通过正式 Reviewer 收敛共享依赖 ownership/Reference，再恢复同一 PM/Worker 链；不派发新 Function。
 
 本次交接以仓库 current 文档为主载体：职责、状态、阻塞、依赖和下一步必须能从 current 与 fresh 事实
 独立恢复；启动提示只作入口和核验对象路由，不作为唯一事实来源。
@@ -27,9 +28,10 @@ N04-F06 收口前不为并发另造工作；PM 或 Function 完成本身不是�
 
 ## 当前 blocker 与下一步
 
-1. Fresh catalog/call-edge/code 核验确认 N04-F06 是当前最短的依赖闭合项：3 points、无上游 Function
-   依赖，完成后解除 PM10/N05-F01 的跨 PM Xray stats provider 阻塞。正式 PM08 已启动并负责完整交付；
-   `internal/node/xray` 当前尚无 stats client 或 `RawStat`。共享 `/work/xui` 保持 clean
+1. N04-F06 的 Function 依赖仍闭合，但实现所需共享 Go module 依赖 ownership 未授权。PM08 blocker head
+   `98f6c21731fc57eae4059a3aaf1462e4ef89b20f` 只修改 PM08 current，Worker/worktree clean、idle、可恢复，
+   未创建产品 PR。恢复条件是明确 `go.mod`/`go.sum` 落盘负责人和 pinned Xray generated Stats client 及其
+   grpc/protobuf 依赖边界；由正式 Reviewer 做一次真实跨 ownership/Reference 判断。共享 `/work/xui` 保持 clean
    `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh `origin/main`；Supervisor 未修改共享
    checkout，精确远端 SHA 和距离必须在消费时重新查询。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
