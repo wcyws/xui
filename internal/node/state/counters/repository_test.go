@@ -18,7 +18,7 @@ func TestCounterRepoAddDelta_CreatesAndReturnsCommittedState(t *testing.T) {
 	repo := NewCounterRepo(db)
 	scope := TrafficScope{Type: "client", ID: "client-a"}
 
-	got, err := repo.AddDelta(scope, TrafficDelta{Uplink: 11, Downlink: 7})
+	got, err := repo.AddDelta(scope, TrafficDelta{Uplink: 11, Downlink: 7}, 101, 202, "boot-a")
 	if err != nil {
 		t.Fatalf("AddDelta() error = %v", err)
 	}
@@ -28,8 +28,8 @@ func TestCounterRepoAddDelta_CreatesAndReturnsCommittedState(t *testing.T) {
 	if got.UplinkTotal != 11 || got.DownlinkTotal != 7 || got.CycleUsage != 18 {
 		t.Fatalf("AddDelta() totals = (%d, %d, %d), want (11, 7, 18)", got.UplinkTotal, got.DownlinkTotal, got.CycleUsage)
 	}
-	if got.LastRawUplink != 0 || got.LastRawDownlink != 0 || got.XrayBootID != "" {
-		t.Fatalf("AddDelta() initialized raw state = (%d, %d, %q), want zero values", got.LastRawUplink, got.LastRawDownlink, got.XrayBootID)
+	if got.LastRawUplink != 101 || got.LastRawDownlink != 202 || got.XrayBootID != "boot-a" {
+		t.Fatalf("AddDelta() raw state = (%d, %d, %q), want (101, 202, %q)", got.LastRawUplink, got.LastRawDownlink, got.XrayBootID, "boot-a")
 	}
 	if got.UpdatedAt.IsZero() {
 		t.Fatal("AddDelta() UpdatedAt is zero")
@@ -41,26 +41,16 @@ func TestCounterRepoAddDelta_CreatesAndReturnsCommittedState(t *testing.T) {
 	}
 }
 
-func TestCounterRepoAddDelta_AccumulatesAndPreservesRawIdentity(t *testing.T) {
+func TestCounterRepoAddDelta_AccumulatesAndReplacesRawIdentity(t *testing.T) {
 	db := openCounterTestDB(t)
 	repo := NewCounterRepo(db)
 	scope := TrafficScope{Type: "inbound", ID: "inbound-a"}
 
-	if _, err := repo.AddDelta(scope, TrafficDelta{Uplink: 5, Downlink: 3}); err != nil {
+	if _, err := repo.AddDelta(scope, TrafficDelta{Uplink: 5, Downlink: 3}, 101, 202, "boot-a"); err != nil {
 		t.Fatalf("first AddDelta() error = %v", err)
 	}
-	if _, err := db.Exec(
-		`UPDATE traffic_counters SET last_raw_uplink = ?, last_raw_downlink = ?, xray_boot_id = ? WHERE scope_type = ? AND scope_id = ?`,
-		101,
-		202,
-		"boot-a",
-		scope.Type,
-		scope.ID,
-	); err != nil {
-		t.Fatalf("seed raw identity: %v", err)
-	}
 
-	got, err := repo.AddDelta(scope, TrafficDelta{Uplink: 13, Downlink: 17})
+	got, err := repo.AddDelta(scope, TrafficDelta{Uplink: 13, Downlink: 17}, 303, 404, "boot-b")
 	if err != nil {
 		t.Fatalf("second AddDelta() error = %v", err)
 	}
@@ -69,9 +59,9 @@ func TestCounterRepoAddDelta_AccumulatesAndPreservesRawIdentity(t *testing.T) {
 		UplinkTotal:     18,
 		DownlinkTotal:   20,
 		CycleUsage:      38,
-		LastRawUplink:   101,
-		LastRawDownlink: 202,
-		XrayBootID:      "boot-a",
+		LastRawUplink:   303,
+		LastRawDownlink: 404,
+		XrayBootID:      "boot-b",
 	}
 	if got.Scope != want.Scope || got.UplinkTotal != want.UplinkTotal || got.DownlinkTotal != want.DownlinkTotal || got.CycleUsage != want.CycleUsage || got.LastRawUplink != want.LastRawUplink || got.LastRawDownlink != want.LastRawDownlink || got.XrayBootID != want.XrayBootID || got.UpdatedAt.IsZero() {
 		t.Fatalf("second AddDelta() = %#v, want values %#v with non-zero UpdatedAt", got, want)
@@ -84,10 +74,10 @@ func TestCounterRepoAddDelta_IsolatesExactScopes(t *testing.T) {
 
 	firstScope := TrafficScope{Type: "node", ID: "same-id"}
 	secondScope := TrafficScope{Type: "client", ID: "same-id"}
-	if _, err := repo.AddDelta(firstScope, TrafficDelta{Uplink: 2, Downlink: 3}); err != nil {
+	if _, err := repo.AddDelta(firstScope, TrafficDelta{Uplink: 2, Downlink: 3}, 0, 0, ""); err != nil {
 		t.Fatalf("first scope AddDelta() error = %v", err)
 	}
-	if _, err := repo.AddDelta(secondScope, TrafficDelta{Uplink: 7, Downlink: 11}); err != nil {
+	if _, err := repo.AddDelta(secondScope, TrafficDelta{Uplink: 7, Downlink: 11}, 0, 0, ""); err != nil {
 		t.Fatalf("second scope AddDelta() error = %v", err)
 	}
 
@@ -120,7 +110,7 @@ func TestCounterRepoAddDelta_ConcurrentCallsDoNotLoseDeltas(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			_, err := repo.AddDelta(scope, TrafficDelta{Uplink: 1, Downlink: 2})
+			_, err := repo.AddDelta(scope, TrafficDelta{Uplink: 1, Downlink: 2}, 0, 0, "")
 			errs <- err
 		}()
 	}
@@ -145,7 +135,7 @@ func TestCounterRepoAddDelta_PersistsAcrossReopen(t *testing.T) {
 		t.Fatalf("OpenStateDB(first): %v", err)
 	}
 	applyTrafficMigration(t, first)
-	if _, err := NewCounterRepo(first).AddDelta(TrafficScope{Type: "node", ID: "node-a"}, TrafficDelta{Uplink: 23, Downlink: 29}); err != nil {
+	if _, err := NewCounterRepo(first).AddDelta(TrafficScope{Type: "node", ID: "node-a"}, TrafficDelta{Uplink: 23, Downlink: 29}, 0, 0, ""); err != nil {
 		t.Fatalf("first AddDelta() error = %v", err)
 	}
 	if err := first.Close(); err != nil {
@@ -158,7 +148,7 @@ func TestCounterRepoAddDelta_PersistsAcrossReopen(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = reopened.Close() })
 	scope := TrafficScope{Type: "node", ID: "node-a"}
-	got, err := NewCounterRepo(reopened).AddDelta(scope, TrafficDelta{Uplink: 31, Downlink: 37})
+	got, err := NewCounterRepo(reopened).AddDelta(scope, TrafficDelta{Uplink: 31, Downlink: 37}, 0, 0, "")
 	if err != nil {
 		t.Fatalf("reopened AddDelta() error = %v", err)
 	}
@@ -177,7 +167,7 @@ func TestCounterRepoAddDelta_PreservesDatabaseCause(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = db.Close() })
 
-	_, err = NewCounterRepo(db).AddDelta(TrafficScope{Type: "node", ID: "node-a"}, TrafficDelta{Uplink: 1})
+	_, err = NewCounterRepo(db).AddDelta(TrafficScope{Type: "node", ID: "node-a"}, TrafficDelta{Uplink: 1}, 0, 0, "")
 	if err == nil {
 		t.Fatal("AddDelta() error = nil on database without traffic migration")
 	}
@@ -311,7 +301,7 @@ func TestCounterRepoGetPersistsAcrossReopen(t *testing.T) {
 	t.Cleanup(func() { _ = first.Close() })
 	applyTrafficMigration(t, first)
 	scope := TrafficScope{Type: "outbound", ID: "outbound-a"}
-	if _, err := NewCounterRepo(first).AddDelta(scope, TrafficDelta{Uplink: 23, Downlink: 29}); err != nil {
+	if _, err := NewCounterRepo(first).AddDelta(scope, TrafficDelta{Uplink: 23, Downlink: 29}, 701, 809, "boot-first"); err != nil {
 		t.Fatalf("seed AddDelta() error = %v", err)
 	}
 	const updatedAtRaw = "2026-08-24T15:16:17.123456789Z"

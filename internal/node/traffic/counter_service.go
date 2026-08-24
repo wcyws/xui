@@ -12,7 +12,8 @@ func NewCounterService(repo *counters.CounterRepo) *CounterService {
 	return &CounterService{repo: repo}
 }
 
-// ApplyCounterDelta persists delta for the exact scope and returns the committed counter.
-func (s *CounterService) ApplyCounterDelta(scope counters.TrafficScope, delta counters.TrafficDelta) (counters.TrafficCounter, error) {
-	return s.repo.AddDelta(scope, delta)
+// ApplyCounterDelta persists delta and the current raw baseline for the exact
+// scope and returns the committed counter.
+func (s *CounterService) ApplyCounterDelta(scope counters.TrafficScope, delta counters.TrafficDelta, rawUplink, rawDownlink int64, xrayBootID string) (counters.TrafficCounter, error) {
+	return s.repo.AddDelta(scope, delta, rawUplink, rawDownlink, xrayBootID)
 }

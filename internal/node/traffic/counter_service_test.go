@@ -15,14 +15,15 @@ import (
 
 func TestCounterServiceApplyCounterDelta_PersistsAndReturnsCommittedCounter(t *testing.T) {
 	db := openTrafficCounterTestDB(t)
-	service := traffic.NewCounterService(counters.NewCounterRepo(db))
+	repo := counters.NewCounterRepo(db)
+	service := traffic.NewCounterService(repo)
 	scope := counters.TrafficScope{Type: "client", ID: "client-a"}
 
-	if _, err := service.ApplyCounterDelta(scope, counters.TrafficDelta{Uplink: 11, Downlink: 7}); err != nil {
+	if _, err := service.ApplyCounterDelta(scope, counters.TrafficDelta{Uplink: 11, Downlink: 7}, 101, 202, "boot-a"); err != nil {
 		t.Fatalf("first ApplyCounterDelta() error = %v", err)
 	}
 
-	got, err := service.ApplyCounterDelta(scope, counters.TrafficDelta{Uplink: 13, Downlink: 17})
+	got, err := service.ApplyCounterDelta(scope, counters.TrafficDelta{Uplink: 13, Downlink: 17}, 303, 404, "boot-b")
 	if err != nil {
 		t.Fatalf("second ApplyCounterDelta() error = %v", err)
 	}
@@ -32,35 +33,19 @@ func TestCounterServiceApplyCounterDelta_PersistsAndReturnsCommittedCounter(t *t
 	if got.UplinkTotal != 24 || got.DownlinkTotal != 24 || got.CycleUsage != 48 {
 		t.Fatalf("ApplyCounterDelta() committed totals = (%d, %d, %d), want (24, 24, 48)", got.UplinkTotal, got.DownlinkTotal, got.CycleUsage)
 	}
+	if got.LastRawUplink != 303 || got.LastRawDownlink != 404 || got.XrayBootID != "boot-b" {
+		t.Fatalf("ApplyCounterDelta() committed raw state = (%d, %d, %q), want (303, 404, %q)", got.LastRawUplink, got.LastRawDownlink, got.XrayBootID, "boot-b")
+	}
 	if got.UpdatedAt.IsZero() {
 		t.Fatal("ApplyCounterDelta() committed UpdatedAt is zero")
 	}
 
-	var (
-		scopeType     string
-		scopeID       string
-		uplinkTotal   int64
-		downlinkTotal int64
-		cycleUsage    int64
-		counterRows   int
-	)
-	if err := db.QueryRow(`
-SELECT scope_type, scope_id, uplink_total, downlink_total, cycle_usage
-FROM traffic_counters
-WHERE scope_type = ? AND scope_id = ?`, scope.Type, scope.ID).Scan(
-		&scopeType,
-		&scopeID,
-		&uplinkTotal,
-		&downlinkTotal,
-		&cycleUsage,
-	); err != nil {
+	persisted, err := repo.Get(scope)
+	if err != nil {
 		t.Fatalf("read persisted counter: %v", err)
 	}
-	if err := db.QueryRow(`SELECT COUNT(*) FROM traffic_counters`).Scan(&counterRows); err != nil {
-		t.Fatalf("count persisted counters: %v", err)
-	}
-	if scopeType != scope.Type || scopeID != scope.ID || uplinkTotal != got.UplinkTotal || downlinkTotal != got.DownlinkTotal || cycleUsage != got.CycleUsage || counterRows != 1 {
-		t.Fatalf("persisted counter = (%s, %s, %d, %d, %d), rows = %d; returned = %#v", scopeType, scopeID, uplinkTotal, downlinkTotal, cycleUsage, counterRows, got)
+	if persisted != got {
+		t.Fatalf("persisted counter = %#v, returned = %#v", persisted, got)
 	}
 }
 
@@ -75,6 +60,9 @@ func TestCounterServiceApplyCounterDelta_PreservesRepositoryError(t *testing.T) 
 	_, err = service.ApplyCounterDelta(
 		counters.TrafficScope{Type: "node", ID: "node-a"},
 		counters.TrafficDelta{Uplink: 1},
+		0,
+		0,
+		"",
 	)
 	if err == nil {
 		t.Fatal("ApplyCounterDelta() error = nil on database without traffic migration")
