@@ -117,9 +117,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `/root/.codex/worktrees/bae4/xui`，Linux 用户 `root`，自己的 `HOME=/root`、
   `CODEX_HOME=/root/.codex`、配置与认证可用，完全访问/root 级能力可用；intake baseline 为
   `origin/main@ba8ffa1299804f8c5e439bd3795852e28aa8c441`。
-- Active Worker：无。N08-F04 Function Issue、实现 branch 与产品 PR 均尚未创建；fresh GitHub 搜索未发现
-  重复 Issue/PR/branch。完成本 README 与领域索引的 docs-only checkpoint 并回到 fresh `main` 后，才创建
-  唯一 Function Issue、唯一实现 branch 和唯一正式 Worker。
+- Active Worker：待正式 materialize。Function Issue
+  [#778](https://github.com/wcyws/xui/issues/778) 已创建；唯一实现 branch
+  `pm08/n08-f04-apply-policy-778` 基于
+  `origin/main@32247dccf7f6efb3c18d12a69199a21f70d995ba`；产品 PR 尚未创建。Worker current 为
+  [`workers/n08-f04-apply-policy-document.md`](workers/n08-f04-apply-policy-document.md)。
 - 当前 blocker：无产品 blocker。旧 source catalog 的 `N08-F04 → N03-F03` 属于过时线索；active catalog
   已明确为 `N08-F04 → N03-F23`，不得恢复通用 transaction 路径。
 
@@ -158,8 +160,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 - 依赖已满足：PM07 opaque Bundle accessor、PM10 typed contract、PM10 N03-F23 singleton store 均在
   `main`；未发现跨 ownership 修改需求。
-- 下一步：合并 docs-only intake checkpoint；fresh 更新本 PM baseline；创建 N08-F04 Function Issue 与唯一
-  实现 branch；写入 N08-F04 Worker current；通过 Codex 正式新建任务创建唯一 Worker
-  (`gpt-5.6-luna` / `max`) 并完成启动验收。
+- docs-only intake checkpoint 已通过 PR #777 合入 `main`（merge
+  `32247dccf7f6efb3c18d12a69199a21f70d995ba`）。下一步：通过 Codex 正式新建任务创建唯一 Worker
+  (`gpt-5.6-luna` / `max`) 并完成启动验收；随后由 Worker 实现、验证并提交唯一产品 PR。
 - 领域恢复入口：本 README 保存 current；[`archive/README.md`](archive/README.md) 保存已完成任务索引；
   `workers/` 保存函数级合同与证据。global PM route 与 active catalog 当前无须修改。
