@@ -13,7 +13,10 @@
   列表，正式交接完成。
 - 原正式 PM10 Session `01a03296-14e6-7c12-8735-1b27786a2abe` 无输出恢复失败后，由 replacement PM10
   Session `01a0337a-cca1-79e3-9aad-2d38f5959683` fresh 完成最终证据回传与 PM-owned 文档收口；两个 PM
-  Session 当前均为 idle，Active Worker 无。消费时仍须重新查询 Role/GitHub，不能把该观察当固定状态。
+  Session 均已归档，PM10 Active Worker 无。
+- 正式 PM08 Session `01a03382-c3a4-7b80-8d94-f8c501b8ed9a` 已在系统分配 worktree
+  `/root/.codex/worktrees/bae4/xui` active，负责 N08-F04 完整 PM lifecycle；尚未创建 Worker。消费时仍须
+  重新查询 Role/GitHub，不能把该观察当固定状态。
 - Issue #763 / PR #764 及去重 follow-up PR #767 收口本轮交接、术语和全 Role 文档整理要求。产品范围与
   节点流量计量术语只认 [`PRODUCT.md`](PRODUCT.md)；Supervisor 交接方法只认
   [`SUPERVISOR route`](../routes/SUPERVISOR.md)；所有 Role 的整理责任只认
@@ -33,9 +36,9 @@
 4. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
-下一步 fresh 核验并派遣 PM08 N08-F04；PM08 在创建 Worker 前必须先按 `DELIVERY.md` 实际整理自己的
-README/route/index，并以 PM10 typed contract、N03-F23 store 与 PM07 opaque Bundle policy 为真实依赖。
-Supervisor 只核对整理证据和高层 lifecycle，不代为修改 PM08 领域文档或管理 Worker。
+PM08 N08-F04 已派遣；PM08 在创建 Worker 前必须先按 `DELIVERY.md` 实际整理自己的 README/route/index，
+并以 PM10 typed contract、N03-F23 store 与 PM07 opaque Bundle policy 为真实依赖。Supervisor 只核对整理
+证据和高层 lifecycle，不代为修改 PM08 领域文档或管理 Worker。
 
 ## 与 N05-F01 相关的已完成前置
 
