@@ -1,0 +1,38 @@
+# PM08 历史与完成证据索引
+
+本目录只索引 PM08 已完成、被替代或短期不再消费的历史。PM08 当前职责、Active Worker、阻塞、依赖和
+下一步只读 [`../README.md`](../README.md)；Git/GitHub/Role 状态仍需 fresh 核验。函数细节优先保存在对应
+Worker current，避免在 PM README 和 archive 重复全文。
+
+## Bundle Apply foundation
+
+- N08-F01 `InspectBundle(path)`：产品 PR #73；最终验收与 lifecycle 见
+  [`../workers/n08-f01-inspect-bundle.md`](../workers/n08-f01-inspect-bundle.md)。
+- N08-F02 `ValidateBundleTarget(manifest)`：产品 PR #64；合同、identity provider 解除和验证见
+  [`../workers/n08-f02-validate-bundle-target.md`](../workers/n08-f02-validate-bundle-target.md)。
+
+## Xray runtime foundation
+
+- N04-F01 `TestConfig(binary, configPath)`：产品 PR #43；证据见
+  [`../workers/N04-F01-test-config.md`](../workers/N04-F01-test-config.md)。
+- N04-F03 `StopActive()`：Function Issue #695、产品 PR #696；证据见
+  [`../workers/n04-f03-stop-active.md`](../workers/n04-f03-stop-active.md)。
+- N04-F04 `RestartActive()`：Function Issue #698、产品 PR #699；证据见
+  [`../workers/n04-f04-restart-active.md`](../workers/n04-f04-restart-active.md)。
+- N04-F05 `GetRuntimeStatus()`：Function Issue #692、产品 PR #693；closeout PR #694；证据见
+  [`../workers/n04-f05-get-runtime-status.md`](../workers/n04-f05-get-runtime-status.md)。
+- N04-F06 `QueryStats(pattern, reset)`：Function Issue #734、产品 PR #739；证据见
+  [`../workers/n04-f06-query-stats.md`](../workers/n04-f06-query-stats.md)。
+- N04-F10 pure formatter：Function Issue #711、产品 PR #712；证据见
+  [`../workers/n04-f10-get-xray-boot-id.md`](../workers/n04-f10-get-xray-boot-id.md)。
+- N04-F10 production provider correction：Function Issue #753、产品 PR #754，merge commit
+  `297dc0704fbd317bd296410557c83879b80968ac`；证据见
+  [`../workers/n04-f10-production-provider.md`](../workers/n04-f10-production-provider.md)。
+- N04-F11 `ReadRecentLogs(lines)`：Function Issue #701、产品 PR #702；证据见
+  [`../workers/n04-f11-read-recent-logs.md`](../workers/n04-f11-read-recent-logs.md)。
+
+## 读取条件
+
+仅在恢复上述 Function、核对 exact commit/验证/lifecycle，或 current 与 fresh 事实冲突时读取对应 Worker
+current。旧 README 的长流水状态已由本索引取代；需要逐字追溯时使用 Git 历史，不把旧动态结论恢复为 current。
+
