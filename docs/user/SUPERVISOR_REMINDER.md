@@ -24,16 +24,14 @@
 ## 下一消费点
 
 2026-08-24 继任 Supervisor 已从 `origin/main@e669bb9b86590141dfee851af5af90658237579d`
-重新走唯一启动链并 fresh 核验 Role/Git/GitHub/catalog/代码。当前唯一产品链 N04-F06 的共享依赖 blocker
-已由正式 Reviewer 收敛，无需用户产品裁决：PM08 获得本 Function 唯一、临时的 `go.mod`/`go.sum`
-shared-path ownership，长期 catalog ownership 仍归 PM00；只直 pin grpc `v1.82.1`、protobuf `v1.36.11`，
-并原样同步 Xray Reference commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的官方 Stats proto/generated
-client 到 PM08 私有子包。禁止引入 Xray module、手写 transport、fake/no-op 或 retry。恢复同一 Issue #734、
-branch、PM08/Worker 链，不创建替代对象或新 Function。共享 `/work/xui` 保持 clean
+重新走唯一启动链并 fresh 核验 Role/Git/GitHub/catalog/代码。N04-F06 已通过 Issue #734、产品 PR #739、
+closeout PR #740 完整闭环；产品 merge `1083beb9786406b8e63a55d0717af282b7a62faf`，closeout/main
+`c4541628d1eacc94b667371d900002ab0a284a62`，正式 PM08/Worker、branches 与 worktree 已收口。它提供真实
+loopback Xray gRPC `QueryStats(ctx, pattern, reset)`，失败不返回 success-shaped stats，也不触碰 XUI 本地计量。
+下一项选择 8-point N03-F12 counter repository，再交付 N05-F04；两者完成前不得启动 N05-F01。共享 `/work/xui` 保持 clean
 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh origin/main 且未被修改；精确远端 SHA 和距离
 必须在消费时重新查询。
-N05-F04 仍需先完成 N03-F12；N04-F06 与 N05-F04 均完成前不得启动 N05-F01。Zcode 未启用。保守进度仍为
-65/541 Functions（12.01%）、172/1598 points（10.76%）。
+Zcode 未启用。保守进度为 66/541 Functions（12.20%）、175/1598 points（10.95%）。
 
 - PM10 N05-F02：Issue #716、产品 PR #717、closeout PR #718 已闭环；新增 pure
   `ParseXrayStatName(name)`，识别 user/inbound/outbound uplink/downlink，返回 typed scope/direction/id 与
@@ -78,7 +76,6 @@ N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，�
 反推。N01-F01/F03/F05/F06、N02 serve loop/用户可达 IPC、N08-F03 staging、compiler、runtime 编排、
 scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
 N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现；
-N04-F10、N05-F02、N05-F03 已解除 N05-F01 的 boot identity、stat-name parser 和 delta 依赖；N04-F06、
-N05-F04 仍未完成，N05-F05 已解除 N05-F01 的 node-usage 依赖，但不得提前启动 N05-F01。当前 Supervisor
-已因污染冻结新调度并完成 PM10 回收；下一 Supervisor 必须重新核验 Role/main/tracking/open work、
-catalog/call edges 与代码，再判断 N04-F06 或 N05-F04→N03-F12 provider 链。
+N04-F10、N04-F06、N05-F02、N05-F03、N05-F05 已解除 N05-F01 的 boot identity、stats provider、
+stat-name parser、delta 和 node-usage 依赖；N05-F04 仍等待 N03-F12。当前下一项为 N03-F12，随后 N05-F04；
+两者完成前不得启动 N05-F01。

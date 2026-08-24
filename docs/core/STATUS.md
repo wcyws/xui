@@ -14,11 +14,10 @@
 PM 派遣、技术执行与生命周期收口不逐项申请；除非需要真实产品裁决或正式 Supervisor 交接，否则持续
 推进。未经用户明确要求仍不得读取、恢复或管理 Zcode。
 
-当前唯一已指派产品链 N04-F06 的共享依赖 blocker 已由正式 Reviewer 收敛，无需用户产品裁决：PM08 获得
-本 Function 唯一、临时的 `go.mod`/`go.sum` shared-path ownership，长期 catalog ownership 仍归 PM00。
-最小方案只 vendoring pinned Xray Reference 的官方 Stats proto/generated client 到 PM08 私有子包，并直 pin
-兼容 Go 1.25 的 grpc/protobuf；禁止引入 Xray module、手写 transport、fake/no-op 或 retry。恢复同一
-Issue #734、branch、PM08/Worker 链，不创建替代对象或新 Function。
+N04-F06 已由正式 PM08 完整收口：真实 Xray Stats gRPC provider、临时 shared module ownership、产品 PR、
+领域 current、Issue、Worker/branch/worktree lifecycle 均闭环。该 leaf 已解除 N05-F01 的最后一个跨 PM
+provider 依赖，但 N05-F01 仍等待同 PM 的 N05-F04→N03-F12。下一项选择 N03-F12，先完成真实 counter
+repository，再交付 N05-F04；不提前启动 orchestrator，也不为并发另造工作。
 
 本次交接以仓库 current 文档为主载体：职责、状态、阻塞、依赖和下一步必须能从 current 与 fresh 事实
 独立恢复；启动提示只作入口和核验对象路由，不作为唯一事实来源。
@@ -29,11 +28,10 @@ Issue #734、branch、PM08/Worker 链，不创建替代对象或新 Function。
 
 ## 当前 blocker 与下一步
 
-1. 正式 Reviewer 已授权 PM08 在 N04-F06 唯一分支中修改 `internal/node/xray/**`、`go.mod`、`go.sum` 和
-   PM08 current；直 pin `google.golang.org/grpc v1.82.1`、`google.golang.org/protobuf v1.36.11`，并原样
-   同步 Xray commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `command.proto`、
-   `command.pb.go`、`command_grpc.pb.go`。PM08 先让 existing branch 吸收 fresh main，再恢复同一 Worker。
-   shared `/work/xui` 保持 clean
+1. N04-F06 已通过 Issue #734、产品 PR #739 和 closeout PR #740 完整闭环；产品 merge
+   `1083beb9786406b8e63a55d0717af282b7a62faf`，closeout/main
+   `c4541628d1eacc94b667371d900002ab0a284a62`。正式 PM08/Worker 已归档，产品/closeout branches 与
+   Worker worktree 已回收。shared `/work/xui` 保持 clean
    `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh `origin/main`；Supervisor 未修改共享
    checkout，精确远端 SHA 和距离必须在消费时重新查询。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
@@ -45,9 +43,9 @@ Issue #734、branch、PM08/Worker 链，不创建替代对象或新 Function。
 4. N01-F02/F04、N02-F02/F03/F04/F06/F07 已闭环；N02-F03 只完成一个 accepted connection 的 unary
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
 5. N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。
-   N04-F10、N05-F02、N05-F03、N05-F05 已分别解除 N05-F01 的 boot identity、stat-name parser、delta 和
-   node-usage 依赖；N04-F06 正在交付。N05-F04 仍需先完成 8-point N03-F12 provider；在两条依赖都完成前
-   不得启动 N05-F01 orchestrator。
+   N04-F10、N04-F06、N05-F02、N05-F03、N05-F05 已分别解除 N05-F01 的 boot identity、stats provider、
+   stat-name parser、delta 和 node-usage 依赖。N05-F04 仍需先完成 8-point N03-F12 provider；下一项为
+   N03-F12，N05-F04 完成前不得启动 N05-F01 orchestrator。
 
 ## 已完成能力
 
@@ -72,6 +70,9 @@ Issue #734、branch、PM08/Worker 链，不创建替代对象或新 Function。
 - PM10 N05-F05 已提供两值 `NodeUsageMode`、`NodeUsageDeltas` 与 pure `ComputeNodeUsage`，只计算
   inbound+outbound 或 outbound-only 两种本地 policy 用量；无 callee、尚未接入 N05-F01，不代表完整
   traffic collector。
+- PM08 N04-F06 已提供真实 `StatsProvider.QueryStats(ctx, pattern, reset)`：通过 loopback Xray gRPC Stats API
+  原样转发 pattern/reset，映射 `[]RawStat{Name, Value}`；失败返回 nil stats 并保留 cause/context，不读取、
+  修改或清空 XUI 本地计量。该 provider 尚未接入 N05-F01，不代表完整 traffic collector。
 - 文档已建立唯一入口、Role 路由、current/history 分层、所有 Role 文档责任和按需读取原则。
 
 ## 截至 2026-08-24 的最近观察
@@ -90,6 +91,10 @@ Issue #734、branch、PM08/Worker 链，不创建替代对象或新 Function。
   head `c098d564333e09c2d4da25803ac6d03817c8319a` 的 Standards/Spec 均为 0 findings，focused test、vet、
   gofmt 与 diff/path check 通过。closeout PR #731 合入 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`；
   Issue #727 CLOSED，tracking #715 OPEN，正式 PM10/Worker 和产品生命周期已收口。
+- N04-F06 已通过 Issue #734 / PR #739 合入 `1083beb9786406b8e63a55d0717af282b7a62faf`；accepted
+  product head `6386ce2a7619efbff6fad37d87e583d50207a20c` 的 Standards 为 0 hard/0 smell、Spec 为 0 blocker。
+  closeout PR #740 合入 `c4541628d1eacc94b667371d900002ab0a284a62`；tracking #41 OPEN，正式 PM08/Worker、
+  worktree 与产品/closeout branches 已收口。全量测试仅复现既有 N02-F01 root permission-probe failure。
 - GitHub tracking #7、#21、#41、#715 保持 OPEN；fresh 非 Zcode 产品 PR 为空。实际代码仍没有 `cmd/xnode-agent`；
   N02-F03 已形成单连接 unary dispatch，但尚无 accept/serve loop、startup composition 或用户可达 IPC，
   不得误判为完整 Agent runtime。
@@ -98,7 +103,7 @@ Issue #734、branch、PM08/Worker 链，不创建替代对象或新 Function。
   已核验基线为 `598bfd8f4235d27b1768a1d5943fb7dd66494643`。PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
-- 产品进度继续使用保守口径：65/541 Functions（12.01%）、172/1598 points（10.76%）；合同、纠错、文档、
+- 产品进度继续使用保守口径：66/541 Functions（12.20%）、175/1598 points（10.95%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
 - N02-F02 已通过 Issue #661 / PR #663 合入 `main@69334d48e173bb0e08eb25a438fba2296b7af440`；
   PM fixed-head 验收与 merged-main focused test 通过，Worker/产品分支/worktree 和 PM Session 已收口。
