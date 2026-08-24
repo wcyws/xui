@@ -1,4 +1,4 @@
-// Package traffic owns the Node-local traffic counter schema.
+// Package traffic owns the Node-local traffic state schemas.
 package traffic
 
 import (
@@ -14,6 +14,16 @@ const (
 	// TrafficCountersMigrationName is the stable migration name paired with the
 	// traffic counter migration version.
 	TrafficCountersMigrationName = "create_traffic_counters"
+
+	// CurrentTrafficPolicyMigrationVersion is the stable Node migration ID for
+	// the PM10 current traffic policy table after the counter migration.
+	CurrentTrafficPolicyMigrationVersion = 3
+	// CurrentTrafficPolicyMigrationName is the stable migration name paired
+	// with the current traffic policy migration version.
+	CurrentTrafficPolicyMigrationName = "create_current_traffic_policy"
+	// CurrentTrafficPolicyTable is the singleton table read and written by the
+	// PM10 current traffic policy repository.
+	CurrentTrafficPolicyTable = "current_traffic_policy"
 )
 
 // CreateTrafficCountersSQL creates one counter row per exact traffic scope.
@@ -32,9 +42,18 @@ CREATE TABLE traffic_counters (
     PRIMARY KEY (scope_type, scope_id)
 )`
 
-// Definitions returns the explicit traffic migration definitions. The Node
-// core migration runner remains the composition owner; this package only
-// supplies the domain migration.
+// CreateCurrentTrafficPolicySQL creates the one-row Node-local current policy
+// table. The mode is intentionally not constrained in SQLite so the reader
+// can report a structured error if a corrupt stored value is encountered.
+const CreateCurrentTrafficPolicySQL = `
+CREATE TABLE current_traffic_policy (
+    singleton_id    INTEGER PRIMARY KEY CHECK (singleton_id = 1),
+    node_usage_mode TEXT NOT NULL
+)`
+
+// Definitions returns the ordered explicit traffic migration definitions. The
+// Node core migration runner remains the composition owner; this package only
+// supplies the domain migrations.
 func Definitions() []nodemigrations.Migration {
 	return []nodemigrations.Migration{
 		{
@@ -42,6 +61,14 @@ func Definitions() []nodemigrations.Migration {
 			Name:    TrafficCountersMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateTrafficCountersSQL)
+				return err
+			},
+		},
+		{
+			Version: CurrentTrafficPolicyMigrationVersion,
+			Name:    CurrentTrafficPolicyMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(CreateCurrentTrafficPolicySQL)
 				return err
 			},
 		},

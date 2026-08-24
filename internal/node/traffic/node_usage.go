@@ -1,12 +1,14 @@
 package traffic
 
-// NodeUsageMode selects how a node's inbound and outbound traffic contribute to usage.
-type NodeUsageMode string
+import trafficpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
+
+// NodeUsageMode aliases the PM10-owned shared policy type.
+type NodeUsageMode = trafficpolicy.NodeUsageMode
 
 const (
-	NodeUsageModeMaxInOut     NodeUsageMode = "max_in_out"
-	NodeUsageModeSumInOut     NodeUsageMode = "sum_in_out"
-	NodeUsageModeOutboundOnly NodeUsageMode = "outbound_only"
+	NodeUsageModeMaxInOut     = trafficpolicy.NodeUsageModeMaxInOut
+	NodeUsageModeSumInOut     = trafficpolicy.NodeUsageModeSumInOut
+	NodeUsageModeOutboundOnly = trafficpolicy.NodeUsageModeOutboundOnly
 
 	// NodeUsageModeInboundOutbound is retained as a compatibility alias for SUM.
 	NodeUsageModeInboundOutbound = NodeUsageModeSumInOut

@@ -368,16 +368,18 @@ func openCounterTestDB(t *testing.T) *sql.DB {
 func applyTrafficMigration(t *testing.T, db *sql.DB) {
 	t.Helper()
 	definitions := trafficmigrations.Definitions()
-	if len(definitions) != 1 {
-		t.Fatalf("traffic migration definitions = %d, want 1", len(definitions))
+	if len(definitions) == 0 {
+		t.Fatal("traffic migration definitions = 0, want canonical traffic migrations")
 	}
 	tx, err := db.Begin()
 	if err != nil {
 		t.Fatalf("begin traffic migration: %v", err)
 	}
-	if err := definitions[0].Up(tx); err != nil {
-		_ = tx.Rollback()
-		t.Fatalf("apply traffic migration: %v", err)
+	for _, definition := range definitions {
+		if err := definition.Up(tx); err != nil {
+			_ = tx.Rollback()
+			t.Fatalf("apply traffic migration %d (%s): %v", definition.Version, definition.Name, err)
+		}
 	}
 	if err := tx.Commit(); err != nil {
 		t.Fatalf("commit traffic migration: %v", err)

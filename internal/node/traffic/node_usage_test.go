@@ -3,8 +3,19 @@ package traffic_test
 import (
 	"testing"
 
+	trafficpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/traffic"
 )
+
+func TestNodeUsageModeAliasesSharedContract(t *testing.T) {
+	var shared trafficpolicy.NodeUsageMode = traffic.NodeUsageModeMaxInOut
+	if shared != trafficpolicy.NodeUsageModeMaxInOut {
+		t.Fatalf("NodeUsageModeMaxInOut = %q, want shared value %q", shared, trafficpolicy.NodeUsageModeMaxInOut)
+	}
+	if traffic.NodeUsageModeInboundOutbound != trafficpolicy.NodeUsageModeSumInOut {
+		t.Fatalf("NodeUsageModeInboundOutbound = %q, want shared SUM value %q", traffic.NodeUsageModeInboundOutbound, trafficpolicy.NodeUsageModeSumInOut)
+	}
+}
 
 func TestComputeNodeUsage(t *testing.T) {
 	tests := []struct {
