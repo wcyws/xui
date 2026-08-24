@@ -61,6 +61,9 @@
 - [`2026-08-24_USER_DIALOGUE_TRAFFIC_COUNTER_RESET_DELTA.md`](2026-08-24_USER_DIALOGUE_TRAFFIC_COUNTER_RESET_DELTA.md)：
   关键词 `意外导致流量清零`、`加上之前统计到的流量`、`N05-F03`、`ComputeDelta`；核对 Xray 原始 counter
   意外回退时保留历史累计并把清零后当前读数作为新增流量，以及用户主动 cycle reset 的独立边界。
+- [`2026-08-24_USER_DIALOGUE_NODE_USAGE_MODES.md`](2026-08-24_USER_DIALOGUE_NODE_USAGE_MODES.md)：
+  关键词 `MAX(in&out)`、`SUM`、`outbound`、`VPS结点`；核对 node usage 必须按每台 VPS/Node 独立配置三种
+  计量模式，以及中心 UI 必填、默认 IN+OUT、节点缺失/非法配置直接失败且不做 fallback 的裁决。
 - [`2026-08-24_USER_DIALOGUE_SUPERVISOR_CLOSEOUT_AFTER_PM.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_CLOSEOUT_AFTER_PM.md)：
   关键词 `等待当前PM完成后交接`、`不要催促`、`N05-F03`；核对当时停止新调度并等待 PM 的历史触发；
   不作为 current 通用交接条件，最新触发语义见本节的 continuity/handoff-trigger 专题。

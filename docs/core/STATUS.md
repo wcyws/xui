@@ -16,9 +16,11 @@ bounded leaves 已收口，但 fresh PM10 与跨 PM Reviewer 复核确认，旧�
 PID/starttime 的 formatter，本地 TrafficPolicy reader、稳定 user→client identity seam 与最小 report DTO
 也未闭合。
 
-正式 PM10 Session 保持 active，但尚未创建 N05-F01 Issue/branch/Worker，受影响实现冻结。当前唯一需要
-用户裁决的产品行为是：节点尚未收到或找不到本地 TrafficPolicy 时，node scope 使用哪种计量行为；其余
-缺口按现有产品语义作为 prerequisite/contract correction 处理。未经用户明确要求仍不得读取、恢复或管理 Zcode。
+正式 PM10 Session 保持 active，但尚未创建 N05-F01 Issue/branch/Worker。用户已明确每台 VPS/Node 支持
+`MAX(in,out)`、`SUM(in,out)`、仅 outbound 三种模式；中心 UI 必填且默认 `SUM(in,out)`，下发 policy
+必须显式携带该值，节点缺失/非法配置直接失败，不做 Agent runtime fallback。产品 blocker 已解除；现有
+N05-F05 仅支持 sum/outbound，仍需补 MAX，并按已确认的 prerequisite/contract corrections 继续交付。
+未经用户明确要求仍不得读取、恢复或管理 Zcode。
 
 本次交接以仓库 current 文档为主载体：职责、状态、阻塞、依赖和下一步必须能从 current 与 fresh 事实
 独立恢复；启动提示只作入口和核验对象路由，不作为唯一事实来源。
@@ -46,8 +48,8 @@ PID/starttime 的 formatter，本地 TrafficPolicy reader、稳定 user→client
 5. N01-F01 仍 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。N05-F01
    继续冻结：需先补 N03-F10 baseline read；把 N03-F12/N05-F04 原子扩展为累加 delta 同时写回 current
    raw/boot ID；由 PM08 补真实零输入 N04-F10 process identity provider；补 PM10 本地 policy reader；并
-   固化 Client ID→Xray user email 与最小 report DTO。用户只需裁决缺失本地 policy 时 node scope 是默认
-   inbound+outbound、默认 outbound-only，还是暂停 node counter 并报告 unavailable。
+   固化 Client ID→Xray user email 与最小 report DTO。用户已明确逐 Node 三模式、中心 UI 必填且默认 SUM、
+   policy 显式下发、节点缺失/非法值直接失败且不做 runtime fallback；产品 blocker 已解除。
 
 ## 已完成能力
 
@@ -70,8 +72,9 @@ PID/starttime 的 formatter，本地 TrafficPolicy reader、稳定 user→client
   改变或同 boot 原始 counter 意外回退时返回 `currentRaw`，保留既有历史累计并计入清零后新增流量；用户
   主动 cycle reset 仍是独立流程。该 leaf 尚未接入 N05-F01/N05-F04，不代表完整 traffic collector。
 - PM10 N05-F05 已提供两值 `NodeUsageMode`、`NodeUsageDeltas` 与 pure `ComputeNodeUsage`，只计算
-  inbound+outbound 或 outbound-only 两种本地 policy 用量；无 callee、尚未接入 N05-F01，不代表完整
-  traffic collector。
+  inbound+outbound 或 outbound-only 两种本地 policy 用量；用户已明确还必须支持每 Node 的
+  `MAX(inbound, outbound)`，且中心 UI 必填/默认 SUM、节点不得 fallback，因此该 leaf 需要合同纠正。
+  它无 callee、尚未接入 N05-F01，不代表完整 traffic collector。
 - PM08 N04-F06 已提供真实 `StatsProvider.QueryStats(ctx, pattern, reset)`：通过 loopback Xray gRPC Stats API
   原样转发 pattern/reset，映射 `[]RawStat{Name, Value}`；失败返回 nil stats 并保留 cause/context，不读取、
   修改或清空 XUI 本地计量。该 provider 尚未接入 N05-F01，不代表完整 traffic collector。

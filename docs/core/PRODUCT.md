@@ -54,6 +54,15 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 - 用户主动重置流量周期是独立操作：只清 XUI 的本周期用量，不清历史累计，不要求重置 Xray 原始 counter，
   也不修改用于后续增量计算的 raw baseline。
 
+## Node usage 计量模式
+
+- 计量模式按每台 VPS/Node 独立配置，不是全局默认算法。
+- 必须支持三种模式：`max_in_out` 取 `MAX(inbound, outbound)`；`sum_in_out` 取
+  `SUM(inbound, outbound)`；`outbound_only` 只取 outbound。
+- 中心 UI 必须显式配置该字段，初始默认 `sum_in_out`；生成并下发到节点的 `TrafficPolicy` 必须携带该值。
+- 节点缺失或收到未知计量模式属于配置错误，直接报告失败；不得在 Agent runtime 增加隐式默认或 fallback。
+- 三种模式只决定 node scope 的 usage 计算，不改变 client、inbound、outbound 原始 counter 的采集与持久化。
+
 ## Core 扩展边界
 
 XUI 直接复用官方发布的 Xray/sing-box Core 二进制，只做外围管理。“Compiler”是把 XUI 的规范化模型
@@ -125,6 +134,3 @@ health adapter 仍检查 `xray.service`。
 
 - 当前没有与 runnable Controller startup 相关的未决产品事项；其他领域出现会改变产品行为的选择时，
   由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
-- N05-F01：节点尚未收到或找不到本地 `TrafficPolicy` 时，node scope 应默认按 inbound+outbound 计量、
-  默认只按 outbound 计量，还是暂停更新 node counter 并报告 policy unavailable，待用户裁决。client、
-  inbound、outbound raw counters 的采集不受该 node-scope 选择影响。
