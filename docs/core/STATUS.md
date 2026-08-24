@@ -9,11 +9,12 @@
 
 ## 当前工作锁
 
-2026-08-24 当前 Supervisor Session `01a03293-25ca-79e0-9c75-b5c4988f631c` 已因上下文压缩及一次关键术语
-漂移冻结新 Function 调度并启动正式换届。Issue #761 / PR #762 已把 TrafficPolicy provider catalog 集成
-合入 `main@d69c03d5fb62e1b0db2f841a90451ce6bd0fd453`；Reviewer 已归档。当前无 Active Reviewer/Worker；正式
-PM10 Session `01a03296-14e6-7c12-8735-1b27786a2abe` 已返回 catalog ownership blocker 后 idle，未创建
-N03-F23/N03-F24 Issue、产品 branch 或 Worker。继任 Supervisor fresh 接管前不得恢复新 Function 调度。
+2026-08-24 继任 Supervisor 已从 `origin/main@e4e18279d5a8696dc8d97a66527aa4ba64656c49` 完成 fresh
+接管，换届冻结已解除。Issue #761 / PR #762 已把 TrafficPolicy provider catalog 集成合入
+`main@d69c03d5fb62e1b0db2f841a90451ce6bd0fd453`；Reviewer 已归档。当前无 Active Reviewer/Worker；正式
+PM10 Session 已返回 catalog ownership blocker 后 idle，未创建 N03-F23/N03-F24 Issue、产品 branch 或
+Worker。下一步恢复该 PM10 Session，串行交付同一 deep module 内的 N03-F23/N03-F24，再按 fresh 依赖闭合
+后续 consumer；不得提前启动 N05-F01。
 
 XUI 明确没有商业计费、余额、订单、价格、套餐或支付功能；三种 mode 仅是节点流量用量的统计/计量口径。
 不得再用“计费功能”描述或扩大这一能力。
