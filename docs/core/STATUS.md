@@ -13,15 +13,21 @@
 执行与生命周期收口不逐项申请；除非需要真实产品裁决或正式 Supervisor 交接，否则持续推进。未经用户
 明确要求仍不得读取、恢复或管理 Zcode。
 
+PM 或一轮 Function 完成本身不触发 Supervisor 交接；无污染时收口后继续 fresh 选择下一项。当前 Supervisor
+已察觉上下文污染可能影响需求理解，因此已冻结新 Function 调度。不催促、不打断或强停已指派 PM/Worker，
+允许 PM 完成当前指派任务，并等待冻结时全部尚未返回的已指派 PM 返回；判断依据不是某一时刻是否
+running。生命周期异常时只可恢复/替换同一任务链，不得新派 Function。PM 返回是指最终短证据包或明确 blocker；阶段汇报不结束
+等待。冻结时尚未返回的 PM 全部返回后，再 fresh 持久化状态并启动 Supervisor 交接。
+
 任何旧状态、task ID、commit、Issue、PR、Role 或队列记录都只是历史证据。产品行为和优先级服从用户
 最新裁决；代码、Git、GitHub、Role 等客观运行状态必须在执行前 fresh 查询，旧快照与 fresh 客观事实
 冲突时修正旧快照，不得反向覆盖用户产品裁决。
 
 ## 当前 blocker 与下一步
 
-1. 用户已要求等待当前 PM 完成后正式交接且不要催促；当前 N05-F03 已自然闭环，Supervisor 已停止新调度。
-   正式 PM10 与 Worker 均已归档，主 worktree clean，`main == origin/main ==
-   6c4161f9e2771a08e38f6f295b9e5eaf52f090ae`，Zcode 未启用。
+1. 正式 PM10 尚未返回 N05-F05 最终短证据包；Supervisor 只等待 PM 返回并监控高层生命周期，不催促、
+   不联系或验收 Worker。共享 `/work/xui` 已恢复 clean，`main == origin/main ==
+   956f0e6cd66496510edfb1c717e8f970ed85a980`。PM10 返回后 fresh 持久化并交接，不再启动下一 Function。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
    P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。Bundle core-neutral
@@ -32,8 +38,8 @@
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
 5. N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。
    N04-F10、N05-F02、N05-F03 已解除 N05-F01 的 boot identity、stat-name parser 和 delta 依赖；N04-F06、
-   N05-F04/F05 仍未完成，不得提前启动 N05-F01 orchestrator。下一 Supervisor 先 fresh 核验，再判断
-   N05-F05 pure leaf、N04-F06 QueryStats 或 N05-F04→N03-F12 provider 链，不从旧状态直接启动。
+   N05-F04 仍未完成，N05-F05 正在交付，不得提前启动 N05-F01 orchestrator。当前 Supervisor 等 PM10
+   自然收口后先 fresh 核验，再判断 N04-F06 QueryStats 或 N05-F04→N03-F12 provider 链，不从旧状态直接启动。
 
 ## 已完成能力
 

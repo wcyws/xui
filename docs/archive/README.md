@@ -62,14 +62,18 @@
   关键词 `意外导致流量清零`、`加上之前统计到的流量`、`N05-F03`、`ComputeDelta`；核对 Xray 原始 counter
   意外回退时保留历史累计并把清零后当前读数作为新增流量，以及用户主动 cycle reset 的独立边界。
 - [`2026-08-24_USER_DIALOGUE_SUPERVISOR_CLOSEOUT_AFTER_PM.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_CLOSEOUT_AFTER_PM.md)：
-  关键词 `等待当前PM完成后交接`、`不要催促`、`N05-F03`；核对本轮停止新调度、等待当前 PM 自然完成并
-  进行 Supervisor 正式交接的最新触发。
+  关键词 `等待当前PM完成后交接`、`不要催促`、`N05-F03`；核对当时停止新调度并等待 PM 的历史触发；
+  不作为 current 通用交接条件，最新触发语义见本节的 continuity/handoff-trigger 专题。
 - [`2026-08-24_USER_DIALOGUE_SUPERVISOR_SELF_HANDOFF_AND_DRIFT.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_SELF_HANDOFF_AND_DRIFT.md)：
   关键词 `启动新的supervisor`、`归档自己`、`污染`、`漂移抑制`、`PM`、`reviewer`；核对 Supervisor
   主动识别上下文问题、通信后职责自检，以及确认新 Supervisor 接管后自行归档或由用户手动归档的要求。
 - [`2026-08-24_USER_DIALOGUE_MULTI_USER_ENVIRONMENT_CORRECTION.md`](2026-08-24_USER_DIALOGUE_MULTI_USER_ENVIRONMENT_CORRECTION.md)：
   关键词 `多位linux用户`、`root权限`、`自己用户环境`、`账号锁`；核对多人共同开发时 root 只是权限能力、
   各用户继续使用自己的环境且不得扩大解释为同一账号锁的纠正。
+- [`2026-08-24_USER_DIALOGUE_SUPERVISOR_CONTINUITY_HANDOFF_TRIGGER.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_CONTINUITY_HANDOFF_TRIGGER.md)：
+  关键词 `怎么又停了`、`持续监控`、`PM完成本轮`、`污染理解`、`交接触发器`；核对 Supervisor 不得以
+  阶段汇报或 PM/Function 完成为停点，收口后必须继续推进；察觉污染可能影响理解时先冻结新调度，不打断
+  活动 PM/Worker，等待 PM 自然收口后再交接。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 
