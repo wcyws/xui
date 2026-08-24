@@ -125,6 +125,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - N04-F10 correction 下游交接目标：Provider PM08；consumer PM10/N05-F01；PM10 只传 context 并取得
   `(string, error)`，process discovery 保留在 PM08。本任务测试只证明 process identity 读取、boot ID 稳定性和
   error cause/context；不宣称 N05-F01 caller 或完整 traffic 主链已闭合。
+- N04-F10 实现 head：`814370d11b12e3f4e95ae09740544ca3d14baa40`。新增
+  `(*RuntimeStatusProvider).GetXrayBootID(ctx)`，从固定 `xray.service` MainPID 读取 `/proc/<pid>/stat` field 22
+  并复用既有 formatter；focused、identity stability/change、package race、package/global vet、gofmt、diff/path
+  checks 通过。全仓仅失败于未改动的 N02-F01 root permission-probe；失败包相对 baseline 无 diff，未发现 N04-F10
+  regression。PR 尚待本 Worker 创建；PM10/N05-F01 caller 仍不在本任务范围。
 
 - 最近完成任务：N04-F06 `QueryStats(pattern, reset) -> []RawStat`；Function Issue
   [#734](https://github.com/wcyws/xui/issues/734) 已关闭，唯一产品分支
