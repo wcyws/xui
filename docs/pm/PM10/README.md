@@ -117,14 +117,18 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N05-F05 已由 PM fixed-head 验收并通过产品 PR #729 交付（pure provider；不代表 traffic 主链完成；PR 动态状态 fresh 查询）
+- 状态：`N03-F12 CounterRepo.AddDelta(scope, delta)` 已完成实现与 PM fixed-head 验收；唯一产品 PR [#743](https://github.com/wcyws/xui/pull/743) 已创建（动态状态 fresh 查询）
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：无；最近交付为 `N05-F05 ComputeNodeUsage(mode, deltas)`（已关闭 Function Issue [#727](https://github.com/wcyws/xui/issues/727)）
-- Active Worker：无；正式 Worker Session `01a031f5-ff0d-7b72-85a1-78185975a579` 已归档，唯一产品 branch 与 clean Worker worktree 均已回收
-- 稳定实现锚点：commit `e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`；唯一产品 PR [#729](https://github.com/wcyws/xui/pull/729) 已合并为 `main@95764e6e8df9f462d3ffceace18c7ef04326082f`。
+- 当前任务：`N03-F12`；Function Issue [#742](https://github.com/wcyws/xui/issues/742)，唯一产品 PR [#743](https://github.com/wcyws/xui/pull/743)，唯一 branch `pm10/n03-f12-counter-add-delta-742`，baseline `origin/main@3642e1396ded5ddc0f37744e8d3792f1725df189`
+- Active Worker：正式 Session `01a0324f-47b1-7691-8f5b-10441836fcbc`，`gpt-5.6-luna` / `max`，当前 idle、保留至 PR 合并收口；root 自有 Codex/GitHub 环境、filesystem unrestricted、approval never；allocated worktree `/root/.codex/worktrees/b194/xui`，detached clean `de12e418e02e16fe057fad83cbede84bfb977df3`
+- 最近稳定实现锚点：N05-F05 commit `e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`；产品 PR [#729](https://github.com/wcyws/xui/pull/729) 已合并
 - 已完成能力：N05-F02 parser、N05-F03 delta provider 与 N05-F05 node usage provider；N05-F05 只按本地 policy 提供的两值 mode 计算 inbound+outbound 或 outbound-only bytes，未读取 policy、未接入 caller
-- 阻塞/待协作：无；N05-F01 仍等待 N04-F06、N05-F04 等其他依赖，不由本 slice 扩大处理
-- 验收：fixed code head `b78ad66248bc964fab310a0c9387f2074390c2dc` 的 Standards 0 findings、Spec 0 findings；PM fresh 重跑 `go test -count=1 ./internal/node/traffic`、`go vet ./internal/node/traffic`、gofmt、diff/path check 均通过
-- 生命周期：Worker 启动时共享 `/work/xui` 曾短暂占用产品 branch；PM 在 clean 前提下恢复共享 checkout，Worker 随后只在独立 worktree attach branch；合并后 `/work/xui` 已 fast-forward 到 `main@95764e6e8df9f462d3ffceace18c7ef04326082f`，Worker Session、worktree 及本地/远端产品 branch 均收口
-- Reference：N05-F05 未使用外部 Reference；current contract 与既有 `int64` delta provider 足够
-- 当前边界：只实现 N05-F05 pure usage provider；不实现或宣称 N05-F01、N04-F06、N05-F04、N03-F12、scheduler、quota、counter persistence 或 Agent wiring
+- 阻塞/待协作：N04-F06 已在 PR #739/#740 完整交付，不再是 blocker；N05-F01 现在只等待同域 N03-F12 → N05-F04，本 slice 仅交付 N03-F12
+- 当前合同：exact `(scope_type, scope_id)` SQLite 唯一行；directional delta 通过单条 upsert/returning 原子累加 lifetime totals 与 cycle usage，返回已提交 `TrafficCounter`；不修改 raw baseline/boot identity
+- 实现：code commit `2678909`；`internal/node/state/counters` 提供 concrete `CounterRepo`、`TrafficScope`、`TrafficDelta` 与 `TrafficCounter`，`migrations/node/traffic` 提供独立显式 schema definition；不修改 PM01 core runner/registry
+- 验收：fixed head `78981c54e1375fd9b009ca77ca5d8139204d1375` 的 Standards 0、smell 0、Spec 0；PR 创建后 Worker 在 `5abc151e863a8e2c7598a03d00b20be9ae0339aa` 同步 task current，PM 本次同步 PR 状态后做最终 docs-only fixed-head 复核
+- 验证：PM fresh `go test -count=1 ./internal/node/state/counters ./migrations/node/traffic`、对应 `go vet`、gofmt、diff/path check 均通过；全仓只复现既有 `internal/node/ipc/common` root permission-probe failure
+- Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
+- 下游交接：N05-F04 可构造 exact `TrafficScope` 与 directional `TrafficDelta` 调用 `CounterRepo.AddDelta`，直接获得已提交 counter；本任务不实现 caller
+- 遗留：旧 source catalog `docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md:10494-10502` 仍写 PM00/WP-PM00-017，current route/active catalog 已归 PM10；仅历史 ownership 文字，不影响接口或实现，不在本分支修改
+- 当前边界：不实现或宣称 N05-F04/N05-F01、scheduler、quota、enforcement、Controller、Agent wiring 或 shared migration composition；不读取或管理 Zcode
