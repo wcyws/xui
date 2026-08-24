@@ -19,6 +19,7 @@ func TestTrafficPolicyDocumentStrictJSONContract(t *testing.T) {
 		{name: "unknown value", data: `{"node_usage_mode":"inbound_only"}`, fail: true},
 		{name: "unknown field", data: `{"node_usage_mode":"sum_in_out","extra":true}`, fail: true},
 		{name: "wrong field case", data: `{"Node_Usage_Mode":"sum_in_out"}`, fail: true},
+		{name: "duplicate field", data: `{"node_usage_mode":"sum_in_out","node_usage_mode":"max_in_out"}`, fail: true},
 	}
 
 	for _, tt := range tests {

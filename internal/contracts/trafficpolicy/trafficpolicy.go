@@ -56,9 +56,39 @@ func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 
-	var fields map[string]json.RawMessage
-	if err := decoder.Decode(&fields); err != nil {
+	opening, err := decoder.Token()
+	if err != nil {
 		return err
+	}
+	if opening != json.Delim('{') {
+		return errors.New("traffic policy document must be a JSON object")
+	}
+
+	fields := make(map[string]json.RawMessage, 1)
+	for decoder.More() {
+		keyToken, err := decoder.Token()
+		if err != nil {
+			return err
+		}
+		key, ok := keyToken.(string)
+		if !ok {
+			return errors.New("traffic policy document field name must be a string")
+		}
+		if _, exists := fields[key]; exists {
+			return fmt.Errorf("duplicate traffic policy field %q", key)
+		}
+		var value json.RawMessage
+		if err := decoder.Decode(&value); err != nil {
+			return err
+		}
+		fields[key] = value
+	}
+	closing, err := decoder.Token()
+	if err != nil {
+		return err
+	}
+	if closing != json.Delim('}') {
+		return errors.New("traffic policy document must be a JSON object")
 	}
 	var extra any
 	if err := decoder.Decode(&extra); err != io.EOF {
