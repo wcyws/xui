@@ -105,34 +105,29 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 当前任务：纠正 N04-F10 `GetXrayBootID()` production provider；Function Issue
-  [#753](https://github.com/wcyws/xui/issues/753)，唯一产品分支
-  `pm08/n04-f10-production-provider-753`，Worker current 为
-  [`workers/n04-f10-production-provider.md`](workers/n04-f10-production-provider.md)。fresh
-  `origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce` 已确认 active catalog 的零输入 service 与现有
-  `GetXrayBootID(pid, starttime)` formatter 不闭合；本次保留 formatter，仅新增由 PM08 自行读取固定
-  `xray.service` MainPID 与 `/proc/<pid>/stat` starttime 的 context-aware production seam。
-- Active Worker：正式 Worker Session/task `01a032ad-ba82-7340-b962-e0f4529b31e1` 已 materialize，Role 为
-  Worker，模型/reasoning 为 `gpt-5.6-luna` / `max`。当前 Linux 用户为 `root`，使用自己的 `HOME=/root`、
-  `CODEX_HOME=/root/.codex`；`/root/.codex/config.toml` 与 `/root/.codex/auth.json` 存在但未记录 secret/token；
-  filesystem unrestricted、sandbox disabled、approval `never`，UID 0，具备完全访问与 root 级权限能力。assigned
-  cwd/worktree 为 `/root/.codex/worktrees/c406/xui`，branch/upstream 为
-  `pm08/n04-f10-production-provider-753` / `origin/pm08/n04-f10-production-provider-753`，startup head 为
-  `86c2ef043bf7811c82050419c57259b91ec9e7e8`，baseline 为
-  `origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce`；startup fresh worktree clean，目标 branch 未被其他 worktree
-  占用。只允许 `internal/node/xray/**`、本 README 与上述 Worker current；不得修改 PM10 code/current、global
-  canonical、StartSlot/deployment/stats/traffic/Agent wiring，也不得读取或管理 Zcode。
-- N04-F10 correction 下游交接目标：Provider PM08；consumer PM10/N05-F01；PM10 只传 context 并取得
-  `(string, error)`，process discovery 保留在 PM08。本任务测试只证明 process identity 读取、boot ID 稳定性和
-  error cause/context；不宣称 N05-F01 caller 或完整 traffic 主链已闭合。
+- 最近完成任务：纠正 N04-F10 `GetXrayBootID()` production provider；Function Issue
+  [#753](https://github.com/wcyws/xui/issues/753) 已关闭，唯一产品 PR
+  [#754](https://github.com/wcyws/xui/pull/754) 已以 merge commit
+  `297dc0704fbd317bd296410557c83879b80968ac` 合入 `main`；accepted product head 为
+  `685c99cfd1eae03eb78669ecc0418701a48ef072`。Worker current 为
+  [`workers/n04-f10-production-provider.md`](workers/n04-f10-production-provider.md)。
+- N04-F10 已完成能力：保留 exported pure `GetXrayBootID(pid, starttime)` formatter，并新增
+  `(*RuntimeStatusProvider).GetXrayBootID(ctx) (string, error)` production seam；PM08 从固定
+  `xray.service` 读取正数 MainPID 与 `/proc/<pid>/stat` field 22 starttime，PM10/N05-F01 只传 context。
+  `MainPID<=0` 在 `systemd-parse` 失败，不读取 `/proc/0/stat`；command/read/numeric parse 错误保留真实 cause
+  与 `module/function/unit/phase` context。
 - N04-F10 稳定实现证据：实现 commit `814370d11b12e3f4e95ae09740544ca3d14baa40`，MainPID 校正与新增
   parse-cause tests commit `79c5020fd12e4231e860ef5d41f3aa7da30affaa`。新增
   `(*RuntimeStatusProvider).GetXrayBootID(ctx)`，从固定 `xray.service` MainPID 读取 `/proc/<pid>/stat` field 22
   并复用既有 formatter；focused、identity stability/change、package race、package/global vet、gofmt、diff/path
   checks 通过。全仓仅失败于未改动的 N02-F01 root permission-probe；失败包相对 baseline 无 diff，未发现 N04-F10
-  regression。唯一产品 PR [#754](https://github.com/wcyws/xui/pull/754) 为本修正的 sole candidate；PR head、状态和
-  mergeability 均为动态事实，必须 fresh 查询，不在 current 固化 branch tip；Issue #753 与 tracking #41 未关闭。
-  PM10/N05-F01 caller 仍不在本任务范围，待 PM08 review/merge/closeout。
+  regression。PM fixed-head review 在 `685c99c` 达到 Standards `0 hard / 0 smell`、Spec `PASS / 0 blocker`；
+  4 条 review thread 均已 resolved。PM10/N05-F01 caller 仍由 PM10 实现，本任务不宣称完整 traffic 主链闭合。
+- N04-F10 生命周期：Active Worker 无；正式 Worker Session/task
+  `01a032ad-ba82-7340-b962-e0f4529b31e1`（`gpt-5.6-luna` / `max`）已归档；clean assigned worktree
+  `/root/.codex/worktrees/c406/xui` 已回收；远端与本地实现分支
+  `pm08/n04-f10-production-provider-753` 已删除。tracking [#41](https://github.com/wcyws/xui/issues/41)
+  保持 OPEN；无 workaround 或 PM08 functional technical debt。
 
 - 最近完成任务：N04-F06 `QueryStats(pattern, reset) -> []RawStat`；Function Issue
   [#734](https://github.com/wcyws/xui/issues/734) 已关闭，唯一产品分支
