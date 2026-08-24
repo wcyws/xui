@@ -115,21 +115,25 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   存在但不记录 secret；filesystem unrestricted/full access、approval `never`，assigned
   cwd/worktree 为 `/root/.codex/worktrees/3208/xui`，branch/upstream 为
   `pm08/n04-f06-query-stats-734` / `origin/pm08/n04-f06-query-stats-734`，startup head 为
-  `3664b4420a6ca063c17ffea5c5d845f39a9a8e6e`。
+  `3664b4420a6ca063c17ffea5c5d845f39a9a8e6e`；随后已将 fresh
+  `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa`（PR #738）以 merge 方式同步到本 branch，未 rebase。
 - N04-F06 边界：向显式 loopback Xray gRPC Stats API 转发 `pattern/reset`，返回最小
   `RawStat{Name string, Value int64}` 列表；失败保留真实 cause 与 QueryStats context，不拥有、修改或清空
   XUI 本地计量。直接 consumer 为 PM10/N05-F01；N05-F01 仍另等 N05-F04→N03-F12，本 leaf 不代表完整
   traffic collector、Agent wiring、counter persistence、quota 或 scheduler 已完成。
 - Active Worker：Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65` active；tracking
   [#41](https://github.com/wcyws/xui/issues/41) 与 Function Issue #734 保持 OPEN，尚未创建产品 PR，
-  实现因依赖 scope blocker 尚未开始；fresh GitHub 未发现重复 N04-F06 Function Issue。
+  实现尚未开始；依赖方案已由 Reviewer/Supervisor 收敛，等待 PM08 第二条实现授权；fresh GitHub 未发现重复
+  N04-F06 Function Issue。
 - N04-F06 startup gate：首次 fresh 检查发现 assigned worktree detached，PM08 在确认无其他 worktree
   占用后将同一 worktree attach 到既有唯一 branch；复验通过，未创建第二 Worker、branch、Issue 或 PR。
-- N04-F06 implementation blocker：Reference `XTLS/Xray-core` `v26.7.28` /
-  `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 Stats API wire 已核验；详见 Worker current 的
-  exact files 与结论。产品 `go.mod/go.sum` 缺少 gRPC/protobuf 依赖，真实最小 client 需要共享
-  dependency path；手写 transport 与 fake/no-op 均不接受。恢复条件为 Supervisor/user 明确授权依赖
-  路径及方案；Issue #734/#41 OPEN，产品 PR 未创建，branch/worktree 保持 clean recovery state。
+- N04-F06 dependency decision：Reference `XTLS/Xray-core` `v26.7.28` /
+  `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 Stats API wire 已核验；详见 Worker current 的 exact
+  files 与结论。Reviewer/Supervisor 已临时授权本 Function 使用 `internal/node/xray/**`、`go.mod`、
+  `go.sum` 和两份 PM08 current，固定直 pin gRPC `v1.82.1`、protobuf `v1.36.11`，并原样同步官方
+  `command.proto`、`command.pb.go`、`command_grpc.pb.go` 到 PM08 私有子包；不引入 Xray module、手写
+  transport、retry 或 fake/no-op。实现仍未开始，等待 PM08 第二条实现授权；Issue #734/#41 OPEN，产品 PR
+  未创建，branch/worktree 保持 clean recovery state。
 - 最近完成任务：N04-F10 `GetXrayBootID(pid, starttime)` 已通过唯一产品 PR
   [#712](https://github.com/wcyws/xui/pull/712) 合入 `main`，merge commit
   `ba79692402de28ecf0452212ca772cb0193cf7ab`；Function Issue

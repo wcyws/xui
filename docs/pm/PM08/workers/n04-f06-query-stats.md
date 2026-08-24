@@ -8,6 +8,8 @@
 - PM tracking: [#41](https://github.com/wcyws/xui/issues/41)
 - Unique product branch: `pm08/n04-f06-query-stats-734`
 - Baseline: `origin/main@e669bb9b86590141dfee851af5af90658237579d` (includes PR #733)
+- Fresh main sync: `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa` (PR #738) was merged into this
+  branch with no rebase before this governance update.
 - Product PR: not created until the Worker has a reviewable implementation
 
 ## Goal and contract
@@ -30,11 +32,16 @@ The active catalog is authoritative for the Function ID, owner, signature, calle
 
 ## Allowed scope
 
-- Code: `internal/node/xray`
+- Temporary code: `internal/node/xray/**`
+- Temporary shared dependency files: `go.mod`, `go.sum`
 - Documents: this file and `docs/pm/PM08/README.md`
 - GitHub: Function Issue #734 and the single product PR for this branch
 
-Do not modify `go.mod`/`go.sum`, Agent config/wiring, PM10 paths, shared contracts, database schema, API routes, catalog, global current docs, or Zcode. If a real implementation cannot be completed without one of those changes, stop and report the exact missing contract/change to PM08.
+Do not modify Agent config/wiring, PM10 paths, shared contracts, database schema, API routes, catalog, global
+current docs, or Zcode. The temporary dependency exception is limited to direct pins of
+`google.golang.org/grpc v1.82.1` and `google.golang.org/protobuf v1.36.11`, plus an exact sync of the registered
+Xray Reference `command.proto`, `command.pb.go`, and `command_grpc.pb.go` into a PM08-private subpackage under
+`internal/node/xray`. Do not import the Xray module, hand-write transport, add retry, or use fake/no-op behavior.
 
 ## Minimal definition of done
 
@@ -78,12 +85,13 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   no other worktree occupied the branch and attached this same worktree to it without creating a second
   Worker, branch, Issue, or PR. The recheck passed with active Session, clean branch/upstream, baseline
   ancestry, Issue #734 and tracking #41 OPEN, and no task product PR.
-- Implementation: blocked before implementation by the dependency scope blocker; Product PR not created.
+- Implementation: not started; the dependency decision is resolved, pending PM08's second implementation
+  authorization. Product PR not created.
 - Document conflict: none.
 - Reference checkout: local ignored checkout at `reference_projects/Xray-core`, exact commit
   `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`); it is not tracked or submitted.
 
-## Implementation blocker
+## Dependency decision
 
 - Reference files read: `app/stats/command/command.proto`, `app/stats/command/command.pb.go`,
   `app/stats/command/command_grpc.pb.go`, `app/stats/command/command.go`,
@@ -91,12 +99,11 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 - Wire conclusion: Xray exposes `StatsService.QueryStats` at
   `/xray.app.stats.command.StatsService/QueryStats`; `QueryStatsRequest.Pattern` and `Reset_` are
   forwarded exactly, and the response contains repeated `Stat{Name, Value}` records.
-- Dependency gap: the product `go.mod`/`go.sum` and existing code have no
-  `google.golang.org/grpc`, `google.golang.org/protobuf`, or Xray module dependency. Reference
-  `go.mod` requires gRPC `v1.82.1` and protobuf `v1.36.11`; the current module cache has no gRPC module.
-- A real minimal generated client therefore requires an explicitly authorized `go.mod`/`go.sum` dependency
-  path. Hand-writing HTTP/2, gRPC framing, and protobuf wire transport would be a new non-minimal transport
-  and is rejected; fake/no-op production behavior is also rejected.
-- Recovery condition: Supervisor/user must explicitly authorize the shared dependency path and dependency
-  solution. Until then implementation and PR remain not started; Issue #734 and tracking #41 remain OPEN,
-  and the branch/worktree remain a clean recovery state.
+- Reviewer/Supervisor resolved the dependency decision without a new user product choice: PM08 has temporary
+  shared-path ownership for this Function, while long-term catalog ownership remains PM00.
+- The fixed solution is to direct pin gRPC `v1.82.1` and protobuf `v1.36.11` in `go.mod`/`go.sum`, and copy
+  the exact registered Reference proto/generated client files into a PM08-private subpackage under
+  `internal/node/xray`. Do not import the Xray module, hand-write HTTP/2/gRPC/protobuf transport, add retry,
+  or use fake/no-op behavior.
+- Current implementation and PR remain not started during this governance-only sync; Issue #734 and tracking
+  #41 remain OPEN. The next gate is PM08's second implementation authorization on this same branch.
