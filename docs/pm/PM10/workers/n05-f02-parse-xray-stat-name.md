@@ -45,14 +45,14 @@
 
 ## Worker lifecycle
 
-- Session：`01a0318e-ebd1-7e81-8fcf-ced6781e72a6`；startup acceptance 已通过，状态 active。
+- Session：`01a0318e-ebd1-7e81-8fcf-ced6781e72a6`；startup acceptance 已通过，完成后已归档。
 - 模型：`gpt-5.6-luna` / `max`。
 - 正式账号锁：`root`，`HOME=/root`，`CODEX_HOME=/root/.codex`，filesystem/sandbox 完全访问，approval 不阻塞。
-- cwd/worktree：`/root/.codex/worktrees/e21f/xui`；branch `pm10/n05-f02-parse-xray-stat-name`。
+- cwd/worktree：`/root/.codex/worktrees/e21f/xui`；branch `pm10/n05-f02-parse-xray-stat-name`；完成后 clean worktree 与 local/remote branch 已回收。
 - baseline：`62873375dc8b8fdd88f80b3da3b65ada46b55a08`；implementation commit：`7a642639950fe6c606aeae7ec7199d79dae70597`；PR head 由 GitHub fresh 查询。
 
 ## 当前状态
 
-- Ready handoff 已准备；parser 与表驱动 focused tests 已完成，PR [#717](https://github.com/wcyws/xui/pull/717) 已创建，等待 PM fixed-head review、返修决定与合并；Worker 不自行合并。
-- 当前验证：`go test ./internal/node/traffic`、`gofmt`、`git diff --check` 已通过。
+- 已完成：parser 与表驱动 focused tests 通过 PR [#717](https://github.com/wcyws/xui/pull/717) 合入 `main@32231e1b4690da3c9ec67814e84cfb8e49f1c7d1`；Function Issue #716 已收口。
+- 验收：fixed-head `760fc77b7e819af9078490f2e9bd13451a535361` 的 Standards/Spec 均 0 findings；merged-main `go test -count=1 ./internal/node/traffic`、package vet、gofmt 与 diff check 通过。
 - 当前实现只提供 pure parser；不代表 N05-F01 或完整 traffic 主链已实现。
