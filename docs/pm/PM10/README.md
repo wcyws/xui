@@ -117,19 +117,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`N05-F04 ApplyCounterDelta(scope, delta)` Worker startup validation、traffic-to-counter service 实现、focused 验证与双轴 review 均已完成；产品 PR 创建、merge preflight、合并和 closeout 待 PM10 处理
+- 状态：`N05-F04 ApplyCounterDelta(scope, delta)` 已由 PM fixed-head 验收并通过唯一产品 PR [#747](https://github.com/wcyws/xui/pull/747) 合入 `main@b647199092504ec06691835f81097ae32960bbdd`
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：仅 `N05-F04`，Function Issue [#746](https://github.com/wcyws/xui/issues/746)；唯一产品分支 `pm10/n05-f04-apply-counter-delta-746`；产品 PR 尚未创建，由 PM10 创建并负责收口
-- Active Worker：正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a`（`gpt-5.6-luna` / `max`）fresh 状态为 `active`，实际 worktree `/root/.codex/worktrees/3ab2/xui`；不创建第二 Worker，不把 branch/worktree 单独当作 Active 证据
-- 当前 baseline：`origin/main@01fcaa572f1409dfad88f35a890658d39d99af18`；focused baseline 通过，全仓仅复现既有 `internal/node/ipc/common` root permission-probe failure
+- 当前任务：无；最近交付为 `N05-F04`，Function Issue [#746](https://github.com/wcyws/xui/issues/746) 已关闭，产品 PR [#747](https://github.com/wcyws/xui/pull/747) 已合并
+- Active Worker：无；正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a` 已归档，clean allocated worktree `/root/.codex/worktrees/3ab2/xui` 已回收
+- 稳定实现锚点：code commit `b5a958d9ad0e970ad97266a9f1c0a2e72989aeb2`；accepted PR head `8f438e8e30062f6a0c5b44d4c6b8778cf8497bbc`；product merge `b647199092504ec06691835f81097ae32960bbdd`
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N05-F05 node usage provider 与 N03-F12 SQLite atomic counter delta repository；N05-F04 已完成对 N03-F12 的薄 service 组合，这些 providers 尚未由 N05-F01 orchestrator 组合
-- 阻塞/待协作：N05-F01 及其他 Function 继续不启动；N05-F04 当前无合同、ownership、shared schema 或允许路径 blocker，PM10 后续负责产品 PR、merge preflight、合并和 closeout
+- 阻塞/待协作：N05-F04 已解除 N05-F01 的最后一个 provider 依赖；本轮按用户要求不启动 N05-F01 或其他 Function，向 Supervisor 交接后由新一轮 fresh 路由决定
 - 当前合同：exact `(scope_type, scope_id)` SQLite 唯一行；directional delta 通过单条 upsert/returning 原子累加 lifetime totals 与 cycle usage，返回已提交 `TrafficCounter`；不修改 raw baseline/boot identity
 - 实现：既有 code commit `2678909` 提供 concrete `CounterRepo`、`TrafficScope`、`TrafficDelta` 与 `TrafficCounter`；本 Worker commit `b5a958d9` 在 `internal/node/traffic/counter_service.go` 增加 `CounterService` 与 `ApplyCounterDelta`，直接复用 N03-F12，不修改 provider、migration 或 PM01 core runner/registry
-- 验收：修正 head `dccaf8804cc9aaa6250206f962a1a8e9c26f7598` 的独立双轴复核为 Standards 0 hard/0 smell、Spec 0；首轮发现的三项 current 文档一致性问题已在同一 branch 全部修复，产品 PR 创建与 merge preflight 待 PM10 完成
+- 验收：最终产品 head `8f438e8e30062f6a0c5b44d4c6b8778cf8497bbc` 的 Standards 0 hard/0 smell、Spec 0；首轮三项 current 文档 findings 已在同一 branch 修复，GitHub merge 前 exact head、mergeability、CLEAN 与无 checks 状态 fresh 核验通过
 - 验证：focused `go test -count=1 ./internal/node/traffic ./internal/node/state/counters ./migrations/node/traffic`、对应 `go vet` 和 gofmt 均通过；真实 traffic-to-SQLite 集成测试覆盖 exact scope/delta、total/cycle committed persistence 与 provider error cause；全仓只复现既有 `internal/node/ipc/common` root permission-probe failure
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
 - 下游交接：N05-F04 提供 `traffic.NewCounterService(repo)` 与 `service.ApplyCounterDelta(scope, delta)`；调用方传入 exact `counters.TrafficScope`/`TrafficDelta`，直接获得已提交 `TrafficCounter`；本任务不实现 N05-F01 caller
 - 遗留：旧 source catalog `docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md:10494-10502` 仍写 PM00/WP-PM00-017，current route/active catalog 已归 PM10；仅历史 ownership 文字，不影响接口或实现，不在本分支修改
-- 生命周期：Function Issue #746 与唯一 branch `pm10/n05-f04-apply-counter-delta-746` 保留；Worker worktree `/root/.codex/worktrees/3ab2/xui` 保全；产品 PR 尚未创建，PM10 负责后续 merge preflight、合并和 closeout；未修改共享 `/work/xui`
-- 当前边界：仅实现 N05-F04；不实现或宣称 N05-F01、scheduler、quota、enforcement、Controller、Agent wiring 或 shared migration composition；不读取或管理 Zcode
+- 生命周期：产品远端 branch 已由 GitHub merge 自动删除，本地产品 branch 已回收；正式 Worker 已归档且 clean worktree 已回收；docs-only closeout 合并后回收其 branch；未修改共享 `/work/xui`
+- 当前边界：N05-F04 已完成，但不实现或宣称 N05-F01、scheduler、quota、enforcement、Controller、Agent wiring 或 shared migration composition；不读取或管理 Zcode

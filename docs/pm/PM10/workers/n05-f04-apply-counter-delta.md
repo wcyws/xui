@@ -62,7 +62,7 @@ PM10 README、DELIVERY/GITHUB，以及 catalog 中 N05-F04/N03-F12/N05-F01 精�
 ## Worker handoff
 
 - 状态：startup validation PASS；唯一正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a`
-  （`gpt-5.6-luna` / `max`）在任务列表 fresh 显示 `active`，实际 worktree 为
+  （`gpt-5.6-luna` / `max`）在启动验收时 fresh 显示 `active`，实际 worktree 为
   `/root/.codex/worktrees/3ab2/xui`。未创建第二 Worker、Reviewer 或其他 Function。
 - 环境/Git：当前用户 `root`（uid/gid `0:0`），使用自己的 `HOME=/root`、`CODEX_HOME=/root/.codex`；
   filesystem 为 unrestricted、permission profile 为 `danger-full-access`、approval 为 `never`，具备 root
@@ -78,6 +78,20 @@ PM10 README、DELIVERY/GITHUB，以及 catalog 中 N05-F04/N03-F12/N05-F01 精�
   仍可观察。focused `go test -count=1`、focused `go vet` 和 gofmt 已通过。
 - baseline：`origin/main@01fcaa572f1409dfad88f35a890658d39d99af18`；focused baseline 通过；全仓仍只复现
   `internal/node/ipc/common` 的既有 root permission-probe 失败，未扩大范围。
-- GitHub/lifecycle：Function Issue #746 与 tracking #715 保持 OPEN；exact branch 只有一个，尚无产品 PR；
-  本 Worker 的实现与最小证据已提交于 `b5a958d9`，后续产品 PR、双轴 review、返修、合并和 closeout 由 PM10
-  负责。
+- Worker 交接点：Function Issue #746 与 tracking #715 当时保持 OPEN，exact branch 只有一个且尚无产品 PR；
+  实现与最小证据已提交于 `b5a958d9`，随后由 PM10 按下节完成 acceptance 和 lifecycle closeout。
+
+## PM acceptance and closeout
+
+- 最终 accepted product head：`8f438e8e30062f6a0c5b44d4c6b8778cf8497bbc`；独立 Standards 复核为
+  `0 hard / 0 smell`，独立 Spec 复核为 `0 findings`。首轮三个 current 文档 finding 均在同一 branch 修复。
+- 产品交付：唯一 PR [#747](https://github.com/wcyws/xui/pull/747) 已合并为
+  `b647199092504ec06691835f81097ae32960bbdd`；Function Issue #746 已由 `Closes #746` 自动关闭，tracking #715
+  保持 OPEN。
+- merged-main 数据流：N05-F01（未来 caller）→ `traffic.CounterService.ApplyCounterDelta` →
+  `counters.CounterRepo.AddDelta` → SQLite 原子更新 lifetime total/cycle usage → 返回 committed
+  `TrafficCounter`；本任务只完成 caller 之后的 service-to-repository 真实链，不宣称 N05-F01 已实现。
+- lifecycle：正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a` 已归档；clean allocated worktree
+  `/root/.codex/worktrees/3ab2/xui` 已回收；产品远端 branch 由 GitHub 自动删除，本地产品 branch 已删除。
+- 遗留：无功能技术债或临时变通。N05-F01 的最后一个 provider 依赖已解除，但本轮不启动下一 Function；
+  Zcode 未读取或管理。
