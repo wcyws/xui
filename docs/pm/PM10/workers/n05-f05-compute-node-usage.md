@@ -71,7 +71,7 @@
 
 ## Current
 
-- 状态：三模式 correction 已完成代码实现，正在进行最终 focused 验证、文档收口、提交和推送。
+- 状态：Ready handoff；三模式 correction 已完成、验证并推送，PM 可在同一 branch 创建唯一产品 PR。
 - Fresh intake：本 Session 使用当前用户 `root` 自己的 `/root` 与 `/root/.codex`，分配的
   detached worktree 为 `/root/.codex/worktrees/423d/xui`；startup head 为
   `501e67f2016d28ed7207fcf84a128c2608ae3701`，base 为 `origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce`。
@@ -81,9 +81,17 @@
 - 兼容性：旧常量名和计量语义保持；底层 bool 表示按 PM 裁决改为显式 policy string，以容纳第三种有效模式。
   三种已知 mode 显式分支计算，未知值不落入 SUM fallback；pure leaf 对直接传入的未知 typed mode
   fail-fast，用户侧配置校验和错误报告仍由未来 policy reader/call seam 负责，不在本 correction。
-- 测试：TDD red 已证明旧实现缺少新 mode；更新后的三模式 focused test 已通过，最终 go test/vet/gofmt/
-  diff/path 证据待收口。
+- 测试：TDD red 已证明旧实现缺少新 mode；`go test -count=1 ./internal/node/traffic`、
+  `go vet ./internal/node/traffic`、gofmt、`git diff --check 501e67f2016d28ed7207fcf84a128c2608ae3701...HEAD`
+  和允许路径检查均 PASS。
+- Review：固定基线 `501e67f2016d28ed7207fcf84a128c2608ae3701` 的 Standards 0 hard findings、Spec 0；
+  旧 alias 名称仅为兼容性 judgment call，已用注释明确其 SUM 语义。
+- Commit：实现与验证证据 commit 为 `e1ed8c124c96e490fac1f4a0c41e86d4e6e0e3e6`，已非强制推送至
+  `origin/pm10/n05-f05-modes-752`；推送前远端仍为 startup head `501e67f2016d28ed7207fcf84a128c2608ae3701`，
+  推送后本地/远端均为该实现 commit。
 - Git：目标 branch `pm10/n05-f05-modes-752` 已在另一 PM worktree 占用；本 Session 不切换或触碰该
-  worktree，将从 detached HEAD 非强制推送到同一远端 branch。
+  worktree；本 Session 保持分配的 detached worktree，当前实现完成时 clean。
 - 当前改动路径：`internal/node/traffic/node_usage.go`、`internal/node/traffic/node_usage_test.go` 与本任务文件；
   未修改 N05-F01、policy reader、scheduler、quota/enforcement、Controller/UI、Agent wiring 或 Zcode。
+- 遗留/交接：本 pure leaf 没有业务技术债；用户侧 required/default policy、显式下发和缺失/未知配置错误仍由
+  后续 policy reader/Controller/UI/N05-F01 任务负责，本 Worker 未宣称其完成。未创建 PR、未合并 Issue、未创建第二 branch。
