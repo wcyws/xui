@@ -31,8 +31,8 @@
 - 调用链/数据流：未来 N05-F01 caller 提供 Xray PID 与 `/proc/<pid>/stat` starttime clock ticks；
   `xray.GetXrayBootID(pid, starttime)` 以十进制 `pid:starttime` 形成稳定、无歧义 identity。当前未接入 consumer，
   未新增 I/O、hash、随机值、host boot ID、fallback、校验或抽象。
-- 遗留项：N05-F01 consumer wiring 及 PR/Issue/tracking 收口由 PM08 负责；Worker 未合并 PR、关闭 Issue、修改 tracking
-  或回收 branch/worktree。
+- 遗留项：N05-F01 consumer wiring 与 active catalog 的真实 caller integration 由 PM10 后续交付；本 PR/Issue/
+  tracking 收口由 PM08 负责。Worker 未合并 PR、关闭 Issue、修改 tracking 或回收 branch/worktree。
 
 ## 目标与冻结接口
 
