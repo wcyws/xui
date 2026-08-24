@@ -122,9 +122,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   XUI 本地计量。直接 consumer 为 PM10/N05-F01；N05-F01 仍另等 N05-F04→N03-F12，本 leaf 不代表完整
   traffic collector、Agent wiring、counter persistence、quota 或 scheduler 已完成。
 - Active Worker：Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65` active；tracking
-  [#41](https://github.com/wcyws/xui/issues/41) 与 Function Issue #734 保持 OPEN，尚未创建产品 PR，
-  实现尚未开始；依赖方案已由 Reviewer/Supervisor 收敛，等待 PM08 第二条实现授权；fresh GitHub 未发现重复
-  N04-F06 Function Issue。
+  [#41](https://github.com/wcyws/xui/issues/41) 为 RESUMED/OPEN，Function Issue #734 为 OPEN；实现候选
+  commit 为 `00d4db1`，产品 PR 待本轮证据推送后创建；fresh GitHub 未发现重复 N04-F06 Function Issue。
 - N04-F06 startup gate：首次 fresh 检查发现 assigned worktree detached，PM08 在确认无其他 worktree
   占用后将同一 worktree attach 到既有唯一 branch；复验通过，未创建第二 Worker、branch、Issue 或 PR。
 - N04-F06 dependency decision：Reference `XTLS/Xray-core` `v26.7.28` /
@@ -132,8 +131,16 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   files 与结论。Reviewer/Supervisor 已临时授权本 Function 使用 `internal/node/xray/**`、`go.mod`、
   `go.sum` 和两份 PM08 current，固定直 pin gRPC `v1.82.1`、protobuf `v1.36.11`，并原样同步官方
   `command.proto`、`command.pb.go`、`command_grpc.pb.go` 到 PM08 私有子包；不引入 Xray module、手写
-  transport、retry 或 fake/no-op。实现仍未开始，等待 PM08 第二条实现授权；Issue #734/#41 OPEN，产品 PR
-  未创建，branch/worktree 保持 clean recovery state。
+  transport、retry 或 fake/no-op。实现候选为 `00d4db1`，Issue #734 OPEN、tracking #41 RESUMED/OPEN，产品
+  PR 待创建，branch/worktree 保持 clean recovery state。
+- N04-F06 implementation evidence：fixed point 为 `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`，候选 commit
+  为 `00d4db1`。`NewStatsProvider(endpoint)` 通过显式 endpoint 建立真实 blocking gRPC client，精确转发
+  `pattern/reset`，把 Reference `Stat{Name,Value}` 映射为 `[]RawStat`；失败返回 nil stats，保留 cause
+  及 `module=xray/function=QueryStats/endpoint/phase` context，不修改本地计量。改动仅为 `go.mod`、
+  `go.sum`、`internal/node/xray/stats.go`、`stats_test.go` 和 `internal/node/xray/stats/command/` 三个
+  Reference wire 文件；direct pins 为 grpc `v1.82.1`、protobuf `v1.36.11`，无 Xray module。focused test、
+  `-count=100`、race、nested package test/vet、gofmt、diff-check 和三文件 byte comparison 均通过；PM10
+  stat parsing/delta/counter/collector/caller wiring 仍为明确边界。
 - 最近完成任务：N04-F10 `GetXrayBootID(pid, starttime)` 已通过唯一产品 PR
   [#712](https://github.com/wcyws/xui/pull/712) 合入 `main`，merge commit
   `ba79692402de28ecf0452212ca772cb0193cf7ab`；Function Issue

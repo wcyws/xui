@@ -10,7 +10,7 @@
 - Baseline: `origin/main@e669bb9b86590141dfee851af5af90658237579d` (includes PR #733)
 - Fresh main sync: `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa` (PR #738) was merged into this
   branch with no rebase before this governance update.
-- Product PR: not created until the Worker has a reviewable implementation
+- Product PR: pending creation after the candidate evidence is pushed
 
 ## Goal and contract
 
@@ -85,8 +85,8 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   no other worktree occupied the branch and attached this same worktree to it without creating a second
   Worker, branch, Issue, or PR. The recheck passed with active Session, clean branch/upstream, baseline
   ancestry, Issue #734 and tracking #41 OPEN, and no task product PR.
-- Implementation: not started; the dependency decision is resolved, pending PM08's second implementation
-  authorization. Product PR not created.
+- Implementation candidate: commit `00d4db1` implements the real QueryStats gRPC client/service boundary and
+  focused proof; product PR is pending creation after this evidence is pushed.
 - Document conflict: none.
 - Reference checkout: local ignored checkout at `reference_projects/Xray-core`, exact commit
   `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`); it is not tracked or submitted.
@@ -105,5 +105,32 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   the exact registered Reference proto/generated client files into a PM08-private subpackage under
   `internal/node/xray`. Do not import the Xray module, hand-write HTTP/2/gRPC/protobuf transport, add retry,
   or use fake/no-op behavior.
-- Current implementation and PR remain not started during this governance-only sync; Issue #734 and tracking
-  #41 remain OPEN. The next gate is PM08's second implementation authorization on this same branch.
+- The governance-only blocker is resolved. Issue #734 is OPEN and tracking #41 is RESUMED/OPEN; the implementation
+  candidate is `00d4db1`, and the product PR is pending creation on this same branch.
+
+## Implementation evidence (candidate)
+
+- Fixed point: governance head `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`; implementation commit:
+  `00d4db1` (`feat(pm08): query Xray stats over gRPC`).
+- Product paths changed: `go.mod`, `go.sum`, `internal/node/xray/stats.go`,
+  `internal/node/xray/stats_test.go`, and the private wire package files
+  `internal/node/xray/stats/command/command.proto`, `command.pb.go`, and `command_grpc.pb.go`.
+- Data flow: `NewStatsProvider(endpoint)` uses the caller-supplied endpoint and a real blocking loopback gRPC
+  connection, invokes the Reference-generated `StatsService.QueryStats` client with exact `pattern/reset`, then
+  maps repeated Xray `Stat{Name, Value}` records to `[]RawStat`. No Agent or PM10 wiring, local metering mutation,
+  retry, fallback, or compensation was added.
+- Query failures return nil stats and preserve the gRPC cause through an error containing
+  `module=xray`, `function=QueryStats`, the quoted endpoint, and `phase=dial|query`.
+- Reference: exact commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`); the three copied files are
+  byte-identical (`sha256`: proto `aadeb6b30e2bd13782896fa7addba101f522ea99438f9511aa4d8f1d62dcf58a`,
+  protobuf Go `267c720f6f0a7a2c11481c86acf54805180f584e00db0ab2c0ed8fba20acc514`, gRPC Go
+  `e32774d184b712365d149f5bd2a5c739bef27e543ae84b86066993da9dfc2c0e`). The official wire/client code was
+  adopted; the Xray module and unrelated server/CLI/collector code were rejected.
+- Dependencies: direct pins are only `google.golang.org/grpc v1.82.1` and
+  `google.golang.org/protobuf v1.36.11`; `go mod tidy` added their required transitive module sums and did not
+  add an Xray module.
+- Verification passed: focused package test, `go test -count=100 ./internal/node/xray`, race, package and nested
+  package vet, nested package test, gofmt, `git diff --check`, Reference byte comparison, and exact allowed-path
+  review. Product PR is not yet created at this checkpoint.
+- Remaining boundary: PM10/N05-F01 still owns stat-name parsing, delta/counter/collector orchestration and caller
+  wiring; this leaf only provides raw Xray stats.
