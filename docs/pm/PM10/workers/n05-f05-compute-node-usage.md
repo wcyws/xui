@@ -1,5 +1,41 @@
 # N05-F05 — ComputeNodeUsage(mode, deltas)
 
+## 2026-08-24 three-mode correction
+
+任务：修正 N05-F05 `ComputeNodeUsage(mode, deltas)`，完整支持用户已裁决的逐 Node 计量模式。
+
+- 目标：以最小 pure leaf 支持 `max_in_out = MAX(inbound, outbound)`、
+  `sum_in_out = SUM(inbound, outbound)`、`outbound_only = outbound`。
+- 输入/输出与调用接口：typed `NodeUsageMode` + `NodeUsageDeltas{Inbound, Outbound}` → usage bytes；
+  无 callee，未来直接 caller 仍为 N05-F01。
+- 产品边界：中心 UI 字段必填且初始默认 `sum_in_out`；下发 TrafficPolicy 必须显式携带 mode；节点缺失或
+  未知值直接失败。不得在本 pure leaf 或 Agent runtime 增加默认/fallback。
+- 主要代码/允许代码路径：`internal/node/traffic/**`。
+- 允许文档路径：本文件与 `docs/pm/PM10/README.md`；仅相关历史需要迁移时才修改 PM10 领域
+  route/index/archive，并同步 archive 索引。
+- 错误/日志：pure function 不做 I/O 或日志。Worker 只负责三种有效模式的计算；缺失/未知 mode 的失败由
+  后续本地 policy reader/调用 seam 落盘，不在本 correction 中预造错误层。
+- Reference：无；`docs/core/PRODUCT.md` 与用户本轮裁决足够。
+- 最小证明：focused tests 覆盖 MAX、SUM、outbound-only；运行 package test/vet、gofmt、diff/path check。
+- 数据流：未来显式 TrafficPolicy mode + inbound/outbound deltas → 本 pure leaf → node usage bytes；本任务
+  不宣称 N05-F01、policy reader、scheduler、quota/enforcement 或 Agent wiring 完成。
+- GitHub：tracking #715；Function correction Issue #752；唯一 branch
+  `pm10/n05-f05-modes-752`；唯一产品 PR 从该 branch 创建。
+- 临时变通/技术债：无。
+- 不在本任务处理：N05-F01、N03-F10、raw/boot 原子写回、本地 policy reader、user→client adapter/report、
+  PM08 N04-F10 provider、Controller/UI、quota/enforcement、Zcode。
+- 文档整理：启动、关键节点和 Ready handoff 时整理本任务 current/证据；按相关性归档并同步索引，不只追加。
+- 上下文规则：从系统实际分配 cwd 的 `docs/README.md` 严格走唯一启动链，读取 Worker route、本文件、
+  PM10 README、live #715/#752、DELIVERY/GITHUB、active N05-F05/N05-F01 catalog、实际代码，以及
+  `docs/archive/2026-08-24_USER_DIALOGUE_NODE_USAGE_MODES.md`；不得递归读取 docs 或读取/管理 Zcode。
+- 文档冲突：发现 current/catalog/code 不一致时立即停止受影响实现，按 Worker → PM10 → Supervisor 报告
+  精确位置、影响与待裁决项，不自行猜测。
+
+状态：正式 Worker 待 PM 创建并完成启动验收；baseline 为
+`origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce`。
+
+## Prior delivery history
+
 任务：实现依赖闭合的 2-point pure leaf `ComputeNodeUsage(mode, deltas)`。
 
 - 包含的 Function IDs：N05-F05
