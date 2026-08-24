@@ -18,7 +18,8 @@
   root 级权限是能力要求，Session 保留当前用户自己的环境；正式 Role、模型、权限、并发和生命周期以
   current 路由与交付规则为准，不从旧 task 快照恢复动态状态。2026-08-23 fresh 接管、持续交付和防漂移
   原文见 archive 索引对应专题；本轮“不停在计划/中间汇报”与“等待当前工作自然完成后交接”的原文也见
-  同日专题。
+  同日专题。Supervisor 主动识别污染、通信后自检职责漂移及新旧 Supervisor 直接交接的最新原文见
+  2026-08-24 对应专题。
 - **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、
   HTTPS、IPC、Xray IR/compiler、deployment 与自治能力。出现合同缺口时先查已登记 Reference，并按需
   横向抽查同类高关注项目；把可复用事实与架构差异整理后，再将真正剩余的产品选择交给用户。官方
