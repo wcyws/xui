@@ -117,7 +117,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`N03-F10 CounterRepo.Get(scope)` Worker implementation 已完成，待固定 head review 与 Ready handoff；上一项 N05-F05 三模式 correction 已通过
+- 状态：`N03-F10 CounterRepo.Get(scope)` Worker implementation、fixed-head review 与 Ready handoff evidence 已完成，待 PM acceptance/PR 生命周期处理；上一项 N05-F05 三模式 correction 已通过
   Issue #752 / 产品 PR #756 合入 `main@57813c539946bb7922dd91a783c1e65ef4b408fe`
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：N03-F10；Function Issue [#757](https://github.com/wcyws/xui/issues/757)；唯一 branch
@@ -133,7 +133,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前合同：N03-F10 输入 exact `TrafficScope`，返回同一 row 的完整 persisted `TrafficCounter`；not-found
   使用既有 domain not-found identity 并保留 SQLite cause，其他读取失败保留 cause
 - 实现：Worker 已完成 `internal/node/state/counters/repository.go` 的 exact persisted counter read 与对应最小 SQLite tests；不修改 schema/migration，不接入 N05-F01
-- 验收/验证：focused test/vet、gofmt、diff/path check 已 PASS；待 PM fixed-head review 与 Ready handoff
+- 验收/验证：focused test/vet、gofmt、diff/path check 已 PASS；Worker fixed-head review 为 Standards 0 hard/1 judgement-call smell、Spec 0；远端 worker head 为 `a740c185aafdb48ce0d212f9d06bb2415075eada`，待 PM fixed-head acceptance
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
 - 下游交接：未来 N05-F01 以 exact scope 调用 `CounterRepo.Get` 获取 last raw 与 boot identity baseline；
   当前任务只交付 repository read
