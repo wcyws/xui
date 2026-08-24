@@ -17,3 +17,16 @@
 不在本任务：N03-F10、N05-F01、policy reader、user→client/report contract、PM08 provider、scheduler/Agent runtime、quota/enforcement、Controller/UI、shared migration wiring。
 
 启动链：从系统实际分配 cwd 的 `docs/README.md` 唯一链开始，读取 USER_REQUIREMENTS、USER_DIALOGUE index、archive index、Worker route，再读本文件、PM10 README、live #715/#759、DELIVERY/GITHUB、active N03-F12/N05-F04/N05-F01 catalog/call edges 与真实代码。archive/source 只作线索，不恢复动态结论；Zcode 未经用户当轮明确启用不得读取或管理。只使用系统实际分配 cwd/worktree，不得切换或修改共享 `/work/xui`。
+
+## Worker handoff
+
+- 状态：Ready handoff；本任务无实现 blocker。正式 Worker Session `01a032ee-5c17-7943-93f6-24a6f78b703d`，`gpt-5.6-luna / max`；当前用户自己的 `HOME=/root`、`CODEX_HOME=/root/.codex`、filesystem unrestricted、approval never；allocated cwd/worktree 为 `/root/.codex/worktrees/dd55/xui`，未触碰共享 `/work/xui`、PM worktree 或 Zcode。
+- Git heads：startup/allocated detached head `e4fe74df49afe96fc91a7b37210810d3777b4d62`；fresh product base `origin/main@e1b9588de93ce26d446d5388b2edc7b2056e164c`；implementation/fixed-review head `7b471acec525f868b16f74d6509ee2f0761f2636`；docs-only final head 与 target remote equality 待本文件提交及 non-force fast-forward push 后补录。
+- 远端/生命周期：startup 时唯一远端 `pm10/n03-f12-n05-f04-raw-boot-759` 与 allocated detached head 均为 `e4fe74df...`；#715/#759 fresh 均 OPEN，未创建产品 PR、第二 branch、第二正式 Worker 或 Issue。本 Worker 不创建 PR、不关闭 Issue、不合并、不回收 branch/worktree。
+- 修改路径：`internal/node/state/counters/repository.go`、`internal/node/state/counters/repository_test.go`、`internal/node/traffic/counter_service.go`、`internal/node/traffic/counter_service_test.go`；本文件为唯一文档修改。未修改 active catalog、source、archive index、PM01 core migration composition、shared wiring 或其他 PM current。
+- 兼容影响：`TrafficScope{Type, ID string}`、`TrafficDelta{Uplink, Downlink int64}`、`TrafficCounter` 表示与返回值不变；仅追加 `rawUplink int64, rawDownlink int64, xrayBootID string` 到 `CounterRepo.AddDelta` 与 `CounterService.ApplyCounterDelta` 的现有 `scope, delta` 之后。fresh 仓内唯一 production caller 是 service→repo 直调；其余 callers 仅两组允许测试文件；未发现 HTTP/RPC/外部接口风险。service 继续直接透传 repository error identity/cause。
+- Provider → consumer 数据流：exact `TrafficScope` + `TrafficDelta` + current raw uplink/downlink + Xray boot ID → `CounterService.ApplyCounterDelta` → `CounterRepo.AddDelta` → 一条 SQLite `INSERT ... ON CONFLICT ... DO UPDATE ... RETURNING`；insert/update 都累加 lifetime/cycle、替换 raw/boot，并返回同一 committed `TrafficCounter`。
+- 验证：`gofmt`、`git diff --check`、focused `go test -count=1 ./internal/node/state/counters ./internal/node/traffic`、focused `go vet ./internal/node/state/counters ./internal/node/traffic` 均 PASS；`go test -count=1 ./...` 中所有受影响包及其余包通过，唯一失败为本任务无关且已知的 `internal/node/ipc/common/TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` root permission-probe。
+- Fixed-head review：`e4fe74df49afe96fc91a7b37210810d3777b4d62...7b471acec525f868b16f74d6509ee2f0761f2636`；等价独立双轴审查已完成，Standards `0 hard / 0 judgement-call smell`，Spec `0 findings`；首轮辅助 reviewer bounded wait 超时后已中断，未产生代码或 GitHub 写入。
+- 遗留/边界：N05-F01 orchestration、policy reader、稳定 user→client/report contract、scheduler/Agent runtime、quota/enforcement、Controller/UI 和 shared migration wiring 仍是后续 PM10 工作，不在本任务宣称完成；本任务无需 schema/migration、fallback、retry、validation 或其他技术债。
+- 文档状态：本任务 current 已按相关性去重并记录 startup/base/implementation/review/验证/交接证据；无真实相关历史需要迁移，因此未改 archive index。PM10 README/tracking 的 Active Worker/Ready acceptance/最终 branch lifecycle 字段由 PM10 验收时更新。
