@@ -14,9 +14,9 @@
 PM 派遣、技术执行与生命周期收口不逐项申请；除非需要真实产品裁决或正式 Supervisor 交接，否则持续
 推进。未经用户明确要求仍不得读取、恢复或管理 Zcode。
 
-N04-F06 已由正式 PM08 完整收口；N03-F12 也已由正式 PM10 完成真实 SQLite counter repository、产品 PR、
-领域 current、Issue、Worker/branch/worktree lifecycle 闭环。N05-F04 的唯一 provider 依赖现已解除，下一项
-选择 3-point N05-F04；其完成前不得启动 N05-F01 orchestrator，也不为并发另造工作。
+N04-F06、N03-F12 与 N05-F04 均已完整收口；N05-F04 以 PM10 域内 thin service 接通真实 SQLite counter
+repository，N05-F01 的全部直接 provider 依赖现已闭合。用户要求本轮完成后正式交接，因此当前冻结新
+Function 调度且没有待返回 PM/Worker；下一任 Supervisor fresh 接管后再核验并选择 N05-F01，不为并发另造工作。
 
 本次交接以仓库 current 文档为主载体：职责、状态、阻塞、依赖和下一步必须能从 current 与 fresh 事实
 独立恢复；启动提示只作入口和核验对象路由，不作为唯一事实来源。
@@ -43,8 +43,8 @@ N04-F06 已由正式 PM08 完整收口；N03-F12 也已由正式 PM10 完成真�
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
 5. N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。
    N04-F10、N04-F06、N05-F02、N05-F03、N05-F05 已分别解除 N05-F01 的 boot identity、stats provider、
-   stat-name parser、delta 和 node-usage 依赖。8-point N03-F12 provider 已完成，N05-F01 现在只等待
-   3-point N05-F04；下一项为 N05-F04，其完成前不得启动 N05-F01 orchestrator。
+   stat-name parser、delta 和 node-usage 依赖；N03-F12 与 N05-F04 也已完成，N05-F01 的全部直接 provider
+   依赖现已闭合。因用户要求本轮后正式交接，当前不启动 N05-F01；继任 Supervisor 必须 fresh 核验后再调度。
 
 ## 已完成能力
 
@@ -75,7 +75,10 @@ N04-F06 已由正式 PM08 完整收口；N03-F12 也已由正式 PM10 完成真�
 - PM10 N03-F12 已提供真实 `CounterRepo.AddDelta(scope, delta)`：单条 SQLite
   `INSERT ... ON CONFLICT ... DO UPDATE ... RETURNING` 按复合 scope 原子创建/累加 uplink/downlink totals 与
   cycle usage，返回已提交 `TrafficCounter` 并保留 raw baselines/boot ID。该 repository 只解除 N05-F04 的
-  provider 依赖，尚未接入 N05-F04/N05-F01。
+  provider 依赖，现已由 N05-F04 thin service 消费，但尚未接入 N05-F01。
+- PM10 N05-F04 已提供 `NewCounterService(repo)` 与 `ApplyCounterDelta(scope, delta)`：薄层直接把 exact
+  `TrafficScope`/`TrafficDelta` 交给 N03-F12 `CounterRepo.AddDelta` 并返回 committed `TrafficCounter`，
+  保留 provider DomainError identity/cause，不新增 wrapper、log、retry、config 或额外 validation。
 - 文档已建立唯一入口、Role 路由、current/history 分层、所有 Role 文档责任和按需读取原则。
 
 ## 截至 2026-08-24 的最近观察
@@ -102,6 +105,10 @@ N04-F06 已由正式 PM08 完整收口；N03-F12 也已由正式 PM10 完成真�
   product head `c1876bcfce99303cd4419503ea76ed322691d2d4` 的 Standards 为 0 hard/0 smell、Spec 为 0。
   closeout PR #744 合入 `52c0b5f918300e7bf0edf41e54d0cc06c4ddf0b5`；tracking #715 OPEN，正式 PM10/Worker、
   Worker worktree 与产品/closeout branches 已收口。全量测试仅复现既有 root permission-probe failure。
+- N05-F04 已通过 Issue #746 / PR #747 合入 `b647199092504ec06691835f81097ae32960bbdd`；accepted
+  product head `8f438e8e30062f6a0c5b44d4c6b8778cf8497bbc` 的 Standards 为 0 hard/0 smell、Spec 为 0。
+  closeout PR #748 合入 `07dff0bab7922f20af331b423e9863db53c4cb7a`；tracking #715 OPEN，正式 PM10/Worker、
+  Worker worktree 与产品/closeout branches 已收口。全量测试仅复现既有 root permission-probe failure。
 - GitHub tracking #7、#21、#41、#715 保持 OPEN；fresh 非 Zcode 产品 PR 为空。实际代码仍没有 `cmd/xnode-agent`；
   N02-F03 已形成单连接 unary dispatch，但尚无 accept/serve loop、startup composition 或用户可达 IPC，
   不得误判为完整 Agent runtime。
@@ -110,7 +117,7 @@ N04-F06 已由正式 PM08 完整收口；N03-F12 也已由正式 PM10 完成真�
   已核验基线为 `598bfd8f4235d27b1768a1d5943fb7dd66494643`。PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
-- 产品进度继续使用保守口径：67/541 Functions（12.38%）、183/1598 points（11.45%）；合同、纠错、文档、
+- 产品进度继续使用保守口径：68/541 Functions（12.57%）、186/1598 points（11.64%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
 - N02-F02 已通过 Issue #661 / PR #663 合入 `main@69334d48e173bb0e08eb25a438fba2296b7af440`；
   PM fixed-head 验收与 merged-main focused test 通过，Worker/产品分支/worktree 和 PM Session 已收口。
