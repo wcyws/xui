@@ -30,8 +30,8 @@ N04-F06 收口前不为并发另造工作；PM 或 Function 完成本身不是�
 1. Fresh catalog/call-edge/code 核验确认 N04-F06 是当前最短的依赖闭合项：3 points、无上游 Function
    依赖，完成后解除 PM10/N05-F01 的跨 PM Xray stats provider 阻塞。正式 PM08 已启动并负责完整交付；
    `internal/node/xray` 当前尚无 stats client 或 `RawStat`。共享 `/work/xui` 保持 clean
-   `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，只读核验时落后
-   `origin/main@e669bb9b86590141dfee851af5af90658237579d` 4 个提交，Supervisor 未修改共享 checkout。
+   `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh `origin/main`；Supervisor 未修改共享
+   checkout，精确远端 SHA 和距离必须在消费时重新查询。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
    P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。Bundle core-neutral
