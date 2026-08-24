@@ -19,7 +19,7 @@
 
 允许修改的文档路径：仅本文件；PM 负责 `docs/pm/PM10/README.md` 与 tracking #715。
 
-错误/日志行为：稳定 event/error identity 为 `COUNTER_REPO_DELTA`；数据库不可用或写入/返回失败必须保留 cause。保持现有 Node state 风格，不新增配置、retry、fallback、多层异常捕获或理论性防御。
+错误/日志行为：稳定 event/debug identity 为 `COUNTER_REPO_DELTA`；结构化失败 code 为 `node.counter_repo_delta_failed`；数据库不可用或写入/返回失败必须保留 cause。保持现有 Node state 风格，不新增配置、retry、fallback、多层异常捕获或理论性防御。
 
 迁移责任：counter schema 由 `migrations/node/traffic` 显式定义；不得修改 PM01-owned `migrations/node/core` runner/registry。测试可直接应用本域 migration，当前 Agent startup 尚未组合 domain migration 不属于本 Function。
 
@@ -42,4 +42,10 @@ GitHub：PM tracking [#715](https://github.com/wcyws/xui/issues/715)；Function 
 
 上下文规则：从分配 cwd 的 `docs/README.md` 严格走唯一启动链，读取 Worker task/current、目标 code/migration 与 catalog 中 N03-F12/N05-F04 精确行；archive/source 只按本任务已经点名的 contract 片段使用。只在 Codex 实际分配的 cwd/worktree 工作，不得切换或修改共享 `/work/xui`。
 
-生命周期：正式 Worker Session `01a0324f-47b1-7691-8f5b-10441836fcbc`，`gpt-5.6-luna` / `max`，状态 active；root 用户自己的 `HOME=/root`、`CODEX_HOME=/root/.codex` 与 GitHub 认证，filesystem unrestricted、approval never，具备 root 级权限；allocated worktree `/root/.codex/worktrees/b194/xui`，detached clean `44e8f4f258eb4eb6d0d386130aa4d858488f729c`。baseline `go test -count=1 ./internal/node/state/core ./internal/node/traffic ./migrations/node/core` 与对应 `go vet` 均通过，未发现合同冲突。PM 已验收 materialize/active/env/baseline/current，下一轮可按 PM 指令同步 branch head 后实现。
+生命周期：正式 Worker Session `01a0324f-47b1-7691-8f5b-10441836fcbc`，`gpt-5.6-luna` / `max`，状态 active；root 用户自己的 `HOME=/root`、`CODEX_HOME=/root/.codex` 与 GitHub 认证，filesystem unrestricted、approval never，具备 root 级权限；allocated worktree `/root/.codex/worktrees/b194/xui`，保持 detached。PM 已验收 materialize/active/env/baseline/current，并授权实现。
+
+实现 head：`2678909`（`feat(pm10): implement N03-F12 counter delta`）。实现路径为 `internal/node/state/counters/repository.go`、`internal/node/state/counters/repository_test.go`、`migrations/node/traffic/migrations.go`；使用显式 traffic migration 与单条 SQLite `INSERT ... ON CONFLICT ... DO UPDATE ... RETURNING`，保持 exact scope 唯一、total/cycle 原子累加、raw baseline/boot identity 不变，并返回同一 statement 的最终行。
+
+验证：`go test -count=1 ./internal/node/state/core ./internal/node/state/counters ./internal/node/traffic ./migrations/node/core ./migrations/node/traffic` 通过；新增包 `go vet`、gofmt、diff/path check 通过。`go test -count=1 ./...` 仅在未修改的 `internal/node/ipc/common` 的 root 权限探测测试 `TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 失败，已单独复现，不属于本任务路径。
+
+遗留项：PM10 已裁决保持 current Node state error style：`COUNTER_REPO_DELTA` 为稳定 event/debug identity，`node.counter_repo_delta_failed` 为结构化 failure code；不要求以 uppercase identity 做 `errors.Is`/`CodeOf` 匹配。`docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md:10494-10502` 仍保留旧 PM00/WP-PM00-017 ownership 编排；current route 与 active catalog 已将本 Function 归 PM10，影响仅为 ownership text，不改变接口、行为或允许路径。未创建 PR/Issue，未修改 core runner/registry、caller 或 shared contract。
