@@ -120,7 +120,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 状态：Active Worker 实现中（provider-first；不代表 traffic 主链完成）
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：`N05-F02 ParseXrayStatName`（Function Issue [#716](https://github.com/wcyws/xui/issues/716)）
-- Active Worker：Session `01a0318e-ebd1-7e81-8fcf-ced6781e72a6`；模型 `gpt-5.6-luna` / `max`；账号 `root`；`HOME=/root`；`CODEX_HOME=/root/.codex`；filesystem/sandbox 完全访问；approval 不阻塞；cwd/worktree `/root/.codex/worktrees/e21f/xui`；branch `pm10/n05-f02-parse-xray-stat-name`；baseline `62873375dc8b8fdd88f80b3da3b65ada46b55a08`；启动 HEAD `24bccd8d963a95ec6fb663bbfbd651c5c87c144b8`；PR 待创建
+- Active Worker：Session `01a0318e-ebd1-7e81-8fcf-ced6781e72a6`；模型 `gpt-5.6-luna` / `max`；账号 `root`；`HOME=/root`；`CODEX_HOME=/root/.codex`；filesystem/sandbox 完全访问；approval 不阻塞；cwd/worktree `/root/.codex/worktrees/e21f/xui`；branch `pm10/n05-f02-parse-xray-stat-name`；baseline `62873375dc8b8fdd88f80b3da3b65ada46b55a08`；启动 HEAD `24bccd8d963a95ec6fb663bbfbd651c5c87c144b8`；current HEAD `7a642639950fe6c606aeae7ec7199d79dae70597`；PR [#717](https://github.com/wcyws/xui/pull/717)
 - 已完成能力：N05-F02 parser 与 focused table-driven tests 已在 Worker 分支实现，待 PM fixed-head review
 - 阻塞/待协作：无
 - Reference：`XTLS/Xray-core v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；本 slice 仅采用官方 traffic stat 命名语义
