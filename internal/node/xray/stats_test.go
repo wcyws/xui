@@ -83,6 +83,17 @@ func TestStatsProviderQueryStatsForwardsRequestAndMapsResponse(t *testing.T) {
 	if !service.request.GetReset_() {
 		t.Fatal("request reset = false, want true")
 	}
+
+	got, err = provider.QueryStats(ctx, "user>>>alice", false)
+	if err != nil {
+		t.Fatalf("QueryStats(reset=false) error = %v", err)
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("QueryStats(reset=false) = %#v, want %#v", got, want)
+	}
+	if service.request.GetReset_() {
+		t.Fatal("request reset = true, want false")
+	}
 }
 
 func TestStatsProviderQueryStatsPreservesFailureContextAndCause(t *testing.T) {
