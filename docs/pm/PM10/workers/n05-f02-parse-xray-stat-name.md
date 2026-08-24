@@ -53,6 +53,6 @@
 
 ## 当前状态
 
-- 已完成 parser 与表驱动 focused tests；PR [#717](https://github.com/wcyws/xui/pull/717) 已创建，等待 PM 做 fixed-head review。
+- Ready handoff 已准备；parser 与表驱动 focused tests 已完成，PR [#717](https://github.com/wcyws/xui/pull/717) 已创建，等待 PM fixed-head review、返修决定与合并；Worker 不自行合并。
 - 当前验证：`go test ./internal/node/traffic`、`gofmt`、`git diff --check` 已通过。
 - 当前实现只提供 pure parser；不代表 N05-F01 或完整 traffic 主链已实现。
