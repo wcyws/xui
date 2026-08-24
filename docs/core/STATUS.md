@@ -9,10 +9,11 @@
 
 - 正式 Supervisor Session `01a03375-8be2-7d02-be0f-2dbeebff36a6` 已在系统分配 worktree
   `/root/.codex/worktrees/309e/xui` 从 `origin/main@8d919e0334be03d68417cf98b22772b9c5be1553` 完成 fresh
-  接管；前任 Supervisor Session `01a0331f-a74f-7411-bcf5-078041003d16` 在接管确认时仍为 active，等待
-  收到确认后结束其 lifecycle。
-- 正式 PM10 Session `01a03296-14e6-7c12-8735-1b27786a2abe` 已完成 N03-F23/N03-F24 产品与文档
-  lifecycle，fresh 状态为 idle；消费时仍须重新查询 Role/GitHub，不能把该观察当固定状态。
+  接管；前任 Supervisor Session `01a0331f-a74f-7411-bcf5-078041003d16` 已收到确认并不再出现在 active task
+  列表，正式交接完成。
+- 原正式 PM10 Session `01a03296-14e6-7c12-8735-1b27786a2abe` 无输出恢复失败后，由 replacement PM10
+  Session `01a0337a-cca1-79e3-9aad-2d38f5959683` fresh 完成最终证据回传与 PM-owned 文档收口；两个 PM
+  Session 当前均为 idle，Active Worker 无。消费时仍须重新查询 Role/GitHub，不能把该观察当固定状态。
 - Issue #763 / PR #764 及去重 follow-up PR #767 收口本轮交接、术语和全 Role 文档整理要求。产品范围与
   节点流量计量术语只认 [`PRODUCT.md`](PRODUCT.md)；Supervisor 交接方法只认
   [`SUPERVISOR route`](../routes/SUPERVISOR.md)；所有 Role 的整理责任只认
@@ -20,11 +21,10 @@
 
 ## 当前 blocker 与下一步
 
-1. N03-F23/N03-F24 产品 Issue #768、产品 PR #769 和 PM closeout PR #770 已合并；PM-owned current 与
-   tracking #715 的 closeout comment 已保存 merge、路径、数据流、验证和回收证据，Supervisor blocker
-   持久化 PR #772 已把该事实合入 `main@8d919e0334be03d68417cf98b22772b9c5be1553`。但 PM Session 最近三次
-   恢复均为 completed/idle 且没有任何输出，仍未向 Supervisor 返回 DELIVERY 要求的最终 assistant 短证据包；
-   因此 lifecycle 回传 blocker 经 fresh 核验仍成立，在恢复同一 PM10 Session 取得该回传前不启动 N08-F04。
+1. N03-F23/N03-F24 产品 Issue #768、产品 PR #769 和 PM closeout PR #770 已合并；replacement PM10 已向
+   Supervisor 返回 DELIVERY 最终短证据包，并通过 PR #774 修正 Worker current 的 implementation SHA、
+   整理 tracking #715 正文。该 lifecycle 与 PM-owned current/tracking 已在
+   `main@c5def76f75873433c943f5ee77e2c1109a4144f9` 闭环，无剩余 blocker。
 2. active catalog 的 PM10-owned N03-F23 `ReplaceCurrentTrafficPolicy(ctx, policy)` 与 N03-F24
    `CurrentNodeUsageMode(ctx)` 已实现。N08-F04 仍必须 decode/validate 后调用 N03-F23；N05-F01 仍必须
    policy-first 调用 N03-F24。
@@ -33,10 +33,9 @@
 4. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
-下一步恢复现有 PM10 Session，只要求它基于已合并的 PM current/tracking evidence 返回最终短证据包并完成
-PM→Supervisor lifecycle 回传；这不是新 Function。回传闭环后再 fresh 核验并派遣 PM08 N08-F04。PM10 或
-后续 PM08 在新 Worker 启动前必须先按 `DELIVERY.md` 实际整理自己的 README/route/index；Supervisor 只核对
-整理证据，不代为修改领域文档。
+下一步 fresh 核验并派遣 PM08 N08-F04；PM08 在创建 Worker 前必须先按 `DELIVERY.md` 实际整理自己的
+README/route/index，并以 PM10 typed contract、N03-F23 store 与 PM07 opaque Bundle policy 为真实依赖。
+Supervisor 只核对整理证据和高层 lifecycle，不代为修改 PM08 领域文档或管理 Worker。
 
 ## 与 N05-F01 相关的已完成前置
 
@@ -49,7 +48,7 @@ PM→Supervisor lifecycle 回传；这不是新 Function。回传闭环后再 fr
 | N05-F05 三种计量模式 | #752 / #756 / `57813c5` | pure node usage 计算 |
 | N03-F10 counter baseline read | #757 / #758 / `e1b9588` | 真实 SQLite read |
 | N03-F12/N05-F04 raw+boot 原子写回 | #759 / #760 / `a8c4f6a` | 单次原子累计并更新 baseline |
-| N03-F23/N03-F24 current policy | #768 / #769 / #770 / `35f3271` | 已实现；等待 PM 最终短证据包回传 |
+| N03-F23/N03-F24 current policy | #768 / #769 / #770 / #774 / `c5def76` | 已实现并完成 PM 证据回传与文档收口 |
 
 上述已完成任务的 Worker、产品 branch 和 worktree 均已回收；详情由对应 PM current、Issue/PR 和 Git 历史
 保留，本文件不复制完整流水账。
@@ -61,7 +60,7 @@ PM→Supervisor lifecycle 回传；这不是新 Function。回传闭环后再 fr
   slice 不重复计数。
 - tracking #715 保持 OPEN；接管时 fresh 非 Zcode、非 Dependabot open 产品 PR 为空。
 - 共享 `/work/xui` fresh 只读核验为 clean `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
-  `origin/main@8d919e0334be03d68417cf98b22772b9c5be1553` 114 commits；不得在该共享 worktree 修改或切分支。
+  `origin/main@c5def76f75873433c943f5ee77e2c1109a4144f9` 116 commits；不得在该共享 worktree 修改或切分支。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
 ## 已完成阶段基线
