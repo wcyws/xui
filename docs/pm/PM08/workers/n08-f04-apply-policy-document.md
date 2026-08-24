@@ -82,5 +82,6 @@ quota/enforcement、UI、商业计费、retry、fallback、新抽象层或共享
 - PM fresh 验证：focused `-count=100`、package race、PM10 contract/store tests、package/global vet、gofmt、
   fixed-point `git diff --check` 全通过。`go test -count=1 ./...` 仅失败于未修改的 N02-F01 root
   permission-probe；相同 focused failure 已在 PM baseline worktree复现，未发现 N08-F04 regression。
-- 产品 PR：待 PM08 从同一唯一 branch 创建；无 workaround 或 functional technical debt。Worker current 的
-  阶段事实已去重；领域 README/tracking/archive/index 由 PM08 在 PR/merge 收口更新。
+- 唯一产品 PR [#779](https://github.com/wcyws/xui/pull/779) 已由 PM08 从同一 branch 创建；无 workaround
+  或 functional technical debt。Worker current 的阶段事实已去重；领域 README/tracking/archive/index 由
+  PM08 在 PR/merge 收口更新。
