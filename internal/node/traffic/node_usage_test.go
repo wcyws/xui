@@ -14,31 +14,31 @@ func TestComputeNodeUsage(t *testing.T) {
 		want   int64
 	}{
 		{
-			name: "inbound and outbound",
-			mode: traffic.NodeUsageModeInboundOutbound,
+			name: "max inbound and outbound",
+			mode: traffic.NodeUsageModeMaxInOut,
 			deltas: traffic.NodeUsageDeltas{
-				Inbound:  12,
+				Inbound:  40,
 				Outbound: 30,
 			},
-			want: 42,
+			want: 40,
+		},
+		{
+			name: "sum inbound and outbound",
+			mode: traffic.NodeUsageModeSumInOut,
+			deltas: traffic.NodeUsageDeltas{
+				Inbound:  40,
+				Outbound: 30,
+			},
+			want: 70,
 		},
 		{
 			name: "outbound only",
 			mode: traffic.NodeUsageModeOutboundOnly,
 			deltas: traffic.NodeUsageDeltas{
-				Inbound:  12,
+				Inbound:  40,
 				Outbound: 30,
 			},
 			want: 30,
-		},
-		{
-			name: "zero deltas",
-			mode: traffic.NodeUsageModeInboundOutbound,
-			deltas: traffic.NodeUsageDeltas{
-				Inbound:  0,
-				Outbound: 0,
-			},
-			want: 0,
 		},
 	}
 
