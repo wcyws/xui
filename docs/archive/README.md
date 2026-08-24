@@ -56,6 +56,12 @@
   关键词 `停下来只有两种情况`、`本轮完成收尾交接`、`不要催促`、`等待完成`；核对 Supervisor 不得停在
   计划/中间汇报，以及用户要求等待当前工作自然完成后停止新调度并正式交接的原始表达。
 
+## 2026-08-24 Traffic counter 回退裁决
+
+- [`2026-08-24_USER_DIALOGUE_TRAFFIC_COUNTER_RESET_DELTA.md`](2026-08-24_USER_DIALOGUE_TRAFFIC_COUNTER_RESET_DELTA.md)：
+  关键词 `意外导致流量清零`、`加上之前统计到的流量`、`N05-F03`、`ComputeDelta`；核对 Xray 原始 counter
+  意外回退时保留历史累计并把清零后当前读数作为新增流量，以及用户主动 cycle reset 的独立边界。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
