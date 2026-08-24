@@ -32,3 +32,16 @@
   不读取或管理 Zcode。
 - 文档冲突：当前无；如发现会改变类型或业务语义的 current/canonical 冲突，停止猜测，按
   Worker → PM → Supervisor 上报具体路径、冲突事实和影响。
+
+## Current
+
+- 状态：实现与聚焦验证已完成，等待提交、推送和唯一产品 PR。
+- Fresh intake：当前用户为 `root`，使用 `/root` 与 `/root/.codex`；目标 branch
+  `pm10/n05-f05-compute-node-usage` 已在当前 worktree checkout，HEAD 为
+  `ffd41a221efee1799d8ac39189e789f6ed64c051`，baseline 为其祖先。
+- 实现：新增 `NodeUsageMode`（底层 `bool`）的两枚模式常量、`NodeUsageDeltas` 和纯函数
+  `ComputeNodeUsage`；未接入 N05-F01 或其他调用者。
+- 验证：`go test -count=1 ./internal/node/traffic` 通过；`go vet ./internal/node/traffic` 通过；
+  新增代码已执行 `gofmt`，当前尚待提交态 baseline/path diff 复核。
+- 当前改动路径：仅 `internal/node/traffic/node_usage.go`、
+  `internal/node/traffic/node_usage_test.go` 与本任务文件。
