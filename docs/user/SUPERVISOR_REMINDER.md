@@ -23,13 +23,14 @@
 
 ## 下一消费点
 
-2026-08-24 当前 Supervisor 已察觉上下文污染可能影响需求理解，现已冻结新 Function 调度。用户明确：
-不催促、不打断已指派 PM/Worker，允许 PM 完成当前指派任务；等待冻结时全部尚未返回的已指派 PM 返回，
-而不是判断某一时刻是否 running。这里的返回是 PM 向 Supervisor 提交最终短证据包或明确 blocker；生命周期异常时只可
-恢复/替换同一任务链，不得新派 Function。PM10 已返回 N05-F05 最终短证据包并完成全部生命周期收口；
-当前没有待返回 PM/Worker，正式 PM10 已归档。共享 `/work/xui` clean，`main == origin/main ==
-06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`。当前 Supervisor 只完成 fresh 持久化并启动正式交接，不再派发
-Function。Zcode 未启用。保守进度为 65/541 Functions（12.01%）、172/1598 points（10.76%）。
+2026-08-24 继任 Supervisor 已从 `origin/main@e669bb9b86590141dfee851af5af90658237579d`
+重新走唯一启动链并 fresh 核验 Role/Git/GitHub/catalog/代码。当前唯一产品链是正式 PM08 交付 N04-F06
+`QueryStats(pattern, reset)`；选择依据是它只有 3 points、无上游 Function 依赖，并直接解除 N05-F01 的
+跨 PM stats provider 阻塞。PM08 负责自己的唯一 Worker、产品 PR、领域文档和完整收口；Supervisor 只收
+最终短证据包或明确 blocker，不读取、联系或验收 Worker。共享 `/work/xui` 保持 clean
+`main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，只读核验时落后 origin/main 4 个提交且未被修改。
+N05-F04 仍需先完成 N03-F12；N04-F06 与 N05-F04 均完成前不得启动 N05-F01。Zcode 未启用。保守进度仍为
+65/541 Functions（12.01%）、172/1598 points（10.76%）。
 
 - PM10 N05-F02：Issue #716、产品 PR #717、closeout PR #718 已闭环；新增 pure
   `ParseXrayStatName(name)`，识别 user/inbound/outbound uplink/downlink，返回 typed scope/direction/id 与
