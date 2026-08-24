@@ -2,12 +2,15 @@
 
 ## Current
 
-- 状态：PM accepted，等待产品合并；唯一 Function Issue [#711](https://github.com/wcyws/xui/issues/711)，唯一产品分支
-  `pm08/n04-f10-get-xray-boot-id-711`，唯一 Draft PR
-  [#712](https://github.com/wcyws/xui/pull/712)。
+- 状态：Closed；唯一产品 PR [#712](https://github.com/wcyws/xui/pull/712) 已合入 `main`，merge commit
+  `ba79692402de28ecf0452212ca772cb0193cf7ab`；Function Issue
+  [#711](https://github.com/wcyws/xui/issues/711) 已关闭。
 - Function：N04-F10 `GetXrayBootID(pid, starttime)`。
 - PM tracking：[PM08 #41](https://github.com/wcyws/xui/issues/41)，保持 OPEN。
 - baseline：`b8069d6026ac3dff0f95aedda7f31be01a47fd30`。
+- 最终产品 head：`4dd8c60b573a687a02c8fe48bf4c98f8ddb13a7a`；tracking #41 保持 OPEN。
+- 唯一 Worker Session/task `01a03159-3a70-7831-8bb6-b3169779cc3f` 已归档；clean worktree
+  `/root/.codex/worktrees/b635/xui` 已回收；远端和本地产品分支均已删除。未启动下一 Function。
 
 ## 启动 gate 与恢复记录
 
