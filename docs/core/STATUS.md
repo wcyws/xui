@@ -14,10 +14,11 @@
 PM 派遣、技术执行与生命周期收口不逐项申请；除非需要真实产品裁决或正式 Supervisor 交接，否则持续
 推进。未经用户明确要求仍不得读取、恢复或管理 Zcode。
 
-当前唯一已指派产品链 N04-F06 已由正式 PM08 返回明确 blocker：真实 Xray Stats gRPC client 需要新增
-grpc/protobuf 依赖并修改共享 `go.mod`/`go.sum`，超出 PM08 当前路径授权；手写 transport 属于过度设计，
-fake/no-op 不可接受。Issue #734、tracking #41 和唯一 branch 已持久化恢复条件，产品实现与 PR 尚未开始。
-Supervisor 先通过正式 Reviewer 收敛共享依赖 ownership/Reference，再恢复同一 PM/Worker 链；不派发新 Function。
+当前唯一已指派产品链 N04-F06 的共享依赖 blocker 已由正式 Reviewer 收敛，无需用户产品裁决：PM08 获得
+本 Function 唯一、临时的 `go.mod`/`go.sum` shared-path ownership，长期 catalog ownership 仍归 PM00。
+最小方案只 vendoring pinned Xray Reference 的官方 Stats proto/generated client 到 PM08 私有子包，并直 pin
+兼容 Go 1.25 的 grpc/protobuf；禁止引入 Xray module、手写 transport、fake/no-op 或 retry。恢复同一
+Issue #734、branch、PM08/Worker 链，不创建替代对象或新 Function。
 
 本次交接以仓库 current 文档为主载体：职责、状态、阻塞、依赖和下一步必须能从 current 与 fresh 事实
 独立恢复；启动提示只作入口和核验对象路由，不作为唯一事实来源。
@@ -28,10 +29,11 @@ Supervisor 先通过正式 Reviewer 收敛共享依赖 ownership/Reference，再
 
 ## 当前 blocker 与下一步
 
-1. N04-F06 的 Function 依赖仍闭合，但实现所需共享 Go module 依赖 ownership 未授权。PM08 blocker head
-   `98f6c21731fc57eae4059a3aaf1462e4ef89b20f` 只修改 PM08 current，Worker/worktree clean、idle、可恢复，
-   未创建产品 PR。恢复条件是明确 `go.mod`/`go.sum` 落盘负责人和 pinned Xray generated Stats client 及其
-   grpc/protobuf 依赖边界；由正式 Reviewer 做一次真实跨 ownership/Reference 判断。共享 `/work/xui` 保持 clean
+1. 正式 Reviewer 已授权 PM08 在 N04-F06 唯一分支中修改 `internal/node/xray/**`、`go.mod`、`go.sum` 和
+   PM08 current；直 pin `google.golang.org/grpc v1.82.1`、`google.golang.org/protobuf v1.36.11`，并原样
+   同步 Xray commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `command.proto`、
+   `command.pb.go`、`command_grpc.pb.go`。PM08 先让 existing branch 吸收 fresh main，再恢复同一 Worker。
+   shared `/work/xui` 保持 clean
    `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh `origin/main`；Supervisor 未修改共享
    checkout，精确远端 SHA 和距离必须在消费时重新查询。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
