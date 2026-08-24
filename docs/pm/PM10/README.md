@@ -117,19 +117,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`N05-F04 ApplyCounterDelta(scope, delta)` 启动链 RED / blocked；唯一 provider 已在 `main`，但正式 Worker 首轮在任何实现前因模型 usage limit 进入 `systemError`
+- 状态：`N05-F04 ApplyCounterDelta(scope, delta)` Worker startup validation 已通过，traffic-to-counter service 实现与 focused 验证已完成；产品 PR、review、合并和 closeout 待 PM10 处理
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：仅 `N05-F04`，Function Issue [#746](https://github.com/wcyws/xui/issues/746)；唯一产品分支 `pm10/n05-f04-apply-counter-delta-746`；产品 PR 待 Worker 创建
-- Active Worker：无。正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a`（`gpt-5.6-luna` / `max`）已 materialize 到 `/root/.codex/worktrees/3ab2/xui`，但状态为 `systemError`，未完成环境/baseline 验收且未执行 intake 或实现；不把 worktree/branch 计为 Active
+- 当前任务：仅 `N05-F04`，Function Issue [#746](https://github.com/wcyws/xui/issues/746)；唯一产品分支 `pm10/n05-f04-apply-counter-delta-746`；产品 PR 尚未创建，由 PM10 创建并负责收口
+- Active Worker：正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a`（`gpt-5.6-luna` / `max`）fresh 状态为 `active`，实际 worktree `/root/.codex/worktrees/3ab2/xui`；不创建第二 Worker，不把 branch/worktree 单独当作 Active 证据
 - 当前 baseline：`origin/main@01fcaa572f1409dfad88f35a890658d39d99af18`；focused baseline 通过，全仓仅复现既有 `internal/node/ipc/common` root permission-probe failure
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N05-F05 node usage provider 与 N03-F12 SQLite atomic counter delta repository；这些 providers 尚未由 N05-F04/N05-F01 组合
-- 阻塞/待协作：Worker 模型 usage limit，提示恢复时间为 `2026-08-31 07:53`；额度恢复后恢复同一 Session/任务链并 fresh 验收。按 DELIVERY 保全唯一 branch、Issue 与 Worker worktree，不创建第二 Worker；N05-F01 继续 blocked
+- 阻塞/待协作：N05-F01 及其他 Function 继续不启动；N05-F04 当前无合同、ownership、shared schema 或允许路径 blocker，PM10 后续负责产品 PR、双轴 review、返修、合并和 closeout
 - 当前合同：exact `(scope_type, scope_id)` SQLite 唯一行；directional delta 通过单条 upsert/returning 原子累加 lifetime totals 与 cycle usage，返回已提交 `TrafficCounter`；不修改 raw baseline/boot identity
-- 实现：code commit `2678909`；`internal/node/state/counters` 提供 concrete `CounterRepo`、`TrafficScope`、`TrafficDelta` 与 `TrafficCounter`，`migrations/node/traffic` 提供独立显式 schema definition；不修改 PM01 core runner/registry
+- 实现：既有 code commit `2678909` 提供 concrete `CounterRepo`、`TrafficScope`、`TrafficDelta` 与 `TrafficCounter`；本 Worker 在 `internal/node/traffic/counter_service.go` 增加 `CounterService` 与 `ApplyCounterDelta`，直接复用 N03-F12，不修改 provider、migration 或 PM01 core runner/registry
 - 验收：最终产品 head `c1876bcfce99303cd4419503ea76ed322691d2d4` 的 Standards 0 hard/0 smell、Spec 0；GitHub merge 前 exact head、mergeability 与无 checks 状态 fresh 核验通过
-- 验证：PM fresh `go test -count=1 ./internal/node/state/counters ./migrations/node/traffic`、对应 `go vet`、gofmt、diff/path check 均通过；全仓只复现既有 `internal/node/ipc/common` root permission-probe failure
+- 验证：focused `go test -count=1 ./internal/node/traffic ./internal/node/state/counters ./migrations/node/traffic`、对应 `go vet` 和 gofmt 均通过；真实 traffic-to-SQLite 集成测试覆盖 exact scope/delta、total/cycle committed persistence 与 provider error cause；全仓只复现既有 `internal/node/ipc/common` root permission-probe failure
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
-- 下游交接：N05-F04 可构造 exact `TrafficScope` 与 directional `TrafficDelta` 调用 `CounterRepo.AddDelta`，直接获得已提交 counter；本任务不实现 caller
+- 下游交接：N05-F04 提供 `traffic.NewCounterService(repo)` 与 `service.ApplyCounterDelta(scope, delta)`；调用方传入 exact `counters.TrafficScope`/`TrafficDelta`，直接获得已提交 `TrafficCounter`；本任务不实现 N05-F01 caller
 - 遗留：旧 source catalog `docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md:10494-10502` 仍写 PM00/WP-PM00-017，current route/active catalog 已归 PM10；仅历史 ownership 文字，不影响接口或实现，不在本分支修改
-- 生命周期：Function Issue #746 与唯一 branch `pm10/n05-f04-apply-counter-delta-746` 保留为 tracking #715 已记录的暂停链；Worker worktree `/root/.codex/worktrees/3ab2/xui` 保全；无产品 PR、实现 diff 或 lifecycle closeout；未修改共享 `/work/xui`
+- 生命周期：Function Issue #746 与唯一 branch `pm10/n05-f04-apply-counter-delta-746` 保留；Worker worktree `/root/.codex/worktrees/3ab2/xui` 保全；实现 PR 尚未创建，PM10 负责后续 review/merge/closeout；未修改共享 `/work/xui`
 - 当前边界：仅实现 N05-F04；不实现或宣称 N05-F01、scheduler、quota、enforcement、Controller、Agent wiring 或 shared migration composition；不读取或管理 Zcode

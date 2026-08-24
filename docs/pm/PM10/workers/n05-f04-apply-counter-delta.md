@@ -61,13 +61,22 @@ PM10 README、DELIVERY/GITHUB，以及 catalog 中 N05-F04/N03-F12/N05-F01 精�
 
 ## Worker handoff
 
-- 状态：RED / blocked。正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a` 已由 Codex 创建流程
-  materialize 到独立 worktree `/root/.codex/worktrees/3ab2/xui`，但首轮启动在任何 intake、代码或写入前因
-  `gpt-5.6-luna` usage limit 进入 `systemError`，不是 Active Worker。
-- 精确错误：`You've hit your usage limit ... try again at Aug 31st, 2026 7:53 AM.`
-- 恢复条件：对应 Worker 模型额度恢复后，由 PM10 恢复同一正式 Session/任务链并重新核验 active、环境、
-  branch/baseline；按 DELIVERY 不创建第二个 Worker，不把 branch/worktree 当作 Active 证据。
-- 保全状态：Function Issue #746 OPEN；唯一分支 `pm10/n05-f04-apply-counter-delta-746` 保留；allocated Worker
-  worktree 保留且不得强删；未创建产品 PR，未产生实现 diff。
-- baseline：`origin/main@01fcaa572f1409dfad88f35a890658d39d99af18`；focused baseline 通过；全仓仅
-  `internal/node/ipc/common` root permission-probe 既有失败。
+- 状态：startup validation PASS；唯一正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a`
+  （`gpt-5.6-luna` / `max`）在任务列表 fresh 显示 `active`，实际 worktree 为
+  `/root/.codex/worktrees/3ab2/xui`。未创建第二 Worker、Reviewer 或其他 Function。
+- 环境/Git：当前用户 `root`（uid/gid `0:0`），使用自己的 `HOME=/root`、`CODEX_HOME=/root/.codex`；
+  filesystem 为 unrestricted、permission profile 为 `danger-full-access`、approval 为 `never`，具备 root
+  级能力。allocated checkout 保持 detached，HEAD 与唯一远端分支
+  `pm10/n05-f04-apply-counter-delta-746` 同为 `80ff2d54`；本地 branch 由 PM worktree 占用，未切换或 reset。
+- 实现：在 `internal/node/traffic/counter_service.go` 增加 `CounterService`；
+  `NewCounterService` 注入现有 `*counters.CounterRepo`，`ApplyCounterDelta(scope, delta)` 直接调用并返回
+  `CounterRepo.AddDelta` 的 committed `counters.TrafficCounter`，不增加 wrapper、日志、重试或输入校验。
+- 证据：`internal/node/traffic/counter_service_test.go` 使用真实 SQLite、现有
+  `migrations/node/traffic` 和 `counters.NewCounterRepo`，验证 exact scope/directional delta、total/cycle
+  持久化与 committed return；未迁移 DB 场景验证 provider DomainError 的 code、operation 和 wrapped cause
+  仍可观察。focused `go test -count=1`、focused `go vet` 和 gofmt 已通过。
+- baseline：`origin/main@01fcaa572f1409dfad88f35a890658d39d99af18`；focused baseline 通过；全仓仍只复现
+  `internal/node/ipc/common` 的既有 root permission-probe 失败，未扩大范围。
+- GitHub/lifecycle：Function Issue #746 与 tracking #715 保持 OPEN；exact branch 只有一个，尚无产品 PR；
+  本 Worker 的实现与最小证据已在该 branch 准备，后续产品 PR、双轴 review、返修、合并和 closeout 由 PM10
+  负责。
