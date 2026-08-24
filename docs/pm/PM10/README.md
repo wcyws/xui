@@ -121,8 +121,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `main@e1b9588de93ce26d446d5388b2edc7b2056e164c` 并完成 Worker/branch/worktree 回收；当前串行处理 N03-F12/N05-F04 原子 raw+boot baseline correction
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：N03-F12/N05-F04 cohesive correction；Function Issue [#759](https://github.com/wcyws/xui/issues/759)；唯一 branch
-  `pm10/n03-f12-n05-f04-raw-boot-759`；产品 PR 待 Worker Ready handoff 与 PM acceptance 后创建
-- Active Worker：待 Codex 创建流程分配唯一正式 Worker Session；不得创建第二并发 Worker
+  `pm10/n03-f12-n05-f04-raw-boot-759`；产品 PR 待 PM acceptance 文档提交后创建
+- Active Worker：正式 Session `01a032ee-5c17-7943-93f6-24a6f78b703d`，model/reasoning `gpt-5.6-luna/max`，allocated cwd/worktree `/root/.codex/worktrees/dd55/xui`，startup head `e4fe74df49afe96fc91a7b37210810d3777b4d62`；Ready handoff 已完成，保持 active 至 PM 合并回收
 - 当前 baseline：`origin/main@e1b9588de93ce26d446d5388b2edc7b2056e164c`
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
   thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
@@ -131,8 +131,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   PM08 N04-F10 production provider 已通过 Issue #753 / PR #754 完成，PM10 后续消费
   `(*xray.RuntimeStatusProvider).GetXrayBootID(ctx) (string, error)`，无需自行提供 PID/starttime
 - 当前合同：一次成功 collection 的 directional delta、新 raw uplink/downlink baseline 与当前 Xray boot ID 必须通过 N05-F04 → N03-F12 在同一 SQLite statement 原子提交，并返回同一 committed row；不得 separate update 或 fallback
-- 实现：待 Worker 在 existing N03-F12/N05-F04 seam 上做最小 correction；public signature/type 兼容影响必须先报告 PM10
-- 验收/验证：待 focused test/vet、gofmt、diff/path check 与 fixed-head Standards + Spec review
+- 实现：existing N03-F12/N05-F04 seam 已在 scope/delta 后追加 explicit raw uplink/downlink 与 boot ID；TrafficScope/TrafficDelta/TrafficCounter 表示保持不变；单条 SQLite insert/upsert/returning 在 insert/update 都提交 delta totals/cycle 与 raw/boot
+- 验收/验证：Worker implementation/review head `7b471acec525f868b16f74d6509ee2f0761f2636`，final handoff head `694e37971fdb80c3bafd88fd35f4f7fd4e63a6ff`；Standards 0 hard/0 smell、Spec 0；PM 独立 focused test/vet、gofmt、diff/path/data-flow 复核 PASS
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
 - 下游交接：N03-F10 已提供 persisted baseline read；当前 correction 负责把 N05-F01 计算后的 delta 与新 raw/boot baseline 原子写回
 - 遗留：N05-F01 prerequisites 按上述顺序逐项交付；旧 source ownership 只作历史线索，不覆盖 active catalog
