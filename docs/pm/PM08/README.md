@@ -125,12 +125,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - N04-F10 correction 下游交接目标：Provider PM08；consumer PM10/N05-F01；PM10 只传 context 并取得
   `(string, error)`，process discovery 保留在 PM08。本任务测试只证明 process identity 读取、boot ID 稳定性和
   error cause/context；不宣称 N05-F01 caller 或完整 traffic 主链已闭合。
-- N04-F10 实现 head：`814370d11b12e3f4e95ae09740544ca3d14baa40`。新增
+- N04-F10 稳定实现证据：实现 commit `814370d11b12e3f4e95ae09740544ca3d14baa40`，MainPID 校正与新增
+  parse-cause tests commit `79c5020fd12e4231e860ef5d41f3aa7da30affaa`。新增
   `(*RuntimeStatusProvider).GetXrayBootID(ctx)`，从固定 `xray.service` MainPID 读取 `/proc/<pid>/stat` field 22
   并复用既有 formatter；focused、identity stability/change、package race、package/global vet、gofmt、diff/path
   checks 通过。全仓仅失败于未改动的 N02-F01 root permission-probe；失败包相对 baseline 无 diff，未发现 N04-F10
-  regression。唯一产品 PR [#754](https://github.com/wcyws/xui/pull/754) 已创建，当前 OPEN、非 Draft、
-  `MERGEABLE/CLEAN`，head `5d5f813815a8c1d5de9dd1e891594823f918e6db`；Issue #753 与 tracking #41 未关闭。
+  regression。唯一产品 PR [#754](https://github.com/wcyws/xui/pull/754) 为本修正的 sole candidate；PR head、状态和
+  mergeability 均为动态事实，必须 fresh 查询，不在 current 固化 branch tip；Issue #753 与 tracking #41 未关闭。
   PM10/N05-F01 caller 仍不在本任务范围，待 PM08 review/merge/closeout。
 
 - 最近完成任务：N04-F06 `QueryStats(pattern, reset) -> []RawStat`；Function Issue
@@ -149,7 +150,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `RawStat{Name string, Value int64}` 列表；失败保留真实 cause 与 QueryStats context，不拥有、修改或清空
   XUI 本地计量。直接 consumer 为 PM10/N05-F01；N05-F01 仍另等 N05-F04→N03-F12，本 leaf 不代表完整
   traffic collector、Agent wiring、counter persistence、quota 或 scheduler 已完成。
-- Active Worker：无；tracking [#41](https://github.com/wcyws/xui/issues/41) 保持 OPEN，Function Issue #734
+- N04-F06 历史 closeout：当时 Active Worker 为无；tracking [#41](https://github.com/wcyws/xui/issues/41) 保持 OPEN，Function Issue #734
   已关闭；accepted product head 为 `6386ce2a7619efbff6fad37d87e583d50207a20c`，唯一产品 PR
   [#739](https://github.com/wcyws/xui/pull/739) 已以 merge commit
   `1083beb9786406b8e63a55d0717af282b7a62faf` 合入 `main`；fresh GitHub 未发现重复 N04-F06 Function Issue。
