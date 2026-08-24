@@ -36,8 +36,9 @@ closeout PR #748 完整闭环；产品 merge `b647199092504ec06691835f81097ae329
 `07dff0bab7922f20af331b423e9863db53c4cb7a`，正式 PM10/Worker、branches 与 Worker worktree 已收口。
 fresh PM10 与跨 PM Reviewer 已纠正旧“全部直接 provider 已闭合”结论：N05-F01 仍缺 persistent baseline/
 boot ID 原子闭环、真实零输入 N04-F10、PM10 本地 policy reader、稳定 user→client identity seam 与最小
-report DTO。正式 PM10 保持 active，但未创建 N05-F01 Issue/branch/Worker，等待用户裁决缺失本地 policy
-时 node scope 的计量行为；其余缺口按 prerequisite/contract correction 处理。共享 `/work/xui` 只读核验
+report DTO。用户已明确每台 VPS/Node 独立支持 `MAX(in,out)`、`SUM(in,out)`、仅 outbound；中心 UI
+必填并默认 SUM，下发 policy 必须显式携带，节点缺失/非法值直接失败且不做 runtime fallback。正式 PM10
+保持 active，先按 prerequisite/contract correction 恢复交付。共享 `/work/xui` 只读核验
 为 clean `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh origin/main 53，未被修改。
 Zcode 未启用。保守进度为 68/541 Functions（12.57%）、186/1598 points（11.64%）。
 
@@ -54,7 +55,8 @@ Zcode 未启用。保守进度为 68/541 Functions（12.57%）、186/1598 points
   的 Standards/Spec 为 0/0；tracking #715 OPEN 且无 blocker。PM/Worker/branch/worktree 已收口。
 - PM10 N05-F05：Issue #727、产品 PR #729、closeout PR #731 已闭环；新增两值 `NodeUsageMode`、
   `NodeUsageDeltas` 与 pure `ComputeNodeUsage`，只实现 inbound+outbound 和 outbound-only 两种本地 policy
-  计量。产品 merge `95764e6e8df9f462d3ffceace18c7ef04326082f`，closeout/main
+  计量；用户后续明确还必须支持每 Node 的 `MAX(inbound, outbound)`，因此需要合同纠正。产品 merge
+  `95764e6e8df9f462d3ffceace18c7ef04326082f`，closeout/main
   `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`；fixed-head Standards/Spec 0/0，tracking #715 OPEN。
   未接 N05-F01；PM/Worker、产品/closeout branch 和 Worker worktree 已收口。
 - PM10 N03-F12：Issue #742、产品 PR #743、closeout PR #744 已闭环；新增真实

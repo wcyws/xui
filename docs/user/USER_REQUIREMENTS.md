@@ -85,6 +85,9 @@
   流量与策略等外围能力；“Compiler”只表示把 XUI 规范化模型渲染成目标 Core 配置，不编译或修改 Core。
 - Xray 原始流量 counter 意外清零时保留 XUI 已统计的历史累计，并以当前原始读数作为清零后新增流量继续
   累加。用户主动清零只重置 XUI 本周期用量，不清历史累计，不重置 Xray 原始 counter/raw baseline。
+- 每台 VPS/Node 独立选择 node usage 计量模式，必须支持 `MAX(inbound, outbound)`、
+  `SUM(inbound, outbound)` 和仅 `outbound` 三种。中心 UI 必填该配置并默认 `SUM(inbound, outbound)`；
+  下发 policy 必须显式携带该值，节点缺失或收到非法值时直接失败，不增加运行时 fallback。
 - P0 只实现 Xray。公共配置、健康、Bundle 与编排合同必须 core-neutral，并保留未来接入 sing-box 的
   最小真实 Core Adapter seam；sing-box adapter 未实现前必须明确返回不支持，不得假装可用，也不为未知
   第三 Core 预建复杂框架。
