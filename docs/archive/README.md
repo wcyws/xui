@@ -56,6 +56,12 @@
   关键词 `停下来只有两种情况`、`本轮完成收尾交接`、`不要催促`、`等待完成`；核对 Supervisor 不得停在
   计划/中间汇报，以及用户要求等待当前工作自然完成后停止新调度并正式交接的原始表达。
 
+## 2026-08-24 新 Supervisor 接管
+
+- [`2026-08-24_USER_DIALOGUE_FRESH_SUPERVISOR_TAKEOVER.md`](2026-08-24_USER_DIALOGUE_FRESH_SUPERVISOR_TAKEOVER.md)：
+  关键词 `新正式 Supervisor`、`fresh gate`、`不恢复旧 PM/Worker`、`文档职责防漂移`、`禁止跨用户派遣`、
+  `60/541`、`N02-F03`；核对本次新 Supervisor 接管、职责边界、环境纠正、交接基线与接管后 fresh 选择时读取。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和

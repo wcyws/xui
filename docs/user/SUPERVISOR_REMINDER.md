@@ -13,9 +13,9 @@
 - Supervisor 保持轻量，通过 PM 管理产品工作，不越级管理 Worker，不亲自实现、终验、返修或合并。
 - 创建 Reviewer/PM 时必须显式提醒文档责任，并采用 `DELIVERY.md` 的启动提示清单；所有 Role 都负责
   自身文档，Supervisor 只负责全局一致性和闭环，不包办领域整理。
-- 项目 Role 与 Linux 用户名无映射关系；“root 级权限”只表示当前用户必须具备完全访问和所需系统操作
-  能力。创建 Session 时选择该 Role 自己的环境并保留其 HOME、Codex HOME、配置、认证和 token，不得
-  因用户名不是 `root` 而切换到其他用户环境。
+- 多个 Linux 账号可共同开发，但本 Supervisor 启动时使用的账号与 Codex 环境锁定整条正式 Role 链；后续
+  Reviewer/PM/Worker 必须继续使用同一账号自己的 HOME、Codex HOME、配置、认证和 token。“root 级”仅指
+  工作权限能力；普通账号提权后仍保持自己的 Codex 环境，不得切到 `/root` 或其他账号环境。
 - 产品未决项不得猜测；会改变业务行为时直接向用户报告具体选择、影响和所需裁决。
 - Zcode 只保留 `USER_REQUIREMENTS.md` 定义的条件式边界，不维护动态队列，不为并发造活。
 - 上下文开始妨碍理解时停止新调度，更新 current 状态并向用户交付完整可复制的接手提示词。
@@ -23,9 +23,12 @@
 
 ## 下一消费点
 
-2026-08-23 本轮已自然完成并进入正式交接；产品与 PM closeout 的已核验基线为
-`598bfd8f4235d27b1768a1d5943fb7dd66494643`，交接文档发布前只有本 Supervisor Active。不得恢复已归档
-PM07/PM08 或其 Worker，不得自动启动下一 Function；新 Supervisor 完成唯一启动链和 fresh gate 后重新选择。
+2026-08-24 新 Supervisor 已完成唯一启动链与 fresh gate。主 worktree clean，`main == origin/main ==
+a4c1661a43d7bbad19a07e7f8631278b26862943`；旧 PM07/PM08/PM01 与全部 Worker 未恢复，Zcode 未启用。
+新的 root 环境正式 PM01 Session `01a03113-8a73-7541-92f9-1f46fa2a8f33` Active；错误派到 capi 的
+Session `01a0310f-18dd-7732-9436-14b9f77c7a89` 已按启动失败归档且不继承。PM01 正在依据 current canonical、active
+catalog、精确 source 证据和真实代码收拢 N02-F03 command dispatch/connection 最小能力，并由 PM 自主管理
+Worker、普通产品 PR、验收和收口。
 
 - PM07 Bundle correction（不计 Function）：Issue #689、产品 PR #690、closeout PR #691 已闭环；Bundle
   manifest 已改为 `CoreType/CoreVersion`（wire `core_type/core_version`），通用 API 为 `KindCoreConfig`、
@@ -41,8 +44,10 @@ PM07/PM08 或其 Worker，不得自动启动下一 Function；新 Supervisor 完
   `ReadRecentLogs(ctx, lines)`，精确执行 `journalctl -u xray.service -n {lines} --no-pager`。产品 merge
   `424ce04043a992ddfd89f4656e1ea1e5a0ff9a8a`，closeout merge `598bfd8f4235d27b1768a1d5943fb7dd66494643`。
 
-本轮四个 N04 Function 均已完成 PM fixed-head review、测试和生命周期回收；tracking #41 保持 OPEN。
+上一轮四个 N04 Function 均已完成 PM fixed-head review、测试和生命周期回收；tracking #41 保持 OPEN。
 N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，不得从现有 stop/restart/status API
 反推。N01-F01/F03/F05/F06、N02-F03 与 serve loop/用户可达 IPC、N08-F03 staging、compiler、runtime
-编排、scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。下一项必须依据 `PRODUCT.md`、
-`DELIVERY.md`、active catalog、调用依赖、owning PM current 与实际代码重新 fresh 选择。
+编排、scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
+N02 listener/registry/version/panic/health leaves 尚未形成真实 dispatch、serve loop、startup composition 或
+用户可达 IPC。当前先推进 N02-F03，不并行恢复 PM08，也不把 N04 leaves 误判为完整 runtime；PM01 收口后
+再 fresh 选择下一依赖。
