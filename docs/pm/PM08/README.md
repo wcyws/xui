@@ -122,9 +122,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   traffic collector、Agent wiring、counter persistence、quota 或 scheduler 已完成。
 - Active Worker：Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65` active；tracking
   [#41](https://github.com/wcyws/xui/issues/41) 与 Function Issue #734 保持 OPEN，尚未创建产品 PR，
-  实现未开始；fresh GitHub 未发现重复 N04-F06 Function Issue。
+  实现因依赖 scope blocker 尚未开始；fresh GitHub 未发现重复 N04-F06 Function Issue。
 - N04-F06 startup gate：首次 fresh 检查发现 assigned worktree detached，PM08 在确认无其他 worktree
   占用后将同一 worktree attach 到既有唯一 branch；复验通过，未创建第二 Worker、branch、Issue 或 PR。
+- N04-F06 implementation blocker：Reference `XTLS/Xray-core` `v26.7.28` /
+  `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 Stats API wire 已核验；详见 Worker current 的
+  exact files 与结论。产品 `go.mod/go.sum` 缺少 gRPC/protobuf 依赖，真实最小 client 需要共享
+  dependency path；手写 transport 与 fake/no-op 均不接受。恢复条件为 Supervisor/user 明确授权依赖
+  路径及方案；Issue #734/#41 OPEN，产品 PR 未创建，branch/worktree 保持 clean recovery state。
 - 最近完成任务：N04-F10 `GetXrayBootID(pid, starttime)` 已通过唯一产品 PR
   [#712](https://github.com/wcyws/xui/pull/712) 合入 `main`，merge commit
   `ba79692402de28ecf0452212ca772cb0193cf7ab`；Function Issue

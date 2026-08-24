@@ -78,6 +78,25 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   no other worktree occupied the branch and attached this same worktree to it without creating a second
   Worker, branch, Issue, or PR. The recheck passed with active Session, clean branch/upstream, baseline
   ancestry, Issue #734 and tracking #41 OPEN, and no task product PR.
-- Implementation: not started.
+- Implementation: blocked before implementation by the dependency scope blocker; Product PR not created.
 - Document conflict: none.
-- Reference checkout: registered but absent in the PM worktree; the Worker may make a minimal uncommitted checkout under `reference_projects/Xray-core` if source-level wire confirmation is needed.
+- Reference checkout: local ignored checkout at `reference_projects/Xray-core`, exact commit
+  `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`); it is not tracked or submitted.
+
+## Implementation blocker
+
+- Reference files read: `app/stats/command/command.proto`, `app/stats/command/command.pb.go`,
+  `app/stats/command/command_grpc.pb.go`, `app/stats/command/command.go`,
+  `main/commands/all/api/stats_query.go`, and `main/commands/all/api/shared.go`.
+- Wire conclusion: Xray exposes `StatsService.QueryStats` at
+  `/xray.app.stats.command.StatsService/QueryStats`; `QueryStatsRequest.Pattern` and `Reset_` are
+  forwarded exactly, and the response contains repeated `Stat{Name, Value}` records.
+- Dependency gap: the product `go.mod`/`go.sum` and existing code have no
+  `google.golang.org/grpc`, `google.golang.org/protobuf`, or Xray module dependency. Reference
+  `go.mod` requires gRPC `v1.82.1` and protobuf `v1.36.11`; the current module cache has no gRPC module.
+- A real minimal generated client therefore requires an explicitly authorized `go.mod`/`go.sum` dependency
+  path. Hand-writing HTTP/2, gRPC framing, and protobuf wire transport would be a new non-minimal transport
+  and is rejected; fake/no-op production behavior is also rejected.
+- Recovery condition: Supervisor/user must explicitly authorize the shared dependency path and dependency
+  solution. Until then implementation and PR remain not started; Issue #734 and tracking #41 remain OPEN,
+  and the branch/worktree remain a clean recovery state.
