@@ -30,3 +30,7 @@
 - Fixed-head review：`e4fe74df49afe96fc91a7b37210810d3777b4d62...7b471acec525f868b16f74d6509ee2f0761f2636`；等价独立双轴审查已完成，Standards `0 hard / 0 judgement-call smell`，Spec `0 findings`；首轮辅助 reviewer bounded wait 超时后已中断，未产生代码或 GitHub 写入。
 - 遗留/边界：N05-F01 orchestration、policy reader、稳定 user→client/report contract、scheduler/Agent runtime、quota/enforcement、Controller/UI 和 shared migration wiring 仍是后续 PM10 工作，不在本任务宣称完成；本任务无需 schema/migration、fallback、retry、validation 或其他技术债。
 - 文档状态：本任务 current 已按相关性去重并记录 startup/base/implementation/review/验证/交接证据；无真实相关历史需要迁移，因此未改 archive index。PM10 README/tracking 的 Active Worker/Ready acceptance/最终 branch lifecycle 字段由 PM10 验收时更新。
+
+## PM acceptance
+
+- PM 已在 final Worker handoff head 独立复核允许路径、SQL 参数/返回映射、service 透传、focused test/vet、gofmt、diff-check 与 provider→consumer 数据流并接受；唯一产品 PR #760 已创建，等待 merge eligibility 核验与合并后生命周期回收。

@@ -121,7 +121,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `main@e1b9588de93ce26d446d5388b2edc7b2056e164c` 并完成 Worker/branch/worktree 回收；当前串行处理 N03-F12/N05-F04 原子 raw+boot baseline correction
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：N03-F12/N05-F04 cohesive correction；Function Issue [#759](https://github.com/wcyws/xui/issues/759)；唯一 branch
-  `pm10/n03-f12-n05-f04-raw-boot-759`；产品 PR 待 PM acceptance 文档提交后创建
+  `pm10/n03-f12-n05-f04-raw-boot-759`；唯一产品 PR [#760](https://github.com/wcyws/xui/pull/760) 已创建并进入合并验收
 - Active Worker：正式 Session `01a032ee-5c17-7943-93f6-24a6f78b703d`，model/reasoning `gpt-5.6-luna/max`，allocated cwd/worktree `/root/.codex/worktrees/dd55/xui`，startup head `e4fe74df49afe96fc91a7b37210810d3777b4d62`；Ready handoff 已完成，保持 active 至 PM 合并回收
 - 当前 baseline：`origin/main@e1b9588de93ce26d446d5388b2edc7b2056e164c`
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
