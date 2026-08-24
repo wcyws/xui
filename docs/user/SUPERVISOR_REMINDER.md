@@ -23,7 +23,7 @@
 
 ## 下一消费点
 
-2026-08-24 继任 Supervisor 已从 `origin/main@e669bb9b86590141dfee851af5af90658237579d`
+2026-08-24 当前 Supervisor 已从 `origin/main@89af487d45c47034a6865223abe048a5ee8b7f4f`
 重新走唯一启动链并 fresh 核验 Role/Git/GitHub/catalog/代码。N04-F06 已通过 Issue #734、产品 PR #739、
 closeout PR #740 完整闭环；产品 merge `1083beb9786406b8e63a55d0717af282b7a62faf`，closeout/main
 `c4541628d1eacc94b667371d900002ab0a284a62`，正式 PM08/Worker、branches 与 worktree 已收口。它提供真实
@@ -34,10 +34,11 @@ N03-F12 已通过 Issue #742、产品 PR #743、closeout PR #744 完整闭环；
 它提供真实 SQLite `CounterRepo.AddDelta(scope, delta)`。N05-F04 也已通过 Issue #746、产品 PR #747、
 closeout PR #748 完整闭环；产品 merge `b647199092504ec06691835f81097ae32960bbdd`，closeout/main
 `07dff0bab7922f20af331b423e9863db53c4cb7a`，正式 PM10/Worker、branches 与 Worker worktree 已收口。
-N05-F01 的全部直接 provider 依赖现已闭合。用户要求本轮完成后正式交接，当前冻结新 Function 调度且无
-待返回产品 Role；继任 Supervisor fresh 接管后再核验并选择 N05-F01。共享 `/work/xui` 保持 clean
-`main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh origin/main 且未被修改；精确远端 SHA 和距离
-必须在消费时重新查询。
+fresh PM10 与跨 PM Reviewer 已纠正旧“全部直接 provider 已闭合”结论：N05-F01 仍缺 persistent baseline/
+boot ID 原子闭环、真实零输入 N04-F10、PM10 本地 policy reader、稳定 user→client identity seam 与最小
+report DTO。正式 PM10 保持 active，但未创建 N05-F01 Issue/branch/Worker，等待用户裁决缺失本地 policy
+时 node scope 的计量行为；其余缺口按 prerequisite/contract correction 处理。共享 `/work/xui` 只读核验
+为 clean `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh origin/main 53，未被修改。
 Zcode 未启用。保守进度为 68/541 Functions（12.57%）、186/1598 points（11.64%）。
 
 - PM10 N05-F02：Issue #716、产品 PR #717、closeout PR #718 已闭环；新增 pure
