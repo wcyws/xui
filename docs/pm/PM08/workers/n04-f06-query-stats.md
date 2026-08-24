@@ -61,7 +61,23 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 
 ## Startup status
 
-- Worker Session: pending creation by PM08.
+- Worker Session/task: `01a03210-1dc0-7171-aba2-f0db5953cc65`; `active` and materialized at
+  `/root/.codex/worktrees/3208/xui`.
+- Model/reasoning: `gpt-5.6-luna` / `max`.
+- Linux environment: user `root` (UID 0), `HOME=/root`, `CODEX_HOME=/root/.codex`; the user's
+  `config.toml` and `auth.json` are present, with no credential values read or recorded.
+- Access: root-level system capability, filesystem unrestricted/full access, approval `never`; Zcode is
+  not enabled or read.
+- Assigned cwd/worktree: `/root/.codex/worktrees/3208/xui`.
+- Git: branch `pm08/n04-f06-query-stats-734`, upstream
+  `origin/pm08/n04-f06-query-stats-734`, startup HEAD
+  `3664b4420a6ca063c17ffea5c5d845f39a9a8e6e`; baseline
+  `origin/main@e669bb9b86590141dfee851af5af90658237579d` is an ancestor.
+- Startup gate: the first fresh check was RED because this assigned worktree was detached while the
+  existing unique local/remote branch was unoccupied; work stopped before implementation. PM08 confirmed
+  no other worktree occupied the branch and attached this same worktree to it without creating a second
+  Worker, branch, Issue, or PR. The recheck passed with active Session, clean branch/upstream, baseline
+  ancestry, Issue #734 and tracking #41 OPEN, and no task product PR.
 - Implementation: not started.
 - Document conflict: none.
 - Reference checkout: registered but absent in the PM worktree; the Worker may make a minimal uncommitted checkout under `reference_projects/Xray-core` if source-level wire confirmation is needed.

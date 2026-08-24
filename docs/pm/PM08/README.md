@@ -109,14 +109,22 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   [#734](https://github.com/wcyws/xui/issues/734)，唯一产品分支
   `pm08/n04-f06-query-stats-734`，baseline
   `origin/main@e669bb9b86590141dfee851af5af90658237579d`（含 PR #733）。Worker current 为
-  [`workers/n04-f06-query-stats.md`](workers/n04-f06-query-stats.md)；正式 Worker Session 待 PM08 创建并完成
-  materialize/active/environment/baseline 验收后才允许实现。
+  [`workers/n04-f06-query-stats.md`](workers/n04-f06-query-stats.md)；正式 Worker Session/task
+  `01a03210-1dc0-7171-aba2-f0db5953cc65` 已 active/materialized，模型/reasoning 为
+  `gpt-5.6-luna` / `max`，当前用户为 `root`，`HOME=/root`、`CODEX_HOME=/root/.codex`，配置与认证文件
+  存在但不记录 secret；filesystem unrestricted/full access、approval `never`，assigned
+  cwd/worktree 为 `/root/.codex/worktrees/3208/xui`，branch/upstream 为
+  `pm08/n04-f06-query-stats-734` / `origin/pm08/n04-f06-query-stats-734`，startup head 为
+  `3664b4420a6ca063c17ffea5c5d845f39a9a8e6e`。
 - N04-F06 边界：向显式 loopback Xray gRPC Stats API 转发 `pattern/reset`，返回最小
   `RawStat{Name string, Value int64}` 列表；失败保留真实 cause 与 QueryStats context，不拥有、修改或清空
   XUI 本地计量。直接 consumer 为 PM10/N05-F01；N05-F01 仍另等 N05-F04→N03-F12，本 leaf 不代表完整
   traffic collector、Agent wiring、counter persistence、quota 或 scheduler 已完成。
-- Active Worker：待创建；tracking [#41](https://github.com/wcyws/xui/issues/41) 保持 OPEN。未发现重复
-  N04-F06 Function Issue、PR 或产品分支。
+- Active Worker：Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65` active；tracking
+  [#41](https://github.com/wcyws/xui/issues/41) 与 Function Issue #734 保持 OPEN，尚未创建产品 PR，
+  实现未开始；fresh GitHub 未发现重复 N04-F06 Function Issue。
+- N04-F06 startup gate：首次 fresh 检查发现 assigned worktree detached，PM08 在确认无其他 worktree
+  占用后将同一 worktree attach 到既有唯一 branch；复验通过，未创建第二 Worker、branch、Issue 或 PR。
 - 最近完成任务：N04-F10 `GetXrayBootID(pid, starttime)` 已通过唯一产品 PR
   [#712](https://github.com/wcyws/xui/pull/712) 合入 `main`，merge commit
   `ba79692402de28ecf0452212ca772cb0193cf7ab`；Function Issue
