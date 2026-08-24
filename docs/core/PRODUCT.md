@@ -125,3 +125,6 @@ health adapter 仍检查 `xray.service`。
 
 - 当前没有与 runnable Controller startup 相关的未决产品事项；其他领域出现会改变产品行为的选择时，
   由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
+- N05-F01：节点尚未收到或找不到本地 `TrafficPolicy` 时，node scope 应默认按 inbound+outbound 计量、
+  默认只按 outbound 计量，还是暂停更新 node counter 并报告 policy unavailable，待用户裁决。client、
+  inbound、outbound raw counters 的采集不受该 node-scope 选择影响。

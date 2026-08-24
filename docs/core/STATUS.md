@@ -9,14 +9,16 @@
 
 ## 当前工作锁
 
-2026-08-24 继任 Supervisor 已从 `origin/main@e669bb9b86590141dfee851af5af90658237579d`
-重新完成唯一启动链和 fresh Role/Git/GitHub/catalog/代码核验，恢复正常持续交付。普通 Function 选择、
-PM 派遣、技术执行与生命周期收口不逐项申请；除非需要真实产品裁决或正式 Supervisor 交接，否则持续
-推进。未经用户明确要求仍不得读取、恢复或管理 Zcode。
+2026-08-24 当前 Supervisor 已从 `origin/main@89af487d45c47034a6865223abe048a5ee8b7f4f`
+完成唯一启动链和 fresh Role/Git/GitHub/catalog/代码核验并正式接管。N04-F06、N03-F12 与 N05-F04 的
+bounded leaves 已收口，但 fresh PM10 与跨 PM Reviewer 复核确认，旧“N05-F01 全部直接 provider 已闭合”
+结论不成立：真实代码尚不能持久读取/原子写回 raw baseline 与 boot ID，N04-F10 仍只是需要调用方传入
+PID/starttime 的 formatter，本地 TrafficPolicy reader、稳定 user→client identity seam 与最小 report DTO
+也未闭合。
 
-N04-F06、N03-F12 与 N05-F04 均已完整收口；N05-F04 以 PM10 域内 thin service 接通真实 SQLite counter
-repository，N05-F01 的全部直接 provider 依赖现已闭合。用户要求本轮完成后正式交接，因此当前冻结新
-Function 调度且没有待返回 PM/Worker；下一任 Supervisor fresh 接管后再核验并选择 N05-F01，不为并发另造工作。
+正式 PM10 Session 保持 active，但尚未创建 N05-F01 Issue/branch/Worker，受影响实现冻结。当前唯一需要
+用户裁决的产品行为是：节点尚未收到或找不到本地 TrafficPolicy 时，node scope 使用哪种计量行为；其余
+缺口按现有产品语义作为 prerequisite/contract correction 处理。未经用户明确要求仍不得读取、恢复或管理 Zcode。
 
 本次交接以仓库 current 文档为主载体：职责、状态、阻塞、依赖和下一步必须能从 current 与 fresh 事实
 独立恢复；启动提示只作入口和核验对象路由，不作为唯一事实来源。
@@ -41,10 +43,11 @@ Function 调度且没有待返回 PM/Worker；下一任 Supervisor fresh 接管�
    仍缺真实 CoreSlot/systemd environment/symlink 合同，不得猜测或把单个叶子升级为完整 runtime 编排。
 4. N01-F02/F04、N02-F02/F03/F04/F06/F07 已闭环；N02-F03 只完成一个 accepted connection 的 unary
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
-5. N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。
-   N04-F10、N04-F06、N05-F02、N05-F03、N05-F05 已分别解除 N05-F01 的 boot identity、stats provider、
-   stat-name parser、delta 和 node-usage 依赖；N03-F12 与 N05-F04 也已完成，N05-F01 的全部直接 provider
-   依赖现已闭合。因用户要求本轮后正式交接，当前不启动 N05-F01；继任 Supervisor 必须 fresh 核验后再调度。
+5. N01-F01 仍 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。N05-F01
+   继续冻结：需先补 N03-F10 baseline read；把 N03-F12/N05-F04 原子扩展为累加 delta 同时写回 current
+   raw/boot ID；由 PM08 补真实零输入 N04-F10 process identity provider；补 PM10 本地 policy reader；并
+   固化 Client ID→Xray user email 与最小 report DTO。用户只需裁决缺失本地 policy 时 node scope 是默认
+   inbound+outbound、默认 outbound-only，还是暂停 node counter 并报告 unavailable。
 
 ## 已完成能力
 
