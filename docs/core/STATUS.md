@@ -32,7 +32,8 @@
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
 5. N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。
    N04-F10 与 N05-F02 已解除 N05-F01 的 boot identity 和 stat-name parser 依赖；N04-F06、N05-F03/F04/F05
-   仍未完成，不得提前启动 N05-F01 orchestrator 或猜测合同。
+   仍未完成，不得提前启动 N05-F01 orchestrator。N05-F03 现有合同无法决定同一 Xray boot 内
+   `currentRaw < lastRaw` 时 delta 应取 current、0 或返回错误；这会改变累计用量与配额触发，必须由用户裁决。
 
 ## 已完成能力
 
@@ -60,6 +61,10 @@
   `9c339a4b146277000b3a3b1f6ef6958b1903cc31`。fixed head `760fc77b7e819af9078490f2e9bd13451a535361`
   的 Standards/Spec 均为 0 findings，merged-main focused test、package vet、gofmt 与 diff check 通过。
   tracking #715 保持 OPEN；正式 PM10/Worker、产品/closeout branches 与 Worker worktree 已收口。
+- N05-F03 fresh 调查已确认：使用 Xray `Stat.Value` 对齐 `int64`，正常递增取 `currentRaw-lastRaw`，
+  `bootChanged=true` 时取 `currentRaw`；但 Xray 支持同一进程 reset counter，因此仅凭 boot identity 无法解释
+  `currentRaw < lastRaw && !bootChanged`。PM10 tracking #715 已记录用户待裁决选项；本次未创建 Function Issue、
+  branch、PR、Worker 或假接口，调查 PM Session 已归档。
 - GitHub tracking #7、#21、#41、#715 保持 OPEN；fresh 非 Zcode 产品 PR 为空。实际代码仍没有 `cmd/xnode-agent`；
   N02-F03 已形成单连接 unary dispatch，但尚无 accept/serve loop、startup composition 或用户可达 IPC，
   不得误判为完整 Agent runtime。
