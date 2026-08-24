@@ -71,22 +71,19 @@
 
 ## Current
 
-- 状态：已合并收口；唯一产品 PR #729 合入 `main@95764e6e8df9f462d3ffceace18c7ef04326082f`，
-  Function Issue #727 已关闭。
-- Fresh intake：Worker 使用当前用户 `root` 自己的 `/root` 与 `/root/.codex`，baseline
-  `f360021b26563ef99414282a1a8d531dd5c8353c` 已保留在证据中。
-- 实现：新增 `NodeUsageMode`（底层 `bool`）的两枚模式常量、`NodeUsageDeltas` 和纯函数
-  `ComputeNodeUsage`；未接入 N05-F01 或其他调用者。
-- 验证：`go test -count=1 ./internal/node/traffic` 通过；`go vet ./internal/node/traffic` 通过；
-  新增代码已执行 `gofmt`；`git diff --check f360021b26563ef99414282a1a8d531dd5c8353c...HEAD`、
-  baseline diff allowlist 和 clean worktree 复核通过。
-- Commit：实现 commit 为 `e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`；验证证据 commit 为
-  `e0e39fc4473f780a941899fceebf6dbb62221026`。
-- PR：[#729](https://github.com/wcyws/xui/pull/729) 已合并，关联并关闭 #727，tracking #715 保持 OPEN；
-  未创建其他产品 PR。
-- 当前改动路径：仅 `internal/node/traffic/node_usage.go`、
-  `internal/node/traffic/node_usage_test.go` 与本任务文件。
-- PM 验收：fixed code head `b78ad66248bc964fab310a0c9387f2074390c2dc` 的 Standards/Spec 均为
-  0 findings；PM 独立重跑 focused test、package vet、gofmt、diff/path check 均通过。
-- Worker 生命周期：Session `01a031f5-ff0d-7b72-85a1-78185975a579` 已归档；clean Worker worktree、
-  本地与远端产品 branch 均已回收。
+- 状态：三模式 correction 已完成代码实现，正在进行最终 focused 验证、文档收口、提交和推送。
+- Fresh intake：本 Session 使用当前用户 `root` 自己的 `/root` 与 `/root/.codex`，分配的
+  detached worktree 为 `/root/.codex/worktrees/423d/xui`；startup head 为
+  `501e67f2016d28ed7207fcf84a128c2608ae3701`，base 为 `origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce`。
+- 实现：`NodeUsageMode` 改为 string-backed，显式支持 `max_in_out`、`sum_in_out`、`outbound_only`；
+  `NodeUsageModeInboundOutbound` 保留为 SUM 兼容 alias；`NodeUsageDeltas` 与
+  `ComputeNodeUsage` 仍保持原 typed pure-leaf 接口，未接入 N05-F01 或其他调用者。
+- 兼容性：旧常量名和计量语义保持；底层 bool 表示按 PM 裁决改为显式 policy string，以容纳第三种有效模式。
+  三种已知 mode 显式分支计算，未知值不落入 SUM fallback；pure leaf 对直接传入的未知 typed mode
+  fail-fast，用户侧配置校验和错误报告仍由未来 policy reader/call seam 负责，不在本 correction。
+- 测试：TDD red 已证明旧实现缺少新 mode；更新后的三模式 focused test 已通过，最终 go test/vet/gofmt/
+  diff/path 证据待收口。
+- Git：目标 branch `pm10/n05-f05-modes-752` 已在另一 PM worktree 占用；本 Session 不切换或触碰该
+  worktree，将从 detached HEAD 非强制推送到同一远端 branch。
+- 当前改动路径：`internal/node/traffic/node_usage.go`、`internal/node/traffic/node_usage_test.go` 与本任务文件；
+  未修改 N05-F01、policy reader、scheduler、quota/enforcement、Controller/UI、Agent wiring 或 Zcode。
