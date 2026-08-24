@@ -67,7 +67,7 @@ PM10 README、DELIVERY/GITHUB，以及 catalog 中 N05-F04/N03-F12/N05-F01 精�
 - 环境/Git：当前用户 `root`（uid/gid `0:0`），使用自己的 `HOME=/root`、`CODEX_HOME=/root/.codex`；
   filesystem 为 unrestricted、permission profile 为 `danger-full-access`、approval 为 `never`，具备 root
   级能力。allocated checkout 保持 detached，HEAD 与唯一远端分支
-  `pm10/n05-f04-apply-counter-delta-746` 同为 `80ff2d54`；本地 branch 由 PM worktree 占用，未切换或 reset。
+  `pm10/n05-f04-apply-counter-delta-746` 同为 `b5a958d9`；本地 branch 由 PM worktree 占用，未切换或 reset。
 - 实现：在 `internal/node/traffic/counter_service.go` 增加 `CounterService`；
   `NewCounterService` 注入现有 `*counters.CounterRepo`，`ApplyCounterDelta(scope, delta)` 直接调用并返回
   `CounterRepo.AddDelta` 的 committed `counters.TrafficCounter`，不增加 wrapper、日志、重试或输入校验。
@@ -78,5 +78,5 @@ PM10 README、DELIVERY/GITHUB，以及 catalog 中 N05-F04/N03-F12/N05-F01 精�
 - baseline：`origin/main@01fcaa572f1409dfad88f35a890658d39d99af18`；focused baseline 通过；全仓仍只复现
   `internal/node/ipc/common` 的既有 root permission-probe 失败，未扩大范围。
 - GitHub/lifecycle：Function Issue #746 与 tracking #715 保持 OPEN；exact branch 只有一个，尚无产品 PR；
-  本 Worker 的实现与最小证据已在该 branch 准备，后续产品 PR、双轴 review、返修、合并和 closeout 由 PM10
+  本 Worker 的实现与最小证据已提交于 `b5a958d9`，后续产品 PR、双轴 review、返修、合并和 closeout 由 PM10
   负责。

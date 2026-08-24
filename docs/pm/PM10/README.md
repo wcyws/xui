@@ -125,7 +125,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N05-F05 node usage provider 与 N03-F12 SQLite atomic counter delta repository；这些 providers 尚未由 N05-F04/N05-F01 组合
 - 阻塞/待协作：N05-F01 及其他 Function 继续不启动；N05-F04 当前无合同、ownership、shared schema 或允许路径 blocker，PM10 后续负责产品 PR、双轴 review、返修、合并和 closeout
 - 当前合同：exact `(scope_type, scope_id)` SQLite 唯一行；directional delta 通过单条 upsert/returning 原子累加 lifetime totals 与 cycle usage，返回已提交 `TrafficCounter`；不修改 raw baseline/boot identity
-- 实现：既有 code commit `2678909` 提供 concrete `CounterRepo`、`TrafficScope`、`TrafficDelta` 与 `TrafficCounter`；本 Worker 在 `internal/node/traffic/counter_service.go` 增加 `CounterService` 与 `ApplyCounterDelta`，直接复用 N03-F12，不修改 provider、migration 或 PM01 core runner/registry
+- 实现：既有 code commit `2678909` 提供 concrete `CounterRepo`、`TrafficScope`、`TrafficDelta` 与 `TrafficCounter`；本 Worker commit `b5a958d9` 在 `internal/node/traffic/counter_service.go` 增加 `CounterService` 与 `ApplyCounterDelta`，直接复用 N03-F12，不修改 provider、migration 或 PM01 core runner/registry
 - 验收：最终产品 head `c1876bcfce99303cd4419503ea76ed322691d2d4` 的 Standards 0 hard/0 smell、Spec 0；GitHub merge 前 exact head、mergeability 与无 checks 状态 fresh 核验通过
 - 验证：focused `go test -count=1 ./internal/node/traffic ./internal/node/state/counters ./migrations/node/traffic`、对应 `go vet` 和 gofmt 均通过；真实 traffic-to-SQLite 集成测试覆盖 exact scope/delta、total/cycle committed persistence 与 provider error cause；全仓只复现既有 `internal/node/ipc/common` root permission-probe failure
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
