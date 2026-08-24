@@ -117,13 +117,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N05-F03 已由 PM 验收并通过产品 PR #723 交付（pure provider；不代表 traffic 主链完成；PR 动态状态 fresh 查询）
+- 状态：N05-F05 已由 PM fixed-head 验收并通过产品 PR #729 交付（pure provider；不代表 traffic 主链完成；PR 动态状态 fresh 查询）
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：`N05-F03 ComputeDelta(lastRaw, currentRaw, bootChanged)`（Function Issue [#722](https://github.com/wcyws/xui/issues/722)）
-- Active Worker：无；Session `01a031d6-5430-7dd1-a589-482763e135d3` 已完成 Ready handoff 并归档，唯一 branch/worktree 由 PM 在 PR 合并后回收
-- 稳定实现锚点：commit `58f4d6ab2a178a22259f7dceaf52b49d0ebce3c5`；唯一产品 PR [#723](https://github.com/wcyws/xui/pull/723)。动态 branch head 以 fresh 查询为准。
-- 已完成能力：N05-F02 parser 已通过 [PR #717](https://github.com/wcyws/xui/pull/717) 合入 `main@32231e1b4690da3c9ec67814e84cfb8e49f1c7d1`；N05-F03 仅新增 pure delta provider 与表驱动测试，正常递增、读数不变、boot 改变、同 boot 意外清零和非负 delta 均有 focused 证据
-- 阻塞/待协作：无；全仓 `go test ./...` 仍有无关的 `internal/node/ipc/common` root permission-probe 基线失败，N05-F03 包通过
-- 验收：fixed-head `f107b272af6ecdec74f40797ae20085ce011f93a` 的 Standards/Spec 均 0 findings；PM fresh 重跑 `go test -count=1 ./internal/node/traffic`、`go vet ./internal/node/traffic`、gofmt 与 diff check 通过；未接入 N05-F01，不宣称完整 traffic 主链
-- Reference：`XTLS/Xray-core v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；本 slice 仅采用官方 traffic stat 命名语义
-- 当前边界：只实现 N05-F03 pure delta；不实现或宣称 N05-F01/F04/F05、QueryStats、scheduler、quota、counter persistence、manual ResetScope 或 Agent wiring
+- 当前任务：`N05-F05 ComputeNodeUsage(mode, deltas)`（Function Issue [#727](https://github.com/wcyws/xui/issues/727)）
+- Active Worker：无；正式 Worker Session `01a031f5-ff0d-7b72-85a1-78185975a579` 已完成 Ready handoff，clean detached 后由 PM 归档；唯一 branch/worktree 在 PR 合并后回收
+- 稳定实现锚点：commit `e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`；唯一产品 PR [#729](https://github.com/wcyws/xui/pull/729)。动态 merge/head 以 fresh 查询为准。
+- 已完成能力：N05-F02 parser、N05-F03 delta provider 与 N05-F05 node usage provider；N05-F05 只按本地 policy 提供的两值 mode 计算 inbound+outbound 或 outbound-only bytes，未读取 policy、未接入 caller
+- 阻塞/待协作：无；N05-F01 仍等待 N04-F06、N05-F04 等其他依赖，不由本 slice 扩大处理
+- 验收：fixed code head `b78ad66248bc964fab310a0c9387f2074390c2dc` 的 Standards 0 findings、Spec 0 findings；PM fresh 重跑 `go test -count=1 ./internal/node/traffic`、`go vet ./internal/node/traffic`、gofmt、diff/path check 均通过
+- 生命周期：Worker 启动时共享 `/work/xui` 曾短暂占用产品 branch；PM 已在 clean 前提下恢复共享 checkout 到 `main@956f0e6cd66496510edfb1c717e8f970ed85a980`，Worker 随后只在独立 worktree attach branch，PM/Worker 未再混用 checkout
+- Reference：N05-F05 未使用外部 Reference；current contract 与既有 `int64` delta provider 足够
+- 当前边界：只实现 N05-F05 pure usage provider；不实现或宣称 N05-F01、N04-F06、N05-F04、N03-F12、scheduler、quota、counter persistence 或 Agent wiring
