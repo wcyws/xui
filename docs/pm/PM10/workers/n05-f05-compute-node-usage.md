@@ -35,7 +35,7 @@
 
 ## Current
 
-- 状态：Ready handoff；实现、验证、推送和唯一产品 PR 均已完成，等待 PM 验收。
+- 状态：PM fixed-head 验收通过；实现、验证和唯一产品 PR 均已完成，交由 PM 合并收口。
 - Fresh intake：当前用户为 `root`，使用 `/root` 与 `/root/.codex`；目标 branch
   `pm10/n05-f05-compute-node-usage` 已在当前 worktree checkout，baseline 为其祖先。
 - 实现：新增 `NodeUsageMode`（底层 `bool`）的两枚模式常量、`NodeUsageDeltas` 和纯函数
@@ -49,3 +49,7 @@
   `pm10/n05-f05-compute-node-usage`，关联 #727 并标记 tracking #715；未创建其他 PR。
 - 当前改动路径：仅 `internal/node/traffic/node_usage.go`、
   `internal/node/traffic/node_usage_test.go` 与本任务文件。
+- PM 验收：fixed code head `b78ad66248bc964fab310a0c9387f2074390c2dc` 的 Standards/Spec 均为
+  0 findings；PM 独立重跑 focused test、package vet、gofmt、diff/path check 均通过。
+- Worker 生命周期：Session `01a031f5-ff0d-7b72-85a1-78185975a579` 已完成 Ready handoff，并在 clean
+  前提下 detached 到 fixed head 释放唯一 branch；由 PM 完成归档与 worktree/branch 回收。
