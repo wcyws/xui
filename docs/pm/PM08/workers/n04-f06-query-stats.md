@@ -10,8 +10,8 @@
 - Baseline: `origin/main@e669bb9b86590141dfee851af5af90658237579d` (includes PR #733)
 - Fresh main sync: `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa` (PR #738) was merged into this
   branch with no rebase before this governance update.
-- Product PR: [#739](https://github.com/wcyws/xui/pull/739), base `main`, currently includes candidate
-  implementation/test head `8ea4f2d5eaa81b841fcc2a59e0d9cbf9afec18ef`
+- Product PR: [#739](https://github.com/wcyws/xui/pull/739), base `main`, accepted product head
+  `6386ce2a7619efbff6fad37d87e583d50207a20c`; ready for merge, not merged
 
 ## Goal and contract
 
@@ -86,9 +86,10 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   no other worktree occupied the branch and attached this same worktree to it without creating a second
   Worker, branch, Issue, or PR. The recheck passed with active Session, clean branch/upstream, baseline
   ancestry, Issue #734 and tracking #41 OPEN, and no task product PR.
-- Implementation candidate: commits `00d4db1` (product implementation), `8ad7019` (current evidence), and
-  `8ea4f2d` (both reset forwarding proof) implement the real QueryStats gRPC client/service boundary and focused
-  proof; product PR #739 is open for review.
+- Accepted implementation: commits `00d4db1` (product implementation), `8ad7019` (current evidence),
+  `a5e1f20` (PR/current link), `8ea4f2d` (both reset forwarding proof), and `6386ce2` (accepted current evidence)
+  implement the real QueryStats gRPC client/service boundary and focused proof; product PR #739 is ready for merge,
+  not merged.
 - Document conflict: none.
 - Reference checkout: local ignored checkout at `reference_projects/Xray-core`, exact commit
   `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`); it is not tracked or submitted.
@@ -110,12 +111,12 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 - The governance-only blocker is resolved. Issue #734 is OPEN and tracking #41 is RESUMED/OPEN; product PR #739 is
   open against `main`, and the branch remains the same unique Worker branch.
 
-## Implementation evidence (candidate)
+## Implementation evidence (accepted)
 
-- Fixed point: governance head `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`; candidate implementation/test head
-  before this current-doc sync: `8ea4f2d5eaa81b841fcc2a59e0d9cbf9afec18ef`; implementation commit `00d4db1`
-  (`feat(pm08): query Xray stats over gRPC`), current evidence commit `8ad7019`, and reset-proof commit
-  `8ea4f2d`.
+- Fixed point: governance head `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`; accepted product head:
+  `6386ce2a7619efbff6fad37d87e583d50207a20c`; implementation commit `00d4db1` (`feat(pm08): query Xray stats
+  over gRPC`), current evidence commit `8ad7019`, PR/current link `a5e1f20`, reset-proof commit `8ea4f2d`, and
+  accepted current evidence `6386ce2`.
 - Product paths changed: `go.mod`, `go.sum`, `internal/node/xray/stats.go`,
   `internal/node/xray/stats_test.go`, and the private wire package files
   `internal/node/xray/stats/command/command.proto`, `command.pb.go`, and `command_grpc.pb.go`.
@@ -134,11 +135,14 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   `google.golang.org/protobuf v1.36.11`; `go mod tidy` added their required transitive module sums and did not
   add an Xray module.
 - Verification passed: focused package test, `go test -count=100 ./internal/node/xray`, race, package and nested
-  package vet, nested package test, gofmt, `git diff --check`, Reference byte comparison, and exact allowed-path
-  review; the real success proof asserts both `reset=true` and `reset=false`. Product PR #739 is the only task PR;
-  it is not merged and no Issue/tracking lifecycle was changed.
-- Review note: the read-only Standards review found no hard findings and suggested a non-blocking P2 connection
-  reuse improvement. This implementation intentionally keeps one explicit dial/query/close lifecycle per call to
-  avoid adding an unrequested connection ownership/Close API; PM08 may decide that judgement at fixed-head review.
+  package vet, nested package test, `go vet ./...`, `go mod verify`, gofmt, `git diff --check`, Reference byte
+  comparison, and exact allowed-path review; the real success proof asserts both `reset=true` and `reset=false`.
+- PM08 fixed-head acceptance is GREEN: independent Standards review `0 hard / 0 smell`; independent Spec review
+  `PASS / 0 blockers`. PM validation accepted product head `6386ce2a7619efbff6fad37d87e583d50207a20c` and found no
+  implementation or scope blocker.
+- Full-suite boundary: `go test ./...` has only the pre-existing N02-F01 root permission-probe failure; PM reproduced
+  the same failure unchanged on clean `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa`. This is not an
+  N04-F06 regression.
+- Product PR #739 is the only task PR and is ready for merge, not merged; no Issue/tracking lifecycle was changed.
 - Remaining boundary: PM10/N05-F01 still owns stat-name parsing, delta/counter/collector orchestration and caller
   wiring; this leaf only provides raw Xray stats.
