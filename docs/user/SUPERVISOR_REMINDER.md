@@ -20,10 +20,9 @@
 
 ## 下一消费点
 
-2026-08-24 新 Supervisor 已完成唯一启动链与 fresh gate。主 worktree clean，`main == origin/main ==
-c8acc103eb421a5a4d7abc496fb7ec16b037fdfe`；正式 PM01 与全部 Worker 已归档，当前只有本 Supervisor Active，
-Zcode 未启用。N02-F03 已完成单个 accepted UDS connection 的 unary NDJSON command dispatch；它不包含
-accept/serve loop、startup composition、CLI 或用户可达 IPC。
+2026-08-24 当前 Supervisor 因上下文已开始影响判断进入正式交接并停止新调度。主 worktree clean，
+`main == origin/main == 9ada45c705da73cd8b9cd4b9b410f9062750d90a`；正式 PM01/PM08 与全部 Worker 已归档，
+Zcode 未启用。保守进度为 62/541 Functions（11.46%）、166/1598 points（10.39%）。
 
 - PM07 Bundle correction（不计 Function）：Issue #689、产品 PR #690、closeout PR #691 已闭环；Bundle
   manifest 已改为 `CoreType/CoreVersion`（wire `core_type/core_version`），通用 API 为 `KindCoreConfig`、
@@ -42,9 +41,14 @@ accept/serve loop、startup composition、CLI 或用户可达 IPC。
   `8d2c812e3d5725e74f4ecf35f98fdd334f964c1e`，product merge
   `067bbf8dc79059a9870de8dbf2f314bde80ed6a8`，closeout/main
   `c8acc103eb421a5a4d7abc496fb7ec16b037fdfe`。tracking #21 保持 OPEN。
+- PM08 N04-F10：Issue #711、产品 PR #712、closeout PR #713 已闭环；产品 merge
+  `ba79692402de28ecf0452212ca772cb0193cf7ab`，closeout/main
+  `9ada45c705da73cd8b9cd4b9b410f9062750d90a`。tracking #41 保持 OPEN。
 
 上一轮四个 N04 Function 均已完成 PM fixed-head review、测试和生命周期回收；tracking #41 保持 OPEN。
 N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，不得从现有 stop/restart/status API
 反推。N01-F01/F03/F05/F06、N02 serve loop/用户可达 IPC、N08-F03 staging、compiler、runtime 编排、
 scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
-当前先依据 N01-F01 的调用依赖和实际代码 fresh 选择下一最小项，不把 N02-F03 或 N04 leaves 误判为完整 runtime。
+N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现；
+N04-F10 仅解除 N05-F01 的 boot identity 依赖。下一 Supervisor 先 fresh 核验 Role/main/tracking/open work、
+调用依赖和代码，再排序剩余 provider；不把 N02-F03 或 N04 leaves 误判为完整 runtime。
