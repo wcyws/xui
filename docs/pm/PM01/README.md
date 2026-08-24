@@ -93,20 +93,23 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 当前任务：N02-F03 `HandleCommand(conn)` 已到 Ready handoff。唯一 Function Issue
-  [#707](https://github.com/wcyws/xui/issues/707)、产品分支 `pm01/n02-f03-handle-command` 与 PR
-  [#708](https://github.com/wcyws/xui/pull/708) 保持唯一；baseline
-  `0bccb4b3502bf0a32bd320b715ae74114b7b3141`，Worker evidence head
-  `7ae8863b5d256639f56592a20fcaae3155bd2d8f`。正式 Worker Session
-  `01a03124-3b17-7252-bc7c-096af850e38a`（`gpt-5.6-luna / max`，root-owned worktree）已完成实现与一次
-  PM 返修，现为 idle/clean，等待 PM 最终验收与收口。
-- N02-F03 ready capability：PM01-owned command DTO 冻结 `schema_version/request_id/command/payload` 与
+- 当前任务：N02-F03 `HandleCommand(conn)` 已完成。唯一 Function Issue
+  [#707](https://github.com/wcyws/xui/issues/707) 已 CLOSED；产品 PR
+  [#708](https://github.com/wcyws/xui/pull/708) 的 accepted head
+  `8d2c812e3d5725e74f4ecf35f98fdd334f964c1e` 经 Standards 0 hard/0 smells、Spec 0 findings 终验，并以
+  merge commit `067bbf8dc79059a9870de8dbf2f314bde80ed6a8` 合入 `main`。tracking #21 保持 OPEN。
+- N02-F03 accepted capability：PM01-owned command DTO 冻结 `schema_version/request_id/command/payload` 与
   `type=response` unary envelope；`(*CommandRegistry).HandleCommand(net.Conn)` 对单个 accepted connection 完成
   one-line NDJSON read、required-field/version/exact lookup、panic-safe handler dispatch、合法 JSON response、final
   write 和 close。完整 raw request 交给 handler，真实 `NewAgentHealthHandler` boundary 已通过；DomainError 只暴露
   code/message/context，普通错误稳定脱敏为 `internal`。不包含 accept/serve loop、持久连接、多路复用、N02-F05
   logs、CLI/startup composition、TCP/HTTP 或其他 PM payload contract。完整证据与 root-only N02-F01 既有测试限制见
   [`workers/n02-f03-handle-command.md`](workers/n02-f03-handle-command.md)。
+- N02-F03 lifecycle：唯一正式 Worker Session `01a03124-3b17-7252-bc7c-096af850e38a`
+  （`gpt-5.6-luna / max`，root-owned environment）已归档；Worker worktree
+  `/root/.codex/worktrees/24de/xui`、local/remote 产品分支均已精确回收，Active Worker 为 none。PM fresh focused、
+  race ×10、affected vet、gofmt/diff-check 全部 PASS；全仓仅有 baseline 同样复现的 N02-F01 root permission probe
+  既有失败，不属于本交付。
 - 当前任务：N01-F02 `LoadAgentConfig()` 已完成。唯一 Function Issue #684 已关闭；产品 PR #686 的 accepted
   head `819bd84d4e533d88962ea899038d3ab51a5042ea` 经 PM01 Standards/Spec 双轴终验为 0/0 findings，并以 merge
   commit `53370ec3c92ff9c7f2bf1349fa233c26cbf9697e` 合入 `main`。
