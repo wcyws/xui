@@ -117,12 +117,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：N05-F02 已完成并合入 main（provider-first；不代表 traffic 主链完成）
+- 状态：N05-F03 已由 PM 验收并通过产品 PR #723 交付（pure provider；不代表 traffic 主链完成；PR 动态状态 fresh 查询）
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：`N05-F02 ParseXrayStatName`（Function Issue [#716](https://github.com/wcyws/xui/issues/716)）
-- Active Worker：无；Session `01a0318e-ebd1-7e81-8fcf-ced6781e72a6` 已归档，干净 Worker worktree 与产品分支已回收
-- 已完成能力：N05-F02 parser 已通过 [PR #717](https://github.com/wcyws/xui/pull/717) 合入 `main@32231e1b4690da3c9ec67814e84cfb8e49f1c7d1`；implementation commit `7a642639950fe6c606aeae7ec7199d79dae70597`；三类 scope、两类 direction、id 内分隔符与未知项 debug-ignore 均有 focused 证据
-- 阻塞/待协作：无
-- 验收：fixed-head `760fc77b7e819af9078490f2e9bd13451a535361` 的 Standards/Spec 均 0 findings；merged-main focused test、package vet、gofmt 与 diff check 通过
+- 当前任务：`N05-F03 ComputeDelta(lastRaw, currentRaw, bootChanged)`（Function Issue [#722](https://github.com/wcyws/xui/issues/722)）
+- Active Worker：无；Session `01a031d6-5430-7dd1-a589-482763e135d3` 已完成 Ready handoff 并归档，唯一 branch/worktree 由 PM 在 PR 合并后回收
+- 稳定实现锚点：commit `58f4d6ab2a178a22259f7dceaf52b49d0ebce3c5`；唯一产品 PR [#723](https://github.com/wcyws/xui/pull/723)。动态 branch head 以 fresh 查询为准。
+- 已完成能力：N05-F02 parser 已通过 [PR #717](https://github.com/wcyws/xui/pull/717) 合入 `main@32231e1b4690da3c9ec67814e84cfb8e49f1c7d1`；N05-F03 仅新增 pure delta provider 与表驱动测试，正常递增、读数不变、boot 改变、同 boot 意外清零和非负 delta 均有 focused 证据
+- 阻塞/待协作：无；全仓 `go test ./...` 仍有无关的 `internal/node/ipc/common` root permission-probe 基线失败，N05-F03 包通过
+- 验收：fixed-head `f107b272af6ecdec74f40797ae20085ce011f93a` 的 Standards/Spec 均 0 findings；PM fresh 重跑 `go test -count=1 ./internal/node/traffic`、`go vet ./internal/node/traffic`、gofmt 与 diff check 通过；未接入 N05-F01，不宣称完整 traffic 主链
 - Reference：`XTLS/Xray-core v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；本 slice 仅采用官方 traffic stat 命名语义
-- 当前边界：只实现 pure parser；不实现或宣称 N05-F01 traffic collection、QueryStats、scheduler、quota、counter persistence 或 Agent wiring
+- 当前边界：只实现 N05-F03 pure delta；不实现或宣称 N05-F01/F04/F05、QueryStats、scheduler、quota、counter persistence、manual ResetScope 或 Agent wiring
