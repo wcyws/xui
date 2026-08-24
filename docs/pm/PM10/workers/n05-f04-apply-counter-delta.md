@@ -61,7 +61,13 @@ PM10 README、DELIVERY/GITHUB，以及 catalog 中 N05-F04/N03-F12/N05-F01 精�
 
 ## Worker handoff
 
-- 状态：等待正式 Worker Session 启动验收。
+- 状态：RED / blocked。正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a` 已由 Codex 创建流程
+  materialize 到独立 worktree `/root/.codex/worktrees/3ab2/xui`，但首轮启动在任何 intake、代码或写入前因
+  `gpt-5.6-luna` usage limit 进入 `systemError`，不是 Active Worker。
+- 精确错误：`You've hit your usage limit ... try again at Aug 31st, 2026 7:53 AM.`
+- 恢复条件：对应 Worker 模型额度恢复后，由 PM10 恢复同一正式 Session/任务链并重新核验 active、环境、
+  branch/baseline；按 DELIVERY 不创建第二个 Worker，不把 branch/worktree 当作 Active 证据。
+- 保全状态：Function Issue #746 OPEN；唯一分支 `pm10/n05-f04-apply-counter-delta-746` 保留；allocated Worker
+  worktree 保留且不得强删；未创建产品 PR，未产生实现 diff。
 - baseline：`origin/main@01fcaa572f1409dfad88f35a890658d39d99af18`；focused baseline 通过；全仓仅
   `internal/node/ipc/common` root permission-probe 既有失败。
-
