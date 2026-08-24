@@ -49,7 +49,7 @@
 - 模型：`gpt-5.6-luna` / `max`。
 - 正式账号锁：`root`，`HOME=/root`，`CODEX_HOME=/root/.codex`，filesystem/sandbox 完全访问，approval 不阻塞。
 - cwd/worktree：`/root/.codex/worktrees/e21f/xui`；branch `pm10/n05-f02-parse-xray-stat-name`。
-- baseline：`62873375dc8b8fdd88f80b3da3b65ada46b55a08`；启动 HEAD：`24bccd8d963a95ec6fb663bbfbd651c5c87c144b8`；当前 HEAD：`7a642639950fe6c606aeae7ec7199d79dae70597`。
+- baseline：`62873375dc8b8fdd88f80b3da3b65ada46b55a08`；启动 HEAD：`24bccd8d963a95ec6fb663bbfbd651c5c87c144b8`；当前 HEAD：`08d02298ae520460fe72b26fa8194229ae9efddd`。
 
 ## 当前状态
 
