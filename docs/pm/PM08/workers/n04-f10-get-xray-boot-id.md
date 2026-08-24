@@ -2,12 +2,37 @@
 
 ## Current
 
-- 状态：Active；唯一 Function Issue [#711](https://github.com/wcyws/xui/issues/711)，唯一产品分支
+- 状态：Ready handoff；唯一 Function Issue [#711](https://github.com/wcyws/xui/issues/711)，唯一产品分支
   `pm08/n04-f10-get-xray-boot-id-711`，唯一 Draft PR
   [#712](https://github.com/wcyws/xui/pull/712)。
 - Function：N04-F10 `GetXrayBootID(pid, starttime)`。
 - PM tracking：[PM08 #41](https://github.com/wcyws/xui/issues/41)，保持 OPEN。
 - baseline：`b8069d6026ac3dff0f95aedda7f31be01a47fd30`。
+
+## 启动 gate 与恢复记录
+
+- 首次 gate：Session/task `01a03159-3a70-7831-8bb6-b3169779cc3f` 在
+  `/root/.codex/worktrees/b635/xui` 为 detached HEAD `2bb041a8e220c22e2cf0aae88def06e4af9d5e00`，未满足
+  产品分支要求；未 checkout、未修改、未实现，已向 PM08 上报。
+- PM08 recovery：同一 Worker Session 由 PM08 attach 到既有唯一分支
+  `pm08/n04-f10-get-xray-boot-id-711`；重新 fresh gate 时 local HEAD、upstream
+  `origin/pm08/n04-f10-get-xray-boot-id-711` 和远端产品分支均为
+  `2bb041a8e220c22e2cf0aae88def06e4af9d5e00`，merge-base/fork-point 为 baseline。
+- 重跑 gate 通过：`root`、`HOME=/root`、`CODEX_HOME=/root/.codex`、完全访问与 approval=never；Issue #711
+  OPEN、Draft PR #712 OPEN、tracking #41 OPEN；当前 Worker 外无第二 Active Worker 或同分支 worktree。
+
+## Ready handoff 证据
+
+- 实现提交：`f3e126d2e548d32dda931127ca2f5d9441f44f2a`。
+- 修改路径：`internal/node/xray/get_xray_boot_id.go`、`internal/node/xray/get_xray_boot_id_test.go`。
+- 验证：`gofmt -w`、focused `go test ./internal/node/xray -run '^TestGetXrayBootIDIsStableAndChangesWithProcessIdentity$' -count=1`、
+  `go test ./internal/node/xray`、`go test -race -count=1 ./internal/node/xray`、`go vet ./internal/node/xray` 均通过；
+  `git diff --check` 通过。
+- 调用链/数据流：未来 N05-F01 caller 提供 Xray PID 与 `/proc/<pid>/stat` starttime clock ticks；
+  `xray.GetXrayBootID(pid, starttime)` 以十进制 `pid:starttime` 形成稳定、无歧义 identity。当前未接入 consumer，
+  未新增 I/O、hash、随机值、host boot ID、fallback、校验或抽象。
+- 遗留项：N05-F01 consumer wiring 及 PR/Issue/tracking 收口由 PM08 负责；Worker 未合并 PR、关闭 Issue、修改 tracking
+  或回收 branch/worktree。
 
 ## 目标与冻结接口
 
