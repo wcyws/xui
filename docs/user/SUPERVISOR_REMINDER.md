@@ -30,9 +30,9 @@ Zcode 未启用。保守进度为 63/541 Functions（11.65%）、168/1598 points
   `32231e1b4690da3c9ec67814e84cfb8e49f1c7d1`，closeout/main
   `9c339a4b146277000b3a3b1f6ef6958b1903cc31`；tracking #715 保持 OPEN。该 leaf 尚未接入 N05-F01，
   不代表完整 traffic collector。
-- PM10 N05-F03 当前需要用户裁决：类型已收敛为 `int64`，正常递增取 `currentRaw-lastRaw`，
-  `bootChanged=true` 取 `currentRaw`；同一 boot 内 `currentRaw < lastRaw` 可能来自 Xray counter reset，现有合同
-  未决定 delta 取 current、0 或返回错误。tracking #715 已记录影响；未创建 Worker/Issue/branch/PR 或实现。
+- PM10 N05-F03 用户裁决已明确：类型为 `int64`，正常递增取 `currentRaw-lastRaw`；`bootChanged=true` 或同一
+  boot 内 `currentRaw < lastRaw` 均取 `currentRaw`，保留历史累计并计入 Xray counter 清零后新增流量。用户
+  主动 cycle reset 不清历史累计，也不重置 Xray raw counter/baseline。调查阶段未创建 Worker/Issue/branch/PR。
 
 - PM07 Bundle correction（不计 Function）：Issue #689、产品 PR #690、closeout PR #691 已闭环；Bundle
   manifest 已改为 `CoreType/CoreVersion`（wire `core_type/core_version`），通用 API 为 `KindCoreConfig`、
@@ -61,5 +61,5 @@ N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，�
 scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
 N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现；
 N04-F10 与 N05-F02 已分别解除 N05-F01 的 boot identity 和 stat-name parser 依赖；N04-F06、N05-F03/F04/F05
-仍未完成，不得提前启动 N05-F01。先取得 N05-F03 counter 回退语义裁决，再继续该 Function；不把 N02-F03、
-N04 leaves 或 N05-F02 误判为完整 runtime/traffic 主链。
+仍未完成，不得提前启动 N05-F01。N05-F03 counter 回退语义已裁决，下一步创建 fresh PM10 实现并收口；
+不把 N02-F03、N04 leaves 或 N05-F02 误判为完整 runtime/traffic 主链。

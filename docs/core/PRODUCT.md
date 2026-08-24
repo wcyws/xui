@@ -46,6 +46,14 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 13. Xray 更新、系统升级、Kernel、命令执行、备份、DD/Reinstall 与状态恢复。
 14. UI 可查看最终 JSON、Diff、Task 阶段和日志。
 
+## 流量计数清零语义
+
+- XUI 已持久化的历史累计流量不得因 Xray 原始 counter 意外清零而丢失。同一 Xray boot 内发现原始读数
+  `currentRaw < lastRaw` 时，按 counter 已意外重置处理：`delta=currentRaw`，把清零后已经产生的流量继续
+  加到既有累计值。
+- 用户主动重置流量周期是独立操作：只清 XUI 的本周期用量，不清历史累计，不要求重置 Xray 原始 counter，
+  也不修改用于后续增量计算的 raw baseline。
+
 ## Core 扩展边界
 
 XUI 直接复用官方发布的 Xray/sing-box Core 二进制，只做外围管理。“Compiler”是把 XUI 的规范化模型
