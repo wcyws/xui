@@ -117,8 +117,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
+- 状态：已启动（provider-first；不代表 traffic 主链完成）
+- PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
+- 当前任务：`N05-F02 ParseXrayStatName`（Function Issue [#716](https://github.com/wcyws/xui/issues/716)）
+- Active Worker：待创建；branch `pm10/n05-f02-parse-xray-stat-name`；PR 待创建
 - 已完成能力：无
 - 阻塞/待协作：无
-- 建议第一项：`N03-F10`
+- Reference：`XTLS/Xray-core v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；本 slice 仅采用官方 traffic stat 命名语义
+- 当前边界：只实现 pure parser；不实现或宣称 N05-F01 traffic collection、QueryStats、scheduler、quota、counter persistence 或 Agent wiring
