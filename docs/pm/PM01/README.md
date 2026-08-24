@@ -96,7 +96,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前任务：N02-F03 `HandleCommand(conn)` 已到 Ready handoff。唯一 Function Issue
   [#707](https://github.com/wcyws/xui/issues/707)、产品分支 `pm01/n02-f03-handle-command` 与 PR
   [#708](https://github.com/wcyws/xui/pull/708) 保持唯一；baseline
-  `0bccb4b3502bf0a32bd320b715ae74114b7b3141`，current head
+  `0bccb4b3502bf0a32bd320b715ae74114b7b3141`，Worker evidence head
   `7ae8863b5d256639f56592a20fcaae3155bd2d8f`。正式 Worker Session
   `01a03124-3b17-7252-bc7c-096af850e38a`（`gpt-5.6-luna / max`，root-owned worktree）已完成实现与一次
   PM 返修，现为 idle/clean，等待 PM 最终验收与收口。
