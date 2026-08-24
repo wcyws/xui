@@ -9,12 +9,15 @@
 - 输入/输出与调用接口：typed `NodeUsageMode` + `NodeUsageDeltas{Inbound, Outbound}` → usage bytes；
   无 callee，未来直接 caller 仍为 N05-F01。
 - 产品边界：中心 UI 字段必填且初始默认 `sum_in_out`；下发 TrafficPolicy 必须显式携带 mode；节点缺失或
-  未知值直接失败。不得在本 pure leaf 或 Agent runtime 增加默认/fallback。
+  未知值直接失败。未来 policy reader 负责 policy parsing、缺失/未知值校验和面向用户的错误报告；本
+  pure leaf 对直接传入的未知 typed mode 仅 fail-fast 以避免静默 fallback，不增加该 user-facing error seam。
+  不得在本 pure leaf 或 Agent runtime 增加默认/fallback。
 - 主要代码/允许代码路径：`internal/node/traffic/**`。
 - 允许文档路径：本文件与 `docs/pm/PM10/README.md`；仅相关历史需要迁移时才修改 PM10 领域
   route/index/archive，并同步 archive 索引。
-- 错误/日志：pure function 不做 I/O 或日志。Worker 只负责三种有效模式的计算；缺失/未知 mode 的失败由
-  后续本地 policy reader/调用 seam 落盘，不在本 correction 中预造错误层。
+- 错误/日志：pure function 不做 I/O 或日志。Worker 只负责三种有效模式的计算；未来 policy reader 负责
+  policy parsing、缺失/未知 mode 校验和面向用户的错误报告。`ComputeNodeUsage` 不预造该 policy/error seam，
+  但对直接传入的未知 typed mode fail-fast，避免静默 fallback。
 - Reference：无；`docs/core/PRODUCT.md` 与用户本轮裁决足够。
 - 最小证明：focused tests 覆盖 MAX、SUM、outbound-only；运行 package test/vet、gofmt、diff/path check。
 - 数据流：未来显式 TrafficPolicy mode + inbound/outbound deltas → 本 pure leaf → node usage bytes；本任务
