@@ -61,4 +61,26 @@ quota/enforcement、UI、商业计费、retry、fallback、新抽象层或共享
 - 2026-08-24：PM08 已完成并合并 docs-only intake checkpoint PR #777（merge `32247dc`）。
 - Function Issue #778 已创建；唯一 branch `pm08/n08-f04-apply-policy-778` 基于
   `origin/main@32247dccf7f6efb3c18d12a69199a21f70d995ba`。
-- Worker Session：待 Codex 正式新建任务 materialize；实现、验证、PR 与 handoff 尚未开始。
+- 正式 Worker Session/task `01a0338b-221e-74c0-8060-6387c9c5262d`（`gpt-5.6-luna` / `max`）在 assigned
+  worktree `/root/.codex/worktrees/1d5d/xui` 完成并提交产品 head
+  `9682c10e8f92e3fb840878fabb5a95800b6f6c24`。它随后在运行 read-only review 时两次被账户
+  usage-limit `systemError` 终止，未能 push、创建 PR、更新本 current 或返回正式 Ready handoff；PM08 未创建
+  第二 Worker，保全 clean Worker worktree/branch，并从 exact committed head 接管只读验收与 integration。
+
+## PM fixed-head recovery acceptance
+
+- 产品修改仅 `internal/node/deploy/apply_policy.go` 与 `apply_policy_test.go`。实现新增 narrow
+  `TrafficPolicyStore` seam、最小 `PolicyApplyResult{Applied bool}` 与 `ApplyPolicyDocument(ctx, raw, store)`；
+  strict decode/validate 后恰好一次调用 N03-F23 seam，失败保留真实 cause，成功只返回 applied result。
+- Provider/consumer 数据流：PM07 `Bundle.TrafficPolicy()` opaque JSON → PM08 strict PM10 contract
+  decode/validate → PM10 N03-F23 singleton replace。未触碰 PM07/PM10-owned code、通用 transaction、
+  usage/counter reset 或相邻 Function。
+- PM08 对 fixed point `567153368dbd4caf8817f7bca3ceabe8af41e45f...9682c10e8f92e3fb840878fabb5a95800b6f6c24`
+  完成 code-review skill 双轴验收：Standards `0 hard findings / 2 low-risk judgement calls`（plain wrapped errors
+  相对 deploy structured-error 风格、两条 real-repository test setup 重复；均按本任务最小合同与显式状态证据
+  保留，不引入新 error taxonomy/helper 抽象）；Spec `PASS / 0 findings`。
+- PM fresh 验证：focused `-count=100`、package race、PM10 contract/store tests、package/global vet、gofmt、
+  fixed-point `git diff --check` 全通过。`go test -count=1 ./...` 仅失败于未修改的 N02-F01 root
+  permission-probe；相同 focused failure 已在 PM baseline worktree复现，未发现 N08-F04 regression。
+- 产品 PR：待 PM08 从同一唯一 branch 创建；无 workaround 或 functional technical debt。Worker current 的
+  阶段事实已去重；领域 README/tracking/archive/index 由 PM08 在 PR/merge 收口更新。
