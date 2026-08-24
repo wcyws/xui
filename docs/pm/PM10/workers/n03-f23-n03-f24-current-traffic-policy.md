@@ -20,4 +20,14 @@
 
 启动链：从系统实际分配 cwd 的 `docs/README.md` 唯一链开始，完整读取 USER_REQUIREMENTS、USER_DIALOGUE 索引、archive 索引、Worker route、本文件、PM10 README、live #715/#768、DELIVERY/GITHUB、active N03-F23/N03-F24/N05-F01/N08-F04 catalog/call edges 与实际 state/migration/code。archive/source 只作线索，不恢复动态结论；Zcode 未启用。只使用实际分配 cwd/worktree，不切换或修改共享 `/work/xui`。
 
+## Compatibility report
+
+Fresh enumeration at implementation base `82f04308af3062cf8ace473ef317a16020cd3c57` found only `internal/node/traffic/node_usage_test.go` consuming `NodeUsageMode` and `ComputeNodeUsage`; there are no other in-repository production callers. Replacing the local defined type with an alias to `internal/contracts/trafficpolicy.NodeUsageMode` preserves the existing public constant names and string values, the `NodeUsageModeInboundOutbound` compatibility alias, and the `ComputeNodeUsage(NodeUsageMode, NodeUsageDeltas) int64` signature and behavior. The active catalog edges N08-F04 → N03-F23 and N05-F01 → N03-F24 are future consumers; neither is implemented in this task, so no consumer change is required now.
+
+## Implementation current
+
+Implemented the PM10-owned shared `NodeUsageMode`/`TrafficPolicyDocument` contract with strict JSON decode and typed validation; the existing `internal/node/traffic.NodeUsageMode` is now an alias with unchanged constants and `ComputeNodeUsage` behavior. Added the explicit version-3 `current_traffic_policy` migration beside, but without changing, the existing version-2 `traffic_counters` definition. `trafficpolicy.Repository` binds the caller-owned migrated `state.db`, replaces singleton row `singleton_id=1` with one SQLite UPSERT, and reads/validates the stored mode through `NodeUsageModeProvider.CurrentNodeUsageMode(ctx)`.
+
+The repository never writes `traffic_counters`; missing rows return the generic not-found identity, invalid stored modes return the policy-invalid identity, and database failures retain the read/replace operation identity and underlying cause. Focused tests prove strict values, singleton insert/replace, reopen persistence, counter state preservation, invalid/missing failures, repository causes, and alias/API compatibility.
+
 文档责任：启动、关键节点和 Ready handoff 时按相关性整理本文件，保留可恢复的合同、状态、证据、阻塞、依赖与下一步；只有真实相关内容转历史时才向 PM 交接精确 archive/index 位置，不只追加。冲突按 Worker → PM10 → Supervisor 上报具体路径、影响与待裁决项，不自行补造产品含义。
