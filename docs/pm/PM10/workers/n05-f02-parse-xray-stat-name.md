@@ -4,7 +4,7 @@
 
 - Function ID：`N05-F02`
 - 目标：把 Xray traffic stat name 解析为稳定的 scope、direction、id，供未来 `N05-F01 CollectTrafficOnce` 消费。
-- GitHub：PM tracking #715；Function Issue #716；branch `pm10/n05-f02-parse-xray-stat-name`；PR 待 Worker 创建。
+- GitHub：PM tracking #715；Function Issue #716；branch `pm10/n05-f02-parse-xray-stat-name`；PR 待创建。
 - 基线：`62873375dc8b8fdd88f80b3da3b65ada46b55a08`
 
 ## 输入、输出与合同
@@ -45,6 +45,14 @@
 
 ## Worker lifecycle
 
-- Session：待 PM 创建并完成 startup acceptance。
+- Session：`01a0318e-ebd1-7e81-8fcf-ced6781e72a6`；startup acceptance 已通过，状态 active。
 - 模型：`gpt-5.6-luna` / `max`。
-- 正式账号锁：必须为 `root`，`HOME=/root`，`CODEX_HOME=/root/.codex`，完全访问且 approval 不阻塞。
+- 正式账号锁：`root`，`HOME=/root`，`CODEX_HOME=/root/.codex`，filesystem/sandbox 完全访问，approval 不阻塞。
+- cwd/worktree：`/root/.codex/worktrees/e21f/xui`；branch `pm10/n05-f02-parse-xray-stat-name`。
+- baseline：`62873375dc8b8fdd88f80b3da3b65ada46b55a08`；启动 HEAD：`24bccd8d963a95ec6fb663bbfbd651c5c87c144b`。
+
+## 当前状态
+
+- 已完成 parser 与表驱动 focused tests；当前 Worker HEAD 尚未创建 PR，等待提交后由 PM 做 fixed-head review。
+- 当前验证：`go test ./internal/node/traffic`、`gofmt`、`git diff --check` 已通过。
+- 当前实现只提供 pure parser；不代表 N05-F01 或完整 traffic 主链已实现。
