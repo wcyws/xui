@@ -34,8 +34,8 @@
 - 文档冲突：发现 current/catalog/code 不一致时立即停止受影响实现，按 Worker → PM10 → Supervisor 报告
   精确位置、影响与待裁决项，不自行猜测。
 
-状态：正式 Worker 待 PM 创建并完成启动验收；baseline 为
-`origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce`。
+状态：Ready handoff；正式 Worker Session `01a032ab-7bce-7033-8251-30b865d4bfda` 已完成实现、返修与
+fixed-head review，最终远端 head 为 `3f84630e2f2001143792de023da53a561816172f`；PM 验收/PR/合并待完成。
 
 ## Prior delivery history
 
@@ -89,9 +89,9 @@
   和允许路径检查均 PASS。
 - Review：固定基线 `501e67f2016d28ed7207fcf84a128c2608ae3701` 的 Standards 0 hard findings、Spec 0；
   旧 alias 名称仅为兼容性 judgment call，已用注释明确其 SUM 语义。
-- Commit：实现与验证证据 commit 为 `e1ed8c124c96e490fac1f4a0c41e86d4e6e0e3e6`，已非强制推送至
-  `origin/pm10/n05-f05-modes-752`；推送前远端仍为 startup head `501e67f2016d28ed7207fcf84a128c2608ae3701`，
-  推送后本地/远端均为该实现 commit。
+- Commit：实现与验证证据 commit 为 `e1ed8c124c96e490fac1f4a0c41e86d4e6e0e3e6`；Ready current 为
+  `a69002020fbb7011e379308ff6e747a4482c822c`；PM review 后的 boundary clarification 为
+  `3f84630e2f2001143792de023da53a561816172f`。三者均以非强制 fast-forward 推送至唯一远端 branch。
 - Git：目标 branch `pm10/n05-f05-modes-752` 已在另一 PM worktree 占用；本 Session 不切换或触碰该
   worktree；本 Session 保持分配的 detached worktree，当前实现完成时 clean。
 - 当前改动路径：`internal/node/traffic/node_usage.go`、`internal/node/traffic/node_usage_test.go` 与本任务文件；
