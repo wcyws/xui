@@ -35,16 +35,18 @@
 
 ## Current
 
-- 状态：实现与聚焦验证已完成，commit 已生成，等待推送和唯一产品 PR。
+- 状态：Ready handoff；实现、验证、推送和唯一产品 PR 均已完成，等待 PM 验收。
 - Fresh intake：当前用户为 `root`，使用 `/root` 与 `/root/.codex`；目标 branch
-  `pm10/n05-f05-compute-node-usage` 已在当前 worktree checkout，HEAD 为
-  `e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`，baseline 为其祖先。
+  `pm10/n05-f05-compute-node-usage` 已在当前 worktree checkout，baseline 为其祖先。
 - 实现：新增 `NodeUsageMode`（底层 `bool`）的两枚模式常量、`NodeUsageDeltas` 和纯函数
   `ComputeNodeUsage`；未接入 N05-F01 或其他调用者。
 - 验证：`go test -count=1 ./internal/node/traffic` 通过；`go vet ./internal/node/traffic` 通过；
   新增代码已执行 `gofmt`；`git diff --check f360021b26563ef99414282a1a8d531dd5c8353c...HEAD`、
   baseline diff allowlist 和 clean worktree 复核通过。
 - Commit：`e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`（`[PM10][N05-F05] implement node usage computation`）。
-- PR：尚未创建；创建后只关联 #727 与 tracking #715，不新增其他 PR。
+- Commit：实现 commit 为 `e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`；验证证据 commit 为
+  `e0e39fc4473f780a941899fceebf6dbb62221026`。
+- PR：[#729](https://github.com/wcyws/xui/pull/729)，branch 为
+  `pm10/n05-f05-compute-node-usage`，关联 #727 并标记 tracking #715；未创建其他 PR。
 - 当前改动路径：仅 `internal/node/traffic/node_usage.go`、
   `internal/node/traffic/node_usage_test.go` 与本任务文件。
