@@ -36,27 +36,11 @@
   Git、合并或并发规范；与 current canonical 冲突时，以本文件、`PRODUCT.md`、Role 路由和 fresh 状态为准。
 - 任一 Role 发现文档缺失、冲突、歧义或与 fresh 代码/Git/GitHub/Role 不一致时，不得补造产品含义；
   应沿 Role 链上报，并把具体冲突、影响和待裁决项反馈给用户。
-- Supervisor 主动监控上下文污染和职责漂移，不等待用户提醒；尤其在与 Reviewer/PM 多轮通信后，自检
-  是否仍在 Supervisor 边界内、是否误把局部结论当成全局指令、是否扩大范围，发现偏离时按 Role 路由、
-  current 文档和 fresh 事实纠正。察觉上下文污染可能开始影响需求理解时，立即停止新调度，但不催促、
-  中断或强停已指派 PM/Worker；只保持高层生命周期监控，并允许 PM 完成当前指派任务。等待冻结时全部
-  尚未返回的已指派 PM 返回后，再 fresh 持久化状态并启动正式 Supervisor 交接；判断依据是 PM 是否向
-  Supervisor 返回最终短证据包或明确 blocker，不是某一时刻是否显示 running。没有待返回 PM 时可直接
-  完成持久化和交接。
-- Supervisor 会话一旦发生上下文压缩，或用户指出一次需求理解/关键术语漂移，即视为正式交接触发器；
-  不再用“当前还能继续”作主观豁免。立即冻结新 Function 调度，按上一条等待已派 Role 返回、fresh 持久化
-  current 并创建继任 Supervisor。是否交接由 Supervisor 主动判断和执行，不得等待或要求用户提醒。
-- Supervisor 可以启动新的 Supervisor；必须在启动提示中明确职责、防漂移和自检要求，确认对方成功启动
-  并完成接管后再归档自己。也可以提供完整可复制提示词并保持任务可见，由用户手动归档。
+- Supervisor 必须主动判断并执行换届，不得等待用户提醒；触发条件、冻结、持久化、继任确认和旧任务归档
+  只由 [`Supervisor route`](../routes/SUPERVISOR.md) 定义，本文件不复制交接流程。
 - Supervisor 在不需要用户产品决策且无需正式交接时持续推进，不以中间汇报代替执行或自行停止。
 - 只要仍有已指派 PM 尚未返回且不需要用户裁决，Supervisor 的阶段汇报就不结束当前工作；汇报后继续
   高层监控和等待 PM，不把向用户发送回复本身当作停点。
-- PM 或一轮 Function 自然完成本身不是 Supervisor 交接触发器；收口后继续 fresh 选择依赖闭合的下一项。
-  只有察觉上下文污染可能开始影响需求理解，或用户明确要求正式交接时，才冻结新调度；若仍有活动 PM，
-  允许其完成当前指派任务并等待全部 PM 返回后再启动交接，不得马上中断。等待期间若 PM/Worker 生命周期
-  异常，可恢复或替换同一任务链，但不得启动新 Function。
-- 用户明确要求本轮收尾交接后，Supervisor 停止新调度，但应等待当前 Role 按正式生命周期自然完成；不催促、
-  不强停进行中工作，完成 fresh 核验、current 持久化和完整可复制交接后再停。
 
 ## Role 与委派原则
 
@@ -65,7 +49,8 @@
 - PM 管理并验收自己的 Worker；Reviewer 只用于真实的跨 PM、架构、ownership、Reference 或阶段收敛
   问题。subagent 只能辅助父 Session 的既有范围，不能冒充正式 Role 或改变 ownership。
 - Supervisor、Reviewer、PM、Worker 都必须阶段性整理各自权属文档、路由内容、索引和历史交接；
-  Supervisor 对全局一致性负首要责任，但不得包办其他 Role 的领域整理。
+  Supervisor 对全局一致性负首要责任，但不得包办其他 Role 的领域整理。整理频率、有效完成标准与索引
+  闭环只由 [`DELIVERY.md`](../core/DELIVERY.md#文档与完成责任) 定义，本文件不复制操作清单。
 - 普通 Function 的选择、PM 派遣、技术执行和生命周期收口由对应 Role 在既有产品合同与 ownership 内自主
   推进，不逐项向用户申请授权；只有真实产品方向、关键业务行为、范围冲突或必须由用户选择的事项才询问。
 - Supervisor 每次派遣前 fresh 核对 `main/origin/main`、相关 Issue/PR、Active Role、branch/worktree、

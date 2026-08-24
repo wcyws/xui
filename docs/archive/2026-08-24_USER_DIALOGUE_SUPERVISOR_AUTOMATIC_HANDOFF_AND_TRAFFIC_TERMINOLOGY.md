@@ -7,6 +7,10 @@
 新任务是否需要交接, 不要我每次提醒
 我说的交接是, 是否需要supervisor交接. 你不要误会
 所以你总是让我提醒你交接, 文档已经说了很多次了, 貌似不起效果?
+请不要把问题过度复杂化, supervisor交接方式写在合适文档内. 不要扩展发散
+另外最近你写过的文档注意信息完整性, 但是不要冗余, 要精简准确
+文档整理工作要求你是不是忘了? 反复提醒过的, 不要一直往里堆, 要整理, 整理频率你自己定, 但是一定要有效,避免和交接一样每次都不做
+最后补充一点, 不仅是supervisor, 每个role的文档整理都有需求, 尤其是PM/Reviewer. worker因为生命周期较短可能还好, 但是其他的role一旦堆积容易出漂移.  索引工作也别落下,  我不希望我的要求变成空话不被落实, 然后造成大范围漂移, 导致项目停摆或者跑偏
 ```
 
 本专题与同日节点流量模式专题连续发生；用户此前原文为：
@@ -15,12 +19,11 @@
 默认按照IN+OUT计算. 流量计算方式应该是可以在中心UI进行配置的, 必填, 这其实又是一个无效兜底
 ```
 
-## 当前有效含义
+## 归一化去向
 
-- XUI 没有商业计费功能；余额、订单、价格、套餐、支付、经销商等仍是明确非目标。
-- `MAX(inbound, outbound)`、`SUM(inbound, outbound)`、仅 `outbound` 是节点流量用量的统计/计量模式，
-  不是账单或商业计费模式。项目文档、Issue、PR 和 Role 通信不得用“计费功能”扩大产品范围。
-- 用户所说的“交接”是 Supervisor 是否应主动换届，不是新 PM/Reviewer/Worker 的普通任务交接清单。
-- Supervisor 不得把判断和提醒责任转移给用户。会话发生上下文压缩，或用户指出一次需求理解/关键术语
-  漂移时，视为已触发 Supervisor 交接：冻结新 Function 调度，等待已派 Role 返回，fresh 持久化 current，
-  创建继任 Supervisor；确认 fresh 接管后归档旧 Supervisor。
+- 流量计量与商业计费边界：[`../core/PRODUCT.md`](../core/PRODUCT.md)。
+- Supervisor 换届触发与流程：[`../routes/SUPERVISOR.md`](../routes/SUPERVISOR.md)。
+- 所有 Role 的文档整理频率、有效完成标准与索引责任：[`../core/DELIVERY.md`](../core/DELIVERY.md)。
+- 稳定用户要求摘要：[`../user/USER_REQUIREMENTS.md`](../user/USER_REQUIREMENTS.md)。
+
+本文件只保留原始表达，不复制 current 合同。

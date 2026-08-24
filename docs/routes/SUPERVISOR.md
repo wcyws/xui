@@ -31,11 +31,16 @@ Supervisor 对全局路由和索引闭环负首要责任，但所有 Role 都维
 已整理其权属文档，不亲自搬运领域细节。迁移历史的 Role 在允许路径内同步 archive 索引；超出权限时按
 [`README.md`](../README.md#文档与实现约定) 交给 owning Role 收口。
 
+所有 Role 的共同整理频率和完成标准只认
+[`DELIVERY.md`](../core/DELIVERY.md#文档与完成责任)。Supervisor 额外要求：每次换届前必须整理全局
+current；平时发现同一事实在 current 重复、已收口流水账堆积或动态结论过时，立即整理而不是继续追加。
+
 ## 工作循环
 
 1. 接收用户要求，同轮保全原始表达，并把仍有效含义增量合并到 `USER_REQUIREMENTS.md`；不通读或重建
    全部原始对话。
-2. 同步更新 `SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`。
+2. 按权属更新：稳定要求进 `USER_REQUIREMENTS.md`，产品行为进 `PRODUCT.md`，动态高层状态进
+   `STATUS.md`，`SUPERVISOR_REMINDER.md` 只保留指针和当前消费点；不得复制同一段内容。
 3. 发现文档缺失、冲突、歧义或与 fresh 事实不一致时，先记录具体位置、影响和待裁决项并直接反馈用户；
    不得由 Supervisor 或下级 Role 自行补造产品含义。
 4. 需要全局拆分、跨 PM 判断、Reference 选择或阶段收敛时调用 Reviewer。

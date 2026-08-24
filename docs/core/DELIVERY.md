@@ -246,6 +246,9 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 - 所有 Role 都必须在启动、执行关键节点和收口时检查自己 ownership 内的 current、route/index、历史迁移
   与交接：去重、修正过时“当前”、保留有效事实，并按 [`archive/README.md`](../archive/README.md#维护规则)
   判断是否迁移历史。文档责任不扩大路径权限；跨 ownership 问题必须给 owning Role 精确交接。
+- 整理必须产生实际效果：current 能独立恢复职责、状态、阻塞、依赖和下一步；同一事实不在多个 current
+  文档重复展开；已收口流水移出 current；所有受影响 route/index/archive 在同一 lifecycle 内同步。只追加
+  “需要整理”、只改日期或把旧段落移到文件顶部，不算完成。
 - Supervisor 更新用户裁决、Supervisor current、高层状态和全局路由/索引一致性，并检查创建的 Reviewer/PM
   是否完成各自文档收口；不替它们整理领域细节。
 - Reviewer 整理本次分析输出，列出需要修正的 route/index/archive 和 owning Role。普通只读 Review 不直接
@@ -255,6 +258,11 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 - Worker 更新自己的任务文件、实现、Function Issue/PR 证据，并在允许文档路径内标记 current/历史边界。
   若迁移需要修改领域或全局索引，Worker 给 PM 精确位置和建议，PM 在验收时完成。
 - Subagent 只向父 Session 返回结果，不拥有独立 Role 状态。
+
+整理频率由 Role 对自己的生命周期负责：Supervisor 至少在换届前；Reviewer 在返回最终结论或文档集成
+PR 前；PM 在启动/验收每个 Worker、Function 收口和自身交接前；Worker 在 Ready handoff 前。任一 Role
+发现重复、过时 current、索引漏项或历史堆积时，不等待固定周期，立即在允许路径内整理或向 owning Role
+提交精确交接。创建者/上级 Role 在 lifecycle 收口时核对结果，不以提示词里写过文档责任代替实际检查。
 
 任何“完成”声明都必须有实际差异、GitHub 状态和可复现验证证据。普通产品 PR 由 integrating PM 合并并
 同步收口 Issue、PM current、Worker/PM Session、远端分支和 worktree；Supervisor 只核对高层生命周期，
