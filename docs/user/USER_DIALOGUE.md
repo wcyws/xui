@@ -21,7 +21,8 @@
   同日专题。Supervisor 主动识别污染、通信后自检职责漂移及新旧 Supervisor 直接交接的最新原文见
   2026-08-24 对应专题。PM/Function 完成本身不触发交接、收口后继续推进，以及察觉污染可能影响理解时
   先冻结新调度、等待活动 PM 返回后再交接、交接优先保证 current 文档正确而不依赖口头提示的最新纠正，
-  也见 2026-08-24 对应专题。
+  也见 2026-08-24 对应专题。商业计费与节点流量计量术语边界、以及上下文压缩或一次需求/关键术语漂移
+  即由 Supervisor 自动触发换届而不等待用户提醒的最新原文，也见同日专题。
 - **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、
   HTTPS、IPC、Xray IR/compiler、deployment 与自治能力。出现合同缺口时先查已登记 Reference，并按需
   横向抽查同类高关注项目；把可复用事实与架构差异整理后，再将真正剩余的产品选择交给用户。官方

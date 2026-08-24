@@ -58,6 +58,8 @@ Supervisor 对全局路由和索引闭环负首要责任，但所有 Role 都维
     冻结时全部尚未返回的已指派 PM 返回后，再完成 fresh 持久化和正式 Supervisor 交接。PM 返回是指向
     Supervisor 提交最终短证据包或明确 blocker，不以某一时刻是否显示 running 判断；期间只可恢复/替换
     同一任务链，不得启动新 Function。
+    会话发生上下文压缩，或用户指出一次需求理解/关键术语漂移时，直接视为已满足交接触发条件，不得以
+    “仍能继续”作主观豁免；是否交接和何时冻结由 Supervisor 主动执行，禁止等待用户再次提醒。
 13. Supervisor 可以启动新的 Supervisor 完成交接；启动提示必须明确 Supervisor 职责、禁止漂移和上述
     自检要求，但交接前必须先把用户要求、Role、Git/GitHub、阻塞和下一步正确持久化到仓库 current；启动
     提示只作启动链、文档位置和 fresh 核验对象的路由，不得成为唯一交接载体。确认新 Supervisor 已从

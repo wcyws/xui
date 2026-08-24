@@ -17,11 +17,19 @@
 - Zcode 只保留 `USER_REQUIREMENTS.md` 定义的条件式边界，不维护动态队列，不为并发造活。
 - 主动检查上下文污染和职责漂移，尤其在与 Reviewer/PM 多轮通信后确认自己仍处于 Supervisor 边界；
   需要交接时可启动新 Supervisor，确认其接管后归档自己，或提供完整提示词由用户手动归档。
+- 会话发生上下文压缩，或用户指出一次需求理解/关键术语漂移时，必须自动进入 Supervisor 交接流程；
+  立即冻结新 Function 调度，等待已派 Role 返回并持久化 current，不得继续用主观判断拖延或等待用户提醒。
 - 交接先保证仓库 current 正确、完整、可独立恢复，再创建继任者；提示只指向启动链、文档和 fresh 核验
   对象，不承载唯一职责、状态或下一步。继任者必须从 current 文档接管，不能依赖口头提示恢复动态结论。
 - 除非需要用户产品决策或正式 Supervisor 交接，否则持续推进；中间状态说明不能代替执行或成为停点。
 
 ## 下一消费点
+
+2026-08-24 当前 Supervisor Session `01a03293-25ca-79e0-9c75-b5c4988f631c` 已因上下文压缩和一次
+“流量计量/商业计费”术语漂移冻结新 Function 调度并进入正式换届。Catalog Reviewer 已完成 Issue #761、
+PR #762，合入 `d69c03d5fb62e1b0db2f841a90451ce6bd0fd453` 后归档；当前无 Active Reviewer/Worker，正式 PM10
+Session `01a03296-14e6-7c12-8735-1b27786a2abe` 已返回 catalog ownership blocker 并处于 idle，未创建
+N03-F23/N03-F24 Issue、产品 branch 或 Worker。继任 Supervisor 完成 fresh 接管前不得恢复新调度。
 
 2026-08-24 fresh Reviewer 已从 `origin/main@a8c4f6a919fcb076e004aa09cd22e38171294ee0`
 重新走唯一启动链并核验 Git/GitHub/catalog/代码。N04-F06 已通过 Issue #734、产品 PR #739、
