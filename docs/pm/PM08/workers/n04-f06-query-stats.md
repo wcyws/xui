@@ -10,8 +10,8 @@
 - Baseline: `origin/main@e669bb9b86590141dfee851af5af90658237579d` (includes PR #733)
 - Fresh main sync: `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa` (PR #738) was merged into this
   branch with no rebase before this governance update.
-- Product PR: [#739](https://github.com/wcyws/xui/pull/739), base `main`, created from candidate head
-  `8ad70193d4a0baf9be93202e20695d9cd46ef5c8`
+- Product PR: [#739](https://github.com/wcyws/xui/pull/739), base `main`, currently includes candidate
+  implementation/test head `8ea4f2d5eaa81b841fcc2a59e0d9cbf9afec18ef`
 
 ## Goal and contract
 
@@ -86,8 +86,9 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   no other worktree occupied the branch and attached this same worktree to it without creating a second
   Worker, branch, Issue, or PR. The recheck passed with active Session, clean branch/upstream, baseline
   ancestry, Issue #734 and tracking #41 OPEN, and no task product PR.
-- Implementation candidate: commits `00d4db1` (product implementation) and `8ad7019` (current evidence) implement
-  the real QueryStats gRPC client/service boundary and focused proof; product PR #739 is open for review.
+- Implementation candidate: commits `00d4db1` (product implementation), `8ad7019` (current evidence), and
+  `8ea4f2d` (both reset forwarding proof) implement the real QueryStats gRPC client/service boundary and focused
+  proof; product PR #739 is open for review.
 - Document conflict: none.
 - Reference checkout: local ignored checkout at `reference_projects/Xray-core`, exact commit
   `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`); it is not tracked or submitted.
@@ -111,9 +112,10 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 
 ## Implementation evidence (candidate)
 
-- Fixed point: governance head `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`; PR candidate head at creation:
-  `8ad70193d4a0baf9be93202e20695d9cd46ef5c8`; implementation commit `00d4db1` (`feat(pm08): query Xray stats
-  over gRPC`) and current evidence commit `8ad7019`.
+- Fixed point: governance head `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`; candidate implementation/test head
+  before this current-doc sync: `8ea4f2d5eaa81b841fcc2a59e0d9cbf9afec18ef`; implementation commit `00d4db1`
+  (`feat(pm08): query Xray stats over gRPC`), current evidence commit `8ad7019`, and reset-proof commit
+  `8ea4f2d`.
 - Product paths changed: `go.mod`, `go.sum`, `internal/node/xray/stats.go`,
   `internal/node/xray/stats_test.go`, and the private wire package files
   `internal/node/xray/stats/command/command.proto`, `command.pb.go`, and `command_grpc.pb.go`.
@@ -133,6 +135,10 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
   add an Xray module.
 - Verification passed: focused package test, `go test -count=100 ./internal/node/xray`, race, package and nested
   package vet, nested package test, gofmt, `git diff --check`, Reference byte comparison, and exact allowed-path
-  review. Product PR #739 is the only task PR; it is not merged and no Issue/tracking lifecycle was changed.
+  review; the real success proof asserts both `reset=true` and `reset=false`. Product PR #739 is the only task PR;
+  it is not merged and no Issue/tracking lifecycle was changed.
+- Review note: the read-only Standards review found no hard findings and suggested a non-blocking P2 connection
+  reuse improvement. This implementation intentionally keeps one explicit dial/query/close lifecycle per call to
+  avoid adding an unrequested connection ownership/Close API; PM08 may decide that judgement at fixed-head review.
 - Remaining boundary: PM10/N05-F01 still owns stat-name parsing, delta/counter/collector orchestration and caller
   wiring; this leaf only provides raw Xray stats.

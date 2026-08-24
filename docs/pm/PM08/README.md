@@ -123,7 +123,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   traffic collector、Agent wiring、counter persistence、quota 或 scheduler 已完成。
 - Active Worker：Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65` active；tracking
   [#41](https://github.com/wcyws/xui/issues/41) 为 RESUMED/OPEN，Function Issue #734 为 OPEN；实现候选
-  head 为 `8ad70193d4a0baf9be93202e20695d9cd46ef5c8`，唯一产品 PR 为
+  head 为 `8ea4f2d5eaa81b841fcc2a59e0d9cbf9afec18ef`，唯一产品 PR 为
   [#739](https://github.com/wcyws/xui/pull/739)（base `main`）；fresh GitHub 未发现重复 N04-F06 Function Issue。
 - N04-F06 startup gate：首次 fresh 检查发现 assigned worktree detached，PM08 在确认无其他 worktree
   占用后将同一 worktree attach 到既有唯一 branch；复验通过，未创建第二 Worker、branch、Issue 或 PR。
@@ -134,15 +134,18 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `command.proto`、`command.pb.go`、`command_grpc.pb.go` 到 PM08 私有子包；不引入 Xray module、手写
   transport、retry 或 fake/no-op。实现候选为 `00d4db1`，Issue #734 OPEN、tracking #41 RESUMED/OPEN，产品
   PR #739 已创建且未合并，branch/worktree 保持 clean recovery state。
-- N04-F06 implementation evidence：fixed point 为 `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`，PR 创建时
-  candidate head 为 `8ad70193d4a0baf9be93202e20695d9cd46ef5c8`（实现 `00d4db1`、current evidence `8ad7019`）。
+- N04-F06 implementation evidence：fixed point 为 `f90f5b88127b8e47d58ef0a4e55601f3f4fc779d`，current-doc
+  sync 前 candidate head 为 `8ea4f2d5eaa81b841fcc2a59e0d9cbf9afec18ef`（实现 `00d4db1`、current evidence
+  `8ad7019`、reset proof `8ea4f2d`）。
   `NewStatsProvider(endpoint)` 通过显式 endpoint 建立真实 blocking gRPC client，精确转发
   `pattern/reset`，把 Reference `Stat{Name,Value}` 映射为 `[]RawStat`；失败返回 nil stats，保留 cause
   及 `module=xray/function=QueryStats/endpoint/phase` context，不修改本地计量。改动仅为 `go.mod`、
   `go.sum`、`internal/node/xray/stats.go`、`stats_test.go` 和 `internal/node/xray/stats/command/` 三个
   Reference wire 文件；direct pins 为 grpc `v1.82.1`、protobuf `v1.36.11`，无 Xray module。focused test、
   `-count=100`、race、nested package test/vet、gofmt、diff-check 和三文件 byte comparison 均通过；PM10
-  stat parsing/delta/counter/collector/caller wiring 仍为明确边界；PR #739 等待 PM08 fixed-head review。
+  stat parsing/delta/counter/collector/caller wiring 仍为明确边界；success proof 已覆盖 reset true/false；PR
+  #739 等待 PM08 fixed-head review。Standards 无 hard finding，仅建议将 per-call gRPC connection 改为复用，
+  该非阻塞判断留给 PM08 review，不在本最小 slice 增加连接生命周期 API。
 - 最近完成任务：N04-F10 `GetXrayBootID(pid, starttime)` 已通过唯一产品 PR
   [#712](https://github.com/wcyws/xui/pull/712) 合入 `main`，merge commit
   `ba79692402de28ecf0452212ca772cb0193cf7ab`；Function Issue
