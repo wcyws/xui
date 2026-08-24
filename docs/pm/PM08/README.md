@@ -105,6 +105,20 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+- 当前任务：纠正 N04-F10 `GetXrayBootID()` production provider；Function Issue
+  [#753](https://github.com/wcyws/xui/issues/753)，唯一产品分支
+  `pm08/n04-f10-production-provider-753`，Worker current 为
+  [`workers/n04-f10-production-provider.md`](workers/n04-f10-production-provider.md)。fresh
+  `origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce` 已确认 active catalog 的零输入 service 与现有
+  `GetXrayBootID(pid, starttime)` formatter 不闭合；本次保留 formatter，仅新增由 PM08 自行读取固定
+  `xray.service` MainPID 与 `/proc/<pid>/stat` starttime 的 context-aware production seam。
+- Active Worker：正式 Worker Session 正在创建，尚未 materialize；创建成功前不计 Active。模型/reasoning
+  固定为 `gpt-5.6-luna` / `max`，只允许 `internal/node/xray/**`、本 README 与上述 Worker current；不得修改
+  PM10 code/current、global canonical、StartSlot/deployment/stats/traffic/Agent wiring，也不得读取或管理 Zcode。
+- N04-F10 correction 下游交接目标：Provider PM08；consumer PM10/N05-F01；PM10 只传 context 并取得
+  `(string, error)`，process discovery 保留在 PM08。本任务测试只证明 process identity 读取、boot ID 稳定性和
+  error cause/context；不宣称 N05-F01 caller 或完整 traffic 主链已闭合。
+
 - 最近完成任务：N04-F06 `QueryStats(pattern, reset) -> []RawStat`；Function Issue
   [#734](https://github.com/wcyws/xui/issues/734) 已关闭，唯一产品分支
   `pm08/n04-f06-query-stats-734` 已回收，baseline
