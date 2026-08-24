@@ -1,7 +1,7 @@
 # XUI 当前状态
 
 - 文档版本：v3.7 P0
-- 更新时间：2026-08-23
+- 更新时间：2026-08-24
 - GitHub：`wcyws/xui`
 - 当前产品阶段：runnable Controller、HTTP/HTTPS lifecycle、compile-time embedded SPA 与 retained
   production binary 已完成真实 smoke；Node IPC、Xray compiler/runtime、polling/NodeSnapshot、deployment、
@@ -9,7 +9,7 @@
 
 ## 当前工作锁
 
-2026-08-23 新 Supervisor 已按唯一启动链完成 fresh 接管。用户要求：普通 Function 选择、PM 派遣、技术
+2026-08-24 新 Supervisor 已按唯一启动链完成 fresh 接管。用户要求：普通 Function 选择、PM 派遣、技术
 执行与生命周期收口不逐项申请；除非需要真实产品裁决或正式 Supervisor 交接，否则持续推进。未经用户
 明确要求仍不得读取、恢复或管理 Zcode。
 
@@ -19,8 +19,9 @@
 
 ## 当前 blocker 与下一步
 
-1. 用户已要求本轮等待当前工作自然完成后正式交接。N04-F11 已完整闭环；当前不再启动下一 Function，
-   由新 Supervisor 从唯一启动链和 fresh facts 接手。
+1. 新 Supervisor fresh gate 已完成；root 环境正式 PM01 Session `01a03113-8a73-7541-92f9-1f46fa2a8f33` Active，
+   正在从 `main@a4c1661a43d7bbad19a07e7f8631278b26862943` 收拢 N02-F03 command dispatch/connection
+   最小真实能力。旧 PM/Worker 未恢复，Zcode 未启用。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
    P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。Bundle core-neutral
@@ -48,7 +49,15 @@
   protocol/composition 或用户可达 IPC 完成。
 - 文档已建立唯一入口、Role 路由、current/history 分层、所有 Role 文档责任和按需读取原则。
 
-## 截至 2026-08-23 的最近观察
+## 截至 2026-08-24 的最近观察
+
+- fresh Session 列表只有本 Supervisor 与 root 环境新 PM01 Active；PM01 worktree 为
+  `/root/.codex/worktrees/db32/xui`。错误派到 capi 的启动失败 Session
+  `01a0310f-18dd-7732-9436-14b9f77c7a89` 已归档且不继承。主 worktree clean，`main == origin/main ==
+  a4c1661a43d7bbad19a07e7f8631278b26862943`。
+- GitHub tracking #7、#41 保持 OPEN；fresh 非 Zcode 产品 PR 为空。实际代码没有 `cmd/xnode-agent`，
+  `CommandRequest` 目前只有 `schema_version`；现有 N02 listener/registry/version/panic/health leaves 尚未形成
+  dispatch、serve loop、startup composition 或用户可达 IPC，不得误判为完整 Agent runtime。
 
 - Core/Agent spec PR #683 已合并为 `3ce06d858bd9230ddcad10d63f9bb38917d86d65`；本轮产品与 PM closeout
   已核验基线为 `598bfd8f4235d27b1768a1d5943fb7dd66494643`。PR #657 已合并为
