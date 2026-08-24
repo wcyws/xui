@@ -14,12 +14,12 @@
 6. 读取该 route 指定的 Role 专属 current 文档；
 7. 重新查询当前 Session/Role、Git、GitHub 和实际代码事实，再开始判断或执行。
 
-## 正式 Role 账号锁
+## 正式 Role 多用户环境
 
-XUI 可由多个 Linux 账号共同开发；`root` 级只表示工作权限，不改变各账号自己的 Codex 环境身份。当前
-Supervisor 使用哪个 Linux 账号及其 HOME、Codex HOME、配置、认证和 token 启动，后续新建、恢复、替换或
-handoff Reviewer/PM/Worker 就必须继续使用同一账号的 Codex 环境。创建前必须核对目标账号和 HOME；禁止
-因为其他账号的保存项目路径也叫 `/work/xui` 就跨账号派遣。
+XUI 可由多个 Linux 用户共同开发；所有参与用户都以 root 级权限开发，同时各自使用自己的 HOME、Codex
+HOME、配置、认证和 token。`root` 表示权限能力，不要求用户名或有效 UID 为 `root`，也不要求后续 Role
+沿用某个用户账号。新建、恢复、替换或 handoff Reviewer/PM/Worker 时，只核对该 Role 使用其当前 Linux
+用户自己的环境并具备所需权限，不借用或混用其他用户环境。
 
 索引目标只在当前任务相关、摘要不足、追溯明确证据或解决事实冲突时精确读取；禁止默认通读历史、
 `docs/` 或 541 个 Function。启动后的 Role/Session、职责、并发和交付规则统一以
@@ -83,7 +83,7 @@ Reviewer 沙盘、Repository Intake、旧队列和扩容方案均为按需证据
    责任扩大修改权限。具体分工见 [`core/DELIVERY.md`](core/DELIVERY.md#文档与完成责任)，归档语义只认
    [`archive/README.md`](archive/README.md#维护规则)。
 3. Supervisor 创建 Reviewer/PM、PM 创建 Worker 时，必须显式提醒下级承担文档整理责任和上述正式 Role
-   环境锁；启动提示清单
+   多用户环境要求；启动提示清单
    统一按 [`core/DELIVERY.md`](core/DELIVERY.md#role-模型与-session-生命周期) 执行，不在各入口重复定义。
 4. 文档说明是主要协作机制，不设置脚本式硬 gate；工具只能作为可选便利，不能替代模型判断。
 5. Reference 按具体功能问题使用，不为每个 PM 机械分配仓库，也不一次性拉取全部源码。
