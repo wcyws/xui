@@ -117,36 +117,28 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`N05-F05 ComputeNodeUsage(mode, deltas)` 三模式 correction 已启动；用户已裁决每 Node 必须支持
-  MAX(in,out)、SUM(in,out)、outbound-only，中心 UI 必填并默认 SUM，节点不得 runtime fallback
+- 状态：`N03-F10 CounterRepo.Get(scope)` baseline read 已启动；上一项 N05-F05 三模式 correction 已通过
+  Issue #752 / 产品 PR #756 合入 `main@57813c539946bb7922dd91a783c1e65ef4b408fe`
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：N05-F05 correction；Function Issue [#752](https://github.com/wcyws/xui/issues/752)；唯一 branch
-  `pm10/n05-f05-modes-752`；Worker 已 Ready，唯一产品 PR [#756](https://github.com/wcyws/xui/pull/756)
-- Active Worker：正式 Session `01a032ab-7bce-7033-8251-30b865d4bfda`（`gpt-5.6-luna` / `max`）已
-  Ready handoff，allocated clean detached worktree `/root/.codex/worktrees/423d/xui`，最终 accepted candidate
-  `3f84630e2f2001143792de023da53a561816172f`
-- 当前 baseline：`origin/main@9438bca4fe1a1e86beed57c65771662d9e302fce`；上一项稳定实现锚点为
-  N05-F04 code `b5a958d9ad0e970ad97266a9f1c0a2e72989aeb2` / product merge
-  `b647199092504ec06691835f81097ae32960bbdd`
-- 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository 与 N05-F04
-  thin service 已交付；N05-F05 correction 已实现 MAX/SUM/outbound 三模式，保留旧 SUM alias，待产品 PR 合并
-- 阻塞/待协作：N05-F01 产品行为 blocker 已解除，但实现前仍需串行完成 N05-F05 三模式、N03-F10 baseline
+- 当前任务：N03-F10；Function Issue [#757](https://github.com/wcyws/xui/issues/757)；唯一 branch
+  `pm10/n03-f10-counter-get-757`；产品 PR 待 Worker 实现后创建
+- Active Worker：待创建；正式 Session materialize 并完成模型/权限/cwd/baseline 验收前不记为 Active
+- 当前 baseline：`origin/main@57813c539946bb7922dd91a783c1e65ef4b408fe`
+- 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
+  thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
+- 阻塞/待协作：N05-F01 产品行为 blocker 已解除，但实现前仍需串行完成 N03-F10 baseline
   read、N03-F12/N05-F04 原子 raw+boot 写回、本地 policy reader、稳定 user→client adapter/report contract；
   PM08 N04-F10 production provider 已通过 Issue #753 / PR #754 完成，PM10 后续消费
   `(*xray.RuntimeStatusProvider).GetXrayBootID(ctx) (string, error)`，无需自行提供 PID/starttime
-- 当前合同：`NodeUsageMode` 显式值为 `max_in_out`、`sum_in_out`、`outbound_only`；未来 policy reader
-  负责必填/未知校验与用户可见错误，pure leaf 的 invalid typed direct call fail-fast，不做静默 fallback
-- 实现：`internal/node/traffic/node_usage.go` 使用 string-backed typed mode，分别计算 MAX、SUM 与 outbound；
-  `NodeUsageModeInboundOutbound` 保留为 SUM compatibility alias；未接入 policy reader 或 N05-F01
-- 验收：Worker 最终 review 与 PM fixed-head Spec 均为 0 findings；PM Standards 首轮发现 task boundary 文案
-  与 fail-fast 裁决冲突，已在同一 branch 返修，focused Standards re-review 为 0 hard findings
-- 验证：`go test -count=1 ./internal/node/traffic`、`go vet ./internal/node/traffic`、gofmt、
-  `git diff --check`、允许路径与远端/本地 head 一致性均通过
+- 当前合同：N03-F10 输入 exact `TrafficScope`，返回同一 row 的完整 persisted `TrafficCounter`；not-found
+  使用既有 domain not-found identity 并保留 SQLite cause，其他读取失败保留 cause
+- 实现：待 Worker；不修改 schema/migration，不接入 N05-F01
+- 验收/验证：待 Worker Ready handoff 后由 PM fixed-head review 与独立 focused verification
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
-- 下游交接：未来显式 per-Node policy mode + `NodeUsageDeltas{Inbound,Outbound}` →
-  `ComputeNodeUsage` → node usage bytes；policy reader 必须在调用前拒绝缺失/未知值
+- 下游交接：未来 N05-F01 以 exact scope 调用 `CounterRepo.Get` 获取 last raw 与 boot identity baseline；
+  当前任务只交付 repository read
 - 遗留：N05-F01 prerequisites 按上述顺序逐项交付；旧 source ownership 只作历史线索，不覆盖 active catalog
-- 生命周期：当前唯一产品 branch 为 `pm10/n05-f05-modes-752`；正式 Worker 已 Ready，待 PM 完成产品 PR
-  合并后归档 Session 并回收 clean worktree/branch；未修改共享 `/work/xui`
-- 当前边界：本 correction 只修 N05-F05 pure provider，不实现或宣称 N05-F01、policy reader、scheduler、
+- 生命周期：N05-F05 Worker 已归档、clean worktree 与产品 branch 已回收；当前唯一产品 branch 为
+  `pm10/n03-f10-counter-get-757`，Worker 待创建；未修改共享 `/work/xui`
+- 当前边界：本任务只实现 N03-F10 repository read，不实现或宣称 N05-F01、raw/boot writeback、policy reader、scheduler、
   quota、enforcement、Controller、Agent wiring 或 shared migration composition；不读取或管理 Zcode
