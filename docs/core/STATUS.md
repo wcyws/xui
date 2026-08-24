@@ -19,18 +19,18 @@
 
 ## 当前 blocker 与下一步
 
-1. 新 Supervisor fresh gate 已完成；N02-F03 已闭环，正式 PM01 与 Worker 均已归档。当前 root 环境只有
-   本 Supervisor Active，`main == origin/main == c8acc103eb421a5a4d7abc496fb7ec16b037fdfe`，Zcode 未启用。
+1. 当前 Supervisor 因上下文已开始影响判断进入正式交接，已停止新调度。N04-F10 已闭环，正式 PM08 与
+   Worker 均已归档；`main == origin/main == 9ada45c705da73cd8b9cd4b9b410f9062750d90a`，Zcode 未启用。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
    P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。Bundle core-neutral
    correction 与 N01-F02 均已闭环。
-3. N04-F03/F04/F05/F11 已完成固定 `xray.service` 的 stop/restart/status/log leaves；N04-F02 `StartSlot`
+3. N04-F03/F04/F05/F10/F11 已完成固定 `xray.service` 的 stop/restart/status/boot-id/log leaves；N04-F02 `StartSlot`
    仍缺真实 CoreSlot/systemd environment/symlink 合同，不得猜测或把单个叶子升级为完整 runtime 编排。
 4. N01-F02/F04、N02-F02/F03/F04/F06/F07 已闭环；N02-F03 只完成一个 accepted connection 的 unary
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
-5. 下一项必须依据 N01-F01 的真实依赖与现有代码 fresh 收拢；PM06 transport IR 的字段/side/auth/wire、
-   N08 Bundle staging 映射等仍需 owning contract 或真实 provider/consumer，不得由实现猜测，也不得启动 Zcode。
+5. N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。
+   N04-F10 已先解除 N05-F01 的 boot identity 依赖；下一 Supervisor 应 fresh 排序剩余 providers，不得猜测合同。
 
 ## 已完成能力
 
@@ -50,8 +50,8 @@
 
 ## 截至 2026-08-24 的最近观察
 
-- fresh Session 列表只有本 Supervisor Active；正式 PM01 与全部 Worker 已归档。主 worktree clean，
-  `main == origin/main == c8acc103eb421a5a4d7abc496fb7ec16b037fdfe`。
+- 正式 PM01/PM08 与全部 Worker 已归档；交接前主 worktree clean，`main == origin/main ==
+  9ada45c705da73cd8b9cd4b9b410f9062750d90a`。本 Supervisor 不再启动下一 Function。
 - GitHub tracking #7、#21、#41 保持 OPEN；fresh 非 Zcode 产品 PR 为空。实际代码仍没有 `cmd/xnode-agent`；
   N02-F03 已形成单连接 unary dispatch，但尚无 accept/serve loop、startup composition 或用户可达 IPC，
   不得误判为完整 Agent runtime。
@@ -60,7 +60,7 @@
   已核验基线为 `598bfd8f4235d27b1768a1d5943fb7dd66494643`。PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
-- 产品进度继续使用保守口径：61/541 Functions（11.28%）、163/1598 points（10.20%）；合同、纠错、文档、
+- 产品进度继续使用保守口径：62/541 Functions（11.46%）、166/1598 points（10.39%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
 - N02-F02 已通过 Issue #661 / PR #663 合入 `main@69334d48e173bb0e08eb25a438fba2296b7af440`；
   PM fixed-head 验收与 merged-main focused test 通过，Worker/产品分支/worktree 和 PM Session 已收口。
@@ -98,6 +98,10 @@
   完成；对应 closeout PR #694/#697/#700/#703 均已合并。当前 Xray runtime leaf 提供真实 systemd/process
   status、stop、restart 与只读 journal logs；不包含 StartSlot、deployment、Agent wiring、stats 或 user mutation。
   全部 PM/Worker Session、Worker worktree 和产品/closeout branch 已回收，tracking #41 保持 OPEN。
+- PM08 N04-F10 已通过 Issue #711 / PR #712 合入 `ba79692402de28ecf0452212ca772cb0193cf7ab`，
+  closeout PR #713 合入当前 main。`GetXrayBootID(pid, starttime)` 返回稳定 `pid:starttime` identity，供未来
+  N05-F01 防止 Xray 重启后的 delta 错算；未实现 QueryStats、traffic 或完整 runtime。终验 0/0，PM/Worker
+  与产品/closeout lifecycle 均已收口，tracking #41 保持 OPEN。
 
 ## 状态维护规则
 
