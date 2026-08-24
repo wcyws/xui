@@ -44,6 +44,9 @@ func parseXrayMainPID(output string) (int, error) {
 		if err != nil {
 			return 0, fmt.Errorf("parse MainPID: %w", err)
 		}
+		if pid <= 0 {
+			return 0, fmt.Errorf("MainPID must be greater than zero: %d", pid)
+		}
 		return pid, nil
 	}
 	return 0, fmt.Errorf("MainPID property not found")
