@@ -21,9 +21,13 @@
 
 ## 下一消费点
 
-2026-08-24 用户已要求等待当前 PM 完成后正式交接且不要催促；N05-F03 已自然闭环，Supervisor 已停止新调度。
-主 worktree clean，`main == origin/main == 6c4161f9e2771a08e38f6f295b9e5eaf52f090ae`；正式 PM10 与 Worker
-均已归档，Zcode 未启用。保守进度为 64/541 Functions（11.83%）、170/1598 points（10.64%）。
+2026-08-24 当前 Supervisor 已察觉上下文污染可能影响需求理解，现已冻结新 Function 调度。用户明确：
+不催促、不打断已指派 PM/Worker，允许 PM 完成当前指派任务；等待冻结时全部尚未返回的已指派 PM 返回，
+而不是判断某一时刻是否 running。这里的返回是 PM 向 Supervisor 提交最终短证据包或明确 blocker；生命周期异常时只可
+恢复/替换同一任务链，不得新派 Function。当前等待正式 PM10 返回 N05-F05 的完整短证据包，阶段汇报不
+结束等待；随后 fresh 持久化并启动 Supervisor 交接。共享
+`/work/xui` 已恢复 clean `main == origin/main == 956f0e6cd66496510edfb1c717e8f970ed85a980`。
+Zcode 未启用。N05-F05 完成前保守进度仍为 64/541 Functions（11.83%）、170/1598 points（10.64%）。
 
 - PM10 N05-F02：Issue #716、产品 PR #717、closeout PR #718 已闭环；新增 pure
   `ParseXrayStatName(name)`，识别 user/inbound/outbound uplink/downlink，返回 typed scope/direction/id 与
@@ -64,6 +68,6 @@ N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，�
 scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
 N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现；
 N04-F10、N05-F02、N05-F03 已解除 N05-F01 的 boot identity、stat-name parser 和 delta 依赖；N04-F06、
-N05-F04/F05 仍未完成，不得提前启动 N05-F01。下一 Supervisor 先 fresh 核验 Role/main/tracking/open work、
-catalog/call edges 与代码，再判断 N05-F05 pure leaf、N04-F06 或 N05-F04→N03-F12 provider 链；不把这些
-leaves 误判为完整 runtime/traffic 主链。
+N05-F04 仍未完成，N05-F05 正在交付，不得提前启动 N05-F01。当前 Supervisor 已因污染冻结新调度；只等
+PM10 返回并完成 fresh 持久化与 Supervisor 交接，不再由本 Supervisor 选择 N04-F06 或 N05-F04→N03-F12。
+下一 Supervisor 必须重新核验 Role/main/tracking/open work、catalog/call edges 与代码后再判断。
