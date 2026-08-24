@@ -73,7 +73,8 @@
 - [`2026-08-24_USER_DIALOGUE_SUPERVISOR_CONTINUITY_HANDOFF_TRIGGER.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_CONTINUITY_HANDOFF_TRIGGER.md)：
   关键词 `怎么又停了`、`持续监控`、`PM完成本轮`、`污染理解`、`交接触发器`；核对 Supervisor 不得以
   阶段汇报或 PM/Function 完成为停点，收口后必须继续推进；察觉污染可能影响理解时先冻结新调度，不打断
-  活动 PM/Worker，等待 PM 自然收口后再交接。
+  活动 PM/Worker，等待 PM 返回后再交接，以及正式交接必须优先保证 current 文档正确、不能依赖易丢失的
+  口头提示。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 

@@ -59,9 +59,11 @@ Supervisor 对全局路由和索引闭环负首要责任，但所有 Role 都维
     Supervisor 提交最终短证据包或明确 blocker，不以某一时刻是否显示 running 判断；期间只可恢复/替换
     同一任务链，不得启动新 Function。
 13. Supervisor 可以启动新的 Supervisor 完成交接；启动提示必须明确 Supervisor 职责、禁止漂移和上述
-    自检要求。确认新 Supervisor 已成功启动并完成接管后，旧 Supervisor 可以归档自己的任务。若不直接
-    启动，则先向用户提供完整可复制提示词并保持任务可见，由用户确认后手动归档。Supervisor 仍负责归档
-    自己创建且已经结束的 Reviewer/PM 任务。
+    自检要求，但交接前必须先把用户要求、Role、Git/GitHub、阻塞和下一步正确持久化到仓库 current；启动
+    提示只作启动链、文档位置和 fresh 核验对象的路由，不得成为唯一交接载体。确认新 Supervisor 已从
+    current 文档完成 fresh 接管后，旧 Supervisor 可以归档自己的任务。若不直接启动，则先向用户提供可
+    复制的启动路由提示并保持任务可见，由用户确认后手动归档。Supervisor 仍负责归档自己创建且已经结束
+    的 Reviewer/PM 任务。
 14. PM 未汇报且正式 PM Session 停止或不可见时，保全现状并恢复或替换 PM Session，由 PM 继续处理
     Worker；Supervisor 不越级接管。
 
