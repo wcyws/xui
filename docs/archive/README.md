@@ -61,6 +61,9 @@
 - [`2026-08-24_USER_DIALOGUE_TRAFFIC_COUNTER_RESET_DELTA.md`](2026-08-24_USER_DIALOGUE_TRAFFIC_COUNTER_RESET_DELTA.md)：
   关键词 `意外导致流量清零`、`加上之前统计到的流量`、`N05-F03`、`ComputeDelta`；核对 Xray 原始 counter
   意外回退时保留历史累计并把清零后当前读数作为新增流量，以及用户主动 cycle reset 的独立边界。
+- [`2026-08-24_USER_DIALOGUE_SUPERVISOR_CLOSEOUT_AFTER_PM.md`](2026-08-24_USER_DIALOGUE_SUPERVISOR_CLOSEOUT_AFTER_PM.md)：
+  关键词 `等待当前PM完成后交接`、`不要催促`、`N05-F03`；核对本轮停止新调度、等待当前 PM 自然完成并
+  进行 Supervisor 正式交接的最新触发。
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 

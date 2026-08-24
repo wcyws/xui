@@ -20,9 +20,9 @@
 
 ## 下一消费点
 
-2026-08-24 当前 Supervisor 已完成 fresh 接管并交付 N05-F02。主 worktree clean，
-`main == origin/main == 9c339a4b146277000b3a3b1f6ef6958b1903cc31`；正式 PM10 与 Worker 已归档，
-Zcode 未启用。保守进度为 63/541 Functions（11.65%）、168/1598 points（10.51%）。
+2026-08-24 用户已要求等待当前 PM 完成后正式交接且不要催促；N05-F03 已自然闭环，Supervisor 已停止新调度。
+主 worktree clean，`main == origin/main == 6c4161f9e2771a08e38f6f295b9e5eaf52f090ae`；正式 PM10 与 Worker
+均已归档，Zcode 未启用。保守进度为 64/541 Functions（11.83%）、170/1598 points（10.64%）。
 
 - PM10 N05-F02：Issue #716、产品 PR #717、closeout PR #718 已闭环；新增 pure
   `ParseXrayStatName(name)`，识别 user/inbound/outbound uplink/downlink，返回 typed scope/direction/id 与
@@ -30,9 +30,11 @@ Zcode 未启用。保守进度为 63/541 Functions（11.65%）、168/1598 points
   `32231e1b4690da3c9ec67814e84cfb8e49f1c7d1`，closeout/main
   `9c339a4b146277000b3a3b1f6ef6958b1903cc31`；tracking #715 保持 OPEN。该 leaf 尚未接入 N05-F01，
   不代表完整 traffic collector。
-- PM10 N05-F03 用户裁决已明确：类型为 `int64`，正常递增取 `currentRaw-lastRaw`；`bootChanged=true` 或同一
-  boot 内 `currentRaw < lastRaw` 均取 `currentRaw`，保留历史累计并计入 Xray counter 清零后新增流量。用户
-  主动 cycle reset 不清历史累计，也不重置 Xray raw counter/baseline。调查阶段未创建 Worker/Issue/branch/PR。
+- PM10 N05-F03：Issue #722、唯一产品 PR #723 已闭环；新增 pure
+  `ComputeDelta(lastRaw, currentRaw, bootChanged)`。正常递增返回差值；boot 改变或同 boot counter 意外回退
+  返回 `currentRaw`，保留历史累计并计入清零后新增流量。产品/main merge
+  `6c4161f9e2771a08e38f6f295b9e5eaf52f090ae`，fixed head `c02bcf5acf3fee987f8f09f82f81d3e6debad867`
+  的 Standards/Spec 为 0/0；tracking #715 OPEN 且无 blocker。PM/Worker/branch/worktree 已收口。
 
 - PM07 Bundle correction（不计 Function）：Issue #689、产品 PR #690、closeout PR #691 已闭环；Bundle
   manifest 已改为 `CoreType/CoreVersion`（wire `core_type/core_version`），通用 API 为 `KindCoreConfig`、
@@ -60,6 +62,7 @@ N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，�
 反推。N01-F01/F03/F05/F06、N02 serve loop/用户可达 IPC、N08-F03 staging、compiler、runtime 编排、
 scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
 N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现；
-N04-F10 与 N05-F02 已分别解除 N05-F01 的 boot identity 和 stat-name parser 依赖；N04-F06、N05-F03/F04/F05
-仍未完成，不得提前启动 N05-F01。N05-F03 counter 回退语义已裁决，下一步创建 fresh PM10 实现并收口；
-不把 N02-F03、N04 leaves 或 N05-F02 误判为完整 runtime/traffic 主链。
+N04-F10、N05-F02、N05-F03 已解除 N05-F01 的 boot identity、stat-name parser 和 delta 依赖；N04-F06、
+N05-F04/F05 仍未完成，不得提前启动 N05-F01。下一 Supervisor 先 fresh 核验 Role/main/tracking/open work、
+catalog/call edges 与代码，再判断 N05-F05 pure leaf、N04-F06 或 N05-F04→N03-F12 provider 链；不把这些
+leaves 误判为完整 runtime/traffic 主链。
