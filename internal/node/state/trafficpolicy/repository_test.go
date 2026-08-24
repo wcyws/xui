@@ -12,21 +12,19 @@ import (
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
-	nodemigrations "github.com/wcyws/xui/migrations/node/core"
 	trafficmigrations "github.com/wcyws/xui/migrations/node/traffic"
 )
 
 func TestCurrentPolicyMigrationDefinitionUsesUniqueVersion(t *testing.T) {
-	counterDefinitions := trafficmigrations.Definitions()
-	policyDefinitions := trafficmigrations.CurrentPolicyDefinitions()
-	if len(counterDefinitions) != 1 || len(policyDefinitions) != 1 {
-		t.Fatalf("migration definitions = (%d, %d), want one counter and one policy", len(counterDefinitions), len(policyDefinitions))
+	definitions := trafficmigrations.Definitions()
+	if len(definitions) != 2 {
+		t.Fatalf("traffic migration definitions = %d, want ordered v2 and v3 definitions", len(definitions))
 	}
-	if counterDefinitions[0].Version == policyDefinitions[0].Version {
-		t.Fatalf("counter and policy migration versions both equal %d", counterDefinitions[0].Version)
+	if definitions[0].Version != trafficmigrations.TrafficCountersMigrationVersion || definitions[1].Version != trafficmigrations.CurrentTrafficPolicyMigrationVersion {
+		t.Fatalf("traffic migration versions = (%d, %d), want (%d, %d)", definitions[0].Version, definitions[1].Version, trafficmigrations.TrafficCountersMigrationVersion, trafficmigrations.CurrentTrafficPolicyMigrationVersion)
 	}
-	if policyDefinitions[0].Version != trafficmigrations.CurrentTrafficPolicyMigrationVersion {
-		t.Fatalf("policy migration version = %d, want %d", policyDefinitions[0].Version, trafficmigrations.CurrentTrafficPolicyMigrationVersion)
+	if definitions[0].Version == definitions[1].Version {
+		t.Fatalf("traffic migration versions both equal %d", definitions[0].Version)
 	}
 }
 
@@ -183,8 +181,7 @@ func openPolicyTestDBAt(t *testing.T, path string) *sql.DB {
 
 func applyTrafficMigrations(t *testing.T, db *sql.DB) {
 	t.Helper()
-	definitions := append([]nodemigrations.Migration{}, trafficmigrations.Definitions()...)
-	definitions = append(definitions, trafficmigrations.CurrentPolicyDefinitions()...)
+	definitions := trafficmigrations.Definitions()
 	tx, err := db.Begin()
 	if err != nil {
 		t.Fatalf("begin traffic migrations: %v", err)

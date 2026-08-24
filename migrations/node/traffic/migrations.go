@@ -51,9 +51,9 @@ CREATE TABLE current_traffic_policy (
     node_usage_mode TEXT NOT NULL
 )`
 
-// Definitions returns the explicit traffic migration definitions. The Node
-// core migration runner remains the composition owner; this package only
-// supplies the domain migration.
+// Definitions returns the ordered explicit traffic migration definitions. The
+// Node core migration runner remains the composition owner; this package only
+// supplies the domain migrations.
 func Definitions() []nodemigrations.Migration {
 	return []nodemigrations.Migration{
 		{
@@ -64,15 +64,6 @@ func Definitions() []nodemigrations.Migration {
 				return err
 			},
 		},
-	}
-}
-
-// CurrentPolicyDefinitions returns the explicit PM10 current traffic policy
-// migration. It is separate from Definitions so existing callers that apply
-// the counter migration remain unchanged; the Node state composition owner
-// applies both domain definition sets to the caller-owned state database.
-func CurrentPolicyDefinitions() []nodemigrations.Migration {
-	return []nodemigrations.Migration{
 		{
 			Version: CurrentTrafficPolicyMigrationVersion,
 			Name:    CurrentTrafficPolicyMigrationName,
