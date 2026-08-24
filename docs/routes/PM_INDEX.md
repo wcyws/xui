@@ -27,7 +27,7 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
 | [PM07](../pm/PM07/README.md) | Controller Deployment & Slot Planning | 22 | 83 | Wave 3 | XTLS/Xray-install / XTLS/Xray-core |
 | [PM08](../pm/PM08/README.md) | Node Xray, Slots & Deployment Apply | 34 | 110 | Wave 2 | XTLS/Xray-core / XTLS/Xray-install |
 | [PM09](../pm/PM09/README.md) | Telemetry, Events & Dashboard Read Models | 42 | 113 | Wave 3 | remnawave/panel / MHSanaei/3x-ui |
-| [PM10](../pm/PM10/README.md) | Traffic, Quota & Node Autonomy | 43 | 127 | Wave 3 | XTLS/Xray-core / MHSanaei/3x-ui / remnawave/panel |
+| [PM10](../pm/PM10/README.md) | Traffic, Quota & Node Autonomy | 45 | 131 | Wave 3 | XTLS/Xray-core / MHSanaei/3x-ui / remnawave/panel |
 | [PM11](../pm/PM11/README.md) | Encrypted Relay & Repository | 23 | 63 | Wave 4 | xeefei/X-Panel / XTLS/Xray-core |
 | [PM12](../pm/PM12/README.md) | Domain, Cloudflare & Certificate Autonomy | 39 | 109 | Wave 4 | go-acme/lego / xeefei/X-Panel |
 | [PM13](../pm/PM13/README.md) | System Operations | 30 | 90 | Wave 4 | 无默认外部项目 |
@@ -53,7 +53,7 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
 5. Reference 只围绕具体功能问题使用，结论记录实际 commit、查看文件、采用和拒绝内容。
 6. GitHub PM tracking issue 保存领域进度；Worker issue 默认对应一个 Function ID 或不可拆最小组，PR 必须关联两者并写明完成证据与技术债。
 7. 系统或权限操作需要特权时直接使用 root/`sudo -n`；不要把权限问题扩张成设计任务。
-8. PM 默认隔离 owned paths 和状态生命周期。共享 contract 由一个 PM 唯一落盘，其他 PM 作为 reviewer/consumer；当前 Bundle contract 由 PM07 落盘、PM08 评审和消费。
+8. PM 默认隔离 owned paths 和状态生命周期。共享 contract 由一个 PM 唯一落盘，其他 PM 作为 reviewer/consumer；当前 Bundle contract 由 PM07 落盘、PM08 评审和消费，`TrafficPolicyDocument`/`NodeUsageMode` contract 由 PM10 落盘、PM07 透传、PM08 解码应用。
 9. PM 每接收或完成一个 Worker，都更新自己的 README/PLAN、tracking issue、Active Worker/branch/PR、
    已完成能力、阻塞、交接和技术债；Worker 只更新自己的任务文件、实现和证据。
 10. PM 接受 Worker 时现场核对 diff、允许路径、调用链、数据流和最小验证；没有可复查证据的口头完成

@@ -23,8 +23,8 @@
 
 ## 下一消费点
 
-2026-08-24 当前 Supervisor 已从 `origin/main@89af487d45c47034a6865223abe048a5ee8b7f4f`
-重新走唯一启动链并 fresh 核验 Role/Git/GitHub/catalog/代码。N04-F06 已通过 Issue #734、产品 PR #739、
+2026-08-24 fresh Reviewer 已从 `origin/main@a8c4f6a919fcb076e004aa09cd22e38171294ee0`
+重新走唯一启动链并核验 Git/GitHub/catalog/代码。N04-F06 已通过 Issue #734、产品 PR #739、
 closeout PR #740 完整闭环；产品 merge `1083beb9786406b8e63a55d0717af282b7a62faf`，closeout/main
 `c4541628d1eacc94b667371d900002ab0a284a62`，正式 PM08/Worker、branches 与 worktree 已收口。它提供真实
 loopback Xray gRPC `QueryStats(ctx, pattern, reset)`，失败不返回 success-shaped stats，也不触碰 XUI 本地计量。
@@ -34,13 +34,13 @@ N03-F12 已通过 Issue #742、产品 PR #743、closeout PR #744 完整闭环；
 它提供真实 SQLite `CounterRepo.AddDelta(scope, delta)`。N05-F04 也已通过 Issue #746、产品 PR #747、
 closeout PR #748 完整闭环；产品 merge `b647199092504ec06691835f81097ae32960bbdd`，closeout/main
 `07dff0bab7922f20af331b423e9863db53c4cb7a`，正式 PM10/Worker、branches 与 Worker worktree 已收口。
-fresh PM10 与跨 PM Reviewer 已纠正旧“全部直接 provider 已闭合”结论：N05-F01 仍缺 persistent baseline/
-boot ID 原子闭环、真实零输入 N04-F10、PM10 本地 policy reader、稳定 user→client identity seam 与最小
-report DTO。用户已明确每台 VPS/Node 独立支持 `MAX(in,out)`、`SUM(in,out)`、仅 outbound；中心 UI
-必填并默认 SUM，下发 policy 必须显式携带，节点缺失/非法值直接失败且不做 runtime fallback。正式 PM10
-保持 active，先按 prerequisite/contract correction 恢复交付。共享 `/work/xui` 只读核验
-为 clean `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后 fresh origin/main 53，未被修改。
-Zcode 未启用。保守进度为 68/541 Functions（12.57%）、186/1598 points（11.64%）。
+Issue #759 / PR #760 已完成 persistent raw/boot 原子闭环；PM08 N04-F10 production provider 与 N05-F05
+三种节点流量计量模式也已完成。N05-F01 仍缺 PM10 node-local TrafficPolicy store/provider、稳定
+user→client identity seam 与最小 report DTO。active catalog 已分配 N03-F23 replace/store 和 N03-F24
+`CurrentNodeUsageMode(ctx)`：N08-F04 decode/validate 后写入，N05-F01 首先读取；生产 policy 显式携带三值，
+缺失/非法直接失败且不做 runtime fallback。两个新 Function 尚未实现。共享 `/work/xui` 只读核验为
+`main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`、落后 fresh origin/main 89，未被修改。
+Zcode 未启用。保守进度为 68/543 Functions（12.52%）、186/1602 points（11.61%）。
 
 - PM10 N05-F02：Issue #716、产品 PR #717、closeout PR #718 已闭环；新增 pure
   `ParseXrayStatName(name)`，识别 user/inbound/outbound uplink/downlink，返回 typed scope/direction/id 与
@@ -95,6 +95,6 @@ N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，�
 反推。N01-F01/F03/F05/F06、N02 serve loop/用户可达 IPC、N08-F03 staging、compiler、runtime 编排、
 scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
 N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现；
-N04-F10、N04-F06、N05-F02、N05-F03、N05-F05 已解除 N05-F01 的 boot identity、stats provider、
-stat-name parser、delta 和 node-usage 依赖；N03-F12 与 N05-F04 已完成，N05-F01 的全部直接 provider 依赖
-现已闭合。因用户要求本轮后正式交接，当前不启动 N05-F01；继任 Supervisor 必须 fresh 核验后再调度。
+N04-F10、N04-F06、N05-F02、N05-F03、N05-F05、N03-F10、N03-F12/N05-F04 已完成；N05-F01 的
+N03-F23/N03-F24 与 user→client/report prerequisites 尚未实现，不能声明直接 provider 已闭合。后续 Supervisor
+必须 fresh 核验 catalog、Issue/PR 和代码后，再按依赖顺序调度 PM10。

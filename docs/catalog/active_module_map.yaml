@@ -627,8 +627,8 @@
   title: Traffic, Quota & Node Autonomy
   outcome: 实现 Controller traffic policy/view、Node counters、流量采集、配额/到期判定和本地 enforcement。
   wave: Wave 3
-  function_count: 43
-  function_points: 127
+  function_count: 45
+  function_points: 131
   function_ids_by_module:
     C02:
     - C02-F32
@@ -658,6 +658,8 @@
     - N03-F15
     - N03-F16
     - N03-F17
+    - N03-F23
+    - N03-F24
     N05:
     - N05-F01
     - N05-F02
@@ -680,6 +682,7 @@
     - N06-F10
     - N06-F11
   owned_paths:
+  - internal/contracts/trafficpolicy
   - internal/controller/traffic
   - internal/controller/httpapi/traffic
   - internal/controller/store/traffic
@@ -689,6 +692,7 @@
   - internal/node/ipc/traffic
   - internal/node/state/counters
   - internal/node/state/enforcement
+  - internal/node/state/trafficpolicy
   - migrations/node/traffic
   implementation_dependencies:
   - PM01 node state core

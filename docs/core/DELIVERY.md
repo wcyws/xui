@@ -90,7 +90,7 @@ Supervisor（长期、轻量、面向用户）
 - Telemetry 与 Traffic/Quota 分开，避免“观察状态”和“改变状态”混在一起；
 - UI 合并为一个 PM，但按 Wave 分里程碑执行，PM Agent 会话可重建，不需要长期保留隐藏上下文。
 
-当前最大范围为 43 个 Function ID / 127 Points，最小范围为 16 个 Function ID / 38 Points。唯一 PM 列表
+当前最大范围为 45 个 Function ID / 131 Points，最小范围为 16 个 Function ID / 38 Points。唯一 PM 列表
 和领域路由见 [`docs/routes/PM_INDEX.md`](../routes/PM_INDEX.md)，本文件不复制。
 
 ## 实施顺序

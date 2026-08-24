@@ -122,10 +122,10 @@ Consumer/Reviewer：PM08（Node Bundle Apply）
 
 消费方式（供 PM08 `N08-F01..F08`）：
 - `bundle.NewBundle(Manifest{...})` + `Bundle.AddComponent(...)` 组装；`json.Marshal(bundle)` 得到稳定 wire shape `{"manifest":{...},"components":[...]}`。
-- Node 侧 `json.Unmarshal` 回 `*bundle.Bundle`，`Bundle.Manifest()` 读 `CoreType`/`CoreVersion`、目标 Node/Slot/`SwitchAfterApply`，`Bundle.CoreConfig()` 取 generic Core config，`Bundle.TrafficPolicy()` 取独立 `TrafficPolicyDocument`（均 opaque，Node 原样应用，不回写 Draft）。
-- `N08-F02 ValidateBundleTarget` 校验 `Manifest.SchemaVersion`/`NodeID`/`Slot`；`N08-F04 ApplyPolicyDocument` 消费 `TrafficPolicy()`；逐阶段结果填入 `bundle.ApplyResult` + `StageResult`（用 `Stage*`/`Status*` 常量）。
+- Node 侧 `json.Unmarshal` 回 `*bundle.Bundle`，`Bundle.Manifest()` 读 `CoreType`/`CoreVersion`、目标 Node/Slot/`SwitchAfterApply`，`Bundle.CoreConfig()` 取 generic Core config，`Bundle.TrafficPolicy()` 取独立 opaque `TrafficPolicyDocument`；PM07 不解释其业务字段，也不回写 Draft。
+- `N08-F02 ValidateBundleTarget` 校验 `Manifest.SchemaVersion`/`NodeID`/`Slot`；`N08-F04 ApplyPolicyDocument` 消费 `TrafficPolicy()`，按 PM10 typed contract 解码/验证后调用 PM10 `N03-F23` store；逐阶段结果填入 `bundle.ApplyResult` + `StageResult`（用 `Stage*`/`Status*` 常量）。
 
 兼容性说明：
 - `SchemaVersionV1` 保持 `bundle.xui/v1`；Core metadata 使用明确的 `core_type`/`core_version` wire 字段，P0 样例填 `xray` 与明确版本；sing-box adapter 不在本任务实现。
-- `Digest` 仅描述，不做密码学验证（与 `N08-F01` 一致）；`TrafficPolicyDocument` 内部结构由 PM10 定义，本 contract 不固化。
+- `Digest` 仅描述，不做密码学验证（与 `N08-F01` 一致）；`TrafficPolicyDocument` / `NodeUsageMode` 由 PM10 唯一定义，生产文档必须显式携带 `max_in_out`、`sum_in_out`、`outbound_only` 之一；Bundle contract 不复制其 schema。
 - 后续 typed accessor 由 PM07 在 PM08/PM10 评审下增加；PM08 不得直接修改 PM07-owned 文件。
