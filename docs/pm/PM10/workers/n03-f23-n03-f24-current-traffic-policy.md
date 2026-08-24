@@ -32,7 +32,7 @@ The repository never writes `traffic_counters`; missing rows return the generic 
 
 ## Verification and review current
 
-- Base/fixed point: `82f04308af3062cf8ace473ef317a16020cd3c57`; implementation commit: `49c0b04feb30f7e2b10dbd18baafaaa378874889`; same-branch strict JSON repairs: `27f146339542b4d0634c0a5630bb5564d1b9a20e` and `4fd7eb856263d71cbb2d6513870effbef8e94e89`.
+- Base/fixed point: `82f04308af3062cf8ace473ef317a16020cd3c57`; implementation commit: `49c0b04feb30f7e2b10dbd18afbaaaa378874889`; same-branch strict JSON repairs: `27f146339542b4d0634c0a5630bb5564d1b9a20e` and `4fd7eb856263d71cbb2d6513870effbef8e94e89`.
 - Final focused validation after `e42ae33`: `go test -count=1 ./migrations/node/traffic ./internal/contracts/trafficpolicy ./internal/node/state/trafficpolicy ./internal/node/state/counters ./internal/node/traffic` PASS; matching `go vet` PASS; `gofmt` and `git diff --check` PASS. The broader affected-package validation also passed before the final strict JSON repair.
 - One full-suite run at implementation head `49c0b04` passed every package except the known root `permission_probe` case in `internal/node/ipc/common/listen_unix_socket_test.go`; no task package failed.
 - Fixed-head review was run on `82f0430...HEAD` with parallel Standards and Spec axes. JSON exact-key/duplicate findings were repaired on the same product branch. The migration-entrypoint finding was repaired in `e42ae33` by making canonical `Definitions()` return ordered v2/v3 definitions and removing `CurrentPolicyDefinitions()`; PM01's runner/registry and N05-F01 consumption remain outside this task, and the provider remains the requested one-method future seam.
