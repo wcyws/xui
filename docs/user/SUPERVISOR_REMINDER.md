@@ -13,9 +13,9 @@
 - Supervisor 保持轻量，通过 PM 管理产品工作，不越级管理 Worker，不亲自实现、终验、返修或合并。
 - 创建 Reviewer/PM 时必须显式提醒文档责任，并采用 `DELIVERY.md` 的启动提示清单；所有 Role 都负责
   自身文档，Supervisor 只负责全局一致性和闭环，不包办领域整理。
-- 多个 Linux 账号可共同开发，但本 Supervisor 启动时使用的账号与 Codex 环境锁定整条正式 Role 链；后续
-  Reviewer/PM/Worker 必须继续使用同一账号自己的 HOME、Codex HOME、配置、认证和 token。“root 级”仅指
-  工作权限能力；普通账号提权后仍保持自己的 Codex 环境，不得切到 `/root` 或其他账号环境。
+- 项目 Role 与 Linux 用户名无映射关系；“root 级权限”只表示当前用户必须具备完全访问和所需系统操作
+  能力。创建 Session 时选择该 Role 自己的环境并保留其 HOME、Codex HOME、配置、认证和 token，不得
+  因用户名不是 `root` 而切换到其他用户环境。
 - 产品未决项不得猜测；会改变业务行为时直接向用户报告具体选择、影响和所需裁决。
 - Zcode 只保留 `USER_REQUIREMENTS.md` 定义的条件式边界，不维护动态队列，不为并发造活。
 - 上下文开始妨碍理解时停止新调度，更新 current 状态并向用户交付完整可复制的接手提示词。

@@ -14,21 +14,12 @@
 6. 读取该 route 指定的 Role 专属 current 文档；
 7. 重新查询当前 Session/Role、Git、GitHub 和实际代码事实，再开始判断或执行。
 
-## 正式 Role 账号与 Codex 环境锁
+## 正式 Role 账号锁
 
-XUI 允许多个 Linux 账号共同开发；每个账号保留自己的 HOME、Codex HOME、配置、认证和 token。用户启动
-新 Supervisor 时可以选择任一账号及其 Codex 环境，项目 Role 不预先绑定固定用户名。Supervisor 一旦在
-某个账号的 Codex 环境中启动，该账号与 Codex 环境立即锁定本 Supervisor 的整条正式 Role 链。此后
-Supervisor 创建 Reviewer/PM、PM 创建 Worker，以及恢复、替换或 handoff 这些 Session，都必须继续使用
-Supervisor 所在账号自己的 Codex 环境。只有用户明确在另一账号的 Codex 环境中启动新的 Supervisor，才
-重新确定环境锁。
-
-“root 级”只表示完成工作所需的系统权限能力，不是共享账号或 Codex 环境身份。普通账号通过完全访问、
-`sudo` 或等效方式取得 root 权限时，仍使用该账号自己的 HOME、Codex HOME、配置、认证和 token，不得因此
-切换到 `/root` 或其他账号的 Codex 环境。禁止因为其他保存项目路径也叫 `/work/xui`，就在 `root`、`capi`、
-`wcyws` 等账号环境之间任选或代派。创建者必须先核对目标项目的账号、HOME、Codex HOME、cwd/worktree、
-权限和 baseline；任一不符即视为启动失败，归档错误 Session 后在正确账号环境新建，不读取或继承错误
-环境的 worktree/未核验状态。
+XUI 可由多个 Linux 账号共同开发；`root` 级只表示工作权限，不改变各账号自己的 Codex 环境身份。当前
+Supervisor 使用哪个 Linux 账号及其 HOME、Codex HOME、配置、认证和 token 启动，后续新建、恢复、替换或
+handoff Reviewer/PM/Worker 就必须继续使用同一账号的 Codex 环境。创建前必须核对目标账号和 HOME；禁止
+因为其他账号的保存项目路径也叫 `/work/xui` 就跨账号派遣。
 
 索引目标只在当前任务相关、摘要不足、追溯明确证据或解决事实冲突时精确读取；禁止默认通读历史、
 `docs/` 或 541 个 Function。启动后的 Role/Session、职责、并发和交付规则统一以
