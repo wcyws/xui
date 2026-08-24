@@ -133,7 +133,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前合同：N03-F10 输入 exact `TrafficScope`，返回同一 row 的完整 persisted `TrafficCounter`；not-found
   使用既有 domain not-found identity 并保留 SQLite cause，其他读取失败保留 cause
 - 实现：Worker 已完成 `internal/node/state/counters/repository.go` 的 exact persisted counter read 与对应最小 SQLite tests；不修改 schema/migration，不接入 N05-F01
-- 验收/验证：focused test/vet、gofmt、diff/path check 已 PASS；Worker fixed-head review 为 Standards 0 hard/1 judgement-call smell、Spec 0；远端 worker head 为 `a740c185aafdb48ce0d212f9d06bb2415075eada`，待 PM fixed-head acceptance
+- 验收/验证：focused test/vet、gofmt、diff/path check 已 PASS；Worker fixed-head review 的 reviewed code head 为 `a740c185aafdb48ce0d212f9d06bb2415075eada`，Standards 0 hard/1 judgement-call smell、Spec 0；其后仅有 docs-only handoff commits，待 PM fixed-head acceptance
 - Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
 - 下游交接：未来 N05-F01 以 exact scope 调用 `CounterRepo.Get` 获取 last raw 与 boot identity baseline；
   当前任务只交付 repository read
