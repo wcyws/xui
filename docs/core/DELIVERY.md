@@ -44,6 +44,9 @@ Supervisor（长期、轻量、面向用户）
   新 Supervisor 的提示还必须明确其轻量职责边界、主动监控上下文污染、与 Reviewer/PM 多轮通信后的
   职责漂移自检，以及以 fresh Role/Git/GitHub/catalog/代码事实接管；口头假设“对方会自行知道”不算
   完成启动交接。
+- 正式交接先完成仓库 current 文档持久化，再创建或恢复目标 Session。启动提示只路由唯一启动链、Role
+  route、权属 current 和 fresh 核验对象；职责、状态、阻塞、依赖和下一步必须能从 current 文档与 fresh
+  事实独立恢复，不能只存在于提示词、聊天摘要或口头交接中。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
 - Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。

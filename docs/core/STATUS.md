@@ -19,6 +19,9 @@ PM 或一轮 Function 完成本身不触发 Supervisor 交接；无污染时收�
 running。生命周期异常时只可恢复/替换同一任务链，不得新派 Function。PM 返回是指最终短证据包或明确 blocker；阶段汇报不结束
 等待。冻结时尚未返回的 PM 已全部返回；当前只完成 fresh 持久化并启动 Supervisor 交接。
 
+本次交接以仓库 current 文档为主载体：职责、状态、阻塞、依赖和下一步必须能从 current 与 fresh 事实
+独立恢复；启动提示只作入口和核验对象路由，不作为唯一事实来源。
+
 任何旧状态、task ID、commit、Issue、PR、Role 或队列记录都只是历史证据。产品行为和优先级服从用户
 最新裁决；代码、Git、GitHub、Role 等客观运行状态必须在执行前 fresh 查询，旧快照与 fresh 客观事实
 冲突时修正旧快照，不得反向覆盖用户产品裁决。
