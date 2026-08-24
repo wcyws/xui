@@ -85,3 +85,6 @@ quota/enforcement、UI、商业计费、retry、fallback、新抽象层或共享
 - 唯一产品 PR [#779](https://github.com/wcyws/xui/pull/779) 已由 PM08 从同一 branch 创建；无 workaround
   或 functional technical debt。Worker current 的阶段事实已去重；领域 README/tracking/archive/index 由
   PM08 在 PR/merge 收口更新。
+- Lifecycle closeout：PR #779 已以 merge commit `106b315aec1abda09ea28c20306b3b8f21bb692d` 合入
+  `main`，Function Issue #778 已关闭；Worker task 已归档，clean assigned worktree 已回收，远端与本地
+  branch 均已删除。无遗留 blocker、workaround 或 functional technical debt。
