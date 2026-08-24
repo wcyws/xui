@@ -4,7 +4,7 @@
 
 - Function Issue: [#707](https://github.com/wcyws/xui/issues/707); tracking Issue: [#21](https://github.com/wcyws/xui/issues/21).
 - Product branch: `pm01/n02-f03-handle-command`, baseline `0bccb4b3502bf0a32bd320b715ae74114b7b3141`.
-- Formal Worker: pending creation; fixed model `gpt-5.6-luna / max`, root account environment only.
+- Formal Worker: `CODEX_THREAD_ID=01a03124-3b17-7252-bc7c-096af850e38a`; fixed model `gpt-5.6-luna / max`, root account environment only.
 
 ## Goal and frozen contract
 
@@ -54,3 +54,27 @@ Worker handoff must include exact commit/head, changed paths, commands/results, 
 ## Context and documentation responsibility
 
 Follow the unique startup chain in `docs/README.md`, then the Worker route supplied by this file. Expand only this task, the PM01 current summary, Issue #707/#21, the listed code paths, and directly relevant frozen contract evidence; do not read unrelated PMs or history. Preserve current evidence here, remove superseded task-current text during closeout, and report any required archive/index change to PM01 rather than editing outside the allowed path. Conflicts flow Worker → PM01 → Supervisor; do not invent product semantics.
+
+## Worker startup acceptance — 2026-08-24
+
+- Identity/environment: `whoami=root`; `HOME=/root`; `CODEX_HOME=/root/.codex`; cwd/worktree `/root/.codex/worktrees/24de/xui`; `CONTEXT.md` absent. Filesystem is unrestricted/danger-full-access with no filesystem sandbox; approval policy is `never` and the app permission profile is disabled.
+- Git: branch `pm01/n02-f03-handle-command`, initial clean checkout at `10a849a5cd537ba6b03470daeb6469160e541e5d`; existing remote-tracking branch `origin/pm01/n02-f03-handle-command`; baseline `main`/`origin/main` `0bccb4b3502bf0a32bd320b715ae74114b7b3141`. `git merge-base --is-ancestor 10a849a HEAD` and the equivalent baseline check both passed; PM kickoff `10a849a` is in history.
+- GitHub at startup: Issue [#707](https://github.com/wcyws/xui/issues/707) OPEN (`[PM01][N02-F03] Implement unary UDS command dispatch`), tracking [#21](https://github.com/wcyws/xui/issues/21) OPEN, and PR [#708](https://github.com/wcyws/xui/pull/708) OPEN/DRAFT/MERGEABLE from `pm01/n02-f03-handle-command` at `10a849a5cd537ba6b03470daeb6469160e541e5d` into `main`.
+
+## Ready handoff — 2026-08-24
+
+- Implementation commit: `6a683de8e7d6c80bc35226ff70d8e463803150e5` (`feat(pm01): implement N02-F03 command dispatch`), pushed to the existing product branch and PR #708. The Worker changed only `internal/contracts/command/command.go`, `internal/node/ipc/common/handle_command.go`, and `internal/node/ipc/common/handle_command_test.go`; this task file is the only changed document. `docs/pm/PM01/README.md` was not edited.
+- Public seam: `(*CommandRegistry).HandleCommand(net.Conn) error`. It reads one LF-delimited frame, strips only that LF before dispatch, validates `schema_version`, non-empty `request_id`, exact non-empty `command`, and present arbitrary-JSON `payload`, then calls `ValidateCommandVersion`, exact `LookupCommand`, `RecoverCommandPanic`, and the existing `command.Handler`. It writes one `type:"response"` frame and closes the accepted connection; it does not accept, loop, multiplex, retry, stream logs, or compose startup.
+- Wire examples:
+  - Request `{"schema_version":"command.xui/v1","request_id":"req-1","command":"agent.health","payload":{}}\n` reaches the handler as the same bytes without the final LF and returns `{"type":"response","request_id":"req-1","ok":true,"data":{"healthy":true}}\n`.
+  - A nil handler success returns `{"type":"response","request_id":"req-null","ok":true,"data":null}\n`.
+  - A safe domain failure returns `ok:false,error:{code,message,context}`; an ordinary handler error and invalid handler JSON return code `internal`, message `internal error`, and never include the original error/output text.
+- Error identities/redaction: invalid decode/required fields use `node.ipc_command_request_invalid`; exact lookup misses use `node.ipc_command_not_found`; existing `node.ipc_command_version_unsupported` and `node.ipc_command_panic` identities are preserved. Domain errors expose only `code`, `message`, and `context`; operation, cause, stack, panic value, and handler bytes are excluded. Decodable request IDs are echoed on later validation/dispatch failures; malformed JSON with no recoverable ID uses `request_id:""`; no `error.data` is emitted.
+- Test-first and focused evidence:
+  - RED before implementation: `go test ./internal/node/ipc/common -run '^TestCommandRegistryHandleCommandDispatchesOneRequestAndCloses$' -count=1` failed because `HandleCommand` was undefined.
+  - GREEN: `go test ./internal/contracts/command ./internal/node/ipc/common -run '^TestCommandRegistryHandleCommand' -count=1` — PASS.
+  - Race: `go test -race ./internal/node/ipc/common -run '^TestCommandRegistryHandleCommand' -count=10` — PASS.
+  - Affected vet: `go vet ./internal/contracts/command ./internal/node/ipc/common` — PASS.
+  - Formatting/diff: `gofmt -l internal/contracts/command internal/node/ipc/common` produced no output; `git diff --check` — PASS.
+  - Final required full run: `go test ./... -count=1` — FAIL only at unchanged `internal/node/ipc/common/listen_unix_socket_test.go:589` (`TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe`: root can probe a mode-0000 socket). All other listed packages passed, including `internal/contracts/command`; no N02-F03 test failed. This root-only pre-existing N02-F01 test limitation was not changed or bypassed by this Worker.
+- Review handoff: read-only Standards/Spec review found no current finding after the pre-fix stale test-comparison note was corrected; the one minor duplicated response construction was also removed. Remaining intentional limitations are the frozen one-request/one-connection scope and the separate repository root-only listener-test failure above. PM01 must perform the final PR readiness/acceptance lifecycle.
