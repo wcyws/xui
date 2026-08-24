@@ -24,10 +24,10 @@
 2026-08-24 当前 Supervisor 已察觉上下文污染可能影响需求理解，现已冻结新 Function 调度。用户明确：
 不催促、不打断已指派 PM/Worker，允许 PM 完成当前指派任务；等待冻结时全部尚未返回的已指派 PM 返回，
 而不是判断某一时刻是否 running。这里的返回是 PM 向 Supervisor 提交最终短证据包或明确 blocker；生命周期异常时只可
-恢复/替换同一任务链，不得新派 Function。当前等待正式 PM10 返回 N05-F05 的完整短证据包，阶段汇报不
-结束等待；随后 fresh 持久化并启动 Supervisor 交接。共享
-`/work/xui` 已恢复 clean `main == origin/main == 956f0e6cd66496510edfb1c717e8f970ed85a980`。
-Zcode 未启用。N05-F05 完成前保守进度仍为 64/541 Functions（11.83%）、170/1598 points（10.64%）。
+恢复/替换同一任务链，不得新派 Function。PM10 已返回 N05-F05 最终短证据包并完成全部生命周期收口；
+当前没有待返回 PM/Worker，正式 PM10 已归档。共享 `/work/xui` clean，`main == origin/main ==
+06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`。当前 Supervisor 只完成 fresh 持久化并启动正式交接，不再派发
+Function。Zcode 未启用。保守进度为 65/541 Functions（12.01%）、172/1598 points（10.76%）。
 
 - PM10 N05-F02：Issue #716、产品 PR #717、closeout PR #718 已闭环；新增 pure
   `ParseXrayStatName(name)`，识别 user/inbound/outbound uplink/downlink，返回 typed scope/direction/id 与
@@ -40,6 +40,11 @@ Zcode 未启用。N05-F05 完成前保守进度仍为 64/541 Functions（11.83%�
   返回 `currentRaw`，保留历史累计并计入清零后新增流量。产品/main merge
   `6c4161f9e2771a08e38f6f295b9e5eaf52f090ae`，fixed head `c02bcf5acf3fee987f8f09f82f81d3e6debad867`
   的 Standards/Spec 为 0/0；tracking #715 OPEN 且无 blocker。PM/Worker/branch/worktree 已收口。
+- PM10 N05-F05：Issue #727、产品 PR #729、closeout PR #731 已闭环；新增两值 `NodeUsageMode`、
+  `NodeUsageDeltas` 与 pure `ComputeNodeUsage`，只实现 inbound+outbound 和 outbound-only 两种本地 policy
+  计量。产品 merge `95764e6e8df9f462d3ffceace18c7ef04326082f`，closeout/main
+  `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`；fixed-head Standards/Spec 0/0，tracking #715 OPEN。
+  未接 N05-F01；PM/Worker、产品/closeout branch 和 Worker worktree 已收口。
 
 - PM07 Bundle correction（不计 Function）：Issue #689、产品 PR #690、closeout PR #691 已闭环；Bundle
   manifest 已改为 `CoreType/CoreVersion`（wire `core_type/core_version`），通用 API 为 `KindCoreConfig`、
@@ -68,6 +73,6 @@ N04-F02 `StartSlot` 仍缺真实 CoreSlot/systemd environment/symlink 合同，�
 scheduler、stats、user mutation 和 sing-box adapter 仍未整体完成。实际代码仍没有 `cmd/xnode-agent`；
 N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现；
 N04-F10、N05-F02、N05-F03 已解除 N05-F01 的 boot identity、stat-name parser 和 delta 依赖；N04-F06、
-N05-F04 仍未完成，N05-F05 正在交付，不得提前启动 N05-F01。当前 Supervisor 已因污染冻结新调度；只等
-PM10 返回并完成 fresh 持久化与 Supervisor 交接，不再由本 Supervisor 选择 N04-F06 或 N05-F04→N03-F12。
-下一 Supervisor 必须重新核验 Role/main/tracking/open work、catalog/call edges 与代码后再判断。
+N05-F04 仍未完成，N05-F05 已解除 N05-F01 的 node-usage 依赖，但不得提前启动 N05-F01。当前 Supervisor
+已因污染冻结新调度并完成 PM10 回收；下一 Supervisor 必须重新核验 Role/main/tracking/open work、
+catalog/call edges 与代码，再判断 N04-F06 或 N05-F04→N03-F12 provider 链。

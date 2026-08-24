@@ -17,7 +17,7 @@ PM 或一轮 Function 完成本身不触发 Supervisor 交接；无污染时收�
 已察觉上下文污染可能影响需求理解，因此已冻结新 Function 调度。不催促、不打断或强停已指派 PM/Worker，
 允许 PM 完成当前指派任务，并等待冻结时全部尚未返回的已指派 PM 返回；判断依据不是某一时刻是否
 running。生命周期异常时只可恢复/替换同一任务链，不得新派 Function。PM 返回是指最终短证据包或明确 blocker；阶段汇报不结束
-等待。冻结时尚未返回的 PM 全部返回后，再 fresh 持久化状态并启动 Supervisor 交接。
+等待。冻结时尚未返回的 PM 已全部返回；当前只完成 fresh 持久化并启动 Supervisor 交接。
 
 任何旧状态、task ID、commit、Issue、PR、Role 或队列记录都只是历史证据。产品行为和优先级服从用户
 最新裁决；代码、Git、GitHub、Role 等客观运行状态必须在执行前 fresh 查询，旧快照与 fresh 客观事实
@@ -25,9 +25,9 @@ running。生命周期异常时只可恢复/替换同一任务链，不得新派
 
 ## 当前 blocker 与下一步
 
-1. 正式 PM10 尚未返回 N05-F05 最终短证据包；Supervisor 只等待 PM 返回并监控高层生命周期，不催促、
-   不联系或验收 Worker。共享 `/work/xui` 已恢复 clean，`main == origin/main ==
-   956f0e6cd66496510edfb1c717e8f970ed85a980`。PM10 返回后 fresh 持久化并交接，不再启动下一 Function。
+1. PM10 已返回 N05-F05 最终短证据包并完成全部生命周期收口；正式 PM/Worker 已归档，产品/closeout branch
+   与 Worker worktree 已回收。共享 `/work/xui` clean，`main == origin/main ==
+   06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`。当前 Supervisor 不再启动 Function，只完成正式交接。
 2. 用户已冻结 Agent 与 Core 边界：官方 Core 二进制直接复用，XUI 只做外围；Agent 配置为必需的
    `/etc/xui/agent/config.json` 严格 JSON，`core.type=xray` 与 loopback `core.api_address` 必填且无默认端口。
    P0 只实现 Xray，公共合同 core-neutral，并保留未来 sing-box 的最小 adapter seam。Bundle core-neutral
@@ -38,8 +38,8 @@ running。生命周期异常时只可恢复/替换同一任务链，不得新派
    NDJSON command dispatch，不包含 accept/serve loop、startup composition、CLI 或用户可达 IPC。
 5. N01-F01 已 fresh 确认为 blocked：N01-F03 及其 N05-F01/N06-F01/N09-F04/N12-F06 providers 尚未实现。
    N04-F10、N05-F02、N05-F03 已解除 N05-F01 的 boot identity、stat-name parser 和 delta 依赖；N04-F06、
-   N05-F04 仍未完成，N05-F05 正在交付，不得提前启动 N05-F01 orchestrator。当前 Supervisor 等 PM10
-   自然收口后先 fresh 核验，再判断 N04-F06 QueryStats 或 N05-F04→N03-F12 provider 链，不从旧状态直接启动。
+   N05-F04 仍未完成，N05-F05 已解除 node-usage 依赖，但不得提前启动 N05-F01 orchestrator。下一 Supervisor
+   必须 fresh 核验，再判断 N04-F06 QueryStats 或 N05-F04→N03-F12 provider 链，不从旧状态直接启动。
 
 ## 已完成能力
 
@@ -61,6 +61,9 @@ running。生命周期异常时只可恢复/替换同一任务链，不得新派
 - PM10 N05-F03 已提供 pure `ComputeDelta(lastRaw, currentRaw, bootChanged)`：正常递增返回差值；Xray boot
   改变或同 boot 原始 counter 意外回退时返回 `currentRaw`，保留既有历史累计并计入清零后新增流量；用户
   主动 cycle reset 仍是独立流程。该 leaf 尚未接入 N05-F01/N05-F04，不代表完整 traffic collector。
+- PM10 N05-F05 已提供两值 `NodeUsageMode`、`NodeUsageDeltas` 与 pure `ComputeNodeUsage`，只计算
+  inbound+outbound 或 outbound-only 两种本地 policy 用量；无 callee、尚未接入 N05-F01，不代表完整
+  traffic collector。
 - 文档已建立唯一入口、Role 路由、current/history 分层、所有 Role 文档责任和按需读取原则。
 
 ## 截至 2026-08-24 的最近观察
@@ -75,6 +78,10 @@ running。生命周期异常时只可恢复/替换同一任务链，不得新派
   `c02bcf5acf3fee987f8f09f82f81d3e6debad867` 的 Standards/Spec 均为 0 findings。merged-main focused test、
   package vet、gofmt 与 diff check 通过；全仓只复现既有 root permission-probe baseline failure。tracking #715
   保持 OPEN 且无 blocker；正式 PM10/Worker、唯一产品 branch 与 Worker worktree 已收口，未启动下一 Function。
+- N05-F05 已通过 Issue #727 / PR #729 合入 `main@95764e6e8df9f462d3ffceace18c7ef04326082f`；accepted
+  head `c098d564333e09c2d4da25803ac6d03817c8319a` 的 Standards/Spec 均为 0 findings，focused test、vet、
+  gofmt 与 diff/path check 通过。closeout PR #731 合入 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`；
+  Issue #727 CLOSED，tracking #715 OPEN，正式 PM10/Worker 和产品生命周期已收口。
 - GitHub tracking #7、#21、#41、#715 保持 OPEN；fresh 非 Zcode 产品 PR 为空。实际代码仍没有 `cmd/xnode-agent`；
   N02-F03 已形成单连接 unary dispatch，但尚无 accept/serve loop、startup composition 或用户可达 IPC，
   不得误判为完整 Agent runtime。
@@ -83,7 +90,7 @@ running。生命周期异常时只可恢复/替换同一任务链，不得新派
   已核验基线为 `598bfd8f4235d27b1768a1d5943fb7dd66494643`。PR #657 已合并为
   `30c8bf4934848e264953566c880442f9d7a9fc2a`，Issue #656 已关闭，PM00 consumer closeout PR #658 已合并。
   PR #659 已关闭且未合并，不得恢复。
-- 产品进度继续使用保守口径：64/541 Functions（11.83%）、170/1598 points（10.64%）；合同、纠错、文档、
+- 产品进度继续使用保守口径：65/541 Functions（12.01%）、172/1598 points（10.76%）；合同、纠错、文档、
   build helper 与 bounded slice 不重复计数，C29-F01/C29-F10 仍不算完整 Function。
 - N02-F02 已通过 Issue #661 / PR #663 合入 `main@69334d48e173bb0e08eb25a438fba2296b7af440`；
   PM fixed-head 验收与 merged-main focused test 通过，Worker/产品分支/worktree 和 PM Session 已收口。
