@@ -35,9 +35,10 @@
 
 ## Current
 
-- 状态：PM fixed-head 验收通过；实现、验证和唯一产品 PR 均已完成，交由 PM 合并收口。
-- Fresh intake：当前用户为 `root`，使用 `/root` 与 `/root/.codex`；目标 branch
-  `pm10/n05-f05-compute-node-usage` 已在当前 worktree checkout，baseline 为其祖先。
+- 状态：已合并收口；唯一产品 PR #729 合入 `main@95764e6e8df9f462d3ffceace18c7ef04326082f`，
+  Function Issue #727 已关闭。
+- Fresh intake：Worker 使用当前用户 `root` 自己的 `/root` 与 `/root/.codex`，baseline
+  `f360021b26563ef99414282a1a8d531dd5c8353c` 已保留在证据中。
 - 实现：新增 `NodeUsageMode`（底层 `bool`）的两枚模式常量、`NodeUsageDeltas` 和纯函数
   `ComputeNodeUsage`；未接入 N05-F01 或其他调用者。
 - 验证：`go test -count=1 ./internal/node/traffic` 通过；`go vet ./internal/node/traffic` 通过；
@@ -45,11 +46,11 @@
   baseline diff allowlist 和 clean worktree 复核通过。
 - Commit：实现 commit 为 `e8f502f178add1b0bcfb3241dd8a197e91cb6bd5`；验证证据 commit 为
   `e0e39fc4473f780a941899fceebf6dbb62221026`。
-- PR：[#729](https://github.com/wcyws/xui/pull/729)，branch 为
-  `pm10/n05-f05-compute-node-usage`，关联 #727 并标记 tracking #715；未创建其他 PR。
+- PR：[#729](https://github.com/wcyws/xui/pull/729) 已合并，关联并关闭 #727，tracking #715 保持 OPEN；
+  未创建其他产品 PR。
 - 当前改动路径：仅 `internal/node/traffic/node_usage.go`、
   `internal/node/traffic/node_usage_test.go` 与本任务文件。
 - PM 验收：fixed code head `b78ad66248bc964fab310a0c9387f2074390c2dc` 的 Standards/Spec 均为
   0 findings；PM 独立重跑 focused test、package vet、gofmt、diff/path check 均通过。
-- Worker 生命周期：Session `01a031f5-ff0d-7b72-85a1-78185975a579` 已完成 Ready handoff，并在 clean
-  前提下 detached 到 fixed head 释放唯一 branch；由 PM 完成归档与 worktree/branch 回收。
+- Worker 生命周期：Session `01a031f5-ff0d-7b72-85a1-78185975a579` 已归档；clean Worker worktree、
+  本地与远端产品 branch 均已回收。
