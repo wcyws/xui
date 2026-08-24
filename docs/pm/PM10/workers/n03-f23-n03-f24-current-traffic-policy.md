@@ -46,4 +46,10 @@ The repository never writes `traffic_counters`; missing rows return the generic 
 - Migration compatibility impact: canonical `Definitions()` changes from one to two ordered entries. Both existing PM10 counter consumers now apply the full list; all counter schema and behavior assertions remain unchanged. No production caller/API signature change was found in the fresh caller enumeration.
 - Startup head: `f43aaf3dee60d7d4c13fd4e6616a92381a249c4c`; implementation base/fixed point: `82f04308af3062cf8ace473ef317a16020cd3c57`; repaired implementation head: `e42ae33e36ce8a6ca0093ac7471d58e9c997922d`; Worker final pushed head: `a4e6e9990e13e8c1d30f79aa6ddd7cadb1d45b7f`. Worker detached-head fetch, non-force push, remote equality, and clean-worktree verification passed; PM acceptance then reran the focused tests/vet and diff checks before opening #769.
 
+## Final lifecycle closeout
+
+- Function Issue #768 is CLOSED and product PR #769 is MERGED at exact merge commit `19306d965bd0b081d223e5daa7cab4d55a245e5a`; merged-main focused test/vet passed.
+- Formal Worker Session `01a0333a-5e82-7302-af9f-6152147fb4a5` is archived. Its clean worktree `/root/.codex/worktrees/4d3c/xui`, local product branch, and remote product branch were removed after merge.
+- PM tracking #715 remains open for the remaining PM10 domain. The next dependency is the stable user-to-client/report seam; N08-F04 and N05-F01 remain explicit future consumers and are not claimed complete here.
+
 文档责任：启动、关键节点和 Ready handoff 时按相关性整理本文件，保留可恢复的合同、状态、证据、阻塞、依赖与下一步；只有真实相关内容转历史时才向 PM 交接精确 archive/index 位置，不只追加。冲突按 Worker → PM10 → Supervisor 上报具体路径、影响与待裁决项，不自行补造产品含义。
