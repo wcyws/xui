@@ -115,32 +115,34 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `ExtractBundle(path, staging) -> ExtractReport` 完整 lifecycle。
 - 分配 cwd/worktree：`/root/.codex/worktrees/480f/xui`；Linux 用户 `root`，自己的 `HOME=/root`、
   `CODEX_HOME=/root/.codex`、配置与 GitHub 认证可用，完全访问/root 级能力可用。
-- Fresh baseline：detached `origin/main@e3ea9d84fae449a37c4b5c694f759c48aca3af02`，worktree clean；
+- Fresh implementation baseline：detached `origin/main@533d29f67a514d7494fb5574761e538a243385fe`，worktree clean；
   PM tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN。
-- Active Worker：无。N08-F03 尚未创建 Function Issue、实现 branch、产品 PR 或正式 Worker，避免在合同
-  blocker 未裁决时制造重复对象或让 Worker 自创产品行为。
+- Implementation lifecycle：ACTIVE；Function Issue、唯一实现 branch/产品 PR 与正式 Worker 将在本次
+  PM-owned current checkpoint 合入后依次创建。同一时间只允许一个 Active Worker。
 
-### N08-F03 contract blocker
+### N08-F03 canonical boundary
 
-- Active catalog 只冻结签名、直接 caller 和一句失败语义：`ExtractBundle(path, staging) -> ExtractReport`，
-  N02-F09 直接调用，失败清理 staging；N02-F09 本身尚未实现，不属于本 Function。
-- PM07 `internal/contracts/bundle` 的真实 v1 wire 是单个 JSON container：顶层 `manifest` + `components`，
-  component payload 是 opaque `json.RawMessage`。PM07 历史 contract 明确未定义 SFTP/tar/zip 等传输封装；
-  N08-F01 review 也明确记录 staging/container 语义未冻结。之后的 PM07 core-neutral correction、active
-  catalog、产品代码和 GitHub 均未新增 staging contract。
-- 当前缺少会直接改变产品行为的四项合同：`ExtractReport` 的字段；component `Name`/`Kind` 到 staging
-  文件名和目录的映射；`staging` 必须不存在后创建、复用空目录还是替换已有目录；失败时“只清理本次
-  staging”如何区分调用前既有有效内容，以及成功后谁拥有/回收该目录。
-- 因此 PM08 不能自行决定写 `core-config`、`core-config.json` 或其他布局，也不能先清空/覆盖 caller 提供的
-  目录。继续实现将补造 PM07 Bundle/staging 产品合同并可能污染既有有效状态，违反 ownership 和最小边界。
+- Reviewer docs-only PR [#784](https://github.com/wcyws/xui/pull/784) 已以 merge commit
+  `533d29f67a514d7494fb5574761e538a243385fe` 把完整合同写入 active N08-F03 catalog row；543 Functions /
+  1602 points / 649 edges 均不变，先前 #783 记录的合同 blocker 已解除，无需用户新增产品裁决。
+- 输入是 PM07 单个 JSON wire Bundle path 与调用前必须不存在的 staging path。先完整 decode，成功后才创建
+  本函数独占 staging；目标已有文件、空目录或非空目录均冲突并保持完全不变。
+- PM08 Node-local `ExtractReport` 只含 `CoreConfigPath`、`TrafficPolicyPath`；对应 component 缺失时字段为空。
+  `Name` 只用于展示/诊断，不参与路径。`core-config` 固定写 `<staging>/core/config.json`，
+  `traffic-policy` 固定写 `<staging>/policy/traffic-policy.json`；未知 Kind 不物化、不进入 report。
+- staging 创建后的任何失败删除整个本次目录；成功后 ownership 转给唯一 caller N02-F09，由完整 apply 外围
+  cleanup。本 Function 不做目录原子替换，不写/切 Slot，不恢复 tar.gz，不修改 PM07 JSON wire。
+- 验证只覆盖 fixed paths/原始 JSON、缺失与未知 Kind、Name 不参与路径、既有 staging 零修改、decode 前不
+  创建、创建后失败全清理、成功后 caller cleanup，以及 inbox/Slot/DB/systemd 不变；N02-F09-shaped caller
+  只作为最小调用链证据，不实现 N02-F09。
 
 ### Current capabilities and recovery
 
 - Bundle apply foundation：N08-F01 `InspectBundle(path)`、N08-F02 `ValidateBundleTarget(manifest)` 和
   N08-F04 `ApplyPolicyDocument(policy)` 已交付；精确 Function/PR/验证/lifecycle 只从
   [`archive/README.md`](archive/README.md) 路由到对应 Worker current。
-- N08-F03 的 product/Worker lifecycle 当前为 BLOCKED，等待 Supervisor 取得产品合同裁决或把已存在的
-  canonical 定向交还 PM08。裁决至少必须回答上述四项；合同明确后，本 PM 才搜索重复对象、创建唯一
-  Function Issue/branch 与一个 `gpt-5.6-luna` / reasoning `max` 正式 Worker，并完成 review/merge/回收。
+- 下一步：完成本次 current checkpoint 后，fresh 搜索重复对象，创建唯一 N08-F03 Function Issue、实现
+  branch/产品 PR 与一个 `gpt-5.6-luna` / reasoning `max` 正式 Worker；PM 完成 fixed-head Standards/Spec
+  review、返修、验证、合并、Issue/Worker/branch/worktree 回收和领域 current/tracking 收口。
 - global PM route、active catalog 和 PM08 archive index 无需修改：ownership、Function ID、call edge 和既有
   历史索引均正确；本 README 是唯一领域 current。
