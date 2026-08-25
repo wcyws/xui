@@ -122,9 +122,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   Function Issue [#786](https://github.com/wcyws/xui/issues/786)、产品 PR
   [#787](https://github.com/wcyws/xui/pull/787)（OPEN/Draft/MERGEABLE）与 PM tracking
   [#41](https://github.com/wcyws/xui/issues/41)（OPEN）均已 fresh 核验。
-- Implementation lifecycle：ACTIVE；TDD RED/GREEN 与 focused/race/vet 证据已在 Worker current，当前
-  收尾动作是最终 diff/gofmt/full-test 记录、commit/push、同一 PR 置 Ready，再由 PM 做 fixed-head
-  Standards/Spec review。Zcode 未启用，同一时间只允许一个 Active Worker。
+- Implementation lifecycle：Worker implementation complete and handed off; TDD RED/GREEN 与
+  focused/race/vet/full-test 证据已在 Worker current，PR #787 已由 Draft 置 Ready，等待 PM 做
+  fixed-head Standards/Spec review。Zcode 未启用，同一时间只允许一个 Active Worker。
 
 ### N08-F03 canonical boundary
 
@@ -147,9 +147,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Bundle apply foundation：N08-F01 `InspectBundle(path)`、N08-F02 `ValidateBundleTarget(manifest)` 和
   N08-F04 `ApplyPolicyDocument(policy)` 已交付；N08-F03 当前已在 `internal/node/deploy` 完成实现与
   测试 slice，精确 RED/GREEN/验证/lifecycle 证据只从本 Worker current 恢复。
-- 下一步：Worker 完成最终 `gofmt`/diff 与 full-test 记录后 commit/push 并将同一 PR #787 置 Ready；
-  PM 完成 fixed-head Standards/Spec review、必要返修、验收、合并、Issue/Worker/branch/worktree 回收
-  和领域 current/tracking 收口。当前已记录的 full-test 基线失败是 root 下
+- 下一步：PM 完成 PR #787 的 fixed-head Standards/Spec review、必要返修、验收、合并、Issue/Worker/
+  branch/worktree 回收和领域 current/tracking 收口。当前已记录的 full-test 基线失败是 root 下
   `internal/node/ipc/common` 的 permission probe，不扩大到 N08-F03。
 - global PM route、active catalog 和 PM08 archive index 无需修改：ownership、Function ID、call edge 和既有
   历史索引均正确；本 README 是唯一领域 current。

@@ -87,7 +87,7 @@ Minimum proof:
 - success leaves staging for the N02-F09-shaped caller, which then cleans it;
 - no inbox, Slot, DB or systemd state is touched.
 
-### Implementation evidence (in progress)
+### Implementation evidence
 
 First RED for the public `ExtractBundle` seam, before any production implementation:
 
@@ -98,7 +98,7 @@ undefined: ExtractBundle
 undefined: ExtractReport
 ```
 
-The first slice test is `internal/node/deploy/extract_bundle_test.go`; it uses hostile display names and observes only the exported report plus exact files under the fixed Kind paths. GREEN and remaining slice evidence will be appended after implementation.
+The first slice test is `internal/node/deploy/extract_bundle_test.go`; it uses hostile display names and observes only the exported report plus exact files under the fixed Kind paths. The remaining vertical slices and final validation are recorded below.
 
 Current implementation evidence:
 
@@ -136,6 +136,22 @@ All other packages, including `internal/node/deploy`, pass. This root-permission
 
 Run focused test repeatedly, package race, package vet, gofmt/diff check, and one final full `go test ./...` / `go vet ./...`.
 Do not turn baseline-unrelated failures into this Function's scope.
+
+## Ready handoff (2026-08-26)
+
+- Product implementation commit: `56d5c3c37b8281eef5b4918421e3099585c32b98`; pushed to the unique
+  `pm08/n08-f03-extract-bundle-786` branch. The commit changes only `internal/node/deploy/extract_bundle.go`,
+  `internal/node/deploy/extract_bundle_test.go`, this Worker current, and the necessary PM08 README status.
+- Provider/consumer flow is closed at this Function: PM07 `bundle.Bundle` JSON wire -> full decode -> opaque
+  fixed-path materialization -> PM08-local `ExtractReport`; successful staging ownership then transfers to the
+  future N02-F09 caller for outer cleanup.
+- Final package focused, repeated, race, package/global vet, gofmt, and diff checks pass. `go test ./...` passes
+  every other package and retains only the recorded root-permission `internal/node/ipc/common` baseline failure.
+- GitHub state after push: Issue #786 OPEN; PR #787 OPEN/Ready on the unique branch; tracking #41 OPEN. No
+  merge, issue close, branch/worktree deletion, adjacent Function, or Zcode action was taken.
+- Documentation status: this Worker current and `docs/pm/PM08/README.md` contain startup, RED/GREEN, validation,
+  baseline, boundary, and next-step evidence. No archive or catalog/index change is required; no cross-ownership
+  conflict or blocker remains for PM fixed-head Standards/Spec review and acceptance.
 
 ## Not in this task
 
