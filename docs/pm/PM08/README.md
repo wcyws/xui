@@ -108,68 +108,39 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-### Latest completed task
+### Active assignment
 
-- Function：N08-F04 `ApplyPolicyDocument(policy)`；Function Issue
-  [#778](https://github.com/wcyws/xui/issues/778) 已关闭，唯一产品 PR
-  [#779](https://github.com/wcyws/xui/pull/779) 已以 merge commit
-  `106b315aec1abda09ea28c20306b3b8f21bb692d` 合入 `main`；PM tracking
-  [#41](https://github.com/wcyws/xui/issues/41) 保持 OPEN。
-- 2026-08-24 fresh baseline：本 PM Session/task
-  `01a03382-c3a4-7b80-8d94-f8c501b8ed9a` 为 active，分配 cwd/worktree
-  `/root/.codex/worktrees/bae4/xui`，Linux 用户 `root`，自己的 `HOME=/root`、
-  `CODEX_HOME=/root/.codex`、配置与认证可用，完全访问/root 级能力可用；intake baseline 为
-  `origin/main@ba8ffa1299804f8c5e439bd3795852e28aa8c441`。
-- Active Worker：无。唯一正式 Worker Session/task `01a0338b-221e-74c0-8060-6387c9c5262d`
-  （`gpt-5.6-luna` / reasoning `max`）在 assigned worktree `/root/.codex/worktrees/1d5d/xui` 完成产品 commit
-  `9682c10e8f92e3fb840878fabb5a95800b6f6c24` 后，因账户 usage-limit `systemError` 无法 push/Ready handoff；
-  同一 Session 恢复再次得到相同 systemError。PM08 未创建第二 Worker，已保全 clean branch/worktree，并从
-  exact commit 完成 fixed-head review 与验证。Worker task 已归档；clean assigned worktree 已回收；远端和
-  本地实现 branch `pm08/n08-f04-apply-policy-778` 均已删除。Worker current 为
-  [`workers/n08-f04-apply-policy-document.md`](workers/n08-f04-apply-policy-document.md)。
-- 当前 blocker：无产品 blocker。旧 source catalog 的 `N08-F04 → N03-F03` 属于过时线索；active catalog
-  已明确为 `N08-F04 → N03-F23`，不得恢复通用 transaction 路径。
+- 正式 PM08 Session/task：`01a039a4-6490-7f30-b28e-e0d7bd573959`（`gpt-5.6-sol` / reasoning
+  `medium`），由正式 Supervisor `01a03979-0942-7da0-ab96-f4d829d41489` 指派 N08-F03
+  `ExtractBundle(path, staging) -> ExtractReport` 完整 lifecycle。
+- 分配 cwd/worktree：`/root/.codex/worktrees/480f/xui`；Linux 用户 `root`，自己的 `HOME=/root`、
+  `CODEX_HOME=/root/.codex`、配置与 GitHub 认证可用，完全访问/root 级能力可用。
+- Fresh baseline：detached `origin/main@e3ea9d84fae449a37c4b5c694f759c48aca3af02`，worktree clean；
+  PM tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN。
+- Active Worker：无。N08-F03 尚未创建 Function Issue、实现 branch、产品 PR 或正式 Worker，避免在合同
+  blocker 未裁决时制造重复对象或让 Worker 自创产品行为。
 
-### N08-F04 frozen boundary
+### N08-F03 contract blocker
 
-- Provider：PM07 `(*bundle.Bundle).TrafficPolicy() json.RawMessage`；它只返回 opaque policy JSON，不解释字段。
-- PM08 consumer/apply：在 `internal/node/deploy/**` 严格解码 PM10-owned
-  `trafficpolicy.TrafficPolicyDocument`，调用其 `Validate()`，然后只调用一次 PM10 N03-F23
-  `ReplaceCurrentTrafficPolicy(ctx, policy)`。
-- Production `node_usage_mode` 必须显式存在且只接受 `max_in_out`、`sum_in_out`、`outbound_only`；缺失、
-  未知值、未知 JSON 字段或额外 JSON value 直接失败，无 fallback。
-- decode、validate、store 任一失败立即停止；store 失败由 N03-F23 的单条 SQLite UPSERT 保持旧 policy，
-  PM08 不触碰 usage/counter。成功只替换 singleton current policy。
-- 不直接调用 PM01 N03-F03，不清零 usage/counter；不实现 N02-F09、N08-F03/F05..F08、Slot、Controller
-  policy、N05-F01、scheduler、quota/enforcement、UI 或商业计费。
+- Active catalog 只冻结签名、直接 caller 和一句失败语义：`ExtractBundle(path, staging) -> ExtractReport`，
+  N02-F09 直接调用，失败清理 staging；N02-F09 本身尚未实现，不属于本 Function。
+- PM07 `internal/contracts/bundle` 的真实 v1 wire 是单个 JSON container：顶层 `manifest` + `components`，
+  component payload 是 opaque `json.RawMessage`。PM07 历史 contract 明确未定义 SFTP/tar/zip 等传输封装；
+  N08-F01 review 也明确记录 staging/container 语义未冻结。之后的 PM07 core-neutral correction、active
+  catalog、产品代码和 GitHub 均未新增 staging contract。
+- 当前缺少会直接改变产品行为的四项合同：`ExtractReport` 的字段；component `Name`/`Kind` 到 staging
+  文件名和目录的映射；`staging` 必须不存在后创建、复用空目录还是替换已有目录；失败时“只清理本次
+  staging”如何区分调用前既有有效内容，以及成功后谁拥有/回收该目录。
+- 因此 PM08 不能自行决定写 `core-config`、`core-config.json` 或其他布局，也不能先清空/覆盖 caller 提供的
+  目录。继续实现将补造 PM07 Bundle/staging 产品合同并可能污染既有有效状态，违反 ownership 和最小边界。
 
-### Current provider/consumer evidence
+### Current capabilities and recovery
 
-- PM10 contract：`internal/contracts/trafficpolicy` 唯一定义 typed document、三值和 strict JSON decode；
-  PM08 只读消费。
-- PM10 store：`internal/node/state/trafficpolicy.Repository.ReplaceCurrentTrafficPolicy` 绑定 caller-owned 已迁移
-  `state.db`，校验 typed document 后用单条 UPSERT 原子替换 `singleton_id=1`；PM08 只读消费该接口。
-- Active catalog：N02-F09 是未来直接 caller；N08-F04 唯一直接 callee 是 N03-F23。N02-F09 尚未实现，
-  不属于本 Function。
-
-### Completed current capabilities
-
-- Bundle apply foundation：N08-F01 `InspectBundle(path)` 与 N08-F02 `ValidateBundleTarget(manifest)` 已交付；
-  详细合同、测试和生命周期证据见对应 Worker current。
-- Xray runtime foundation：N04-F01/F03/F04/F05/F06/F10/F11 已交付；N04-F10 production provider correction
-  已通过 PR #754 合入，Function Issue #753 已关闭。下游 N05-F01 仍由 PM10 负责。
-- 已完成任务、PR/Issue、accepted head、验证和回收证据统一从
-  [`archive/README.md`](archive/README.md) 路由到对应 Worker current，避免在本 current 重复展开流水账。
-
-### Dependencies, next step, and recovery
-
-- 依赖已满足：PM07 opaque Bundle accessor、PM10 typed contract、PM10 N03-F23 singleton store 均在
-  `main`；未发现跨 ownership 修改需求。
-- docs-only intake checkpoint 已通过 PR #777 合入 `main`（merge
-  `32247dccf7f6efb3c18d12a69199a21f70d995ba`）。PM fixed-head review 已接受 `9682c10`：Standards
-  `0 hard / 2 low-risk judgement calls`，Spec `PASS / 0 findings`；focused/race/dependency/global vet 通过，
-  全仓仅有 baseline 可复现的 N02-F01 root permission-probe failure。产品 PR #779 已合并，Issue #778、
-  Worker task、branch 与 worktree 已回收；无 workaround、functional technical debt 或遗留 blocker。
-- 下一步：N08-F04 lifecycle 已闭环，不自动启动下一 Function；等待 Supervisor 后续领域指派。
-- 领域恢复入口：本 README 保存 current；[`archive/README.md`](archive/README.md) 保存已完成任务索引；
-  `workers/` 保存函数级合同与证据。global PM route 与 active catalog 当前无须修改。
+- Bundle apply foundation：N08-F01 `InspectBundle(path)`、N08-F02 `ValidateBundleTarget(manifest)` 和
+  N08-F04 `ApplyPolicyDocument(policy)` 已交付；精确 Function/PR/验证/lifecycle 只从
+  [`archive/README.md`](archive/README.md) 路由到对应 Worker current。
+- N08-F03 的 product/Worker lifecycle 当前为 BLOCKED，等待 Supervisor 取得产品合同裁决或把已存在的
+  canonical 定向交还 PM08。裁决至少必须回答上述四项；合同明确后，本 PM 才搜索重复对象、创建唯一
+  Function Issue/branch 与一个 `gpt-5.6-luna` / reasoning `max` 正式 Worker，并完成 review/merge/回收。
+- global PM route、active catalog 和 PM08 archive index 无需修改：ownership、Function ID、call edge 和既有
+  历史索引均正确；本 README 是唯一领域 current。
