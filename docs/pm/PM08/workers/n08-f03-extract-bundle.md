@@ -9,6 +9,17 @@
 - Baseline: `91b52992d9da09790afeeda124f9488912b75854` (`origin/main`).
 - Product PR: created from this setup branch before implementation; Worker must keep the same branch/PR and make it Ready only after evidence is complete.
 
+## Startup intake and fresh verification (2026-08-26)
+
+- Worker Session: `01a039ba-1333-7992-be59-3103b82c1efb`; source PM08 Session: `01a039a4-6490-7f30-b28e-e0d7bd573959`; host: `remote-ssh-codex-managed:root`.
+- Role/model: unique formal PM08 Worker; delegated model `gpt-5.6-luna`, reasoning `max`; Zcode was not enabled.
+- Exact runtime identity: `uid=0(root) gid=0(root) groups=0(root)`; `HOME=/root`; `CODEX_HOME=/root/.codex`.
+- Permission profile: `danger-full-access`, approval policy `never`; root-level capability verified (`/etc/shadow` readable and `/etc` writable). Authentication/configuration remain the current user's own (`/root/.codex/config.toml` and `/root/.codex/auth.json`, values withheld).
+- Actual cwd/worktree: `/root/.codex/worktrees/d91c/xui`; setup was clean and detached at `73de243de2c651cbb791c1e94a227134dc9bac3e` (`docs(pm08): define N08-F03 Worker task`). After intake/fresh checks this worktree was attached to the existing local branch `pm08/n08-f03-extract-bundle-786`; no branch was created or renamed.
+- Branch evidence: local branch, `origin/pm08/n08-f03-extract-bundle-786`, and PR #787 HEAD all point to `73de243de2c651cbb791c1e94a227134dc9bac3e`; `origin/main` and the task baseline point to `91b52992d9da09790afeeda124f9488912b75854`. The target branch is not checked out by another listed worktree.
+- Fresh GitHub state: Issue #786 OPEN; PR #787 OPEN/Draft/MERGEABLE with the unique target branch; tracking Issue #41 OPEN. No second Issue, branch, or PR was created.
+- Intake result: the unique startup chain, listed Bundle/N08-F01/N08-F02 dependencies, active N08-F03 catalog row, and all files under `internal/contracts/bundle/**` and `internal/node/deploy/**` were read. No ownership, wire-format, staging-lifecycle, or failure-cleanup conflict was found. Next action is the first public-seam RED slice.
+
 ## Goal and public seam
 
 Implement only:
@@ -75,6 +86,53 @@ Minimum proof:
 - a real or minimally injected post-create materialization failure removes all staging created by this invocation;
 - success leaves staging for the N02-F09-shaped caller, which then cleans it;
 - no inbox, Slot, DB or systemd state is touched.
+
+### Implementation evidence (in progress)
+
+First RED for the public `ExtractBundle` seam, before any production implementation:
+
+```text
+$ go test -run '^TestExtractBundleWritesKnownComponentsToFixedPaths$' -count=1 ./internal/node/deploy/...
+FAIL ... [build failed]
+undefined: ExtractBundle
+undefined: ExtractReport
+```
+
+The first slice test is `internal/node/deploy/extract_bundle_test.go`; it uses hostile display names and observes only the exported report plus exact files under the fixed Kind paths. GREEN and remaining slice evidence will be appended after implementation.
+
+Current implementation evidence:
+
+```text
+$ go test -run '^TestExtractBundleWritesKnownComponentsToFixedPaths$' -count=1 ./internal/node/deploy/...
+ok   github.com/wcyws/xui/internal/node/deploy
+$ go test -run '^TestExtractBundleOmitsMissingKnownAndUnknownKinds$' -count=1 ./internal/node/deploy/...
+ok   github.com/wcyws/xui/internal/node/deploy
+$ go test -run '^TestExtractBundleRejectsExistingStagingWithoutMutation$' -count=1 ./internal/node/deploy/...
+ok   github.com/wcyws/xui/internal/node/deploy
+$ go test -run '^TestExtractBundleDecodesBeforeCreatingStaging$' -count=1 ./internal/node/deploy/...
+ok   github.com/wcyws/xui/internal/node/deploy
+$ go test -count=1 ./internal/node/deploy/...
+ok   github.com/wcyws/xui/internal/node/deploy
+$ go test -count=100 ./internal/node/deploy/...
+ok   github.com/wcyws/xui/internal/node/deploy
+$ go test -race ./internal/node/deploy/...
+ok   github.com/wcyws/xui/internal/node/deploy
+$ go vet ./internal/node/deploy/...
+pass
+$ go vet ./...
+pass
+```
+
+The final full test command currently has one unrelated baseline failure outside ownership:
+
+```text
+$ go test ./...
+FAIL github.com/wcyws/xui/internal/node/ipc/common
+--- FAIL: TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe
+    listen_unix_socket_test.go:589: ListenUnixSocket(permission probe) error = nil
+```
+
+All other packages, including `internal/node/deploy`, pass. This root-permission probe failure is not part of N08-F03 and is not expanded into this task.
 
 Run focused test repeatedly, package race, package vet, gofmt/diff check, and one final full `go test ./...` / `go vet ./...`.
 Do not turn baseline-unrelated failures into this Function's scope.

@@ -110,15 +110,21 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ### Active assignment
 
-- 正式 PM08 Session/task：`01a039a4-6490-7f30-b28e-e0d7bd573959`（`gpt-5.6-sol` / reasoning
-  `medium`），由正式 Supervisor `01a03979-0942-7da0-ab96-f4d829d41489` 指派 N08-F03
-  `ExtractBundle(path, staging) -> ExtractReport` 完整 lifecycle。
-- 分配 cwd/worktree：`/root/.codex/worktrees/480f/xui`；Linux 用户 `root`，自己的 `HOME=/root`、
-  `CODEX_HOME=/root/.codex`、配置与 GitHub 认证可用，完全访问/root 级能力可用。
-- Fresh implementation baseline：detached `origin/main@533d29f67a514d7494fb5574761e538a243385fe`，worktree clean；
-  PM tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN。
-- Implementation lifecycle：ACTIVE；Function Issue、唯一实现 branch/产品 PR 与正式 Worker 将在本次
-  PM-owned current checkpoint 合入后依次创建。同一时间只允许一个 Active Worker。
+- 正式 PM08 Session/task：`01a039a4-6490-7f30-b28e-e0d7bd573959`；当前唯一正式 Worker Session：
+  `01a039ba-1333-7992-be59-3103b82c1efb`（delegated `gpt-5.6-luna` / reasoning `max`），负责
+  `N08-F03 ExtractBundle(path, staging) -> ExtractReport`。
+- Worker 分配 cwd/worktree：`/root/.codex/worktrees/d91c/xui`；Linux 用户 `root`，自己的 `HOME=/root`、
+  `CODEX_HOME=/root/.codex`、配置与 GitHub 认证可用，完全访问/root 级能力可用；worktree 已从 clean
+  detached setup head `73de243de2c651cbb791c1e94a227134dc9bac3e` attach 到既有唯一 branch
+  `pm08/n08-f03-extract-bundle-786`。
+- Fresh implementation baseline：`origin/main@91b52992d9da09790afeeda124f9488912b75854`；远端 Worker
+  branch 与 PR #787 HEAD 仍为 setup head `73de243de2c651cbb791c1e94a227134dc9bac3e`。
+  Function Issue [#786](https://github.com/wcyws/xui/issues/786)、产品 PR
+  [#787](https://github.com/wcyws/xui/pull/787)（OPEN/Draft/MERGEABLE）与 PM tracking
+  [#41](https://github.com/wcyws/xui/issues/41)（OPEN）均已 fresh 核验。
+- Implementation lifecycle：ACTIVE；TDD RED/GREEN 与 focused/race/vet 证据已在 Worker current，当前
+  收尾动作是最终 diff/gofmt/full-test 记录、commit/push、同一 PR 置 Ready，再由 PM 做 fixed-head
+  Standards/Spec review。Zcode 未启用，同一时间只允许一个 Active Worker。
 
 ### N08-F03 canonical boundary
 
@@ -139,10 +145,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ### Current capabilities and recovery
 
 - Bundle apply foundation：N08-F01 `InspectBundle(path)`、N08-F02 `ValidateBundleTarget(manifest)` 和
-  N08-F04 `ApplyPolicyDocument(policy)` 已交付；精确 Function/PR/验证/lifecycle 只从
-  [`archive/README.md`](archive/README.md) 路由到对应 Worker current。
-- 下一步：完成本次 current checkpoint 后，fresh 搜索重复对象，创建唯一 N08-F03 Function Issue、实现
-  branch/产品 PR 与一个 `gpt-5.6-luna` / reasoning `max` 正式 Worker；PM 完成 fixed-head Standards/Spec
-  review、返修、验证、合并、Issue/Worker/branch/worktree 回收和领域 current/tracking 收口。
+  N08-F04 `ApplyPolicyDocument(policy)` 已交付；N08-F03 当前已在 `internal/node/deploy` 完成实现与
+  测试 slice，精确 RED/GREEN/验证/lifecycle 证据只从本 Worker current 恢复。
+- 下一步：Worker 完成最终 `gofmt`/diff 与 full-test 记录后 commit/push 并将同一 PR #787 置 Ready；
+  PM 完成 fixed-head Standards/Spec review、必要返修、验收、合并、Issue/Worker/branch/worktree 回收
+  和领域 current/tracking 收口。当前已记录的 full-test 基线失败是 root 下
+  `internal/node/ipc/common` 的 permission probe，不扩大到 N08-F03。
 - global PM route、active catalog 和 PM08 archive index 无需修改：ownership、Function ID、call edge 和既有
   历史索引均正确；本 README 是唯一领域 current。
