@@ -83,6 +83,12 @@
   活动 PM/Worker，等待 PM 返回后再交接，以及正式交接必须优先保证 current 文档正确、不能依赖易丢失的
   口头提示。
 
+## 2026-08-25 同用户交接纠正
+
+- [`2026-08-25_USER_DIALOGUE_SAME_USER_HANDOFF.md`](2026-08-25_USER_DIALOGUE_SAME_USER_HANDOFF.md)：
+  关键词 `启动错用户`、`最小补丁`、`先处理好文档再交接`、`无token`；核对同一 Role/任务链默认保持
+  创建者当前 Linux 用户、token/usage 不得成为跨用户 fallback，以及本轮必须先修正文档再正式交接。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和

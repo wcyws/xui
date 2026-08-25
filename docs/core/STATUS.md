@@ -19,6 +19,9 @@
   `01a0339d-23ad-71d3-9520-907c397169f5` 因当前 Codex usage limit 首次启动与同链恢复均 systemError，
   从未成为 Active Role，未创建 Worker/Issue/branch/PR，clean detached worktree 保全后已归档。
 - 用户在 2026-08-25 要求异常中断并立即正式交接；当前冻结全部新调度，无 Active Reviewer、PM 或 Worker。
+- 前任曾把 successor 错误创建到另一 Linux 用户环境；该 Session `01a03970-de09-7380-8c5f-1d679023d4d9`
+  未完成接管、未派发工作且已归档。用户已明确纠正：先完成同用户交接规则的最小文档补丁，再在前任
+  创建者当前 Linux 用户/项目环境中交接；不得因 token/usage 不可用跨用户 fallback。
 - Issue #763 / PR #764 及去重 follow-up PR #767 收口本轮交接、术语和全 Role 文档整理要求。产品范围与
   节点流量计量术语只认 [`PRODUCT.md`](PRODUCT.md)；Supervisor 交接方法只认
   [`SUPERVISOR route`](../routes/SUPERVISOR.md)；所有 Role 的整理责任只认
@@ -43,9 +46,10 @@
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
-下一步只做正式 Supervisor 交接。继任者从唯一启动链与本 current fresh 接管，先核验 Session、main、GitHub、
-token 可用性、open Zcode metadata 与 N08-F03 catalog/code；没有用户新裁决前保持 Zcode 未启用。handoff prompt
-与 `/tmp` 临时交接文件只作路由索引，不覆盖本文件或 fresh 事实。
+下一步只做正式 Supervisor 交接，并严格保持前任创建者当前 Linux 用户/项目环境；若该用户无可用 token，
+报告 handoff blocker，不得切换其他用户。继任者从唯一启动链与本 current fresh 接管，先核验 Session、main、
+GitHub、token 可用性、open Zcode metadata 与 N08-F03 catalog/code；没有用户新裁决前保持 Zcode 未启用。
+handoff prompt 与 `/tmp` 临时交接文件只作路由索引，不覆盖本文件或 fresh 事实。
 
 ## 与 N05-F01 相关的已完成前置
 

@@ -60,6 +60,10 @@ Supervisor（长期、轻量、面向用户）
   具备所需能力即可。缺少编译器、运行时、系统包、CLI 或依赖时直接安装；功能需要时可自行删除包、
   调整系统设置或修复环境，无需用户批准，不得因普通环境或权限问题停滞。交接只需简短记录对可复现
   开发环境有影响的变更。
+- 同一 Role/任务链的新建、恢复、替换和 handoff 默认必须在创建者当前 Linux 用户对应的 saved project/
+  host 中完成；“Role 不绑定用户名”不得解释为可跨用户寻找可用 token。只有用户明确指定变更 Linux 用户
+  时才可迁移。当前用户的 token、credits 或 usage limit 不可用时，保全 current/branch/worktree 并报告
+  blocker；不得自行选择另一 Linux 用户、HOME、Codex HOME、认证或 token 作为 fallback。
 - PM Session 的生命周期由 Supervisor 控制。Supervisor 根据领域连续性、当前任务、上下文质量和持久证据决定 PM 的创建、保留、结束或重建；PM 负责自己唯一 Active Worker 的完整生命周期，Worker 粒度和结束规则不变。
 - Supervisor 自身出现明显上下文过载、历史噪声开始影响当前需求理解时，不得继续调度来“撑完”任务。
   先暂停新调度，但不催促、中断或强停已指派 PM/Worker；允许 PM 完成当前指派任务，并等待冻结时全部
