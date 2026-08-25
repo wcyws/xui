@@ -63,6 +63,9 @@
   的环境、凭据和 token；项目 Role 不绑定 Linux 用户名，“root 级权限”只要求当前用户具备完全访问及
   所需系统操作能力，不要求有效 UID 或用户名为 `root`。具体模型、并发和活动状态以 current Role 路由
   及 fresh 状态为准。
+- “项目 Role 不绑定 Linux 用户名”只表示不同 Role/参与者不统一锁到某个账号；同一 Role/任务链的恢复、
+  替换和 handoff 默认保持创建者当前 Linux 用户与项目环境。只有用户明确指定时才可跨用户迁移；token、
+  credits 或 usage limit 不可用时必须报告 blocker，不得自行切换到另一 Linux 用户作为 fallback。
 
 ## 产品与交付裁决
 

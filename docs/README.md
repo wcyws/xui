@@ -17,9 +17,10 @@
 ## 正式 Role 多用户环境
 
 XUI 可由多个 Linux 用户共同开发；所有参与用户都以 root 级权限开发，同时各自使用自己的 HOME、Codex
-HOME、配置、认证和 token。`root` 表示权限能力，不要求用户名或有效 UID 为 `root`，也不要求后续 Role
-沿用某个用户账号。新建、恢复、替换或 handoff Reviewer/PM/Worker 时，只核对该 Role 使用其当前 Linux
-用户自己的环境并具备所需权限，不借用或混用其他用户环境。
+HOME、配置、认证和 token。`root` 表示权限能力，不要求用户名或有效 UID 为 `root`，也不要求全项目的
+不同 Role 共用同一账号。但同一 Role/任务链的新建、恢复、替换或 handoff 默认必须留在创建者当前 Linux
+用户及其项目环境；只有用户明确指定变更 Linux 用户时才可迁移。token/usage 不可用不构成跨用户 fallback
+授权。任何 Role 都只使用其当前 Linux 用户自己的环境并具备所需权限，不借用或混用其他用户环境。
 
 索引目标只在当前任务相关、摘要不足、追溯明确证据或解决事实冲突时精确读取；禁止默认通读历史、
 `docs/` 或 543 个 active Function。启动后的 Role/Session、职责、并发和交付规则统一以
