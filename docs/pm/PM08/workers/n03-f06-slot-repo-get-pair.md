@@ -9,10 +9,11 @@
 - Baseline: `d872e7ad541909ceb13b81acebf72b6364f12cc9` (`origin/main`, Reviewer PR #790 merged).
 - Worker Session: `01a03e17-d6ac-7be3-a6f1-29af2a296844` (`gpt-5.6-luna` / reasoning `max`).
 - Worker cwd/worktree: `/root/.codex/worktrees/c125/xui`; detached `HEAD` retained throughout.
-- Setup head: `17555122423d67b7069a1de2d8793dced83022cf`; current product commit:
-  `fe1fd9d70d51a7d3d4dcf924505f2bf573661cad`.
+- Setup head: `17555122423d67b7069a1de2d8793dced83022cf`; initial product commit:
+  `fe1fd9d70d51a7d3d4dcf924505f2bf573661cad`; fixed-head repair commit:
+  `82e0e8bbcb832d9b7570769988f199f72b9e8727`.
 - The explicit push target is `HEAD:pm08/n03-f06-slot-repo-get-pair-791`; remote branch and Draft PR #792
-  currently point at the product commit.
+  include the repair commit.
 
 ## Goal and data flow
 
@@ -105,12 +106,16 @@ fixed-head Standards/Spec review, corrections, merge, Issue/PR closeout, current
   partial unique index, transaction rollback, recorded rerun skip, persistence across reopen, and the public
   `NewSlotRepo`/`GetPair` seam with the catalog's missing/scan/stored-value/invariant/error behavior. Focused race,
   related-package vet, gofmt, and `git diff --check` all pass.
+- PM fixed-head Spec finding was repaired at `82e0e8bbcb832d9b7570769988f199f72b9e8727`: `GetPair` no longer issues
+  a second active-state query or uses `readActiveRows`; it derives `activeCount` and `Active` from the first A/B rows
+  (`0=nil`, `1=A/B`, `2=conflict`). A public `NewSlotRepo`/`GetPair` test uses a SQLite WAL snapshot barrier and a
+  concurrent A/B transition to prove the returned pair remains internally consistent.
 - `/usr/local/go/bin/go test ./...` passes every package except the existing root-only
   `internal/node/ipc/common` `permission_probe`, where `ListenUnixSocket(permission probe) error = nil`; that path is
   outside this Function and outside the allowlist, so it is recorded as an environment/baseline observation and is not
   a Worker blocker.
-- Product commit `fe1fd9d70d51a7d3d4dcf924505f2bf573661cad` is pushed to the unique branch. Issue [#791](https://github.com/wcyws/xui/issues/791)
-  remains OPEN; Draft PR [#792](https://github.com/wcyws/xui/pull/792) is OPEN with head at that commit. The active
+- Repair commit `82e0e8bbcb832d9b7570769988f199f72b9e8727` is pushed to the unique branch. Issue [#791](https://github.com/wcyws/xui/issues/791)
+  remains OPEN; Draft PR [#792](https://github.com/wcyws/xui/pull/792) is OPEN with the repair included. The active
   catalog edge/count evidence remains `N07-F01 -> N03-F06`, 543 Functions / 1602 points / 649 edges; catalog files were
   not modified.
 - Remaining downstream blocker is PM01-owned N03-F02 production composition before N07-F01. No archive/index migration

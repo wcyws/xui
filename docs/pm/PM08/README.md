@@ -119,10 +119,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   catalog 行：同一 Function 纵切片提供 version 4 `create_core_slots` Definitions、A/B empty seed、single-active
   partial unique index、`CoreSlot`/`SlotPair` public seam 与只读 `GetPair`，不新增 Function。
 - Function Issue [#791](https://github.com/wcyws/xui/issues/791) OPEN；唯一 branch
-  `pm08/n03-f06-slot-repo-get-pair-791` 已从上述 baseline 显式推送，当前产品 commit 为
-  `fe1fd9d70d51a7d3d4dcf924505f2bf573661cad`。Draft PR [#792](https://github.com/wcyws/xui/pull/792) OPEN，head
-  与该 commit 一致。
-- Worker 已完成首个有效 RED→GREEN：使用绝对 `/usr/local/go/bin/go`，focused test、race、相关 package vet、
+  `pm08/n03-f06-slot-repo-get-pair-791` 已从上述 baseline 显式推送，初始产品 commit 为
+  `fe1fd9d70d51a7d3d4dcf924505f2bf573661cad`，fixed-head repair commit 为
+  `82e0e8bbcb832d9b7570769988f199f72b9e8727`。Draft PR [#792](https://github.com/wcyws/xui/pull/792) OPEN，已包含
+  repair。
+- Worker 已完成首个有效 RED→GREEN，并按 fixed-head Spec finding 修复为单次 A/B snapshot：使用绝对
+  `/usr/local/go/bin/go`，focused test、race、相关 package vet、
   gofmt、`git diff --check` 均通过；全仓仅复现 root-only `internal/node/ipc/common` permission probe 失败，
   不属于本 Function 或 allowlist。实现变更严格限于 `internal/node/state/slots/**` 与
   `migrations/node/slots/**`，current 详见
