@@ -12,9 +12,12 @@
 
 ## 当前消费点
 
-- 当前处于用户要求的正式交接冻结：N08-F03 已完成完整 PM lifecycle，当前无 Active Reviewer、PM 或
-  Worker，不再启动新 Function。继任 Supervisor 必须在本 Supervisor 的 root saved project/host 中创建，
-  具体 Session、main、GitHub、Role、blocker 和下一步只读 `STATUS.md` 后再 fresh 核验。
+- 正式 Supervisor Session `01a03e3b-d7f1-7b53-9b10-a031dd5aaedc` 已完成 fresh 接管，前任已归档；当前
+  无 Active Reviewer、PM 或 Worker。N03-F06 lifecycle 已完整闭环，具体 GitHub、SHA、Role 与验证证据见
+  `STATUS.md` 后再 fresh 核验。
+- 唯一当前消费 blocker 是 PM01-owned N03-F02 production composition 尚未显式消费 PM08 slot Definitions；
+  composition 合入前不得声称 N07-F01 或 callers 可用。下一步新建 PM01/唯一 Worker 完成该最小闭环，不
+  恢复旧 PM/Worker。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
