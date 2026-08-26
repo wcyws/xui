@@ -12,9 +12,9 @@
 
 ## 当前消费点
 
-- 当前处于用户要求的正式交接冻结；跨 Linux 用户创建的错误继任者已归档。继任 Supervisor 必须在前任
-  创建者当前 Linux 用户/项目环境中创建，具体 Session、main、Role、blocker 和下一步只读 `STATUS.md`
-  后再 fresh 核验。
+- 当前处于用户要求的正式交接冻结：N08-F03 已完成完整 PM lifecycle，当前无 Active Reviewer、PM 或
+  Worker，不再启动新 Function。继任 Supervisor 必须在本 Supervisor 的 root saved project/host 中创建，
+  具体 Session、main、GitHub、Role、blocker 和下一步只读 `STATUS.md` 后再 fresh 核验。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
