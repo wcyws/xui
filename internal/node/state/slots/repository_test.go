@@ -2,16 +2,23 @@ package slots
 
 import (
 	"database/sql"
+	"database/sql/driver"
 	"errors"
+	"fmt"
 	"path/filepath"
 	"reflect"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
+	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	slotmigrations "github.com/wcyws/xui/migrations/node/slots"
-	_ "modernc.org/sqlite"
+	"modernc.org/sqlite"
 )
+
+var pairSnapshotBarrierID uint64
 
 func TestSlotRepoGetPairReturnsSeededABPairWithoutChangingState(t *testing.T) {
 	db := openSlotDB(t)
@@ -79,6 +86,88 @@ func TestSlotRepoGetPairReturnsTheOnlyActiveSlotByPointer(t *testing.T) {
 	}
 }
 
+func TestSlotRepoGetPairReturnsOneConsistentSnapshotDuringSlotTransition(t *testing.T) {
+	entered := make(chan struct{})
+	release := make(chan struct{})
+	barrierName := fmt.Sprintf("n03_f06_pair_snapshot_barrier_%d", atomic.AddUint64(&pairSnapshotBarrierID, 1))
+	var barrierOnce sync.Once
+	if err := sqlite.RegisterScalarFunction(barrierName, 1, func(_ *sqlite.FunctionContext, _ []driver.Value) (driver.Value, error) {
+		first := false
+		barrierOnce.Do(func() {
+			first = true
+			close(entered)
+		})
+		if first {
+			<-release
+		}
+		return int64(1), nil
+	}); err != nil {
+		t.Fatalf("register snapshot barrier: %v", err)
+	}
+	var releaseOnce sync.Once
+	allowRead := func() { releaseOnce.Do(func() { close(release) }) }
+	t.Cleanup(allowRead)
+
+	dbPath := filepath.Join(t.TempDir(), "state.db")
+	reader := openSlotDBAt(t, dbPath)
+	if _, err := reader.Exec(`PRAGMA journal_mode = WAL`); err != nil {
+		t.Fatalf("enable WAL: %v", err)
+	}
+	if _, err := reader.Exec(`CREATE TABLE slot_rows (slot TEXT, core TEXT, version TEXT, binary_path TEXT, config_path TEXT, revision_id TEXT, state TEXT)`); err != nil {
+		t.Fatalf("create slot rows: %v", err)
+	}
+	insertSlotRow := func(slot string, state SlotState) {
+		t.Helper()
+		if _, err := reader.Exec(`INSERT INTO slot_rows (slot, core, version, binary_path, config_path, revision_id, state) VALUES (?, ?, '', '', '', '', ?)`, slot, CoreXray, state); err != nil {
+			t.Fatalf("insert slot %s: %v", slot, err)
+		}
+	}
+	insertSlotRow(string(SlotA), SlotStateActive)
+	insertSlotRow(string(SlotB), SlotStateStandby)
+	if _, err := reader.Exec(fmt.Sprintf(`CREATE VIEW core_slots AS
+		SELECT slot, core, version, binary_path, config_path, revision_id, state
+		FROM slot_rows
+		WHERE %s(slot) = 1`, barrierName)); err != nil {
+		t.Fatalf("create snapshot view: %v", err)
+	}
+
+	writer := openSlotDBAt(t, dbPath)
+	writer.SetMaxOpenConns(1)
+	result := make(chan struct {
+		pair SlotPair
+		err  error
+	}, 1)
+	go func() {
+		pair, err := NewSlotRepo(reader).GetPair()
+		result <- struct {
+			pair SlotPair
+			err  error
+		}{pair: pair, err: err}
+	}()
+	select {
+	case <-entered:
+	case <-time.After(5 * time.Second):
+		t.Fatal("GetPair() did not reach the SQLite read barrier")
+	}
+
+	if _, err := writer.Exec(`UPDATE slot_rows SET state = CASE slot WHEN 'A' THEN 'standby' WHEN 'B' THEN 'active' END`); err != nil {
+		t.Fatalf("commit concurrent slot transition: %v", err)
+	}
+	allowRead()
+
+	select {
+	case got := <-result:
+		if got.err != nil {
+			t.Fatalf("GetPair() error = %v", got.err)
+		}
+		if got.pair.A.State != SlotStateActive || got.pair.B.State != SlotStateStandby || got.pair.Active == nil || *got.pair.Active != got.pair.A {
+			t.Fatalf("GetPair() mixed slot snapshots: %#v", got.pair)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("GetPair() did not finish after releasing the SQLite read barrier")
+	}
+}
+
 func TestSlotRepoGetPairMissingRowsReturnsNotFoundWithMissingContextAndSQLCause(t *testing.T) {
 	for _, test := range []struct {
 		name    string
@@ -141,16 +230,6 @@ func TestSlotRepoGetPairRejectsScanAndInvalidStoredValues(t *testing.T) {
 				insertLooseSlot(t, db, "B", "xray", "", "", "", "", "empty")
 			},
 			wantPhase: "scan",
-		},
-		{
-			name: "invalid slot in active row",
-			prepare: func(t *testing.T, db *sql.DB) {
-				createLooseSlotsTable(t, db)
-				insertLooseSlot(t, db, "A", "xray", "", "", "", "", "empty")
-				insertLooseSlot(t, db, "B", "xray", "", "", "", "", "empty")
-				insertLooseSlot(t, db, "C", "xray", "", "", "", "", "active")
-			},
-			wantPhase: "stored_value",
 		},
 		{
 			name: "invalid core",

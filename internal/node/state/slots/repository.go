@@ -76,14 +76,10 @@ FROM core_slots
 WHERE slot IN (?, ?)
 ORDER BY CASE slot WHEN 'A' THEN 0 WHEN 'B' THEN 1 END`
 
-const selectActiveSlotSQL = `
-SELECT slot, core, version, binary_path, config_path, revision_id, state
-FROM core_slots
-WHERE state = ?`
-
-// GetPair reads the exact A/B rows and the optional unique active row from the
-// caller-owned state database. The returned Active pointer points at the
-// corresponding row in the returned pair.
+// GetPair reads the exact A/B rows once from the caller-owned state database
+// and derives the optional unique active row from that same result. The
+// returned Active pointer points at the corresponding row in the returned
+// pair.
 func (r *SlotRepo) GetPair() (SlotPair, error) {
 	if r == nil {
 		return SlotPair{}, slotRepoPairFailure("dependencies", errors.New("slot repository must not be nil"))
@@ -121,15 +117,21 @@ func (r *SlotRepo) GetPair() (SlotPair, error) {
 	}
 
 	pair := SlotPair{A: bySlot[SlotA], B: bySlot[SlotB]}
-	activeRows, phase, err := r.readActiveRows()
-	if err != nil {
-		return SlotPair{}, slotRepoPairFailure(phase, err)
+	activeCount := 0
+	var activeSlot Slot
+	for _, row := range persisted {
+		if row.State == SlotStateActive {
+			activeCount++
+			activeSlot = row.Slot
+		}
 	}
-	if len(activeRows) > 1 {
+	switch activeCount {
+	case 0:
+		return pair, nil
+	case 2:
 		return SlotPair{}, slotRepoPairConflict(errors.New("more than one active slot"))
-	}
-	if len(activeRows) == 1 {
-		switch activeRows[0].Slot {
+	case 1:
+		switch activeSlot {
 		case SlotA:
 			pair.Active = &pair.A
 		case SlotB:
@@ -138,14 +140,6 @@ func (r *SlotRepo) GetPair() (SlotPair, error) {
 	}
 
 	return pair, nil
-}
-
-func (r *SlotRepo) readActiveRows() ([]CoreSlot, string, error) {
-	rows, err := r.db.Query(selectActiveSlotSQL, string(SlotStateActive))
-	if err != nil {
-		return nil, "query", err
-	}
-	return readSlotRows(rows)
 }
 
 func readSlotRows(rows *sql.Rows) ([]CoreSlot, string, error) {
