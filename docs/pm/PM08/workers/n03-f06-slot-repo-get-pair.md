@@ -7,7 +7,12 @@
   [#791](https://github.com/wcyws/xui/issues/791).
 - Branch: `pm08/n03-f06-slot-repo-get-pair-791`.
 - Baseline: `d872e7ad541909ceb13b81acebf72b6364f12cc9` (`origin/main`, Reviewer PR #790 merged).
-- Worker Session/cwd: pending Codex system creation and PM startup verification; record exact values before implementation.
+- Worker Session: `01a03e17-d6ac-7be3-a6f1-29af2a296844` (`gpt-5.6-luna` / reasoning `max`).
+- Worker cwd/worktree: `/root/.codex/worktrees/c125/xui`; detached `HEAD` retained throughout.
+- Setup head: `17555122423d67b7069a1de2d8793dced83022cf`; current product commit:
+  `fe1fd9d70d51a7d3d4dcf924505f2bf573661cad`.
+- The explicit push target is `HEAD:pm08/n03-f06-slot-repo-get-pair-791`; remote branch and Draft PR #792
+  currently point at the product commit.
 
 ## Goal and data flow
 
@@ -80,6 +85,37 @@ implementation call counts, coverage targets, or unrelated matrices. Required pr
 
 Record first RED, final GREEN, changed paths, commit/PR and any blocker here. Ready handoff is not completion: PM08 owns
 fixed-head Standards/Spec review, corrections, merge, Issue/PR closeout, current/archive updates and cleanup.
+
+## Current execution/evidence (2026-08-26)
+
+- Environment observation: PM's fresh environment reported an executable `/usr/local/go/bin/go` and the path in
+  `PATH`; the Worker shell initially listed `/usr/local/go/bin` but `go` lookup returned 127 because the executable was
+  absent there. After the root-owned toolchain was made available, all valid TDD commands use the absolute
+  `/usr/local/go/bin/go` (`go1.25.0`). The 127 is environment evidence, not the TDD RED; `go.mod` and `go.sum` were not
+  changed.
+- First valid RED, after toolchain execution:
+  `/usr/local/go/bin/go test ./migrations/node/slots ./internal/node/state/slots` failed because both new packages had
+  no non-test Go files.
+- GREEN:
+  `/usr/local/go/bin/go test -count=1 ./migrations/node/slots ./internal/node/state/slots` passed. The implementation
+  supplies only the four allowlisted product/test paths:
+  `migrations/node/slots/migrations.go`, `migrations/node/slots/migrations_test.go`,
+  `internal/node/state/slots/repository.go`, and `internal/node/state/slots/repository_test.go`.
+- Real SQLite proof covers version 4 `create_core_slots`, exact seven-column table checks, A/B empty seed, single-active
+  partial unique index, transaction rollback, recorded rerun skip, persistence across reopen, and the public
+  `NewSlotRepo`/`GetPair` seam with the catalog's missing/scan/stored-value/invariant/error behavior. Focused race,
+  related-package vet, gofmt, and `git diff --check` all pass.
+- `/usr/local/go/bin/go test ./...` passes every package except the existing root-only
+  `internal/node/ipc/common` `permission_probe`, where `ListenUnixSocket(permission probe) error = nil`; that path is
+  outside this Function and outside the allowlist, so it is recorded as an environment/baseline observation and is not
+  a Worker blocker.
+- Product commit `fe1fd9d70d51a7d3d4dcf924505f2bf573661cad` is pushed to the unique branch. Issue [#791](https://github.com/wcyws/xui/issues/791)
+  remains OPEN; Draft PR [#792](https://github.com/wcyws/xui/pull/792) is OPEN with head at that commit. The active
+  catalog edge/count evidence remains `N07-F01 -> N03-F06`, 543 Functions / 1602 points / 649 edges; catalog files were
+  not modified.
+- Remaining downstream blocker is PM01-owned N03-F02 production composition before N07-F01. No archive/index migration
+  is proposed because no related current/archive content needed movement. PM08 still owns fixed-head review, Ready
+  acceptance, ordinary merge and closeout; this Worker will not perform those actions.
 
 ## Role, environment and documentation responsibility
 
