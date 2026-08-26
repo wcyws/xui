@@ -4,6 +4,15 @@
 下一步只读 [`../README.md`](../README.md)；Git/GitHub/Role 状态仍需 fresh 核验。函数细节优先保存在对应
 Worker current，避免在 PM README 和 archive 重复全文。
 
+## Slot Repository foundation
+
+- N03-F06 `SlotRepo.GetPair()`：Reviewer PR #790、Function Issue #791、产品 PR #792，accepted product head
+  `fac62c975f0e223abf6999f83568f97121508579`，merge commit
+  `7c2c12e2aeda1652e1a206be45c5967003f4d5cb`；version 4 schema/A-B seed/single-active invariant、单次 SQLite
+  snapshot、RED→GREEN、PM fixed-head finding/repair、终验和完整 lifecycle 见
+  [`../workers/n03-f06-slot-repo-get-pair.md`](../workers/n03-f06-slot-repo-get-pair.md)。N03-F02 production
+  composition 仍是 N07-F01 前的独立下游 blocker。
+
 ## Bundle Apply foundation
 
 - N08-F01 `InspectBundle(path)`：产品 PR #73；最终验收与 lifecycle 见

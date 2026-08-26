@@ -146,3 +146,15 @@ assigned cwd/worktree, current root user's HOME/Codex HOME/config/auth/token, fu
 Linux user or `/work/xui` for writes. Keep task current/evidence independently recoverable, remove stale current during Ready
 handoff, and propose any relevant archive/index move to PM08. Report contract, ownership, schema or path conflicts immediately
 Worker -> PM08 -> Supervisor; do not invent behavior.
+
+## Lifecycle closeout
+
+- PR #792 merged as `7c2c12e2aeda1652e1a206be45c5967003f4d5cb`; Function Issue #791 is CLOSED and PM08
+  tracking #41 remains OPEN. Accepted product/Worker head is `fac62c975f0e223abf6999f83568f97121508579`; final PR
+  head after PM acceptance docs is `5b5c5f0f500fa6bc54cc12e60497ddfac039fa9e`.
+- Merged-main focused packages `-count=100`, concurrent snapshot `-count=20`, race, related/global vet, gofmt and diff-check
+  pass. Full suite retains only the same root-only `internal/node/ipc/common` permission-probe baseline failure.
+- Worker Session `01a03e17-d6ac-7be3-a6f1-29af2a296844` is archived. Clean assigned worktree
+  `/root/.codex/worktrees/c125/xui` and local/remote `pm08/n03-f06-slot-repo-get-pair-791` branches are reclaimed.
+- No workaround, functional technical debt, adjacent Function or Zcode work remains. PM01-owned N03-F02 production
+  composition remains the explicit downstream gate before N07-F01; it is not part of N03-F06 completion.
