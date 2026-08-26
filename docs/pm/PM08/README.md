@@ -108,6 +108,23 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### Active assignment — N03-F06 `SlotRepo.GetPair()`
+
+- 本轮唯一指派为 N03-F06 `SlotRepo.GetPair()`；PM Session
+  `01a03e0c-abda-7a62-a299-b3e1471b356f`（`gpt-5.6-sol` / reasoning `medium`）位于系统分配 worktree
+  `/root/.codex/worktrees/9fd8/xui`，fresh baseline 为
+  `origin/main@d872e7ad541909ceb13b81acebf72b6364f12cc9`。
+- Reviewer canonical 已通过 docs-only PR [#790](https://github.com/wcyws/xui/pull/790) 合并到 active N03-F06
+  catalog 行：同一 Function 纵切片提供 version 4 `create_core_slots` Definitions、A/B empty seed、single-active
+  partial unique index、`CoreSlot`/`SlotPair` public seam 与只读 `GetPair`，不新增 Function。
+- Function Issue [#791](https://github.com/wcyws/xui/issues/791) OPEN；唯一 branch
+  `pm08/n03-f06-slot-repo-get-pair-791` 从上述 baseline 创建。正式 Worker 正在按系统创建流程 materialize；
+  产品 PR 尚未创建。
+- 唯一下游 blocker 是 PM01-owned N03-F02 production composition 在 N07-F01 前显式消费 slot Definitions；
+  不阻塞本 Worker，但 composition 合入前不得实现或声称 N07-F01/callers 可用。
+- `docs/routes/PM_INDEX.md`、本 README 的 ownership/允许路径和
+  [`archive/README.md`](archive/README.md) 当前索引均 fresh 核对无须改动；Zcode 未启用。
+
 ### Latest completed task
 
 - N08-F03 `ExtractBundle(path, staging) -> ExtractReport` 已通过 Function Issue
