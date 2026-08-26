@@ -153,6 +153,19 @@ Do not turn baseline-unrelated failures into this Function's scope.
   baseline, boundary, and next-step evidence. No archive or catalog/index change is required; no cross-ownership
   conflict or blocker remains for PM fixed-head Standards/Spec review and acceptance.
 
+## PM fixed-head acceptance
+
+- PM reviewed exact product/Worker head `8016156d9fc3bcde67236fd81a398a5085b09a24` against baseline
+  `91b52992d9da09790afeeda124f9488912b75854`.
+- Standards: 0 hard findings. One low-risk judgement call retained: `ExtractBundle` carries repeated stable error construction
+  and is longer than a pure happy-path function, but it matches the existing deploy `DomainError` convention; adding a new
+  abstraction for one Function would violate the minimal-scope rule.
+- Spec: product behavior PASS. The only finding was a stale PM08 README startup-head/Draft statement contradicting the Ready
+  handoff. PM corrected only the two PM08 current files on the same branch; product code/tests are unchanged.
+- PM verification: focused package `-count=100`, package race, package/global vet, gofmt and diff-check pass. Full
+  `go test -count=1 ./...` reproduces the exact baseline root-only `internal/node/ipc/common` permission-probe failure; a
+  direct run at baseline `91b5299` fails identically.
+
 ## Not in this task
 
 N02-F09, N08-F04/F05..F08, Slot write/switch, Controller deployment, tar/zip, directory atomic replacement, PM07 wire or

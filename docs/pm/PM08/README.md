@@ -117,14 +117,15 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `CODEX_HOME=/root/.codex`、配置与 GitHub 认证可用，完全访问/root 级能力可用；worktree 已从 clean
   detached setup head `73de243de2c651cbb791c1e94a227134dc9bac3e` attach 到既有唯一 branch
   `pm08/n08-f03-extract-bundle-786`。
-- Fresh implementation baseline：`origin/main@91b52992d9da09790afeeda124f9488912b75854`；远端 Worker
-  branch 与 PR #787 HEAD 仍为 setup head `73de243de2c651cbb791c1e94a227134dc9bac3e`。
+- Fresh implementation baseline：`origin/main@91b52992d9da09790afeeda124f9488912b75854`；Worker 产品
+  fixed head 为 `8016156d9fc3bcde67236fd81a398a5085b09a24`，远端唯一 branch 与 PR #787 包含该 head。
   Function Issue [#786](https://github.com/wcyws/xui/issues/786)、产品 PR
-  [#787](https://github.com/wcyws/xui/pull/787)（OPEN/Draft/MERGEABLE）与 PM tracking
+  [#787](https://github.com/wcyws/xui/pull/787)（OPEN/Ready/CLEAN）与 PM tracking
   [#41](https://github.com/wcyws/xui/issues/41)（OPEN）均已 fresh 核验。
-- Implementation lifecycle：Worker implementation complete and handed off; TDD RED/GREEN 与
-  focused/race/vet/full-test 证据已在 Worker current，PR #787 已由 Draft 置 Ready，等待 PM 做
-  fixed-head Standards/Spec review。Zcode 未启用，同一时间只允许一个 Active Worker。
+- Implementation lifecycle：PM fixed-head review 已接受 `8016156`；Standards `0 hard / 1 low-risk judgement
+  call`，Spec 产品行为 PASS。唯一 current 动态陈述 finding 已在同一 PR 最小返修。PM 独立 focused ×100、
+  race、package/global vet、gofmt/diff-check 通过；全仓只复现 baseline 相同的 root permission-probe failure。
+  Zcode 未启用，同一时间只存在本 Worker chain。
 
 ### N08-F03 canonical boundary
 
@@ -147,8 +148,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Bundle apply foundation：N08-F01 `InspectBundle(path)`、N08-F02 `ValidateBundleTarget(manifest)` 和
   N08-F04 `ApplyPolicyDocument(policy)` 已交付；N08-F03 当前已在 `internal/node/deploy` 完成实现与
   测试 slice，精确 RED/GREEN/验证/lifecycle 证据只从本 Worker current 恢复。
-- 下一步：PM 完成 PR #787 的 fixed-head Standards/Spec review、必要返修、验收、合并、Issue/Worker/
-  branch/worktree 回收和领域 current/tracking 收口。当前已记录的 full-test 基线失败是 root 下
+- 下一步：PM 复核本次 docs-only correction head 后合并 PR #787，并完成 Issue/Worker/branch/worktree
+  回收和领域 current/tracking 收口。当前已记录的 full-test 基线失败是 root 下
   `internal/node/ipc/common` 的 permission probe，不扩大到 N08-F03。
 - global PM route、active catalog 和 PM08 archive index 无需修改：ownership、Function ID、call edge 和既有
   历史索引均正确；本 README 是唯一领域 current。
