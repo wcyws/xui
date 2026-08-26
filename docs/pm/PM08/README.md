@@ -121,14 +121,18 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Function Issue [#791](https://github.com/wcyws/xui/issues/791) OPEN；唯一 branch
   `pm08/n03-f06-slot-repo-get-pair-791` 已从上述 baseline 显式推送，初始产品 commit 为
   `fe1fd9d70d51a7d3d4dcf924505f2bf573661cad`，fixed-head repair commit 为
-  `82e0e8bbcb832d9b7570769988f199f72b9e8727`。Draft PR [#792](https://github.com/wcyws/xui/pull/792) OPEN，已包含
-  repair。
+  `82e0e8bbcb832d9b7570769988f199f72b9e8727`。产品验收 head 为
+  `fac62c975f0e223abf6999f83568f97121508579`；PR [#792](https://github.com/wcyws/xui/pull/792) 已标记 Ready、
+  mergeable/CLEAN，等待普通 merge。
 - Worker 已完成首个有效 RED→GREEN，并按 fixed-head Spec finding 修复为单次 A/B snapshot：使用绝对
   `/usr/local/go/bin/go`，focused test、race、相关 package vet、
   gofmt、`git diff --check` 均通过；全仓仅复现 root-only `internal/node/ipc/common` permission probe 失败，
   不属于本 Function 或 allowlist。实现变更严格限于 `internal/node/state/slots/**` 与
   `migrations/node/slots/**`，current 详见
   [`n03-f06-slot-repo-get-pair.md`](workers/n03-f06-slot-repo-get-pair.md)。
+- PM fixed-head review：Standards `0 hard / 1 retained test-only judgement call`；Spec finding 已在
+  `82e0e8b` 修复并于 `fac62c9` 复核 PASS。PM 独立 focused ×100、snapshot ×20、race、相关/全局 vet、
+  gofmt/diff-check 通过；全仓只复现相同 baseline failure。
 - 唯一下游 blocker 是 PM01-owned N03-F02 production composition 在 N07-F01 前显式消费 slot Definitions；
   不阻塞本 Worker，但 composition 合入前不得实现或声称 N07-F01/callers 可用。
 - `docs/routes/PM_INDEX.md`、本 README 的 ownership/允许路径和

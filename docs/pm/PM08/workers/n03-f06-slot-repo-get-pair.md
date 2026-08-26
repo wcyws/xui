@@ -115,12 +115,29 @@ fixed-head Standards/Spec review, corrections, merge, Issue/PR closeout, current
   outside this Function and outside the allowlist, so it is recorded as an environment/baseline observation and is not
   a Worker blocker.
 - Repair commit `82e0e8bbcb832d9b7570769988f199f72b9e8727` is pushed to the unique branch. Issue [#791](https://github.com/wcyws/xui/issues/791)
-  remains OPEN; Draft PR [#792](https://github.com/wcyws/xui/pull/792) is OPEN with the repair included. The active
+  remains OPEN; PR [#792](https://github.com/wcyws/xui/pull/792) is OPEN/Ready with accepted product head
+  `fac62c975f0e223abf6999f83568f97121508579`. The active
   catalog edge/count evidence remains `N07-F01 -> N03-F06`, 543 Functions / 1602 points / 649 edges; catalog files were
   not modified.
 - Remaining downstream blocker is PM01-owned N03-F02 production composition before N07-F01. No archive/index migration
   is proposed because no related current/archive content needed movement. PM08 still owns fixed-head review, Ready
   acceptance, ordinary merge and closeout; this Worker will not perform those actions.
+
+## PM fixed-head acceptance
+
+- PM reviewed exact product/Worker head `fac62c975f0e223abf6999f83568f97121508579` against baseline
+  `d872e7ad541909ceb13b81acebf72b6364f12cc9`; all six changed paths are in the N03-F06 allowlist.
+- Standards: 0 hard findings. One low-risk test-only judgement call is retained: the public-seam concurrent snapshot proof
+  registers a uniquely named SQLite scalar barrier and is longer than ordinary repository tests, but it directly reproduces
+  the fixed consistency risk without exposing a production hook or asserting a private helper/call count.
+- Spec: PASS after one required finding. The original two-query implementation could mix A/B and active snapshots; repair
+  `82e0e8bbcb832d9b7570769988f199f72b9e8727` derives `Active` from the single A/B result, and the public SQLite WAL test
+  proves a concurrent transition cannot produce an internally inconsistent pair.
+- PM verification at the accepted head: focused packages `-count=100`, snapshot test `-count=20`, focused race,
+  related-package and global vet, gofmt and diff-check pass. Full `go test -count=1 ./...` retains only the known root-only
+  `internal/node/ipc/common` permission-probe baseline failure.
+- PR #792 is Ready, mergeable and CLEAN. PM08 retains merge, Issue close, merged-main verification, Worker/session/worktree/
+  branch cleanup and PM current/archive closeout; this acceptance does not complete the lifecycle by itself.
 
 ## Role, environment and documentation responsibility
 
