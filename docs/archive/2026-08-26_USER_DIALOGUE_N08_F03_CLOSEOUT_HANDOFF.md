@@ -16,4 +16,3 @@ Function 和 blocker 状态仍须从 current 文档与 fresh 事实核验，不�
 - Supervisor 接管确认或阶段汇报不是停点；无用户裁决、明确 blocker 或正式交接时必须继续推进。
 - 本轮只恢复同一 N08-F03 PM/Worker 任务链，不因中断创建并行产品链或跨 Linux 用户 fallback。
 - N08-F03 完成完整 PM lifecycle 后停止新调度，持久化全局 current，并正式交接 Supervisor。
-
