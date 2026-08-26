@@ -108,6 +108,36 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
+### Active assignment — N03-F06 `SlotRepo.GetPair()`
+
+- 本轮唯一指派为 N03-F06 `SlotRepo.GetPair()`；正式 Worker Session
+  `01a03e17-d6ac-7be3-a6f1-29af2a296844`（`gpt-5.6-luna` / reasoning `max`）位于系统分配 detached
+  worktree `/root/.codex/worktrees/c125/xui`，setup head 为
+  `17555122423d67b7069a1de2d8793dced83022cf`，fresh baseline 为
+  `origin/main@d872e7ad541909ceb13b81acebf72b6364f12cc9`。
+- Reviewer canonical 已通过 docs-only PR [#790](https://github.com/wcyws/xui/pull/790) 合并到 active N03-F06
+  catalog 行：同一 Function 纵切片提供 version 4 `create_core_slots` Definitions、A/B empty seed、single-active
+  partial unique index、`CoreSlot`/`SlotPair` public seam 与只读 `GetPair`，不新增 Function。
+- Function Issue [#791](https://github.com/wcyws/xui/issues/791) OPEN；唯一 branch
+  `pm08/n03-f06-slot-repo-get-pair-791` 已从上述 baseline 显式推送，初始产品 commit 为
+  `fe1fd9d70d51a7d3d4dcf924505f2bf573661cad`，fixed-head repair commit 为
+  `82e0e8bbcb832d9b7570769988f199f72b9e8727`。产品验收 head 为
+  `fac62c975f0e223abf6999f83568f97121508579`；PR [#792](https://github.com/wcyws/xui/pull/792) 已标记 Ready、
+  mergeable/CLEAN，等待普通 merge。
+- Worker 已完成首个有效 RED→GREEN，并按 fixed-head Spec finding 修复为单次 A/B snapshot：使用绝对
+  `/usr/local/go/bin/go`，focused test、race、相关 package vet、
+  gofmt、`git diff --check` 均通过；全仓仅复现 root-only `internal/node/ipc/common` permission probe 失败，
+  不属于本 Function 或 allowlist。实现变更严格限于 `internal/node/state/slots/**` 与
+  `migrations/node/slots/**`，current 详见
+  [`n03-f06-slot-repo-get-pair.md`](workers/n03-f06-slot-repo-get-pair.md)。
+- PM fixed-head review：Standards `0 hard / 1 retained test-only judgement call`；Spec finding 已在
+  `82e0e8b` 修复并于 `fac62c9` 复核 PASS。PM 独立 focused ×100、snapshot ×20、race、相关/全局 vet、
+  gofmt/diff-check 通过；全仓只复现相同 baseline failure。
+- 唯一下游 blocker 是 PM01-owned N03-F02 production composition 在 N07-F01 前显式消费 slot Definitions；
+  不阻塞本 Worker，但 composition 合入前不得实现或声称 N07-F01/callers 可用。
+- `docs/routes/PM_INDEX.md`、本 README 的 ownership/允许路径和
+  [`archive/README.md`](archive/README.md) 当前索引均 fresh 核对无须改动；Zcode 未启用。
+
 ### Latest completed task
 
 - N08-F03 `ExtractBundle(path, staging) -> ExtractReport` 已通过 Function Issue
