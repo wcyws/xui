@@ -89,6 +89,12 @@
   关键词 `启动错用户`、`最小补丁`、`先处理好文档再交接`、`无token`；核对同一 Role/任务链默认保持
   创建者当前 Linux 用户、token/usage 不得成为跨用户 fallback，以及本轮必须先修正文档再正式交接。
 
+## 2026-08-26 N08-F03 收口后交接
+
+- [`2026-08-26_USER_DIALOGUE_N08_F03_CLOSEOUT_HANDOFF.md`](2026-08-26_USER_DIALOGUE_N08_F03_CLOSEOUT_HANDOFF.md)：
+  关键词 `怎么又停了`、`恢复一下`、`这次完成后交接`、`PM返回了`；核对 Supervisor 接管后持续推进、
+  只恢复同一 N08-F03 任务链，以及该 lifecycle 完成后冻结新调度并正式换届的本轮原始要求。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
