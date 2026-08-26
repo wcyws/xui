@@ -10,6 +10,11 @@ Worker current，避免在 PM README 和 archive 重复全文。
   [`../workers/n08-f01-inspect-bundle.md`](../workers/n08-f01-inspect-bundle.md)。
 - N08-F02 `ValidateBundleTarget(manifest)`：产品 PR #64；合同、identity provider 解除和验证见
   [`../workers/n08-f02-validate-bundle-target.md`](../workers/n08-f02-validate-bundle-target.md)。
+- N08-F03 `ExtractBundle(path, staging)`：Function Issue #786、产品 PR #787，accepted product head
+  `8016156d9fc3bcde67236fd81a398a5085b09a24`，merge commit
+  `cb9525e25864906bac113732e6bceee64795de91`；固定 Kind staging 路径、失败全清理、N02-F09-shaped caller、
+  TDD、PM fixed-head 双轴 review 与完整 lifecycle 证据见
+  [`../workers/n08-f03-extract-bundle.md`](../workers/n08-f03-extract-bundle.md)。
 - N08-F04 `ApplyPolicyDocument(policy)`：Function Issue #778、产品 PR #779，merge commit
   `106b315aec1abda09ea28c20306b3b8f21bb692d`；严格 PM10 contract decode/validate、N03-F23 singleton
   replacement、usage/counter 不变、fixed-head review 与 Worker systemError recovery 证据见

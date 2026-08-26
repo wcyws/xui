@@ -166,6 +166,17 @@ Do not turn baseline-unrelated failures into this Function's scope.
   `go test -count=1 ./...` reproduces the exact baseline root-only `internal/node/ipc/common` permission-probe failure; a
   direct run at baseline `91b5299` fails identically.
 
+## Lifecycle closeout
+
+- PR #787 merged as `cb9525e25864906bac113732e6bceee64795de91`; Function Issue #786 is CLOSED and tracking
+  #41 remains OPEN.
+- Merged-main focused `-count=100`, race, package/global vet, gofmt and diff-check pass. Full test retains only the same
+  baseline root-only IPC permission-probe failure.
+- Worker Session `01a039ba-1333-7992-be59-3103b82c1efb` is archived. Clean assigned worktree
+  `/root/.codex/worktrees/d91c/xui` and local/remote `pm08/n08-f03-extract-bundle-786` branches are reclaimed.
+- No workaround, functional technical debt, adjacent Function, Zcode work or remaining blocker. N02-F09 remains the future
+  sole caller and owns successful outer cleanup when its complete apply lifecycle is implemented.
+
 ## Not in this task
 
 N02-F09, N08-F04/F05..F08, Slot write/switch, Controller deployment, tar/zip, directory atomic replacement, PM07 wire or
