@@ -37,7 +37,7 @@
 - 产品 PR [#803](https://github.com/wcyws/xui/pull/803) OPEN，base `main`，唯一 head `pm08/n02-f10-handle-slot-list`（包含实现 commit `2dffda145ad5541c6d666869ff8048332dffc65e`），GitHub 最近 fresh 状态 `CLEAN` / `MERGEABLE`；PR 标题、Issue、tracking 和 task current 均一致为 PM08/N02-F10。
 - Function Issue [#802](https://github.com/wcyws/xui/issues/802) OPEN（PR 使用 `Closes #802`）；PM tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN（PR 使用 `Relates to #41`）。无重复 N02-F10 Issue/PR/实现分支。
 - 可复现闭环：`CommandRegistry.RegisterCommand("slot.list", NewSlotListHandler(service))` → `HandleCommand` → handler 解码 `command.CommandRequest` → N07-F01 `SlotService.GetSlots()` → N03-F06 `GetPair()` → exact `SlotPair` JSON；provider domain error 由 common wire mapping 原样呈现 code/message/context。
-- 最终修改路径仅为 `internal/node/ipc/deployment/**` 与本 Worker task current；未修改 PM01-owned shared seam、provider/state/migration、catalog、全局 route/index 或其他 Function。无需 PM08 archive/index 迁移建议。
+- Worker 的最终产品修改路径仅为 `internal/node/ipc/deployment/**` 与本 Worker task current；分支同时保留 Worker 启动前 PM 提交的 `docs/pm/PM08/README.md` current 更新，未修改 PM01-owned shared seam、provider/state/migration、catalog、全局 route/index 或其他 Function。无需 PM08 archive/index 迁移建议。
 - Ready 后等待 PM 在同一 PR/branch 执行 fixed-head Standards/Spec review、必要返修和验收；本 Worker 不合并 PR、不关闭 Issue、不回收 branch/worktree/Session、不启动下一 Function。
 
 ## 目标与数据流
