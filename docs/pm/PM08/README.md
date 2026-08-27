@@ -108,50 +108,35 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-### Latest completed task — N03-F06 `SlotRepo.GetPair()`
+### Latest completed task — N07-F01 `GetSlots()`
 
-- Reviewer canonical PR [#790](https://github.com/wcyws/xui/pull/790)、Function Issue
-  [#791](https://github.com/wcyws/xui/issues/791) 与产品 PR
-  [#792](https://github.com/wcyws/xui/pull/792) 已完整闭环；accepted product/Worker head
-  `fac62c975f0e223abf6999f83568f97121508579`，最终 PR head
-  `5b5c5f0f500fa6bc54cc12e60497ddfac039fa9e`，merge commit
-  `7c2c12e2aeda1652e1a206be45c5967003f4d5cb`。
-- version 4 `create_core_slots` Definitions 创建 exact A/B rows、single-active partial unique index 和
-  `CoreSlot`/`SlotPair` public seam；`GetPair` 从单次 A/B SQLite snapshot 返回自洽 pair/Active，保持只读。
-- PM fixed-head review：Standards `0 hard / 1 retained test-only judgement call`；原 two-query torn-snapshot Spec
-  finding 已由 `82e0e8b` 修复，最终 Spec PASS。merged-main focused ×100、snapshot ×20、race、相关/全局 vet、
-  gofmt/diff-check 通过；全仓只复现既有 root-only IPC permission-probe baseline failure。
-- Active Worker：无。正式 Worker Session `01a03e17-d6ac-7be3-a6f1-29af2a296844` 已归档；clean assigned
-  worktree `/root/.codex/worktrees/c125/xui`、本地/远端任务 branch 均已回收。Issue #791 CLOSED，PR #792
-  MERGED，tracking #41 保持 OPEN；无 workaround 或本 Function functional technical debt。
-- 当时唯一的下游 blocker（PM01-owned N03-F02 production composition）已由 #794/#795/#796 解除；该项不再
-  是 current blocker。N03-F06 已完成不等于 N07-F01 或其 callers 已实现。
-
-### Active task — N07-F01 `GetSlots()`
-
-- N03-F02 production composition 已通过 #794/#795/#796 合入；fresh `origin/main@dcd310da161bd78c61ec7aee82f1aa0d291f8b48`
-  的 `internal/node/state/core.MigrateStateDB` 显式组合 node core v1 与 slot v4 Definitions。N07-F01 依赖已解锁，
-  但 `internal/node/slots` 尚不存在，N07-F01 及 N02-F10/N10-F03 callers 均尚未实现。
-- 当前任务只实现 N07-F01 provider service：注入 public `GetPair() (state/slots.SlotPair, error)` seam，调用恰
-  一次并原样返回同一个 pair 或同一个 error；不 seed、repair、fallback、改写、吞错或管理 DB lifecycle，
-  不复制 slot DTO。唯一 active invariant 继续由已交付的 schema/repository 保证。
-- Active Worker：正式 Worker Session `01a040cc-6473-74c0-abf3-03603c91cc8a`，模型/reasoning
-  `gpt-5.6-luna`/`max`，root，filesystem `danger-full-access`、approval `never`，分配 cwd/worktree
-  `/root/.codex/worktrees/4874/xui`；baseline `origin/main@dcd310da161bd78c61ec7aee82f1aa0d291f8b48`，branch
-  `pm08/n07-f01-get-slots`。Function Issue #798、产品 PR #799 与 tracking #41 均已建立；唯一 Worker 路径限于
-  `internal/node/slots/**` 与 `docs/pm/PM08/**`，不实现或宣称 callers 可用。Zcode 未启用。
-- 下一步：PM 完成最终 fixed-head review/merge/closeout/cleanup；Worker 不创建第二分支或 PR，不自动启动下一
-  Function。
+- Function Issue [#798](https://github.com/wcyws/xui/issues/798) 与产品 PR
+  [#799](https://github.com/wcyws/xui/pull/799) 已闭环；accepted product implementation head
+  `255e14bfa3d3c3d5093cdf3c693489fdda257467`，final reviewed PR head
+  `f9172d1fe765fa7cff336ca0953bdc4ba21fa559`，merge commit
+  `c8ce9be2bc90fa417d1f38be637a9763ecbb7d95`。
+- `SlotService.GetSlots()` 注入 public `GetPair() (state/slots.SlotPair, error)` seam，调用恰一次并原样返回
+  pair/error；不管理 DB lifecycle、不 seed/repair/fallback、不复制 DTO 或重复实现 single-active invariant。
+- PM fixed-head review：首轮产品 Standards/Spec PASS，3 个文档/metadata finding 由同一 Worker/branch/PR 修复；
+  final head Standards/Spec PASS。focused ×100、race ×20、affected vet、gofmt、diff-check 与严格五路径审计通过。
+- Active Worker：无。正式 Worker Session `01a040cc-6473-74c0-abf3-03603c91cc8a` 已归档；clean assigned
+  worktree `/root/.codex/worktrees/4874/xui`、本地/远端产品 branch 均已回收。Issue #798 CLOSED，PR #799
+  MERGED，tracking #41 保持 OPEN；无
+  workaround 或 N07-F01 functional technical debt。Zcode 未启用。
+- 精确能力边界：N07-F01 provider service 已可用；N02-F10/N10-F03 callers 仍未实现，不能声称 slot list IPC
+  或 telemetry caller 已可用。下一步不自动启动任何 Function，等待 Supervisor 后续指派。
 
 ### Current capabilities and recovery
 
 - Slot Repository foundation：N03-F06 的 schema provider、A/B 初态/single-active invariant 与 read pair seam 已交付；
   精确合同、TDD、review、验证和 lifecycle 证据从 [`archive/README.md`](archive/README.md) 路由到 Worker current。
+- Slot service：N07-F01 的只读 provider service 已交付并真实组合 N03-F06；精确 review/验证/lifecycle 证据从
+  [`archive/README.md`](archive/README.md) 路由到 Worker current。callers 仍按各自 Function lifecycle 实现。
 - Bundle apply foundation：N08-F01 `InspectBundle(path)`、N08-F02 `ValidateBundleTarget(manifest)`、
   N08-F03 `ExtractBundle(path, staging)` 和 N08-F04 `ApplyPolicyDocument(policy)` 已交付。精确 Function/PR、
   RED/GREEN、review、验证和 lifecycle 证据从 [`archive/README.md`](archive/README.md) 路由到对应 Worker
   current，避免在本 README 重复流水账。
 - N08-F03 provider/consumer：PM07 Bundle v1 JSON wire → PM08 完整 decode → known Kind 固定 staging paths
   → PM08-local `ExtractReport` → future N02-F09 outer cleanup。N02-F09 仍未实现，不属于本次完成范围。
-- N03-F06 lifecycle 已闭环且不再是 Active task；完整交付证据由 PM08 archive index 路由。本 README 是唯一
-  领域 current，global PM route 与 active catalog 无需修改。
+- 当前无 Active task/Worker 或 PM08-owned blocker。本 README 是唯一领域 current；global PM route 与 active
+  catalog 无需修改。

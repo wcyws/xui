@@ -13,6 +13,16 @@ Worker current，避免在 PM README 和 archive 重复全文。
   [`../workers/n03-f06-slot-repo-get-pair.md`](../workers/n03-f06-slot-repo-get-pair.md)。当时记录的 N03-F02
   production composition blocker 后续已由 #794/#795/#796 解除；该历史结论不得恢复为 current blocker。
 
+## A/B Slot service
+
+- N07-F01 `GetSlots()`：Function Issue #798、产品 PR #799，accepted product implementation head
+  `255e14bfa3d3c3d5093cdf3c693489fdda257467`，final reviewed PR head
+  `f9172d1fe765fa7cff336ca0953bdc4ba21fa559`，merge commit
+  `c8ce9be2bc90fa417d1f38be637a9763ecbb7d95`；public seam 原样转发、真实 production composition、PM fixed-head
+  Standards/Spec review、同 Worker 文档返修、验证与 lifecycle 证据见
+  [`../workers/n07-f01-get-slots.md`](../workers/n07-f01-get-slots.md)。该完成只表示 provider service 可用；
+  N02-F10/N10-F03 callers 仍未实现。
+
 ## Bundle Apply foundation
 
 - N08-F01 `InspectBundle(path)`：产品 PR #73；最终验收与 lifecycle 见

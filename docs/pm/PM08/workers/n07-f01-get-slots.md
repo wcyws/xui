@@ -1,6 +1,6 @@
 # N07-F01 — `GetSlots()`
 
-- 状态：实现与最小验证完成；产品 PR #799 已建立，Ready handoff 等待 PM fixed-head Standards/Spec review。
+- 状态：已交付并完成产品 lifecycle 收口；无 Active Worker。
 - Function IDs：N07-F01。
 - PM tracking：#41；Function Issue：#798；product PR：#799。
 - 唯一产品分支：`pm08/n07-f01-get-slots`。
@@ -83,3 +83,15 @@ service 可用；N02-F10/N10-F03 callers 仍由各自 Function lifecycle 实现�
   repair head。最终 repair head 由 PM 在本轮 push 后 fresh 记录。
 - fixed-head review 前交付范围仅为 N07-F01 provider service；待 PM 在同一 branch/PR 上完成 Standards/Spec review、
   必要返修和合并。本 Worker 不合并 PR、关闭 Issue、回收 branch/worktree 或启动下一 Function。
+
+## PM final review and closeout
+
+- 首轮 fixed head `bf0047628ed510f67399c629f6af45e4c5a5cc22`：产品 Standards/Spec PASS；PM 独立
+  focused ×100、race ×20、affected vet、gofmt、diff-check PASS。发现 3 个文档/PR metadata 一致性 finding。
+- 同一 Worker/Session/branch/PR 完成文档返修；final reviewed PR head
+  `f9172d1fe765fa7cff336ca0953bdc4ba21fa559`，返修 diff 仅为 PM08 文档，全部 finding 关闭；最终
+  Standards/Spec PASS，无 retained judgement call。
+- 产品 PR #799 merge commit：`c8ce9be2bc90fa417d1f38be637a9763ecbb7d95`；Function Issue #798 CLOSED，
+  tracking #41 保持 OPEN。Worker Session 已归档；clean assigned worktree 与本地/远端 branch 均已回收。
+- 最终能力边界：N07-F01 provider service 可用；N02-F10/N10-F03 callers 仍未实现。无 workaround、functional
+  technical debt 或遗留 blocker；不自动启动下一 Function。
