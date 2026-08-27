@@ -1,6 +1,6 @@
 # Worker Task — N03-F02 production Slot migration composition correction
 
-- 状态：唯一正式 Worker 已 materialize；首次 detached-head startup RED 后由 PM 释放分支，等待同一 Session 复验
+- 状态：Ready handoff；实现与 current evidence 已提交并 push，等待 PM01 fixed-head review
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#794
@@ -10,6 +10,8 @@
 - PM Session：`01a040ac-445f-7de2-82b6-82e1075eabf0`
 - Worker Session：`01a040b0-621b-7da1-8ef6-9b20aba3bbfe`（`gpt-5.6-luna / max`）
 - Worker cwd/worktree：`/root/.codex/worktrees/706d/xui`；root 自有环境；完全访问；sandbox unrestricted；approval never
+- implementation commit：`a03e414`（`fix(node): compose slot migrations in state runner`）
+- current branch/PR head：`pm01/n03-f02-slot-composition` / `a03e414`；PR #795 仍为 OPEN Draft
 
 ## 唯一启动链与环境
 
@@ -64,6 +66,36 @@ Controller 或 Zcode。若 fresh 代码证明必须扩大路径或合同冲突�
 
 N07-F01 或 callers；slot schema/repository 行为改动；implicit migrate/seed；其他 Node domain migrations；新 Function；
 fallback/registry/init/抽象层；Xray/systemd/IPC；全仓安全/审计/覆盖率工程。
+
+## Current evidence
+
+- 提交链：基线为 `768acbe759ebf386060d7f545b3f32044a583f47`；PM startup recovery 为
+  `6425b7dde8a8b7dd5e6d77e6c4db160478fd9282`；本任务实现与测试为 `a03e414`。
+- 实际修改路径：`internal/node/state/core/migrate.go`、
+  `internal/node/state/core/migrate_test.go`；本任务文件同步整理。未修改 PM08 路径、catalog、global
+  current/routes、`go.mod`/`go.sum` 或其他 Function。
+- 调用链/数据流：catalog 的 `N01-F01 RunAgent`/`N00-F01 InitNode` 调用 `N03-F02
+  core.MigrateStateDB(db)`；runner 显式取得 `migrations/node/core.Definitions()` v1 和
+  `migrations/node/slots.Definitions()` v4，交给既有 normalize/sort、逐 migration transaction 与
+  `schema_migrations` 写入流程。v4 provider 在同一 transaction 创建并 seed `core_slots`；随后
+  caller-owned `db` 可由 PM08 public `internal/node/state/slots.NewSlotRepo(db).GetPair()` 读取 A/B
+  empty seed。没有新增 runner、registry、隐式 repository 行为或 slot schema 副本。
+- fresh evidence：`core.MigrateStateDB` report 为 v1 `create_node_meta`、v4 `create_core_slots`，
+  `CurrentVersion=4`；`schema_migrations` 含相同两条记录；`core_slots` 存在，`GetPair()` 返回 A/B
+  Xray empty rows 且 `Active=nil`。
+- replay/persistence evidence：再次执行 report `Applied=[]`、`CurrentVersion=4`，A/B seed 保持；
+  reopen 保留既有 `node_meta` 数据；既有 v1 rollback/retry 仍能回滚并重试，retry 一次完成 v1+v4。
+- 验证结果：
+  `go test ./internal/node/state/core ./migrations/node/slots ./internal/node/state/slots` 通过；
+  `go test -race ./internal/node/state/core ./migrations/node/slots ./internal/node/state/slots` 通过；
+  `go vet ./internal/node/state/core ./migrations/node/slots ./internal/node/state/slots` 通过；
+  gofmt、`git diff --check` 和允许路径检查通过。未遇到 N02-F01 permission-probe，因此未扩张复现或修复。
+- 遗留 blocker/技术债：实现无 blocker、无新增技术债；等待 PM01 对固定 head `a03e414` 做 Standards/Spec review、
+  更新 PR 状态并合并。N07-F01/callers 仍不在本任务内，须待本 PR 合入后由 PM08 按其既有 lifecycle 继续。
+- PM01 current/archive/index 建议：PM01 在 `docs/pm/PM01/README.md` 与 tracking #21 记录本次
+  `a03e414`、实际两条代码路径、验证和 N07-F01 gate，并收口 Active Worker；本任务仍保留在 current，
+  暂无需新增 archive 文件。若 PM 在合并收口后归档本 lifecycle，再按 `docs/archive/README.md` 维护规则
+  为本任务关键词/Issue #794/PR #795/commit `a03e414` 建立历史索引；active catalog 不需改动。
 
 ## 文档与 handoff 责任
 
