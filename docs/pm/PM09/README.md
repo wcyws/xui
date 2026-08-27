@@ -120,8 +120,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   intake/docs commit=`557777c2c1eabc9a2a149721eff33af79fb81b60`。fresh 核验当前 checkout 为 detached `HEAD`
   （HEAD=`557777c2c1eabc9a2a149721eff33af79fb81b60`），与唯一远端任务 branch
   `origin/pm09/n10-f03-collect-slot-snapshot` 同 SHA；这是 Codex worktree materialize 的正常形态，不构成
-  branch/ownership blocker。当前状态：Ready handoff（实现与验证完成，待 PM09 fixed-head review）；沿该
-  唯一 branch 使用显式 refspec push。
+  branch/ownership blocker。当前状态：Ready handoff（实现与验证完成）；实现提交
+  `446c24e4fdd82c5744d22c11c1635021d5de73d5` 已沿该唯一 branch 使用显式 refspec push，唯一产品 PR
+  [#807](https://github.com/wcyws/xui/pull/807) 待 PM09 fixed-head review。
 - 可执行依赖：N03-F02 production migration 已显式组合 core v1 与 slot v4 Definitions；N03-F06
   `SlotRepo.GetPair()` 和 N07-F01 `SlotService.GetSlots()` 已在 `main@4db0eeb563706e51a49dbd24c4af0deeae7a9329`
   可用。N07-F01 注入 `GetPair()` 并原样返回 `SlotPair/error`。
@@ -133,8 +134,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   SlotRepo → SlotService → collector 组合证明；focused test、gofmt、相关 package vet 与 diff check。
 - 阻塞：无。`internal/node/slots/**`、`internal/node/state/slots/**` 与 migrations 为 PM08/shared 只读依赖；若
   实现必须修改这些路径或冻结新产品含义，立即停工并沿 Worker → PM09 → Supervisor 上报。
-- 下一步：Worker 完成 product commit、显式 refspec push 和唯一产品 PR；PM09 随后完成 fixed-head review、
-  必要返修、合并和 Issue/README/tracking/branch/worktree/Worker/PM lifecycle 收口。
+- 下一步：PM09 对 PR #807 做 fixed-head review 与必要返修/验收，随后合并并完成 Issue/README/
+  tracking/branch/worktree/Worker/PM lifecycle 收口。
 
 ## 当前能力与历史边界
 

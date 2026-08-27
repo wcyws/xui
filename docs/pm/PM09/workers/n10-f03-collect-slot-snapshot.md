@@ -36,6 +36,9 @@ handler 或 serialization；不得修改 PM08/shared 路径或 migrations。
 - 验证：`gofmt` 已执行；`go test ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./migrations/node/core ./migrations/node/slots` 通过；对应包 `go vet` 通过；`git diff --check` 通过。
 - 修改链/调用关系/数据流：N10-F03 → N07-F01 `GetSlots()` → N03-F06 `SlotRepo.GetPair()`；真实
   migration 先建立 state DB，再由 repo 读取并由 service 转发至 collector，链路闭环且无持久化副作用。
+- GitHub：实现提交 `446c24e4fdd82c5744d22c11c1635021d5de73d5` 已推送到唯一 branch
+  `pm09/n10-f03-collect-slot-snapshot`；唯一产品 PR [#807](https://github.com/wcyws/xui/pull/807)，关联
+  Function Issue [#806](https://github.com/wcyws/xui/issues/806) 与 PM tracking [#805](https://github.com/wcyws/xui/issues/805)。
 - workaround / functional debt / blocker：无。
 
 完成证明：
