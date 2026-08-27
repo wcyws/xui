@@ -13,7 +13,7 @@
 - Linux 用户/HOME：`root` / `/root`；Codex HOME：`/root/.codex`；filesystem：`danger-full-access`；approval：`never`。
 - 系统分配 cwd/worktree：`/root/.codex/worktrees/6a9b/xui`；未访问或写入共享 `/work/xui` 及其他 Role worktree。
 - PM setup/current commit：`aafa2f707eae0d4c9c89f8e03a897cc4c559e776`；PM 启动验收提交：`bbdb2b682692fed4d8070409f116ba774de3726c`；本 detached HEAD 已 fresh fetch 并 fast-forward 包含该提交；未覆盖 PM 文档。
-- 当前实现 detached HEAD：`2dffda145ad5541c6d666869ff8048332dffc65e`；远端任务 head 一致；后续修订仍只推送 `HEAD:pm08/n02-f10-handle-slot-list`。
+- 产品实现 commit：`2dffda145ad5541c6d666869ff8048332dffc65e`；实现与后续 task-current/handoff 文档均在同一唯一任务分支；后续修订仍只推送 `HEAD:pm08/n02-f10-handle-slot-list`。
 - 唯一实现分支/远端 upstream：`pm08/n02-f10-handle-slot-list` / `origin/pm08/n02-f10-handle-slot-list`；本地按 Codex 分配保持 detached，不绑定第二本地分支。
 - fresh `origin/main`：`51d027382efab96222618ba32da1c5c052d562be`；Function Issue [#802](https://github.com/wcyws/xui/issues/802) OPEN；PM tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN；尚无 N02-F10 产品 PR 或重复实现分支。
 - active catalog fresh 精确确认 N02-F10 / PM08 / transport / 3 points，直接边为 `N02-F03 -> N02-F10`、`N02-F10 -> N07-F01`；N07-F01 provider、N03-F02 migration composition 和 common command seam 均已存在。
@@ -34,7 +34,7 @@
 
 ## Ready handoff
 
-- 产品 PR [#803](https://github.com/wcyws/xui/pull/803) OPEN，base `main`，head `pm08/n02-f10-handle-slot-list@2dffda145ad5541c6d666869ff8048332dffc65e`，GitHub fresh 状态 `CLEAN` / `MERGEABLE`；PR 标题、Issue、tracking 和 task current 均一致为 PM08/N02-F10。
+- 产品 PR [#803](https://github.com/wcyws/xui/pull/803) OPEN，base `main`，唯一 head `pm08/n02-f10-handle-slot-list`（包含实现 commit `2dffda145ad5541c6d666869ff8048332dffc65e`），GitHub 最近 fresh 状态 `CLEAN` / `MERGEABLE`；PR 标题、Issue、tracking 和 task current 均一致为 PM08/N02-F10。
 - Function Issue [#802](https://github.com/wcyws/xui/issues/802) OPEN（PR 使用 `Closes #802`）；PM tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN（PR 使用 `Relates to #41`）。无重复 N02-F10 Issue/PR/实现分支。
 - 可复现闭环：`CommandRegistry.RegisterCommand("slot.list", NewSlotListHandler(service))` → `HandleCommand` → handler 解码 `command.CommandRequest` → N07-F01 `SlotService.GetSlots()` → N03-F06 `GetPair()` → exact `SlotPair` JSON；provider domain error 由 common wire mapping 原样呈现 code/message/context。
 - 最终修改路径仅为 `internal/node/ipc/deployment/**` 与本 Worker task current；未修改 PM01-owned shared seam、provider/state/migration、catalog、全局 route/index 或其他 Function。无需 PM08 archive/index 迁移建议。
