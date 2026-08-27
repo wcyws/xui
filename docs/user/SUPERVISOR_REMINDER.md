@@ -14,11 +14,13 @@
 
 - 正式 Supervisor Session `01a041e7-c3f0-76e2-88d2-e5f8a154ac83` 已完成 fresh 接管；前任 Supervisor
   `01a03e3b-d7f1-7b53-9b10-a031dd5aaedc` 已归档。当前无 Active Reviewer、PM 或 Worker。
-- N03-F06、N03-F02 production migration composition、N07-F01 与 N02-F10 已顺序闭环。N02-F10 已把
+- N03-F06、N03-F02 production migration composition、N07-F01、N02-F10 与 N10-F03 已顺序闭环。N02-F10 已把
   `slot.list` handler 接入既有 N02-F03 registry/`HandleCommand` wire；完整 Issue/PR/SHA、Role 与验证证据见
   `STATUS.md` 后再 fresh 核验。该能力不代表 Node IPC accept/serve loop 或 startup composition 已完成。
-- 下一条可执行依赖是新建正式 PM09/唯一 N10-F03 Worker，独立实现 `CollectSlotSnapshot()`，只消费已有
-  N07-F01 provider；不得恢复旧 PM09/Worker，不得顺带实现 N10-F06 或其他 telemetry Function。
+- N10-F03 已提供 typed `SlotSnapshotCollector`，直接且恰一次消费 N07-F01，并原样返回既有 SlotPair/error；
+  N10-F06 与其他 telemetry collectors 仍未实现。
+- 下一步先创建阶段性 Reviewer，收敛 N05-F01 所缺的跨 PM04 user/client identity seam 与最小
+  `TrafficCollectReport` 合同；只做真实跨 PM/架构判断，不启动 N05-F01 产品实现。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
