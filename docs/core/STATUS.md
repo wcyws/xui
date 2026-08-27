@@ -1,7 +1,7 @@
 # XUI 当前状态
 
 - 文档版本：v3.7 P0
-- 更新时间：2026-08-26
+- 更新时间：2026-08-27
 - GitHub：`wcyws/xui`
 - 当前阶段：Controller 已可运行；Node IPC、deployment、流量/配额与自治主链尚未整体闭环。
 
@@ -19,6 +19,9 @@
   Role。N07-F01 的正式 PM08 `01a040c6-fdc5-7941-8667-760b4b43734d` 与唯一 Worker
   `01a040cc-6473-74c0-abf3-03603c91cc8a` 也已完成并归档，相关 branch/worktree 均已回收。下一条明确主链
   是新建 PM08/唯一 Worker 实现 N02-F10 `HandleSlotList(req)`。
+- 本 Supervisor 会话已发生上下文压缩，按 Supervisor route 直接触发正式换届。新调度现已冻结；当前没有
+  在途 PM/Worker 需要等待，也没有创建 N02-F10 PM。换届期间唯一动作是由新 Supervisor 从本 current 和
+  fresh 事实完成接管；接管确认后才可恢复上述 N02-F10 主链。
 
 ## 当前 blocker 与下一步
 
@@ -36,7 +39,8 @@
    `main@516722e76a2f5a2b95a7dc29e8171313d964d300`。`SlotService.GetSlots()` 调用注入的 N03-F06 `GetPair`
    恰一次并原样返回 pair/error；真实 production composition integration 已通过。N07-F01 provider service
    已可用，但 N02-F10/N10-F03 callers 仍未实现，不能声称 slot-list IPC 或 telemetry caller 可用。下一步新建
-   PM08/唯一 N02-F10 Worker；不得恢复旧 PM/Worker，也不得顺带实现 N10-F03 或其他 Function。
+   PM08/唯一 N02-F10 Worker；但当前因 Supervisor 强制换届冻结，必须由新 Supervisor fresh 接管后才可
+   派发。不得恢复旧 PM/Worker，也不得顺带实现 N10-F03 或其他 Function。
 4. C23-F09 → C09-F08 → C01-F18 的 Controller policy 链仍受 open Zcode Issue #220 / PR #221 影响；Zcode
    未经用户当轮明确启用不得读取、恢复或管理。没有用户新裁决前保持 Zcode 未启用。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
@@ -63,9 +67,10 @@
 - active catalog：543 Functions / 1602 points / 649 call edges。
 - 保守完成进度：72/543 Functions（13.26%）、197/1602 points（12.30%）。合同纠正、文档与 bounded
   slice 不重复计数。
-- tracking #715 保持 OPEN；接管时 fresh 非 Zcode、非 Dependabot open 产品 PR 为空。
+- tracking #715 保持 OPEN；换届冻结时 fresh 非 Zcode、非 Dependabot、以 `main` 为 base 的当前产品 PR
+  为空；历史遗留 Zcode stacked PR 不属于本轮且不得管理。
 - 共享 `/work/xui` fresh 只读核验为 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
-  `origin/main@516722e76a2f5a2b95a7dc29e8171313d964d300` 184 commits，且存在前任留下的未提交文档差异；本
+  `origin/main@0497b717c99cce8e567b77efb86acf8e34002116` 186 commits，且存在前任留下的未提交文档差异；本
   Supervisor 不得在那里修改、切分支或清理这些差异。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 

@@ -15,8 +15,11 @@
 - 正式 Supervisor Session `01a03e3b-d7f1-7b53-9b10-a031dd5aaedc` 已完成 fresh 接管，前任已归档。N03-F06、
   N03-F02 slot migration composition correction 与 N07-F01 均已完整闭环；对应 PM/Worker 已归档，当前无
   Active Reviewer、PM 或 Worker。具体 GitHub、SHA、Role 与验证证据见 `STATUS.md` 后再 fresh 核验。
+- 本 Supervisor 会话已发生上下文压缩，正式换届条件已经满足；当前冻结所有新调度。没有在途 PM/Worker，
+  也没有创建 N02-F10 PM。新 Supervisor 必须先按唯一启动链和 fresh 事实确认接管，旧 Supervisor 才归档。
 - N07-F01 provider service 已可用，但 N02-F10/N10-F03 callers 尚未实现。下一步新建 PM08/唯一 N02-F10
-  Worker，把 slot list 接到已有 N02-F03 command caller；不恢复旧 PM08/Worker，不顺带实现 N10-F03。
+  Worker，把 slot list 接到已有 N02-F03 command caller；该动作只允许在新 Supervisor 确认接管后启动。
+  不恢复旧 PM08/Worker，不顺带实现 N10-F03。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
