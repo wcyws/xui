@@ -108,8 +108,11 @@
 
 ## 当前执行顺序
 
-1. stable user→client identity seam 与最小 report DTO；
-2. 依赖 fresh 闭合后再启动 `N05-F01 CollectTrafficOnce()`。
+1. 按 canonical Review
+   [`REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md`](../../core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md)
+   先完成 identity-policy、N03-F24 full-policy read 与 N03-F12/N05-F04 independent-cycle-delta corrections；
+2. PM04 C09-F08、compiler-applied identities、C23-F09→N08-F04→N03-F23/N03-F24 真实 provider 链 fresh
+   闭合后，才启动单一 `N05-F01 CollectTrafficOnce(ctx)` Worker。
 
 每项开始前重新核对 active catalog、真实代码和 GitHub；同一时间只保持一个 Active Worker。
 
@@ -123,19 +126,31 @@
 
 ## 当前状态
 
-- 状态：N03-F23/N03-F24 node-local current-policy deep module 已通过产品 PR #769 合入；N03-F10 baseline read、N03-F12/N05-F04 raw+boot 原子写回及 N05-F02/F03/F05 leaves 仍是 N05-F01 的直接 prerequisite。
+- 状态：N05-F01 identity/report Review 已冻结 canonical 合同；产品实现仍 blocked，未启动。N03-F23/N03-F24
+  现有 mode-only 实现、N03-F12/N05-F04 固定 cycle sum 实现都需要先按 Review correction，不能把既有 leaf
+  “已交付”误写为 collector prerequisites 已闭环。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：无；下一个 PM10 任务尚未启动。N03-F23/N03-F24 Function Issue [#768](https://github.com/wcyws/xui/issues/768) 已关闭，唯一产品 PR [#769](https://github.com/wcyws/xui/pull/769) 已以 merge commit `19306d965bd0b081d223e5daa7cab4d55a245e5a` 合入。
 - Active Worker：无。正式 Worker Session `01a0333a-5e82-7302-af9f-6152147fb4a5` 已归档；其 clean worktree `/root/.codex/worktrees/4d3c/xui`、本地产品 branch 与远端产品 branch 均已回收。
-- 当前 baseline：`origin/main@19306d965bd0b081d223e5daa7cab4d55a245e5a`（N03-F23/N03-F24 产品合并点）。
+- 当前核验 baseline：`origin/main@149f578291998b197a1f69523fe4fd946121e12f`；N03-F23/N03-F24 产品合并点为
+  `19306d965bd0b081d223e5daa7cab4d55a245e5a`。
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
   thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
-- 阻塞/依赖：本任务无产品 blocker；N05-F01 在本任务之后仍等待稳定 user→client adapter/report contract；
-  PM08 N04-F10 production provider 已通过 Issue #753 / PR #754 完成，PM10 后续消费
-  `(*xray.RuntimeStatusProvider).GetXrayBootID(ctx) (string, error)`，无需自行提供 PID/starttime
-- 当前 TrafficPolicy 合同：`internal/contracts/trafficpolicy` 由 PM10 唯一落盘；`TrafficPolicyDocument` 的 `node_usage_mode` 在生产文档中必填且只能是 `max_in_out`、`sum_in_out`、`outbound_only`。N08-F04 decode/validate 后调用 N03-F23；N05-F01 首先调用 N03-F24；缺失/非法直接失败，无 runtime fallback。
-- Reference：未使用外部 Reference；current product/call catalog 与现有 Node state core 足够
-- 下游交接：N08-F04 将严格 decode/validate 后调用 N03-F23；N05-F01 将在任何 stats/counter 操作前调用 N03-F24。两者都不在本任务实现。
+- 阻塞/依赖：N05-F01 等待四个真实 prerequisite：PM04 C09-F08 stable client/stat identity view；最终 Xray
+  user identity 与 in/out tag map；C23-F09→N08-F04→N03-F23 完整 collection policy apply；N03-F24 full-policy
+  single read 与 N03-F12/N05-F04 独立 `cycle_delta` correction。active catalog 已补 N05-F01→N03-F10 baseline
+  edge。PM08 N04-F10 production provider #753/#754 已完成，PM10 只传 context。
+- 当前 TrafficPolicy 合同：`internal/contracts/trafficpolicy` 继续由 PM10 唯一落盘。下一 correction 必须在
+  required 三值 `node_usage_mode` 外携带 client/inbound/outbound canonical ID↔Xray identity/tag maps；缺失、
+  重复、冲突或非法直接失败，无 runtime fallback。现有 mode-only Go schema 不等于 correction 已完成。
+- `TrafficCollectReport`：精确五字段为 `raw_stats int`、`ignored_stats int`、`counters_updated int`、
+  `committed_node_usage_delta int64`、`boot_changed bool`；完整含义和失败停止点只在上述 canonical Review 展开。
+- Reference：Review 使用官方 `XTLS/Xray-core v26.7.28@5ca6f4b...` 与 focused
+  `MHSanaei/3x-ui@3883882...`；采用官方 stats 命名/reset 事实，拒绝 3x-ui email-as-primary-identity。
+- 下游交接：PM04/C09-F08 → PM10/C23-F09 → PM08/N08-F04 → PM10/N03-F23/N03-F24 → N05-F01；任何
+  fake/no-op/schema-only 交付都不解除 blocker。
 - 历史/current 判断：已收口 Worker 文档仍直接定义 N05-F01 即将消费的 provider 行为，暂不迁移 archive；README 已移除旧“建议起步”和已收口 #759 lifecycle 流水，保留能力与依赖事实。
 - 生命周期：#768 CLOSED；#769 MERGED；merge `19306d965bd0b081d223e5daa7cab4d55a245e5a`；产品 branch、Worker worktree 与 Worker Session 已完整回收。tracking #715 保持 OPEN 以承载 PM10 剩余范围。
-- 当前边界：只实现 shared trafficpolicy contract、Node-local singleton replace/read 与 migration；不启动 N08-F04、Controller policy、identity/report、N05-F01、scheduler、quota enforcement、Controller/UI；不读取或管理 Zcode。
+- 当前边界：Reviewer 只完成 canonical 文档集成；没有产品代码或 Active Worker。下一步由 Supervisor 按依赖
+  派遣 owning PM，先完成 provider corrections；不得直接启动 N05-F01、scheduler、quota enforcement、
+  Controller/UI，也不读取或管理 Zcode。
