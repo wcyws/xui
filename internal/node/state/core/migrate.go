@@ -10,6 +10,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	nodemigrations "github.com/wcyws/xui/migrations/node/core"
+	slotmigrations "github.com/wcyws/xui/migrations/node/slots"
 )
 
 const (
@@ -74,7 +75,9 @@ func (e *MigrationError) Unwrap() error {
 func MigrateStateDB(db *sql.DB) (MigrationReport, error) {
 	var report MigrationReport
 
-	migrations, err := normalizeMigrations(nodemigrations.Definitions())
+	migrations := nodemigrations.Definitions()
+	migrations = append(migrations, slotmigrations.Definitions()...)
+	migrations, err := normalizeMigrations(migrations)
 	if err != nil {
 		return report, err
 	}
