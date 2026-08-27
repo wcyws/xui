@@ -120,9 +120,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 依赖已满足：N07-F01 provider service 已在 main 可用；PM01 N03-F02 production migration runner 已显式组合
   core v1 与 slot v4 Definitions。N02-F03 command request/handler/registry/dispatch seam 已存在。本任务不声称
   accept/serve loop 或 Agent startup composition 已可用。
-- Active Worker：尚未创建；PM 完成 intake、fresh 核验、Issue/branch 与本领域 current 整理后，只创建一个
-  `gpt-5.6-luna` / reasoning `max` 正式 Worker。启动验收后在此记录 exact Session、权限、cwd/worktree 和
-  baseline。当前无 PM08-owned blocker，未发现 duplicate N02-F10 Issue/PR/branch 或 ownership 冲突。
+- Active Worker：唯一正式 Worker Session `01a041ef-fbcd-7c71-aa15-afb022752efd`，`gpt-5.6-luna` /
+  reasoning `max`，root saved project/host、完全访问（danger-full-access / approval never），系统分配 cwd/worktree
+  `/root/.codex/worktrees/6a9b/xui`，baseline `51d027382efab96222618ba32da1c5c052d562be`，当前状态 active。
+  创建已 materialize 且启动提示无 conflict；PM 是唯一管理者。当前无 PM08-owned blocker，未发现 duplicate
+  N02-F10 Issue/PR/branch 或 ownership 冲突。
 - 不在范围：N10-F03、N02-F09/N02-F11、其他 N02/N07 Function、accept/serve loop、Agent startup composition、
   Xray/systemd、新 DTO/schema、DB lifecycle、fallback/retry/防御性扩张和 Zcode。
 
