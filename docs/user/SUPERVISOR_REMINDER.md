@@ -12,12 +12,12 @@
 
 ## 当前消费点
 
-- 正式 Supervisor Session `01a03e3b-d7f1-7b53-9b10-a031dd5aaedc` 已完成 fresh 接管，前任已归档；当前
-  无 Active Reviewer、PM 或 Worker。N03-F06 lifecycle 已完整闭环，具体 GitHub、SHA、Role 与验证证据见
-  `STATUS.md` 后再 fresh 核验。
-- 唯一当前消费 blocker 是 PM01-owned N03-F02 production composition 尚未显式消费 PM08 slot Definitions；
-  composition 合入前不得声称 N07-F01 或 callers 可用。下一步新建 PM01/唯一 Worker 完成该最小闭环，不
-  恢复旧 PM/Worker。
+- 正式 Supervisor Session `01a03e3b-d7f1-7b53-9b10-a031dd5aaedc` 已完成 fresh 接管，前任已归档。N03-F06
+  与后续 N03-F02 slot migration composition correction 均已完整闭环；PM01/Worker 已归档，当前无 Active
+  Reviewer、PM 或 Worker。具体 GitHub、SHA、Role 与验证证据见 `STATUS.md` 后再 fresh 核验。
+- N07-F01 前的 production composition blocker 已真实解除，但 N07-F01/callers 尚未实现，不能声称可用。
+  下一步新建 PM08；PM08 先刷新自己仍写旧 blocker 的领域 current，再创建唯一 N07-F01 Worker，不恢复旧
+  PM08/Worker。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
