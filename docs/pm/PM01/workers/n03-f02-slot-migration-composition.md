@@ -4,6 +4,7 @@
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#794
+- 产品 PR：#795（kickoff 时为 Draft）
 - 唯一产品分支：`pm01/n03-f02-slot-composition`
 - baseline：`768acbe759ebf386060d7f545b3f32044a583f47`
 - PM Session：`01a040ac-445f-7de2-82b6-82e1075eabf0`
