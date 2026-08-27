@@ -10,12 +10,12 @@
 - 正式 Supervisor Session `01a041e7-c3f0-76e2-88d2-e5f8a154ac83` 位于 root saved project/host，系统分配
   worktree `/root/.codex/worktrees/fcf4/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 已从唯一
   启动链完成 fresh 接管；没有跨 Linux 用户 fallback。
-- 前任 Supervisor Session `01a03e3b-d7f1-7b53-9b10-a031dd5aaedc` 已确认 fresh 接管并归档。N02-F10 的
-  正式 PM08 `01a041ec-5c75-73b1-8703-eff676e00a93` 与唯一 Worker
-  `01a041ef-fbcd-7c71-aa15-afb022752efd` 已完成并归档；clean Worker worktree、产品本地/远端 branch 均已
-  回收。当前无 Active Reviewer、PM 或 Worker，不恢复任何旧 Role。
-- 下一条可执行主链是新建正式 PM09/唯一 Worker 实现 N10-F03 `CollectSlotSnapshot()`；它只消费已完成的
-  N07-F01，不与已收口 N02-F10 混为同一任务，也不得顺带实现 N10-F06 或其他 Function。
+- N02-F10 的正式 PM08 `01a041ec-5c75-73b1-8703-eff676e00a93` / Worker
+  `01a041ef-fbcd-7c71-aa15-afb022752efd` 与 N10-F03 的正式 PM09
+  `01a04205-6d6e-7661-95f4-229eb5444e85` / Worker `01a0420a-9c61-7270-8c4c-b045793cfcfa` 均已完成并
+  归档；clean worktree、产品本地/远端 branch 均已回收。当前无 Active Reviewer、PM 或 Worker，不恢复旧 Role。
+- 下一步先创建阶段性 Reviewer，收敛 N05-F01 尚缺的跨 PM04 user/client identity seam 与最小 report DTO；
+  Reviewer 只做跨 PM/架构判断和 canonical 文档集成，不实现 N05-F01 产品代码。
 
 ## 当前 blocker 与下一步
 
@@ -27,11 +27,19 @@
    `e35a5c51deb4b6f16076ac67240ff35afca6a5ec`。`slot.list` 已通过真实 registry/N02-F03
    `HandleCommand` success/error wire 消费 N07-F01；无 workaround、functional debt 或 blocker。完整 Node IPC
    accept/serve loop 与 startup composition 仍未实现，不能声称用户可达 Agent IPC runtime 已闭环。
-2. N10-F03 仍未实现，但其唯一 provider N07-F01 已可用，PM09-owned `internal/node/metrics` 与 PM08 provider
-   路径隔离，当前可作为独立下一 Function；N10-F06 仍是后续 caller，不属于本次范围。
-3. C23-F09 → C09-F08 → C01-F18 的 Controller policy 链仍受 open Zcode Issue #220 / PR #221 影响；Zcode
+2. N10-F03 已通过 Function Issue #806、产品 PR #807 与 PM durable closeout PR #808 完整闭环：accepted
+   head `b962ed7cf8edaa3c7c903d52e0f59703207be3da`，产品 merge
+   `5f9e20300d78d4a73d59dfdf1dd7f0036776f1e7`，current main
+   `7db56b134a013d9a3403cce5dfa05d02711f8467`。`SlotSnapshotCollector` 对 N07-F01 `GetSlots()` 恰一次调用并
+   原样返回既有 SlotPair/error；真实 migration → repo → service → collector 已闭环。N10-F06 与其他 N10
+   collectors 仍未实现，不能声称完整 NodeSnapshot/telemetry caller 可用。
+3. N05-F01 的 N03-F24、N04-F10、N04-F06、N05-F02/F03/F04/F05 直接 provider 已交付，但 PM10 current 仍
+   明确记录跨 PM04 user/client identity adapter 与最小 `TrafficCollectReport` 合同缺口。该缺口会改变统计
+   映射和输出形态，先由阶段性 Reviewer 基于 catalog、现有 PM04/PM10 代码与已登记 Reference 收敛，不能由
+   Supervisor 或 PM10 自行补造；N05-F01 产品实现尚未启动。
+4. C23-F09 → C09-F08 → C01-F18 的 Controller policy 链仍受 open Zcode Issue #220 / PR #221 影响；Zcode
    未经用户当轮明确启用不得读取、恢复或管理。没有用户新裁决前保持 Zcode 未启用。
-4. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
+5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
 ## 与 N05-F01 相关的已完成前置
@@ -53,12 +61,12 @@
 ## Fresh 统计线索
 
 - active catalog：543 Functions / 1602 points / 649 call edges。
-- 保守完成进度：73/543 Functions（13.44%）、200/1602 points（12.48%）。合同纠正、文档与 bounded
+- 保守完成进度：74/543 Functions（13.63%）、203/1602 points（12.67%）。合同纠正、文档与 bounded
   slice 不重复计数。
-- tracking #715 保持 OPEN；N02-F10 收口后 fresh 当前产品 PR 为空；历史遗留 Zcode stacked PR 不属于本轮且
+- tracking #715 与 PM09 tracking #805 保持 OPEN；N10-F03 收口后 fresh 当前产品 PR 为空；历史遗留 Zcode stacked PR 不属于本轮且
   不得管理。
 - 共享 `/work/xui` fresh 只读核验为 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
-  `origin/main@e35a5c51deb4b6f16076ac67240ff35afca6a5ec` 198 commits，且存在前任留下的未提交文档差异；本
+  `origin/main@7db56b134a013d9a3403cce5dfa05d02711f8467` 206 commits，且存在前任留下的未提交文档差异；本
   Supervisor 不得在那里修改、切分支或清理这些差异。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
