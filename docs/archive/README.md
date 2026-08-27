@@ -95,6 +95,13 @@
   关键词 `怎么又停了`、`恢复一下`、`这次完成后交接`、`PM返回了`；核对 Supervisor 接管后持续推进、
   只恢复同一 N08-F03 任务链，以及该 lifecycle 完成后冻结新调度并正式换届的本轮原始要求。
 
+## 2026-08-27 PM09 current/history 整理
+
+- [`2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md`](2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md)：
+  关键词 `PM09`、`C22-F01`、`C28-F01`、`C02-F58`、`#621`、`#625`、`#626`、`#628`、`#630`、`#632`；
+  追溯已交付 Dashboard read-side 与 polling/provider availability 合同、ownership 和当时 baseline 时读取；
+  不作为 N10-F03 current task 或旧 PM09/Worker 恢复入口。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
