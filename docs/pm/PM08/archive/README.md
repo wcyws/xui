@@ -10,8 +10,8 @@ Worker current，避免在 PM README 和 archive 重复全文。
   `fac62c975f0e223abf6999f83568f97121508579`，merge commit
   `7c2c12e2aeda1652e1a206be45c5967003f4d5cb`；version 4 schema/A-B seed/single-active invariant、单次 SQLite
   snapshot、RED→GREEN、PM fixed-head finding/repair、终验和完整 lifecycle 见
-  [`../workers/n03-f06-slot-repo-get-pair.md`](../workers/n03-f06-slot-repo-get-pair.md)。N03-F02 production
-  composition 仍是 N07-F01 前的独立下游 blocker。
+  [`../workers/n03-f06-slot-repo-get-pair.md`](../workers/n03-f06-slot-repo-get-pair.md)。当时记录的 N03-F02
+  production composition blocker 后续已由 #794/#795/#796 解除；该历史结论不得恢复为 current blocker。
 
 ## Bundle Apply foundation
 

@@ -124,8 +124,24 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Active Worker：无。正式 Worker Session `01a03e17-d6ac-7be3-a6f1-29af2a296844` 已归档；clean assigned
   worktree `/root/.codex/worktrees/c125/xui`、本地/远端任务 branch 均已回收。Issue #791 CLOSED，PR #792
   MERGED，tracking #41 保持 OPEN；无 workaround 或本 Function functional technical debt。
-- 唯一下游 blocker：PM01-owned N03-F02 production composition 必须在 N07-F01 前显式消费 slot Definitions；
-  composition 合入前不得声称 N07-F01/callers 可用。Zcode 未启用。
+- 当时唯一的下游 blocker（PM01-owned N03-F02 production composition）已由 #794/#795/#796 解除；该项不再
+  是 current blocker。N03-F06 已完成不等于 N07-F01 或其 callers 已实现。
+
+### Active task — N07-F01 `GetSlots()`
+
+- N03-F02 production composition 已通过 #794/#795/#796 合入；fresh `origin/main@dcd310da161bd78c61ec7aee82f1aa0d291f8b48`
+  的 `internal/node/state/core.MigrateStateDB` 显式组合 node core v1 与 slot v4 Definitions。N07-F01 依赖已解锁，
+  但 `internal/node/slots` 尚不存在，N07-F01 及 N02-F10/N10-F03 callers 均尚未实现。
+- 当前任务只实现 N07-F01 provider service：注入 public `GetPair() (state/slots.SlotPair, error)` seam，调用恰
+  一次并原样返回同一个 pair 或同一个 error；不 seed、repair、fallback、改写、吞错或管理 DB lifecycle，
+  不复制 slot DTO。唯一 active invariant 继续由已交付的 schema/repository 保证。
+- Active Worker：正式 Worker Session `01a040cc-6473-74c0-abf3-03603c91cc8a`，模型/reasoning
+  `gpt-5.6-luna`/`max`，root，filesystem `danger-full-access`、approval `never`，分配 cwd/worktree
+  `/root/.codex/worktrees/4874/xui`；baseline `origin/main@dcd310da161bd78c61ec7aee82f1aa0d291f8b48`，branch
+  `pm08/n07-f01-get-slots`。Function Issue #798、产品 PR #799 与 tracking #41 均已建立；唯一 Worker 路径限于
+  `internal/node/slots/**` 与 `docs/pm/PM08/**`，不实现或宣称 callers 可用。Zcode 未启用。
+- 下一步：PM 完成最终 fixed-head review/merge/closeout/cleanup；Worker 不创建第二分支或 PR，不自动启动下一
+  Function。
 
 ### Current capabilities and recovery
 
@@ -137,5 +153,5 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   current，避免在本 README 重复流水账。
 - N08-F03 provider/consumer：PM07 Bundle v1 JSON wire → PM08 完整 decode → known Kind 固定 staging paths
   → PM08-local `ExtractReport` → future N02-F09 outer cleanup。N02-F09 仍未实现，不属于本次完成范围。
-- 下一步：N03-F06 lifecycle 已闭环，不自动启动下一 Function；等待 Supervisor 后续领域指派。global PM route
-  与 active catalog 无需修改，PM08 archive index 已同步，本 README 是唯一领域 current。
+- N03-F06 lifecycle 已闭环且不再是 Active task；完整交付证据由 PM08 archive index 路由。本 README 是唯一
+  领域 current，global PM route 与 active catalog 无需修改。
