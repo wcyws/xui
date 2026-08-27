@@ -1,6 +1,6 @@
 # Worker Task — N03-F02 production Slot migration composition correction
 
-- 状态：Ready handoff；Spec 返修与 current evidence 已完成，等待 PM01 fresh fixed-head review
+- 状态：PM01 accepted / PR merged / Function Issue closed；Worker lifecycle 待最终 archive/worktree/branch 回收记录
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#794
@@ -118,3 +118,16 @@ Worker 在 Ready handoff 前把本文件从 kickoff 整理为 current evidence�
 
 Worker 在唯一分支/PR 上提交并 push，实现完成后向 PM 返回 exact head，不自行合并/关闭 Issue/PR，不启动下一个
 Function。PM01 负责 fixed-head Standards/Spec review、联系同一 Worker返修、最终合并和全 lifecycle 回收。
+
+## PM acceptance and merge
+
+- 首轮 fixed head `c30ac607856dbaf4b1fcad371df5d699c0bdf55a`：Standards 产品代码 0 hard/0 smells；
+  Spec 发现 legacy core-only production DB replay 未被真实证明，另有任务文件自引用 PR head 漂移。
+- 同一 Worker/Session/branch/PR 返修：commit `35446c3a1ffb8c1a0f7a61ca590c5754f91c7490` 增加 legacy
+  v1 → slot v4 upgrade/replay public-seam proof；任务文件移除不可能稳定的自引用 head。
+- accepted/final head：`3d3f486b2c0ec140205a4337f7e94a1da1aa58fa`；Standards 0 hard/0 smells，
+  Spec 0 findings。
+- PM fresh：focused core/slot migration/repository tests、对应 race、affected vet、gofmt、diff-check、strict path
+  audit 全部 PASS；未运行无关全仓矩阵，未触发 N02-F01 root-only baseline。
+- PR #795 已以 merge commit `fff482d9266e1b9135f38a83b372804ce68e6435` 合入 `main`；Issue #794
+  自动关闭；产品远端 branch 已删除。完整 lifecycle/回收状态见 PM01 archive index。

@@ -91,33 +91,31 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## 当前恢复（N03-F02 production migration composition correction）
+## 当前状态
 
-- 当前唯一任务：修正既有 `N03-F02 MigrateStateDB(db)` 的 production composition。`internal/node/state/core.MigrateStateDB(db)`
-  继续作为唯一 Node migration runner，但必须在同一次显式 definitions 列表中组合 PM01-owned
-  `migrations/node/core.Definitions()` 与已合入的 PM08 provider `migrations/node/slots.Definitions()`，使 fresh/replayed
-  production migration 创建并 seed `core_slots`，解除 N07-F01 前的 composition blocker。
-- Fresh baseline：本 PM Session `01a040ac-445f-7de2-82b6-82e1075eabf0`；系统分配 cwd/worktree
-  `/root/.codex/worktrees/cfe3/xui`；root 当前用户自己的 `HOME=/root`、Codex HOME 与认证；`HEAD == origin/main ==
-  768acbe759ebf386060d7f545b3f32044a583f47`。PM08 slot contract PR #790 与实现 PR #792 已 MERGED；生产
-  `migrate.go` fresh 核验仍只调用 core Definitions。Zcode 未启用。
-- Lifecycle：tracking #21 与 correction Function Issue #794 OPEN；唯一产品 branch
-  `pm01/n03-f02-slot-composition` 与 Draft PR #795 已从 baseline 创建。唯一正式 Worker Session
-  `01a040b0-621b-7da1-8ef6-9b20aba3bbfe`（`gpt-5.6-luna / max`，root 自有环境，完全访问，sandbox unrestricted，
-  approval never）已在系统分配 worktree `/root/.codex/worktrees/706d/xui` materialize；首次 startup acceptance 因 PM
-  worktree 占用产品分支而为 RED/detached HEAD，Worker 按合同未改文件。PM 已释放该分支，正由同一 Session 在原
-  worktree 重新附着并复验，期间不创建第二个 Worker。任务合同见
-  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)。GREEN 后下一步依次为：
-  同一分支实现 → fixed-head Standards/Spec review/必要返修 → PM
-  fresh focused 验证 → 合并、Issue/PR/Worker/branch/worktree/Session 与 PM 文档收口。不得启动下一 Function。
-- 冻结边界：产品/测试只改 `internal/node/state/core/**`；只读消费 `migrations/node/slots/**`，不得复制或修改 slot
-  schema。保留 migration 排序、definition 校验、逐 migration transaction、metadata record、幂等、冲突和错误语义；
-  不新增 Function、registry/init/fallback/抽象层，不在 repository 隐式 migrate/seed，不实现 N07-F01/callers。
-- 最小验收：通过真实 public production seam 证明 fresh DB 与 replay 均应用 core+slot definitions；report/current
-  version/metadata 自洽；seed A/B 可由 PM08 public `SlotRepo.GetPair` 读取；既有 core migration 行为不回归。只做
-  focused test/race/vet/gofmt/diff-check；全仓 root-only N02-F01 IPC permission probe 仅 fresh 复现并记录 baseline。
-- 文档路由：本节是唯一 live recovery；本任务 contract/evidence 写入新的 `workers/` 任务文件。下方内容是已收口
-  lifecycle/capability 索引，只在追溯精确 Function、Issue/PR 或历史裁决时读取，不得据此恢复 Active Worker 或阻塞。
+- N03-F02 production Slot migration composition correction 已完成。产品 PR #795 的 accepted/final head
+  `3d3f486b2c0ec140205a4337f7e94a1da1aa58fa` 经 PM01 Standards 0 hard/0 smells、Spec 0 findings 终验，并以
+  merge commit `fff482d9266e1b9135f38a83b372804ce68e6435` 合入 `main`；correction Function Issue #794 已 CLOSED，
+  tracking #21 保持 OPEN。本修正不新增 Function 或 points。
+- Accepted capability：`internal/node/state/core.MigrateStateDB(db)` 仍是唯一 Node migration runner，并显式组合
+  `migrations/node/core.Definitions()` v1 与 PM08 `migrations/node/slots.Definitions()` v4。fresh DB 应用 v1+v4；
+  legacy core-only DB 只补 v4；replay 为 metadata-stable no-op；report/current version/metadata 自洽，既有
+  `node_meta` 保持，PM08 public `SlotRepo.GetPair()` 可读取 seeded A/B empty slots。排序、校验、逐 migration
+  transaction、metadata record、幂等、冲突和错误语义未改变；无 schema copy、隐式 repository migrate/seed、
+  registry/init/fallback 或新增抽象。
+- PM fresh evidence：focused core/slot migration/repository tests、对应 race、affected vet、gofmt、diff-check 与
+  strict path audit 全部 PASS。未运行无关全仓测试，因此未触发 N02-F01 root-only IPC permission-probe baseline；
+  未为本任务扩张修复。
+- Lifecycle：唯一 Worker Session `01a040b0-621b-7da1-8ef6-9b20aba3bbfe`（`gpt-5.6-luna / max`，root 自有
+  完全访问环境，worktree `/root/.codex/worktrees/706d/xui`）完成同一分支返修；Active Worker 为 none，产品远端
+  branch 已随 merge 删除。Worker Session、worktree 与 local branch 的最终回收状态在本 lifecycle closeout 完成后
+  记录于 [PM01 archive index](archive/README.md)。
+- 下游：N07-F01 前的 production composition blocker 已真实解除；N07-F01/callers 仍未在本任务实现，由 PM08
+  按其 lifecycle 后续启动。PM01 不自动启动下一 Function。
+- 本任务详细合同与证据见
+  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)；完整 lifecycle
+  摘要见 [`archive/n03-f02-slot-migration-composition.md`](archive/n03-f02-slot-migration-composition.md)。下方旧内容
+  只作为已收口能力/历史索引按需读取，不得据此恢复 Active Worker。
 
 ## 已收口历史与能力索引（按需读取）
 
