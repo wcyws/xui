@@ -12,14 +12,13 @@
 
 ## 当前消费点
 
-- 正式 Supervisor Session `01a03e3b-d7f1-7b53-9b10-a031dd5aaedc` 已完成 fresh 接管，前任已归档。N03-F06、
-  N03-F02 slot migration composition correction 与 N07-F01 均已完整闭环；对应 PM/Worker 已归档，当前无
-  Active Reviewer、PM 或 Worker。具体 GitHub、SHA、Role 与验证证据见 `STATUS.md` 后再 fresh 核验。
-- 本 Supervisor 会话已发生上下文压缩，正式换届条件已经满足；当前冻结所有新调度。没有在途 PM/Worker，
-  也没有创建 N02-F10 PM。新 Supervisor 必须先按唯一启动链和 fresh 事实确认接管，旧 Supervisor 才归档。
-- N07-F01 provider service 已可用，但 N02-F10/N10-F03 callers 尚未实现。下一步新建 PM08/唯一 N02-F10
-  Worker，把 slot list 接到已有 N02-F03 command caller；该动作只允许在新 Supervisor 确认接管后启动。
-  不恢复旧 PM08/Worker，不顺带实现 N10-F03。
+- 正式 Supervisor Session `01a041e7-c3f0-76e2-88d2-e5f8a154ac83` 已完成 fresh 接管；前任 Supervisor
+  `01a03e3b-d7f1-7b53-9b10-a031dd5aaedc` 已归档。当前无 Active Reviewer、PM 或 Worker。
+- N03-F06、N03-F02 production migration composition、N07-F01 与 N02-F10 已顺序闭环。N02-F10 已把
+  `slot.list` handler 接入既有 N02-F03 registry/`HandleCommand` wire；完整 Issue/PR/SHA、Role 与验证证据见
+  `STATUS.md` 后再 fresh 核验。该能力不代表 Node IPC accept/serve loop 或 startup composition 已完成。
+- 下一条可执行依赖是新建正式 PM09/唯一 N10-F03 Worker，独立实现 `CollectSlotSnapshot()`，只消费已有
+  N07-F01 provider；不得恢复旧 PM09/Worker，不得顺带实现 N10-F06 或其他 telemetry Function。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
