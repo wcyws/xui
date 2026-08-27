@@ -101,8 +101,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `/root/.codex/worktrees/cfe3/xui`；root 当前用户自己的 `HOME=/root`、Codex HOME 与认证；`HEAD == origin/main ==
   768acbe759ebf386060d7f545b3f32044a583f47`。PM08 slot contract PR #790 与实现 PR #792 已 MERGED；生产
   `migrate.go` fresh 核验仍只调用 core Definitions。Zcode 未启用。
-- Lifecycle：tracking #21 OPEN；correction Function Issue、唯一产品 branch/PR 与唯一正式 Worker 尚未创建；Active
-  Worker 为 none。下一步依次为：建立 correction Issue 与任务文件 → 创建并启动验收唯一
+- Lifecycle：tracking #21 与 correction Function Issue #794 OPEN；唯一产品 branch
+  `pm01/n03-f02-slot-composition` 已从 baseline 创建；PR 与唯一正式 Worker 尚未创建；Active Worker 为 none。任务合同见
+  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)。下一步依次为：创建并启动验收唯一
   `gpt-5.6-luna / max`、完全访问、独立 worktree Worker → 同一分支 fixed-head Standards/Spec review/必要返修 → PM
   fresh focused 验证 → 合并、Issue/PR/Worker/branch/worktree/Session 与 PM 文档收口。不得启动下一 Function。
 - 冻结边界：产品/测试只改 `internal/node/state/core/**`；只读消费 `migrations/node/slots/**`，不得复制或修改 slot
