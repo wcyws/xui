@@ -1,10 +1,22 @@
 # N07-F01 — `GetSlots()`
 
-- 状态：PM 启动准备；正式 Worker 尚未创建。
+- 状态：实现与最小验证完成；产品 PR 待建立，随后交 PM 做 fixed-head Standards/Spec review。
 - Function IDs：N07-F01。
 - PM tracking：#41；Function Issue：#798；product PR：待建立。
 - 唯一产品分支：`pm08/n07-f01-get-slots`。
 - 基线：`main@dcd310da161bd78c61ec7aee82f1aa0d291f8b48`。
+
+## Fresh startup verification
+
+- Session/Thread：`01a040cc-6473-74c0-abf3-03603c91cc8a`；Role：PM08 唯一正式 Worker；模型：`gpt-5.6-luna`；reasoning：`max`。
+- Linux 用户/HOME：`root` / `/root`；Codex HOME：`/root/.codex`；filesystem：`danger-full-access`；approval：`never`。
+- 系统分配 cwd/worktree：`/root/.codex/worktrees/4874/xui`；未访问或写入共享 `/work/xui` 及其他 Role worktree。
+- 分支：`pm08/n07-f01-get-slots`，upstream：`origin/pm08/n07-f01-get-slots`；HEAD 起始提交：
+  `43ce8b3c9f16db72bf6393f127f59f41700cdf45`。
+- fresh `origin/main`：`dcd310da161bd78c61ec7aee82f1aa0d291f8b48`；该 baseline 是当前 HEAD 的祖先。
+- Function Issue：[#798](https://github.com/wcyws/xui/issues/798) OPEN；PM tracking：[#41](https://github.com/wcyws/xui/issues/41) OPEN；该分支当前无 PR。
+- 初始 detached HEAD 是 Codex 创建机制的正常结果；经 PM 明确授权后已在本 worktree 绑定既有唯一产品分支，未创建或改名分支。
+- Fresh 代码确认 `internal/node/slots` 尚不存在；`internal/node/state/slots` 已提供 `SlotPair`、`NewSlotRepo` 和 public `GetPair()` seam，N03-F02 composition 已提供 `OpenStateDB`/`MigrateStateDB` 的真实集成入口。
 
 ## 目标与合同
 
@@ -38,3 +50,33 @@ Worker 在本文件保存 Session、分支/Issue/PR、实现、验证和 Ready h
 历史需要迁移时才更新 PM08 archive index。PM 负责 tracking、fixed-head Standards/Spec review、同一 Worker/
 分支返修、合并、Function closeout，以及 Session/branch/worktree 回收。N07-F01 合入后只能声称 provider
 service 可用；N02-F10/N10-F03 callers 仍由各自 Function lifecycle 实现。不自动启动下一 Function。
+
+## Implementation and RED/GREEN evidence
+
+- RED（baseline）：fresh `origin/main@dcd310da161bd78c61ec7aee82f1aa0d291f8b48` 的
+  `internal/node/slots` 不存在；catalog 仅登记 N07-F01，provider service 尚未落盘。
+- GREEN：在 `internal/node/slots/service.go` 新增 `PairProvider`、`SlotService`、`NewSlotService` 和
+  public `GetSlots()`；实现只有一次 `pairProvider.GetPair()` 调用，原样返回 pair/error，不接触 DB lifecycle、
+  seed、repair、fallback、DTO 或 invariant。
+- 测试实际路径：`internal/node/slots/service_test.go`。public seam 测试覆盖完整 A/B/Active 精确值、provider
+  error identity 和一次调用；production composition 测试覆盖
+  `OpenStateDB -> MigrateStateDB -> NewSlotRepo -> GetSlots` 的 fresh empty A/B pair，并确认
+  `core_slots`/`schema_migrations` 行数不变。
+- 允许路径审计：实现/测试仅在 `internal/node/slots/**`；文档仅在本任务文件；未修改 state repository、migrations、
+  callers、其他 Function、active catalog、global current/routes、go.mod/go.sum 或 Zcode。
+- workaround/技术债：无；N02-F10/N10-F03 callers 仍未实现且未声称可用。
+
+## Verification
+
+- `go test ./internal/node/slots -count=100` — PASS。
+- `go test -race ./internal/node/slots -count=20` — PASS。
+- `go vet ./internal/node/slots` — PASS。
+- `gofmt -w internal/node/slots/service.go internal/node/slots/service_test.go` — PASS；随后 `gofmt -d` 无差异。
+- `git diff --check` — PASS。
+
+## Ready handoff
+
+- 当前 branch：`pm08/n07-f01-get-slots`，upstream：`origin/pm08/n07-f01-get-slots`；Function Issue #798、tracking #41
+  均 OPEN；PR 尚待创建。
+- fixed-head review 前交付范围仅为 N07-F01 provider service；待 PM 在同一 branch/PR 上完成 Standards/Spec review、
+  必要返修和合并。本 Worker 不合并 PR、关闭 Issue、回收 branch/worktree 或启动下一 Function。
