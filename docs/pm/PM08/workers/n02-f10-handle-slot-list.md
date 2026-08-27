@@ -1,6 +1,6 @@
 # N02-F10 — `HandleSlotList(req)`
 
-- 状态：唯一正式 Worker 已启动并通过 PM 验收；实现、focused 验证、产品 PR 创建和路径审计已完成，Ready handoff 等待 PM fixed-head review。
+- 状态：唯一正式 Worker 已启动并通过 PM 启动验收；实现、focused 验证、产品 PR 创建和路径审计已完成，Ready handoff 等待 PM fixed-head review。
 - Function IDs：N02-F10 only。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)；Function Issue：
   [#802](https://github.com/wcyws/xui/issues/802)；产品 PR：[#803](https://github.com/wcyws/xui/pull/803) OPEN。
@@ -15,7 +15,7 @@
 - PM setup/current commit：`aafa2f707eae0d4c9c89f8e03a897cc4c559e776`；PM 启动验收提交：`bbdb2b682692fed4d8070409f116ba774de3726c`；本 detached HEAD 已 fresh fetch 并 fast-forward 包含该提交；未覆盖 PM 文档。
 - 产品实现 commit：`2dffda145ad5541c6d666869ff8048332dffc65e`；实现与后续 task-current/handoff 文档均在同一唯一任务分支；后续修订仍只推送 `HEAD:pm08/n02-f10-handle-slot-list`。
 - 唯一实现分支/远端 upstream：`pm08/n02-f10-handle-slot-list` / `origin/pm08/n02-f10-handle-slot-list`；本地按 Codex 分配保持 detached，不绑定第二本地分支。
-- fresh `origin/main`：`51d027382efab96222618ba32da1c5c052d562be`；Function Issue [#802](https://github.com/wcyws/xui/issues/802) OPEN；PM tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN；尚无 N02-F10 产品 PR 或重复实现分支。
+- fresh `origin/main`：`51d027382efab96222618ba32da1c5c052d562be`；Function Issue [#802](https://github.com/wcyws/xui/issues/802) OPEN；PM tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN；启动核验时尚无 N02-F10 产品 PR 或重复实现分支。
 - active catalog fresh 精确确认 N02-F10 / PM08 / transport / 3 points，直接边为 `N02-F03 -> N02-F10`、`N02-F10 -> N07-F01`；N07-F01 provider、N03-F02 migration composition 和 common command seam 均已存在。
 
 ### Current implementation
