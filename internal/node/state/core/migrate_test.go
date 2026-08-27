@@ -9,29 +9,37 @@ import (
 	"testing"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+	slotmigrations "github.com/wcyws/xui/migrations/node/slots"
 	_ "modernc.org/sqlite"
 )
 
-func TestMigrateStateDB_FreshDatabaseAppliesV1AndCreatesOnlyMetadataTables(t *testing.T) {
+func TestMigrateStateDB_FreshDatabaseAppliesCoreAndSlotDefinitions(t *testing.T) {
 	db := openMigrationTestDB(t)
 
 	report, err := MigrateStateDB(db)
 	if err != nil {
 		t.Fatalf("MigrateStateDB() error = %v", err)
 	}
-	if len(report.Applied) != 1 {
-		t.Fatalf("Applied = %#v, want one migration", report.Applied)
+	if len(report.Applied) != 2 {
+		t.Fatalf("Applied = %#v, want core and slot migrations", report.Applied)
 	}
 	if got := report.Applied[0]; got.Version != 1 || got.Name != "create_node_meta" {
 		t.Fatalf("Applied[0] = %#v, want version 1/create_node_meta", got)
 	}
-	if report.CurrentVersion != 1 {
-		t.Fatalf("CurrentVersion = %d, want 1", report.CurrentVersion)
+	if got := report.Applied[1]; got.Version != slotmigrations.CoreSlotsMigrationVersion || got.Name != slotmigrations.CoreSlotsMigrationName {
+		t.Fatalf("Applied[1] = %#v, want version %d/%s", got, slotmigrations.CoreSlotsMigrationVersion, slotmigrations.CoreSlotsMigrationName)
 	}
-
-	if got := migrationTableNames(t, db); len(got) != 2 || got[0] != "node_meta" || got[1] != "schema_migrations" {
-		t.Fatalf("fresh user tables = %#v, want [node_meta schema_migrations]", got)
+	if report.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
+		t.Fatalf("CurrentVersion = %d, want %d", report.CurrentVersion, slotmigrations.CoreSlotsMigrationVersion)
 	}
+	if got := migrationRecords(t, db); len(got) != 2 || got[0] != report.Applied[0] || got[1] != report.Applied[1] {
+		t.Fatalf("migration metadata = %#v, want report %#v", got, report.Applied)
+	}
+	if got := migrationTableNames(t, db); len(got) != 3 || got[0] != "core_slots" || got[1] != "node_meta" || got[2] != "schema_migrations" {
+		t.Fatalf("fresh user tables = %#v, want [core_slots node_meta schema_migrations]", got)
+	}
+	assertSeededSlotPair(t, db)
 }
 
 func TestMigrateStateDB_SecondRunIsNoOp(t *testing.T) {
@@ -48,9 +56,10 @@ func TestMigrateStateDB_SecondRunIsNoOp(t *testing.T) {
 	if len(report.Applied) != 0 {
 		t.Fatalf("second Applied = %#v, want empty", report.Applied)
 	}
-	if report.CurrentVersion != 1 {
-		t.Fatalf("second CurrentVersion = %d, want 1", report.CurrentVersion)
+	if report.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
+		t.Fatalf("second CurrentVersion = %d, want %d", report.CurrentVersion, slotmigrations.CoreSlotsMigrationVersion)
 	}
+	assertSeededSlotPair(t, db)
 }
 
 func TestMigrateStateDB_ReopenPreservesVersionAndNodeMetaData(t *testing.T) {
@@ -71,8 +80,8 @@ func TestMigrateStateDB_ReopenPreservesVersionAndNodeMetaData(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reopened MigrateStateDB() error = %v", err)
 	}
-	if len(report.Applied) != 0 || report.CurrentVersion != 1 {
-		t.Fatalf("reopened report = %#v, want no-op/current 1", report)
+	if len(report.Applied) != 0 || report.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
+		t.Fatalf("reopened report = %#v, want no-op/current %d", report, slotmigrations.CoreSlotsMigrationVersion)
 	}
 
 	var value string
@@ -82,9 +91,10 @@ func TestMigrateStateDB_ReopenPreservesVersionAndNodeMetaData(t *testing.T) {
 	if value != "kept" {
 		t.Fatalf("manual node_meta value = %q, want kept", value)
 	}
-	if got := migrationTableNames(t, reopened); len(got) != 2 || got[0] != "node_meta" || got[1] != "schema_migrations" {
-		t.Fatalf("reopened user tables = %#v, want [node_meta schema_migrations]", got)
+	if got := migrationTableNames(t, reopened); len(got) != 3 || got[0] != "core_slots" || got[1] != "node_meta" || got[2] != "schema_migrations" {
+		t.Fatalf("reopened user tables = %#v, want [core_slots node_meta schema_migrations]", got)
 	}
+	assertSeededSlotPair(t, reopened)
 }
 
 func TestMigrateStateDB_RejectsRecordedVersionWithDifferentName(t *testing.T) {
@@ -159,9 +169,10 @@ func TestMigrateStateDB_RollsBackSchemaAndMetadataOnFailureAndCanRetry(t *testin
 	if err != nil {
 		t.Fatalf("retry MigrateStateDB() error = %v", err)
 	}
-	if len(retry.Applied) != 1 || retry.Applied[0].Version != 1 || retry.Applied[0].Name != "create_node_meta" || retry.CurrentVersion != 1 {
-		t.Fatalf("retry report = %#v, want v1/create_node_meta/current 1", retry)
+	if len(retry.Applied) != 2 || retry.Applied[0].Version != 1 || retry.Applied[0].Name != "create_node_meta" || retry.Applied[1].Version != slotmigrations.CoreSlotsMigrationVersion || retry.Applied[1].Name != slotmigrations.CoreSlotsMigrationName || retry.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
+		t.Fatalf("retry report = %#v, want v1/create_node_meta + v%d/%s/current %d", retry, slotmigrations.CoreSlotsMigrationVersion, slotmigrations.CoreSlotsMigrationName, slotmigrations.CoreSlotsMigrationVersion)
 	}
+	assertSeededSlotPair(t, db)
 }
 
 func TestMigrateStateDB_RejectsNilAndClosedDatabaseWithNodeCause(t *testing.T) {
@@ -222,6 +233,44 @@ func migrationTableNames(t *testing.T, db *sql.DB) []string {
 		t.Fatalf("read migration tables: %v", err)
 	}
 	return names
+}
+
+func migrationRecords(t *testing.T, db *sql.DB) []AppliedMigration {
+	t.Helper()
+	rows, err := db.Query(`SELECT version, name FROM schema_migrations ORDER BY version`)
+	if err != nil {
+		t.Fatalf("read migration metadata: %v", err)
+	}
+	defer rows.Close()
+
+	var records []AppliedMigration
+	for rows.Next() {
+		var record AppliedMigration
+		if err := rows.Scan(&record.Version, &record.Name); err != nil {
+			t.Fatalf("scan migration metadata: %v", err)
+		}
+		records = append(records, record)
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatalf("read migration metadata rows: %v", err)
+	}
+	return records
+}
+
+func assertSeededSlotPair(t *testing.T, db *sql.DB) {
+	t.Helper()
+	pair, err := stateslots.NewSlotRepo(db).GetPair()
+	if err != nil {
+		t.Fatalf("SlotRepo.GetPair() error = %v", err)
+	}
+	wantA := stateslots.CoreSlot{Slot: stateslots.SlotA, Core: stateslots.CoreXray, State: stateslots.SlotStateEmpty}
+	wantB := stateslots.CoreSlot{Slot: stateslots.SlotB, Core: stateslots.CoreXray, State: stateslots.SlotStateEmpty}
+	if pair.A != wantA || pair.B != wantB {
+		t.Fatalf("SlotRepo.GetPair() = %#v, want empty A/B seed", pair)
+	}
+	if pair.Active != nil {
+		t.Fatalf("SlotRepo.GetPair().Active = %#v, want nil for empty seed", pair.Active)
+	}
 }
 
 func tableExists(t *testing.T, db *sql.DB, name string) bool {
