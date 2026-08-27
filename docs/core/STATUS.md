@@ -7,35 +7,32 @@
 
 ## 当前工作锁
 
-- 正式 Supervisor Session `01a03979-0942-7da0-ab96-f4d829d41489` 位于 root saved project/host，系统分配
-  worktree `/root/.codex/worktrees/1f21/xui`。本 Session 已从唯一启动链 fresh 接管，并在用户纠正后继续
-  推进 N08-F03；没有跨 Linux 用户 fallback。
-- 正式 PM08 Session `01a039a4-6490-7f30-b28e-e0d7bd573959` 已返回 N08-F03 最终短证据包；唯一 Worker
-  Session `01a039ba-1333-7992-be59-3103b82c1efb` 已归档，Worker worktree、产品与 closeout branches 均已
-  回收。fresh task 列表无 Active Reviewer、PM 或 Worker。
-- 用户要求 N08-F03 完整收口后正式交接；当前冻结全部新调度，只完成全局 current 持久化和同 root 用户/
-  项目环境的 Supervisor 换届。token/usage 不可用时报告 blocker，不得跨用户 fallback。
+- 正式 Supervisor Session `01a03e3b-d7f1-7b53-9b10-a031dd5aaedc` 位于 root saved project/host，系统分配
+  worktree `/root/.codex/worktrees/8267/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 已从唯一
+  启动链完成 fresh 接管；没有跨 Linux 用户 fallback。
+- 前任 Supervisor Session `01a03c21-9f35-7290-b59a-61a4770cd72d` 已确认接管并归档。N03-F06 的正式
+  Reviewer `01a03e0f-5d54-7851-8d68-c8a471874847`、PM08
+  `01a03e0c-abda-7a62-a299-b3e1471b356f` 与唯一 Worker
+  `01a03e17-d6ac-7be3-a6f1-29af2a296844` 均已归档；fresh task 列表无 Active Reviewer、PM 或 Worker。
+- 当前不恢复任何旧 Role。下一条明确主链是由新 PM01/Worker 完成 N03-F02 production composition 对 slot
+  Definitions 的显式消费；在该 composition 合入前，N07-F01 及 callers 继续 blocked。
 
 ## 当前 blocker 与下一步
 
-1. N08-F03 已通过 Function Issue #786、产品 PR #787 与 PM closeout PR #788 合入
-   `main@7a391ca5d1487fb354e0e6400af6fd23d7fdad93`；accepted product head 为
-   `8016156d9fc3bcde67236fd81a398a5085b09a24`。PM07 Bundle JSON 经完整 decode 后按 known Kind 写入本次独占
-   staging，并返回 PM08-local `ExtractReport`；失败清理整树，成功 ownership 交给 future N02-F09 外围
-   cleanup。无遗留 blocker、workaround 或 functional technical debt，N02-F09 尚未实现。
-2. N08-F04 已通过 Issue #778、产品 PR #779 与 PM closeout PR #780 闭环；PM08 strict decode/validate
-   PM10 typed contract 后只调用 N03-F23，三值、失败停止、store 单次调用及 usage/counter 不变已闭环。
-3. fresh call edges 显示 PM10 C23-F09 直接依赖 PM04 C09-F08，C09-F08 又依赖尚未进入 `main` 的 PM04
-   C01-F18。C01-F18 已有 open Zcode Issue #220 / PR #221；Zcode 未经用户当轮明确启用不得读取、恢复、
-   管理或重复实现，因此这条 Controller policy 链当前冻结。其余顺序为 C01-F18 → C09-F08 →
-   C23-F01/C23-F09 → C19-F01 → N02-F09 → identity/report contract → N05-F01。
+1. N03-F06 已通过 Reviewer canonical PR #790、Function Issue #791 与产品 PR #792 完整闭环，并由 PM08
+   durable closeout 合入 `main@39e88ae8bdb17d1456ef6cfb372dff9fff5c1c7a`。accepted product head 为
+   `fac62c975f0e223abf6999f83568f97121508579`，最终 PR head 为
+   `5b5c5f0f500fa6bc54cc12e60497ddfac039fa9e`，产品 merge 为
+   `7c2c12e2aeda1652e1a206be45c5967003f4d5cb`。A/B schema、single-active invariant 与单次 SQLite snapshot
+   `SlotRepo.GetPair()` 已进入 main；无 workaround 或本 Function functional technical debt。
+2. 唯一当前消费 blocker：PM01-owned N03-F02 `MigrateStateDB` production composition 仍只消费 node core
+   `Definitions()`，尚未显式组合 PM08 `migrations/node/slots.Definitions()`。因此 active edge
+   `N07-F01 -> N03-F06` 虽已登记，N07-F01 及 N02-F10/N10-F03 callers 仍不可宣称可用。下一步新建正式
+   PM01 Session，由 PM01 创建唯一 N03-F02 Worker，完成最小 composition 闭环；不得恢复旧 PM/Worker。
+3. C23-F09 → C09-F08 → C01-F18 的 Controller policy 链仍受 open Zcode Issue #220 / PR #221 影响；Zcode
+   未经用户当轮明确启用不得读取、恢复或管理。没有用户新裁决前保持 Zcode 未启用。
 4. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
-
-下一步只做正式 Supervisor 交接，并严格保持当前 root 用户/saved project/host；若该用户无可用 token，报告
-handoff blocker，不得切换其他用户。继任者从唯一启动链与本 current fresh 接管，先核验 Session、main、
-GitHub、Active Role、token、open Zcode metadata、N08-F03 merged code 与 N02-F09/C23 依赖；没有用户新裁决前
-保持 Zcode 未启用。handoff prompt 只作路由索引，不覆盖本文件或 fresh 事实。
 
 ## 与 N05-F01 相关的已完成前置
 
@@ -56,11 +53,12 @@ GitHub、Active Role、token、open Zcode metadata、N08-F03 merged code 与 N02
 ## Fresh 统计线索
 
 - active catalog：543 Functions / 1602 points / 649 call edges。
-- 保守完成进度：70/543 Functions（12.89%）、192/1602 points（11.99%）。合同纠正、文档与 bounded
+- 保守完成进度：71/543 Functions（13.08%）、194/1602 points（12.11%）。合同纠正、文档与 bounded
   slice 不重复计数。
 - tracking #715 保持 OPEN；接管时 fresh 非 Zcode、非 Dependabot open 产品 PR 为空。
-- 共享 `/work/xui` fresh 只读核验为 clean `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
-  `origin/main@7a391ca5d1487fb354e0e6400af6fd23d7fdad93` 149 commits；不得在该共享 worktree 修改或切分支。
+- 共享 `/work/xui` fresh 只读核验为 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
+  `origin/main@39e88ae8bdb17d1456ef6cfb372dff9fff5c1c7a` 162 commits，且存在前任留下的未提交文档差异；本
+  Supervisor 不得在那里修改、切分支或清理这些差异。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
 ## 已完成阶段基线
