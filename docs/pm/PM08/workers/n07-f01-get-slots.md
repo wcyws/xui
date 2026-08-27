@@ -2,7 +2,7 @@
 
 - 状态：实现与最小验证完成；产品 PR #799 已建立，Ready handoff 等待 PM fixed-head Standards/Spec review。
 - Function IDs：N07-F01。
-- PM tracking：#41；Function Issue：#798；product PR：待建立。
+- PM tracking：#41；Function Issue：#798；product PR：#799。
 - 唯一产品分支：`pm08/n07-f01-get-slots`。
 - 基线：`main@dcd310da161bd78c61ec7aee82f1aa0d291f8b48`。
 
@@ -77,9 +77,9 @@ service 可用；N02-F10/N10-F03 callers 仍由各自 Function lifecycle 实现�
 ## Ready handoff
 
 - 当前 branch：`pm08/n07-f01-get-slots`，upstream：`origin/pm08/n07-f01-get-slots`；Function Issue #798、tracking #41
-  均 OPEN；产品 PR：[#799](https://github.com/wcyws/xui/pull/799) OPEN，base `main`，head
-  `255e14bfa3d3c3d5093cdf3c693489fdda257467`。
-- Ready handoff anchor：实现/测试提交 `255e14bfa3d3c3d5093cdf3c693489fdda257467`；后续任务文档收口提交仍在同一
-  branch/PR，不改变产品实现范围。
+  均 OPEN；产品 PR：[#799](https://github.com/wcyws/xui/pull/799) OPEN，base `main`。
+- Accepted product implementation head：`255e14bfa3d3c3d5093cdf3c693489fdda257467`。
+- 首轮 Ready documentation head / review anchor：`bf0047628ed510f67399c629f6af45e4c5a5cc22`；该提交不是最终
+  repair head。最终 repair head 由 PM 在本轮 push 后 fresh 记录。
 - fixed-head review 前交付范围仅为 N07-F01 provider service；待 PM 在同一 branch/PR 上完成 Standards/Spec review、
   必要返修和合并。本 Worker 不合并 PR、关闭 Issue、回收 branch/worktree 或启动下一 Function。
