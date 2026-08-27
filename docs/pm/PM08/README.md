@@ -125,6 +125,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `/root/.codex/worktrees/6a9b/xui`，baseline `51d027382efab96222618ba32da1c5c052d562be`，当前状态 active。
   创建已 materialize 且启动提示无 conflict；PM 是唯一管理者。当前无 PM08-owned blocker，未发现 duplicate
   N02-F10 Issue/PR/branch 或 ownership 冲突。
+- 产品 PR [#803](https://github.com/wcyws/xui/pull/803) 已 Ready；accepted product implementation head
+  `2dffda145ad5541c6d666869ff8048332dffc65e`。PM 对 fixed head
+  `a72961afe5f1ac97ccebeef5c33472999f03a0d7` 的 Standards/Spec 与数据流审查通过，独立 focused ×100、
+  race ×20、common registry/HandleCommand ×20、affected vet、gofmt、diff-check 均通过；仅 2 个 task-current
+  时态/术语 finding 已由同一 Worker 修复，repair head
+  `e360a3aa44953082ab2f486b7101dd7ac843ef65` 的 diff 为文档 only，最终 review PASS，等待 PM 合并收口。
 - 不在范围：N10-F03、N02-F09/N02-F11、其他 N02/N07 Function、accept/serve loop、Agent startup composition、
   Xray/systemd、新 DTO/schema、DB lifecycle、fallback/retry/防御性扩张和 Zcode。
 

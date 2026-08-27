@@ -1,6 +1,6 @@
 # N02-F10 — `HandleSlotList(req)`
 
-- 状态：唯一正式 Worker 已启动并通过 PM 启动验收；实现、focused 验证、产品 PR 创建和路径审计已完成，Ready handoff 等待 PM fixed-head review。
+- 状态：PM fixed-head review 与同 Worker 文档返修已通过；等待 PM 合并和 lifecycle 收口。
 - Function IDs：N02-F10 only。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)；Function Issue：
   [#802](https://github.com/wcyws/xui/issues/802)；产品 PR：[#803](https://github.com/wcyws/xui/pull/803) OPEN。
@@ -39,6 +39,17 @@
 - 可复现闭环：`CommandRegistry.RegisterCommand("slot.list", NewSlotListHandler(service))` → `HandleCommand` → handler 解码 `command.CommandRequest` → N07-F01 `SlotService.GetSlots()` → N03-F06 `GetPair()` → exact `SlotPair` JSON；provider domain error 由 common wire mapping 原样呈现 code/message/context。
 - Worker 的最终产品修改路径仅为 `internal/node/ipc/deployment/**` 与本 Worker task current；分支同时保留 Worker 启动前 PM 提交的 `docs/pm/PM08/README.md` current 更新，未修改 PM01-owned shared seam、provider/state/migration、catalog、全局 route/index 或其他 Function。无需 PM08 archive/index 迁移建议。
 - Ready 后等待 PM 在同一 PR/branch 执行 fixed-head Standards/Spec review、必要返修和验收；本 Worker 不合并 PR、不关闭 Issue、不回收 branch/worktree/Session、不启动下一 Function。
+
+## PM final review
+
+- 首轮 fixed head `a72961afe5f1ac97ccebeef5c33472999f03a0d7`：产品 Standards/Spec、允许路径、调用关系和
+  数据流闭环 PASS。PM 独立通过 deployment focused ×100、race ×20、common registry/HandleCommand focused
+  ×20、affected vet、gofmt 与 diff-check。
+- 首轮仅有 2 个 task-current 时态/术语 finding；同一 Worker/Session/branch/PR 只修改本文件两处文案，repair
+  head `e360a3aa44953082ab2f486b7101dd7ac843ef65`，产品代码与测试未变化。最终 Standards/Spec PASS，无 retained
+  judgement call、workaround、functional technical debt 或 blocker。
+- PM 接下来在同一 PR 完成合并，并同步 Function Issue、tracking、PM current、Worker Session、branch 与
+  worktree 收口；Worker 不启动下一 Function。
 
 ## 目标与数据流
 
