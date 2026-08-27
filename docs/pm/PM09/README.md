@@ -111,31 +111,23 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 - PM tracking：[#805](https://github.com/wcyws/xui/issues/805)，与本 README 互链；旧 Issue #621 是已关闭的
   C22-F01 Function 合同，不是 PM tracking。
-- 当前任务：N10-F03 `CollectSlotSnapshot()`，Function Issue
-  [#806](https://github.com/wcyws/xui/issues/806)，计划唯一分支 `pm09/n10-f03-collect-slot-snapshot`、一个产品 PR。
-- Active Worker：正式 PM09 Worker Session `01a0420a-9c61-7270-8c4c-b045793cfcfa`，Role=Worker，模型
-  `gpt-5.6-luna` / reasoning `max`；当前 Linux 用户 `root`，`HOME=/root`，`CODEX_HOME=/root/.codex`；
-  实际 cwd/worktree `/root/.codex/worktrees/7ad9/xui`；filesystem/sandbox=`danger-full-access` /
-  unrestricted，approval=`never`（完全访问）；starting/product baseline=`origin/main@4db0eeb563706e51a49dbd24c4af0deeae7a9329`，
-  intake/docs commit=`557777c2c1eabc9a2a149721eff33af79fb81b60`。fresh 核验当前 checkout 为 detached `HEAD`
-  （HEAD=`557777c2c1eabc9a2a149721eff33af79fb81b60`），与唯一远端任务 branch
-  `origin/pm09/n10-f03-collect-slot-snapshot` 同 SHA；这是 Codex worktree materialize 的正常形态，不构成
-  branch/ownership blocker。当前状态：Ready handoff（实现与验证完成）；实现提交
-  `446c24e4fdd82c5744d22c11c1635021d5de73d5` 已沿该唯一 branch 使用显式 refspec push，唯一产品 PR
-  [#807](https://github.com/wcyws/xui/pull/807) 待 PM09 fixed-head review。
-- 可执行依赖：N03-F02 production migration 已显式组合 core v1 与 slot v4 Definitions；N03-F06
-  `SlotRepo.GetPair()` 和 N07-F01 `SlotService.GetSlots()` 已在 `main@4db0eeb563706e51a49dbd24c4af0deeae7a9329`
-  可用。N07-F01 注入 `GetPair()` 并原样返回 `SlotPair/error`。
-- N10-F03 边界：只在 `internal/node/metrics/**` 实现最小 typed collector，直接消费 N07-F01 public provider
-  seam，返回既有 `internal/node/state/slots.SlotPair`。直接边为 N10-F03 → N07-F01、N10-F06 → N10-F03。
+- 当前任务：N10-F03 `CollectSlotSnapshot()` 已完成。Function Issue
+  [#806](https://github.com/wcyws/xui/issues/806)，产品 PR [#807](https://github.com/wcyws/xui/pull/807)，accepted
+  head `b962ed7cf8edaa3c7c903d52e0f59703207be3da`，merge
+  `5f9e20300d78d4a73d59dfdf1dd7f0036776f1e7`。
+- Active Worker：无。Last/delivered Worker Session `01a0420a-9c61-7270-8c4c-b045793cfcfa`，
+  `gpt-5.6-luna` / reasoning `max`，worktree `/root/.codex/worktrees/7ad9/xui`，starting head
+  `557777c2c1eabc9a2a149721eff33af79fb81b60`；完整启动与 Ready handoff 证据保存在本任务文件、#805/#806
+  与 PR #807。
+- 已完成能力：`internal/node/metrics.SlotSnapshotCollector` 直接消费 N07-F01 `GetSlots()` public seam，恰一次
+  调用并原样返回既有 `internal/node/state/slots.SlotPair/error`。真实 production state DB core v1 + slot v4
+  migration → N03-F06 `SlotRepo.GetPair()` → N07-F01 `SlotService.GetSlots()` → N10-F03 collector 已闭环。
 - 明确不在范围：N10-F06 与其他 N10 Function、NodeSnapshot DTO/JSON、telemetry IPC、N02-F10、IPC/JSON
   绕回、accept/serve/startup composition、Xray/systemd、schema、fallback/retry、防御性扩张与 Zcode。
-- 最小完成证据：provider 恰一次调用并原样返回 exact pair/error；真实 production state DB migration →
-  SlotRepo → SlotService → collector 组合证明；focused test、gofmt、相关 package vet 与 diff check。
-- 阻塞：无。`internal/node/slots/**`、`internal/node/state/slots/**` 与 migrations 为 PM08/shared 只读依赖；若
-  实现必须修改这些路径或冻结新产品含义，立即停工并沿 Worker → PM09 → Supervisor 上报。
-- 下一步：PM09 对 PR #807 做 fixed-head review 与必要返修/验收，随后合并并完成 Issue/README/
-  tracking/branch/worktree/Worker/PM lifecycle 收口。
+- 验收证据：PM09 在 exact head 独立执行非缓存 focused tests、相关 package vet 与 diff check 全部通过；
+  fixed-head review 无 findings，无 workaround、functional debt 或 blocker。
+- 下一步：只完成 #806、#805、任务 branch/worktree、Worker/PM Session 的生命周期收口并向 Supervisor 返回
+  短证据包；不得借此启动 N10-F06 或其他 Function。
 
 ## 当前能力与历史边界
 

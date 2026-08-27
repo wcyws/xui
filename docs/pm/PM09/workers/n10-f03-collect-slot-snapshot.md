@@ -41,6 +41,15 @@ handler 或 serialization；不得修改 PM08/shared 路径或 migrations。
   Function Issue [#806](https://github.com/wcyws/xui/issues/806) 与 PM tracking [#805](https://github.com/wcyws/xui/issues/805)。
 - workaround / functional debt / blocker：无。
 
+## PM09 验收与合并
+
+- PM09 fixed-head review：accepted head `b962ed7cf8edaa3c7c903d52e0f59703207be3da`，无 findings；允许路径、
+  Function ID、Issue/PR、provider/caller 边界与无范围扩张均核对通过。
+- PM09 独立验证：在 exact head 执行非缓存 focused tests、相同相关包 `go vet` 与
+  `git diff --check origin/main...HEAD` 全部通过。
+- 产品 PR #807 已以 merge commit `5f9e20300d78d4a73d59dfdf1dd7f0036776f1e7` 合入 `main`；N10-F03
+  修改链、调用关系和数据流完成，无 workaround、functional debt 或 blocker。
+
 完成证明：
 
 1. focused unit proof：exact SlotPair 返回、provider 恰一次调用；exact error identity 返回、provider 恰一次调用；
