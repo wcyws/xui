@@ -102,9 +102,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   768acbe759ebf386060d7f545b3f32044a583f47`。PM08 slot contract PR #790 与实现 PR #792 已 MERGED；生产
   `migrate.go` fresh 核验仍只调用 core Definitions。Zcode 未启用。
 - Lifecycle：tracking #21 与 correction Function Issue #794 OPEN；唯一产品 branch
-  `pm01/n03-f02-slot-composition` 与 Draft PR #795 已从 baseline 创建；唯一正式 Worker 尚未创建；Active Worker 为 none。任务合同见
-  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)。下一步依次为：创建并启动验收唯一
-  `gpt-5.6-luna / max`、完全访问、独立 worktree Worker → 同一分支 fixed-head Standards/Spec review/必要返修 → PM
+  `pm01/n03-f02-slot-composition` 与 Draft PR #795 已从 baseline 创建。唯一正式 Worker Session
+  `01a040b0-621b-7da1-8ef6-9b20aba3bbfe`（`gpt-5.6-luna / max`，root 自有环境，完全访问，sandbox unrestricted，
+  approval never）已在系统分配 worktree `/root/.codex/worktrees/706d/xui` materialize；首次 startup acceptance 因 PM
+  worktree 占用产品分支而为 RED/detached HEAD，Worker 按合同未改文件。PM 已释放该分支，正由同一 Session 在原
+  worktree 重新附着并复验，期间不创建第二个 Worker。任务合同见
+  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)。GREEN 后下一步依次为：
+  同一分支实现 → fixed-head Standards/Spec review/必要返修 → PM
   fresh focused 验证 → 合并、Issue/PR/Worker/branch/worktree/Session 与 PM 文档收口。不得启动下一 Function。
 - 冻结边界：产品/测试只改 `internal/node/state/core/**`；只读消费 `migrations/node/slots/**`，不得复制或修改 slot
   schema。保留 migration 排序、definition 校验、逐 migration transaction、metadata record、幂等、冲突和错误语义；

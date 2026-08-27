@@ -1,6 +1,6 @@
 # Worker Task — N03-F02 production Slot migration composition correction
 
-- 状态：kickoff prepared；正式 Worker 尚未创建
+- 状态：唯一正式 Worker 已 materialize；首次 detached-head startup RED 后由 PM 释放分支，等待同一 Session 复验
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#794
@@ -8,6 +8,8 @@
 - 唯一产品分支：`pm01/n03-f02-slot-composition`
 - baseline：`768acbe759ebf386060d7f545b3f32044a583f47`
 - PM Session：`01a040ac-445f-7de2-82b6-82e1075eabf0`
+- Worker Session：`01a040b0-621b-7da1-8ef6-9b20aba3bbfe`（`gpt-5.6-luna / max`）
+- Worker cwd/worktree：`/root/.codex/worktrees/706d/xui`；root 自有环境；完全访问；sandbox unrestricted；approval never
 
 ## 唯一启动链与环境
 
