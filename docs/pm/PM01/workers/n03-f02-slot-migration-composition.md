@@ -1,6 +1,6 @@
 # Worker Task — N03-F02 production Slot migration composition correction
 
-- 状态：Ready handoff；实现与 current evidence 已提交并 push，等待 PM01 fixed-head review
+- 状态：Ready handoff；Spec 返修与 current evidence 已完成，等待 PM01 fresh fixed-head review
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#794
@@ -10,10 +10,12 @@
 - PM Session：`01a040ac-445f-7de2-82b6-82e1075eabf0`
 - Worker Session：`01a040b0-621b-7da1-8ef6-9b20aba3bbfe`（`gpt-5.6-luna / max`）
 - Worker cwd/worktree：`/root/.codex/worktrees/706d/xui`；root 自有环境；完全访问；sandbox unrestricted；approval never
-- implementation commit：`a03e414685292c5ca1eefe8689e23cba326ca7cd`
-  （`fix(node): compose slot migrations in state runner`）
-- current branch/PR head：`pm01/n03-f02-slot-composition` /
-  `5017c8f0104f63dd2ed9b574aa8113c7e7f85d4e`；PR #795 仍为 OPEN Draft
+- implementation commits：`a03e414685292c5ca1eefe8689e23cba326ca7cd`
+  （`fix(node): compose slot migrations in state runner`）与
+  `35446c3a1ffb8c1a0f7a61ca590c5754f91c7490`
+  （`test(node): cover legacy slot migration upgrade`）
+- stable handoff evidence commit：`5017c8f0104f63dd2ed9b574aa8113c7e7f85d4e`；PR #795 仍为 OPEN Draft，
+  exact PR head 由 PM01 按 fresh GitHub metadata 固定，本文件不记录会随后续提交变化的 PR head
 
 ## 唯一启动链与环境
 
@@ -72,9 +74,10 @@ fallback/registry/init/抽象层；Xray/systemd/IPC；全仓安全/审计/覆盖
 ## Current evidence
 
 - 提交链：基线为 `768acbe759ebf386060d7f545b3f32044a583f47`；PM startup recovery 为
-  `6425b7dde8a8b7dd5e6d77e6c4db160478fd9282`；本任务实现与测试为
-  `a03e414685292c5ca1eefe8689e23cba326ca7cd`；current evidence handoff 为
-  `5017c8f0104f63dd2ed9b574aa8113c7e7f85d4e`。
+  `6425b7dde8a8b7dd5e6d77e6c4db160478fd9282`；composition implementation 为
+  `a03e414685292c5ca1eefe8689e23cba326ca7cd`；legacy upgrade/replay focused test 为
+  `35446c3a1ffb8c1a0f7a61ca590c5754f91c7490`；稳定 handoff evidence 为
+  `5017c8f0104f63dd2ed9b574aa8113c7e7f85d4e`。exact PR head 由 PM fresh GitHub 固定。
 - 实际修改路径：`internal/node/state/core/migrate.go`、
   `internal/node/state/core/migrate_test.go`；本任务文件同步整理。未修改 PM08 路径、catalog、global
   current/routes、`go.mod`/`go.sum` 或其他 Function。
@@ -89,19 +92,22 @@ fallback/registry/init/抽象层；Xray/systemd/IPC；全仓安全/审计/覆盖
   Xray empty rows 且 `Active=nil`。
 - replay/persistence evidence：再次执行 report `Applied=[]`、`CurrentVersion=4`，A/B seed 保持；
   reopen 保留既有 `node_meta` 数据；既有 v1 rollback/retry 仍能回滚并重试，retry 一次完成 v1+v4。
+- legacy upgrade evidence：从仅有 core v1 `schema_migrations` + `node_meta`（含既有 `legacy.key`）的真实
+  state 开始，首次仅应用 slot v4，metadata 精确为 v1/v4、`CurrentVersion=4`，legacy value 与 A/B
+  empty seed 保持；第二次 `Applied=[]` 且 metadata、value、seed 不变。
 - 验证结果：
   `go test ./internal/node/state/core ./migrations/node/slots ./internal/node/state/slots` 通过；
   `go test -race ./internal/node/state/core ./migrations/node/slots ./internal/node/state/slots` 通过；
   `go vet ./internal/node/state/core ./migrations/node/slots ./internal/node/state/slots` 通过；
   gofmt、`git diff --check` 和允许路径检查通过。未遇到 N02-F01 permission-probe，因此未扩张复现或修复。
-- 遗留 blocker/技术债：实现无 blocker、无新增技术债；等待 PM01 对固定 head
-  `5017c8f0104f63dd2ed9b574aa8113c7e7f85d4e` 做 Standards/Spec review、
-  更新 PR 状态并合并。N07-F01/callers 仍不在本任务内，须待本 PR 合入后由 PM08 按其既有 lifecycle 继续。
-- PM01 current/archive/index 建议：PM01 在 `docs/pm/PM01/README.md` 与 tracking #21 记录本次
-  `5017c8f0104f63dd2ed9b574aa8113c7e7f85d4e`（实现 commit 为
-  `a03e414685292c5ca1eefe8689e23cba326ca7cd`）、实际两条代码路径、验证和 N07-F01 gate，并收口 Active Worker；本任务仍保留在 current，
+- 遗留 blocker/技术债：实现无 blocker、无新增技术债；等待 PM01 按 fresh GitHub metadata 确认新的 fixed
+  head、完成 Standards/Spec review、更新 PR 状态并合并。N07-F01/callers 仍不在本任务内，须待本 PR 合入
+  后由 PM08 按其既有 lifecycle 继续。
+- PM01 current/archive/index 建议：PM01 在 `docs/pm/PM01/README.md` 与 tracking #21 记录本次两个
+  implementation commits、PM fresh GitHub 查得的 exact PR head、实际两条代码路径、验证和 N07-F01 gate，
+  并收口 Active Worker；本任务仍保留在 current，
   暂无需新增 archive 文件。若 PM 在合并收口后归档本 lifecycle，再按 `docs/archive/README.md` 维护规则
-  为本任务关键词/Issue #794/PR #795/commit `5017c8f0104f63dd2ed9b574aa8113c7e7f85d4e` 建立历史索引；active catalog 不需改动。
+  为本任务关键词/Issue #794/PR #795/两个 implementation commits 建立历史索引；active catalog 不需改动。
 
 ## 文档与 handoff 责任
 
