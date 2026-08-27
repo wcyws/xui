@@ -10,6 +10,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+	nodemigrations "github.com/wcyws/xui/migrations/node/core"
 	slotmigrations "github.com/wcyws/xui/migrations/node/slots"
 	_ "modernc.org/sqlite"
 )
@@ -95,6 +96,81 @@ func TestMigrateStateDB_ReopenPreservesVersionAndNodeMetaData(t *testing.T) {
 		t.Fatalf("reopened user tables = %#v, want [core_slots node_meta schema_migrations]", got)
 	}
 	assertSeededSlotPair(t, reopened)
+}
+
+func TestMigrateStateDB_UpgradesLegacyCoreOnlyDatabaseAndReplaysNoOp(t *testing.T) {
+	db := openMigrationTestDB(t)
+	if _, err := db.Exec(nodemigrations.CreateSchemaMigrationsSQL); err != nil {
+		t.Fatalf("create legacy migration metadata: %v", err)
+	}
+	if _, err := db.Exec(nodemigrations.CreateNodeMetaSQL); err != nil {
+		t.Fatalf("create legacy node metadata: %v", err)
+	}
+	if _, err := db.Exec(`INSERT INTO schema_migrations (version, name) VALUES (?, ?)`, 1, nodemigrations.CreateNodeMetaMigrationName); err != nil {
+		t.Fatalf("record legacy core migration: %v", err)
+	}
+	if _, err := db.Exec(`INSERT INTO node_meta (key, value) VALUES ('legacy.key', 'kept')`); err != nil {
+		t.Fatalf("seed legacy node metadata: %v", err)
+	}
+	if tableExists(t, db, slotmigrations.CoreSlotsTable) {
+		t.Fatal("legacy database unexpectedly contains core_slots")
+	}
+
+	report, err := MigrateStateDB(db)
+	if err != nil {
+		t.Fatalf("legacy upgrade MigrateStateDB() error = %v", err)
+	}
+	if len(report.Applied) != 1 || report.Applied[0].Version != slotmigrations.CoreSlotsMigrationVersion || report.Applied[0].Name != slotmigrations.CoreSlotsMigrationName {
+		t.Fatalf("legacy upgrade report = %#v, want only v%d/%s", report, slotmigrations.CoreSlotsMigrationVersion, slotmigrations.CoreSlotsMigrationName)
+	}
+	if report.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
+		t.Fatalf("legacy upgrade CurrentVersion = %d, want %d", report.CurrentVersion, slotmigrations.CoreSlotsMigrationVersion)
+	}
+	wantMetadata := []AppliedMigration{
+		{Version: 1, Name: nodemigrations.CreateNodeMetaMigrationName},
+		{Version: slotmigrations.CoreSlotsMigrationVersion, Name: slotmigrations.CoreSlotsMigrationName},
+	}
+	gotMetadata := migrationRecords(t, db)
+	if len(gotMetadata) != len(wantMetadata) {
+		t.Fatalf("legacy upgrade migration metadata = %#v, want %#v", gotMetadata, wantMetadata)
+	}
+	for i, got := range gotMetadata {
+		if got != wantMetadata[i] {
+			t.Fatalf("legacy upgrade migration metadata[%d] = %#v, want %#v", i, got, wantMetadata[i])
+		}
+	}
+	var value string
+	if err := db.QueryRow(`SELECT value FROM node_meta WHERE key = 'legacy.key'`).Scan(&value); err != nil {
+		t.Fatalf("read legacy node metadata after upgrade: %v", err)
+	}
+	if value != "kept" {
+		t.Fatalf("legacy node metadata after upgrade = %q, want kept", value)
+	}
+	assertSeededSlotPair(t, db)
+
+	replay, err := MigrateStateDB(db)
+	if err != nil {
+		t.Fatalf("legacy replay MigrateStateDB() error = %v", err)
+	}
+	if len(replay.Applied) != 0 || replay.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
+		t.Fatalf("legacy replay report = %#v, want no-op/current %d", replay, slotmigrations.CoreSlotsMigrationVersion)
+	}
+	gotMetadata = migrationRecords(t, db)
+	if len(gotMetadata) != len(wantMetadata) {
+		t.Fatalf("legacy replay migration metadata = %#v, want %#v", gotMetadata, wantMetadata)
+	}
+	for i, got := range gotMetadata {
+		if got != wantMetadata[i] {
+			t.Fatalf("legacy replay migration metadata[%d] = %#v, want %#v", i, got, wantMetadata[i])
+		}
+	}
+	if err := db.QueryRow(`SELECT value FROM node_meta WHERE key = 'legacy.key'`).Scan(&value); err != nil {
+		t.Fatalf("read legacy node metadata after replay: %v", err)
+	}
+	if value != "kept" {
+		t.Fatalf("legacy node metadata after replay = %q, want kept", value)
+	}
+	assertSeededSlotPair(t, db)
 }
 
 func TestMigrateStateDB_RejectsRecordedVersionWithDifferentName(t *testing.T) {
