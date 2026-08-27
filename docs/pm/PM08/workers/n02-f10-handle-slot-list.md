@@ -1,11 +1,35 @@
 # N02-F10 — `HandleSlotList(req)`
 
-- 状态：PM intake、fresh 核验与任务 current 已完成；等待唯一正式 Worker 启动验收。
+- 状态：唯一正式 Worker 已启动并通过 PM 验收；实现与 focused 验证已完成，待最终审计、创建产品 PR 和 PM fixed-head review。
 - Function IDs：N02-F10 only。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)；Function Issue：
   [#802](https://github.com/wcyws/xui/issues/802)；产品 PR：待首个实现提交后创建。
 - 唯一实现分支：`pm08/n02-f10-handle-slot-list`。
 - baseline：`origin/main@51d027382efab96222618ba32da1c5c052d562be`。
+
+## Fresh Worker startup and implementation status
+
+- Session：`01a041ef-fbcd-7c71-aa15-afb022752efd`；Role：PM08 唯一正式 Worker；模型：`gpt-5.6-luna`；reasoning：`max`。
+- Linux 用户/HOME：`root` / `/root`；Codex HOME：`/root/.codex`；filesystem：`danger-full-access`；approval：`never`。
+- 系统分配 cwd/worktree：`/root/.codex/worktrees/6a9b/xui`；未访问或写入共享 `/work/xui` 及其他 Role worktree。
+- PM 启动验收提交：`bbdb2b682692fed4d8070409f116ba774de3726c`；本 detached HEAD 已 fresh fetch 并 fast-forward 包含该提交；未覆盖 PM 文档。
+- 当前 detached HEAD：`bbdb2b682692fed4d8070409f116ba774de3726c`；后续唯一推送目标为 `HEAD:pm08/n02-f10-handle-slot-list`。
+- fresh `origin/main`：`51d027382efab96222618ba32da1c5c052d562be`；Function Issue [#802](https://github.com/wcyws/xui/issues/802) OPEN；PM tracking [#41](https://github.com/wcyws/xui/issues/41) OPEN；尚无 N02-F10 产品 PR 或重复实现分支。
+- active catalog fresh 精确确认 N02-F10 / PM08 / transport / 3 points，直接边为 `N02-F03 -> N02-F10`、`N02-F10 -> N07-F01`；N07-F01 provider、N03-F02 migration composition 和 common command seam 均已存在。
+
+### Current implementation
+
+- 仅新增 `internal/node/ipc/deployment/slot_list_handler.go` 与对应 focused test；未修改 shared command/common seam、slot/state、migration、catalog 或其他 Function。
+- `NewSlotListHandler` 解码真实 `command.CommandRequest`，合法请求调用 `SlotListProvider.GetSlots()` 恰一次，原样 JSON 序列化既有 `state/slots.SlotPair`，并原样返回 provider error。
+- malformed handler input 返回带 `CMD_SLOT_LIST` 的稳定 domain request error；真实 `CommandRegistry.RegisterCommand` + `HandleCommand` 测试覆盖成功 wire data 和 provider domain error wire mapping。
+- 当前无产品语义、ownership、依赖或路径 blocker；不声称 accept/serve loop 或 Agent startup composition 已可用。
+
+## Verification evidence to date
+
+- `go test ./internal/node/ipc/deployment -count=100`：PASS。
+- `go test -race ./internal/node/ipc/deployment -count=20`：PASS。
+- `go vet ./internal/node/ipc/deployment`、`gofmt -d`（无差异）、`git diff --check`：PASS。
+- common registry/HandleCommand 相关 focused tests `-count=20`：PASS；整包 `go test ./internal/node/ipc/common -count=1` 仅失败于既有 root 环境 permission probe（`TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe`，root 下 chmod 权限探测返回 nil），本任务未修改 common，非 N02-F10 回归。
 
 ## 目标与数据流
 
