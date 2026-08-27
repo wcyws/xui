@@ -91,7 +91,30 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## 当前状态
+## 当前恢复（N03-F02 production migration composition correction）
+
+- 当前唯一任务：修正既有 `N03-F02 MigrateStateDB(db)` 的 production composition。`internal/node/state/core.MigrateStateDB(db)`
+  继续作为唯一 Node migration runner，但必须在同一次显式 definitions 列表中组合 PM01-owned
+  `migrations/node/core.Definitions()` 与已合入的 PM08 provider `migrations/node/slots.Definitions()`，使 fresh/replayed
+  production migration 创建并 seed `core_slots`，解除 N07-F01 前的 composition blocker。
+- Fresh baseline：本 PM Session `01a040ac-445f-7de2-82b6-82e1075eabf0`；系统分配 cwd/worktree
+  `/root/.codex/worktrees/cfe3/xui`；root 当前用户自己的 `HOME=/root`、Codex HOME 与认证；`HEAD == origin/main ==
+  768acbe759ebf386060d7f545b3f32044a583f47`。PM08 slot contract PR #790 与实现 PR #792 已 MERGED；生产
+  `migrate.go` fresh 核验仍只调用 core Definitions。Zcode 未启用。
+- Lifecycle：tracking #21 OPEN；correction Function Issue、唯一产品 branch/PR 与唯一正式 Worker 尚未创建；Active
+  Worker 为 none。下一步依次为：建立 correction Issue 与任务文件 → 创建并启动验收唯一
+  `gpt-5.6-luna / max`、完全访问、独立 worktree Worker → 同一分支 fixed-head Standards/Spec review/必要返修 → PM
+  fresh focused 验证 → 合并、Issue/PR/Worker/branch/worktree/Session 与 PM 文档收口。不得启动下一 Function。
+- 冻结边界：产品/测试只改 `internal/node/state/core/**`；只读消费 `migrations/node/slots/**`，不得复制或修改 slot
+  schema。保留 migration 排序、definition 校验、逐 migration transaction、metadata record、幂等、冲突和错误语义；
+  不新增 Function、registry/init/fallback/抽象层，不在 repository 隐式 migrate/seed，不实现 N07-F01/callers。
+- 最小验收：通过真实 public production seam 证明 fresh DB 与 replay 均应用 core+slot definitions；report/current
+  version/metadata 自洽；seed A/B 可由 PM08 public `SlotRepo.GetPair` 读取；既有 core migration 行为不回归。只做
+  focused test/race/vet/gofmt/diff-check；全仓 root-only N02-F01 IPC permission probe 仅 fresh 复现并记录 baseline。
+- 文档路由：本节是唯一 live recovery；本任务 contract/evidence 写入新的 `workers/` 任务文件。下方内容是已收口
+  lifecycle/capability 索引，只在追溯精确 Function、Issue/PR 或历史裁决时读取，不得据此恢复 Active Worker 或阻塞。
+
+## 已收口历史与能力索引（按需读取）
 
 - 当前任务：N02-F03 `HandleCommand(conn)` 已完成。唯一 Function Issue
   [#707](https://github.com/wcyws/xui/issues/707) 已 CLOSED；产品 PR
