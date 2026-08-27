@@ -1,9 +1,10 @@
 # N02-F10 — `HandleSlotList(req)`
 
-- 状态：PM fixed-head review 与同 Worker 文档返修已通过；等待 PM 合并和 lifecycle 收口。
+- 状态：已交付并完成产品 lifecycle 收口；无 Active Worker。
 - Function IDs：N02-F10 only。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)；Function Issue：
-  [#802](https://github.com/wcyws/xui/issues/802)；产品 PR：[#803](https://github.com/wcyws/xui/pull/803) OPEN。
+  [#802](https://github.com/wcyws/xui/issues/802) CLOSED；产品 PR：[#803](https://github.com/wcyws/xui/pull/803)
+  MERGED。
 - 唯一实现分支：`pm08/n02-f10-handle-slot-list`。
 - baseline：`origin/main@51d027382efab96222618ba32da1c5c052d562be`。
 
@@ -48,8 +49,10 @@
 - 首轮仅有 2 个 task-current 时态/术语 finding；同一 Worker/Session/branch/PR 只修改本文件两处文案，repair
   head `e360a3aa44953082ab2f486b7101dd7ac843ef65`，产品代码与测试未变化。最终 Standards/Spec PASS，无 retained
   judgement call、workaround、functional technical debt 或 blocker。
-- PM 接下来在同一 PR 完成合并，并同步 Function Issue、tracking、PM current、Worker Session、branch 与
-  worktree 收口；Worker 不启动下一 Function。
+- 产品 PR #803 final reviewed head `449e58211f07686673ac28ecb15c6a8f35df0319`，merge commit
+  `efd84e5f5004e667a966bbb2fc4a6d2040a2903b`；Function Issue #802 CLOSED，tracking #41 保持 OPEN。
+  Worker Session 已归档，clean assigned worktree 与远端产品分支已回收；PM closeout 后回收本地产品分支。
+  最终无 workaround、functional technical debt 或 blocker；N10-F03 和其他 Function 未启动。
 
 ## 目标与数据流
 

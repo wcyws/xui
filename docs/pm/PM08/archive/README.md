@@ -21,7 +21,17 @@ Worker current，避免在 PM README 和 archive 重复全文。
   `c8ce9be2bc90fa417d1f38be637a9763ecbb7d95`；public seam 原样转发、真实 production composition、PM fixed-head
   Standards/Spec review、同 Worker 文档返修、验证与 lifecycle 证据见
   [`../workers/n07-f01-get-slots.md`](../workers/n07-f01-get-slots.md)。该完成只表示 provider service 可用；
-  N02-F10/N10-F03 callers 仍未实现。
+  N02-F10 后续已由 #802/#803 接入，N10-F03 仍未实现。
+
+## Deployment IPC
+
+- N02-F10 `HandleSlotList(req)`：Function Issue #802、产品 PR #803，accepted product implementation head
+  `2dffda145ad5541c6d666869ff8048332dffc65e`，final reviewed PR head
+  `449e58211f07686673ac28ecb15c6a8f35df0319`，merge commit
+  `efd84e5f5004e667a966bbb2fc4a6d2040a2903b`；handler decode/N07-F01 call/existing SlotPair serialization、真实
+  N02-F03 registry/HandleCommand success/error wire、PM fixed-head review、同 Worker 文档返修与完整 lifecycle
+  证据见 [`../workers/n02-f10-handle-slot-list.md`](../workers/n02-f10-handle-slot-list.md)。该完成不表示
+  accept/serve loop 或 Agent startup composition 已可用；N10-F03、N02-F09/N02-F11 仍未实现。
 
 ## Bundle Apply foundation
 

@@ -108,29 +108,28 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-### Active task — N02-F10 `HandleSlotList(req)`
+### Latest completed task — N02-F10 `HandleSlotList(req)`
 
-- Function Issue [#802](https://github.com/wcyws/xui/issues/802)；唯一产品分支
-  `pm08/n02-f10-handle-slot-list`；baseline `origin/main@51d027382efab96222618ba32da1c5c052d562be`；
-  Worker task current：[`workers/n02-f10-handle-slot-list.md`](workers/n02-f10-handle-slot-list.md)。产品 PR 在
-  Worker 首个实现提交后创建；tracking [#41](https://github.com/wcyws/xui/issues/41) 保持 OPEN。
+- Function Issue [#802](https://github.com/wcyws/xui/issues/802) CLOSED；产品 PR
+  [#803](https://github.com/wcyws/xui/pull/803) MERGED；accepted product implementation head
+  `2dffda145ad5541c6d666869ff8048332dffc65e`，final reviewed PR head
+  `449e58211f07686673ac28ecb15c6a8f35df0319`，merge commit
+  `efd84e5f5004e667a966bbb2fc4a6d2040a2903b`。tracking [#41](https://github.com/wcyws/xui/issues/41)
+  保持 OPEN；精确 lifecycle 证据见 [`workers/n02-f10-handle-slot-list.md`](workers/n02-f10-handle-slot-list.md)。
 - 目标链路：N02-F03 `CommandRegistry.HandleCommand` → 真实 registry 中的 `slot.list` registration →
   PM08 `HandleSlotList` handler → N07-F01 `SlotService.GetSlots()` → N03-F06 `SlotRepo.GetPair()`；成功把既有
   `SlotPair` 序列化到 wire data，provider error 由既有 N02-F03 wire error mapping 返回。
 - 依赖已满足：N07-F01 provider service 已在 main 可用；PM01 N03-F02 production migration runner 已显式组合
   core v1 与 slot v4 Definitions。N02-F03 command request/handler/registry/dispatch seam 已存在。本任务不声称
   accept/serve loop 或 Agent startup composition 已可用。
-- Active Worker：唯一正式 Worker Session `01a041ef-fbcd-7c71-aa15-afb022752efd`，`gpt-5.6-luna` /
-  reasoning `max`，root saved project/host、完全访问（danger-full-access / approval never），系统分配 cwd/worktree
-  `/root/.codex/worktrees/6a9b/xui`，baseline `51d027382efab96222618ba32da1c5c052d562be`，当前状态 active。
-  创建已 materialize 且启动提示无 conflict；PM 是唯一管理者。当前无 PM08-owned blocker，未发现 duplicate
-  N02-F10 Issue/PR/branch 或 ownership 冲突。
-- 产品 PR [#803](https://github.com/wcyws/xui/pull/803) 已 Ready；accepted product implementation head
-  `2dffda145ad5541c6d666869ff8048332dffc65e`。PM 对 fixed head
+- Active Worker：无。唯一正式 Worker Session `01a041ef-fbcd-7c71-aa15-afb022752efd` 已归档；clean assigned
+  worktree `/root/.codex/worktrees/6a9b/xui` 已回收，远端产品分支已由 GitHub merge cleanup 删除；本地产品分支
+  在 PM closeout 后回收。当前无 PM08-owned blocker、workaround、functional technical debt 或 ownership 冲突。
+- PM 对 fixed head
   `a72961afe5f1ac97ccebeef5c33472999f03a0d7` 的 Standards/Spec 与数据流审查通过，独立 focused ×100、
   race ×20、common registry/HandleCommand ×20、affected vet、gofmt、diff-check 均通过；仅 2 个 task-current
   时态/术语 finding 已由同一 Worker 修复，repair head
-  `e360a3aa44953082ab2f486b7101dd7ac843ef65` 的 diff 为文档 only，最终 review PASS，等待 PM 合并收口。
+  `e360a3aa44953082ab2f486b7101dd7ac843ef65` 的 diff 为文档 only，最终 review PASS。
 - 不在范围：N10-F03、N02-F09/N02-F11、其他 N02/N07 Function、accept/serve loop、Agent startup composition、
   Xray/systemd、新 DTO/schema、DB lifecycle、fallback/retry/防御性扩张和 Zcode。
 
@@ -139,8 +138,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Slot Repository foundation：N03-F06 的 schema provider、A/B 初态/single-active invariant 与 read pair seam 已交付；
   精确合同、TDD、review、验证和 lifecycle 证据从 [`archive/README.md`](archive/README.md) 路由到 Worker current。
 - Slot service：N07-F01 的只读 provider service 已交付并真实组合 N03-F06；精确 review/验证/lifecycle 证据从
-  [`archive/README.md`](archive/README.md) 路由到 Worker current。N02-F10 是当前唯一 caller lifecycle；
-  N10-F03 仍未实现且不在本任务范围。
+  [`archive/README.md`](archive/README.md) 路由到 Worker current。
+- Slot list IPC：N02-F10 已提供 PM08 handler 与 `slot.list` command name，并用真实 N02-F03 registry/dispatch
+  证明 success SlotPair wire data 和 provider error wire mapping；N10-F03 仍未实现。完整 accept/serve loop 与
+  Agent startup composition 仍不存在，不能声称用户可达 Node IPC 已整体可用。
 - Bundle apply foundation：N08-F01 `InspectBundle(path)`、N08-F02 `ValidateBundleTarget(manifest)`、
   N08-F03 `ExtractBundle(path, staging)` 和 N08-F04 `ApplyPolicyDocument(policy)` 已交付。精确 Function/PR、
   RED/GREEN、review、验证和 lifecycle 证据从 [`archive/README.md`](archive/README.md) 路由到对应 Worker
@@ -148,5 +149,5 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - N08-F03 provider/consumer：PM07 Bundle v1 JSON wire → PM08 完整 decode → known Kind 固定 staging paths
   → PM08-local `ExtractReport` → future N02-F09 outer cleanup。N02-F09 仍未实现，不属于本次完成范围。
 - 本 README 是唯一领域 current；[`archive/README.md`](archive/README.md) 只索引已收口能力和历史证据，
-  N02-F10 的 live 状态只保存在本节与 Worker task current。fresh 核验确认 global PM route、active catalog 与
-  PM08 archive 索引没有本任务相关错误，因此不修改这些文件。
+  N02-F10 已同步进入该索引。global PM route 与 active catalog 经 fresh 核验仍正确，无需修改。当前无 Active
+  task/Worker；不自动启动 N10-F03、N02-F09/N02-F11 或其他 Function，等待 Supervisor 后续指派。
