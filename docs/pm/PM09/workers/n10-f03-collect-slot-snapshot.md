@@ -22,6 +22,22 @@ handler 或 serialization；不得修改 PM08/shared 路径或 migrations。
 
 错误行为：provider error identity 原样返回，不 wrap、吞错、fallback、retry 或转换。
 
+## Ready handoff
+
+- 实现：`internal/node/metrics/slot_snapshot.go` 提供 `SlotProvider`、`SlotSnapshotCollector`、
+  `NewSlotSnapshotCollector` 和 `CollectSlotSnapshot()`；collector 只调用 N07-F01 `GetSlots()` 一次，
+  原样返回 `stateslots.SlotPair` 与 error。
+- 组合证据：`TestSlotSnapshotCollectorUsesProductionStateComposition` 真实执行
+  `statecore.OpenStateDB` → `statecore.MigrateStateDB`（core v1 + slot v4）→ `stateslots.SlotRepo` →
+  `nodeslots.SlotService` → collector，并验证生产 seed 的空 A/B `SlotPair`。
+- focused proof：success/error identity 与 provider 恰一次调用分别由
+  `TestSlotSnapshotCollectorReturnsExactPairAndCallsProviderOnce` 和
+  `TestSlotSnapshotCollectorReturnsProviderErrorIdentityAndCallsProviderOnce` 覆盖。
+- 验证：`gofmt` 已执行；`go test ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./migrations/node/core ./migrations/node/slots` 通过；对应包 `go vet` 通过；`git diff --check` 通过。
+- 修改链/调用关系/数据流：N10-F03 → N07-F01 `GetSlots()` → N03-F06 `SlotRepo.GetPair()`；真实
+  migration 先建立 state DB，再由 repo 读取并由 service 转发至 collector，链路闭环且无持久化副作用。
+- workaround / functional debt / blocker：无。
+
 完成证明：
 
 1. focused unit proof：exact SlotPair 返回、provider 恰一次调用；exact error identity 返回、provider 恰一次调用；

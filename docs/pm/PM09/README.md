@@ -113,8 +113,15 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   C22-F01 Function 合同，不是 PM tracking。
 - 当前任务：N10-F03 `CollectSlotSnapshot()`，Function Issue
   [#806](https://github.com/wcyws/xui/issues/806)，计划唯一分支 `pm09/n10-f03-collect-slot-snapshot`、一个产品 PR。
-- Active Worker：尚未创建；完成 intake、文档整理、branch baseline 固化后创建唯一正式 Worker，并记录 exact
-  Session、模型/reasoning、权限、cwd/worktree 与 baseline。
+- Active Worker：正式 PM09 Worker Session `01a0420a-9c61-7270-8c4c-b045793cfcfa`，Role=Worker，模型
+  `gpt-5.6-luna` / reasoning `max`；当前 Linux 用户 `root`，`HOME=/root`，`CODEX_HOME=/root/.codex`；
+  实际 cwd/worktree `/root/.codex/worktrees/7ad9/xui`；filesystem/sandbox=`danger-full-access` /
+  unrestricted，approval=`never`（完全访问）；starting/product baseline=`origin/main@4db0eeb563706e51a49dbd24c4af0deeae7a9329`，
+  intake/docs commit=`557777c2c1eabc9a2a149721eff33af79fb81b60`。fresh 核验当前 checkout 为 detached `HEAD`
+  （HEAD=`557777c2c1eabc9a2a149721eff33af79fb81b60`），与唯一远端任务 branch
+  `origin/pm09/n10-f03-collect-slot-snapshot` 同 SHA；这是 Codex worktree materialize 的正常形态，不构成
+  branch/ownership blocker。当前状态：Ready handoff（实现与验证完成，待 PM09 fixed-head review）；沿该
+  唯一 branch 使用显式 refspec push。
 - 可执行依赖：N03-F02 production migration 已显式组合 core v1 与 slot v4 Definitions；N03-F06
   `SlotRepo.GetPair()` 和 N07-F01 `SlotService.GetSlots()` 已在 `main@4db0eeb563706e51a49dbd24c4af0deeae7a9329`
   可用。N07-F01 注入 `GetPair()` 并原样返回 `SlotPair/error`。
@@ -126,8 +133,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   SlotRepo → SlotService → collector 组合证明；focused test、gofmt、相关 package vet 与 diff check。
 - 阻塞：无。`internal/node/slots/**`、`internal/node/state/slots/**` 与 migrations 为 PM08/shared 只读依赖；若
   实现必须修改这些路径或冻结新产品含义，立即停工并沿 Worker → PM09 → Supervisor 上报。
-- 下一步：创建并启动验收唯一 Worker；PM09 随后完成 fixed-head review、必要返修、合并和 Issue/README/
-  tracking/branch/worktree/Worker/PM lifecycle 收口。
+- 下一步：Worker 完成 product commit、显式 refspec push 和唯一产品 PR；PM09 随后完成 fixed-head review、
+  必要返修、合并和 Issue/README/tracking/branch/worktree/Worker/PM lifecycle 收口。
 
 ## 当前能力与历史边界
 
