@@ -1,6 +1,6 @@
 # Worker Task — N03-F02 production traffic migration composition correction
 
-- 状态：Ready handoff submitted；唯一 Draft PR #818 open；PM01 replacement acceptance pending
+- 状态：PM01 fixed-head accepted；唯一 Draft PR #818 open；merge pending
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#817

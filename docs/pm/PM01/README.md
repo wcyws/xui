@@ -93,37 +93,29 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 当前任务：既有 Function `N03-F02` 的 production traffic migration composition correction；不新增 Function ID
-  或 points。唯一 Function Issue 为 [#817](https://github.com/wcyws/xui/issues/817)，tracking #21 保持 OPEN；
-  唯一产品分支为 `pm01/n03-f02-traffic-composition`，产品 PR 在 Worker 推送实现后创建。
-- Fresh blocker：`internal/node/state/core.MigrateStateDB(db)` 当前只显式组合 core v1 与 slot v4；PM10 已有
-  `migrations/node/traffic.Definitions()` v2 `create_traffic_counters`、v3
-  `create_current_traffic_policy`，但只有 PM10 tests 手工执行。真实 Agent DB 因此不会创建
-  `traffic_counters`/`current_traffic_policy`，N03-F10/F12/F23/F24 不能视为 production-available provider。
-- 冻结合同：`MigrateStateDB` 继续接收 caller-owned open SQLite DB，按现有 runner 组合已有
-  `core.Definitions()`、`traffic.Definitions()`、`slots.Definitions()` 并应用 v1/v2/v3/v4；返回既有
-  `MigrationReport` 且 `CurrentVersion=4`。不得复制 SQL、改变 migration version/name/排序语义，或新增
-  fallback、repair、seed、registry、`init()`、配置与抽象层。
-- 直接依赖边：active catalog 保持 `N00-F01 -> N03-F02`、`N01-F01 -> N03-F02`；本 correction 只修复既有
-  runner 的 production composition，不实现 N01-F01 或修改 callers。PM10 migration/schema/repository/policy、
-  PM08 slot provider 均只读。
-- 验收：fresh real `MigrateStateDB` DB 必须创建 `node_meta`、`traffic_counters`、
-  `current_traffic_policy`、`core_slots` 与精确 v1-v4 metadata；既有 v1+v4 DB 补 v2/v3并保留 node meta/slot
-  state；reopen/replay 幂等。用同一真实 DB 证明 PM10 public counter read 返回正常/not-found 而不是
-  `no such table`，policy replace/read 成功；只跑 focused core migration、必要 repository-shaped integration、
-  affected race/vet、gofmt、diff/path checks。
-- 允许路径：产品/测试仅 `internal/node/state/core/**`；PM 文档仅 `docs/pm/PM01/**`。禁止修改
-  `migrations/node/{core,traffic,slots}/**`、`internal/node/state/{counters,trafficpolicy}/**`、catalog、其他 PM、
-  N05-F01/full policy/PM04 identity/compiler/scheduler/telemetry/quota/Agent startup 或其他 Function。
-- Worker 启动合同与可恢复交接见
-  [`workers/n03-f02-traffic-migration-composition.md`](workers/n03-f02-traffic-migration-composition.md)。唯一正式
-  Worker Session `01a047f1-fdfa-7040-a971-7eb35fa6b0dd`（`gpt-5.6-luna / max`，root 自有完全访问环境，
-  worktree `/root/.codex/worktrees/b3e3/xui`）首次 materialize 为 clean detached `3cec6aa`，因为唯一分支仍被
-  PM clean worktree 占用而按 DELIVERY 停止；PM 正在释放该占用并恢复同一 Session，不创建第二 Worker。
-  baseline 为 `21ea2876378f9487a9d803eea0b43cdf18f5d282`，产品 PR 尚未创建。
-- 上一轮 slot v4 composition 已收口，不得恢复旧 Role/branch：精确 current/历史线索见
-  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md) 与
-  [`archive/n03-f02-slot-migration-composition.md`](archive/n03-f02-slot-migration-composition.md)。
+- 当前任务：既有 Function `N03-F02` 的 production traffic migration composition correction 已完成并通过
+  PM01 fixed-head acceptance；不新增 Function ID 或 points。唯一 Function Issue 为
+  [#817](https://github.com/wcyws/xui/issues/817)，tracking #21 保持 OPEN；唯一产品分支为
+  `pm01/n03-f02-traffic-composition`，产品 PR [#818](https://github.com/wcyws/xui/pull/818) 为
+  OPEN/DRAFT，PM 将负责标记 Ready、review、merge 与收口。
+- Accepted product/current head：`446c18cb580c3d253605f068693eaf35337dd265`；PM review 为 Standards 0 hard / 0 smells、Spec 0 findings。实现 commit 为 `629cc40`，task current evidence commit 为 `446c18c`。
+- Worker：唯一正式 Session `01a047f1-fdfa-7040-a971-7eb35fa6b0dd`，`gpt-5.6-luna / max`，cwd/worktree
+  `/root/.codex/worktrees/b3e3/xui`，root/uid 0，`HOME=/root`，`CODEX_HOME=/root/.codex`，完全访问、filesystem unrestricted、approval never。
+- 已交付行为：caller-owned open SQLite DB 经既有 `MigrateStateDB` runner 显式组合
+  `core.Definitions()` v1、`traffic.Definitions()` v2/v3、`slots.Definitions()` v4，保持 normalize/sort、逐项
+  transaction、metadata 与 `MigrationReport` 语义，完成后 `CurrentVersion=4`。fresh DB 创建四张 Node state
+  表及精确 v1-v4 metadata；既有 v1+v4 DB 只补 v2/v3并保留 node meta/slot state；replay/reopen 幂等。
+- 真实同库 integration proof：PM10 public counter 缺失 row 返回 not-found/`sql.ErrNoRows` 而非 `no such table`，
+  `AddDelta/Get` 成功；`ReplaceCurrentTrafficPolicy` / `CurrentNodeUsageMode` 成功返回同一 mode。
+- Fresh validation：`go test ./internal/node/state/core`、`go test -race ./internal/node/state/core`、
+  `go vet ./internal/node/state/core`、gofmt、`git diff --check` 与 strict allowed/forbidden path audit 全部 PASS。
+- Scope：只修改 `internal/node/state/core/**` 与本 task/current 文档；未修改 traffic schema/repository/policy、PM08
+  slot provider、catalog、其他 PM、callers、N05-F01/full policy/PM04 identity/compiler/scheduler/telemetry/quota/
+  Agent startup 或其他 Function；无 blocker、无 technical debt。
+- Worker 启动合同与完整证据见
+  [`workers/n03-f02-traffic-migration-composition.md`](workers/n03-f02-traffic-migration-composition.md)。
+- Prior slot v4 lifecycle remains historical only：
+  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)。
 
 ## 已收口历史与能力索引（按需读取）
 
