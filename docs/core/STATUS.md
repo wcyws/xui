@@ -14,8 +14,12 @@
   `01a041ef-fbcd-7c71-aa15-afb022752efd` 与 N10-F03 的正式 PM09
   `01a04205-6d6e-7661-95f4-229eb5444e85` / Worker `01a0420a-9c61-7270-8c4c-b045793cfcfa` 均已完成并
   归档；clean worktree、产品本地/远端 branch 均已回收。当前无 Active Reviewer、PM 或 Worker，不恢复旧 Role。
-- 下一步先创建阶段性 Reviewer，收敛 N05-F01 尚缺的跨 PM04 user/client identity seam 与最小 report DTO；
-  Reviewer 只做跨 PM/架构判断和 canonical 文档集成，不实现 N05-F01 产品代码。
+- N05-F01 canonical Reviewer `01a0421a-208b-7313-b30a-b297f6d2b794` 已通过 docs-only PR #810 完成并归档；
+  head `449ba13497eabf150779a127df33481ae31f59d0`，merge/current
+  `f6329eca8c6ab5585f1d3b65b38ff5e350c79bad`。当前无 Active Reviewer、PM 或 Worker。
+- 用户已明确要求本轮自动交接。新产品调度现已冻结；当前 Supervisor 只持久化 fresh current、创建新的正式
+  Supervisor 并等待其接管确认。继任者接管后的第一条产品链是新建正式 PM10/唯一 Worker，先完成
+  N03-F12/N05-F04 independent cycle delta correction；不得直接启动 N05-F01。
 
 ## 当前 blocker 与下一步
 
@@ -33,10 +37,13 @@
    `7db56b134a013d9a3403cce5dfa05d02711f8467`。`SlotSnapshotCollector` 对 N07-F01 `GetSlots()` 恰一次调用并
    原样返回既有 SlotPair/error；真实 migration → repo → service → collector 已闭环。N10-F06 与其他 N10
    collectors 仍未实现，不能声称完整 NodeSnapshot/telemetry caller 可用。
-3. N05-F01 的 N03-F24、N04-F10、N04-F06、N05-F02/F03/F04/F05 直接 provider 已交付，但 PM10 current 仍
-   明确记录跨 PM04 user/client identity adapter 与最小 `TrafficCollectReport` 合同缺口。该缺口会改变统计
-   映射和输出形态，先由阶段性 Reviewer 基于 catalog、现有 PM04/PM10 代码与已登记 Reference 收敛，不能由
-   Supervisor 或 PM10 自行补造；N05-F01 产品实现尚未启动。
+3. N05-F01 identity/report canonical 已由 docs-only PR #810 冻结，完整合同见
+   `REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md`。N05-F01 仍不可启动，真实 prerequisites 是：
+   PM04 C09-F08 stable client/stat identity typed view；compiler-applied user/tag maps；
+   C23-F09→N08-F04→N03-F23/N03-F24 完整 collection policy apply/read；以及 N03-F12/N05-F04 independent
+   `cycle_delta` correction。`TrafficCollectReport` 只含 raw_stats、ignored_stats、counters_updated、
+   committed_node_usage_delta、boot_changed。下一产品链先做 PM10-local cycle delta correction，不把
+   canonical 文档或 fake/schema-only 交付当作 blocker 已解除。
 4. C23-F09 → C09-F08 → C01-F18 的 Controller policy 链仍受 open Zcode Issue #220 / PR #221 影响；Zcode
    未经用户当轮明确启用不得读取、恢复或管理。没有用户新裁决前保持 Zcode 未启用。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
@@ -52,21 +59,21 @@
 | N04-F10 Xray boot identity | #753 / #754 / `297dc07` | 真实 process identity provider |
 | N05-F05 三种计量模式 | #752 / #756 / `57813c5` | pure node usage 计算 |
 | N03-F10 counter baseline read | #757 / #758 / `e1b9588` | 真实 SQLite read |
-| N03-F12/N05-F04 raw+boot 原子写回 | #759 / #760 / `a8c4f6a` | 单次原子累计并更新 baseline |
-| N03-F23/N03-F24 current policy | #768 / #769 / #770 / #774 / `c5def76` | 已实现并完成 PM 证据回传与文档收口 |
+| N03-F12/N05-F04 raw+boot 原子写回 | #759 / #760 / `a8c4f6a` | 已交付旧 fixed-sum 版本；N05-F01 前须支持独立 cycle delta |
+| N03-F23/N03-F24 current policy | #768 / #769 / #770 / #774 / `c5def76` | 已交付 mode-only 版本；N05-F01 前须完整 policy apply/read correction |
 
 上述已完成任务的 Worker、产品 branch 和 worktree 均已回收；详情由对应 PM current、Issue/PR 和 Git 历史
 保留，本文件不复制完整流水账。
 
 ## Fresh 统计线索
 
-- active catalog：543 Functions / 1602 points / 649 call edges。
+- active catalog：543 Functions / 1602 points / 650 call edges。
 - 保守完成进度：74/543 Functions（13.63%）、203/1602 points（12.67%）。合同纠正、文档与 bounded
   slice 不重复计数。
-- tracking #715 与 PM09 tracking #805 保持 OPEN；N10-F03 收口后 fresh 当前产品 PR 为空；历史遗留 Zcode stacked PR 不属于本轮且
+- tracking #715 与 PM09 tracking #805 保持 OPEN；Reviewer PR #810 合并后 fresh 当前产品 PR 为空；历史遗留 Zcode stacked PR 不属于本轮且
   不得管理。
 - 共享 `/work/xui` fresh 只读核验为 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
-  `origin/main@7db56b134a013d9a3403cce5dfa05d02711f8467` 206 commits，且存在前任留下的未提交文档差异；本
+  `origin/main@f6329eca8c6ab5585f1d3b65b38ff5e350c79bad` 210 commits，且存在前任留下的未提交文档差异；本
   Supervisor 不得在那里修改、切分支或清理这些差异。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
