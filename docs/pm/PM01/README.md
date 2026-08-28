@@ -93,29 +93,29 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- N03-F02 production Slot migration composition correction 已完成。产品 PR #795 的 accepted/final head
-  `3d3f486b2c0ec140205a4337f7e94a1da1aa58fa` 经 PM01 Standards 0 hard/0 smells、Spec 0 findings 终验，并以
-  merge commit `fff482d9266e1b9135f38a83b372804ce68e6435` 合入 `main`；correction Function Issue #794 已 CLOSED，
-  tracking #21 保持 OPEN。本修正不新增 Function 或 points。
-- Accepted capability：`internal/node/state/core.MigrateStateDB(db)` 仍是唯一 Node migration runner，并显式组合
-  `migrations/node/core.Definitions()` v1 与 PM08 `migrations/node/slots.Definitions()` v4。fresh DB 应用 v1+v4；
-  legacy core-only DB 只补 v4；replay 为 metadata-stable no-op；report/current version/metadata 自洽，既有
-  `node_meta` 保持，PM08 public `SlotRepo.GetPair()` 可读取 seeded A/B empty slots。排序、校验、逐 migration
-  transaction、metadata record、幂等、冲突和错误语义未改变；无 schema copy、隐式 repository migrate/seed、
-  registry/init/fallback 或新增抽象。
-- PM fresh evidence：focused core/slot migration/repository tests、对应 race、affected vet、gofmt、diff-check 与
-  strict path audit 全部 PASS。未运行无关全仓测试，因此未触发 N02-F01 root-only IPC permission-probe baseline；
-  未为本任务扩张修复。
-- Lifecycle：唯一 Worker Session `01a040b0-621b-7da1-8ef6-9b20aba3bbfe`（`gpt-5.6-luna / max`，root 自有
-  完全访问环境，worktree `/root/.codex/worktrees/706d/xui`）完成同一分支返修；Active Worker 为 none，产品远端
-  branch 已随 merge 删除。Worker Session、worktree 与 local branch 的最终回收状态在本 lifecycle closeout 完成后
-  记录于 [PM01 archive index](archive/README.md)。
-- 下游：N07-F01 前的 production composition blocker 已真实解除；N07-F01/callers 仍未在本任务实现，由 PM08
-  按其 lifecycle 后续启动。PM01 不自动启动下一 Function。
-- 本任务详细合同与证据见
-  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)；完整 lifecycle
-  摘要见 [`archive/n03-f02-slot-migration-composition.md`](archive/n03-f02-slot-migration-composition.md)。下方旧内容
-  只作为已收口能力/历史索引按需读取，不得据此恢复 Active Worker。
+- 当前任务：既有 Function `N03-F02` 的 production traffic migration composition correction 已完成并通过
+  PM01 fixed-head acceptance；不新增 Function ID 或 points。唯一 Function Issue 为
+  [#817](https://github.com/wcyws/xui/issues/817)，tracking #21 保持 OPEN；唯一产品分支为
+  `pm01/n03-f02-traffic-composition`，产品 PR [#818](https://github.com/wcyws/xui/pull/818) 为
+  OPEN/DRAFT，PM 将负责标记 Ready、review、merge 与收口。
+- Accepted product/current head：`446c18cb580c3d253605f068693eaf35337dd265`；PM review 为 Standards 0 hard / 0 smells、Spec 0 findings。实现 commit 为 `629cc40`，task current evidence commit 为 `446c18c`。
+- Worker：唯一正式 Session `01a047f1-fdfa-7040-a971-7eb35fa6b0dd`，`gpt-5.6-luna / max`，cwd/worktree
+  `/root/.codex/worktrees/b3e3/xui`，root/uid 0，`HOME=/root`，`CODEX_HOME=/root/.codex`，完全访问、filesystem unrestricted、approval never。
+- 已交付行为：caller-owned open SQLite DB 经既有 `MigrateStateDB` runner 显式组合
+  `core.Definitions()` v1、`traffic.Definitions()` v2/v3、`slots.Definitions()` v4，保持 normalize/sort、逐项
+  transaction、metadata 与 `MigrationReport` 语义，完成后 `CurrentVersion=4`。fresh DB 创建四张 Node state
+  表及精确 v1-v4 metadata；既有 v1+v4 DB 只补 v2/v3并保留 node meta/slot state；replay/reopen 幂等。
+- 真实同库 integration proof：PM10 public counter 缺失 row 返回 not-found/`sql.ErrNoRows` 而非 `no such table`，
+  `AddDelta/Get` 成功；`ReplaceCurrentTrafficPolicy` / `CurrentNodeUsageMode` 成功返回同一 mode。
+- Fresh validation：`go test ./internal/node/state/core`、`go test -race ./internal/node/state/core`、
+  `go vet ./internal/node/state/core`、gofmt、`git diff --check` 与 strict allowed/forbidden path audit 全部 PASS。
+- Scope：只修改 `internal/node/state/core/**` 与本 task/current 文档；未修改 traffic schema/repository/policy、PM08
+  slot provider、catalog、其他 PM、callers、N05-F01/full policy/PM04 identity/compiler/scheduler/telemetry/quota/
+  Agent startup 或其他 Function；无 blocker、无 technical debt。
+- Worker 启动合同与完整证据见
+  [`workers/n03-f02-traffic-migration-composition.md`](workers/n03-f02-traffic-migration-composition.md)。
+- Prior slot v4 lifecycle remains historical only：
+  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)。
 
 ## 已收口历史与能力索引（按需读取）
 

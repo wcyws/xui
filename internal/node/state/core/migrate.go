@@ -11,6 +11,7 @@ import (
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	nodemigrations "github.com/wcyws/xui/migrations/node/core"
 	slotmigrations "github.com/wcyws/xui/migrations/node/slots"
+	trafficmigrations "github.com/wcyws/xui/migrations/node/traffic"
 )
 
 const (
@@ -76,6 +77,7 @@ func MigrateStateDB(db *sql.DB) (MigrationReport, error) {
 	var report MigrationReport
 
 	migrations := nodemigrations.Definitions()
+	migrations = append(migrations, trafficmigrations.Definitions()...)
 	migrations = append(migrations, slotmigrations.Definitions()...)
 	migrations, err := normalizeMigrations(migrations)
 	if err != nil {
