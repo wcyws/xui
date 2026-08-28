@@ -94,12 +94,13 @@ UI、商业计费、retry、fallback、新抽象层、共享合同修改、其�
   `gofmt -d`、`git diff --check` 与相对 Worker 起点 `77cea776026b637ada0c55614db2976bc0abb134` 的 exact
   allowlist 均通过。未运行全仓测试，未产生新的范围外失败；
   未发现需要修改共享 contract、PM10 store、其他 ownership 或删除业务/fallback/兼容逻辑的情况。
-- Ready handoff（2026-08-29）：实现与测试提交为
-  `a7ff864d592ecad05ad4119ecaab119695c61f2a`；Ready current 收口提交为
-  `7beb157d5ce92647ce3a8f1946ce8e0045814658`。最终 HEAD/upstream 均为 `7beb157d…`，已 push 至唯一
-  `pm08/n08-f04-full-policy-correction-778`，远端 branch 可见且仍无产品 PR。前一提交包含完整 policy
-  fixture/strict failure assertions 与真实 repository success/failure evidence，后一提交收口本 current
-  startup/progress/verification/handoff record；Worker 不创建 PR、不合并。
+- Ready handoff（2026-08-29）：implementation commit 为
+  `a7ff864d592ecad05ad4119ecaab119695c61f2a`；Ready evidence commit 为
+  `7beb157d5ce92647ce3a8f1946ce8e0045814658`；其后的 current-finalization commit
+  `3963800039a4bfd17cb007b4bff3755b25c65b6a` 修正了 fixed-head/allowlist 口径。最新 remote head 由
+  PM 在验收时 fresh 核验；本文件不声称能精确写入包含自身修正的最终 commit。前一实现提交包含完整
+  policy fixture/strict failure assertions 与真实 repository success/failure evidence，后续文档提交收口
+  本 current startup/progress/verification/handoff record；Worker 不创建 PR、不合并。
 - 数据流闭环：PM07 Bundle `TrafficPolicy()` opaque JSON 进入 PM08 `ApplyPolicyDocument`，由 PM10 typed
   `UnmarshalJSON`/`Validate` 严格解码，再通过唯一 N03-F23 `ReplaceCurrentTrafficPolicy` 一次写入完整
   singleton policy；成功保留三类 identity slices，失败 zero-store，store failure 保留 cause，旧完整
