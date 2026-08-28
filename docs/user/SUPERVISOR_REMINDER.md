@@ -19,8 +19,12 @@
   `STATUS.md` 后再 fresh 核验。该能力不代表 Node IPC accept/serve loop 或 startup composition 已完成。
 - N10-F03 已提供 typed `SlotSnapshotCollector`，直接且恰一次消费 N07-F01，并原样返回既有 SlotPair/error；
   N10-F06 与其他 telemetry collectors 仍未实现。
-- 下一步先创建阶段性 Reviewer，收敛 N05-F01 所缺的跨 PM04 user/client identity seam 与最小
-  `TrafficCollectReport` 合同；只做真实跨 PM/架构判断，不启动 N05-F01 产品实现。
+- N05-F01 canonical Reviewer PR #810 已合入 `main@f6329eca8c6ab5585f1d3b65b38ff5e350c79bad`，Reviewer
+  已归档。N05-F01 仍 blocked：必须先完成 PM04 typed identity view、完整 collection policy apply/read 与
+  N03-F12/N05-F04 independent cycle delta correction；active catalog 现为 650 edges。
+- 用户已把本轮“只给交接提示词”明确覆盖为自动交接。当前冻结新产品调度；自动创建新的正式 Supervisor，
+  待其 fresh 接管后本 Session 才归档。继任者接管后的第一条产品链是新建正式 PM10/唯一 Worker，先做
+  N03-F12/N05-F04 independent cycle delta correction；不得直接启动 N05-F01。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 

@@ -95,6 +95,12 @@
   关键词 `怎么又停了`、`恢复一下`、`这次完成后交接`、`PM返回了`；核对 Supervisor 接管后持续推进、
   只恢复同一 N08-F03 任务链，以及该 lifecycle 完成后冻结新调度并正式换届的本轮原始要求。
 
+## 2026-08-28 Reviewer 收口后的自动交接
+
+- [`2026-08-28_USER_DIALOGUE_REVIEWER_CLOSEOUT_AUTO_HANDOFF.md`](2026-08-28_USER_DIALOGUE_REVIEWER_CLOSEOUT_AUTO_HANDOFF.md)：
+  关键词 `Reviewer返回`、`交接提示词`、`不要自动交接`、`自动交接`；核对用户先要求只提供提示词、随后
+  明确覆盖为自动创建继任 Supervisor 的本轮纠正。
+
 ## 2026-08-27 PM09 current/history 整理
 
 - [`2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md`](2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md)：
