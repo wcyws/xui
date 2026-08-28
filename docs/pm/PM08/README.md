@@ -123,8 +123,15 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   strict decode/validate；成功对 N03-F23 恰一次调用并原样传递 mode 和三类 identity；missing/unknown/
   duplicate/conflict/corrupt/trailing/invalid 输入失败且 store 零调用；store error 保留 cause；真实 repository
   success/failure 都不清 usage/counters，且失败不改旧 policy。
-- Active Worker：尚未创建。PM 完成本次 current 整理、Issue/branch 对齐后，只创建一个正式
-  `gpt-5.6-luna` / `max` Worker；materialize 后在此记录 exact Session、完全访问、assigned cwd/worktree 与 baseline。
+- Worker：唯一正式 Session `01a04923-f417-7862-8eba-f2c6c0a121bb`（`gpt-5.6-luna` / `max`），root
+  saved project/host、完全访问（danger-full-access / approval never）、assigned cwd/worktree
+  `/root/.codex/worktrees/dcae/xui`，baseline `origin/main@3f48f0ef3ecc9148d0cece6aea05b4594e10a5cc`。
+  创建时因 PM worktree 暂持 branch 而 detached materialize；PM 释放后同一 Session 在 assigned cwd 安全 attach
+  唯一 branch，未创建第二 Worker。Worker 已完成 Ready handoff 并 detach clean，待产品 merge 后归档/回收。
+- Worker implementation commit `a7ff864d592ecad05ad4119ecaab119695c61f2a`；Worker final reviewed head
+  `1c830a26b377252137034412efb2a1127d9c088c`。PM fixed-head review：产品 Standards/Spec 0 findings；一个
+  task-current stale final-head finding 已由同一 Worker 修复。PM 独立复跑 focused ×100、race ×20、PM10
+  contract/store/deploy 联测、affected vet、`go build ./...`、gofmt/diff/path checks 均 PASS。产品 PR 待创建。
 - 不在范围：N02-F09、C23-F09、N05-F01、PM01 state/core v5 assertions、PM09 metrics v5 assertion、PM04
   identity、compiler/applied maps、scheduler、telemetry、quota、其他 Function、跨 PM code/global canonical 与
   Zcode。全仓 PM01/PM09/IPC 失败只登记为范围外事实，不据此扩大修改。
@@ -138,5 +145,5 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - N08-F03 provider/consumer 保持：PM07 Bundle v1 JSON wire → PM08 decode/extract → future N02-F09 outer apply。
   N02-F09 未实现，不属于本 correction。
 - 本 README 是 PM08 唯一领域 current；global PM route 与 active catalog 已 fresh 核验仍准确，无需越权修改。
-  下一步严格为：重开 #778、创建唯一 Worker、审阅并合并同一产品 PR、关闭 Issue、更新 tracking/current，
-  归档 Worker 并回收 branch/worktree；不启动相邻 Function。
+  下一步严格为：创建唯一产品 PR、合并并关闭 #778、更新 tracking/current，归档 Worker并回收
+  branch/worktree；不启动相邻 Function。
