@@ -67,6 +67,41 @@ cwd/worktree、filesystem/sandbox、approval、Git baseline/branch 状态、toke
 - PM baseline：`origin/main@4930c253a9bfb3862eb48438055270e1aabcb803`。
 - PM10 Session：`01a045ee-a92a-7c11-a7a5-31406f58af3d`，`gpt-5.6-sol` / `medium`，root saved
   project/host，allocated worktree `/root/.codex/worktrees/0613/xui`。
-- Worker：尚未创建；由 PM10 在本 current 提交到唯一 branch 后创建并完成启动验收。
+- Worker：`01a045f3-94a7-7ff3-b30f-81ff97eaac5d`，`gpt-5.6-luna` / `max`，root 用户自己的
+  HOME/CODEX_HOME/GitHub auth，filesystem unrestricted、approval never，分配 cwd/worktree
+  `/root/.codex/worktrees/c0ac/xui`，detached clean startup HEAD
+  `16d37883e9fbd870e79aa32d7aebbe3f37f65c7b`。
+- Worker 已完成实现与 focused 验证；本地保持系统分配的 detached HEAD，不切换分支；唯一远端任务分支
+  `origin/pm10/n03-f12-n05-f04-independent-cycle-delta-813` 在启动时指向同一 baseline，待本次提交后
+  显式推送更新。
 - PR：尚未创建。
 
+## Implementation / Ready handoff
+
+- Implementation/final head：本节随最终实现提交落盘；精确 commit SHA 在 Worker handoff 中报告，branch
+  为 `pm10/n03-f12-n05-f04-independent-cycle-delta-813`。
+- 实际修改路径：
+  - `internal/node/state/counters/repository.go`
+  - `internal/node/state/counters/repository_test.go`
+  - `internal/node/traffic/counter_service.go`
+  - `internal/node/traffic/counter_service_test.go`
+  - 本任务文档；未修改 `migrations/node/traffic/**`。
+- 实现/数据流证据：N03-F12 的单条 `INSERT ... ON CONFLICT ... RETURNING` 现在以
+  `directionalDelta.Uplink/Downlink` 累计 lifetime totals，以独立 `cycleDelta` 累计 `cycle_usage`，并在
+  同一 statement 替换 raw uplink/downlink 与 Xray boot ID；返回值由该 statement 的 committed row 解析。
+  N05-F04 仅按 `scope → directionalDelta → cycleDelta → rawUplink → rawDownlink → xrayBootID` 原样调用一次
+  provider，直接返回 committed row 或原 provider error。
+- 验证证据：
+  - 启动 baseline `go test -count=1 ./internal/node/state/counters ./internal/node/traffic`：PASS。
+  - 启动 baseline `go vet ./internal/node/state/counters ./internal/node/traffic`：PASS。
+  - 实现后同一 focused test/vet：PASS。
+  - repository tests 覆盖独立 cycle insert/update、MAX/SUM/outbound-only 与非 node directional sum shaped
+    values、raw/boot 与累计值同次提交并返回持久化 committed row、失败 statement 零修改、error cause 保真、
+    close/reopen 持久化；traffic tests 以可观察 fake 覆盖 exact-once 原样转发、committed row 与 provider
+    error identity。
+  - `gofmt`、`git diff --check` 与允许路径 diff check：PASS。
+- 遗留项：无 migration 或临时 workaround；N05-F01、caller、policy/identity、scheduler、telemetry、quota/
+  enforcement、Controller/UI、Agent startup 与其他 Function 均未实现，仍按合同交给后续 PM10 lifecycle。
+- Ready handoff：PM10 可在本分支 fresh 复核上述四个实现/测试文件、运行 focused 命令并验收；PM10 负责
+  原 PR 创建/Review/返修/合并、Issue #715/#813 lifecycle、远端 branch/worktree/Session 收口。Worker
+  未创建/关闭 Issue、未创建 PR、未合并、未回收 branch/worktree/Session，也未读取或管理 Zcode。

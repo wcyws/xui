@@ -140,11 +140,11 @@ INSERT INTO traffic_counters (
     xray_boot_id,
     updated_at
 )
-VALUES (?, ?, ?, ?, ? + ?, ?, ?, ?, ?)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 ON CONFLICT(scope_type, scope_id) DO UPDATE SET
     uplink_total = traffic_counters.uplink_total + excluded.uplink_total,
     downlink_total = traffic_counters.downlink_total + excluded.downlink_total,
-    cycle_usage = traffic_counters.cycle_usage + excluded.uplink_total + excluded.downlink_total,
+    cycle_usage = traffic_counters.cycle_usage + excluded.cycle_usage,
     last_raw_uplink = excluded.last_raw_uplink,
     last_raw_downlink = excluded.last_raw_downlink,
     xray_boot_id = excluded.xray_boot_id,
@@ -162,7 +162,7 @@ RETURNING
 
 // AddDelta atomically creates or increments the exact scope row and returns
 // the row committed by the same SQLite statement.
-func (r *CounterRepo) AddDelta(scope TrafficScope, delta TrafficDelta, rawUplink, rawDownlink int64, xrayBootID string) (TrafficCounter, error) {
+func (r *CounterRepo) AddDelta(scope TrafficScope, directionalDelta TrafficDelta, cycleDelta, rawUplink, rawDownlink int64, xrayBootID string) (TrafficCounter, error) {
 	if r == nil {
 		return TrafficCounter{}, counterRepoDeltaFailure(scope, "dependencies", errors.New("counter repository must not be nil"))
 	}
@@ -182,10 +182,9 @@ func (r *CounterRepo) AddDelta(scope TrafficScope, delta TrafficDelta, rawUplink
 		addDeltaSQL,
 		scope.Type,
 		scope.ID,
-		delta.Uplink,
-		delta.Downlink,
-		delta.Uplink,
-		delta.Downlink,
+		directionalDelta.Uplink,
+		directionalDelta.Downlink,
+		cycleDelta,
 		rawUplink,
 		rawDownlink,
 		xrayBootID,
