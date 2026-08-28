@@ -109,8 +109,8 @@
 ## 当前执行顺序
 
 1. [N03-F23/N03-F24 full collection policy correction](workers/n03-f23-n03-f24-full-collection-policy.md)
-   当前唯一任务：把 mode-only contract/store/read 修正为完整 typed collection policy，并完成 v3 forward upgrade；
-2. 本任务合入并回收后仍等待 PM04 C09-F08、compiler-applied identities 与 C23-F09→N08-F04 真实调用链；
+   已合入并完整回收 lifecycle；
+2. 仍等待 PM04 C09-F08、compiler-applied identities 与 C23-F09→N08-F04 真实调用链；
    全部 fresh 闭合后才可启动单一 `N05-F01 CollectTrafficOnce(ctx)` Worker。
 
 每项开始前重新核对 active catalog、真实代码和 GitHub；同一时间只保持一个 Active Worker。
@@ -125,17 +125,14 @@
 
 ## 当前状态
 
-- 状态：N03-F23/N03-F24 full collection policy correction 已由 replacement Worker 完成并通过 PM 验收；唯一
-  产品 PR 已进入合并阶段。N05-F01 仍 blocked 且未启动。
+- 状态：N03-F23/N03-F24 full collection policy correction 已完成、合入并完整回收 lifecycle。N05-F01 仍
+  blocked 且未启动。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：Function correction Issue [#820](https://github.com/wcyws/xui/issues/820) OPEN；唯一产品 PR
-  [#821](https://github.com/wcyws/xui/pull/821) OPEN；唯一 branch
-  `pm10/n03-f23-n03-f24-full-policy-820`。
-- Active Worker：replacement Session `01a048d2-373a-7ac3-a137-1d917b5cef92`，`gpt-5.6-luna` / reasoning
-  `max`；root saved project/host，Codex allocated cwd `/root/.codex/worktrees/6e98/xui`；clean startup
-  `1c9cb20f1d7b6400fbd7faf7040da224bd6f6882`，Ready handoff head
-  `81186bd56316b9cd0f26d3bef13f9180c1c3bf4c`。原 Worker
-  `01a04808-9829-7a01-a356-d04751b7473f` 外部中断后已归档，其 worktree 保留不动且未作为实现事实读取。
+- 当前任务：无。Function correction Issue [#820](https://github.com/wcyws/xui/issues/820) CLOSED；唯一产品 PR
+  [#821](https://github.com/wcyws/xui/pull/821) MERGED。
+- Active Worker：无。replacement Session `01a048d2-373a-7ac3-a137-1d917b5cef92` 已归档；其 clean allocated
+  worktree `/root/.codex/worktrees/6e98/xui` 与已合并本地/远端产品 branch 已回收。原 Worker
+  `01a04808-9829-7a01-a356-d04751b7473f` 也已归档；其外部中断 worktree 未进入、未读取、未清理。
 - fresh baseline：`origin/main@70cfc9a2039af11c29735f7760650b2fdc477287`；#817/#818/#819 已把 PM10 traffic
   migrations 纳入 production `MigrateStateDB` 并闭环。共享 `/work/xui` 只读，不在其中修改或切分支。
 - 当前 full-policy 合同：required 三值 `node_usage_mode` 与 required
@@ -149,6 +146,9 @@
   diff/path checks 均 PASS；逐项核对 strict four-field contract、单 statement replace、single storage read、v3→v5
   upgrade、失败零替换与 counters/cycle usage 不变。范围外旧 N08-F04 fixture 和 PM01/metrics v4 migration 断言需由
   owning consumer 后续更新，本任务未越权修改且产品包完整 build 通过。
+- final reviewed head：`c2b2f0304302b20acacf9c8d8f8bef8f52ddf4a1`；产品 merge：
+  `eea5fd22ccbd252c36767e3e1edcefb5512bb5b5`。完整 typed collection policy、singleton store/read 与 production
+  forward migration 已进入 `main`；无 runtime fallback、第二套 policy state 或任务内技术债。
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic repository（含独立
   `cycle_delta`、raw/boot 同 statement 写回）、N05-F04 exact-once thin service 与 N05-F05 MAX/SUM/outbound
   三模式 pure leaf 已交付。
@@ -162,11 +162,10 @@
   fake/no-op/schema-only 交付都不解除 blocker。
 - 历史/current 判断：已收口 Worker 文档仍直接定义 N05-F01 即将消费的 provider 行为，暂不迁移 archive；
   本任务没有真实历史迁移。
-- lifecycle 验收计划：记录 exact Worker Session/model/reasoning/cwd/startup head；PM 现场核对 diff、atomic
-  replacement、one-read、migration upgrade、失败零替换与最小验证；返修继续原 branch/PR；合并后关闭 #820、
-  更新 #715/current、回收 branch/worktree/Session，并返回 accepted/final/merge/durable SHA。
+- lifecycle：#820 CLOSED；#821 MERGED；replacement Worker Session、clean worktree 与本地/远端产品 branch 已
+  回收；tracking #715 保持 OPEN 以承载 PM10 剩余范围。
 - 路由/归档检查：`docs/routes/PM_INDEX.md` 已准确路由 PM10 与 Worker 文档责任；本任务未迁移/新增历史，
   `docs/archive/README.md` 不修改。
-- 当前边界：只完成 full collection policy typed contract 与 N03-F23/N03-F24 persistence correction；不得实现
+- 当前边界：已完成 full collection policy typed contract 与 N03-F23/N03-F24 persistence correction；不得直接启动
   N05-F01、N08-F04、C23-F09、PM04 identity、compiler maps、scheduler、telemetry、quota/enforcement、
   Controller/UI、Agent startup、其他 Function 或 Zcode。

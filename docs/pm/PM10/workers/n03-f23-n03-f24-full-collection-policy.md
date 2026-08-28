@@ -87,3 +87,18 @@ N03-F23/N03-F24/N08-F04/N05-F01 与直接 edges、相关代码和 #817/#818/#819
 共享 `/work/xui` 只读；只在 Codex 创建流程分配的 cwd/worktree 工作；不得跨 Linux 用户 fallback；Zcode 未启用。
 
 文档冲突：无。发现新的 product/canonical 冲突时停止受影响实现并报 PM，不自行猜测。
+
+## Final lifecycle closeout
+
+- implementation commit：`6ea99cd0d9c569f9fe8bd1ff977a1c44cca4f0c1`；PM accepted head：
+  `81186bd56316b9cd0f26d3bef13f9180c1c3bf4c`；final reviewed head：
+  `c2b2f0304302b20acacf9c8d8f8bef8f52ddf4a1`；产品 merge：
+  `eea5fd22ccbd252c36767e3e1edcefb5512bb5b5`。
+- Function Issue #820 CLOSED；唯一产品 PR #821 MERGED。PM 在 merged product head 独立复跑 focused
+  test/race/vet、`go build ./...`、gofmt/diff/path checks，并核对 atomic replace、single read、v3 upgrade 与
+  counter/cycle preservation，结果 PASS。
+- replacement Worker `01a048d2-373a-7ac3-a137-1d917b5cef92` 已归档；clean worktree
+  `/root/.codex/worktrees/6e98/xui`、本地/远端产品 branch 已回收。原外部中断 Worker 保持归档，其 worktree
+  未作为实现来源读取或清理。
+- #715 保持 OPEN；N05-F01 仍等待 PM04 stable identity、compiler-applied identity/tag maps 与未来
+  C23-F09→N08-F04 完整 apply consumer，不能因本 provider correction 单独声明 blocker 已解除。
