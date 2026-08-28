@@ -62,16 +62,41 @@ UI、商业计费、retry、fallback、新抽象层、共享合同修改、其�
 ## 当前状态
 
 - fresh correction baseline：`origin/main@3f48f0ef3ecc9148d0cece6aea05b4594e10a5cc`；PM10 full-policy #821
-  merge 已在 main。旧 #779 production seam 仍存在，但 `apply_policy_test.go` 使用 mode-only JSON 和直接比较
-  含 slice 的 typed struct，baseline `go test -count=1 ./internal/node/deploy` build fail，且未证明完整文档。
-- PM08 已在启动 Worker 前整理 README、本 current 与领域 archive：旧 #779 只保留为历史基线，本 correction
-  独立保存合同、依赖、允许范围、已知 baseline failure 和下一步；global route/catalog 无需修改。
-- Active Worker：尚未创建。PM 下一步重开唯一 #778，提交当前整理并 push 唯一 branch，然后通过 root saved
-  project 创建一个 `gpt-5.6-luna` / `max`、完全访问的正式 Worker Session。启动验收后在本文件和 PM README
-  记录 exact Session ID、assigned cwd/worktree、权限与 baseline。
-- Worker 只做最小 correction，预计主要修改 `internal/node/deploy/apply_policy_test.go`；若发现必须修改共享
-  contract、PM10 store、其他 ownership 或删除业务/fallback/兼容逻辑，立即按 Worker → PM08 → Supervisor
-  上报 exact path、原因和影响并停止相关修改。
+  merge 已在 main。旧 #779 production seam 仍存在；baseline `go test -count=1 ./internal/node/deploy`
+  在 `apply_policy_test.go` 的含 slice typed struct 直接比较处 build fail，且未证明完整文档。
+- Worker startup 已 materialize：本 Session `01a04923-f417-7862-8eba-f2c6c0a121bb`，正式 Worker，
+  `gpt-5.6-luna` / `max`；root saved project/host，当前 root 用户自己的 `HOME=/root`、
+  `CODEX_HOME=/root/.codex`、配置与 GitHub auth；完全访问，filesystem unrestricted/danger-full-access，
+  sandbox disabled，approval never。assigned cwd/worktree 为
+  `/root/.codex/worktrees/dcae/xui`，未进入 PM 或其他 worktree。
+- 启动时该 cwd 曾 detached 于 setup head `77cea776026b637ada0c55614db2976bc0abb134`，因为目标分支
+  当时暂由 PM assigned worktree `/root/.codex/worktrees/6050/xui` checkout；PM 明确释放后，本 Session
+  仅在 assigned cwd 执行 `git switch pm08/n08-f04-full-policy-correction-778`，现已 materialize/attach：
+  branch 与 upstream 同名、HEAD/setup head 均为 `77cea776026b637ada0c55614db2976bc0abb134`，worktree
+  clean 后开始修改。该 detached → attach 是同一 Worker 启动状态，不是第二 Worker 或新分支。
+- Fresh Git/GitHub：`origin=https://github.com/wcyws/xui.git`，`origin/main` 仍为上述 baseline；Issue #778
+  为 OPEN（用户要求的 REOPENED），tracking #41 为 OPEN，目标 branch 与 Issue/PM 记录一致，目标 branch
+  尚无产品 PR。`gh auth status` 使用当前 root 环境的 wcyws auth；未读取、恢复或管理 Zcode。
+- Fresh active catalog/call edges：N08-F04 仅消费 PM10 N03-F23，N02-F09 调用 N08-F04；N05-F01、C23-F09
+  仍为 PM10-owned adjacent functions，均未纳入本修改。实际代码确认 production 链为 Bundle opaque
+  `TrafficPolicy()` → PM10 strict `UnmarshalJSON` → 显式 `Validate()` → 单次
+  `ReplaceCurrentTrafficPolicy`；PM10 repository 只写 current policy，不访问 usage/counters。
+- 已完成最小 correction 的本地实现：仅修改 `internal/node/deploy/apply_policy_test.go`，将 mode-only
+  fixtures 改为完整四字段文档，验证三种 mode、三类 identity slices 的完整顺序和值；补齐
+  missing/unknown/duplicate/conflict/corrupt/trailing/invalid 的 zero-store 失败断言；真实 SQLite
+  repository 成功/失败分别验证完整 policy 替换/保留与 counters 不变；移除测试 helper 中已由
+  `statecore.MigrateStateDB` 组合执行的重复 traffic migration。
+- 当前验证（2026-08-29 fresh）：baseline focused build failure 已复现；修正后
+  `go test -count=100 -run '^TestApplyPolicyDocument' ./internal/node/deploy`、
+  `go test -race -count=20 -run '^TestApplyPolicyDocument' ./internal/node/deploy`、
+  `go vet ./internal/node/deploy`、
+  `go test -count=1 ./internal/contracts/trafficpolicy ./internal/node/state/trafficpolicy ./internal/node/deploy`、
+  `gofmt -d`、`git diff --check` 与 exact allowlist 均通过。尚未 commit/push；下一步复查 diff 后在同一
+  branch commit/push 并 Ready handoff。未运行全仓测试，未产生新的范围外失败；未发现需要修改共享 contract、
+  PM10 store、其他 ownership 或删除业务/fallback/兼容逻辑的情况。
+- 文档/归档边界：本文件是唯一 Worker current，已去重写入 startup、合同/依赖、实现进度、验证和下一步；
+  未迁移历史内容，暂无需要 PM08 修改 archive/index/README/tracking 的归档建议。PM08 README、tracking
+  #41、领域 archive/index 与 global route/catalog 均未修改。
 
 ## 历史基线
 
