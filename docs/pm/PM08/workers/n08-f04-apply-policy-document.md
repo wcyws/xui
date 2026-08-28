@@ -116,3 +116,15 @@ UI、商业计费、retry、fallback、新抽象层、共享合同修改、其�
 原 mode-only delivery #778/#779、Worker systemError recovery、accepted head 与 merge
 `106b315aec1abda09ea28c20306b3b8f21bb692d` 的逐项证据保留在
 [`../archive/README.md`](../archive/README.md) 与 GitHub；不得把该旧验收恢复成 full typed correction 已完成。
+
+## Final lifecycle closeout
+
+- Worker implementation `a7ff864d592ecad05ad4119ecaab119695c61f2a`；Worker final reviewed head
+  `1c830a26b377252137034412efb2a1127d9c088c`；PM accepted/final PR head
+  `cc123e6c895b037fcd93b489ec629370f09b2885`；product merge
+  `4b77fb4eeb4e9eef4aa52e30d2d06b95141d03fd`。
+- Function Issue #778 CLOSED；唯一产品 PR #824 MERGED。PM 独立 fixed-head review 与 focused ×100、race ×20、
+  PM10 contract/store/deploy、affected vet、`go build ./...`、gofmt/diff/path checks 全部 PASS。
+- 正式 Worker Session `01a04923-f417-7862-8eba-f2c6c0a121bb` 已归档；clean assigned worktree
+  `/root/.codex/worktrees/dcae/xui`、本地/远端产品 branch 已回收。无 blocker、workaround 或 functional debt。
+- tracking #41 保持 OPEN。N02-F09/C23-F09/N05-F01 与其余明确范围外工作均未启动；PM08 当前无 Active Worker。

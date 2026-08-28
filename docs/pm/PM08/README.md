@@ -108,42 +108,34 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-### Active task — N08-F04 full `TrafficPolicyDocument` apply correction
+### Latest completed task — N08-F04 full `TrafficPolicyDocument` apply correction
 
-- 任务 current：[`workers/n08-f04-apply-policy-document.md`](workers/n08-f04-apply-policy-document.md)；PM tracking
-  [#41](https://github.com/wcyws/xui/issues/41)。历史 Function Issue #778 是唯一 N08-F04 Issue，本 correction
-  复用并重开它；唯一实现分支为 `pm08/n08-f04-full-policy-correction-778`，产品 PR 尚未创建。
-- fresh baseline：`origin/main@3f48f0ef3ecc9148d0cece6aea05b4594e10a5cc`。PM10 full-policy correction
-  #820/#821 已合入：`TrafficPolicyDocument` 现在要求显式 `node_usage_mode`、`client_identities`、
-  `inbound_identities`、`outbound_identities`，并由 N03-F23 原子保存完整 validated document。
-- 当前生产 `ApplyPolicyDocument` 已调用 PM10-owned `UnmarshalJSON`/`Validate` 与 N03-F23 seam；但 PM08 的
-  mode-only fixtures 在完整 typed contract 下不能编译，且没有证明三类 identity 原样传递。baseline focused
-  `go test -count=1 ./internal/node/deploy` 在 `apply_policy_test.go` 的含 slice struct 直接比较处 build fail。
-- correction 只允许修改 `internal/node/deploy/**` 与 PM08 task/current/archive 文档：以完整四字段 fixture 证明
-  strict decode/validate；成功对 N03-F23 恰一次调用并原样传递 mode 和三类 identity；missing/unknown/
-  duplicate/conflict/corrupt/trailing/invalid 输入失败且 store 零调用；store error 保留 cause；真实 repository
-  success/failure 都不清 usage/counters，且失败不改旧 policy。
-- Worker：唯一正式 Session `01a04923-f417-7862-8eba-f2c6c0a121bb`（`gpt-5.6-luna` / `max`），root
-  saved project/host、完全访问（danger-full-access / approval never）、assigned cwd/worktree
-  `/root/.codex/worktrees/dcae/xui`，baseline `origin/main@3f48f0ef3ecc9148d0cece6aea05b4594e10a5cc`。
-  创建时因 PM worktree 暂持 branch 而 detached materialize；PM 释放后同一 Session 在 assigned cwd 安全 attach
-  唯一 branch，未创建第二 Worker。Worker 已完成 Ready handoff 并 detach clean，待产品 merge 后归档/回收。
-- Worker implementation commit `a7ff864d592ecad05ad4119ecaab119695c61f2a`；Worker final reviewed head
-  `1c830a26b377252137034412efb2a1127d9c088c`。PM fixed-head review：产品 Standards/Spec 0 findings；一个
-  task-current stale final-head finding 已由同一 Worker 修复。PM 独立复跑 focused ×100、race ×20、PM10
-  contract/store/deploy 联测、affected vet、`go build ./...`、gofmt/diff/path checks 均 PASS。产品 PR 待创建。
-- 不在范围：N02-F09、C23-F09、N05-F01、PM01 state/core v5 assertions、PM09 metrics v5 assertion、PM04
-  identity、compiler/applied maps、scheduler、telemetry、quota、其他 Function、跨 PM code/global canonical 与
-  Zcode。全仓 PM01/PM09/IPC 失败只登记为范围外事实，不据此扩大修改。
+- 唯一 Function Issue [#778](https://github.com/wcyws/xui/issues/778) CLOSED；唯一产品 PR
+  [#824](https://github.com/wcyws/xui/pull/824) MERGED；Worker implementation
+  `a7ff864d592ecad05ad4119ecaab119695c61f2a`，Worker final reviewed head
+  `1c830a26b377252137034412efb2a1127d9c088c`，PM accepted/final PR head
+  `cc123e6c895b037fcd93b489ec629370f09b2885`，product merge
+  `4b77fb4eeb4e9eef4aa52e30d2d06b95141d03fd`。tracking [#41](https://github.com/wcyws/xui/issues/41)
+  保持 OPEN；完整证据见 [`workers/n08-f04-apply-policy-document.md`](workers/n08-f04-apply-policy-document.md)。
+- PM10 full typed contract 的四字段现由 PM08 完整消费：PM07 opaque `TrafficPolicy()` → PM10 strict
+  `UnmarshalJSON`/`Validate` → N03-F23 exact-once replacement；三种 mode 与三类 identity maps 原样传递。
+  missing/unknown/duplicate/conflict/corrupt/trailing/invalid 输入零 store call；store cause 保留；真实 repository
+  success/failure 均不清 usage/counters，失败保持旧完整 policy。
+- PM fixed-head review 产品 Standards/Spec 0 findings；一个 task-current stale-head finding 已由同一 Worker
+  修复。PM 独立 focused ×100、race ×20、PM10 contract/store/deploy 联测、affected vet、`go build ./...`、
+  gofmt/diff/path checks 均 PASS。无 workaround、functional technical debt、blocker 或业务代码删除。
+- 唯一 Worker Session `01a04923-f417-7862-8eba-f2c6c0a121bb` 已归档；clean assigned worktree
+  `/root/.codex/worktrees/dcae/xui` 已回收；本地/远端产品 branch 已删除。Active Worker：无。
+- 不在范围保持：N02-F09、C23-F09、N05-F01、PM01/PM09 migration assertions、PM04 identity、
+  compiler/applied maps、scheduler、telemetry、quota、其他 Function、cross-PM code/global canonical 与 Zcode。
 
 ### Current capabilities and recovery
 
 - Slot Repository N03-F06、Slot service N07-F01、Slot list IPC N02-F10，以及 N08-F01/F02/F03 已收口；精确
   Function/PR/验证/lifecycle 从 [`archive/README.md`](archive/README.md) 路由到各 Worker 证据。
-- N08-F04 原 mode-only delivery #778/#779 是本 correction 的历史基线，不再表述为完成 full typed apply；其
-  exact merge 与旧验收证据保留在领域 archive。本 correction 合入前，PM08 不声称完整 policy apply 可用。
+- N08-F04 full typed apply correction 已完成；原 mode-only #779 只保留为历史基线，新 full-policy #824 为
+  当前完成证据。N02-F09 outer caller 仍未实现，不据此声称完整 deployment pipeline 用户可达。
 - N08-F03 provider/consumer 保持：PM07 Bundle v1 JSON wire → PM08 decode/extract → future N02-F09 outer apply。
   N02-F09 未实现，不属于本 correction。
 - 本 README 是 PM08 唯一领域 current；global PM route 与 active catalog 已 fresh 核验仍准确，无需越权修改。
-  下一步严格为：创建唯一产品 PR、合并并关闭 #778、更新 tracking/current，归档 Worker并回收
-  branch/worktree；不启动相邻 Function。
+  当前无 Active task/Worker；不自动启动 N02-F09、C23-F09、N05-F01 或其他 Function，等待 Supervisor 后续指派。

@@ -47,10 +47,14 @@ Worker current，避免在 PM README 和 archive 重复全文。
 - N08-F04 `ApplyPolicyDocument(policy)` 原 mode-only delivery：Function Issue #778、产品 PR #779，merge commit
   `106b315aec1abda09ea28c20306b3b8f21bb692d`；它建立 strict decode/validate、N03-F23 singleton replacement
   与 usage/counter preservation seam。PM10 #820/#821 后 typed contract 扩展为完整三类 identity maps，原 fixture
-  已过时且不能编译，因此该记录只作 correction 历史基线，不证明 full document apply 完成。当前 correction、
-  允许范围与下一步回到 [`../README.md`](../README.md) 和
-  [`../workers/n08-f04-apply-policy-document.md`](../workers/n08-f04-apply-policy-document.md)；完成后本索引再记录
-  新产品 PR/merge/lifecycle 证据。
+  已过时且不能编译，因此该记录只作 correction 历史基线，不证明 full document apply 完成。
+- N08-F04 full typed apply correction：复用并关闭 Function Issue #778，产品 PR #824；Worker implementation
+  `a7ff864d592ecad05ad4119ecaab119695c61f2a`，final reviewed head
+  `1c830a26b377252137034412efb2a1127d9c088c`，PM accepted/final PR head
+  `cc123e6c895b037fcd93b489ec629370f09b2885`，merge commit
+  `4b77fb4eeb4e9eef4aa52e30d2d06b95141d03fd`。完整四字段原样传递、strict failure zero-store、真实 repository
+  成功/失败不改 counters、失败保留旧 policy、PM review/验证及 Worker lifecycle 见
+  [`../workers/n08-f04-apply-policy-document.md`](../workers/n08-f04-apply-policy-document.md)。
 
 ## Xray runtime foundation
 
