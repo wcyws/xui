@@ -18,15 +18,15 @@ func TestCounterRepoAddDelta_CreatesAndReturnsCommittedState(t *testing.T) {
 	repo := NewCounterRepo(db)
 	scope := TrafficScope{Type: "client", ID: "client-a"}
 
-	got, err := repo.AddDelta(scope, TrafficDelta{Uplink: 11, Downlink: 7}, 101, 202, "boot-a")
+	got, err := repo.AddDelta(scope, TrafficDelta{Uplink: 11, Downlink: 7}, 99, 101, 202, "boot-a")
 	if err != nil {
 		t.Fatalf("AddDelta() error = %v", err)
 	}
 	if got.Scope != scope {
 		t.Fatalf("AddDelta() scope = %#v, want %#v", got.Scope, scope)
 	}
-	if got.UplinkTotal != 11 || got.DownlinkTotal != 7 || got.CycleUsage != 18 {
-		t.Fatalf("AddDelta() totals = (%d, %d, %d), want (11, 7, 18)", got.UplinkTotal, got.DownlinkTotal, got.CycleUsage)
+	if got.UplinkTotal != 11 || got.DownlinkTotal != 7 || got.CycleUsage != 99 {
+		t.Fatalf("AddDelta() totals = (%d, %d, %d), want (11, 7, 99)", got.UplinkTotal, got.DownlinkTotal, got.CycleUsage)
 	}
 	if got.LastRawUplink != 101 || got.LastRawDownlink != 202 || got.XrayBootID != "boot-a" {
 		t.Fatalf("AddDelta() raw state = (%d, %d, %q), want (101, 202, %q)", got.LastRawUplink, got.LastRawDownlink, got.XrayBootID, "boot-a")
@@ -46,11 +46,11 @@ func TestCounterRepoAddDelta_AccumulatesAndReplacesRawIdentity(t *testing.T) {
 	repo := NewCounterRepo(db)
 	scope := TrafficScope{Type: "inbound", ID: "inbound-a"}
 
-	if _, err := repo.AddDelta(scope, TrafficDelta{Uplink: 5, Downlink: 3}, 101, 202, "boot-a"); err != nil {
+	if _, err := repo.AddDelta(scope, TrafficDelta{Uplink: 5, Downlink: 3}, 41, 101, 202, "boot-a"); err != nil {
 		t.Fatalf("first AddDelta() error = %v", err)
 	}
 
-	got, err := repo.AddDelta(scope, TrafficDelta{Uplink: 13, Downlink: 17}, 303, 404, "boot-b")
+	got, err := repo.AddDelta(scope, TrafficDelta{Uplink: 13, Downlink: 17}, 59, 303, 404, "boot-b")
 	if err != nil {
 		t.Fatalf("second AddDelta() error = %v", err)
 	}
@@ -58,7 +58,7 @@ func TestCounterRepoAddDelta_AccumulatesAndReplacesRawIdentity(t *testing.T) {
 		Scope:           scope,
 		UplinkTotal:     18,
 		DownlinkTotal:   20,
-		CycleUsage:      38,
+		CycleUsage:      100,
 		LastRawUplink:   303,
 		LastRawDownlink: 404,
 		XrayBootID:      "boot-b",
@@ -74,18 +74,18 @@ func TestCounterRepoAddDelta_IsolatesExactScopes(t *testing.T) {
 
 	firstScope := TrafficScope{Type: "node", ID: "same-id"}
 	secondScope := TrafficScope{Type: "client", ID: "same-id"}
-	if _, err := repo.AddDelta(firstScope, TrafficDelta{Uplink: 2, Downlink: 3}, 0, 0, ""); err != nil {
+	if _, err := repo.AddDelta(firstScope, TrafficDelta{Uplink: 2, Downlink: 3}, 101, 0, 0, ""); err != nil {
 		t.Fatalf("first scope AddDelta() error = %v", err)
 	}
-	if _, err := repo.AddDelta(secondScope, TrafficDelta{Uplink: 7, Downlink: 11}, 0, 0, ""); err != nil {
+	if _, err := repo.AddDelta(secondScope, TrafficDelta{Uplink: 7, Downlink: 11}, 202, 0, 0, ""); err != nil {
 		t.Fatalf("second scope AddDelta() error = %v", err)
 	}
 
-	if got := readCounter(t, db, firstScope); got.UplinkTotal != 2 || got.DownlinkTotal != 3 || got.CycleUsage != 5 {
-		t.Fatalf("first scope counter = %#v, want (2, 3, 5)", got)
+	if got := readCounter(t, db, firstScope); got.UplinkTotal != 2 || got.DownlinkTotal != 3 || got.CycleUsage != 101 {
+		t.Fatalf("first scope counter = %#v, want (2, 3, 101)", got)
 	}
-	if got := readCounter(t, db, secondScope); got.UplinkTotal != 7 || got.DownlinkTotal != 11 || got.CycleUsage != 18 {
-		t.Fatalf("second scope counter = %#v, want (7, 11, 18)", got)
+	if got := readCounter(t, db, secondScope); got.UplinkTotal != 7 || got.DownlinkTotal != 11 || got.CycleUsage != 202 {
+		t.Fatalf("second scope counter = %#v, want (7, 11, 202)", got)
 	}
 
 	var count int
@@ -94,6 +94,68 @@ func TestCounterRepoAddDelta_IsolatesExactScopes(t *testing.T) {
 	}
 	if count != 2 {
 		t.Fatalf("traffic counter row count = %d, want 2", count)
+	}
+}
+
+func TestCounterRepoAddDelta_PersistsNodeUsageShapesIndependently(t *testing.T) {
+	db := openCounterTestDB(t)
+	repo := NewCounterRepo(db)
+	directionalDelta := TrafficDelta{Uplink: 40, Downlink: 30}
+
+	tests := []struct {
+		name       string
+		scope      TrafficScope
+		cycleDelta int64
+	}{
+		{name: "max in out", scope: TrafficScope{Type: "node", ID: "max"}, cycleDelta: 40},
+		{name: "sum in out", scope: TrafficScope{Type: "node", ID: "sum"}, cycleDelta: 70},
+		{name: "outbound only", scope: TrafficScope{Type: "node", ID: "outbound"}, cycleDelta: 30},
+		{name: "non-node directional sum", scope: TrafficScope{Type: "client", ID: "client"}, cycleDelta: 70},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := repo.AddDelta(tt.scope, directionalDelta, tt.cycleDelta, 401, 302, "boot-shapes")
+			if err != nil {
+				t.Fatalf("AddDelta() error = %v", err)
+			}
+			if got.UplinkTotal != directionalDelta.Uplink || got.DownlinkTotal != directionalDelta.Downlink {
+				t.Fatalf("AddDelta() directional totals = (%d, %d), want (%d, %d)", got.UplinkTotal, got.DownlinkTotal, directionalDelta.Uplink, directionalDelta.Downlink)
+			}
+			if got.CycleUsage != tt.cycleDelta {
+				t.Fatalf("AddDelta() cycle usage = %d, want %d", got.CycleUsage, tt.cycleDelta)
+			}
+		})
+	}
+}
+
+func TestCounterRepoAddDelta_FailedStatementLeavesExistingRowUnchanged(t *testing.T) {
+	db := openCounterTestDB(t)
+	repo := NewCounterRepo(db)
+	scope := TrafficScope{Type: "node", ID: "node-a"}
+	if _, err := repo.AddDelta(scope, TrafficDelta{Uplink: 10, Downlink: 20}, 30, 100, 200, "boot-a"); err != nil {
+		t.Fatalf("seed AddDelta() error = %v", err)
+	}
+	want := readCounter(t, db, scope)
+
+	_, err := repo.AddDelta(TrafficScope{Type: "invalid", ID: "bad"}, TrafficDelta{Uplink: 900, Downlink: 800}, 700, 600, 500, "boot-b")
+	if err == nil {
+		t.Fatal("AddDelta() error = nil for invalid scope")
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) || domainErr.Err == nil {
+		t.Fatalf("AddDelta() error = %T %v, want wrapped database cause", err, err)
+	}
+
+	if got := readCounter(t, db, scope); got != want {
+		t.Fatalf("existing row after failed AddDelta() = %#v, want unchanged %#v", got, want)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM traffic_counters`).Scan(&count); err != nil {
+		t.Fatalf("count traffic counters: %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("traffic counter row count after failed AddDelta() = %d, want 1", count)
 	}
 }
 
@@ -110,7 +172,7 @@ func TestCounterRepoAddDelta_ConcurrentCallsDoNotLoseDeltas(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			_, err := repo.AddDelta(scope, TrafficDelta{Uplink: 1, Downlink: 2}, 0, 0, "")
+			_, err := repo.AddDelta(scope, TrafficDelta{Uplink: 1, Downlink: 2}, 3, 0, 0, "")
 			errs <- err
 		}()
 	}
@@ -135,7 +197,7 @@ func TestCounterRepoAddDelta_PersistsAcrossReopen(t *testing.T) {
 		t.Fatalf("OpenStateDB(first): %v", err)
 	}
 	applyTrafficMigration(t, first)
-	if _, err := NewCounterRepo(first).AddDelta(TrafficScope{Type: "node", ID: "node-a"}, TrafficDelta{Uplink: 23, Downlink: 29}, 0, 0, ""); err != nil {
+	if _, err := NewCounterRepo(first).AddDelta(TrafficScope{Type: "node", ID: "node-a"}, TrafficDelta{Uplink: 23, Downlink: 29}, 101, 0, 0, ""); err != nil {
 		t.Fatalf("first AddDelta() error = %v", err)
 	}
 	if err := first.Close(); err != nil {
@@ -148,12 +210,12 @@ func TestCounterRepoAddDelta_PersistsAcrossReopen(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = reopened.Close() })
 	scope := TrafficScope{Type: "node", ID: "node-a"}
-	got, err := NewCounterRepo(reopened).AddDelta(scope, TrafficDelta{Uplink: 31, Downlink: 37}, 0, 0, "")
+	got, err := NewCounterRepo(reopened).AddDelta(scope, TrafficDelta{Uplink: 31, Downlink: 37}, 103, 0, 0, "")
 	if err != nil {
 		t.Fatalf("reopened AddDelta() error = %v", err)
 	}
-	if got.UplinkTotal != 54 || got.DownlinkTotal != 66 || got.CycleUsage != 120 {
-		t.Fatalf("reopened counter = %#v, want totals (54, 66, 120)", got)
+	if got.UplinkTotal != 54 || got.DownlinkTotal != 66 || got.CycleUsage != 204 {
+		t.Fatalf("reopened counter = %#v, want totals (54, 66, 204)", got)
 	}
 	if persisted := readCounter(t, reopened, scope); persisted != got {
 		t.Fatalf("reopened persisted counter = %#v, returned = %#v", persisted, got)
@@ -167,7 +229,7 @@ func TestCounterRepoAddDelta_PreservesDatabaseCause(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = db.Close() })
 
-	_, err = NewCounterRepo(db).AddDelta(TrafficScope{Type: "node", ID: "node-a"}, TrafficDelta{Uplink: 1}, 0, 0, "")
+	_, err = NewCounterRepo(db).AddDelta(TrafficScope{Type: "node", ID: "node-a"}, TrafficDelta{Uplink: 1}, 7, 0, 0, "")
 	if err == nil {
 		t.Fatal("AddDelta() error = nil on database without traffic migration")
 	}
@@ -301,7 +363,7 @@ func TestCounterRepoGetPersistsAcrossReopen(t *testing.T) {
 	t.Cleanup(func() { _ = first.Close() })
 	applyTrafficMigration(t, first)
 	scope := TrafficScope{Type: "outbound", ID: "outbound-a"}
-	if _, err := NewCounterRepo(first).AddDelta(scope, TrafficDelta{Uplink: 23, Downlink: 29}, 701, 809, "boot-first"); err != nil {
+	if _, err := NewCounterRepo(first).AddDelta(scope, TrafficDelta{Uplink: 23, Downlink: 29}, 52, 701, 809, "boot-first"); err != nil {
 		t.Fatalf("seed AddDelta() error = %v", err)
 	}
 	const updatedAtRaw = "2026-08-24T15:16:17.123456789Z"
