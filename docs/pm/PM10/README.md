@@ -131,15 +131,21 @@
   cycle delta correction。N05-F01 identity/report Review 已冻结 canonical 合同，但 N05-F01 仍 blocked 且未启动。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：Function Issue [#813](https://github.com/wcyws/xui/issues/813) OPEN；唯一实现分支
-  `pm10/n03-f12-n05-f04-independent-cycle-delta-813`；产品 PR 尚未创建。任务 current 已在创建 Worker 前
-  独立写明合同、路径、验证、阻塞与 lifecycle。
-- Active Worker：无；唯一正式 Worker 尚未创建。创建后必须是 `gpt-5.6-luna` / reasoning `max`、完全访问、
-  root saved project/host、系统分配独立 worktree，并在本 README 与 #715 记录 exact Session/cwd/baseline。
+  `pm10/n03-f12-n05-f04-independent-cycle-delta-813`；唯一产品 PR
+  [#814](https://github.com/wcyws/xui/pull/814) 已完成 PM 产品验收，等待合并。
+- Worker：正式 Session `01a045f3-94a7-7ff3-b30f-81ff97eaac5d`，`gpt-5.6-luna` / `max`，root saved
+  project/host，完全访问、approval never，系统分配 worktree `/root/.codex/worktrees/c0ac/xui`；startup clean
+  head `16d37883e9fbd870e79aa32d7aebbe3f37f65c7b`，focused baseline PASS。Worker 已 Ready handoff，未创建或
+  管理 Issue/PR；PM10 是唯一验收/合并/回收者。
 - 当前核验 baseline：`origin/main@4930c253a9bfb3862eb48438055270e1aabcb803`；PM Session detached clean HEAD
   已 fast-forward 到该 baseline。共享 `/work/xui` 只读核验仍停在旧且 dirty 的 main，不得修改或清理。
 - 当前 correction 合同：N03-F12 接受 `scope + directional_delta + cycle_delta + current_raw + boot_id`，单条
   SQLite statement 累计 directional totals、以独立 `cycle_delta` 累计 `cycle_usage`、替换 raw/boot 并返回
   committed row；N05-F04 全参数原样恰一次转发，保留 provider error identity/cause，不重算、不重试、不吞错。
+- accepted product head：`870fdbc7fd4137d291ddb92b251fef5377afca6a`。实际代码只改
+  `internal/node/state/counters/{repository.go,repository_test.go}` 与
+  `internal/node/traffic/{counter_service.go,counter_service_test.go}`；无 migration。Worker 与 PM10 各自运行
+  focused test/vet、gofmt/diff/path check 均 PASS；PM10 逐项验收 SQL 原子数据流、exact-once 与错误保真，无返修项。
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
   thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
 - 阻塞/依赖：N05-F01 等待四个真实 prerequisite：PM04 C09-F08 stable client/stat identity view；最终 Xray
@@ -158,7 +164,8 @@
 - 历史/current 判断：已收口 Worker 文档仍直接定义 N05-F01 即将消费的 provider 行为，暂不迁移 archive；README 已移除旧“建议起步”和已收口 #759 lifecycle 流水，保留能力与依赖事实。
 - 路由/归档检查：`docs/routes/PM_INDEX.md` 已准确路由 PM10 与 Worker 文档责任；本任务未迁移或新增历史，
   `docs/archive/README.md` 索引无实际差异，二者本轮不修改。
-- 生命周期：#813 OPEN；唯一 branch 尚未发布、PR/Worker 尚未创建。既有 #768/#769 lifecycle 已完整回收；
-  tracking #715 保持 OPEN。PM10 负责后续 Worker 验收、原 PR review/merge、Issue/branch/worktree/Session 回收。
+- 生命周期：#813 OPEN；#814 OPEN；唯一 branch 已发布；Worker Ready handoff。既有 #768/#769 lifecycle 已
+  完整回收；tracking #715 保持 OPEN。PM10 下一步合并 #814，并同轮关闭/核验 #813、归档 Worker、回收 clean
+  worktree 与本地/远端 branch，再把本 README 收口到 merged-main truth。
 - 当前边界：只完成 independent cycle delta correction；不得直接启动 N05-F01、full collection policy、PM04
   identity、scheduler、telemetry、quota/enforcement、Controller/UI、Agent startup、其他 Function 或 Zcode。

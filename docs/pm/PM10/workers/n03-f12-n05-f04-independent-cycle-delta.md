@@ -72,14 +72,14 @@ cwd/worktree、filesystem/sandbox、approval、Git baseline/branch 状态、toke
   `/root/.codex/worktrees/c0ac/xui`，detached clean startup HEAD
   `16d37883e9fbd870e79aa32d7aebbe3f37f65c7b`。
 - Worker 已完成实现与 focused 验证；本地保持系统分配的 detached HEAD，不切换分支；唯一远端任务分支
-  `origin/pm10/n03-f12-n05-f04-independent-cycle-delta-813` 在启动时指向同一 baseline，待本次提交后
-  显式推送更新。
-- PR：尚未创建。
+  `origin/pm10/n03-f12-n05-f04-independent-cycle-delta-813` 已显式推送并与实现 head 相等。
+- PR：唯一产品 PR [#814](https://github.com/wcyws/xui/pull/814) 已由 PM10 创建并完成产品验收，等待合并。
 
 ## Implementation / Ready handoff
 
-- Implementation/final head：本节随最终实现提交落盘；精确 commit SHA 在 Worker handoff 中报告，branch
-  为 `pm10/n03-f12-n05-f04-independent-cycle-delta-813`。
+- Implementation/accepted product head：`870fdbc7fd4137d291ddb92b251fef5377afca6a`；父提交为 PM current
+  `16d37883e9fbd870e79aa32d7aebbe3f37f65c7b`；branch 为
+  `pm10/n03-f12-n05-f04-independent-cycle-delta-813`。
 - 实际修改路径：
   - `internal/node/state/counters/repository.go`
   - `internal/node/state/counters/repository_test.go`
@@ -105,3 +105,11 @@ cwd/worktree、filesystem/sandbox、approval、Git baseline/branch 状态、toke
 - Ready handoff：PM10 可在本分支 fresh 复核上述四个实现/测试文件、运行 focused 命令并验收；PM10 负责
   原 PR 创建/Review/返修/合并、Issue #715/#813 lifecycle、远端 branch/worktree/Session 收口。Worker
   未创建/关闭 Issue、未创建 PR、未合并、未回收 branch/worktree/Session，也未读取或管理 Zcode。
+
+## PM acceptance
+
+- PM10 已在自己的系统分配 worktree fast-forward 到 accepted product head，逐项复核 SQL 参数/RETURNING、
+  service exact-once 原样转发、provider error identity/cause、失败零修改、重开持久化与允许路径；无返修项。
+- PM10 重跑 focused test/vet、gofmt diff、`git diff --check` 与从 fresh base 的 path check，全部 PASS。
+- #814 是本任务唯一产品 PR；无第二 branch/Issue/Worker/PR，无 migration、workaround 或功能技术债。合并与
+  Issue/branch/worktree/Session 回收由 PM10 在同一 lifecycle 完成。
