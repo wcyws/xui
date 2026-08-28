@@ -108,11 +108,11 @@
 
 ## 当前执行顺序
 
-1. 按 canonical Review
-   [`REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md`](../../core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md)
-   先完成 identity-policy、N03-F24 full-policy read 与 N03-F12/N05-F04 independent-cycle-delta corrections；
-2. PM04 C09-F08、compiler-applied identities、C23-F09→N08-F04→N03-F23/N03-F24 真实 provider 链 fresh
-   闭合后，才启动单一 `N05-F01 CollectTrafficOnce(ctx)` Worker。
+1. 当前唯一任务是 [N03-F12/N05-F04 independent cycle delta correction](workers/n03-f12-n05-f04-independent-cycle-delta.md)：
+   只修正既有 atomic raw/boot provider seam，不实现任何 caller；
+2. 之后仍须分别完成 identity-policy 与 N03-F24 full-policy read corrections；PM04 C09-F08、
+   compiler-applied identities、C23-F09→N08-F04→N03-F23/N03-F24 真实 provider 链全部 fresh 闭合后，才可
+   启动单一 `N05-F01 CollectTrafficOnce(ctx)` Worker。
 
 每项开始前重新核对 active catalog、真实代码和 GitHub；同一时间只保持一个 Active Worker。
 
@@ -126,14 +126,20 @@
 
 ## 当前状态
 
-- 状态：N05-F01 identity/report Review 已冻结 canonical 合同；产品实现仍 blocked，未启动。N03-F23/N03-F24
-  现有 mode-only 实现、N03-F12/N05-F04 固定 cycle sum 实现都需要先按 Review correction，不能把既有 leaf
-  “已交付”误写为 collector prerequisites 已闭环。
+- 状态：正式 PM10 Session `01a045ee-a92a-7c11-a7a5-31406f58af3d` 已在 root saved project/host 的系统
+  分配 worktree `/root/.codex/worktrees/0613/xui` 完成启动核验；当前只执行 N03-F12/N05-F04 independent
+  cycle delta correction。N05-F01 identity/report Review 已冻结 canonical 合同，但 N05-F01 仍 blocked 且未启动。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：无；下一个 PM10 任务尚未启动。N03-F23/N03-F24 Function Issue [#768](https://github.com/wcyws/xui/issues/768) 已关闭，唯一产品 PR [#769](https://github.com/wcyws/xui/pull/769) 已以 merge commit `19306d965bd0b081d223e5daa7cab4d55a245e5a` 合入。
-- Active Worker：无。正式 Worker Session `01a0333a-5e82-7302-af9f-6152147fb4a5` 已归档；其 clean worktree `/root/.codex/worktrees/4d3c/xui`、本地产品 branch 与远端产品 branch 均已回收。
-- 当前核验 baseline：`origin/main@149f578291998b197a1f69523fe4fd946121e12f`；N03-F23/N03-F24 产品合并点为
-  `19306d965bd0b081d223e5daa7cab4d55a245e5a`。
+- 当前任务：Function Issue [#813](https://github.com/wcyws/xui/issues/813) OPEN；唯一实现分支
+  `pm10/n03-f12-n05-f04-independent-cycle-delta-813`；产品 PR 尚未创建。任务 current 已在创建 Worker 前
+  独立写明合同、路径、验证、阻塞与 lifecycle。
+- Active Worker：无；唯一正式 Worker 尚未创建。创建后必须是 `gpt-5.6-luna` / reasoning `max`、完全访问、
+  root saved project/host、系统分配独立 worktree，并在本 README 与 #715 记录 exact Session/cwd/baseline。
+- 当前核验 baseline：`origin/main@4930c253a9bfb3862eb48438055270e1aabcb803`；PM Session detached clean HEAD
+  已 fast-forward 到该 baseline。共享 `/work/xui` 只读核验仍停在旧且 dirty 的 main，不得修改或清理。
+- 当前 correction 合同：N03-F12 接受 `scope + directional_delta + cycle_delta + current_raw + boot_id`，单条
+  SQLite statement 累计 directional totals、以独立 `cycle_delta` 累计 `cycle_usage`、替换 raw/boot 并返回
+  committed row；N05-F04 全参数原样恰一次转发，保留 provider error identity/cause，不重算、不重试、不吞错。
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
   thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
 - 阻塞/依赖：N05-F01 等待四个真实 prerequisite：PM04 C09-F08 stable client/stat identity view；最终 Xray
@@ -150,7 +156,9 @@
 - 下游交接：PM04/C09-F08 → PM10/C23-F09 → PM08/N08-F04 → PM10/N03-F23/N03-F24 → N05-F01；任何
   fake/no-op/schema-only 交付都不解除 blocker。
 - 历史/current 判断：已收口 Worker 文档仍直接定义 N05-F01 即将消费的 provider 行为，暂不迁移 archive；README 已移除旧“建议起步”和已收口 #759 lifecycle 流水，保留能力与依赖事实。
-- 生命周期：#768 CLOSED；#769 MERGED；merge `19306d965bd0b081d223e5daa7cab4d55a245e5a`；产品 branch、Worker worktree 与 Worker Session 已完整回收。tracking #715 保持 OPEN 以承载 PM10 剩余范围。
-- 当前边界：Reviewer 只完成 canonical 文档集成；没有产品代码或 Active Worker。下一步由 Supervisor 按依赖
-  派遣 owning PM，先完成 provider corrections；不得直接启动 N05-F01、scheduler、quota enforcement、
-  Controller/UI，也不读取或管理 Zcode。
+- 路由/归档检查：`docs/routes/PM_INDEX.md` 已准确路由 PM10 与 Worker 文档责任；本任务未迁移或新增历史，
+  `docs/archive/README.md` 索引无实际差异，二者本轮不修改。
+- 生命周期：#813 OPEN；唯一 branch 尚未发布、PR/Worker 尚未创建。既有 #768/#769 lifecycle 已完整回收；
+  tracking #715 保持 OPEN。PM10 负责后续 Worker 验收、原 PR review/merge、Issue/branch/worktree/Session 回收。
+- 当前边界：只完成 independent cycle delta correction；不得直接启动 N05-F01、full collection policy、PM04
+  identity、scheduler、telemetry、quota/enforcement、Controller/UI、Agent startup、其他 Function 或 Zcode。
