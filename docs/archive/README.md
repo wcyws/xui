@@ -111,6 +111,14 @@
   追溯已交付 Dashboard read-side 与 polling/provider availability 合同、ownership 和当时 baseline 时读取；
   不作为 N10-F03 current task 或旧 PM09/Worker 恢复入口。
 
+## 2026-08-29 PM01 current/history 整理
+
+- [`2026-08-29_PM01_CURRENT_PRE_V5_ASSERTION_CORRECTION.md`](2026-08-29_PM01_CURRENT_PRE_V5_ASSERTION_CORRECTION.md)：
+  PM01 在 production migration v5 consumer assertions correction 启动前的完整 current 快照；关键词
+  `PM01`、`N03-F02`、`#817/#818/#819`、`N02-F01`、prior Worker lifecycle。仅在追溯既有 PM01 能力、
+  accepted/merge SHA、旧 Worker/branch/worktree 回收或历史 adjudication 时读取；本轮 active 状态、v5
+  provider contract 与测试事实必须回到 `docs/pm/PM01/README.md`、当前 Worker task 和 fresh 代码/GitHub。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
