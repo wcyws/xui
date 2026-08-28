@@ -76,7 +76,7 @@
 - tracking #715 与 PM09 tracking #805 保持 OPEN；Reviewer PR #810 合并后 fresh 当前产品 PR 为空；历史遗留 Zcode stacked PR 不属于本轮且
   不得管理。
 - 共享 `/work/xui` fresh 只读核验为 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
-  `origin/main@ff6c2f1a5475ead67d7fdf503af0d2c113fe059c` 212 commits，且存在前任留下的未提交文档差异；本
+  `origin/main@65144b05a5f3d8374514a9c1b1f69f39b7f54c02` 221 commits，且存在前任留下的未提交文档差异；本
   Supervisor 不得在那里修改、切分支或清理这些差异。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
