@@ -93,29 +93,35 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- N03-F02 production Slot migration composition correction 已完成。产品 PR #795 的 accepted/final head
-  `3d3f486b2c0ec140205a4337f7e94a1da1aa58fa` 经 PM01 Standards 0 hard/0 smells、Spec 0 findings 终验，并以
-  merge commit `fff482d9266e1b9135f38a83b372804ce68e6435` 合入 `main`；correction Function Issue #794 已 CLOSED，
-  tracking #21 保持 OPEN。本修正不新增 Function 或 points。
-- Accepted capability：`internal/node/state/core.MigrateStateDB(db)` 仍是唯一 Node migration runner，并显式组合
-  `migrations/node/core.Definitions()` v1 与 PM08 `migrations/node/slots.Definitions()` v4。fresh DB 应用 v1+v4；
-  legacy core-only DB 只补 v4；replay 为 metadata-stable no-op；report/current version/metadata 自洽，既有
-  `node_meta` 保持，PM08 public `SlotRepo.GetPair()` 可读取 seeded A/B empty slots。排序、校验、逐 migration
-  transaction、metadata record、幂等、冲突和错误语义未改变；无 schema copy、隐式 repository migrate/seed、
-  registry/init/fallback 或新增抽象。
-- PM fresh evidence：focused core/slot migration/repository tests、对应 race、affected vet、gofmt、diff-check 与
-  strict path audit 全部 PASS。未运行无关全仓测试，因此未触发 N02-F01 root-only IPC permission-probe baseline；
-  未为本任务扩张修复。
-- Lifecycle：唯一 Worker Session `01a040b0-621b-7da1-8ef6-9b20aba3bbfe`（`gpt-5.6-luna / max`，root 自有
-  完全访问环境，worktree `/root/.codex/worktrees/706d/xui`）完成同一分支返修；Active Worker 为 none，产品远端
-  branch 已随 merge 删除。Worker Session、worktree 与 local branch 的最终回收状态在本 lifecycle closeout 完成后
-  记录于 [PM01 archive index](archive/README.md)。
-- 下游：N07-F01 前的 production composition blocker 已真实解除；N07-F01/callers 仍未在本任务实现，由 PM08
-  按其 lifecycle 后续启动。PM01 不自动启动下一 Function。
-- 本任务详细合同与证据见
-  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)；完整 lifecycle
-  摘要见 [`archive/n03-f02-slot-migration-composition.md`](archive/n03-f02-slot-migration-composition.md)。下方旧内容
-  只作为已收口能力/历史索引按需读取，不得据此恢复 Active Worker。
+- 当前任务：既有 Function `N03-F02` 的 production traffic migration composition correction；不新增 Function ID
+  或 points。唯一 Function Issue 为 [#817](https://github.com/wcyws/xui/issues/817)，tracking #21 保持 OPEN；
+  唯一产品分支为 `pm01/n03-f02-traffic-composition`，产品 PR 在 Worker 推送实现后创建。
+- Fresh blocker：`internal/node/state/core.MigrateStateDB(db)` 当前只显式组合 core v1 与 slot v4；PM10 已有
+  `migrations/node/traffic.Definitions()` v2 `create_traffic_counters`、v3
+  `create_current_traffic_policy`，但只有 PM10 tests 手工执行。真实 Agent DB 因此不会创建
+  `traffic_counters`/`current_traffic_policy`，N03-F10/F12/F23/F24 不能视为 production-available provider。
+- 冻结合同：`MigrateStateDB` 继续接收 caller-owned open SQLite DB，按现有 runner 组合已有
+  `core.Definitions()`、`traffic.Definitions()`、`slots.Definitions()` 并应用 v1/v2/v3/v4；返回既有
+  `MigrationReport` 且 `CurrentVersion=4`。不得复制 SQL、改变 migration version/name/排序语义，或新增
+  fallback、repair、seed、registry、`init()`、配置与抽象层。
+- 直接依赖边：active catalog 保持 `N00-F01 -> N03-F02`、`N01-F01 -> N03-F02`；本 correction 只修复既有
+  runner 的 production composition，不实现 N01-F01 或修改 callers。PM10 migration/schema/repository/policy、
+  PM08 slot provider 均只读。
+- 验收：fresh real `MigrateStateDB` DB 必须创建 `node_meta`、`traffic_counters`、
+  `current_traffic_policy`、`core_slots` 与精确 v1-v4 metadata；既有 v1+v4 DB 补 v2/v3并保留 node meta/slot
+  state；reopen/replay 幂等。用同一真实 DB 证明 PM10 public counter read 返回正常/not-found 而不是
+  `no such table`，policy replace/read 成功；只跑 focused core migration、必要 repository-shaped integration、
+  affected race/vet、gofmt、diff/path checks。
+- 允许路径：产品/测试仅 `internal/node/state/core/**`；PM 文档仅 `docs/pm/PM01/**`。禁止修改
+  `migrations/node/{core,traffic,slots}/**`、`internal/node/state/{counters,trafficpolicy}/**`、catalog、其他 PM、
+  N05-F01/full policy/PM04 identity/compiler/scheduler/telemetry/quota/Agent startup 或其他 Function。
+- Worker 启动合同与可恢复交接见
+  [`workers/n03-f02-traffic-migration-composition.md`](workers/n03-f02-traffic-migration-composition.md)。创建正式
+  Worker 前 Active Worker 为 none；exact Session、cwd/worktree、baseline、PR 与 lifecycle 状态将在启动验收后
+  同步到本节和 tracking #21。
+- 上一轮 slot v4 composition 已收口，不得恢复旧 Role/branch：精确 current/历史线索见
+  [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md) 与
+  [`archive/n03-f02-slot-migration-composition.md`](archive/n03-f02-slot-migration-composition.md)。
 
 ## 已收口历史与能力索引（按需读取）
 
