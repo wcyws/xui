@@ -18,10 +18,11 @@
 - N05-F01 canonical Reviewer `01a0421a-208b-7313-b30a-b297f6d2b794` 已通过 docs-only PR #810 完成并归档；
   head `449ba13497eabf150779a127df33481ae31f59d0`，merge/current
   `f6329eca8c6ab5585f1d3b65b38ff5e350c79bad`。当前无 Active Reviewer；该 Reviewer 链不恢复。
-- 自动交接已完成。正式 PM10 Session `01a045ee-a92a-7c11-a7a5-31406f58af3d` 已在 root saved project/host
-  的系统分配 worktree `/root/.codex/worktrees/0613/xui` 启动；它必须先实际整理 PM10 README/route/index，
-  再创建和管理唯一 Worker，只完成 N03-F12/N05-F04 independent cycle delta correction。不得直接启动
-  N05-F01；Active Worker、branch、Issue/PR 与回收状态使用前必须 fresh 查询。
+- 自动交接后的第一条产品链已闭环。正式 PM10 Session `01a045ee-a92a-7c11-a7a5-31406f58af3d` 与唯一
+  Worker `01a045f3-94a7-7ff3-b30f-81ff97eaac5d` 均已归档；Worker clean worktree、产品本地/远端 branch
+  均已回收。N03-F12/N05-F04 independent cycle delta correction 通过 Issue #813 / PR #814 合入，merge
+  `688aa00b5f89ec8fd580e754c15597e186676929`，PM durable closeout/current
+  `06df7563f8009f6632c6a4058dc573d7f81cd32b`。当前无 Active Reviewer、PM 或 Worker。
 
 ## 当前 blocker 与下一步
 
@@ -42,10 +43,10 @@
 3. N05-F01 identity/report canonical 已由 docs-only PR #810 冻结，完整合同见
    `REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md`。N05-F01 仍不可启动，真实 prerequisites 是：
    PM04 C09-F08 stable client/stat identity typed view；compiler-applied user/tag maps；
-   C23-F09→N08-F04→N03-F23/N03-F24 完整 collection policy apply/read；以及 N03-F12/N05-F04 independent
-   `cycle_delta` correction。`TrafficCollectReport` 只含 raw_stats、ignored_stats、counters_updated、
-   committed_node_usage_delta、boot_changed。下一产品链先做 PM10-local cycle delta correction，不把
-   canonical 文档或 fake/schema-only 交付当作 blocker 已解除。
+   C23-F09→N08-F04→N03-F23/N03-F24 完整 collection policy apply/read。N03-F12/N05-F04 independent
+   `cycle_delta` correction 已通过 #813/#814 完成，不再是 blocker；这仍不解除其他 prerequisites。
+   `TrafficCollectReport` 只含 raw_stats、ignored_stats、counters_updated、committed_node_usage_delta、
+   boot_changed，不把 canonical 文档或 fake/schema-only 交付当作 blocker 已解除。
 4. C23-F09 → C09-F08 → C01-F18 的 Controller policy 链仍受 open Zcode Issue #220 / PR #221 影响；Zcode
    未经用户当轮明确启用不得读取、恢复或管理。没有用户新裁决前保持 Zcode 未启用。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
@@ -61,7 +62,7 @@
 | N04-F10 Xray boot identity | #753 / #754 / `297dc07` | 真实 process identity provider |
 | N05-F05 三种计量模式 | #752 / #756 / `57813c5` | pure node usage 计算 |
 | N03-F10 counter baseline read | #757 / #758 / `e1b9588` | 真实 SQLite read |
-| N03-F12/N05-F04 raw+boot 原子写回 | #759 / #760 / `a8c4f6a` | 已交付旧 fixed-sum 版本；N05-F01 前须支持独立 cycle delta |
+| N03-F12/N05-F04 raw+boot 原子写回 | #813 / #814 / `688aa00` | 独立 cycle delta 已闭环；N05-F01 仍受 identity 与完整 policy 链阻塞 |
 | N03-F23/N03-F24 current policy | #768 / #769 / #770 / #774 / `c5def76` | 已交付 mode-only 版本；N05-F01 前须完整 policy apply/read correction |
 
 上述已完成任务的 Worker、产品 branch 和 worktree 均已回收；详情由对应 PM current、Issue/PR 和 Git 历史
