@@ -1,15 +1,19 @@
 # Worker Task — N03-F02 production traffic migration composition correction
 
-- 状态：正式 Worker startup materialization recovery；同一 Session 保持唯一
+- 状态：Implementation complete；Ready handoff pending push / Draft PR / PM01 acceptance
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#817
 - 唯一产品分支：`pm01/n03-f02-traffic-composition`
 - baseline：`21ea2876378f9487a9d803eea0b43cdf18f5d282`
-- 产品 PR：待 Worker 推送实现后在本分支创建唯一 PR
+- recovery commit：`2bb348aa0d9171fb3ab0d70efeee11b1b01e34be`
+- implementation commit：`629cc40` (`fix(pm01): compose node traffic migrations`)
+- 产品 PR：待 Worker 推送实现后在本分支创建唯一 Draft PR
 - Worker Session：`01a047f1-fdfa-7040-a971-7eb35fa6b0dd`（`gpt-5.6-luna / max`）
 - Worker cwd/worktree：`/root/.codex/worktrees/b3e3/xui`；root/uid 0；`HOME=/root`；
   `CODEX_HOME=/root/.codex`；danger-full-access / filesystem unrestricted / approval never
+- implementation branch/HEAD：`pm01/n03-f02-traffic-composition` / `629cc40`；working tree clean after implementation commit；remote push pending
+- fresh GitHub：Issue #817 OPEN，tracking #21 OPEN，目标分支尚无 PR；当前用户 `wcyws` 的 `gh` credentials 可用
 - Startup recovery：创建流程首次给 Worker materialize 为 clean detached
   `3cec6aa873011a4896d7c3d5d233f31e9229c2f1`，原因是唯一分支仍被 PM 的 clean worktree 占用；Worker 按
   DELIVERY 停止且未修改文件。PM 释放分支占用后只恢复本 Session，不创建替代 Worker/branch/PR。
@@ -72,6 +76,16 @@ SQLite DB，显式组合已有 provider：
   `CurrentNodeUsageMode(ctx)` 成功返回同一 mode。
 - 只运行 focused core migration 与必要 repository-shaped integration tests、affected race/vet、gofmt、
   `git diff --check`、strict allowed/forbidden path checks。
+
+## Current evidence
+
+- 修改路径：`internal/node/state/core/migrate.go`、`internal/node/state/core/migrate_test.go`；本 task 文件为唯一文档修改路径。
+- 调用链/数据流：caller-owned open `*sql.DB` → `core.Definitions()` v1 → `traffic.Definitions()` v2/v3 → `slots.Definitions()` v4 → 既有 `normalizeMigrations`/version sort → 既有 per-migration transaction and metadata flow → `MigrationReport{CurrentVersion: 4}`。未复制 SQL，未修改 provider、version/name、排序或事务语义。
+- Fresh proof：真实 runner 产生 `node_meta`、`traffic_counters`、`current_traffic_policy`、`core_slots` 和精确 v1-v4 metadata；counter public `Get` returns `errors.Is(ErrNotFound)` plus `sql.ErrNoRows` rather than `no such table`; public `AddDelta/Get` and policy `ReplaceCurrentTrafficPolicy/CurrentNodeUsageMode` succeed on the same DB。
+- Historical proof：v1+v4 database applies only v2/v3；existing node metadata and active A/B slot state survive；replay and reopen are metadata/data-stable no-ops。
+- Verification (all PASS): `gofmt -w internal/node/state/core/migrate.go internal/node/state/core/migrate_test.go`；`go test ./internal/node/state/core`；`go test -race ./internal/node/state/core`；`go vet ./internal/node/state/core`；`git diff --check`；strict allowed/forbidden path check。
+- Blocker/technical debt：none。Initial branch materialization conflict was resolved by PM01 recovery commit `2bb348a`；no schema/repository/policy or other-PM change remains。
+- PM sync on handoff：PM01 should update its README/tracking #21 with the Worker Session, implementation commit, final pushed head, validation results, and unique Draft PR linking #817/#21。Worker does not modify PM README/tracking or close/merge any Issue/PR。
 
 ## 不在本任务处理
 
