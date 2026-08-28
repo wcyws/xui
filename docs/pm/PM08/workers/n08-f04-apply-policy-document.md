@@ -91,9 +91,18 @@ UI、商业计费、retry、fallback、新抽象层、共享合同修改、其�
   `go test -race -count=20 -run '^TestApplyPolicyDocument' ./internal/node/deploy`、
   `go vet ./internal/node/deploy`、
   `go test -count=1 ./internal/contracts/trafficpolicy ./internal/node/state/trafficpolicy ./internal/node/deploy`、
-  `gofmt -d`、`git diff --check` 与 exact allowlist 均通过。尚未 commit/push；下一步复查 diff 后在同一
-  branch commit/push 并 Ready handoff。未运行全仓测试，未产生新的范围外失败；未发现需要修改共享 contract、
-  PM10 store、其他 ownership 或删除业务/fallback/兼容逻辑的情况。
+  `gofmt -d`、`git diff --check` 与 exact allowlist 均通过。未运行全仓测试，未产生新的范围外失败；
+  未发现需要修改共享 contract、PM10 store、其他 ownership 或删除业务/fallback/兼容逻辑的情况。
+- Ready handoff（2026-08-29）：实现与测试提交为
+  `a7ff864d592ecad05ad4119ecaab119695c61f2a`，已 push 至唯一
+  `pm08/n08-f04-full-policy-correction-778`，post-push HEAD/upstream 一致，远端 branch 可见且仍无产品
+  PR。提交包含完整 policy fixture/strict failure assertions、真实 repository success/failure evidence
+  与本 current startup/progress/verification record；Worker 不创建 PR、不合并。
+- 数据流闭环：PM07 Bundle `TrafficPolicy()` opaque JSON 进入 PM08 `ApplyPolicyDocument`，由 PM10 typed
+  `UnmarshalJSON`/`Validate` 严格解码，再通过唯一 N03-F23 `ReplaceCurrentTrafficPolicy` 一次写入完整
+  singleton policy；成功保留三类 identity slices，失败 zero-store，store failure 保留 cause，旧完整
+  policy 与 usage/counters 保持不变。PM08 可在固定 head 上复查后创建唯一产品 PR并完成 review/merge/Issue
+  closeout；本 Worker 没有 blocker 或功能性 technical debt。
 - 文档/归档边界：本文件是唯一 Worker current，已去重写入 startup、合同/依赖、实现进度、验证和下一步；
   未迁移历史内容，暂无需要 PM08 修改 archive/index/README/tracking 的归档建议。PM08 README、tracking
   #41、领域 archive/index 与 global route/catalog 均未修改。
