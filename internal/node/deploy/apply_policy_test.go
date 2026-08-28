@@ -13,10 +13,9 @@ import (
 	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
 	statepolicy "github.com/wcyws/xui/internal/node/state/trafficpolicy"
-	trafficmigrations "github.com/wcyws/xui/migrations/node/traffic"
 )
 
-func TestApplyPolicyDocumentStoresAllModesFromBundleTrafficPolicy(t *testing.T) {
+func TestApplyPolicyDocumentStoresAllModesAndIdentitiesFromBundleTrafficPolicy(t *testing.T) {
 	cases := []struct {
 		name string
 		mode contractpolicy.NodeUsageMode
@@ -28,16 +27,9 @@ func TestApplyPolicyDocumentStoresAllModesFromBundleTrafficPolicy(t *testing.T) 
 
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			policy := bundle.NewBundle(bundle.Manifest{})
-			if err := policy.AddComponent(bundle.ComponentDescriptor{
-				Kind: bundle.KindTrafficPolicy,
-				JSON: json.RawMessage(`{"node_usage_mode":"` + string(tc.mode) + `"}`),
-			}); err != nil {
-				t.Fatalf("AddComponent(): %v", err)
-			}
-
+			want := applyPolicyFixture(tc.mode)
 			store := &recordingTrafficPolicyStore{}
-			got, err := ApplyPolicyDocument(context.Background(), policy.TrafficPolicy(), store)
+			got, err := ApplyPolicyDocument(context.Background(), bundleTrafficPolicy(t, want), store)
 			if err != nil {
 				t.Fatalf("ApplyPolicyDocument() error = %v", err)
 			}
@@ -47,8 +39,7 @@ func TestApplyPolicyDocumentStoresAllModesFromBundleTrafficPolicy(t *testing.T) 
 			if store.calls != 1 {
 				t.Fatalf("ReplaceCurrentTrafficPolicy() calls = %d, want 1", store.calls)
 			}
-			want := contractpolicy.TrafficPolicyDocument{NodeUsageMode: tc.mode}
-			if store.policy != want {
+			if !reflect.DeepEqual(store.policy, want) {
 				t.Fatalf("stored policy = %#v, want %#v", store.policy, want)
 			}
 		})
@@ -56,15 +47,19 @@ func TestApplyPolicyDocumentStoresAllModesFromBundleTrafficPolicy(t *testing.T) 
 }
 
 func TestApplyPolicyDocumentRejectsStrictDecodeFailuresWithoutStore(t *testing.T) {
+	valid := string(marshalApplyPolicyDocument(t, applyPolicyFixture(contractpolicy.NodeUsageModeSumInOut)))
 	cases := []struct {
 		name   string
 		policy json.RawMessage
 	}{
-		{name: "missing mode", policy: json.RawMessage(`{}`)},
-		{name: "unknown mode", policy: json.RawMessage(`{"node_usage_mode":"invalid"}`)},
-		{name: "unknown field", policy: json.RawMessage(`{"node_usage_mode":"sum_in_out","extra":true}`)},
+		{name: "missing field", policy: json.RawMessage(`{"node_usage_mode":"sum_in_out","client_identities":[],"inbound_identities":[]}`)},
+		{name: "unknown mode", policy: json.RawMessage(`{"node_usage_mode":"invalid","client_identities":[],"inbound_identities":[],"outbound_identities":[]}`)},
+		{name: "unknown field", policy: json.RawMessage(valid[:len(valid)-1] + `,"extra":true}`)},
+		{name: "duplicate field", policy: json.RawMessage(`{"node_usage_mode":"sum_in_out","node_usage_mode":"max_in_out","client_identities":[],"inbound_identities":[],"outbound_identities":[]}`)},
+		{name: "conflicting identity", policy: json.RawMessage(`{"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"client-a","xray_user_stat_identity":"identity-a"},{"client_id":"client-a","xray_user_stat_identity":"identity-b"}],"inbound_identities":[],"outbound_identities":[]}`)},
 		{name: "malformed JSON", policy: json.RawMessage(`{"node_usage_mode":`)},
-		{name: "extra JSON value", policy: json.RawMessage(`{"node_usage_mode":"sum_in_out"}{}`)},
+		{name: "trailing value", policy: json.RawMessage(valid + `{}`)},
+		{name: "invalid identity", policy: json.RawMessage(`{"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"","xray_user_stat_identity":"identity-a"}],"inbound_identities":[],"outbound_identities":[]}`)},
 	}
 
 	for _, tc := range cases {
@@ -88,9 +83,10 @@ func TestApplyPolicyDocumentStopsOnStoreFailureAndPreservesCause(t *testing.T) {
 	cause := errors.New("policy store unavailable")
 	store := &recordingTrafficPolicyStore{err: cause}
 
+	want := applyPolicyFixture(contractpolicy.NodeUsageModeSumInOut)
 	got, err := ApplyPolicyDocument(
 		context.Background(),
-		json.RawMessage(`{"node_usage_mode":"sum_in_out"}`),
+		bundleTrafficPolicy(t, want),
 		store,
 	)
 	if err == nil {
@@ -111,16 +107,16 @@ func TestApplyPolicyDocumentRealRepositorySuccessPreservesCounters(t *testing.T)
 	db := openApplyPolicyTestDB(t)
 	seedApplyPolicyCounter(t, db)
 	repo := statepolicy.NewRepository(db)
-	if err := repo.ReplaceCurrentTrafficPolicy(context.Background(), contractpolicy.TrafficPolicyDocument{
-		NodeUsageMode: contractpolicy.NodeUsageModeMaxInOut,
-	}); err != nil {
+	oldPolicy := applyPolicyFixture(contractpolicy.NodeUsageModeMaxInOut)
+	if err := repo.ReplaceCurrentTrafficPolicy(context.Background(), oldPolicy); err != nil {
 		t.Fatalf("seed current policy: %v", err)
 	}
 	before := readApplyPolicyCounter(t, db)
 
+	want := applyPolicyFixture(contractpolicy.NodeUsageModeOutboundOnly)
 	got, err := ApplyPolicyDocument(
 		context.Background(),
-		json.RawMessage(`{"node_usage_mode":"outbound_only"}`),
+		bundleTrafficPolicy(t, want),
 		repo,
 	)
 	if err != nil {
@@ -129,7 +125,7 @@ func TestApplyPolicyDocumentRealRepositorySuccessPreservesCounters(t *testing.T)
 	if got != (PolicyApplyResult{Applied: true}) {
 		t.Fatalf("ApplyPolicyDocument() result = %#v, want applied result", got)
 	}
-	assertApplyPolicyMode(t, repo, contractpolicy.NodeUsageModeOutboundOnly)
+	assertApplyPolicyDocument(t, repo, want)
 	if after := readApplyPolicyCounter(t, db); !reflect.DeepEqual(after, before) {
 		t.Fatalf("traffic counter changed from %#v to %#v", before, after)
 	}
@@ -139,9 +135,8 @@ func TestApplyPolicyDocumentRealRepositoryFailurePreservesPolicyAndCounters(t *t
 	db := openApplyPolicyTestDB(t)
 	seedApplyPolicyCounter(t, db)
 	repo := statepolicy.NewRepository(db)
-	if err := repo.ReplaceCurrentTrafficPolicy(context.Background(), contractpolicy.TrafficPolicyDocument{
-		NodeUsageMode: contractpolicy.NodeUsageModeSumInOut,
-	}); err != nil {
+	oldPolicy := applyPolicyFixture(contractpolicy.NodeUsageModeSumInOut)
+	if err := repo.ReplaceCurrentTrafficPolicy(context.Background(), oldPolicy); err != nil {
 		t.Fatalf("seed current policy: %v", err)
 	}
 	before := readApplyPolicyCounter(t, db)
@@ -155,9 +150,10 @@ END`); err != nil {
 		t.Fatalf("create policy failure trigger: %v", err)
 	}
 
+	want := applyPolicyFixture(contractpolicy.NodeUsageModeOutboundOnly)
 	got, err := ApplyPolicyDocument(
 		context.Background(),
-		json.RawMessage(`{"node_usage_mode":"outbound_only"}`),
+		bundleTrafficPolicy(t, want),
 		repo,
 	)
 	if err == nil {
@@ -166,10 +162,49 @@ END`); err != nil {
 	if got != (PolicyApplyResult{}) {
 		t.Fatalf("ApplyPolicyDocument() result = %#v on store error, want zero result", got)
 	}
-	assertApplyPolicyMode(t, repo, contractpolicy.NodeUsageModeSumInOut)
+	assertApplyPolicyDocument(t, repo, oldPolicy)
 	if after := readApplyPolicyCounter(t, db); !reflect.DeepEqual(after, before) {
 		t.Fatalf("traffic counter changed from %#v to %#v", before, after)
 	}
+}
+
+func applyPolicyFixture(mode contractpolicy.NodeUsageMode) contractpolicy.TrafficPolicyDocument {
+	return contractpolicy.TrafficPolicyDocument{
+		NodeUsageMode: mode,
+		ClientIdentities: []contractpolicy.ClientTrafficIdentity{
+			{ClientID: "client-a", XrayUserStatIdentity: "xui-client:client-a"},
+			{ClientID: "client-b", XrayUserStatIdentity: "xui-client:client-b"},
+		},
+		InboundIdentities: []contractpolicy.TaggedTrafficIdentity{
+			{ObjectID: "inbound-a", XrayTag: "inbound-tag-a"},
+			{ObjectID: "inbound-b", XrayTag: "inbound-tag-b"},
+		},
+		OutboundIdentities: []contractpolicy.TaggedTrafficIdentity{
+			{ObjectID: "outbound-a", XrayTag: "outbound-tag-a"},
+			{ObjectID: "outbound-b", XrayTag: "outbound-tag-b"},
+		},
+	}
+}
+
+func marshalApplyPolicyDocument(t *testing.T, policy contractpolicy.TrafficPolicyDocument) json.RawMessage {
+	t.Helper()
+	data, err := json.Marshal(policy)
+	if err != nil {
+		t.Fatalf("json.Marshal(policy): %v", err)
+	}
+	return data
+}
+
+func bundleTrafficPolicy(t *testing.T, policy contractpolicy.TrafficPolicyDocument) json.RawMessage {
+	t.Helper()
+	b := bundle.NewBundle(bundle.Manifest{})
+	if err := b.AddComponent(bundle.ComponentDescriptor{
+		Kind: bundle.KindTrafficPolicy,
+		JSON: marshalApplyPolicyDocument(t, policy),
+	}); err != nil {
+		t.Fatalf("AddComponent(): %v", err)
+	}
+	return b.TrafficPolicy()
 }
 
 type recordingTrafficPolicyStore struct {
@@ -203,22 +238,6 @@ func openApplyPolicyTestDB(t *testing.T) *sql.DB {
 	if _, err := statecore.MigrateStateDB(db); err != nil {
 		_ = db.Close()
 		t.Fatalf("MigrateStateDB(): %v", err)
-	}
-	tx, err := db.Begin()
-	if err != nil {
-		_ = db.Close()
-		t.Fatalf("begin traffic migrations: %v", err)
-	}
-	for _, migration := range trafficmigrations.Definitions() {
-		if err := migration.Up(tx); err != nil {
-			_ = tx.Rollback()
-			_ = db.Close()
-			t.Fatalf("apply traffic migration %d (%s): %v", migration.Version, migration.Name, err)
-		}
-	}
-	if err := tx.Commit(); err != nil {
-		_ = db.Close()
-		t.Fatalf("commit traffic migrations: %v", err)
 	}
 	t.Cleanup(func() { _ = db.Close() })
 	return db
@@ -258,13 +277,13 @@ WHERE scope_type = 'node' AND scope_id = 'node-a'`).Scan(
 	return row
 }
 
-func assertApplyPolicyMode(t *testing.T, repo *statepolicy.Repository, want contractpolicy.NodeUsageMode) {
+func assertApplyPolicyDocument(t *testing.T, repo *statepolicy.Repository, want contractpolicy.TrafficPolicyDocument) {
 	t.Helper()
-	got, err := repo.CurrentNodeUsageMode(context.Background())
+	got, err := repo.CurrentTrafficCollectionPolicy(context.Background())
 	if err != nil {
-		t.Fatalf("CurrentNodeUsageMode() error = %v", err)
+		t.Fatalf("CurrentTrafficCollectionPolicy() error = %v", err)
 	}
-	if got != want {
-		t.Fatalf("CurrentNodeUsageMode() = %q, want %q", got, want)
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("CurrentTrafficCollectionPolicy() = %#v, want %#v", got, want)
 	}
 }

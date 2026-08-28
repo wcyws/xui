@@ -1,11 +1,12 @@
-# N08-F04 — ApplyPolicyDocument(policy)
+# N08-F04 — full TrafficPolicyDocument apply correction
 
-任务：从 PM07 Bundle 的 opaque TrafficPolicy JSON 严格应用 PM10 typed policy 到 Node singleton current policy。
+任务：在 PM10 full typed contract 合入后，修正 PM08 旧 mode-only fixture/build failure，并证明从 PM07 Bundle
+opaque TrafficPolicy JSON 到 Node singleton current policy 的完整文档应用。
 
 包含 Function ID：N08-F04 `ApplyPolicyDocument(policy)`。Function Issue
-[#778](https://github.com/wcyws/xui/issues/778)；PM tracking
+[#778](https://github.com/wcyws/xui/issues/778)（本 correction 复用并重开）；PM tracking
 [#41](https://github.com/wcyws/xui/issues/41)；唯一实现 branch
-`pm08/n08-f04-apply-policy-778`；只允许一个产品 PR。
+`pm08/n08-f04-full-policy-correction-778`；只允许一个产品 PR。
 
 ## 合同与数据流
 
@@ -14,11 +15,12 @@
   `trafficpolicy.TrafficPolicyDocument` 并显式调用 `Validate()`。
 - Consumer/store：只调用 PM10 N03-F23 `ReplaceCurrentTrafficPolicy(ctx, policy)`；成功只替换
   `singleton_id=1` current policy，不清零、不修改 usage/counter。
-- 输出：最小 `PolicyApplyResult`，只表达 policy apply 成功结果；不得借此实现完整 Apply pipeline。
+- 输出：既有最小 `PolicyApplyResult`，只表达 policy apply 成功结果；不得借此实现完整 Apply pipeline。
 
-Production policy 必须显式携带且只接受 `max_in_out`、`sum_in_out`、`outbound_only`。缺失/未知 mode、未知
-JSON 字段、malformed JSON 或额外 JSON value 直接失败，无 fallback。decode/validate/store 任一失败立即停止；
-decode/validate 失败时 store 零调用，store 阶段最多且恰好一次调用。
+Production policy 必须显式携带且只接受 `max_in_out`、`sum_in_out`、`outbound_only`，并显式携带
+`client_identities`、`inbound_identities`、`outbound_identities`。三类 map 原样传给 store。missing/unknown/
+duplicate/conflict/corrupt/trailing/invalid 输入直接失败，无 fallback。decode/validate/store 任一失败立即停止；
+decode/validate 失败时 store 零调用，store 阶段恰好一次调用。
 
 ## Ownership 与允许路径
 
@@ -30,18 +32,19 @@ decode/validate 失败时 store 零调用，store 阶段最多且恰好一次调
 
 ## 最小验证
 
-- 三种 mode 均严格 decode/validate 并传给 store。
-- 缺失/未知 mode、未知字段、malformed/extra JSON 失败，store 零调用。
+- 三种 mode 与三类 identity maps 均严格 decode/validate 并完整原样传给 store。
+- missing/unknown/duplicate/conflict/corrupt/trailing/invalid JSON 失败，store 零调用。
 - store 成功只调用一次并返回成功结果；store error 原样保留为 cause 且立即返回。
-- 使用 PM10 real repository + 临时已迁移 SQLite state.db 的最小集成证明：成功替换旧 policy，store failure
-  保持旧 policy，且成功/失败均保持既有 usage/counter 不变。
+- 使用 PM10 real repository + 临时已迁移 SQLite state.db 的最小集成证明：成功完整替换旧 policy，store
+  failure 保持旧完整 policy，且成功/失败均保持既有 usage/counter 不变。
 - focused test、race、vet、gofmt、`git diff --check` 与 exact allowlist；全仓测试仅用于识别本改动 regression，
   不扩张无关矩阵。
 
 ## 明确不做
 
-不调用 PM01 N03-F03；不实现 N02-F09、N08-F03/F05..F08、Slot、Controller policy、N05-F01、scheduler、
-quota/enforcement、UI、商业计费、retry、fallback、新抽象层或共享合同修改。
+不调用 PM01 N03-F03；不实现 N02-F09、C23-F09、N05-F01、PM01 state/core v5 assertions、PM09 metrics v5
+assertion、PM04 identity、compiler/applied maps、N08-F03/F05..F08、Slot、scheduler、telemetry、quota/enforcement、
+UI、商业计费、retry、fallback、新抽象层、共享合同修改、其他 Function 或全局 canonical。
 
 ## 启动与冲突规则
 
@@ -58,33 +61,58 @@ quota/enforcement、UI、商业计费、retry、fallback、新抽象层或共享
 
 ## 当前状态
 
-- 2026-08-24：PM08 已完成并合并 docs-only intake checkpoint PR #777（merge `32247dc`）。
-- Function Issue #778 已创建；唯一 branch `pm08/n08-f04-apply-policy-778` 基于
-  `origin/main@32247dccf7f6efb3c18d12a69199a21f70d995ba`。
-- 正式 Worker Session/task `01a0338b-221e-74c0-8060-6387c9c5262d`（`gpt-5.6-luna` / `max`）在 assigned
-  worktree `/root/.codex/worktrees/1d5d/xui` 完成并提交产品 head
-  `9682c10e8f92e3fb840878fabb5a95800b6f6c24`。它随后在运行 read-only review 时两次被账户
-  usage-limit `systemError` 终止，未能 push、创建 PR、更新本 current 或返回正式 Ready handoff；PM08 未创建
-  第二 Worker，保全 clean Worker worktree/branch，并从 exact committed head 接管只读验收与 integration。
+- fresh correction baseline：`origin/main@3f48f0ef3ecc9148d0cece6aea05b4594e10a5cc`；PM10 full-policy #821
+  merge 已在 main。旧 #779 production seam 仍存在；baseline `go test -count=1 ./internal/node/deploy`
+  在 `apply_policy_test.go` 的含 slice typed struct 直接比较处 build fail，且未证明完整文档。
+- Worker startup 已 materialize：本 Session `01a04923-f417-7862-8eba-f2c6c0a121bb`，正式 Worker，
+  `gpt-5.6-luna` / `max`；root saved project/host，当前 root 用户自己的 `HOME=/root`、
+  `CODEX_HOME=/root/.codex`、配置与 GitHub auth；完全访问，filesystem unrestricted/danger-full-access，
+  sandbox disabled，approval never。assigned cwd/worktree 为
+  `/root/.codex/worktrees/dcae/xui`，未进入 PM 或其他 worktree。
+- 启动时该 cwd 曾 detached 于 setup head `77cea776026b637ada0c55614db2976bc0abb134`，因为目标分支
+  当时暂由 PM assigned worktree `/root/.codex/worktrees/6050/xui` checkout；PM 明确释放后，本 Session
+  仅在 assigned cwd 执行 `git switch pm08/n08-f04-full-policy-correction-778`，现已 materialize/attach：
+  branch 与 upstream 同名、HEAD/setup head 均为 `77cea776026b637ada0c55614db2976bc0abb134`，worktree
+  clean 后开始修改。该 detached → attach 是同一 Worker 启动状态，不是第二 Worker 或新分支。
+- Fresh Git/GitHub：`origin=https://github.com/wcyws/xui.git`，`origin/main` 仍为上述 baseline；Issue #778
+  为 OPEN（用户要求的 REOPENED），tracking #41 为 OPEN，目标 branch 与 Issue/PM 记录一致，目标 branch
+  尚无产品 PR。`gh auth status` 使用当前 root 环境的 wcyws auth；未读取、恢复或管理 Zcode。
+- Fresh active catalog/call edges：N08-F04 仅消费 PM10 N03-F23，N02-F09 调用 N08-F04；N05-F01、C23-F09
+  仍为 PM10-owned adjacent functions，均未纳入本修改。实际代码确认 production 链为 Bundle opaque
+  `TrafficPolicy()` → PM10 strict `UnmarshalJSON` → 显式 `Validate()` → 单次
+  `ReplaceCurrentTrafficPolicy`；PM10 repository 只写 current policy，不访问 usage/counters。
+- 已完成最小 correction 的本地实现：仅修改 `internal/node/deploy/apply_policy_test.go`，将 mode-only
+  fixtures 改为完整四字段文档，验证三种 mode、三类 identity slices 的完整顺序和值；补齐
+  missing/unknown/duplicate/conflict/corrupt/trailing/invalid 的 zero-store 失败断言；真实 SQLite
+  repository 成功/失败分别验证完整 policy 替换/保留与 counters 不变；移除测试 helper 中已由
+  `statecore.MigrateStateDB` 组合执行的重复 traffic migration。
+- 当前验证（2026-08-29 fresh）：baseline focused build failure 已复现；修正后
+  `go test -count=100 -run '^TestApplyPolicyDocument' ./internal/node/deploy`、
+  `go test -race -count=20 -run '^TestApplyPolicyDocument' ./internal/node/deploy`、
+  `go vet ./internal/node/deploy`、
+  `go test -count=1 ./internal/contracts/trafficpolicy ./internal/node/state/trafficpolicy ./internal/node/deploy`、
+  `gofmt -d`、`git diff --check` 与相对 Worker 起点 `77cea776026b637ada0c55614db2976bc0abb134` 的 exact
+  allowlist 均通过。未运行全仓测试，未产生新的范围外失败；
+  未发现需要修改共享 contract、PM10 store、其他 ownership 或删除业务/fallback/兼容逻辑的情况。
+- Ready handoff（2026-08-29）：implementation commit 为
+  `a7ff864d592ecad05ad4119ecaab119695c61f2a`；Ready evidence commit 为
+  `7beb157d5ce92647ce3a8f1946ce8e0045814658`；其后的 current-finalization commit
+  `3963800039a4bfd17cb007b4bff3755b25c65b6a` 修正了 fixed-head/allowlist 口径。最新 remote head 由
+  PM 在验收时 fresh 核验；本文件不声称能精确写入包含自身修正的最终 commit。前一实现提交包含完整
+  policy fixture/strict failure assertions 与真实 repository success/failure evidence，后续文档提交收口
+  本 current startup/progress/verification/handoff record；Worker 不创建 PR、不合并。
+- 数据流闭环：PM07 Bundle `TrafficPolicy()` opaque JSON 进入 PM08 `ApplyPolicyDocument`，由 PM10 typed
+  `UnmarshalJSON`/`Validate` 严格解码，再通过唯一 N03-F23 `ReplaceCurrentTrafficPolicy` 一次写入完整
+  singleton policy；成功保留三类 identity slices，失败 zero-store，store failure 保留 cause，旧完整
+  policy 与 usage/counters 保持不变。PM08 可在固定 head 上复查后创建唯一产品 PR并完成 review/merge/Issue
+  closeout；本 Worker 没有 blocker 或功能性 technical debt。
+- 文档/归档边界：本文件是唯一 Worker current，已去重写入 startup、合同/依赖、实现进度、验证和下一步；
+  未迁移历史内容，暂无需要 PM08 修改 archive/index/README/tracking 的归档建议。本 Worker 未修改 PM08
+  README、tracking #41、领域 archive/index 或 global route/catalog；PM setup head 已在 Worker 启动前预先
+  带入 PM08 README/archive 的整理变更，Worker delta allowlist 不包含它们。
 
-## PM fixed-head recovery acceptance
+## 历史基线
 
-- 产品修改仅 `internal/node/deploy/apply_policy.go` 与 `apply_policy_test.go`。实现新增 narrow
-  `TrafficPolicyStore` seam、最小 `PolicyApplyResult{Applied bool}` 与 `ApplyPolicyDocument(ctx, raw, store)`；
-  strict decode/validate 后恰好一次调用 N03-F23 seam，失败保留真实 cause，成功只返回 applied result。
-- Provider/consumer 数据流：PM07 `Bundle.TrafficPolicy()` opaque JSON → PM08 strict PM10 contract
-  decode/validate → PM10 N03-F23 singleton replace。未触碰 PM07/PM10-owned code、通用 transaction、
-  usage/counter reset 或相邻 Function。
-- PM08 对 fixed point `567153368dbd4caf8817f7bca3ceabe8af41e45f...9682c10e8f92e3fb840878fabb5a95800b6f6c24`
-  完成 code-review skill 双轴验收：Standards `0 hard findings / 2 low-risk judgement calls`（plain wrapped errors
-  相对 deploy structured-error 风格、两条 real-repository test setup 重复；均按本任务最小合同与显式状态证据
-  保留，不引入新 error taxonomy/helper 抽象）；Spec `PASS / 0 findings`。
-- PM fresh 验证：focused `-count=100`、package race、PM10 contract/store tests、package/global vet、gofmt、
-  fixed-point `git diff --check` 全通过。`go test -count=1 ./...` 仅失败于未修改的 N02-F01 root
-  permission-probe；相同 focused failure 已在 PM baseline worktree复现，未发现 N08-F04 regression。
-- 唯一产品 PR [#779](https://github.com/wcyws/xui/pull/779) 已由 PM08 从同一 branch 创建；无 workaround
-  或 functional technical debt。Worker current 的阶段事实已去重；领域 README/tracking/archive/index 由
-  PM08 在 PR/merge 收口更新。
-- Lifecycle closeout：PR #779 已以 merge commit `106b315aec1abda09ea28c20306b3b8f21bb692d` 合入
-  `main`，Function Issue #778 已关闭；Worker task 已归档，clean assigned worktree 已回收，远端与本地
-  branch 均已删除。无遗留 blocker、workaround 或 functional technical debt。
+原 mode-only delivery #778/#779、Worker systemError recovery、accepted head 与 merge
+`106b315aec1abda09ea28c20306b3b8f21bb692d` 的逐项证据保留在
+[`../archive/README.md`](../archive/README.md) 与 GitHub；不得把该旧验收恢复成 full typed correction 已完成。
