@@ -93,14 +93,17 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 当前任务：既有 Function `N03-F02` 的 production traffic migration composition correction 已完成并通过
-  PM01 fixed-head acceptance；不新增 Function ID 或 points。唯一 Function Issue 为
-  [#817](https://github.com/wcyws/xui/issues/817)，tracking #21 保持 OPEN；唯一产品分支为
-  `pm01/n03-f02-traffic-composition`，产品 PR [#818](https://github.com/wcyws/xui/pull/818) 为
-  OPEN/DRAFT，PM 将负责标记 Ready、review、merge 与收口。
-- Accepted product/current head：`446c18cb580c3d253605f068693eaf35337dd265`；PM review 为 Standards 0 hard / 0 smells、Spec 0 findings。实现 commit 为 `629cc40`，task current evidence commit 为 `446c18c`。
-- Worker：唯一正式 Session `01a047f1-fdfa-7040-a971-7eb35fa6b0dd`，`gpt-5.6-luna / max`，cwd/worktree
-  `/root/.codex/worktrees/b3e3/xui`，root/uid 0，`HOME=/root`，`CODEX_HOME=/root/.codex`，完全访问、filesystem unrestricted、approval never。
+- 既有 Function `N03-F02` 的 production traffic migration composition correction 已完成；不新增 Function ID
+  或 points。Function Issue [#817](https://github.com/wcyws/xui/issues/817) 已 CLOSED，产品 PR
+  [#818](https://github.com/wcyws/xui/pull/818) 已在 final reviewed head
+  `a94e49ffbbb7e05834bfc1023664b1cffb88ca8e` 以 merge commit
+  `89f97d2650d6f725aea598f609fb693605fec255` 合入 `main`；tracking #21 保持 OPEN。
+- Accepted code/current head：`446c18cb580c3d253605f068693eaf35337dd265`；final reviewed head 为
+  `a94e49ffbbb7e05834bfc1023664b1cffb88ca8e`。PM review 为 Standards 0 hard / 0 smells、Spec 0 findings；实现
+  commit 为 `629cc40`。
+- Lifecycle：唯一正式 Worker Session `01a047f1-fdfa-7040-a971-7eb35fa6b0dd`（`gpt-5.6-luna / max`，
+  `/root/.codex/worktrees/b3e3/xui`，root 自有完全访问环境）已归档；clean Worker worktree 与 local/remote 产品
+  branch 均已回收。Active Worker 为 none。
 - 已交付行为：caller-owned open SQLite DB 经既有 `MigrateStateDB` runner 显式组合
   `core.Definitions()` v1、`traffic.Definitions()` v2/v3、`slots.Definitions()` v4，保持 normalize/sort、逐项
   transaction、metadata 与 `MigrationReport` 语义，完成后 `CurrentVersion=4`。fresh DB 创建四张 Node state
@@ -114,6 +117,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   Agent startup 或其他 Function；无 blocker、无 technical debt。
 - Worker 启动合同与完整证据见
   [`workers/n03-f02-traffic-migration-composition.md`](workers/n03-f02-traffic-migration-composition.md)。
+- 本 lifecycle 无 blocker、无新增 technical debt；PM01 不自动启动下一 Function。
 - Prior slot v4 lifecycle remains historical only：
   [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md)。
 

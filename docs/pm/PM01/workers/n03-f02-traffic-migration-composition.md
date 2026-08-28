@@ -1,6 +1,6 @@
 # Worker Task — N03-F02 production traffic migration composition correction
 
-- 状态：PM01 fixed-head accepted；唯一 Draft PR #818 open；merge pending
+- 状态：PM01 accepted / PR merged / Issue closed / Worker lifecycle closed
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#817
@@ -9,12 +9,13 @@
 - recovery commit：`2bb348aa0d9171fb3ab0d70efeee11b1b01e34be`
 - implementation commit：`629cc40` (`fix(pm01): compose node traffic migrations`)
 - evidence commit before this current refresh：`b738030e5d371fe38f619df8456dd5d66fbdf0ee` (`docs(pm01): record n03-f02 migration evidence`)
-- 产品 PR：`#818`（OPEN / DRAFT；base `main`；关联 #817 与 #21）
+- 产品 PR：`#818`（MERGED；final reviewed head `a94e49ffbbb7e05834bfc1023664b1cffb88ca8e`；
+  merge `89f97d2650d6f725aea598f609fb693605fec255`；关联 #817 与 #21）
 - Worker Session：`01a047f1-fdfa-7040-a971-7eb35fa6b0dd`（`gpt-5.6-luna / max`）
 - Worker cwd/worktree：`/root/.codex/worktrees/b3e3/xui`；root/uid 0；`HOME=/root`；
   `CODEX_HOME=/root/.codex`；danger-full-access / filesystem unrestricted / approval never
-- implementation branch：`pm01/n03-f02-traffic-composition`；implementation commit `629cc40` and evidence commit `b738030e5d371fe38f619df8456dd5d66fbdf0ee` are pushed；working tree clean before this current evidence refresh
-- fresh GitHub：Issue #817 OPEN，tracking #21 OPEN，Draft PR #818 OPEN on the unique branch；current user `wcyws` 的 `gh` credentials 可用
+- implementation branch：`pm01/n03-f02-traffic-composition`；implementation commit `629cc40` and evidence commit `b738030e5d371fe38f619df8456dd5d66fbdf0ee` were merged through PR #818；local/remote branch removed
+- fresh closeout：Issue #817 CLOSED，tracking #21 OPEN，PR #818 MERGED；Worker Session archived，clean assigned worktree removed，Active Worker none
 - Startup recovery：创建流程首次给 Worker materialize 为 clean detached
   `3cec6aa873011a4896d7c3d5d233f31e9229c2f1`，原因是唯一分支仍被 PM 的 clean worktree 占用；Worker 按
   DELIVERY 停止且未修改文件。PM 释放分支占用后只恢复本 Session，不创建替代 Worker/branch/PR。
@@ -86,7 +87,8 @@ SQLite DB，显式组合已有 provider：
 - Historical proof：v1+v4 database applies only v2/v3；existing node metadata and active A/B slot state survive；replay and reopen are metadata/data-stable no-ops。
 - Verification (all PASS): `gofmt -w internal/node/state/core/migrate.go internal/node/state/core/migrate_test.go`；`go test ./internal/node/state/core`；`go test -race ./internal/node/state/core`；`go vet ./internal/node/state/core`；`git diff --check`；strict allowed/forbidden path check。
 - Blocker/technical debt：none。Initial branch materialization conflict was resolved by PM01 recovery commit `2bb348a`；no schema/repository/policy or other-PM change remains。Final closeout head is the exact commit pushed with this current evidence refresh and returned directly to the replacement PM Session。
-- PM sync on handoff：PM01 should update its README/tracking #21 with the Worker Session, implementation commit, final pushed head, validation results, and unique Draft PR linking #817/#21。Worker does not modify PM README/tracking or close/merge any Issue/PR。
+- PM closeout：PM01 README 与 tracking #21 已同步 Worker Session、accepted/final/merge heads、验证和 lifecycle；
+  #817/#818 已关闭/合并，Worker Session、clean worktree 与 local/remote branch 已回收。
 
 ## 不在本任务处理
 
