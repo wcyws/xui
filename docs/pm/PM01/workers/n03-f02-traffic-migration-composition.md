@@ -1,6 +1,6 @@
 # Worker Task — N03-F02 production traffic migration composition correction
 
-- 状态：Implementation complete；Ready handoff pending push / Draft PR / PM01 acceptance
+- 状态：Ready handoff submitted；唯一 Draft PR #818 open；PM01 replacement acceptance pending
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#817
@@ -8,12 +8,13 @@
 - baseline：`21ea2876378f9487a9d803eea0b43cdf18f5d282`
 - recovery commit：`2bb348aa0d9171fb3ab0d70efeee11b1b01e34be`
 - implementation commit：`629cc40` (`fix(pm01): compose node traffic migrations`)
-- 产品 PR：待 Worker 推送实现后在本分支创建唯一 Draft PR
+- evidence commit before this current refresh：`b738030e5d371fe38f619df8456dd5d66fbdf0ee` (`docs(pm01): record n03-f02 migration evidence`)
+- 产品 PR：`#818`（OPEN / DRAFT；base `main`；关联 #817 与 #21）
 - Worker Session：`01a047f1-fdfa-7040-a971-7eb35fa6b0dd`（`gpt-5.6-luna / max`）
 - Worker cwd/worktree：`/root/.codex/worktrees/b3e3/xui`；root/uid 0；`HOME=/root`；
   `CODEX_HOME=/root/.codex`；danger-full-access / filesystem unrestricted / approval never
-- implementation branch/HEAD：`pm01/n03-f02-traffic-composition` / `629cc40`；working tree clean after implementation commit；remote push pending
-- fresh GitHub：Issue #817 OPEN，tracking #21 OPEN，目标分支尚无 PR；当前用户 `wcyws` 的 `gh` credentials 可用
+- implementation branch：`pm01/n03-f02-traffic-composition`；implementation commit `629cc40` and evidence commit `b738030e5d371fe38f619df8456dd5d66fbdf0ee` are pushed；working tree clean before this current evidence refresh
+- fresh GitHub：Issue #817 OPEN，tracking #21 OPEN，Draft PR #818 OPEN on the unique branch；current user `wcyws` 的 `gh` credentials 可用
 - Startup recovery：创建流程首次给 Worker materialize 为 clean detached
   `3cec6aa873011a4896d7c3d5d233f31e9229c2f1`，原因是唯一分支仍被 PM 的 clean worktree 占用；Worker 按
   DELIVERY 停止且未修改文件。PM 释放分支占用后只恢复本 Session，不创建替代 Worker/branch/PR。
@@ -84,7 +85,7 @@ SQLite DB，显式组合已有 provider：
 - Fresh proof：真实 runner 产生 `node_meta`、`traffic_counters`、`current_traffic_policy`、`core_slots` 和精确 v1-v4 metadata；counter public `Get` returns `errors.Is(ErrNotFound)` plus `sql.ErrNoRows` rather than `no such table`; public `AddDelta/Get` and policy `ReplaceCurrentTrafficPolicy/CurrentNodeUsageMode` succeed on the same DB。
 - Historical proof：v1+v4 database applies only v2/v3；existing node metadata and active A/B slot state survive；replay and reopen are metadata/data-stable no-ops。
 - Verification (all PASS): `gofmt -w internal/node/state/core/migrate.go internal/node/state/core/migrate_test.go`；`go test ./internal/node/state/core`；`go test -race ./internal/node/state/core`；`go vet ./internal/node/state/core`；`git diff --check`；strict allowed/forbidden path check。
-- Blocker/technical debt：none。Initial branch materialization conflict was resolved by PM01 recovery commit `2bb348a`；no schema/repository/policy or other-PM change remains。
+- Blocker/technical debt：none。Initial branch materialization conflict was resolved by PM01 recovery commit `2bb348a`；no schema/repository/policy or other-PM change remains。Final closeout head is the exact commit pushed with this current evidence refresh and returned directly to the replacement PM Session。
 - PM sync on handoff：PM01 should update its README/tracking #21 with the Worker Session, implementation commit, final pushed head, validation results, and unique Draft PR linking #817/#21。Worker does not modify PM README/tracking or close/merge any Issue/PR。
 
 ## 不在本任务处理
