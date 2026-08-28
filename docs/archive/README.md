@@ -100,6 +100,9 @@
 - [`2026-08-28_USER_DIALOGUE_REVIEWER_CLOSEOUT_AUTO_HANDOFF.md`](2026-08-28_USER_DIALOGUE_REVIEWER_CLOSEOUT_AUTO_HANDOFF.md)：
   关键词 `Reviewer返回`、`交接提示词`、`不要自动交接`、`自动交接`；核对用户先要求只提供提示词、随后
   明确覆盖为自动创建继任 Supervisor 的本轮纠正。
+- [`2026-08-28_USER_DIALOGUE_SUPERVISOR_NO_MANUAL_CONTINUE.md`](2026-08-28_USER_DIALOGUE_SUPERVISOR_NO_MANUAL_CONTINUE.md)：
+  关键词 `不要老停下来`、`继续`、`准备交接`、`自动化`、`刚刚交接完成`、`重大决策或故障`；核对继任
+  Supervisor 完成接管后必须自动续跑、不得等待用户手动启动下一步，以及允许暂停的最小条件。
 
 ## 2026-08-27 PM09 current/history 整理
 
