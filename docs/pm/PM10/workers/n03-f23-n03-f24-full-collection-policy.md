@@ -51,8 +51,10 @@ GitHub：PM tracking [#715](https://github.com/wcyws/xui/issues/715)；Function 
 [#820](https://github.com/wcyws/xui/issues/820)；唯一 branch `pm10/n03-f23-n03-f24-full-policy-820`；PR 待 Worker
 实现后由 PM 创建和管理。
 
-基线与 lifecycle：fresh `origin/main@70cfc9a2039af11c29735f7760650b2fdc477287`；正式 Worker 尚未创建。创建后
-由 PM 记录 exact Session、`gpt-5.6-luna`/`max`、完全访问、root own environment、allocated cwd/startup head。
+基线与 lifecycle：fresh `origin/main@70cfc9a2039af11c29735f7760650b2fdc477287`；正式 Worker Session
+`01a04808-9829-7a01-a356-d04751b7473f`，`gpt-5.6-luna`/`max`，root saved project/host、完全访问/root own
+environment，Codex allocated cwd `/root/.codex/worktrees/cbd4/xui`；clean startup
+`f974d48ae0999e88bd2d89f41b0bfdacde073741`，PM 启动验收通过且 Worker active。
 
 不在本任务处理：N05-F01、N08-F04 实现、C23-F09、PM04 identity、compiler maps、scheduler、telemetry、
 quota/enforcement、Controller/UI、Agent startup、catalog/global canonical、其他 Function、Zcode 或任何 traffic

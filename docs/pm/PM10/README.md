@@ -125,12 +125,14 @@
 
 ## 当前状态
 
-- 状态：N03-F23/N03-F24 full collection policy correction 已启动，pre-Worker 文档与 Issue 已建立；正式 Worker
-  尚未创建。N05-F01 仍 blocked 且未启动。
+- 状态：N03-F23/N03-F24 full collection policy correction 已启动，唯一正式 Worker 已 materialize 并通过 PM
+  启动验收。N05-F01 仍 blocked 且未启动。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
 - 当前任务：Function correction Issue [#820](https://github.com/wcyws/xui/issues/820) OPEN；唯一 branch
   `pm10/n03-f23-n03-f24-full-policy-820`；产品 PR 待 Worker 实现后由 PM 创建。
-- Active Worker：无，待 pre-Worker current commit 后创建唯一正式 `gpt-5.6-luna` / reasoning `max` Worker。
+- Active Worker：Session `01a04808-9829-7a01-a356-d04751b7473f`，`gpt-5.6-luna` / reasoning `max`；root
+  saved project/host，Codex allocated cwd `/root/.codex/worktrees/cbd4/xui`，完全访问/root own environment；启动时
+  clean exact `f974d48ae0999e88bd2d89f41b0bfdacde073741`，当前 active。PM 是唯一控制者。
 - fresh baseline：`origin/main@70cfc9a2039af11c29735f7760650b2fdc477287`；#817/#818/#819 已把 PM10 traffic
   migrations 纳入 production `MigrateStateDB` 并闭环。共享 `/work/xui` 只读，不在其中修改或切分支。
 - 当前 full-policy 合同：required 三值 `node_usage_mode` 与 required
