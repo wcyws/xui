@@ -123,6 +123,10 @@ Function/主题关键词筛选，再打开精确文件；例如查 `C01-F61` 只
   不作为 live 队列。
 - `REVIEW_2026-08-16_N02_F01_LISTEN_UNIX_SOCKET.md`：N02-F01 Unix socket listener 合同与边界。
 - `REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`：历史 Zcode 协作扩容方案与纠偏；不构成当前启动授权。
+- `REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md`：N05-F01 cross-PM client/Xray stat identity、
+  policy-first collector、independent cycle delta 与最小 `TrafficCollectReport` canonical 合同；按 `N05-F01`、
+  `TrafficCollectReport`、`C09-F08`、`N03-F10/F12/F24` 追溯。产品实现与 live blocker 仍须回到 PM04/PM10
+  current 和 fresh code/GitHub 核验。
 
 覆盖性规则：新增任何 `docs/core/REVIEW_*.md` 时，必须在本节加入日期/主题模式或精确条目；读取时先按
 `REVIEW_<YYYY-MM-DD>_*<Function-or-topic>*` 搜索，再依据标题和检查范围确认命中，禁止按目录全量读取。

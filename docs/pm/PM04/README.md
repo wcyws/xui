@@ -31,6 +31,10 @@
 
 **主要交付：**
 - 实现全局 Client、节点绑定及 Client Repository/REST adapters。
+- C09-F08 向 PM10/C23-F09 提供 typed Node Client identity view：stable `client_id` 与非展示
+  `xray_user_stat_identity` 显式成对；display name/email、VLESS UUID、HY2 auth/password 均不得作为 traffic
+  counter key。精确 consumer 合同见
+  [`N05-F01 identity/report canonical Review`](../../core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md)。
 - Client Binding 只维护 ClientRef、Inbound 关联和 enabled 等非 Traffic 字段；quota/expiry/reset 的执行请求必须交给 PM10，PM04 不把这些字段写入 Draft。`C09-F09` 只构造 reset request DTO，不执行 reset。
 - 自有路径中的接口、实现、迁移和必要验证说明。
 - 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
@@ -95,5 +99,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 状态：未启动
 - 当前任务：无
 - 已完成能力：无
-- 阻塞/待协作：无
-- 建议第一项：`C01-F11`
+- 阻塞/待协作：N05-F01 明确等待 PM04 GlobalClient/Binding repository 与 C09-F08 真实 read seam；fresh main
+  只有 PM05 Neutral IR 的 read-only `GlobalClient.ID`/`ClientRef.ClientID`，没有 PM04 产品类型、repository、
+  migration 或 adapter。PM04 不实现 Node collector/policy store，也不把 display/credential 与 stat identity 混同。
+- Provider/consumer handoff：PM04 C01 repository + C09-F08 → PM10 C23-F09；后者负责写入 PM10-owned policy
+  document。Node runtime 不依赖 Controller PM04 package。
+- 建议顺序：先完成能支撑 C09-F08 的最小 Client/Binding repository/service chain，再交付 C09-F08；不得只建
+  DTO/schema 或 fake provider。原建议第一项仍为 `C01-F11`，但 N05-F01 blocker 只在上述真实链闭合后解除。
