@@ -73,7 +73,7 @@ cwd/worktree、filesystem/sandbox、approval、Git baseline/branch 状态、toke
   `16d37883e9fbd870e79aa32d7aebbe3f37f65c7b`。
 - Worker 已完成实现与 focused 验证；本地保持系统分配的 detached HEAD，不切换分支；唯一远端任务分支
   `origin/pm10/n03-f12-n05-f04-independent-cycle-delta-813` 已显式推送并与实现 head 相等。
-- PR：唯一产品 PR [#814](https://github.com/wcyws/xui/pull/814) 已由 PM10 创建并完成产品验收，等待合并。
+- PR：唯一产品 PR [#814](https://github.com/wcyws/xui/pull/814) 已由 PM10 验收并合并。
 
 ## Implementation / Ready handoff
 
@@ -112,4 +112,8 @@ cwd/worktree、filesystem/sandbox、approval、Git baseline/branch 状态、toke
   service exact-once 原样转发、provider error identity/cause、失败零修改、重开持久化与允许路径；无返修项。
 - PM10 重跑 focused test/vet、gofmt diff、`git diff --check` 与从 fresh base 的 path check，全部 PASS。
 - #814 是本任务唯一产品 PR；无第二 branch/Issue/Worker/PR，无 migration、workaround 或功能技术债。合并与
-  Issue/branch/worktree/Session 回收由 PM10 在同一 lifecycle 完成。
+  Issue/branch/worktree/Session 回收已由 PM10 在同一 lifecycle 完成。
+- Final reviewed head：`9e140c07c666288921a0856c99050678984b4734`；merge commit：
+  `688aa00b5f89ec8fd580e754c15597e186676929`。#813 已 CLOSED，#814 已 MERGED；远端任务 branch 已删除，
+  Worker Session 已归档，clean allocated worktree 已回收。merged-main focused test/vet、gofmt diff 与
+  `git diff --check` 均 PASS。

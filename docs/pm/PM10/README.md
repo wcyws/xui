@@ -108,9 +108,9 @@
 
 ## 当前执行顺序
 
-1. 当前唯一任务是 [N03-F12/N05-F04 independent cycle delta correction](workers/n03-f12-n05-f04-independent-cycle-delta.md)：
-   只修正既有 atomic raw/boot provider seam，不实现任何 caller；
-2. 之后仍须分别完成 identity-policy 与 N03-F24 full-policy read corrections；PM04 C09-F08、
+1. [N03-F12/N05-F04 independent cycle delta correction](workers/n03-f12-n05-f04-independent-cycle-delta.md)
+   已合入并完整回收 lifecycle；
+2. 下一步仍须分别完成 identity-policy 与 N03-F24 full-policy read corrections；PM04 C09-F08、
    compiler-applied identities、C23-F09→N08-F04→N03-F23/N03-F24 真实 provider 链全部 fresh 闭合后，才可
    启动单一 `N05-F01 CollectTrafficOnce(ctx)` Worker。
 
@@ -126,32 +126,32 @@
 
 ## 当前状态
 
-- 状态：正式 PM10 Session `01a045ee-a92a-7c11-a7a5-31406f58af3d` 已在 root saved project/host 的系统
-  分配 worktree `/root/.codex/worktrees/0613/xui` 完成启动核验；当前只执行 N03-F12/N05-F04 independent
-  cycle delta correction。N05-F01 identity/report Review 已冻结 canonical 合同，但 N05-F01 仍 blocked 且未启动。
+- 状态：N03-F12/N05-F04 independent cycle delta correction 已完成并合入；当前无 Active Worker。
+  N05-F01 identity/report Review 已冻结 canonical 合同，但剩余 identity/full-policy providers 未闭合，
+  N05-F01 仍 blocked 且未启动。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：Function Issue [#813](https://github.com/wcyws/xui/issues/813) OPEN；唯一实现分支
-  `pm10/n03-f12-n05-f04-independent-cycle-delta-813`；唯一产品 PR
-  [#814](https://github.com/wcyws/xui/pull/814) 已完成 PM 产品验收，等待合并。
-- Worker：正式 Session `01a045f3-94a7-7ff3-b30f-81ff97eaac5d`，`gpt-5.6-luna` / `max`，root saved
-  project/host，完全访问、approval never，系统分配 worktree `/root/.codex/worktrees/c0ac/xui`；startup clean
-  head `16d37883e9fbd870e79aa32d7aebbe3f37f65c7b`，focused baseline PASS。Worker 已 Ready handoff，未创建或
-  管理 Issue/PR；PM10 是唯一验收/合并/回收者。
-- 当前核验 baseline：`origin/main@4930c253a9bfb3862eb48438055270e1aabcb803`；PM Session detached clean HEAD
-  已 fast-forward 到该 baseline。共享 `/work/xui` 只读核验仍停在旧且 dirty 的 main，不得修改或清理。
+- 当前任务：无。Function Issue [#813](https://github.com/wcyws/xui/issues/813) CLOSED；唯一产品 PR
+  [#814](https://github.com/wcyws/xui/pull/814) MERGED。
+- Active Worker：无。正式 Worker Session `01a045f3-94a7-7ff3-b30f-81ff97eaac5d` 已归档；clean allocated
+  worktree `/root/.codex/worktrees/c0ac/xui`、本地/远端任务 branch 均已回收。
+- 产品 merge baseline：`688aa00b5f89ec8fd580e754c15597e186676929`。共享 `/work/xui` 全程只读核验，
+  仍是落后且 dirty 的 main；本 PM 未修改、切分支或清理。
 - 当前 correction 合同：N03-F12 接受 `scope + directional_delta + cycle_delta + current_raw + boot_id`，单条
   SQLite statement 累计 directional totals、以独立 `cycle_delta` 累计 `cycle_usage`、替换 raw/boot 并返回
   committed row；N05-F04 全参数原样恰一次转发，保留 provider error identity/cause，不重算、不重试、不吞错。
-- accepted product head：`870fdbc7fd4137d291ddb92b251fef5377afca6a`。实际代码只改
+- accepted product head：`870fdbc7fd4137d291ddb92b251fef5377afca6a`；final reviewed head：
+  `9e140c07c666288921a0856c99050678984b4734`；merge：
+  `688aa00b5f89ec8fd580e754c15597e186676929`。实际代码只改
   `internal/node/state/counters/{repository.go,repository_test.go}` 与
   `internal/node/traffic/{counter_service.go,counter_service_test.go}`；无 migration。Worker 与 PM10 各自运行
   focused test/vet、gofmt/diff/path check 均 PASS；PM10 逐项验收 SQL 原子数据流、exact-once 与错误保真，无返修项。
-- 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic delta repository、N05-F04
-  thin service 与 N05-F05 MAX/SUM/outbound 三模式 pure leaf 已交付
-- 阻塞/依赖：N05-F01 等待四个真实 prerequisite：PM04 C09-F08 stable client/stat identity view；最终 Xray
-  user identity 与 in/out tag map；C23-F09→N08-F04→N03-F23 完整 collection policy apply；N03-F24 full-policy
-  single read 与 N03-F12/N05-F04 独立 `cycle_delta` correction。active catalog 已补 N05-F01→N03-F10 baseline
-  edge。PM08 N04-F10 production provider #753/#754 已完成，PM10 只传 context。
+- 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic repository（含独立
+  `cycle_delta`、raw/boot 同 statement 写回）、N05-F04 exact-once thin service 与 N05-F05 MAX/SUM/outbound
+  三模式 pure leaf 已交付。
+- 阻塞/依赖：N05-F01 仍等待三个真实 prerequisite：PM04 C09-F08 stable client/stat identity view；最终 Xray
+  user identity 与 in/out tag map；C23-F09→N08-F04→N03-F23 完整 collection policy apply 与 N03-F24
+  full-policy single read。active catalog 已补 N05-F01→N03-F10 baseline edge；independent cycle delta blocker
+  已由 #813/#814 解除。PM08 N04-F10 production provider #753/#754 已完成，PM10 只传 context。
 - 当前 TrafficPolicy 合同：`internal/contracts/trafficpolicy` 继续由 PM10 唯一落盘。下一 correction 必须在
   required 三值 `node_usage_mode` 外携带 client/inbound/outbound canonical ID↔Xray identity/tag maps；缺失、
   重复、冲突或非法直接失败，无 runtime fallback。现有 mode-only Go schema 不等于 correction 已完成。
@@ -164,8 +164,7 @@
 - 历史/current 判断：已收口 Worker 文档仍直接定义 N05-F01 即将消费的 provider 行为，暂不迁移 archive；README 已移除旧“建议起步”和已收口 #759 lifecycle 流水，保留能力与依赖事实。
 - 路由/归档检查：`docs/routes/PM_INDEX.md` 已准确路由 PM10 与 Worker 文档责任；本任务未迁移或新增历史，
   `docs/archive/README.md` 索引无实际差异，二者本轮不修改。
-- 生命周期：#813 OPEN；#814 OPEN；唯一 branch 已发布；Worker Ready handoff。既有 #768/#769 lifecycle 已
-  完整回收；tracking #715 保持 OPEN。PM10 下一步合并 #814，并同轮关闭/核验 #813、归档 Worker、回收 clean
-  worktree 与本地/远端 branch，再把本 README 收口到 merged-main truth。
+- 生命周期：#813 CLOSED；#814 MERGED；唯一任务 branch、Worker worktree 与 Worker Session 已完整回收；
+  tracking #715 保持 OPEN 以承载 PM10 剩余范围。既有 #768/#769 lifecycle 也保持已回收。
 - 当前边界：只完成 independent cycle delta correction；不得直接启动 N05-F01、full collection policy、PM04
   identity、scheduler、telemetry、quota/enforcement、Controller/UI、Agent startup、其他 Function 或 Zcode。
