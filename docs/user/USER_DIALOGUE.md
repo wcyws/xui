@@ -26,7 +26,8 @@
   canonical、Supervisor route 与 DELIVERY。同一 Role/任务链交接不得因 token/usage 不可用自行迁到另一
   Linux 用户，以及“先处理好文档再交接”的 2026-08-25 原始纠正见 archive 对应专题。接管后不得停在
   确认、N08-F03 中断时只恢复同一链、该 lifecycle 完成后正式交接的 2026-08-26 原始要求也见 archive
-  对应专题。
+  对应专题。继任 Supervisor 接管确认后不得等待用户手动发送“继续”，并只在重大决策、真实故障/blocker
+  或正式换届时暂停新增推进的 2026-08-28 再次纠正，也见 archive 对应专题。
 - **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、
   HTTPS、IPC、Xray IR/compiler、deployment 与自治能力。出现合同缺口时先查已登记 Reference，并按需
   横向抽查同类高关注项目；把可复用事实与架构差异整理后，再将真正剩余的产品选择交给用户。官方
