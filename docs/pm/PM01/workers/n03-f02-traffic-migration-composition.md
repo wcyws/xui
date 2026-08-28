@@ -1,13 +1,18 @@
 # Worker Task — N03-F02 production traffic migration composition correction
 
-- 状态：PM01 kickoff prepared；正式 Worker 尚未创建
+- 状态：正式 Worker startup materialization recovery；同一 Session 保持唯一
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21
 - Function Issue：#817
 - 唯一产品分支：`pm01/n03-f02-traffic-composition`
 - baseline：`21ea2876378f9487a9d803eea0b43cdf18f5d282`
 - 产品 PR：待 Worker 推送实现后在本分支创建唯一 PR
-- Worker Session / cwd / 权限：待 PM 创建并完成启动验收后填写
+- Worker Session：`01a047f1-fdfa-7040-a971-7eb35fa6b0dd`（`gpt-5.6-luna / max`）
+- Worker cwd/worktree：`/root/.codex/worktrees/b3e3/xui`；root/uid 0；`HOME=/root`；
+  `CODEX_HOME=/root/.codex`；danger-full-access / filesystem unrestricted / approval never
+- Startup recovery：创建流程首次给 Worker materialize 为 clean detached
+  `3cec6aa873011a4896d7c3d5d233f31e9229c2f1`，原因是唯一分支仍被 PM 的 clean worktree 占用；Worker 按
+  DELIVERY 停止且未修改文件。PM 释放分支占用后只恢复本 Session，不创建替代 Worker/branch/PR。
 
 ## 唯一启动链与环境
 

@@ -116,9 +116,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `migrations/node/{core,traffic,slots}/**`、`internal/node/state/{counters,trafficpolicy}/**`、catalog、其他 PM、
   N05-F01/full policy/PM04 identity/compiler/scheduler/telemetry/quota/Agent startup 或其他 Function。
 - Worker 启动合同与可恢复交接见
-  [`workers/n03-f02-traffic-migration-composition.md`](workers/n03-f02-traffic-migration-composition.md)。创建正式
-  Worker 前 Active Worker 为 none；exact Session、cwd/worktree、baseline、PR 与 lifecycle 状态将在启动验收后
-  同步到本节和 tracking #21。
+  [`workers/n03-f02-traffic-migration-composition.md`](workers/n03-f02-traffic-migration-composition.md)。唯一正式
+  Worker Session `01a047f1-fdfa-7040-a971-7eb35fa6b0dd`（`gpt-5.6-luna / max`，root 自有完全访问环境，
+  worktree `/root/.codex/worktrees/b3e3/xui`）首次 materialize 为 clean detached `3cec6aa`，因为唯一分支仍被
+  PM clean worktree 占用而按 DELIVERY 停止；PM 正在释放该占用并恢复同一 Session，不创建第二 Worker。
+  baseline 为 `21ea2876378f9487a9d803eea0b43cdf18f5d282`，产品 PR 尚未创建。
 - 上一轮 slot v4 composition 已收口，不得恢复旧 Role/branch：精确 current/历史线索见
   [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md) 与
   [`archive/n03-f02-slot-migration-composition.md`](archive/n03-f02-slot-migration-composition.md)。
