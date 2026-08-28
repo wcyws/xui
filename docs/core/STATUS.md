@@ -1,25 +1,27 @@
 # XUI 当前状态
 
 - 文档版本：v3.7 P0
-- 更新时间：2026-08-27
+- 更新时间：2026-08-28
 - GitHub：`wcyws/xui`
 - 当前阶段：Controller 已可运行；Node IPC、deployment、流量/配额与自治主链尚未整体闭环。
 
 ## 当前工作锁
 
-- 正式 Supervisor Session `01a041e7-c3f0-76e2-88d2-e5f8a154ac83` 位于 root saved project/host，系统分配
-  worktree `/root/.codex/worktrees/fcf4/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 已从唯一
-  启动链完成 fresh 接管；没有跨 Linux 用户 fallback。
+- 正式 Supervisor Session `01a045e9-a38d-7982-8ec4-b2a0f80c49ef` 位于 root saved project/host，系统分配
+  worktree `/root/.codex/worktrees/de35/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 已从唯一
+  启动链完成 fresh 接管；没有跨 Linux 用户 fallback。前任 Supervisor
+  `01a041e7-c3f0-76e2-88d2-e5f8a154ac83` 已归档。
 - N02-F10 的正式 PM08 `01a041ec-5c75-73b1-8703-eff676e00a93` / Worker
   `01a041ef-fbcd-7c71-aa15-afb022752efd` 与 N10-F03 的正式 PM09
   `01a04205-6d6e-7661-95f4-229eb5444e85` / Worker `01a0420a-9c61-7270-8c4c-b045793cfcfa` 均已完成并
   归档；clean worktree、产品本地/远端 branch 均已回收。当前无 Active Reviewer、PM 或 Worker，不恢复旧 Role。
 - N05-F01 canonical Reviewer `01a0421a-208b-7313-b30a-b297f6d2b794` 已通过 docs-only PR #810 完成并归档；
   head `449ba13497eabf150779a127df33481ae31f59d0`，merge/current
-  `f6329eca8c6ab5585f1d3b65b38ff5e350c79bad`。当前无 Active Reviewer、PM 或 Worker。
-- 用户已明确要求本轮自动交接。新产品调度现已冻结；当前 Supervisor 只持久化 fresh current、创建新的正式
-  Supervisor 并等待其接管确认。继任者接管后的第一条产品链是新建正式 PM10/唯一 Worker，先完成
-  N03-F12/N05-F04 independent cycle delta correction；不得直接启动 N05-F01。
+  `f6329eca8c6ab5585f1d3b65b38ff5e350c79bad`。当前无 Active Reviewer；该 Reviewer 链不恢复。
+- 自动交接已完成。正式 PM10 Session `01a045ee-a92a-7c11-a7a5-31406f58af3d` 已在 root saved project/host
+  的系统分配 worktree `/root/.codex/worktrees/0613/xui` 启动；它必须先实际整理 PM10 README/route/index，
+  再创建和管理唯一 Worker，只完成 N03-F12/N05-F04 independent cycle delta correction。不得直接启动
+  N05-F01；Active Worker、branch、Issue/PR 与回收状态使用前必须 fresh 查询。
 
 ## 当前 blocker 与下一步
 
@@ -73,7 +75,7 @@
 - tracking #715 与 PM09 tracking #805 保持 OPEN；Reviewer PR #810 合并后 fresh 当前产品 PR 为空；历史遗留 Zcode stacked PR 不属于本轮且
   不得管理。
 - 共享 `/work/xui` fresh 只读核验为 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
-  `origin/main@f6329eca8c6ab5585f1d3b65b38ff5e350c79bad` 210 commits，且存在前任留下的未提交文档差异；本
+  `origin/main@ff6c2f1a5475ead67d7fdf503af0d2c113fe059c` 212 commits，且存在前任留下的未提交文档差异；本
   Supervisor 不得在那里修改、切分支或清理这些差异。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
