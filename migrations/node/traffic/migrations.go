@@ -3,6 +3,7 @@ package traffic
 
 import (
 	"database/sql"
+	"encoding/json"
 
 	nodemigrations "github.com/wcyws/xui/migrations/node/core"
 )
@@ -24,6 +25,13 @@ const (
 	// CurrentTrafficPolicyTable is the singleton table read and written by the
 	// PM10 current traffic policy repository.
 	CurrentTrafficPolicyTable = "current_traffic_policy"
+	// CurrentTrafficPolicyCollectionMigrationVersion is the forward migration
+	// that adds storage for the complete collection policy. Version 4 is owned
+	// by the Node slot domain, so this PM10 migration follows it at version 5.
+	CurrentTrafficPolicyCollectionMigrationVersion = 5
+	// CurrentTrafficPolicyCollectionMigrationName is the stable migration name
+	// paired with the complete collection-policy upgrade.
+	CurrentTrafficPolicyCollectionMigrationName = "upgrade_current_traffic_policy_collection"
 )
 
 // CreateTrafficCountersSQL creates one counter row per exact traffic scope.
@@ -51,6 +59,80 @@ CREATE TABLE current_traffic_policy (
     node_usage_mode TEXT NOT NULL
 )`
 
+// AddCurrentTrafficPolicyJSONSQL adds the complete policy payload to the v3
+// singleton. The temporary empty default lets SQLite add the NOT NULL column
+// to an already-populated v3 table; the upgrade immediately backfills every
+// existing row with a typed empty-map document.
+const AddCurrentTrafficPolicyJSONSQL = `
+ALTER TABLE current_traffic_policy
+ADD COLUMN policy_json TEXT NOT NULL DEFAULT ''`
+
+type legacyCurrentTrafficPolicy struct {
+	NodeUsageMode      string     `json:"node_usage_mode"`
+	ClientIdentities   []struct{} `json:"client_identities"`
+	InboundIdentities  []struct{} `json:"inbound_identities"`
+	OutboundIdentities []struct{} `json:"outbound_identities"`
+}
+
+type legacyCurrentTrafficPolicyRow struct {
+	singletonID int
+	policyJSON  []byte
+}
+
+func upgradeCurrentTrafficPolicyCollection(tx *sql.Tx) error {
+	if _, err := tx.Exec(AddCurrentTrafficPolicyJSONSQL); err != nil {
+		return err
+	}
+
+	rows, err := tx.Query(
+		"SELECT singleton_id, node_usage_mode FROM " + CurrentTrafficPolicyTable,
+	)
+	if err != nil {
+		return err
+	}
+	var legacyRows []legacyCurrentTrafficPolicyRow
+	for rows.Next() {
+		var singletonID int
+		var mode string
+		if err := rows.Scan(&singletonID, &mode); err != nil {
+			_ = rows.Close()
+			return err
+		}
+		policyJSON, err := json.Marshal(legacyCurrentTrafficPolicy{
+			NodeUsageMode:      mode,
+			ClientIdentities:   make([]struct{}, 0),
+			InboundIdentities:  make([]struct{}, 0),
+			OutboundIdentities: make([]struct{}, 0),
+		})
+		if err != nil {
+			_ = rows.Close()
+			return err
+		}
+		legacyRows = append(legacyRows, legacyCurrentTrafficPolicyRow{
+			singletonID: singletonID,
+			policyJSON:  policyJSON,
+		})
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return err
+	}
+	if err := rows.Close(); err != nil {
+		return err
+	}
+
+	for _, row := range legacyRows {
+		if _, err := tx.Exec(
+			"UPDATE "+CurrentTrafficPolicyTable+" SET policy_json = ? WHERE singleton_id = ?",
+			row.policyJSON,
+			row.singletonID,
+		); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // Definitions returns the ordered explicit traffic migration definitions. The
 // Node core migration runner remains the composition owner; this package only
 // supplies the domain migrations.
@@ -71,6 +153,11 @@ func Definitions() []nodemigrations.Migration {
 				_, err := tx.Exec(CreateCurrentTrafficPolicySQL)
 				return err
 			},
+		},
+		{
+			Version: CurrentTrafficPolicyCollectionMigrationVersion,
+			Name:    CurrentTrafficPolicyCollectionMigrationName,
+			Up:      upgradeCurrentTrafficPolicyCollection,
 		},
 	}
 }

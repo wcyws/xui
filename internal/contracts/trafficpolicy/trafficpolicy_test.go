@@ -2,24 +2,74 @@ package trafficpolicy
 
 import (
 	"encoding/json"
+	"reflect"
 	"testing"
 )
 
 func TestTrafficPolicyDocumentStrictJSONContract(t *testing.T) {
+	valid := `{"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"client-a","xray_user_stat_identity":"xui-client:client-a"}],"inbound_identities":[{"object_id":"inbound-a","xray_tag":"inbound-tag-a"}],"outbound_identities":[{"object_id":"outbound-a","xray_tag":"outbound-tag-a"}]}`
 	tests := []struct {
 		name string
 		data string
-		want NodeUsageMode
+		want TrafficPolicyDocument
 		fail bool
 	}{
-		{name: "max", data: `{"node_usage_mode":"max_in_out"}`, want: NodeUsageModeMaxInOut},
-		{name: "sum", data: `{"node_usage_mode":"sum_in_out"}`, want: NodeUsageModeSumInOut},
-		{name: "outbound", data: `{"node_usage_mode":"outbound_only"}`, want: NodeUsageModeOutboundOnly},
-		{name: "missing", data: `{}`, fail: true},
-		{name: "unknown value", data: `{"node_usage_mode":"inbound_only"}`, fail: true},
-		{name: "unknown field", data: `{"node_usage_mode":"sum_in_out","extra":true}`, fail: true},
-		{name: "wrong field case", data: `{"Node_Usage_Mode":"sum_in_out"}`, fail: true},
-		{name: "duplicate field", data: `{"node_usage_mode":"sum_in_out","node_usage_mode":"max_in_out"}`, fail: true},
+		{
+			name: "empty collections",
+			data: `{"node_usage_mode":"max_in_out","client_identities":[],"inbound_identities":[],"outbound_identities":[]}`,
+			want: TrafficPolicyDocument{
+				NodeUsageMode:      NodeUsageModeMaxInOut,
+				ClientIdentities:   []ClientTrafficIdentity{},
+				InboundIdentities:  []TaggedTrafficIdentity{},
+				OutboundIdentities: []TaggedTrafficIdentity{},
+			},
+		},
+		{
+			name: "all collections",
+			data: valid,
+			want: TrafficPolicyDocument{
+				NodeUsageMode: NodeUsageModeSumInOut,
+				ClientIdentities: []ClientTrafficIdentity{{
+					ClientID: "client-a", XrayUserStatIdentity: "xui-client:client-a",
+				}},
+				InboundIdentities: []TaggedTrafficIdentity{{
+					ObjectID: "inbound-a", XrayTag: "inbound-tag-a",
+				}},
+				OutboundIdentities: []TaggedTrafficIdentity{{
+					ObjectID: "outbound-a", XrayTag: "outbound-tag-a",
+				}},
+			},
+		},
+		{
+			name: "outbound mode",
+			data: `{"node_usage_mode":"outbound_only","client_identities":[],"inbound_identities":[],"outbound_identities":[]}`,
+			want: TrafficPolicyDocument{
+				NodeUsageMode:      NodeUsageModeOutboundOnly,
+				ClientIdentities:   []ClientTrafficIdentity{},
+				InboundIdentities:  []TaggedTrafficIdentity{},
+				OutboundIdentities: []TaggedTrafficIdentity{},
+			},
+		},
+		{name: "missing mode", data: `{"client_identities":[],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "missing clients", data: `{"node_usage_mode":"sum_in_out","inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "missing inbounds", data: `{"node_usage_mode":"sum_in_out","client_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "missing outbounds", data: `{"node_usage_mode":"sum_in_out","client_identities":[],"inbound_identities":[]}`, fail: true},
+		{name: "unknown mode", data: `{"node_usage_mode":"inbound_only","client_identities":[],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "unknown field", data: `{"node_usage_mode":"sum_in_out","client_identities":[],"inbound_identities":[],"outbound_identities":[],"extra":true}`, fail: true},
+		{name: "wrong field case", data: `{"Node_Usage_Mode":"sum_in_out","client_identities":[],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "duplicate field", data: `{"node_usage_mode":"sum_in_out","node_usage_mode":"max_in_out","client_identities":[],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "trailing value", data: valid + `{}`, fail: true},
+		{name: "null collection", data: `{"node_usage_mode":"sum_in_out","client_identities":null,"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "client missing field", data: `{"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"client-a"}],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "client empty field", data: `{"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"","xray_user_stat_identity":"identity-a"}],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "client unknown field", data: `{"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"client-a","xray_user_stat_identity":"identity-a","name":"display"}],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "client duplicate nested field", data: `{"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"client-a","client_id":"client-b","xray_user_stat_identity":"identity-a"}],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "duplicate client ID", data: `{"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"client-a","xray_user_stat_identity":"identity-a"},{"client_id":"client-a","xray_user_stat_identity":"identity-b"}],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "duplicate client identity", data: `{"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"client-a","xray_user_stat_identity":"identity-a"},{"client_id":"client-b","xray_user_stat_identity":"identity-a"}],"inbound_identities":[],"outbound_identities":[]}`, fail: true},
+		{name: "duplicate inbound ID", data: `{"node_usage_mode":"sum_in_out","client_identities":[],"inbound_identities":[{"object_id":"inbound-a","xray_tag":"tag-a"},{"object_id":"inbound-a","xray_tag":"tag-b"}],"outbound_identities":[]}`, fail: true},
+		{name: "duplicate inbound tag", data: `{"node_usage_mode":"sum_in_out","client_identities":[],"inbound_identities":[{"object_id":"inbound-a","xray_tag":"tag-a"},{"object_id":"inbound-b","xray_tag":"tag-a"}],"outbound_identities":[]}`, fail: true},
+		{name: "duplicate outbound ID", data: `{"node_usage_mode":"sum_in_out","client_identities":[],"inbound_identities":[],"outbound_identities":[{"object_id":"outbound-a","xray_tag":"tag-a"},{"object_id":"outbound-a","xray_tag":"tag-b"}]}`, fail: true},
+		{name: "duplicate outbound tag", data: `{"node_usage_mode":"sum_in_out","client_identities":[],"inbound_identities":[],"outbound_identities":[{"object_id":"outbound-a","xray_tag":"tag-a"},{"object_id":"outbound-b","xray_tag":"tag-a"}]}`, fail: true},
 	}
 
 	for _, tt := range tests {
@@ -35,20 +85,33 @@ func TestTrafficPolicyDocumentStrictJSONContract(t *testing.T) {
 			if err != nil {
 				t.Fatalf("json.Unmarshal(%s) error = %v", tt.data, err)
 			}
-			if got.NodeUsageMode != tt.want {
-				t.Fatalf("NodeUsageMode = %q, want %q", got.NodeUsageMode, tt.want)
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Fatalf("decoded policy = %#v, want %#v", got, tt.want)
 			}
 		})
 	}
 }
 
-func TestTrafficPolicyDocumentMarshalUsesRequiredWireField(t *testing.T) {
+func TestTrafficPolicyDocumentMarshalUsesRequiredWireFields(t *testing.T) {
 	data, err := json.Marshal(TrafficPolicyDocument{NodeUsageMode: NodeUsageModeSumInOut})
 	if err != nil {
 		t.Fatalf("json.Marshal() error = %v", err)
 	}
-	if got, want := string(data), `{"node_usage_mode":"sum_in_out"}`; got != want {
+	want := `{"node_usage_mode":"sum_in_out","client_identities":[],"inbound_identities":[],"outbound_identities":[]}`
+	if got := string(data); got != want {
 		t.Fatalf("json.Marshal() = %s, want %s", got, want)
+	}
+}
+
+func TestTrafficPolicyDocumentValidateRejectsWhitespaceIdentityFields(t *testing.T) {
+	policy := TrafficPolicyDocument{
+		NodeUsageMode: NodeUsageModeSumInOut,
+		ClientIdentities: []ClientTrafficIdentity{{
+			ClientID: " ", XrayUserStatIdentity: "identity-a",
+		}},
+	}
+	if err := policy.Validate(); err == nil {
+		t.Fatal("Validate() error = nil, want empty canonical ID failure")
 	}
 }
 
