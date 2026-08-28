@@ -125,14 +125,17 @@
 
 ## 当前状态
 
-- 状态：N03-F23/N03-F24 full collection policy correction 已启动，唯一正式 Worker 已 materialize 并通过 PM
-  启动验收。N05-F01 仍 blocked 且未启动。
+- 状态：N03-F23/N03-F24 full collection policy correction 已由 replacement Worker 完成并通过 PM 验收；唯一
+  产品 PR 已进入合并阶段。N05-F01 仍 blocked 且未启动。
 - PM tracking：[#715](https://github.com/wcyws/xui/issues/715)
-- 当前任务：Function correction Issue [#820](https://github.com/wcyws/xui/issues/820) OPEN；唯一 branch
-  `pm10/n03-f23-n03-f24-full-policy-820`；产品 PR 待 Worker 实现后由 PM 创建。
-- Active Worker：Session `01a04808-9829-7a01-a356-d04751b7473f`，`gpt-5.6-luna` / reasoning `max`；root
-  saved project/host，Codex allocated cwd `/root/.codex/worktrees/cbd4/xui`，完全访问/root own environment；启动时
-  clean exact `f974d48ae0999e88bd2d89f41b0bfdacde073741`，当前 active。PM 是唯一控制者。
+- 当前任务：Function correction Issue [#820](https://github.com/wcyws/xui/issues/820) OPEN；唯一产品 PR
+  [#821](https://github.com/wcyws/xui/pull/821) OPEN；唯一 branch
+  `pm10/n03-f23-n03-f24-full-policy-820`。
+- Active Worker：replacement Session `01a048d2-373a-7ac3-a137-1d917b5cef92`，`gpt-5.6-luna` / reasoning
+  `max`；root saved project/host，Codex allocated cwd `/root/.codex/worktrees/6e98/xui`；clean startup
+  `1c9cb20f1d7b6400fbd7faf7040da224bd6f6882`，Ready handoff head
+  `81186bd56316b9cd0f26d3bef13f9180c1c3bf4c`。原 Worker
+  `01a04808-9829-7a01-a356-d04751b7473f` 外部中断后已归档，其 worktree 保留不动且未作为实现事实读取。
 - fresh baseline：`origin/main@70cfc9a2039af11c29735f7760650b2fdc477287`；#817/#818/#819 已把 PM10 traffic
   migrations 纳入 production `MigrateStateDB` 并闭环。共享 `/work/xui` 只读，不在其中修改或切分支。
 - 当前 full-policy 合同：required 三值 `node_usage_mode` 与 required
@@ -141,6 +144,11 @@
   N03-F24 单次 storage read 返回完整 typed `TrafficCollectionPolicy`，missing/invalid/corrupt 直接失败，无 fallback。
 - storage/upgrade：允许在 PM10 migration 中采用最小 forward schema；既有 v3 mode-only row 必须保留有效 mode 并
   升级为合法空 maps，不伪造 identity、不静默 default。fresh production migration 后 full store/read 必须可用。
+- PM accepted head：`81186bd56316b9cd0f26d3bef13f9180c1c3bf4c`；implementation commit：
+  `6ea99cd0d9c569f9fe8bd1ff977a1c44cca4f0c1`。PM 独立复跑 focused test/race/vet、`go build ./...`、gofmt、
+  diff/path checks 均 PASS；逐项核对 strict four-field contract、单 statement replace、single storage read、v3→v5
+  upgrade、失败零替换与 counters/cycle usage 不变。范围外旧 N08-F04 fixture 和 PM01/metrics v4 migration 断言需由
+  owning consumer 后续更新，本任务未越权修改且产品包完整 build 通过。
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic repository（含独立
   `cycle_delta`、raw/boot 同 statement 写回）、N05-F04 exact-once thin service 与 N05-F05 MAX/SUM/outbound
   三模式 pure leaf 已交付。
