@@ -103,9 +103,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `origin/main@ead3f12e80d26dfe4383b82a8a5142a82fccaa75`，PM worktree clean/detached at the same commit。
 - Active Function：C01-F11 `ClientRepo.Create(ctx, client)`；Codex Function
   [Issue #831](https://github.com/wcyws/xui/issues/831)。本轮是内部基础 provider，尚不宣称用户可达。
-- Active Worker：尚未创建。必须先把本 active-before-worker current 合入 `origin/main`；随后只创建一个
-  `gpt-5.6-luna/max`、完全访问、root saved project 独立 worktree 的正式 Worker，并在本节与 tracking
-  记录 exact Session ID、cwd/worktree、权限、baseline、branch 和 PR。同一时间不得存在第二个 Active Worker。
+- Active Worker：Session `01a04b46-0937-7f72-a608-8fb15b5aef7e`，`gpt-5.6-luna/max`，root saved
+  project 独立 worktree `/root/.codex/worktrees/4615/xui`；`uid=0(root)`、`HOME=/root`、
+  `CODEX_HOME=/root/.codex`、unrestricted filesystem / full access、sandbox disabled、approval never，
+  GitHub `wcyws`/`repo` scope。baseline `origin/main@c2ce7020fcd49c249bf3c6b32e0ff912048e807a`，唯一
+  实现 branch `codex/pm04-c01-f11-client-create-831`，产品 PR 待 Worker 创建。启动已 materialize 且状态
+  fresh 为 Active；同一时间不得创建第二个 Worker。
 
 ### 冻结合同与最小数据流
 
