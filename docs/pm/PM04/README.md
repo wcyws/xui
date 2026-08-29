@@ -98,9 +98,12 @@
   `origin/main@a448688d59772417bd9b49c7d00efa5f42e69a0b`，root GitHub account/token 与 repo admin/push 权限已验证可用。
 - duplicate search 仅以精确 C01-F12/`ClientRepo.Get` 关键词查询 non-Zcode `function-task`，结果为空后创建 #842；
   Zcode 未启用且未展开任何 Zcode 对象。
-- Worker 尚未创建；本 README、archive/index 与 Worker current 完成整理并进入唯一 branch 后，才创建新的
-  `gpt-5.6-luna/max` 正式 Worker Session。启动后必须回写 exact Session ID、权限、cwd/worktree 与 baseline，
-  未验收前不授权实现。
+- 唯一 Active Worker Session `01a04d60-c9bf-7b81-a8b9-cacc3aab4b2a`，`gpt-5.6-luna/max`，root saved
+  project 独立 worktree `/root/.codex/worktrees/bb1c/xui`，`uid=0(root)`、`HOME=/root`、
+  `CODEX_HOME=/root/.codex`、unrestricted/full access、approval disabled。启动验收已确认唯一 branch
+  `codex/pm04-c01-f12-clientrepo-get-842`、baseline
+  `bcec31a28b232cccc86001eed04c85667d5af3fc`、`origin/main@a448688d59772417bd9b49c7d00efa5f42e69a0b`、
+  clean worktree、root GitHub token/account 可用、#842/#830 OPEN 且无 PR；验收时未实现、未改文件。
 
 ## Current contract, dependencies and boundary
 
