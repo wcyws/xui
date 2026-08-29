@@ -68,5 +68,34 @@ C09-F08/N05-F01 本轮继续 blocked；后续链为 C01-F16 → C01-F18 → C09-
 
 ## Lifecycle
 
-- 状态：prepared-before-worker；Active Worker 尚未 materialize。
-- PM baseline：`origin/main@ead3f12e80d26dfe4383b82a8a5142a82fccaa75`。
+- 状态：Implementation complete；Ready handoff 待产品 PR 创建。
+- Worker Session：`01a04b46-0937-7f72-a608-8fb15b5aef7e`；模型/reasoning：`gpt-5.6-luna/max`。
+- 环境：Linux user `root` / uid 0，`HOME=/root`，`CODEX_HOME=/root/.codex`，完全访问、filesystem
+  unrestricted、sandbox disabled、approval `never`；assigned cwd/worktree：
+  `/root/.codex/worktrees/4615/xui`。
+- Fresh baseline：`origin/main@c2ce7020fcd49c249bf3c6b32e0ff912048e807a`；唯一实现 branch：
+  `codex/pm04-c01-f11-client-create-831`；产品 PR：[#834](https://github.com/wcyws/xui/pull/834)
+ （open/non-Draft，base `main`）；不得创建第二 Worker/branch/PR。
+- Recovery evidence：`origin/codex/pm04-c01-f11-active-worker@bb7c7a26376a51c07b2c1bc4e45ac69aea8bc524`
+  仅为 PM04 Worker materialization docs commit（PR #833），不含本产品实现；未切换其 worktree 或修改其
+  PM README。
+- 已实现：`clients.GlobalClient` typed model；`clients` migration version `2003/create_clients`，对
+  `id`、`vless_uuid`、`hy2_auth`、`xray_user_stat_identity` 设置唯一约束；
+  `store/clients.Repository.Create` 使用 caller-owned DB 与注入 TxRunner，原样保存六个调用方字段，
+  repository-owned UTC timestamps，返回结构化 invalid/conflict/persistence errors，并保留底层 cause、
+  phase、`CLIENT_REPO_CREATE` 与 opaque `client_id` context；app migration composition 追加该 definition。
+- 修改路径：`internal/controller/clients/types.go`、`internal/controller/store/clients/repository.go`、
+  `internal/controller/store/clients/repository_test.go`、`migrations/controller/clients/migrations.go`、
+  `migrations/controller/clients/migrations_test.go`、`internal/controller/app/migrations.go`、
+  `internal/controller/app/migrations_test.go` 及本文件。
+- 验证：`go test -count=100 ./migrations/controller/clients ./internal/controller/store/clients` PASS；
+  `go test -count=100 ./internal/controller/app -run '^TestRunControllerMigrations_'` PASS；三包 focused
+  race PASS；`go build ./...` PASS；`go vet ./...` PASS；`git diff --check` 与 strict allowlist PASS。
+  测试覆盖真实 `RunControllerMigrations → Repository.Create → close/reopen → SQL readback`、显式 ID/credential/
+  stat identity 原值、四种唯一冲突、失败无额外行、invalid 与 persistence cause。
+- Full-suite 限制：`go test -count=1 ./...` 除未改动的
+  `internal/node/ipc/common/TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 外通过；该
+  root 环境 permission probe 实际返回 nil（既有测试失败，路径不在本 diff）。
+- 范围/债务：未删除业务、fallback、兼容或降级代码；未实现 C09-F01、C01-F16/C01-F18、C09-F08、C23-F09、
+  N05-F01 或其他 CRUD；未引入新增技术债。产品实现提交：`bfb1cd3bd40986678022efc6cd869a50851eecbc`；本
+  Ready handoff docs commit 在该实现提交之后，仅更新本文件并保留同一产品 PR。
