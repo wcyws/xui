@@ -64,6 +64,9 @@ Ready handoff — committed implementation:
   - `go test -race -count=1 ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
   - `go build ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
   - `go vet ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
-  - `gofmt -w internal/node/metrics/slot_snapshot_test.go`
+- `gofmt -w internal/node/metrics/slot_snapshot_test.go`
 - No production code, migration implementation, PM01/PM10 contract, fallback, compatibility, or business logic was
   changed or deleted; no blocker or technical debt remains. PR creation and lifecycle remain with PM09.
+- Product PR: [#828](https://github.com/wcyws/xui/pull/828), created on the same branch with head
+  `d3b325d16f4ec135480ee8abe9b5a4f4f05cb2be`; it links Function Issue #806 and PM tracking #805. The final handoff
+  document update is pushed to this same PR; no second PR or branch exists.
