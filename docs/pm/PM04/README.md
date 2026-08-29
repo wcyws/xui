@@ -96,8 +96,13 @@
   worktree `/root/.codex/worktrees/3119/xui`，`uid=0(root)`、`HOME=/root`、`CODEX_HOME=/root/.codex`、
   unrestricted/full access、approval disabled；fresh baseline
   `origin/main@b4235916207948b290db9dc3fc2cdff1189590dd`，root GitHub account/token 已验证可用。
-- Active Worker：尚未创建。唯一实现 branch 预定为 `codex/pm04-c01-f18-list-bindings-by-node-838`；创建后
-  必须先验收 exact Session ID、`gpt-5.6-luna/max`、root 权限、assigned cwd/worktree 与 baseline，再授权实现。
+- Active Worker：正式 Session `01a04d3e-f42b-7f13-bfee-9fcbd9a686f0`，`gpt-5.6-luna/max`，root saved
+  project assigned worktree `/root/.codex/worktrees/6a45/xui`，`uid=0(root)`、`HOME=/root`、
+  `CODEX_HOME=/root/.codex`、unrestricted/full access、approval disabled；启动验收时 clean detached
+  `HEAD@217c7c0e42368d5ae08481f0cc1096171a5b0c67`，branch ref
+  `codex/pm04-c01-f18-list-bindings-by-node-838` 与 origin 同 SHA，baseline
+  `origin/main@b4235916207948b290db9dc3fc2cdff1189590dd`，root GitHub token 可用。首轮只读启动验收通过，
+  回写 current 后由 PM 授权实现。
 - 冻结行为：验证 node identity；使用现有 caller-owned DB/repository seam 读取同一 node 的 bindings；完整
   typed decode；确定性顺序；missing node 返回 not-found，existing node 无 bindings 返回成功空 slice；repository
   不打开、迁移或关闭 DB。debug event 为 `BINDING_REPO_LIST_NODE`，直接 consumer 仅 C09-F08。

@@ -40,4 +40,8 @@ catalog C01-F18 exact row 与现有 migration 2004；历史只展开
 `docs/archive/2026-08-29_PM04_PRE_C01_F18.md` 中与现有 seam 冲突的精确证据。Zcode 未启用，禁止列举、读取、
 恢复或管理任何 Zcode 对象。
 
-Session / baseline：待 PM 创建并完成启动验收后回写；未验收前不得实现。
+Session / baseline：正式 Worker Session `01a04d3e-f42b-7f13-bfee-9fcbd9a686f0`，`gpt-5.6-luna/max`；
+root saved project assigned worktree `/root/.codex/worktrees/6a45/xui`，`uid=0(root)`、`HOME=/root`、
+`CODEX_HOME=/root/.codex`、unrestricted/full access、approval disabled。启动验收时 clean detached
+`HEAD@217c7c0e42368d5ae08481f0cc1096171a5b0c67`，唯一 branch ref 与 origin 同 SHA；baseline
+`origin/main@b4235916207948b290db9dc3fc2cdff1189590dd`。root GitHub token 可用；首轮只读验收通过。
