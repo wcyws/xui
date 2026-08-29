@@ -38,5 +38,32 @@ N10-F03 新能力。
 
 ## Worker handoff
 
-尚未启动；materialize 后由 PM 记录 exact Session、权限、cwd/worktree 与 baseline。Worker Ready handoff
-必须在提交后更新本节。
+Ready handoff — committed implementation:
+
+- Session: `01a04aec-6925-7f70-9b20-7c9936c3b8d3`; model/reasoning `gpt-5.6-luna / max`; user `root`; HOME
+  `/root`; CODEX_HOME `/root/.codex`; full access, no filesystem sandbox, approval disabled.
+- Assigned cwd/worktree: `/root/.codex/worktrees/6666/xui`; unique branch
+  `pm09/n10-f03-v5-consumer-assertion`; pre-Worker docs HEAD and branch baseline
+  `865fa6107c32ade9ce779d0a9af63c6d78ee1628`; product baseline
+  `origin/main@cae81c5fb438eefeb993737ff769f912f6064a0d`.
+- Startup conflict: the unique branch was initially attached to the PM worktree. PM detached that worktree at the
+  same baseline without changes; this Worker then attached the branch only in the assigned cwd. No other worktree
+  was entered, migrated, or cleaned.
+- Initial focused failure: `go test -count=1 ./internal/node/metrics -run
+  '^TestSlotSnapshotCollectorUsesProductionStateComposition$' -v` reported production Applied v1/v2/v3/v4/v5
+  and CurrentVersion 5 while the test expected only core v1 and slots v4.
+- Implementation commit: `d4d11d4` (`test(node): align slot snapshot migration assertion with v5`). Product path changed:
+  `internal/node/metrics/slot_snapshot_test.go`; this task file is the only documentation path changed.
+- Correction: the existing consumer assertion now uses the core/traffic/slots migration constants to require the
+  exact applied v1/core, v2/traffic counters, v3/current traffic policy, v4/core slots, and v5/full traffic policy
+  version/name sequence, plus current v5. It still constructs the real `SlotRepo` → `SlotService` →
+  `SlotSnapshotCollector` chain and requires the fresh empty A/B `SlotPair`.
+- Verification passed non-cached:
+  - `go test -count=1 ./internal/node/metrics -run '^TestSlotSnapshotCollectorUsesProductionStateComposition$' -v`
+  - `go test -count=1 ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
+  - `go test -race -count=1 ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
+  - `go build ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
+  - `go vet ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
+  - `gofmt -w internal/node/metrics/slot_snapshot_test.go`
+- No production code, migration implementation, PM01/PM10 contract, fallback, compatibility, or business logic was
+  changed or deleted; no blocker or technical debt remains. PR creation and lifecycle remain with PM09.
