@@ -202,6 +202,10 @@ func scanBinding(ctx context.Context, tx *sql.Tx, nodeID, clientID string) (clie
 	); err != nil {
 		return client.NodeClientBinding{}, err
 	}
+	return decodeBinding(nodeID, clientID, inboundIDsRaw, enabledValue, createdAtRaw, updatedAtRaw)
+}
+
+func decodeBinding(nodeID, clientID, inboundIDsRaw string, enabledValue int64, createdAtRaw, updatedAtRaw string) (client.NodeClientBinding, error) {
 	if enabledValue != 0 && enabledValue != 1 {
 		return client.NodeClientBinding{}, fmt.Errorf("binding enabled value %d is invalid", enabledValue)
 	}

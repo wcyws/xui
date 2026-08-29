@@ -45,3 +45,31 @@ root saved project assigned worktree `/root/.codex/worktrees/6a45/xui`，`uid=0(
 `CODEX_HOME=/root/.codex`、unrestricted/full access、approval disabled。启动验收时 clean detached
 `HEAD@217c7c0e42368d5ae08481f0cc1096171a5b0c67`，唯一 branch ref 与 origin 同 SHA；baseline
 `origin/main@b4235916207948b290db9dc3fc2cdff1189590dd`。root GitHub token 可用；首轮只读验收通过。
+
+## Implementation
+
+- Fresh fetched and switched to `codex/pm04-c01-f18-list-bindings-by-node-838`; implementation baseline is
+  `1c365f44e1aec5df4d487fcb611144da9cbdb084`.
+- Added `Repository.ListBindingsByNode(ctx, nodeID)` under `internal/controller/store/clients/list.go`.
+  It validates the node ID, verifies node identity, reads the caller-owned DB directly, returns structured
+  not-found for a missing node, returns a non-nil empty slice for an existing node without bindings, decodes
+  all binding fields, orders by `client_id ASC`, and emits `BINDING_REPO_LIST_NODE`. It does not open, migrate,
+  close, or transact the database.
+- Reused the existing typed binding decoder from `internal/controller/store/clients/binding.go`; no migration,
+  contract, consumer, service, HTTP, or unrelated CRUD changes were made.
+- Added focused proof in `internal/controller/store/clients/list_test.go` for complete decode/order and
+  migration-2004 close/reopen persistence, missing-node versus empty-node behavior, repository failure, and the
+  no-`TxRunner` read seam.
+
+## Verification
+
+- `go test -count=1 ./internal/controller/store/clients ./migrations/controller/clients ./internal/controller/app` — passed.
+- `go test -race -count=1 ./internal/controller/store/clients` — passed.
+- `git diff --check` — passed.
+- No business code, fallback, compatibility, or degradation code was deleted. C09-F08, C23-F09, N05-F01,
+  compiler maps, C01-F17/F19/F20, and all other out-of-scope work remain untouched.
+
+## Ready handoff
+
+- Commit and PR metadata will be recorded here after the implementation commit is pushed and the single product
+  PR is created. PM owns review, merge, and PM README/tracking closeout.
