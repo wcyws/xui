@@ -9,7 +9,9 @@ import (
 	nodeslots "github.com/wcyws/xui/internal/node/slots"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+	nodemigrations "github.com/wcyws/xui/migrations/node/core"
 	slotmigrations "github.com/wcyws/xui/migrations/node/slots"
+	trafficmigrations "github.com/wcyws/xui/migrations/node/traffic"
 )
 
 func TestSlotSnapshotCollectorReturnsExactPairAndCallsProviderOnce(t *testing.T) {
@@ -79,8 +81,23 @@ func TestSlotSnapshotCollectorUsesProductionStateComposition(t *testing.T) {
 	if err != nil {
 		t.Fatalf("MigrateStateDB(): %v", err)
 	}
-	if len(report.Applied) != 2 || report.Applied[0].Version != 1 || report.Applied[1].Version != slotmigrations.CoreSlotsMigrationVersion {
-		t.Fatalf("MigrateStateDB() report = %#v, want core v1 and slot v%d", report, slotmigrations.CoreSlotsMigrationVersion)
+	wantApplied := []statecore.AppliedMigration{
+		{Version: 1, Name: nodemigrations.CreateNodeMetaMigrationName},
+		{Version: trafficmigrations.TrafficCountersMigrationVersion, Name: trafficmigrations.TrafficCountersMigrationName},
+		{Version: trafficmigrations.CurrentTrafficPolicyMigrationVersion, Name: trafficmigrations.CurrentTrafficPolicyMigrationName},
+		{Version: slotmigrations.CoreSlotsMigrationVersion, Name: slotmigrations.CoreSlotsMigrationName},
+		{Version: trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion, Name: trafficmigrations.CurrentTrafficPolicyCollectionMigrationName},
+	}
+	if len(report.Applied) != len(wantApplied) {
+		t.Fatalf("MigrateStateDB() applied = %#v, want v1-v5 %#v", report.Applied, wantApplied)
+	}
+	for i, want := range wantApplied {
+		if got := report.Applied[i]; got != want {
+			t.Fatalf("MigrateStateDB() applied[%d] = %#v, want %#v", i, got, want)
+		}
+	}
+	if report.CurrentVersion != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion {
+		t.Fatalf("MigrateStateDB() current version = %d, want %d", report.CurrentVersion, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion)
 	}
 
 	repo := stateslots.NewSlotRepo(db)
