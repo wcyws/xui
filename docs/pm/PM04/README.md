@@ -4,6 +4,7 @@
 - 范围规模：29 个 Function ID / 77 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
+- 长期 tracking：[GitHub Issue #830](https://github.com/wcyws/xui/issues/830)。
 
 ## 任务目标
 
@@ -94,15 +95,52 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## 当前状态
+## Current — C01-F11 active before Worker
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：N05-F01 明确等待 PM04 GlobalClient/Binding repository 与 C09-F08 真实 read seam；fresh main
-  只有 PM05 Neutral IR 的 read-only `GlobalClient.ID`/`ClientRef.ClientID`，没有 PM04 产品类型、repository、
-  migration 或 adapter。PM04 不实现 Node collector/policy store，也不把 display/credential 与 stat identity 混同。
-- Provider/consumer handoff：PM04 C01 repository + C09-F08 → PM10 C23-F09；后者负责写入 PM10-owned policy
-  document。Node runtime 不依赖 Controller PM04 package。
-- 建议顺序：先完成能支撑 C09-F08 的最小 Client/Binding repository/service chain，再交付 C09-F08；不得只建
-  DTO/schema 或 fake provider。原建议第一项仍为 `C01-F11`，但 N05-F01 blocker 只在上述真实链闭合后解除。
+- PM Session：`01a04b40-3175-7010-89b9-744cf2862e9b`，`gpt-5.6-sol/medium`；root saved project
+  独立 worktree `/root/.codex/worktrees/2db2/xui`，`uid=0(root)`、`HOME=/root`、`CODEX_HOME=/root/.codex`，
+  unrestricted filesystem / full access、approval disabled。fresh baseline：
+  `origin/main@ead3f12e80d26dfe4383b82a8a5142a82fccaa75`，PM worktree clean/detached at the same commit。
+- Active Function：C01-F11 `ClientRepo.Create(ctx, client)`；Codex Function
+  [Issue #831](https://github.com/wcyws/xui/issues/831)。本轮是内部基础 provider，尚不宣称用户可达。
+- Active Worker：尚未创建。必须先把本 active-before-worker current 合入 `origin/main`；随后只创建一个
+  `gpt-5.6-luna/max`、完全访问、root saved project 独立 worktree 的正式 Worker，并在本节与 tracking
+  记录 exact Session ID、cwd/worktree、权限、baseline、branch 和 PR。同一时间不得存在第二个 Active Worker。
+
+### 冻结合同与最小数据流
+
+- PM04 落盘最小 typed `GlobalClient`，字段只覆盖调用方显式提供的 stable `client_id`、display name/email、
+  VLESS UUID、HY2 auth 和独立的 `xray_user_stat_identity`；repository 保存原值，不生成、推导或重写
+  credential/stat identity。
+- `ClientRepo.Create(ctx, client)` 使用 caller-owned Controller SQLite DB 与 PM00 `TxRunner` seam，在真实
+  SQLite transaction 中插入并返回同一对象。数据库唯一约束和结构化错误区分 invalid/conflict/
+  persistence failure；失败不产生部分状态，close/reopen 后记录仍可读。
+- migration 由 `migrations/controller/clients.Definitions()` 贡献给唯一 PM00 Migrator；production
+  `app.RunControllerMigrations` 必须最小追加该 definition，禁止新建 runner/registry/`init()`、改变 DB
+  lifecycle 或重构共享 migration core。
+- 直接 consumer 只有 C09-F01。后续依赖链是 C01-F16 → C01-F18 → C09-F08 → PM10 C23-F09；本轮不实现、
+  不解锁或不宣称完成这些 Function。C09-F08 和 N05-F01 继续 blocked。
+
+### 范围、验证与交接
+
+- 允许产品路径：`internal/controller/clients/**`、`internal/controller/store/clients/**`、
+  `migrations/controller/clients/**`；仅当 production composition 必须消费 definition 时，允许最小修改
+  `internal/controller/app/migrations.go` 及其直接断言测试。Worker 文档只在 `docs/pm/PM04/workers/**`。
+- 明确不做：binding functions、C09 service/HTTP、C09-F08、C23-F09、Traffic Policy、compiler/maps、
+  N05-F01、UI、其他 CRUD、额外 schema 抽象、fallback/retry/理论性防御。预计不删除任何业务、fallback
+  或兼容代码；若实际需要删除，Worker 必须停止并按 Worker → PM → Supervisor 报告作用、原因和影响。
+- 最小验收：focused/affected tests、build/vet/race；真实 migration → repository create → database
+  close/reopen → direct SQL/readback 数据闭环；重复唯一键与 persistence failure 不留下额外行；strict
+  allowlist 与 committed diff 现场审阅。返修只回到同一 Worker/branch/PR。
+- Identity handoff：stable `client_id`、display email/name、VLESS UUID/HY2 auth 与
+  `xray_user_stat_identity` 严格分离。PM05 Neutral IR 的 `GlobalClient.ID`/`ClientRef.ClientID` 只是相邻
+  read-only identity 语义，不是 PM04 persistence 类型；后续 C09-F08/C23-F09 必须显式成对传递
+  client/stat identity，Node runtime 不依赖 Controller PM04 package。
+
+### 历史边界
+
+- 旧“未启动”current 已按相关性迁至
+  [`archive/2026-08-29_PM04_PRE_C01_F11.md`](../../archive/2026-08-29_PM04_PRE_C01_F11.md)，并同步全局
+  archive index；旧状态仅作线索，不能恢复为 Active。
+- Zcode 未启用。本 lifecycle 不打开、接管、复用、关闭或管理任何历史 Zcode Issue/PR；Issue #831 是新的
+  Codex Function Issue，tracking #830 只记录本 PM 的 Codex current。

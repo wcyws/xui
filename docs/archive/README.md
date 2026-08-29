@@ -127,6 +127,13 @@
   Issue/PR 或资源回收时读取；本次 active correction、v1→v5 provider contract 与测试事实必须回到
   `docs/pm/PM09/README.md`、当前 Worker task 和 fresh 代码/GitHub。
 
+## 2026-08-29 PM04 C01-F11 启动前 current 整理
+
+- [`2026-08-29_PM04_PRE_C01_F11.md`](2026-08-29_PM04_PRE_C01_F11.md)：PM04 从“未启动”进入新的 Codex
+  C01-F11 lifecycle 前的 current 快照；关键词 `PM04`、`C01-F11`、`C09-F08`、`N05-F01`、
+  `GlobalClient`、`stable client_id`。仅用于追溯旧代码观察和 blocker；Active Worker、Issue/PR、baseline、
+  current 合同与下一步必须回到 `docs/pm/PM04/README.md` 和 fresh 事实。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
