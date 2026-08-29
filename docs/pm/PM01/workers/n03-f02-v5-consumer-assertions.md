@@ -47,17 +47,40 @@ and preserve its state; do not create another Worker, branch, or PR.
 
 ## Completion evidence and handoff
 
-- Prove the existing fresh DB, second-run, reopen, historical v1+v4 upgrade/replay, and rollback/retry scenarios now
-  assert v1→v5 and current v5, while historical upgrade expects missing v2/v3/v5.
-- Run the smallest focused migration tests, affected package test/race, affected `go build`/`go vet`, gofmt,
-  `git diff --check`, and strict path audit. Report unrelated full-suite failures without changing their owners.
-- Review the complete diff for the migration sequence and data-flow closure; no production behavior or error
-  semantics may change.
-- Commit and push to the unique branch, update this file with exact implementation/final head, changed paths,
-  commands/results, data-flow proof, blockers/technical debt, and any precise cross-owner handoff. Do not merge,
-  close #817, update #21/PM README/archive/index, create another PR, or start another Function.
-- Delete no business, fallback, degradation, or compatibility logic. If deletion unexpectedly appears necessary,
-  explain its current role, reason, and impact to PM01, which must escalate to Supervisor and wait for user approval.
+- Status: implementation complete and ready for PM01 fixed-head review.
+- Worker Session: `01a0493e-6045-78a2-99e3-094f22ac023c`; model/reasoning `gpt-5.6-luna / max`; user `root`; HOME
+  `/root`; CODEX_HOME `/root/.codex`; assigned cwd/worktree `/root/.codex/worktrees/081d/xui`; full access with no
+  sandbox restriction and approval `never`.
+- Implementation commit: `b657f405d51e92b46689f94266e6e359c1d36b82` (`test(node): align migration assertions with v5`).
+  Product path changed: `internal/node/state/core/migrate_test.go`. This task file is the only documentation path
+  changed.
+- Correction: fresh and retry assertions now require the exact normalized v1/core, v2/traffic counters,
+  v3/current traffic policy, v4/core slots, and v5/full traffic policy sequence; second-run, reopen, historical
+  replay, and historical reopen assert no-op/current v5; historical v1+v4 upgrade applies and records v2/v3/v5.
+  Existing migration constants are used for all named assertions, including the v5 provider constant.
+- Validation passed:
+  - `go test ./internal/node/state/core -run '^TestMigrateStateDB_' -count=1`
+  - `go test ./internal/node/state/core -count=1`
+  - `go test ./internal/node/state/core -race -count=1`
+  - `go build ./internal/node/state/core`
+  - `go vet ./internal/node/state/core`
+  - `go test ./internal/node/state/trafficpolicy -count=1`
+  - `gofmt -w internal/node/state/core/migrate_test.go`
+  - `git diff --check`
+  - strict allowlist audit from worker baseline `1703a637bce8de1a4a0e8370ac8cfd3333b3ed22`, which reports only
+    `internal/node/state/core/migrate_test.go` and this task file.
+- Data-flow proof: `MigrateStateDB` remains the only composition owner; it combines core v1, traffic v2/v3/v5, and
+  slots v4, then normalizes/sorts before applying one transaction per migration. The corrected consumer assertions
+  verify the resulting order, metadata records, current version, idempotent replay, rollback/retry, slot seed and
+  preserved node metadata without changing production behavior or transaction/error/data-retention semantics.
+- GitHub handoff at implementation commit: branch `pm01/n03-f02-v5-consumer-assertions`; #817 OPEN; Draft PR #826
+  OPEN and MERGEABLE with the same implementation head. No merge, issue close, PM tracking update, or other Function
+  was performed.
+- Blocker/technical debt: none. No business, fallback, degradation, or compatibility logic was deleted. No
+  cross-owner code handoff is required; PM10 v5 remains the existing provider contract, and PM09/IPC failures remain
+  outside this correction.
+- The final branch head after this evidence-only task-file update and push is reported in the Worker handoff message;
+  the exact final product implementation head is `b657f405d51e92b46689f94266e6e359c1d36b82`.
 
 ## Document responsibility
 
