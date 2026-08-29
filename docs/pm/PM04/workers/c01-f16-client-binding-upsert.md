@@ -58,3 +58,12 @@ GitHub token，完全访问；Zcode 未启用，不读取、恢复或管理任�
 token 可用性；PM 把验收结果写入 README/tracking 后再下发实现继续指令。阶段性整理本任务 current 与证据；只在
 相关内容需要归档时标注位置并交给 PM 同步索引。发现 current/代码/GitHub 冲突时停止猜测，按 Worker → PM →
 Supervisor 上报精确路径、影响和待裁决项。
+
+## Ready handoff — implementation complete
+
+- Implementation commit: `298cb2964eb123421568915ce4c8c2e57e34cac0` (`[PM04][C01-F16] upsert node client bindings`); product PR [#837](https://github.com/wcyws/xui/pull/837) is the only PR for this task and its description contains `Closes #836` and tracking `#830`.
+- Actual paths: `internal/controller/clients/types.go`; `internal/controller/store/clients/binding.go`; `internal/controller/store/clients/binding_test.go`; `migrations/controller/clients/migrations.go`; `migrations/controller/clients/migrations_test.go`; and the directly affected production-composition assertions in `internal/controller/app/migrations_test.go`. PM README/tracking were not modified by this Worker.
+- Migration/data evidence: `2004/create_node_client_bindings` is consumed by the existing `migrations/controller/clients.Definitions()` composition. The table stores only `node_id`, `client_id`, JSON `inbound_ids`, integer boolean `enabled`, and UTC `created_at`/`updated_at`; `(node_id, client_id)` is the composite primary key, and both references use `ON UPDATE RESTRICT`/`ON DELETE RESTRICT`.
+- Repository flow: the frozen direct consumers are C09-F04/C09-F05; `Repository.UpsertBinding` validates opaque IDs, enters the caller-owned `TxRunner` once, checks node/client references in that transaction, performs insert-or-update, reads back the committed logical row, and emits `BINDING_REPO_UPSERT` with only node/client IDs. Insert uses one UTC timestamp for created/updated; update changes only inbound IDs/enabled and refreshes updated time. No credential/stat identity, Traffic Policy, quota, expiry, reset, compiler/map, service, or HTTP data is introduced.
+- Verification passed: `go test ./internal/controller/store/clients ./migrations/controller/clients ./internal/controller/app`; `go test -race ./internal/controller/store/clients ./migrations/controller/clients ./internal/controller/app`; `git diff --check`.
+- No business, fallback, compatibility, or degradation code was deleted. C01-F18, C09-F08, C23-F09, N05-F01 and all other out-of-scope work remain untouched. PM owns PR review/merge and README/tracking closeout.
