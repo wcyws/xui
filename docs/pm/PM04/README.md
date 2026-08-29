@@ -95,22 +95,25 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C01-F11 Worker recovery
+## Current — C01-F11 delivered
 
 - Original PM Session `01a04b40-3175-7010-89b9-744cf2862e9b` 因 root 账号 usage limit 失败并归为
   `notLoaded`。replacement PM Session `01a04bed-1327-7fd1-8c54-c139794d5604`，`gpt-5.6-sol/medium`；
   root saved project 独立 worktree `/root/.codex/worktrees/e298/xui`，`uid=0(root)`、`HOME=/root`、
   `CODEX_HOME=/root/.codex`、unrestricted filesystem / full access、approval disabled。fresh baseline：
   `origin/main@c2ce7020fcd49c249bf3c6b32e0ff912048e807a`。
-- Active Function：C01-F11 `ClientRepo.Create(ctx, client)`；Codex Function
-  [Issue #831](https://github.com/wcyws/xui/issues/831)。本轮是内部基础 provider，尚不宣称用户可达。
+- Delivered Function：C01-F11 `ClientRepo.Create(ctx, client)`；Codex Function
+  [Issue #831](https://github.com/wcyws/xui/issues/831) 已关闭，产品
+  [PR #834](https://github.com/wcyws/xui/pull/834) 已合并。本能力是内部基础 provider，尚不宣称用户可达。
 - Original Worker Session `01a04b46-0937-7f72-a608-8fb15b5aef7e`，`gpt-5.6-luna/max`，assigned
   worktree `/root/.codex/worktrees/4615/xui`，baseline
   `origin/main@c2ce7020fcd49c249bf3c6b32e0ff912048e807a`。original turn 因 usage limit 失败；同一 Session
-  两次 recovery turn 均无 assistant/tool item 空完成，已于 replacement 前归档，不再计为 Active。
-- Replacement Worker：pending materialize；必须继续唯一实现 branch
-  `codex/pm04-c01-f11-client-create-831` 和同一 Function/Issue 链，不创建第二个 Issue、tracking、branch 或
-  PR。replacement 启动验收后在本节记录 exact Session/cwd/权限/HEAD；同一时间只允许一个 Active Worker。
+  两次 recovery turn 均无 assistant/tool item 空完成；但归档前已把 committed handoff 推送到远端并创建
+  PR #834，因此 replacement PM 按 committed evidence 继续，没有创建 replacement Worker。Worker 已归档，
+  clean worktree 已回收，不再计为 Active。
+- Exact SHA：accepted/final head `b2458279cbefd63a3fb593d6e15a34fe80e35e94`，implementation
+  `bfb1cd3bd40986678022efc6cd869a50851eecbc`，merge/current
+  `568e9b576276f02c558a0064e61d635af3ec449d`。唯一实现 branch 已由 GitHub merge lifecycle 删除。
 
 ### 冻结合同与最小数据流
 
@@ -126,7 +129,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 直接 consumer 只有 C09-F01。后续依赖链是 C01-F16 → C01-F18 → C09-F08 → PM10 C23-F09；本轮不实现、
   不解锁或不宣称完成这些 Function。C09-F08 和 N05-F01 继续 blocked。
 
-### 范围、验证与交接
+### 验证与下游交接
 
 - 允许产品路径：`internal/controller/clients/**`、`internal/controller/store/clients/**`、
   `migrations/controller/clients/**`；仅当 production composition 必须消费 definition 时，允许最小修改
@@ -134,9 +137,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 明确不做：binding functions、C09 service/HTTP、C09-F08、C23-F09、Traffic Policy、compiler/maps、
   N05-F01、UI、其他 CRUD、额外 schema 抽象、fallback/retry/理论性防御。预计不删除任何业务、fallback
   或兼容代码；若实际需要删除，Worker 必须停止并按 Worker → PM → Supervisor 报告作用、原因和影响。
-- 最小验收：focused/affected tests、build/vet/race；真实 migration → repository create → database
-  close/reopen → direct SQL/readback 数据闭环；重复唯一键与 persistence failure 不留下额外行；strict
-  allowlist 与 committed diff 现场审阅。返修只回到同一 Worker/branch/PR。
+- PM fixed-head 验收已运行 focused/affected tests、race、`go build ./...`、`go vet ./...` 和
+  `git diff --check`，全部通过；真实 migration → repository create → database close/reopen → direct
+  SQL/readback 数据闭环、四类唯一冲突、persistence failure 无部分状态与 strict allowlist 均已现场核对。
 - Identity handoff：stable `client_id`、display email/name、VLESS UUID/HY2 auth 与
   `xray_user_stat_identity` 严格分离。PM05 Neutral IR 的 `GlobalClient.ID`/`ClientRef.ClientID` 只是相邻
   read-only identity 语义，不是 PM04 persistence 类型；后续 C09-F08/C23-F09 必须显式成对传递

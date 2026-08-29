@@ -68,17 +68,20 @@ C09-F08/N05-F01 本轮继续 blocked；后续链为 C01-F16 → C01-F18 → C09-
 
 ## Lifecycle
 
-- 状态：Implementation complete；Ready handoff 待产品 PR 创建。
+- 状态：Accepted and merged；Worker 已归档，clean worktree 已回收。
 - Worker Session：`01a04b46-0937-7f72-a608-8fb15b5aef7e`；模型/reasoning：`gpt-5.6-luna/max`。
 - 环境：Linux user `root` / uid 0，`HOME=/root`，`CODEX_HOME=/root/.codex`，完全访问、filesystem
   unrestricted、sandbox disabled、approval `never`；assigned cwd/worktree：
   `/root/.codex/worktrees/4615/xui`。
 - Fresh baseline：`origin/main@c2ce7020fcd49c249bf3c6b32e0ff912048e807a`；唯一实现 branch：
   `codex/pm04-c01-f11-client-create-831`；产品 PR：[#834](https://github.com/wcyws/xui/pull/834)
- （open/non-Draft，base `main`）；不得创建第二 Worker/branch/PR。
-- Recovery evidence：`origin/codex/pm04-c01-f11-active-worker@bb7c7a26376a51c07b2c1bc4e45ac69aea8bc524`
-  仅为 PM04 Worker materialization docs commit（PR #833），不含本产品实现；未切换其 worktree 或修改其
-  PM README。
+  已合并，远端 branch 已删除。PM accepted/final head：
+  `b2458279cbefd63a3fb593d6e15a34fe80e35e94`；implementation：
+  `bfb1cd3bd40986678022efc6cd869a50851eecbc`；merge/current：
+  `568e9b576276f02c558a0064e61d635af3ec449d`。
+- Recovery evidence：original turn 因 usage limit 失败，后续 recovery turn 可见性异常；committed remote head
+  与 PR #834 证明 handoff 已完成，因此 PM 未创建 replacement Worker。PM04 lifecycle docs 继续使用已存在的
+  branch/PR #833 收口，不创建第二个 Issue、tracking、branch 或 PR。
 - 已实现：`clients.GlobalClient` typed model；`clients` migration version `2003/create_clients`，对
   `id`、`vless_uuid`、`hy2_auth`、`xray_user_stat_identity` 设置唯一约束；
   `store/clients.Repository.Create` 使用 caller-owned DB 与注入 TxRunner，原样保存六个调用方字段，
@@ -93,6 +96,8 @@ C09-F08/N05-F01 本轮继续 blocked；后续链为 C01-F16 → C01-F18 → C09-
   race PASS；`go build ./...` PASS；`go vet ./...` PASS；`git diff --check` 与 strict allowlist PASS。
   测试覆盖真实 `RunControllerMigrations → Repository.Create → close/reopen → SQL readback`、显式 ID/credential/
   stat identity 原值、四种唯一冲突、失败无额外行、invalid 与 persistence cause。
+- PM fixed-head 复验：三包 focused tests、三包 race、`go build ./...`、`go vet ./...`、`git diff --check`
+  全部 PASS；strict allowlist 与上述闭环现场审阅通过。
 - Full-suite 限制：`go test -count=1 ./...` 除未改动的
   `internal/node/ipc/common/TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 外通过；该
   root 环境 permission probe 实际返回 nil（既有测试失败，路径不在本 diff）。
