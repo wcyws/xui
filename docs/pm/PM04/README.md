@@ -87,52 +87,40 @@
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C01-F18 delivered
+## Current — C01-F12 active lifecycle
 
-- 唯一任务：C01-F18 `ClientRepo.ListBindingsByNode(ctx, nodeID)`；Codex Function
-  [Issue #838](https://github.com/wcyws/xui/issues/838)，tracking #830。不得扩张到 C09-F08、C23-F09、
-  N05-F01、compiler maps 或其他 CRUD。
-- 正式 PM Session `01a04c28-9fee-79a3-a189-f7db46728019`，`gpt-5.6-sol/medium`，root saved project
-  worktree `/root/.codex/worktrees/3119/xui`，`uid=0(root)`、`HOME=/root`、`CODEX_HOME=/root/.codex`、
+- 唯一任务：C01-F12 `ClientRepo.Get(ctx, clientID) (GlobalClient, error)`；Codex Function
+  [Issue #842](https://github.com/wcyws/xui/issues/842)，tracking #830，唯一实现 branch
+  `codex/pm04-c01-f12-clientrepo-get-842`。不得扩张到 C09-F08、C23-F09、N05-F01、compiler maps 或其他 CRUD。
+- 正式 PM Session `01a04d5b-57f4-7a53-8c2e-a99d585e912e`，`gpt-5.6-sol/medium`，root saved project
+  worktree `/root/.codex/worktrees/d5d5/xui`，`uid=0(root)`、`HOME=/root`、`CODEX_HOME=/root/.codex`、
   unrestricted/full access、approval disabled；fresh baseline
-  `origin/main@b4235916207948b290db9dc3fc2cdff1189590dd`，root GitHub account/token 已验证可用。
-- Delivered Function：C01-F18 `ClientRepo.ListBindingsByNode(ctx, nodeID)`；Codex Function
-  [Issue #838](https://github.com/wcyws/xui/issues/838)，产品
-  [PR #840](https://github.com/wcyws/xui/pull/840)，tracking #830。PM fixed-head accepted
-  `8b5b865e86bfbabdb85fa87e523f6281b71f9cd0`；implementation
-  `2b8b02ba7b6589e2f5dece235742f9ef1d5b9eb3`。exact merge/current SHA 与资源回收证据记录在 live tracking。
-- Worker Session `01a04d3e-f42b-7f13-bfee-9fcbd9a686f0`，`gpt-5.6-luna/max`，root saved project worktree
-  `/root/.codex/worktrees/6a45/xui`，baseline
-  `origin/main@b4235916207948b290db9dc3fc2cdff1189590dd`。启动验收为 root/full access、approval disabled、
-  root token 可用；任务已验收，PM 合并收口后不再计为 Active，不得恢复为相邻 Function Worker。
-- 实现使用现有 caller-owned DB/repository seam：先验证 node identity，再查询同一 node 的 binding rows，按
-  `client_id ASC` 确定性排序并通过共享 decoder 完整还原 typed `NodeClientBinding`。missing node 返回
-  structured not-found，existing node 无 bindings 返回成功的 non-nil empty slice；repository 不打开、迁移、
-  关闭 DB 或调用 `TxRunner`。debug event 为 `BINDING_REPO_LIST_NODE`。
-- PM fixed-head 现场核对 Worker 增量 allowlist 仅 `internal/controller/store/clients/**` 与本 task；完整 PR 另含
-  PM 在 Worker 创建前整理的 PM04 README/archive/index。focused/affected tests、focused race 与
-  `git diff --check` 均通过，覆盖 complete decode/order、node not-found/empty、repository error、migration 2004
-  close/reopen persistence 和 no-`TxRunner` read seam。未新增 migration、抽象、fallback、retry 或无关矩阵，
-  未删除任何业务/fallback/兼容/降级代码。
+  `origin/main@a448688d59772417bd9b49c7d00efa5f42e69a0b`，root GitHub account/token 与 repo admin/push 权限已验证可用。
+- duplicate search 仅以精确 C01-F12/`ClientRepo.Get` 关键词查询 non-Zcode `function-task`，结果为空后创建 #842；
+  Zcode 未启用且未展开任何 Zcode 对象。
+- Worker 尚未创建；本 README、archive/index 与 Worker current 完成整理并进入唯一 branch 后，才创建新的
+  `gpt-5.6-luna/max` 正式 Worker Session。启动后必须回写 exact Session ID、权限、cwd/worktree 与 baseline，
+  未验收前不授权实现。
 
-## Current dependencies and boundary
+## Current contract, dependencies and boundary
 
 - C01-F11 `ClientRepo.Create`、C01-F16 `ClientRepo.UpsertBinding` 与 C01-F18
   `ClientRepo.ListBindingsByNode` 已闭环；现有 typed `GlobalClient`、`NodeClientBinding`、migration 2003/2004、
   caller-owned `TxRunner` 与 production composition 可直接消费。
-- C01-F16 #836 / PR #837 的 exact merge/current SHA 是
-  `b4235916207948b290db9dc3fc2cdff1189590dd`；其 Worker、branch 与 worktree 已收口，不恢复为 Active。
-- 旧 C01-F11/C01-F16 lifecycle 流水和证据已按相关性迁至
-  [`archive/2026-08-29_PM04_PRE_C01_F18.md`](../../archive/2026-08-29_PM04_PRE_C01_F18.md)，并同步 archive index。
-- C01-F18 只提供内部 repository read provider，direct consumer C09-F08 仍未实现；C23-F09、N05-F01、
-  compiler maps 与用户可达主链也未完成。单函数收口后 PM04 不自行启动相邻 Function，由 Supervisor fresh 决定。
-- 2026-08-29 provider Review fresh 确认：C01-F18 的冻结 output 不含 GlobalClient stat identity，不能单独支撑
-  C09-F08。active catalog 已有且唯一精确 read provider 是 C01-F12 `ClientRepo.Get(ctx, clientID)`，但产品代码
-  尚未实现；catalog 已补齐 `C09-F08 → C01-F12`，C09-F08 的 direct callees 固定为 C01-F18 + C01-F12。
-  精确 DTO、顺序与错误语义见
-  [`C09-F08 provider contract Review`](../../core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md)。
-- 下一条可直接派发的单 Function 是 **C01-F12**；其合入后再单独派发 C09-F08。不得扩张 C01-F18、凭空新增
-  Function、改用 display/credential counter key，或提前启动 C23-F09/compiler maps/N05-F01。
+- C01-F12 是 active catalog 中唯一 `client_id -> GlobalClient` read provider；direct consumers 为
+  C09-F02/C09-F08/C09-F11，debug event 固定 `CLIENT_REPO_GET`。实现验证 ctx/clientID，使用 existing
+  caller-owned DB/repository seam 按 ID 读取并严格完整 decode stable ID、display fields、VLESS/HY2
+  credentials、独立 `XrayUserStatIdentity` 与 timestamps；missing 返回 structured not-found，DB/scan/decode
+  错误保留 cause。read path 不使用 `TxRunner`、不拥有 DB lifecycle、不生成/推导/重写 identity。
+- 最小验证只证明 exact read、not-found/error、strict complete decode、close/reopen persistence 和
+  no-`TxRunner` seam；通常只修改 `internal/controller/store/clients/**`，仅 typed contract/测试直接需要时最小
+  触及 `internal/controller/clients/**`。不修改 migration、production composition、C09 service/HTTP/view。
+- C01-F18 output 保持冻结；C09-F08 必须先恰一次 C01-F18，再按 binding 的 `client_id ASC` 顺序逐个调用
+  C01-F12。精确 consumer 合同见
+  [`C09-F08 provider contract Review`](../../core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md)。C01-F12
+  合入后 PM04 不自行启动 C09-F08，由 Supervisor fresh 决定；C23-F09、N05-F01、compiler maps 仍不解锁。
+- 旧 C01-F18 lifecycle 流水和证据已按相关性迁至
+  [`archive/2026-08-29_PM04_PRE_C01_F12.md`](../../archive/2026-08-29_PM04_PRE_C01_F12.md)，并同步 archive index。
 
 ## Historical boundary
 

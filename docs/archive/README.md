@@ -144,6 +144,16 @@
 
 ## `docs/core/REVIEW_*.md` 模式化索引
 
+## 2026-08-29 PM04 C01-F12 启动前 current 整理
+
+- [`2026-08-29_PM04_PRE_C01_F12.md`](2026-08-29_PM04_PRE_C01_F12.md)：PM04 从已闭环
+  C01-F11/C01-F16/C01-F18 进入 C01-F12 lifecycle 前的 current 证据；关键词 `PM04`、`C01-F12`、
+  `C01-F18`、`#838/#840/#841`、`GlobalClient`、`CLIENT_REPO_GET`。仅用于追溯旧 Worker、已交付 binding
+  provider、SHA 与资源回收；C01-F12 Active Worker、#842、branch/PR、baseline、合同和下一步必须回到
+  `docs/pm/PM04/README.md`、本轮 Worker task 与 fresh 代码/GitHub。
+
+## `docs/core/REVIEW_*.md` 模式化索引
+
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
 Function/主题关键词筛选，再打开精确文件；例如查 `C01-F61` 只读取匹配该 Function 的报告，不通读同日
 或全部 Reviewer 文件。
