@@ -1,7 +1,7 @@
 # XUI 当前状态
 
 - 文档版本：v3.7 P0
-- 更新时间：2026-08-29
+- 更新时间：2026-08-30
 - GitHub：`wcyws/xui`
 - 当前阶段：Controller 已可运行；Node IPC、deployment、流量/配额与自治主链尚未整体闭环。
 
@@ -9,12 +9,13 @@
 
 - 正式 Supervisor Session `01a04c09-89b8-7d73-990b-ba22d331f6f8` 位于 root saved project/host，系统分配
   worktree `/root/.codex/worktrees/5898/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 已完成
-  fresh 接管并自动续跑；没有跨 Linux 用户 fallback。
-- PM04 C01-F18 已通过 Function #838 / 产品 PR #840 闭环，原 PM/Worker 已结束，branch 与 clean worktree 已
-  回收；当前无 Active PM04 Worker。tracking #830 保持 OPEN。
-- 当前 fresh durable main 是 `4665242bc73f065f928189a7d0e41e99ebf14ce0`。2026-08-29 C09-F08 provider
-  Review 确认 C01-F18 冻结 output 不含 GlobalClient stat identity；active catalog 漏掉 C09-F08 对既有
-  C01-F12 `ClientRepo.Get` 的 direct edge，已在 docs-only Review 中修正。
+  fresh 接管并自动续跑；没有跨 Linux 用户 fallback。用户要求本轮完成交接，当前已冻结新增产品调度，正在
+  持久化 current 并创建继任 Supervisor。
+- PM04 C01-F12 已通过 Function #842 / 产品 PR #843 闭环；原 PM/Worker 已结束并归档，唯一实现 branch 与
+  clean Worker worktree 已回收。当前无 Active Reviewer、PM 或 Worker；tracking #830 保持 OPEN。
+- 当前 fresh durable main 是 PM closeout `1b796800d6231b3ac8726d3e9221a079877026f2`；C01-F12 产品 merge
+  `2fd8a973fd306d8a2ae38da1372e27925901b492`。C01-F12 已解除 C09-F08 的 GlobalClient read-provider
+  blocker，但不代表 C09-F08、compiler maps、C23-F09 或 N05-F01 可用。
 
 ## 当前 blocker 与下一步
 
@@ -40,9 +41,9 @@
    C23-F09 仍未完成。
    `TrafficCollectReport` 只含 raw_stats、ignored_stats、counters_updated、committed_node_usage_delta、
    boot_changed，不把 canonical 文档或 fake/schema-only 交付当作 blocker 已解除。
-4. PM04 C01-F11/C01-F16/C01-F18 已提供真实 Global Client create、binding upsert/list repository 基础，但
-   C01-F18 只有 binding，不能产出 canonical NodeClientView。下一条最小主链是 PM04
-   `C01-F12 ClientRepo.Get → C09-F08 ListNodeClients`；不得改变冻结的 C01-F18/NodeClientBinding 合同或新增
+4. PM04 C01-F11/C01-F12/C01-F16/C01-F18 已提供真实 Global Client create/read 与 binding upsert/list
+   repository 基础。下一条最小主链是 PM04 C09-F08 `ListNodeClients`，严格按 2026-08-29 provider Review
+   先恰一次 C01-F18，再按 binding 顺序调用 C01-F12；不得改变冻结的 C01-F18/NodeClientBinding 合同或新增
    Function。PM06 compiler-applied maps 在派发前仍需明确唯一 C17 provider 与 active call edge；PM10 C23-F09
    必须等待 C09-F08 和该 compiler provider。Zcode 保持未启用。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
@@ -64,6 +65,7 @@
 | PM04 C01-F11 Global Client create | #831 / #834 / #833 / `1aa1c02` | 真实 migration/repository create 已闭环；GlobalClient read 与 C09-F08 尚未实现 |
 | PM04 C01-F16 binding upsert | #836 / #837 / `b423591` | 真实 typed binding migration/repository upsert 已闭环；GlobalClient read 与 C09-F08 尚未实现 |
 | PM04 C01-F18 binding list | #838 / #840 / `4665242` | 真实 typed node binding list 已闭环；GlobalClient read 与 C09-F08 尚未实现 |
+| PM04 C01-F12 Global Client get | #842 / #843 / `1b79680` | 真实 exact-ID typed read 已闭环；C09-F08 尚未实现 |
 
 上述已完成任务的 Worker、产品 branch 和 worktree 均已回收；详情由对应 PM current、Issue/PR 和 Git 历史
 保留，本文件不复制完整流水账。
@@ -71,10 +73,11 @@
 ## Fresh 统计线索
 
 - active catalog：543 Functions / 1602 points / 651 call edges。
-- 保守完成进度：77/543 Functions（14.18%）、209/1602 points（13.05%）。合同纠正、文档与 bounded
+- 保守完成进度：78/543 Functions（14.36%）、211/1602 points（13.17%）。合同纠正、文档与 bounded
   slice 不重复计数。
 - tracking #715、PM09 #805 与 PM04 #830 保持 OPEN；本轮 Codex 产品/closeout PR 已合并并回收分支。
-- N08-F04、PM01/PM09 v5 assertions、C01-F11 与 C01-F16 focused/affected tests、build/vet/race 均由 integrating PM
+- N08-F04、PM01/PM09 v5 assertions 与 PM04 C01-F11/C01-F12/C01-F16/C01-F18 的 focused/affected tests、
+  build/vet/race 均由 integrating PM
   在 fixed head 与 merged main 验证通过。既有 `internal/node/ipc/common` permission probe 环境相关失败
   不属于这些任务；继任 Supervisor 使用 fresh 测试事实，不恢复旧 correction。
 - 共享 `/work/xui` 最近只读核验仍为 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
