@@ -167,6 +167,9 @@ Function/主题关键词筛选，再打开精确文件；例如查 `C01-F61` 只
   policy-first collector、independent cycle delta 与最小 `TrafficCollectReport` canonical 合同；按 `N05-F01`、
   `TrafficCollectReport`、`C09-F08`、`N03-F10/F12/F24` 追溯。产品实现与 live blocker 仍须回到 PM04/PM10
   current 和 fresh code/GitHub 核验。
+- `REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md`：C09-F08 在冻结 C01-F18 binding output 之外必须复用
+  C01-F12 GlobalClient Get 的 provider/call-edge 收敛；按 `C09-F08`、`C01-F12`、`NodeClientView`、`C23-F09`
+  追溯。live 实现与 blocker 仍须回到 PM04/PM10 current、active catalog 和 fresh code/GitHub 核验。
 
 覆盖性规则：新增任何 `docs/core/REVIEW_*.md` 时，必须在本节加入日期/主题模式或精确条目；读取时先按
 `REVIEW_<YYYY-MM-DD>_*<Function-or-topic>*` 搜索，再依据标题和检查范围确认命中，禁止按目录全量读取。
