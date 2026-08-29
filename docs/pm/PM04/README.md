@@ -87,7 +87,7 @@
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C09-F08 active before Worker creation
+## Current — C09-F08 active Worker accepted
 
 - Unique product task: C09-F08 `ListNodeClients(nodeID)`. Formal PM Session
   `01a04e5b-09ce-7050-8e54-0d3275690605`, user-assigned `gpt-5.6-sol/medium`, root saved project
@@ -102,18 +102,18 @@
 - Tracking Issue #830 is OPEN. Exact non-Zcode `function-task` searches for C09-F08 and
   `ListNodeClients` found no new Function Issue; existing exact C09-F08 PR hits were the merged contract and
   Supervisor handoff only. Unique Codex Function [Issue #845](https://github.com/wcyws/xui/issues/845) is OPEN.
-- Active Worker: none; Worker startup is RED. The unique formal create request used root saved XUI project,
-  existing branch `codex/pm04-c09-f08-list-node-clients`, `gpt-5.6-luna/max`, and a separate worktree, but
-  returned only pending client task `client-new-thread:e946d58c-32db-49a2-88fc-421141754606`. Bounded checks
-  through about 90 seconds found no materialized formal Session, so no Worker Session ID, cwd/worktree,
-  permissions, baseline, or token could be accepted and implementation was not authorized. No second Worker,
-  PR, or product diff was created. The bounded task remains
-  [`workers/C09-F08.md`](workers/C09-F08.md).
-- Recovery condition: the same pending create chain must materialize as one independently visible active Worker
-  Session on the root host, or the Codex create service must provide a definitive terminal failure for that
-  client task. PM must then resume this same lifecycle, perform the full startup acceptance, update README/#830,
-  and only then authorize implementation. Do not create a replacement Worker while this pending chain is
-  unresolved.
+- Active Worker Session `01a04fea-4b5f-7481-8d58-0cf7ec1ee98c`, `gpt-5.6-luna/max`, root saved project
+  independent worktree `/root/.codex/worktrees/d823/xui`, `uid=0(root)`, `HOME=/root`,
+  `CODEX_HOME=/root/.codex`, unrestricted/danger-full-access and approval disabled. Root-owned GitHub
+  account/token and #845/#830 OPEN were verified; no PR existed at acceptance.
+- The create flow initially returned pending client task
+  `client-new-thread:e946d58c-32db-49a2-88fc-421141754606` and materialized later as the single Worker above.
+  Its assigned worktree was initially detached at `bd0b95e` while the PM worktree held the unique branch. PM
+  safely detached its own clean worktree at `5d0e346`, then the same Worker switched to the existing branch;
+  no replacement Worker or branch was created. Startup acceptance confirmed Worker HEAD/local/remote branch
+  `5d0e3468bc1e4541384e156a868695345ec46f06`, `origin/main@2a14101145e6774978e95ad654760f404fc442a9`,
+  clean worktree, matching frozen contract, existing providers/migrations, and no implementation/PR before
+  authorization. The bounded task is [`workers/C09-F08.md`](workers/C09-F08.md).
 
 ## Current contract, dependencies, and boundary
 
