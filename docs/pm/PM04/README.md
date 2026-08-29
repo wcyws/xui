@@ -100,11 +100,11 @@
   repo admin/push, assigned worktree, baseline, and clean pre-task state were reverified. No cross-user or
   model fallback was used.
 - Tracking Issue #830 is OPEN. Exact non-Zcode `function-task` searches for C09-F08 and
-  `ListNodeClients` found no new Function Issue; existing exact C09-F08 PR hits are the merged contract
-  and Supervisor handoff only. The Function Issue and unique Worker have not yet been created.
-- Active Worker: none. Next step is to commit/push this PM-owned startup state, create the unique non-Zcode
-  C09-F08 Function Issue, update #830, then create exactly one formal Worker through the Codex task flow and
-  perform startup acceptance before authorizing implementation.
+  `ListNodeClients` found no new Function Issue; existing exact C09-F08 PR hits were the merged contract and
+  Supervisor handoff only. Unique Codex Function [Issue #845](https://github.com/wcyws/xui/issues/845) is OPEN.
+- Active Worker: none. The bounded task is
+  [`workers/C09-F08.md`](workers/C09-F08.md). Next step is to create exactly one formal Worker through the
+  Codex task flow and perform startup acceptance before authorizing implementation.
 
 ## Current contract, dependencies, and boundary
 
