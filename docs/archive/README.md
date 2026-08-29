@@ -152,6 +152,14 @@
   provider、SHA 与资源回收；C01-F12 Active Worker、#842、branch/PR、baseline、合同和下一步必须回到
   `docs/pm/PM04/README.md`、本轮 Worker task 与 fresh 代码/GitHub。
 
+## 2026-08-30 PM04 C09-F08 启动前 current 整理
+
+- [`2026-08-30_PM04_PRE_C09_F08.md`](2026-08-30_PM04_PRE_C09_F08.md)：PM04 从已闭环
+  C01-F11/C01-F16/C01-F18/C01-F12 进入 C09-F08 lifecycle 前的 current 证据；关键词 `PM04`、
+  `C09-F08`、`#842/#843`、`ClientRepo.Get`、`NodeClientView`。仅用于追溯 C01-F12 Worker、SHA、验证与
+  资源回收；C09-F08 Active Worker、Function Issue/PR、baseline、合同和下一步必须回到
+  `docs/pm/PM04/README.md`、本轮 Worker task 与 fresh 代码/GitHub。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和

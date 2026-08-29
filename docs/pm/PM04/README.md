@@ -87,60 +87,59 @@
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C01-F12 delivered
+## Current — C09-F08 active before Worker creation
 
-- Delivered Function：C01-F12 `ClientRepo.Get(ctx, clientID) (GlobalClient, error)`；Codex Function
-  [Issue #842](https://github.com/wcyws/xui/issues/842)，唯一产品
-  [PR #843](https://github.com/wcyws/xui/pull/843)，tracking #830。implementation
-  `1960566b0cbd4ff03b28165753f0ef1342de5ff3`，PM initial accepted
-  `e65902aba6072047dfe76df37338cf955e426f9b`，accepted/final head
-  `66287287f3c53dada329204faeadfb1d35cef2c9`，merge
-  `2fd8a973fd306d8a2ae38da1372e27925901b492`。
-- 正式 PM Session `01a04d5b-57f4-7a53-8c2e-a99d585e912e`，`gpt-5.6-sol/medium`，root saved project
-  worktree `/root/.codex/worktrees/d5d5/xui`，`uid=0(root)`、`HOME=/root`、`CODEX_HOME=/root/.codex`、
-  unrestricted/full access、approval disabled；fresh baseline
-  `origin/main@a448688d59772417bd9b49c7d00efa5f42e69a0b`，root GitHub account/token 与 repo admin/push 权限已验证可用。
-- duplicate search 仅以精确 C01-F12/`ClientRepo.Get` 关键词查询 non-Zcode `function-task`，结果为空后创建 #842；
-  Zcode 未启用且未展开任何 Zcode 对象。
-- Worker Session `01a04d60-c9bf-7b81-a8b9-cacc3aab4b2a`，`gpt-5.6-luna/max`，root saved
-  project 独立 worktree `/root/.codex/worktrees/bb1c/xui`，`uid=0(root)`、`HOME=/root`、
-  `CODEX_HOME=/root/.codex`、unrestricted/full access、approval disabled。启动验收已确认唯一 branch
-  `codex/pm04-c01-f12-clientrepo-get-842`、baseline
-  `bcec31a28b232cccc86001eed04c85667d5af3fc`、`origin/main@a448688d59772417bd9b49c7d00efa5f42e69a0b`、
-  clean worktree、root GitHub token/account 可用、#842/#830 OPEN 且无 PR；验收时未实现、未改文件。任务合并
-  后 Session 已归档，clean Worker worktree 与本地实现 branch 已回收，远端 branch 由 merge policy 删除。
-- Worker 增量 allowlist 仅
-  `internal/controller/store/clients/get.go`、`get_test.go` 与本 Worker task；完整 PR 另含 PM 在创建 Worker 前的
-  README/archive/index 整理和 startup acceptance。
-- PM final-head 现场验证通过：affected clients tests、`go test -count=1 -race ./internal/controller/store/clients`、
-  `git diff --check origin/main...6628728`。实现/调用/数据流已核对为 exact ID query -> 8 列 scan -> 双 timestamp
-  strict parse -> typed `GlobalClient`；structured not-found、query/scan/decode cause、`CLIENT_REPO_GET`、
-  no-`TxRunner` 与 caller-owned DB lifecycle 均闭环。未删除业务/fallback/兼容/降级代码，无技术债或 blocker。
+- Unique product task: C09-F08 `ListNodeClients(nodeID)`. Formal PM Session
+  `01a04e5b-09ce-7050-8e54-0d3275690605`, user-assigned `gpt-5.6-sol/medium`, root saved project
+  worktree `/root/.codex/worktrees/e607/xui`, `uid=0(root)`, `HOME=/root`, `CODEX_HOME=/root/.codex`,
+  unrestricted/full access and approval disabled. Baseline and current `origin/main` are
+  `2a14101145e6774978e95ad654760f404fc442a9`; unique task branch is
+  `codex/pm04-c09-f08-list-node-clients`.
+- The first turn ended with the current root account usage-limit system error before any C09-F08 Issue,
+  Worker, branch, PR, or diff existed. This resumed PM Session is fresh active and root GitHub auth/token,
+  repo admin/push, assigned worktree, baseline, and clean pre-task state were reverified. No cross-user or
+  model fallback was used.
+- Tracking Issue #830 is OPEN. Exact non-Zcode `function-task` searches for C09-F08 and
+  `ListNodeClients` found no new Function Issue; existing exact C09-F08 PR hits are the merged contract
+  and Supervisor handoff only. The Function Issue and unique Worker have not yet been created.
+- Active Worker: none. Next step is to commit/push this PM-owned startup state, create the unique non-Zcode
+  C09-F08 Function Issue, update #830, then create exactly one formal Worker through the Codex task flow and
+  perform startup acceptance before authorizing implementation.
 
-## Current contract, dependencies and boundary
+## Current contract, dependencies, and boundary
 
-- C01-F11 `ClientRepo.Create`、C01-F16 `ClientRepo.UpsertBinding` 与 C01-F18
-  `ClientRepo.ListBindingsByNode` 已闭环；现有 typed `GlobalClient`、`NodeClientBinding`、migration 2003/2004、
-  caller-owned `TxRunner` 与 production composition 可直接消费。
-- C01-F12 是 active catalog 中唯一 `client_id -> GlobalClient` read provider；direct consumers 为
-  C09-F02/C09-F08/C09-F11，debug event 固定 `CLIENT_REPO_GET`。实现验证 ctx/clientID，使用 existing
-  caller-owned DB/repository seam 按 ID 读取并严格完整 decode stable ID、display fields、VLESS/HY2
-  credentials、独立 `XrayUserStatIdentity` 与 timestamps；missing 返回 structured not-found，DB/scan/decode
-  错误保留 cause。read path 不使用 `TxRunner`、不拥有 DB lifecycle、不生成/推导/重写 identity。
-- 最小验证只证明 exact read、not-found/error、strict complete decode、close/reopen persistence 和
-  no-`TxRunner` seam；通常只修改 `internal/controller/store/clients/**`，仅 typed contract/测试直接需要时最小
-  触及 `internal/controller/clients/**`。不修改 migration、production composition、C09 service/HTTP/view。
-- C01-F18 output 保持冻结；C09-F08 必须先恰一次 C01-F18，再按 binding 的 `client_id ASC` 顺序逐个调用
-  C01-F12。精确 consumer 合同见
-  [`C09-F08 provider contract Review`](../../core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md)。C01-F12
-  合入后 PM04 不自行启动 C09-F08，由 Supervisor fresh 决定；C23-F09、N05-F01、compiler maps 仍不解锁。
-- 旧 C01-F18 lifecycle 流水和证据已按相关性迁至
-  [`archive/2026-08-29_PM04_PRE_C01_F12.md`](../../archive/2026-08-29_PM04_PRE_C01_F12.md)，并同步 archive index。
-- C01-F12 已解除 C09-F08 的 GlobalClient read-provider blocker；PM04 不自行启动 C09-F08，由 Supervisor
-  在冻结结束后 fresh 决定。C23-F09、N05-F01 与 compiler maps 仍未解锁。
+- Delivered providers are C01-F11 `ClientRepo.Create`, C01-F16 `ClientRepo.UpsertBinding`, C01-F18
+  `ClientRepo.ListBindingsByNode`, and C01-F12 `ClientRepo.Get`. The active catalog has exactly the direct
+  edges `C09-F08 -> C01-F18` and `C09-F08 -> C01-F12`; C23-F09 is the direct consumer. Actual code has
+  typed `GlobalClient` and `NodeClientBinding`, real C01-F12/C01-F18, and migrations 2003/2004, but no
+  `ListNodeClients` or `NodeClientView` yet.
+- Consumer-owned seam is `NodeClientRepository` with `ListBindingsByNode(context.Context, string)
+  ([]NodeClientBinding, error)` and `Get(context.Context, string) (GlobalClient, error)`. `NodeClientView`
+  contains only stable `ClientID`, the complete `Binding`, and `XrayUserStatIdentity`; display name/email and
+  VLESS/HY2 credentials are excluded.
+- Call C01-F18 exactly once. On a non-empty success, call C01-F12 serially once per binding in provider-owned
+  `client_id ASC` order. Do not parallelize, retry, cache, fall back, expand C01-F18, or add another Function.
+  Missing/list error performs zero Get and returns nil view/error while preserving provider structured
+  code/cause. Existing empty node returns non-nil empty success and zero Get. Any Get error stops immediately,
+  returns nil view/error without partial data, and preserves provider code/cause. C09-F08 adds only phase and
+  node ID, plus stable client ID during Get; diagnostics never include display, credentials, or stat identity.
+- The view pairs `Binding.ClientID` with the same GlobalClient's `XrayUserStatIdentity`; it does not derive,
+  compare, or reverse-lookup identity and adds no duplicate consistency rule.
+- Worker product allowlist is `internal/controller/clients/**`. A repository-shaped integration may import and
+  exercise real `internal/controller/store/clients` and `migrations/controller/clients`, but does not modify
+  providers, migrations, production composition, HTTP, other Client CRUD/service Functions, compiler maps,
+  C23-F09, or N05-F01. Worker documentation is limited to `docs/pm/PM04/workers/**`.
+- Minimum proof follows the frozen Review: typed fake exact order/count/output and display/credential separation;
+  missing/list error, empty, second Get error/no partial; one close/reopen integration using real C01-F12/C01-F18
+  and migrations 2003/2004 for exact pairing and deterministic order. Focused baseline tests, store race, and
+  affected vet pass at `2a141011`.
+- Precise contract: [`C09-F08 provider contract Review`](../../core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md).
+  C09-F08 completion only removes PM04's client identity provider blocker; it does not unlock or authorize
+  compiler maps, C23-F09, or N05-F01.
 
 ## Historical boundary
 
-- 更早的 PM04 未启动状态见
-  [`archive/2026-08-29_PM04_PRE_C01_F11.md`](../../archive/2026-08-29_PM04_PRE_C01_F11.md)。
+- The completed C01-F12 lifecycle moved to
+  [`archive/2026-08-30_PM04_PRE_C09_F08.md`](../../archive/2026-08-30_PM04_PRE_C09_F08.md); earlier PM04
+  lifecycle snapshots remain indexed only in `docs/archive/README.md`.
 - Zcode 未启用。本 lifecycle 不列举、读取、恢复或管理任何历史/open Zcode Issue/PR。
