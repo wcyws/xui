@@ -27,11 +27,11 @@ func TestMigrateStateDB_FreshDatabaseAppliesAllNodeDefinitions(t *testing.T) {
 	if err != nil {
 		t.Fatalf("MigrateStateDB() error = %v", err)
 	}
-	if len(report.Applied) != 4 {
-		t.Fatalf("Applied = %#v, want v1-v4 migrations", report.Applied)
+	if len(report.Applied) != 5 {
+		t.Fatalf("Applied = %#v, want v1-v5 migrations", report.Applied)
 	}
-	if got := report.Applied[0]; got.Version != 1 || got.Name != "create_node_meta" {
-		t.Fatalf("Applied[0] = %#v, want version 1/create_node_meta", got)
+	if got := report.Applied[0]; got.Version != 1 || got.Name != nodemigrations.CreateNodeMetaMigrationName {
+		t.Fatalf("Applied[0] = %#v, want version 1/%s", got, nodemigrations.CreateNodeMetaMigrationName)
 	}
 	if got := report.Applied[1]; got.Version != trafficmigrations.TrafficCountersMigrationVersion || got.Name != trafficmigrations.TrafficCountersMigrationName {
 		t.Fatalf("Applied[1] = %#v, want version %d/%s", got, trafficmigrations.TrafficCountersMigrationVersion, trafficmigrations.TrafficCountersMigrationName)
@@ -42,10 +42,13 @@ func TestMigrateStateDB_FreshDatabaseAppliesAllNodeDefinitions(t *testing.T) {
 	if got := report.Applied[3]; got.Version != slotmigrations.CoreSlotsMigrationVersion || got.Name != slotmigrations.CoreSlotsMigrationName {
 		t.Fatalf("Applied[3] = %#v, want version %d/%s", got, slotmigrations.CoreSlotsMigrationVersion, slotmigrations.CoreSlotsMigrationName)
 	}
-	if report.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
-		t.Fatalf("CurrentVersion = %d, want %d", report.CurrentVersion, slotmigrations.CoreSlotsMigrationVersion)
+	if got := report.Applied[4]; got.Version != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion || got.Name != trafficmigrations.CurrentTrafficPolicyCollectionMigrationName {
+		t.Fatalf("Applied[4] = %#v, want version %d/%s", got, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion, trafficmigrations.CurrentTrafficPolicyCollectionMigrationName)
 	}
-	if got := migrationRecords(t, db); len(got) != 4 || got[0] != report.Applied[0] || got[1] != report.Applied[1] || got[2] != report.Applied[2] || got[3] != report.Applied[3] {
+	if report.CurrentVersion != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion {
+		t.Fatalf("CurrentVersion = %d, want %d", report.CurrentVersion, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion)
+	}
+	if got := migrationRecords(t, db); len(got) != 5 || got[0] != report.Applied[0] || got[1] != report.Applied[1] || got[2] != report.Applied[2] || got[3] != report.Applied[3] || got[4] != report.Applied[4] {
 		t.Fatalf("migration metadata = %#v, want report %#v", got, report.Applied)
 	}
 	if got := migrationTableNames(t, db); len(got) != 5 || got[0] != "core_slots" || got[1] != "current_traffic_policy" || got[2] != "node_meta" || got[3] != "schema_migrations" || got[4] != "traffic_counters" {
@@ -116,8 +119,8 @@ func TestMigrateStateDB_SecondRunIsNoOp(t *testing.T) {
 	if len(report.Applied) != 0 {
 		t.Fatalf("second Applied = %#v, want empty", report.Applied)
 	}
-	if report.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
-		t.Fatalf("second CurrentVersion = %d, want %d", report.CurrentVersion, slotmigrations.CoreSlotsMigrationVersion)
+	if report.CurrentVersion != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion {
+		t.Fatalf("second CurrentVersion = %d, want %d", report.CurrentVersion, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion)
 	}
 	assertSeededSlotPair(t, db)
 }
@@ -140,8 +143,8 @@ func TestMigrateStateDB_ReopenPreservesVersionAndNodeMetaData(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reopened MigrateStateDB() error = %v", err)
 	}
-	if len(report.Applied) != 0 || report.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
-		t.Fatalf("reopened report = %#v, want no-op/current %d", report, slotmigrations.CoreSlotsMigrationVersion)
+	if len(report.Applied) != 0 || report.CurrentVersion != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion {
+		t.Fatalf("reopened report = %#v, want no-op/current %d", report, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion)
 	}
 
 	var value string
@@ -187,17 +190,18 @@ func TestMigrateStateDB_UpgradesHistoricalV1AndV4DatabaseAndReplaysNoOp(t *testi
 	if err != nil {
 		t.Fatalf("legacy upgrade MigrateStateDB() error = %v", err)
 	}
-	if len(report.Applied) != 2 || report.Applied[0].Version != trafficmigrations.TrafficCountersMigrationVersion || report.Applied[0].Name != trafficmigrations.TrafficCountersMigrationName || report.Applied[1].Version != trafficmigrations.CurrentTrafficPolicyMigrationVersion || report.Applied[1].Name != trafficmigrations.CurrentTrafficPolicyMigrationName {
-		t.Fatalf("historical upgrade report = %#v, want only v2/%s and v3/%s", report, trafficmigrations.TrafficCountersMigrationName, trafficmigrations.CurrentTrafficPolicyMigrationName)
+	if len(report.Applied) != 3 || report.Applied[0].Version != trafficmigrations.TrafficCountersMigrationVersion || report.Applied[0].Name != trafficmigrations.TrafficCountersMigrationName || report.Applied[1].Version != trafficmigrations.CurrentTrafficPolicyMigrationVersion || report.Applied[1].Name != trafficmigrations.CurrentTrafficPolicyMigrationName || report.Applied[2].Version != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion || report.Applied[2].Name != trafficmigrations.CurrentTrafficPolicyCollectionMigrationName {
+		t.Fatalf("historical upgrade report = %#v, want only v2/%s, v3/%s, and v5/%s", report, trafficmigrations.TrafficCountersMigrationName, trafficmigrations.CurrentTrafficPolicyMigrationName, trafficmigrations.CurrentTrafficPolicyCollectionMigrationName)
 	}
-	if report.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
-		t.Fatalf("historical upgrade CurrentVersion = %d, want %d", report.CurrentVersion, slotmigrations.CoreSlotsMigrationVersion)
+	if report.CurrentVersion != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion {
+		t.Fatalf("historical upgrade CurrentVersion = %d, want %d", report.CurrentVersion, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion)
 	}
 	wantMetadata := []AppliedMigration{
 		{Version: 1, Name: nodemigrations.CreateNodeMetaMigrationName},
 		{Version: trafficmigrations.TrafficCountersMigrationVersion, Name: trafficmigrations.TrafficCountersMigrationName},
 		{Version: trafficmigrations.CurrentTrafficPolicyMigrationVersion, Name: trafficmigrations.CurrentTrafficPolicyMigrationName},
 		{Version: slotmigrations.CoreSlotsMigrationVersion, Name: slotmigrations.CoreSlotsMigrationName},
+		{Version: trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion, Name: trafficmigrations.CurrentTrafficPolicyCollectionMigrationName},
 	}
 	gotMetadata := migrationRecords(t, db)
 	if len(gotMetadata) != len(wantMetadata) {
@@ -221,8 +225,8 @@ func TestMigrateStateDB_UpgradesHistoricalV1AndV4DatabaseAndReplaysNoOp(t *testi
 	if err != nil {
 		t.Fatalf("historical replay MigrateStateDB() error = %v", err)
 	}
-	if len(replay.Applied) != 0 || replay.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
-		t.Fatalf("historical replay report = %#v, want no-op/current %d", replay, slotmigrations.CoreSlotsMigrationVersion)
+	if len(replay.Applied) != 0 || replay.CurrentVersion != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion {
+		t.Fatalf("historical replay report = %#v, want no-op/current %d", replay, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion)
 	}
 	gotMetadata = migrationRecords(t, db)
 	if len(gotMetadata) != len(wantMetadata) {
@@ -249,8 +253,8 @@ func TestMigrateStateDB_UpgradesHistoricalV1AndV4DatabaseAndReplaysNoOp(t *testi
 	if err != nil {
 		t.Fatalf("historical reopen MigrateStateDB() error = %v", err)
 	}
-	if len(reopenReport.Applied) != 0 || reopenReport.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
-		t.Fatalf("historical reopen report = %#v, want no-op/current %d", reopenReport, slotmigrations.CoreSlotsMigrationVersion)
+	if len(reopenReport.Applied) != 0 || reopenReport.CurrentVersion != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion {
+		t.Fatalf("historical reopen report = %#v, want no-op/current %d", reopenReport, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion)
 	}
 	assertHistoricalSlotPair(t, reopened)
 	if err := reopened.QueryRow(`SELECT value FROM node_meta WHERE key = 'legacy.key'`).Scan(&value); err != nil {
@@ -312,8 +316,8 @@ func TestMigrateStateDB_RollsBackSchemaAndMetadataOnFailureAndCanRetry(t *testin
 	if !errors.As(err, &migrationErr) {
 		t.Fatalf("error type = %T, want *MigrationError", err)
 	}
-	if migrationErr.Version != 1 || migrationErr.Name != "create_node_meta" {
-		t.Fatalf("MigrationError = %+v, want version 1/create_node_meta", migrationErr)
+	if migrationErr.Version != 1 || migrationErr.Name != nodemigrations.CreateNodeMetaMigrationName {
+		t.Fatalf("MigrationError = %+v, want version 1/%s", migrationErr, nodemigrations.CreateNodeMetaMigrationName)
 	}
 	if !strings.Contains(err.Error(), "forced migration metadata failure") {
 		t.Fatalf("error = %q, want trigger cause", err)
@@ -333,8 +337,8 @@ func TestMigrateStateDB_RollsBackSchemaAndMetadataOnFailureAndCanRetry(t *testin
 	if err != nil {
 		t.Fatalf("retry MigrateStateDB() error = %v", err)
 	}
-	if len(retry.Applied) != 4 || retry.Applied[0].Version != 1 || retry.Applied[0].Name != "create_node_meta" || retry.Applied[1].Version != trafficmigrations.TrafficCountersMigrationVersion || retry.Applied[1].Name != trafficmigrations.TrafficCountersMigrationName || retry.Applied[2].Version != trafficmigrations.CurrentTrafficPolicyMigrationVersion || retry.Applied[2].Name != trafficmigrations.CurrentTrafficPolicyMigrationName || retry.Applied[3].Version != slotmigrations.CoreSlotsMigrationVersion || retry.Applied[3].Name != slotmigrations.CoreSlotsMigrationName || retry.CurrentVersion != slotmigrations.CoreSlotsMigrationVersion {
-		t.Fatalf("retry report = %#v, want v1/v2/v3/v4/current %d", retry, slotmigrations.CoreSlotsMigrationVersion)
+	if len(retry.Applied) != 5 || retry.Applied[0].Version != 1 || retry.Applied[0].Name != nodemigrations.CreateNodeMetaMigrationName || retry.Applied[1].Version != trafficmigrations.TrafficCountersMigrationVersion || retry.Applied[1].Name != trafficmigrations.TrafficCountersMigrationName || retry.Applied[2].Version != trafficmigrations.CurrentTrafficPolicyMigrationVersion || retry.Applied[2].Name != trafficmigrations.CurrentTrafficPolicyMigrationName || retry.Applied[3].Version != slotmigrations.CoreSlotsMigrationVersion || retry.Applied[3].Name != slotmigrations.CoreSlotsMigrationName || retry.Applied[4].Version != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion || retry.Applied[4].Name != trafficmigrations.CurrentTrafficPolicyCollectionMigrationName || retry.CurrentVersion != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion {
+		t.Fatalf("retry report = %#v, want v1/v2/v3/v4/v5/current %d", retry, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion)
 	}
 	assertSeededSlotPair(t, db)
 }
