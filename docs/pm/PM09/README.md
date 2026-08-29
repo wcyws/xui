@@ -111,39 +111,37 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 - PM tracking：[#805](https://github.com/wcyws/xui/issues/805)，与本 README 互链；旧 Issue #621 是已关闭的
   C22-F01 Function 合同，不是 PM tracking。
-- 当前任务：N10-F03 production migration v5 consumer assertion correction。复用并重开 Function Issue
-  [#806](https://github.com/wcyws/xui/issues/806)，只修
-  `internal/node/metrics/slot_snapshot_test.go` 中
-  `TestSlotSnapshotCollectorUsesProductionStateComposition` 的旧 migration report 断言；这是既有 N10-F03
-  production composition test 的维护，不重新实现 N10-F03、不新增 Function/points，也不修改 production
-  runner、PM01/PM10 contracts 或 migrations。
-- Fresh baseline：`origin/main@cae81c5fb438eefeb993737ff769f912f6064a0d`。production
-  `MigrateStateDB` 已组合 core v1、PM10 traffic v2/v3/v5 与 PM08 slots v4 definitions，排序并应用为
-  v1→v5，current version 为 PM10-owned
-  `CurrentTrafficPolicyCollectionMigrationVersion`。现有 PM09 test 仍只期待 core v1 + slots v4、`len=2`，
-  因而在现有 production 行为下失败。
-- Active Worker：唯一正式 Session `01a04aec-6925-7f70-9b20-7c9936c3b8d3` 已完成 Ready handoff，
+- 当前任务：无。N10-F03 production migration v5 consumer assertion correction 已关闭；复用的 Function
+  Issue [#806](https://github.com/wcyws/xui/issues/806) CLOSED，唯一产品 PR
+  [#828](https://github.com/wcyws/xui/pull/828) MERGED。该 correction 只维护既有 N10-F03 production
+  composition test，不重新实现 N10-F03、不新增 Function/points。
+- 交付证据：product baseline `cae81c5fb438eefeb993737ff769f912f6064a0d`；accepted implementation
+  `d4d11d4355df1f62ce6732849f61dfc0d0eee7a6`；Worker final handoff
+  `74e5708a5809bf547f5106f9cc959e8e335f623c`；PM final reviewed head
+  `cff49ef04fa073c89be8d6f8ce275ba4eb45fcec`；product merge/current
+  `7c5667065044834496bfc10f691fcbbeba33da3e`。
+- Active Worker：无。唯一正式 Worker Session `01a04aec-6925-7f70-9b20-7c9936c3b8d3` 已归档；其
   `gpt-5.6-luna` / reasoning `max`，root saved project 完全访问、无 filesystem sandbox、approval disabled，
   assigned cwd/worktree `/root/.codex/worktrees/6666/xui`，pre-Worker docs baseline
   `865fa6107c32ade9ce779d0a9af63c6d78ee1628`。启动时唯一 branch 仍附着 PM worktree，Worker 零改动停止并
   上报；PM 在同一 commit detach 后只恢复此同一 Session，未创建 replacement Worker。完整环境、初始失败、
-  committed diff 与验证见
-  [`workers/n10-f03-v5-consumer-assertion.md`](workers/n10-f03-v5-consumer-assertion.md)。
-- 既有能力保持不变：`SlotSnapshotCollector` 经 N07-F01 `GetSlots()` 恰一次调用并原样返回
+  committed diff 与验证见 [`workers/n10-f03-v5-consumer-assertion.md`](workers/n10-f03-v5-consumer-assertion.md)。
+  Worker clean worktree、已合并本地 branch 与远端 head 均已回收。
+- 当前 production composition：`MigrateStateDB` 组合 core v1、PM10 traffic v2/v3/v5 与 PM08 slots v4，
+  排序并应用为 v1→v5，current version 为 PM10-owned
+  `CurrentTrafficPolicyCollectionMigrationVersion`。PM09 test 现使用既有 migration version/name constants
+  精确断言 applied v1/v2/v3/v4/v5 与 current v5。
+- 既有 N10-F03 能力保持不变：`SlotSnapshotCollector` 经 N07-F01 `GetSlots()` 恰一次调用并原样返回
   `SlotPair/error`；真实 v1→v5 state migration → N03-F06 `SlotRepo.GetPair()` → N07-F01
-  `SlotService.GetSlots()` → N10-F03 collector 是本次必须继续证明的 production composition/slot snapshot
-  闭环。
-- 允许产品路径仅 `internal/node/metrics/slot_snapshot_test.go`。优先引用已有 core/traffic/slots migration
-  constants，准确断言 applied v1/v2/v3/v4/v5 顺序、名称和 current v5；不修改 production code、schema、
-  migration 实现或其他 collector。
+  `SlotService.GetSlots()` → N10-F03 collector 的 production composition/slot snapshot 闭环仍由测试证明。
+- 修改路径：`internal/node/metrics/slot_snapshot_test.go`，以及 PM09 README、Worker task、相关 PM09 archive
+  与索引文档；没有 production code、schema、migration、PM01/PM10 contract 或其他 collector 变更。
 - 明确不在范围：N05-F01、C23-F09、PM04 identity/compiler maps、N10-F06 与其他 metrics/telemetry
   collectors、scheduler/quota、PM08 deploy/N08-F04、IPC permission probe、其他 Function、跨 PM 代码、
   global canonical、fallback/retry/兼容逻辑与 Zcode。`go test ./...` 的 IPC permission probe 不扩大范围。
-- Ready handoff：唯一产品 PR [#828](https://github.com/wcyws/xui/pull/828)，Worker final head
-  `74e5708a5809bf547f5106f9cc959e8e335f623c`，implementation commit
-  `d4d11d4355df1f62ce6732849f61dfc0d0eee7a6`。PM fixed-head review 无 findings；独立 focused/affected
-  tests、build、vet、race、diff/allowlist 均通过。下一步只合并 #828，并同轮关闭 Issue、整理
-  current/tracking、归档 Worker、确认远端 head 删除、回收 clean worktree/local branch；不得启动其他 Function。
+- 验收：PM fixed-head review 无 findings；独立 non-cached focused/affected tests、build、vet、race、
+  diff/allowlist 均通过。无 workaround、functional debt、blocker、fallback 或兼容路径变化。下一步只向
+  Supervisor 返回短证据包；不得把 correction 计为新能力或借此启动其他 Function。
 
 ## 当前能力与历史边界
 
