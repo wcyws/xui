@@ -16,3 +16,15 @@ type GlobalClient struct {
 	CreatedAt            time.Time
 	UpdatedAt            time.Time
 }
+
+// NodeClientBinding is the caller-owned relationship between one Controller
+// node and one stable global client. It intentionally contains no credential,
+// traffic-policy, quota, expiry, reset, or compiler state.
+type NodeClientBinding struct {
+	NodeID     string
+	ClientID   string
+	InboundIDs []string
+	Enabled    bool
+	CreatedAt  time.Time
+	UpdatedAt  time.Time
+}

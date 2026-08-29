@@ -13,28 +13,36 @@ import (
 	_ "modernc.org/sqlite"
 )
 
-func TestDefinitionsCreateClientsMigration(t *testing.T) {
+func TestDefinitionsCreateClientsAndBindingsMigrations(t *testing.T) {
 	definitions := clientmigrations.Definitions()
-	if len(definitions) != 1 {
-		t.Fatalf("Definitions() length = %d, want 1", len(definitions))
+	if len(definitions) != 2 {
+		t.Fatalf("Definitions() length = %d, want 2", len(definitions))
 	}
 	if definitions[0].Version != 2003 || definitions[0].Name != "create_clients" || definitions[0].Up == nil {
 		t.Fatalf("Definitions()[0] = %#v, want version 2003/create_clients/up", definitions[0])
+	}
+	if definitions[1].Version != 2004 || definitions[1].Name != "create_node_client_bindings" || definitions[1].Up == nil {
+		t.Fatalf("Definitions()[1] = %#v, want version 2004/create_node_client_bindings/up", definitions[1])
 	}
 
 	first := clientmigrations.Definitions()
 	first[0].Version = 99
 	first[0].Name = "mutated"
+	first[1].Version = 98
+	first[1].Name = "mutated_bindings"
 	second := clientmigrations.Definitions()
 	if second[0].Version != 2003 || second[0].Name != "create_clients" {
 		t.Fatalf("Definitions() shares mutable definition: %#v", second[0])
 	}
-	if &first[0] == &second[0] {
-		t.Fatal("Definitions() returned the same backing element")
+	if second[1].Version != 2004 || second[1].Name != "create_node_client_bindings" {
+		t.Fatalf("Definitions() shares mutable binding definition: %#v", second[1])
+	}
+	if &first[0] == &second[0] || &first[1] == &second[1] {
+		t.Fatal("Definitions() returned the same backing elements")
 	}
 }
 
-func TestClientMigrationCreatesUniqueIdentitySchemaAndIsIdempotent(t *testing.T) {
+func TestClientMigrationsCreateUniqueIdentityAndBindingSchemaAndAreIdempotent(t *testing.T) {
 	db := openMigrationDB(t)
 	defer db.Close()
 
@@ -42,7 +50,8 @@ func TestClientMigrationCreatesUniqueIdentitySchemaAndIsIdempotent(t *testing.T)
 	if err != nil {
 		t.Fatalf("first Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 1 || report.Applied[0].Version != 2003 || report.Applied[0].Name != "create_clients" {
+	if len(report.Applied) != 2 || report.Applied[0].Version != 2003 || report.Applied[0].Name != "create_clients" ||
+		report.Applied[1].Version != 2004 || report.Applied[1].Name != "create_node_client_bindings" || report.CurrentVersion != 2004 {
 		t.Fatalf("first migration report = %#v", report)
 	}
 
@@ -60,12 +69,33 @@ func TestClientMigrationCreatesUniqueIdentitySchemaAndIsIdempotent(t *testing.T)
 			t.Fatalf("clients schema = %q, missing %q", tableSQL, fragment)
 		}
 	}
+	var bindingTableSQL string
+	if err := db.QueryRow(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'node_client_bindings'`).Scan(&bindingTableSQL); err != nil {
+		t.Fatalf("observe node-client binding schema: %v", err)
+	}
+	for _, fragment := range []string{
+		"node_id     TEXT NOT NULL",
+		"client_id   TEXT NOT NULL",
+		"inbound_ids TEXT NOT NULL",
+		"enabled     INTEGER NOT NULL CHECK (enabled IN (0, 1))",
+		"PRIMARY KEY (node_id, client_id)",
+		"FOREIGN KEY (node_id)",
+		"REFERENCES nodes(id)",
+		"FOREIGN KEY (client_id)",
+		"REFERENCES clients(id)",
+		"ON UPDATE RESTRICT",
+		"ON DELETE RESTRICT",
+	} {
+		if !strings.Contains(bindingTableSQL, fragment) {
+			t.Fatalf("binding schema = %q, missing %q", bindingTableSQL, fragment)
+		}
+	}
 
 	report, err = storecore.NewMigrator(db, clientmigrations.Definitions()).Migrate(context.Background())
 	if err != nil {
 		t.Fatalf("idempotent Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 0 || report.CurrentVersion != 2003 {
+	if len(report.Applied) != 0 || report.CurrentVersion != 2004 {
 		t.Fatalf("idempotent migration report = %#v", report)
 	}
 }

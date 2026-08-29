@@ -16,6 +16,12 @@ const (
 	// ClientsMigrationName is the stable migration name paired with the
 	// version in schema_migrations.
 	ClientsMigrationName = "create_clients"
+	// NodeClientBindingsMigrationVersion is the stable Controller migration ID
+	// for node-client bindings.
+	NodeClientBindingsMigrationVersion = 2004
+	// NodeClientBindingsMigrationName is the stable migration name paired with
+	// the version in schema_migrations.
+	NodeClientBindingsMigrationName = "create_node_client_bindings"
 )
 
 // CreateClientsSQL is intentionally a plain CREATE TABLE statement. PM00's
@@ -33,6 +39,28 @@ CREATE TABLE clients (
     updated_at               TEXT NOT NULL
 )`
 
+// CreateNodeClientBindingsSQL stores the non-Traffic state of one client on
+// one node. The composite primary key is the binding's unique key and both
+// references are deliberately restrictive.
+const CreateNodeClientBindingsSQL = `
+CREATE TABLE node_client_bindings (
+    node_id     TEXT NOT NULL,
+    client_id   TEXT NOT NULL,
+    inbound_ids TEXT NOT NULL,
+    enabled     INTEGER NOT NULL CHECK (enabled IN (0, 1)),
+    created_at  TEXT NOT NULL,
+    updated_at  TEXT NOT NULL,
+    PRIMARY KEY (node_id, client_id),
+    FOREIGN KEY (node_id)
+        REFERENCES nodes(id)
+        ON UPDATE RESTRICT
+        ON DELETE RESTRICT,
+    FOREIGN KEY (client_id)
+        REFERENCES clients(id)
+        ON UPDATE RESTRICT
+        ON DELETE RESTRICT
+)`
+
 // Definitions returns a fresh list of the clients domain migrations. The
 // caller passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
@@ -42,6 +70,14 @@ func Definitions() []storecore.Migration {
 			Name:    ClientsMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateClientsSQL)
+				return err
+			},
+		},
+		{
+			Version: NodeClientBindingsMigrationVersion,
+			Name:    NodeClientBindingsMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(CreateNodeClientBindingsSQL)
 				return err
 			},
 		},
