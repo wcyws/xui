@@ -87,7 +87,7 @@
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C01-F12 active lifecycle
+## Current — C01-F12 accepted, ready to merge
 
 - 唯一任务：C01-F12 `ClientRepo.Get(ctx, clientID) (GlobalClient, error)`；Codex Function
   [Issue #842](https://github.com/wcyws/xui/issues/842)，tracking #830，唯一实现 branch
@@ -104,6 +104,15 @@
   `codex/pm04-c01-f12-clientrepo-get-842`、baseline
   `bcec31a28b232cccc86001eed04c85667d5af3fc`、`origin/main@a448688d59772417bd9b49c7d00efa5f42e69a0b`、
   clean worktree、root GitHub token/account 可用、#842/#830 OPEN 且无 PR；验收时未实现、未改文件。
+- C01-F12 implementation commit `1960566b0cbd4ff03b28165753f0ef1342de5ff3`，唯一产品
+  [PR #843](https://github.com/wcyws/xui/pull/843)。PM fixed-head accepted
+  `e65902aba6072047dfe76df37338cf955e426f9b`：Worker 增量 allowlist 仅
+  `internal/controller/store/clients/get.go`、`get_test.go` 与本 Worker task；完整 PR 另含 PM 在创建 Worker 前的
+  README/archive/index 整理和 startup acceptance。
+- PM 现场验证通过：affected clients tests、`go test -count=1 -race ./internal/controller/store/clients`、
+  `git diff --check origin/main...e65902a`。实现/调用/数据流已核对为 exact ID query -> 8 列 scan -> 双 timestamp
+  strict parse -> typed `GlobalClient`；structured not-found、query/scan/decode cause、`CLIENT_REPO_GET`、
+  no-`TxRunner` 与 caller-owned DB lifecycle 均闭环。未删除业务/fallback/兼容/降级代码，无技术债或 blocker。
 
 ## Current contract, dependencies and boundary
 
@@ -124,6 +133,7 @@
   合入后 PM04 不自行启动 C09-F08，由 Supervisor fresh 决定；C23-F09、N05-F01、compiler maps 仍不解锁。
 - 旧 C01-F18 lifecycle 流水和证据已按相关性迁至
   [`archive/2026-08-29_PM04_PRE_C01_F12.md`](../../archive/2026-08-29_PM04_PRE_C01_F12.md)，并同步 archive index。
+- C01-F12 合并收口后只向 Supervisor 返回短证据包；PM04 不自行启动 C09-F08。
 
 ## Historical boundary
 
