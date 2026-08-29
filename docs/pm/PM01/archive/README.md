@@ -8,5 +8,8 @@
   `production migration composition`、`core_slots`、`Issue #794`、`PR #795`、`PM08 Definitions`、
   `legacy core-only replay`、`Worker 01a040b0`；追溯本次 correction 的启动 RED 恢复、同 Worker 返修、
   fixed-head 验收、merge 与 Role/branch/worktree 回收时读取。
+- [`../workers/n03-f02-v5-consumer-assertions.md`](../workers/n03-f02-v5-consumer-assertions.md)：关键词
+  `N03-F02`、`v5 consumer assertions`、`Issue #817`、`PR #826`、`Worker 01a0493e`、`replacement PM01`；追溯
+  root usage-limit recovery、同 Worker 完成、fixed-head 验收、merge 与 Role/branch/worktree 回收时读取。
 
 旧 Function 的详细证据仍按 `../workers/` 精确任务文件与 GitHub Issue/PR 追溯；不在本索引重复现有完整清单。
