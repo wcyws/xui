@@ -119,6 +119,14 @@
   accepted/merge SHA、旧 Worker/branch/worktree 回收或历史 adjudication 时读取；本轮 active 状态、v5
   provider contract 与测试事实必须回到 `docs/pm/PM01/README.md`、当前 Worker task 和 fresh 代码/GitHub。
 
+## 2026-08-29 PM09 current/history 整理
+
+- [`2026-08-29_PM09_CURRENT_PRE_V5_ASSERTION_CORRECTION.md`](2026-08-29_PM09_CURRENT_PRE_V5_ASSERTION_CORRECTION.md)：
+  PM09 在 N10-F03 production migration v5 consumer assertion correction 启动前的已交付能力与 lifecycle
+  快照；关键词 `PM09`、`N10-F03`、`#806/#807`、旧 Worker、core v1 + slots v4。仅在追溯首次实现、旧
+  Issue/PR 或资源回收时读取；本次 active correction、v1→v5 provider contract 与测试事实必须回到
+  `docs/pm/PM09/README.md`、当前 Worker task 和 fresh 代码/GitHub。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
