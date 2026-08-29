@@ -66,7 +66,15 @@ Ready handoff — committed implementation:
   - `go vet ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
 - `gofmt -w internal/node/metrics/slot_snapshot_test.go`
 - No production code, migration implementation, PM01/PM10 contract, fallback, compatibility, or business logic was
-  changed or deleted; no blocker or technical debt remains. PR creation and lifecycle remain with PM09.
+  changed or deleted; no blocker or technical debt remains. PR lifecycle remained with PM09.
 - Product PR: [#828](https://github.com/wcyws/xui/pull/828), created on the same branch with head
   `d3b325d16f4ec135480ee8abe9b5a4f4f05cb2be`; it links Function Issue #806 and PM tracking #805. The final handoff
   document update is pushed to this same PR; no second PR or branch exists.
+
+## PM closeout
+
+- PM final reviewed head: `cff49ef04fa073c89be8d6f8ce275ba4eb45fcec`; fixed-head review had no findings.
+- Product PR #828 merged as `7c5667065044834496bfc10f691fcbbeba33da3e`; Function Issue #806 is CLOSED;
+  tracking #805 remains OPEN for the PM09 domain.
+- Worker Session is archived. Its assigned worktree was verified clean and removed; the merged local branch and
+  GitHub remote head were deleted. No replacement Worker, second implementation branch, or second product PR existed.
