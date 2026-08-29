@@ -74,7 +74,8 @@ C09-F08/N05-F01 本轮继续 blocked；后续链为 C01-F16 → C01-F18 → C09-
   unrestricted、sandbox disabled、approval `never`；assigned cwd/worktree：
   `/root/.codex/worktrees/4615/xui`。
 - Fresh baseline：`origin/main@c2ce7020fcd49c249bf3c6b32e0ff912048e807a`；唯一实现 branch：
-  `codex/pm04-c01-f11-client-create-831`；产品 PR：待创建；不得创建第二 Worker/branch/PR。
+  `codex/pm04-c01-f11-client-create-831`；产品 PR：[#834](https://github.com/wcyws/xui/pull/834)
+ （open/non-Draft，base `main`）；不得创建第二 Worker/branch/PR。
 - Recovery evidence：`origin/codex/pm04-c01-f11-active-worker@bb7c7a26376a51c07b2c1bc4e45ac69aea8bc524`
   仅为 PM04 Worker materialization docs commit（PR #833），不含本产品实现；未切换其 worktree 或修改其
   PM README。
@@ -96,4 +97,5 @@ C09-F08/N05-F01 本轮继续 blocked；后续链为 C01-F16 → C01-F18 → C09-
   `internal/node/ipc/common/TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 外通过；该
   root 环境 permission probe 实际返回 nil（既有测试失败，路径不在本 diff）。
 - 范围/债务：未删除业务、fallback、兼容或降级代码；未实现 C09-F01、C01-F16/C01-F18、C09-F08、C23-F09、
-  N05-F01 或其他 CRUD；未引入新增技术债。PR 创建后将在本节补 exact PR 与最终 committed head。
+  N05-F01 或其他 CRUD；未引入新增技术债。产品实现提交：`bfb1cd3bd40986678022efc6cd869a50851eecbc`；本
+  Ready handoff docs commit 在该实现提交之后，仅更新本文件并保留同一产品 PR。
