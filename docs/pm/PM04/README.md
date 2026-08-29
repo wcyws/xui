@@ -95,20 +95,22 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C01-F11 active before Worker
+## Current — C01-F11 Worker recovery
 
-- PM Session：`01a04b40-3175-7010-89b9-744cf2862e9b`，`gpt-5.6-sol/medium`；root saved project
-  独立 worktree `/root/.codex/worktrees/2db2/xui`，`uid=0(root)`、`HOME=/root`、`CODEX_HOME=/root/.codex`，
-  unrestricted filesystem / full access、approval disabled。fresh baseline：
-  `origin/main@ead3f12e80d26dfe4383b82a8a5142a82fccaa75`，PM worktree clean/detached at the same commit。
+- Original PM Session `01a04b40-3175-7010-89b9-744cf2862e9b` 因 root 账号 usage limit 失败并归为
+  `notLoaded`。replacement PM Session `01a04bed-1327-7fd1-8c54-c139794d5604`，`gpt-5.6-sol/medium`；
+  root saved project 独立 worktree `/root/.codex/worktrees/e298/xui`，`uid=0(root)`、`HOME=/root`、
+  `CODEX_HOME=/root/.codex`、unrestricted filesystem / full access、approval disabled。fresh baseline：
+  `origin/main@c2ce7020fcd49c249bf3c6b32e0ff912048e807a`。
 - Active Function：C01-F11 `ClientRepo.Create(ctx, client)`；Codex Function
   [Issue #831](https://github.com/wcyws/xui/issues/831)。本轮是内部基础 provider，尚不宣称用户可达。
-- Active Worker：Session `01a04b46-0937-7f72-a608-8fb15b5aef7e`，`gpt-5.6-luna/max`，root saved
-  project 独立 worktree `/root/.codex/worktrees/4615/xui`；`uid=0(root)`、`HOME=/root`、
-  `CODEX_HOME=/root/.codex`、unrestricted filesystem / full access、sandbox disabled、approval never，
-  GitHub `wcyws`/`repo` scope。baseline `origin/main@c2ce7020fcd49c249bf3c6b32e0ff912048e807a`，唯一
-  实现 branch `codex/pm04-c01-f11-client-create-831`，产品 PR 待 Worker 创建。启动已 materialize 且状态
-  fresh 为 Active；同一时间不得创建第二个 Worker。
+- Original Worker Session `01a04b46-0937-7f72-a608-8fb15b5aef7e`，`gpt-5.6-luna/max`，assigned
+  worktree `/root/.codex/worktrees/4615/xui`，baseline
+  `origin/main@c2ce7020fcd49c249bf3c6b32e0ff912048e807a`。original turn 因 usage limit 失败；同一 Session
+  两次 recovery turn 均无 assistant/tool item 空完成，已于 replacement 前归档，不再计为 Active。
+- Replacement Worker：pending materialize；必须继续唯一实现 branch
+  `codex/pm04-c01-f11-client-create-831` 和同一 Function/Issue 链，不创建第二个 Issue、tracking、branch 或
+  PR。replacement 启动验收后在本节记录 exact Session/cwd/权限/HEAD；同一时间只允许一个 Active Worker。
 
 ### 冻结合同与最小数据流
 
