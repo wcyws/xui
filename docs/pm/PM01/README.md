@@ -9,11 +9,20 @@ and the task files under [`workers/`](workers/).
 
 ## Active current — N03-F02 production v5 consumer assertions correction
 
-- Status: active-before-worker. Formal Worker has not yet been created; Active Worker is none.
+- Status: PM accepted at product head `b657f405d51e92b46689f94266e6e359c1d36b82`; Draft PR
+  [#826](https://github.com/wcyws/xui/pull/826) is ready to convert for merge. Active Worker is none while PM01
+  completes the ordinary product lifecycle.
 - Fresh baseline: `origin/main@d0b156bc239c98e934c7d5fe4e70767ae89d289e`; PM branch
   `pm01/n03-f02-v5-consumer-assertions`; tracking Issue [#21](https://github.com/wcyws/xui/issues/21);
-  reused Function correction Issue [#817](https://github.com/wcyws/xui/issues/817) is OPEN. One product PR will
-  be created on this branch after the Worker materializes.
+  reused Function correction Issue [#817](https://github.com/wcyws/xui/issues/817) is OPEN.
+- Replacement recovery: original PM Session `01a04938-f6c5-72a3-adea-4ef3b758ae36` ended its only turn with a
+  root-account usage-limit failure. Replacement PM01 Session `01a04ad7-821f-7160-9520-138fd1beec66` preserved and
+  resumed the same Issue/branch/PR and the same unique Worker Session; no replacement Worker or duplicate GitHub
+  object was created.
+- Worker lifecycle: unique formal Worker Session `01a0493e-6045-78a2-99e3-094f22ac023c`
+  (`gpt-5.6-luna / max`, root-owned full access, approval `never`, assigned worktree
+  `/root/.codex/worktrees/081d/xui`) recovered from the same usage-limit interruption and pushed final evidence head
+  `f066c004a48a4692a7121938e1978efdbb806639`. PM fixed-head review is Standards 0 hard/0 smells and Spec 0 findings.
 - Purpose: correct PM01-owned production migration consumer assertions in
   `internal/node/state/core/migrate_test.go`. This is maintenance of existing N03-F02 tests, not a new N03-F02
   capability and not a reimplementation of the production runner.
@@ -37,6 +46,9 @@ and the task files under [`workers/`](workers/).
 - Validation target: focused migration tests, affected package test/race, `go build`/`go vet` for the affected
   package, gofmt/diff/path checks, and migration-order/data-flow review. No business/fallback/compatibility code is
   expected to be deleted.
+- PM fresh acceptance passed at Worker final head: focused migration tests, affected package tests and race,
+  affected build/vet, traffic-policy consumer package test, gofmt, diff-check, and exact two-path Worker allowlist.
+  No production behavior, Function accounting, fallback, compatibility path, blocker, or technical debt changed.
 - Lifecycle owner: this PM creates and manages exactly one `gpt-5.6-luna / max` formal Worker, performs fixed-head
   review and same-Worker repair if needed, merges the ordinary product PR, closes #817, updates #21/current,
   archives the Worker, and recovers the clean Worker worktree plus merged local/remote product branch.
