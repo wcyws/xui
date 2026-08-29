@@ -47,7 +47,7 @@ and preserve its state; do not create another Worker, branch, or PR.
 
 ## Completion evidence and handoff
 
-- Status: implementation complete and ready for PM01 fixed-head review.
+- Status: lifecycle closed after PM01 fixed-head acceptance and merge.
 - Worker Session: `01a0493e-6045-78a2-99e3-094f22ac023c`; model/reasoning `gpt-5.6-luna / max`; user `root`; HOME
   `/root`; CODEX_HOME `/root/.codex`; assigned cwd/worktree `/root/.codex/worktrees/081d/xui`; full access with no
   sandbox restriction and approval `never`.
@@ -73,14 +73,15 @@ and preserve its state; do not create another Worker, branch, or PR.
   slots v4, then normalizes/sorts before applying one transaction per migration. The corrected consumer assertions
   verify the resulting order, metadata records, current version, idempotent replay, rollback/retry, slot seed and
   preserved node metadata without changing production behavior or transaction/error/data-retention semantics.
-- GitHub handoff at implementation commit: branch `pm01/n03-f02-v5-consumer-assertions`; #817 OPEN; Draft PR #826
-  OPEN and MERGEABLE with the same implementation head. No merge, issue close, PM tracking update, or other Function
-  was performed.
+- GitHub closeout: #817 CLOSED; PR #826 merged final reviewed head
+  `8a25a93d6d44019694a6f2621564d70ed0aa62a0` as
+  `280a5a474b7180bf03c985be0ac233aa176624df`. Tracking #21 remains OPEN. The Worker Session is archived; its clean
+  assigned worktree and merged local branch are removed, and the remote product branch was deleted on merge.
 - Blocker/technical debt: none. No business, fallback, degradation, or compatibility logic was deleted. No
   cross-owner code handoff is required; PM10 v5 remains the existing provider contract, and PM09/IPC failures remain
   outside this correction.
-- The final branch head after this evidence-only task-file update and push is reported in the Worker handoff message;
-  the exact final product implementation head is `b657f405d51e92b46689f94266e6e359c1d36b82`.
+- Exact final product implementation head: `b657f405d51e92b46689f94266e6e359c1d36b82`; Worker evidence head:
+  `f066c004a48a4692a7121938e1978efdbb806639`.
 
 ## Document responsibility
 

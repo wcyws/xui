@@ -7,14 +7,14 @@ Function ID or points. Detailed completed lifecycle history is indexed in
 [`../../archive/2026-08-29_PM01_CURRENT_PRE_V5_ASSERTION_CORRECTION.md`](../../archive/2026-08-29_PM01_CURRENT_PRE_V5_ASSERTION_CORRECTION.md)
 and the task files under [`workers/`](workers/).
 
-## Active current — N03-F02 production v5 consumer assertions correction
+## Current status — N03-F02 production v5 consumer assertions correction closed
 
-- Status: PM accepted at product head `b657f405d51e92b46689f94266e6e359c1d36b82`; Draft PR
-  [#826](https://github.com/wcyws/xui/pull/826) is ready to convert for merge. Active Worker is none while PM01
-  completes the ordinary product lifecycle.
-- Fresh baseline: `origin/main@d0b156bc239c98e934c7d5fe4e70767ae89d289e`; PM branch
-  `pm01/n03-f02-v5-consumer-assertions`; tracking Issue [#21](https://github.com/wcyws/xui/issues/21);
-  reused Function correction Issue [#817](https://github.com/wcyws/xui/issues/817) is OPEN.
+- Status: lifecycle closed. Reused correction Issue [#817](https://github.com/wcyws/xui/issues/817) is CLOSED;
+  product PR [#826](https://github.com/wcyws/xui/pull/826) merged final reviewed head
+  `8a25a93d6d44019694a6f2621564d70ed0aa62a0` as merge commit
+  `280a5a474b7180bf03c985be0ac233aa176624df`. Accepted product implementation is
+  `b657f405d51e92b46689f94266e6e359c1d36b82`; tracking Issue
+  [#21](https://github.com/wcyws/xui/issues/21) remains OPEN. Active Worker is none.
 - Replacement recovery: original PM Session `01a04938-f6c5-72a3-adea-4ef3b758ae36` ended its only turn with a
   root-account usage-limit failure. Replacement PM01 Session `01a04ad7-821f-7160-9520-138fd1beec66` preserved and
   resumed the same Issue/branch/PR and the same unique Worker Session; no replacement Worker or duplicate GitHub
@@ -23,18 +23,17 @@ and the task files under [`workers/`](workers/).
   (`gpt-5.6-luna / max`, root-owned full access, approval `never`, assigned worktree
   `/root/.codex/worktrees/081d/xui`) recovered from the same usage-limit interruption and pushed final evidence head
   `f066c004a48a4692a7121938e1978efdbb806639`. PM fixed-head review is Standards 0 hard/0 smells and Spec 0 findings.
+  The Worker is archived; its clean worktree and merged local branch are removed, and GitHub deleted the remote
+  product branch on merge.
 - Purpose: correct PM01-owned production migration consumer assertions in
   `internal/node/state/core/migrate_test.go`. This is maintenance of existing N03-F02 tests, not a new N03-F02
   capability and not a reimplementation of the production runner.
 - Production contract already present on `origin/main`: `MigrateStateDB` combines existing core v1, PM10 traffic
   v2/v3/v5, and PM08 slots v4 definitions, then normalizes and sorts them into v1→v5. PM10 owns
   `CurrentTrafficPolicyCollectionMigrationVersion = 5` and its migration behavior; PM01 only consumes it.
-- Fresh RED evidence: `go test ./internal/node/state/core -count=1` fails exactly five migration-test scenarios
-  because they still expect four applied migrations/current v4 or historical v2/v3 only: fresh DB, idempotent
-  second run, reopen, historical v1+v4 upgrade/replay, and rollback/retry.
-- Required correction: make those existing scenarios assert the real v1→v5 sequence and current v5, preferring
-  existing migration constants. Preserve current production behavior, transaction/metadata/error semantics, data
-  retention, and test intent.
+- Delivered correction: the existing fresh DB, second run, reopen, historical v1+v4 upgrade/replay, and
+  rollback/retry scenarios now assert the real v1→v5 sequence and current v5 using existing migration constants.
+  Production behavior, transaction/metadata/error semantics, data retention, and test intent are unchanged.
 - Allowed product path: only `internal/node/state/core/migrate_test.go`. Worker document:
   [`workers/n03-f02-v5-consumer-assertions.md`](workers/n03-f02-v5-consumer-assertions.md).
 - Read-only dependencies: `internal/node/state/core/migrate.go`, `migrations/node/{core,traffic,slots}/**`, PM10
@@ -43,15 +42,9 @@ and the task files under [`workers/`](workers/).
   `internal/node/metrics` v5 assertion; PM08 deploy/N08-F04; N05-F01; C23-F09; IPC permission probe;
   identity/compiler; scheduler/telemetry/quota; other Function or global canonical work. Failures from those areas
   do not expand this correction.
-- Validation target: focused migration tests, affected package test/race, `go build`/`go vet` for the affected
-  package, gofmt/diff/path checks, and migration-order/data-flow review. No business/fallback/compatibility code is
-  expected to be deleted.
 - PM fresh acceptance passed at Worker final head: focused migration tests, affected package tests and race,
   affected build/vet, traffic-policy consumer package test, gofmt, diff-check, and exact two-path Worker allowlist.
   No production behavior, Function accounting, fallback, compatibility path, blocker, or technical debt changed.
-- Lifecycle owner: this PM creates and manages exactly one `gpt-5.6-luna / max` formal Worker, performs fixed-head
-  review and same-Worker repair if needed, merges the ordinary product PR, closes #817, updates #21/current,
-  archives the Worker, and recovers the clean Worker worktree plus merged local/remote product branch.
 
 ## Current dependencies and handoff
 
@@ -73,3 +66,6 @@ and the task files under [`workers/`](workers/).
   [`workers/n03-f02-slot-migration-composition.md`](workers/n03-f02-slot-migration-composition.md) and
   [`workers/n03-f02-traffic-migration-composition.md`](workers/n03-f02-traffic-migration-composition.md), but neither
   is a second active task or contract.
+- This correction's exact Worker and lifecycle evidence is indexed from
+  [`archive/README.md`](archive/README.md) and remains in
+  [`workers/n03-f02-v5-consumer-assertions.md`](workers/n03-f02-v5-consumer-assertions.md).
