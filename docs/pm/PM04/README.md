@@ -95,16 +95,22 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C01-F16 preparing Worker startup
+## Current — C01-F16 Active Worker
 
 - 唯一当前产品任务：C01-F16 `ClientRepo.UpsertBinding(ctx, binding)`；Codex Function
-  [Issue #836](https://github.com/wcyws/xui/issues/836)，tracking #830。正式 Worker 尚未创建；当前没有
-  Active Worker、实现 branch 或产品 PR。创建后必须在本节和 tracking #830 记录 exact Session、模型、权限、
-  cwd/worktree 与 baseline。
+  [Issue #836](https://github.com/wcyws/xui/issues/836)，tracking #830。唯一实现 branch
+  `codex/pm04-c01-f16-upsert-binding-836`；产品 PR 尚未创建。
 - Fresh PM Session `01a04c0c-79c8-72c1-9957-7ddc30069403`，`gpt-5.6-sol/medium`；root saved project
   独立 worktree `/root/.codex/worktrees/285c/xui`，`uid=0(root)`、`HOME=/root`、
   `CODEX_HOME=/root/.codex`、完全访问/approval disabled；baseline 与 `origin/main` 均为
   `1c2549600de3ac76b0e7405918559c1c2e1b2d33`。GitHub 当前账号 `wcyws`、token `repo` scope 可用。
+- 唯一 Active Worker Session `01a04c10-ce22-7042-b092-059f6f08cbd9`，`gpt-5.6-luna/max`；root saved
+  project 独立 worktree `/root/.codex/worktrees/84c1/xui`，`uid=0(root)`、`HOME=/root`、
+  `CODEX_HOME=/root/.codex`、filesystem unrestricted / danger-full-access、approval disabled/never。
+  Worker baseline `origin/main@1c2549600de3ac76b0e7405918559c1c2e1b2d33`，启动 HEAD
+  `0560194faaa4d3549efdcd60d4f20088bbee1df0`（detached、clean，与目标远端 branch 一致）；GitHub
+  `wcyws` API 200、token scopes `gist/read:org/repo`。启动验收只读完成，task/current/catalog/代码合同无冲突，
+  focused baseline tests 与 `git diff --check` 通过。
 - 最小 typed `NodeClientBinding` 冻结为 `NodeID`、stable `ClientID`、`InboundIDs`、`Enabled`、
   `CreatedAt`、`UpdatedAt`。`ClientID` 是绑定中的 ClientRef；不复制 GlobalClient credential/stat identity，
   不接受 Traffic Policy、quota、expiry、reset 或 compiler/map 字段。
