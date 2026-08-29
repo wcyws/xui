@@ -7,16 +7,17 @@
 
 ## 当前工作锁
 
-- 正式 Supervisor Session `01a0491d-074b-7c50-8b6a-2047c78013f2` 位于 root saved project/host，系统分配
-  worktree `/root/.codex/worktrees/1f15/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 已完成
-  fresh 接管和连续交付；没有跨 Linux 用户 fallback。用户要求本轮完成后自动交接，当前已冻结新增产品
-  调度，正在持久化 current 并创建继任 Supervisor。
-- 当前无 Active Reviewer、PM 或 Worker。PM08 N08-F04 full policy apply、PM01/PM09 v5 consumer assertions
-  corrections 与 PM04 C01-F11 均已闭环；相关 original/replacement PM、Worker、产品 branch 与 clean
-  worktree 已归档或回收，不恢复旧 Role。
-- 当前 fresh durable main 是 PM04 C01-F11 closeout `1aa1c02d8c3bb3fc74a25e3c214d2877a559a4a7`；
-  C01-F11 产品 PR #834 merge `568e9b576276f02c558a0064e61d635af3ec449d`，Function #831 CLOSED，
-  PM04 tracking #830 保持 OPEN。
+- 正式 Supervisor Session `01a04c09-89b8-7d73-990b-ba22d331f6f8` 位于 root saved project/host，系统分配
+  worktree `/root/.codex/worktrees/5898/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 已完成
+  fresh 接管并自动续跑；没有跨 Linux 用户 fallback。
+- PM04 C01-F18 Session `01a04c28-9fee-79a3-a189-f7db46728019` 位于独立 worktree
+  `/root/.codex/worktrees/3119/xui`。首轮只读启动核验因 root 账号 usage limit `systemError`，同 Session 在
+  提示重置时间后恢复为 Active，但恢复 turn 长时间没有 assistant/tool item；worktree 保持 clean，尚未创建
+  Worker、Function Issue、branch、PR 或产品差异。不得在该 Session 仍 Active 时创建第二 PM；继续 bounded
+  wait，明确失败后只恢复/替换同一 C01-F18 链，不跨用户 fallback。
+- 当前 fresh durable main 是 `b4235916207948b290db9dc3fc2cdff1189590dd`。C01-F16 Function #836 CLOSED，
+  产品 PR #837 MERGED；对应 Worker 已归档，远端/本地实现分支和 clean Worker worktree 已回收。PM04
+  tracking #830 保持 OPEN。
 
 ## 当前 blocker 与下一步
 
@@ -42,9 +43,9 @@
    C23-F09 仍未完成。
    `TrafficCollectReport` 只含 raw_stats、ignored_stats、counters_updated、committed_node_usage_delta、
    boot_changed，不把 canonical 文档或 fake/schema-only 交付当作 blocker 已解除。
-4. PM04 C01-F11 已提供真实 Global Client migration/repository create 基础，尚不代表 C09-F08 可用。
-   下一条最小主链按 fresh Reviewer 结论继续 PM04 `C01-F16 → C01-F18 → C09-F08`；继任 Supervisor
-   先 fresh 核验后从 C01-F16 开始。PM06 compiler-applied maps 在派发前仍需明确唯一 C17 provider 与
+4. PM04 C01-F11 与 C01-F16 已提供真实 Global Client create 和 NodeClientBinding upsert repository 基础，
+   尚不代表 C09-F08 可用。下一条最小主链继续 PM04 `C01-F18 → C09-F08`；C01-F18 已派发但受上述正式
+   Session 调度异常阻塞，恢复后只继续同一链。PM06 compiler-applied maps 在派发前仍需明确唯一 C17 provider 与
    active call edge；PM10 C23-F09 必须等待 C09-F08 和该 compiler provider。Zcode 保持未启用。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
@@ -63,6 +64,7 @@
 | N03-F23/N03-F24 current policy | #820 / #821 / #822 / `9c51c7b` | 完整 typed policy strict store/read 与 v3→v5 upgrade 已闭环 |
 | N08-F04 full policy apply | #824 / #825 / `d0b156b` | 完整三类 identity strict apply 与 store exact-once 已闭环 |
 | PM04 C01-F11 Global Client create | #831 / #834 / #833 / `1aa1c02` | 真实 migration/repository create 已闭环；binding 与 C09-F08 尚未实现 |
+| PM04 C01-F16 binding upsert | #836 / #837 / `b423591` | 真实 typed binding migration/repository upsert 已闭环；list 与 C09-F08 尚未实现 |
 
 上述已完成任务的 Worker、产品 branch 和 worktree 均已回收；详情由对应 PM current、Issue/PR 和 Git 历史
 保留，本文件不复制完整流水账。
@@ -70,10 +72,10 @@
 ## Fresh 统计线索
 
 - active catalog：543 Functions / 1602 points / 650 call edges。
-- 保守完成进度：75/543 Functions（13.81%）、205/1602 points（12.80%）。合同纠正、文档与 bounded
+- 保守完成进度：76/543 Functions（14.00%）、207/1602 points（12.92%）。合同纠正、文档与 bounded
   slice 不重复计数。
 - tracking #715、PM09 #805 与 PM04 #830 保持 OPEN；本轮 Codex 产品/closeout PR 已合并并回收分支。
-- N08-F04、PM01/PM09 v5 assertions 与 C01-F11 focused/affected tests、build/vet/race 均由 integrating PM
+- N08-F04、PM01/PM09 v5 assertions、C01-F11 与 C01-F16 focused/affected tests、build/vet/race 均由 integrating PM
   在 fixed head 与 merged main 验证通过。既有 `internal/node/ipc/common` permission probe 环境相关失败
   不属于这些任务；继任 Supervisor 使用 fresh 测试事实，不恢复旧 correction。
 - 共享 `/work/xui` 最近只读核验仍为 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
