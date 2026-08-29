@@ -95,34 +95,26 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C01-F16 Active Worker
+## Current — C01-F16 delivered
 
-- 唯一当前产品任务：C01-F16 `ClientRepo.UpsertBinding(ctx, binding)`；Codex Function
-  [Issue #836](https://github.com/wcyws/xui/issues/836)，tracking #830。唯一实现 branch
-  `codex/pm04-c01-f16-upsert-binding-836`；产品 PR 尚未创建。
-- Fresh PM Session `01a04c0c-79c8-72c1-9957-7ddc30069403`，`gpt-5.6-sol/medium`；root saved project
-  独立 worktree `/root/.codex/worktrees/285c/xui`，`uid=0(root)`、`HOME=/root`、
-  `CODEX_HOME=/root/.codex`、完全访问/approval disabled；baseline 与 `origin/main` 均为
-  `1c2549600de3ac76b0e7405918559c1c2e1b2d33`。GitHub 当前账号 `wcyws`、token `repo` scope 可用。
-- 唯一 Active Worker Session `01a04c10-ce22-7042-b092-059f6f08cbd9`，`gpt-5.6-luna/max`；root saved
-  project 独立 worktree `/root/.codex/worktrees/84c1/xui`，`uid=0(root)`、`HOME=/root`、
-  `CODEX_HOME=/root/.codex`、filesystem unrestricted / danger-full-access、approval disabled/never。
-  Worker baseline `origin/main@1c2549600de3ac76b0e7405918559c1c2e1b2d33`，启动 HEAD
-  `0560194faaa4d3549efdcd60d4f20088bbee1df0`（detached、clean，与目标远端 branch 一致）；GitHub
-  `wcyws` API 200、token scopes `gist/read:org/repo`。启动验收只读完成，task/current/catalog/代码合同无冲突，
-  focused baseline tests 与 `git diff --check` 通过。
-- 最小 typed `NodeClientBinding` 冻结为 `NodeID`、stable `ClientID`、`InboundIDs`、`Enabled`、
-  `CreatedAt`、`UpdatedAt`。`ClientID` 是绑定中的 ClientRef；不复制 GlobalClient credential/stat identity，
-  不接受 Traffic Policy、quota、expiry、reset 或 compiler/map 字段。
-- 新 migration 在既有 PM04 `Definitions()` 中创建 binding 表：`(node_id, client_id)` 唯一，分别引用现有
-  `nodes(id)` 与 `clients(id)`，`inbound_ids` 保存可无损恢复的 typed string slice，`enabled` 保存布尔值；
-  不新建 migration runner/registry/composition seam，不定义级联删除业务。
-- repository 对合法输入只进入一次 caller-owned `TxRunner` 事务：在同一事务内确认 node/client 引用存在，
-  insert 或按唯一键 update `inbound_ids/enabled`，update 保留 `created_at` 并刷新 `updated_at`，返回实际提交的
-  typed binding；失败不留部分状态。debug event 固定 `BINDING_REPO_UPSERT`，只记录 opaque node/client ID。
-- 直接 consumers 是 C09-F04/C09-F05；本轮不实现或宣称解锁 C01-F18、C09-F08、C23-F09、N05-F01，
-  不触及 compiler maps。精确 Worker current：
+- Delivered Function：C01-F16 `ClientRepo.UpsertBinding(ctx, binding)`；Codex Function
+  [Issue #836](https://github.com/wcyws/xui/issues/836)，产品
+  [PR #837](https://github.com/wcyws/xui/pull/837)，tracking #830。PM fixed-head accepted Worker handoff
+  `a5e676924589a6b6c8044d2c697e2101c073d007`；exact merge/current SHA 与资源回收证据记录在 live tracking。
+- Worker Session `01a04c10-ce22-7042-b092-059f6f08cbd9`，`gpt-5.6-luna/max`，root saved project
+  worktree `/root/.codex/worktrees/84c1/xui`；baseline
+  `origin/main@1c2549600de3ac76b0e7405918559c1c2e1b2d33`。任务已验收，收口后不再计为 Active；详细实现证据见
   [`workers/c01-f16-client-binding-upsert.md`](workers/c01-f16-client-binding-upsert.md)。
+- Typed `NodeClientBinding` 只含 `NodeID`、stable `ClientID`/ClientRef、`InboundIDs`、`Enabled` 与持久化时间；
+  不复制 GlobalClient credential/stat identity，不含 Traffic Policy、quota、expiry、reset 或 compiler/map 字段。
+- production-composed migration `2004/create_node_client_bindings` 以 `(node_id, client_id)` 为唯一键，引用现有
+  `nodes/clients` 并保持 RESTRICT/no-cascade；合法 upsert 只进入一次 caller-owned `TxRunner`，事务内完成
+  node/client lookup、insert-or-update 与 readback。update 保留 `created_at`、刷新 `updated_at`，失败无部分状态；
+  debug event 为 `BINDING_REPO_UPSERT`。
+- PM fixed-head 验收通过 focused/affected tests、race 与 `git diff --check`；严格 allowlist、migration composition、
+  unique/FK、insert/update/readback、missing reference、rollback/no-partial-state 和 close/reopen 数据闭环均已核对。
+- 直接 consumers 仍是 C09-F04/C09-F05。本能力是内部 repository provider；C01-F18、C09-F08、C23-F09、
+  N05-F01 与 compiler maps 未实现、未解锁。单函数完成后 PM04 不自动启动相邻 Function。
 
 ## Delivered dependency — C01-F11
 
