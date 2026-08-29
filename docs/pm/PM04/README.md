@@ -87,30 +87,33 @@
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C01-F12 accepted, ready to merge
+## Current — C01-F12 delivered
 
-- 唯一任务：C01-F12 `ClientRepo.Get(ctx, clientID) (GlobalClient, error)`；Codex Function
-  [Issue #842](https://github.com/wcyws/xui/issues/842)，tracking #830，唯一实现 branch
-  `codex/pm04-c01-f12-clientrepo-get-842`。不得扩张到 C09-F08、C23-F09、N05-F01、compiler maps 或其他 CRUD。
+- Delivered Function：C01-F12 `ClientRepo.Get(ctx, clientID) (GlobalClient, error)`；Codex Function
+  [Issue #842](https://github.com/wcyws/xui/issues/842)，唯一产品
+  [PR #843](https://github.com/wcyws/xui/pull/843)，tracking #830。implementation
+  `1960566b0cbd4ff03b28165753f0ef1342de5ff3`，PM initial accepted
+  `e65902aba6072047dfe76df37338cf955e426f9b`，accepted/final head
+  `66287287f3c53dada329204faeadfb1d35cef2c9`，merge
+  `2fd8a973fd306d8a2ae38da1372e27925901b492`。
 - 正式 PM Session `01a04d5b-57f4-7a53-8c2e-a99d585e912e`，`gpt-5.6-sol/medium`，root saved project
   worktree `/root/.codex/worktrees/d5d5/xui`，`uid=0(root)`、`HOME=/root`、`CODEX_HOME=/root/.codex`、
   unrestricted/full access、approval disabled；fresh baseline
   `origin/main@a448688d59772417bd9b49c7d00efa5f42e69a0b`，root GitHub account/token 与 repo admin/push 权限已验证可用。
 - duplicate search 仅以精确 C01-F12/`ClientRepo.Get` 关键词查询 non-Zcode `function-task`，结果为空后创建 #842；
   Zcode 未启用且未展开任何 Zcode 对象。
-- 唯一 Active Worker Session `01a04d60-c9bf-7b81-a8b9-cacc3aab4b2a`，`gpt-5.6-luna/max`，root saved
+- Worker Session `01a04d60-c9bf-7b81-a8b9-cacc3aab4b2a`，`gpt-5.6-luna/max`，root saved
   project 独立 worktree `/root/.codex/worktrees/bb1c/xui`，`uid=0(root)`、`HOME=/root`、
   `CODEX_HOME=/root/.codex`、unrestricted/full access、approval disabled。启动验收已确认唯一 branch
   `codex/pm04-c01-f12-clientrepo-get-842`、baseline
   `bcec31a28b232cccc86001eed04c85667d5af3fc`、`origin/main@a448688d59772417bd9b49c7d00efa5f42e69a0b`、
-  clean worktree、root GitHub token/account 可用、#842/#830 OPEN 且无 PR；验收时未实现、未改文件。
-- C01-F12 implementation commit `1960566b0cbd4ff03b28165753f0ef1342de5ff3`，唯一产品
-  [PR #843](https://github.com/wcyws/xui/pull/843)。PM fixed-head accepted
-  `e65902aba6072047dfe76df37338cf955e426f9b`：Worker 增量 allowlist 仅
+  clean worktree、root GitHub token/account 可用、#842/#830 OPEN 且无 PR；验收时未实现、未改文件。任务合并
+  后 Session 已归档，clean Worker worktree 与本地实现 branch 已回收，远端 branch 由 merge policy 删除。
+- Worker 增量 allowlist 仅
   `internal/controller/store/clients/get.go`、`get_test.go` 与本 Worker task；完整 PR 另含 PM 在创建 Worker 前的
   README/archive/index 整理和 startup acceptance。
-- PM 现场验证通过：affected clients tests、`go test -count=1 -race ./internal/controller/store/clients`、
-  `git diff --check origin/main...e65902a`。实现/调用/数据流已核对为 exact ID query -> 8 列 scan -> 双 timestamp
+- PM final-head 现场验证通过：affected clients tests、`go test -count=1 -race ./internal/controller/store/clients`、
+  `git diff --check origin/main...6628728`。实现/调用/数据流已核对为 exact ID query -> 8 列 scan -> 双 timestamp
   strict parse -> typed `GlobalClient`；structured not-found、query/scan/decode cause、`CLIENT_REPO_GET`、
   no-`TxRunner` 与 caller-owned DB lifecycle 均闭环。未删除业务/fallback/兼容/降级代码，无技术债或 blocker。
 
@@ -133,7 +136,8 @@
   合入后 PM04 不自行启动 C09-F08，由 Supervisor fresh 决定；C23-F09、N05-F01、compiler maps 仍不解锁。
 - 旧 C01-F18 lifecycle 流水和证据已按相关性迁至
   [`archive/2026-08-29_PM04_PRE_C01_F12.md`](../../archive/2026-08-29_PM04_PRE_C01_F12.md)，并同步 archive index。
-- C01-F12 合并收口后只向 Supervisor 返回短证据包；PM04 不自行启动 C09-F08。
+- C01-F12 已解除 C09-F08 的 GlobalClient read-provider blocker；PM04 不自行启动 C09-F08，由 Supervisor
+  在冻结结束后 fresh 决定。C23-F09、N05-F01 与 compiler maps 仍未解锁。
 
 ## Historical boundary
 
