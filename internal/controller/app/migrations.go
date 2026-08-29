@@ -6,6 +6,7 @@ import (
 	"log/slog"
 
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	clientmigrations "github.com/wcyws/xui/migrations/controller/clients"
 	credentialmigrations "github.com/wcyws/xui/migrations/controller/credentials"
 	nodemigrations "github.com/wcyws/xui/migrations/controller/nodes"
 )
@@ -33,6 +34,7 @@ func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.Migrati
 	definitions := make([]storecore.Migration, 0)
 	definitions = append(definitions, credentialmigrations.Definitions()...)
 	definitions = append(definitions, nodemigrations.Definitions()...)
+	definitions = append(definitions, clientmigrations.Definitions()...)
 	report, err := storecore.NewMigrator(db, definitions).Migrate(ctx)
 	if err != nil {
 		return report, err
