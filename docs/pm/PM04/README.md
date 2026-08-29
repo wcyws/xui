@@ -117,14 +117,22 @@
 
 ## Current dependencies and boundary
 
-- C01-F11 `ClientRepo.Create` 与 C01-F16 `ClientRepo.UpsertBinding` 已闭环；现有 typed `GlobalClient`、
-  `NodeClientBinding`、migration 2003/2004、caller-owned `TxRunner` 与 production composition 可直接消费。
+- C01-F11 `ClientRepo.Create`、C01-F16 `ClientRepo.UpsertBinding` 与 C01-F18
+  `ClientRepo.ListBindingsByNode` 已闭环；现有 typed `GlobalClient`、`NodeClientBinding`、migration 2003/2004、
+  caller-owned `TxRunner` 与 production composition 可直接消费。
 - C01-F16 #836 / PR #837 的 exact merge/current SHA 是
   `b4235916207948b290db9dc3fc2cdff1189590dd`；其 Worker、branch 与 worktree 已收口，不恢复为 Active。
 - 旧 C01-F11/C01-F16 lifecycle 流水和证据已按相关性迁至
   [`archive/2026-08-29_PM04_PRE_C01_F18.md`](../../archive/2026-08-29_PM04_PRE_C01_F18.md)，并同步 archive index。
 - C01-F18 只提供内部 repository read provider，direct consumer C09-F08 仍未实现；C23-F09、N05-F01、
   compiler maps 与用户可达主链也未完成。单函数收口后 PM04 不自行启动相邻 Function，由 Supervisor fresh 决定。
+- 2026-08-29 provider Review fresh 确认：C01-F18 的冻结 output 不含 GlobalClient stat identity，不能单独支撑
+  C09-F08。active catalog 已有且唯一精确 read provider 是 C01-F12 `ClientRepo.Get(ctx, clientID)`，但产品代码
+  尚未实现；catalog 已补齐 `C09-F08 → C01-F12`，C09-F08 的 direct callees 固定为 C01-F18 + C01-F12。
+  精确 DTO、顺序与错误语义见
+  [`C09-F08 provider contract Review`](../../core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md)。
+- 下一条可直接派发的单 Function 是 **C01-F12**；其合入后再单独派发 C09-F08。不得扩张 C01-F18、凭空新增
+  Function、改用 display/credential counter key，或提前启动 C23-F09/compiler maps/N05-F01。
 
 ## Historical boundary
 
