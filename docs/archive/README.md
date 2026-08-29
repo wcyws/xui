@@ -134,6 +134,14 @@
   `GlobalClient`、`stable client_id`。仅用于追溯旧代码观察和 blocker；Active Worker、Issue/PR、baseline、
   current 合同与下一步必须回到 `docs/pm/PM04/README.md` 和 fresh 事实。
 
+## 2026-08-29 PM04 C01-F18 启动前 current 整理
+
+- [`2026-08-29_PM04_PRE_C01_F18.md`](2026-08-29_PM04_PRE_C01_F18.md)：PM04 从已闭环 C01-F11/C01-F16
+  进入 C01-F18 lifecycle 前的 current 证据；关键词 `PM04`、`C01-F11`、`C01-F16`、`#831/#834`、
+  `#836/#837`、`NodeClientBinding`、migration `2004`、旧 Worker 回收。仅用于追溯已交付 provider、旧
+  Issue/PR、SHA 与资源回收；C01-F18 Active Worker、#838、branch/PR、baseline、合同和下一步必须回到
+  `docs/pm/PM04/README.md`、本轮 Worker task 与 fresh 代码/GitHub。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
