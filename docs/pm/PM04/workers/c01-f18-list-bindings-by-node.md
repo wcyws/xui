@@ -71,5 +71,13 @@ root saved project assigned worktree `/root/.codex/worktrees/6a45/xui`，`uid=0(
 
 ## Ready handoff
 
-- Commit and PR metadata will be recorded here after the implementation commit is pushed and the single product
-  PR is created. PM owns review, merge, and PM README/tracking closeout.
+- Implementation commit: `2b8b02ba7b6589e2f5dece235742f9ef1d5b9eb3` (`[PM04][C01-F18] list node client bindings`).
+- Product PR: [#840](https://github.com/wcyws/xui/pull/840), the only PR for this task, open from
+  `codex/pm04-c01-f18-list-bindings-by-node-838` to `main`; title contains `[PM04][C01-F18]`, and the body
+  contains `Closes #838` plus tracking `#830`.
+- Actual paths: `internal/controller/store/clients/binding.go`, `internal/controller/store/clients/list.go`,
+  `internal/controller/store/clients/list_test.go`, and this task file only. No migration or PM/global document
+  was modified.
+- Provider/downstream boundary: this PR provides only the internal `ClientRepo.ListBindingsByNode` read for direct
+  consumer C09-F08. C09-F08, C23-F09, N05-F01, compiler maps, service/HTTP, and all other adjacent functions remain
+  unimplemented and out of scope; PM owns review, merge, and PM README/tracking closeout.
