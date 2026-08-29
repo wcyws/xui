@@ -122,10 +122,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   v1→v5，current version 为 PM10-owned
   `CurrentTrafficPolicyCollectionMigrationVersion`。现有 PM09 test 仍只期待 core v1 + slots v4、`len=2`，
   因而在现有 production 行为下失败。
-- Active Worker：尚未启动。启动前 durable task 已写入
-  [`workers/n10-f03-v5-consumer-assertion.md`](workers/n10-f03-v5-consumer-assertion.md)；只能创建一个正式
-  `gpt-5.6-luna` / reasoning `max` Worker，materialize 后再记录 exact Session、权限、cwd/worktree 和
-  baseline。同一时间不得有第二个 Active Worker。
+- Active Worker：唯一正式 Session `01a04aec-6925-7f70-9b20-7c9936c3b8d3` 已完成 Ready handoff，
+  `gpt-5.6-luna` / reasoning `max`，root saved project 完全访问、无 filesystem sandbox、approval disabled，
+  assigned cwd/worktree `/root/.codex/worktrees/6666/xui`，pre-Worker docs baseline
+  `865fa6107c32ade9ce779d0a9af63c6d78ee1628`。启动时唯一 branch 仍附着 PM worktree，Worker 零改动停止并
+  上报；PM 在同一 commit detach 后只恢复此同一 Session，未创建 replacement Worker。完整环境、初始失败、
+  committed diff 与验证见
+  [`workers/n10-f03-v5-consumer-assertion.md`](workers/n10-f03-v5-consumer-assertion.md)。
 - 既有能力保持不变：`SlotSnapshotCollector` 经 N07-F01 `GetSlots()` 恰一次调用并原样返回
   `SlotPair/error`；真实 v1→v5 state migration → N03-F06 `SlotRepo.GetPair()` → N07-F01
   `SlotService.GetSlots()` → N10-F03 collector 是本次必须继续证明的 production composition/slot snapshot
@@ -136,9 +139,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 明确不在范围：N05-F01、C23-F09、PM04 identity/compiler maps、N10-F06 与其他 metrics/telemetry
   collectors、scheduler/quota、PM08 deploy/N08-F04、IPC permission probe、其他 Function、跨 PM 代码、
   global canonical、fallback/retry/兼容逻辑与 Zcode。`go test ./...` 的 IPC permission probe 不扩大范围。
-- 下一步：重开并精确更新 #806、同步 #805，创建唯一 Worker；PM09 现场 review committed diff，只经同一
-  Worker 返修，完成 focused/affected build/vet/race 与真实 composition 证据后用唯一产品 PR 合并，并同轮
-  关闭 Issue、整理 current/tracking、归档 Worker、删除远端 head、回收 clean worktree/local branch。
+- Ready handoff：唯一产品 PR [#828](https://github.com/wcyws/xui/pull/828)，Worker final head
+  `74e5708a5809bf547f5106f9cc959e8e335f623c`，implementation commit
+  `d4d11d4355df1f62ce6732849f61dfc0d0eee7a6`。PM fixed-head review 无 findings；独立 focused/affected
+  tests、build、vet、race、diff/allowlist 均通过。下一步只合并 #828，并同轮关闭 Issue、整理
+  current/tracking、归档 Worker、确认远端 head 删除、回收 clean worktree/local branch；不得启动其他 Function。
 
 ## 当前能力与历史边界
 
