@@ -102,9 +102,18 @@
 - Tracking Issue #830 is OPEN. Exact non-Zcode `function-task` searches for C09-F08 and
   `ListNodeClients` found no new Function Issue; existing exact C09-F08 PR hits were the merged contract and
   Supervisor handoff only. Unique Codex Function [Issue #845](https://github.com/wcyws/xui/issues/845) is OPEN.
-- Active Worker: none. The bounded task is
-  [`workers/C09-F08.md`](workers/C09-F08.md). Next step is to create exactly one formal Worker through the
-  Codex task flow and perform startup acceptance before authorizing implementation.
+- Active Worker: none; Worker startup is RED. The unique formal create request used root saved XUI project,
+  existing branch `codex/pm04-c09-f08-list-node-clients`, `gpt-5.6-luna/max`, and a separate worktree, but
+  returned only pending client task `client-new-thread:e946d58c-32db-49a2-88fc-421141754606`. Bounded checks
+  through about 90 seconds found no materialized formal Session, so no Worker Session ID, cwd/worktree,
+  permissions, baseline, or token could be accepted and implementation was not authorized. No second Worker,
+  PR, or product diff was created. The bounded task remains
+  [`workers/C09-F08.md`](workers/C09-F08.md).
+- Recovery condition: the same pending create chain must materialize as one independently visible active Worker
+  Session on the root host, or the Codex create service must provide a definitive terminal failure for that
+  client task. PM must then resume this same lifecycle, perform the full startup acceptance, update README/#830,
+  and only then authorize implementation. Do not create a replacement Worker while this pending chain is
+  unresolved.
 
 ## Current contract, dependencies, and boundary
 
