@@ -111,26 +111,40 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 - PM tracking：[#805](https://github.com/wcyws/xui/issues/805)，与本 README 互链；旧 Issue #621 是已关闭的
   C22-F01 Function 合同，不是 PM tracking。
-- 当前任务：N10-F03 `CollectSlotSnapshot()` 已完成。Function Issue
-  [#806](https://github.com/wcyws/xui/issues/806)，产品 PR [#807](https://github.com/wcyws/xui/pull/807)，accepted
-  head `b962ed7cf8edaa3c7c903d52e0f59703207be3da`，merge
-  `5f9e20300d78d4a73d59dfdf1dd7f0036776f1e7`。
-- Active Worker：无。Last/delivered Worker Session `01a0420a-9c61-7270-8c4c-b045793cfcfa`，
-  `gpt-5.6-luna` / reasoning `max`，worktree `/root/.codex/worktrees/7ad9/xui`，starting head
-  `557777c2c1eabc9a2a149721eff33af79fb81b60`；完整启动与 Ready handoff 证据保存在本任务文件、#805/#806
-  与 PR #807。
-- 已完成能力：`internal/node/metrics.SlotSnapshotCollector` 直接消费 N07-F01 `GetSlots()` public seam，恰一次
-  调用并原样返回既有 `internal/node/state/slots.SlotPair/error`。真实 production state DB core v1 + slot v4
-  migration → N03-F06 `SlotRepo.GetPair()` → N07-F01 `SlotService.GetSlots()` → N10-F03 collector 已闭环。
-- 明确不在范围：N10-F06 与其他 N10 Function、NodeSnapshot DTO/JSON、telemetry IPC、N02-F10、IPC/JSON
-  绕回、accept/serve/startup composition、Xray/systemd、schema、fallback/retry、防御性扩张与 Zcode。
-- 验收证据：PM09 在 exact head 独立执行非缓存 focused tests、相关 package vet 与 diff check 全部通过；
-  fixed-head review 无 findings，无 workaround、functional debt 或 blocker。
-- 下一步：只完成 #806、#805、任务 branch/worktree、Worker/PM Session 的生命周期收口并向 Supervisor 返回
-  短证据包；不得借此启动 N10-F06 或其他 Function。
+- 当前任务：N10-F03 production migration v5 consumer assertion correction。复用并重开 Function Issue
+  [#806](https://github.com/wcyws/xui/issues/806)，只修
+  `internal/node/metrics/slot_snapshot_test.go` 中
+  `TestSlotSnapshotCollectorUsesProductionStateComposition` 的旧 migration report 断言；这是既有 N10-F03
+  production composition test 的维护，不重新实现 N10-F03、不新增 Function/points，也不修改 production
+  runner、PM01/PM10 contracts 或 migrations。
+- Fresh baseline：`origin/main@cae81c5fb438eefeb993737ff769f912f6064a0d`。production
+  `MigrateStateDB` 已组合 core v1、PM10 traffic v2/v3/v5 与 PM08 slots v4 definitions，排序并应用为
+  v1→v5，current version 为 PM10-owned
+  `CurrentTrafficPolicyCollectionMigrationVersion`。现有 PM09 test 仍只期待 core v1 + slots v4、`len=2`，
+  因而在现有 production 行为下失败。
+- Active Worker：尚未启动。启动前 durable task 已写入
+  [`workers/n10-f03-v5-consumer-assertion.md`](workers/n10-f03-v5-consumer-assertion.md)；只能创建一个正式
+  `gpt-5.6-luna` / reasoning `max` Worker，materialize 后再记录 exact Session、权限、cwd/worktree 和
+  baseline。同一时间不得有第二个 Active Worker。
+- 既有能力保持不变：`SlotSnapshotCollector` 经 N07-F01 `GetSlots()` 恰一次调用并原样返回
+  `SlotPair/error`；真实 v1→v5 state migration → N03-F06 `SlotRepo.GetPair()` → N07-F01
+  `SlotService.GetSlots()` → N10-F03 collector 是本次必须继续证明的 production composition/slot snapshot
+  闭环。
+- 允许产品路径仅 `internal/node/metrics/slot_snapshot_test.go`。优先引用已有 core/traffic/slots migration
+  constants，准确断言 applied v1/v2/v3/v4/v5 顺序、名称和 current v5；不修改 production code、schema、
+  migration 实现或其他 collector。
+- 明确不在范围：N05-F01、C23-F09、PM04 identity/compiler maps、N10-F06 与其他 metrics/telemetry
+  collectors、scheduler/quota、PM08 deploy/N08-F04、IPC permission probe、其他 Function、跨 PM 代码、
+  global canonical、fallback/retry/兼容逻辑与 Zcode。`go test ./...` 的 IPC permission probe 不扩大范围。
+- 下一步：重开并精确更新 #806、同步 #805，创建唯一 Worker；PM09 现场 review committed diff，只经同一
+  Worker 返修，完成 focused/affected build/vet/race 与真实 composition 证据后用唯一产品 PR 合并，并同轮
+  关闭 Issue、整理 current/tracking、归档 Worker、删除远端 head、回收 clean worktree/local branch。
 
 ## 当前能力与历史边界
 
+- N10-F03 首次实现、PR #807 和旧 Worker lifecycle 的完整收口证据已迁至
+  [`../../archive/2026-08-29_PM09_CURRENT_PRE_V5_ASSERTION_CORRECTION.md`](../../archive/2026-08-29_PM09_CURRENT_PRE_V5_ASSERTION_CORRECTION.md)。
+  它只用于追溯既有能力与资源回收，不作为本次 Active Worker 或 v5 production contract。
 - 已完成：PR #626、#628、#630、#632 分别提供 Dashboard summary read-side、shared route、production REST
   consumer 与 concrete HTTP lifecycle；缺少可信 provider/read model 时继续诚实返回/显示 `503 UNAVAILABLE`。
 - C28-F01/C02-F58 Dashboard read-side 与 C22-F01 polling/provider 的详细已交付合同、Issue/PR 证据和当时
