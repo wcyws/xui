@@ -12,16 +12,17 @@
 
 ## 当前消费点
 
-- 正式 Supervisor Session `01a0491d-074b-7c50-8b6a-2047c78013f2` 位于 root saved project/host 的系统分配
-  worktree `/root/.codex/worktrees/1f15/xui`。用户要求本轮完成后自动交接，当前已冻结新增产品调度，正在
-  持久化 current 并创建继任 Supervisor。当前无 Active Reviewer、PM 或 Worker。
+- 正式 Supervisor Session `01a04c09-89b8-7d73-990b-ba22d331f6f8` 位于 root saved project/host 的系统分配
+  worktree `/root/.codex/worktrees/5898/xui`，已完成 fresh 接管并自动续跑。
 - PM08 N08-F04 full `TrafficPolicyDocument` apply 已通过 #824/#825 闭环；PM01/PM09 v5 consumer assertions
   已通过 #826–#829 闭环；相关 Role 与资源均已归档/回收，不恢复旧 correction。
-- PM04 C01-F11 `ClientRepo.Create` 已通过 Function #831、产品 PR #834、durable closeout #833 闭环到
-  `main@1aa1c02d8c3bb3fc74a25e3c214d2877a559a4a7`。它只建立真实 Global Client migration/repository
-  create，尚不代表 binding、C09-F08、C23-F09 或 N05-F01 可用。
-- N05-F01 继续 blocked。下一条最小主链是 PM04 `C01-F16 → C01-F18 → C09-F08`；继任 Supervisor fresh
-  接管后从 C01-F16 开始。PM06 compiler maps 派发前必须明确唯一 C17 provider/active call edge；随后才可
+- PM04 C01-F11 与 C01-F16 已闭环到 `main@b4235916207948b290db9dc3fc2cdff1189590dd`；C01-F16 为
+  `NodeClientBinding` migration/repository upsert，尚不代表 list、C09-F08、C23-F09 或 N05-F01 可用。
+- C01-F18 正式 PM Session `01a04c28-9fee-79a3-a189-f7db46728019` 首轮因当前 root usage limit 失败；同
+  Session 已恢复为 Active，但恢复 turn 暂无执行项且 worktree clean。保持 bounded wait；在它仍 Active 时
+  不创建第二 PM，明确失败后只恢复/替换同一链，不跨用户 fallback。
+- N05-F01 继续 blocked。下一条最小主链是 PM04 `C01-F18 → C09-F08`。PM06 compiler maps 派发前必须明确
+  唯一 C17 provider/active call edge；随后才可
   进入 PM10 C23-F09。完整依赖与边界见 `STATUS.md`、N05-F01 canonical Review 和 fresh catalog/code。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
