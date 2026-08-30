@@ -159,3 +159,22 @@ status/head and record the implementation/Ready head, PR, and Reference
 decision. The archive index entry for the pre-C13-F08 snapshot should remain a
 historical pointer; any closeout/current migration is outside this Worker's
 allowed document path.
+
+## Ready handoff
+
+- Function: C13-F08 `BuildWireGuardOutboundIR(outbound)`; PM tracking #22;
+  Function Issue #939; unique product PR #940:
+  https://github.com/wcyws/xui/pull/940.
+- Unique branch:
+  `pm05/c13-f08-build-wireguard-outbound-ir`; implementation commit is
+  `dcec07c3f722370d47c9b3fa1b3925604420e6b7`; exact pushed Ready head is
+  `a2f9e50c76699145274948b8853981bfd1a86410`.
+- Actual modified paths are only `internal/xraymodel/outbound/freedom.go`,
+  `internal/xraymodel/outbound/wireguard.go`,
+  `internal/xraymodel/outbound/wireguard_test.go`,
+  `internal/xraymodel/outbound/wireguard_external_test.go`, and this task
+  document. The ignored pinned Reference checkout is not product output.
+- The PR records the minimum focused/full tests, vet, gofmt, allowlist/diff
+  evidence, pinned Reference and historical workers evidence. PM review,
+  acceptance, merge, Issue closure, branch/worktree cleanup and Session
+  lifecycle remain with PM05; this Worker has not performed them.
