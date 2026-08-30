@@ -72,8 +72,6 @@ Ready handoff 必须给出 exact head/commits、PR、实际路径、调用与数
 
 C13-F06/F08/F09/F10、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链，不裁决
 relay 或 allowInsecure 冲突，不做无关安全、覆盖率、审计、兼容或防御工程。
-
 ## 启动验收
 
 - 待 Worker fresh 返回后由 PM 记录。
-
