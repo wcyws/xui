@@ -1,0 +1,69 @@
+# C13-F12 — ValidateOutboundCombination
+
+任务：实现单 Function `C13-F12 ValidateOutboundCombination(outbound)`。
+
+目标：在 `internal/xraymodel/outbound/**` 建立 PM05-owned 最小 typed outbound aggregate，并实现只读、
+确定性的 P0 protocol/transport/security/FinalMask 组合校验，返回现有 `ir.ValidationReport`。只引用而不复制
+PM06-owned `transport.Config`、`security.SecurityConfig`、`advanced.FinalMaskConfig`。
+
+输入/输出与接口：新增 outbound package 的 `Config`（或保持本包风格的同等最小名称），字段必须直接使用
+`ir.ProtocolKind`、`transport.Config`、`security.SecurityConfig`、`advanced.FinalMaskConfig`；公开函数签名为
+`ValidateOutboundCombination(outbound Config) ir.ValidationReport`。不修改 `ir.ValidationReport` 或 PM06 类型。
+
+冻结 P0 组合：
+
+- VLESS：只接受 RAW/XHTTP/WebSocket/gRPC；security 只接受 None/TLS/REALITY；WebSocket + REALITY 非法；
+  FinalMask 在组合层允许。
+- Hysteria2：只接受 Hysteria transport + TLS；FinalMask 在组合层允许。
+- Freedom、WireGuard/WARP、SOCKS5、HTTP、Blackhole：当前 builder 合同不携带 stream/security/FinalMask；
+  transport 使用零值 `transport.Config{}` 表示不适用，security 使用 `security.KindNone`，FinalMask 必须为空。
+  非零 transport kind、非 None security 或非空 FinalMask 分别报对应 UI path。
+- unsupported protocol 只报 protocol finding，不推断其他组合错误。FinalMask 是否为空只看 TCP/UDP 是否有
+  元素或 `QuicParams != nil`；空但 non-nil slice 仍视为空。
+
+失败语义：finding 使用 `ir.SeverityError`、稳定 namespaced machine code 和精确 UI path：`protocol`、
+`transport.kind`、`security.kind`、`final_mask`。固定次序或显式稳定排序；不得修改、纠正、替换输入。
+本 Function 不检查 transport/security settings arm 与 FinalMask nested field 值，不调用也不复制 PM06-owned
+validator 规则；catalog 明确 C13-F12 无 direct callee。
+
+调用关系：direct callers 是 C13-F05/F06/F07/F08/F09/F10/F11；本任务只提供 validator，不实现 caller，也不
+伪造调用链。完成后向 PM 精确交接各 caller 如何构造 aggregate。
+
+允许产品路径：仅 `internal/xraymodel/outbound/**`。允许 Worker 文档路径：仅本文件及同目录直接相关 task
+证据。`internal/xraymodel/transport/**`、`security/**`、`advanced/**`、`ir/**`、PM README、archive/index、
+catalog、`go.mod` 和其他 Function 均只读；若必须修改，停止并向 PM 报告精确路径、影响和选择。
+
+最小验证：表驱动覆盖所有合法 P0 protocol 组合与代表性非法 transport/security/REALITY-WebSocket/
+FinalMask；稳定 UI path、确定性、输入不变、空 slice 语义。必须运行：
+
+- `go test -count=1 ./internal/xraymodel/outbound/...`
+- `go test -count=1 ./internal/xraymodel/...`
+- `go vet ./internal/xraymodel/...`
+- `test -z "$(gofmt -l internal/xraymodel/outbound)"`
+- `git diff --check`
+
+Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`。只围绕当前字段查看
+`infra/conf/xray.go`、`infra/conf/transport_internet.go`、`infra/conf/hysteria.go`；在本文件记录实际文件、采用
+与拒绝内容。不得把 Xray 的通用 outbound stream 能力扩张为 current P0 builder 合同。
+
+GitHub：PM tracking #22；唯一 Function Issue #910；唯一 branch
+`pm05/c13-f12-validate-outbound-combination`；唯一产品 PR 由 PM 创建并管理。
+
+不在本任务处理：C13-F05–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不
+裁决 allowInsecure/removed-feature 冲突，不新增 registry/通用 schema/共享 error kernel，不删除任何业务
+fallback、备用流程、降级或历史兼容逻辑，不扩张安全、审计、合规、覆盖率或防御性工程。
+
+文档整理：本文件保存 Worker preflight、实现、Reference、验证与 Ready handoff 证据；Ready 前去重并修正
+过时 current。只有本任务相关内容确需迁移历史时，写明建议位置与索引项交 PM，由 PM 同 lifecycle 完成。
+
+上下文规则：严格从 `docs/README.md` 唯一启动链进入 Worker route，再读取本文件、C13-F12 active catalog/
+call edges/Reference manifest、直接相关现有代码与测试；按需展开
+`docs/archive/2026-08-30_PM05_PRE_C13_F12.md`，不得通读历史。使用创建流程实际分配的独立 cwd/worktree、
+当前 `capi` 用户自己的 HOME/CODEX_HOME/配置/认证/token 与完全访问，不进入共享 `/work/xui`、PM/Supervisor/
+旧 Worker 或其他 Role worktree。fresh 核验 Session/Role、模型 `gpt-5.6-luna` / reasoning `max`、用户/权限、
+cwd/worktree、Git/GitHub、branch/baseline；发现 current/代码/GitHub 冲突或关键产品歧义，立即向唯一 PM 上报，
+不得补造行为。禁止列举、读取、恢复或管理任何 Zcode 对象。
+
+## Worker preflight / handoff
+
+- 待正式 Worker Session materialize 后由 Worker填写；PM 验收后才计 Active。
