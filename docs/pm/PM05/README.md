@@ -92,8 +92,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 与 closeout #912
   `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。
 - 当前任务：只实现 C13-F05 Freedom builder；唯一 direct callee 是已完成 C13-F12，direct caller 是 C11-F04。
-  Function Issue #915 OPEN；唯一 branch `pm05/c13-f05-build-freedom-outbound-ir`；产品 PR 与 Worker Session
-  待创建并回填。
+  Function Issue #915 OPEN；唯一 branch `pm05/c13-f05-build-freedom-outbound-ir`；产品 PR #916 OPEN；
+  Worker Session 待创建并回填。
 - Active Worker：无；正式 Worker 创建前需完成 Worker task 与启动清单。Worker task 为
   [`workers/c13-f05-build-freedom-outbound-ir-915.md`](workers/c13-f05-build-freedom-outbound-ir-915.md)。旧
   C13-F12 current 已迁至

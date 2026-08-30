@@ -8,7 +8,7 @@
   `4b8e1373586fc66a5f48f123bf88bb21972c472b`；其中包含 C13-F12 product #911
   `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 与 closeout #912
   `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。
-- 唯一实现 branch：`pm05/c13-f05-build-freedom-outbound-ir`；唯一产品 PR 在创建后回填。
+- 唯一实现 branch：`pm05/c13-f05-build-freedom-outbound-ir`；唯一产品 PR #916。
 
 ## 启动与环境
 
@@ -85,4 +85,3 @@ typed error/context，且不得修改输入。
 
 C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派任何后续链，
 不裁决 C15-F03 冲突。
-
