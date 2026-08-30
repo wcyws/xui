@@ -66,4 +66,64 @@ cwd/worktree、Git/GitHub、branch/baseline；发现 current/代码/GitHub 冲�
 
 ## Worker preflight / handoff
 
-- 待正式 Worker Session materialize 后由 Worker填写；PM 验收后才计 Active。
+- 2026-08-30 fresh Worker preflight（PM 已验收 Active）：正式 Worker Session ID 为
+  `01a051ee-3f20-7051-8b2a-d3e66b10fcb7`，Role 为唯一 `C13-F12` Worker；模型
+  `gpt-5.6-luna`，reasoning `max`。PM 新授权 head 为
+  `bbd42a2cf4a2e5bcd612ebcd497562ecc8dce0a4`，已在本 worktree 以
+  `git pull --ff-only origin pm05/c13-f12-validate-outbound-combination` clean fast-forward
+  到达。
+- 运行环境：Linux 用户 `capi`（uid 1002；gid 0；组 `root,uucp,sudo`），使用自己的
+  `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、配置、认证与 token；具备 root 级权限能力，
+  未切换 Linux root 用户。当前 sandbox 为完全访问（danger-full-access），approval policy 为
+  `never`。创建流程实际分配的 cwd/worktree 为
+  `/home/capi/.codex/worktrees/a097/xui`，本 Worker 只在此路径工作。
+- fresh Git/GitHub：当前 branch 唯一为 `pm05/c13-f12-validate-outbound-combination`；授权起点
+  `1e8eb510f68ebf5eba94c46da18cc679e2aa3f34` 与 baseline
+  `f0f731fe41f7bbd5d453d4964d9979dee29d05dd` 均为 HEAD 祖先；origin/main、tracking branch、
+  HEAD 与 PM 授权 head 将在实现前再次核验。GitHub 使用当前 `capi` 用户自己的认证，tracking
+  Issue/PR 为 #22/#910/#911，唯一产品 PR 为 #911。
+- 禁止范围已确认：不枚举、读取、恢复或管理任何 Zcode 对象；不进入其他 worktree；只修改
+  `internal/xraymodel/outbound/**` 与本任务文件。
+
+## Implementation
+
+- 2026-08-30：新增 `internal/xraymodel/outbound/outbound.go` 与
+  `internal/xraymodel/outbound/outbound_test.go`。`outbound.Config` 直接引用
+  `ir.ProtocolKind`、`transport.Config`、`security.SecurityConfig`、`advanced.FinalMaskConfig`；
+  `ValidateOutboundCombination` 只读取这些值并返回现有 `ir.ValidationReport`。
+- 冻结矩阵已实现：VLESS 接受 RAW/XHTTP/WebSocket/gRPC 与 None/TLS/REALITY，单独拒绝
+  WebSocket+REALITY；Hysteria2 只接受 Hysteria+TLS；Freedom/WireGuard/SOCKS5/HTTP/Blackhole
+  只接受零值 transport、`security.KindNone` 和空 FinalMask。VLESS/Hysteria2 的 FinalMask 只做
+  组合层放行，不读取 nested mask/QUIC 值；standalone 的 FinalMask 仅以 TCP/UDP 长度和
+  `QuicParams != nil` 判定，non-nil empty slice 仍为空。
+- 稳定 codes 与 UI paths：`outbound.protocol_unsupported` → `protocol`；
+  `outbound.transport_unsupported` → `transport.kind`；`outbound.security_unsupported` →
+  `security.kind`；`outbound.transport_security_incompatible` → `transport.kind`；
+  `outbound.final_mask_unsupported` → `final_mask`。unsupported protocol 只返回 protocol finding。
+  其他 finding 按 protocol → transport → security → incompatibility → FinalMask 的固定追加顺序
+  生成；不排序、不修改或替换输入。
+- 测试覆盖全部合法 P0 transport/security 组合、Hysteria2、五类 standalone protocol、
+  WebSocket+REALITY、错误 transport/security/FinalMask、unsupported protocol 仅 protocol、
+  确定性、输入不变、non-nil empty slice 和 nested settings 不校验。
+
+## Reference evidence
+
+- 固定 Reference 已在本 Worker worktree 的 ignored `reference_projects/Xray-core` checkout，
+  HEAD 为 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`（Xray-core `v26.7.28`）。实际查看文件仅为：
+  `infra/conf/xray.go`、`infra/conf/transport_internet.go`、`infra/conf/hysteria.go`。
+- 采用：`xray.go` 的 `OutboundDetourConfig.StreamSetting` 证明 outbound 可携带 stream surface；
+  `transport_internet.go` 的 pinned `TransportProtocol.Build` 与 `StreamConfig.Build` 证明当前
+  RAW/XHTTP/WebSocket/gRPC/Hysteria transport 名称，以及 REALITY 允许 RAW/XHTTP/gRPC、拒绝
+  WebSocket 的组合事实；`hysteria.go` 的 `HysteriaClientConfig` 证明 Hysteria client 的 version 2
+  基础语义。当前 validator 只使用这些组合层事实。
+- 拒绝/不采用：Xray 的完整 outbound schema、settings arms、字段值校验、KCP/mKCP、HTTP/QUIC/
+  HTTPUpgrade、其他 outbound protocol、deprecated/removed feature 语义，以及任何 Xray 或
+  PM06 nested validator 规则；不把通用 `streamSettings` 能力扩张为当前 P0 builder 合同。
+
+## Verification
+
+- `go test -count=1 ./internal/xraymodel/outbound/...`：PASS（`ok github.com/wcyws/xui/internal/xraymodel/outbound`）。
+- `go test -count=1 ./internal/xraymodel/...`：PASS（advanced/compiler/inbound/ir/outbound/security/transport 全部通过）。
+- `go vet ./internal/xraymodel/...`：PASS（无输出，exit 0）。
+- `test -z "$(gofmt -l internal/xraymodel/outbound)"`：PASS（exit 0）。
+- `git diff --check`：PASS（exit 0）。提交前另行执行 staged diff check 与显式路径检查。
