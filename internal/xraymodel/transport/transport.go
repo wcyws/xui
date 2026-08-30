@@ -34,7 +34,16 @@ type WSSettings struct {
 }
 
 // GRPCSettings contains gRPC transport settings.
-type GRPCSettings struct{}
+type GRPCSettings struct {
+	ServiceName         string
+	Authority           string
+	MultiMode           bool
+	IdleTimeout         int32
+	HealthCheckTimeout  int32
+	PermitWithoutStream bool
+	InitialWindowsSize  int32
+	UserAgent           string
+}
 
 // HysteriaSettings contains Hysteria transport settings.
 type HysteriaSettings struct {
