@@ -118,4 +118,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   现恢复同一 #915/#916 链。
 - 不处理：C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
   后续链，不裁决 C15-F03 冲突。
-- 下一步：同一 Worker 完成 C13-F05 最小实现、验证与 Ready handoff；不启动下一 Function。
+- Ready/验收：Worker final Ready head `a7a0c342b9640de6e298f0f3c95860d9527a592c`，实现 commit
+  `1141a56780a0b6341a57c298aac2a76b1455fe7f`。PM fixed-head 已核对
+  allowlist、typed Freedom 完整 surface、neutral JSON、真实 C13-F12 调用、Supervisor security 裁决、零值
+  error、确定性与输入不变；现场通过两组 tests、xraymodel vet、gofmt 与 full-branch diff check（并修正一处
+  PM-owned archive 尾部空行）。技术债/blocker none。
+- 下一步：合并唯一产品 PR #916，收口 #915/current 与 Worker/branch/worktree；不启动下一 Function。

@@ -141,3 +141,16 @@ C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F0
   <https://github.com/wcyws/xui/pull/916#issuecomment-5468009865>。#915 与 tracking #22 保持 OPEN；未合并 PR、未关闭 Issue、未启动后续 Function。
 - 变更范围仅 `internal/xraymodel/outbound/freedom.go`、`internal/xraymodel/outbound/freedom_test.go` 与本 Worker task；无 shared schema/signature、PM06、fallback/备用流程/降级/历史兼容代码变更。
 - Ready 验证证据：outbound/full `go test`、`go vet`、`gofmt`、`git diff --check` 均通过；无已知 blocker/technical debt。
+
+## PM fixed-head acceptance
+
+- PM 在 exact final Worker Ready head `a7a0c342b9640de6e298f0f3c95860d9527a592c`（实现 commit
+  `1141a56780a0b6341a57c298aac2a76b1455fe7f`）核对完整 diff 与 allowlist：
+  产品只新增 `internal/xraymodel/outbound/freedom.go`、`freedom_test.go`；Worker 文档只更新本任务文件；其余
+  lifecycle 变更由 PM 落盘，未修改 IR/transport/security/advanced、C13-F12 或其他 Function。
+- `ResolvedOutbound` → `BuildFreedomOutboundIR` → `ValidateOutboundCombination` 调用链完整；传入
+  `ProtocolFreedom`、字面零值 transport/FinalMask 和语义 None security。输出保留 neutral identity 并完整
+  映射 pinned Freedom typed surface；错误返回零值输出，未恢复 removed/legacy aliases。
+- PM 现场通过 `go test -count=1 ./internal/xraymodel/outbound/...`、
+  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 full-branch diff check。
+  技术债 none，blocker none；允许合并原 PR #916。
