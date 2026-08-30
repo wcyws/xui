@@ -40,7 +40,7 @@ func TestCreateSecurity(t *testing.T) {
 			name: "reality",
 			kind: KindReality,
 			check: func(t *testing.T, got SecurityConfig) {
-				if got.Reality == nil || *got.Reality != (RealitySettings{}) {
+				if got.Reality == nil || !reflect.DeepEqual(*got.Reality, RealitySettings{}) {
 					t.Fatalf("reality settings = %#v, want zero settings", got.Reality)
 				}
 				if got.TLS != nil {

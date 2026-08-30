@@ -17,8 +17,19 @@ var ErrUnsupportedKind = errors.New("unsupported security kind")
 // TLSSettings contains TLS security settings.
 type TLSSettings struct{}
 
-// RealitySettings contains REALITY security settings.
-type RealitySettings struct{}
+// RealitySettings contains the typed REALITY security settings used by both
+// Xray configuration sides.
+type RealitySettings struct {
+	Target      string
+	ServerNames []string
+	PrivateKey  string
+	ShortIDs    []string
+	Fingerprint string
+	ServerName  string
+	PublicKey   string
+	ShortID     string
+	SpiderX     string
+}
 
 // SecurityConfig is a security kind with only its matching settings arm active.
 type SecurityConfig struct {
