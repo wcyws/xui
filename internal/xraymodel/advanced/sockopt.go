@@ -1,5 +1,12 @@
 package advanced
 
+import (
+	"math"
+	"strings"
+
+	"github.com/wcyws/xui/internal/xraymodel/ir"
+)
+
 // CustomSockoptConfig is the typed custom socket-option configuration shape
 // mirrored from pinned Xray.
 type CustomSockoptConfig struct {
@@ -34,6 +41,100 @@ type SockoptConfig struct {
 	AddressPortStrategy  string                `json:"addressPortStrategy"`
 	HappyEyeballs        *HappyEyeballsConfig  `json:"happyEyeballs"`
 	TrustedXForwardedFor []string              `json:"trustedXForwardedFor"`
+}
+
+const (
+	// CodeInvalidTCPFastOpenType identifies a tcpFastOpen value with a type
+	// Xray does not accept.
+	CodeInvalidTCPFastOpenType = "advanced.sockopt.tcp_fast_open_type_invalid"
+	// CodeInvalidTCPFastOpenRange identifies a numeric tcpFastOpen value above
+	// the int32 upper bound used by Xray.
+	CodeInvalidTCPFastOpenRange = "advanced.sockopt.tcp_fast_open_range_invalid"
+	// CodeUnsupportedDomainStrategy identifies a domain strategy Xray rejects.
+	CodeUnsupportedDomainStrategy = "advanced.sockopt.domain_strategy_unsupported"
+	// CodeUnsupportedAddressPortStrategy identifies an address/port strategy
+	// Xray rejects.
+	CodeUnsupportedAddressPortStrategy = "advanced.sockopt.address_port_strategy_unsupported"
+	// CodeHappyEyeballsAsIs identifies the non-blocking Happy Eyeballs/AsIs
+	// prerequisite concern.
+	CodeHappyEyeballsAsIs = "advanced.sockopt.happy_eyeballs_asis"
+)
+
+// ValidateSockopt validates the existing typed socket-option configuration
+// against the pinned Xray input rules. It returns findings in a deterministic
+// order and does not modify config or render Xray JSON.
+func ValidateSockopt(config SockoptConfig) ir.ValidationReport {
+	findings := make([]ir.Validation, 0, 5)
+	valid := true
+
+	add := func(severity ir.Severity, code, message, path string) {
+		if severity == ir.SeverityError {
+			valid = false
+		}
+		findings = append(findings, ir.Validation{
+			Severity: severity,
+			Code:     code,
+			Message:  message,
+			Path:     path,
+		})
+	}
+
+	switch value := config.TCPFastOpen.(type) {
+	case nil, bool:
+	case float64:
+		const maxInt32 = 1<<31 - 1
+		if math.IsNaN(value) || math.IsInf(value, 0) || value > float64(maxInt32) {
+			add(
+				ir.SeverityError,
+				CodeInvalidTCPFastOpenRange,
+				"tcpFastOpen numeric value must fit in int32",
+				"config.tcpFastOpen",
+			)
+		}
+	default:
+		add(
+			ir.SeverityError,
+			CodeInvalidTCPFastOpenType,
+			"tcpFastOpen must be a boolean, number, or omitted",
+			"config.tcpFastOpen",
+		)
+	}
+
+	domainStrategy := strings.ToLower(config.DomainStrategy)
+	switch domainStrategy {
+	case "", "asis", "useip", "useipv4", "useipv6", "useipv4v6", "useipv6v4",
+		"forceip", "forceipv4", "forceipv6", "forceipv4v6", "forceipv6v4":
+	default:
+		add(
+			ir.SeverityError,
+			CodeUnsupportedDomainStrategy,
+			"domainStrategy is not supported by pinned Xray",
+			"config.domainStrategy",
+		)
+	}
+
+	switch strings.ToLower(config.AddressPortStrategy) {
+	case "", "none", "srvportonly", "srvaddressonly", "srvportandaddress",
+		"txtportonly", "txtaddressonly", "txtportandaddress":
+	default:
+		add(
+			ir.SeverityError,
+			CodeUnsupportedAddressPortStrategy,
+			"addressPortStrategy is not supported by pinned Xray",
+			"config.addressPortStrategy",
+		)
+	}
+
+	if config.HappyEyeballs != nil && (domainStrategy == "" || domainStrategy == "asis") {
+		add(
+			ir.SeverityWarning,
+			CodeHappyEyeballsAsIs,
+			"happyEyeballs is present with an empty or AsIs domainStrategy",
+			"config.happyEyeballs",
+		)
+	}
+
+	return ir.ValidationReport{Valid: valid, Findings: findings}
 }
 
 // NormalizeSockopt returns a normalized copy without changing config. The
