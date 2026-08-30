@@ -27,12 +27,12 @@
   C17-F01，N05-F01 继续等待 C23-F09 完整 build/apply/read 链。
 - PM06 C14-F06 已以五字段 typed `WebSocketSettingsJSON` 和 validator-first
   `RenderWebSocketSettings(config)` 完整收口；product merge `13691ae87eeb84f3dc427b4ea462ee3410fe7b67`，
-  PM durable main `aa3b824ff2f08a2c685fb0cb1d295edbbc470d56`。后续一次性 Reviewer
-  `01a0510f-f857-74b0-9ce7-f0c43898f5b7` 已确认 C14-F07 存在 catalog 三字段与 pinned Core 八字段的产品
-  surface 歧义，C13-F12 也缺少可承载完整职责的 `OutboundConfig`，但在完成 C15/C16 provider-first 候选
-  核验前因当前 `capi` 用户额度为 0 收到 403 并失败归档。当前真实 blocker 是同用户 Codex 额度；额度恢复
-  后必须创建新的正式 Reviewer 继续同一选择任务，不得切换 Linux 用户/token 或用 subagent 代替，也不得
-  直接启动 C17-F02/F03/F01、C23-F09、N05-F01。
+  PM durable main `aa3b824ff2f08a2c685fb0cb1d295edbbc470d56`。替代 Reviewer
+  `01a05148-b021-7e01-b703-d9d614ff21db` 已完成剩余 leaf 核验并归档：当前没有现成 typed provider 足够的
+  ready Function。唯一最小产品 blocker 是 PM06 C14-F07 gRPC surface：catalog 仅列
+  `serviceName/authority/multiMode`，pinned Xray-core `v26.7.28@5ca6f4b7` 还支持
+  `idle_timeout/health_check_timeout/permit_without_stream/initial_windows_size/user_agent`。需用户选择三字段
+  最小 surface 或八字段完整 surface（Reviewer 推荐）；裁决前不启动 PM/Worker。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
