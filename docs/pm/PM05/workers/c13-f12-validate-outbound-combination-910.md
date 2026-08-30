@@ -127,3 +127,28 @@ cwd/worktree、Git/GitHub、branch/baseline；发现 current/代码/GitHub 冲�
 - `go vet ./internal/xraymodel/...`：PASS（无输出，exit 0）。
 - `test -z "$(gofmt -l internal/xraymodel/outbound)"`：PASS（exit 0）。
 - `git diff --check`：PASS（exit 0）。提交前另行执行 staged diff check 与显式路径检查。
+
+## Ready handoff
+
+- Function：`C13-F12 ValidateOutboundCombination(outbound)`；实现 commit
+  `bae2538`（`feat(pm05): validate outbound combinations`）已 push 到唯一 branch
+  `pm05/c13-f12-validate-outbound-combination` 与 PR #911；tracking 为 #22，Function Issue 为 #910。
+- 实际修改路径仅为 `internal/xraymodel/outbound/outbound.go`、
+  `internal/xraymodel/outbound/outbound_test.go` 与本任务文件；未修改 transport/security/advanced/ir、
+  PM README、catalog、archive/index、go.mod 或其他 Function。
+- 稳定矩阵/路径：VLESS 的 transport 为 RAW/XHTTP/WS/gRPC，security 为 None/TLS/REALITY，
+  WS+REALITY 报 `outbound.transport_security_incompatible` at `transport.kind`；Hysteria2 为
+  Hysteria+TLS；Freedom/WireGuard/SOCKS5/HTTP/Blackhole 为 zero `transport.Config{}` +
+  `security.KindNone` + empty FinalMask。非 standalone 允许 FinalMask；standalone 的非空 FinalMask
+  报 `outbound.final_mask_unsupported` at `final_mask`。所有 finding 均为 `SeverityError`，顺序固定，
+  输入保持不变；unsupported protocol 只报 `protocol`。
+- 下游精确构造：C13-F05 使用
+  `Config{Protocol: ir.ProtocolFreedom, Transport: transport.Config{}, Security: security.SecurityConfig{Kind: security.KindNone}, FinalMask: advanced.FinalMaskConfig{}}`；
+  C13-F06 使用 `ProtocolVLESS`、`Transport.Config{Kind: KindRaw|KindXHTTP|KindWS|KindGRPC}`、
+  `SecurityConfig{Kind: KindNone|KindTLS|KindReality}` 和可选 FinalMask（WS 不得配 REALITY）；
+  C13-F07 使用 `ProtocolHysteria2`、`Transport.Config{Kind: transport.KindHysteria}`、
+  `SecurityConfig{Kind: security.KindTLS}` 和可选 FinalMask；C13-F08/F09/F10/F11 分别使用
+  `ProtocolWireGuard`/`ProtocolSocks`/`ProtocolHTTP`/`ProtocolBlackhole`，其余三项分别为
+  zero transport、`KindNone`、空 FinalMask。各 caller 仍负责自己的 nested settings/build fields，
+  本 validator 不检查或替换这些值。
+- Reference 采用/拒绝、allowlist 与完整验证命令已在上文记录；技术债为 none，blocker 为 none。
