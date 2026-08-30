@@ -97,8 +97,9 @@ C14-F07 lifecycle 与旧 current 已迁入
 
 ## 当前状态
 
-- 状态：C15-F02 启动中；唯一 Function Issue [#893](https://github.com/wcyws/xui/issues/893) OPEN；唯一 branch
-  `pm06/c15-f02-validate-security`；产品 PR 尚未创建。
+- 状态：C15-F02 Worker Ready 已通过 PM fixed-head 验收；唯一 Function Issue
+  [#893](https://github.com/wcyws/xui/issues/893) OPEN；唯一普通产品 PR
+  [#894](https://github.com/wcyws/xui/pull/894) OPEN/CLEAN；唯一 branch `pm06/c15-f02-validate-security`。
 - PM Session：`01a05171-ad6d-7813-bb43-def12c0a4a7b`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/24cc/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、完全访问、
   approval never 与 sudo/root capability 已 fresh 验证。
@@ -107,5 +108,13 @@ C14-F07 lifecycle 与旧 current 已迁入
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。
 - fresh duplicate search：创建前无 C15-F02/ValidateSecurity 普通 Issue、PR 或实现 branch。旧远端
   `codex/pm06-c15-f06-seed` 无 PR、head 已在 main、#305 CLOSED，已按 lifecycle 删除。
-- Active Worker：待创建并验收唯一正式 `gpt-5.6-luna` / `max` Worker；只允许上述产品与任务文档路径。
+- Active Worker：唯一正式 Session `01a05176-1452-7ff2-bcf5-defbc92583a9`（`gpt-5.6-luna` / `max`），
+  assigned worktree `/home/capi/.codex/worktrees/033d/xui`；用户 `capi` 自有 HOME/CODEX_HOME/认证/token，
+  filesystem unrestricted、approval never、sudo/root capability 已验收。Ready head
+  `f143fe1689cbc9bef1e575d6f346f302a6643dd7`，实现 commit
+  `253da828e6cd03c5e52d40598399cbcd61237ec0`。
+- PM fixed-head 验收：Worker 增量 allowlist 仅 `internal/xraymodel/security/**` 与任务文档；结构 arm、冻结矩阵、
+  stable code/path/order、valid non-nil findings、determinism/input unchanged 与 external caller-shaped tests 通过。
+  PM 在 exact head 复跑 security focused/race、`go test -count=1 ./internal/xraymodel/...`、vet/build、gofmt 与
+  diff-check 全部通过；允许合并原 PR。
 - 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；当前无 blocker。
