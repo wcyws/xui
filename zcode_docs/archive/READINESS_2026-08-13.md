@@ -1,7 +1,7 @@
 # Zcode runtime readiness — Batch A (#272)
 
-> Historical receipt from 2026-08-13. It is not current guidance or readiness
-> evidence. New runs must query the live environment and GitHub state.
+> **HISTORICAL RECEIPT — NOT CURRENT READINESS.** New runs must query the live environment, `origin/main`, labels and
+> frozen Issues through [`../WORKING_RULES.md`](../WORKING_RULES.md).
 
 Receipt for the live environment checks required by
 `docs/core/ZCODE_COLLABORATION.md` before claiming any product task. Mirrored
