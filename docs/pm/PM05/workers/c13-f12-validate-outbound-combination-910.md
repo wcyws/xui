@@ -167,3 +167,15 @@ cwd/worktree、Git/GitHub、branch/baseline；发现 current/代码/GitHub 冲�
   docs-only repair 仅修正 Worker Session ID 与 FinalMask wording，`git diff --check` 通过。
 - Reference 记录与 pinned source 一致；未删除 fallback、备用流程、降级或历史兼容逻辑。技术债 none，
   blocker none；允许合并原 PR #911。
+
+## Lifecycle closeout
+
+- 唯一产品 PR #911 已以 merge commit `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 合入 `main`；Function
+  Issue #910 已关闭。final PR head `286c26d7d4e2207193d421a18916f4651ac7078d`；实现 commit
+  `bae253801b87a5004f417d0386a2b192274b9d15`；repaired Ready head
+  `dabf8e579c646cdd60f04c000984c7373b473cb5`。
+- merged-main 上 outbound/full xraymodel tests、xraymodel vet、gofmt 与 baseline diff check 全部通过。
+- Worker 最终确认 detached worktree clean 且无未推送 Worker commit；Session
+  `01a051f3-0f9c-7f82-aa38-0f26ba09d41b` 已归档，assigned worktree、本地 branch 与远端产品 branch 已
+  clean 回收。
+- C13-F12 完成只解除 C13-F05–F11 的 validator 前置；未实现或启动这些 caller、C11-F04 或其他 Function。

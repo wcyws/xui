@@ -87,22 +87,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：启动单一 Function `C13-F12 ValidateOutboundCombination(outbound)`；PM tracking #22 保持 OPEN。
+- 状态：`C13-F12 ValidateOutboundCombination(outbound)` lifecycle 已完成。Function Issue #910 CLOSED；
+  唯一产品 PR #911 以 merge commit `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 合入 `main`；PM tracking
+  #22 保持 OPEN。
   baseline 为 Supervisor dispatch #909 merge `f0f731fe41f7bbd5d453d4964d9979dee29d05dd`，其中已包含
   C16-F05 product `f31001d614cee9022ff6615716d376cd50bfb32c` 与 durable closeout
   `4768ff0ee873475bdef39846ac256e99bcee517c`。
-- 当前任务：建立 PM05-owned 最小 typed outbound aggregate，并实现只读、确定性的组合 validator，返回现有
-  `ir.ValidationReport`。只引用 PM06-owned `transport.Config`、`security.SecurityConfig` 与
-  `advanced.FinalMaskConfig`，不复制其类型或嵌套字段规则。
-- Active Worker：唯一正式 Worker Session `01a051f3-0f9c-7f82-aa38-0f26ba09d41b`
-  （`gpt-5.6-luna` / reasoning `max`），assigned worktree `/home/capi/.codex/worktrees/a097/xui`，授权 head
-  `1e8eb510f68ebf5eba94c46da18cc679e2aa3f34`；`capi` 自有 HOME/CODEX_HOME/GitHub token、完全访问与
-  sudo/root 权限已核验。Function Issue #910、唯一 branch `pm05/c13-f12-validate-outbound-combination` 与
-  Worker task
+- 当前任务：无；本 PM 不自行启动下一 Function。
+- Active Worker：无。唯一正式 Worker Session `01a051f3-0f9c-7f82-aa38-0f26ba09d41b`
+  （`gpt-5.6-luna` / reasoning `max`）已归档；assigned worktree `/home/capi/.codex/worktrees/a097/xui`、
+  本地/远端产品 branch `pm05/c13-f12-validate-outbound-combination` 已 clean 回收。Worker task
   [`workers/c13-f12-validate-outbound-combination-910.md`](workers/c13-f12-validate-outbound-combination-910.md)
-  已对齐，唯一产品 PR 为 #911。启动时 Worker 的一次全局 worktree 枚举已由 PM 立即纠正；Worker 已停止
-  扩张，后续只核验自身 worktree 与本任务对象。旧 C12-F10
-  Worker 已归档且资源已回收，其完整近期快照已迁至
+  保留完整 preflight、实现、Reference、验证、返修与验收证据。启动时 Worker 的一次全局 worktree 枚举已
+  由 PM 立即纠正，未再扩张。旧 C12-F10 完整近期快照已迁至
   [`2026-08-30_PM05_PRE_C13_F12.md`](../../archive/2026-08-30_PM05_PRE_C13_F12.md)。
 - 冻结组合边界：VLESS 接受 RAW/XHTTP/WebSocket/gRPC 与 None/TLS/REALITY，REALITY 不接受 WebSocket；
   Hysteria2 仅接受 Hysteria transport + TLS。Freedom、WireGuard/WARP、SOCKS5、HTTP 与 Blackhole 的当前
@@ -118,11 +115,15 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Ready/验收：Worker implementation commit `bae253801b87a5004f417d0386a2b192274b9d15`，repaired Ready head
   `dabf8e579c646cdd60f04c000984c7373b473cb5`。PM fixed-head 已核对 allowlist、typed aggregate、完整 frozen
   矩阵、无 direct callee、stable paths/codes、确定性与输入不变，并现场通过两组 tests、xraymodel vet、gofmt
-  与 diff check；允许合并原 PR #911。
+  与 diff check；final PR head `286c26d7d4e2207193d421a18916f4651ac7078d` 与 merged-main
+  `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 复验通过。
 - Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；实际核对
   `infra/conf/xray.go`、`infra/conf/transport_internet.go`、`infra/conf/hysteria.go`。采用 outbound
   `streamSettings` typed 组合、REALITY transport 限制与 Hysteria v2；拒绝超出 current P0 builder 合同的
   其他协议/通用 stream 扩张及 PM06 nested validation 复制。
 - 不处理：C13-F05–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
   后续链，不裁决 allowInsecure/removed-feature 冲突。
-- 下一步：合并唯一产品 PR #911，并完成 Issue/current/branch/worktree/Session 收口；不启动下一 Function。
+- 已交付 provider：C13-F05/F06/F07/F08/F09/F10/F11 可构造 `outbound.Config` 并调用
+  `ValidateOutboundCombination`；这些 caller 尚未实现。C13-F12 只解除七个 builder 的 validator 前置，
+  不直接解除 C11-F04。
+- 下一步：仅向 Supervisor 返回短证据包；不自行启动下一 Function。
