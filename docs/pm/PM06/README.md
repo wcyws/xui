@@ -101,7 +101,12 @@ lowercase/default 写回、debug 环境变量副作用及旧 Hysteria 字段兼�
   worktree `/home/capi/.codex/worktrees/c1fa/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
   unrestricted、approval never 与 sudo/root capability 已 fresh 验证。
 - baseline：`HEAD=origin/main@9a3b57a094de34dd485c56511b7413ea5817f5fc`，包含 Supervisor dispatch
-  #905；唯一实现 branch `pm06/c16-f05-validate-final-mask`。Active Worker 仍为 none。
+  #905；唯一实现 branch `pm06/c16-f05-validate-final-mask`。
+- Worker：唯一正式 Worker Session `01a051d2-6052-7b61-94e1-f0d98eaf3995`，固定
+  `gpt-5.6-luna` / reasoning `max`，系统分配 worktree `/home/capi/.codex/worktrees/7ae8/xui`；用户 `capi`
+  自有 HOME/CODEX_HOME/GitHub 认证，filesystem unrestricted、approval never 与 sudo/root capability 已
+  fresh 验证。启动 HEAD `bd7cebc49a4af8801386620880f22bf633b359ec`，branch/upstream 已收敛到唯一
+  `pm06/c16-f05-validate-final-mask`，工作区干净；PM 启动验收通过。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F05.md`。`internal/xraymodel/transport/**` 与 `internal/xraymodel/ir/**` 只读；
   如需修改则停止并上报 Supervisor。
