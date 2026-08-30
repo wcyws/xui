@@ -87,9 +87,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C13-F10 `BuildHTTPOutboundIR(outbound)` lifecycle 已启动。Function Issue #945 OPEN；PM tracking #22
-  保持 OPEN；唯一实现 branch `pm05/c13-f10-build-http-outbound-ir`。fresh upstream baseline 为
-  `ee1250af9e10940f6f6b5ada56c6fc1646898d71`，包含 C13-F09 product merge
+- 状态：C13-F10 `BuildHTTPOutboundIR(outbound)` Worker Ready 已通过 PM fixed-head 验收。Function Issue #945
+  与唯一产品 PR #946 当前 OPEN；PM tracking #22 保持 OPEN；唯一实现 branch
+  `pm05/c13-f10-build-http-outbound-ir`。产品修改前 integrated upstream baseline 为
+  `ac6981e077ca19b3c3a595c7d052053e347b5431`，包含 C13-F09 product merge
   `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15`。
 - 当前任务：交付 typed neutral HTTP client arm/builder，映射单一 TCP endpoint address/port、可选成对
   username/password 与 user level。依据 pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`
@@ -106,6 +107,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   archive/index 与 GitHub lifecycle。
 - 最小验证：完整 endpoint/auth/level 映射、无认证、协议不匹配、validator failure、字段错误、caller-shaped
   seam、确定性/输入不变；focused outbound/full xraymodel tests、xraymodel vet、gofmt 与 allowlist diff。
+- Ready/验收：产品实现 commit `3fb0d21f8eea913242e4160e7e1484d5ca02865a`，Worker Ready/PM accepted head
+  `5322f20753329ccc3246236d0ec4dee89f358430`。PM fixed-head 已核对单 TCP endpoint typed surface、真实 C13-F12
+  调用、auth pairing、neutral identity、zero-output no-leak typed error、确定性/输入不变与 exported caller seam；
+  现场通过 focused/full xraymodel tests、xraymodel vet、gofmt、完整 branch diff/allowlist 与 PR metadata 检查。
 - 排除：headers、runtime、renderer/compiler、C13-F06、C11-F04、后续链、relay 裁决与 C15-F03；不删除
   fallback、备用、降级或兼容业务逻辑。
 - 仍消费的 provider：C13-F12 outbound validator，以及 C13-F05/F11/F07/F08/F09 的 typed builder/error/
