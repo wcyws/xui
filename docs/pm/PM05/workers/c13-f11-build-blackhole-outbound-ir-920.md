@@ -94,3 +94,58 @@ typed error/context。不要把 Reference 的 absent response 当作本产品输
 - fresh `origin/main` 为 `c97876e94a62d95a9f0428665c42b965716b5e56`；#919、#916、#917 三个要求的
   baseline SHA 均为 HEAD ancestor。GitHub 账号 `wcyws`，#22/#920/#921 OPEN，PR 非 draft且 base/head 正确。
 - PM 启动验收通过；Worker 先 fast-forward 到 PM 的启动验收提交，再开始实现。
+
+## Implementation（2026-08-30）
+
+- 实现 commit：`c3af218c5672082d3fdab9e514e1fae6c9f23486`。
+- 在 `internal/xraymodel/outbound/blackhole.go` 新增 PM05-owned `BlackholeConfig`、typed
+  `BlackholeResponse`/`BlackholeResponseType`、显式 `none`/`http` 常量和
+  `BuildBlackholeOutboundIR`。`internal/xraymodel/outbound/freedom.go` 仅增加共享
+  `ResolvedOutbound.Blackhole` 输入 arm 与可选 `OutboundIR.Blackhole` 输出 arm；Freedom builder 的既有
+  JSON 形状保持不变。
+- Builder 真实调用 `ValidateOutboundCombination`，传入 `ProtocolBlackhole`、字面零值
+  `transport.Config{}`、语义 None `security.SecurityConfig{Kind: security.KindNone}` 和空
+  `advanced.FinalMaskConfig{}`；随后要求输入 protocol 为 Blackhole 且 response type 显式为 `none` 或
+  `http`。非法/空 response 与 protocol mismatch 均返回零值 `OutboundIR` 和
+  `xray.outbound.blackhole_invalid` typed error/context。
+- 输出保留 `ID`、`Tag`、`Protocol`、`SendThrough`、`DependencyOutboundID`，只复制 typed Blackhole arm；不
+  修改输入、不引入 Raw passthrough、不执行 renderer 或 PM06 nested validation。C11-F04 及其他 Function
+  未启动。
+- 产品改动仅为 `internal/xraymodel/outbound/freedom.go`、`blackhole.go`、`blackhole_test.go`；Reference
+  checkout 为 ignored 工作文件，不进入产品提交。
+
+## Reference evidence（2026-08-30）
+
+- manifest：`docs/catalog/reference_manifest.yaml` 的 `xray-core` 条目；实际 checkout
+  `reference_projects/Xray-core` detached at `v26.7.28` commit
+  `5ca6f4b7d4dc20a881d4330e498892697627ec0c`。
+- 实际查看 `infra/conf/blackhole.go`：`Config.Response` 使用 JSON typed message loader，注册项只有
+  `none` 与 `http`；采用显式两值映射，拒绝把 `Response == nil` 的 Reference 行为作为产品 fallback。
+- 实际查看 `proxy/blackhole/config.proto`：wire `Config.response` 为 typed `response` message，
+  `NoneResponse` 与 `HTTPResponse` 均为空 message；采用 typed response arm，不暴露 Raw passthrough。
+- 实际查看 `infra/conf/blackhole_test.go`：`{"response":{"type":"http"}}` 映射到
+  `HTTPResponse` typed message，`{}` 映射到 Reference zero config。采用前者的显式 none/http 事实；拒绝后者
+  作为本产品输入，并拒绝未知 response、完整 Xray renderer/schema validation 与其他协议行为。
+
+## Verification（2026-08-30）
+
+- `go test -count=1 ./internal/xraymodel/outbound/...`：PASS。
+- `go test -count=1 ./internal/xraymodel/...`：PASS（advanced/compiler/inbound/ir/outbound/security/transport）。
+- `go vet ./internal/xraymodel/...`：PASS。
+- `test -z "$(gofmt -l internal/xraymodel/outbound)"`：PASS。
+- `git diff --check` 与 staged diff check：PASS。
+- Worker 相对 PM 授权 head `deffe02d739153dd7cda8dca337b2481b83f4aa5` 的修改路径仅为上述 outbound 三个文件与本
+  task 文档；相对 Supervisor baseline 的额外 PM README/启动验收文档变化均来自 PM lifecycle 提交，未由 Worker 修改。
+
+## Ready handoff
+
+- Function：C13-F11 `BuildBlackholeOutboundIR(outbound)`；实现 commit
+  `c3af218c5672082d3fdab9e514e1fae6c9f23486`，当前唯一 branch 为
+  `pm05/c13-f11-build-blackhole-outbound-ir`，目标 PR #921。
+- 数据流：未来 C11-F04 → `BuildBlackholeOutboundIR` → C13-F12
+  `ValidateOutboundCombination` → neutral `OutboundIR`；本 Worker 未实现或启动 C11-F04。
+- 证据覆盖 none/http 映射、非法/空 response、protocol mismatch、neutral identity、确定性、输入不变、错误
+  零值输出与真实 C13-F12 调用；Freedom 行为测试保持通过。
+- 技术债/blocker：无。文档整理建议：C13-F11 生命周期收口后，PM05 可将本 task 的启动/实现/Reference/验证
+  证据按 archive 相关性迁移，并在 archive 索引保留 Function、commit、PR 与 Reference 关键词；本 Worker 不
+  修改 PM README、catalog 或 archive/index。
