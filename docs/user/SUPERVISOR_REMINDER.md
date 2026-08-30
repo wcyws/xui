@@ -21,19 +21,17 @@
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、
   C14-F06 #882–#884、C14-F07 #889/#890、C15-F02 #893–#895、C15-F04 #897–#899、C15-F08 #901/#902、
-  C16-F05 #906–#908、C13-F12 #910–#912。
+  C16-F05 #906–#908、C13-F12 #910–#912、C13-F05 #915–#917。
   对应 Role 已归档，
   相关产品分支与 clean 临时 worktree 已回收。
 - C14-F04/F05/F06/F07/F08 各自只解除 C17-F02/F03 的 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer 依赖。C11-F04
   仍等待 C13 outbound builders；C17-F02/F03 仍等待其他 C14/C15/C16 renderer，C17-F01 仍等待完整 NodeIR 与 compiler callees；C23-F09 继续等待
   C17-F01，N05-F01 继续等待 C23-F09 完整 build/apply/read 链。
-- PM05 C13-F12 已完成 outbound aggregate/combination validator；#910 CLOSED、#911/#912 MERGED，product merge
-  `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3`，durable main
-  `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收。fresh
-  Reviewer `01a05203-0624-7111-817d-42dfac600a2c` 已归档，唯一选择 PM05 C13-F05
-  `BuildFreedomOutboundIR` 为下一项 ready Function；它建立后续 outbound builders 共用的 `OutboundIR` seam，
-  并把 C11-F04 尚缺 builder 从七个降至六个。C15-F03 冲突仍未裁决；不预派 C13-F06–F11、C11-F04、
-  C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
+- PM05 C13-F05 已完成 Freedom outbound IR；#915 CLOSED、#916/#917 MERGED，product merge
+  `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5`，durable main
+  `3fa2e3a3b885a584237e0711b8e5266449b51035`。Supervisor 已裁决无 security 应使用显式 `KindNone`，未改
+  C13-F12 合同。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；C11-F04 尚缺 C13-F06–F11。
+  C15-F03 冲突仍未裁决；不直接启动 C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
