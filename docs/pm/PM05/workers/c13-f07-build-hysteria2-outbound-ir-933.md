@@ -90,3 +90,55 @@ relay 或 allowInsecure 冲突，不做无关安全、覆盖率、审计、兼�
   version 并写入 `ServerEndpoint`。采用 version/address/port，拒绝 DNS/IP 解析、网络探测、Xray address
   normalization、完整 renderer/schema 与其他字段扩张。
 - PM 授权 Worker fast-forward 到本启动验收提交后，在冻结 allowlist 内开始实现。
+
+## Implementation（2026-08-30）
+
+- 实现 commit：`a733fd244bf06b5b674e95cec723fdd307b8fc0d`。
+- 在 `internal/xraymodel/outbound/freedom.go` 增加 PM05-owned `ResolvedOutbound.Hysteria2` 输入 arm 与可选
+  `OutboundIR.Hysteria2` 输出 arm；在 `hysteria2.go` 增加最小 typed `Hysteria2Config`，保留
+  `version`、`address`、`port`、typed Hysteria transport、TLS security 与 FinalMask。
+- `BuildHysteria2OutboundIR` 先真实调用 C13-F12 `ValidateOutboundCombination`，传入输入的 protocol、Hysteria
+  transport、TLS security 与 FinalMask；随后要求 protocol 为 Hysteria2、client version 为固定值 `2`，并只
+  接受非空且无首尾空白的 address 与 `1..65535` 的 port。合法结果保留 neutral `ID`、`Tag`、`Protocol`、
+  `SendThrough`、`DependencyOutboundID` 与完整 typed Hysteria2 arm；不解析、探测或修改 endpoint。
+- validator failure、protocol mismatch、version 或 endpoint 失败均返回 zero `OutboundIR` 与
+  `xray.outbound.hysteria2_invalid` typed no-leak error/context；无 partial output、fallback、retry 或隐式修正。
+- 产品改动仅在 `internal/xraymodel/outbound/**`；未修改 shared IR、transport、security、advanced、compiler、
+  C13-F12 或其他 Function。C11-F04 仅保留 caller-shaped exported seam，未实现或启动 caller。
+
+## Reference evidence（2026-08-30）
+
+- manifest：`docs/catalog/reference_manifest.yaml` 的 Xray-core 条目；实际 checkout
+  `reference_projects/Xray-core` detached at `v26.7.28`
+  (`5ca6f4b7d4dc20a881d4330e498892697627ec0c`)。
+- 实际核对 `infra/conf/hysteria.go`：`HysteriaClientConfig` 使用 `Version int32`、`Address *Address`、
+  `Port uint16`；Build 拒绝非 `2` version，并将 address/port 写入 Hysteria `ServerEndpoint`。采用固定 version、
+  address、port 的 client surface。
+- 直接 endpoint 证据来自 `proxy/hysteria/config.proto` 的 client `server` endpoint、
+  `common/protocol/server_spec.proto` 的 `IPOrDomain address` 与 `uint32 port`，以及
+  `common/net/address.proto` 对 IP/domain 两种 address 表示。采用字段存在与范围事实；拒绝 Xray address
+  解析/normalization、DNS/IP 解析、网络探测、完整 renderer/schema validation 与本 Function 无关字段扩张。
+
+## Verification（2026-08-30）
+
+- `go test -count=1 ./internal/xraymodel/outbound/...`：PASS。
+- `go test -count=1 ./internal/xraymodel/...`：PASS（advanced/compiler/inbound/ir/outbound/security/transport）。
+- `go vet ./internal/xraymodel/...`：PASS。
+- `test -z "$(gofmt -l internal/xraymodel/outbound)"`：PASS。
+- `git diff --check` 与 staged diff check：PASS。
+- 相对 PM 授权 head `a02ff7e1bf267914247e269c4e8593891f3b150c` 的 Worker allowlist 仅包含
+  `internal/xraymodel/outbound/freedom.go`、`hysteria2.go`、`hysteria2_test.go`、
+  `hysteria2_external_test.go`；baseline 分支差异中的 PM lifecycle 文档不属于本 Worker 修改。
+- 测试覆盖合法 HY2 映射、validator failure、protocol mismatch、version/endpoint 边界、typed error/zero output、
+  no-leak context、重复构建确定性、输入不变与外部 caller-shaped seam。
+
+## Ready handoff（2026-08-30）
+
+- Function：C13-F07 `BuildHysteria2OutboundIR(outbound)`；实现 commit `a733fd244bf06b5b674e95cec723fdd307b8fc0d`，
+  目标 PR #934，唯一 branch `pm05/c13-f07-build-hysteria2-outbound-ir`。文档更新 commit 与最终 exact Ready
+  head 将在本次 task 文档提交后由 Worker 精确回传 PM。
+- 数据流：未来 C11-F04 → `BuildHysteria2OutboundIR` → C13-F12 `ValidateOutboundCombination` → neutral
+  `OutboundIR` → future compiler；本 Worker 未实现或启动 caller/compiler/其他 Function。
+- Reference 采用/拒绝边界、测试与 allowlist 证据如上；技术债/blocker：无。文档整理建议：PM05 lifecycle 收口时
+  将本 task 的启动、实现、Reference、验证与 Ready 证据按 Function 归档，并在 archive index 保留 commit、PR
+  与 pinned Reference 关键词；本 Worker 不修改 PM README、catalog 或 archive/index。
