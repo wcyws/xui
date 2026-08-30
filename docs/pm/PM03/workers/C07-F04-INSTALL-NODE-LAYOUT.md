@@ -1,6 +1,6 @@
 # C07-F04 — InstallNodeLayout
 
-状态：PM03 已冻结合同，等待唯一 Worker 实现。
+状态：已实现，等待 PM03 exact-head review。
 
 ## 目标与 Function
 
@@ -77,3 +77,21 @@ Worker 负责更新本文件的实现 commit、changed paths、fresh 验证和 r
 
 Worker 从 `docs/README.md` 启动，按其 Worker route 只读本文件、目标代码与关联 Issue/PR；普通 Worker 不读取、
 管理或等待 Zcode，发现候选只向 PM03 返回短标记。明确允许但未完成技术债：无。
+
+## 实现证据
+
+- implementation head：待代码提交后补写。
+- changed paths：`internal/controller/bootstrap/layout.go`、`internal/controller/bootstrap/layout_test.go`、本文件。
+- 实现：本地 `InstallNodeLayoutPlan` 仅含稳定 `NodeID`；`LayoutInstaller` 通过窄 C05-F05 `RunStream` 接口将
+  固定当前 layout command 精确调用一次，并把 caller sink 原样传入；不持有连接或 transport lifecycle。
+- 证明：测试覆盖精确 command/NodeID/sink、重复两次幂等调用、typed stdout/stderr 透传、provider/sink/non-zero
+  cause 的 `errors.Is/As`、cancel/deadline 原样返回，以及真实 persisted Node/Auth/HostKey
+  `ConnectionManager.RunStream` 集成；集成确认 pooled connection 一次握手、两次独立 session 和 host-key 持久化。
+- fresh 验证：
+  - `go test -count=1 ./internal/controller/bootstrap ./internal/controller/sshtransport ./internal/node/install`
+  - `go test -race -count=1 ./internal/controller/bootstrap -run '^TestLayoutInstallerInstallNodeLayoutUsesPersistedConnectionManagerRunStream$' -v`
+  - `go test -race -count=1 ./internal/controller/bootstrap -run '^TestLayoutInstaller' -v`
+  - touched Go `gofmt -l` 为空；`git diff --check` 待提交前复核。
+- 调用链：persisted Node/Auth/HostKey → C05-F02 authenticated pool → C05-F05 `RunStream` → C07-F04 layout
+  command → caller typed sink。
+- remaining blocker：无技术或产品 blocker；等待 PM03 对 exact implementation head review。C07-F09 及其消费者仍不在本任务声明范围内。
