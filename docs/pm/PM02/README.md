@@ -8,7 +8,7 @@
 GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前 Active Worker task 为
 [`C02-F08 HandleListNodes`](workers/c02-f08-handle-list-nodes.md)，Function Issue
 [#1004](https://github.com/wcyws/xui/issues/1004)，branch `pm02/c02-f08-handle-list-nodes`；正式 Worker Session
-与 draft PR 在启动 gate 完成后补入。
+在启动 gate 完成后补入；draft PR [#1005](https://github.com/wcyws/xui/pull/1005)。
 
 ## 负责
 

@@ -43,7 +43,7 @@ core/catalog/STATUS、filter/sort/retry/fallback、相邻 Function；禁止伪�
 BuildController 真实 SQLite integration；dynamic persisted-row negative control；focused/race、gofmt、diff check、
 exact-path audit。
 
-GitHub：PM tracking #38；Function Issue #1004；draft PR 创建后由 PM 补充。
+GitHub：PM tracking #38；Function Issue #1004；draft PR #1005。
 
 明确允许但尚未完成的技术债及退出条件：无。Catalog 的 C02-F02/body/filter/Snapshot edge 漂移不在本产品 PR
 修改，继续交 Supervisor/未来获授权 catalog integration。
