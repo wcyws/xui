@@ -112,3 +112,23 @@ C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F0
   `security.SecurityConfig{Kind: security.KindNone}`；这表示未启用/无 security 配置，不要求 Go 字面零值。
 - `transport.Config{}` 与 `advanced.FinalMaskConfig{}` 仍保持字面零值。
 - 不修改 C13-F12 已交付 validator，不扩大其他 standalone protocol 行为；blocker 已解除，恢复同一 Worker。
+
+## 实现与验证记录（2026-08-30）
+
+- 在 `internal/xraymodel/outbound/freedom.go` 新增 PM05-owned `FreedomConfig`、typed fragment/noise/final-rule
+  输入和 `OutboundIR`；`BuildFreedomOutboundIR(ResolvedOutbound)` 保留 neutral `ID`、`Tag`、`Protocol`、
+  `SendThrough`、`DependencyOutboundID`，并把 typed Freedom settings 放入 `freedom` arm。JSON 只使用
+  neutral snake_case 名称，不输出 Xray final aliases。
+- Builder 先真实调用 `ValidateOutboundCombination`，传 `ProtocolFreedom`、`transport.Config{}`、
+  `security.SecurityConfig{Kind: security.KindNone}` 和 `advanced.FinalMaskConfig{}`；随后只做 Freedom protocol
+  的 caller-local 检查。validator 失败或 protocol 不匹配均返回零值 `OutboundIR` 与稳定
+  `xray.outbound.freedom_invalid` typed error/context；不解析或复制 Xray renderer 的完整规则。
+- `internal/xraymodel/outbound/freedom_test.go` 覆盖最小/完整 Freedom 映射、neutral JSON field/alias 边界、
+  重复构建与 JSON 确定性、输入不变、非 Freedom protocol 的零值输出和 typed error。
+- 验证通过：`go test -count=1 ./internal/xraymodel/outbound/...`、
+  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、`gofmt`、`git diff --check`。
+- Reference 采用内容已在实现前核验记录：pinned `infra/conf/freedom.go` 的字段集合与 `config.proto` wire
+  surface；`infra/conf/freedom_test.go` 的 domainStrategy/redirect/userLevel 与 finalRules 形状样本。拒绝
+  `targetStrategy`、singular `noise`、`ipsBlocked`，不引入 Reference 中与本 Function 无关的 renderer 校验。
+- 数据流：C11-F04 → `BuildFreedomOutboundIR` → C13-F12 `ValidateOutboundCombination`；本 Function 不启动
+  caller、compiler 或其他 outbound Function。当前技术债/blocker：无。
