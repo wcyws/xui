@@ -70,21 +70,16 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 最新 Advanced Stream 能力
+## 当前 Advanced Stream 任务
 
-最新完成的是 `C16-F09 RenderMux(config)`。它只在 PM06-owned
-`internal/xraymodel/advanced/**` 实现 typed Mux/XUDP config 与 JSON renderer，输出 `enabled`、
-`concurrency`、`xudpConcurrency`、`xudpProxyUDP443`。策略只接受 `reject`、`allow`、`skip`，空值默认
-`reject`；保持确定性、输入不变，非法策略返回 zero typed output 与明确 typed error。
+当前唯一任务是 `C16-F07 ValidateXMUX(config)`。它只在 PM06-owned
+`internal/xraymodel/advanced/**` 建立 pinned Xray-core `v26.7.28@5ca6f4b7` 六字段 typed XMUX 输入并返回
+确定性的 `ValidationReport`。校验仅拒绝解析后正上界同时启用的 `maxConcurrency` 与 `maxConnections`，
+保留范围字符串且不修改输入；最小表驱动测试覆盖空值、单侧合法和互斥非法。
 
-本 lifecycle 只实现 provider，不实现 C17 caller、不增加 direct call，也不实现 C16-F10 版本能力矩阵、
-版本参数或 fallback。C16-F06 closeout 已迁入
-[`2026-08-30_PM06_PRE_C16_F09.md`](../../archive/2026-08-30_PM06_PRE_C16_F09.md)。
-
-catalog 冲突已由 Reviewer 按 pinned Xray-core `v26.7.28@5ca6f4b7` 收敛：
-`MuxSettings *MuxConfig` 仅属于 `OutboundDetourConfig`，因此 active catalog 已删除
-C17-F02 `CompileInbounds` → C16-F09 inbound edge，仅保留 C17-F03 `CompileOutbounds` → C16-F09。
-这是 catalog 事实修正，不改变已交付的 `RenderMux` 产品行为。
+本 lifecycle 只实现 provider，不实现唯一 caller C16-F08，不实现 C16-F10 或任何 compiler caller；也不触碰
+C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 closeout 已迁入
+[`2026-08-30_PM06_PRE_C16_F07.md`](../../archive/2026-08-30_PM06_PRE_C16_F07.md)。
 
 ## 完成定义
 
@@ -96,32 +91,29 @@ C17-F02 `CompileInbounds` → C16-F09 inbound edge，仅保留 C17-F03 `CompileO
 
 ## 当前状态
 
-- 状态：C16-F09 lifecycle 已完成；唯一 Function Issue
-  [#948](https://github.com/wcyws/xui/issues/948) CLOSED；唯一普通产品 PR
-  [#949](https://github.com/wcyws/xui/pull/949) MERGED；product merge
-  `14a90577752111f27c59d7f65567cd5af935a776`；tracking
-  [#298](https://github.com/wcyws/xui/issues/298) OPEN。
-- PM Session：本次正式 PM06 Session，固定 `gpt-5.6-sol` / reasoning `medium`；assigned worktree
-  `/home/capi/.codex/worktrees/57da/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem unrestricted、
-  approval never 与 sudo/root capability 已 fresh 验证。
-- baseline：`origin/main@fff647cb213ab31870c51ce4ba21ce9b2647cf63`，包含 C13-F10 product merge
-  `811de79b049d62116bd73910f9ebad17c2109c0e`。启动前无重复 C16-F09 Function Issue、普通产品 PR 或远端
-  实现分支；Supervisor 启动 PR #947 已合并，不是产品 PR。
-- Worker：唯一正式 Worker Session `01a052c6-8d5d-7940-9fe2-0191a0189637`，固定 `gpt-5.6-luna` /
-  reasoning `max`，由 capi saved project 创建并分配独立 worktree `/home/capi/.codex/worktrees/2878/xui`；
-  filesystem unrestricted、approval never、sudo/root capability、用户 `capi` 自有 HOME/CODEX_HOME/GitHub
-  认证已核验。初始
-  detached materialization 已在同一 Worker 内纠正并附着既有唯一 branch `pm06/c16-f09-render-mux`；
-  baseline `fff647cb213ab31870c51ce4ba21ce9b2647cf63`，启动验收通过；现已归档。
-- Worker implementation `db7e01c1799eb4ab2836d51303eed44f4ab3bd4e`；final accepted PR head
-  `01d8f20cd84b0d870c90f9318f93ed55209d454c`。PM 已核对 typed I/O、四字段映射、三种策略、空值默认、
-  zero typed output/error、确定性、输入保持、无 caller 与 allowlist；没有产品返修项。
-- PM fixed-head 与 merged-main 验证：`go test -count=1 ./internal/xraymodel/advanced/...`、
-  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 和 diff-check 全部通过。
+- 状态：C16-F07 Worker 已通过 PM fixed-head 验收；唯一 Function Issue
+  [#952](https://github.com/wcyws/xui/issues/952) OPEN；tracking
+  [#298](https://github.com/wcyws/xui/issues/298) OPEN；唯一普通产品 PR
+  [#953](https://github.com/wcyws/xui/pull/953) OPEN/MERGEABLE；唯一实现 branch `pm06/c16-f07-validate-xmux`。
+- PM Session：正式 Session `01a052e4-a93c-7be1-93a6-c463f08a9d57`，固定 `gpt-5.6-sol` / reasoning
+  `medium`；assigned worktree `/home/capi/.codex/worktrees/b232/xui`。当前 Linux 用户 `capi`（uid 1002），
+  HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、GitHub 认证、filesystem unrestricted、approval never
+  与 sudo/root capability 已 fresh 核验；未进入或切换共享/其他 Role worktree。
+- baseline：fresh `origin/main@f67e8c26f1968fc7a03008e6168c1a53b27f5163`；创建前确认没有重复
+  C16-F07 Function Issue、产品 PR 或远端实现分支，Reviewer PR #951 已合并且不属于产品实现。
+- Worker：唯一正式 Session `01a052ea-9f9f-7ce2-a200-807c6341d701`，固定 `gpt-5.6-luna` / reasoning
+  `max`，由 capi saved project 创建并分配独立 worktree `/home/capi/.codex/worktrees/2640/xui`；当前状态 active。
+  用户 `capi`（uid 1002）、HOME/CODEX_HOME、filesystem unrestricted、approval never、`sudo -n true`、
+  GitHub 认证、唯一 branch 与 merge-base 已核验；初始 detached materialization 已在同一 Worker worktree 内
+  附着既有 `pm06/c16-f07-validate-xmux`，启动验收通过。
+- Worker implementation `6aa05e660ce7259afbdab33b209a106d5e02ed34`；Ready head
+  `fd46c7daacec45d393f5420df144f33f05d55abb`。PM 已核对六字段 typed 输入、Xray `Int32Range` 端点顺序与
+  `To > 0` 互斥语义、范围字符串保持、确定性、输入不变、无 caller 与 allowlist；没有产品返修项。
+- PM fixed-head 验证：`gofmt -d internal/xraymodel/advanced/xmux.go internal/xraymodel/advanced/xmux_test.go`、
+  `go test -count=1 ./internal/xraymodel/advanced/...`、`go test -count=1 ./internal/xraymodel/...` 与
+  `git diff --check origin/main...HEAD` 全部通过。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
-  `docs/pm/PM06/workers/C16-F09.md`。不得修改 transport/security/compiler/IR、catalog 或其他 PM 产品路径。
-- 排除 C16-F10、C13-F06、C15-F03、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链。C13-F06 与
-  C15-F03 未决保持不动；XUDP 版本策略属于 C16-F10/capability 层。
-- 生命周期收口：Worker Session 已归档；远端实现分支已删除；clean Worker worktree 与 merged local branch
-  已回收。无 blocker 或技术债；catalog inbound caller 冲突已收敛。fresh Reviewer 对当前主链
-  ready leaf 比较后，唯一建议下一项是 PM06 C16-F07 `ValidateXMUX`；C16-F10 仍只是未选中候选。
+  `docs/pm/PM06/workers/C16-F07.md`。PM 可维护本 README 与本 lifecycle 必需的 PM06 archive/index。
+- 排除 C16-F08、C16-F10、任何 compiler caller、C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、
+  C23-F09、N05-F01；不预派后续链，不自行裁决 relay 标识、allowInsecure 或 removed-feature。
+- blocker / 技术债：无。
