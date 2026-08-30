@@ -97,15 +97,19 @@ C14-F04 收口与相邻 renderer 风格已迁入
 
 ## 当前状态
 
-- 状态：C14-F06 lifecycle 已启动；唯一 Function Issue
-  [#882](https://github.com/wcyws/xui/issues/882) OPEN，产品 PR 尚未创建。
+- 状态：C14-F06 Worker Ready 已通过 PM fixed-head 验收；唯一 Function Issue
+  [#882](https://github.com/wcyws/xui/issues/882) OPEN，唯一普通产品 PR
+  [#883](https://github.com/wcyws/xui/pull/883) OPEN/Ready。
 - PM Session：`01a050ff-bb8d-7cf0-a192-3e77bc2ff6d3`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/10e3/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo/root capability 已 fresh 验证。
 - baseline：`HEAD=origin/main@ffe9e1c709c62f1b42f6ded6a11ebd2ecb9656b2`（Supervisor selection PR #881
   merge）；PM tracking [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无既有
   C14-F06/函数名普通 Issue、产品 PR、本地或远端实现 branch；正式 Session 列表确认无 Active Worker。
-- Active Worker：无；下一步按 DELIVERY 创建唯一 `gpt-5.6-luna` / `max` Worker 并完成启动验收。
+- Active Worker：唯一正式 Worker Session `01a05103-3b1e-76a1-aa0e-b8b40af80a4d`
+  (`gpt-5.6-luna` / `max`) 已完成 Ready handoff，assigned worktree
+  `/home/capi/.codex/worktrees/005d/xui`，branch `pm06/c14-f06-render-websocket-settings`；PM 已完成启动与
+  fixed-head 验收，未创建第二 Worker、branch、Issue 或 PR。
 - 合同与依赖：C14-F01 `Config`/`KindWS`/placeholder `WSSettings{}`、C14-F03 validator 与 C14-F04/F05/F08
   renderer 风格已在 main；pinned Xray-core 五字段 surface 与 current 冻结合同一致，无产品冲突。
 - 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅 `docs/pm/PM06/workers/**`；PM current、
@@ -113,6 +117,15 @@ C14-F04 收口与相邻 renderer 风格已迁入
 - 最小验证：五字段 typed/JSON、headers round-trip、zero-value、wrong/missing/multiple arm、validator-first、
   zero typed error/context、deterministic/input unchanged、internal/external caller-shaped tests、transport
   focused/race 与 xraymodel test/vet。
+- Worker Ready：implementation commit `3e52c62f053f15fadb488d79d7758b784aae892f`；Worker Ready
+  head `d1773e50bc7fb18c679444862b6f67b0cbb83259`。产品变更仅在
+  `internal/xraymodel/transport/**`，Worker 文档仅 `docs/pm/PM06/workers/C14-F06.md`；PR 其余 PM current/
+  archive/index 是 pre-Worker PM-owned 父提交。
+- PM fixed-head 验收：allowlist PASS；C14-F06 → C14-F03 且 validator-first；五字段 exact typed/JSON mapping、
+  headers round-trip、zero-value、wrong/missing/multiple arm、zero typed `DomainError` path/validation_code、
+  deterministic/input unchanged 与 caller-shaped tests PASS。focused test、transport race、xraymodel vet/test、
+  gofmt 全部 PASS；PM 已修正自身 archive 尾部空行以使 PR-level diff-check PASS。
 - 删除/债务：未授权删除业务代码、fallback、兼容、备用或降级逻辑；当前无技术债或 blocker。
-- 下游：完成后仅解除 C17-F02/F03 的 WebSocket renderer edge，不使 C17-F02/F03 或 C17-F01 ready，不解除
-  C23-F09/N05-F01；不预派下一 Function。
+- 下游：合并后仅解除 C17-F02/F03 的 WebSocket renderer edge，不使 C17-F02/F03 或 C17-F01 ready，不解除
+  C23-F09/N05-F01；不预派下一 Function。下一步由 PM 合并 #883、关闭 #882 并完成 docs/Session/branch/
+  worktree 收口。
