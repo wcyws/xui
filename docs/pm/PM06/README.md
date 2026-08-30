@@ -72,20 +72,23 @@
 
 ## 当前 Transport 顺序
 
-当前唯一任务是 `C14-F05 RenderXHTTPSettings(config, side)`。输入为 package-owned `transport.Config` 与
-严格 side `inbound|outbound`；输出 typed `XHTTPSettingsJSON`，JSON 字段仅 `mode`。renderer 先调用
-`ValidateTransport(KindXHTTP, config)`；空 mode 规范化为 `auto`，其余仅接受 `auto`、`packet-up`、
-`stream-up`、`stream-one`。当前 typed surface 没有 side-specific 字段，因此两侧输出相同，但非法 side
-必须失败。
+当前唯一任务是 `C14-F08 RenderHysteriaSettings(config, side)`。输入为 package-owned `transport.Config`、
+`HysteriaSettings{Version, UDPIdleTimeout}` 与严格 `SideInbound|SideOutbound`；先调用
+`ValidateTransport(KindHysteria, config)`，再校验 side。输出最小 typed
+`HysteriaSettingsJSON{Version, UDPIdleTimeout}`，精确 JSON keys 为 `version`、`udpIdleTimeout`；version
+必须为 2，timeout 0 规范化为 Xray 运行默认 60，合法 2..600 保持。当前 typed surface 没有 side-specific
+字段，因此两侧输出相同。
 
-非法 settings arm、mode 或 side 返回 zero output + typed error，错误包含 side/path/validation_code；不返回
-partial output，不 fallback/retry，不修改输入。产品仅修改 `internal/xraymodel/transport/**`；Worker 文档仅
-修改 `docs/pm/PM06/workers/**`。不扩张其他 renderer、C17-F01/F02/F03、outbound builder、maps/raw patch、
-Bundle/deployment/policy，也不删除业务代码。
+validator 或 side 失败返回 zero output + typed `DomainError`，context 至少含 side/path/validation_code；无
+partial、fallback、retry，不修改输入。精确调用边为 C14-F08 → C14-F03，C17-F02/F03 → C14-F08。产品仅
+修改 `internal/xraymodel/transport/**`；Worker 文档仅修改 `docs/pm/PM06/workers/**`。不新增或猜测 auth、
+masquerade、congestion/up/down/udpHop，不扩 C14-F01/F03 surface，不做其他 renderer、C15/C16、
+C17-F01/F02/F03、C13、maps/raw patch、Bundle/deployment/policy。
 
-当前合同是对历史 C14-F05 preflight 缺口的明确裁决。C14-F01 typed surface 与 C14-F03 validator 已在 main，
-足以实现该最小 renderer；完整旧 lifecycle 与 C15-F01 收口见
-[`2026-08-30_PM06_PRE_C14_F05.md`](../../archive/2026-08-30_PM06_PRE_C14_F05.md)。
+C14-F01 typed Config/Hysteria arm、C14-F03 validator 与 C14-F05 shared Side/error style 已在 main，足以实现
+该最小 renderer。官方 Reference 仅在需复核精确字段时使用 Xray-core `v26.7.28` / `5ca6f4b7...`。C14-F05
+完整收口已迁入
+[`2026-08-30_PM06_PRE_C14_F08.md`](../../archive/2026-08-30_PM06_PRE_C14_F08.md)。
 
 ## 完成定义
 
@@ -97,36 +100,35 @@ Bundle/deployment/policy，也不删除业务代码。
 
 ## 当前状态
 
-- 状态：C14-F05 lifecycle 已完成；唯一产品 PR
-  [#870](https://github.com/wcyws/xui/pull/870) 已合并，Function Issue #869 已关闭。
-- PM Session：`01a050b1-dba2-7e72-a9dd-8ce9f4bee81d`，模型 `gpt-5.6-sol` / reasoning `medium`；assigned
-  worktree `/home/capi/.codex/worktrees/7314/xui`，用户 `capi`，自有 HOME/CODEX_HOME/认证/token，完全访问、
-  approval never、sudo root capability 已 fresh 验证。
-- baseline：`origin/main@cf8ee6e8003213303cb88bf6c91833c5ebf419b5`；PM tracking
-  [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无普通 C14-F05 Function
-  Issue、产品 PR 或 branch；历史 #395/#402 仅为旧 blocker 文档 PR。
-- 唯一 Function Issue [#869](https://github.com/wcyws/xui/issues/869) CLOSED。
-- Active Worker：无。唯一正式 Worker Session `01a050b5-1da9-7ce0-9f62-810286cc17e8`
-  (`gpt-5.6-luna` / `max`) 已归档；clean worktree `/home/capi/.codex/worktrees/4722/xui` 与已合并本地产品
-  branch 已回收，远端产品 branch 已删除。启动环境为用户 `capi` 自有 HOME/CODEX_HOME/token、完全访问、
-  approval never 与 sudo root capability；未创建 replacement Worker 或第二产品 branch。
-- 合同与依赖：C14-F01 typed Config/XHTTP arm 与 C14-F03 validator 已在 main；C14-F05 先调用 validator，
-  输出 typed `XHTTPSettingsJSON`。当前 typed surface 无 side-specific 字段，两侧输出相同；非法 side 严格失败。
+- 状态：C14-F08 Ready，唯一 Function Issue [#873](https://github.com/wcyws/xui/issues/873) OPEN；唯一普通
+  产品 PR [#874](https://github.com/wcyws/xui/pull/874) OPEN，等待 PM 合并。
+- PM Session：`01a050cf-a4a0-7143-87bb-7e0cf9edcdd5`，模型 `gpt-5.6-sol` / reasoning `medium`；assigned
+  worktree `/home/capi/.codex/worktrees/7fd8/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
+  approval never、sudo/root capability 已 fresh 验证。
+- baseline：`origin/main@5f32ab985747e68ec0dbaf8990183bd7bde38ca4`（docs-only #872 merge）；PM tracking
+  [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无普通 C14-F08 Function
+  Issue、产品 PR、本地或远端 branch；`RenderHysteriaSettings` 无普通 Issue/PR 命中。
+- Active Worker：唯一正式 Worker Session `01a050d2-2365-7412-8f5c-64b5a8d2580a`
+  (`gpt-5.6-luna` / `max`) active；assigned worktree `/home/capi/.codex/worktrees/dbec/xui`，用户 `capi` 自有
+  HOME/CODEX_HOME/认证/token、完全访问、approval never 与 sudo/root capability 已 fresh 验证。唯一产品
+  branch `pm06/c14-f08-render-hysteria`；启动验收时 HEAD `b727d740e9095428d1630febc48bb466e5bae982`、parent
+  与 origin/main baseline 均为 `5f32ab985747e68ec0dbaf8990183bd7bde38ca4`，worktree clean。Worker 已在其
+  assigned worktree checkout 并 tracking 唯一产品 branch，复核 HEAD/upstream
+  `619f9961f88e24f1ce5138f5b271dbf7b1cdc595` 且 clean；PM 已授权实现，不创建第二 Worker。
+- 合同与依赖：C14-F01 typed Config/Hysteria arm、C14-F03 validator、C14-F05 shared Side/error style 已在 main；
+  C14-F08 必须 validator-first，timeout 0→60，输出 typed `HysteriaSettingsJSON`，严格 side 与 zero typed error。
 - 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅 `docs/pm/PM06/workers/**`；PM current、
   archive/index 与 #298 由 PM 维护。
-- 最小验证：inbound/outbound caller-shaped、空 mode→auto、四个明确合法 mode、validator/side failure、zero
-  output、deterministic/input unchanged，以及 focused test/race/vet 和 `go test ./internal/xraymodel/...`。
-- 产品交付：implementation commit `203d2e861e6788d07e77223fe686bff46701c1a5`；Worker Ready head
-  `e6b265afb5ca600d87b4c4f5db88a7446eea4ea1`；final accepted PR head
-  `07ff8030b063652043882751675f45618166cc6d`；merge
-  `f156234706f386ba2df1624474b0e51e9442b1d4`。新增 typed `Side`、`XHTTPSettingsJSON`、
-  `RenderXHTTPSettings` 与最小 internal/external tests；产品改动仅在 `internal/xraymodel/transport/**`。
-- PM fixed-head 验收：C14-F05 → C14-F03 调用成立；validator-first；空 mode→auto，四个明确 mode 保持；
-  inbound/outbound caller-shaped 输出一致；invalid validator/side 返回 zero output + `DomainError`，context 含
-  side/path/validation_code；JSON 仅 mode；deterministic/input unchanged。focused test/race/vet、
-  `go test ./internal/xraymodel/...`、gofmt、diff-check 全部 PASS；allowlist 与 PR/Issue linkage PASS。
+- 最小验证：inbound/outbound caller-shaped；version=2；timeout 0→60、2/600 保持；validator-first；invalid
+  kind/arm/version/timeout/side 返回 zero typed error/context；deterministic/input unchanged；精确 JSON keys；
+  focused test/race/vet 与 `go test ./internal/xraymodel/...`。
+- Worker Ready：implementation commit `7a1bd8a64669f4c62a8ec3ea5c9f41f70fc83cb8`；Ready head
+  `7dbae30eaae3af134ee078aef82fd245f9f58dcd`。新增 typed `HysteriaSettingsJSON`、
+  `RenderHysteriaSettings` 与最小 internal/external tests。
+- PM fixed-head 验收：allowlist PASS；C14-F08 → C14-F03 且 validator-first；version=2；timeout 0→60、2/600
+  保持；inbound/outbound 输出相同；invalid kind/arm/version/timeout/side 返回 zero typed `DomainError`，context
+  含 side/path/validation_code；JSON keys 精确；deterministic/input unchanged。focused test/race/vet、
+  `go test ./internal/xraymodel/...`、gofmt 与 diff-check 全部 PASS。
 - 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无新增技术债。当前无 blocker。
-- merged-main 验收：在 `origin/main@f156234706f386ba2df1624474b0e51e9442b1d4` 重跑 focused test/race/vet、
-  `go test ./internal/xraymodel/...`、gofmt 与 merge diff-check，全部 PASS。
-- 下一步：完成本 durable closeout 后向 Supervisor 返回短证据包；仅解除 C17-F02/F03 的一个 renderer 依赖，
-  本 PM 不启动下一 Function。
+- 下一步：合并 #874，关闭 #873，停止并归档 Worker，回收 clean branch/worktree，更新 durable closeout；完成后
+  只解除 C17-F02/F03 的 Hysteria transport renderer 依赖，不启动下一 Function。
