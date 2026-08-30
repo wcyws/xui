@@ -6,9 +6,9 @@
 
 ## Current
 
-- Active task/Worker：无。C16-F07 `ValidateXMUX` 已由 [#953](https://github.com/wcyws/xui/pull/953) 合入并由 #954 收口；证据见 [`workers/C16-F07.md`](workers/C16-F07.md)。
-- 已交付 XMUX 六字段 typed 校验，遵循 Xray `Int32Range` 端点与 `To > 0` 互斥语义，保持确定性和输入不变。
-- C16-F08 的唯一依赖已解除，但它只是 ready 候选；不得据此预派 C16-F08/C16-F10 或整条 compiler 链。
-- C13-F06 与 C15-F03 分别是未完成 provider，不再使用“二者冲突”的旧说法。下一项必须 fresh 比较全部 ready leaf 和 ownership。
+- Active task：C16-F08 `RenderXMUX(config)`，Function [#959](https://github.com/wcyws/xui/issues/959)，分支 `pm06/c16-f08-render-xmux`；唯一正式 Worker 待启动验收。冻结合同见 [`workers/C16-F08.md`](workers/C16-F08.md)。
+- 直接 provider：已完成的 C16-F07 `ValidateXMUX`。直接 consumers：C17-F02 `CompileInbounds`、C17-F03 `CompileOutbounds`，之后供 C17-F01；本任务不接入 caller。
+- 合同只把现有 `advanced.XMUXConfig` 六字段无默认地映射为 pinned Xray JSON；失败返回零输出与项目既有 typed `DomainError`，不扩 schema、range parser、fallback 或 workaround。
+- Blocker：无。Active Worker 只有正式 Session startup 验收通过后才计入。
 
 Session、worktree、SHA、测试与分支回收只查 Worker、Git 与 GitHub。
