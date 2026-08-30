@@ -19,20 +19,17 @@
 - 近期主链已闭环：PM04 C09-F08 #845/#846/#847；C17 maps Review #849 与旧 Supervisor current #850；PM06
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、
-  C14-F06 #882–#884。
+  C14-F06 #882–#884、C14-F07 #889/#890。
   对应 Role 已归档，
   相关产品分支与 clean 临时 worktree 已回收。
-- C14-F04/F05/F06/F08 各自只解除 C17-F02/F03 的 RAW/XHTTP/WebSocket/Hysteria renderer 依赖。C11-F04
+- C14-F04/F05/F06/F07/F08 各自只解除 C17-F02/F03 的 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer 依赖。C11-F04
   仍等待 C13 outbound builders；C17-F02/F03 仍等待其他 C14/C15/C16 renderer，C17-F01 仍等待完整 NodeIR 与 compiler callees；C23-F09 继续等待
   C17-F01，N05-F01 继续等待 C23-F09 完整 build/apply/read 链。
-- PM06 C14-F06 已以五字段 typed `WebSocketSettingsJSON` 和 validator-first
-  `RenderWebSocketSettings(config)` 完整收口；product merge `13691ae87eeb84f3dc427b4ea462ee3410fe7b67`，
-  PM durable main `aa3b824ff2f08a2c685fb0cb1d295edbbc470d56`。替代 Reviewer
-  `01a05148-b021-7e01-b703-d9d614ff21db` 已完成剩余 leaf 核验并归档：当前没有现成 typed provider 足够的
-  ready Function。用户已选择 PM06 C14-F07 gRPC 八字段完整 surface：`serviceName`、`authority`、
-  `multiMode`、`idle_timeout`、`health_check_timeout`、`permit_without_stream`、`initial_windows_size`、
-  `user_agent`，以 pinned Xray-core `v26.7.28@5ca6f4b7` 为准。下一步创建唯一 PM06 完成 C14-F07
-  lifecycle；不预派其他 Function。
+- PM06 C14-F07 已以 pinned Xray-core 八字段 typed `GRPCSettingsJSON` 和 validator-first
+  `RenderGRPCSettings(config)` 完整收口；#889 CLOSED、#890 MERGED，product/durable main
+  `b8e94821e2fa39b20a2a1ca5351d48af3909e58d`。唯一 PM/Worker 已归档，branch/worktree 已回收。
+  下一步由继任 Supervisor 创建一次性 Reviewer，以 fresh catalog、调用边和代码选择唯一 ready Function；
+  不预派 C17-F02/F03/F01、C23-F09 或 N05-F01。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
