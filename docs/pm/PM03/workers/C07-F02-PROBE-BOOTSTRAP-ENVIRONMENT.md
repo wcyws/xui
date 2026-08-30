@@ -1,0 +1,79 @@
+# Worker — C07-F02 Probe Bootstrap Environment
+
+## Task
+
+- PM: PM03
+- Function: `C07-F02 ProbeBootstrapEnvironment`
+- Worker issue: [#983](https://github.com/wcyws/xui/issues/983)
+- PM tracking: [#269](https://github.com/wcyws/xui/issues/269)
+- Branch: `pm03/c07-f02-probe-bootstrap-environment`
+- Base: `origin/main@9c5e4ce47694f11b599992f2a206aa0889346aa7`
+
+## Goal and interface
+
+Connect the delivered C05-F04 SSH command runner to the one-click bootstrap chain through:
+
+```go
+ProbeBootstrapEnvironment(ctx context.Context, nodeID string) (install.EnvironmentReport, error)
+```
+
+Reuse the stable `internal/node/install/types.go` `EnvironmentReport`. Do not create a DTO or modify PM01 types.
+
+Provider chain: `C07-F02 -> C05-F04 Run -> C05-F02 GetConnection -> persisted Node/Auth/HostKey -> C05-F01 Dial`.
+The only direct consumer is C07-F09 `RunOneClickBootstrap`; downstream consumers are C02-F15 and C26-F06.
+
+## Frozen behavior
+
+Through C05-F04 `Run`, with `nil` stdin, execute exactly and in order:
+
+1. `cat /etc/os-release`
+2. `uname -r`
+3. `uname -m`
+4. `if [ -d /run/systemd/system ]; then printf '%s\n' run; elif command -v systemctl >/dev/null 2>&1; then printf '%s\n' path; else printf '%s\n' none; fi`
+5. `id -u`
+
+Populate:
+
+- `OS` and `OSVersion` from `ID` and `VERSION_ID`; keep PM01 `OSFamily` semantics, while support eligibility recognizes only exact `ID=debian`.
+- `Kernel` from `uname -r`.
+- Normalize `x86_64 -> amd64`, `aarch64 -> arm64`, ARM variants to `arm`, i386 variants to `386`, and everything else to `unknown`.
+- Systemd probe values `run`, `path`, and `none` map to the existing two-level availability report; unit dir is `/etc/systemd/system`.
+- `Paths = install.Layout{}.Paths()` without remote probing or creation.
+- `IsRoot` is true only for `id -u == 0`; `DetectedAt` is controller current UTC.
+
+Only Debian 12 and 13 succeed. Other OS/version returns a filled report plus `bootstrap.environment_unsupported`. Known `amd64`, `arm64`, `arm`, and `386` are not rejected here; `unknown` is rejected with the same unsupported code. Artifact support remains C07-F03.
+
+Run or parse failure returns `bootstrap.environment_probe_failed` with the cause preserved. Error context contains only `event`, `phase`, and `node_id`. Cancellation or deadline is returned unchanged and stops all later commands. Do not expose full command, stdout, stderr, os-release source, or credentials. No success log is required.
+
+Side effects are limited to a possible first connection/publish in the existing pool and one read-only SSH session per command. Do not write remote files, DB, or state.
+
+## Allowed paths
+
+- `internal/controller/bootstrap/environment.go`
+- `internal/controller/bootstrap/environment_test.go`
+- `docs/pm/PM03/workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md`
+
+## Forbidden and out of scope
+
+Do not modify `internal/controller/sshtransport/**`, `internal/node/install/**`, `internal/controller/httpapi/bootstrap/**`, `internal/controller/app/**`, `cmd/**`, contracts, catalog/core, migrations, `go.mod`, `go.sum`, other PM docs, or other C07 Functions. Do not implement C07-F01 or C07-F03 through F10. Do not add retry/backoff, health, keepalive, coalescing, output limits, fallback, or probes for disk, memory, ports, packages, security, hardware, or tuning. Do not install or bootstrap anything.
+
+C03-F06 duplicate edge remains for PM02/PM03 later. C13/C15 unresolved chains, C16 drift, #17, and #298 are unrelated.
+
+Conflict keys: `function:C07-F02`, `module:C07`, `path:internal/controller/bootstrap`, `contract:install.EnvironmentReport`, `provider:C05-F04`, `consumer:C07-F09`, `docs:PM03`.
+
+## Proof required
+
+- exact commands/order and `nil` stdin;
+- Debian 12/13; all four known architecture classes;
+- unsupported OS/version and unknown architecture with filled report;
+- malformed output; Run failure; cancellation/deadline stop; safe diagnostics;
+- at least one real `ConnectionManager.Run` plus in-process SSH integration through persisted providers/pool to the probe report, proving no remote write;
+- `go test -count=1 ./internal/controller/bootstrap ./internal/controller/sshtransport ./internal/node/install`;
+- changed Go files produce no output from `gofmt -l`;
+- `git diff --check`.
+
+## Documentation and lifecycle
+
+Keep this file accurate as the Worker handoff and evidence record. Delete obsolete statements rather than appending conflicting lifecycle text. Historical material is read only when PM explicitly identifies one exact source. Worker does not read, manage, or wait for Zcode; report candidates only to PM. Report any current-document conflict to PM03 without inventing product behavior.
+
+Explicitly permitted unfinished debt: none.
