@@ -208,6 +208,13 @@
   Worker、Function Issue/PR、branch、合同和下一步必须回到 `docs/pm/PM06/README.md`、本轮 Worker task 与
   fresh GitHub/Session 事实。
 
+## 2026-08-30 PM06 C14-F04 启动前 current 整理
+
+- [`2026-08-30_PM06_PRE_C14_F04.md`](2026-08-30_PM06_PRE_C14_F04.md)：PM06 从已闭环 C14-F08
+  进入 C14-F04 前的 renderer、lifecycle 与 baseline 证据；关键词 `PM06`、`C14-F04`、`C14-F08`、
+  `#873/#874/#878`、`RenderRawSettings`。仅用于追溯旧 Worker、SHA、验证与回收；C14-F04 Active Worker、
+  branch/PR、合同和下一步必须回到 `docs/pm/PM06/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
+
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 
 - [`2026-08-30_PM05_PRE_C12_F08.md`](2026-08-30_PM05_PRE_C12_F08.md)：PM05 从已完成 Neutral IR
