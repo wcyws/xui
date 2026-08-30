@@ -1,0 +1,59 @@
+# C12-F09 — BuildVLESSInboundIR
+
+任务：实现单 Function `C12-F09 BuildVLESSInboundIR(inbound, clients)`。
+
+目标：接收 PM05 的 resolved inbound 与 clients，先调用/复用 C12-F08
+`ValidateInboundCombination`，只接受 VLESS，并输出 PM05-owned typed `InboundIR`。不写最终 Xray JSON alias，
+不修改输入，不生成、替换或猜测凭据。
+
+输入/输出与调用接口：保持 caller-shaped、无 import cycle 的最小公开接口。resolved inbound 必须携带
+`ir.ResolvedInbound` 的稳定 ID/tag/listen/port/default outbound/policy 引用以及现有 typed
+`transport.Config` / `security.SecurityConfig`；clients 使用现有 PM05 `ir.GlobalClient` identity payload 与
+resolved client refs。输出在 `inbound` package 定义 typed `InboundIR`，确定性保留上述 inbound 字段，并把
+每个 client 映射为稳定 client ID、合法 VLESS UUID、email 与独立 flow；server decryption 与 client flow
+不得混为 security 字段。现有 fixture 已使用 client identity JSON `uuid`，现有 protocol config fixture 已使用
+`flow`；采用这些 PM05 当前 payload 名称，decryption 使用独立 `decryption` 字段，不接受最终 Xray JSON 的
+settings/client alias 作为第二套输入。
+
+调用关系：本函数必须先用 inbound 的 protocol/transport/security 复用 C12-F08 validator；validator 失败即
+停止。未来直接调用方为 C11-F04，但本任务只提供 caller-shaped external-package test，不实现或伪装 C11-F04。
+
+失败语义：组合错误、非 VLESS、缺失/非法 UUID、malformed/不符合上述 shape 的 payload 返回 zero
+`InboundIR` + typed PM05 error。错误 context 必须包含可用的稳定 `inbound_id`、对应 client 时的
+`client_id`、以及精确 `path`，但 message/context/wrapped cause 不得包含 UUID、原始 payload 或其他凭据。
+不得返回 partial output、fallback、retry 或 corrected input。空 clients 可按空列表成功；不得凭空创建 client。
+
+确定性：client 输出遵循传入 clients 的稳定顺序，不做无合同排序或去重；同一输入重复调用结果一致。email
+来自相同 stable client ID 的 resolved client ref；不得用 name 猜 email。输入及其 nested raw bytes/slices/pointers
+保持不变。
+
+允许产品路径：`internal/xraymodel/inbound/**`。仅当 caller/shared output 确有必要且能证明不产生 import cycle
+时，允许精确修改 `internal/xraymodel/ir/types.go` 及直接测试；优先把 C12-specific typed output 留在 inbound
+package。允许 Worker 文档路径：`docs/pm/PM05/workers/**`。不得修改 PM06、catalog、其他 PM current、
+Supervisor current、`go.mod`、C12-F10、C11-F04、C13、C17-F02、compiler、raw patch、identity maps、
+C23-F09 或 N05-F01。
+
+最小证明：双 client RAW+REALITY（稳定 ID/UUID/email，decryption/flow 分离）；另一合法组合；WS+REALITY
+在 C12-F08 停止；非 VLESS；missing/invalid UUID 与 malformed payload；deterministic；input unchanged；
+error no-leak；external-package caller-shaped compile/use 无 import cycle。按需运行 focused test/race/vet/build、
+gofmt 与 diff/path check。
+
+错误/行为边界：用现有 shared DomainError contract 声明 PM05 namespaced typed code；不修改 shared error kernel。
+UUID 只验证标准文本 UUID，不增加依赖或改 `go.mod`。不新增 registry、通用 schema、compiler orchestration、
+fallback、retry 或无需求防御。不得删除业务代码、fallback、兼容、备用或降级逻辑；确需删除必须停止并报告 PM。
+
+GitHub：PM tracking #22；Function Issue #863；唯一 branch
+`pm05/c12-f09-build-vless-inbound-ir`；唯一产品 PR 待创建。
+
+文档整理：本文件保存 Worker current、preflight、实现与验证证据；Worker 在 Ready handoff 前更新本文件。
+PM 负责 PM05 README、#22、archive/index、PR 合并与 lifecycle 收口。发现 current/code/source 冲突或会改变
+业务行为的歧义时停止，向 PM 写明路径、影响与选项，PM 再报 Supervisor，不自行发明。
+
+上下文：严格从 `docs/README.md` 唯一启动链进入 Worker route，只展开本文件、C12-F08/F09 精确
+catalog/source、现有 inbound/IR/transport/security API 与直接测试；旧历史只按本任务索引读取。使用创建流程
+分配的 cwd/worktree、当前 `capi` 用户自己的 HOME/CODEX_HOME/认证/token 与完全访问；不得进入共享
+`/work/xui`、其他 Role worktree。Zcode 未启用，禁止列举、读取、恢复或管理。
+
+## Worker preflight / handoff
+
+- 待 PM 在正式 Worker materialize 并完成只读 preflight 后填写；未授权前不得实现或创建 PR。

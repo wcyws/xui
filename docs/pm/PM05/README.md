@@ -87,43 +87,26 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`C12-F08 ValidateInboundCombination(inbound)` lifecycle 已完成；普通产品 PR #861 以 merge commit
-  `d3e16098916582b0d68bc98cb5c48c9963d6ca36` 合入 `main`，Function Issue #860 CLOSED，PM tracking #22
-  保持开放。启动 baseline 为
-  `70105b0c68289912c20014f907b6dcd7106a03df`；唯一 branch 为
-  `pm05/c12-f08-validate-inbound-combination`。
-- 当前任务：无；本 PM 不自行启动下一 Function。C12-F09/F10、C13、C11-F04、compiler、raw patch、identity
-  maps、C23-F09 与 N05-F01 均未启动。
-- Active Worker：无。唯一 Worker Session `01a05075-7c3c-7fb0-8fad-52af3bdc8986`（`gpt-5.6-luna` /
-  reasoning `max`）已归档；唯一 Worker task 为
-  [`workers/c12-f08-validate-inbound-combination-860.md`](workers/c12-f08-validate-inbound-combination-860.md)；
-  assigned worktree `/home/capi/.codex/worktrees/bfb3/xui`，用户 `capi`（uid/gid `1002/0`），HOME
-  `/home/capi`、CODEX_HOME `/home/capi/.codex`、GitHub token/auth 可用，danger-full-access、approval never、
-  sudo root capability 已验证。初始 detached materialization 已在同一 Worker 内附着到唯一 branch；合并后
-  clean worktree `/home/capi/.codex/worktrees/bfb3/xui` 与本地 branch 已回收，远端产品 branch 已删除。
-- 输入/输出：PM05-owned inbound aggregate 包含 `ir.ProtocolKind`、PM06 `transport.Config` 与
-  `security.SecurityConfig`；输出确定性、non-nil `ValidationReport`。不修改输入，不静默替换、降级或补选
-  用户配置，不返回 corrected config。
-- 冻结矩阵：VLESS 接受 RAW/XHTTP/WS/gRPC + None/TLS；REALITY 只接受 RAW/XHTTP/gRPC。Hysteria2 只接受
-  Hysteria transport + TLS。其他 protocol 或矩阵外组合返回稳定 code + 精确字段 path。
-- 依据：current/source 已明确 P0 protocol、transport/security 分层与 `hysteria2_tls`；精确 Reference
-  `XTLS/Xray-core@c1958dba04ba065cd82a05b65bfe877e2323f0cc` 的
-  `infra/conf/transport_internet.go` 明确 REALITY 仅支持 RAW/XHTTP/gRPC。不存在需自行发明的剩余业务歧义。
-- 允许路径：产品仅 `internal/xraymodel/inbound/**`；Worker 文档仅 `docs/pm/PM05/workers/**`。PM 维护本
-  README、#22、archive/index 与 PR lifecycle；不得修改 PM06、catalog、其他 PM current 或 Supervisor current。
-- 最小验证：VLESS 合法组合、Hysteria2 合法/非法组合、unsupported protocol、stable findings order、合法
-  输入 non-nil empty findings、输入不变；Worker Ready head `725eff8356a720e51016d5b1ebe0ea0d1caed3b6`
-  与 final PR head `f9284b20e184aeab82f4a6c652e2d59a62d96024` 已通过 PM 现场 focused test、race、vet、build、
-  gofmt 与 diff/path check。
-- 已交付能力：`internal/xraymodel/inbound.Config` 组合 PM05 `ir.ProtocolKind` 与 PM06 typed
-  `transport.Config`/`security.SecurityConfig`；`ValidateInboundCombination` 只读校验冻结矩阵并返回现有
-  `ir.ValidationReport`。稳定 code 为 `inbound.protocol_unsupported`、`inbound.transport_unsupported`、
-  `inbound.security_unsupported`、`inbound.transport_security_incompatible`，path 为 `protocol`、
-  `transport.kind`、`security.kind`；合法结果包含 non-nil empty findings。
-- 已完成能力与旧 lifecycle：Neutral IR C11-F01/F02/F03/F05 仍是有效 provider；详细旧状态已迁至
-  [`2026-08-30_PM05_PRE_C12_F08.md`](../../archive/2026-08-30_PM05_PRE_C12_F08.md)，不作为恢复旧 Worker 或
-  启动相邻 Function 的入口。
-- 依赖/解除边界：PM06 C15-F01 已通过 #857/#858/#859 提供 typed SecurityConfig。C12-F08 完成仅解除
-  C12-F09/F10 的共同 validator blocker；不直接解除 C17-F02、完整 NodeIR、C17-F01、C23-F09 或 N05-F01。
-- 下一步：仅向 Supervisor 返回短证据包。C12-F08 只解除 C12-F09/F10 的共同 validator blocker；是否启动
-  后续 Function 由 Supervisor fresh 重评，本 PM 不自行推进。
+- 状态：`C12-F09 BuildVLESSInboundIR(inbound, clients)` 已由 Supervisor 选定并创建唯一普通 Function
+  Issue #863；PM tracking #22 OPEN。fresh baseline 为
+  `origin/main@de6dfd7f0eed95b7654ed845f6a7f3a8e637b242`；启动前无 C12-F09 PR 或 branch。
+- 当前任务：仅 C12-F09。先复用 C12-F08 `ValidateInboundCombination`，仅接受 VLESS；不启动 C12-F10、
+  C11-F04、C13、C17-F02、C23-F09、N05-F01 或其他 Function。
+- Active Worker：无；唯一 Worker task 为
+  [`workers/c12-f09-build-vless-inbound-ir-863.md`](workers/c12-f09-build-vless-inbound-ir-863.md)。PM 将在唯一
+  branch `pm05/c12-f09-build-vless-inbound-ir` 固化启动文档后创建正式 Worker `gpt-5.6-luna` / reasoning `max`。
+- 冻结输入/输出：输入为 resolved inbound 与 clients；输出 PM05-owned typed `InboundIR`。保留稳定
+  inbound ID/tag/listen/port/default outbound/policy 引用及 typed transport/security；clients 确定性映射
+  stable client ID、VLESS UUID 与 email；decryption 与 flow 独立表达。不生成、替换或猜测凭据，不写最终
+  Xray JSON alias，不修改输入。
+- 冻结失败语义：组合错误、非 VLESS、缺失/非法 UUID 或 payload 错误返回 zero output + typed error；错误
+  包含稳定 inbound/client ID 和 field path，但不得包含 UUID、payload 或其他凭据。无 partial、fallback 或 retry。
+- 允许路径：产品 `internal/xraymodel/inbound/**`；共享输出类型只有确有必要时才可精确修改
+  `internal/xraymodel/ir/types.go` 及直接测试；Worker 文档仅 `docs/pm/PM05/workers/**`。PM 维护本 README、
+  #22、archive/index 与 PR lifecycle。
+- 最小验证：双 client RAW+REALITY、另一合法组合、WS+REALITY 在 C12-F08 停止、非 VLESS、UUID 错误、
+  deterministic、input unchanged、error no-leak，以及 caller-shaped 外部使用无 import cycle。
+- 已交付依赖：C11-F01/F02/F03/F05 与 C12-F08 仍是有效 provider；C12-F08 旧 lifecycle 已迁至
+  [`2026-08-30_PM05_PRE_C12_F09.md`](../../archive/2026-08-30_PM05_PRE_C12_F09.md)。
+- 下一步：创建唯一 Function Issue，固化 Worker task/branch 后创建并验收唯一 Worker；完成后由 PM fixed-head
+  验收、合并唯一产品 PR并完整收口，不自行启动下一 Function。

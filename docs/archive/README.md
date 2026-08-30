@@ -191,6 +191,14 @@
   `#22/#25/#30`、`BuildNodeIR`。仅用于追溯既有 IR 能力和旧 lifecycle；C12-F08 Active Worker、#860、
   branch/PR、baseline、合同和下一步必须回到 `docs/pm/PM05/README.md`、本轮 Worker task 与 fresh 事实。
 
+## 2026-08-30 PM05 C12-F09 启动前 current 整理
+
+- [`2026-08-30_PM05_PRE_C12_F09.md`](2026-08-30_PM05_PRE_C12_F09.md)：PM05 从已闭环
+  C12-F08 进入 C12-F09 前的 provider、lifecycle 与 baseline 证据；关键词 `PM05`、`C12-F09`、
+  `C12-F08`、`#860/#861/#862`、`ValidateInboundCombination`、`BuildVLESSInboundIR`。仅用于追溯旧 Worker、
+  SHA、验证与资源回收；C12-F09 Active Worker、Function Issue/PR、branch、合同和下一步必须回到
+  `docs/pm/PM05/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
