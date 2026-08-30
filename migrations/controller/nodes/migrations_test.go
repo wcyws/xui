@@ -35,7 +35,7 @@ func TestDefinitionsCreateNodesMigration(t *testing.T) {
 		t.Fatalf("Migrate() error = %v", err)
 	}
 	if len(report.Applied) != 3 || report.Applied[1].Version != 2002 || report.Applied[1].Name != "create_nodes" || report.Applied[2].Version != 2005 || report.Applied[2].Name != "create_node_ssh_host_keys" {
-		t.Fatalf("migration report = %#v, want credentials then nodes", report)
+		t.Fatalf("migration report = %#v, want credentials, nodes, then host keys", report)
 	}
 
 	var tableSQL string
