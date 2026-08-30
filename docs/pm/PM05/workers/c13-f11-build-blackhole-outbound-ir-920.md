@@ -6,7 +6,7 @@
 - baseline：Supervisor #919 merge `c97876e94a62d95a9f0428665c42b965716b5e56`，包含 C13-F05 product #916
   `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` 与 durable #917
   `3fa2e3a3b885a584237e0711b8e5266449b51035`。
-- 唯一 branch：`pm05/c13-f11-build-blackhole-outbound-ir`；唯一产品 PR 由 PM 创建后在此补记。
+- 唯一 branch：`pm05/c13-f11-build-blackhole-outbound-ir`；唯一产品 PR #921。
 
 ## 唯一启动链与 fresh 验收
 

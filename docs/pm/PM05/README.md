@@ -88,13 +88,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 ## 当前状态
 
 - 状态：C13-F11 `BuildBlackholeOutboundIR(outbound)` lifecycle 已启动。Function Issue #920 OPEN；唯一产品
-  branch `pm05/c13-f11-build-blackhole-outbound-ir`，产品 PR 待创建；PM tracking #22 保持 OPEN。baseline 为
+  branch `pm05/c13-f11-build-blackhole-outbound-ir`，唯一产品 PR #921 OPEN；PM tracking #22 保持 OPEN。baseline 为
   Supervisor #919 merge `c97876e94a62d95a9f0428665c42b965716b5e56`，已包含 C13-F05 product #916
   `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` 与 durable #917
   `3fa2e3a3b885a584237e0711b8e5266449b51035`。
 - 当前任务：仅 C13-F11。创建 PM05-owned Blackhole typed arm 与 builder，保留 neutral outbound identity，
   并真实调用已完成 C13-F12；direct caller C11-F04 只交接，不实现、不启动。
-- Active Worker：尚未创建；PM 完成唯一 PR 与 Worker task 持久化后创建一个正式
+- Active Worker：尚未创建；PM 已完成唯一 PR 与 Worker task 持久化，下一步创建一个正式
   `gpt-5.6-luna` / reasoning `max` Worker，并做 fresh 启动验收。
 - 合同边界：pinned Xray-core v26.7.28 的 Blackhole response 只支持 `none` 与 `http`；非法 response 和
   protocol mismatch 返回零值输出与稳定 typed error。不得改变既有 Freedom 行为或复制最终 Xray renderer。
@@ -114,5 +114,5 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   [`2026-08-30_PM05_PRE_C13_F11.md`](../../archive/2026-08-30_PM05_PRE_C13_F11.md) 并同步 archive 索引。
 - 不处理：C13-F06–F10、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
   后续链，不自行裁决 C13-F06 relay 标识或 C15-F03 冲突。
-- 下一步：创建唯一产品 PR 与正式 Worker，完成启动验收后由 Worker 实现；PM 负责指导、返修、fixed-head
+- 下一步：创建正式 Worker，完成启动验收后由 Worker 实现；PM 负责指导、返修、fixed-head
   验收、合并和 lifecycle 收口。
