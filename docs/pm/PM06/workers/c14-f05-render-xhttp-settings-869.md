@@ -33,5 +33,18 @@
 
 ## 当前状态
 
-- 状态：等待正式 Worker 启动验收；未授权实现。
-- 正式 Worker Session、assigned worktree/cwd、权限、baseline、branch/head、token：待 PM 启动验收后回填。
+- 状态：preflight 已完成；等待 PM 明确授权后实现。本轮未实现、未改写测试、未创建 PR，未运行测试。
+- 正式 Worker Session：`01a050b5-1da9-7ce0-9f62-810286cc17e8`；当前任务列表状态 `active`。
+- assigned worktree/cwd：`/home/capi/.codex/worktrees/4722/xui`；当前 Linux 用户：`capi`；`HOME=/home/capi`；
+  `CODEX_HOME=/home/capi/.codex`。
+- 访问能力：`access=full`、`filesystem=unrestricted`、`sandbox=danger-full-access`、`approval=never`；
+  `sudo -n -u root id -u` fresh 结果为 `0`，root capability 可用。
+- GitHub auth：`gh auth status` fresh 显示账户 `wcyws` active、HTTPS、scopes `gist/read:org/repo`；
+  `gh auth token` 与 `gh api user` 均成功（token 值未写入文档，API 用户为 `wcyws`）。
+- fresh fetch 后 baseline：`origin/main@cf8ee6e8003213303cb88bf6c91833c5ebf419b5`。
+- 初始为 detached HEAD，HEAD=`106d26f4957f3f6bd9d1112f5523d52e0be343ea`；本地与远端唯一目标分支
+  `pm06/c14-f05-render-xhttp-settings` 均指向该 prep head，已附着到现有本地分支，未创建第二分支。
+- 当前 branch/head：`pm06/c14-f05-render-xhttp-settings@106d26f4957f3f6bd9d1112f5523d52e0be343ea`；
+  final worktree status：clean。
+- 相关性 intake：按 `docs/README.md` 唯一启动链读取当前要求/对话与历史索引、Worker route/common delivery 规则、
+  PM06 current、C14-F05/C14-F03 合同及 `internal/xraymodel/transport/**` 目标代码；无需额外 Reference，未读取或管理 Zcode。
