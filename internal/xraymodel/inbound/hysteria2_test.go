@@ -27,7 +27,7 @@ func TestBuildHysteria2InboundIRMapsTypedFieldsAndClients(t *testing.T) {
 		{ClientID: "client-two", Email: "two@example.test"},
 	}
 	clients := []ir.GlobalClient{
-		{ID: "client-two", Name: "name-must-not-be-used", Identity: json.RawMessage(`{"hy2_auth":"  auth-two  "}`)},
+		{ID: "client-two", Name: "name-must-not-be-used", Identity: json.RawMessage(`{"hy2_auth":"auth-two"}`)},
 		{ID: "client-one", Identity: json.RawMessage(`{"hy2_auth":"auth-one"}`)},
 	}
 
@@ -131,6 +131,7 @@ func TestBuildHysteria2InboundIRRejectsInvalidAuthIdentities(t *testing.T) {
 		{name: "unknown field", identity: json.RawMessage(`{"auth":"final-alias-secret"}`), forbid: "final-alias-secret"},
 		{name: "extra field", identity: json.RawMessage(`{"hy2_auth":"auth-secret","email":"email-secret"}`), forbid: "email-secret"},
 		{name: "empty auth", identity: json.RawMessage(`{"hy2_auth":""}`)},
+		{name: "padded auth", identity: json.RawMessage(`{"hy2_auth":" auth-secret "}`), forbid: "auth-secret"},
 		{name: "whitespace auth", identity: json.RawMessage(`{"hy2_auth":"  \t  "}`)},
 		{name: "non-string auth", identity: json.RawMessage(`{"hy2_auth":123}`)},
 		{name: "malformed json", identity: json.RawMessage(`{"hy2_auth":"auth-secret"`), forbid: "auth-secret"},
@@ -150,6 +151,19 @@ func TestBuildHysteria2InboundIRRejectsInvalidAuthIdentities(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestBuildHysteria2InboundIRRejectsEmptyClientID(t *testing.T) {
+	inbound := newHysteria2Inbound(
+		transport.Config{Kind: transport.KindHysteria},
+		security.SecurityConfig{Kind: security.KindTLS},
+		json.RawMessage(`{"version":2}`),
+	)
+
+	got, err := BuildHysteria2InboundIR(inbound, []ir.GlobalClient{{
+		Identity: json.RawMessage(`{"hy2_auth":"empty-id-secret"}`),
+	}})
+	assertHysteria2BuildError(t, got, err, "clients[0].id", "empty-id-secret")
 }
 
 func TestBuildHysteria2InboundIRIsDeterministicAndDoesNotMutateInput(t *testing.T) {

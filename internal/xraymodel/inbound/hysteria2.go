@@ -132,8 +132,7 @@ func parseHysteria2Identity(raw json.RawMessage) (string, bool) {
 	if json.Unmarshal(value, &auth) != nil {
 		return "", false
 	}
-	auth = strings.TrimSpace(auth)
-	if auth == "" {
+	if auth == "" || strings.TrimSpace(auth) != auth {
 		return "", false
 	}
 	return auth, true
