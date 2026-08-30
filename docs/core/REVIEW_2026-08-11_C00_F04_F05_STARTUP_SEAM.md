@@ -1,5 +1,7 @@
 # C00-F04/C00-F05 Controller startup seam review
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 - Reviewer Session：`019fefea-040e-7463-9455-6b55d97c3d4a`
 - GitHub：[Issue #169](https://github.com/wcyws/xui/issues/169) / [PR #170](https://github.com/wcyws/xui/pull/170)
 - Branch：`codex/reviewer-c00-f04-f05-startup-seam`

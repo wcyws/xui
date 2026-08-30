@@ -1,5 +1,7 @@
 # Wave 2 Stage Reviewer 裁决：N03-F01
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## 唯一下一切片
 
 - Function / PM / implementation owner：`N03-F01 OpenStateDB(path)` / PM01 / 单 Function Worker。

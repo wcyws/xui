@@ -10,6 +10,8 @@
 - 用最短路径完成当前明确问题，优先可运行的主业务链，不为低概率场景增加复杂兜底。
 - 不自行扩大需求或决定关键业务行为。信息不足时先查代码、业务流程、架构和上下文；验证后仍会改变
   产品行为或授权范围的选择才交还用户。
+- 产品合同缺口先按 [`REFERENCES.md`](../core/REFERENCES.md) 查已登记 Reference；样本不足再横向抽查同类
+  高关注项目。先收敛实现事实，调查后仍属于产品选择的事项才询问用户。
 - 修改前理解调用关系和影响范围；保持现有架构与风格，主流程与支线分离。
 - 禁止无需求抽象、配置、扩展机制、无限重试、多层异常捕获、理论性输入校验和防御性堆叠。
 - 测试只证明当前功能；不做覆盖率工程、形式 Gate、安全攻防、合规或审计专项。最低安全边界是凭据不
@@ -20,8 +22,9 @@
 
 ## 文档规则
 
-- 所有正式 Role 从 [`../README.md`](../README.md) 进入，只读入口、当前要求、自己的 route 和权属 current。
-  原始对话与 archive 都不是启动必读；只有摘要不足、核对原话、恢复残留或解决冲突时才按索引精确读取。
+- 所有正式 Role 从 [`../README.md`](../README.md) 进入，只读唯一启动链列出的公共必读、自己的 route 和
+  权属 current。原始对话与 archive 都不是启动必读；只有摘要不足、核对原话、恢复残留或解决冲突时才
+  按索引精确读取。
 - 同一事实只在一个 owning canonical 展开，其他文件只给短摘要和链接。禁止在 requirements、reminder、
   status、route、skill 或 PM README 之间大段复制。
 - current 必须自然、准确、足以恢复当前职责、阻塞和下一步；已收口流水账不得继续堆在 current。
@@ -43,8 +46,9 @@
   终验、返修或合并普通产品代码。完整职责只认 Supervisor route 和 `DELIVERY.md`。
 - PM 管理并验收自己的唯一 Active Worker；Reviewer 只处理真实的跨 PM、架构、ownership、Reference 或
   阶段收敛问题。Subagent 只能辅助父 Session，不能冒充正式 Role 或改变 ownership。
-- 当前 Supervisor 可以创建新的正式 Supervisor。交接前先把 current 文档整理正确；新 Supervisor fresh
-  接管并确认后通知前任，由前任归档自己。启动提示只是路由，不能替代仓库 current。
+- 当前 Supervisor 可以创建新的正式 Supervisor。交接前先把 current 和 fresh 事实整理正确；继任者创建
+  成功后，前任立即停止新增调度和继续执行、保持可见。继任者 fresh 接管后直接归档前任。启动提示只是
+  路由，不能替代仓库 current。
 - 接管确认、阶段汇报和单个 PM/Function 收口都不是默认停点。只有用户明确暂停、必须由用户裁决、阻断
   全部安全推进且 Role 无法恢复的真实故障、同用户额度等待或正式换届才允许全局暂停；局部 blocker 只冻结冲突链。
 - 同一 Role/任务链默认留在创建者当前 Linux 用户及其环境；不同 Role 不要求共用账号。每个用户保留自己

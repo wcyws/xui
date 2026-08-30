@@ -1,5 +1,7 @@
 # C09-F08 Node Client provider contract Review
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 - 日期：2026-08-29
 - Reviewer Session：`01a04d50-7b6c-7282-8edc-135b4187e63b`
 - Fresh baseline：`origin/main@4665242bc73f065f928189a7d0e41e99ebf14ce0`

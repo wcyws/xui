@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核：C01-F58 CredentialRepo.Get（2026-08-09）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer 输出摘要
 
 - 检查范围：`main@25e40547e0625fd7366967da74ed96823376bee5` 的 canonical Reviewer 文档、最近 C01-F57/C00-F03 Stage Reviews、PM00/PM02/PM03 边界、active catalog、原始合同与真实代码；同时比较 C04-F04、Controller entrypoint、C01-F06、SSH、PM08 Slot/Apply 和 PM05/PM06 seam。

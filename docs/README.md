@@ -11,9 +11,11 @@
 3. current 要求记录 Zcode 已启用时，Supervisor、PM 读
    [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md) 全文并执行；Reviewer 仅在任务涉及 Zcode ownership、
    队列或下一 Function 排重时读；普通 Worker 不读取或管理 Zcode，候选只报 PM；
-4. 进入下表对应的 Role route；
-5. 读完该 route 的通用约定，再读取其指定的 Role 专属 current 文档；
-6. 重新查询当前 Session/Role、Git、GitHub 和实际代码事实，再开始判断或执行。
+4. 所有正式 Role 完整读取 [`core/DELIVERY.md`](core/DELIVERY.md) 与
+   [`core/GITHUB.md`](core/GITHUB.md)；
+5. 进入下表对应的 Role route；
+6. 读完该 route 的通用约定，再读取其指定的 Role 专属 current 文档；
+7. 重新查询当前 Session/Role、Git、GitHub 和实际代码事实，再开始判断或执行。
 
 Zcode 启用状态只认 current `USER_REQUIREMENTS.md`。PM README、Worker 文件、历史报告或 prompt 中的旧
 “未启用/当轮启用”只记录当时 lifecycle，不能覆盖本启动链。
@@ -77,6 +79,8 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 - `archive/`：已经落实但仍需追溯当时裁决或证据的历史；完全作废且无追溯价值的内容直接删除。需要历史
   时才通过 [`archive/README.md`](archive/README.md) 精确查找，任何 Role 都不得在默认 intake 中读取。
 - 根目录 `reference_projects/`：外部参考源码；不是 XUI 产品代码，也不提交到 XUI Git。
+
+项目 Markdown 文档统一放在 `docs/`（仓库平台要求的根目录文件除外）；根目录不新建第二套项目文档入口。
 
 ## 当前状态
 

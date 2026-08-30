@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核：N08-F01 InspectBundle（2026-08-09）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## 结论
 
 从精确基线 `39f9101bfcf6b87aecd48e8b92ab396261eeb2aa` 唯一启动 **PM08 `N08-F01 InspectBundle(path)`**。PM08 创建一个 Worker，只实现既有 N08-F01；不得并行启动第二个 PM/Worker，也不得顺带实现 N08-F03、N02-F09、Slot 或 Xray runtime。

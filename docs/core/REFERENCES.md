@@ -19,12 +19,9 @@ current catalog、fresh 代码或 Git/GitHub 事实。
 
 ## 源码位置
 
-```text
-reference_projects/<owner>__<repository>/
-```
-
-外部源码不提交到 XUI Git。共享 checkout 的实际版本记录在
-[`../catalog/reference_manifest.yaml`](../catalog/reference_manifest.yaml)。
+外部源码不提交到 XUI Git。共享 checkout 的实际路径和版本只认
+[`../catalog/reference_manifest.yaml`](../catalog/reference_manifest.yaml)；`reference_projects/<owner>__<repository>/`
+只是新 checkout 的默认命名，不用于推断既有目录。
 
 ## 谁负责什么
 
@@ -76,7 +73,12 @@ reference_projects/<owner>__<repository>/
 
 ## 什么时候拉源码
 
-以下情况通常值得拉取：
+产品合同存在缺口时先查本文件已登记的 Reference：有 `pinned_commit` 就使用该版本；没有时由当前研究者
+fresh 选择 exact commit，并把 commit 写入任务证据后再研究。只有需要把该版本升为跨 PM 共享默认 pin
+时，才交 Reviewer 更新 Manifest。样本不足时再横向抽查同类高关注项目。
+先收敛可验证的实现事实，再把仍然属于产品选择的问题交给用户；调查未完成前不要把普通实现细节退回用户。
+
+以下情况必须按上述顺序调查：
 
 - 官方文档没有给出字段默认值或组合限制；
 - 面板行为需要核对真实对象关系或页面流程；

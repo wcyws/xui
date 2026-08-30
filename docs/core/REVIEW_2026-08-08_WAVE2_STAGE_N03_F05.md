@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核：N03-F05（2026-08-08）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## 结论
 
 从 `main` `95db5298f1b5d26a83bf3920f9408f284d5ef8d2` 唯一启动 PM01 `N03-F05 SetMeta(key, value)`，2 points。只实现一个 Function，不合并 `N03-F03`、`N00-F01` 修复、任何 N03 Slot Repository 或相邻 N08 Function。

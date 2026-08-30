@@ -34,8 +34,13 @@ body:
     id: excluded
     attributes:
       label: Out of scope
+      description: State the excluded scope; write none only when the task has no additional exclusions.
+    validations:
+      required: true
   - type: textarea
     id: authorized_debt
     attributes:
       label: Explicitly authorized incomplete debt
-      description: Only debt explicitly allowed by the user or frozen contract; otherwise write none.
+      description: State the explicitly allowed debt and its exit condition; otherwise write none.
+    validations:
+      required: true

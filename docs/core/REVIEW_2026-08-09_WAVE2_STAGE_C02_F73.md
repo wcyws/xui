@@ -1,5 +1,7 @@
 # Wave 2 API/ownership conflict review: C02-F73 HandleGetCredential (2026-08-09)
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer output
 
 - 检查范围：`main@38e3b55ca00d3279e4c386a70f5aba94dad4d977` 的真实 root/Linux 干净 worktree、Reviewer route 与 delivery skill、PRODUCT/ARCHITECTURE/DELIVERY/REFERENCES/STATUS、PM00/PM02 README、active ownership/call catalogs、原始 C02-F73 contract/call graph/API catalog，以及实际 Go 1.25、PM00 `DecodeJSON`/`WriteAPIResultContext` 和 PM02 C04-F08 代码。

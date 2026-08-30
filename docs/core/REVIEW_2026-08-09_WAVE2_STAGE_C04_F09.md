@@ -1,5 +1,7 @@
 # Wave 2 catalog/provider conflict review: C04-F09 ListCredentials (2026-08-09)
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer output
 
 - 检查范围：`main@ecf0b4fa98b294a94325c0faaf1ce4202038ee2c` 的真实 root/Linux 干净 worktree、canonical Reviewer route 与 delivery skill、用户/产品/架构/交付/状态文档、PM02 README、C01-F60/C04-F05/C04-F09/C02-F71 active 与 immutable source contracts、API catalog/product spec，以及真实 `SSHCredential`、`CredentialView`、`Repository.List`、`MaskCredential` 和既有 single-read composition。

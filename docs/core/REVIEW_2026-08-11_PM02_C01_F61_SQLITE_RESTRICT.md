@@ -1,5 +1,7 @@
 # PM02 C01-F61 real SQLite `RESTRICT` classifier review (2026-08-11)
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer output
 
 - 检查范围：clean `origin/main@5f3554ab4c6193e3ec7a30ab6820f34b66b31697`、production `OpenControllerDB` / `RunControllerMigrations`、credentials/nodes 2001/2002 migrations、既有 `CredentialRepo.Delete` 与 focused tests、modernc.org/sqlite v1.54.0 `Error` API及其生成的 SQLite constants/source、issue [#145](https://github.com/wcyws/xui/issues/145) / tracking [#38](https://github.com/wcyws/xui/issues/38)。未读取 Worker diff、测试输出或提交。

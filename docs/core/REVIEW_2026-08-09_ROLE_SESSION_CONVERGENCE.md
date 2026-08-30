@@ -1,5 +1,7 @@
 # Role Session 与交付规则系统收敛复核（2026-08-09）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 检查范围：`main@af56fae29223647d5e6fa7824134bd7d45c888fe` 的正式 Session、模型/创建者/并发、角色树、文档路由、用户信息保全、PM/Worker handoff 与 Supervisor merge/recovery、功能优先/最小测试/最低安全和 root 完全访问标准；只读核对 PR #98，不审批或修改该 PR。
 
 结论：系统规则已收敛。正式 Role 必须是 Codex 独立可见、可恢复的新任务，Subagent 不得冒充；Supervisor/Reviewer/PM 固定 `gpt-5.6-sol medium`，Worker 固定 `gpt-5.6-luna max`，创建者和总并发 3 的规则一致；Reviewer 与 PM 是 Supervisor 下不同分支；PM 负责 review、返修和 Ready handoff，Supervisor 负责独立 gate、merge 与 recovery；用户要求、摘要、最小功能测试、最低安全边界和 root/独立 Codex 环境标准一致。

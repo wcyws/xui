@@ -49,6 +49,9 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 13. Xray 更新、系统升级、Kernel、命令执行、备份、DD/Reinstall 与状态恢复。
 14. UI 可查看最终 JSON、Diff、Task 阶段和日志。
 
+DD/Reinstall 是破坏性操作，只能由用户对明确 Node 显式触发，不得自动或定时执行；执行链必须保持
+备份 → 重装后重连/bootstrap → 状态恢复。
+
 ## 流量计数清零语义
 
 - XUI 已持久化的历史累计流量不得因 Xray 原始 counter 意外清零而丢失。同一 Xray boot 内发现原始读数
@@ -136,8 +139,12 @@ health adapter 仍检查 `xray.service`。
 
 ## 未决事项
 
-- 当前没有与 runnable Controller startup 相关的未决产品事项；其他领域出现会改变产品行为的选择时，
-  由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
+- 当前没有与 runnable Controller startup 相关的未决产品事项。
+- C13-F06 的 VLESS outbound relay 标识语义仍未裁决；不得从 catalog、历史 Worker 或现有类型猜字段、默认值
+  或取舍，也不得直接启动 C13-F06/C11-F04。owning PM 必须把真实产品选择交 Supervisor 向用户确认。
+- C15-F03 的 `allowInsecure` 与 removed-feature 行为仍未裁决；不得自行决定保留、忽略、拒绝或兼容，也
+  不得直接启动 C15-F03。它与 C13-F06 是两个独立未决事项，不是已证实的同一调用链冲突。
+- 其他领域出现会改变产品行为的选择时，由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
 
 ## SSH 节点身份自动持久化
 

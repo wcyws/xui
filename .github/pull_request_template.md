@@ -13,7 +13,7 @@
 
 ## Known limitations and explicitly authorized incomplete debt
 
-Only include debt explicitly allowed by the user or frozen contract; otherwise write `none`.
+Only include debt explicitly allowed by the user or frozen contract, together with its exit condition; otherwise write `none`.
 
 
 ## Out of scope
