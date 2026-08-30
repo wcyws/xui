@@ -41,9 +41,10 @@
    `TrafficCollectReport` 只含 raw_stats、ignored_stats、counters_updated、committed_node_usage_delta、
    boot_changed，不把 canonical 文档或 fake/schema-only 交付当作 blocker 已解除。
 4. PM04 C09-F08 `ListNodeClients` 已真实消费 C01-F18 与 C01-F12，提供 stable client/stat identity typed view。
-   下一步在派发 PM06 compiler-applied maps 前，必须先由 fresh Reviewer 明确唯一 C17 provider 与 active call
-   edge；结论后才可派发 PM06。PM10 C23-F09 必须等待该 compiler provider，N05-F01 继续等待 C23-F09
-   完整 policy build/apply/read 链。Zcode 保持未启用。
+   C17 provider Review 已通过 docs-only PR #849 冻结：唯一 maps provider 是 C17-F01
+   `CompileNode -> CompiledNode.AppliedIdentities`，active edge 是 `C23-F09 -> C17-F01`。fresh code 尚无 compiler
+   package，且 C17-F01/完整 NodeIR 依赖未就绪；下一条只派发 PM06 C17-F08 `RenderCanonicalJSON`。C17-F08
+   合入不解除 maps blocker；PM10 C23-F09 与 N05-F01 继续 blocked。Zcode 保持未启用。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
@@ -71,7 +72,7 @@
 
 ## Fresh 统计线索
 
-- active catalog：543 Functions / 1602 points / 651 call edges。
+- active catalog：543 Functions / 1602 points / 652 call edges。
 - 保守完成进度：79/543 Functions（14.55%）、214/1602 points（13.36%）。合同纠正、文档与 bounded
   slice 不重复计数。
 - tracking #715、PM09 #805 与 PM04 #830 保持 OPEN；本轮 Codex 产品/closeout PR 已合并并回收分支。

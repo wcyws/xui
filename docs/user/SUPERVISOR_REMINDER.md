@@ -21,9 +21,10 @@
   `2e6730959b9d7dd3cf2590089879d61ea869127e`，产品 merge
   `93f228e7e22747185967d8e025a9b8467ab454ec`，current main
   `621074bd9c5e66b68634f45712399d36d1fe626a`。PM/Worker 已归档，产品 branch 与 clean Worker worktree 已回收。
-- C09-F08 只解除 PM04 client identity provider。下一步必须先收敛 PM06 compiler-applied maps 的唯一 C17
-  provider 与 active call edge；这是跨 PM/架构依赖判断，应创建 fresh Reviewer，结论后才派发 PM06。
-  PM10 C23-F09 与 N05-F01 继续 blocked，不得直接跳转。
+- C17 compiler identity map Review 已通过 docs-only PR #849 冻结：唯一 provider 是 C17-F01
+  `CompileNode -> CompiledNode.AppliedIdentities`，active edge 为 `C23-F09 -> C17-F01`。fresh code 尚无 compiler
+  package，且 C17-F01/完整 NodeIR 依赖未就绪；下一条最小 Function 是 PM06 C17-F08
+  `RenderCanonicalJSON`。PM10 C23-F09 与 N05-F01 继续 blocked，不得直接跳转。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
