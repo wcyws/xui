@@ -11,7 +11,9 @@
   `/home/capi/.codex/worktrees/f2e1/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
   源 Supervisor `01a051c2-7408-7012-8bc3-5bd59c954754` 已在本 Session fresh 接管确认后归档。
-- 本 Supervisor 已完成 fresh 接管；当前进入一次性 Reviewer 选择唯一 ready leaf 的主链。
+- 本 Supervisor 已完成 fresh 接管。一次性 Reviewer Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 已创建，
+  但当前 capi 额度为零；Session 保持可见且不归档，等待用户重置后继续同一只读评估。该等待不计项目
+  blocker，也不创建替代 Reviewer；恢复后仍由它选择唯一 ready leaf。
 - 最近 PM durable baseline 是 `cd9b5eaddb503d54e1633ea250e34414b484d885`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
   worktree 已回收。

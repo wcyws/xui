@@ -68,8 +68,9 @@
   所需系统操作能力，不要求有效 UID 或用户名为 `root`，也不得把用户所说的“root 账号/Root 账号权限”
   解释成切换 Linux `root` 用户。具体模型、并发和活动状态以 current Role 路由及 fresh 状态为准。
 - “项目 Role 不绑定 Linux 用户名”只表示不同 Role/参与者不统一锁到某个账号；同一 Role/任务链的恢复、
-  替换和 handoff 默认保持创建者当前 Linux 用户与项目环境。只有用户明确指定时才可跨用户迁移；token、
-  credits 或 usage limit 不可用时必须报告 blocker，不得自行切换到另一 Linux 用户作为 fallback。
+  替换和 handoff 默认保持创建者当前 Linux 用户与项目环境。只有用户明确指定时才可跨用户迁移。token、
+  credits 或 usage limit 不可用时不记为项目 blocker：保留原 Session，不归档、不创建替代 Role、不切换到
+  另一 Linux 用户或 token，等待用户重置；每次继续或重试先 fresh 检查额度，恢复后续跑同一任务链。
 
 ## 产品与交付裁决
 

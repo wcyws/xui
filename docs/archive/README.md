@@ -155,8 +155,9 @@
 - [`2026-08-30_USER_DIALOGUE_SUPERVISOR_TAKEOVER_CONTINUITY.md`](2026-08-30_USER_DIALOGUE_SUPERVISOR_TAKEOVER_CONTINUITY.md)：
   关键词 `你是supervisor`、`Root账号权限`、`继续接替`、`不该停`、`不要我每次提醒`、`准备交接`；保存本轮关于接替
   旧 Supervisor、root 是当前用户权限能力、Supervisor 不越级、接管/阶段汇报/单 Function 收口不停顿，以及
-  发生上下文或理解漂移时主动冻结新调度、等待活动 PM 返回、持久化并换届的六条逐字原文。current 规则
-  仍以 `USER_REQUIREMENTS.md`、Supervisor route、`DELIVERY.md` 与 fresh Role/Git/GitHub 事实为准。
+  发生上下文或理解漂移时主动冻结新调度、等待活动 PM 返回、持久化并换届，以及 token/额度失败不归档、
+  不记项目 blocker、等待用户重置后继续同一 Session 的逐字原文。current 规则仍以
+  `USER_REQUIREMENTS.md`、Supervisor route、`DELIVERY.md` 与 fresh Role/Git/GitHub 事实为准。
 
 ## 2026-08-30 C14-F07 gRPC surface 裁决
 
