@@ -95,9 +95,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/socks.go` 与
   `proxy/socks/config.proto`；validator-first，保持 neutral identity、确定性与输入不变，错误返回 zero output
   typed error；不扩展 client-side UDP/runtime 行为。
-- Active Worker：待创建。唯一 task
-  [`workers/c13-f09-build-socks-outbound-ir-942.md`](workers/c13-f09-build-socks-outbound-ir-942.md)；创建后由 PM
-  记录 exact Session、`gpt-5.6-luna` / reasoning `max`、权限、assigned cwd/worktree 与 branch baseline。
+- Active Worker：唯一正式 Worker Session `01a0529d-4bc0-77f3-9615-ab50241a9107` 已 materialize 且 fresh
+  状态为 `active`；固定 `gpt-5.6-luna` / reasoning `max`，完全访问，当前 Linux 用户 capi，assigned
+  cwd/worktree `/home/capi/.codex/worktrees/e77e/xui`，branch baseline
+  `ec8f5cc26aa755d457b8742c8897202bf8ad215c`。唯一 task
+  [`workers/c13-f09-build-socks-outbound-ir-942.md`](workers/c13-f09-build-socks-outbound-ir-942.md)。PM Session
+  `01a05299-9588-7292-b67a-414a42e88d18` 是其唯一控制者。
 - 调用边：direct callee 为 C13-F12 `ValidateOutboundCombination`；future direct caller 为 C11-F04，本轮不启动。
 - 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅本 task。PM 维护本 README、#22、
   archive/index 与 GitHub lifecycle。
