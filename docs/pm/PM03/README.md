@@ -33,13 +33,18 @@
 - `C05-F04 Run(ctx, nodeID, command, stdin)` 已交付，成为 C05-F02 authenticated pool 的第一个
   production-capable consumer；实现证据见 [`workers/C05-F04-RUN.md`](workers/C05-F04-RUN.md) 与
   [#981](https://github.com/wcyws/xui/pull/981)。
+- `C05-F05 RunStream(ctx, nodeID, command, sink)` 已交付：它复用同一 authenticated pool、每次新建独立
+  session，通过 typed `stdout|stderr` callback 串行实时送达两流并返回完整分离 `CommandResult`；sink
+  failure、取消、non-zero exit 与 provider 错误均保持安全 cause/lifecycle 边界。实现证据见
+  [`workers/C05-F05-RUN-STREAM.md`](workers/C05-F05-RUN-STREAM.md) 与
+  [#987](https://github.com/wcyws/xui/pull/987)。C07-F04/F05/F06/F07 等 catalog consumer 尚未接入。
 - `C07-F02 ProbeBootstrapEnvironment(ctx, nodeID)` 已交付，成为 `Run` 的第一个真实上层 production
   caller；它按固定顺序执行五个只读命令，复用 PM01 稳定 `EnvironmentReport`，只接受 Debian 12/13 与
   known arch，并保持安全错误与取消语义。实现证据见
   [`workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md`](workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md) 与
   [#984](https://github.com/wcyws/xui/pull/984)。`C07-F09` 尚未实现，因此一键 Bootstrap 编排仍未闭环。
-- 下一 leaf 建议 fresh 冻结 `C05-F05 RunStream`，它直接解锁 C07-F04/F05/F06/F07 的任务日志主链；
-  keepalive、retry/backoff、health probe、dead-connection eviction 与 concurrent-miss coalescing 仍未冻结。
+- 下一 Function 仍须 fresh 比较真实 consumer/provider 与当前依赖；keepalive、retry/backoff、health probe、
+  dead-connection eviction、concurrent-miss coalescing 与 output limits 仍未冻结。
 
 ## 完成责任
 
