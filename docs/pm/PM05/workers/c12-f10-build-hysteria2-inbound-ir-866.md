@@ -84,3 +84,13 @@ Zcode 对象。
 - `go vet ./internal/xraymodel/inbound`、`go build ./internal/xraymodel/inbound`：通过。
 - `test -z "$(gofmt -l internal/xraymodel/inbound)"`、`git diff --check`：通过。
 - 未修改 `internal/xraymodel/ir/types.go`、`go.mod`、shared error kernel、PM README、archive/index 或其他 Function。
+
+## Ready handoff
+
+- 产品 PR：[#867](https://github.com/wcyws/xui/pull/867)，base `main`，head
+  `pm05/c12-f10-build-hysteria2-inbound-ir`；正文已关联 `Closes #866`、`Refs #22`，当前 OPEN，未合并、未关闭
+  Issue。
+- 实现 commit：`da580830afa3353e69424a23738a728c24c12e70`；Ready task-evidence commit 将在本段落提交后成为最新
+  branch head，并继续推送到同一 PR branch。
+- 当前无已知功能遗留项；实现未修改 shared `ir/types.go`、shared error kernel、`go.mod`、compiler、最终 JSON
+  alias、identity maps 或其他 Function。
