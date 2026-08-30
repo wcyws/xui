@@ -112,5 +112,13 @@ lowercase/default 写回、debug 环境变量副作用及旧 Hysteria 字段兼�
   如需修改则停止并上报 Supervisor。
 - 不启动 C16-F06、C13-F12/F05-F11、C11-F04、C15-F03、C17-F02/F03/F01、C23-F09、N05-F01，
   不预派后续链；C15-F03 的 allowInsecure/removed-feature 冲突保持未裁决。
-- Reference 已 fresh 核对 pinned commit；Worker task 固定为 [`workers/C16-F05.md`](workers/C16-F05.md)；
-  正式 Worker 与产品 PR 将按唯一生命周期顺序创建。当前没有技术债或 blocker。
+- Worker implementation `b8d643fa6017afb89cd2b88f3b3d97e84239cff1`；首次 Ready head
+  `08ed8c357aad0d69ec01bf9f4232bf6e87d7c23b`；PM 要求补齐 mask settings 数据 seam 后的 accepted head
+  `feb797ae3bd878ba290c207976996ed1f7a86145`。唯一产品 PR #907 已 Ready。
+- PM 已核对完整 diff/allowlist：typed `FinalMaskConfig` 携带 nominal TCP/UDP mask、可选 pinned-compatible
+  settings 与完整 QUIC 参数；validator 使用 pinned mask/congestion/profile/bandwidth/range 规则，稳定输出
+  `ir.ValidationReport`，不修改输入，也不按 transport kind 额外禁止 mask。调用链为 typed config → C16-F05
+  provider → 后续 C16-F06 consumer；caller 保持未启动。
+- PM fixed-head 验证：`go test -count=1 ./internal/xraymodel/advanced/...`、
+  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 diff-check 全部通过。
+  当前没有技术债或 blocker，等待 integrating PM 合并与 lifecycle 收口。
