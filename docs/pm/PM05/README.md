@@ -126,5 +126,5 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 不处理：C13-F06–F10、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
   后续链，不自行裁决 C13-F06 relay 标识或 C15-F03 冲突。
 - merged-main `f88bcb5350213ada92b87147ff850e88e3568122` 已再次通过 outbound/full xraymodel tests、xraymodel vet、
-  gofmt 与 diff check。PM docs-only closeout 由本 lifecycle 的 closeout PR 持久化；技术债/blocker none。
+  gofmt 与 diff check。PM docs-only closeout 由 PR #922 持久化；技术债/blocker none。
 - 下一步：向 Supervisor 返回短证据包；不自行归档 PM，不启动下一 Function。

@@ -178,3 +178,4 @@ typed error/context。不要把 Reference 的 absent response 当作本产品输
   worktree、本地 branch 与远端 product branch 已 clean 回收。
 - C13-F11 只交付 Blackhole typed arm/builder 并解除 C11-F04 的该项 direct-callee blocker；未启动
   C13-F06–F10、C11-F04 或其他 Function，未裁决 C13-F06 relay 标识或 C15-F03 冲突。技术债/blocker none。
+- PM docs-only lifecycle closeout 由 PR #922 持久化，不属于第二个产品实现分支/PR。
