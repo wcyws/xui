@@ -46,9 +46,11 @@
 3. C23-F09 继续等待 C17-F01 提供 raw-patch 后与 final JSON 一致的 `CompiledNode.AppliedIdentities`；
    N05-F01 继续等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的完整真实 build/apply/read 链。不得直接启动
    C17-F01、C23-F09 或 N05-F01。
-4. PM06 C14-F04 `RenderRawSettings(config)` 已完整收口，仅解除 C17-F02/F03 的 RAW renderer edge。下一步由
-   一次性 Reviewer fresh 检查 remaining dependency graph 并选择一个最小 ready Function；不得直接启动
-   C17-F02/F03/F01、C23-F09 或 N05-F01，也不预派后续链。
+4. PM06 C14-F04 `RenderRawSettings(config)` 已完整收口，仅解除 C17-F02/F03 的 RAW renderer edge。一次性
+   Reviewer `01a050f9-f2ea-72c0-94c2-07de394ce514` 已 fresh 选择 PM06 C14-F06
+   `RenderWebSocketSettings(config)` 并归档：复用现有 C14-F01 `KindWS`/`WSSettings` 与 C14-F03 validator，
+   typed 输出保留 `host/path/headers/acceptProxyProtocol/heartbeatPeriod`，只解除 C17-F02/F03 的 WebSocket
+   renderer edge。下一步创建唯一 PM06；不得直接启动 C17-F02/F03/F01、C23-F09 或 N05-F01，也不预派后续链。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 

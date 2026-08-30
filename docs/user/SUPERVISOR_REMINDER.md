@@ -26,8 +26,12 @@
   C17-F01，N05-F01 继续等待 C23-F09 完整 build/apply/read 链。
 - PM06 C14-F04 已以 typed `RawSettingsJSON{}` 和 validator-first `RenderRawSettings(config)` 完整收口；
   product merge `22a19ebf305da68aa1c509c34624af24b3515d40`，PM durable main
-  `8a9fedc53df3feba1ddd5adbe72789fff2b00f42`。下一步创建一次性 Reviewer，从 remaining dependency graph
-  选择一个最小 ready Function；不得直接启动 C17-F02/F03/F01、C23-F09、N05-F01，也不预派整条链。
+  `8a9fedc53df3feba1ddd5adbe72789fff2b00f42`。一次性 Reviewer
+  `01a050f9-f2ea-72c0-94c2-07de394ce514` 已 fresh 选择 PM06 C14-F06
+  `RenderWebSocketSettings(config)` 并归档：现有 C14-F01 typed WS arm 与 C14-F03 validator 足够；冻结
+  `host/path/headers/acceptProxyProtocol/heartbeatPeriod` 五字段 typed JSON、validator-first、zero typed
+  `DomainError`，只解除 C17-F02/F03 的 WebSocket renderer edge。下一步创建唯一 PM06；不得直接启动
+  C17-F02/F03/F01、C23-F09、N05-F01，也不预派整条链。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
