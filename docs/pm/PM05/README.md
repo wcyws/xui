@@ -93,9 +93,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `pm05/c12-f08-validate-inbound-combination`。
 - 当前唯一任务：只实现 protocol/transport/security compatibility validator；不启动 C12-F09/F10、C13、
   C11-F04、compiler、raw patch、identity maps、C23-F09 或 N05-F01。
-- Active Worker：待创建。唯一 Worker task 为
+- Active Worker：正式 Session `01a05075-7c3c-7fb0-8fad-52af3bdc8986`，`gpt-5.6-luna` / reasoning
+  `max`，状态 active；唯一 Worker task 为
   [`workers/c12-f08-validate-inbound-combination-860.md`](workers/c12-f08-validate-inbound-combination-860.md)；
-  创建后必须记录 exact Session、模型/reasoning、权限、cwd/worktree、baseline、branch 与 token 状态。
+  assigned worktree `/home/capi/.codex/worktrees/bfb3/xui`，用户 `capi`（uid/gid `1002/0`），HOME
+  `/home/capi`、CODEX_HOME `/home/capi/.codex`、GitHub token/auth 可用，danger-full-access、approval never、
+  sudo root capability 已验证。初始 detached materialization 已在同一 Worker 内附着到唯一 branch；clean
+  HEAD `4c9bc2f3f88e5eb1e1f129e2b883408b808e40ed`，upstream ahead/behind `0/0`。
 - 输入/输出：PM05-owned inbound aggregate 包含 `ir.ProtocolKind`、PM06 `transport.Config` 与
   `security.SecurityConfig`；输出确定性、non-nil `ValidationReport`。不修改输入，不静默替换、降级或补选
   用户配置，不返回 corrected config。
@@ -113,4 +117,4 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   启动相邻 Function 的入口。
 - 依赖/解除边界：PM06 C15-F01 已通过 #857/#858/#859 提供 typed SecurityConfig。C12-F08 完成仅解除
   C12-F09/F10 的共同 validator blocker；不直接解除 C17-F02、完整 NodeIR、C17-F01、C23-F09 或 N05-F01。
-- 下一步：创建并验收唯一正式 Worker；验收通过后授权其在同一 branch 完成实现、最小验证与产品 PR。
+- 下一步：同步本次 preflight 记录后授权该唯一 Worker 在同一 branch 完成实现、最小验证与产品 PR。

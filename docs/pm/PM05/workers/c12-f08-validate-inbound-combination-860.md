@@ -51,7 +51,14 @@ cwd/worktree、当前 `capi` 用户自己的 HOME/CODEX_HOME/认证/token 与完
 
 ## Worker preflight / handoff
 
-- Session：待创建。
-- 模型/reasoning：`gpt-5.6-luna` / `max`。
-- 权限、cwd/worktree、baseline、branch、token：待 PM 启动验收后回写。
+- Session：`01a05075-7c3c-7fb0-8fad-52af3bdc8986`（正式独立 Worker）。
+- 模型/reasoning：`gpt-5.6-luna` / `max`；状态 active。
+- 用户/环境：`capi`，uid/gid `1002/0`，HOME `/home/capi`，CODEX_HOME `/home/capi/.codex`；
+  danger-full-access、approval never、sudo root capability 与 GitHub auth/token 可用性已验证。
+- cwd/worktree：`/home/capi/.codex/worktrees/bfb3/xui`。不得进入共享 `/work/xui` 或其他 Role worktree。
+- baseline/origin main：`70105b0c68289912c20014f907b6dcd7106a03df`；preflight head
+  `4c9bc2f3f88e5eb1e1f129e2b883408b808e40ed`；branch
+  `pm05/c12-f08-validate-inbound-combination`，tracking `origin/...`，clean，ahead/behind `0/0`。
+- GitHub：#22/#860 OPEN；#857 CLOSED；#858/#859 MERGED。初始 detached materialization 已由同一 Worker
+  附着到唯一 branch，未创建第二 Worker。
 - 实现/验证/PR：待 Worker 回写。
