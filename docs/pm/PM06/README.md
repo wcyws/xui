@@ -72,9 +72,10 @@
 
 ## 当前 Security 顺序
 
-当前唯一任务是 `C15-F04 RenderRealitySettings(config, side)`，Function Issue
-[#897](https://github.com/wcyws/xui/issues/897) OPEN。唯一依赖 C15-F02 已完成；renderer 固定消费其
-`ValidateSecurity`，并服务未来 C17-F02/F03 caller。本任务不启动这些 caller 或相邻 Function。
+最新完成任务是 `C15-F04 RenderRealitySettings(config, side)`，Function Issue
+[#897](https://github.com/wcyws/xui/issues/897) CLOSED。renderer 固定消费已完成的 C15-F02
+`ValidateSecurity`，并为未来 C17-F02/F03 caller 提供 typed REALITY settings；这些 caller 与相邻 Function
+均未启动。
 
 pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
 `infra/conf/transport_security.go` 已冻结最小 typed surface：inbound/server 为 `target`、`serverNames`、
@@ -94,9 +95,9 @@ C15-F02 完整 closeout 已迁入
 
 ## 当前状态
 
-- 状态：C15-F04 Worker Ready；唯一 Function Issue [#897](https://github.com/wcyws/xui/issues/897) OPEN；唯一
-  普通产品 PR [#898](https://github.com/wcyws/xui/pull/898) OPEN/CLEAN；唯一 branch
-  `pm06/c15-f04-render-reality-settings`。
+- 状态：C15-F04 lifecycle 已完成；唯一 Function Issue [#897](https://github.com/wcyws/xui/issues/897) CLOSED；
+  唯一普通产品 PR [#898](https://github.com/wcyws/xui/pull/898) MERGED；product merge/main
+  `aced414419a4f3eeaf9d1d32894e0972456e087d`。
 - PM Session：`01a0518b-643f-7120-97ef-82406f041050`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/fb3e/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
   unrestricted、approval never 与 sudo/root capability 已 fresh 验证。
@@ -105,15 +106,19 @@ C15-F02 完整 closeout 已迁入
   `9d57b31dfcf5aa88f7c501b3f310f826f1c48657` 与 Supervisor closeout #896；tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。
 - fresh duplicate search：创建前无 C15-F04/RenderRealitySettings 普通 Function Issue、PR 或实现 branch。
-- Active Worker：唯一正式 Worker Session `01a05191-eebc-72a3-b9da-bede9fd1f06f`，固定
+- Worker：唯一正式 Worker Session `01a05191-eebc-72a3-b9da-bede9fd1f06f`，固定
   `gpt-5.6-luna` / reasoning `max`，assigned worktree `/home/capi/.codex/worktrees/1e65/xui`；创建流程先以
-  correct seed detached materialize，现已在同 Session/同 worktree 安全切换唯一既有 branch 并完成启动验收。
+  correct seed detached materialize，后在同 Session/同 worktree 安全切换唯一既有 branch 并完成启动验收。
   用户 `capi` 自有 HOME/CODEX_HOME/GitHub 认证，filesystem unrestricted、approval never 与 sudo/root
   capability 已 fresh 验证。实现 commit `29a6b9c35b8c701c5047865ab8b804a574b9a14d`；最小性返修
-  `b3ed16c`；Worker Ready head `c4da3c1e2a65ca8539099a2a9a2be73134baafb1`。
-- 边界：只允许产品路径 `internal/xraymodel/security/**` 与 Worker 文档
-  `docs/pm/PM06/workers/C15-F04.md`；不启动 C15-F03/F05-F08、C16/C17、C23-F09 或 N05-F01。
+  `b3ed16c`；Worker Ready head `c4da3c1e2a65ca8539099a2a9a2be73134baafb1`；PM accepted/final PR head
+  `d3fb267f9c08b35158378c419d78fc6e091f64f4`。Session 已归档；remote/local branch 与 clean worktree 已回收。
+- 实际修改仅 `internal/xraymodel/security/**`、Worker task、PM06 README/archive/index；未启动或修改
+  C15-F03/F05-F08、C16/C17、C23-F09 或 N05-F01。
 - PM fixed-head 验收：完整 diff/allowlist、typed fields、validator-first、side filtering、zero output、stable
   non-secret error context、determinism/input unchanged/output isolation 与 external caller-shaped test 已核对；
-  PM 在 Worker Ready head 独立复跑 security focused/race、全 `internal/xraymodel` test/vet/build、gofmt，全部
-  通过。启动 archive 尾部空行由 PM 修正后再进入 final PR head。
+  PM 在 final PR head 与 merged main 独立复跑 security focused/race、全 `internal/xraymodel`
+  test/vet/build、gofmt 与 diff-check，全部通过。
+- 回收与债务：远端实现 branch 已由 merge lifecycle 删除；未删除业务、fallback、兼容、备用或降级逻辑；
+  无技术债或 blocker。C15-F04 只解除 C17-F02/F03 的 REALITY renderer edge，不使这些 caller、C17-F01、
+  C23-F09 或 N05-F01 ready；未预派下一 Function。
