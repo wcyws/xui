@@ -332,8 +332,9 @@
 
 - [`2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md`](2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md)：
   关键词 `Codex两小时/Zcode十五分钟`、`一个Supervisor`、`发现后提Issue并跳过`、`异步返回`、
-  `不冲突/不block Codex`、`自然化/自动化/异步化`；核对 Zcode 投递性价比、唯一 Supervisor、PM 自然
-  投递、Codex 主线优先和异步回收的用户原始表达时读取。
+  `不冲突/不block Codex`、`自然化/自动化/异步化`、`PM必读协议`、`全局文档审核`、`精简不漂移`；核对
+  Zcode 投递性价比、唯一 Supervisor、PM 自然投递、Codex 主线优先、异步回收和文档单一权威链的用户
+  原始表达时读取。
 
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 

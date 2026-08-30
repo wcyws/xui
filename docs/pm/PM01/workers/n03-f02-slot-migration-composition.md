@@ -23,7 +23,7 @@ Worker 必须从系统实际分配 cwd/worktree 中的 `docs/README.md` 开始�
 `docs/user/USER_REQUIREMENTS.md`、`docs/user/USER_DIALOGUE.md` 索引、`docs/archive/README.md` 索引、
 `docs/routes/PM_INDEX.md`，再只读本任务文件及精确相关 code/catalog；按 route 读取
 `docs/core/DELIVERY.md` 与 `docs/core/GITHUB.md`。不得递归读历史、不得 `cd`、不得切到共享 `/work/xui`，
-不得读取/恢复/联系任何旧 Worker；Zcode 未启用。
+不得读取/恢复/联系任何旧 Worker；Worker 不读取、管理或等待 Zcode，候选只报 PM。
 
 正式 Worker 固定使用 `gpt-5.6-luna / max`、完全访问、当前 root saved project 系统分配的独立 worktree，
 并只使用当前 Linux root 用户自己的 `HOME=/root`、Codex HOME、公共配置、认证与 token，不得跨用户 fallback。

@@ -39,7 +39,8 @@
 - **Zcode 协作裁决**：Zcode 已由用户启用并持续到明确关闭；唯一 Supervisor 保持 Codex 主线，PM 在正常
   工作中低成本投递非下一步依赖的隔离任务，返回后异步回收，冲突时 Zcode 让路。性价比、一个
   Supervisor、提 Issue 后跳过并继续 Codex、自然化/自动化/异步化的 2026-08-30 原始表达见 archive
-  对应专题；历史队列和计数仍不构成 live 事实。
+  对应专题；同日进一步要求全局覆盖全部 Zcode/PM/Worker/mirror 文档、PM 必读协议并多角度复核，指令
+  清楚精简且不漂移。历史队列和计数仍不构成 live 事实。
 - **历史 Function 与交付证据**：按 Function ID、日期、Issue/PR、commit 或模块关键词读取 Reviewer、PM、
   Worker 和状态快照；读取后仍须以 fresh 代码/Git/GitHub/Role 事实为准。
 

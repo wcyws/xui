@@ -30,7 +30,7 @@ GitHub PM issue / Worker issue：PM tracking #41；Worker Issue #753；唯一产
 
 文档整理：本文件保存任务 current 与 fixed-head 证据；Worker 在实现关键节点去重、修正过时 current，并在 Ready handoff 写明实际路径、commit/PR、验证、下游 seam 和遗留。仅发现与本任务直接相关且应归档内容时，精确建议 PM08 更新 archive/index，不默认读取历史。
 
-上下文规则：严格遵守 `docs/README.md` 唯一启动链；按 Worker route 读取本文件、目标代码、Issue #753/PR、active N04-F10/N05-F01 catalog/call edges，并 fresh 核验 assigned cwd/worktree、Session/Role、Git/GitHub 和依赖。需要展开的历史对象仅 #711/#712 与既有 `docs/pm/PM08/workers/n04-f10-get-xray-boot-id.md`，只作原 formatter 线索；source/archive/旧状态不得覆盖 fresh 事实。Zcode 未经用户当轮明确启用不得读取、恢复或管理。
+上下文规则：严格遵守 `docs/README.md` 唯一启动链；按 Worker route 读取本文件、目标代码、Issue #753/PR、active N04-F10/N05-F01 catalog/call edges，并 fresh 核验 assigned cwd/worktree、Session/Role、Git/GitHub 和依赖。需要展开的历史对象仅 #711/#712 与既有 `docs/pm/PM08/workers/n04-f10-get-xray-boot-id.md`，只作原 formatter 线索；source/archive/旧状态不得覆盖 fresh 事实。Worker 不读取、恢复、管理或等待 Zcode，候选只报 PM。
 
 环境与权限：正式 Worker 必须使用 Codex 创建流程实际分配的独立 cwd/worktree；不得 `cd` 或切换共享 `/work/xui` 到产品分支。共享 `/work/xui` 仅允许 fresh 只读核验 main，除非它恰是 assigned cwd。项目 Role 不绑定 Linux 用户名；保留当前 Linux 用户自己的 HOME、Codex HOME、配置、认证和 token，具备完全访问与 root 级权限能力，不混用其他用户环境，不记录 secret。
 

@@ -18,7 +18,7 @@
 
 不在本任务：N08-F04、C23-F01/C23-F09、C19-F01、N02-F09、identity/report seam、N05-F01、scheduler/Agent runtime、quota/enforcement、Controller/UI，以及任何商业计费、余额、订单、价格、套餐或支付语义。三值只表示节点流量用量计算/计量模式。
 
-启动链：从系统实际分配 cwd 的 `docs/README.md` 唯一链开始，完整读取 USER_REQUIREMENTS、USER_DIALOGUE 索引、archive 索引、Worker route、本文件、PM10 README、live #715/#768、DELIVERY/GITHUB、active N03-F23/N03-F24/N05-F01/N08-F04 catalog/call edges 与实际 state/migration/code。archive/source 只作线索，不恢复动态结论；Zcode 未启用。只使用实际分配 cwd/worktree，不切换或修改共享 `/work/xui`。
+启动链：从系统实际分配 cwd 的 `docs/README.md` 唯一链开始，完整读取 USER_REQUIREMENTS、USER_DIALOGUE 索引、archive 索引、Worker route、本文件、PM10 README、live #715/#768、DELIVERY/GITHUB、active N03-F23/N03-F24/N05-F01/N08-F04 catalog/call edges 与实际 state/migration/code。archive/source 只作线索，不恢复动态结论；Worker 不读取、管理或等待 Zcode，候选只报 PM。只使用实际分配 cwd/worktree，不切换或修改共享 `/work/xui`。
 
 ## Compatibility report
 

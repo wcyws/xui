@@ -3,7 +3,8 @@
 启动只执行 [`docs/README.md` 的“唯一启动链”](../README.md#唯一启动链)；本路由不重复启动顺序、
 Session 矩阵或通用交付规则。
 
-Supervisor 是长期、轻量、唯一直接面向用户的角色。
+Supervisor 是长期、轻量、在 Codex 正式 Role 链内唯一直接面向用户的角色。独立 Zcode 执行端的单次
+bootstrap 不属于正式 Role。
 
 Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)，GitHub 生命周期见
 [`docs/core/GITHUB.md`](../core/GITHUB.md)。

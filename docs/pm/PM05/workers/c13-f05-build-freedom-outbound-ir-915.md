@@ -13,8 +13,8 @@
 ## 启动与环境
 
 严格从 `docs/README.md` 唯一启动链开始：完整读取 current 用户要求、对话索引、archive 索引，再按 Worker
-route 读取本任务文件，并只展开本文件点名的历史。不得递归读取全部 `docs/`。Zcode 未启用，禁止列举、
-读取、恢复或管理任何 Zcode 对象。
+route 读取本任务文件，并只展开本文件点名的历史。不得递归读取全部 `docs/`。Worker 不列举、读取、
+恢复、管理或等待 Zcode，候选只报 PM。
 
 fresh 核验自身正式 Session、Worker Role、`gpt-5.6-luna` / reasoning `max`、当前 Linux 用户 `capi`、
 `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、完全访问/approval、cwd 与创建流程分配的独立 worktree、

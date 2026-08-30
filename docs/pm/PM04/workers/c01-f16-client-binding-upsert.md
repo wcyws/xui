@@ -52,7 +52,7 @@ C01-F18、C09-F08、C23-F09、N05-F01、C09 service/HTTP、compiler maps、Traff
 
 严格从本 Session 创建流程实际分配的 cwd/worktree 开始，按 `docs/README.md` 唯一启动链读取 Worker route、本文件、
 DELIVERY/GITHUB；不得 cd 到共享 `/work/xui` 或其他 Role worktree。使用当前 root 用户自己的 HOME/Codex HOME/
-GitHub token，完全访问；Zcode 未启用，不读取、恢复或管理任何历史/open Zcode 对象。
+GitHub token，完全访问；Worker 不读取、恢复、管理或等待 Zcode，候选只报 PM。
 
 启动第一步只 fresh 核验并向 PM 返回 Session ID、模型/reasoning、user/HOME/cwd/worktree、权限、baseline、GitHub
 token 可用性；PM 把验收结果写入 README/tracking 后再下发实现继续指令。阶段性整理本任务 current 与证据；只在

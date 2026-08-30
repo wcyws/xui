@@ -16,7 +16,7 @@
 
 不在本任务：N03-F10、N05-F01、policy reader、user→client/report contract、PM08 provider、scheduler/Agent runtime、quota/enforcement、Controller/UI、shared migration wiring。
 
-启动链：从系统实际分配 cwd 的 `docs/README.md` 唯一链开始，读取 USER_REQUIREMENTS、USER_DIALOGUE index、archive index、Worker route，再读本文件、PM10 README、live #715/#759、DELIVERY/GITHUB、active N03-F12/N05-F04/N05-F01 catalog/call edges 与真实代码。archive/source 只作线索，不恢复动态结论；Zcode 未经用户当轮明确启用不得读取或管理。只使用系统实际分配 cwd/worktree，不得切换或修改共享 `/work/xui`。
+启动链：从系统实际分配 cwd 的 `docs/README.md` 唯一链开始，读取 USER_REQUIREMENTS、USER_DIALOGUE index、archive index、Worker route，再读本文件、PM10 README、live #715/#759、DELIVERY/GITHUB、active N03-F12/N05-F04/N05-F01 catalog/call edges 与真实代码。archive/source 只作线索，不恢复动态结论；Worker 不读取、管理或等待 Zcode，候选只报 PM。只使用系统实际分配 cwd/worktree，不得切换或修改共享 `/work/xui`。
 
 ## Worker handoff
 

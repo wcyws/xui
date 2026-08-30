@@ -27,7 +27,7 @@ Worker 只从创建流程实际分配的 cwd/worktree 中读取 `docs/README.md`
 `docs/routes/PM_INDEX.md`，再只进入本任务文件；按本文件精确读取 `docs/core/DELIVERY.md`、
 `docs/core/GITHUB.md`、相关 catalog 行与允许代码。不得 `cd`、切换其他 Role worktree/branch 或写共享
 `/work/xui`；共享仅可 fresh 只读核验。不得跨 Linux 用户 fallback；保持 root saved project/host、当前 root
-用户自己的 HOME、Codex HOME、配置、认证和 token。Zcode 未启用，不得读取、恢复、管理或评审历史 Zcode。
+用户自己的 HOME、Codex HOME、配置、认证和 token。Worker 不读取、管理、评审或等待 Zcode，候选只报 PM。
 
 正式 Worker 必须是独立可见可恢复的 Codex Session，固定 `gpt-5.6-luna / max`、完全访问、创建流程分配的
 独立 worktree。启动后先向 PM 回报 exact Session ID、真实 cwd/worktree、用户/HOME、filesystem/sandbox、

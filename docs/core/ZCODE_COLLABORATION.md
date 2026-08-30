@@ -31,8 +31,9 @@ Zcode 已完成自身检查并停止修改该 fixed head；Zcode 不需要知道
   验收；仅从历史文档看到旧 Zcode 不构成启用事实。
 - 承担 Zcode 接口管理时，PM 在正常领域工作中自然发现并直接发布低成本任务，发布后返回最短标记并
   继续主线；Supervisor 只在自然调度点异步核对价值、主线依赖、冲突和高层生命周期，不构成发布门禁。
-  Zcode 对 owning/integrating PM 是能承担大量 token 工作的特殊“大 Worker”：PM 负责 frozen Issue、
-  branch/PR、返回验收、预算内返修/终止接管与权属文档；Supervisor 不亲自找活、准备任务、承担
+  Zcode 对 owning/integrating PM 是外部委派项：责任边界类似“大 Worker”，但不是正式 Codex
+  Worker/Session，也不占 Active Worker 槽。PM 负责 frozen Issue、branch/PR、返回验收、预算内返修/
+  终止接管与权属文档；Supervisor 不亲自找活、准备任务、承担
   fixed-head 终验、技术返修、实现或合并，也不进入 Zcode Builder/Checker 细节。
 - Supervisor 始终持续推进 Codex 主线。Zcode 未启动、失败、停在外部验收接口或永不返回，都不能成为
   Codex 的等待条件。
@@ -54,8 +55,8 @@ Zcode 返回 codex-review ──────────────────
 ```
 
 `zcode-ready` 是唯一新任务投放接口；`zcode-claimed` 和 `zcode-review` 只用于恢复已领取任务。Zcode
-执行端运行时自行消费公开队列；未运行时任务停放，Codex 不
-等待。两个工具互相不能创建或唤醒对方，因此“自动”是指不逐任务授权、搬运或催收，而不是虚构跨工具
+执行端运行时自行消费公开队列；未运行时任务停放，Codex 不等待。两个工具互相不能创建或唤醒对方，
+因此“自动”是指不逐任务授权、搬运或催收，而不是虚构跨工具
 唤醒能力。
 
 ## 自然语言优先
@@ -83,13 +84,15 @@ Zcode 返回 codex-review ──────────────────
 
 - 在正常领域分析、实现或验收中自然发现简单、真实、低风险、可机械验收的任务；只有现有 canonical
   合同足以快速冻结、任务不是下一步 Codex 的必需依赖且与 active Codex/Zcode 路径隔离时，才创建 frozen
-  Issue 并标记 `zcode-ready`。这是 PM 领域内的正常委派，无需逐项等待 Supervisor 批准；发布后向
-  Supervisor 返回最短标记，不再为该任务重复创建 Codex Worker，立即继续原主线；
-- 把 Zcode 当特殊的大 Worker管理：负责 frozen Issue、branch/worktree/PR、返回证据、fixed-head 最小
+  Issue 并标记 `zcode-ready`。这是 PM 领域内的正常委派，无需逐项等待 Supervisor 批准；发布后只向
+  Supervisor 返回 `issue/function/conflict keys` 一行标记，不再为该任务重复创建 Codex Worker，立即继续
+  原主线；
+- 把 Zcode 当外部委派项管理：负责 frozen Issue、branch/worktree/PR、返回证据、fixed-head 最小
   独立验收、预算内返修、终止接管和权属文档整理；
 - Zcode 返回不要求原 PM Session 常驻。Supervisor 仅在现有 PM 额度和路径隔离时恢复或创建同领域
-  integrating PM；没有额度就停在 `codex-review`，不得腾挪主线槽位。若与最新 main 冲突、合同漂移或
-  回收成本不再划算，主线优先，Zcode 结果停放、关闭或留待以后接管，不要求 Codex 让路；
+  integrating PM；已有 PM 只在当前主线任务的自然边界接收，不向运行中的 PM/Worker 插单。没有额度就
+  停在 `codex-review`，不得腾挪主线槽位。若与最新 main 冲突、合同漂移或回收成本不再划算，主线优先，
+  Zcode 结果停放、关闭或留待以后接管，不要求 Codex 让路；
 - 只向 Supervisor 返回 Function/路径/conflict keys、Issue/branch/PR/exact head、核心验证、阻塞、预算
   和生命周期短证据，不转贴 Builder/Checker 长上下文；
 - 仍遵守 PM 管 Worker边界。需要 Codex 技术返修时才创建正式 Worker；验收通过不创建 Worker。
@@ -122,7 +125,7 @@ Zcode 返回 codex-review ──────────────────
 - Zcode-ready 只从已经清楚的 canonical 合同和真实代码中提取；冻结方只补任务身份、base/head、路径、
   冲突、最小 oracle/negative control 和交接字段，不为填满 package 另做架构设计、实现实验、重复 Reviewer
   或大段治理文档。若仍需这些工作才能冻结，该任务尚未 ready，应留在 Codex 产品链。
-- 发现与投递发生在 PM 本来就在做的领域工作内，不另开长时间 Zcode 选题工程。单个很快可由 Codex完成的
+- 发现与投递发生在 PM 本来就在做的领域工作内，不另开长时间 Zcode 选题工程。单个很快可由 Codex 完成的
   小任务不因能外包就投放；优先一次低成本冻结多个互相隔离、能形成真实总节省的任务。
 - 单任务的额外冻结若不能在正常领域工作中约 10–15 分钟内完成，或需要专项分析、Reviewer、实验，立即
   留给 Codex；批量共享准备只有摊薄到每项后仍有明显净节省时才允许。
@@ -243,8 +246,7 @@ ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n
 `frozen-package-invalid`、`orphaned-claim` 等可恢复 blocker 不属于该集合。
 `orphaned-claim` 保持在 `zcode-review/state=blocked`，按 mirror 执行手册恢复；无法确认的未提交残留继续
 保全现场并记录 blocker，不能进入 `codex-review`。
-若外部
-finding 仍在 frozen contract 内、风险未升级、未出现重复 root finding、没有终止接管标记，且
+若外部 finding 仍在 frozen contract 内、风险未升级、未出现重复 root finding、没有终止接管标记，且
 `repair_round` 尚未达到预算，原 Issue 可以带着具体 finding 退回
 `zcode-review`，继续在原 Issue/PR/branch 上使用 fresh repair Builder；预算耗尽、合同失效、风险升级、
 重复 root finding 或已有终止接管标记的任务不得再退回 Zcode。任何工具都不依赖直接通知；
@@ -260,7 +262,7 @@ finding 仍在 frozen contract 内、风险未升级、未出现重复 root find
 - 一任务一 Issue、一 branch、一 worktree、一 PR；禁止堆叠任务 branch、共享 worktree、复用子 agent 或
   同时运行多个 claim Coordinator。
 - P PR target 为 `main`；C/E/M target 为 frozen mailbox base。Zcode 永不合并。
-- 进入外部验收接口后可回收干净本地 worktree并保留远端 branch。外部流程合并或关闭后，按项目 Git
+- 进入外部验收接口后可回收干净本地 worktree 并保留远端 branch。外部流程合并或关闭后，按项目 Git
   生命周期规则收口远端 branch、worktree 和 Issue/PR；脏 worktree 不强删，记录路径、head 和恢复条件。
 - Coordinator 无法可靠维护 ledger 时，先把全部状态写回 GitHub，再停止新 claim。
 
@@ -278,50 +280,18 @@ Codex 无法直接创建或唤醒独立 Zcode 工具。若当前没有执行端�
 ## 可直接复制的最终 Zcode 固定提示词
 
 ```text
-你负责执行 wcyws/xui 中已经冻结并交给 Zcode 的任务。
+你负责执行 wcyws/xui 中已经冻结并交给 Zcode 的任务。本提示只用于 bootstrap 一个新的独立执行对话。
 
-本固定提示词只在每个新 Zcode 执行对话中粘贴一次。新执行对话使用当时 canonical 文档中的最新版本，
-不无限复用旧对话或旧协议快照。
-
-开始前请 fetch 最新远端，并阅读：
+先 fetch 最新远端，并完整阅读：
 - main:docs/README.md
 - main:docs/core/ZCODE_COLLABORATION.md
 - zcode/docs-mirror:zcode_docs/WORKING_RULES.md
 - GitHub Issue #260、live labels、具体 frozen Issue 及其明确链接的最小必要文档和代码
 
-先恢复未完成的 zcode-claimed，再处理 zcode-review，最后领取 zcode-ready。队列为空就如实结束，不自行
-寻找或制造任务。
-
-每个任务交到 codex-review 后，不等待 Supervisor、Codex 或其他外部工具；立即重新查询 live 队列并按
-上述顺序继续处理下一项。只有队列为空、命中 stop condition 或只能等待外部流程时，才结束本轮。
-
-请在本对话中统筹工作。每个任务创建一个全新的 Task Builder 子 agent；P/C、Bug、返修和重要 E 完成
-后，再分别创建独立、只读的 Spec Checker 和 Evidence Checker。确定性的 M 或静态 E 可以使用一个
-Standard Checker。每个子 agent 只处理一个任务或一个检查轴，完成后不复用。
-
-每个任务只按 frozen Issue 的合同、base、允许路径和验证要求执行。使用独立 branch/worktree/PR；只有
-路径、合同、依赖和 conflict keys 完全隔离的任务才并发。不要自行选题、补产品语义、修改冻结合同、
-扩展架构或合并 PR。领取、提交和交付前 fresh 检查 active Codex 冲突与 main drift；相交就停放该任务，
-绝不要求 Codex 等待或让路。
-
-遇到无效 frozen package 或中断残留时，保全现场、写明 blocker，并按 WORKING_RULES 处理；不要删除、
-重置、猜测或把没有 committed exact head 的任务交到外部验收接口。
-
-用简短的 RUN_LOCK、TASK_LOCK 检查清单确认运行环境和任务边界，只把每个子 agent 所需的最小上下文
-交给它，并持续写回 `repair_round=used/budget`；在修改前、提交前和交付前复核合同、路径、base/head、
-negative control 和验证结果。P/C、Bug、返修和重要 E 必须证明 baseline 的问题真实存在、candidate
-head 修复有效。
-检查发现问题时使用新的 Builder 返修，不得超过 frozen `repair_budget`，绝对上限五轮；一次 fresh
-Builder 产出新 head并完成全部所需 fresh Checker 复验才算一轮。配置预算耗尽，或已有 candidate head
-后合同失效、风险升级、明显重复 root finding 导致提前
-熔断时，都在外部验收接口写回原 Issue/PR/branch、exact head、实际历轮 finding 摘要、最后失败证据和
-未解决问题，记录真实 `blocked_by` 并停止该任务，等待外部流程接管。
-
-内部检查通过后，把 exact fixed head、changed paths、验证命令和简短证据写回 Issue/PR，标记到
-codex-review 并停止修改。最终验收和合并不属于你的职责。
-
-这些规则以自然语言 brief、检查清单和可复现证据落实；不要为治理另写 watchdog、自动杀进程、自动
-打断 agent、常驻轮询器或机械控制脚本。
+上述来源完整定义 Coordinator/Builder/Checker、合同、验证、返修、冲突和交接规则，不凭本
+提示补充或覆盖。按 live `zcode-claimed` → `zcode-review` → `zcode-ready` 恢复和领取；每项持续写回
+Issue/PR、label 与 `ZCODE_STATUS`。active Codex 冲突时立即停放并让路；队列为空、命中 stop condition
+或只能等待外部流程时如实结束，不自行找活、造任务、合并或等待外部工具。
 ```
 
 ## Live 队列

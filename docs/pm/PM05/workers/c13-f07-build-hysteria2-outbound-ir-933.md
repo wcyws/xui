@@ -12,7 +12,8 @@
 `docs/user/USER_DIALOGUE.md` 索引和 `docs/archive/README.md` 索引，再按 Worker 路由读取本 task 与
 `docs/pm/PM05/README.md` current；随后读取 C13-F07 active ownership/call edges/Reference manifest、目标代码
 和测试。只精确展开 `docs/archive/2026-08-30_PM05_PRE_C13_F07.md`、C13-F12/F05/F11 Worker 证据、
-C16-F06 Worker 证据与直接 provider 代码，不递归通读 docs。Zcode 未启用，禁止列举、读取、恢复或管理。
+C16-F06 Worker 证据与直接 provider 代码，不递归通读 docs。Worker 不列举、读取、恢复、管理或等待
+Zcode，候选只报 PM。
 
 启动后先向唯一 PM 返回并等待验收：exact Session ID/Role、`gpt-5.6-luna` / reasoning `max`、当前 Linux
 用户/uid/gid、`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、完全访问/approval、sudo/root 能力且未

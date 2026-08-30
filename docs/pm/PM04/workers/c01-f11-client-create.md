@@ -62,7 +62,7 @@ C09-F08/N05-F01 本轮继续 blocked；后续链为 C01-F16 → C01-F18 → C09-
   代码事实，不读取旧 Role 未提交 diff。
 - 只在 Codex 创建流程实际分配的 cwd/worktree 工作；不得 `cd` 或切换 `/work/xui`、Supervisor、PM 或其他
   Role worktree。只使用当前 root 用户的 `HOME=/root`、Codex HOME、配置、GitHub 认证和 token，不跨用户
-  fallback。Zcode 未启用，不列举、读取、恢复或管理任何历史/open Zcode Issue/PR。
+  fallback。Worker 不列举、读取、恢复、管理或等待 Zcode，候选只报 PM。
 - current 文档、代码、catalog 或 GitHub 如有会改变业务合同/ownership 的冲突，停止受影响实现并按
   Worker → PM → Supervisor 报告精确路径、事实与影响；不自行补造关键行为。
 

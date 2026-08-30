@@ -37,8 +37,8 @@ PM04 README、全局 route/index 或其他 Worker 文件。发现 current 冲突
 
 上下文规则：严格从 `docs/README.md` 唯一启动链开始，读 Worker route 所需 current、本任务文件、目标代码、
 catalog C01-F18 exact row 与现有 migration 2004；历史只展开
-`docs/archive/2026-08-29_PM04_PRE_C01_F18.md` 中与现有 seam 冲突的精确证据。Zcode 未启用，禁止列举、读取、
-恢复或管理任何 Zcode 对象。
+`docs/archive/2026-08-29_PM04_PRE_C01_F18.md` 中与现有 seam 冲突的精确证据。Worker 不列举、读取、恢复、
+管理或等待 Zcode，候选只报 PM。
 
 Session / baseline：正式 Worker Session `01a04d3e-f42b-7f13-bfee-9fcbd9a686f0`，`gpt-5.6-luna/max`；
 root saved project assigned worktree `/root/.codex/worktrees/6a45/xui`，`uid=0(root)`、`HOME=/root`、

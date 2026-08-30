@@ -52,7 +52,7 @@ PM 负责 PM05 README、#22、archive/index、PR 合并与 lifecycle 收口。�
 上下文：严格从 `docs/README.md` 唯一启动链进入 Worker route，只展开本文件、C12-F08/F09 精确
 catalog/source、现有 inbound/IR/transport/security API 与直接测试；旧历史只按本任务索引读取。使用创建流程
 分配的 cwd/worktree、当前 `capi` 用户自己的 HOME/CODEX_HOME/认证/token 与完全访问；不得进入共享
-`/work/xui`、其他 Role worktree。Zcode 未启用，禁止列举、读取、恢复或管理。
+`/work/xui`、其他 Role worktree。Worker 不列举、读取、恢复、管理或等待 Zcode，候选只报 PM。
 
 ## Worker preflight / handoff
 

@@ -12,7 +12,8 @@
 ## Startup intake and fresh verification (2026-08-26)
 
 - Worker Session: `01a039ba-1333-7992-be59-3103b82c1efb`; source PM08 Session: `01a039a4-6490-7f30-b28e-e0d7bd573959`; host: `remote-ssh-codex-managed:root`.
-- Role/model: unique formal PM08 Worker; delegated model `gpt-5.6-luna`, reasoning `max`; Zcode was not enabled.
+- Role/model: unique formal PM08 Worker; delegated model `gpt-5.6-luna`, reasoning `max`; Worker does not read, manage,
+  or wait for Zcode and reports candidates only to PM.
 - Exact runtime identity: `uid=0(root) gid=0(root) groups=0(root)`; `HOME=/root`; `CODEX_HOME=/root/.codex`.
 - Permission profile: `danger-full-access`, approval policy `never`; root-level capability verified (`/etc/shadow` readable and `/etc` writable). Authentication/configuration remain the current user's own (`/root/.codex/config.toml` and `/root/.codex/auth.json`, values withheld).
 - Actual cwd/worktree: `/root/.codex/worktrees/d91c/xui`; setup was clean and detached at `73de243de2c651cbb791c1e94a227134dc9bac3e` (`docs(pm08): define N08-F03 Worker task`). After intake/fresh checks this worktree was attached to the existing local branch `pm08/n08-f03-extract-bundle-786`; no branch was created or renamed.

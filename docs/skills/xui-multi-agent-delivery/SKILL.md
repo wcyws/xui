@@ -30,6 +30,9 @@ lightweight `docs/archive/README.md` index. The original conversation/history fi
 default intake: read one specific item only when it is relevant to the current task, the summary is insufficient, a fact
 conflict exists, or an explicit old commit/Issue/PR/residue must be recovered. Never read raw history wholesale or rebuild
 the summary every turn.
+When current requirements enable Zcode, Supervisor and PM read and execute `docs/core/ZCODE_COLLABORATION.md` through
+the unique startup chain. Reviewer reads it only for Zcode ownership/queue/next-Function deduplication. A Worker does not
+read or manage Zcode; it reports any candidate to its PM.
 If a current document is missing, conflicts with another current source, is ambiguous, or disagrees with fresh code,
 Git/GitHub, or Role state, do not invent the missing product meaning. Report the exact document and impact up the Role
 chain; Supervisor reports it to the user. Synchronize an existing user decision into canonical docs before implementation.
@@ -71,10 +74,8 @@ Responsibilities:
 - if a PM stops reporting and its formal Session is stopped or missing, preserve the chain and restore/replace the PM Session; never descend to contacting, restarting, replacing, diff-reading, process-watching, or accepting its Worker;
 - monitor Supervisor context quality and, when accumulated history materially harms current-requirement understanding, stop new dispatch, persist a complete handoff, end the current Supervisor session, and ask the user to create a new Supervisor;
 - use GitHub milestones and PM tracking issues for high-level progress without following every function log.
-- when current requirements enable Zcode, keep the Codex mainline moving while PMs directly publish qualified low-cost
-  `zcode-ready` tasks discovered in normal domain work and return only a short marker. Do not pre-assign, harvest, or
-  prepare such tasks. At natural scheduling points, asynchronously check value/dependencies/conflicts and `codex-review`;
-  route returned work to an owning/integrating PM only within existing capacity. Zcode yields to any mainline conflict.
+- when current requirements enable Zcode, follow `docs/core/ZCODE_COLLABORATION.md`; keep the Codex mainline moving and
+  handle only Supervisor control-plane actions from that canonical.
 - keep Supervisor lightweight and curate by relevance rather than mechanically on every state change: retain directly
   relevant or soon-consumed requirements/facts/evidence/blockers/next steps; move weakly related, unrelated, superseded,
   or not-soon-consumed material losslessly to indexed history. Restore it by index if it becomes relevant again. Verify
@@ -135,13 +136,9 @@ PM responsibilities:
 - curate the PM README/PLAN/Worker notes by relevance. Keep active or soon-consumed contracts/evidence/blockers/next
   steps current; move weakly related, unrelated, superseded, or not-soon-consumed snapshots losslessly to indexed history.
   Do not archive mechanically on every state change. Require the Worker to apply the same relevance test before acceptance.
-- when current requirements enable Zcode, naturally publish only quickly frozen, isolated tasks whose preparation and
-  acceptance are materially cheaper than direct implementation. If the extra freeze cannot finish within about 10–15
-  minutes of normal domain work or needs dedicated analysis/Reviewer/experiments, keep it with Codex; otherwise publish
-  and continue the mainline without duplicate dispatch.
-  Manage returned branches/packages as special large Workers through public Git/GitHub interfaces, using minimum
-  fixed-head acceptance; if capacity is unavailable or conflict/recovery cost removes the benefit, leave the result parked
-  and let Zcode yield.
+- when current requirements enable Zcode, follow `docs/core/ZCODE_COLLABORATION.md`: publish qualified tasks discovered
+  in normal domain work, continue the mainline, and accept returned work only at a natural boundary. Do not copy its
+  thresholds, package, queue, repair, or capacity rules here.
 - block affected work and report document gaps/conflicts to Supervisor with exact paths and impact; require Workers to
   report such conflicts to the PM instead of guessing.
 
