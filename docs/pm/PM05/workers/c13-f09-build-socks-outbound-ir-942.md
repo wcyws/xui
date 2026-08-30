@@ -81,3 +81,14 @@ blocker、不归档、不替换、不跨用户。
   本 task 文档 allowlist 内。
 - 遗留/阻塞：无。未删除或裁决 fallback、备用、降级或兼容业务逻辑；C13-F10、C13-F06、C11-F04、
   renderer/compiler、relay 与 C13-F08 Interface/Workers 返工均排除。
+
+## Lifecycle closeout
+
+- PM05 accepted fixed head `946c87e8e47890f89cd8dac7d2240d64b552688b` without rework. PR #943 merged
+  as `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15`; Function Issue #942 is CLOSED.
+- PM reran focused/full xraymodel tests, xraymodel vet, gofmt, diff check and the full branch allowlist on fixed head,
+  then repeated the required tests/vet/gofmt/diff check on merged main; all passed.
+- Worker Session `01a0529d-4bc0-77f3-9615-ab50241a9107` is archived. Its clean assigned worktree
+  `/home/capi/.codex/worktrees/e77e/xui` and local/remote task branch were removed.
+- C13-F09 is complete with no blocker or technical debt. C11-F04 may consume the typed SOCKS arm after C13-F06/F10
+  complete; neither the caller nor those remaining builders was started here.

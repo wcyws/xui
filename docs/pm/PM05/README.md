@@ -87,28 +87,32 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C13-F09 `BuildSocksOutboundIR(outbound)` lifecycle 已启动。PM tracking #22 与 Function Issue #942
-  OPEN；唯一实现 branch `pm05/c13-f09-build-socks-outbound-ir`；upstream baseline
-  `0bae4d06d393271f1f6cead3600eb7b97b79a2e0`。启动前无重复 Function Issue、产品 PR 或实现 branch。
-- 当前任务：新增 typed neutral SOCKS client arm，映射单一 server endpoint 的 address、port、可选
-  username/password 认证与 user level。依据 pinned Xray-core
+- 状态：C13-F09 `BuildSocksOutboundIR(outbound)` lifecycle 已完成。Function Issue #942 CLOSED；唯一产品 PR
+  #943 以 merge commit `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15` 合入 `main`；PM tracking #22
+  保持 OPEN。upstream baseline 为 `0bae4d06d393271f1f6cead3600eb7b97b79a2e0`。
+- 当前任务：无；本 PM 不自行启动下一 Function。已交付 typed neutral SOCKS client arm，映射单一 server
+  endpoint 的 address、port、可选 username/password 认证与 user level。依据 pinned Xray-core
   `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/socks.go` 与
   `proxy/socks/config.proto`；validator-first，保持 neutral identity、确定性与输入不变，错误返回 zero output
   typed error；不扩展 client-side UDP/runtime 行为。
-- Active Worker：唯一正式 Worker Session `01a0529d-4bc0-77f3-9615-ab50241a9107` 已 materialize 且 fresh
-  状态为 `active`；固定 `gpt-5.6-luna` / reasoning `max`，完全访问，当前 Linux 用户 capi，assigned
-  cwd/worktree `/home/capi/.codex/worktrees/e77e/xui`，branch baseline
-  `ec8f5cc26aa755d457b8742c8897202bf8ad215c`。唯一 task
-  [`workers/c13-f09-build-socks-outbound-ir-942.md`](workers/c13-f09-build-socks-outbound-ir-942.md)。PM Session
-  `01a05299-9588-7292-b67a-414a42e88d18` 是其唯一控制者。
+- Active Worker：无。唯一正式 Worker Session `01a0529d-4bc0-77f3-9615-ab50241a9107`
+  （`gpt-5.6-luna` / reasoning `max`）已归档；assigned worktree
+  `/home/capi/.codex/worktrees/e77e/xui`、本地/远端 branch `pm05/c13-f09-build-socks-outbound-ir` 已 clean
+  回收。task [`workers/c13-f09-build-socks-outbound-ir-942.md`](workers/c13-f09-build-socks-outbound-ir-942.md)。
 - 调用边：direct callee 为 C13-F12 `ValidateOutboundCombination`；future direct caller 为 C11-F04，本轮不启动。
 - 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅本 task。PM 维护本 README、#22、
   archive/index 与 GitHub lifecycle。
 - 最小验证：完整 endpoint/auth/level 映射、无认证、协议不匹配、validator failure、字段错误、caller-shaped
   seam、确定性/输入不变；focused outbound/full xraymodel tests、xraymodel vet、gofmt 与 allowlist diff。
+- Ready/验收：产品实现 commit `401d84af027a0b1c9715646d6a90476b3b52fd67`，Worker Ready/PM accepted head
+  `946c87e8e47890f89cd8dac7d2240d64b552688b`。PM fixed-head 已核对单 endpoint typed surface、真实 C13-F12
+  调用、auth pairing、neutral identity、zero-output no-leak error、确定性/输入不变与 exported caller seam；
+  现场通过 outbound/full xraymodel tests、xraymodel vet、gofmt 和完整 branch diff/allowlist。
 - 排除：client-side UDP/runtime、C13-F10/C13-F06/C11-F04、renderer/compiler、relay 裁决与 C13-F08
   Interface/Workers 返工；不删除 fallback、备用、降级或兼容业务逻辑。
 - 仍消费的 provider：C13-F12 outbound validator，以及 C13-F05/F11/F07/F08 的 typed builder/error/caller-seam
   形态。C13-F08 lifecycle 已迁至
   [`2026-08-30_PM05_PRE_C13_F09.md`](../../archive/2026-08-30_PM05_PRE_C13_F09.md) 并同步 archive 索引。
 - provider/consumer：本任务完成后 C11-F04 可消费 typed SOCKS arm，但仍等待 C13-F06/F10；本轮不启动 caller。
+- merged-main `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15` 已复验通过 outbound/full xraymodel tests、xraymodel vet、
+  gofmt 与 diff check；无 fallback、备用、降级或兼容业务逻辑被删除，技术债/blocker none。
