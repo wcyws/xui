@@ -30,8 +30,8 @@
 
 ## 当前状态
 
-- 状态：preflight 已完成，等待 PM 授权实现。
-- 下一步：等待 PM 明确授权；授权前不修改产品代码、不创建 PR。
+- 状态：C15-F01 已实现并完成最小验证，Ready handoff。
+- 下一步：创建唯一普通产品 PR，关联 #857/#298，等待 PM review/merge。
 
 ## 启动 preflight 证据
 
@@ -50,5 +50,28 @@
 - Origin：`https://github.com/wcyws/xui.git`。
 - GitHub 认证：`gh auth status --hostname github.com` fresh 成功，active account `wcyws`，HTTPS Git 操作，
   token 已由 `/home/capi/.config/gh/hosts.yml` 提供且具备 `repo` scope；未输出 token 明文。
-- 本轮范围：仅更新本 Worker 文档；未修改 `internal/xraymodel/security/**`，未创建产品 PR。
-- 当前结论：等待 PM 授权实现。
+- Preflight 阶段仅更新本 Worker 文档；授权实现后只修改了允许的 `internal/xraymodel/security/**` 与本 Worker 文档，
+  尚未创建产品 PR。
+- 当前结论：等待 PM review/merge；实现 commit 为 `5ecb7a9e98da297f5b7c56e4d26115cda0e16cf4`。
+
+## 实现与 Ready handoff 证据
+
+- 实现：新增 PM06-owned `Kind`（`none`、`tls`、`reality`）、`TLSSettings`、`RealitySettings`、
+  `SecurityConfig`、`ErrUnsupportedKind` 与 `CreateSecurity`。
+- 语义：`none` 只返回 `KindNone` 且不激活 settings；`tls` 只激活空 typed `TLSSettings`；`reality` 只激活空
+  typed `RealitySettings`；未知 kind 返回 `SecurityConfig{}` 与 sentinel `ErrUnsupportedKind`。
+- 修改路径：
+  - `internal/xraymodel/security/security.go`
+  - `internal/xraymodel/security/security_test.go`
+  - `internal/xraymodel/security/security_external_test.go`
+- 验证结果：
+  - `go test ./internal/xraymodel/security`：通过。
+  - `go test -race ./internal/xraymodel/security`：通过。
+  - `go vet ./internal/xraymodel/security`：通过。
+  - `go build ./internal/xraymodel/security`：通过。
+  - `gofmt`：通过；`git diff --check`：通过。
+- 测试覆盖：none/tls/reality arm 形状、确定性、unknown kind sentinel error + zero output，以及外部
+  `security_test` caller-shaped typed usage。
+- 删除事实：未删除任何业务代码、fallback、兼容、备用或降级逻辑；未修改 C12-F08 或其他 PM 范围。
+- 环境证据：因容器初始缺少 Go，按交付规则安装 Ubuntu `golang-go`；Go 1.25 toolchain 已就绪用于验证。
+- 产品 PR：尚未创建；将使用同一 branch 创建唯一 PR，关联 `Closes #857` 与 tracking `#298`。
