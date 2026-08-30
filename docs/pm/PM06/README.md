@@ -72,18 +72,20 @@
 
 ## 当前 Transport 顺序
 
-当前唯一任务是 `C14-F04 RenderRawSettings(config)`。复用 package-owned `transport.Config`、`KindRaw`、
-`RawSettings{}` 与 C14-F03 `ValidateTransport`，且必须 validator-first。输出最小 typed
-`RawSettingsJSON{}`，合法 RAW 成功 marshal 精确为 `{}`。
+当前唯一任务是 `C14-F06 RenderWebSocketSettings(config)`。复用 package-owned `transport.Config`、`KindWS`、
+placeholder `WSSettings{}` 与 C14-F03 `ValidateTransport`，且必须 validator-first。为本 Function 的明确输入
+合同最小补齐 `host/path/headers/acceptProxyProtocol/heartbeatPeriod` 五字段；typed
+`WebSocketSettingsJSON` 原样映射同名 JSON 字段，headers 不丢失且不修改输入。
 
-validator 失败返回 zero typed output + typed `DomainError`，context 至少含 path/validation_code；无 partial、
-fallback、retry，不修改输入。精确调用边为 C14-F04 → C14-F03，C17-F02/F03 → C14-F04。产品仅修改
-`internal/xraymodel/transport/**`；Worker 文档仅修改 `docs/pm/PM06/workers/**`。不扩 C14-F01/F03
-surface，不做其他 renderer、C15/C16/C13/compiler，不启动 C17-F02/F03/F01、C23-F09 或 N05-F01。
+validator 失败返回 zero typed output + typed `DomainError`，建议 code
+`xray.transport.websocket_settings_invalid`，context 至少含 path/validation_code；无 partial、fallback、retry。
+精确调用边为 C14-F06 → C14-F03，C17-F02/F03 → C14-F06。产品仅修改
+`internal/xraymodel/transport/**`；Worker 文档仅修改 `docs/pm/PM06/workers/**`。不做 C14-F07 或其他 renderer、
+C15/C16/C13/compiler，不启动 C17-F02/F03/F01、C23-F09 或 N05-F01。
 
-C14-F01 typed RAW arm、C14-F03 validator 与 C14-F05/F08 typed-error/test 风格已在 main，足以实现该最小
-renderer，无需额外 Reference。C14-F08 完整收口已迁入
-[`2026-08-30_PM06_PRE_C14_F04.md`](../../archive/2026-08-30_PM06_PRE_C14_F04.md)。
+pinned Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 已确认五字段 Go 类型与 JSON names；
+C14-F04 收口与相邻 renderer 风格已迁入
+[`2026-08-30_PM06_PRE_C14_F06.md`](../../archive/2026-08-30_PM06_PRE_C14_F06.md)。
 
 ## 完成定义
 
@@ -95,35 +97,35 @@ renderer，无需额外 Reference。C14-F08 完整收口已迁入
 
 ## 当前状态
 
-- 状态：C14-F04 lifecycle 已完成；唯一 Function Issue
-  [#878](https://github.com/wcyws/xui/issues/878) CLOSED，唯一普通产品 PR
-  [#879](https://github.com/wcyws/xui/pull/879) MERGED。
-- PM Session：`01a050e9-71bd-7f81-b04a-c8ffe6c5d1d2`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
-  worktree `/home/capi/.codex/worktrees/5dd0/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
+- 状态：C14-F06 Worker Ready 已通过 PM fixed-head 验收；唯一 Function Issue
+  [#882](https://github.com/wcyws/xui/issues/882) OPEN，唯一普通产品 PR
+  [#883](https://github.com/wcyws/xui/pull/883) OPEN/Ready。
+- PM Session：`01a050ff-bb8d-7cf0-a192-3e77bc2ff6d3`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
+  worktree `/home/capi/.codex/worktrees/10e3/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo/root capability 已 fresh 验证。
-- baseline：`origin/main@e5d330f90655e6ea0aa3f70e3635ee098880fb4a`（#877 merge）；PM tracking
-  [#298](https://github.com/wcyws/xui/issues/298) OPEN。启动前 fresh duplicate search确认无既有 C14-F04/
-  函数名普通 Issue、产品 PR、本地或远端 branch；启动前正式 Session 列表确认无 Active Worker。
-- Active Worker：唯一正式 Worker Session `01a050ed-6d78-7311-952d-ff8717618856`
-  (`gpt-5.6-luna` / `max`) 已归档；assigned worktree `/home/capi/.codex/worktrees/bd4f/xui` 在确认 clean 后
-  已回收，已合并本地产品 branch 与远端产品 branch 均已删除。未创建第二 Worker、branch、Issue 或 PR。
-- 合同与依赖：C14-F01 typed RAW arm、C14-F03 validator 及 C14-F05/F08 renderer 风格已在 main；C14-F04
-  必须 validator-first，成功输出 typed zero-value `RawSettingsJSON{}` 且 JSON 精确 `{}`；失败为 zero typed
-  output + typed `DomainError`，context 含 path/validation_code。
+- baseline：`HEAD=origin/main@ffe9e1c709c62f1b42f6ded6a11ebd2ecb9656b2`（Supervisor selection PR #881
+  merge）；PM tracking [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无既有
+  C14-F06/函数名普通 Issue、产品 PR、本地或远端实现 branch；正式 Session 列表确认无 Active Worker。
+- Active Worker：唯一正式 Worker Session `01a05103-3b1e-76a1-aa0e-b8b40af80a4d`
+  (`gpt-5.6-luna` / `max`) 已完成 Ready handoff，assigned worktree
+  `/home/capi/.codex/worktrees/005d/xui`，branch `pm06/c14-f06-render-websocket-settings`；PM 已完成启动与
+  fixed-head 验收，未创建第二 Worker、branch、Issue 或 PR。
+- 合同与依赖：C14-F01 `Config`/`KindWS`/placeholder `WSSettings{}`、C14-F03 validator 与 C14-F04/F05/F08
+  renderer 风格已在 main；pinned Xray-core 五字段 surface 与 current 冻结合同一致，无产品冲突。
 - 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅 `docs/pm/PM06/workers/**`；PM current、
   archive/index 与 #298 由 PM 维护。
-- 最小验证：合法 RAW、精确 `{}`、validator-first、invalid kind/arm/config zero typed error/context、
-  deterministic/input unchanged、内部与外部 caller-shaped focused tests、相关 package test/race/vet 及
-  `go test ./internal/xraymodel/...`。
-- Worker Ready：implementation commit `92a7270efaf5be90824b538308f095fc81dadb97`；Ready head
-  `2aba5b53379269ad6731d8a16a49b80d0a74880e`。新增 `RawSettingsJSON{}`、validator-first
-  `RenderRawSettings` 与最小 internal/external caller-shaped tests。
-- PM fixed-head 验收：allowlist PASS；C14-F04 → C14-F03 且 validator-first；合法 RAW 返回 typed zero value
-  且 marshal 精确 `{}`；invalid kind/arm/config 返回 zero typed `DomainError`，context 含 path/validation_code；
-  deterministic/input unchanged。focused test、transport race、xraymodel vet/test、gofmt 与 diff-check 全部 PASS。
-- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无新增技术债或 blocker。
-- 产品交付：final accepted PR head `173945c560d2d156ff901ea6b72553c4cf6a7839`；product merge
-  `22a19ebf305da68aa1c509c34624af24b3515d40`。merged-main 再次执行 focused test、transport race、xraymodel
-  vet/test、gofmt 与 diff-check，全部 PASS。
-- 下游：仅解除 C17-F02/F03 的 RAW renderer edge，不使 C17-F02/F03 或 C17-F01 ready，不解除
-  C23-F09/N05-F01；本 PM 不启动下一 Function，向 Supervisor 返回短证据包。
+- 最小验证：五字段 typed/JSON、headers round-trip、zero-value、wrong/missing/multiple arm、validator-first、
+  zero typed error/context、deterministic/input unchanged、internal/external caller-shaped tests、transport
+  focused/race 与 xraymodel test/vet。
+- Worker Ready：implementation commit `3e52c62f053f15fadb488d79d7758b784aae892f`；Worker Ready
+  head `d1773e50bc7fb18c679444862b6f67b0cbb83259`。产品变更仅在
+  `internal/xraymodel/transport/**`，Worker 文档仅 `docs/pm/PM06/workers/C14-F06.md`；PR 其余 PM current/
+  archive/index 是 pre-Worker PM-owned 父提交。
+- PM fixed-head 验收：allowlist PASS；C14-F06 → C14-F03 且 validator-first；五字段 exact typed/JSON mapping、
+  headers round-trip、zero-value、wrong/missing/multiple arm、zero typed `DomainError` path/validation_code、
+  deterministic/input unchanged 与 caller-shaped tests PASS。focused test、transport race、xraymodel vet/test、
+  gofmt 全部 PASS；PM 已修正自身 archive 尾部空行以使 PR-level diff-check PASS。
+- 删除/债务：未授权删除业务代码、fallback、兼容、备用或降级逻辑；当前无技术债或 blocker。
+- 下游：合并后仅解除 C17-F02/F03 的 WebSocket renderer edge，不使 C17-F02/F03 或 C17-F01 ready，不解除
+  C23-F09/N05-F01；不预派下一 Function。下一步由 PM 合并 #883、关闭 #882 并完成 docs/Session/branch/
+  worktree 收口。
