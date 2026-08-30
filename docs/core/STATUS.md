@@ -13,7 +13,8 @@
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
   输出，C03-F06 已通过 Run 接通 persisted Node/Credential/host-key 的真实 SSH 测试链，C07-F02 已成为 Run
   的 Bootstrap caller，C02-F13 已把 C03-F06 接入真实 HTTP route/composition，C07-F04 已成为 RunStream 的
-  首个真实上层 caller，C07-F06 已通过 RunStream 接入真实 `xnode init --json` provider。
+  首个真实上层 caller，C07-F06 已通过 RunStream 接入真实 `xnode init --json` provider；C03-F05 已接入
+  persisted Node list provider。
   其下游是否 Active、Ready 或已收口仍只认 fresh Issue/PR/Role/代码与 owning PM current，不从本页恢复
   动态结论。
 - 实现只在 assigned worktree；共享树仅作 fresh 只读核验。PM 可按职责检查/回收自己的 Worker worktree，Supervisor 只查高层 metadata；具体边界见 `DELIVERY.md`。
@@ -42,6 +43,11 @@
   transitive；同时 C02-F13 仍泛列无业务 body 的 C02-F02 decoder。两项均为非阻断漂移，只在获授权 catalog
   文档集成时整理，不混入产品 PR。C05-F06 是否已成为下一 ready leaf 仍须 fresh Reviewer 与其他候选全局
   比较，且不得顺带发明 transfer retry/output/fallback 合同。
+- `C03-F05 ListNodes` 已通过窄 repository seam 恰好调用一次 C01-F10，返回只含七个持久字段的 PM02
+  `[]NodeSummary`，保持 ID 升序、非 nil 空列表与原始 error/cancel；不伪造 online、health、latency、region、
+  Xray version 或 Snapshot 数据。下一纵向 consumer 是 `C02-F08 GET /api/v1/nodes`，尚未实现。catalog 的
+  filter/sort、Snapshot 状态描述及缺少 C01-F36 edge 与 current 代码不一致；该非阻断漂移只在获授权 catalog
+  文档集成时整理，不混入产品 PR。
 - PM01 当前生成的 agent systemd unit 仍传递 socket 等 CLI 参数，但 `PRODUCT.md` 的 current 合同要求 Agent
   只读取 `/etc/xui/agent/config.json`、无 CLI fallback。该 provider 合同漂移归 PM01 owning chain，阻断
   C07-F05 与完整 Bootstrap/systemd 链；它不是需要用户裁决的产品未决，必须由下一次 fresh Reviewer 与其他
@@ -63,13 +69,14 @@
 ## 当前能力摘要
 
 - Controller：真实 SQLite、Repository、按 Node 持久 SSH host-key trust provider、最小 authenticated SSH
-  connection pool、非交互远程命令执行、用户可达的 persisted Node SSH 测试 API、实时 stdout/stderr 分流、
-  Bootstrap environment probe 与远程 XUI layout 安装、通过 `xnode init --json` 的远程 Node state 初始化、
+  connection pool、持久 Node 列表 provider、非交互远程命令执行、用户可达的 persisted Node SSH 测试 API、
+  实时 stdout/stderr 分流、Bootstrap environment probe 与远程 XUI layout 安装、通过 `xnode init --json` 的
+  远程 Node state 初始化、
   HTTP/API/SPA、HTTP/HTTPS lifecycle、compile-time embedded SPA 和 production binary smoke；一键 Bootstrap
   编排尚未闭环。
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；尚不代表完整 Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 112/543 Functions、296/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 113/543 Functions、299/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
