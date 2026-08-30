@@ -74,4 +74,19 @@ C13-F06/F08/F09/F10、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01；
 relay 或 allowInsecure 冲突，不做无关安全、覆盖率、审计、兼容或防御工程。
 ## 启动验收
 
-- 待 Worker fresh 返回后由 PM 记录。
+- 2026-08-30 PM 验收通过：唯一正式 Worker Session `01a05268-e278-7c90-bd0e-8ae5d4bab43b`，host
+  `remote-ssh-codex-managed:capi`，模型 `gpt-5.6-luna` / reasoning `max`，fresh status active。
+- 环境为 `uid=1002(capi)`、`gid=0(root)`、groups `root/uucp/sudo`，使用自己的 `HOME=/home/capi` 与
+  `CODEX_HOME=/home/capi/.codex`；完全访问/danger-full-access、approval `never`，`sudo -n` 可取得 uid 0，
+  未切换 Linux root 用户。
+- 创建流程分配的独立 worktree 为 `/home/capi/.codex/worktrees/3364/xui`；已附着唯一 branch
+  `pm05/c13-f07-build-hysteria2-outbound-ir`，clean HEAD、remote 与授权 head
+  `86f48aa426f9f337c2ba16b74e960f72e9d0b773` 一致。`origin/main` 与 baseline 均为
+  `c3af37da5464aa922301dacd2616e9d380661b20` 且为 HEAD ancestor。
+- GitHub 账号 `wcyws`；#22/#933/#934 均 OPEN，PR 非 draft、base/head 正确、mergeable/CLEAN。fresh 无重复
+  C13-F07 Issue/PR/branch/Worker。启动前产品 diff 为空，仅有 PM lifecycle 文档。
+- pinned Reference checkout 为 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；直接
+  证据确认 `HysteriaClientConfig` 的 `Version int32`、`Address *Address`、`Port uint16`，Build 拒绝非 2
+  version 并写入 `ServerEndpoint`。采用 version/address/port，拒绝 DNS/IP 解析、网络探测、Xray address
+  normalization、完整 renderer/schema 与其他字段扩张。
+- PM 授权 Worker fast-forward 到本启动验收提交后，在冻结 allowlist 内开始实现。
