@@ -104,3 +104,16 @@ Zcode 对象。
   hygiene 修复，产品实现仍只在 `internal/xraymodel/inbound/**`。
 - 修复后 focused tests、inbound race、vet、build、gofmt 与 `git diff --check` 全部通过；继续使用 PR #867、同一 branch，
   不合并、不关闭 Issue。
+
+## PM fixed-head acceptance
+
+- PM 在 exact repaired Ready head `2ce620b7972d246c9e66a2c01406d15c7bbdd93f` 核对完整 diff/allowlist：产品
+  仅修改 `internal/xraymodel/inbound/**`，文档仅 PM05 Worker task、PM README 与 PM-owned archive/index；未使用
+  shared `ir/types.go` 例外，未修改 `go.mod`、shared error kernel、其他 PM 或其他 Function。
+- 调用链为 `BuildHysteria2InboundIR` → C12-F08 `ValidateInboundCombination`；合法路径严格映射 version=2、
+  stable inbound identity/references、typed Hysteria transport/TLS security 与按输入顺序的 stable client
+  ID/email/exact HY2 auth。VLESS UUID/flow/decryption 与 HY2 version/auth 保持独立 typed 字段。
+- 组合、non-HY2、protocol payload、auth 与 client ID 错误均返回 zero `InboundIR` + typed error；context 只有
+  stable inbound/client ID、path/validation code，不含 raw payload/credential。padded credential 被拒绝且不改写。
+- PM 现场复跑 focused inbound/IR/transport/security tests、inbound race/vet/build、gofmt 与 diff check 全部通过；
+  external caller-shaped test 证明无 import cycle。未删除业务、fallback、兼容、备用或降级逻辑。允许合并原 PR。

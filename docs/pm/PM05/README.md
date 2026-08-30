@@ -112,6 +112,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   #22、archive/index 与 PR lifecycle。
 - 最小验证：合法多 client HY2、validator failure、non-HY2、credential/payload 错误、deterministic、input
   unchanged、zero-output/no-leak 与 caller-shaped no-import-cycle；必要 focused test/race/vet/build。
+- Ready/验收：唯一产品 PR #867；Worker repaired Ready head
+  `2ce620b7972d246c9e66a2c01406d15c7bbdd93f`。PM fixed-head 已核对 allowlist、C12-F08-first 调用链、typed
+  version/auth 数据流、strict credential preservation、zero-output/no-leak 与 caller-shaped seam，并现场通过
+  focused test、race、vet、build、gofmt、diff check；允许合并原 PR。
 - 已交付 provider：C11-F01/F02/F03/F05、C12-F08 与 C12-F09。C12-F09 启动前 lifecycle 见
   [`2026-08-30_PM05_PRE_C12_F09.md`](../../archive/2026-08-30_PM05_PRE_C12_F09.md)；C12-F10 启动前完整
   快照见 [`2026-08-30_PM05_PRE_C12_F10.md`](../../archive/2026-08-30_PM05_PRE_C12_F10.md)。
