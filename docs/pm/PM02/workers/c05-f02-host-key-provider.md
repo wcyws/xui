@@ -4,7 +4,8 @@
 
 - 任务：为 C05-F02 提供按 Node 持久化的 SSH host-key trust provider 前置切片。
 - 标识：`C05-F02-HOST-KEY-PROVIDER`；不是新 active Function，不实现、关闭或宣称完成 C05-F02 connection pool。
-- GitHub：PM tracking #38；Function-task #972；唯一 branch `pm02/c05-f02-host-key-provider`；PR 创建后回填。
+- GitHub：PM tracking #38；Function-task #972；draft PR #973；唯一 branch
+  `pm02/c05-f02-host-key-provider`。
 - source base：`6ec7104258479eb8aeb06cbc9e07a0694a73ec6b`。
 - Reference：无外部 pinned 项目；只以 current PRODUCT 合同和现有 C05-F01 mandatory `HostKeyVerifier` callback 为准。
 

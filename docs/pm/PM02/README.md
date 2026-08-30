@@ -24,7 +24,8 @@
 ## Current
 
 - Active 工程前置切片：`C05-F02-HOST-KEY-PROVIDER`，任务
-  [#972](https://github.com/wcyws/xui/issues/972)，分支 `pm02/c05-f02-host-key-provider`，任务文件
+  [#972](https://github.com/wcyws/xui/issues/972)，draft PR
+  [#973](https://github.com/wcyws/xui/pull/973)，分支 `pm02/c05-f02-host-key-provider`，任务文件
   [`workers/c05-f02-host-key-provider.md`](workers/c05-f02-host-key-provider.md)。它只交付按 Node 持久化的
   SSH host-key trust provider，不是新增 active Function，不实现或关闭 C05-F02 connection pool；Active
   Worker 的 Session/PR 以 fresh 事实与 tracking [#38](https://github.com/wcyws/xui/issues/38) 为准。
