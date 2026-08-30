@@ -12,12 +12,12 @@
 
 ## 当前消费点
 
-- 正式 Supervisor Session `01a0523a-e360-7e50-9625-709d4012e7fb` 位于 `capi` host 的系统分配 worktree
-  `/home/capi/.codex/worktrees/f2e1/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
-  HOME/CODEX_HOME/认证/token并具备 sudo/root 级权限能力，`root` 不表示切换 Linux `root` 用户。源
-  Supervisor `01a051c2-7408-7012-8bc3-5bd59c954754` 已在本 Session fresh 接管确认后归档。原 Reviewer
+- 正式 Supervisor Session `01a0527b-6195-7480-a50b-cabdd1831b43` 位于 `capi` host 的系统分配 worktree
+  `/home/capi/.codex/worktrees/c4c4/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
+  HOME/CODEX_HOME/认证/token并具备 sudo/root 级权限能力，`root` 不表示切换 Linux `root` 用户。前任
+  Supervisor `01a0523a-e360-7e50-9625-709d4012e7fb` 已在本 Session fresh 接管确认后归档。原 Reviewer
   Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 在额度恢复后连续产生空回合，保持可见、不归档且不计
-  Active；替代 Reviewer `01a05247-a5e6-7090-a90e-1ef14e6dc180` 已完成并归档。当前无 Active PM/Worker。
+  Active；替代 Reviewer `01a05247-a5e6-7090-a90e-1ef14e6dc180` 已完成并归档。
 - 近期主链已闭环：PM04 C09-F08 #845/#846/#847；C17 maps Review #849 与旧 Supervisor current #850；PM06
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、
@@ -37,10 +37,11 @@
   #929/#930 MERGED，product merge `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`，durable main
   `269c07456656447cca3583f06a504ffb4b0eb202`。PM05 C13-F07 `BuildHysteria2OutboundIR` 也已完整收口：#933
   CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，durable main
-  `7cf2dade5499770d762f097ea81335985e48e5de`；对应 Worker/PM 已归档并回收。下一步由一次性 Reviewer 从
-  C13-F08–F10 与其他 fresh ready leaf 中选择唯一项，继续避开 C13-F06/C15-F03 冲突且不预派后续链。
-- 当前 Supervisor 已因多轮 Role 通信与上下文增长冻结新调度并准备正式换届；当前无 Active Reviewer、PM
-  或 Worker。继任者 fresh 接管后立即自动继续上述一次性 Reviewer 主链。
+  `7cf2dade5499770d762f097ea81335985e48e5de`；对应 Worker/PM 已归档并回收。C13-F06/C15-F03 冲突继续保持
+  未决，不预派后续链。
+- 一次性 Reviewer `01a0527d-4cd9-7d01-9242-a3af2417127d` 已 fresh 选择 PM05 C13-F08
+  `BuildWireGuardOutboundIR` 为唯一 ready leaf 并归档；未发现精确重复 Issue/PR/branch。正式 PM05 Session
+  `01a05281-1409-77c3-becd-7b94b07ec745` 已启动并负责唯一 Worker 的完整 lifecycle。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
