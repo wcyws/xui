@@ -87,53 +87,47 @@
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C09-F08 delivered lifecycle
+## Current — C09-F08 delivered and closed
 
-- Unique product task: C09-F08 `ListNodeClients(nodeID)`. Formal PM Session
-  `01a04e5b-09ce-7050-8e54-0d3275690605`, user-assigned `gpt-5.6-sol/medium`, root saved project
-  worktree `/root/.codex/worktrees/e607/xui`, `uid=0(root)`, `HOME=/root`, `CODEX_HOME=/root/.codex`,
-  unrestricted/full access and approval disabled. Baseline and current `origin/main` are
-  `2a14101145e6774978e95ad654760f404fc442a9`; unique task branch is
-  `codex/pm04-c09-f08-list-node-clients`.
-- The first turn ended with the current root account usage-limit system error before any C09-F08 Issue,
-  Worker, branch, PR, or diff existed. This resumed PM Session is fresh active and root GitHub auth/token,
-  repo admin/push, assigned worktree, baseline, and clean pre-task state were reverified. No cross-user or
-  model fallback was used.
-- Tracking Issue #830 is OPEN. Exact non-Zcode `function-task` searches for C09-F08 and
-  `ListNodeClients` found no new Function Issue; existing exact C09-F08 PR hits were the merged contract and
-  Supervisor handoff only. Unique Codex Function [Issue #845](https://github.com/wcyws/xui/issues/845) is OPEN.
-- Active Worker Session `01a04fea-4b5f-7481-8d58-0cf7ec1ee98c`, `gpt-5.6-luna/max`, root saved project
-  independent worktree `/root/.codex/worktrees/d823/xui`, `uid=0(root)`, `HOME=/root`,
-  `CODEX_HOME=/root/.codex`, unrestricted/danger-full-access and approval disabled. Root-owned GitHub
-  account/token and #845/#830 OPEN were verified; no PR existed at acceptance.
-- The create flow initially returned pending client task
-  `client-new-thread:e946d58c-32db-49a2-88fc-421141754606` and materialized later as the single Worker above.
-  Its assigned worktree was initially detached at `bd0b95e` while the PM worktree held the unique branch. PM
-  safely detached its own clean worktree at `5d0e346`, then the same Worker switched to the existing branch;
-  no replacement Worker or branch was created. Startup acceptance confirmed Worker HEAD/local/remote branch
-  `5d0e3468bc1e4541384e156a868695345ec46f06`, `origin/main@2a14101145e6774978e95ad654760f404fc442a9`,
-  clean worktree, matching frozen contract, existing providers/migrations, and no implementation/PR before
-  authorization. The bounded task is [`workers/C09-F08.md`](workers/C09-F08.md).
-- Worker implementation commit `2e6730959b9d7dd3cf2590089879d61ea869127e`; Worker evidence/final
-  handoff head `5210719db681b16e24a4aeccacc76cf18ba0e4bb`; unique product
-  [PR #846](https://github.com/wcyws/xui/pull/846) links Function Issue #845 and tracking #830. Worker delta
-  from PM acceptance is limited to `internal/controller/clients/list_node_clients.go`, its test, and the
-  Worker task. PM fixed-head review confirmed the product allowlist, exact C01-F18 -> ordered serial C01-F12
-  calls, complete/non-nil success, nil/no-partial failure, preserved provider code/direct cause, safe diagnostic
-  context, explicit binding/stat-identity pairing, and no display/credential leakage or identity derivation.
-- PM verification passed fresh focused clients tests, clients race, clients vet/build, real store/migration
-  affected tests, store/migration vet/build, and `git diff --check` apart from the pre-existing archive EOF
-  formatting corrected in the PM final commit. No business, fallback, compatibility, backup, or degradation
-  code was deleted; no technical debt or blocker remains. Final GitHub merge/Issue/branch/worktree lifecycle
-  state is recorded in #830 and must still be read fresh.
+- Delivered Function: C09-F08 `ListNodeClients(nodeID)`. Function
+  [Issue #845](https://github.com/wcyws/xui/issues/845) is CLOSED; the sole product
+  [PR #846](https://github.com/wcyws/xui/pull/846) is MERGED and links tracking #830. Lifecycle baseline was
+  `origin/main@2a14101145e6774978e95ad654760f404fc442a9`; implementation
+  `2e6730959b9d7dd3cf2590089879d61ea869127e`; accepted Worker handoff
+  `5210719db681b16e24a4aeccacc76cf18ba0e4bb`; final product head
+  `5a53aec1b112d90de49352eacba83e4d51301cdb`; merge
+  `93f228e7e22747185967d8e025a9b8467ab454ec`.
+- Formal PM Session `01a04e5b-09ce-7050-8e54-0d3275690605`, user-assigned `gpt-5.6-sol/medium`, root
+  saved-project worktree `/root/.codex/worktrees/e607/xui`, `uid=0(root)`, `HOME=/root`,
+  `CODEX_HOME=/root/.codex`, unrestricted/full access and approval disabled. The lifecycle used only the
+  current root user's GitHub account/token; the initial root usage-limit turn did not cause a cross-user or
+  model fallback.
+- The sole Worker Session `01a04fea-4b5f-7481-8d58-0cf7ec1ee98c`, `gpt-5.6-luna/max`, was accepted in root
+  worktree `/root/.codex/worktrees/d823/xui` at startup head `5d0e3468bc1e4541384e156a868695345ec46f06`
+  and PM authorization commit `4a90106c4fdd324435c10909440294f4058949bb`. It is archived; its clean
+  worktree and the merged local product branch were reclaimed. A full `git fetch origin --prune` removed the
+  stale remote-tracking reference after GitHub had deleted the actual remote head; fresh local ref and
+  `git ls-remote --heads` checks are empty.
+- Product files are `internal/controller/clients/list_node_clients.go` and
+  `internal/controller/clients/list_node_clients_test.go`; lifecycle evidence is in
+  [`workers/C09-F08.md`](workers/C09-F08.md). PM fixed-head review and fresh tests confirmed the frozen call
+  order, view shape, complete/non-nil success, nil/no-partial failure, provider code/direct-cause preservation,
+  safe diagnostic context, deterministic close/reopen pairing, and display/credential separation. Focused
+  clients tests, clients race, clients vet/build, real store/migration affected tests, and store/migration
+  vet/build passed.
+- No provider, migration, production composition, HTTP, other Client CRUD/service Function, compiler map,
+  C23-F09, or N05-F01 code changed. No business, fallback, compatibility, backup, or degradation logic was
+  deleted; no technical debt or blocker remains. Tracking #830 stays OPEN for the PM04 domain. Dynamic
+  Git/GitHub/Role state must still be checked fresh.
 
 ## Current contract, dependencies, and boundary
 
 - Delivered providers are C01-F11 `ClientRepo.Create`, C01-F16 `ClientRepo.UpsertBinding`, C01-F18
-  `ClientRepo.ListBindingsByNode`, and C01-F12 `ClientRepo.Get`. The active catalog has exactly the direct
-  edges `C09-F08 -> C01-F18` and `C09-F08 -> C01-F12`; C23-F09 is the direct consumer. Actual code has
-  typed `GlobalClient` and `NodeClientBinding`, real C01-F12/C01-F18, and migrations 2003/2004, but no
-  `ListNodeClients` or `NodeClientView` yet.
+  `ClientRepo.ListBindingsByNode`, and C01-F12 `ClientRepo.Get`. C09-F08 now delivers
+  `NodeClientRepository`, `NodeClientView`, `NodeClientListReader`, and `ListNodeClients`; the active catalog
+  direct edges remain exactly `C09-F08 -> C01-F18` and `C09-F08 -> C01-F12`, with C23-F09 as the direct
+  consumer. Typed `GlobalClient`/`NodeClientBinding`, real C01-F12/C01-F18, and migrations 2003/2004 remain
+  unchanged providers.
 - Consumer-owned seam is `NodeClientRepository` with `ListBindingsByNode(context.Context, string)
   ([]NodeClientBinding, error)` and `Get(context.Context, string) (GlobalClient, error)`. `NodeClientView`
   contains only stable `ClientID`, the complete `Binding`, and `XrayUserStatIdentity`; display name/email and
@@ -146,14 +140,12 @@
   node ID, plus stable client ID during Get; diagnostics never include display, credentials, or stat identity.
 - The view pairs `Binding.ClientID` with the same GlobalClient's `XrayUserStatIdentity`; it does not derive,
   compare, or reverse-lookup identity and adds no duplicate consistency rule.
-- Worker product allowlist is `internal/controller/clients/**`. A repository-shaped integration may import and
-  exercise real `internal/controller/store/clients` and `migrations/controller/clients`, but does not modify
-  providers, migrations, production composition, HTTP, other Client CRUD/service Functions, compiler maps,
-  C23-F09, or N05-F01. Worker documentation is limited to `docs/pm/PM04/workers/**`.
-- Minimum proof follows the frozen Review: typed fake exact order/count/output and display/credential separation;
-  missing/list error, empty, second Get error/no partial; one close/reopen integration using real C01-F12/C01-F18
-  and migrations 2003/2004 for exact pairing and deterministic order. Focused baseline tests, store race, and
-  affected vet pass at `2a141011`.
+- Delivered implementation remains limited to `internal/controller/clients/**`; its repository-shaped test
+  imports and exercises real `internal/controller/store/clients` and `migrations/controller/clients` without
+  modifying either provider path.
+- Delivered proof includes typed-fake exact order/count/output and display/credential separation; missing/list
+  error, empty success, second Get error/no partial; and one close/reopen integration using real C01-F12/C01-F18
+  plus migrations 2003/2004 for exact pairing and deterministic order.
 - Precise contract: [`C09-F08 provider contract Review`](../../core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md).
   C09-F08 completion only removes PM04's client identity provider blocker; it does not unlock or authorize
   compiler maps, C23-F09, or N05-F01.
