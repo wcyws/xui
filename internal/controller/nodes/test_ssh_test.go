@@ -12,14 +12,15 @@ import (
 	"github.com/wcyws/xui/internal/controller/nodes"
 )
 
-func TestNodeSSHTesterUsesFixedCommandsNilStdinAndReturnsStdout(t *testing.T) {
+func TestNodeSSHTesterUsesFixedCommandsNilStdinReturnsStdoutAndPreservesNodeID(t *testing.T) {
 	runner := &recordingSSHCommandRunner{responses: []sshCommandResponse{
 		{result: nodes.SSHCommandResult{}},
 		{result: nodes.SSHCommandResult{Stdout: []byte("Linux xui-test\n")}},
 		{result: nodes.SSHCommandResult{Stdout: []byte("ID=debian\nVERSION_ID=12\n")}},
 	}}
 
-	got, err := nodes.NewNodeSSHTester(runner).TestNodeSSH(context.Background(), "node-test-exact")
+	const nodeID = " node-test-exact "
+	got, err := nodes.NewNodeSSHTester(runner).TestNodeSSH(context.Background(), nodeID)
 	if err != nil {
 		t.Fatalf("TestNodeSSH() error = %v", err)
 	}
@@ -40,7 +41,7 @@ func TestNodeSSHTesterUsesFixedCommandsNilStdinAndReturnsStdout(t *testing.T) {
 		t.Fatalf("commands = %#v, want %#v", got, wantCommands)
 	}
 	for index, call := range runner.calls {
-		if call.nodeID != "node-test-exact" {
+		if call.nodeID != nodeID {
 			t.Fatalf("call %d node ID = %q, want exact node ID", index, call.nodeID)
 		}
 		if call.stdin != nil {
@@ -80,15 +81,6 @@ func TestNodeSSHTesterValidatesInputAndDependenciesBeforeRun(t *testing.T) {
 			name:      "empty node ID",
 			ctx:       context.Background(),
 			nodeID:    "",
-			tester:    nodes.NewNodeSSHTester(runner),
-			wantCode:  derrors.CodeInvalid,
-			wantPhase: "input",
-			wantCalls: 0,
-		},
-		{
-			name:      "untrimmed node ID",
-			ctx:       context.Background(),
-			nodeID:    " node-test-input",
 			tester:    nodes.NewNodeSSHTester(runner),
 			wantCode:  derrors.CodeInvalid,
 			wantPhase: "input",

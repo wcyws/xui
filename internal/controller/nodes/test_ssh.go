@@ -5,7 +5,6 @@ import (
 	"errors"
 	"reflect"
 	"strconv"
-	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 )
@@ -90,7 +89,7 @@ func (p *NodeSSHTester) TestNodeSSH(ctx context.Context, nodeID string) (SSHTest
 	if err := ctx.Err(); err != nil {
 		return SSHTestResult{}, err
 	}
-	if nodeID == "" || strings.TrimSpace(nodeID) != nodeID {
+	if nodeID == "" {
 		return SSHTestResult{}, nodeSSHTestError(
 			derrors.CodeInvalid,
 			"node SSH test input is invalid",
