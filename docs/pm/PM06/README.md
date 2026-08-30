@@ -70,23 +70,22 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 当前 Security 顺序
+## 当前 Transport 顺序
 
-当前唯一任务是 `C15-F01 CreateSecurity(kind)`，为 PM05 `C12-F08` 提供真实 PM06-owned typed
-`SecurityConfig` 类型面。输入仅为 `none`、`tls`、`reality`：`none` 不产生 settings；`tls` 与 `reality`
-各自返回仅激活对应 typed settings arm 的确定性配置；未知 kind 返回 zero value + error，不 fallback、不猜默认、
-不产生 partial output，也不修改外部状态。
+当前唯一任务是 `C14-F05 RenderXHTTPSettings(config, side)`。输入为 package-owned `transport.Config` 与
+严格 side `inbound|outbound`；输出 typed `XHTTPSettingsJSON`，JSON 字段仅 `mode`。renderer 先调用
+`ValidateTransport(KindXHTTP, config)`；空 mode 规范化为 `auto`，其余仅接受 `auto`、`packet-up`、
+`stream-up`、`stream-one`。当前 typed surface 没有 side-specific 字段，因此两侧输出相同，但非法 side
+必须失败。
 
-最小实现沿用现有 `internal/xraymodel/transport.CreateTransport` 的 Go 风格，仅在
-`internal/xraymodel/security/**` 收敛 `Kind`、typed config/settings 与 constructor；不预实现 TLS/REALITY
-完整细节、证书 UI、inbound validator、compiler orchestration 或通用扩展框架。Worker 文档仅允许
-`docs/pm/PM06/workers/**`。若实现需要发明会改变真实产品行为的字段或初始语义，Worker 必须停止并报 PM，
-PM 再向 Supervisor 返回精确待裁决项。
+非法 settings arm、mode 或 side 返回 zero output + typed error，错误包含 side/path/validation_code；不返回
+partial output，不 fallback/retry，不修改输入。产品仅修改 `internal/xraymodel/transport/**`；Worker 文档仅
+修改 `docs/pm/PM06/workers/**`。不扩张其他 renderer、C17-F01/F02/F03、outbound builder、maps/raw patch、
+Bundle/deployment/policy，也不删除业务代码。
 
-近期 provider 事实仅保留：C17-F08 已提供 `RenderCanonicalJSON(config any) ([]byte, error)`；C17-F04 已提供
-`CompileMinimalRouting(node ir.NodeIR) (map[string]any, error)`。两者均已合入 main，但不解除完整
-compiler/identity maps、C23-F09 或 N05-F01 blocker。完整 lifecycle 证据见
-[`2026-08-30_PM06_PRE_C15_F01.md`](../../archive/2026-08-30_PM06_PRE_C15_F01.md)。
+当前合同是对历史 C14-F05 preflight 缺口的明确裁决。C14-F01 typed surface 与 C14-F03 validator 已在 main，
+足以实现该最小 renderer；完整旧 lifecycle 与 C15-F01 收口见
+[`2026-08-30_PM06_PRE_C14_F05.md`](../../archive/2026-08-30_PM06_PRE_C14_F05.md)。
 
 ## 完成定义
 
@@ -98,41 +97,35 @@ compiler/identity maps、C23-F09 或 N05-F01 blocker。完整 lifecycle 证据�
 
 ## 当前状态
 
-- 状态：C15-F01 lifecycle 已完成。唯一产品 PR
-  [#858](https://github.com/wcyws/xui/pull/858) 已合并。PM Session
-  `01a05060-95c2-7ea0-8c38-3001310046a7`，模型
-  `gpt-5.6-sol` / reasoning `medium`；assigned worktree `/home/capi/.codex/worktrees/245c/xui`，用户 `capi`
-  自有 HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、认证/token，full access、approval never、sudo root
-  capability 已 fresh 验证。
-- baseline：`08343e0bad7c33cebb99d15f036c12611abcfb9f`；普通 Function Issue
-  [#857](https://github.com/wcyws/xui/issues/857) CLOSED；PM tracking
-  [#298](https://github.com/wcyws/xui/issues/298) OPEN。
-- Active Worker：无。唯一 Worker Session `01a05065-218a-71f0-bdd5-3fcc0f1824a0` 已归档；clean worktree
-  `/home/capi/.codex/worktrees/122b/xui` 与已合并本地 branch 已回收；远端产品 branch 已由 GitHub merge
-  lifecycle 删除。初始 detached materialization 已在同一 Worker 内附着到唯一 branch，没有创建第二 Worker。
-- 合同与依赖：catalog/source 的有效最小事实是 `none/tls/reality → SecurityConfig` 且 none 不产生 settings；
-  current canonical 与同包代码不存在冲突。现有 `CreateTransport` 提供相邻 typed constructor 风格；PM05
-  C12-F08 是后续 consumer，本任务只提供真实类型面，不修改或启动 C12-F08。
-- 允许路径：产品仅 `internal/xraymodel/security/**`；Worker 文档仅 `docs/pm/PM06/workers/**`；PM current、
-  archive/index 与 #298 由 PM 维护。不得修改 PM05、catalog、其他 PM current 或 Supervisor global current。
-- 最小验证：none/tls/reality constructor 形状、unknown kind error + zero output、一个 caller-shaped typed usage、
-  输入不变（如适用），以及 focused test/race/vet/build；不增加无关矩阵。
-- blocker：无。若真实字段或 none/tls/reality 初始语义出现会改变产品行为的冲突/缺口，则冻结实现并向
-  Supervisor 返回精确待裁决项。
-- 产品交付：实现 commit `5ecb7a9e98da297f5b7c56e4d26115cda0e16cf4`，Worker Ready head
-  `9474939eb850015fb61b7c1dc65ba0e3adbbbb11`，final PR head
-  `c7ec562622b2b5f7a6594ddbb34f5e590a8c20a0`，merge
-  `98bbccb80bea2e5dd132d938a0cf042cf1b9a6d0`。产品路径仅 `security.go`、`security_test.go` 与
-  `security_external_test.go`（均位于 `internal/xraymodel/security/`）。
-- PM fixed-head 验收：`none` 无 settings arm；`tls`/`reality` 仅匹配的空 typed arm；unknown kind 返回
-  `SecurityConfig{}` + `ErrUnsupportedKind`；external caller-shaped typed usage 可编译。allowlist、调用面、
-  数据流与错误语义通过；focused `go test -count=1`、race、vet、build、gofmt、`git diff --check` 均 PASS。
-  未删除业务代码、fallback、兼容、备用或降级逻辑；未修改 C12-F08。
-- merged-main 验收：`origin/main` 在 merge `98bbccb80bea2e5dd132d938a0cf042cf1b9a6d0` 上再次通过同包
-  test/race/vet/build 与 diff check。
-- 下一步：向 Supervisor 返回短证据包；仅允许 Supervisor 随后 fresh 重评 C12-F08，本 PM 不启动它或其他
-  Function。
-- 已完成能力：C17-F08/F04 近期 provider 事实如上；C14-F01 constructor、C14-F03 validation、C15-F06
-  REALITY short ID generator 均已在 main。旧 lifecycle 不作为当前 Session/branch 恢复入口。
-- Reference：当前 catalog/source contract、canonical 与现有相邻 Go 风格已足够；仅出现具体 Xray 字段语义
-  缺口时才按本 README 的 Reference 提示精确查看。
+- 状态：C14-F05 fixed-head PM 验收通过；唯一产品 PR
+  [#870](https://github.com/wcyws/xui/pull/870) OPEN/Ready/MERGEABLE，待 integrating PM 合并。
+- PM Session：`01a050b1-dba2-7e72-a9dd-8ce9f4bee81d`，模型 `gpt-5.6-sol` / reasoning `medium`；assigned
+  worktree `/home/capi/.codex/worktrees/7314/xui`，用户 `capi`，自有 HOME/CODEX_HOME/认证/token，完全访问、
+  approval never、sudo root capability 已 fresh 验证。
+- baseline：`origin/main@cf8ee6e8003213303cb88bf6c91833c5ebf419b5`；PM tracking
+  [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无普通 C14-F05 Function
+  Issue、产品 PR 或 branch；历史 #395/#402 仅为旧 blocker 文档 PR。
+- 唯一 Function Issue [#869](https://github.com/wcyws/xui/issues/869) OPEN；唯一 branch：
+  `pm06/c14-f05-render-xhttp-settings`。Worker 只允许在同一
+  branch、独立 assigned worktree 内工作。
+- Active Worker：唯一正式 Session `01a050b5-1da9-7ce0-9f62-810286cc17e8`，`gpt-5.6-luna` / reasoning
+  `max`，独立 assigned worktree/cwd `/home/capi/.codex/worktrees/4722/xui`；用户 `capi`，自有
+  HOME/CODEX_HOME/token，full/unrestricted access、approval never、sudo root capability 与 GitHub repo auth
+  已 fresh 验证。Worker 从 detached prep head 附着到唯一现有 branch，未创建第二 branch；preflight commit
+  `4e01a70cb9ec23299b76ef14fae0e52ef6157e4c`，worktree clean。
+- 合同与依赖：C14-F01 typed Config/XHTTP arm 与 C14-F03 validator 已在 main；C14-F05 先调用 validator，
+  输出 typed `XHTTPSettingsJSON`。当前 typed surface 无 side-specific 字段，两侧输出相同；非法 side 严格失败。
+- 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅 `docs/pm/PM06/workers/**`；PM current、
+  archive/index 与 #298 由 PM 维护。
+- 最小验证：inbound/outbound caller-shaped、空 mode→auto、四个明确合法 mode、validator/side failure、zero
+  output、deterministic/input unchanged，以及 focused test/race/vet 和 `go test ./internal/xraymodel/...`。
+- 产品交付：implementation commit `203d2e861e6788d07e77223fe686bff46701c1a5`；Worker Ready head
+  `e6b265afb5ca600d87b4c4f5db88a7446eea4ea1`。新增 typed `Side`、`XHTTPSettingsJSON`、
+  `RenderXHTTPSettings` 与最小 internal/external tests；产品改动仅在 `internal/xraymodel/transport/**`。
+- PM fixed-head 验收：C14-F05 → C14-F03 调用成立；validator-first；空 mode→auto，四个明确 mode 保持；
+  inbound/outbound caller-shaped 输出一致；invalid validator/side 返回 zero output + `DomainError`，context 含
+  side/path/validation_code；JSON 仅 mode；deterministic/input unchanged。focused test/race/vet、
+  `go test ./internal/xraymodel/...`、gofmt、diff-check 全部 PASS；allowlist 与 PR/Issue linkage PASS。
+- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无新增技术债。当前无 blocker。
+- 下一步：integrating PM 合并唯一产品 PR #870，执行 merged-main 验收，关闭/核对 #869，归档 Worker 并回收
+  clean branch/worktree，再完成 durable closeout；不启动其他 Function。
