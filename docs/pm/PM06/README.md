@@ -91,8 +91,9 @@ pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
 
 ## 当前状态
 
-- 状态：C15-F08 lifecycle 启动；Function Issue [#901](https://github.com/wcyws/xui/issues/901) OPEN；唯一 branch
-  `pm06/c15-f08-render-vless-encryption`；PR 待 Worker 首个实现 commit 后创建。
+- 状态：C15-F08 Worker Ready、PM fixed-head 验收通过；Function Issue
+  [#901](https://github.com/wcyws/xui/issues/901) OPEN；唯一普通产品 PR
+  [#902](https://github.com/wcyws/xui/pull/902) OPEN；唯一 branch `pm06/c15-f08-render-vless-encryption`。
 - PM Session：`01a051ae-be7f-79c0-86f7-0372f12434c2`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/17ce/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
   unrestricted、approval never 与 sudo/root capability 已 fresh 验证。
@@ -108,5 +109,11 @@ pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
   worktree detach 后接管唯一 branch 实现。
 - 冻结边界：只改 `internal/xraymodel/security/**` 与 Worker task；若需要 PM05 IR/inbound/outbound 变更则
   停止并上报契约缺口。未启动 C15-F03/F05-F07、C16、C13、C17-F01/F02/F03、C23-F09 或 N05-F01。
+- Worker implementation `4f9d462edd080097cce78c3d9e2bc58ed2507dd6`；Ready head
+  `bd528ccd83f30e6116712c3cc4f3a0c1bf3a59a8`。PM 已核对完整 diff/allowlist、typed input/output、精确 JSON
+  名、side filtering、invalid-side zero typed output、确定性与输入不变；调用数据闭环为 typed protocol config
+  → C15-F08 provider → 未来 C17-F02/F03 consumer，caller 保持未启动。
+- PM fixed-head 验证：focused、race、全 `internal/xraymodel` test/vet/build、gofmt 与 diff-check 全部通过；
+  无返修、PM05 变更、技术债或 blocker。
 - 旧 remote/local `codex/pm06-c14-f01` 的两个未入 main commit 经 `git cherry` 均确认 patch 已进入 current
   main，且无 PR/blocker/未交接价值，已按 lifecycle 回收；未删除业务、fallback、兼容、备用或降级逻辑。
