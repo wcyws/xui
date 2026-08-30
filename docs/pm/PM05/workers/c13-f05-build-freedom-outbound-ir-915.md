@@ -97,3 +97,11 @@ C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F0
 - fresh `origin/main` 为 `4b8e1373586fc66a5f48f123bf88bb21972c472b`；三个要求的 baseline SHA 均为 ancestor。
 - GitHub：账号 `wcyws`，#22/#915/#916 OPEN，PR base/head 正确；未发现路径或产品合同冲突。
 - PM 启动验收通过；Worker 可附着唯一 branch 并开始实现。
+
+## 当前 blocker
+
+- fresh 代码确认 `security.KindNone == "none"`，而 `security.SecurityConfig{}` 的 `Kind == ""`。
+- C13-F12 `validateNoCombinationSettings` 要求 `Security.Kind == security.KindNone`；因此本轮要求的字面零值
+  `SecurityConfig{}` 会稳定产生 `outbound.security_unsupported` at `security.kind`，Freedom builder 无法成功。
+- Worker 已停止编码且未改产品代码。PM 已向 Supervisor 上报两个会改变合同的选择：把“零值”解释为
+  语义 None 并传 `KindNone`，或修改已交付 C13-F12 接受字面零值；等待唯一裁决后只恢复本 Function。

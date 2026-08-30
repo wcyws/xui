@@ -112,6 +112,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   xraymodel tests、xraymodel vet、gofmt 与 diff check。
 - Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；C13-F05 需记录实际
   Freedom 文件、采用与拒绝内容。
+- Blocker：本轮要求 C13-F05 调用 C13-F12 时传字面零值 `security.SecurityConfig{}`，但已合并 C13-F12
+  仅接受 `SecurityConfig{Kind: security.KindNone}`；前者的空 `Kind` 会返回
+  `outbound.security_unsupported`。Worker 已停止且未改产品代码；PM 已把“语义 None”或修改既有 validator
+  的精确选择上报 Supervisor，等待唯一裁决。
 - 不处理：C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
   后续链，不裁决 C15-F03 冲突。
-- 下一步：创建唯一 Function Issue、Worker task 和唯一正式 Worker，完成启动验收后只推进本 Function。
+- 下一步：等待 Supervisor 裁决 zero-value security 冲突；裁决后只恢复同一 Worker/Function。
