@@ -61,7 +61,7 @@ cwd/worktree、当前 `capi` 用户自己的 HOME/CODEX_HOME/认证/token 与完
   `pm05/c12-f08-validate-inbound-combination`，tracking `origin/...`，clean，ahead/behind `0/0`。
 - GitHub：#22/#860 OPEN；#857 CLOSED；#858/#859 MERGED。初始 detached materialization 已由同一 Worker
   附着到唯一 branch，未创建第二 Worker。
-- 实现/验证/PR：实现与 focused 验证已完成；commit/push/PR 待最终收口回写。
+- 实现/验证/PR：已完成；commit `14391f7` 已推送到唯一 branch；普通产品 PR `#861` 已创建并关联 `#860`、`#22`，等待 PM 验收。
 
 ## 实现证据
 
@@ -92,3 +92,12 @@ cwd/worktree、当前 `capi` 用户自己的 HOME/CODEX_HOME/认证/token 与完
 - `go test -race ./internal/xraymodel/inbound`：通过。
 - `go vet ./internal/xraymodel/inbound`、`go build ./internal/xraymodel/inbound`：通过。
 - `gofmt -l internal/xraymodel/inbound`、`git diff --check`：无输出；当前未跟踪修改仅位于允许的 inbound 路径与本 Worker task。
+
+## Ready handoff
+
+- 产品 PR：[#861](https://github.com/wcyws/xui/pull/861)，base `main`，head
+  `pm05/c12-f08-validate-inbound-combination`，当前 OPEN；正文已明确 `Closes #860`、`Refs #22`、Reference
+  采用/拒绝与 out-of-scope。
+- 提交：`14391f7`（`[PM05][C12-F08] validate inbound combinations`），已 push；实现仅触及
+  `internal/xraymodel/inbound/**` 与本 Worker task。
+- 当前 Worker handoff 状态：Ready，等待 PM review/acceptance；不启动 C12-F09/F10 或其他 Function，不执行合并。
