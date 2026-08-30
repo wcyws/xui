@@ -61,4 +61,34 @@ cwd/worktree、当前 `capi` 用户自己的 HOME/CODEX_HOME/认证/token 与完
   `pm05/c12-f08-validate-inbound-combination`，tracking `origin/...`，clean，ahead/behind `0/0`。
 - GitHub：#22/#860 OPEN；#857 CLOSED；#858/#859 MERGED。初始 detached materialization 已由同一 Worker
   附着到唯一 branch，未创建第二 Worker。
-- 实现/验证/PR：待 Worker 回写。
+- 实现/验证/PR：实现与 focused 验证已完成；commit/push/PR 待最终收口回写。
+
+## 实现证据
+
+- 新增 `internal/xraymodel/inbound/inbound.go`：定义 PM05-owned `Config` aggregate，字段复用
+  `ir.ProtocolKind`、`transport.Config` 与 `security.SecurityConfig`；`ValidateInboundCombination` 返回
+  现有 `ir.ValidationReport`，始终创建 non-nil `Findings`，只读取 protocol/transport/security kind。
+- 冻结矩阵已实现：VLESS 接受 RAW/XHTTP/WS/gRPC 与 None/TLS；REALITY 仅接受 RAW/XHTTP/gRPC；WS+REALITY
+  返回组合 finding；Hysteria2 仅接受 Hysteria+TLS；其他 protocol 返回 unsupported finding。所有 finding 使用稳定
+  code 与字段 path，按固定 protocol→transport→security/组合顺序输出；不修正或修改输入。
+- 未调用或重复 `transport.ValidateTransport` / `security` 内部 settings/value 校验；不检查 settings arm，避免扩大
+  C12-F08 结构边界。
+- 新增 `internal/xraymodel/inbound/inbound_test.go`，覆盖 VLESS 全部合法矩阵、WS+REALITY、Hysteria2 合法/非法、
+  unsupported protocol、stable findings order、合法 non-nil empty findings、输入不变与 nested settings 不重复校验。
+
+## Reference 与范围证据
+
+- 采用 current source spec `docs/source/planning_v2.0/XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md` 的 C12 入站约束与
+  `hysteria2_tls` preset，以及精确 Reference `XTLS/Xray-core@c1958dba04ba065cd82a05b65bfe877e2323f0cc` 的
+  `infra/conf/transport_internet.go`：REALITY 只接受 RAW、XHTTP、gRPC。
+- 明确拒绝 Reference 中额外 transport/protocol、渲染、settings/value 校验、默认替换、错误副作用与 legacy 行为；
+  本 Function 只实现冻结的 protocol/transport/security 兼容矩阵。
+- Out-of-scope：C12-F09/F10、C13、C11-F04、compiler、raw patch、identity maps、C23-F09、N05-F01、PM06、
+  transport/security 内部 validator、fallback/兼容/降级逻辑删除；未修改这些范围。
+
+## 验证证据
+
+- `go test ./internal/xraymodel/inbound ./internal/xraymodel/ir ./internal/xraymodel/transport ./internal/xraymodel/security`：通过。
+- `go test -race ./internal/xraymodel/inbound`：通过。
+- `go vet ./internal/xraymodel/inbound`、`go build ./internal/xraymodel/inbound`：通过。
+- `gofmt -l internal/xraymodel/inbound`、`git diff --check`：无输出；当前未跟踪修改仅位于允许的 inbound 路径与本 Worker task。
