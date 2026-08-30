@@ -100,8 +100,8 @@ C14-F01 typed Config/Hysteria arm、C14-F03 validator 与 C14-F05 shared Side/er
 
 ## 当前状态
 
-- 状态：C14-F08 lifecycle active；唯一 Function Issue
-  [#873](https://github.com/wcyws/xui/issues/873) OPEN，当前尚无产品 PR。
+- 状态：C14-F08 Ready，唯一 Function Issue [#873](https://github.com/wcyws/xui/issues/873) OPEN；唯一普通
+  产品 PR [#874](https://github.com/wcyws/xui/pull/874) OPEN，等待 PM 合并。
 - PM Session：`01a050cf-a4a0-7143-87bb-7e0cf9edcdd5`，模型 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/7fd8/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo/root capability 已 fresh 验证。
@@ -122,6 +122,13 @@ C14-F01 typed Config/Hysteria arm、C14-F03 validator 与 C14-F05 shared Side/er
 - 最小验证：inbound/outbound caller-shaped；version=2；timeout 0→60、2/600 保持；validator-first；invalid
   kind/arm/version/timeout/side 返回 zero typed error/context；deterministic/input unchanged；精确 JSON keys；
   focused test/race/vet 与 `go test ./internal/xraymodel/...`。
-- 删除/债务：禁止删除业务代码、fallback、兼容、备用或降级逻辑；当前无技术债/blocker。
-- 下一步：创建并验收唯一 Worker，完成实现、fixed-head review/验证、普通产品 PR 合并与完整 lifecycle 收口；
-  完成后只解除 C17-F02/F03 的 Hysteria transport renderer 依赖，不启动下一 Function。
+- Worker Ready：implementation commit `7a1bd8a64669f4c62a8ec3ea5c9f41f70fc83cb8`；Ready head
+  `7dbae30eaae3af134ee078aef82fd245f9f58dcd`。新增 typed `HysteriaSettingsJSON`、
+  `RenderHysteriaSettings` 与最小 internal/external tests。
+- PM fixed-head 验收：allowlist PASS；C14-F08 → C14-F03 且 validator-first；version=2；timeout 0→60、2/600
+  保持；inbound/outbound 输出相同；invalid kind/arm/version/timeout/side 返回 zero typed `DomainError`，context
+  含 side/path/validation_code；JSON keys 精确；deterministic/input unchanged。focused test/race/vet、
+  `go test ./internal/xraymodel/...`、gofmt 与 diff-check 全部 PASS。
+- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无新增技术债。当前无 blocker。
+- 下一步：合并 #874，关闭 #873，停止并归档 Worker，回收 clean branch/worktree，更新 durable closeout；完成后
+  只解除 C17-F02/F03 的 Hysteria transport renderer 依赖，不启动下一 Function。
