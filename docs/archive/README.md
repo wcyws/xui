@@ -337,6 +337,12 @@
   原始表达时读取。
 - 旧 Zcode 评审、批次与提示词统一从 [`zcode/README.md`](zcode/README.md) 精确定位。
 
+## 2026-08-30 C16-F07 自然收口后暂停
+
+- [`2026-08-30_USER_DIALOGUE_PAUSE_AFTER_C16_F07.md`](2026-08-30_USER_DIALOGUE_PAUSE_AFTER_C16_F07.md)：
+  保存用户要求“本轮自然停止后暂停一下”的原始表达；用于说明 C16-F07 完整收口后暂停新调度，恢复时仍以
+  current 与 fresh 事实重新判断下一项。
+
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 
 - [`2026-08-30_PM05_PRE_C12_F08.md`](2026-08-30_PM05_PRE_C12_F08.md)：PM05 从已完成 Neutral IR
