@@ -87,7 +87,7 @@
 - 未把相邻 PM 的业务逻辑吸收到本范围。
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
-## Current — C09-F08 active Worker accepted
+## Current — C09-F08 delivered lifecycle
 
 - Unique product task: C09-F08 `ListNodeClients(nodeID)`. Formal PM Session
   `01a04e5b-09ce-7050-8e54-0d3275690605`, user-assigned `gpt-5.6-sol/medium`, root saved project
@@ -114,6 +114,18 @@
   `5d0e3468bc1e4541384e156a868695345ec46f06`, `origin/main@2a14101145e6774978e95ad654760f404fc442a9`,
   clean worktree, matching frozen contract, existing providers/migrations, and no implementation/PR before
   authorization. The bounded task is [`workers/C09-F08.md`](workers/C09-F08.md).
+- Worker implementation commit `2e6730959b9d7dd3cf2590089879d61ea869127e`; Worker evidence/final
+  handoff head `5210719db681b16e24a4aeccacc76cf18ba0e4bb`; unique product
+  [PR #846](https://github.com/wcyws/xui/pull/846) links Function Issue #845 and tracking #830. Worker delta
+  from PM acceptance is limited to `internal/controller/clients/list_node_clients.go`, its test, and the
+  Worker task. PM fixed-head review confirmed the product allowlist, exact C01-F18 -> ordered serial C01-F12
+  calls, complete/non-nil success, nil/no-partial failure, preserved provider code/direct cause, safe diagnostic
+  context, explicit binding/stat-identity pairing, and no display/credential leakage or identity derivation.
+- PM verification passed fresh focused clients tests, clients race, clients vet/build, real store/migration
+  affected tests, store/migration vet/build, and `git diff --check` apart from the pre-existing archive EOF
+  formatting corrected in the PM final commit. No business, fallback, compatibility, backup, or degradation
+  code was deleted; no technical debt or blocker remains. Final GitHub merge/Issue/branch/worktree lifecycle
+  state is recorded in #830 and must still be read fresh.
 
 ## Current contract, dependencies, and boundary
 
