@@ -70,16 +70,18 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 当前 Security 顺序
+## 当前 Advanced Stream 顺序
 
-最新完成任务是 `C15-F08 RenderVLESSEncryption(protocolConfig, side)`，Function Issue
-[#901](https://github.com/wcyws/xui/issues/901) CLOSED。它是无 callee 的协议层 provider，为未来 C17-F02/F03 一次
-补齐 inbound `decryption`/`flow` 与 outbound `encryption`/`flow` edge；不写 stream security，不实现 caller。
+当前唯一任务是 `C16-F05 ValidateFinalMask(config, transport)`。它在 PM06-owned
+`internal/xraymodel/advanced/**` 建立唯一 typed `FinalMaskConfig`/QUIC seam，输出现有
+`ir.ValidationReport`；直接 caller 为后续 C16-F06，无 direct callee。C16-F06 后续由 C17-F02/F03 消费，
+本 lifecycle 不实现任何 caller，也不修改只读消费的 `transport.Config` 或 `ir.ValidationReport`。
 
 pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
-`infra/conf/vless.go` 冻结 wire 字段和 side 归属。最小 typed 输入/输出、invalid side 错误和测试边界见
-[`workers/C15-F08.md`](workers/C15-F08.md)。C15-F04 closeout 已迁入
-[`2026-08-30_PM06_PRE_C15_F08.md`](../../archive/2026-08-30_PM06_PRE_C15_F08.md)。
+`infra/conf/transport_finalmask.go`、`infra/conf/transport_internet.go` 与相关 Hysteria transport 配置冻结
+TCP/UDP mask 类型、QUIC congestion/profile 和关键范围。采用其实际允许集合和边界；拒绝其 Build 期间
+lowercase/default 写回、debug 环境变量副作用及旧 Hysteria 字段兼容路径。C15-F08 closeout 已迁入
+[`2026-08-30_PM06_PRE_C16_F05.md`](../../archive/2026-08-30_PM06_PRE_C16_F05.md)。
 
 ## 完成定义
 
@@ -91,30 +93,18 @@ pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
 
 ## 当前状态
 
-- 状态：C15-F08 lifecycle 已完成；Function Issue [#901](https://github.com/wcyws/xui/issues/901) CLOSED；
-  唯一普通产品 PR [#902](https://github.com/wcyws/xui/pull/902) MERGED；product merge
-  `99ee1c9b18a3e8a477968489a4eb946585ab4db7`。
-- PM Session：`01a051ae-be7f-79c0-86f7-0372f12434c2`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
-  worktree `/home/capi/.codex/worktrees/17ce/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
+- 状态：C16-F05 pre-Worker 启动；fresh 无重复 C16-F05/ValidateFinalMask Function Issue、产品 PR 或实现
+  branch；tracking [#298](https://github.com/wcyws/xui/issues/298) OPEN。
+- PM Session：`01a051cb-3fd8-7503-bd7c-97ca51639591`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
+  worktree `/home/capi/.codex/worktrees/c1fa/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
   unrestricted、approval never 与 sudo/root capability 已 fresh 验证。
-- baseline：`HEAD=origin/main@2df1192aa643810d5a19a8603e4a04386f976c71`，包含 C15-F04 product merge #898
-  `aced414419a4f3eeaf9d1d32894e0972456e087d`、PM closeout #899
-  `d99bdf7b18dcdc86362948092dcacd3fbebb89f1` 与 Supervisor closeout #900；tracking
-  [#298](https://github.com/wcyws/xui/issues/298) OPEN。
-- fresh duplicate search：#901 创建前无 C15-F08/RenderVLESSEncryption 普通 Function Issue、PR 或实现 branch。
-- Worker：唯一正式 Worker Session `01a051b3-1625-7082-87e9-643fe84b8766`，固定
-  `gpt-5.6-luna` / reasoning `max`，系统分配 worktree `/home/capi/.codex/worktrees/2360/xui`；用户 `capi`
-  自有 HOME/CODEX_HOME/GitHub 认证，filesystem unrestricted、approval never 与 sudo/root capability 已
-  fresh 验证。启动 detached HEAD/本地与远端 branch 均为 `cbb51f6`，PM 启动验收通过；实现完成后已
-  归档，远端 branch 已由 merge lifecycle 删除，clean worktree/local branch 已回收。
-- 冻结边界：只改 `internal/xraymodel/security/**` 与 Worker task；若需要 PM05 IR/inbound/outbound 变更则
-  停止并上报契约缺口。未启动 C15-F03/F05-F07、C16、C13、C17-F01/F02/F03、C23-F09 或 N05-F01。
-- Worker implementation `4f9d462edd080097cce78c3d9e2bc58ed2507dd6`；Ready head
-  `bd528ccd83f30e6116712c3cc4f3a0c1bf3a59a8`；PM accepted/final PR head
-  `523107edb33c046cd91997943a3bb204862ac9cb`。PM 已核对完整 diff/allowlist、typed input/output、精确 JSON
-  名、side filtering、invalid-side zero typed output、确定性与输入不变；调用数据闭环为 typed protocol config
-  → C15-F08 provider → 未来 C17-F02/F03 consumer，caller 保持未启动。
-- PM fixed-head 验证：focused、race、全 `internal/xraymodel` test/vet/build、gofmt 与 diff-check 全部通过；
-  merged main 独立复验同样通过。无返修、PM05 变更、技术债或 blocker；未预排下一 Function。
-- 旧 remote/local `codex/pm06-c14-f01` 的两个未入 main commit 经 `git cherry` 均确认 patch 已进入 current
-  main，且无 PR/blocker/未交接价值，已按 lifecycle 回收；未删除业务、fallback、兼容、备用或降级逻辑。
+- baseline：`HEAD=origin/main@9a3b57a094de34dd485c56511b7413ea5817f5fc`，包含 Supervisor dispatch
+  #905；唯一实现 branch `pm06/c16-f05-validate-final-mask`。Active Worker 仍为 none，Function Issue/PR
+  尚未创建。
+- 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
+  `docs/pm/PM06/workers/C16-F05.md`。`internal/xraymodel/transport/**` 与 `internal/xraymodel/ir/**` 只读；
+  如需修改则停止并上报 Supervisor。
+- 不启动 C16-F06、C13-F12/F05-F11、C11-F04、C15-F03、C17-F02/F03/F01、C23-F09、N05-F01，
+  不预派后续链；C15-F03 的 allowInsecure/removed-feature 冲突保持未裁决。
+- Reference 已 fresh 核对 pinned commit；Worker task、Function Issue、正式 Worker 与产品 PR 将按唯一生命周期
+  顺序创建。当前没有技术债或 blocker。
