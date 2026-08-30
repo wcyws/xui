@@ -10,6 +10,7 @@
 - 正式 Supervisor Session `01a050c2-ee58-7eb0-9088-7087ce62f2f4` 位于 `capi` host，系统分配 worktree
   `/home/capi/.codex/worktrees/1db7/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
+  因上下文增长及一次误归档中断，本 Session 已冻结新 PM 派发并进入正式换届。
 - 最近 PM durable baseline 是 `93fc1c3d355344bef799a4ac5ff8ea00daeb3481`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
   worktree 已回收。源 Supervisor `01a0502a-03c6-7e62-9d1c-d75b7f0e8077` 已确认接管并归档。
@@ -44,8 +45,10 @@
 3. C23-F09 继续等待 C17-F01 提供 raw-patch 后与 final JSON 一致的 `CompiledNode.AppliedIdentities`；
    N05-F01 继续等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的完整真实 build/apply/read 链。不得直接启动
    C17-F01、C23-F09 或 N05-F01。
-4. 下一步只创建一次性 Reviewer，基于 fresh catalog/call edges、代码与 tests，在 C14/C15/C16 renderer 或
-   C13 provider 中选择一条唯一最小 Function。Reviewer 返回后只创建唯一 owning PM；不预派整条链。
+4. 一次性 Reviewer `01a050de-4001-7de2-8932-c944a6410e3f` 已 fresh 选择 PM06 C14-F04
+   `RenderRawSettings(config)`：复用现有 C14-F01 `KindRaw`/`RawSettings{}` 与 C14-F03 validator，新增 typed
+   `RawSettingsJSON{}`，成功 JSON 精确为 `{}`；只解除 C17-F02/F03 的 RAW renderer edge。Reviewer 已归档，
+   当前 Supervisor 换届冻结期间不派 PM；继任 Supervisor fresh 接管后创建唯一 PM06，不预派后续链。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
