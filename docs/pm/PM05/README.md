@@ -87,18 +87,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`C13-F05 BuildFreedomOutboundIR(outbound)` lifecycle 启动中；PM tracking #22 保持 OPEN。baseline 为
-  Supervisor dispatch #914 merge `4b8e1373586fc66a5f48f123bf88bb21972c472b`，已包含 C13-F12 product #911
+- 状态：`C13-F05 BuildFreedomOutboundIR(outbound)` lifecycle 已完成。Function Issue #915 CLOSED；唯一产品
+  PR #916 以 merge commit `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` 合入 `main`；PM tracking #22
+  保持 OPEN。baseline 为 Supervisor dispatch #914 merge
+  `4b8e1373586fc66a5f48f123bf88bb21972c472b`，已包含 C13-F12 product #911
   `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 与 closeout #912
   `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。
-- 当前任务：只实现 C13-F05 Freedom builder；唯一 direct callee 是已完成 C13-F12，direct caller 是 C11-F04。
-  Function Issue #915 OPEN；唯一 branch `pm05/c13-f05-build-freedom-outbound-ir`；产品 PR #916 OPEN。
-- Active Worker：唯一正式 Worker Session `01a0520e-c2b2-71e0-a4ec-789a6ddc6829`
-  （`gpt-5.6-luna` / reasoning `max`），assigned worktree `/home/capi/.codex/worktrees/5e2a/xui`。PM 已验收
-  `capi` uid/gid、own HOME/CODEX_HOME、完全访问/approval、clean worktree、GitHub token、#22/#915/#916 与
-  baseline；创建初态 detached at `07d13a5cc64fc7a4c06567d0797c6d9e2d19b6d3`，待附着唯一 branch。Worker task
-  为 [`workers/c13-f05-build-freedom-outbound-ir-915.md`](workers/c13-f05-build-freedom-outbound-ir-915.md)。旧
-  C13-F12 current 已迁至
+- 当前任务：无；本 PM 不自行启动下一 Function。
+- Active Worker：无。唯一正式 Worker Session `01a0520e-c2b2-71e0-a4ec-789a6ddc6829`
+  （`gpt-5.6-luna` / reasoning `max`）已归档；assigned worktree
+  `/home/capi/.codex/worktrees/5e2a/xui`、本地/远端 product branch
+  `pm05/c13-f05-build-freedom-outbound-ir` 已 clean 回收。Worker task
+  [`workers/c13-f05-build-freedom-outbound-ir-915.md`](workers/c13-f05-build-freedom-outbound-ir-915.md) 保留
+  完整启动、冲突裁决、实现、Reference、验证与验收证据。旧 C13-F12 current 已迁至
   [`2026-08-30_PM05_PRE_C13_F05.md`](../../archive/2026-08-30_PM05_PRE_C13_F05.md)。
 - 合同边界：最小与完整 Freedom 输入均稳定映射为 PM05-owned `OutboundIR`，保持可序列化、确定性和输入
   不变，并真实调用 `ValidateOutboundCombination`。只支持 pinned Xray-core v26.7.28 的 `noises` 与
@@ -110,8 +111,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `security/**`、`advanced/**` 只读；如确需修改先上报 Supervisor。
 - 最小验证：最小/完整 Freedom 映射、序列化确定性、输入不变、真实 validator 调用；执行 outbound/full
   xraymodel tests、xraymodel vet、gofmt 与 diff check。
-- Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；C13-F05 需记录实际
-  Freedom 文件、采用与拒绝内容。
+- 已交付 provider：`ResolvedOutbound` 嵌入 `ir.ResolvedOutbound` 并携带 typed `FreedomConfig`；
+  `BuildFreedomOutboundIR` 保留 ID/tag/protocol/send-through/dependency，映射完整 Freedom arm，并真实调用
+  C13-F12。direct consumer C11-F04 尚未启动。
+- Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；实际核对
+  `infra/conf/freedom.go`、`proxy/freedom/config.proto`、`infra/conf/freedom_test.go`。采用当前字段/wire/test
+  证据；拒绝 `targetStrategy`、removed singular `noise`、legacy `ipsBlocked` 与无关 renderer validation。
 - 已裁决冲突：Supervisor 选择“零值 security”按未启用/无配置的语义解释，C13-F05 必须显式传
   `security.SecurityConfig{Kind: security.KindNone}`；`transport.Config{}` 与 `advanced.FinalMaskConfig{}`
   保持字面零值。不得修改 C13-F12 validator 或扩大 standalone protocol 行为。Worker 在裁决前未改产品代码，
@@ -122,5 +127,6 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `1141a56780a0b6341a57c298aac2a76b1455fe7f`。PM fixed-head 已核对
   allowlist、typed Freedom 完整 surface、neutral JSON、真实 C13-F12 调用、Supervisor security 裁决、零值
   error、确定性与输入不变；现场通过两组 tests、xraymodel vet、gofmt 与 full-branch diff check（并修正一处
-  PM-owned archive 尾部空行）。技术债/blocker none。
-- 下一步：合并唯一产品 PR #916，收口 #915/current 与 Worker/branch/worktree；不启动下一 Function。
+  PM-owned archive 尾部空行）。merged-main `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` 再次通过全部验证。
+  技术债/blocker none。
+- 下一步：向 Supervisor 返回短证据包；不自行归档 PM，不启动下一 Function。

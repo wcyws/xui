@@ -154,3 +154,16 @@ C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F0
 - PM 现场通过 `go test -count=1 ./internal/xraymodel/outbound/...`、
   `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 full-branch diff check。
   技术债 none，blocker none；允许合并原 PR #916。
+
+## Lifecycle closeout
+
+- 唯一产品 PR #916 已以 merge commit `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` 合入 `main`；Function
+  Issue #915 已关闭。final PR head `85eeed13d5cd480fab74cd019c79b53a2ea2f36f`，Worker final Ready head
+  `a7a0c342b9640de6e298f0f3c95860d9527a592c`，实现 commit
+  `1141a56780a0b6341a57c298aac2a76b1455fe7f`。
+- merged-main 上 outbound/full xraymodel tests、xraymodel vet、gofmt 与 baseline diff check 全部通过。
+- Worker 最终确认 detached worktree clean、无未推送 commit 且产品 branch 已无 ahead；Session
+  `01a0520e-c2b2-71e0-a4ec-789a6ddc6829` 已归档，assigned worktree、本地 branch 与远端 product branch
+  已 clean 回收。
+- C13-F05 只交付 Freedom builder 并解除 C11-F04 的该项 direct-callee blocker；未启动 C13-F06–F11、
+  C11-F04 或其他 Function。技术债/blocker none。
