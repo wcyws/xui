@@ -35,8 +35,9 @@
   C11-F04 尚缺 C13-F06–F10。C13-F06 relay 标识与 C15-F03 冲突仍未裁决；不直接启动 C11-F04、
   C17-F02/F03/F01、C23-F09 或 N05-F01。PM06 C16-F06 `RenderFinalMask` 已完整收口：#928 CLOSED、
   #929/#930 MERGED，product merge `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`，durable main
-  `269c07456656447cca3583f06a504ffb4b0eb202`；唯一 Worker/PM 已归档并回收。下一步由一次性 Reviewer 从
-  C13-F07–F10 与其他 fresh ready leaf 中选择唯一项，继续避开 C13-F06/C15-F03 冲突且不预派后续链。
+  `269c07456656447cca3583f06a504ffb4b0eb202`；唯一 Worker/PM 已归档并回收。一次性 Reviewer 已选择 PM05
+  C13-F07 `BuildHysteria2OutboundIR` 为唯一下一项：它只依赖已合入的 C13-F12，并复用现有 HY2/transport/
+  TLS/FinalMask typed seam；继续避开 C13-F06/C15-F03 冲突且不预派后续链。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
