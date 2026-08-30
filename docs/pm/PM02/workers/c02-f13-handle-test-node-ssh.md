@@ -24,6 +24,8 @@ Node → Credential → HostKey → authenticated SSH → `true` / `uname` / `ca
 - `internal/controller/httpapi/nodes/**` 与对应测试；
 - `internal/controller/httpapi/router.go` 与直接 `router_test.go`；
 - `internal/controller/app/controller.go`、`internal/controller/app/start_controller.go` 与两者直接测试。
+- 额外授权 A 的唯一新增路径：`internal/controller/sshtransport/manager_test.go`；必须保持
+  `package sshtransport`，仅移除其对 app 的测试依赖并直接建立测试 SQLite。
 
 允许修改的文档路径：本文件、`docs/pm/PM02/README.md`。Issue/PR 与 PM tracking 由 PM 管理。
 
@@ -48,24 +50,15 @@ GitHub PM issue / Worker issue：PM tracking `#38`；Function Issue `#998`；dra
 
 明确允许但尚未完成的技术债及退出条件：无。
 
-## Worker result / blocker
+## Worker result / validation
 
-实现已完成到当前冻结范围，代码提交如下：`499042a`（HandlerTestNodeSSH 与安全 DTO/wire 映射）、`4975c33`（production route）、`4e32d56`（真实 repository/AuthResolver/HostKeyProvider/ConnectionManager/Run adapter/NodeSSHTester composition 与 StartController pool shutdown）、`3c0df0b`（真实 persisted SSH → HTTP integration proof）。
+实现与授权 A 修复已完成，代码提交如下：`499042a`（HandlerTestNodeSSH 与安全 DTO/wire 映射）、`4975c33`（production route）、`4e32d56`（真实 repository/AuthResolver/HostKeyProvider/ConnectionManager/Run adapter/NodeSSHTester composition 与 StartController pool shutdown）、`3c0df0b`（真实 persisted SSH → HTTP integration proof）、`dc13d3a`（保持 `package sshtransport`，仅移除 `manager_test.go` 对 app 的测试依赖，改用现有 `modernc.org/sqlite` 与测试 pragma/schema）。
 
 调用链已闭合：`HTTP POST /api/v1/nodes/{id}/test-ssh` → `C02-F13` → `C03-F06` → production `C05-F04 Run` adapter → `ConnectionManager` → persisted Node/Credential/Auth/HostKey。path ID 原样传递，path-only POST 不调用 decoder；成功 wire 为统一 envelope、四阶段 bool 与 `uname`/`os_release` JSON string；已知 C03 阶段失败保留原 phase/cause 链，wire 仅暴露白名单 phase 与既有 `UNAVAILABLE` 语义；StartController 返回后关闭 connection manager。
 
-已通过：`go test -race ./internal/controller/httpapi/nodes ./internal/controller/httpapi ./internal/controller/app`；`go build ./...`；真实 persisted SSH integration（host-key 持久化、一次 authenticated pooled handshake、`true`/`uname`/`cat /etc/os-release` 三次执行）；代码 focused tests、router、composition/shutdown。
+原 `go test ./...` cycle 已按授权 A 解除：`manager_test.go` 仍保持 `package sshtransport`，`openManagerDatabase` 直接使用现有 `modernc.org/sqlite` 建立测试 SQLite，配置 busy timeout、foreign keys、WAL pragma，并创建原有三表 schema；全部 manager lifecycle/concurrency/真实 SSH/persistence 断言保留。此前列出的 PM03 测试包边界与第四 production cmd 两条路径均未采用。
 
-阻塞：`go test ./...` 失败于现有 PM03 in-package test 依赖链：
-
-```text
-FAIL github.com/wcyws/xui/internal/controller/sshtransport [setup failed]
-package github.com/wcyws/xui/internal/controller/sshtransport
-    imports github.com/wcyws/xui/internal/controller/app from manager_test.go
-    imports github.com/wcyws/xui/internal/controller/sshtransport from controller.go: import cycle not allowed in test
-```
-
-该 cycle 由本任务要求的 `app/controller.go` production composition 引入到测试构建图；生产 `go build ./...` 不受影响。三处已授权 PM00 integration 路径（`httpapi/router.go`、`app/controller.go`、`app/start_controller.go`）无法在不改变产品链的前提下解除：最小路径一是修改 forbidden PM03 `internal/controller/sshtransport/manager_test.go` 的测试依赖/包边界；最小路径二是把 composition 移到 forbidden `cmd/xpanel-controller/main.go` 第四 production 路径并改为注入。Worker 不自行选择或执行任一路径，等待额外授权。
+fresh 已通过：`go test ./internal/controller/sshtransport`；`go test -race ./internal/controller/sshtransport`；`go test -race ./internal/controller/httpapi/nodes ./internal/controller/httpapi ./internal/controller/app`；`go test -race ./internal/controller/httpapi/nodes -run '^TestHandleTestNodeSSHRealProductionPersistedChain$' -count=1`；`go build ./...`；`go test ./...`；真实 persisted SSH integration（host-key 持久化、一次 authenticated pooled handshake、`true`/`uname`/`cat /etc/os-release` 三次执行）；`gofmt -d`、`git diff --check`、exact allowlist audit。production composition、wire contract 与 StartController shutdown ownership 未变。
 
 不在本任务处理：其他 PM00 common/task、PM03 transport实现、schema/migrations、Web、Bootstrap、C05-F06、
 catalog/core/status；不添加 retry/backoff/keepalive/health/eviction/coalescing/output limit/fallback。
