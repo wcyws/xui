@@ -165,3 +165,16 @@ typed error/context。不要把 Reference 的 absent response 当作本产品输
   `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt、full-branch diff check 与
   Worker allowlist check；PR #921 head 精确一致且 mergeable/CLEAN。Reference 记录与 pinned source 一致，
   技术债/blocker none；允许合并原 PR #921。
+
+## Lifecycle closeout
+
+- 唯一产品 PR #921 已以 merge commit `f88bcb5350213ada92b87147ff850e88e3568122` 合入 `main`；Function
+  Issue #920 已关闭。final PR head `4d0799ec29c2c66c195683331cdd022fc936b52f`，Worker Ready head
+  `d987d2bed8f58551210d111609915833fb2f7fa3`，实现 commit
+  `c3af218c5672082d3fdab9e514e1fae6c9f23486`。
+- merged-main 上 outbound/full xraymodel tests、xraymodel vet、gofmt 与 baseline diff check 全部通过。
+- Worker 最终确认 worktree clean、branch ahead/behind 0/0、无未推送 commit，且验收 head 为 product merge
+  ancestor；随后 detach 到产品 merge。正式 Session `01a0522b-1042-7850-b8af-61d283bee53a` 已归档，assigned
+  worktree、本地 branch 与远端 product branch 已 clean 回收。
+- C13-F11 只交付 Blackhole typed arm/builder 并解除 C11-F04 的该项 direct-callee blocker；未启动
+  C13-F06–F10、C11-F04 或其他 Function，未裁决 C13-F06 relay 标识或 C15-F03 冲突。技术债/blocker none。
