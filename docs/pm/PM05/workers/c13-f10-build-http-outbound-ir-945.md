@@ -88,3 +88,21 @@ blocker、不归档、不替换、不跨用户。
   无首尾空白，端口限于 1–65535，认证要求 username/password 成对，`uint32` user level 原样保留。
   focused outbound tests、`go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、
   gofmt 与 `git diff --check` 当前均通过。
+
+## Ready handoff
+
+- 产品实现 commit：`3fb0d21f8eea913242e4160e7e1484d5ca02865a`，已推送唯一 branch
+  `pm05/c13-f10-build-http-outbound-ir`；唯一产品 PR 为
+  [#946](https://github.com/wcyws/xui/pull/946)，标题含 `[PM05][C13-F10]`，已关联 #945 与 #22，当前
+  OPEN，等待 PM review/返修/验收/合并/收口。
+- 实际 Worker 修改路径仅为 `internal/xraymodel/outbound/freedom.go`、`http.go`、`http_test.go`、
+  `http_external_test.go` 与本 task；产品 allowlist 仅 `internal/xraymodel/outbound/**`，未修改
+  `internal/xraymodel/ir`、validator、transport/security/advanced、renderer/compiler、go.mod 或其他
+  Function。启动 baseline `07596b1…` 与 upstream `origin/main=ac6981e…` 的差异仅作 integrated baseline
+  记录；merge 引入的 upstream/lifecycle docs 不属于本 Worker 产品实现 diff。
+- 验证证据：`go test -count=1 ./internal/xraymodel/outbound/...`、
+  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt、
+  `git diff --check` 全部通过；覆盖完整映射、无认证、认证与 level、协议/validator/字段失败、zero output、
+  no-leak、导出 caller seam、确定性与输入不变。
+- 遗留/阻塞：无。C13-F12 → C13-F10 → future C11-F04 的调用链已闭环到本 provider；C11-F04、C13-F06、
+  headers/runtime、renderer/compiler、relay/C15-F03 仍按合同未启动，未删除或裁决 fallback/备用/降级/兼容逻辑。
