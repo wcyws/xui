@@ -49,4 +49,17 @@ Zcode：Worker 不读取、管理、投递或等待；发现候选只向 PM00 �
 
 ## Evidence
 
-待 Worker 填写 exact commit、changed paths、命令结果、negative control引用与遗留项。
+- Negative control（修改前，HEAD `1e2137e032d5a5aabe08799093ac9b310ea01781`）：
+  - 命令：`go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`
+  - 结果：exit `1`（预期失败）。production 实际日志为 `APP_DB_MIGRATION_DONE applied_count=5 current_version=2005`；旧断言分别报告实际 `Applied` 含 `{Version:2005, Name:"create_node_ssh_host_keys"}`/`CurrentVersion:2005` 而期望四项/`2004`，成功日志旧期望为 `applied_count=4`/`current_version=2004`，metadata conflict 旧期望为 current `2004`。
+- 修改后验证：
+  - 命令：`gofmt -w internal/controller/app/migrations_test.go`
+  - 结果：exit `0`。
+  - 命令：`go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`
+  - 结果：exit `0`，`ok  github.com/wcyws/xui/internal/controller/app  0.039s`。
+  - 命令：`go test ./internal/controller/app -count=1`
+  - 结果：exit `0`，`ok  github.com/wcyws/xui/internal/controller/app  5.138s`。
+  - 命令：`git diff --check`
+  - 结果：exit `0`，无输出。
+- Changed paths：`internal/controller/app/migrations_test.go`、本 evidence 文件。
+- 自查：仅调整 composition test 期望及证据；production migration、nil/pre-canceled/closed-DB cause chain、metadata conflict、schema-failure atomicity、敏感日志检查均保持原失败语义；无遗留项。

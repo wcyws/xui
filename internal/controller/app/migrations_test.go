@@ -28,6 +28,8 @@ const (
 	wantClientsName        = "create_clients"
 	wantBindingsVersion    = 2004
 	wantBindingsName       = "create_node_client_bindings"
+	wantHostKeysVersion    = 2005
+	wantHostKeysName       = "create_node_ssh_host_keys"
 )
 
 func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *testing.T) {
@@ -52,22 +54,27 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: wantNodesVersion, Name: wantNodesName},
 			{Version: wantClientsVersion, Name: wantClientsName},
 			{Version: wantBindingsVersion, Name: wantBindingsName},
+			{Version: wantHostKeysVersion, Name: wantHostKeysName},
 		},
-		CurrentVersion: wantBindingsVersion,
+		CurrentVersion: wantHostKeysVersion,
 	}); !reflect.DeepEqual(first, want) {
 		t.Fatalf("first migration report = %#v, want %#v", first, want)
 	}
-	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"clients", "node_client_bindings", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials"}) {
-		t.Fatalf("first tables = %#v, want clients, node_client_bindings, nodes, schema_migrations, and ssh_credentials", tables)
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"clients", "node_client_bindings", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials"}) {
+		t.Fatalf("first tables = %#v, want clients, node_client_bindings, node_ssh_host_keys, nodes, schema_migrations, and ssh_credentials", tables)
 	}
 	if got := countRows(t, db, "ssh_credentials"); got != 0 {
 		t.Fatalf("credential rows after first migration = %d, want 0", got)
+	}
+	if got := countRows(t, db, "node_ssh_host_keys"); got != 0 {
+		t.Fatalf("node SSH host-key rows after first migration = %d, want 0", got)
 	}
 	if got := migrationMetadata(t, db); !reflect.DeepEqual(got, []storecore.AppliedMigration{
 		{Version: wantCredentialsVersion, Name: wantCredentialsName},
 		{Version: wantNodesVersion, Name: wantNodesName},
 		{Version: wantClientsVersion, Name: wantClientsName},
 		{Version: wantBindingsVersion, Name: wantBindingsName},
+		{Version: wantHostKeysVersion, Name: wantHostKeysName},
 	}) {
 		t.Fatalf("first migration metadata = %#v, want all controller migration records", got)
 	}
@@ -85,8 +92,8 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 	if err != nil {
 		t.Fatalf("second RunControllerMigrations() error = %v", err)
 	}
-	if len(second.Applied) != 0 || second.CurrentVersion != wantBindingsVersion {
-		t.Fatalf("second migration report = %#v, want no applied migrations/current 2004", second)
+	if len(second.Applied) != 0 || second.CurrentVersion != wantHostKeysVersion {
+		t.Fatalf("second migration report = %#v, want no applied migrations/current 2005", second)
 	}
 	if got := migrationMetadata(t, reopened); !reflect.DeepEqual(got, first.Applied) {
 		t.Fatalf("second migration metadata = %#v, want %#v", got, first.Applied)
@@ -103,6 +110,9 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 	if got := countRows(t, reopened, "node_client_bindings"); got != 0 {
 		t.Fatalf("binding rows after rerun = %d, want 0", got)
 	}
+	if got := countRows(t, reopened, "node_ssh_host_keys"); got != 0 {
+		t.Fatalf("node SSH host-key rows after rerun = %d, want 0", got)
+	}
 }
 
 func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
@@ -112,12 +122,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantBindingsVersion || len(report.Applied) != 4 {
-			t.Fatalf("migration report = %#v, want four applied/current 2004", report)
+		if report.CurrentVersion != wantHostKeysVersion || len(report.Applied) != 5 {
+			t.Fatalf("migration report = %#v, want five applied/current 2005", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=4") || !strings.Contains(output, "current_version=2004") {
+	if !strings.Contains(output, "applied_count=5") || !strings.Contains(output, "current_version=2005") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -206,8 +216,8 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		if err == nil {
 			t.Fatal("conflicting metadata error = nil")
 		}
-		if report.CurrentVersion != wantBindingsVersion || len(report.Applied) != 0 {
-			t.Fatalf("conflicting metadata report = %#v, want current 2004/no applied", report)
+		if report.CurrentVersion != wantHostKeysVersion || len(report.Applied) != 0 {
+			t.Fatalf("conflicting metadata report = %#v, want current 2005/no applied", report)
 		}
 		assertMigrationCode(t, err, storecore.CodeMigrationConflict)
 	})
@@ -218,6 +228,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: wantNodesVersion, Name: wantNodesName},
 		{Version: wantClientsVersion, Name: wantClientsName},
 		{Version: wantBindingsVersion, Name: wantBindingsName},
+		{Version: wantHostKeysVersion, Name: wantHostKeysName},
 	}) {
 		t.Fatalf("conflicting metadata was changed: %#v", got)
 	}
