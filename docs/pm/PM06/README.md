@@ -100,8 +100,11 @@ C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 clos
   与 sudo/root capability 已 fresh 核验；未进入或切换共享/其他 Role worktree。
 - baseline：fresh `origin/main@f67e8c26f1968fc7a03008e6168c1a53b27f5163`；创建前确认没有重复
   C16-F07 Function Issue、产品 PR 或远端实现分支，Reviewer PR #951 已合并且不属于产品实现。
-- Worker：待创建唯一正式 `gpt-5.6-luna` / reasoning `max` Session，并完成独立 worktree、环境、branch、
-  baseline 与 GitHub token 启动验收；启动前不计 Active。
+- Worker：唯一正式 Session `01a052ea-9f9f-7ce2-a200-807c6341d701`，固定 `gpt-5.6-luna` / reasoning
+  `max`，由 capi saved project 创建并分配独立 worktree `/home/capi/.codex/worktrees/2640/xui`；当前状态 active。
+  用户 `capi`（uid 1002）、HOME/CODEX_HOME、filesystem unrestricted、approval never、`sudo -n true`、
+  GitHub 认证、唯一 branch 与 merge-base 已核验；初始 detached materialization 已在同一 Worker worktree 内
+  附着既有 `pm06/c16-f07-validate-xmux`，启动验收通过。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F07.md`。PM 可维护本 README 与本 lifecycle 必需的 PM06 archive/index。
 - 排除 C16-F08、C16-F10、任何 compiler caller、C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、
