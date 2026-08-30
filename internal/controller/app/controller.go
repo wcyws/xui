@@ -6,12 +6,14 @@ import (
 	"errors"
 	"net/http"
 	"reflect"
+	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
+	"github.com/wcyws/xui/internal/controller/sshtransport"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
@@ -23,6 +25,8 @@ const (
 	EventAppBuildComponent = "APP_BUILD_COMPONENT"
 	// CodeAppBuildFailed identifies a Controller composition failure.
 	CodeAppBuildFailed derrors.Code = "APP_BUILD_FAILED"
+
+	controllerSSHConnectTimeout = time.Second
 )
 
 // HTTPServer is the caller-owned HTTP lifecycle seam retained by Controller.
@@ -50,13 +54,16 @@ type Dependencies struct {
 }
 
 // Controller retains the five real credential service seams, the real Node
-// creator, the optional dashboard summary reader, the caller-owned SPA
-// handler, and the caller-owned server and polling consumer seams. It owns
-// none of their lifecycle.
+// creator and SSH tester, the optional dashboard summary reader, the
+// caller-owned SPA handler, and the caller-owned server and polling consumer
+// seams. It owns the production SSH connection manager so StartController can
+// close the pool at process shutdown; all other dependencies remain caller
+// owned.
 type Controller struct {
 	Services             httpapi.Services
 	HTTPServer           HTTPServer
 	NodePollingScheduler NodePollingScheduler
+	connectionManager    *sshtransport.ConnectionManager
 }
 
 // BuildController composes one real credential repository and its five
@@ -71,6 +78,14 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	transactor := storecore.NewTransactor(deps.DB)
 	repository := storecredentials.NewRepository(deps.DB, transactor)
 	nodeRepository := storenodes.NewRepository(deps.DB, transactor)
+	authResolver := domaincredentials.NewAuthResolver(repository, deps.SecretCodec)
+	hostKeyProvider := domainnodes.NewHostKeyProvider(nodeRepository)
+	connectionManager := sshtransport.NewConnectionManager(
+		nodeRepository,
+		authResolver,
+		hostKeyProvider,
+		controllerSSHConnectTimeout,
+	)
 	services := httpapi.Services{
 		CredentialReader:       domaincredentials.NewCredentialReader(repository),
 		CredentialListReader:   domaincredentials.NewCredentialListReader(repository),
@@ -78,6 +93,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		CredentialUpdater:      domaincredentials.NewCredentialUpdater(repository, deps.SecretCodec),
 		CredentialDeleter:      domaincredentials.NewCredentialDeleter(repository),
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
+		NodeSSHTester:          domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}),
 		DashboardSummaryReader: deps.DashboardSummaryReader,
 		SPA:                    deps.SPA,
 	}
@@ -86,7 +102,23 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		Services:             services,
 		HTTPServer:           deps.HTTPServer,
 		NodePollingScheduler: deps.NodePollingScheduler,
+		connectionManager:    connectionManager,
 	}, nil
+}
+
+// nodeSSHRunAdapter is the production C05-F04 Run adapter consumed by the
+// C03-F06 NodeSSHTester. It exposes only the stdout and exit status required by
+// the tester; transport stderr and connection state stay inside PM03.
+type nodeSSHRunAdapter struct {
+	manager *sshtransport.ConnectionManager
+}
+
+func (a nodeSSHRunAdapter) Run(ctx context.Context, nodeID, command string, stdin []byte) (domainnodes.SSHCommandResult, error) {
+	result, err := a.manager.Run(ctx, nodeID, command, stdin)
+	return domainnodes.SSHCommandResult{
+		Stdout:   result.Stdout,
+		ExitCode: result.ExitCode,
+	}, err
 }
 
 func invalidBuildDependency(deps Dependencies) (string, error) {

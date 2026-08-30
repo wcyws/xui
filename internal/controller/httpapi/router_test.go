@@ -25,6 +25,7 @@ func TestBuildRouter(t *testing.T) {
 
 	services := routerTestServices{}
 	nodeCreator := &routerNodeCreator{}
+	nodeSSHTester := &routerNodeSSHTester{}
 	spaCalls := 0
 	router := BuildRouter(Services{
 		CredentialReader:     &services.reader,
@@ -33,6 +34,7 @@ func TestBuildRouter(t *testing.T) {
 		CredentialUpdater:    &services.updater,
 		CredentialDeleter:    &services.deleter,
 		NodeCreator:          nodeCreator,
+		NodeSSHTester:        nodeSSHTester,
 		SPA: http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 			spaCalls++
 			_, _ = io.WriteString(w, "spa")
@@ -152,6 +154,19 @@ func TestBuildRouter(t *testing.T) {
 		t.Fatalf("node creator calls = %d, want 1", nodeCreator.calls)
 	}
 
+	nodeSSHResponse := httptest.NewRecorder()
+	router.ServeHTTP(nodeSSHResponse, httptest.NewRequest(
+		http.MethodPost,
+		"/api/v1/nodes/route-node-id/test-ssh?node_id=query-node-id",
+		nil,
+	))
+	if nodeSSHResponse.Code != http.StatusOK {
+		t.Fatalf("node SSH test status = %d, want %d; body=%s", nodeSSHResponse.Code, http.StatusOK, nodeSSHResponse.Body.String())
+	}
+	if nodeSSHTester.calls != 1 || nodeSSHTester.nodeID != "route-node-id" {
+		t.Fatalf("node SSH tester calls/id = %d/%q, want 1/route-node-id", nodeSSHTester.calls, nodeSSHTester.nodeID)
+	}
+
 	unknownAPI := httptest.NewRecorder()
 	router.ServeHTTP(unknownAPI, httptest.NewRequest(http.MethodGet, "/api/v1/unknown", nil))
 	if unknownAPI.Code != http.StatusNotFound {
@@ -173,7 +188,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=8") {
+	if !strings.Contains(logs.String(), "route_count=9") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -355,4 +370,19 @@ type routerNodeCreator struct {
 func (s *routerNodeCreator) CreateNode(context.Context, domainnodes.CreateNodeInput) (domainnodes.Node, error) {
 	s.calls++
 	return domainnodes.Node{ID: "router-node-id"}, nil
+}
+
+type routerNodeSSHTester struct {
+	calls  int
+	nodeID string
+}
+
+func (t *routerNodeSSHTester) TestNodeSSH(_ context.Context, nodeID string) (domainnodes.SSHTestResult, error) {
+	t.calls++
+	t.nodeID = nodeID
+	return domainnodes.SSHTestResult{
+		DNS: true, Connect: true, Auth: true, Command: true,
+		Uname:     []byte("Linux router-test\n"),
+		OSRelease: []byte("ID=debian\nVERSION_ID=12\n"),
+	}, nil
 }

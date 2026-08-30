@@ -14,13 +14,13 @@ import (
 	"time"
 
 	domainerrors "github.com/wcyws/xui/internal/contracts/errors"
-	"github.com/wcyws/xui/internal/controller/app"
 	controllercredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllernodes "github.com/wcyws/xui/internal/controller/nodes"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 	"golang.org/x/crypto/ssh"
+	_ "modernc.org/sqlite"
 )
 
 func TestConnectionManagerCloseConnectionEvictsExactNodeOutsideLock(t *testing.T) {
@@ -679,14 +679,21 @@ func newRealManager(t *testing.T, server *managerSSHServer, nodeID string) (*sql
 
 func openManagerDatabase(t *testing.T) *sql.DB {
 	t.Helper()
-	db, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{
-		DatabasePath:        filepath.Join(t.TempDir(), "manager.db"),
-		DatabaseBusyTimeout: time.Second,
-	})
+	db, err := sql.Open(
+		"sqlite",
+		filepath.Join(t.TempDir(), "manager.db")+"?_pragma=busy_timeout%3D1000&_pragma=foreign_keys%3DON",
+	)
 	if err != nil {
-		t.Fatalf("OpenControllerDB() error = %v", err)
+		t.Fatalf("sql.Open() error = %v", err)
 	}
 	t.Cleanup(func() { _ = db.Close() })
+	var journalMode string
+	if err := db.QueryRow(`PRAGMA journal_mode = WAL`).Scan(&journalMode); err != nil {
+		t.Fatalf("configure manager test journal mode error = %v", err)
+	}
+	if journalMode != "wal" {
+		t.Fatalf("manager test journal mode = %q, want %q", journalMode, "wal")
+	}
 	if _, err := db.Exec(`
 CREATE TABLE ssh_credentials (
     id TEXT PRIMARY KEY,

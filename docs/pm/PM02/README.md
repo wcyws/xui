@@ -27,7 +27,10 @@
   [#996](https://github.com/wcyws/xui/pull/996) 交付。`NodeSSHTester.TestNodeSSH` 通过窄 C05-F04 `Run`
   adapter，对 exact non-empty `nodeID` 依次执行 `true`、`uname`、`cat /etc/os-release`，返回四阶段结果与两份
   stdout；真实 persisted Node/Auth/host-key/SSH chain 已验证。
-- `C02-F13` 仍是后续未实现的 direct consumer；catalog direct-edge drift 留给 Supervisor。
+- `C02-F13` 已由 Function Issue [#998](https://github.com/wcyws/xui/issues/998) 与 PR
+  [#999](https://github.com/wcyws/xui/pull/999) 交付真实用户可达的 `POST /api/v1/nodes/{id}/test-ssh` route、safe string
+  DTO/error phase，并贯通 production persisted Node/Credential/Auth/HostKey/SSH chain 与 pool shutdown；catalog 的
+  `C02-F02` edge drift 仍交 Supervisor。
 - `C05-F02-HOST-KEY-PROVIDER` 前置切片由任务
   [#972](https://github.com/wcyws/xui/issues/972)、PR [#973](https://github.com/wcyws/xui/pull/973) 和
   [`workers/c05-f02-host-key-provider.md`](workers/c05-f02-host-key-provider.md) 完成交付。它提供

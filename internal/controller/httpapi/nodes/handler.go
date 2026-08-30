@@ -14,8 +14,10 @@ import (
 )
 
 const (
-	eventNodeCreate = "API_NODE_CREATE"
-	operationCreate = "httpapi.nodes.HandleCreateNode"
+	eventNodeCreate      = "API_NODE_CREATE"
+	operationCreate      = "httpapi.nodes.HandleCreateNode"
+	eventNodeSSHTest     = "API_NODE_SSH_TEST"
+	operationNodeSSHTest = "httpapi.nodes.HandleTestNodeSSH"
 )
 
 // NodeCreator is the narrow C03-F01 seam consumed by this handler. The HTTP
@@ -23,6 +25,13 @@ const (
 // persistence details.
 type NodeCreator interface {
 	CreateNode(context.Context, domainnodes.CreateNodeInput) (domainnodes.Node, error)
+}
+
+// NodeSSHTester is the narrow C03-F06 seam consumed by this handler. The HTTP
+// adapter does not know about persistence, credentials, host keys, or SSH
+// transport details.
+type NodeSSHTester interface {
+	TestNodeSSH(context.Context, string) (domainnodes.SSHTestResult, error)
 }
 
 // CreateNodeRequest is the complete HTTP body contract for C02-F09. The
@@ -34,10 +43,24 @@ type CreateNodeRequest struct {
 	Credential string `json:"credential"`
 }
 
+// NodeSSHTestResponse is the safe HTTP DTO for C02-F13. The command outputs
+// are explicit strings so encoding/json never exposes the domain byte slices
+// as base64.
+type NodeSSHTestResponse struct {
+	DNS       bool   `json:"dns"`
+	Connect   bool   `json:"connect"`
+	Auth      bool   `json:"auth"`
+	Command   bool   `json:"command"`
+	Uname     string `json:"uname"`
+	OSRelease string `json:"os_release"`
+}
+
 // Handler serves the Node create endpoint owned by this package. Its
 // dependency is caller-owned and remains at the existing C03-F01 seam.
 type Handler struct {
-	creator NodeCreator
+	creator      NodeCreator
+	sshTester    NodeSSHTester
+	serveSSHTest bool
 }
 
 // NewCreateHandler binds the existing C03-F01 Node creator. It does not open a
@@ -46,11 +69,21 @@ func NewCreateHandler(creator NodeCreator) *Handler {
 	return &Handler{creator: creator}
 }
 
+// NewTestSSHHandler binds the existing C03-F06 Node SSH tester. It does not
+// open a database, create a repository, or register a route.
+func NewTestSSHHandler(tester NodeSSHTester) *Handler {
+	return &Handler{sshTester: tester, serveSSHTest: true}
+}
+
 // ServeHTTP makes Handler usable as a standard library http.Handler. Callers
 // that need to observe creator or response-writer failures should invoke
 // HandleCreateNode directly; ServeHTTP has no error return in the net/http
 // contract.
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if h != nil && h.serveSSHTest {
+		_ = h.HandleTestNodeSSH(w, r)
+		return
+	}
 	_ = h.HandleCreateNode(w, r)
 }
 
@@ -95,6 +128,46 @@ func (h *Handler) HandleCreateNode(w http.ResponseWriter, r *http.Request) error
 	return common.WriteAPIResultContext(w, ctx, result.Ok(created))
 }
 
+// HandleTestNodeSSH implements C02-F13 for the bodyless canonical route
+// POST /api/v1/nodes/{id}/test-ssh. It passes the exact Go 1.25 path value to
+// C03-F06 and never decodes a request body or inspects query parameters. The
+// successful byte outputs are explicitly converted to UTF-8 JSON strings.
+// Known C03-F06 stage failures use a safe wire error while the returned error
+// remains the original value, preserving its complete phase/cause chain for
+// callers and logs.
+func (h *Handler) HandleTestNodeSSH(w http.ResponseWriter, r *http.Request) error {
+	if isNilLike(w) {
+		return errors.New("node HTTP response writer is unavailable")
+	}
+	if r == nil {
+		return errors.New("node HTTP request is unavailable")
+	}
+
+	ctx := r.Context()
+	nodeID := r.PathValue("id")
+	if h == nil || isNilLike(h.sshTester) {
+		dependencyErr := nodeSSHTestHandlerError(nodeID)
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[NodeSSHTestResponse](dependencyErr))
+		return joinErrors(dependencyErr, writeErr)
+	}
+
+	testResult, testErr := h.sshTester.TestNodeSSH(ctx, nodeID)
+	if testErr != nil {
+		wireErr := nodeSSHTestWireError(testErr, nodeID)
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[NodeSSHTestResponse](wireErr))
+		return joinErrors(testErr, writeErr)
+	}
+
+	return common.WriteAPIResultContext(w, ctx, result.Ok(NodeSSHTestResponse{
+		DNS:       testResult.DNS,
+		Connect:   testResult.Connect,
+		Auth:      testResult.Auth,
+		Command:   testResult.Command,
+		Uname:     string(testResult.Uname),
+		OSRelease: string(testResult.OSRelease),
+	}))
+}
+
 func nodeCreateHandlerError() error {
 	return derrors.New(derrors.CodeUnavailable, "node create HTTP handler is unavailable").
 		WithOp(operationCreate).
@@ -102,6 +175,49 @@ func nodeCreateHandlerError() error {
 			"event", eventNodeCreate,
 			"phase", "dependencies",
 		)
+}
+
+func nodeSSHTestHandlerError(nodeID string) error {
+	return derrors.New(derrors.CodeUnavailable, "node SSH test HTTP handler is unavailable").
+		WithOp(operationNodeSSHTest).
+		WithContext(
+			"event", eventNodeSSHTest,
+			"phase", "dependencies",
+			"node_id", nodeID,
+		)
+}
+
+func nodeSSHTestWireError(err error, nodeID string) error {
+	phase, ok := nodeSSHTestErrorPhase(err)
+	if !ok {
+		return err
+	}
+	return derrors.Unavailable(
+		"node SSH test failed at "+phase,
+		operationNodeSSHTest,
+		"event", eventNodeSSHTest,
+		"phase", phase,
+		"node_id", nodeID,
+	).WithWrap(err)
+}
+
+func nodeSSHTestErrorPhase(err error) (string, bool) {
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) || domainErr.Code != domainnodes.CodeNodeSSHTestFailed {
+		return "", false
+	}
+	for _, pair := range domainErr.Context {
+		if pair.Key != "phase" {
+			continue
+		}
+		switch pair.Value {
+		case "dns", "connect", "auth", "command":
+			return pair.Value, true
+		default:
+			return "", false
+		}
+	}
+	return "", false
 }
 
 func joinErrors(primary, secondary error) error {
