@@ -55,4 +55,6 @@ builders、Bundle、Draft/deployment、通用用户路由，以及 cache/retry/f
 - 验证通过：`go test -count=1 ./internal/xraymodel/compiler`、`go test -race -count=1
   ./internal/xraymodel/compiler`、`go vet ./internal/xraymodel/compiler`、`go build
   ./internal/xraymodel/compiler`、gofmt 与 staged `git diff --check`。
-- 未删除任何业务代码、fallback、兼容、备用或降级逻辑；未扩张到合同外 Function。产品 PR 创建后补录实际 PR/head。
+- 未删除任何业务代码、fallback、兼容、备用或降级逻辑；未扩张到合同外 Function。
+- 产品 PR：[#855](https://github.com/wcyws/xui/pull/855)，由 branch head
+  `040776e226e1c391b1aaf60a9c2bf0e92d69c75e` 创建；本次 docs-only 证据同步后以远端实际 head 为准。
