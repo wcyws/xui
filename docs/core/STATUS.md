@@ -7,18 +7,18 @@
 
 ## 当前工作锁
 
-- 正式 Supervisor Session `01a0527b-6195-7480-a50b-cabdd1831b43` 位于 `capi` host，系统分配 worktree
-  `/home/capi/.codex/worktrees/c4c4/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
+- 正式 Supervisor Session `01a052d9-ead5-7041-b8cf-3dab7c325819` 位于 `capi` host，系统分配 worktree
+  `/home/capi/.codex/worktrees/9bea/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
-  前任 Supervisor `01a0523a-e360-7e50-9625-709d4012e7fb` 已在本 Session fresh 接管确认后归档。
-- 本 Supervisor 已完成 fresh 接管。原 Reviewer Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 在额度恢复后
-  连续产生空回合，保持可见、不归档且不计 Active；替代 Reviewer
-  `01a05247-a5e6-7090-a90e-1ef14e6dc180` 已选择 PM06 C16-F06 `RenderFinalMask` 为唯一 ready leaf 并归档。
-- PM05 C13-F08/F09/F10 已连续收口；PM06 C16-F09 `RenderMux` 也已完整收口：#948 CLOSED、#949 MERGED，
-  product merge `14a90577752111f27c59d7f65567cd5af935a776`，durable main
-  `0cec368cd83ca9ddd4a8977558410621ec7e2e92`。对应 Worker/PM/Reviewer 已归档并回收，当前无 Active
-  Reviewer、PM 或 Worker。本 Supervisor 已因多轮 Role 通信与上下文增长冻结新调度，等待继任者 fresh 接管。
-- 最近 durable baseline 是 `0cec368cd83ca9ddd4a8977558410621ec7e2e92`；fresh 当前 main 仍须在每次派发前查询。
+- 一次性 Reviewer Session `01a052db-6c43-7af2-ab7f-5a105ae8c1b5` 位于独立 worktree
+  `/home/capi/.codex/worktrees/3c6b/xui`，同样使用 `capi` 自有环境、`gpt-5.6-sol` / reasoning `medium`，并已在
+  fresh baseline `origin/main@a8e845defbe1fc9996ec685c9ef66859ded3df07` 上完成评审。当前没有 Active PM 或 Worker。
+- PM05 C13-F08/F09/F10 和 PM06 C16-F09 `RenderMux` 均已完整收口；C16-F09 #948 CLOSED、#949
+  MERGED，product merge `14a90577752111f27c59d7f65567cd5af935a776`，#950 handoff 也已进入当前 baseline。
+- 本次 fresh Reviewer 已收敛 C16-F09 catalog caller 冲突，并在当前主链真实
+  ready leaf 中选定 PM06 C16-F07 `ValidateXMUX` 为唯一下一项；它无直接依赖，完成后直接解锁
+  C16-F08 `RenderXMUX`。C16-F10 本轮未选中，不预派后续链。
+- 本次评审 baseline 是 `a8e845defbe1fc9996ec685c9ef66859ded3df07`；fresh 当前 main 仍须在每次派发前查询。
 - 共享 `/work/xui` 已知落后且 dirty，只允许只读核验；任何新 Role 必须在创建流程分配的独立 worktree 工作。
 
 ## 近期已交付主链
@@ -81,8 +81,9 @@
    完整收口：#933 CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，
    durable main `7cf2dade5499770d762f097ea81335985e48e5de`；它解除 C11-F04 的 HY2 outbound 依赖。PM05 C13-F08/F09/F10
    也已完整收口并解除 WireGuard/SOCKS/HTTP outbound 依赖。C16-F09 `RenderMux` 已提供独立 Mux/XUDP
-   renderer；不启动或预派 caller/整条链。C16-F09 到 C17-F02 的 catalog caller edge 与 outbound mux 职责
-   存在冲突，本轮只实现 provider，不接入 inbound；启动 C17-F02 前必须先收敛该冲突。
+   renderer；不启动或预派 caller/整条链。pinned Xray-core 只在 outbound 配置持有
+   `MuxSettings`，因此 catalog 已删除 C17-F02 → C16-F09 inbound edge，保留 C17-F03 → C16-F09
+   outbound edge。当前唯一建议下一项是 C16-F07，不预派 C16-F08 或后续 compiler 链。
 6. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
