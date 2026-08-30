@@ -11,7 +11,7 @@
   `/home/capi/.codex/worktrees/111e/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
   源 Supervisor `01a050e6-b5ff-7e30-aae8-bca9d1818535` 已在本次 fresh 接管确认后归档。
-- 最近 PM durable baseline 是 `9d57b31dfcf5aa88f7c501b3f310f826f1c48657`；fresh 当前 main 仍须在每次
+- 最近 PM durable baseline 是 `d99bdf7b18dcdc86362948092dcacd3fbebb89f1`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
   worktree 已回收。
 - 共享 `/work/xui` 已知落后且 dirty，只允许只读核验；任何新 Role 必须在创建流程分配的独立 worktree 工作。
@@ -34,6 +34,7 @@
 | PM06 C14-F06 WebSocket renderer | #882 CLOSED；#883/#884 MERGED | `13691ae87eeb84f3dc427b4ea462ee3410fe7b67` / `aa3b824ff2f08a2c685fb0cb1d295edbbc470d56` |
 | PM06 C14-F07 gRPC renderer | #889 CLOSED；#890 MERGED | `b8e94821e2fa39b20a2a1ca5351d48af3909e58d` / `b8e94821e2fa39b20a2a1ca5351d48af3909e58d` |
 | PM06 C15-F02 security validation | #893 CLOSED；#894/#895 MERGED | `35cb37898e87fd2a61d69d57d61b5ac2a944ed84` / `9d57b31dfcf5aa88f7c501b3f310f826f1c48657` |
+| PM06 C15-F04 REALITY renderer | #897 CLOSED；#898/#899 MERGED | `aced414419a4f3eeaf9d1d32894e0972456e087d` / `d99bdf7b18dcdc86362948092dcacd3fbebb89f1` |
 
 上述实现 commit 均已进入 durable main；当前 `go test ./internal/xraymodel/...` 与
 `go vet ./internal/xraymodel/...` fresh 通过。Function 细节、fixed head 和领域验证由对应 PM current、Worker
@@ -44,15 +45,15 @@
 1. C12-F09/F10 已完成 inbound builder，但 C11-F04 `BuildNodeIR` 仍等待 C13-F05–F11 outbound builders；
    这些 builders 又依赖 C13-F12 outbound combination validator。C11-F04 未启动。
 2. C14-F04/F05/F06/F07/F08 已提供 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer；C15-F02 已提供 security
-   combination validator，并解除 C15-F03/F04 的 validator blocker。C17-F02/F03 仍等待其余 C14/C15/C16
+   combination validator，C15-F04 已提供 side-filtered REALITY renderer。C17-F02/F03 仍等待其余 C14/C15/C16
    renderer；C17-F01 的
    direct callees 中仅 C17-F04/F08 已完成，且完整 C11-F04 NodeIR 尚不可用，因此 C17-F02/F03/F01 均未启动。
 3. C23-F09 继续等待 C17-F01 提供 raw-patch 后与 final JSON 一致的 `CompiledNode.AppliedIdentities`；
    N05-F01 继续等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的完整真实 build/apply/read 链。不得直接启动
    C17-F01、C23-F09 或 N05-F01。
-4. PM06 C15-F02 `ValidateSecurity(config, protocol, transport, side)` 已完整收口；#893 CLOSED、#894/#895
-   MERGED，产品 merge `35cb37898e87fd2a61d69d57d61b5ac2a944ed84`，durable main
-   `9d57b31dfcf5aa88f7c501b3f310f826f1c48657`。唯一 PM/Worker 已归档，branch/worktree 已回收。下一步创建
+4. PM06 C15-F04 `RenderRealitySettings(config, side)` 已完整收口；#897 CLOSED、#898/#899 MERGED，产品 merge
+   `aced414419a4f3eeaf9d1d32894e0972456e087d`，durable main
+   `d99bdf7b18dcdc86362948092dcacd3fbebb89f1`。唯一 PM/Worker 已归档，branch/worktree 已回收。下一步创建
    一次性 Reviewer，基于 fresh catalog、调用边和实际代码选择唯一下一项 ready Function；不直接启动
    C17-F02/F03/F01、C23-F09 或 N05-F01。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
@@ -66,8 +67,8 @@
   stop/restart/status/boot-id/log/stats leaves；这些能力不代表完整 Agent runtime 或 deployment 主链。
 - N05-F01 相关已完成 prerequisites 包括 N05-F02/F03/F04/F05、N03-F10/F12/F23/F24、N04-F06/F10、
   N08-F04 与 PM04 C09-F08；compiler maps 和 C23-F09 仍是当前真实 blocker。
-- active catalog：543 Functions / 1602 points。保守完成进度：91/543 Functions（16.76%）、243/1602 points
-  （15.17%）；合同纠正、文档与 bounded slice 不重复计数。
+- active catalog：543 Functions / 1602 points。保守完成进度：92/543 Functions（16.94%）、245/1602 points
+  （15.29%）；合同纠正、文档与 bounded slice 不重复计数。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
 ## 状态维护规则
