@@ -98,16 +98,18 @@ compiler/identity maps、C23-F09 或 N05-F01 blocker。完整 lifecycle 证据�
 
 ## 当前状态
 
-- 状态：C15-F01 lifecycle 启动中。PM Session `01a05060-95c2-7ea0-8c38-3001310046a7`，模型
+- 状态：C15-F01 lifecycle 实现中。PM Session `01a05060-95c2-7ea0-8c38-3001310046a7`，模型
   `gpt-5.6-sol` / reasoning `medium`；assigned worktree `/home/capi/.codex/worktrees/245c/xui`，用户 `capi`
   自有 HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、认证/token，full access、approval never、sudo root
   capability 已 fresh 验证。
 - baseline：`origin/main` = `08343e0bad7c33cebb99d15f036c12611abcfb9f`；唯一 branch
   `pm06/c15-f01-create-security`；普通 Function Issue [#857](https://github.com/wcyws/xui/issues/857) OPEN；
   PM tracking [#298](https://github.com/wcyws/xui/issues/298) OPEN；产品 PR 尚未创建。
-- Active Worker：尚未创建；下一步是在 PM current/archive 持久化并推送后，通过正式 Codex 新建任务流程从
-  当前 saved project 创建唯一 Worker（`gpt-5.6-luna` / reasoning `max`、独立 worktree、完全访问），完成
-  Session、uid/HOME/CODEX_HOME、权限、cwd、baseline、branch 与 token 验收后再授权实现。
+- Active Worker：唯一正式 Session `01a05065-218a-71f0-bdd5-3fcc0f1824a0`，`gpt-5.6-luna` / reasoning
+  `max`，assigned worktree `/home/capi/.codex/worktrees/122b/xui`。用户 `capi`、自有 HOME/CODEX_HOME、
+  full access、approval never、sudo root capability、GitHub token、baseline 和唯一 branch 均已通过 preflight；
+  preflight commit `a1df1b37ffc899fb9c6f52b0e3d323b6cf0155d2`。初始 detached materialization 已在同一 Worker 内附着
+  到唯一 branch，没有创建第二 Worker/branch；下一步授权其从最新 branch head 实现并创建唯一产品 PR。
 - 合同与依赖：catalog/source 的有效最小事实是 `none/tls/reality → SecurityConfig` 且 none 不产生 settings；
   current canonical 与同包代码不存在冲突。现有 `CreateTransport` 提供相邻 typed constructor 风格；PM05
   C12-F08 是后续 consumer，本任务只提供真实类型面，不修改或启动 C12-F08。
