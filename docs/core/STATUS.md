@@ -9,29 +9,36 @@
 ## 当前工作锁
 
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
-- C16-F07 `ValidateXMUX` 已收口：#952 CLOSED、#953/#954 MERGED，durable main
-  `4551730872eb1e66c45a853ef3cdc2e9fc4dfd75`。其下游是否 Active、Ready 或已收口只认 fresh
-  Issue/PR/Role/代码与 owning PM current，不从本页恢复动态结论。
+- C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 的持久 SSH host-key
+  provider 前置切片也已合入。其下游是否 Active、Ready 或已收口仍只认 fresh Issue/PR/Role/代码与
+  owning PM current，不从本页恢复动态结论。
 - 实现只在 assigned worktree；共享树仅作 fresh 只读核验。PM 可按职责检查/回收自己的 Worker worktree，Supervisor 只查高层 metadata；具体边界见 `DELIVERY.md`。
 
 ## 当前 blocker 与下一步
 
-- SSH host-key 产品行为已裁决为自动首次保存、变化时自动替换并继续连接，持久化归 PM02 的 Controller
-  SQLite；该产品 blocker 已解除，C05-F02 仍需按该合同冻结最小 schema/provider 与连接池工程合同。
+- SSH host-key 产品行为与 PM02 持久 provider 已收口：migration 2005 `node_ssh_host_keys` 保存每 Node 当前
+  完整 key，`HostKeyProvider.VerifyHostKey` 提供首次保存、相同 key no-op、变化时原子替换并继续连接的
+  seam。下一步由 fresh PM03 冻结 C05-F02，将该 seam 绑定到 C05-F01 mandatory callback 并实现最小
+  connection pool；keepalive/retry/health/concurrent-miss 仍未冻结。PM03 tracking #269 中旧的“等待用户
+  host-key 裁决”已过时，PM03 启动时必须先整理。
 - C11-F04 仍缺 C13-F06 的 VLESS 出站构造；C13-F06 relay 标识与 C15-F03
   `allowInsecure`/removed-feature 是两个独立的未决产品选择，均不得直接启动或自行选边。完整冻结范围见
   [`PRODUCT.md`](PRODUCT.md#未决事项)。
-- C17-F02/F03 仍等待其余 transport/security/advanced renderer；C17-F01 仍等待完整 NodeIR 和 compiler
-  callees。C23-F09 等待 C17-F01，N05-F01 再等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
+- C17-F02/F03 已获得 C16-F03 Sockopt renderer，但仍受未决 C15-F03 阻塞；启动前还必须 fresh 验证完整
+  provider。C17-F01 仍等待完整 NodeIR 和 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
+  C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
 - N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。
 - N04-F02 `StartSlot` 缺真实 CoreSlot/systemd environment/symlink 合同；N02 尚无完整 accept/serve loop、
   startup composition 和用户可达 IPC。
+- `active_function_ownership.csv` 的 C16-F04 `called_by_or_actor` 仍泛写 `Xray compiler`；active edge 与代码
+  的直接事实是 `C16-F01 → C16-F04`。它不阻断当前产品主链，下一次 C16/C17 catalog 文档集成时由获授权的
+  Reviewer 按 PM06 领域事实整理，不混入其他 PM 产品 PR。
 - 每次选择前先 fresh 复核上述依赖，再决定下一项；旧建议和本页 Function 名称都不是派发授权。
 
 ## 当前能力摘要
 
-- Controller：真实 SQLite、Repository、HTTP/API/SPA、HTTP/HTTPS lifecycle、compile-time embedded SPA 和
-  production binary smoke。
+- Controller：真实 SQLite、Repository、按 Node 持久 SSH host-key trust provider、HTTP/API/SPA、HTTP/HTTPS
+  lifecycle、compile-time embedded SPA 和 production binary smoke。
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；尚不代表完整 Agent runtime 或 deployment 主链。
 - active catalog：543 Functions / 1602 points；保守完成 104/543 Functions、271/1602 points。
