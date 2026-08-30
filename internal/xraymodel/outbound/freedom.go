@@ -28,6 +28,7 @@ type ResolvedOutbound struct {
 	Blackhole BlackholeConfig
 	Hysteria2 Hysteria2Config
 	Socks     SocksConfig
+	HTTP      HTTPConfig
 	WireGuard WireGuardConfig
 }
 
@@ -44,6 +45,7 @@ type OutboundIR struct {
 	Blackhole            *BlackholeConfig `json:"blackhole,omitempty"`
 	Hysteria2            *Hysteria2Config `json:"hysteria2,omitempty"`
 	Socks                *SocksConfig     `json:"socks,omitempty"`
+	HTTP                 *HTTPConfig      `json:"http,omitempty"`
 	WireGuard            *WireGuardConfig `json:"wireguard,omitempty"`
 }
 

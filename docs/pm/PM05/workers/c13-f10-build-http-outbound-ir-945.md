@@ -56,5 +56,35 @@ blocker、不归档、不替换、不跨用户。
 
 ## Worker 状态
 
-- 待正式 Worker Session materialize 与 PM 启动验收后填写 exact Session、模型/reasoning、权限、cwd/worktree
-  和 baseline。
+- 正式 Worker Session `01a052af-dd9f-77b1-8e03-0ecc06653619` 已 materialize，PM 启动验收通过；固定模型
+  `gpt-5.6-luna` / reasoning `max`，当前用户 `capi`（uid 1002），完全访问/root 级能力，assigned
+  cwd/worktree `/home/capi/.codex/worktrees/4550/xui`。PM Session `01a052ac-ab9b-7b22-be33-4193b9b8c808`
+  是唯一管理者。
+- 启动产品 baseline 为 `07596b1cac930f9ca2b4497e55ea3904eae383bc`；产品修改前已在唯一 branch
+  `pm05/c13-f10-build-http-outbound-ir` 执行 `git pull --ff-only`，吸收 lifecycle docs head
+  `648f58d021a28f85fa3b39220b53333f58cb2046`，随后执行 `git merge --no-edit origin/main`，当前
+  integrated baseline/merge head 为 `32003df084def05ba2c1a43519c9b91d650d365c`。fresh upstream
+  `origin/main` 为 `ac6981e077ca19b3c3a595c7d052053e347b5431`，是任务创建时
+  `ee1250af9e10940f6f6b5ada56c6fc1646898d71` 的前进值，并包含 C13-F09 merge
+  `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15`。后续 diff 同时区分原始启动 baseline、upstream main 与
+  lifecycle docs。
+- pinned Reference checkout 已在本 assigned worktree 的 ignored `reference_projects/Xray-core`，detached
+  at `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；本轮精确读取 `infra/conf/http.go` 与
+  `proxy/http/config.proto`。
+
+## Implementation evidence
+
+- 已在 `internal/xraymodel/outbound/http.go` 新增 `HTTPConfig` 与 exported
+  `BuildHTTPOutboundIR(outbound ResolvedOutbound) (OutboundIR, error)`，并在现有 caller-shaped
+  `ResolvedOutbound`/`OutboundIR` 中加入 typed `HTTP` arm。数据流为 `ResolvedOutbound.HTTP` → 真实调用
+  `ValidateOutboundCombination`（zero transport/security/final mask）→ protocol/endpoint/auth 字段校验
+  → typed single-server `OutboundIR.HTTP`；future C11-F04、renderer/compiler 均未连接。
+- 采用 pinned Xray-core `infra/conf/http.go` 中 `HTTPClientConfig` 的单一 `Address`/`Port`、`Level`、
+  `Username`/`Password` account 映射，以及 `proxy/http/config.proto` 中 `ClientConfig.server`、
+  `ServerEndpoint` 与 typed `Account` 的 neutral 对应关系。拒绝 `Servers` 多 endpoint、`Headers`、
+  `Email`、server-side `HTTPServerConfig`、client-side runtime 行为、raw user/compatibility aliases；
+  不生成 Xray final JSON。
+- 失败路径均返回 zero `OutboundIR` 与 `xray.outbound.http_invalid` typed no-leak error；地址仅接受非空且
+  无首尾空白，端口限于 1–65535，认证要求 username/password 成对，`uint32` user level 原样保留。
+  focused outbound tests、`go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、
+  gofmt 与 `git diff --check` 当前均通过。
