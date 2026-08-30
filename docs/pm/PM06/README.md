@@ -93,18 +93,18 @@ lowercase/default 写回、debug 环境变量副作用及旧 Hysteria 字段兼�
 
 ## 当前状态
 
-- 状态：C16-F05 pre-Worker 启动；fresh 无重复 C16-F05/ValidateFinalMask Function Issue、产品 PR 或实现
-  branch；tracking [#298](https://github.com/wcyws/xui/issues/298) OPEN。
+- 状态：C16-F05 pre-Worker 启动；唯一 Function Issue
+  [#906](https://github.com/wcyws/xui/issues/906) OPEN；fresh 无重复 C16-F05/ValidateFinalMask Function Issue、
+  产品 PR 或实现 branch；tracking [#298](https://github.com/wcyws/xui/issues/298) OPEN。
 - PM Session：`01a051cb-3fd8-7503-bd7c-97ca51639591`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/c1fa/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
   unrestricted、approval never 与 sudo/root capability 已 fresh 验证。
 - baseline：`HEAD=origin/main@9a3b57a094de34dd485c56511b7413ea5817f5fc`，包含 Supervisor dispatch
-  #905；唯一实现 branch `pm06/c16-f05-validate-final-mask`。Active Worker 仍为 none，Function Issue/PR
-  尚未创建。
+  #905；唯一实现 branch `pm06/c16-f05-validate-final-mask`。Active Worker 仍为 none，产品 PR 尚未创建。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F05.md`。`internal/xraymodel/transport/**` 与 `internal/xraymodel/ir/**` 只读；
   如需修改则停止并上报 Supervisor。
 - 不启动 C16-F06、C13-F12/F05-F11、C11-F04、C15-F03、C17-F02/F03/F01、C23-F09、N05-F01，
   不预派后续链；C15-F03 的 allowInsecure/removed-feature 冲突保持未裁决。
-- Reference 已 fresh 核对 pinned commit；Worker task、Function Issue、正式 Worker 与产品 PR 将按唯一生命周期
-  顺序创建。当前没有技术债或 blocker。
+- Reference 已 fresh 核对 pinned commit；Worker task 固定为 [`workers/C16-F05.md`](workers/C16-F05.md)；
+  正式 Worker 与产品 PR 将按唯一生命周期顺序创建。当前没有技术债或 blocker。
