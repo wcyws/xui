@@ -89,20 +89,16 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：替代 PM06 Session `01a05035-6cfe-7af2-ab52-1a5530675082` 正在接续同一条 C17-F08 lifecycle；
-  assigned cwd 为 `/home/capi/.codex/worktrees/e2ff/xui`，使用当前 `capi` 用户自己的 HOME/CODEX_HOME、认证和
-  token，并具备 root 级权限。旧 PM06 Session `01a05012-2e84-7680-b1c4-70082cd79e2e` 已停止且不可加载；
-  最近两次 turn 因 usage limit 失败（上级归类 systemError），其 worktree 未留下修改，也未创建 Worker、产品
-  branch 或产品 PR，不恢复为 Active Role。
-- 当前任务：仅 C17-F08 `RenderCanonicalJSON(config)`；PM tracking
-  [#298](https://github.com/wcyws/xui/issues/298) 与唯一普通 Function Issue
-  [#851](https://github.com/wcyws/xui/issues/851) 均 OPEN。创建 Worker 前 fresh 核验无既存 C17-F08 Worker、
-  产品 branch 或产品 PR；Active Worker：`01a05039-7113-7100-a4a9-f1dca2e3fbe1`，`gpt-5.6-luna` / `max`，
-  status active，assigned worktree `/home/capi/.codex/worktrees/f1b2/xui`。
-- fresh baseline：`origin/main@50a8fe42868f556b2207ade7ecfd4f7a265c369d`。当前没有
-  `internal/xraymodel/compiler` package；C17-F08 是 2-point pure/adapter leaf，direct callers 为 C17-F01/C17-F09、
-  direct callees 为空。产品允许路径仅 `internal/xraymodel/compiler/**`，Worker 文档仅
-  `docs/pm/PM06/workers/**`。
+- 状态：C17-F08 lifecycle 已完成；替代 PM06 Session `01a05035-6cfe-7af2-ab52-1a5530675082` 完成接续、验收、
+  合并与收口。旧 PM06 Session `01a05012-2e84-7680-b1c4-70082cd79e2e` 因 usage limit/systemError 停止，未留下
+  Worker 或产品变更。
+- 当前任务：无；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持 OPEN；Function Issue
+  [#851](https://github.com/wcyws/xui/issues/851) 已关闭；唯一产品 PR
+  [#852](https://github.com/wcyws/xui/pull/852) 已以 merge commit
+  `d591b610c93fd30b3106c8e862b746149eab3a34` 合入 main。
+- 已交付：`internal/xraymodel/compiler.RenderCanonicalJSON(config any) ([]byte, error)`；使用标准库验证 caller-owned
+  JSON value，保留 `json.Number`，递归稳定 object key 顺序并规范化嵌套 `json.RawMessage`。invalid/unsupported
+  input 返回 nil bytes 与 error，无 partial、外部状态、patch、业务结构校验、cache/retry/fallback。
 - C17-F08 合同：caller-owned JSON tree/value → deterministic canonical bytes；等价 object 不受 key 输入顺序影响；
   invalid JSON/tree 或 unsupported value 返回 nil/zero bytes 与 error，不得 partial。只做稳定序列化，不 patch、
   不校验 Xray 业务结构、不生成 maps、不 cache/retry/fallback、不拥有外部状态。
@@ -112,12 +108,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前 blocker：C17-F08 完成后仍缺 C11-F04/C12/C13 实际 input/builders 与其余 C17 compiler leaves；
   C17-F01、C23-F09、N05-F01 均不可声称可用。后续每次只选择一个既有 Function，不新增 cache/retry/fallback、
   第二套 map store 或一次性 compiler 实现。
-- Worker 启动验收：`uid=1002(capi)`；`HOME=/home/capi`；`CODEX_HOME=/home/capi/.codex`；filesystem
-  unrestricted / danger-full-access；approval never；`sudo -n id -u=0`；GitHub account `wcyws`、HTTPS/token 可用；
-  clean detached `HEAD@f6f2d152d5dc50ecf4e299bc3ae08537388442dd`，目标唯一 branch
-  `pm06/c17-f08-render-canonical-json` 同 SHA，`origin/main@50a8fe42868f556b2207ade7ecfd4f7a265c369d`。
-- 下一步：已验收的同一 Worker 在唯一 branch 实现、验证并创建唯一产品 PR；返修、fixed-head 验收、合并与资源
-  回收均由本 PM 完成。跨 ownership 冲突沿 Worker → PM → Supervisor 上报。
+- lifecycle 证据：implementation `a801ee432d0d03f6cd1dabcd7e2c5b1df5e679e0`；accepted/final
+  `4856f90a27af6a1ba5673210593a549c60c32a76`；merge `d591b610c93fd30b3106c8e862b746149eab3a34`。
+  PM fixed-head `go test -count=1`、`go test -count=1 -race`、`go vet`、`go build`（均限
+  `./internal/xraymodel/compiler`）与 `git diff --check` PASS。
+- Worker closeout：Session `01a05039-7113-7100-a4a9-f1dca2e3fbe1` 已归档；远端产品 branch 已删除；clean
+  Worker worktree `/home/capi/.codex/worktrees/f1b2/xui` 与已合并本地 branch 已回收。未删除业务代码、fallback、
+  兼容、备用或降级逻辑，无需删除审批。
+- 下一步：本 PM 不启动下一 Function；由 Supervisor 根据 fresh C11/C12/C13 与 C17 provider 状态决定后续。
 - 已完成能力：C14-F01 constructor、C14-F03 validation 与 C15-F06 REALITY short ID generator 已在 main；
   旧 lifecycle 证据按相关性归档，不作为 current Session/branch/main 恢复入口。
 - Reference：本阶段 Review 未新增或读取 Reference；只有后续具体 Xray config 字段语义在 current 文档和代码
