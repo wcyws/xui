@@ -87,41 +87,42 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`C12-F10 BuildHysteria2InboundIR(inbound, clients)` lifecycle 已完成。唯一普通 Function Issue #866
-  CLOSED；唯一产品 PR #867 以 merge commit `f90e8b5406c3438eae512fbe13b5dca5d020b552` 合入 `main`；
-  PM tracking #22 保持 OPEN。启动 baseline 为 `2f2fc1ce63ab76bec78e3ac2285773994adbe106`。
-- 当前任务：无；本 PM 不自行启动下一 Function。C11-F04、C17-F02、C13、C23-F09、N05-F01 及其他
-  Function 均未启动。
-- Active Worker：无。唯一正式 Worker Session `01a0509c-702b-7da3-81d8-fbc152d6aeb4`（`gpt-5.6-luna` /
-  reasoning `max`）已归档；任务文件为
-  [`workers/c12-f10-build-hysteria2-inbound-ir-866.md`](workers/c12-f10-build-hysteria2-inbound-ir-866.md)，assigned
-  worktree `/home/capi/.codex/worktrees/4b14/xui` 已 clean 回收，本地/远端产品 branch 已删除。materialization
-  pending 产生的两个重复 Session 均在实现前停止、归档并 clean 回收，不计 Active Worker。
-- 冻结输入/输出：输入 resolved Hysteria2 inbound + clients，复用 C12-F09 的 PM05-owned
-  `ResolvedInbound`/typed `InboundIR` seam；保留稳定 inbound 字段、typed transport/security，按输入顺序确定性
-  映射 stable client ID 与合法 HY2 auth identity。protocol payload 严格为 `{"version":2}`，client identity
-  严格为 `{"hy2_auth":"<non-empty trimmed auth>"}`；typed seam 最小增加 `Hysteria2Version` 与
-  `Hysteria2Auth`，不引入最终 `settings/users/auth` alias。仅接受 Hysteria transport + TLS security；不生成、
-  替换或猜测 credential，不修改输入。
-- 冻结失败语义：组合错误、非 HY2、malformed payload、缺失/非法 auth identity 返回 zero output + typed
-  error；context 只含稳定 inbound/client ID 与 field path/code，不泄漏 credential/raw payload。无 partial、
-  fallback 或 retry。
-- 允许路径：产品 `internal/xraymodel/inbound/**`；共享类型仅确需时最小修改
-  `internal/xraymodel/ir/types.go` 及直接测试；Worker 文档仅 `docs/pm/PM05/workers/**`。PM 维护本 README、
-  #22、archive/index 与 PR lifecycle。
-- 最小验证：合法多 client HY2、validator failure、non-HY2、credential/payload 错误、deterministic、input
-  unchanged、zero-output/no-leak 与 caller-shaped no-import-cycle；必要 focused test/race/vet/build。
-- Ready/验收：唯一产品 PR #867；Worker repaired Ready head
-  `2ce620b7972d246c9e66a2c01406d15c7bbdd93f`。PM fixed-head 已核对 allowlist、C12-F08-first 调用链、typed
-  version/auth 数据流、strict credential preservation、zero-output/no-leak 与 caller-shaped seam，并现场通过
-  focused test、race、vet、build、gofmt、diff check；final PR head
-  `10989b950484ba450df25c454e67e829ea1c5807` 与 merged-main `f90e8b5406c3438eae512fbe13b5dca5d020b552`
-  复验通过。
-- 已交付能力：`BuildHysteria2InboundIR` 复用 C12-F08 与 F09 typed seam，只接受 HY2 + Hysteria + TLS；
-  严格映射 version=2、stable inbound identity/references、typed transport/security 与 exact HY2 auth。失败返回
-  zero output + `xray.inbound.hysteria2_invalid` typed no-leak error；不改输入，无 partial/fallback/retry。
-- 已交付 provider：C11-F01/F02/F03/F05、C12-F08 与 C12-F09。C12-F09 启动前 lifecycle 见
-  [`2026-08-30_PM05_PRE_C12_F09.md`](../../archive/2026-08-30_PM05_PRE_C12_F09.md)；C12-F10 启动前完整
-  快照见 [`2026-08-30_PM05_PRE_C12_F10.md`](../../archive/2026-08-30_PM05_PRE_C12_F10.md)。
-- 下一步：仅向 Supervisor 返回短证据包；不自行启动下一 Function。C12-F10 完成只解除 C11-F04 的 HY2
-  inbound builder blocker，不解除 C17-F02 或其他 Function。
+- 状态：启动单一 Function `C13-F12 ValidateOutboundCombination(outbound)`；PM tracking #22 保持 OPEN。
+  baseline 为 Supervisor dispatch #909 merge `f0f731fe41f7bbd5d453d4964d9979dee29d05dd`，其中已包含
+  C16-F05 product `f31001d614cee9022ff6615716d376cd50bfb32c` 与 durable closeout
+  `4768ff0ee873475bdef39846ac256e99bcee517c`。
+- 当前任务：建立 PM05-owned 最小 typed outbound aggregate，并实现只读、确定性的组合 validator，返回现有
+  `ir.ValidationReport`。只引用 PM06-owned `transport.Config`、`security.SecurityConfig` 与
+  `advanced.FinalMaskConfig`，不复制其类型或嵌套字段规则。
+- Active Worker：唯一正式 Worker Session `01a051f3-0f9c-7f82-aa38-0f26ba09d41b`
+  （`gpt-5.6-luna` / reasoning `max`），assigned worktree `/home/capi/.codex/worktrees/a097/xui`，授权 head
+  `1e8eb510f68ebf5eba94c46da18cc679e2aa3f34`；`capi` 自有 HOME/CODEX_HOME/GitHub token、完全访问与
+  sudo/root 权限已核验。Function Issue #910、唯一 branch `pm05/c13-f12-validate-outbound-combination` 与
+  Worker task
+  [`workers/c13-f12-validate-outbound-combination-910.md`](workers/c13-f12-validate-outbound-combination-910.md)
+  已对齐，唯一产品 PR 为 #911。启动时 Worker 的一次全局 worktree 枚举已由 PM 立即纠正；Worker 已停止
+  扩张，后续只核验自身 worktree 与本任务对象。旧 C12-F10
+  Worker 已归档且资源已回收，其完整近期快照已迁至
+  [`2026-08-30_PM05_PRE_C13_F12.md`](../../archive/2026-08-30_PM05_PRE_C13_F12.md)。
+- 冻结组合边界：VLESS 接受 RAW/XHTTP/WebSocket/gRPC 与 None/TLS/REALITY，REALITY 不接受 WebSocket；
+  Hysteria2 仅接受 Hysteria transport + TLS。Freedom、WireGuard/WARP、SOCKS5、HTTP 与 Blackhole 的当前
+  builder 合同不携带 stream/security/FinalMask，组合 validator 拒绝这些额外配置。FinalMask 只在 VLESS 与
+  Hysteria2 组合层允许；嵌套内容仍由 PM06-owned validator 负责，本 Function 不复制或调用其规则。
+- 失败语义：unsupported protocol/transport/security、transport-security 冲突或不允许的 FinalMask 返回稳定
+  machine code、`error` severity 与 UI field path；不纠正、不替换、不修改输入。findings 顺序确定。
+- 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅 `docs/pm/PM05/workers/**`。PM 维护本
+  README、#22、PM-owned archive/index 与 GitHub lifecycle。`internal/xraymodel/transport/**`、
+  `security/**`、`advanced/**`、`ir/**` 只读；如确需修改先上报 Supervisor。
+- 最小验证：合法/非法 P0 outbound 组合、稳定 UI field path、确定性、输入不变；执行 outbound/full
+  xraymodel tests、xraymodel vet、gofmt 与 diff check。
+- Ready/验收：Worker implementation commit `bae253801b87a5004f417d0386a2b192274b9d15`，repaired Ready head
+  `dabf8e579c646cdd60f04c000984c7373b473cb5`。PM fixed-head 已核对 allowlist、typed aggregate、完整 frozen
+  矩阵、无 direct callee、stable paths/codes、确定性与输入不变，并现场通过两组 tests、xraymodel vet、gofmt
+  与 diff check；允许合并原 PR #911。
+- Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；实际核对
+  `infra/conf/xray.go`、`infra/conf/transport_internet.go`、`infra/conf/hysteria.go`。采用 outbound
+  `streamSettings` typed 组合、REALITY transport 限制与 Hysteria v2；拒绝超出 current P0 builder 合同的
+  其他协议/通用 stream 扩张及 PM06 nested validation 复制。
+- 不处理：C13-F05–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
+  后续链，不裁决 allowInsecure/removed-feature 冲突。
+- 下一步：合并唯一产品 PR #911，并完成 Issue/current/branch/worktree/Session 收口；不启动下一 Function。
