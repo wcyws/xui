@@ -1,5 +1,9 @@
 # Zcode red-line summary
 
+> **HISTORICAL — SUPERSEDED — NOT STARTUP INTAKE.** This file preserves the former summary for audit only. Current
+> cross-tool rules come from `main:docs/core/ZCODE_COLLABORATION.md`; current Zcode execution rules come from
+> [`../WORKING_RULES.md`](../WORKING_RULES.md).
+
 This file is a convenience summary for Zcode batch runs. It holds **no
 authority** over `main`, `docs/`, the collaboration protocol, or external product work.
 If anything here disagrees with `main:docs/core/ZCODE_COLLABORATION.md`, the main
@@ -101,6 +105,6 @@ killers, automatic agent interruption, permanent polling or mechanical
 orchestration scripts for governance.
 
 Detailed Zcode-only execution isolation and concurrency rules are in
-[`WORKING_RULES.md`](WORKING_RULES.md). In the current Zcode conversation, the
+[`WORKING_RULES.md`](../WORKING_RULES.md). In the current Zcode conversation, the
 main agent coordinates work and creates one-use Builder/Checker subagents.
 These internal duties do not define or modify any formal XUI Role.
