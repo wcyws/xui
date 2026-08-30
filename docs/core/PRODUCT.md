@@ -36,6 +36,9 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 3. P0 Inbound 仅包含 VLESS、Hysteria2；严格按原始 v2.0 快速上线，不在当前阶段扩张其他复杂协议。
 4. Outbound：Freedom、VLESS、Hysteria2、WireGuard/WARP、SOCKS5、HTTP、Blackhole。
 5. Transport：RAW、XHTTP、WebSocket、gRPC、Hysteria Transport。
+   gRPC 的 typed 配置完整覆盖 pinned Xray-core `v26.7.28@5ca6f4b7` 八字段：`serviceName`、`authority`、
+   `multiMode`、`idle_timeout`、`health_check_timeout`、`permit_without_stream`、`initial_windows_size`、
+   `user_agent`；不缩减为三字段，也不使用 Raw passthrough。
 6. Security：None、TLS、REALITY；覆盖 Sockopt、Happy Eyeballs、FinalMask、QUIC Params、XMUX、Mux/XUDP。
 7. 每个 Node 两个完整 Xray Slot A/B，同时只允许一个 Active；UI 手动切换，可短暂断流。
 8. 全局 Client 身份可复用；每 Node 的用量、配额、到期、重置和启用状态独立。
