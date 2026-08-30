@@ -93,7 +93,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前任务：C13-F08。依据 pinned Xray-core `v26.7.28@5ca6f4b7` 冻结 typed WireGuard/WARP surface：private
   key、addresses、peers（endpoint/public key/pre-shared key）、reserved bytes、interface、MTU、workers。
   validator-first；字段/协议错误返回 zero output typed error；保持 neutral identity、确定性和输入不变。
-- Active Worker：正式 Worker Session 待创建；task
+- Active Worker：唯一正式 Worker Session `01a05285-403d-7f43-9421-4f113e0a7071`
+  （`gpt-5.6-luna` / reasoning `max`）已 materialize 且 active；当前 Linux 用户 `capi`，使用自己的
+  HOME/CODEX_HOME/认证/token，完全访问并具备 sudo/root 权限；assigned worktree
+  `/home/capi/.codex/worktrees/91bb/xui`，branch head/baseline
+  `dcc5a76cb7fb9706d5c62888479e9e118287e446`。task
   [`workers/c13-f08-build-wireguard-outbound-ir-939.md`](workers/c13-f08-build-wireguard-outbound-ir-939.md)。
 - 调用边：direct callee 为 C13-F12 `ValidateOutboundCombination`；future direct caller 为 C11-F04，本轮不启动。
 - 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅本 task。PM 维护本 README、#22、
