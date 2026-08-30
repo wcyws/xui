@@ -64,7 +64,8 @@ Supervisor（长期、轻量、面向用户）
   host 中完成；“Role 不绑定用户名”不得解释为可跨用户寻找可用 token。只有用户明确指定变更 Linux 用户
   时才可迁移。当前用户的 token、credits 或 usage limit 不可用时不记为项目 blocker：保全原 Session、
   current、branch 和 worktree，不归档、不创建替代 Role，也不得选择另一 Linux 用户、HOME、Codex HOME、
-  认证或 token 作为 fallback；等待用户重置，每次继续或重试先 fresh 检查额度，恢复后续跑同一任务链。
+  认证或 token 作为 fallback；等待用户重置。用户随后发送“继续”即是同一 Linux 用户下额度恢复的权威
+  信号，创建者直接续跑原 Role/任务链，不再询问或额外探测额度。
 - PM Session 的生命周期由 Supervisor 控制。Supervisor 根据领域连续性、当前任务、上下文质量和持久证据决定 PM 的创建、保留、结束或重建；PM 负责自己唯一 Active Worker 的完整生命周期，Worker 粒度和结束规则不变。
 - Supervisor 自身出现明显上下文过载、历史噪声开始影响当前需求理解时，不得继续调度来“撑完”任务。
   先暂停新调度，但不催促、中断或强停已指派 PM/Worker；允许 PM 完成当前指派任务，并等待冻结时全部
@@ -81,8 +82,8 @@ Supervisor（长期、轻量、面向用户）
 - PM 等待 Worker 使用 bounded wait；timeout 或工具错误后立即重查正式 Session 终态。发现 conflict/stopped/systemError 时保全现有 worktree 和 branch，不读取为“进度”、不再创建第二个 Worker；PM 更新 README/tracking 并向 Supervisor 返回 blocker 与恢复条件。
 - 上述启动失败中若 fresh 错误明确仅为当前用户 token、credits 或 usage limit 不可用，则使用本节的等待用户
   重置例外：该 Role 不记为 Active，也不记项目 blocker/RED；原 Session 保持可见且不归档，不创建替代
-  Session。创建者在后续每次继续或重试时先检查额度，恢复后继续同一任务链；其他 conflict/stopped/
-  systemError 仍按普通失败处理。
+  Session。用户发送“继续”即表示同一 Linux 用户下额度已恢复，创建者直接继续该 Session，不再询问或
+  额外探测；其他 conflict/stopped/systemError 仍按普通失败处理。
 - PM 是 Worker 的唯一控制者，负责联系、继续、返修、停止、恢复、替换和验收。Supervisor 只收 PM 短证据包并管理 PM lifecycle；不得读取 Worker 未提交 diff、观察测试进程、联系/重启/替换/验收 Worker。
 - 若 PM 未汇报且正式 PM Session 已停止或不可见，Supervisor 判定 PM 链失联，保全 branch/worktree/Issue 状态并恢复或替换 PM Session；恢复后的 PM 再处理 Worker。Supervisor 不因链失联而越级成为 Worker 控制者。
 - 以上是轻量文档规则：不增加脚本硬 gate、后台轮询、审计专项或逐次启动 Reviewer。Reviewer 仍只在全局边界或阶段收敛时临时创建，结论后退出。

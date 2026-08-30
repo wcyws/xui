@@ -16,8 +16,8 @@
   `/home/capi/.codex/worktrees/f2e1/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
   HOME/CODEX_HOME/认证/token并具备 sudo/root 级权限能力，`root` 不表示切换 Linux `root` 用户。源
   Supervisor `01a051c2-7408-7012-8bc3-5bd59c954754` 已在本 Session fresh 接管确认后归档。一次性 Reviewer
-  Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 已创建，但当前 capi 额度为零；该 Session 保持可见且不
-  归档，等待用户重置后继续同一只读评估。它不计 Active，也不记项目 blocker；当前无 Active PM/Worker。
+  Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 已创建；先前额度为零的等待不记项目 blocker。用户已发送
+  “继续”，视为 capi 同用户额度恢复，现直接续跑该 Session 的同一只读评估；当前无 Active PM/Worker。
 - 近期主链已闭环：PM04 C09-F08 #845/#846/#847；C17 maps Review #849 与旧 Supervisor current #850；PM06
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、

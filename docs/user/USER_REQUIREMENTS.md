@@ -70,7 +70,8 @@
 - “项目 Role 不绑定 Linux 用户名”只表示不同 Role/参与者不统一锁到某个账号；同一 Role/任务链的恢复、
   替换和 handoff 默认保持创建者当前 Linux 用户与项目环境。只有用户明确指定时才可跨用户迁移。token、
   credits 或 usage limit 不可用时不记为项目 blocker：保留原 Session，不归档、不创建替代 Role、不切换到
-  另一 Linux 用户或 token，等待用户重置；每次继续或重试先 fresh 检查额度，恢复后续跑同一任务链。
+  另一 Linux 用户或 token，等待用户重置。用户随后发送“继续”即表示同一 Linux 用户下的额度已恢复；
+  Supervisor 直接续跑原 Role/任务链，不再询问或额外探测额度。
 
 ## 产品与交付裁决
 

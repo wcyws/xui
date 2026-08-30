@@ -56,7 +56,7 @@ GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任�
 5. **回收**：integrating PM 在合并后确认远端 head branch 删除，并回收干净的临时 worktree 和已合并
    本地分支；存在未提交内容时禁止强删，必须在 tracking issue 记录文件、负责人和处理条件。
 
-Worker 启动未 materialize、prompt conflict、`stopped`、`systemError`，或 bounded wait 后重查发现 Session 非 active 时，PM 必须把该链标为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。唯一例外是 fresh 错误明确仅为当前用户 token、credits 或 usage limit 不可用：不记项目 blocker/RED，保留原 Session 且不归档、不创建替代 Role，等待用户重置，并在每次继续或重试时先检查额度；恢复后续跑同一任务链。GitHub 状态是恢复记录，不得反向证明 Role Active；若 PM Session 也停止或不可见，由 Supervisor 恢复/替换 PM，不能越级处理 Worker。
+Worker 启动未 materialize、prompt conflict、`stopped`、`systemError`，或 bounded wait 后重查发现 Session 非 active 时，PM 必须把该链标为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。唯一例外是 fresh 错误明确仅为当前用户 token、credits 或 usage limit 不可用：不记项目 blocker/RED，保留原 Session 且不归档、不创建替代 Role，等待用户重置；用户发送“继续”即表示同一 Linux 用户下额度已恢复，直接续跑同一任务链，不再询问或额外探测。GitHub 状态是恢复记录，不得反向证明 Role Active；若 PM Session 也停止或不可见，由 Supervisor 恢复/替换 PM，不能越级处理 Worker。
 
 Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，`main` 上的旧副本不代表任务可以重复
 启动。integrating PM 以 fresh PR metadata、exact head 和 PR 分支 README 为准完成合并收口；Supervisor
