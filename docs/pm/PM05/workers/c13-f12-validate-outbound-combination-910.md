@@ -47,7 +47,7 @@ Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`
 与拒绝内容。不得把 Xray 的通用 outbound stream 能力扩张为 current P0 builder 合同。
 
 GitHub：PM tracking #22；唯一 Function Issue #910；唯一 branch
-`pm05/c13-f12-validate-outbound-combination`；唯一产品 PR 由 PM 创建并管理。
+`pm05/c13-f12-validate-outbound-combination`；唯一产品 PR #911 由 PM 创建并管理。
 
 不在本任务处理：C13-F05–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不
 裁决 allowInsecure/removed-feature 冲突，不新增 registry/通用 schema/共享 error kernel，不删除任何业务

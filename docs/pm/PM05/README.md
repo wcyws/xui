@@ -97,7 +97,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Active Worker：尚未创建；Function Issue #910、唯一 branch `pm05/c13-f12-validate-outbound-combination`
   与 Worker task
   [`workers/c13-f12-validate-outbound-combination-910.md`](workers/c13-f12-validate-outbound-combination-910.md)
-  已建立，产品 PR 待初始 current commit 后创建。旧 C12-F10
+  已建立，唯一产品 PR 为 #911。旧 C12-F10
   Worker 已归档且资源已回收，其完整近期快照已迁至
   [`2026-08-30_PM05_PRE_C13_F12.md`](../../archive/2026-08-30_PM05_PRE_C13_F12.md)。
 - 冻结组合边界：VLESS 接受 RAW/XHTTP/WebSocket/gRPC 与 None/TLS/REALITY，REALITY 不接受 WebSocket；
@@ -117,5 +117,5 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   其他协议/通用 stream 扩张及 PM06 nested validation 复制。
 - 不处理：C13-F05–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
   后续链，不裁决 allowInsecure/removed-feature 冲突。
-- 下一步：完成 Function Issue/branch/PR 与唯一 Worker 启动验收；Worker Ready 后由 PM fixed-head 验收、
+- 下一步：完成唯一 Worker 启动验收；Worker Ready 后由 PM fixed-head 验收、
   必要返修、合并并完成 Issue/current/branch/worktree/Session 收口，然后只向 Supervisor 返回短证据包。
