@@ -117,3 +117,17 @@ Zcode 对象。
   stable inbound/client ID、path/validation code，不含 raw payload/credential。padded credential 被拒绝且不改写。
 - PM 现场复跑 focused inbound/IR/transport/security tests、inbound race/vet/build、gofmt 与 diff check 全部通过；
   external caller-shaped test 证明无 import cycle。未删除业务、fallback、兼容、备用或降级逻辑。允许合并原 PR。
+
+## Lifecycle closeout
+
+- 唯一产品 PR #867 已以 merge commit `f90e8b5406c3438eae512fbe13b5dca5d020b552` 合入 `main`；Function
+  Issue #866 已关闭。final PR head `10989b950484ba450df25c454e67e829ea1c5807`；实现 commit
+  `da580830afa3353e69424a23738a728c24c12e70`；repaired Ready head
+  `2ce620b7972d246c9e66a2c01406d15c7bbdd93f`。
+- merged-main 上 focused inbound/IR/transport/security tests、inbound race/vet/build、gofmt 与 baseline diff check
+  全部通过。
+- Worker 最终确认 assigned worktree clean 且无未推送 Worker commit；Session
+  `01a0509c-702b-7da3-81d8-fbc152d6aeb4` 已归档，assigned worktree、本地 branch 与远端产品 branch 已 clean
+  回收。
+- C12-F10 完成只解除 C11-F04 的 HY2 inbound builder blocker；未启动 C11-F04、C17-F02、C13、C23-F09、
+  N05-F01 或下一 Function。

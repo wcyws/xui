@@ -87,17 +87,16 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`C12-F10 BuildHysteria2InboundIR(inbound, clients)` lifecycle 已启动。唯一普通 Function Issue #866
-  OPEN；PM tracking #22 OPEN；唯一产品 branch `pm05/c12-f10-build-hysteria2-inbound-ir`，启动 baseline
-  `origin/main@2f2fc1ce63ab76bec78e3ac2285773994adbe106`；普通产品 PR 待 Worker 创建。
-- 当前任务：仅 C12-F10。C11-F04、C17-F02、C13、C23-F09、N05-F01 及其他 Function 均未启动。
-- Active Worker：唯一正式 Worker Session `01a0509c-702b-7da3-81d8-fbc152d6aeb4`（`gpt-5.6-luna` /
-  reasoning `max`），assigned worktree `/home/capi/.codex/worktrees/4b14/xui`；任务文件为
-  [`workers/c12-f10-build-hysteria2-inbound-ir-866.md`](workers/c12-f10-build-hysteria2-inbound-ir-866.md)。
-  `capi` uid/gid `1002/0`、HOME/CODEX_HOME、自有 GitHub token、danger-full-access、approval never 与 sudo
-  root capability 已验证；preflight HEAD `3a2170e364237dd94b1f185df630f89e7442a33b`，worktree clean/detached，
-  待 Worker fast-forward/附着唯一 branch 后授权实现。materialization pending 产生的两个重复 Session 已停止、
-  归档并 clean 回收，未修改或实现，不计 Active。
+- 状态：`C12-F10 BuildHysteria2InboundIR(inbound, clients)` lifecycle 已完成。唯一普通 Function Issue #866
+  CLOSED；唯一产品 PR #867 以 merge commit `f90e8b5406c3438eae512fbe13b5dca5d020b552` 合入 `main`；
+  PM tracking #22 保持 OPEN。启动 baseline 为 `2f2fc1ce63ab76bec78e3ac2285773994adbe106`。
+- 当前任务：无；本 PM 不自行启动下一 Function。C11-F04、C17-F02、C13、C23-F09、N05-F01 及其他
+  Function 均未启动。
+- Active Worker：无。唯一正式 Worker Session `01a0509c-702b-7da3-81d8-fbc152d6aeb4`（`gpt-5.6-luna` /
+  reasoning `max`）已归档；任务文件为
+  [`workers/c12-f10-build-hysteria2-inbound-ir-866.md`](workers/c12-f10-build-hysteria2-inbound-ir-866.md)，assigned
+  worktree `/home/capi/.codex/worktrees/4b14/xui` 已 clean 回收，本地/远端产品 branch 已删除。materialization
+  pending 产生的两个重复 Session 均在实现前停止、归档并 clean 回收，不计 Active Worker。
 - 冻结输入/输出：输入 resolved Hysteria2 inbound + clients，复用 C12-F09 的 PM05-owned
   `ResolvedInbound`/typed `InboundIR` seam；保留稳定 inbound 字段、typed transport/security，按输入顺序确定性
   映射 stable client ID 与合法 HY2 auth identity。protocol payload 严格为 `{"version":2}`，client identity
@@ -115,10 +114,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Ready/验收：唯一产品 PR #867；Worker repaired Ready head
   `2ce620b7972d246c9e66a2c01406d15c7bbdd93f`。PM fixed-head 已核对 allowlist、C12-F08-first 调用链、typed
   version/auth 数据流、strict credential preservation、zero-output/no-leak 与 caller-shaped seam，并现场通过
-  focused test、race、vet、build、gofmt、diff check；允许合并原 PR。
+  focused test、race、vet、build、gofmt、diff check；final PR head
+  `10989b950484ba450df25c454e67e829ea1c5807` 与 merged-main `f90e8b5406c3438eae512fbe13b5dca5d020b552`
+  复验通过。
+- 已交付能力：`BuildHysteria2InboundIR` 复用 C12-F08 与 F09 typed seam，只接受 HY2 + Hysteria + TLS；
+  严格映射 version=2、stable inbound identity/references、typed transport/security 与 exact HY2 auth。失败返回
+  zero output + `xray.inbound.hysteria2_invalid` typed no-leak error；不改输入，无 partial/fallback/retry。
 - 已交付 provider：C11-F01/F02/F03/F05、C12-F08 与 C12-F09。C12-F09 启动前 lifecycle 见
   [`2026-08-30_PM05_PRE_C12_F09.md`](../../archive/2026-08-30_PM05_PRE_C12_F09.md)；C12-F10 启动前完整
   快照见 [`2026-08-30_PM05_PRE_C12_F10.md`](../../archive/2026-08-30_PM05_PRE_C12_F10.md)。
-- 下一步：创建并验收唯一正式 Worker；同一 Worker 完成实现、返修与 Ready handoff 后，PM 做 fixed-head
-  验收、合并唯一产品 PR、关闭 #866、更新 #22/current、归档 Worker 并 clean 回收资源。完成只解除
-  C11-F04 的 HY2 inbound builder blocker，不启动下一 Function。
+- 下一步：仅向 Supervisor 返回短证据包；不自行启动下一 Function。C12-F10 完成只解除 C11-F04 的 HY2
+  inbound builder blocker，不解除 C17-F02 或其他 Function。
