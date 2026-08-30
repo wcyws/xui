@@ -7,92 +7,57 @@
 
 ## 当前工作锁
 
-- 正式 Supervisor Session `01a04e57-bba7-7011-aca9-05635f867eb0` 位于 root saved project/host，系统分配
-  worktree `/root/.codex/worktrees/4c0b/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 已完成
-  fresh 接管并自动续跑；前任已确认交接并归档，没有跨 Linux 用户 fallback。
-- PM04 C09-F08 已通过 Function #845 / 产品 PR #846 / durable closeout PR #847 闭环；原 PM/Worker 已归档，
-  产品 branch 与 clean Worker worktree 已回收。当前无 Active Reviewer、PM 或 Worker；tracking #830 保持 OPEN。
-- 当前 fresh durable main 是 `621074bd9c5e66b68634f45712399d36d1fe626a`；C09-F08 产品 merge
-  `93f228e7e22747185967d8e025a9b8467ab454ec`。PM04 stable client/stat identity typed provider 已可用，
-  但 compiler-applied maps、C23-F09 与 N05-F01 仍不可用。
+- 正式 Supervisor Session `01a050c2-ee58-7eb0-9088-7087ce62f2f4` 位于 `capi` host，系统分配 worktree
+  `/home/capi/.codex/worktrees/1db7/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
+  用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
+- fresh durable `origin/main` 是 `43aa049ab04aa2e17c514e773a4ac9454cb62471`。当前无 Active Reviewer、PM 或
+  Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时 worktree 已回收。源 Supervisor
+  `01a0502a-03c6-7e62-9d1c-d75b7f0e8077` 仅等待本次 fresh 接管确认，确认后归档。
+- 共享 `/work/xui` 已知落后且 dirty，只允许只读核验；任何新 Role 必须在创建流程分配的独立 worktree 工作。
+
+## 近期已交付主链
+
+| 能力 | GitHub 闭环 | 产品 merge / durable main |
+| --- | --- | --- |
+| PM04 C09-F08 node client view | #845 CLOSED；#846/#847 MERGED | `93f228e7e22747185967d8e025a9b8467ab454ec` / `621074bd9c5e66b68634f45712399d36d1fe626a` |
+| C17 maps canonical Review | #849 MERGED；旧 Supervisor current #850 MERGED | maps provider 保持 C17-F01；edge `C23-F09 -> C17-F01` |
+| PM06 C17-F08 canonical JSON | #851 CLOSED；#852/#853 MERGED | `d591b610c93fd30b3106c8e862b746149eab3a34` / `c8cd62c9983d14bcd5e3729eb578fa0ab2a466ad` |
+| PM06 C17-F04 minimal routing | #854 CLOSED；#855/#856 MERGED | `93d3160c1bda7d2e4597baee6211057f30ae0d34` / `08343e0bad7c33cebb99d15f036c12611abcfb9f` |
+| PM06 C15-F01 security constructor | #857 CLOSED；#858/#859 MERGED | `98bbccb80bea2e5dd132d938a0cf042cf1b9a6d0` / `70105b0c68289912c20014f907b6dcd7106a03df` |
+| PM05 C12-F08 inbound validation | #860 CLOSED；#861/#862 MERGED | `d3e16098916582b0d68bc98cb5c48c9963d6ca36` / `de6dfd7f0eed95b7654ed845f6a7f3a8e637b242` |
+| PM05 C12-F09 VLESS inbound IR | #863 CLOSED；#864/#865 MERGED | `3db5c63ac1949b0f438281f80d70b354c37389ea` / `2f2fc1ce63ab76bec78e3ac2285773994adbe106` |
+| PM05 C12-F10 Hysteria2 inbound IR | #866 CLOSED；#867/#868 MERGED | `f90e8b5406c3438eae512fbe13b5dca5d020b552` / `cf8ee6e8003213303cb88bf6c91833c5ebf419b5` |
+| PM06 C14-F05 XHTTP renderer | #869 CLOSED；#870/#871 MERGED | `f156234706f386ba2df1624474b0e51e9442b1d4` / `43aa049ab04aa2e17c514e773a4ac9454cb62471` |
+
+上述实现 commit 均已进入 durable main；当前 `go test ./internal/xraymodel/...` 与
+`go vet ./internal/xraymodel/...` fresh 通过。Function 细节、fixed head 和领域验证由对应 PM current、Worker
+文档、Issue/PR 与 Git 历史保留，本文件不重复完整流水账。
 
 ## 当前 blocker 与下一步
 
-1. N03-F06 A/B `SlotRepo.GetPair()`、N03-F02 production migration composition 与 N07-F01
-   `SlotService.GetSlots()` 已形成真实 provider 链。N02-F10 已通过 Issue #802 / PR #803 完整闭环：accepted
-   product head `2dffda145ad5541c6d666869ff8048332dffc65e`，final reviewed head
-   `449e58211f07686673ac28ecb15c6a8f35df0319`，merge
-   `efd84e5f5004e667a966bbb2fc4a6d2040a2903b`，PM durable closeout
-   `e35a5c51deb4b6f16076ac67240ff35afca6a5ec`。`slot.list` 已通过真实 registry/N02-F03
-   `HandleCommand` success/error wire 消费 N07-F01；无 workaround、functional debt 或 blocker。完整 Node IPC
-   accept/serve loop 与 startup composition 仍未实现，不能声称用户可达 Agent IPC runtime 已闭环。
-2. N10-F03 已通过 Function Issue #806、产品 PR #807 与 PM durable closeout PR #808 完整闭环：accepted
-   head `b962ed7cf8edaa3c7c903d52e0f59703207be3da`，产品 merge
-   `5f9e20300d78d4a73d59dfdf1dd7f0036776f1e7`，current main
-   `7db56b134a013d9a3403cce5dfa05d02711f8467`。`SlotSnapshotCollector` 对 N07-F01 `GetSlots()` 恰一次调用并
-   原样返回既有 SlotPair/error；真实 migration → repo → service → collector 已闭环。N10-F06 与其他 N10
-   collectors 仍未实现，不能声称完整 NodeSnapshot/telemetry caller 可用。
-3. N05-F01 identity/report canonical 已由 docs-only PR #810 冻结，完整合同见
-   `REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md`。N05-F01 仍不可启动，真实 prerequisites 是：
-   compiler-applied user/tag maps；
-   C23-F09→N08-F04→N03-F23/N03-F24 完整 collection policy apply/read。N03-F12/N05-F04、
-   N03-F23/N03-F24 与 N08-F04 full apply 已完成，不再是 blocker；PM04 typed identity、compiler maps 与
-   C23-F09 仍未完成。PM04 C09-F08 typed identity provider 已完成，不再是 blocker。
-   `TrafficCollectReport` 只含 raw_stats、ignored_stats、counters_updated、committed_node_usage_delta、
-   boot_changed，不把 canonical 文档或 fake/schema-only 交付当作 blocker 已解除。
-4. PM04 C09-F08 `ListNodeClients` 已真实消费 C01-F18 与 C01-F12，提供 stable client/stat identity typed view。
-   C17 provider Review 已通过 docs-only PR #849 冻结：唯一 maps provider 是 C17-F01
-   `CompileNode -> CompiledNode.AppliedIdentities`，active edge 是 `C23-F09 -> C17-F01`。fresh code 尚无 compiler
-   package，且 C17-F01/完整 NodeIR 依赖未就绪；下一条只派发 PM06 C17-F08 `RenderCanonicalJSON`。C17-F08
-   合入不解除 maps blocker；PM10 C23-F09 与 N05-F01 继续 blocked。Zcode 保持未启用。
+1. C12-F09/F10 已完成 inbound builder，但 C11-F04 `BuildNodeIR` 仍等待 C13-F05–F11 outbound builders；
+   这些 builders 又依赖 C13-F12 outbound combination validator。C11-F04 未启动。
+2. C14-F05 只解除 C17-F02/F03 的一个 renderer 依赖。两者仍等待其余 C14/C15/C16 renderer；C17-F01 的
+   direct callees 中仅 C17-F04/F08 已完成，且完整 C11-F04 NodeIR 尚不可用，因此 C17-F02/F03/F01 均未启动。
+3. C23-F09 继续等待 C17-F01 提供 raw-patch 后与 final JSON 一致的 `CompiledNode.AppliedIdentities`；
+   N05-F01 继续等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的完整真实 build/apply/read 链。不得直接启动
+   C17-F01、C23-F09 或 N05-F01。
+4. 下一步只创建一次性 Reviewer，基于 fresh catalog/call edges、代码与 tests，在 C14/C15/C16 renderer 或
+   C13 provider 中选择一条唯一最小 Function。Reviewer 返回后只创建唯一 owning PM；不预派整条链。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
-## 与 N05-F01 相关的已完成前置
+## 当前能力基线
 
-| 能力 | Fresh 合并证据 | 当前边界 |
-| --- | --- | --- |
-| N05-F02 stat name parser | #716 / #717 / `32231e1` | pure leaf，尚未接入 collector |
-| N05-F03 raw delta | #722 / #723 / `6c4161f` | 保留历史累计，尚未接入 collector |
-| N04-F06 Xray stats query | #734 / #739 / `1083beb` | 真实 loopback gRPC provider |
-| N04-F10 Xray boot identity | #753 / #754 / `297dc07` | 真实 process identity provider |
-| N05-F05 三种计量模式 | #752 / #756 / `57813c5` | pure node usage 计算 |
-| N03-F10 counter baseline read | #757 / #758 / `e1b9588` | 真实 SQLite read |
-| N03-F12/N05-F04 raw+boot 原子写回 | #813 / #814 / `688aa00` | 独立 cycle delta 已闭环；N05-F01 仍受 identity 与完整 policy 链阻塞 |
-| N03-F23/N03-F24 current policy | #820 / #821 / #822 / `9c51c7b` | 完整 typed policy strict store/read 与 v3→v5 upgrade 已闭环 |
-| N08-F04 full policy apply | #824 / #825 / `d0b156b` | 完整三类 identity strict apply 与 store exact-once 已闭环 |
-| PM04 C01-F11 Global Client create | #831 / #834 / #833 / `1aa1c02` | 真实 migration/repository create 已闭环 |
-| PM04 C01-F16 binding upsert | #836 / #837 / `b423591` | 真实 typed binding migration/repository upsert 已闭环 |
-| PM04 C01-F18 binding list | #838 / #840 / `4665242` | 真实 typed node binding list 已闭环，C09-F08 已消费 |
-| PM04 C01-F12 Global Client get | #842 / #843 / `1b79680` | 真实 exact-ID typed read 已闭环，C09-F08 已消费 |
-| PM04 C09-F08 node client view | #845 / #846 / #847 / `621074b` | stable client/stat identity typed provider 已闭环；compiler maps、C23-F09、N05-F01 仍未完成 |
-
-上述已完成任务的 Worker、产品 branch 和 worktree 均已回收；详情由对应 PM current、Issue/PR 和 Git 历史
-保留，本文件不复制完整流水账。
-
-## Fresh 统计线索
-
-- active catalog：543 Functions / 1602 points / 652 call edges。
-- 保守完成进度：79/543 Functions（14.55%）、214/1602 points（13.36%）。合同纠正、文档与 bounded
-  slice 不重复计数。
-- tracking #715、PM09 #805 与 PM04 #830 保持 OPEN；本轮 Codex 产品/closeout PR 已合并并回收分支。
-- N08-F04、PM01/PM09 v5 assertions 与 PM04 C01-F11/C01-F12/C01-F16/C01-F18 的 focused/affected tests、
-  build/vet/race 均由 integrating PM
-  在 fixed head 与 merged main 验证通过。既有 `internal/node/ipc/common` permission probe 环境相关失败
-  不属于这些任务；继任 Supervisor 使用 fresh 测试事实，不恢复旧 correction。
-- 共享 `/work/xui` 最近只读核验仍为 `main@06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，落后
-  fresh `origin/main` 且存在前任留下的未提交文档差异；本
-  Supervisor 不得在那里修改、切分支或清理这些差异。
-- Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
-
-## 已完成阶段基线
-
-- Controller 已具备真实 SQLite、Node/Credential repository、HTTP/API/SPA、HTTP/HTTPS lifecycle、
-  compile-time embedded SPA 与 retained production binary smoke。
+- Controller 已具备真实 SQLite、Repository、HTTP/API/SPA、HTTP/HTTPS lifecycle、compile-time embedded SPA
+  与 retained production binary smoke。
 - Node 已具备 state DB/meta、Bundle inspect/target validation/extraction、基础 IPC command leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；这些能力不代表完整 Agent runtime 或 deployment 主链。
-- 完整历史证据按需从 PM current、GitHub 和 [`archive/README.md`](../archive/README.md) 精确读取；不得把
-  旧 checkpoint 当 live truth。
+- N05-F01 相关已完成 prerequisites 包括 N05-F02/F03/F04/F05、N03-F10/F12/F23/F24、N04-F06/F10、
+  N08-F04 与 PM04 C09-F08；compiler maps 和 C23-F09 仍是当前真实 blocker。
+- active catalog：543 Functions / 1602 points。保守完成进度：86/543 Functions（15.84%）、233/1602 points
+  （14.54%）；合同纠正、文档与 bounded slice 不重复计数。
+- Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
 ## 状态维护规则
 

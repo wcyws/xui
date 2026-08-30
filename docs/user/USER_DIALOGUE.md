@@ -28,6 +28,8 @@
   确认、N08-F03 中断时只恢复同一链、该 lifecycle 完成后正式交接的 2026-08-26 原始要求也见 archive
   对应专题。继任 Supervisor 接管确认后不得等待用户手动发送“继续”，并只在重大决策、真实故障/blocker
   或正式换届时暂停新增推进的 2026-08-28 再次纠正，也见 archive 对应专题。
+  2026-08-30 关于接替旧 Supervisor、root 权限含义、不得职责漂移、接管后继续推进及换届无需反复提醒的
+  五条原始表达，见 archive 同日专题。
 - **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、
   HTTPS、IPC、Xray IR/compiler、deployment 与自治能力。出现合同缺口时先查已登记 Reference，并按需
   横向抽查同类高关注项目；把可复用事实与架构差异整理后，再将真正剩余的产品选择交给用户。官方
