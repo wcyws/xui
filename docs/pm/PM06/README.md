@@ -72,15 +72,21 @@
 
 ## 当前 Advanced Stream 顺序
 
-当前唯一任务是 `C16-F06 RenderFinalMask(config)`。它只在 PM06-owned
-`internal/xraymodel/advanced/**` 复用已合入的 typed `FinalMaskConfig` 和 C16-F05 `ValidateFinalMask`，输出
-typed JSON object。调用链为 `FinalMaskConfig -> C16-F05 -> C16-F06 -> future C17-F02/F03`；本 lifecycle
-不实现 callers，也不修改 transport/security/compiler/IR。
+当前唯一任务是 `C16-F09 RenderMux(config)`。它只在 PM06-owned
+`internal/xraymodel/advanced/**` 实现 typed Mux/XUDP config 与 JSON renderer，输出 `enabled`、
+`concurrency`、`xudpConcurrency`、`xudpProxyUDP443`。策略只接受 `reject`、`allow`、`skip`，空值默认
+`reject`；保持确定性、输入不变，非法策略返回 zero typed output 与明确 typed error。
 
-冻结行为：validator-first；非法配置返回 zero typed output + stable typed error；合法配置忠实渲染 TCP/UDP
-masks、可选 settings 与完整 QUIC params/settings；空 TCP/UDP arrays 省略；确定、不修改输入、无
-partial/fallback/retry。C16-F05 closeout 已迁入
-[`2026-08-30_PM06_PRE_C16_F06.md`](../../archive/2026-08-30_PM06_PRE_C16_F06.md)。
+本 lifecycle 只实现 provider，不实现 C17 caller、不增加 direct call，也不实现 C16-F10 版本能力矩阵、
+版本参数或 fallback。C16-F06 closeout 已迁入
+[`2026-08-30_PM06_PRE_C16_F09.md`](../../archive/2026-08-30_PM06_PRE_C16_F09.md)。
+
+catalog 冲突：`active_function_ownership.csv` 与 `active_call_edges.csv` 同时把 C17-F02
+`CompileInbounds`、C17-F03 `CompileOutbounds` 列为 C16-F09 caller；但 pinned Xray-core
+`v26.7.28@5ca6f4b7` 的 `infra/conf/xray.go` 将 `MuxSettings *MuxConfig` 仅置于
+`OutboundDetourConfig`。影响是把 C16-F09 接入 C17-F02 会生成非权威 inbound mux。建议 owner：catalog/
+compiler ownership 的 Supervisor/Reviewer 在启动 C17-F02 前移除 inbound edge，保留 C17-F03 outbound
+consumer；本轮不自行改 catalog，也不接入 inbound。
 
 ## 完成定义
 
@@ -92,32 +98,18 @@ partial/fallback/retry。C16-F05 closeout 已迁入
 
 ## 当前状态
 
-- 状态：C16-F06 lifecycle 已完成；唯一 Function Issue
-  [#928](https://github.com/wcyws/xui/issues/928) CLOSED；唯一普通产品 PR
-  [#929](https://github.com/wcyws/xui/pull/929) MERGED；product merge
-  `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`；tracking
-  [#298](https://github.com/wcyws/xui/issues/298) OPEN。
+- 状态：C16-F09 lifecycle 已启动；唯一 Function Issue
+  [#948](https://github.com/wcyws/xui/issues/948) OPEN；tracking
+  [#298](https://github.com/wcyws/xui/issues/298) OPEN；唯一产品 PR 待 Worker 创建。
 - PM Session：本次正式 PM06 Session，固定 `gpt-5.6-sol` / reasoning `medium`；assigned worktree
-  `/home/capi/.codex/worktrees/a78a/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem unrestricted、
+  `/home/capi/.codex/worktrees/57da/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem unrestricted、
   approval never 与 sudo/root capability 已 fresh 验证。
-- baseline：启动基线 `origin/main@72b1dfcafc5dca373fddaa5b255ec6dde047d9f7`，包含 #921–#927；merged main
-  `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`。启动前无重复 C16-F06 Function Issue、普通产品 PR 或远端实现分支。
-- Worker：唯一正式 Worker Session `01a0524f-0d5b-7bd2-a85b-6bdf892fb511`，固定 `gpt-5.6-luna` /
-  reasoning `max`，系统分配 worktree `/home/capi/.codex/worktrees/38b6/xui`；用户 `capi` 自有
-  HOME/CODEX_HOME/GitHub 认证、filesystem unrestricted、approval never 与 sudo/root capability 已 fresh
-  验证。初始 detached materialization 已在同一 Worker 内纠正，现附着唯一 branch/upstream
-  `pm06/c16-f06-render-final-mask`，HEAD `e1c5927e8ed653a02d6b26af410d21b2446c1220`，工作区干净；PM 启动验收通过。
-- Worker implementation `c4468c417c658a285a7c2688eba99303492a76f2`；Worker Ready head
-  `0140d1476a57e2b821bd8d8f5b745ee86d658f8c`；final accepted PR head
-  `a306b8ef8c280569129f70a7cdc6a85af0f5aaa4`。PM 已核对 exact diff/allowlist、validator-first 调用、typed
-  output/error、空数组省略、完整 settings/QUIC 映射、确定性、输入保持与深拷贝隔离；没有产品返修项。
-- PM fixed-head 验证：`go test -count=1 ./internal/xraymodel/advanced/...`、
-  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 diff-check 全部通过。
-  merged main 独立复验同样通过。
+- baseline：`origin/main@fff647cb213ab31870c51ce4ba21ce9b2647cf63`，包含 C13-F10 product merge
+  `811de79b049d62116bd73910f9ebad17c2109c0e`。启动前无重复 C16-F09 Function Issue、普通产品 PR 或远端
+  实现分支；Supervisor 启动 PR #947 已合并，不是产品 PR。
+- Worker：待从 capi saved project 的唯一独立 worktree 创建，固定 `gpt-5.6-luna` / reasoning `max`；创建后
+  在本节与 tracking #298 记录 exact Session ID、权限、cwd/worktree、baseline 和唯一 branch。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
-  `docs/pm/PM06/workers/C16-F06.md`。不得修改 transport/security/compiler/IR 或其他 PM 产品路径。
-- 排除 C13-F06–F10、C15-F03、其他 C16、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链；
-  C13-F06 relay 标识与 C15-F03 allowInsecure/removed-feature 冲突保持未裁决。
-- 生命周期收口：Worker Session 已归档；远端实现 branch 已由 merge lifecycle 删除；clean Worker worktree 与
-  merged local implementation branch 已回收。无技术债或 blocker；未启动或预派下一 Function，后续由
-  Supervisor 基于 fresh provider 状态选择唯一下一项。
+  `docs/pm/PM06/workers/C16-F09.md`。不得修改 transport/security/compiler/IR、catalog 或其他 PM 产品路径。
+- 排除 C16-F10、C13-F06、C15-F03、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链。C13-F06 与
+  C15-F03 未决保持不动；XUDP 版本策略属于 C16-F10/capability 层。
