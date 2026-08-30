@@ -1,13 +1,13 @@
 /**
  * Production same-origin REST client.
  *
- * The Dashboard summary is the only REST route currently covered by the
- * frozen contract. All other methods deliberately retain the existing honest
+ * Dashboard summary and persisted node list are the REST routes covered by
+ * the current frozen contracts. Other methods retain the existing honest
  * unavailable behavior until their routes exist.
  */
 
 import type { ApiClient, TaskObserver } from './ApiClient';
-import { err, ok, type Result } from './errors';
+import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
   DashboardSummary,
@@ -18,6 +18,7 @@ import type {
 } from './types';
 
 const DASHBOARD_SUMMARY_PATH = '/api/v1/dashboard/summary';
+const NODES_PATH = '/api/v1/nodes';
 const RFC3339 = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})$/;
 
 type JsonObject = Record<string, unknown>;
@@ -89,6 +90,76 @@ function parseUnavailableEnvelope(body: unknown): boolean {
   return body.error.code === 'UNAVAILABLE' && isNonEmptyString(body.error.message);
 }
 
+function isPort(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 65535;
+}
+
+function parseNodeSummary(value: unknown): NodeSummary | null {
+  if (!isObject(value)) return null;
+  if (
+    !isNonEmptyString(value.id) ||
+    !isNonEmptyString(value.alias) ||
+    !isNonEmptyString(value.host) ||
+    !isPort(value.ssh_port) ||
+    !isNonEmptyString(value.credential_id) ||
+    !isTimestamp(value.created_at) ||
+    !isTimestamp(value.updated_at)
+  ) {
+    return null;
+  }
+
+  return {
+    id: value.id,
+    alias: value.alias,
+    host: value.host,
+    sshPort: value.ssh_port,
+    credentialId: value.credential_id,
+    createdAt: value.created_at,
+    updatedAt: value.updated_at,
+  };
+}
+
+function parseNodeList(body: unknown): NodeSummary[] | null {
+  if (!isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id)) {
+    return null;
+  }
+  if (!Array.isArray(body.data)) return null;
+
+  const nodes: NodeSummary[] = [];
+  for (const row of body.data) {
+    const node = parseNodeSummary(row);
+    if (!node) return null;
+    nodes.push(node);
+  }
+  return nodes;
+}
+
+function parseBackendError(body: unknown): ApiError | null {
+  if (!isObject(body) || body.ok !== false || !isNonEmptyString(body.request_id)) {
+    return null;
+  }
+  if (!isObject(body.error)) return null;
+  if (!isNonEmptyString(body.error.code) || !isNonEmptyString(body.error.message)) {
+    return null;
+  }
+
+  const error: ApiError = {
+    phase: 'fetch',
+    cause: 'backend_error',
+    message: body.error.message,
+    code: body.error.code,
+    requestId: body.request_id,
+  };
+  if (Object.prototype.hasOwnProperty.call(body.error, 'details')) {
+    error.details = body.error.details;
+  }
+  return error;
+}
+
+function nodeListInvalidResponse(): Result<never> {
+  return err('fetch', 'invalid_response', 'Node list response is invalid');
+}
+
 function dashboardUnavailable(
   cause: 'unreachable' | 'invalid_response',
 ): Result<never> {
@@ -131,8 +202,27 @@ class RestApiClient implements ApiClient {
     return dashboardUnavailable('invalid_response');
   }
 
-  listNodes(): Promise<Result<NodeSummary[]>> {
-    return unavailableApiClient.listNodes();
+  async listNodes(): Promise<Result<NodeSummary[]>> {
+    let response: Response;
+    try {
+      response = await fetch(NODES_PATH, { method: 'GET' });
+    } catch {
+      return err('network', 'unreachable', 'Node list request is unreachable');
+    }
+
+    let body: unknown;
+    try {
+      body = await response.json();
+    } catch {
+      return nodeListInvalidResponse();
+    }
+
+    const backendError = parseBackendError(body);
+    if (backendError) return { ok: false, error: backendError };
+
+    if (response.status !== 200) return nodeListInvalidResponse();
+    const nodes = parseNodeList(body);
+    return nodes ? ok(nodes) : nodeListInvalidResponse();
   }
 
   getNode(id: string): Promise<Result<NodeDetail>> {

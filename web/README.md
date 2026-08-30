@@ -2,9 +2,9 @@
 
 React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for the frozen
-Dashboard summary contract; routes without a contract remain visibly
-unavailable. The mock client remains available only for explicit development,
-test, or demo injection.
+Dashboard summary and persisted node-list contracts; routes without a contract
+remain visibly unavailable. The mock client remains available only for explicit
+development, test, or demo injection.
 
 ## Stack
 
@@ -50,10 +50,13 @@ npm run preview    # preview the production build
 ## API boundary
 
 The UI talks only to an `ApiClient` (see `src/api/ApiClient.ts`). The production
-default is the same-origin `restApiClient`. Its only active route is
-`GET /api/v1/dashboard/summary`; the response maps the frozen common envelope
-to the browser fields `state`, `generatedAt`, `source.kind`, and
-`source.observedAt`. The REST client delegates all other methods to
+default is the same-origin `restApiClient`. Its active routes are
+`GET /api/v1/dashboard/summary` and the bodyless/queryless `GET /api/v1/nodes`.
+The node response maps each persisted row to exactly `id`, `alias`, `host`,
+`sshPort`, `credentialId`, `createdAt`, and `updatedAt`, preserving provider
+order. The Dashboard response maps the frozen common envelope to the browser
+fields `state`, `generatedAt`, `source.kind`, and `source.observedAt`. The REST
+client delegates all other methods to
 `unavailableApiClient` until their routes exist. The mock client is available
 only when a development, test, or demo caller explicitly supplies
 `mockApiClient`.
@@ -64,15 +67,20 @@ Contract:
   `{ ok: false, error }` where `error` is a structured `ApiError` with
   `phase` + `cause` + `message`. The boundary never swallows errors and never
   throws for expected failures.
-- A network failure, invalid response, or HTTP 503 `UNAVAILABLE` response
-  returns a structured unavailable error and no summary data. A valid HTTP 200
-  `not_ready` response remains visibly `Not ready`.
+- For the Dashboard summary, a network failure, invalid response, or HTTP 503
+  `UNAVAILABLE` response returns a structured unavailable error and no summary
+  data. A valid HTTP 200 `not_ready` response remains visibly `Not ready`.
+- The node list renders every persisted row, shows `No nodes registered.` for
+  an empty array, maps malformed JSON/envelopes/rows to
+  `phase=fetch,cause=invalid_response`, and preserves valid backend error
+  `code`, `message`, `request_id`, and `details` with
+  `cause=backend_error`.
 - Observable tasks stream phase + log updates via `watchTask`, which returns an
   unsubscribe function.
 
 ## Tech debt (milestone scope)
 
-- Non-Dashboard REST routes remain deferred; their production reads are
+- Non-Dashboard/non-node REST routes remain deferred; their production reads are
   explicitly unavailable until their contracts exist.
 - Mock data is for explicit development, test, or demo injection only.
 - Minimal styling; no design system yet.

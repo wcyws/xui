@@ -20,6 +20,37 @@ export const MOCK_NOW = '2026-08-07T09:00:00.000Z';
 export const mockNodes: NodeSummary[] = [
   {
     id: 'node-sgp-01',
+    alias: 'sgp-01',
+    host: '203.0.113.10',
+    sshPort: 22,
+    credentialId: 'credential-sgp-01',
+    createdAt: '2026-08-01T08:00:00.000Z',
+    updatedAt: '2026-08-07T08:59:55.000Z',
+  },
+  {
+    id: 'node-deu-02',
+    alias: 'deu-02',
+    host: '198.51.100.22',
+    sshPort: 2222,
+    credentialId: 'credential-deu-02',
+    createdAt: '2026-08-02T08:00:00.000Z',
+    updatedAt: '2026-08-07T08:58:10.000Z',
+  },
+  {
+    id: 'node-use-03',
+    alias: 'use-03',
+    host: '192.0.2.50',
+    sshPort: 2200,
+    credentialId: 'credential-use-03',
+    createdAt: '2026-08-03T08:00:00.000Z',
+    updatedAt: '2026-08-07T07:12:44.000Z',
+  },
+];
+
+/** Status-rich fixtures remain only for explicit mock detail/demo consumers. */
+export const mockNodeDetails: Record<string, NodeDetail> = {
+  'node-sgp-01': {
+    ...mockNodes[0],
     name: 'sgp-01',
     address: '203.0.113.10',
     region: 'ap-southeast-1',
@@ -29,9 +60,11 @@ export const mockNodes: NodeSummary[] = [
     inboundCount: 4,
     latencyMs: 38,
     lastTaskId: 'task-1001',
+    notes: 'Primary egress for APAC.',
+    lastSeenAt: '2026-08-07T08:59:55.000Z',
   },
-  {
-    id: 'node-deu-02',
+  'node-deu-02': {
+    ...mockNodes[1],
     name: 'deu-02',
     address: '198.51.100.22',
     region: 'eu-central-1',
@@ -41,9 +74,11 @@ export const mockNodes: NodeSummary[] = [
     inboundCount: 3,
     latencyMs: 142,
     lastTaskId: 'task-1002',
+    notes: 'Latency elevated; under investigation.',
+    lastSeenAt: '2026-08-07T08:58:10.000Z',
   },
-  {
-    id: 'node-use-03',
+  'node-use-03': {
+    ...mockNodes[2],
     name: 'use-03',
     address: '192.0.2.50',
     region: 'us-east-1',
@@ -51,24 +86,7 @@ export const mockNodes: NodeSummary[] = [
     health: 'offline',
     xrayVersion: '1.8.23',
     inboundCount: 2,
-    latencyMs: undefined,
     lastTaskId: 'task-1003',
-  },
-];
-
-export const mockNodeDetails: Record<string, NodeDetail> = {
-  'node-sgp-01': {
-    ...mockNodes[0],
-    notes: 'Primary egress for APAC.',
-    lastSeenAt: '2026-08-07T08:59:55.000Z',
-  },
-  'node-deu-02': {
-    ...mockNodes[1],
-    notes: 'Latency elevated; under investigation.',
-    lastSeenAt: '2026-08-07T08:58:10.000Z',
-  },
-  'node-use-03': {
-    ...mockNodes[2],
     notes: 'Unreachable since last deploy.',
     lastSeenAt: '2026-08-07T07:12:44.000Z',
   },

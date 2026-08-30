@@ -1,25 +1,14 @@
-/**
- * Nodes page skeleton. Lists nodes from the ApiClient boundary with health
- * badges and links into the per-node Xray view.
- */
+/** Nodes page: render every persisted node returned by the production API. */
 
-import { Link } from 'react-router-dom';
 import { useNodes } from '../hooks/useApiData';
-import type { NodeHealth } from '../api';
-import { ErrorBlock, EmptyState, PageHeader, Pill, Spinner } from '../components';
-
-const HEALTH_TONE: Record<NodeHealth, 'good' | 'warn' | 'bad'> = {
-  healthy: 'good',
-  degraded: 'warn',
-  offline: 'bad',
-};
+import { ErrorBlock, EmptyState, PageHeader, Spinner } from '../components';
 
 export function NodesPage() {
   const { loading, error, data } = useNodes();
 
   return (
     <div className="page">
-      <PageHeader title="Nodes" subtitle="Fleet nodes and health" />
+      <PageHeader title="Nodes" subtitle="Persisted node records" />
 
       {loading ? <Spinner label="Loading nodes…" /> : null}
       {error ? <ErrorBlock error={error} title="Failed to load nodes" /> : null}
@@ -32,37 +21,25 @@ export function NodesPage() {
         <table className="node-table">
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Region</th>
-              <th>Address</th>
-              <th>Xray</th>
-              <th>Inbounds</th>
-              <th>Latency</th>
-              <th>Health</th>
-              <th aria-label="actions" />
+              <th>ID</th>
+              <th>Alias</th>
+              <th>Host</th>
+              <th>SSH port</th>
+              <th>Credential ID</th>
+              <th>Created at</th>
+              <th>Updated at</th>
             </tr>
           </thead>
           <tbody>
             {data.map((node) => (
               <tr key={node.id}>
-                <td>
-                  <Link to={`/nodes/${node.id}/xray`}>{node.name}</Link>
-                </td>
-                <td>{node.region}</td>
-                <td className="mono">{node.address}</td>
-                <td>{node.xrayVersion ?? '—'}</td>
-                <td>{node.inboundCount}</td>
-                <td>{node.latencyMs != null ? `${node.latencyMs} ms` : '—'}</td>
-                <td>
-                  <Pill tone={HEALTH_TONE[node.health]}>
-                    {node.online ? node.health : 'offline'}
-                  </Pill>
-                </td>
-                <td>
-                  <Link className="link-button" to={`/nodes/${node.id}/xray`}>
-                    Xray
-                  </Link>
-                </td>
+                <td className="mono">{node.id}</td>
+                <td>{node.alias}</td>
+                <td className="mono">{node.host}</td>
+                <td>{node.sshPort}</td>
+                <td className="mono">{node.credentialId}</td>
+                <td>{node.createdAt}</td>
+                <td>{node.updatedAt}</td>
               </tr>
             ))}
           </tbody>

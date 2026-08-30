@@ -31,6 +31,12 @@ export interface ApiError {
   cause: ApiErrorCause;
   /** Human-readable detail suitable for display. */
   message: string;
+  /** Structured backend code, when the server supplied one. */
+  code?: string;
+  /** Backend request correlation id, when the server supplied one. */
+  requestId?: string;
+  /** Structured backend diagnostics, when the server supplied them. */
+  details?: unknown;
   /** Optional Task/Node id the error relates to. */
   refId?: string;
   /** Optional underlying error message, for diagnostics only. */
@@ -49,7 +55,7 @@ export const err = (
   phase: ApiErrorPhase,
   cause: ApiErrorCause,
   message: string,
-  extra?: Pick<ApiError, 'refId' | 'underlying'>,
+  extra?: Pick<ApiError, 'code' | 'requestId' | 'details' | 'refId' | 'underlying'>,
 ): Result<never> => ({
   ok: false,
   error: { phase, cause, message, ...extra },
