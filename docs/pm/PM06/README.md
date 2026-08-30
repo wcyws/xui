@@ -97,7 +97,8 @@ Bundle/deployment/policy，也不删除业务代码。
 
 ## 当前状态
 
-- 状态：C14-F05 Worker 启动验收通过；产品实现待授权，产品 PR 无。
+- 状态：C14-F05 fixed-head PM 验收通过；唯一产品 PR
+  [#870](https://github.com/wcyws/xui/pull/870) OPEN/Ready/MERGEABLE，待 integrating PM 合并。
 - PM Session：`01a050b1-dba2-7e72-a9dd-8ce9f4bee81d`，模型 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/7314/xui`，用户 `capi`，自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo root capability 已 fresh 验证。
@@ -118,6 +119,13 @@ Bundle/deployment/policy，也不删除业务代码。
   archive/index 与 #298 由 PM 维护。
 - 最小验证：inbound/outbound caller-shaped、空 mode→auto、四个明确合法 mode、validator/side failure、zero
   output、deterministic/input unchanged，以及 focused test/race/vet 和 `go test ./internal/xraymodel/...`。
-- blocker：无。若实现要求改变 frozen signature、typed output、side/error 语义或扩张字段，Worker 停止并向
-  PM 报告精确冲突，不自行发明。
-- 下一步：PM 持久化本启动验收后，授权同一 Worker 实现、验证并创建唯一产品 PR；不启动其他 Function。
+- 产品交付：implementation commit `203d2e861e6788d07e77223fe686bff46701c1a5`；Worker Ready head
+  `e6b265afb5ca600d87b4c4f5db88a7446eea4ea1`。新增 typed `Side`、`XHTTPSettingsJSON`、
+  `RenderXHTTPSettings` 与最小 internal/external tests；产品改动仅在 `internal/xraymodel/transport/**`。
+- PM fixed-head 验收：C14-F05 → C14-F03 调用成立；validator-first；空 mode→auto，四个明确 mode 保持；
+  inbound/outbound caller-shaped 输出一致；invalid validator/side 返回 zero output + `DomainError`，context 含
+  side/path/validation_code；JSON 仅 mode；deterministic/input unchanged。focused test/race/vet、
+  `go test ./internal/xraymodel/...`、gofmt、diff-check 全部 PASS；allowlist 与 PR/Issue linkage PASS。
+- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无新增技术债。当前无 blocker。
+- 下一步：integrating PM 合并唯一产品 PR #870，执行 merged-main 验收，关闭/核对 #869，归档 Worker 并回收
+  clean branch/worktree，再完成 durable closeout；不启动其他 Function。
