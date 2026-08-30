@@ -91,14 +91,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   OPEN；PM tracking #22 OPEN；唯一产品 branch `pm05/c12-f10-build-hysteria2-inbound-ir`，启动 baseline
   `origin/main@2f2fc1ce63ab76bec78e3ac2285773994adbe106`；普通产品 PR 待 Worker 创建。
 - 当前任务：仅 C12-F10。C11-F04、C17-F02、C13、C23-F09、N05-F01 及其他 Function 均未启动。
-- Active Worker：待创建唯一正式 Worker（固定 `gpt-5.6-luna` / reasoning `max`）；任务文件为
+- Active Worker：唯一正式 Worker Session `01a0509c-702b-7da3-81d8-fbc152d6aeb4`（`gpt-5.6-luna` /
+  reasoning `max`），assigned worktree `/home/capi/.codex/worktrees/4b14/xui`；任务文件为
   [`workers/c12-f10-build-hysteria2-inbound-ir-866.md`](workers/c12-f10-build-hysteria2-inbound-ir-866.md)。
-  Worker materialize 后由 PM 回写 Session、assigned worktree、环境/权限、baseline/branch/token 并完成启动验收，
-  明确授权前不得实现。
+  `capi` uid/gid `1002/0`、HOME/CODEX_HOME、自有 GitHub token、danger-full-access、approval never 与 sudo
+  root capability 已验证；preflight HEAD `3a2170e364237dd94b1f185df630f89e7442a33b`，worktree clean/detached，
+  待 Worker fast-forward/附着唯一 branch 后授权实现。materialization pending 产生的两个重复 Session 已停止、
+  归档并 clean 回收，未修改或实现，不计 Active。
 - 冻结输入/输出：输入 resolved Hysteria2 inbound + clients，复用 C12-F09 的 PM05-owned
   `ResolvedInbound`/typed `InboundIR` seam；保留稳定 inbound 字段、typed transport/security，按输入顺序确定性
-  映射 stable client ID 与合法 HY2 auth identity。仅接受 Hysteria transport + TLS security；不生成、替换或
-  猜测 credential，不写最终 Xray JSON alias，不修改输入。
+  映射 stable client ID 与合法 HY2 auth identity。protocol payload 严格为 `{"version":2}`，client identity
+  严格为 `{"hy2_auth":"<non-empty trimmed auth>"}`；typed seam 最小增加 `Hysteria2Version` 与
+  `Hysteria2Auth`，不引入最终 `settings/users/auth` alias。仅接受 Hysteria transport + TLS security；不生成、
+  替换或猜测 credential，不修改输入。
 - 冻结失败语义：组合错误、非 HY2、malformed payload、缺失/非法 auth identity 返回 zero output + typed
   error；context 只含稳定 inbound/client ID 与 field path/code，不泄漏 credential/raw payload。无 partial、
   fallback 或 retry。

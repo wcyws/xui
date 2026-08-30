@@ -9,8 +9,11 @@ ID/tag/listen/port/default outbound/resolved outbound/traffic policy reference �
 Xray JSON alias，不修改输入。
 
 输入/输出与接口：复用 `inbound.ResolvedInbound`、`inbound.InboundIR`、`inbound.ClientIR` 与
-`ir.GlobalClient`。Hysteria2 protocol payload 仅接受当前 resolved shape 所需的 version=2 语义；auth identity
-字段须从现有代码/fixture 精确确认，不得自行发明第二套 alias。合法组合只接受 Hysteria transport + TLS security。
+`ir.GlobalClient`。现有 PM05 `GlobalClient.Identity` 注释已明确其承载 Hysteria2 password，PM04 caller-owned
+client 字段为 `HY2Auth`；因此本 Function 冻结 identity payload 为严格对象 `{"hy2_auth":"<non-empty trimmed
+auth>"}`，不用最终 Xray `auth` alias。protocol payload 冻结为严格对象 `{"version":2}`，输出在既有 typed
+seam 最小增加 `InboundIR.Hysteria2Version int` 与 `ClientIR.Hysteria2Auth string`；不得增加最终 Xray
+`settings/users/auth` 结构或把 auth 塞入 VLESS `UUID`。合法组合只接受 Hysteria transport + TLS security。
 
 失败语义：组合错误、非 HY2、malformed payload、缺失/非法 auth identity 返回 zero `InboundIR` + typed
 PM05 error。context 只含稳定 `inbound_id`、对应 `client_id`、精确 field path/code，不得泄漏 credential 或 raw
@@ -45,6 +48,18 @@ Zcode 对象。
 
 ## Worker preflight / handoff
 
-- 待 PM 在正式 Worker materialize 后记录 Session、模型/reasoning、用户/环境、权限、cwd/worktree、baseline、
-  branch、token/auth 与 GitHub 状态；完成 preflight 并由 PM 明确授权前不得实现。
-
+- 唯一正式 Worker Session：`01a0509c-702b-7da3-81d8-fbc152d6aeb4`（`gpt-5.6-luna` / reasoning
+  `max`），assigned worktree `/home/capi/.codex/worktrees/4b14/xui`。
+- 用户/环境：`capi`，uid/gid `1002/0`，HOME `/home/capi`，CODEX_HOME `/home/capi/.codex`；
+  danger-full-access、approval never、`sudo -n id -u = 0`，GitHub account/token/repo scope 可用且 token 未输出。
+- Git：Worker preflight HEAD `3a2170e364237dd94b1f185df630f89e7442a33b`，baseline
+  `origin/main@2f2fc1ce63ab76bec78e3ac2285773994adbe106`，相对 `origin/main...HEAD=0/1`，worktree clean；
+  初始 detached。唯一 local/remote branch `pm05/c12-f10-build-hysteria2-inbound-ir` 指向同一 preflight head，
+  tracking target 为 `origin/pm05/c12-f10-build-hysteria2-inbound-ir`。
+- GitHub：#22/#866 OPEN；精确 branch/Function 查询无普通产品 PR。task SHA-256
+  `c579f5cf2745e0de5bd3a15b1a39302bbf41d0bb4a31b7c2ac2cd5fe0cd3d30b`（本次合同回写前）。
+- materialization pending 期间产生的两个重复 Session 已由 PM 立即停止并归档；二者未修改、未创建 branch/PR、
+  未实现，worktree clean 且已回收。它们不计为 Active Worker。
+- PM seam 裁决：基于现有 `ir.GlobalClient.Identity` 注释、PM04 `HY2Auth` typed caller field 与 source
+  `version=2/users/auth` 行为，采用上述 `hy2_auth` 输入与 `Hysteria2Version`/`Hysteria2Auth` typed output；不把
+  final JSON alias 当 typed seam。Worker须先附着唯一 branch、fast-forward 到 PM 授权 head，再开始实现。
