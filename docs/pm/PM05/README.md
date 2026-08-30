@@ -87,44 +87,32 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C13-F11 `BuildBlackholeOutboundIR(outbound)` lifecycle 已完成。Function Issue #920 CLOSED；唯一产品
-  PR #921 以 merge commit `f88bcb5350213ada92b87147ff850e88e3568122` 合入 `main`；PM tracking #22
-  保持 OPEN。baseline 为
-  Supervisor #919 merge `c97876e94a62d95a9f0428665c42b965716b5e56`，已包含 C13-F05 product #916
-  `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` 与 durable #917
-  `3fa2e3a3b885a584237e0711b8e5266449b51035`。
-- 当前任务：无；本 PM 不自行启动下一 Function。
-- Active Worker：无。唯一正式 Worker Session `01a0522b-1042-7850-b8af-61d283bee53a`
-  （`gpt-5.6-luna` / reasoning `max`）已归档；assigned worktree
-  `/home/capi/.codex/worktrees/2035/xui`、本地/远端 product branch
-  `pm05/c13-f11-build-blackhole-outbound-ir` 已 clean 回收。Worker task
-  [`workers/c13-f11-build-blackhole-outbound-ir-920.md`](workers/c13-f11-build-blackhole-outbound-ir-920.md)
-  保留完整启动、实现、Reference、验证、验收与清理证据。
-- 合同边界：pinned Xray-core v26.7.28 的 Blackhole response 只支持 `none` 与 `http`；非法 response 和
-  protocol mismatch 返回零值输出与稳定 typed error。不得改变既有 Freedom 行为或复制最终 Xray renderer。
-- 组合边界：调用 C13-F12 时使用 `ProtocolBlackhole`、`transport.Config{}`、
-  `security.SecurityConfig{Kind: security.KindNone}`、`advanced.FinalMaskConfig{}`；不修改 validator 或复制
-  PM06 nested validation。
-- 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅 `docs/pm/PM05/workers/**`。PM 维护本
-  README、#22、PM-owned archive/index 与 GitHub lifecycle。`internal/xraymodel/ir/**`、`transport/**`、
-  `security/**`、`advanced/**`、`compiler/**` 只读；确需越界先报 Supervisor。
-- 最小验证：none/http 映射、非法 response、协议不匹配、身份字段保留、确定性、输入不变；执行 outbound/full
-  xraymodel tests、xraymodel vet、gofmt 与 diff check。
-- Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；启动前实际核对
-  `infra/conf/blackhole.go`、`proxy/blackhole/config.proto`、`infra/conf/blackhole_test.go`。采用 `none`/`http`
-  typed response 与 absent-response evidence；当前产品合同只接受显式 `none`/`http`，拒绝未知 response、
-  renderer Raw passthrough 与无关完整 Xray 校验。
-- Ready/验收：Worker Ready head `d987d2bed8f58551210d111609915833fb2f7fa3`，实现 commit
-  `c3af218c5672082d3fdab9e514e1fae6c9f23486`。PM fixed-head 已核对 allowlist、typed none/http、neutral
-  identity、真实 C13-F12 调用、非法/空 response、protocol mismatch、错误零值、确定性与输入不变；现场通过
+- 状态：C13-F07 `BuildHysteria2OutboundIR(outbound)` lifecycle 已启动；baseline 为 Reviewer selection #932
+  merge `c3af37da5464aa922301dacd2616e9d380661b20`，包含 FinalMask #929/#930 与 Supervisor #931。
+- 当前任务：唯一 Function C13-F07；Function Issue #933，PM tracking #22，唯一产品 branch
+  `pm05/c13-f07-build-hysteria2-outbound-ir`。唯一产品 PR 待 Worker worktree materialize 后创建。
+- Active Worker：唯一正式 Session `01a05268-e278-7c90-bd0e-8ae5d4bab43b`，host `capi`，模型
+  `gpt-5.6-luna` / reasoning `max`；assigned worktree `/home/capi/.codex/worktrees/3364/xui`，已附着唯一
+  product branch。PM 已验收完全访问、capi HOME/CODEX_HOME/GitHub 认证、sudo/root capability、clean
+  worktree、授权 head `86f48aa426f9f337c2ba16b74e960f72e9d0b773`、baseline 与 #22/#933/#934；唯一 task 为
+  [`workers/c13-f07-build-hysteria2-outbound-ir-933.md`](workers/c13-f07-build-hysteria2-outbound-ir-933.md)。
+- 合同：复用现有 HY2 inbound builder、Hysteria transport、TLS 与 FinalMask typed seam；pinned Xray-core
+  v26.7.28 client surface 固定 `version=2/address/port`。输入/输出按既有 outbound 架构最小收敛，不新增通用
+  schema。
+- 调用边：validator-first，direct callee 为 C13-F12 `ValidateOutboundCombination`；future direct caller 为
+  C11-F04。合法输出保留 neutral identity、transport/TLS/FinalMask；非法组合、协议不匹配、缺失/非法
+  endpoint 返回 zero `OutboundIR` 与 typed no-leak error，无 partial/fallback/retry，确定且不修改输入。
+- 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅本 task。PM 维护本 README、#22、
+  PM-owned archive/index 与 GitHub lifecycle。IR/inbound/transport/security/advanced/compiler 只读。
+- 最小验证：合法 HY2、validator failure、协议不匹配、endpoint 边界、typed error、确定性/输入不变、
+  caller-shaped seam；outbound/full xraymodel tests、xraymodel vet、gofmt 与 diff check。
+- Ready/验收：Worker Ready head `84a711f5db9868f56124f3add0e24c94b195711b`，实现 commit
+  `a733fd244bf06b5b674e95cec723fdd307b8fc0d`。PM fixed-head 已核对唯一 allowlist、typed
+  `version=2/address/port`、neutral identity、输入 transport/TLS/FinalMask 保留、真实 C13-F12 调用、
+  validator-first、protocol/endpoint 错误零值与 no-leak、确定性/输入不变和 exported caller seam；现场通过
   outbound/full xraymodel tests、xraymodel vet、gofmt 与 full-branch diff check。技术债/blocker none。
-- 已交付 provider：`ResolvedOutbound` 与 `OutboundIR` 新增 PM05-owned typed Blackhole arm；
-  `BuildBlackholeOutboundIR` 显式映射 `none`/`http`，保留 ID/tag/protocol/send-through/dependency，真实调用
-  C13-F12，错误返回零值。direct consumer C11-F04 尚未启动。
-- 前序 C13-F05 current 已迁至
-  [`2026-08-30_PM05_PRE_C13_F11.md`](../../archive/2026-08-30_PM05_PRE_C13_F11.md) 并同步 archive 索引。
-- 不处理：C13-F06–F10、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
-  后续链，不自行裁决 C13-F06 relay 标识或 C15-F03 冲突。
-- merged-main `f88bcb5350213ada92b87147ff850e88e3568122` 已再次通过 outbound/full xraymodel tests、xraymodel vet、
-  gofmt 与 diff check。PM docs-only closeout 由 PR #922 持久化；技术债/blocker none。
-- 下一步：向 Supervisor 返回短证据包；不自行归档 PM，不启动下一 Function。
+- 前序 C13-F11 current 已迁至
+  [`2026-08-30_PM05_PRE_C13_F07.md`](../../archive/2026-08-30_PM05_PRE_C13_F07.md) 并同步 archive 索引。
+- 不处理：C13-F06/F08/F09/F10、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链，
+  不裁决 relay 或 allowInsecure 冲突，不删除业务/fallback/备用/降级/兼容逻辑。
+- 下一步：合并唯一产品 PR #934，关闭 #933，并完成 PM current/tracking 与 Worker/branch/worktree 收口。
