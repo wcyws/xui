@@ -98,7 +98,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C17-F04 lifecycle 已启动，尚未创建 Worker。PM Session
+- 状态：C17-F04 lifecycle active。PM Session
   `01a05049-786e-7ac3-85e5-e2444e139bdd`，模型 `gpt-5.6-sol` / reasoning `medium`；assigned worktree
   `/home/capi/.codex/worktrees/0ebe/xui`，用户 `capi` 自有 HOME/CODEX_HOME/token，full access、approval never、
   sudo root capability 已 fresh 验证。
@@ -106,8 +106,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   [#298](https://github.com/wcyws/xui/issues/298) 保持 OPEN；唯一实现 branch
   `pm06/c17-f04-compile-minimal-routing`，baseline
   `origin/main@c8cd62c9983d14bcd5e3729eb578fa0ab2a466ad`。产品 PR 尚未创建。
-- Active Worker：无；正式 Worker 创建并完成 exact Session/model/reasoning/environment/worktree/baseline/branch/token
-  验收后才更新为 Active 并授权实现。
+- Active Worker：Session `01a0504d-ad33-7d93-b3b4-2a87194ade52`，`gpt-5.6-luna` / reasoning `max`；用户
+  `capi` 自有 HOME `/home/capi`、CODEX_HOME `/home/capi/.codex` 与 GitHub token；danger-full-access、approval
+  never、sudo root capability；独立 worktree `/home/capi/.codex/worktrees/eaa5/xui`；branch/upstream
+  `pm06/c17-f04-compile-minimal-routing` / `origin/pm06/c17-f04-compile-minimal-routing`，startup head
+  `3e6a5ba2cc68463d2ca98c7d2da8f289cc62ae59`，baseline
+  `origin/main@c8cd62c9983d14bcd5e3729eb578fa0ab2a466ad`，worktree clean。Codex 初始 materialize 为 detached
+  HEAD，已在同一 Worker 内按 PM 启动修正授权附着到唯一既有 branch；没有创建第二 Worker/branch/PR。
 - C17-F04 合同：输入仅使用现有 `ir.NodeIR` 中 inbound ID/tag/`ResolvedOutboundID` 与 outbound ID/tag；输出
   仅为显式 field rules routing tree；空映射返回 non-nil 空 rules；错误为 nil output 且包含 `inbound_id`；
   deterministic、输入不变、无 partial/fallback/retry/default outbound。
@@ -125,7 +130,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   均不是完整 maps provider；active edge 为 `C23-F09 → C17-F01`。
 - 当前 blocker：C17-F01 仍缺 C17-F02/F03/F05/F06/F07/F10 与完整 C11/C12/C13 provider；C23-F09、N05-F01
   继续 blocked。C17-F04 自身无 blocker。
-- 下一步：提交本次 pre-Worker durable contract，创建并验收唯一正式 Worker，再授权实现；不得启动下一 Function。
+- 下一步：Worker 同步本次 startup acceptance durable commit 后实施 C17-F04；PM 等待并在 fixed head 验收，
+  返修只回同一 Worker/branch/PR；不得启动下一 Function。
 - 已完成能力：C14-F01 constructor、C14-F03 validation 与 C15-F06 REALITY short ID generator 已在 main；
   旧 lifecycle 证据按相关性归档，不作为 current Session/branch/main 恢复入口。
 - Reference：本阶段未读取 Reference；current、Reviewer 结论与代码已足够冻结 F04，只有出现具体 Xray 字段
