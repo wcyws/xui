@@ -87,23 +87,29 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C13-F08 `BuildWireGuardOutboundIR(outbound)` lifecycle 已启动。Function Issue #939 OPEN；唯一实现
-  branch `pm05/c13-f08-build-wireguard-outbound-ir`；唯一产品 PR 尚未创建；PM tracking #22 保持 OPEN。fresh
-  baseline 为 `dbef4b48724181c0f0ac44d2d2c67ee9b11adc41`。
-- 当前任务：C13-F08。依据 pinned Xray-core `v26.7.28@5ca6f4b7` 冻结 typed WireGuard/WARP surface：private
-  key、addresses、peers（endpoint/public key/pre-shared key）、reserved bytes、interface、MTU、workers。
-  validator-first；字段/协议错误返回 zero output typed error；保持 neutral identity、确定性和输入不变。
+- 状态：C13-F08 `BuildWireGuardOutboundIR(outbound)` 已通过 PM fixed-head 验收，等待合并。Function Issue
+  #939 OPEN；唯一产品 PR #940 OPEN；唯一实现 branch `pm05/c13-f08-build-wireguard-outbound-ir`；PM tracking
+  #22 保持 OPEN。fresh baseline 为 `dbef4b48724181c0f0ac44d2d2c67ee9b11adc41`。
+- 当前任务：C13-F08。pinned Xray-core `v26.7.28@5ca6f4b7` 提供 private key/address/peer/MTU/reserved
+  语义；用户冻结的 `Interface string` 与 `Workers int32` 作为 PM05 neutral-only 字段保留，不冒充 pinned
+  renderer、`noKernelTun` 或 runtime TUN 名。validator-first；字段/协议错误返回 zero output typed error；保持
+  neutral identity、确定性和输入不变。
 - Active Worker：唯一正式 Worker Session `01a05285-403d-7f43-9421-4f113e0a7071`
   （`gpt-5.6-luna` / reasoning `max`）已 materialize 且 active；当前 Linux 用户 `capi`，使用自己的
   HOME/CODEX_HOME/认证/token，完全访问并具备 sudo/root 权限；assigned worktree
-  `/home/capi/.codex/worktrees/91bb/xui`，branch head/baseline
-  `dcc5a76cb7fb9706d5c62888479e9e118287e446`。task
+  `/home/capi/.codex/worktrees/91bb/xui`，resumed baseline
+  `7597c371c11761ab00d19e9c76ea3c8d812a5528`。task
   [`workers/c13-f08-build-wireguard-outbound-ir-939.md`](workers/c13-f08-build-wireguard-outbound-ir-939.md)。
 - 调用边：direct callee 为 C13-F12 `ValidateOutboundCombination`；future direct caller 为 C11-F04，本轮不启动。
 - 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅本 task。PM 维护本 README、#22、
   archive/index 与 GitHub lifecycle。
 - 最小验证：完整合法映射、reserved/interface、协议不匹配、validator failure、caller-shaped seam、确定性/
   输入不变；focused outbound/full xraymodel tests、xraymodel vet、gofmt 与 allowlist diff。
+- Ready/验收：实现 commit `dcec07c3f722370d47c9b3fa1b3925604420e6b7`，Worker Ready evidence
+  `a2f9e50c76699145274948b8853981bfd1a86410`，PM accepted head
+  `ba5856cb81f4fb27e571f94e25602dcc7a0cd2ae`。PM fixed-head 已核对唯一 allowlist、完整 typed surface、真实
+  C13-F12 调用、neutral identity、zero-output no-leak error、深复制/确定性/输入不变和 exported caller seam；
+  现场通过 outbound/full xraymodel tests、xraymodel vet、gofmt 与 full-branch diff check。技术债/blocker none。
 - 不处理：WARP 账户向导、renderer/compiler、C11-F04、C13-F06/F09/F10 或 C15-F03；不触碰或裁决 relay 与
   allowInsecure/removed-feature。
 - 仍消费的前序 provider：C13-F12 outbound validator，以及 C13-F05/F11/F07 的 builder/error/caller-seam
