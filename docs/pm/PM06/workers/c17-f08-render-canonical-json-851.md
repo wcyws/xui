@@ -11,7 +11,8 @@
 - 完成证明：有效 tree deterministic bytes；等价 key order 同输出；invalid/unsupported input 失败且无 partial；
   一个 package-level caller-shaped test；必要的 focused `go test -race`、`go vet` 与 build。
 - 修改链路与数据流：caller-owned value → pure canonical render → returned bytes/error；不拥有外部状态。
-- GitHub：PM tracking #298；Function Issue #851；唯一产品 branch `pm06/c17-f08-render-canonical-json`；PR [#852](https://github.com/wcyws/xui/pull/852) OPEN。
+- GitHub：PM tracking #298 保持 OPEN；Function Issue #851 已关闭；唯一产品 PR
+  [#852](https://github.com/wcyws/xui/pull/852) 已合并。
 - 不在本任务处理：其他 C17 Function、CompiledNode、identity maps、C23-F09、N05-F01、Bundle、Draft/deployment、
   catalog、PM05 IR、PM10 trafficpolicy、Xray 业务结构校验、patch、cache/retry/fallback。
 - 删除边界：未授权删除任何业务代码、fallback、兼容、备用或降级逻辑；如确有需要，停止并向 PM 上报。
@@ -21,7 +22,9 @@
 
 ## Implementation evidence
 
-- 状态：实现完成，等待 PM fixed-head 验收；仍在唯一 branch `pm06/c17-f08-render-canonical-json`。
+- 状态：PM fixed-head 验收通过并已合并；implementation `a801ee432d0d03f6cd1dabcd7e2c5b1df5e679e0`，
+  accepted/final `4856f90a27af6a1ba5673210593a549c60c32a76`，merge
+  `d591b610c93fd30b3106c8e862b746149eab3a34`。
 - 实现：`RenderCanonicalJSON(config any) ([]byte, error)` 使用标准库验证 caller-owned JSON value，保留
   `json.Number`，递归稳定对象 key 顺序，并规范化嵌套 `json.RawMessage`；任一 invalid/unsupported 输入均返回
   `nil` bytes 与 error，不返回 partial。
@@ -33,6 +36,9 @@
   `/usr/local/go/bin/go build ./internal/xraymodel/compiler` 均通过。
 - 范围限制：未实现其他 C17、CompiledNode、identity maps、Bundle/Draft/deployment、Xray 业务结构校验、
   cache/retry/fallback；未删除业务代码或兼容逻辑。
+- PM 终验：fixed-head `go test -count=1`、`go test -count=1 -race`、`go vet`、`go build`（均限本 package）与
+  `git diff --check` PASS。
+- 回收：Worker Session 已归档；远端产品 branch 已删除；clean Worker worktree 与已合并本地 branch 已回收。
 
 ## 启动验收
 
