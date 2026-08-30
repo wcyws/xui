@@ -81,12 +81,10 @@
 版本参数或 fallback。C16-F06 closeout 已迁入
 [`2026-08-30_PM06_PRE_C16_F09.md`](../../archive/2026-08-30_PM06_PRE_C16_F09.md)。
 
-catalog 冲突：`active_function_ownership.csv` 与 `active_call_edges.csv` 同时把 C17-F02
-`CompileInbounds`、C17-F03 `CompileOutbounds` 列为 C16-F09 caller；但 pinned Xray-core
-`v26.7.28@5ca6f4b7` 的 `infra/conf/xray.go` 将 `MuxSettings *MuxConfig` 仅置于
-`OutboundDetourConfig`。影响是把 C16-F09 接入 C17-F02 会生成非权威 inbound mux。建议 owner：catalog/
-compiler ownership 的 Supervisor/Reviewer 在启动 C17-F02 前移除 inbound edge，保留 C17-F03 outbound
-consumer；本轮不自行改 catalog，也不接入 inbound。
+catalog 冲突已由 Reviewer 按 pinned Xray-core `v26.7.28@5ca6f4b7` 收敛：
+`MuxSettings *MuxConfig` 仅属于 `OutboundDetourConfig`，因此 active catalog 已删除
+C17-F02 `CompileInbounds` → C16-F09 inbound edge，仅保留 C17-F03 `CompileOutbounds` → C16-F09。
+这是 catalog 事实修正，不改变已交付的 `RenderMux` 产品行为。
 
 ## 完成定义
 
@@ -125,4 +123,5 @@ consumer；本轮不自行改 catalog，也不接入 inbound。
 - 排除 C16-F10、C13-F06、C15-F03、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链。C13-F06 与
   C15-F03 未决保持不动；XUDP 版本策略属于 C16-F10/capability 层。
 - 生命周期收口：Worker Session 已归档；远端实现分支已删除；clean Worker worktree 与 merged local branch
-  已回收。无 blocker 或技术债；catalog inbound caller 冲突继续交 Supervisor/Reviewer 在启动 C17-F02 前处理。
+  已回收。无 blocker 或技术债；catalog inbound caller 冲突已收敛。fresh Reviewer 对当前主链
+  ready leaf 比较后，唯一建议下一项是 PM06 C16-F07 `ValidateXMUX`；C16-F10 仍只是未选中候选。

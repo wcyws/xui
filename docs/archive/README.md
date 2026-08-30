@@ -316,6 +316,9 @@
   本 Supervisor fresh 接管后的 C13-F08/F09/F10、C16-F09 lifecycle、Role/branch/worktree 回收、C13-F06/
   C15-F03 未决项、C16-F09 → C17-F02 catalog caller-edge 冲突和因多轮通信触发的主动换届；下一步仍须回到
   `docs/core/STATUS.md` 与 fresh 事实。
+- [`2026-08-30_REVIEWER_C16_F09_CATALOG_AND_NEXT_LEAF.md`](2026-08-30_REVIEWER_C16_F09_CATALOG_AND_NEXT_LEAF.md)：
+  记录 pinned Xray-core 下 C16-F09 只属于 outbound 的 catalog 修正、fresh ready-leaf 比较与唯一
+  选择 PM06 C16-F07 的 baseline、允许路径、直接依赖、最小 DoD、排除项和去重证据。
 
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 
