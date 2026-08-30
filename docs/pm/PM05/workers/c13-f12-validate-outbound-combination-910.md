@@ -67,7 +67,7 @@ cwd/worktree、Git/GitHub、branch/baseline；发现 current/代码/GitHub 冲�
 ## Worker preflight / handoff
 
 - 2026-08-30 fresh Worker preflight（PM 已验收 Active）：正式 Worker Session ID 为
-  `01a051ee-3f20-7051-8b2a-d3e66b10fcb7`，Role 为唯一 `C13-F12` Worker；模型
+  `01a051f3-0f9c-7f82-aa38-0f26ba09d41b`，Role 为唯一 `C13-F12` Worker；模型
   `gpt-5.6-luna`，reasoning `max`。PM 新授权 head 为
   `bbd42a2cf4a2e5bcd612ebcd497562ecc8dce0a4`，已在本 worktree 以
   `git pull --ff-only origin pm05/c13-f12-validate-outbound-combination` clean fast-forward
@@ -139,7 +139,7 @@ cwd/worktree、Git/GitHub、branch/baseline；发现 current/代码/GitHub 冲�
 - 稳定矩阵/路径：VLESS 的 transport 为 RAW/XHTTP/WS/gRPC，security 为 None/TLS/REALITY，
   WS+REALITY 报 `outbound.transport_security_incompatible` at `transport.kind`；Hysteria2 为
   Hysteria+TLS；Freedom/WireGuard/SOCKS5/HTTP/Blackhole 为 zero `transport.Config{}` +
-  `security.KindNone` + empty FinalMask。非 standalone 允许 FinalMask；standalone 的非空 FinalMask
+  `security.KindNone` + empty FinalMask。VLESS/Hysteria2 允许 FinalMask；standalone 的非空 FinalMask
   报 `outbound.final_mask_unsupported` at `final_mask`。所有 finding 均为 `SeverityError`，顺序固定，
   输入保持不变；unsupported protocol 只报 `protocol`。
 - 下游精确构造：C13-F05 使用
