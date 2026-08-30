@@ -94,8 +94,8 @@ C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 clos
 - 状态：C16-F07 lifecycle 已完成；唯一 Function Issue
   [#952](https://github.com/wcyws/xui/issues/952) CLOSED；tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN；唯一普通产品 PR
-  [#953](https://github.com/wcyws/xui/pull/953) MERGED；product merge 与 durable main
-  `ea8ebf2c806ec64cf626ba2202d7887ae1234150`。
+  [#953](https://github.com/wcyws/xui/pull/953) MERGED；product merge
+  `ea8ebf2c806ec64cf626ba2202d7887ae1234150`；closeout PR #954 MERGED。
 - PM Session：正式 Session `01a052e4-a93c-7be1-93a6-c463f08a9d57`，固定 `gpt-5.6-sol` / reasoning
   `medium`；assigned worktree `/home/capi/.codex/worktrees/b232/xui`。当前 Linux 用户 `capi`（uid 1002），
   HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、GitHub 认证、filesystem unrestricted、approval never
