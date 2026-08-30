@@ -7,18 +7,17 @@
 
 ## 当前工作锁
 
-- 正式 Supervisor Session `01a0523a-e360-7e50-9625-709d4012e7fb` 位于 `capi` host，系统分配 worktree
-  `/home/capi/.codex/worktrees/f2e1/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
+- 正式 Supervisor Session `01a0527b-6195-7480-a50b-cabdd1831b43` 位于 `capi` host，系统分配 worktree
+  `/home/capi/.codex/worktrees/c4c4/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
-  源 Supervisor `01a051c2-7408-7012-8bc3-5bd59c954754` 已在本 Session fresh 接管确认后归档。
+  前任 Supervisor `01a0523a-e360-7e50-9625-709d4012e7fb` 已在本 Session fresh 接管确认后归档。
 - 本 Supervisor 已完成 fresh 接管。原 Reviewer Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 在额度恢复后
   连续产生空回合，保持可见、不归档且不计 Active；替代 Reviewer
   `01a05247-a5e6-7090-a90e-1ef14e6dc180` 已选择 PM06 C16-F06 `RenderFinalMask` 为唯一 ready leaf 并归档。
-- 本 Supervisor 已完成 C16-F06 与 C13-F07 两轮完整 lifecycle，现因多轮 Role 通信与上下文增长冻结新调度，
-  等待继任 Supervisor fresh 接管。当前无 Active Reviewer、PM 或 Worker。
-- 最近 PM durable baseline 是 `7cf2dade5499770d762f097ea81335985e48e5de`；fresh 当前 main 仍须在每次
-  派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
-  worktree 已回收。
+- 一次性 Reviewer `01a0527d-4cd9-7d01-9242-a3af2417127d` 已从 C13-F08–F10 与其他 fresh ready leaf 中
+  选择 PM05 C13-F08 `BuildWireGuardOutboundIR` 并归档；未发现精确重复 Issue/PR/branch。正式 PM05 Session
+  `01a05281-1409-77c3-becd-7b94b07ec745` 已启动，负责唯一 Worker 的完整 lifecycle。
+- 当前派发 baseline 是 `d6b793f9634ab03ff7aae6bdfc6b18fcb86e5455`；fresh 当前 main 仍须在每次派发前查询。
 - 共享 `/work/xui` 已知落后且 dirty，只允许只读核验；任何新 Role 必须在创建流程分配的独立 worktree 工作。
 
 ## 近期已交付主链
@@ -75,8 +74,8 @@
    `269c07456656447cca3583f06a504ffb4b0eb202`；它解除 C17-F02/F03 的 FinalMask renderer 依赖。唯一
    Worker/PM 已归档，相关任务分支和 clean worktree 已回收。PM05 C13-F07 `BuildHysteria2OutboundIR` 也已
    完整收口：#933 CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，
-   durable main `7cf2dade5499770d762f097ea81335985e48e5de`；它解除 C11-F04 的 HY2 outbound 依赖。下一步由
-   一次性 Reviewer 从 C13-F08–F10 与其他 fresh ready leaf 中选择唯一项，不启动或预派 caller/整条链。
+   durable main `7cf2dade5499770d762f097ea81335985e48e5de`；它解除 C11-F04 的 HY2 outbound 依赖。Reviewer 已选择
+   PM05 C13-F08 `BuildWireGuardOutboundIR`，当前 PM05 正在执行该唯一 lifecycle；不启动或预派 caller/整条链。
 6. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
