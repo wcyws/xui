@@ -238,6 +238,14 @@
   回收与八字段来源；C14-F07 Active Worker、branch/PR、合同和下一步必须回到
   `docs/pm/PM06/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
 
+## 2026-08-30 PM06 C15-F02 启动前 current 整理
+
+- [`2026-08-30_PM06_PRE_C15_F02.md`](2026-08-30_PM06_PRE_C15_F02.md)：PM06 从已闭环 C14-F07 进入
+  C15-F02 前的 security/transport/IR provider 与 lifecycle 证据；关键词 `PM06`、`C15-F02`、`C14-F07`、
+  `#889/#890/#893`、`ValidateSecurity`、`codex/pm06-c15-f06-seed`。仅用于追溯旧 Worker、SHA、验证、回收与
+  冻结组合矩阵来源；C15-F02 Active Worker、branch/PR、合同和下一步必须回到
+  `docs/pm/PM06/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
+
 ## 2026-08-30 Supervisor C14-F07 收口后换届
 
 - [`2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md`](2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md)：记录
