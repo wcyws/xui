@@ -48,6 +48,25 @@ GitHub PM issue / Worker issue：PM tracking `#38`；Function Issue `#998`；dra
 
 明确允许但尚未完成的技术债及退出条件：无。
 
+## Worker result / blocker
+
+实现已完成到当前冻结范围，代码提交如下：`499042a`（HandlerTestNodeSSH 与安全 DTO/wire 映射）、`4975c33`（production route）、`4e32d56`（真实 repository/AuthResolver/HostKeyProvider/ConnectionManager/Run adapter/NodeSSHTester composition 与 StartController pool shutdown）、`3c0df0b`（真实 persisted SSH → HTTP integration proof）。
+
+调用链已闭合：`HTTP POST /api/v1/nodes/{id}/test-ssh` → `C02-F13` → `C03-F06` → production `C05-F04 Run` adapter → `ConnectionManager` → persisted Node/Credential/Auth/HostKey。path ID 原样传递，path-only POST 不调用 decoder；成功 wire 为统一 envelope、四阶段 bool 与 `uname`/`os_release` JSON string；已知 C03 阶段失败保留原 phase/cause 链，wire 仅暴露白名单 phase 与既有 `UNAVAILABLE` 语义；StartController 返回后关闭 connection manager。
+
+已通过：`go test -race ./internal/controller/httpapi/nodes ./internal/controller/httpapi ./internal/controller/app`；`go build ./...`；真实 persisted SSH integration（host-key 持久化、一次 authenticated pooled handshake、`true`/`uname`/`cat /etc/os-release` 三次执行）；代码 focused tests、router、composition/shutdown。
+
+阻塞：`go test ./...` 失败于现有 PM03 in-package test 依赖链：
+
+```text
+FAIL github.com/wcyws/xui/internal/controller/sshtransport [setup failed]
+package github.com/wcyws/xui/internal/controller/sshtransport
+    imports github.com/wcyws/xui/internal/controller/app from manager_test.go
+    imports github.com/wcyws/xui/internal/controller/sshtransport from controller.go: import cycle not allowed in test
+```
+
+该 cycle 由本任务要求的 `app/controller.go` production composition 引入到测试构建图；生产 `go build ./...` 不受影响。三处已授权 PM00 integration 路径（`httpapi/router.go`、`app/controller.go`、`app/start_controller.go`）无法在不改变产品链的前提下解除：最小路径一是修改 forbidden PM03 `internal/controller/sshtransport/manager_test.go` 的测试依赖/包边界；最小路径二是把 composition 移到 forbidden `cmd/xpanel-controller/main.go` 第四 production 路径并改为注入。Worker 不自行选择或执行任一路径，等待额外授权。
+
 不在本任务处理：其他 PM00 common/task、PM03 transport实现、schema/migrations、Web、Bootstrap、C05-F06、
 catalog/core/status；不添加 retry/backoff/keepalive/health/eviction/coalescing/output limit/fallback。
 
