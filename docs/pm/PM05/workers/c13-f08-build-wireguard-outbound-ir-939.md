@@ -179,3 +179,13 @@ allowed document path.
   evidence, pinned Reference and historical workers evidence. PM review,
   acceptance, merge, Issue closure, branch/worktree cleanup and Session
   lifecycle remain with PM05; this Worker has not performed them.
+
+## Lifecycle closeout
+
+- PM05 accepted product head `ba5856cb81f4fb27e571f94e25602dcc7a0cd2ae` without product-code rework.
+  Unique PR #940 merged as `29fd4c3fb3e2f87b7b6081a9ed870519707265e4`; Function Issue #939 is CLOSED.
+- PM-owned README, tracking #22, Issue/PR metadata and archive/index were synchronized. Worker Session
+  `01a05285-403d-7f43-9421-4f113e0a7071` is archived; its clean assigned worktree and local/remote product branch
+  were recovered.
+- C13-F08 is complete with no blocker or technical debt. Future C11-F04 remains blocked on C13-F06/F09/F10, and a
+  future renderer must explicitly consume or adjudicate neutral-only Interface/Workers; neither consumer is started here.
