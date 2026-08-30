@@ -112,8 +112,9 @@ C14-F01 typed Config/Hysteria arm、C14-F03 validator 与 C14-F05 shared Side/er
   (`gpt-5.6-luna` / `max`) active；assigned worktree `/home/capi/.codex/worktrees/dbec/xui`，用户 `capi` 自有
   HOME/CODEX_HOME/认证/token、完全访问、approval never 与 sudo/root capability 已 fresh 验证。唯一产品
   branch `pm06/c14-f08-render-hysteria`；启动验收时 HEAD `b727d740e9095428d1630febc48bb466e5bae982`、parent
-  与 origin/main baseline 均为 `5f32ab985747e68ec0dbaf8990183bd7bde38ca4`，worktree clean。PM 正在释放
-  自己对产品 branch 的占用并要求 Worker 绑定该 branch，复核后授权实现；不创建第二 Worker。
+  与 origin/main baseline 均为 `5f32ab985747e68ec0dbaf8990183bd7bde38ca4`，worktree clean。Worker 已在其
+  assigned worktree checkout 并 tracking 唯一产品 branch，复核 HEAD/upstream
+  `619f9961f88e24f1ce5138f5b271dbf7b1cdc595` 且 clean；PM 已授权实现，不创建第二 Worker。
 - 合同与依赖：C14-F01 typed Config/Hysteria arm、C14-F03 validator、C14-F05 shared Side/error style 已在 main；
   C14-F08 必须 validator-first，timeout 0→60，输出 typed `HysteriaSettingsJSON`，严格 side 与 zero typed error。
 - 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅 `docs/pm/PM06/workers/**`；PM current、
