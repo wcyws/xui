@@ -1,0 +1,56 @@
+# C03-F06 — Test persisted Node SSH readiness
+
+任务：`C03-F06 TestNodeSSH(nodeID)`。
+
+目标：在 Bootstrap 前，通过真实持久化 Node、Credential、SSH host-key trust、authenticated connection 与
+remote command 链验证一个 Node 的 SSH 可用性。
+
+包含的 Function IDs：仅 `C03-F06`。
+
+输入/输出与调用接口：输入 `context.Context` 与 exact non-empty `nodeID`，不得 trim/normalize。注入窄
+`Run(ctx, nodeID, command, stdin)` seam，依序以 nil stdin 执行固定只读命令 `true`、`uname`、
+`cat /etc/os-release`，首次失败即停止。输出最小 typed `SSHTestResult`，只承载固定 DNS/connect/auth/command
+阶段结果以及 `uname`、`/etc/os-release` stdout；不得判断 Bootstrap 支持矩阵或复制 C07-F02。
+
+主要代码路径：`internal/controller/nodes/**`。真实 provider 链为
+`C03-F06 -> C05-F04 Run -> C05-F02 GetConnection -> NodeRepo.Get -> AuthResolver.ResolveAuth ->
+HostKeyProvider.VerifyHostKey -> C05-F01 Dial`；后续 direct consumer 是未实现的 PM02 `C02-F13`。
+
+允许修改的代码路径：`internal/controller/nodes/**`。
+
+允许修改的文档路径：本文件、`docs/pm/PM02/README.md`。
+
+需要保持的错误/日志行为：已知 provider code `SSH_DNS`、`SSH_CONNECT`、`SSH_AUTH`、`SSH_RUN` 分别映射为
+稳定 DNS/connect/auth/command phase，并保留底层 cause。未知 repository/credential/host-key/provider error
+原样传播，不发明分类。cancel/deadline 保持可检测并停止后续命令。错误文本/context 不得泄露 credential、
+secret、配置内容、stderr 或命令输出。
+
+Reference 文件：无。
+
+完成后如何证明行为：最小 input/dependency 检查；固定命令顺序、nil stdin、结果数据与各失败停止点；已知
+四类 phase/cause 映射和不泄露；真实 repository + credential + host-key + in-process SSH 集成；只选当前合同
+可稳定证明的最小 DNS/connect/auth/command/cancel negative controls；exact head fresh focused Go tests、gofmt
+与 allowed-path diff。
+
+修改链路、调用关系与数据流闭环：service 只消费 C05-F04 窄 seam；integration 必须证明 persisted Node 的
+CredentialRef 被解析、host key 被持久信任、认证连接执行三条固定只读命令并回传 typed result。
+
+GitHub PM issue / Worker issue：PM tracking #38；Function Issue #995；branch
+`pm02/c03-f06-test-node-ssh`；PR 创建后回填。
+
+明确允许但尚未完成的技术债及退出条件：无。
+
+不在本任务处理：`internal/controller/sshtransport/**`、credential/store provider、Bootstrap、C02-F13 handler、
+PM01 agent/systemd、catalog/core/status；C05-F06、C07-F03 或任何其他 Function；retry、keepalive、health、
+eviction、coalescing、output limit、fallback。catalog 将 C04-F04/C05-F01列作 direct callees 的漂移只交回
+Supervisor，本 PR 不修。
+
+文档整理：本文件保存冻结合同与 Ready 证据；Worker 同步本文件和 PM02 README，删除完全作废内容，不把
+普通流水追加进 current。
+
+上下文规则：遵守 `docs/README.md` 唯一启动链；Worker 只以本文件为 Role current，不读取历史。
+
+文档冲突：无；若 current/代码出现会改变关键行为的冲突，立即报 PM02，不自行猜测。
+
+Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
+

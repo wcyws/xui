@@ -23,7 +23,10 @@
 
 ## Current
 
-- 当前无 Active PM02 Worker；Role 活动状态以 fresh Session 与 tracking
+- Active task 是 `C03-F06 TestNodeSSH(nodeID)`：Function Issue
+  [#995](https://github.com/wcyws/xui/issues/995)、branch `pm02/c03-f06-test-node-ssh` 与
+  [`workers/c03-f06-test-node-ssh.md`](workers/c03-f06-test-node-ssh.md)。唯一 Worker Session 创建后以 fresh
+  Session/PR metadata 回填；Role 活动状态同时以 tracking
   [#38](https://github.com/wcyws/xui/issues/38) 为准。
 - `C05-F02-HOST-KEY-PROVIDER` 前置切片由任务
   [#972](https://github.com/wcyws/xui/issues/972)、PR [#973](https://github.com/wcyws/xui/pull/973) 和
