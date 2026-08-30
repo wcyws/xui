@@ -30,7 +30,7 @@
   或正式换届时暂停新增推进的 2026-08-28 再次纠正，也见 archive 对应专题。
   2026-08-30 关于接替旧 Supervisor、root 权限含义、不得职责漂移、接管后继续推进、换届无需反复提醒、
   本轮再次询问是否应准备交接，以及 token/额度失败不归档、不记项目 blocker、等待用户重置后继续同一
-  Session 的原始表达，见 archive 同日专题。
+  Session；用户发送“继续”即表示同用户额度恢复并直接续跑、不再询问的原始表达，见 archive 同日专题。
 - **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、
   HTTPS、IPC、Xray IR/compiler、deployment 与自治能力。出现合同缺口时先查已登记 Reference，并按需
   横向抽查同类高关注项目；把可复用事实与架构差异整理后，再将真正剩余的产品选择交给用户。官方
