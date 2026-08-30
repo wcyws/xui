@@ -101,3 +101,13 @@ cwd/worktree、当前 `capi` 用户自己的 HOME/CODEX_HOME/认证/token 与完
 - 提交：`14391f7`（`[PM05][C12-F08] validate inbound combinations`），已 push；实现仅触及
   `internal/xraymodel/inbound/**` 与本 Worker task。
 - 当前 Worker handoff 状态：Ready，等待 PM review/acceptance；不启动 C12-F09/F10 或其他 Function，不执行合并。
+
+## PM fixed-head acceptance
+
+- PM 核对 Worker Ready head `725eff8356a720e51016d5b1ebe0ea0d1caed3b6`：Worker commit allowlist 仅含
+  `internal/xraymodel/inbound/**` 与本任务文件；完整 PR 额外仅含 PM-owned README/archive/index 启动整理。
+- `Config` 数据流只读复用 `ir.ProtocolKind`、`transport.Config` 与 `security.SecurityConfig`；validator 只
+  返回现有 `ir.ValidationReport`，无 corrected config、输入 mutation、fallback 或 silent downgrade。
+- PM 现场复跑 focused packages、inbound race/vet/build、gofmt 与 diff check 全部通过；PR #861 为
+  CLEAN/MERGEABLE。错误 code/path、deterministic order、合法 non-nil empty findings 与冻结矩阵通过验收。
+- 未删除业务、fallback、兼容、备用或降级逻辑；未扩张到 C12-F09/F10 或其他排除范围。允许合并原 PR。

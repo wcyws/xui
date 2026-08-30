@@ -87,8 +87,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`C12-F08 ValidateInboundCombination(inbound)` lifecycle 已启动；PM tracking #22 保持开放，普通
-  Function Issue #860 OPEN。启动 baseline 与 `origin/main` 均为
+- 状态：`C12-F08 ValidateInboundCombination(inbound)` fixed-head 已由 PM 验收；普通产品 PR #861
+  OPEN/CLEAN/MERGEABLE，PM tracking #22 与 Function Issue #860 保持开放。启动 baseline 为
   `70105b0c68289912c20014f907b6dcd7106a03df`；唯一 branch 为
   `pm05/c12-f08-validate-inbound-combination`。
 - 当前唯一任务：只实现 protocol/transport/security compatibility validator；不启动 C12-F09/F10、C13、
@@ -111,10 +111,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 允许路径：产品仅 `internal/xraymodel/inbound/**`；Worker 文档仅 `docs/pm/PM05/workers/**`。PM 维护本
   README、#22、archive/index 与 PR lifecycle；不得修改 PM06、catalog、其他 PM current 或 Supervisor current。
 - 最小验证：VLESS 合法组合、Hysteria2 合法/非法组合、unsupported protocol、stable findings order、合法
-  输入 non-nil empty findings、输入不变，以及必要 focused test/race/vet/build。
+  输入 non-nil empty findings、输入不变；Worker Ready head `725eff8356a720e51016d5b1ebe0ea0d1caed3b6`
+  已通过 PM 现场 focused test、race、vet、build、gofmt 与 diff/path check。
 - 已完成能力与旧 lifecycle：Neutral IR C11-F01/F02/F03/F05 仍是有效 provider；详细旧状态已迁至
   [`2026-08-30_PM05_PRE_C12_F08.md`](../../archive/2026-08-30_PM05_PRE_C12_F08.md)，不作为恢复旧 Worker 或
   启动相邻 Function 的入口。
 - 依赖/解除边界：PM06 C15-F01 已通过 #857/#858/#859 提供 typed SecurityConfig。C12-F08 完成仅解除
   C12-F09/F10 的共同 validator blocker；不直接解除 C17-F02、完整 NodeIR、C17-F01、C23-F09 或 N05-F01。
-- 下一步：同步本次 preflight 记录后授权该唯一 Worker 在同一 branch 完成实现、最小验证与产品 PR。
+- 下一步：合并 #861，关闭 #860，归档 Worker Session，更新 #22/current 并回收 clean branch/worktree。
