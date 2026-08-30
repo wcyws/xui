@@ -87,36 +87,28 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C13-F08 `BuildWireGuardOutboundIR(outbound)` lifecycle 已完成。Function Issue #939 CLOSED；唯一产品
-  PR #940 以 merge commit `29fd4c3fb3e2f87b7b6081a9ed870519707265e4` 合入 `main`；PM tracking #22
-  保持 OPEN。baseline 为 `dbef4b48724181c0f0ac44d2d2c67ee9b11adc41`。
-- 当前任务：无；本 PM 不自行启动下一 Function。已交付 provider 依据 pinned Xray-core
-  `v26.7.28@5ca6f4b7` 的 private key/address/peer/MTU/reserved
-  语义；用户冻结的 `Interface string` 与 `Workers int32` 作为 PM05 neutral-only 字段保留，不冒充 pinned
-  renderer、`noKernelTun` 或 runtime TUN 名。validator-first；字段/协议错误返回 zero output typed error；保持
-  neutral identity、确定性和输入不变。
-- Active Worker：无。唯一正式 Worker Session `01a05285-403d-7f43-9421-4f113e0a7071`
-  （`gpt-5.6-luna` / reasoning `max`）已归档；assigned worktree
-  `/home/capi/.codex/worktrees/91bb/xui`、本地/远端 branch
-  `pm05/c13-f08-build-wireguard-outbound-ir` 已 clean 回收。task
-  [`workers/c13-f08-build-wireguard-outbound-ir-939.md`](workers/c13-f08-build-wireguard-outbound-ir-939.md)。
+- 状态：C13-F09 `BuildSocksOutboundIR(outbound)` lifecycle 已启动。PM tracking #22 与 Function Issue #942
+  OPEN；唯一实现 branch `pm05/c13-f09-build-socks-outbound-ir`；upstream baseline
+  `0bae4d06d393271f1f6cead3600eb7b97b79a2e0`。启动前无重复 Function Issue、产品 PR 或实现 branch。
+- 当前任务：新增 typed neutral SOCKS client arm，映射单一 server endpoint 的 address、port、可选
+  username/password 认证与 user level。依据 pinned Xray-core
+  `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/socks.go` 与
+  `proxy/socks/config.proto`；validator-first，保持 neutral identity、确定性与输入不变，错误返回 zero output
+  typed error；不扩展 client-side UDP/runtime 行为。
+- Active Worker：唯一正式 Worker Session `01a0529d-4bc0-77f3-9615-ab50241a9107` 已 materialize 且 fresh
+  状态为 `active`；固定 `gpt-5.6-luna` / reasoning `max`，完全访问，当前 Linux 用户 capi，assigned
+  cwd/worktree `/home/capi/.codex/worktrees/e77e/xui`，branch baseline
+  `ec8f5cc26aa755d457b8742c8897202bf8ad215c`。唯一 task
+  [`workers/c13-f09-build-socks-outbound-ir-942.md`](workers/c13-f09-build-socks-outbound-ir-942.md)。PM Session
+  `01a05299-9588-7292-b67a-414a42e88d18` 是其唯一控制者。
 - 调用边：direct callee 为 C13-F12 `ValidateOutboundCombination`；future direct caller 为 C11-F04，本轮不启动。
 - 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅本 task。PM 维护本 README、#22、
   archive/index 与 GitHub lifecycle。
-- 最小验证：完整合法映射、reserved/interface、协议不匹配、validator failure、caller-shaped seam、确定性/
-  输入不变；focused outbound/full xraymodel tests、xraymodel vet、gofmt 与 allowlist diff。
-- Ready/验收：实现 commit `dcec07c3f722370d47c9b3fa1b3925604420e6b7`，Worker Ready evidence
-  `a2f9e50c76699145274948b8853981bfd1a86410`，PM accepted head
-  `ba5856cb81f4fb27e571f94e25602dcc7a0cd2ae`。PM fixed-head 已核对唯一 allowlist、完整 typed surface、真实
-  C13-F12 调用、neutral identity、zero-output no-leak error、深复制/确定性/输入不变和 exported caller seam；
-  现场通过 outbound/full xraymodel tests、xraymodel vet、gofmt 与 full-branch diff check。技术债/blocker none。
-- 不处理：WARP 账户向导、renderer/compiler、C11-F04、C13-F06/F09/F10 或 C15-F03；不触碰或裁决 relay 与
-  allowInsecure/removed-feature。
-- 仍消费的前序 provider：C13-F12 outbound validator，以及 C13-F05/F11/F07 的 builder/error/caller-seam
-  形态；C11-F04 仍等待 C13-F06/F08/F09/F10。C13-F07 完整 lifecycle 已迁至
-  [`2026-08-30_PM05_PRE_C13_F08.md`](../../archive/2026-08-30_PM05_PRE_C13_F08.md) 并同步 archive 索引。
-- provider/consumer 交接：C11-F04 可调用 `BuildWireGuardOutboundIR` 并消费 typed WireGuard arm，但仍不得
-  启动直到其余 C13-F06/F09/F10 依赖完成。未来 renderer 必须显式消费或裁决 neutral-only
-  Interface/Workers；本轮未伪造 renderer 支持。
-- merged-main `29fd4c3fb3e2f87b7b6081a9ed870519707265e4` 已复验通过 outbound/full xraymodel tests、xraymodel vet、
-  gofmt 与 diff check；无 fallback、备用、降级或兼容业务逻辑被删除，技术债/blocker none。
+- 最小验证：完整 endpoint/auth/level 映射、无认证、协议不匹配、validator failure、字段错误、caller-shaped
+  seam、确定性/输入不变；focused outbound/full xraymodel tests、xraymodel vet、gofmt 与 allowlist diff。
+- 排除：client-side UDP/runtime、C13-F10/C13-F06/C11-F04、renderer/compiler、relay 裁决与 C13-F08
+  Interface/Workers 返工；不删除 fallback、备用、降级或兼容业务逻辑。
+- 仍消费的 provider：C13-F12 outbound validator，以及 C13-F05/F11/F07/F08 的 typed builder/error/caller-seam
+  形态。C13-F08 lifecycle 已迁至
+  [`2026-08-30_PM05_PRE_C13_F09.md`](../../archive/2026-08-30_PM05_PRE_C13_F09.md) 并同步 archive 索引。
+- provider/consumer：本任务完成后 C11-F04 可消费 typed SOCKS arm，但仍等待 C13-F06/F10；本轮不启动 caller。

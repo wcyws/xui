@@ -366,6 +366,14 @@
   旧 Worker、SHA、验证、回收与启动前 Reference；C13-F08 Active Worker、branch/PR、合同和下一步必须回到
   `docs/pm/PM05/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
 
+## 2026-08-30 PM05 C13-F09 启动前 current 整理
+
+- [`2026-08-30_PM05_PRE_C13_F09.md`](2026-08-30_PM05_PRE_C13_F09.md)：PM05 从已闭环 C13-F08 进入
+  C13-F09 前的 SOCKS provider、lifecycle、baseline 与 pinned Xray-core Reference 证据；关键词 `PM05`、
+  `C13-F09`、`C13-F08`、`#939/#940/#942`、`BuildSocksOutboundIR`、`SocksClientConfig`。仅用于追溯旧
+  Worker、SHA、验证、回收与单 endpoint/auth/level 来源；C13-F09 Active Worker、branch/PR、合同和下一步
+  必须回到 `docs/pm/PM05/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和

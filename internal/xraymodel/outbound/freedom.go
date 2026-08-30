@@ -27,6 +27,7 @@ type ResolvedOutbound struct {
 	Freedom   FreedomConfig
 	Blackhole BlackholeConfig
 	Hysteria2 Hysteria2Config
+	Socks     SocksConfig
 	WireGuard WireGuardConfig
 }
 
@@ -42,6 +43,7 @@ type OutboundIR struct {
 	Freedom              FreedomConfig    `json:"freedom"`
 	Blackhole            *BlackholeConfig `json:"blackhole,omitempty"`
 	Hysteria2            *Hysteria2Config `json:"hysteria2,omitempty"`
+	Socks                *SocksConfig     `json:"socks,omitempty"`
 	WireGuard            *WireGuardConfig `json:"wireguard,omitempty"`
 }
 
