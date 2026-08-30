@@ -48,8 +48,12 @@
   Xray version 或 Snapshot 数据。`C02-F08 HandleListNodes` 已将其接入生产 `GET /api/v1/nodes`，统一
   envelope 的 data 只含相同七个持久字段，并保持 ID 顺序与非 nil 空数组；production composition 使用真实
   SQLite repository。catalog 的 DecodeJSON/body/filter/Snapshot 描述及缺少 C01-F36 edge 与 current 代码
-  不一致；该非阻断漂移只在获授权 catalog 文档集成时整理，不混入产品 PR。C28-F01/C28-F02 是后续
-  consumers，但是否成为下一 ready leaf 仍须 fresh Reviewer 全局比较。
+  不一致；该非阻断漂移只在获授权 catalog 文档集成时整理，不混入产品 PR。最近一次 fresh Reviewer 已从
+  全局候选中唯一推荐 PM16 `C29-F02 NodesPage` 的 bounded persisted-node-list production consumer：沿
+  `C01-F10 → C03-F05 → C02-F08 → restApiClient.listNodes → useNodes → NodesPage` 把现成真实列表接入
+  production SPA，只展示七个持久字段，不推导 Snapshot/health/online/offline。继任 Supervisor 仍须 fresh
+  排重与核验 provider/consumer、Issue/PR/branch/Role/Zcode 后方可派发；C28-F01/C28-F02 仍缺真实 Snapshot
+  provider，不因 UI 看似简单而优先。
 - PM01 当前生成的 agent systemd unit 仍传递 socket 等 CLI 参数，但 `PRODUCT.md` 的 current 合同要求 Agent
   只读取 `/etc/xui/agent/config.json`、无 CLI fallback。该 provider 合同漂移归 PM01 owning chain，阻断
   C07-F05 与完整 Bootstrap/systemd 链；它不是需要用户裁决的产品未决，必须由下一次 fresh Reviewer 与其他
