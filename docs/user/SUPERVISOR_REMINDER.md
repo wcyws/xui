@@ -14,13 +14,13 @@
 
 - 正式 Supervisor Session `01a050c2-ee58-7eb0-9088-7087ce62f2f4` 位于 `capi` host 的系统分配 worktree
   `/home/capi/.codex/worktrees/1db7/xui`，使用当前用户自己的 HOME/CODEX_HOME/认证/token并具备 sudo/root 级
-  权限能力；`root` 不表示切换 Linux `root` 用户。fresh durable `origin/main` 为
-  `43aa049ab04aa2e17c514e773a4ac9454cb62471`。当前无 Active Reviewer、PM 或 Worker。
+  权限能力；`root` 不表示切换 Linux `root` 用户。最近 PM durable baseline 为
+  `93fc1c3d355344bef799a4ac5ff8ea00daeb3481`。当前无 Active Reviewer、PM 或 Worker。
 - 近期主链已闭环：PM04 C09-F08 #845/#846/#847；C17 maps Review #849 与旧 Supervisor current #850；PM06
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
-  #860–#862、C12-F09 #863–#865、C12-F10 #866–#868。对应 Role 已归档，相关产品分支与 clean 临时
-  worktree 已回收。
-- C14-F05 只解除 C17-F02/F03 的一个 renderer 依赖。C11-F04 仍等待 C13 outbound builders；C17-F02/F03
+  #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875。对应 Role 已归档，
+  相关产品分支与 clean 临时 worktree 已回收。
+- C14-F05/F08 各自只解除 C17-F02/F03 的 XHTTP/Hysteria renderer 依赖。C11-F04 仍等待 C13 outbound builders；C17-F02/F03
   仍等待其他 C14/C15/C16 renderer，C17-F01 仍等待完整 NodeIR 与 compiler callees；C23-F09 继续等待
   C17-F01，N05-F01 继续等待 C23-F09 完整 build/apply/read 链。
 - 下一步只创建一次性 Reviewer，fresh 选择一条唯一最小 C14/C15/C16 renderer 或 C13 provider；不得直接
