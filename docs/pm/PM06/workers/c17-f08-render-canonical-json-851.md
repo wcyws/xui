@@ -19,6 +19,21 @@
 - 上下文：遵守 `docs/README.md` 唯一启动链；只展开 PM06 route/current、DELIVERY/GITHUB 与指定 C17 Review。
 - 文档冲突：无；发现冲突或会改变产品行为且无 current/代码依据时，按 Worker → PM → Supervisor 上报。
 
+## Implementation evidence
+
+- 状态：实现完成，等待 PM fixed-head 验收；仍在唯一 branch `pm06/c17-f08-render-canonical-json`。
+- 实现：`RenderCanonicalJSON(config any) ([]byte, error)` 使用标准库验证 caller-owned JSON value，保留
+  `json.Number`，递归稳定对象 key 顺序，并规范化嵌套 `json.RawMessage`；任一 invalid/unsupported 输入均返回
+  `nil` bytes 与 error，不返回 partial。
+- 允许路径内变更：`internal/xraymodel/compiler/canonical_json.go`、
+  `internal/xraymodel/compiler/canonical_json_test.go`，以及本任务文件。
+- 验证：`/usr/local/go/bin/go test ./internal/xraymodel/compiler`、
+  `/usr/local/go/bin/go test -race ./internal/xraymodel/compiler`、
+  `/usr/local/go/bin/go vet ./internal/xraymodel/compiler`、
+  `/usr/local/go/bin/go build ./internal/xraymodel/compiler` 均通过。
+- 范围限制：未实现其他 C17、CompiledNode、identity maps、Bundle/Draft/deployment、Xray 业务结构校验、
+  cache/retry/fallback；未删除业务代码或兼容逻辑。
+
 ## 启动验收
 
 - Worker Session：`01a05039-7113-7100-a4a9-f1dca2e3fbe1`，status active，`gpt-5.6-luna` / `max`。
