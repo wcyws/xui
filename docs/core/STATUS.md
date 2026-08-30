@@ -48,8 +48,11 @@
    N05-F01 继续等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的完整真实 build/apply/read 链。不得直接启动
    C17-F01、C23-F09 或 N05-F01。
 4. PM06 C14-F06 `RenderWebSocketSettings(config)` 已完整收口，仅解除 C17-F02/F03 的 WebSocket renderer
-   edge。下一步由一次性 Reviewer fresh 检查 remaining dependency graph 并选择一个最小 ready Function；
-   不得直接启动 C17-F02/F03/F01、C23-F09 或 N05-F01，也不预派后续链。
+   edge。后续一次性 Reviewer `01a0510f-f857-74b0-9ce7-f0c43898f5b7` 已确认 C14-F07 存在 catalog 三字段
+   与 pinned Core 八字段的产品 surface 歧义，C13-F12 也缺少可承载完整职责的 `OutboundConfig`，但在完成
+   C15/C16 provider-first 候选核验前因当前 `capi` 用户额度为 0 收到 403 并失败归档。额度恢复后创建新的
+   正式 Reviewer 继续同一选择任务；不得切换 Linux 用户/token、用 subagent 代替，或直接启动
+   C17-F02/F03/F01、C23-F09、N05-F01。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
