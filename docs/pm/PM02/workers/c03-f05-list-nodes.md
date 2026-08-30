@@ -1,9 +1,9 @@
 # C03-F05 ListNodes(filter)
 
-## Ready handoff
+## PM02 accepted handoff
 
-- Status: Ready handoff on `pm02/c03-f05-list-nodes`; implementation commit `a12544b` is pushed to Draft PR
-  [#1002](https://github.com/wcyws/xui/pull/1002).
+- Status: PM02 accepted product head `bd519c74455c1d1f0d9b41ae86ca12fa814ca212` on
+  `pm02/c03-f05-list-nodes`; original PR [#1002](https://github.com/wcyws/xui/pull/1002) is ready for normal merge.
 - Changed paths: `internal/controller/nodes/types.go`, `internal/controller/nodes/list.go`,
   `internal/controller/nodes/list_test.go`, and `internal/controller/nodes/list_integration_test.go`.
 - Call chain verified: `context + empty NodeFilter -> C03-F05 NodeListReader.ListNodes -> exactly one C01-F10
@@ -11,11 +11,12 @@
 - Behavior evidence: ordered persisted-field projection, dynamic multi-row provider negative control, exact provider
   input/context and call count, non-nil empty success, exact provider error identity/cause, canceled-context
   propagation, and real SQLite create/close/reopen integration all pass.
-- Fresh checks pass: `go test -count=1 ./internal/controller/nodes`, `go test -race -count=1
-  ./internal/controller/nodes`, touched-Go `gofmt -l` empty, `git diff --check origin/main...HEAD` clean, and
-  exact allowed-path audit clean.
-- Remaining handoff: PM02 exact-head acceptance and normal PR/Issue/lifecycle closeout. No authorized debt. Catalog
-  filter/sort/Snapshot drift remains unmodified and is returned to PM02 for the existing escalation path.
+- PM fresh checks on the accepted product head pass: `go test -count=1 ./internal/controller/nodes` (`0.038s`),
+  `go test -race -count=1 ./internal/controller/nodes` (`1.155s`), touched-Go `gofmt -l` empty,
+  `git diff --check origin/main...HEAD` clean, exact 6-path audit clean, and forbidden defensive machinery absent.
+- The sole PM finding removed uncontracted nil/typed-nil/reflection diagnostics on the same PR in `bd519c7`; frozen
+  behavior is unchanged. No authorized debt. Catalog filter/sort/Snapshot drift remains unmodified and returns to
+  Supervisor/future authorized catalog integration.
 
 任务：实现 PM02 的 Node list service provider。
 
