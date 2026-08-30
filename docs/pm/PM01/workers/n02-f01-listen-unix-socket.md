@@ -1,5 +1,7 @@
 # N02-F01 — ListenUnixSocket(path)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：只实现 PM01-owned `N02-F01 ListenUnixSocket(path)` 及证明该 Function 的 focused tests。
 
 包含的 Function ID：N02-F01（仅此一项）。

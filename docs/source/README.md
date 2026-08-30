@@ -1,7 +1,9 @@
 # Source — 原始规划事实库
 
-[`planning_v2.0/`](planning_v2.0/) 是用户最初上传的完整规划，保持原样用于函数契约、调用图和历史需求
-追溯。它包含旧角色和旧 PM 划分，不是当前执行入口，也不能覆盖 current catalog、代码或用户最新裁决。
+[`planning_v2.0/`](planning_v2.0/) 只保留旧规划中仍有查阅价值的产品、函数合同和 API adapter 细节。
+重复调用图/数据文件、旧控制 schema、旧角色、旧 PM、旧 Worker package、旧 Wave、旧启动提示和只服务
+旧规划审计的文件已经删除。
+这里不是执行入口，也不能覆盖 current catalog、代码或用户最新裁决。
 
 ## 入链与返回路径
 
@@ -18,6 +20,7 @@
 - 外部实现参考规则：[`../core/REFERENCES.md`](../core/REFERENCES.md)
 - 历史/Reviewer 精确索引：[`../archive/README.md`](../archive/README.md)
 
-需要原始函数细节时可直接按 Function ID 查询
+需要旧规划中的函数细节时可直接按 Function ID 查询
 [`planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md`](planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md)；发现 source
-与 current catalog、代码或 fresh Git/GitHub 不一致时，保留 source 原貌并修正 current 解释，不反写原始规划。
+与 current catalog、代码或 fresh Git/GitHub 不一致时，只把它当历史线索，不据此执行或修改 current 合同。
+旧需求到模块映射按需查 [`planning_v2.0/00_REQUIREMENTS_TRACE_MATRIX.md`](planning_v2.0/00_REQUIREMENTS_TRACE_MATRIX.md)。

@@ -1,5 +1,7 @@
 # N10-F03 — CollectSlotSnapshot
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：N10-F03 `CollectSlotSnapshot()`。
 
 目标：在 PM09-owned `internal/node/metrics/**` 实现最小 typed collector，直接消费 N07-F01 public provider

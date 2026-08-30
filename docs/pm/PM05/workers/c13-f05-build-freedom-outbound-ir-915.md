@@ -1,5 +1,7 @@
 # C13-F05 Worker — BuildFreedomOutboundIR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## 任务
 
 - Function：C13-F05 `BuildFreedomOutboundIR(outbound)`。

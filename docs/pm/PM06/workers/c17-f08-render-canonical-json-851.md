@@ -1,5 +1,7 @@
 # C17-F08 — RenderCanonicalJSON
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 任务：C17-F08 `RenderCanonicalJSON(config)`。
 - 目标：把 caller-owned JSON tree/value 稳定序列化为 deterministic canonical JSON bytes。
 - 输入/输出：最小 Go JSON value/tree 输入，返回 `[]byte, error`；direct callers 为 C17-F01/C17-F09，direct

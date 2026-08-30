@@ -1,5 +1,7 @@
 # N03-F12 / N05-F04 — Independent cycle delta correction
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：只修正 N03-F12/N05-F04 的同一 cohesive seam，使 directional lifetime delta 与独立 `cycle_delta`
 在现有 raw/boot 原子写回中一起提交。
 

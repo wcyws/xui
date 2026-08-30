@@ -1,5 +1,7 @@
 # N05-F03 — ComputeDelta
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：N05-F03 `ComputeDelta(lastRaw, currentRaw, bootChanged)`
 
 目标：以最短路径实现无副作用的 `int64` Xray raw counter 增量计算叶子。

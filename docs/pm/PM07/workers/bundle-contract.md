@@ -1,5 +1,7 @@
 # Worker 任务：BUNDLE-CONTRACT（最小共享 Bundle contract）
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM：PM07
 - 任务名：`BUNDLE-CONTRACT`
 - 类型：最小内聚共享契约工程任务（不对应独立 Function ID）

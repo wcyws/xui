@@ -1,5 +1,7 @@
 # Worker Task — N03-F01 Root-Portable Test Baseline
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 状态：PM accepted；Ready PR #62 保持 OPEN，未合并
 - Role：PM01 Worker
 - Function ID：`N03-F01`

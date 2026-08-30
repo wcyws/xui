@@ -1,5 +1,7 @@
 # PM05 Worker — C13-F08 BuildWireGuardOutboundIR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：C13-F08 `BuildWireGuardOutboundIR(outbound)`。
 
 目标：把 resolved WireGuard/WARP outbound 映射为 PM05-owned typed neutral `OutboundIR`。依据 pinned

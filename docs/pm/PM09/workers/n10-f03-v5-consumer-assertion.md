@@ -1,5 +1,7 @@
 # PM09 Worker task — N10-F03 production migration v5 consumer assertion correction
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：维护既有 N10-F03 production composition test，使其准确消费现有 state migration v5 contract；不计为
 N10-F03 新能力。
 

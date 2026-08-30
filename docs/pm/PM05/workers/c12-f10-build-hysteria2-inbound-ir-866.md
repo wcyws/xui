@@ -1,5 +1,7 @@
 # C12-F10 — BuildHysteria2InboundIR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现单 Function `C12-F10 BuildHysteria2InboundIR(inbound, clients)`。
 
 目标：接收 PM05 resolved Hysteria2 inbound 与 clients，先调用 C12-F08 `ValidateInboundCombination`，仅接受
@@ -100,8 +102,7 @@ Zcode 对象。
 - 按 PM fixed-head review 修复 `parseHysteria2Identity`：只接受非空且已满足
   `strings.TrimSpace(auth) == auth` 的 exact auth，拒绝 padded/whitespace-only auth，不再改写 credential。
 - 合法多 client fixture 已改为 exact auth；新增 padded auth 与空 `clients[0].id` 的 zero-output、精确 path、no-leak 回归。
-- 按 PM review 移除 `docs/archive/2026-08-30_PM05_PRE_C12_F10.md` EOF trailing blank line；该文档变更仅为明确授权的
-  hygiene 修复，产品实现仍只在 `internal/xraymodel/inbound/**`。
+- PM review 同步完成文档 hygiene；产品实现仍只在 `internal/xraymodel/inbound/**`。
 - 修复后 focused tests、inbound race、vet、build、gofmt 与 `git diff --check` 全部通过；继续使用 PR #867、同一 branch，
   不合并、不关闭 Issue。
 

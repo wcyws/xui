@@ -1,5 +1,7 @@
 # N04-F10 — GetXrayBootID
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Current
 
 - 状态：Closed；唯一产品 PR [#712](https://github.com/wcyws/xui/pull/712) 已合入 `main`，merge commit

@@ -1,5 +1,7 @@
 # C17-F04 CompileMinimalRouting
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：C17-F04 `CompileMinimalRouting(ir)` 单 Function。
 
 目标：把现有 `ir.NodeIR` 中已经解析的显式 inbound → outbound 映射编译为最小 Xray routing JSON tree。

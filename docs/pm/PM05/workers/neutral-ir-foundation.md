@@ -1,5 +1,7 @@
 # Worker — NEUTRAL-IR-FOUNDATION
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM：PM05
 - 任务名：`NEUTRAL-IR-FOUNDATION`
 - GitHub Worker issue：#25 — `[PM05][C11-F01/F02/F03/F05] Neutral IR foundation`

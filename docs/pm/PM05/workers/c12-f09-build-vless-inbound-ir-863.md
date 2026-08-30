@@ -1,5 +1,7 @@
 # C12-F09 — BuildVLESSInboundIR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现单 Function `C12-F09 BuildVLESSInboundIR(inbound, clients)`。
 
 目标：接收 PM05 的 resolved inbound 与 clients，先调用/复用 C12-F08

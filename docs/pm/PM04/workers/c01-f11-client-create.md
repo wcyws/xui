@@ -1,5 +1,7 @@
 # Worker current — C01-F11 ClientRepo.Create
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## 任务与边界
 
 - Role：PM04 唯一 Worker；Function：C01-F11 `ClientRepo.Create(ctx, client)`。

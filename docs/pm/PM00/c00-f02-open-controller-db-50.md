@@ -1,5 +1,7 @@
 # C00-F02 — OpenControllerDB
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step and merge instructions below are inactive. Confirm retained implementation contracts against PM00 current, active catalog and code; PR #51 is historical evidence.
+
 - 任务：由 PM00 直接实现 `OpenControllerDB(ctx, cfg)`，不创建正式 Worker或实现 Subagent。
 - Function ID：C00-F02（3 points）。
 - GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，任务 issue [#50](https://github.com/wcyws/xui/issues/50)，Ready PR [#51](https://github.com/wcyws/xui/pull/51)。

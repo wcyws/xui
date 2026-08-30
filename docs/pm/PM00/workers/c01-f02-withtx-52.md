@@ -1,5 +1,7 @@
 # C01-F02 — Controller transaction runner
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 任务：C01-F02 `WithTx(ctx, fn)`，2 points，Implementation owner = Worker / WP-PM00-002。
 - 目标：为未来 Controller repository 提供唯一事务策略；consumer 只提交事务函数，不复制 `BeginTx` / `Commit` / `Rollback`。
 - GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，Worker issue [#52](https://github.com/wcyws/xui/issues/52)，Ready PR [#53](https://github.com/wcyws/xui/pull/53)。

@@ -1,5 +1,7 @@
 # Worker 任务：BUNDLE-CORE-NEUTRAL-CORRECTION
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM：PM07
 - Function IDs：无；这是已落地共享 Bundle contract 的 bounded correction，不计完整 Function
 - Tracking Issue：[#7](https://github.com/wcyws/xui/issues/7)

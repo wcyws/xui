@@ -1,5 +1,7 @@
 # C15-F06 — GenerateRealityShortID()
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现 PM06-owned、无状态的 REALITY short ID 生成函数。
 
 目标：`GenerateRealityShortID() (string, error)` 每次成功读取 8 个 `crypto/rand` 字节并返回 16 个 lowercase hex 字符；失败返回空串与 error。

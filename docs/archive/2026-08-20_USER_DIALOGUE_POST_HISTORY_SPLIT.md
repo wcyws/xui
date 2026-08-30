@@ -1,5 +1,8 @@
 # 2026-08-20 历史分层后用户表达
 
+> **低优先级原始证据，不是 current 或启动必读。** 当时的未决项、Role、状态和交接结论可能已被后续
+> 用户裁决取代；现行规则只认 current canonical 和 fresh 事实。
+
 本文件保存历史分层完成后的用户原始表达与当轮权威交接裁决。current 有效含义见
 [`../user/USER_REQUIREMENTS.md`](../user/USER_REQUIREMENTS.md)；默认启动只读索引，不通读本文件。
 

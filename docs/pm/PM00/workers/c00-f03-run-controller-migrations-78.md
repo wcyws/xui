@@ -1,5 +1,7 @@
 # C00-F03 — RunControllerMigrations
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 任务：`C00-F03 RunControllerMigrations(ctx, db)`，3 points；Implementation owner = Worker。
 - GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，Worker issue [#78](https://github.com/wcyws/xui/issues/78)。
 - 基线：`83d86e4f5567a4b83f9ee536fbb00aa550824142`；分支：`pm00/c00-f03-run-controller-migrations`。

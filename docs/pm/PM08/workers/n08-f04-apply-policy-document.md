@@ -1,5 +1,7 @@
 # N08-F04 — full TrafficPolicyDocument apply correction
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：在 PM10 full typed contract 合入后，修正 PM08 旧 mode-only fixture/build failure，并证明从 PM07 Bundle
 opaque TrafficPolicy JSON 到 Node singleton current policy 的完整文档应用。
 
@@ -113,9 +115,8 @@ UI、商业计费、retry、fallback、新抽象层、共享合同修改、其�
 
 ## 历史基线
 
-原 mode-only delivery #778/#779、Worker systemError recovery、accepted head 与 merge
-`106b315aec1abda09ea28c20306b3b8f21bb692d` 的逐项证据保留在
-[`../archive/README.md`](../archive/README.md) 与 GitHub；不得把该旧验收恢复成 full typed correction 已完成。
+原 mode-only delivery #778/#779、Worker recovery、accepted head 与 merge 的逐项证据只保留在 Git/GitHub；
+不得把该旧验收恢复成 full typed correction 已完成。
 
 ## Final lifecycle closeout
 

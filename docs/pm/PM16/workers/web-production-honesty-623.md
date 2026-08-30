@@ -1,5 +1,7 @@
 # WEB-PROD-HONESTY — production no-mock wiring
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：解除 production SPA 隐式 mock honesty blocker
 
 目标：production `AppShell`/`ApiProvider` 不得默认选择 `mockApiClient`；当前真实 REST provider/route/DTO 不存在时，Dashboard、Nodes、Deployments、Xray 只显示明确 `unavailable`，不得显示 fixture。

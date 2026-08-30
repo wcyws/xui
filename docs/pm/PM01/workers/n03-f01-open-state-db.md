@@ -1,5 +1,7 @@
 # Worker Task — N03-F01 OpenStateDB(path)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 状态：PM accepted；Ready PR #56 已创建，未合并
 - Function ID：`N03-F01`（2 points）
 - PM / tracking issue：PM01 / #21

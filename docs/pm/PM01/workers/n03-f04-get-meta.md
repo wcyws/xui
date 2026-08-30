@@ -1,5 +1,7 @@
 # N03-F04 — GetMeta(key)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## 任务
 
 实现 N03-F04 `GetMeta(key)`（2 points），建立 Node core state 的只读 Meta Repository seam。GitHub Worker issue #59，Tracks PM01 #21。

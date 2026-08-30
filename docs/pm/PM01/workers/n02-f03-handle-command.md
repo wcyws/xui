@@ -1,5 +1,7 @@
 # N02-F03 — HandleCommand(conn)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Current
 
 - Function Issue: [#707](https://github.com/wcyws/xui/issues/707); tracking Issue: [#21](https://github.com/wcyws/xui/issues/21).

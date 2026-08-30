@@ -1,5 +1,7 @@
 # PM01 Worker current — N03-F02 production v5 consumer assertions correction
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Task and boundary
 
 - Task: correct the existing N03-F02 production migration consumer assertions; no new Function ID or points.

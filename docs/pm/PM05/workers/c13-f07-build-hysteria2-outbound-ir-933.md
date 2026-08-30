@@ -1,5 +1,7 @@
 # C13-F07 Worker — BuildHysteria2OutboundIR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## 任务与 GitHub
 
 - 唯一 Function：C13-F07 `BuildHysteria2OutboundIR(outbound)`；PM05 tracking #22；Function Issue #933。
@@ -11,7 +13,7 @@
 严格从 `docs/README.md` 开始，完整读取 `docs/user/USER_REQUIREMENTS.md`、
 `docs/user/USER_DIALOGUE.md` 索引和 `docs/archive/README.md` 索引，再按 Worker 路由读取本 task 与
 `docs/pm/PM05/README.md` current；随后读取 C13-F07 active ownership/call edges/Reference manifest、目标代码
-和测试。只精确展开 `docs/archive/2026-08-30_PM05_PRE_C13_F07.md`、C13-F12/F05/F11 Worker 证据、
+和测试。旧证据只精确查 C13-F12/F05/F11 Worker 证据、
 C16-F06 Worker 证据与直接 provider 代码，不递归通读 docs。Worker 不列举、读取、恢复、管理或等待
 Zcode，候选只报 PM。
 

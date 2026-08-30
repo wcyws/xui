@@ -1,5 +1,7 @@
 # PM00 Worker — C02-F01 + C00-F04 Node create composition (#320)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Assignment
 
 - PM: PM00 — Controller Platform, Store Core & Task Runtime

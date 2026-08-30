@@ -1,5 +1,7 @@
 # Worker — COMMON-RESULT-ERROR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM：PM00
 - 任务名：`COMMON-RESULT-ERROR`
 - GitHub Worker issue：#18 — `[PM00][COMMON-RESULT-ERROR] Minimal shared result and domain error contracts`

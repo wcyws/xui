@@ -1,5 +1,7 @@
 # N05-F04 — ApplyCounterDelta
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：`N05-F04 ApplyCounterDelta(scope, delta)`
 
 目标：在 PM10 域内实现最薄的 traffic service/adapter，把 exact scope 与 directional delta 交给既有

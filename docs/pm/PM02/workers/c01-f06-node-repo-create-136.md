@@ -1,5 +1,7 @@
 # C01-F06 — NodeRepo.Create
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现冻结的 C01-F06 `NodeRepo.Create` 最小持久化切片。
 
 目标：在 caller-owned Controller DB 与 injected PM00 `TxRunner` 上创建最小 Node 记录，并提供 PM02 version `2002/create_nodes` migration provider。

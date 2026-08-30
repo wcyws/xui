@@ -1,5 +1,7 @@
 # C01-F61 narrow correction — SQLite FK restrict classification
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM: PM02
 - Function ID: C01-F61 only
 - Worker issue: [#145](https://github.com/wcyws/xui/issues/145)
@@ -23,7 +25,7 @@ The originally accepted startup was detached HEAD `4625f455ef4e4ea4c1c4a017285a9
 
 Before implementation, the two dirty Go blobs were verified against preserved stash commit `eb3c557920e4f686e68550f7567b78eca865d0a2`; a named safety stash `stash@{0}=3786aac2a814e4b0765313b5bb504214aa9767f3` (`pm02-c01-f61-realign-safety-2026-08-11`) was created and applied without dropping either stash. Post-apply only `internal/controller/store/credentials/delete.go` and `delete_test.go` were dirty; both safety and recovery stashes remain preserved.
 
-The merged authoritative contract is [`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md`](../../core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md): only `errors.As(cause, *sqlite.Error)`, `Code()==1811`, and exact `Error()=="constraint failed: FOREIGN KEY constraint failed (1811)"` map the existing Delete cause to repository `CodeConflict`; the original driver cause remains wrapped. The real production `2001/create_ssh_credentials` plus `2002/create_nodes` `nodes.credential_id ... REFERENCES ssh_credentials(id) ON DELETE RESTRICT` path now passes with one transaction runner, rollback/reference preservation, caller DB usability, and existing missing-ID not-found. Near-miss tests prove no match for real 787, base 19, 1811 with a wrong message, or the exact message from a non-sqlite error. Exploratory PRAGMA/deferred-FK changes remain reverted; no schema, migration, or synthetic FK path was added.
+The merged authoritative contract is [`REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md`](../../../core/REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md): only `errors.As(cause, *sqlite.Error)`, `Code()==1811`, and exact `Error()=="constraint failed: FOREIGN KEY constraint failed (1811)"` map the existing Delete cause to repository `CodeConflict`; the original driver cause remains wrapped. The real production `2001/create_ssh_credentials` plus `2002/create_nodes` `nodes.credential_id ... REFERENCES ssh_credentials(id) ON DELETE RESTRICT` path now passes with one transaction runner, rollback/reference preservation, caller DB usability, and existing missing-ID not-found. Near-miss tests prove no match for real 787, base 19, 1811 with a wrong message, or the exact message from a non-sqlite error. Exploratory PRAGMA/deferred-FK changes remain reverted; no schema, migration, or synthetic FK path was added.
 
 ## Current formal lifecycle
 

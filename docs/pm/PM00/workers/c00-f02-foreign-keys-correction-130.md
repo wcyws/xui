@@ -1,5 +1,7 @@
 # C00-F02 correction — per-connection SQLite foreign keys
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 任务：对既有 `OpenControllerDB(ctx, cfg)` 做最小 production connection-policy correction。
 - Function ID：C00-F02（既有 Function 的纠偏，不新增 Function/points）。
 - GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，correction issue [#130](https://github.com/wcyws/xui/issues/130)。

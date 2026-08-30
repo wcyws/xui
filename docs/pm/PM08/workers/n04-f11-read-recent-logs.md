@@ -1,5 +1,7 @@
 # N04-F11 — ReadRecentLogs
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Current
 
 - 状态：已完成并收口；唯一产品 PR #702 已合并，Function Issue #701 已关闭，Worker 已归档并回收。

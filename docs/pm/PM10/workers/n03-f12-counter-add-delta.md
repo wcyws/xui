@@ -1,5 +1,7 @@
 # N03-F12 — CounterRepo.AddDelta
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：`N03-F12 CounterRepo.AddDelta(scope, delta)`
 
 目标：在 Node-local SQLite `state.db` 中按精确 `(scope_type, scope_id)` 唯一保存 traffic counter，并以单条原子写入累加 uplink/downlink delta；成功返回与已提交状态一致的 `TrafficCounter`。
@@ -48,4 +50,4 @@ GitHub：PM tracking [#715](https://github.com/wcyws/xui/issues/715)；Function 
 
 验证：`go test -count=1 ./internal/node/state/core ./internal/node/state/counters ./internal/node/traffic ./migrations/node/core ./migrations/node/traffic` 通过；新增包 `go vet`、gofmt、diff/path check 通过。`go test -count=1 ./...` 仅在未修改的 `internal/node/ipc/common` 的 root 权限探测测试 `TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 失败，已单独复现，不属于本任务路径。
 
-遗留项：PM10 已裁决保持 current Node state error style：`COUNTER_REPO_DELTA` 为稳定 event/debug identity，`node.counter_repo_delta_failed` 为结构化 failure code；不要求以 uppercase identity 做 `errors.Is`/`CodeOf` 匹配。`docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md:10494-10502` 仍保留旧 PM00/WP-PM00-017 ownership 编排；current route 与 active catalog 已将本 Function 归 PM10，影响仅为 ownership text，不改变接口、行为或允许路径。未新增第二 Function Issue/产品 PR，未修改 core runner/registry、caller 或 shared contract。
+遗留项：PM10 已裁决保持 current Node state error style：`COUNTER_REPO_DELTA` 为稳定 event/debug identity，`node.counter_repo_delta_failed` 为结构化 failure code；不要求以 uppercase identity 做 `errors.Is`/`CodeOf` 匹配。旧 source catalog 的角色编排已删除；current ownership 只认 active catalog。未新增第二 Function Issue/产品 PR，未修改 core runner/registry、caller 或 shared contract。

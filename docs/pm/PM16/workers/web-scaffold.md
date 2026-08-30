@@ -1,10 +1,14 @@
 # Worker 任务说明 — WEB-SCAFFOLD
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
+> 本任务当时允许 mock 作为 scaffold 默认 provider 的合同已被后续 production-honesty 交付取代。当前 production 默认只使用真实 REST 或明确 unavailable；mock 仅可显式注入 dev/test/demo。
+
 - PM：PM16
 - PM tracking issue：#5
 - Worker issue：#9
 - 分支：`pm16/web-scaffold-shell`
-- 不占 Function ID（最小内聚工程任务，对应 README 建议起步第 0 步）
+- 不占 Function ID（历史最小内聚工程任务）
 
 ## 任务
 
@@ -44,11 +48,10 @@
 - 路由可解析，Dashboard/Nodes/Xray 可访问且渲染 mock 数据；
 - TypeScript 无类型错误。
 
-## 允许的临时变通和后续技术债
+## 当时限定范围（已被后续 production 合同覆盖）
 
 - 仅 mock 数据层；真实 REST 接入延后。
 - 最小样式，暂不引入设计系统。
-- 任何 shortcut 必须写入 PR 描述并在本 README 状态区登记为 tech-debt。
 
 ## 不在本任务处理
 

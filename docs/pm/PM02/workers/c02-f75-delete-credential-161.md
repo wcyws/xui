@@ -1,5 +1,7 @@
 # C02-F75 — HandleDeleteCredential
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM: PM02
 - Worker issue: [#161](https://github.com/wcyws/xui/issues/161)
 - PM tracking: [#38](https://github.com/wcyws/xui/issues/38)

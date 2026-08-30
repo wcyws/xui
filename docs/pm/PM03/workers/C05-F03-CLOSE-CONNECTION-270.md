@@ -1,8 +1,10 @@
 # C05-F03 — CloseConnection(nodeID)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM tracking: [#269](https://github.com/wcyws/xui/issues/269)
 - Worker issue: [#270](https://github.com/wcyws/xui/issues/270)
-- Frozen contract: [`REVIEW_2026-08-13_C05_F02_POST_C01_F07.md`](../../../core/REVIEW_2026-08-13_C05_F02_POST_C01_F07.md)
+- The implementation-time Review was removed after its stale host-key blocker was superseded. Current host-key behavior is in [`PRODUCT.md`](../../../core/PRODUCT.md#ssh-节点身份自动持久化); retained C05-F02 pool ownership/context/shutdown boundaries are in [`PM03 current`](../README.md#current).
 - Startup baseline: `7b24f2dcbcf8d0be53bf8f8c57bc7beb985daeab`
 - Branch: `pm03/c05-f03-close-connection-270`
 

@@ -1,5 +1,7 @@
 # C15-F01 — CreateSecurity(kind)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现 PM06-owned typed `SecurityConfig` constructor。
 
 - 包含的 Function ID：C15-F01。

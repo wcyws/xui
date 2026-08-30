@@ -1,5 +1,7 @@
 # C13-F11 Worker — BuildBlackholeOutboundIR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## 任务与 GitHub
 
 - Function：C13-F11 `BuildBlackholeOutboundIR(outbound)`；PM05 tracking #22；Function Issue #920。
@@ -13,8 +15,7 @@
 严格从 `docs/README.md` 开始，完整读取 `docs/user/USER_REQUIREMENTS.md`、
 `docs/user/USER_DIALOGUE.md` 索引、`docs/archive/README.md` 索引，再按 Worker route 读取本 task 与
 `docs/pm/PM05/README.md` current；随后读取 C13-F11 active catalog/call edges/Reference manifest、目标代码。
-只展开本任务点名历史：`docs/archive/2026-08-30_PM05_PRE_C13_F11.md`、
-`docs/pm/PM05/workers/c13-f12-validate-outbound-combination-910.md` 和
+旧证据只精确查 `docs/pm/PM05/workers/c13-f12-validate-outbound-combination-910.md` 和
 `docs/pm/PM05/workers/c13-f05-build-freedom-outbound-ir-915.md`。不得递归读取全部文档。Worker 不列举、
 读取、恢复、管理或等待 Zcode，候选只报 PM。
 

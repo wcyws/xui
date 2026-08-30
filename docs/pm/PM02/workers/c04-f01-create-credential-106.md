@@ -1,5 +1,7 @@
 # C04-F01 `CreateCredential` — Worker handoff
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - Function：`C04-F01 CreateCredential(input)`；Worker issue [#106](https://github.com/wcyws/xui/issues/106)；PM tracking [#38](https://github.com/wcyws/xui/issues/38)
 - Baseline：`origin/main` / `a3203d840ab1dffbe877b192b9e9ac6cd4b16b97`
 - Branch：`codex/c04-f01-create-credential-106`

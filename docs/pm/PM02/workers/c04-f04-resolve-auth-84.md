@@ -1,5 +1,7 @@
 # C04-F04 ResolveAuth 交付说明
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：C04-F04 `ResolveAuth`
 
 目标：把已持久化的 SSH credential 通过 C01-F58 `Get` 与 C04-F07 `Decode` 转为只存于内存的 `AuthMaterial`，供未来 PM03 transport boundary 消费。

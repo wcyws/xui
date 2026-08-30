@@ -5,10 +5,6 @@ GitHub 仓库：`wcyws/xui`。GitHub 保存开发事实、讨论、代码差异�
 正式 Role/Session 与职责只认 [`DELIVERY.md`](DELIVERY.md)。Issue/PR 记录任务、Role、Session 和
 Function IDs；Subagent 不是正式 Role。
 
-current 要求记录 Zcode 已启用时，Supervisor、PM 按唯一启动链读取并执行
-[`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)；Reviewer 仅在任务涉及 Zcode ownership、队列或
-下一 Function 排重时读，普通 Worker 不读。本文件不复制 Zcode branch、mailbox、验收或接管协议。
-
 ## 层级映射
 
 - Wave：GitHub Milestone。
@@ -16,7 +12,7 @@ current 要求记录 Zcode 已启用时，Supervisor、PM 按唯一启动链读�
 - Worker：一个 Function ID 或不可拆最小函数组对应一个 issue。
 - 代码变更：一个 Worker 或最小内聚任务对应一个 PR。
 
-PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 和 PR 必须列出相同的 Function IDs。
+PM README 与 PM tracking issue 必须互相链接；Worker 文件、issue 和 PR 必须列出相同的 Function IDs。
 
 ## Issue 最小内容
 
@@ -25,7 +21,7 @@ PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 
 - 输入、输出、直接调用关系和允许路径；
 - 完成证据；
 - 不在本任务处理的内容；
-- 临时变通、未完成项和后续技术债。
+- 用户或冻结合同明确允许的未完成债及退出条件；无则写“无”。
 
 创建前先搜索重复 Issue。普通函数任务不需要 Reviewer 审批。
 
@@ -35,7 +31,7 @@ PM README/PLAN 与 PM tracking issue 必须互相链接；Worker 文件、issue 
 - 一个正式任务只允许一个实现分支和一个 PR；不得为同一任务额外创建“评审记录”“最终版”“修复版”等旁支。需要修复时继续推送原 PR 分支，确需替换时先关闭旧 PR 并在 Issue 中记录继承关系。
 - PR 标题包含 PM 和 Function ID，例如 `[PM05][C10-F01] build VLESS inbound IR`。
 - PR 必须关联 Worker issue，并链接 PM tracking issue。
-- PR 描述写明变更、原因、完成证据、已知限制、临时变通和技术债。
+- PR 描述写明变更、原因、完成证据、已知限制，以及用户或冻结合同明确允许的未完成债；无则写“无”。
 - integrating PM 负责普通产品 PR 的 review、返修、合并和同轮收口；跨 PM、架构、ownership、阶段收敛
   或确需独立全局判断时由 Supervisor 创建 fresh Reviewer，结论仍交 integrating PM 执行。Supervisor
   只核对短证据和高层生命周期。跨 PM 契约变更同时通知 provider/consumer PM。
@@ -78,7 +74,7 @@ Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，
   PR 只需记录影响可复现开发环境的变更。
 - Compiler、Slot、Counter、Quota、恢复等关键状态行为只需要证明当前功能的最小针对性验证。
 - 与当前功能无关的测试、覆盖率、全量 lint、安全扫描、攻击防御、合规和形式化审计一律不做，也不得成为功能合并 Gate。安全只保留凭据不泄露、核心状态不被错误输入破坏、危险操作目标明确且可恢复的最低功能边界。
-- 暂时无法完成最优实现时，可合并可观察、可恢复的变通方案；必须建立或关联 `tech-debt` Issue，说明替换条件。
+- 默认不允许 workaround、备用流程或降级实现；只有用户或冻结产品合同明确授权时才可保留，并在 PR 与关联 Issue 中写明范围和退出条件。
 - PR 必须优先保持最小修改并延续现有架构和代码风格，不得主动增加无需求抽象层、配置项、扩展机制、过度防御、无限重试、多层异常捕获、理论性输入校验或低概率复杂兜底。
 - PM Ready handoff/验收以及按需 Reviewer 判断必须确认：修改链路完整、调用关系正确、数据流闭环、无无意义代码、主业务流程未被破坏。证据使用证明当前功能的最小编译、smoke、调用方或针对性状态验证，不扩张无关矩阵。
 

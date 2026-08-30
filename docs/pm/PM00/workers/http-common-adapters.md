@@ -1,5 +1,7 @@
 # Worker — HTTP-COMMON-ADAPTERS
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM：PM00
 - 任务名：`HTTP-COMMON-ADAPTERS`
 - GitHub Worker issue：#23 — `[PM00][C02-F02/C02-F03/C02-F04] HTTP common adapters`

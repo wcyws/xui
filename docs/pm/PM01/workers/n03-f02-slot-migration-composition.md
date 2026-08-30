@@ -1,5 +1,7 @@
 # Worker Task — N03-F02 production Slot migration composition correction
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 状态：PM01 accepted / PR merged / Function Issue closed；Worker lifecycle 待最终 archive/worktree/branch 回收记录
 - Function ID：`N03-F02` correction（不新增 Function/points）
 - PM / tracking：PM01 / #21

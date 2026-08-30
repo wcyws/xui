@@ -1,5 +1,7 @@
 # C13-F12 — ValidateOutboundCombination
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现单 Function `C13-F12 ValidateOutboundCombination(outbound)`。
 
 目标：在 `internal/xraymodel/outbound/**` 建立 PM05-owned 最小 typed outbound aggregate，并实现只读、
@@ -57,8 +59,8 @@ fallback、备用流程、降级或历史兼容逻辑，不扩张安全、审计
 过时 current。只有本任务相关内容确需迁移历史时，写明建议位置与索引项交 PM，由 PM 同 lifecycle 完成。
 
 上下文规则：严格从 `docs/README.md` 唯一启动链进入 Worker route，再读取本文件、C13-F12 active catalog/
-call edges/Reference manifest、直接相关现有代码与测试；按需展开
-`docs/archive/2026-08-30_PM05_PRE_C13_F12.md`，不得通读历史。使用创建流程实际分配的独立 cwd/worktree、
+call edges/Reference manifest、直接相关现有代码与测试；需要旧证据时只查 Git/GitHub 与相关 Worker task，
+不得通读历史。使用创建流程实际分配的独立 cwd/worktree、
 当前 `capi` 用户自己的 HOME/CODEX_HOME/配置/认证/token 与完全访问，不进入共享 `/work/xui`、PM/Supervisor/
 旧 Worker 或其他 Role worktree。fresh 核验 Session/Role、模型 `gpt-5.6-luna` / reasoning `max`、用户/权限、
 cwd/worktree、Git/GitHub、branch/baseline；发现 current/代码/GitHub 冲突或关键产品歧义，立即向唯一 PM 上报，

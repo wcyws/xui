@@ -1,5 +1,7 @@
 # N03-F10 — CounterRepo.Get(scope)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现 `N03-F10 CounterRepo.Get(scope)`，读取 exact Node-local traffic counter baseline。
 
 - 目标：从 caller-owned、已迁移的 Node state DB 读取一个 exact `(scope_type, scope_id)` row，并返回既有
@@ -28,11 +30,8 @@
 - 冲突上报：current/catalog/schema/error 语义出现冲突时立即停止受影响实现，按 Worker → PM10 → Supervisor
   报告精确位置、影响与待裁决项，不自行猜测或扩张 shared contract。
 
-状态：正式 Worker Session `01a032cf-3af3-7313-a39d-9c43700d4c92` 已完成启动验收并保持 active；baseline 为
-`origin/main@57813c539946bb7922dd91a783c1e65ef4b408fe`。
+## Final evidence
 
-- 启动核验：当前用户自己的 `HOME=/root`、`CODEX_HOME=/root/.codex`，filesystem unrestricted、approval never、root-level capability；实际 cwd/worktree 为本文件所在 `/root/.codex/worktrees/4f84/xui`，clean detached startup head 为 `14c3e5a16d9ddcbd1d25b2ec3dd084b50a4709cc`。PM branch 由另一 worktree 占用，本 Worker 未切换或修改共享 `/work/xui`、PM worktree 或 Zcode。
-- 实现：`CounterRepo.Get(scope)` 已完成；使用参数化 `(scope_type, scope_id)` SELECT，返回 `TrafficCounter` 全部持久字段；nil dependency、not-found cause/identity、read/parse failure identity/context 与 success debug 已按现有 repository 风格实现。
-- 提交证据：实现提交 `850f523bf471029a86802160e6d8fed4ba7d7745`；随后 current 文档校正提交 `71f89b1a1a6d83f5f6dc94d1969678a601b41302`。
-- 验证：`go test -count=1 ./internal/node/state/counters ./migrations/node/traffic`、`go vet ./internal/node/state/counters ./migrations/node/traffic`、gofmt、`git diff --check` 与允许路径检查通过。
-- Ready handoff：固定 head 两轴 code-review 已完成（reviewed code head `a740c185aafdb48ce0d212f9d06bb2415075eada`；Standards 0 hard / 1 judgement-call smell；Spec 0），focused verification 已通过；其后仅有 docs-only handoff commits，唯一远端 branch 已非强制 fast-forward。PM 已完成 final branch head 独立复核与 acceptance，并创建唯一产品 PR #758；等待 PR 合并后回收 Worker/branch/worktree。
+- `CounterRepo.Get(scope)` 使用参数化 `(scope_type, scope_id)` SELECT，返回全部持久字段；nil dependency、not-found cause/identity、read/parse failure 和 success debug 遵循现有 repository 风格。
+- 实现提交 `850f523bf471029a86802160e6d8fed4ba7d7745`；PR #758 与最终 lifecycle 查 GitHub/Git，不在本文件保存动态状态。
+- focused package/migration tests、vet、gofmt、diff/path check 已通过；current 行为仍以代码和 PM10 README 为准。

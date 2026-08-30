@@ -72,7 +72,7 @@ reference_projects/<owner>__<repository>/
 | PM16 | Web UI | Remnawave 的 Dashboard；3x-ui 的 Xray/Client/Export UI；Xray-core 仅用于字段事实；X-Panel 仅用于 Relay/Certificate 页面流程 |
 | PM17 | Draft/Revision | Remnawave 的 Config/Revision 关系；3x-ui 的编辑、Raw JSON 和 round-trip |
 
-每个 PM README 已进一步写明“哪些功能看哪个项目、参考什么、明确不采用什么”。
+本表是 PM 到 Reference 的唯一默认映射；PM README 不重复展开。实际采用/拒绝内容只在具体任务证据中记录。
 
 ## 什么时候拉源码
 

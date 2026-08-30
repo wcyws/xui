@@ -1,5 +1,7 @@
 # C04-F03 DeleteCredential
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：PM02-owned `C04-F03 DeleteCredential(id)`；GitHub Worker issue [#155](https://github.com/wcyws/xui/issues/155)，PM tracking [#38](https://github.com/wcyws/xui/issues/38)。
 
 目标：在 `internal/controller/credentials/**` 新增最小 service seam。合法路径把 exact `context.Context` 与 credential ID 传给现有 C01-F61 repository `Delete` exactly once；成功返回符合现有 Go 风格的最小 `DeleteReport`。

@@ -1,17 +1,12 @@
 # 03 — Function Contract Catalog
 
-This is the canonical function-level contract registry.
+> 历史函数细节，不是 current ownership、调用边或执行入口。使用前核对 `docs/catalog/active_*` 和代码。
 
-- Logical signatures may be mapped to concrete Go types, but semantic input/output and direct-call edges are frozen.
-- `Implementation owner = PM` means the function contains interface/glue/orchestration responsibility and is not delegated as a Worker decision.
-- `Implementation owner = Worker` means the function is a catalog-level leaf. The PM owns its contract; any new function connection moves implementation back to the PM.
-- A Worker must not add/remove a direct call, change shared data ownership or alter a public signature. It returns `Waiting PM` instead.
+- Logical signatures, inputs/outputs and direct-call edges are a historical planning snapshot; current behavior must be checked against active catalog and code.
 
 
 # C00 — Controller App Bootstrap
 
-- PM owner: `PM00`
-- Owned paths: `cmd/controller; internal/controller/app`
 - Contract version: `v1`
 - Responsibility: 组装 Controller、启动 Web、数据库、调度器和优雅退出。
 - Owned state: 进程级配置、组件实例、build 信息。
@@ -25,20 +20,18 @@ None; process/user/scheduler entry module.
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 2 | C00-F02->C01-F05, C00-F03->C01-F01 |
-| C02 | PM00 | 1 | C00-F05->C02-F01 |
-| C05 | PM01 | 1 | C00-F08->C05-F03 |
-| C22 | PM04 | 1 | C00-F05->C22-F01 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 2 | C00-F02->C01-F05, C00-F03->C01-F01 |
+| C02 | 1 | C00-F05->C02-F01 |
+| C05 | 1 | C00-F08->C05-F03 |
+| C22 | 1 | C00-F05->C22-F01 |
 
 
 ## C00-F01 — `LoadControllerConfig(path, env)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 配置路径、环境变量 |
@@ -51,15 +44,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `日志 APP_CONFIG_LOADED；缺少字段使用默认值`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C00-F02 — `OpenControllerDB(cfg)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | ControllerConfig |
@@ -72,15 +62,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `APP_DB_OPEN；失败返回 DB_OPEN_FAILED`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C00-F03 — `RunControllerMigrations(db)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | *sql.DB |
@@ -93,15 +80,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `APP_DB_MIGRATION_START/DONE`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C00-F04 — `BuildController(deps)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-001` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | DB、SSH、Compiler、TaskRunner |
@@ -114,15 +98,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `APP_BUILD_COMPONENT；禁止隐藏全局单例`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C00-F05 — `StartController(ctx)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | *Controller |
@@ -135,15 +116,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `APP_START；任一组件失败终止启动`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C00-F06 — `ShutdownController(ctx)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | *Controller |
@@ -156,15 +134,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `APP_SHUTDOWN`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C00-F07 — `GetBuildInfo()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-001` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 无 |
@@ -177,20 +152,17 @@ None; process/user/scheduler entry module.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `供 UI About/Debug 页使用`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C00-F08 — `WireCredentialInvalidation(credentialEvents, sshPool)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `orchestrator` |
 | Logical input | event source/SSH pool |
 | Logical output | unsubscribe func |
-| Responsibility | Register PM-owned callback that closes cached node connections when a credential changes. |
+| Responsibility | Register a callback that closes cached node connections when a credential changes. |
 | Preconditions | 进程上下文有效；依赖由构造函数显式注入。 |
 | Direct caller(s) | Actor: process entrypoint / container lifecycle |
 | Direct callee(s) | `C05-F03` CloseConnection |
@@ -198,13 +170,10 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `APP_WIRE_CREDENTIAL_INVALIDATION`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C01 — Controller Database & Repositories
 
-- PM owner: `PM00`
-- Owned paths: `internal/controller/store; migrations/controller`
 - Contract version: `v1`
 - Responsibility: 提供 SQLite schema、事务和实体 Repository。
 - Owned state: Controller 全部持久化数据。
@@ -214,24 +183,24 @@ None; process/user/scheduler entry module.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C00 | PM00 | 2 | C00-F02->C01-F05, C00-F03->C01-F01 |
-| C02 | PM00 | 2 | C02-F05->C01-F31, C02-F06->C01-F33 |
-| C03 | PM01 | 9 | C03-F01->C01-F06, C03-F02->C01-F07, C03-F02->C01-F08, C03-F03->C01-F09, C03-F04->C01-F07, C03-F04->C01-F36… |
-| C04 | PM01 | 7 | C04-F01->C01-F57, C04-F02->C01-F58, C04-F02->C01-F59, C04-F04->C01-F58, C04-F03->C01-F61, C04-F08->C01-F58… |
-| C06 | PM00 | 9 | C06-F01->C01-F27, C06-F03->C01-F28, C06-F03->C01-F29, C06-F04->C01-F29, C06-F05->C01-F30, C06-F06->C01-F32… |
-| C08 | PM07 | 5 | C08-F01->C01-F40, C08-F10->C01-F43, C08-F11->C01-F41, C08-F02->C01-F42, C08-F03->C01-F44 |
-| C09 | PM02 | 12 | C09-F01->C01-F11, C09-F02->C01-F12, C09-F02->C01-F13, C09-F03->C01-F14, C09-F04->C01-F16, C09-F05->C01-F17… |
-| C10 | PM02 | 9 | C10-F01->C01-F21, C10-F02->C01-F21, C10-F02->C01-F22, C10-F03->C01-F22, C10-F07->C01-F24, C10-F08->C01-F23… |
-| C19 | PM03 | 2 | C19-F06->C01-F26, C19-F08->C01-F24 |
-| C20 | PM05 | 5 | C20-F01->C01-F45, C20-F07->C01-F47, C20-F08->C01-F49, C20-F11->C01-F48, C20-F12->C01-F46 |
-| C21 | PM05 | 7 | C21-F04->C01-F53, C21-F01->C01-F50, C21-F12->C01-F51, C21-F02->C01-F52, C21-F13->C01-F54, C21-F05->C01-F55… |
-| C22 | PM04 | 3 | C22-F04->C01-F35, C22-F06->C01-F38, C22-F07->C01-F38 |
-| C23 | PM04 | 3 | C23-F04->C01-F36, C23-F05->C01-F36, C23-F10->C01-F36 |
-| C26 | PM06 | 1 | C26-F09->C01-F28 |
-| C27 | PM06 | 2 | C27-F01->C01-F03, C27-F02->C01-F04 |
-| C28 | PM07 | 1 | C28-F03->C01-F38 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C00 | 2 | C00-F02->C01-F05, C00-F03->C01-F01 |
+| C02 | 2 | C02-F05->C01-F31, C02-F06->C01-F33 |
+| C03 | 9 | C03-F01->C01-F06, C03-F02->C01-F07, C03-F02->C01-F08, C03-F03->C01-F09, C03-F04->C01-F07, C03-F04->C01-F36… |
+| C04 | 7 | C04-F01->C01-F57, C04-F02->C01-F58, C04-F02->C01-F59, C04-F04->C01-F58, C04-F03->C01-F61, C04-F08->C01-F58… |
+| C06 | 9 | C06-F01->C01-F27, C06-F03->C01-F28, C06-F03->C01-F29, C06-F04->C01-F29, C06-F05->C01-F30, C06-F06->C01-F32… |
+| C08 | 5 | C08-F01->C01-F40, C08-F10->C01-F43, C08-F11->C01-F41, C08-F02->C01-F42, C08-F03->C01-F44 |
+| C09 | 12 | C09-F01->C01-F11, C09-F02->C01-F12, C09-F02->C01-F13, C09-F03->C01-F14, C09-F04->C01-F16, C09-F05->C01-F17… |
+| C10 | 9 | C10-F01->C01-F21, C10-F02->C01-F21, C10-F02->C01-F22, C10-F03->C01-F22, C10-F07->C01-F24, C10-F08->C01-F23… |
+| C19 | 2 | C19-F06->C01-F26, C19-F08->C01-F24 |
+| C20 | 5 | C20-F01->C01-F45, C20-F07->C01-F47, C20-F08->C01-F49, C20-F11->C01-F48, C20-F12->C01-F46 |
+| C21 | 7 | C21-F04->C01-F53, C21-F01->C01-F50, C21-F12->C01-F51, C21-F02->C01-F52, C21-F13->C01-F54, C21-F05->C01-F55… |
+| C22 | 3 | C22-F04->C01-F35, C22-F06->C01-F38, C22-F07->C01-F38 |
+| C23 | 3 | C23-F04->C01-F36, C23-F05->C01-F36, C23-F10->C01-F36 |
+| C26 | 1 | C26-F09->C01-F28 |
+| C27 | 2 | C27-F01->C01-F03, C27-F02->C01-F04 |
+| C28 | 1 | C28-F03->C01-F38 |
 
 ## Outgoing module connections
 
@@ -242,8 +211,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-002` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | DB |
@@ -256,15 +223,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `每条 migration 独立编号`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F02 — `WithTx(ctx, fn)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-002` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 事务函数 |
@@ -277,15 +241,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `日志 tx_id 与耗时`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F03 — `BackupControllerDB(dest)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-002` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 目标文件 |
@@ -298,15 +259,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `DB_BACKUP_DONE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F04 — `RestoreControllerDB(src)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-002` |
 | Function points | 8 |
 | Kind | `repository` |
 | Logical input | 备份文件 |
@@ -319,15 +277,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `失败不替换当前 DB`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F05 — `Health(ctx)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-003` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 无 |
@@ -340,15 +295,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `供 Dashboard`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F06 — `NodeRepo.Create(ctx, node)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-003` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | Node |
@@ -361,15 +313,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_REPO_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F07 — `NodeRepo.Get(ctx, nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-003` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id |
@@ -382,15 +331,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F08 — `NodeRepo.Update(ctx, node)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-003` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | Node |
@@ -403,15 +349,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_REPO_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F09 — `NodeRepo.Delete(ctx, nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-003` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id |
@@ -424,15 +367,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_REPO_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F10 — `NodeRepo.List(ctx, filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-003` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | NodeFilter |
@@ -445,15 +385,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F11 — `ClientRepo.Create(ctx, client)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-004` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | GlobalClient |
@@ -466,15 +403,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CLIENT_REPO_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F12 — `ClientRepo.Get(ctx, clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-004` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | client_id |
@@ -487,15 +421,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CLIENT_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F13 — `ClientRepo.Update(ctx, client)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-004` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | GlobalClient |
@@ -508,15 +439,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CLIENT_REPO_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F14 — `ClientRepo.Delete(ctx, clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-004` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | client_id |
@@ -529,15 +457,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CLIENT_REPO_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F15 — `ClientRepo.List(ctx, filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-004` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | ClientFilter |
@@ -550,15 +475,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CLIENT_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F16 — `ClientRepo.UpsertBinding(ctx, binding)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-004` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | NodeClientBinding |
@@ -571,15 +493,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `BINDING_REPO_UPSERT`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F17 — `ClientRepo.GetBinding(ctx, nodeID, clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-005` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id/client_id |
@@ -592,15 +511,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `BINDING_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F18 — `ClientRepo.ListBindingsByNode(ctx, nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-005` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id |
@@ -613,15 +529,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `BINDING_REPO_LIST_NODE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F19 — `ClientRepo.ListBindingsByClient(ctx, clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-005` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | client_id |
@@ -634,15 +547,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `BINDING_REPO_LIST_CLIENT`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F20 — `ClientRepo.DeleteBinding(ctx, nodeID, clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-005` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id/client_id |
@@ -655,15 +565,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `BINDING_REPO_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F21 — `DraftRepo.GetOrCreate(ctx, nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-005` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id |
@@ -676,15 +583,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `DRAFT_REPO_GET_OR_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F22 — `DraftRepo.Save(ctx, draft)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-005` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | NodeDraft |
@@ -697,15 +601,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `DRAFT_REPO_SAVE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F23 — `DraftRepo.CreateRevision(ctx, revision)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-006` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | NodeRevision |
@@ -718,15 +619,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `REVISION_REPO_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F24 — `DraftRepo.GetRevision(ctx, revisionID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-006` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | revision_id |
@@ -739,15 +637,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `REVISION_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F25 — `DraftRepo.ListRevisions(ctx, nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-006` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id |
@@ -760,15 +655,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `REVISION_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F26 — `DraftRepo.SetAppliedRevision(ctx, nodeID, revisionID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-006` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id/revision_id |
@@ -781,15 +673,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `REVISION_REPO_SET_APPLIED`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F27 — `TaskRepo.Create(ctx, task)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-006` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | Task |
@@ -802,15 +691,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TASK_REPO_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F28 — `TaskRepo.Get(ctx, taskID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-006` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | task_id |
@@ -823,15 +709,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TASK_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F29 — `TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-007` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 状态更新 |
@@ -844,15 +727,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TASK_REPO_STATUS`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F30 — `TaskRepo.AppendLog(ctx, log)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-007` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | TaskLog |
@@ -865,15 +745,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TASK_REPO_LOG`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F31 — `TaskRepo.ListLogs(ctx, taskID, after)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-007` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | task_id/sequence |
@@ -886,15 +763,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TASK_REPO_LIST_LOGS`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F32 — `TaskRepo.CreateArtifact(ctx, artifact)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-007` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | Artifact |
@@ -907,15 +781,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TASK_REPO_ARTIFACT`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F33 — `TaskRepo.GetArtifact(ctx, artifactID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-007` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | artifact_id |
@@ -928,15 +799,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TASK_REPO_GET_ARTIFACT`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F34 — `TaskRepo.List(ctx, filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-007` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | TaskFilter |
@@ -949,15 +817,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TASK_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F35 — `SnapshotRepo.UpsertLatest(ctx, snapshot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-008` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | NodeSnapshot |
@@ -970,15 +835,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `SNAPSHOT_REPO_UPSERT`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F36 — `SnapshotRepo.GetLatest(ctx, nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-008` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id |
@@ -991,15 +853,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `SNAPSHOT_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F37 — `SnapshotRepo.InsertTrafficSample(ctx, sample)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-008` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | TrafficSample |
@@ -1012,15 +871,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TRAFFIC_SAMPLE_INSERT`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F38 — `SnapshotRepo.QueryTraffic(ctx, nodeID, range)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-008` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | node_id/range |
@@ -1033,15 +889,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TRAFFIC_SAMPLE_QUERY`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F39 — `SnapshotRepo.DeleteBefore(ctx, cutoff)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-008` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 时间 |
@@ -1054,15 +907,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `SNAPSHOT_REPO_CLEAN`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F40 — `TemplateRepo.Create(ctx, template)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-008` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | Template |
@@ -1075,15 +925,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TEMPLATE_REPO_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F41 — `TemplateRepo.Get(ctx, templateID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-009` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | template_id |
@@ -1096,15 +943,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TEMPLATE_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F42 — `TemplateRepo.Update(ctx, template)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-009` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | Template |
@@ -1117,15 +961,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TEMPLATE_REPO_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F43 — `TemplateRepo.List(ctx, filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-009` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | TemplateFilter |
@@ -1138,15 +979,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TEMPLATE_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F44 — `TemplateRepo.Delete(ctx, templateID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-009` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | template_id |
@@ -1159,15 +997,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `TEMPLATE_REPO_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F45 — `RelayRepo.Create(ctx, relay)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-009` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | RelayLink |
@@ -1180,15 +1015,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `RELAY_REPO_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F46 — `RelayRepo.Get(ctx, relayID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-009` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | relay_id |
@@ -1201,15 +1033,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `RELAY_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F47 — `RelayRepo.Update(ctx, relay)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-010` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | RelayLink |
@@ -1222,15 +1051,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `RELAY_REPO_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F48 — `RelayRepo.List(ctx, filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-010` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | RelayFilter |
@@ -1243,15 +1069,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `RELAY_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F49 — `RelayRepo.Delete(ctx, relayID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-010` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | relay_id |
@@ -1264,15 +1087,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `RELAY_REPO_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F50 — `CloudflareRepo.CreateProvider(ctx, provider)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-010` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | CloudflareProvider |
@@ -1285,15 +1105,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CF_REPO_PROVIDER_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F51 — `CloudflareRepo.ListProviders(ctx)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-010` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | none |
@@ -1306,15 +1123,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CF_REPO_PROVIDER_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F52 — `CloudflareRepo.CreateHostname(ctx, hostname)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-010` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | Hostname |
@@ -1327,15 +1141,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CF_REPO_HOSTNAME_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F53 — `CloudflareRepo.UpdateHostname(ctx, hostname)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-011` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | Hostname |
@@ -1348,15 +1159,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CF_REPO_HOSTNAME_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F54 — `CloudflareRepo.ListHostnames(ctx, filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-011` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | HostnameFilter |
@@ -1369,15 +1177,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CF_REPO_HOSTNAME_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F55 — `CertificateRepo.CreateProfile(ctx, profile)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-011` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | CertificateProfile |
@@ -1390,15 +1195,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CERT_REPO_PROFILE_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F56 — `CertificateRepo.ListProfiles(ctx, filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-011` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | CertificateProfileFilter |
@@ -1411,15 +1213,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CERT_REPO_PROFILE_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F57 — `CredentialRepo.Create(ctx, credential)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-011` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | SSHCredential |
@@ -1432,15 +1231,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CREDENTIAL_REPO_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F58 — `CredentialRepo.Get(ctx, credentialID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-011` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | credential_id |
@@ -1453,15 +1249,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CREDENTIAL_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F59 — `CredentialRepo.Update(ctx, credential)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-012` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | SSHCredential |
@@ -1474,15 +1267,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CREDENTIAL_REPO_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F60 — `CredentialRepo.List(ctx)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-012` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | none |
@@ -1495,15 +1285,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CREDENTIAL_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C01-F61 — `CredentialRepo.Delete(ctx, credentialID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-012` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | credential_id |
@@ -1516,13 +1303,10 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `CREDENTIAL_REPO_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C02 — HTTP API & Event Stream
 
-- PM owner: `PM00`
-- Owned paths: `internal/controller/httpapi`
 - Contract version: `v1`
 - Responsibility: 提供局域网 Web UI 的 REST API、任务日志流和文件下载。
 - Owned state: HTTP 路由、DTO、WebSocket/SSE 会话。
@@ -1532,39 +1316,37 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C00 | PM00 | 1 | C00-F05->C02-F01 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C00 | 1 | C00-F05->C02-F01 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 2 | C02-F05->C01-F31, C02-F06->C01-F33 |
-| C03 | PM01 | 8 | C02-F08->C03-F05, C02-F09->C03-F01, C02-F10->C03-F04, C02-F11->C03-F02, C02-F12->C03-F03, C02-F13->C03-F06… |
-| C04 | PM01 | 5 | C02-F71->C04-F09, C02-F72->C04-F01, C02-F73->C04-F08, C02-F74->C04-F02, C02-F75->C04-F03 |
-| C06 | PM00 | 1 | C02-F56->C06-F10 |
-| C07 | PM01 | 1 | C02-F15->C07-F09 |
-| C08 | PM07 | 7 | C02-F16->C08-F05, C02-F59->C08-F01, C02-F60->C08-F02, C02-F61->C08-F03, C02-F62->C08-F04, C02-F63->C08-F10… |
-| C09 | PM02 | 7 | C02-F25->C09-F12, C02-F26->C09-F01, C02-F27->C09-F11, C02-F28->C09-F02, C02-F29->C09-F03, C02-F30->C09-F04… |
-| C10 | PM02 | 6 | C02-F17->C10-F01, C02-F18->C10-F02, C02-F19->C10-F05, C02-F20->C10-F06, C02-F21->C10-F07, C02-F23->C10-F11 |
-| C18 | PM03 | 4 | C02-F33->C18-F07, C02-F34->C18-F04, C02-F35->C18-F05, C02-F36->C18-F06 |
-| C19 | PM03 | 2 | C02-F22->C19-F04, C02-F24->C19-F08 |
-| C20 | PM05 | 5 | C02-F41->C20-F11, C02-F42->C20-F01, C02-F43->C20-F07, C02-F44->C20-F08, C02-F45->C20-F13 |
-| C21 | PM05 | 9 | C02-F46->C21-F07, C02-F47->C21-F08, C02-F48->C21-F09, C02-F65->C21-F12, C02-F66->C21-F01, C02-F67->C21-F13… |
-| C23 | PM04 | 5 | C02-F32->C23-F08, C02-F37->C23-F04, C02-F38->C23-F06, C02-F39->C23-F07, C02-F40->C23-F05 |
-| C24 | PM07 | 1 | C02-F55->C24-F09 |
-| C25 | PM06 | 5 | C02-F49->C25-F03, C02-F50->C25-F04, C02-F51->C25-F05, C02-F52->C25-F07, C02-F53->C25-F11 |
-| C26 | PM06 | 1 | C02-F54->C26-F01 |
-| C28 | PM07 | 1 | C02-F58->C28-F01 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 2 | C02-F05->C01-F31, C02-F06->C01-F33 |
+| C03 | 8 | C02-F08->C03-F05, C02-F09->C03-F01, C02-F10->C03-F04, C02-F11->C03-F02, C02-F12->C03-F03, C02-F13->C03-F06… |
+| C04 | 5 | C02-F71->C04-F09, C02-F72->C04-F01, C02-F73->C04-F08, C02-F74->C04-F02, C02-F75->C04-F03 |
+| C06 | 1 | C02-F56->C06-F10 |
+| C07 | 1 | C02-F15->C07-F09 |
+| C08 | 7 | C02-F16->C08-F05, C02-F59->C08-F01, C02-F60->C08-F02, C02-F61->C08-F03, C02-F62->C08-F04, C02-F63->C08-F10… |
+| C09 | 7 | C02-F25->C09-F12, C02-F26->C09-F01, C02-F27->C09-F11, C02-F28->C09-F02, C02-F29->C09-F03, C02-F30->C09-F04… |
+| C10 | 6 | C02-F17->C10-F01, C02-F18->C10-F02, C02-F19->C10-F05, C02-F20->C10-F06, C02-F21->C10-F07, C02-F23->C10-F11 |
+| C18 | 4 | C02-F33->C18-F07, C02-F34->C18-F04, C02-F35->C18-F05, C02-F36->C18-F06 |
+| C19 | 2 | C02-F22->C19-F04, C02-F24->C19-F08 |
+| C20 | 5 | C02-F41->C20-F11, C02-F42->C20-F01, C02-F43->C20-F07, C02-F44->C20-F08, C02-F45->C20-F13 |
+| C21 | 9 | C02-F46->C21-F07, C02-F47->C21-F08, C02-F48->C21-F09, C02-F65->C21-F12, C02-F66->C21-F01, C02-F67->C21-F13… |
+| C23 | 5 | C02-F32->C23-F08, C02-F37->C23-F04, C02-F38->C23-F06, C02-F39->C23-F07, C02-F40->C23-F05 |
+| C24 | 1 | C02-F55->C24-F09 |
+| C25 | 5 | C02-F49->C25-F03, C02-F50->C25-F04, C02-F51->C25-F05, C02-F52->C25-F07, C02-F53->C25-F11 |
+| C26 | 1 | C02-F54->C26-F01 |
+| C28 | 1 | C02-F58->C28-F01 |
 
 
 ## C02-F01 — `BuildRouter(services)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | Service 集合 |
@@ -1577,15 +1359,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `启动时打印路由数量`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F02 — `DecodeJSON(r, dst)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | HTTP Request |
@@ -1598,15 +1377,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_BAD_JSON`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F03 — `WriteAPIResult(w, result)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | Result |
@@ -1619,15 +1395,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `附 request_id`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F04 — `MapDomainError(err)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | domain error |
@@ -1640,15 +1413,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `未知错误为 INTERNAL_ERROR`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F05 — `StreamTaskEvents(taskID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | task_id |
@@ -1661,15 +1431,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `断开不取消后台任务`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F06 — `DownloadArtifact(id)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | artifact_id |
@@ -1682,15 +1449,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `文件不存在返回 404`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F07 — `ServeSPA(path)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | URL path |
@@ -1703,15 +1467,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API 路由不得被 SPA fallback 吞掉`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F08 — `HandleListNodes(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | HTTP filter |
@@ -1724,15 +1485,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F09 — `HandleCreateNode(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CreateNodeRequest |
@@ -1745,15 +1503,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F10 — `HandleGetNode(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -1766,15 +1521,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F11 — `HandleUpdateNode(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id/patch |
@@ -1787,15 +1539,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F12 — `HandleDeleteNode(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id/options |
@@ -1808,15 +1557,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F13 — `HandleTestNodeSSH(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -1829,15 +1575,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_TEST_SSH`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F14 — `HandleProbeNode(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -1850,15 +1593,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_PROBE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F15 — `HandleBootstrapNode(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id/options |
@@ -1871,15 +1611,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_BOOTSTRAP`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F16 — `HandleCloneNode(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | source_id/overrides |
@@ -1892,15 +1629,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_CLONE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F17 — `HandleGetDraft(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -1913,15 +1647,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_DRAFT_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F18 — `HandlePatchDraft(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id/patch |
@@ -1934,15 +1665,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_DRAFT_PATCH`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F19 — `HandleValidateDraft(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -1955,15 +1683,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_DRAFT_VALIDATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F20 — `HandleCompileDraft(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id/slot |
@@ -1976,15 +1701,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_DRAFT_COMPILE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F21 — `HandleDiffDraft(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -1997,15 +1719,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_DRAFT_DIFF`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F22 — `HandlePushNode(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id/options |
@@ -2018,15 +1737,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_PUSH`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F23 — `HandleListRevisions(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -2039,15 +1755,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_REVISION_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F24 — `HandleRollbackRevision(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id/revision/slot |
@@ -2060,15 +1773,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_REVISION_ROLLBACK`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F25 — `HandleListClients(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | filter |
@@ -2081,15 +1791,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CLIENT_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F26 — `HandleCreateClient(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CreateClientRequest |
@@ -2102,15 +1809,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CLIENT_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F27 — `HandleGetClient(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | client_id |
@@ -2123,15 +1827,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CLIENT_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F28 — `HandleUpdateClient(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | client_id/patch |
@@ -2144,15 +1845,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CLIENT_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F29 — `HandleDeleteClient(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | client_id |
@@ -2165,15 +1863,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CLIENT_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F30 — `HandleAssignClient(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | client/node/inbounds/policy |
@@ -2186,15 +1881,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CLIENT_ASSIGN`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F31 — `HandlePatchNodeClient(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/client/patch |
@@ -2207,15 +1899,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_CLIENT_PATCH`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F32 — `HandleResetNodeClient(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/client |
@@ -2228,15 +1917,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_CLIENT_RESET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F33 — `HandleGetSlots(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -2249,15 +1935,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_SLOT_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F34 — `HandleInstallSlot(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/slot/version |
@@ -2270,15 +1953,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_SLOT_INSTALL`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F35 — `HandleStageSlot(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/slot/revision |
@@ -2291,15 +1971,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_SLOT_STAGE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F36 — `HandleActivateSlot(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/slot |
@@ -2312,15 +1989,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_SLOT_ACTIVATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F37 — `HandleGetNodeTraffic(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -2333,15 +2007,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TRAFFIC_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F38 — `HandleResetNodeTraffic(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -2354,15 +2025,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TRAFFIC_NODE_RESET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F39 — `HandleResetInboundTraffic(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/inbound |
@@ -2375,15 +2043,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TRAFFIC_INBOUND_RESET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F40 — `HandleGetClientTraffic(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | client_id |
@@ -2396,15 +2061,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TRAFFIC_CLIENT_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F41 — `HandleListRelays(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | filter |
@@ -2417,15 +2079,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_RELAY_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F42 — `HandleCreateRelay(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | RelayRequest |
@@ -2438,15 +2097,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_RELAY_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F43 — `HandleUpdateRelay(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | relay_id/patch |
@@ -2459,15 +2115,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_RELAY_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F44 — `HandleDeleteRelay(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | relay_id |
@@ -2480,15 +2133,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_RELAY_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F45 — `HandleDeployRelay(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | relay_id |
@@ -2501,15 +2151,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_RELAY_DEPLOY`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F46 — `HandleIssueCertificate(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/profile |
@@ -2522,15 +2169,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CERT_ISSUE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F47 — `HandleRenewCertificate(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/profile |
@@ -2543,15 +2187,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CERT_RENEW`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F48 — `HandleGetCertificateStatus(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -2564,15 +2205,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CERT_STATUS`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F49 — `HandleSystemUpgrade(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/options |
@@ -2585,15 +2223,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_SYSTEM_UPGRADE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F50 — `HandleKernelList(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -2606,15 +2241,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_KERNEL_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F51 — `HandleKernelInstall(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/package |
@@ -2627,15 +2259,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_KERNEL_INSTALL`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F52 — `HandleNodeReboot(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node_id |
@@ -2648,15 +2277,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_NODE_REBOOT`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F53 — `HandleRunCommand(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/command |
@@ -2669,15 +2295,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_COMMAND_RUN`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F54 — `HandleStartDD(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | node/options |
@@ -2690,15 +2313,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_DD_START`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F55 — `HandleExportSubscription(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | selection/format |
@@ -2711,15 +2331,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_EXPORT_SUBSCRIPTION`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F56 — `HandleGetTask(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | task_id |
@@ -2732,15 +2349,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TASK_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F57 — `HandleTaskEvents(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | task_id/after |
@@ -2753,15 +2367,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TASK_EVENTS`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F58 — `HandleDashboardSummary(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | range |
@@ -2774,15 +2385,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_DASHBOARD`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F59 — `HandleCreateTemplate(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | type/source |
@@ -2795,15 +2403,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TEMPLATE_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F60 — `HandleUpdateTemplate(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | template/content |
@@ -2816,15 +2421,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TEMPLATE_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F61 — `HandleDeleteTemplate(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | template_id |
@@ -2837,15 +2439,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TEMPLATE_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F62 — `HandleInstantiateTemplate(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | template/node |
@@ -2858,15 +2457,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TEMPLATE_INSTANTIATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F63 — `HandleListTemplates(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | filter |
@@ -2879,15 +2475,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TEMPLATE_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F64 — `HandleGetTemplate(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | template_id |
@@ -2900,15 +2493,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_TEMPLATE_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F65 — `HandleListCloudflareProviders(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | none |
@@ -2921,15 +2511,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CF_PROVIDER_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F66 — `HandleCreateCloudflareProvider(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CreateProviderRequest |
@@ -2942,15 +2529,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CF_PROVIDER_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F67 — `HandleListHostnames(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | filter |
@@ -2963,15 +2547,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_HOSTNAME_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F68 — `HandleCreateHostname(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CreateHostnameRequest |
@@ -2984,15 +2565,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_HOSTNAME_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F69 — `HandleListCertificateProfiles(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | filter |
@@ -3005,15 +2583,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CERT_PROFILE_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F70 — `HandleCreateCertificateProfile(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CreateCertificateProfileRequest |
@@ -3026,15 +2601,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CERT_PROFILE_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F71 — `HandleListCredentials(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | none |
@@ -3047,15 +2619,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CREDENTIAL_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F72 — `HandleCreateCredential(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CreateCredentialRequest |
@@ -3068,15 +2637,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CREDENTIAL_CREATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F73 — `HandleGetCredential(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | credential_id |
@@ -3089,15 +2655,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CREDENTIAL_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F74 — `HandleUpdateCredential(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | credential_id/patch |
@@ -3110,15 +2673,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CREDENTIAL_UPDATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C02-F75 — `HandleDeleteCredential(w,r)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | credential_id |
@@ -3131,13 +2691,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `API_CREDENTIAL_DELETE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C03 — Node Inventory
 
-- PM owner: `PM01`
-- Owned paths: `internal/controller/nodes`
 - Contract version: `v1`
 - Responsibility: 管理节点记录、连接状态、探测摘要和节点级默认策略。
 - Owned state: Node、NodeSnapshot 最新值。
@@ -3147,29 +2704,27 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 8 | C02-F08->C03-F05, C02-F09->C03-F01, C02-F10->C03-F04, C02-F11->C03-F02, C02-F12->C03-F03, C02-F13->C03-F06… |
-| C28 | PM07 | 2 | C28-F01->C03-F05, C28-F02->C03-F05 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 8 | C02-F08->C03-F05, C02-F09->C03-F01, C02-F10->C03-F04, C02-F11->C03-F02, C02-F12->C03-F03, C02-F13->C03-F06… |
+| C28 | 2 | C28-F01->C03-F05, C28-F02->C03-F05 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 9 | C03-F01->C01-F06, C03-F02->C01-F07, C03-F02->C01-F08, C03-F03->C01-F09, C03-F04->C01-F07, C03-F04->C01-F36… |
-| C04 | PM01 | 1 | C03-F06->C04-F04 |
-| C05 | PM01 | 4 | C03-F02->C05-F03, C03-F06->C05-F01, C03-F06->C05-F04, C03-F08->C05-F04 |
-| C06 | PM00 | 1 | C03-F07->C06-F01 |
-| C10 | PM02 | 1 | C03-F10->C10-F02 |
-| C22 | PM04 | 2 | C03-F08->C22-F03, C03-F08->C22-F04 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 9 | C03-F01->C01-F06, C03-F02->C01-F07, C03-F02->C01-F08, C03-F03->C01-F09, C03-F04->C01-F07, C03-F04->C01-F36… |
+| C04 | 1 | C03-F06->C04-F04 |
+| C05 | 4 | C03-F02->C05-F03, C03-F06->C05-F01, C03-F06->C05-F04, C03-F08->C05-F04 |
+| C06 | 1 | C03-F07->C06-F01 |
+| C10 | 1 | C03-F10->C10-F02 |
+| C22 | 2 | C03-F08->C22-F03, C03-F08->C22-F04 |
 
 
 ## C03-F01 — `CreateNode(input)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | alias/host/port/credential |
@@ -3182,15 +2737,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `NODE_CREATED`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C03-F02 — `UpdateNode(nodeID, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点字段 patch |
@@ -3203,15 +2755,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `连接字段变更后清空连接缓存`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C03-F03 — `DeleteNode(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -3224,15 +2773,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `有关联 Draft/Revision 时要求 UI 明确选择级联`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C03-F04 — `GetNode(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -3245,15 +2791,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不实时 SSH`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C03-F05 — `ListNodes(filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | filter/sort |
@@ -3266,15 +2809,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `状态来自最近 Snapshot`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C03-F06 — `TestNodeSSH(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -3287,15 +2827,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `显示 DNS、TCP、认证、命令阶段`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C03-F07 — `ProbeNodeNow(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -3308,15 +2845,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不修改配置`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C03-F08 — `RefreshNodeSnapshot(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -3329,15 +2863,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `NODE_SNAPSHOT_UPDATED`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C03-F09 — `CloneNodeRecord(sourceID, overrides)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 源节点、IP/凭据/别名替换 |
@@ -3350,15 +2881,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `配置复制由 Template/Draft 模块完成`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C03-F10 — `SetNodeTrafficPolicy(nodeID, policy)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | mode/quota/reset |
@@ -3371,13 +2899,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不直接修改远端`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C04 — SSH Credentials
 
-- PM owner: `PM01`
-- Owned paths: `internal/controller/credentials`
 - Contract version: `v1`
 - Responsibility: 保存 root 密码/私钥并为 SSH 模块提供解析后的认证材料。
 - Owned state: SSHCredential。
@@ -3387,25 +2912,23 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 5 | C02-F71->C04-F09, C02-F72->C04-F01, C02-F73->C04-F08, C02-F74->C04-F02, C02-F75->C04-F03 |
-| C03 | PM01 | 1 | C03-F06->C04-F04 |
-| C05 | PM01 | 1 | C05-F02->C04-F04 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 5 | C02-F71->C04-F09, C02-F72->C04-F01, C02-F73->C04-F08, C02-F74->C04-F02, C02-F75->C04-F03 |
+| C03 | 1 | C03-F06->C04-F04 |
+| C05 | 1 | C05-F02->C04-F04 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 7 | C04-F01->C01-F57, C04-F02->C01-F58, C04-F02->C01-F59, C04-F04->C01-F58, C04-F03->C01-F61, C04-F08->C01-F58… |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 7 | C04-F01->C01-F57, C04-F02->C01-F58, C04-F02->C01-F59, C04-F04->C01-F58, C04-F03->C01-F61, C04-F08->C01-F58… |
 
 
 ## C04-F01 — `CreateCredential(input)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | name/type/username/secret |
@@ -3418,15 +2941,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `UI 返回 masked 字段`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C04-F02 — `UpdateCredential(id, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | credential patch |
@@ -3439,15 +2959,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `通知 SSH Pool 丢弃相关连接`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C04-F03 — `DeleteCredential(id)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | credential_id |
@@ -3460,15 +2977,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `被引用返回 CREDENTIAL_IN_USE`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C04-F04 — `ResolveAuth(id)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | credential_id |
@@ -3481,15 +2995,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不写日志明文`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C04-F05 — `MaskCredential(entity)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | Credential |
@@ -3502,15 +3013,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `只显示类型、名称、更新时间`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C04-F06 — `SecretCodec.Encode(plain)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | []byte |
@@ -3523,15 +3031,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `SECRET_ENCODE`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C04-F07 — `SecretCodec.Decode(stored)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | []byte |
@@ -3544,15 +3049,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `SECRET_DECODE`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C04-F08 — `GetCredential(id)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | credential_id |
@@ -3565,15 +3067,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CREDENTIAL_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C04-F09 — `ListCredentials()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | none |
@@ -3586,13 +3085,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CREDENTIAL_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C05 — SSH/SFTP Transport
 
-- PM owner: `PM01`
-- Owned paths: `internal/controller/sshtransport`
 - Contract version: `v1`
 - Responsibility: 提供所有 Controller -> Node 通信能力。
 - Owned state: 连接池、会话、命令结果、SFTP 客户端。
@@ -3602,33 +3098,31 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C00 | PM00 | 1 | C00-F08->C05-F03 |
-| C03 | PM01 | 4 | C03-F02->C05-F03, C03-F06->C05-F01, C03-F06->C05-F04, C03-F08->C05-F04 |
-| C07 | PM01 | 7 | C07-F02->C05-F04, C07-F03->C05-F06, C07-F04->C05-F05, C07-F05->C05-F05, C07-F06->C05-F05, C07-F07->C05-F05… |
-| C18 | PM03 | 4 | C18-F04->C05-F05, C18-F06->C05-F05, C18-F07->C05-F04, C18-F08->C05-F04 |
-| C19 | PM03 | 2 | C19-F02->C05-F06, C19-F03->C05-F05 |
-| C21 | PM05 | 7 | C21-F03->C05-F05, C21-F04->C05-F05, C21-F06->C05-F06, C21-F06->C05-F05, C21-F07->C05-F05, C21-F08->C05-F05… |
-| C22 | PM04 | 1 | C22-F02->C05-F04 |
-| C23 | PM04 | 3 | C23-F06->C05-F05, C23-F07->C05-F05, C23-F08->C05-F05 |
-| C25 | PM06 | 11 | C25-F01->C05-F04, C25-F02->C05-F05, C25-F03->C05-F05, C25-F04->C05-F04, C25-F05->C05-F05, C25-F06->C05-F05… |
-| C26 | PM06 | 2 | C26-F03->C05-F05, C26-F05->C05-F10 |
-| C27 | PM06 | 4 | C27-F03->C05-F07, C27-F03->C05-F04, C27-F04->C05-F06, C27-F04->C05-F05 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C00 | 1 | C00-F08->C05-F03 |
+| C03 | 4 | C03-F02->C05-F03, C03-F06->C05-F01, C03-F06->C05-F04, C03-F08->C05-F04 |
+| C07 | 7 | C07-F02->C05-F04, C07-F03->C05-F06, C07-F04->C05-F05, C07-F05->C05-F05, C07-F06->C05-F05, C07-F07->C05-F05… |
+| C18 | 4 | C18-F04->C05-F05, C18-F06->C05-F05, C18-F07->C05-F04, C18-F08->C05-F04 |
+| C19 | 2 | C19-F02->C05-F06, C19-F03->C05-F05 |
+| C21 | 7 | C21-F03->C05-F05, C21-F04->C05-F05, C21-F06->C05-F06, C21-F06->C05-F05, C21-F07->C05-F05, C21-F08->C05-F05… |
+| C22 | 1 | C22-F02->C05-F04 |
+| C23 | 3 | C23-F06->C05-F05, C23-F07->C05-F05, C23-F08->C05-F05 |
+| C25 | 11 | C25-F01->C05-F04, C25-F02->C05-F05, C25-F03->C05-F05, C25-F04->C05-F04, C25-F05->C05-F05, C25-F06->C05-F05… |
+| C26 | 2 | C26-F03->C05-F05, C26-F05->C05-F10 |
+| C27 | 4 | C27-F03->C05-F07, C27-F03->C05-F04, C27-F04->C05-F06, C27-F04->C05-F05 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C04 | PM01 | 1 | C05-F02->C04-F04 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C04 | 1 | C05-F02->C04-F04 |
 
 
 ## C05-F01 — `Dial(ctx, endpoint, auth)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-002` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | host/port/auth/timeout |
@@ -3641,15 +3135,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `分阶段错误 SSH_DNS/SSH_CONNECT/SSH_AUTH`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C05-F02 — `GetConnection(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -3662,15 +3153,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `记录 connect_count`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C05-F03 — `CloseConnection(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-002` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -3683,15 +3171,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `凭据/IP 变化时调用`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C05-F04 — `Run(ctx, nodeID, command, stdin)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 命令、stdin |
@@ -3704,15 +3189,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `记录 command_name，不记录 secret 参数`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C05-F05 — `RunStream(ctx, nodeID, command, sink)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 4 |
 | Kind | `service` |
 | Logical input | 命令、日志 sink |
@@ -3725,15 +3207,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Task 页面实时显示`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C05-F06 — `Upload(ctx, nodeID, local, remote)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 文件路径 |
@@ -3746,15 +3225,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `显示 bytes 和速度`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C05-F07 — `Download(ctx, nodeID, remote, local)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 文件路径 |
@@ -3767,15 +3243,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `支持状态/备份文件`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C05-F08 — `WriteRemoteAtomic(nodeID, path, data, mode)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 远端文件内容 |
@@ -3788,15 +3261,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `仅用于 bootstrap 小文件；配置部署走 bundle`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C05-F09 — `RemoteStat(nodeID, path)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 路径 |
@@ -3809,15 +3279,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不存在不算 SSH 失败`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C05-F10 — `Ping(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -3830,13 +3297,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `与网络代理测速区分`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C06 — Task Engine
 
-- PM owner: `PM00`
-- Owned paths: `internal/controller/tasks`
 - Contract version: `v1`
 - Responsibility: 统一管理 Push、安装、证书、系统更新、DD、探测等长操作。
 - Owned state: Task、TaskStep、TaskLog、Artifact。
@@ -3846,28 +3310,26 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 1 | C02-F56->C06-F10 |
-| C03 | PM01 | 1 | C03-F07->C06-F01 |
-| C07 | PM01 | 1 | C07-F09->C06-F01 |
-| C21 | PM05 | 1 | C21-F07->C06-F01 |
-| C22 | PM04 | 1 | C22-F08->C06-F01 |
-| C28 | PM07 | 2 | C28-F01->C06-F09, C28-F04->C06-F09 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 1 | C02-F56->C06-F10 |
+| C03 | 1 | C03-F07->C06-F01 |
+| C07 | 1 | C07-F09->C06-F01 |
+| C21 | 1 | C21-F07->C06-F01 |
+| C22 | 1 | C22-F08->C06-F01 |
+| C28 | 2 | C28-F01->C06-F09, C28-F04->C06-F09 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 9 | C06-F01->C01-F27, C06-F03->C01-F28, C06-F03->C01-F29, C06-F04->C01-F29, C06-F05->C01-F30, C06-F06->C01-F32… |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 9 | C06-F01->C01-F27, C06-F03->C01-F28, C06-F03->C01-F29, C06-F04->C01-F29, C06-F05->C01-F30, C06-F06->C01-F32… |
 
 
 ## C06-F01 — `CreateTask(kind, nodeID, payload)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 任务类型/节点/payload |
@@ -3880,15 +3342,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `返回 task_id`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C06-F02 — `RegisterHandler(kind, handler)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-013` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | kind/handler |
@@ -3901,15 +3360,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `重复 kind 启动失败`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C06-F03 — `RunTask(ctx, taskID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | task_id |
@@ -3922,15 +3378,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `queued->running->success/failed`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C06-F04 — `SetPhase(taskID, phase, progress)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 阶段/百分比 |
@@ -3943,15 +3396,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `phase 使用稳定枚举`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C06-F05 — `AppendLog(taskID, stream, message)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | stdout/stderr/system |
@@ -3964,15 +3414,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `单条限制大小，超长分片`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C06-F06 — `AttachArtifact(taskID, file)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 文件 |
@@ -3985,15 +3432,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `编译 JSON、备份、日志`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C06-F07 — `CancelTask(taskID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-013` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | task_id |
@@ -4006,15 +3450,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `DD 启动后不保证可取消`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C06-F08 — `RetryTask(taskID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 失败任务 |
@@ -4027,15 +3468,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `原任务保留`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C06-F09 — `ListTasks(filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node/kind/status |
@@ -4048,15 +3486,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `默认倒序`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C06-F10 — `GetTask(taskID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | task_id |
@@ -4069,13 +3504,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `TASK_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C07 — Node Bootstrap
 
-- PM owner: `PM01`
-- Owned paths: `internal/controller/bootstrap`
 - Contract version: `v1`
 - Responsibility: 将一台可 SSH 的 Debian 12/13 转换为受管自治节点。
 - Owned state: BootstrapPlan、BootstrapResult。
@@ -4085,25 +3517,23 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 1 | C02-F15->C07-F09 |
-| C26 | PM06 | 1 | C26-F06->C07-F09 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 1 | C02-F15->C07-F09 |
+| C26 | 1 | C26-F06->C07-F09 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C05 | PM01 | 7 | C07-F02->C05-F04, C07-F03->C05-F06, C07-F04->C05-F05, C07-F05->C05-F05, C07-F06->C05-F05, C07-F07->C05-F05… |
-| C06 | PM00 | 1 | C07-F09->C06-F01 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C05 | 7 | C07-F02->C05-F04, C07-F03->C05-F06, C07-F04->C05-F05, C07-F05->C05-F05, C07-F06->C05-F05, C07-F07->C05-F05… |
+| C06 | 1 | C07-F09->C06-F01 |
 
 
 ## C07-F01 — `BuildBootstrapPlan(nodeID, options)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-003` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 节点、Xray 版本、Agent 版本 |
@@ -4116,15 +3546,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `计划可在 UI 预览`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C07-F02 — `ProbeBootstrapEnvironment(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -4137,15 +3564,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `只阻止明确不支持 OS/arch`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C07-F03 — `UploadNodeBinaries(plan)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | xnode/xnode-agent/xray |
@@ -4158,15 +3582,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `P0 默认 Controller 上传 xnode，Xray 可官方下载`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C07-F04 — `InstallNodeLayout(plan)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | plan |
@@ -4179,15 +3600,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `BOOTSTRAP_LAYOUT`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C07-F05 — `InstallNodeSystemd(plan)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | unit/timer 模板 |
@@ -4200,15 +3618,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `systemctl daemon-reload`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C07-F06 — `InitializeNodeState(plan)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node metadata |
@@ -4221,15 +3636,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `写 node_id 与 state.db`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C07-F07 — `InstallInitialSlots(plan)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 版本和空配置 |
@@ -4242,15 +3654,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `BOOTSTRAP_SLOTS`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C07-F08 — `VerifyBootstrap(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -4263,15 +3672,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `成功后 Node 标记 managed`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C07-F09 — `RunOneClickBootstrap(nodeID, options)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `orchestrator` |
 | Logical input | 完整输入 |
@@ -4284,13 +3690,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `任一步失败保留日志，允许重试`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C08 — Templates & Copy/Reuse
 
-- PM owner: `PM07`
-- Owned paths: `internal/controller/templates`
 - Contract version: `v1`
 - Responsibility: 支持复制整节点或局部配置，减少重复配置。
 - Owned state: Template、TemplateVersion。
@@ -4300,27 +3703,25 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 7 | C02-F16->C08-F05, C02-F59->C08-F01, C02-F60->C08-F02, C02-F61->C08-F03, C02-F62->C08-F04, C02-F63->C08-F10… |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 7 | C02-F16->C08-F05, C02-F59->C08-F01, C02-F60->C08-F02, C02-F61->C08-F03, C02-F62->C08-F04, C02-F63->C08-F10… |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 5 | C08-F01->C01-F40, C08-F10->C01-F43, C08-F11->C01-F41, C08-F02->C01-F42, C08-F03->C01-F44 |
-| C09 | PM02 | 1 | C08-F08->C09-F04 |
-| C10 | PM02 | 7 | C08-F01->C10-F01, C08-F04->C10-F02, C08-F05->C10-F01, C08-F05->C10-F03, C08-F06->C10-F02, C08-F07->C10-F02… |
-| C12 | PM02 | 1 | C08-F06->C12-F01 |
-| C13 | PM02 | 1 | C08-F07->C13-F01 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 5 | C08-F01->C01-F40, C08-F10->C01-F43, C08-F11->C01-F41, C08-F02->C01-F42, C08-F03->C01-F44 |
+| C09 | 1 | C08-F08->C09-F04 |
+| C10 | 7 | C08-F01->C10-F01, C08-F04->C10-F02, C08-F05->C10-F01, C08-F05->C10-F03, C08-F06->C10-F02, C08-F07->C10-F02… |
+| C12 | 1 | C08-F06->C12-F01 |
+| C13 | 1 | C08-F07->C13-F01 |
 
 
 ## C08-F01 — `CreateTemplate(type, source)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 类型与配置片段 |
@@ -4333,15 +3734,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `模板内容带 schema_version`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F02 — `UpdateTemplate(id, content)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 模板内容 |
@@ -4354,15 +3752,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不自动修改现有 Draft`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F03 — `DeleteTemplate(id)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | template_id |
@@ -4375,15 +3770,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `已实例化内容不受影响`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F04 — `InstantiateTemplate(templateID, nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 模板、目标节点 |
@@ -4396,15 +3788,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `ClientRef 保持全局引用`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F05 — `CloneFullNodeDraft(sourceNodeID, targetNodeID, overrides)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 源/目标/节点字段替换 |
@@ -4417,15 +3806,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `自动清理源 node_id、IP、证书状态、revision`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F06 — `CopyInbound(sourceNodeID, inboundID, targetNodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 源入站 |
@@ -4438,15 +3824,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `端口/tag 冲突提示用户修改`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F07 — `CopyOutbound(sourceNodeID, outboundID, targetNodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 源出站 |
@@ -4459,15 +3842,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `管理型 Relay 引用不得盲复制`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F08 — `CopyClientSet(clientIDs, targetNodeID, policyDefaults)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 客户端集合 |
@@ -4480,15 +3860,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不生成新 UUID/Auth`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F09 — `PreviewCopyDiff(source, target)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 源与目标 Draft |
@@ -4501,15 +3878,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `UI 确认后执行`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F10 — `ListTemplates(filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | TemplateFilter |
@@ -4522,15 +3896,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `TEMPLATE_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C08-F11 — `GetTemplate(templateID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | template_id |
@@ -4543,13 +3914,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `TEMPLATE_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C09 — Global Client & Node Binding
 
-- PM owner: `PM02`
-- Owned paths: `internal/controller/clients`
 - Contract version: `v1`
 - Responsibility: 统一客户端身份，并维护每节点独立配额/到期/绑定。
 - Owned state: GlobalClient、NodeClientBinding。
@@ -4559,28 +3927,26 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 7 | C02-F25->C09-F12, C02-F26->C09-F01, C02-F27->C09-F11, C02-F28->C09-F02, C02-F29->C09-F03, C02-F30->C09-F04… |
-| C08 | PM07 | 1 | C08-F08->C09-F04 |
-| C20 | PM05 | 1 | C20-F03->C09-F01 |
-| C23 | PM04 | 1 | C23-F03->C09-F05 |
-| C24 | PM07 | 1 | C24-F01->C09-F07 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 7 | C02-F25->C09-F12, C02-F26->C09-F01, C02-F27->C09-F11, C02-F28->C09-F02, C02-F29->C09-F03, C02-F30->C09-F04… |
+| C08 | 1 | C08-F08->C09-F04 |
+| C20 | 1 | C20-F03->C09-F01 |
+| C23 | 1 | C23-F03->C09-F05 |
+| C24 | 1 | C24-F01->C09-F07 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 12 | C09-F01->C01-F11, C09-F02->C01-F12, C09-F02->C01-F13, C09-F03->C01-F14, C09-F04->C01-F16, C09-F05->C01-F17… |
-| C10 | PM02 | 3 | C09-F04->C10-F02, C09-F05->C10-F02, C09-F06->C10-F02 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 12 | C09-F01->C01-F11, C09-F02->C01-F12, C09-F02->C01-F13, C09-F03->C01-F14, C09-F04->C01-F16, C09-F05->C01-F17… |
+| C10 | 3 | C09-F04->C10-F02, C09-F05->C10-F02, C09-F06->C10-F02 |
 
 
 ## C09-F01 — `CreateClient(input)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | name/协议身份字段 |
@@ -4593,15 +3959,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `身份唯一性检查`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F02 — `UpdateClient(clientID, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 身份/名称/默认设置 |
@@ -4614,15 +3977,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `影响节点需在 UI 标记待 Push`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F03 — `DeleteClient(clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | client_id |
@@ -4635,15 +3995,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `显示受影响节点`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F04 — `AssignClientToNode(clientID, nodeID, inboundIDs, policy)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 客户端、节点、入站、配额 |
@@ -4656,15 +4013,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `同节点唯一`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F05 — `UpdateNodeClientPolicy(nodeID, clientID, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | quota/expiry/reset/enabled |
@@ -4677,15 +4031,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不影响其他节点`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F06 — `UnassignClientFromNode(nodeID, clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 绑定键 |
@@ -4698,15 +4049,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Push 后远端移除`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F07 — `ListClientNodes(clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | client_id |
@@ -4719,15 +4067,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `另给 sum_total 仅展示`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F08 — `ListNodeClients(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -4740,15 +4085,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `合并中心配置和最新节点状态`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F09 — `ResetClientTraffic(nodeID, clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点与客户端 |
@@ -4761,15 +4103,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不影响其他节点`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F10 — `SetClientEnabled(nodeID, clientID, enabled)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点绑定状态 |
@@ -4782,15 +4121,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `VLESS 可热应用，HY2 可重载`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F11 — `GetClient(clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | client_id |
@@ -4803,15 +4139,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CLIENT_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C09-F12 — `ListClients(filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | ClientFilter |
@@ -4824,13 +4157,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CLIENT_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C10 — Node Draft & Revision
 
-- PM owner: `PM02`
-- Owned paths: `internal/controller/drafts`
 - Contract version: `v1`
 - Responsibility: 管理每节点可编辑 Draft、不可变 Revision 和 Push 前 Diff。
 - Owned state: NodeDraft、NodeRevision、RawPatch。
@@ -4840,33 +4170,31 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 6 | C02-F17->C10-F01, C02-F18->C10-F02, C02-F19->C10-F05, C02-F20->C10-F06, C02-F21->C10-F07, C02-F23->C10-F11 |
-| C03 | PM01 | 1 | C03-F10->C10-F02 |
-| C08 | PM07 | 7 | C08-F01->C10-F01, C08-F04->C10-F02, C08-F05->C10-F01, C08-F05->C10-F03, C08-F06->C10-F02, C08-F07->C10-F02… |
-| C09 | PM02 | 3 | C09-F04->C10-F02, C09-F05->C10-F02, C09-F06->C10-F02 |
-| C19 | PM03 | 4 | C19-F01->C10-F05, C19-F01->C10-F06, C19-F01->C10-F08, C19-F05->C10-F02 |
-| C20 | PM05 | 4 | C20-F04->C10-F02, C20-F05->C10-F02, C20-F07->C10-F02, C20-F08->C10-F02 |
-| C21 | PM05 | 1 | C21-F10->C10-F02 |
-| C23 | PM04 | 4 | C23-F01->C10-F02, C23-F02->C10-F02, C23-F03->C10-F02, C23-F09->C10-F01 |
-| C27 | PM06 | 2 | C27-F05->C10-F01, C27-F06->C10-F03 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 6 | C02-F17->C10-F01, C02-F18->C10-F02, C02-F19->C10-F05, C02-F20->C10-F06, C02-F21->C10-F07, C02-F23->C10-F11 |
+| C03 | 1 | C03-F10->C10-F02 |
+| C08 | 7 | C08-F01->C10-F01, C08-F04->C10-F02, C08-F05->C10-F01, C08-F05->C10-F03, C08-F06->C10-F02, C08-F07->C10-F02… |
+| C09 | 3 | C09-F04->C10-F02, C09-F05->C10-F02, C09-F06->C10-F02 |
+| C19 | 4 | C19-F01->C10-F05, C19-F01->C10-F06, C19-F01->C10-F08, C19-F05->C10-F02 |
+| C20 | 4 | C20-F04->C10-F02, C20-F05->C10-F02, C20-F07->C10-F02, C20-F08->C10-F02 |
+| C21 | 1 | C21-F10->C10-F02 |
+| C23 | 4 | C23-F01->C10-F02, C23-F02->C10-F02, C23-F03->C10-F02, C23-F09->C10-F01 |
+| C27 | 2 | C27-F05->C10-F01, C27-F06->C10-F03 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 9 | C10-F01->C01-F21, C10-F02->C01-F21, C10-F02->C01-F22, C10-F03->C01-F22, C10-F07->C01-F24, C10-F08->C01-F23… |
-| C11 | PM02 | 2 | C10-F05->C11-F04, C10-F06->C11-F04 |
-| C17 | PM02 | 2 | C10-F06->C17-F01, C10-F06->C17-F10 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 9 | C10-F01->C01-F21, C10-F02->C01-F21, C10-F02->C01-F22, C10-F03->C01-F22, C10-F07->C01-F24, C10-F08->C01-F23… |
+| C11 | 2 | C10-F05->C11-F04, C10-F06->C11-F04 |
+| C17 | 2 | C10-F06->C17-F01, C10-F06->C17-F10 |
 
 
 ## C10-F01 — `GetOrCreateDraft(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -4879,15 +4207,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `新节点生成默认 Draft`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F02 — `PatchDraft(nodeID, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 结构化 patch |
@@ -4900,15 +4225,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `递增 draft_version`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F03 — `ReplaceDraft(nodeID, document)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 完整 Draft |
@@ -4921,15 +4243,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `先做 schema 基础验证`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F04 — `CloneDraft(sourceID, targetID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 源/目标节点 |
@@ -4942,15 +4261,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不复制应用状态`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F05 — `ValidateDraft(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | Draft |
@@ -4963,15 +4279,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `错误定位到 JSON path/UI field`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F06 — `CompilePreview(nodeID, targetSlot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | Draft + Slot version |
@@ -4984,15 +4297,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不连接节点`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F07 — `DiffAgainstApplied(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | Draft/last revision |
@@ -5005,15 +4315,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `供 Push 确认`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F08 — `CreateRevision(nodeID, compiled)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 4 |
 | Kind | `service` |
 | Logical input | 编译结果 |
@@ -5026,15 +4333,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `生成 revision_id`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F09 — `ResetDraftToRevision(nodeID, revisionID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 目标 revision |
@@ -5047,15 +4351,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不直接 Push`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F10 — `SetRawConfigPatch(nodeID, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | JSON Merge/Patch |
@@ -5068,15 +4369,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `应用顺序在编译后；UI 明确显示`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C10-F11 — `ListRevisions(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -5089,13 +4387,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `REVISION_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C11 — Xray Neutral Model / IR
 
-- PM owner: `PM02`
-- Owned paths: `internal/xraymodel/ir`
 - Contract version: `v1`
 - Responsibility: 把 UI 业务对象规范化为可编译的 Xray IR，隔离 UI 与最终 JSON。
 - Owned state: IR 类型、引用图、schema version。
@@ -5105,24 +4400,22 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C10 | PM02 | 2 | C10-F05->C11-F04, C10-F06->C11-F04 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C10 | 2 | C10-F05->C11-F04, C10-F06->C11-F04 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C12 | PM02 | 2 | C11-F04->C12-F09, C11-F04->C12-F10 |
-| C13 | PM02 | 7 | C11-F04->C13-F05, C11-F04->C13-F06, C11-F04->C13-F07, C11-F04->C13-F08, C11-F04->C13-F09, C11-F04->C13-F10… |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C12 | 2 | C11-F04->C12-F09, C11-F04->C12-F10 |
+| C13 | 7 | C11-F04->C13-F05, C11-F04->C13-F06, C11-F04->C13-F07, C11-F04->C13-F08, C11-F04->C13-F09, C11-F04->C13-F10… |
 
 
 ## C11-F01 — `NormalizeDraft(draft)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-002` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | NodeDraft |
@@ -5135,15 +4428,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `输出 warnings`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C11-F02 — `ResolveReferences(draft, clients, profiles)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-002` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | Draft 与引用对象 |
@@ -5156,15 +4446,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `缺失引用返回 VALIDATION_REF_MISSING`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C11-F03 — `ValidateGraph(ir)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-002` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | ResolvedIR |
@@ -5177,15 +4464,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `错误带 object_id/path`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C11-F04 — `BuildNodeIR(input)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | resolved objects |
@@ -5198,15 +4482,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不写最终 Xray 字段别名`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C11-F05 — `ComputeIRFingerprint(ir)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-002` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | NodeIR |
@@ -5219,15 +4500,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `相同语义应稳定`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C11-F06 — `UpgradeIRSchema(old)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-002` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 旧 schema |
@@ -5240,15 +4518,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `每次升级有 golden test`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C11-F07 — `MergeRawPatch(rendered, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-002` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 最终 JSON 与用户 patch |
@@ -5261,13 +4536,10 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `patch 冲突返回 path`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C12 — Inbound Configuration
 
-- PM owner: `PM02`
-- Owned paths: `internal/xraymodel/inbound`
 - Contract version: `v1`
 - Responsibility: 维护现代入站及其协议、传输、安全、客户端和默认出站绑定。
 - Owned state: InboundConfig。
@@ -5277,12 +4549,12 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C08 | PM07 | 1 | C08-F06->C12-F01 |
-| C11 | PM02 | 2 | C11-F04->C12-F09, C11-F04->C12-F10 |
-| C20 | PM05 | 2 | C20-F04->C12-F01, C20-F06->C12-F06 |
-| C21 | PM05 | 1 | C21-F11->C12-F01 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C08 | 1 | C08-F06->C12-F01 |
+| C11 | 2 | C11-F04->C12-F09, C11-F04->C12-F10 |
+| C20 | 2 | C20-F04->C12-F01, C20-F06->C12-F06 |
+| C21 | 1 | C21-F11->C12-F01 |
 
 ## Outgoing module connections
 
@@ -5293,8 +4565,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | common/protocol/transport/security |
@@ -5307,15 +4577,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `自动生成稳定 tag`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C12-F02 — `UpdateInbound(nodeID, inboundID, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | patch |
@@ -5328,15 +4595,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `保留 object_id，允许 tag 修改`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C12-F03 — `DeleteInbound(nodeID, inboundID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | ID |
@@ -5349,15 +4613,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `管理型 landing inbound 需从 Relay 删除`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C12-F04 — `DuplicateInbound(nodeID, inboundID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | ID |
@@ -5370,15 +4631,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `客户端身份引用保持`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C12-F05 — `BindInboundClients(inboundID, clientIDs)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 入站与全局客户端 |
@@ -5391,15 +4649,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `客户端必须已绑定节点或自动创建默认 Binding`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C12-F06 — `SetInboundOutbound(inboundID, outboundID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 入站、默认出站 |
@@ -5412,15 +4667,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `编译器生成最小路由规则`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C12-F07 — `SetInboundQuota(inboundID, policy)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | quota/reset/enabled |
@@ -5433,15 +4685,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Push 后 Agent 执行`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C12-F08 — `ValidateInboundCombination(inbound)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-004` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 入站对象 |
@@ -5454,15 +4703,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `不允许静默替换用户选择`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C12-F09 — `BuildVLESSInboundIR(inbound, clients)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | VLESS 入站 |
@@ -5475,15 +4721,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `VLESS Encryption 与 flow 单独处理`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C12-F10 — `BuildHysteria2InboundIR(inbound, clients)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | HY2 入站 |
@@ -5496,13 +4739,10 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `安全必须满足 HY2 组合`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C13 — Outbound Configuration
 
-- PM owner: `PM02`
-- Owned paths: `internal/xraymodel/outbound`
 - Contract version: `v1`
 - Responsibility: 维护直接出口、代理出口、中转出口和阻断出口。
 - Owned state: OutboundConfig。
@@ -5512,11 +4752,11 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C08 | PM07 | 1 | C08-F07->C13-F01 |
-| C11 | PM02 | 7 | C11-F04->C13-F05, C11-F04->C13-F06, C11-F04->C13-F07, C11-F04->C13-F08, C11-F04->C13-F09, C11-F04->C13-F10… |
-| C20 | PM05 | 1 | C20-F05->C13-F01 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C08 | 1 | C08-F07->C13-F01 |
+| C11 | 7 | C11-F04->C13-F05, C11-F04->C13-F06, C11-F04->C13-F07, C11-F04->C13-F08, C11-F04->C13-F09, C11-F04->C13-F10… |
+| C20 | 1 | C20-F05->C13-F01 |
 
 ## Outgoing module connections
 
@@ -5527,8 +4767,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-005` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | protocol/common/stream |
@@ -5541,15 +4779,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `默认 Freedom 存在且不可重复 tag`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F02 — `UpdateOutbound(nodeID, outboundID, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-005` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | patch |
@@ -5562,15 +4797,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `更新引用检查`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F03 — `DeleteOutbound(nodeID, outboundID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-005` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | ID |
@@ -5583,15 +4815,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `被引用返回 OUTBOUND_IN_USE`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F04 — `DuplicateOutbound(nodeID, outboundID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-005` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | ID |
@@ -5604,15 +4833,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `管理型 Relay 出站转为普通副本或禁止`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F05 — `BuildFreedomOutboundIR(outbound)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | FreedomConfig |
@@ -5625,15 +4851,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `常用字段表单化，高级字段可 Raw`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F06 — `BuildVLESSOutboundIR(outbound)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | VLESS server/identity |
@@ -5646,15 +4869,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `要求加密组合满足 Relay 规则`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F07 — `BuildHysteria2OutboundIR(outbound)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | HY2 address/port |
@@ -5667,15 +4887,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `UDP 参数在 quicParams`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F08 — `BuildWireGuardOutboundIR(outbound)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | WG/WARP 配置 |
@@ -5688,15 +4905,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `支持 interface 与 reserved bytes`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F09 — `BuildSocksOutboundIR(outbound)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | SOCKS server/auth |
@@ -5709,15 +4923,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `UDP 支持由目标配置决定`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F10 — `BuildHTTPOutboundIR(outbound)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | HTTP server/auth |
@@ -5730,15 +4941,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `明确仅 TCP`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F11 — `BuildBlackholeOutboundIR(outbound)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | response type |
@@ -5751,15 +4959,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `用于手工绑定`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C13-F12 — `ValidateOutboundCombination(outbound)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-005` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 出站对象 |
@@ -5772,13 +4977,10 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `错误路径返回 UI`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C14 — Transport Configuration
 
-- PM owner: `PM02`
-- Owned paths: `internal/xraymodel/transport`
 - Contract version: `v1`
 - Responsibility: 独立建模现代 Transport，并提供协议兼容矩阵。
 - Owned state: Raw/XHTTP/WS/gRPC/Hysteria transport settings。
@@ -5788,9 +4990,9 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C17 | PM02 | 10 | C17-F02->C14-F04, C17-F02->C14-F05, C17-F02->C14-F06, C17-F02->C14-F07, C17-F02->C14-F08, C17-F03->C14-F04… |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C17 | 10 | C17-F02->C14-F04, C17-F02->C14-F05, C17-F02->C14-F06, C17-F02->C14-F07, C17-F02->C14-F08, C17-F03->C14-F04… |
 
 ## Outgoing module connections
 
@@ -5801,8 +5003,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-006` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | raw/xhttp/ws/grpc/hysteria |
@@ -5815,15 +5015,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `默认值参考目标 Xray/3x-ui`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C14-F02 — `UpdateTransport(config, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-006` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | Transport patch |
@@ -5836,15 +5033,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `类型切换时保留独立草稿缓存可由 UI 实现`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C14-F03 — `ValidateTransport(kind, config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-006` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 类型与配置 |
@@ -5857,15 +5051,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `如 XMUX maxConcurrency/maxConnections 互斥`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C14-F04 — `RenderRawSettings(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | RawConfig |
@@ -5878,15 +5069,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `不混入 sockopt`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C14-F05 — `RenderXHTTPSettings(config, side)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 4 |
 | Kind | `pure_or_adapter` |
 | Logical input | XHTTP + inbound/outbound |
@@ -5899,15 +5087,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `区分 inbound/outbound-only 字段`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C14-F06 — `RenderWebSocketSettings(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | WS config |
@@ -5920,15 +5105,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `headers 往返不丢失`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C14-F07 — `RenderGRPCSettings(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | gRPC config |
@@ -5941,15 +5123,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `保留版本支持的高级字段`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C14-F08 — `RenderHysteriaSettings(config, side)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | Hysteria config |
@@ -5962,15 +5141,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `Inbound users 可覆盖共享 auth`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C14-F09 — `TransportCapabilities(kind, xrayVersion)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-006` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 类型/版本 |
@@ -5983,13 +5159,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `版本变化集中处理`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C15 — Security Configuration
 
-- PM owner: `PM02`
-- Owned paths: `internal/xraymodel/security`
 - Contract version: `v1`
 - Responsibility: 独立维护 None、TLS、REALITY；管理证书引用；VLESS Encryption 仍归协议层。
 - Owned state: SecurityConfig、TLSConfig、RealityConfig。
@@ -5999,9 +5172,9 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C17 | PM02 | 6 | C17-F02->C15-F03, C17-F02->C15-F04, C17-F02->C15-F08, C17-F03->C15-F03, C17-F03->C15-F04, C17-F03->C15-F08 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C17 | 6 | C17-F02->C15-F03, C17-F02->C15-F04, C17-F02->C15-F08, C17-F03->C15-F03, C17-F03->C15-F04, C17-F03->C15-F08 |
 
 ## Outgoing module connections
 
@@ -6012,8 +5185,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-007` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | none/tls/reality |
@@ -6026,15 +5197,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `None 不产生 settings`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C15-F02 — `ValidateSecurity(config, protocol, transport, side)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-007` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 安全与组合 |
@@ -6047,15 +5215,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `不自动降级为 none`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C15-F03 — `RenderTLSSettings(config, side)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | TLS config |
@@ -6068,15 +5233,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `证书路径与客户端 allowInsecure 分开`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C15-F04 — `RenderRealitySettings(config, side)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | Reality config |
@@ -6089,15 +5251,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `服务端/客户端字段各自过滤`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C15-F05 — `GenerateRealityKeyPair(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-007` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 目标节点或本地工具 |
@@ -6110,15 +5269,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `结果写 Draft，不写普通日志私钥`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C15-F06 — `GenerateRealityShortID()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-007` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -6131,15 +5287,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `UI 可重新生成`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C15-F07 — `BindCertificate(securityID, certProfileID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-007` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | TLS 与证书 |
@@ -6152,15 +5305,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `REALITY 不需要证书`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C15-F08 — `RenderVLESSEncryption(protocolConfig, side)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-008` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | VLESS decryption/encryption/flow |
@@ -6173,13 +5323,10 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `不得写到 stream security`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C16 — Advanced Stream: Sockopt / Happy Eyeballs / FinalMask / Mux
 
-- PM owner: `PM02`
-- Owned paths: `internal/xraymodel/advanced`
 - Contract version: `v1`
 - Responsibility: 集中维护所有可复用的低层传输和混淆能力。
 - Owned state: SockoptConfig、HappyEyeballsConfig、FinalMaskConfig、MuxConfig。
@@ -6189,9 +5336,9 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C17 | PM02 | 8 | C17-F02->C16-F03, C17-F02->C16-F06, C17-F02->C16-F08, C17-F02->C16-F09, C17-F03->C16-F03, C17-F03->C16-F06… |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C17 | 8 | C17-F02->C16-F03, C17-F02->C16-F06, C17-F02->C16-F08, C17-F02->C16-F09, C17-F03->C16-F03, C17-F03->C16-F06… |
 
 ## Outgoing module connections
 
@@ -6202,8 +5349,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-009` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | Sockopt |
@@ -6216,15 +5361,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `不把文档示例值强制写入所有配置`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C16-F02 — `ValidateSockopt(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-009` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | Sockopt |
@@ -6237,15 +5379,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `Happy Eyeballs + AsIs 返回错误/提示`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C16-F03 — `RenderSockopt(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | Sockopt |
@@ -6258,15 +5397,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `保留 customSockopt`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C16-F04 — `NormalizeHappyEyeballs(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-009` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | HE config |
@@ -6279,15 +5415,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `明确 prioritizeIPv6`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C16-F05 — `ValidateFinalMask(config, transport)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-009` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | FinalMask |
@@ -6300,15 +5433,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `非 QUIC transport 也可按 Xray 能力允许部分 mask`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C16-F06 — `RenderFinalMask(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 4 |
 | Kind | `pure_or_adapter` |
 | Logical input | FinalMask |
@@ -6321,15 +5451,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `空数组省略`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C16-F07 — `ValidateXMUX(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-009` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | XMUX |
@@ -6342,15 +5469,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `范围字符串原样保留`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C16-F08 — `RenderXMUX(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | XMUX |
@@ -6363,15 +5487,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `UI-only enableXmux 移除`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C16-F09 — `RenderMux(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-009` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | Mux/XUDP config |
@@ -6384,15 +5505,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `XUDP 策略按版本能力`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C16-F10 — `CapabilityForAdvancedField(field, version)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-010` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 字段与 Xray 版本 |
@@ -6405,13 +5523,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Debug 页可查看能力矩阵`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C17 — Xray Compiler
 
-- PM owner: `PM02`
-- Owned paths: `internal/xraymodel/compiler`
 - Contract version: `v1`
 - Responsibility: 把 NodeIR 编译为特定 Xray 版本可运行 JSON，并生成节点部署 bundle。
 - Owned state: 无持久化；编译产物。
@@ -6421,26 +5536,24 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C10 | PM02 | 2 | C10-F06->C17-F01, C10-F06->C17-F10 |
-| C19 | PM03 | 1 | C19-F01->C17-F09 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C10 | 2 | C10-F06->C17-F01, C10-F06->C17-F10 |
+| C19 | 1 | C19-F01->C17-F09 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C14 | PM02 | 10 | C17-F02->C14-F04, C17-F02->C14-F05, C17-F02->C14-F06, C17-F02->C14-F07, C17-F02->C14-F08, C17-F03->C14-F04… |
-| C15 | PM02 | 6 | C17-F02->C15-F03, C17-F02->C15-F04, C17-F02->C15-F08, C17-F03->C15-F03, C17-F03->C15-F04, C17-F03->C15-F08 |
-| C16 | PM02 | 8 | C17-F02->C16-F03, C17-F02->C16-F06, C17-F02->C16-F08, C17-F02->C16-F09, C17-F03->C16-F03, C17-F03->C16-F06… |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C14 | 10 | C17-F02->C14-F04, C17-F02->C14-F05, C17-F02->C14-F06, C17-F02->C14-F07, C17-F02->C14-F08, C17-F03->C14-F04… |
+| C15 | 6 | C17-F02->C15-F03, C17-F02->C15-F04, C17-F02->C15-F08, C17-F03->C15-F03, C17-F03->C15-F04, C17-F03->C15-F08 |
+| C16 | 8 | C17-F02->C16-F03, C17-F02->C16-F06, C17-F02->C16-F08, C17-F02->C16-F09, C17-F03->C16-F03, C17-F03->C16-F06… |
 
 
 ## C17-F01 — `CompileNode(ir, targetVersion)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | NodeIR/Xray version |
@@ -6453,15 +5566,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `输出 warnings、field provenance`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C17-F02 — `CompileInbounds(ir)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 4 |
 | Kind | `service` |
 | Logical input | InboundIR 列表 |
@@ -6474,15 +5584,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `错误包含 inbound_id`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C17-F03 — `CompileOutbounds(ir)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 4 |
 | Kind | `service` |
 | Logical input | OutboundIR 列表 |
@@ -6495,15 +5602,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `保证唯一 tag`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C17-F04 — `CompileMinimalRouting(ir)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-011` |
 | Function points | 4 |
 | Kind | `service` |
 | Logical input | 入站默认出站映射 |
@@ -6516,15 +5620,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不提供用户通用路由`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C17-F05 — `CompilePolicyStats(ir)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-011` |
 | Function points | 4 |
 | Kind | `service` |
 | Logical input | 流量/用户 level |
@@ -6537,15 +5638,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Agent 所需统计必须完整`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C17-F06 — `CompileLocalAPI(ir)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-011` |
 | Function points | 4 |
 | Kind | `service` |
 | Logical input | API 监听参数 |
@@ -6558,15 +5656,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `端口由 Node 配置固定`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C17-F07 — `ApplyRawPatch(config, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-012` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 编译 JSON/patch |
@@ -6579,15 +5674,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `patch 后重新结构验证`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C17-F08 — `RenderCanonicalJSON(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-012` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | JSON tree |
@@ -6600,15 +5692,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `便于 Diff`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C17-F09 — `BuildDeploymentBundle(revision, compiled)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `pure_or_adapter` |
 | Logical input | Revision/JSON/策略 |
@@ -6621,15 +5710,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `Bundle 不承载 SSH 凭据；core_type/core_version 必须明确`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C17-F10 — `BuildCompileTrace(ir, config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM02` |
-| Implementation owner | `Worker` / `WP-PM02-012` |
 | Function points | 4 |
 | Kind | `pure_or_adapter` |
 | Logical input | IR/JSON |
@@ -6642,13 +5728,10 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `用于 Debug 和错误定位`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C18 — Core Version & Slot Planning
 
-- PM owner: `PM03`
-- Owned paths: `internal/controller/coreversions`
 - Contract version: `v1`
 - Responsibility: 在 Controller 管理 Xray 版本选择、Slot 目标和更新计划。
 - Owned state: CoreVersion、SlotPlan。
@@ -6658,24 +5741,22 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 4 | C02-F33->C18-F07, C02-F34->C18-F04, C02-F35->C18-F05, C02-F36->C18-F06 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 4 | C02-F33->C18-F07, C02-F34->C18-F04, C02-F35->C18-F05, C02-F36->C18-F06 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C05 | PM01 | 4 | C18-F04->C05-F05, C18-F06->C05-F05, C18-F07->C05-F04, C18-F08->C05-F04 |
-| C19 | PM03 | 1 | C18-F05->C19-F04 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C05 | 4 | C18-F04->C05-F05, C18-F06->C05-F05, C18-F07->C05-F04, C18-F08->C05-F04 |
+| C19 | 1 | C18-F05->C19-F04 |
 
 
 ## C18-F01 — `ListConfiguredXrayVersions()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -6688,15 +5769,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `允许手工输入版本`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C18-F02 — `FetchOfficialVersionList()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 官方 release 地址 |
@@ -6709,15 +5787,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败不影响已有版本`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C18-F03 — `CreateSlotPlan(nodeID, slot, version)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/槽/版本 |
@@ -6730,15 +5805,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `只允许 xray`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C18-F04 — `InstallVersion(nodeID, slot, version)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 目标槽 |
@@ -6751,15 +5823,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `从官方源下载，不做额外签名/checksum`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C18-F05 — `StageRevisionToSlot(nodeID, slot, revisionID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 槽与配置 |
@@ -6772,15 +5841,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Active 覆盖需 UI 明确`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C18-F06 — `SwitchActiveSlot(nodeID, targetSlot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | A/B |
@@ -6793,15 +5859,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败恢复原 Active`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C18-F07 — `GetSlotState(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id |
@@ -6814,15 +5877,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `可即时探测`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C18-F08 — `DeleteUnusedVersion(nodeID, version)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 版本 |
@@ -6835,13 +5895,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `使用中返回 conflict`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C19 — Deployment / Push
 
-- PM owner: `PM03`
-- Owned paths: `internal/controller/deployment`
 - Contract version: `v1`
 - Responsibility: 把中心 Revision 可靠地上传并应用到单节点。
 - Owned state: Deployment、Task、Revision apply result。
@@ -6851,28 +5908,26 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 2 | C02-F22->C19-F04, C02-F24->C19-F08 |
-| C18 | PM03 | 1 | C18-F05->C19-F04 |
-| C20 | PM05 | 1 | C20-F13->C19-F04 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 2 | C02-F22->C19-F04, C02-F24->C19-F08 |
+| C18 | 1 | C18-F05->C19-F04 |
+| C20 | 1 | C20-F13->C19-F04 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 2 | C19-F06->C01-F26, C19-F08->C01-F24 |
-| C05 | PM01 | 2 | C19-F02->C05-F06, C19-F03->C05-F05 |
-| C10 | PM02 | 4 | C19-F01->C10-F05, C19-F01->C10-F06, C19-F01->C10-F08, C19-F05->C10-F02 |
-| C17 | PM02 | 1 | C19-F01->C17-F09 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 2 | C19-F06->C01-F26, C19-F08->C01-F24 |
+| C05 | 2 | C19-F02->C05-F06, C19-F03->C05-F05 |
+| C10 | 4 | C19-F01->C10-F05, C19-F01->C10-F06, C19-F01->C10-F08, C19-F05->C10-F02 |
+| C17 | 1 | C19-F01->C17-F09 |
 
 
 ## C19-F01 — `PrepareDeployment(nodeID, draftID, slot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/Draft/目标槽 |
@@ -6885,15 +5940,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败不连接节点`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C19-F02 — `UploadDeployment(plan)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | Bundle |
@@ -6906,15 +5958,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `显示 bytes/progress`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C19-F03 — `ApplyDeployment(plan)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | remote bundle path |
@@ -6927,15 +5976,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Agent 返回逐阶段结果`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C19-F04 — `PushNodeConfig(nodeID, options)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `orchestrator` |
 | Logical input | node/slot/switch_after |
@@ -6948,15 +5994,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `单节点操作`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C19-F05 — `PushComponent(nodeID, componentPatch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 单节点局部配置修改 |
@@ -6969,15 +6012,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `避免远端碎片状态`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C19-F06 — `FinalizeDeployment(result)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | NodeApplyResult |
@@ -6990,15 +6030,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `远端成功但中心写库失败时下次探测可恢复显示`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C19-F07 — `GetDeploymentDiff(nodeID, revisionID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-002` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 历史/当前 |
@@ -7011,15 +6048,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `UI 可下载`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C19-F08 — `RollbackToRevision(nodeID, revisionID, slot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 历史 revision |
@@ -7032,13 +6066,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `流量状态不随 Revision 回滚`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C20 — Encrypted Relay / Landing
 
-- PM owner: `PM05`
-- Owned paths: `internal/controller/relay`
 - Contract version: `v1`
 - Responsibility: 快速创建入口机到落地机的加密中转链，并自动生成两端配置。
 - Owned state: RelayLink、managed inbound/outbound/service client。
@@ -7048,28 +6079,26 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 5 | C02-F41->C20-F11, C02-F42->C20-F01, C02-F43->C20-F07, C02-F44->C20-F08, C02-F45->C20-F13 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 5 | C02-F41->C20-F11, C02-F42->C20-F01, C02-F43->C20-F07, C02-F44->C20-F08, C02-F45->C20-F13 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 5 | C20-F01->C01-F45, C20-F07->C01-F47, C20-F08->C01-F49, C20-F11->C01-F48, C20-F12->C01-F46 |
-| C09 | PM02 | 1 | C20-F03->C09-F01 |
-| C10 | PM02 | 4 | C20-F04->C10-F02, C20-F05->C10-F02, C20-F07->C10-F02, C20-F08->C10-F02 |
-| C12 | PM02 | 2 | C20-F04->C12-F01, C20-F06->C12-F06 |
-| C13 | PM02 | 1 | C20-F05->C13-F01 |
-| C19 | PM03 | 1 | C20-F13->C19-F04 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 5 | C20-F01->C01-F45, C20-F07->C01-F47, C20-F08->C01-F49, C20-F11->C01-F48, C20-F12->C01-F46 |
+| C09 | 1 | C20-F03->C09-F01 |
+| C10 | 4 | C20-F04->C10-F02, C20-F05->C10-F02, C20-F07->C10-F02, C20-F08->C10-F02 |
+| C12 | 2 | C20-F04->C12-F01, C20-F06->C12-F06 |
+| C13 | 1 | C20-F05->C13-F01 |
+| C19 | 1 | C20-F13->C19-F04 |
 
 
 ## C20-F01 — `CreateRelayLink(input)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | source/landing/source inbounds/mode |
@@ -7082,15 +6111,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `仅一层中转`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F02 — `BuildRelayPreset(mode)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `Worker` / `WP-PM05-001` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 三种 mode |
@@ -7103,15 +6129,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `默认 VLESS RAW REALITY`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F03 — `GenerateRelayServiceIdentity(mode)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 模式 |
@@ -7124,15 +6147,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不与用户客户端混用`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F04 — `ConfigureLandingInbound(link)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 落地节点/端口 |
@@ -7145,15 +6165,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `默认只允许 service client`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F05 — `ConfigureSourceOutbound(link)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 落地地址/协议 |
@@ -7166,15 +6183,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `绑定 stream/security`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F06 — `BindSourceInbounds(link, ids)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 源入站列表 |
@@ -7187,15 +6201,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `生成最小路由`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F07 — `UpdateRelayLink(id, patch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 地址/端口/mode |
@@ -7208,15 +6219,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `需要分别 Push 两节点`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F08 — `DeleteRelayLink(id)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | relay_id |
@@ -7229,15 +6237,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不自动删除普通用户对象`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F09 — `ValidateRelayEncryption(link)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `Worker` / `WP-PM05-001` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | link |
@@ -7250,15 +6255,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `None security 仅在启用 VLESS Encryption 且模式允许时通过`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F10 — `PreviewRelayDeployOrder(link)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `Worker` / `WP-PM05-001` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | link |
@@ -7271,15 +6273,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `UI 按顺序 Push`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F11 — `ListRelayLinks(filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | RelayFilter |
@@ -7292,15 +6291,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `RELAY_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F12 — `GetRelayLink(relayID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | relay_id |
@@ -7313,15 +6309,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `RELAY_GET`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C20-F13 — `DeployRelayLink(relayID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | relay_id |
@@ -7334,13 +6327,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `RELAY_DEPLOY`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C21 — Domain / Cloudflare / Certificate
 
-- PM owner: `PM05`
-- Owned paths: `internal/controller/certificates`
 - Contract version: `v1`
 - Responsibility: 管理业务域名、Cloudflare DNS、节点本地 ACME 签发和续签。
 - Owned state: DNSProvider、Hostname、CertificateProfile、CertificateState。
@@ -7350,27 +6340,25 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 9 | C02-F46->C21-F07, C02-F47->C21-F08, C02-F48->C21-F09, C02-F65->C21-F12, C02-F66->C21-F01, C02-F67->C21-F13… |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 9 | C02-F46->C21-F07, C02-F47->C21-F08, C02-F48->C21-F09, C02-F65->C21-F12, C02-F66->C21-F01, C02-F67->C21-F13… |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 7 | C21-F04->C01-F53, C21-F01->C01-F50, C21-F12->C01-F51, C21-F02->C01-F52, C21-F13->C01-F54, C21-F05->C01-F55… |
-| C05 | PM01 | 7 | C21-F03->C05-F05, C21-F04->C05-F05, C21-F06->C05-F06, C21-F06->C05-F05, C21-F07->C05-F05, C21-F08->C05-F05… |
-| C06 | PM00 | 1 | C21-F07->C06-F01 |
-| C10 | PM02 | 1 | C21-F10->C10-F02 |
-| C12 | PM02 | 1 | C21-F11->C12-F01 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 7 | C21-F04->C01-F53, C21-F01->C01-F50, C21-F12->C01-F51, C21-F02->C01-F52, C21-F13->C01-F54, C21-F05->C01-F55… |
+| C05 | 7 | C21-F03->C05-F05, C21-F04->C05-F05, C21-F06->C05-F06, C21-F06->C05-F05, C21-F07->C05-F05, C21-F08->C05-F05… |
+| C06 | 1 | C21-F07->C06-F01 |
+| C10 | 1 | C21-F10->C10-F02 |
+| C12 | 1 | C21-F11->C12-F01 |
 
 
 ## C21-F01 — `CreateCloudflareProvider(input)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | name/token/zone |
@@ -7383,15 +6371,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `P0 不做复杂权限审计`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F02 — `CreateHostname(input)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | fqdn/node/address/proxied |
@@ -7404,15 +6389,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `支持 A/AAAA`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F03 — `UpsertDNSRecord(hostnameID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | hostname |
@@ -7425,15 +6407,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `记录 record id/结果`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F04 — `SetCloudflareProxy(hostnameID, proxied)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 橙云开关 |
@@ -7446,15 +6425,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `与证书操作分离`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F05 — `CreateCertificateProfile(input)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | hostname/CA/mode/path |
@@ -7467,15 +6443,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `默认 ACME DNS-01`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F06 — `PushCertificatePolicy(nodeID, profileID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/策略/token |
@@ -7488,15 +6461,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `token 留在节点供自治续签`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F07 — `IssueCertificateNow(nodeID, profileID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/策略 |
@@ -7509,15 +6479,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `结果回写状态`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F08 — `RenewCertificateNow(nodeID, profileID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/策略 |
@@ -7530,15 +6497,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `允许 Xray reload/restart`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F09 — `GetCertificateStatus(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -7551,15 +6515,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `来自 snapshot`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F10 — `BindHostnameToInbound(nodeID, inboundID, hostnameID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 绑定 |
@@ -7572,15 +6533,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CF XHTTP/TLS 向导使用`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F11 — `BuildCFXHTTPPreset(input)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | node/hostname/port |
@@ -7593,15 +6551,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `协议/transport/security 分层保存`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F12 — `ListCloudflareProviders()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | none |
@@ -7614,15 +6569,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CF_PROVIDER_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F13 — `ListHostnames(filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | HostnameFilter |
@@ -7635,15 +6587,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `HOSTNAME_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C21-F14 — `ListCertificateProfiles(filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | CertificateProfileFilter |
@@ -7656,13 +6605,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CERT_PROFILE_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C22 — Telemetry & Probe
 
-- PM owner: `PM04`
-- Owned paths: `internal/controller/telemetry`
 - Contract version: `v1`
 - Responsibility: 定期拉取节点系统、Xray、Slot、证书和流量摘要。
 - Owned state: NodeSnapshot、MetricSample、NodeEvent 缓存。
@@ -7672,27 +6618,25 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C00 | PM00 | 1 | C00-F05->C22-F01 |
-| C03 | PM01 | 2 | C03-F08->C22-F03, C03-F08->C22-F04 |
-| C26 | PM06 | 1 | C26-F08->C22-F08 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C00 | 1 | C00-F05->C22-F01 |
+| C03 | 2 | C03-F08->C22-F03, C03-F08->C22-F04 |
+| C26 | 1 | C26-F08->C22-F08 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 3 | C22-F04->C01-F35, C22-F06->C01-F38, C22-F07->C01-F38 |
-| C05 | PM01 | 1 | C22-F02->C05-F04 |
-| C06 | PM00 | 1 | C22-F08->C06-F01 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 3 | C22-F04->C01-F35, C22-F06->C01-F38, C22-F07->C01-F38 |
+| C05 | 1 | C22-F02->C05-F04 |
+| C06 | 1 | C22-F08->C06-F01 |
 
 
 ## C22-F01 — `ScheduleNodePolling()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点列表 |
@@ -7705,15 +6649,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `默认 30 秒`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C22-F02 — `PollNode(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -7726,15 +6667,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败标记 offline，不影响节点`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C22-F03 — `ParseNodeSnapshot(raw)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-001` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | JSON |
@@ -7747,15 +6685,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `原始 JSON 可供 Debug 下载`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C22-F04 — `StoreNodeSnapshot(snapshot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | snapshot |
@@ -7768,15 +6703,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `状态转换生成 event`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C22-F05 — `ComputeConnectionState(previous, current)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-001` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 前后快照 |
@@ -7789,15 +6721,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `不主动修复节点`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C22-F06 — `GetSystemHistory(nodeID, range)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/时间 |
@@ -7810,15 +6739,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `历史保留可配置`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C22-F07 — `GetXrayHistory(nodeID, range)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/时间 |
@@ -7831,15 +6757,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `用于图表`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C22-F08 — `TriggerManualProbe(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -7852,13 +6775,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不等待周期`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C23 — Traffic & Quota Controller View
 
-- PM owner: `PM04`
-- Owned paths: `internal/controller/traffic`
 - Contract version: `v1`
 - Responsibility: 配置节点/入站/客户端计量策略，展示节点上报状态并下发重置。
 - Owned state: TrafficPolicy、UsageView、ResetCommand。
@@ -7868,26 +6788,24 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 5 | C02-F32->C23-F08, C02-F37->C23-F04, C02-F38->C23-F06, C02-F39->C23-F07, C02-F40->C23-F05 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 5 | C02-F32->C23-F08, C02-F37->C23-F04, C02-F38->C23-F06, C02-F39->C23-F07, C02-F40->C23-F05 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 3 | C23-F04->C01-F36, C23-F05->C01-F36, C23-F10->C01-F36 |
-| C05 | PM01 | 3 | C23-F06->C05-F05, C23-F07->C05-F05, C23-F08->C05-F05 |
-| C09 | PM02 | 1 | C23-F03->C09-F05 |
-| C10 | PM02 | 4 | C23-F01->C10-F02, C23-F02->C10-F02, C23-F03->C10-F02, C23-F09->C10-F01 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 3 | C23-F04->C01-F36, C23-F05->C01-F36, C23-F10->C01-F36 |
+| C05 | 3 | C23-F06->C05-F05, C23-F07->C05-F05, C23-F08->C05-F05 |
+| C09 | 1 | C23-F03->C09-F05 |
+| C10 | 4 | C23-F01->C10-F02, C23-F02->C10-F02, C23-F03->C10-F02, C23-F09->C10-F01 |
 
 
 ## C23-F01 — `SetNodeQuota(nodeID, quota, resetPolicy, mode)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点策略 |
@@ -7900,15 +6818,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `mode 仅两种`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C23-F02 — `SetInboundQuota(nodeID, inboundID, policy)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 入站策略 |
@@ -7921,15 +6836,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `可禁用额度`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C23-F03 — `SetClientQuota(nodeID, clientID, policy)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点客户端策略 |
@@ -7942,15 +6854,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `节点独立`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C23-F04 — `GetNodeTraffic(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -7963,15 +6872,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `数据来自最新 snapshot`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C23-F05 — `GetClientTrafficAcrossNodes(clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 客户端 |
@@ -7984,15 +6890,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `总和不参与任何节点执行`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C23-F06 — `ResetNodeTraffic(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -8005,15 +6908,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不默认重置 client`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C23-F07 — `ResetInboundTraffic(nodeID, inboundID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/入站 |
@@ -8026,15 +6926,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `作用域明确`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C23-F08 — `ResetClientTraffic(nodeID, clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/客户端 |
@@ -8047,15 +6944,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `只改单节点`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C23-F09 — `BuildTrafficPolicyBundle(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | Draft 策略 |
@@ -8068,15 +6962,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `配置 Push 不改变 usage`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C23-F10 — `ExplainUnavailable(nodeID, clientID, inboundID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 状态组合 |
@@ -8089,13 +6980,10 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `UI 显示精确阻断层级`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C24 — Static Subscription & Export
 
-- PM owner: `PM07`
-- Owned paths: `internal/controller/export`
 - Contract version: `v1`
 - Responsibility: 在局域网 UI 中按需生成静态客户端文件。
 - Owned state: ExportProfile、临时 Artifact。
@@ -8105,23 +6993,21 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 1 | C02-F55->C24-F09 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 1 | C02-F55->C24-F09 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C09 | PM02 | 1 | C24-F01->C09-F07 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C09 | 1 | C24-F01->C09-F07 |
 
 
 ## C24-F01 — `BuildClientEndpoints(clientID, selection)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 客户端/节点/入站选择 |
@@ -8134,15 +7020,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `可选择 Draft 或 last applied，默认 applied`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C24-F02 — `BuildVLESSShareLink(endpoint, client)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | VLESS 配置 |
@@ -8155,15 +7038,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `包含 transport/security/encryption/flow`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C24-F03 — `BuildHysteria2ShareLink(endpoint, client)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | HY2 配置 |
@@ -8176,15 +7056,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `保留 ALPN、FinalMask 等可编码字段`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C24-F04 — `ExportRawLinks(clientID, selection)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 选择 |
@@ -8197,15 +7074,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `静态下载`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C24-F05 — `ExportBase64(clientID, selection)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 选择 |
@@ -8218,15 +7092,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不启动订阅 server`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C24-F06 — `ExportXrayClientJSON(clientID, selection)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 选择/本地端口 |
@@ -8239,15 +7110,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `P0 支持`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C24-F07 — `ExportAllClients(selection)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 客户端集合 |
@@ -8260,15 +7128,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `仅局域网下载`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C24-F08 — `PreviewExport(selection)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 选择 |
@@ -8281,15 +7146,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `不保存长期 URL`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C24-F09 — `ExportStaticSubscription(selection, format)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | selection/format |
@@ -8302,13 +7164,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `EXPORT_STATIC`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C25 — System Operations & Kernel Update
 
-- PM owner: `PM06`
-- Owned paths: `internal/controller/systemops`
 - Contract version: `v1`
 - Responsibility: 通过 UI 执行常用系统管理、内核更新、优化和自定义命令。
 - Owned state: SystemOperationTask、CommandTemplate。
@@ -8318,23 +7177,21 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 5 | C02-F49->C25-F03, C02-F50->C25-F04, C02-F51->C25-F05, C02-F52->C25-F07, C02-F53->C25-F11 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 5 | C02-F49->C25-F03, C02-F50->C25-F04, C02-F51->C25-F05, C02-F52->C25-F07, C02-F53->C25-F11 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C05 | PM01 | 11 | C25-F01->C05-F04, C25-F02->C05-F05, C25-F03->C05-F05, C25-F04->C05-F04, C25-F05->C05-F05, C25-F06->C05-F05… |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C05 | 11 | C25-F01->C05-F04, C25-F02->C05-F05, C25-F03->C05-F05, C25-F04->C05-F04, C25-F05->C05-F05, C25-F06->C05-F05… |
 
 
 ## C25-F01 — `GetSystemInfo(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -8347,15 +7204,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `来自 snapshot 或即时任务`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F02 — `RunAptUpdate(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -8368,15 +7222,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `实时输出`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F03 — `RunSystemUpgrade(nodeID, options)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | upgrade/dist-upgrade |
@@ -8389,15 +7240,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `完成后提示是否重启`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F04 — `ListAvailableKernels(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -8410,15 +7258,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Debian 12/13`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F05 — `InstallKernel(nodeID, package)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 内核包 |
@@ -8431,15 +7276,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不自动 DD`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F06 — `SetDefaultKernel(nodeID, kernel)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 版本 |
@@ -8452,15 +7294,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `实现由 Node adapter`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F07 — `RebootNode(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -8473,15 +7312,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `期间状态 offline 属正常`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F08 — `ApplyNetworkTuning(nodeID, preset)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | BBR/FQ/TFO/sysctl preset |
@@ -8494,15 +7330,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `模块化脚本`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F09 — `RemoveProviderBloat(nodeID, selections)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 服务/包列表 |
@@ -8515,15 +7348,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不自动猜测全部服务`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F10 — `RunCommandTemplate(nodeID, templateID, params)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 模板参数 |
@@ -8536,15 +7366,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `显示最终命令（secret 除外）`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C25-F11 — `RunCustomCommand(nodeID, command)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 用户输入命令 |
@@ -8557,13 +7384,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `UI 显示 stdout/stderr/exit code`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C26 — DD / Reinstall
 
-- PM owner: `PM06`
-- Owned paths: `internal/controller/dd`
 - Contract version: `v1`
 - Responsibility: 从中心发起单节点 Debian 重装，并在 SSH 恢复后回填 XPanel/Xray 状态。
 - Owned state: DDPlan、DDTaskState、RestorePackage。
@@ -8573,27 +7397,25 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 1 | C02-F54->C26-F01 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 1 | C02-F54->C26-F01 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 1 | C26-F09->C01-F28 |
-| C05 | PM01 | 2 | C26-F03->C05-F05, C26-F05->C05-F10 |
-| C07 | PM01 | 1 | C26-F06->C07-F09 |
-| C22 | PM04 | 1 | C26-F08->C22-F08 |
-| C27 | PM06 | 2 | C26-F02->C27-F03, C26-F07->C27-F04 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 1 | C26-F09->C01-F28 |
+| C05 | 2 | C26-F03->C05-F05, C26-F05->C05-F10 |
+| C07 | 1 | C26-F06->C07-F09 |
+| C22 | 1 | C26-F08->C22-F08 |
+| C27 | 2 | C26-F02->C27-F03, C26-F07->C27-F04 |
 
 
 ## C26-F01 — `CreateDDPlan(nodeID, options)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `orchestrator` |
 | Logical input | Debian12/13/root密码/hostname/network |
@@ -8606,15 +7428,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `P0 adapter 参考 bin456789/reinstall`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C26-F02 — `CapturePreDDState(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -8627,15 +7446,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败允许 UI 强制继续`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C26-F03 — `UploadOrInvokeDDScript(plan)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | DD plan |
@@ -8648,15 +7464,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `记录脚本版本和命令`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C26-F04 — `MarkDDRebooting(taskID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `Worker` / `WP-PM06-001` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | 任务 |
@@ -8669,15 +7482,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `SSH 中断不记任务失败`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C26-F05 — `PollSSHAfterDD(nodeID, expected)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | IP/port |
@@ -8690,15 +7500,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `超时由用户再次继续探测`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C26-F06 — `RebootstrapAfterDD(nodeID, restore)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | 恢复包 |
@@ -8711,15 +7518,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `复用 Bootstrap 模块`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C26-F07 — `RestoreNodeState(nodeID, restore)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | RestorePackage |
@@ -8732,15 +7536,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `先恢复 state.db，再部署配置`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C26-F08 — `FinalizeDD(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -8753,15 +7554,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `更新 Controller 状态`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C26-F09 — `ResumeDDTask(taskID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | 中断任务 |
@@ -8774,13 +7572,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `避免浏览器刷新丢失`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C27 — Backup / Import / Export
 
-- PM owner: `PM06`
-- Owned paths: `internal/controller/backup`
 - Contract version: `v1`
 - Responsibility: 备份 Controller 数据与单节点可恢复状态。
 - Owned state: BackupManifest、RestorePackage。
@@ -8790,25 +7585,23 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C26 | PM06 | 2 | C26-F02->C27-F03, C26-F07->C27-F04 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C26 | 2 | C26-F02->C27-F03, C26-F07->C27-F04 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 2 | C27-F01->C01-F03, C27-F02->C01-F04 |
-| C05 | PM01 | 4 | C27-F03->C05-F07, C27-F03->C05-F04, C27-F04->C05-F06, C27-F04->C05-F05 |
-| C10 | PM02 | 2 | C27-F05->C10-F01, C27-F06->C10-F03 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 2 | C27-F01->C01-F03, C27-F02->C01-F04 |
+| C05 | 4 | C27-F03->C05-F07, C27-F03->C05-F04, C27-F04->C05-F06, C27-F04->C05-F05 |
+| C10 | 2 | C27-F05->C10-F01, C27-F06->C10-F03 |
 
 
 ## C27-F01 — `BackupController()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -8821,15 +7614,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `从 UI 下载`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C27-F02 — `RestoreController(file)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | 备份包 |
@@ -8842,15 +7632,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `重启 Controller 后生效`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C27-F03 — `BackupNode(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -8863,15 +7650,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `包括 state DB、slots metadata、config、cert policy`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C27-F04 — `RestoreNode(nodeID, package)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/备份 |
@@ -8884,15 +7668,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不自动切换 Slot，除非选项指定`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C27-F05 — `ExportNodeDraft(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点 |
@@ -8905,15 +7686,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `可用于人工保存`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C27-F06 — `ImportNodeDraft(nodeID, file)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点/文件 |
@@ -8926,13 +7704,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不读取节点手工配置`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C28 — Dashboard & Statistics
 
-- PM owner: `PM07`
-- Owned paths: `internal/controller/dashboard`
 - Contract version: `v1`
 - Responsibility: 提供少量节点的直观状态、用量和操作入口。
 - Owned state: 只读 ViewModel。
@@ -8942,25 +7717,23 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| C02 | PM00 | 1 | C02-F58->C28-F01 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| C02 | 1 | C02-F58->C28-F01 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| C01 | PM00 | 1 | C28-F03->C01-F38 |
-| C03 | PM01 | 2 | C28-F01->C03-F05, C28-F02->C03-F05 |
-| C06 | PM00 | 2 | C28-F01->C06-F09, C28-F04->C06-F09 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| C01 | 1 | C28-F03->C01-F38 |
+| C03 | 2 | C28-F01->C03-F05, C28-F02->C03-F05 |
+| C06 | 2 | C28-F01->C06-F09, C28-F04->C06-F09 |
 
 
 ## C28-F01 — `GetDashboardSummary()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -8973,15 +7746,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不实时 SSH`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C28-F02 — `GetNodeCards()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -8994,15 +7764,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `最多 5 节点优先完整展示`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C28-F03 — `GetTrafficOverview(range)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 时间范围 |
@@ -9015,15 +7782,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `跨节点只做展示加总`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C28-F04 — `GetRecentTasks(limit)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 数量 |
@@ -9036,15 +7800,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `点击进入日志`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C28-F05 — `GetExpiringItems(days)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `Worker` / `WP-PM07-001` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 天数 |
@@ -9057,13 +7818,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `节点本地执行状态为准`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # C29 — Controller UI Modules
 
-- PM owner: `PM07`
-- Owned paths: `web/src`
 - Contract version: `v1`
 - Responsibility: 实现清晰、节点优先的 Web 操作界面。
 - Owned state: React 页面状态与表单 Schema。
@@ -9084,8 +7842,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | API data |
@@ -9098,15 +7854,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `加载错误按模块显示`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F02 — `NodesPage()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | Node list |
@@ -9119,15 +7872,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `不隐藏离线节点`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F03 — `NodeOverviewTab(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | Node detail |
@@ -9140,15 +7890,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `提供即时刷新`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F04 — `NodeXrayEditor(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | Draft |
@@ -9161,15 +7908,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `保存 Draft 与 Push 分离`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F05 — `InboundEditor()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | Inbound schema |
@@ -9182,15 +7926,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `兼容矩阵动态过滤但不混合命名`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F06 — `OutboundEditor()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | Outbound schema |
@@ -9203,15 +7944,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `每入站选择默认出站`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F07 — `AdvancedStreamEditor()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | sockopt/finalmask/xmux |
@@ -9224,15 +7962,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `Raw JSON 可见`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F08 — `ClientsPage()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | global clients |
@@ -9245,15 +7980,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `创建一次，多节点复用`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F09 — `TemplatesPage()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | templates |
@@ -9266,15 +7998,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `不做自动模板同步`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F10 — `DeploymentsPage()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | tasks/revisions |
@@ -9287,15 +8016,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `每个步骤可 debug`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F11 — `StatisticsPage()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | traffic APIs |
@@ -9308,15 +8034,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `显示计量模式`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F12 — `CertificatesPage()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | domain/cert |
@@ -9329,15 +8052,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `显示节点本地状态`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F13 — `SystemPage(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | system ops |
@@ -9350,15 +8070,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `Web 控制`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F14 — `DDPage(nodeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 8 |
 | Kind | `ui` |
 | Logical input | DD options/status |
@@ -9371,15 +8088,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `仅单节点`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F15 — `SubscriptionExportDialog()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | client selection |
@@ -9392,15 +8106,12 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `无公网 URL`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## C29-F16 — `RawConfigDebugPanel()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM07` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `ui` |
 | Logical input | Draft/IR/JSON/trace |
@@ -9413,13 +8124,10 @@ None; module is a leaf/provider.
 | Postconditions | UI 状态只反映 API 返回；不在浏览器生成最终 Xray JSON。 |
 | Error/debug contract | `主要 Debug 工具`; always include request/task/node/module/function context when available. |
 | Required verification | 组件/Hook 测试；API 成功、失败、loading、刷新恢复。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N00 — Node Layout & Installer
 
-- PM owner: `PM01`
-- Owned paths: `cmd/xnode; internal/node/install`
 - Contract version: `v1`
 - Responsibility: 建立节点文件布局、systemd unit、SQLite 和初始配置。
 - Owned state: 节点文件和 service。
@@ -9440,8 +8148,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | node_id/路径/API port |
@@ -9454,15 +8160,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `幂等`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N00-F02 — `InstallAgent(binary)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | binary path |
@@ -9475,15 +8178,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `显示版本`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N00-F03 — `InstallSystemdUnits(templates)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | unit templates |
@@ -9496,15 +8196,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `daemon-reload`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N00-F04 — `CreateNodeDirectories()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -9517,15 +8214,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `权限失败明确路径`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N00-F05 — `DetectNodeEnvironment()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-005` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -9538,15 +8232,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `供 bootstrap`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N00-F06 — `UpgradeNodePackage(binary)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-005` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 新二进制 |
@@ -9559,13 +8250,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `版本可回显`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N01 — xnode-agent Lifecycle
 
-- PM owner: `PM01`
-- Owned paths: `cmd/xnode-agent; internal/node/agent`
 - Contract version: `v1`
 - Responsibility: 运行本地自治循环：命令 IPC、流量采集、额度执行、证书和健康任务。
 - Owned state: 进程状态、scheduler。
@@ -9579,22 +8267,20 @@ None; process/user/scheduler entry module.
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N02 | PM00 | 1 | N01-F01->N02-F01 |
-| N03 | PM00 | 3 | N01-F01->N03-F01, N01-F01->N03-F02, N01-F04->N03-F01 |
-| N05 | PM04 | 2 | N01-F03->N05-F01, N01-F06->N05-F01 |
-| N06 | PM04 | 1 | N01-F03->N06-F01 |
-| N09 | PM05 | 1 | N01-F03->N09-F04 |
-| N12 | PM04 | 1 | N01-F03->N12-F06 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N02 | 1 | N01-F01->N02-F01 |
+| N03 | 3 | N01-F01->N03-F01, N01-F01->N03-F02, N01-F04->N03-F01 |
+| N05 | 2 | N01-F03->N05-F01, N01-F06->N05-F01 |
+| N06 | 1 | N01-F03->N06-F01 |
+| N09 | 1 | N01-F03->N09-F04 |
+| N12 | 1 | N01-F03->N12-F06 |
 
 
 ## N01-F01 — `RunAgent(ctx, cfg)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | NodeConfig |
@@ -9607,15 +8293,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `AGENT_START`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N01-F02 — `LoadAgentConfig()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-006` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 必需文件 `/etc/xui/agent/config.json` |
@@ -9628,15 +8311,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | traffic 默认 `5s`；state/IPC 路径使用既有默认；Core type/API address 必填，API loopback `host:port` 无默认端口；失败 `node.agent_config_load_failed` / `NODE_AGENT_CONFIG_FAILED`，成功 `NODE_AGENT_CONFIG_LOADED`。 |
 | Required verification | 单元测试 + 至少一个调用方集成测试；覆盖 defaults、必填 Core、严格 unknown-field、无效 duration/address、缺失/不可读文件与稳定错误。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N01-F03 — `StartSchedulers(ctx)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | Agent deps |
@@ -9649,15 +8329,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `每个 job 独立 recover`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N01-F04 — `AgentHealth()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -9670,15 +8347,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `供 snapshot`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N01-F05 — `ReloadAgentConfig()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `Worker` / `WP-PM01-006` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -9691,15 +8365,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `无需重启 Xray`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N01-F06 — `ShutdownAgent(ctx)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM01` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 信号 |
@@ -9712,13 +8383,10 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `AGENT_STOP`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N02 — Unix Socket Command Router
 
-- PM owner: `PM00`
-- Owned paths: `internal/node/ipc; internal/contracts/command`
 - Contract version: `v1`
 - Responsibility: 让 xnode CLI 以结构化 JSON 调用 Agent，不暴露网络端口。
 - Owned state: UDS、Command registry。
@@ -9728,29 +8396,27 @@ None; process/user/scheduler entry module.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N01 | PM01 | 1 | N01-F01->N02-F01 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N01 | 1 | N01-F01->N02-F01 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N05 | PM04 | 1 | N02-F12->N05-F08 |
-| N07 | PM03 | 2 | N02-F10->N07-F01, N02-F11->N07-F04 |
-| N08 | PM03 | 8 | N02-F09->N08-F01, N02-F09->N08-F02, N02-F09->N08-F03, N02-F09->N08-F04, N02-F09->N08-F05, N02-F09->N08-F06… |
-| N09 | PM05 | 2 | N02-F13->N09-F03, N02-F14->N09-F04 |
-| N10 | PM04 | 1 | N02-F08->N10-F07 |
-| N11 | PM06 | 5 | N02-F15->N11-F03, N02-F16->N11-F04, N02-F17->N11-F02, N02-F18->N11-F08, N02-F19->N11-F09 |
-| N12 | PM04 | 4 | N02-F20->N12-F04, N02-F21->N12-F05, N02-F22->N12-F02, N02-F23->N12-F03 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N05 | 1 | N02-F12->N05-F08 |
+| N07 | 2 | N02-F10->N07-F01, N02-F11->N07-F04 |
+| N08 | 8 | N02-F09->N08-F01, N02-F09->N08-F02, N02-F09->N08-F03, N02-F09->N08-F04, N02-F09->N08-F05, N02-F09->N08-F06… |
+| N09 | 2 | N02-F13->N09-F03, N02-F14->N09-F04 |
+| N10 | 1 | N02-F08->N10-F07 |
+| N11 | 5 | N02-F15->N11-F03, N02-F16->N11-F04, N02-F17->N11-F02, N02-F18->N11-F08, N02-F19->N11-F09 |
+| N12 | 4 | N02-F20->N12-F04, N02-F21->N12-F05, N02-F22->N12-F02, N02-F23->N12-F03 |
 
 
 ## N02-F01 — `ListenUnixSocket(path)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-014` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | socket path |
@@ -9763,15 +8429,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `启动时清理旧 socket`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F02 — `RegisterCommand(name, handler)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-014` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 命令名/handler |
@@ -9784,15 +8447,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `重复命令失败启动`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F03 — `HandleCommand(conn)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | UDS connection |
@@ -9805,15 +8465,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `带 request_id`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F04 — `ValidateCommandVersion(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-014` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | schema_version |
@@ -9826,15 +8483,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `不兼容返回 COMMAND_VERSION_UNSUPPORTED`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F05 — `StreamCommandLogs(req, writer)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-014` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 长任务日志 |
@@ -9847,15 +8501,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `xnode CLI 转发到 SSH stdout`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F06 — `RecoverCommandPanic(handler)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-014` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | handler |
@@ -9868,15 +8519,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `记录 stack 供 debug`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F07 — `HandleAgentHealth(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CommandRequest |
@@ -9889,15 +8537,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_AGENT_HEALTH`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F08 — `HandleSnapshot(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CommandRequest |
@@ -9910,15 +8555,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_SNAPSHOT`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F09 — `HandleDeployApply(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | bundle path/options |
@@ -9931,15 +8573,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_DEPLOY_APPLY`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F10 — `HandleSlotList(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CommandRequest |
@@ -9952,15 +8591,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_SLOT_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F11 — `HandleSlotActivate(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | target slot |
@@ -9973,15 +8609,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_SLOT_ACTIVATE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F12 — `HandleTrafficReset(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | scope/id |
@@ -9994,15 +8627,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_TRAFFIC_RESET`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F13 — `HandleCertificateIssue(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | profile_id |
@@ -10015,15 +8645,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_CERT_ISSUE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F14 — `HandleCertificateRenew(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | profile_id |
@@ -10036,15 +8663,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_CERT_RENEW`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F15 — `HandleKernelList(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CommandRequest |
@@ -10057,15 +8681,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_KERNEL_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F16 — `HandleKernelInstall(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | package |
@@ -10078,15 +8699,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_KERNEL_INSTALL`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F17 — `HandleSystemUpgrade(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | mode |
@@ -10099,15 +8717,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_SYSTEM_UPGRADE`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F18 — `HandleSystemReboot(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | CommandRequest |
@@ -10120,15 +8735,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_SYSTEM_REBOOT`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F19 — `HandleCustomCommand(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | command/stdin |
@@ -10141,15 +8753,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_CUSTOM_COMMAND`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F20 — `HandleStateExport(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | output |
@@ -10162,15 +8771,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_STATE_EXPORT`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F21 — `HandleStateImport(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | package |
@@ -10183,15 +8789,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_STATE_IMPORT`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F22 — `HandleEventList(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | after/limit |
@@ -10204,15 +8807,12 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_EVENT_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N02-F23 — `HandleEventAck(req)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `transport` |
 | Logical input | sequence |
@@ -10225,13 +8825,10 @@ None; process/user/scheduler entry module.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `CMD_EVENT_ACK`; always include request/task/node/module/function context when available. |
 | Required verification | 协议/HTTP 测试；错误映射、流式断开、重放。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N03 — Node SQLite State
 
-- PM owner: `PM00`
-- Owned paths: `internal/node/state; migrations/node`
 - Contract version: `v1`
 - Responsibility: 保存自治计量、Slot、Revision、证书、事件和任务状态。
 - Owned state: state.db。
@@ -10241,15 +8838,15 @@ None; process/user/scheduler entry module.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N01 | PM01 | 3 | N01-F01->N03-F01, N01-F01->N03-F02, N01-F04->N03-F01 |
-| N05 | PM04 | 4 | N05-F04->N03-F12, N05-F06->N03-F13, N05-F07->N03-F13, N05-F08->N03-F14 |
-| N06 | PM04 | 2 | N06-F05->N03-F16, N06-F11->N03-F14 |
-| N07 | PM03 | 6 | N07-F01->N03-F06, N07-F02->N03-F08, N07-F03->N03-F08, N07-F04->N03-F09, N07-F07->N03-F07, N07-F08->N03-F08 |
-| N08 | PM03 | 2 | N08-F02->N03-F04, N08-F04->N03-F03 |
-| N09 | PM05 | 2 | N09-F05->N03-F05, N09-F07->N03-F04 |
-| N12 | PM04 | 6 | N12-F01->N03-F18, N12-F02->N03-F19, N12-F03->N03-F20, N12-F04->N03-F21, N12-F05->N03-F22, N12-F06->N03-F19 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N01 | 3 | N01-F01->N03-F01, N01-F01->N03-F02, N01-F04->N03-F01 |
+| N05 | 4 | N05-F04->N03-F12, N05-F06->N03-F13, N05-F07->N03-F13, N05-F08->N03-F14 |
+| N06 | 2 | N06-F05->N03-F16, N06-F11->N03-F14 |
+| N07 | 6 | N07-F01->N03-F06, N07-F02->N03-F08, N07-F03->N03-F08, N07-F04->N03-F09, N07-F07->N03-F07, N07-F08->N03-F08 |
+| N08 | 2 | N08-F02->N03-F04, N08-F04->N03-F03 |
+| N09 | 2 | N09-F05->N03-F05, N09-F07->N03-F04 |
+| N12 | 6 | N12-F01->N03-F18, N12-F02->N03-F19, N12-F03->N03-F20, N12-F04->N03-F21, N12-F05->N03-F22, N12-F06->N03-F19 |
 
 ## Outgoing module connections
 
@@ -10260,8 +8857,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-015` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | DB path |
@@ -10274,15 +8869,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_DB_OPEN`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F02 — `MigrateStateDB(db)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-015` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | DB |
@@ -10295,15 +8887,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `版本独立于 Controller DB`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F03 — `WithStateTx(fn)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-015` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 事务函数 |
@@ -10316,15 +8905,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `短事务`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F04 — `GetMeta(key)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-015` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | key |
@@ -10337,15 +8923,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_META_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F05 — `SetMeta(key, value)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-015` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | key/value |
@@ -10358,15 +8941,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_META_SET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F06 — `SlotRepo.GetPair()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-015` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 无 |
@@ -10379,15 +8959,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_SLOT_REPO_PAIR`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F07 — `SlotRepo.Get(slot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-016` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | slot |
@@ -10400,15 +8977,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_SLOT_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F08 — `SlotRepo.Upsert(slotState)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-016` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | CoreSlot |
@@ -10421,15 +8995,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_SLOT_REPO_UPSERT`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F09 — `SlotRepo.SetActive(target, previous)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-016` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | target/previous |
@@ -10442,15 +9013,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_SLOT_REPO_ACTIVE`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F10 — `CounterRepo.Get(scope)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-016` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | TrafficScope |
@@ -10463,15 +9031,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `COUNTER_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F11 — `CounterRepo.Upsert(counter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-016` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | TrafficCounter |
@@ -10484,15 +9049,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `COUNTER_REPO_UPSERT`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F12 — `CounterRepo.AddDelta(scope, delta)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-017` |
 | Function points | 8 |
 | Kind | `repository` |
 | Logical input | scope/delta |
@@ -10505,15 +9067,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `COUNTER_REPO_DELTA`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F13 — `CounterRepo.List(filter)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-017` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | CounterFilter |
@@ -10526,15 +9085,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `COUNTER_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F14 — `CounterRepo.ResetCycle(scope, epoch)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-017` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | scope/epoch |
@@ -10547,15 +9103,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `COUNTER_REPO_RESET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F15 — `EnforcementRepo.Get(scope)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-017` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | TrafficScope |
@@ -10568,15 +9121,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `ENFORCEMENT_REPO_GET`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F16 — `EnforcementRepo.Upsert(state)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-018` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | EnforcementState |
@@ -10589,15 +9139,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `ENFORCEMENT_REPO_UPSERT`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F17 — `EnforcementRepo.List()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-018` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 无 |
@@ -10610,15 +9157,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `ENFORCEMENT_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F18 — `EventRepo.Append(event)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-018` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | NodeEvent |
@@ -10631,15 +9175,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_EVENT_REPO_APPEND`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F19 — `EventRepo.List(after, limit)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-018` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | sequence/limit |
@@ -10652,15 +9193,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_EVENT_REPO_LIST`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F20 — `EventRepo.Ack(sequence)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-018` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | sequence |
@@ -10673,15 +9211,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `NODE_EVENT_REPO_ACK`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F21 — `ExportState()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-018` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 无 |
@@ -10694,15 +9229,12 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `关闭或一致性备份`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N03-F22 — `ImportState(package)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM00` |
-| Implementation owner | `Worker` / `WP-PM00-019` |
 | Function points | 2 |
 | Kind | `repository` |
 | Logical input | 恢复包 |
@@ -10715,13 +9247,10 @@ None; module is a leaf/provider.
 | Postconditions | 事务完成后持久化状态与返回对象一致。 |
 | Error/debug contract | `完成后 Agent reload`; always include request/task/node/module/function context when available. |
 | Required verification | SQLite 临时库测试；事务、唯一约束、not-found、重开库后持久化。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N04 — Xray Process & Local API
 
-- PM owner: `PM03`
-- Owned paths: `internal/node/xray`
 - Contract version: `v1`
 - Responsibility: 管理 Active Xray systemd、配置测试、gRPC 统计和 VLESS 热操作。
 - Owned state: Xray runtime adapter。
@@ -10731,13 +9260,13 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N05 | PM04 | 2 | N05-F01->N04-F10, N05-F01->N04-F06 |
-| N06 | PM04 | 3 | N06-F06->N04-F08, N06-F07->N04-F07, N06-F08->N04-F09 |
-| N07 | PM03 | 5 | N07-F03->N04-F01, N07-F04->N04-F03, N07-F04->N04-F02, N07-F04->N04-F05, N07-F08->N04-F05 |
-| N09 | PM05 | 1 | N09-F06->N04-F04 |
-| N10 | PM04 | 1 | N10-F02->N04-F05 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N05 | 2 | N05-F01->N04-F10, N05-F01->N04-F06 |
+| N06 | 3 | N06-F06->N04-F08, N06-F07->N04-F07, N06-F08->N04-F09 |
+| N07 | 5 | N07-F03->N04-F01, N07-F04->N04-F03, N07-F04->N04-F02, N07-F04->N04-F05, N07-F08->N04-F05 |
+| N09 | 1 | N09-F06->N04-F04 |
+| N10 | 1 | N10-F02->N04-F05 |
 
 ## Outgoing module connections
 
@@ -10748,8 +9277,6 @@ None; module is a leaf/provider.
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | Xray binary/config |
@@ -10762,15 +9289,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `保存 stdout/stderr`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F02 — `StartSlot(slot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | CoreSlot |
@@ -10783,15 +9307,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `XRAY_START`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F03 — `StopActive()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -10804,15 +9325,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不修改 Slot metadata`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F04 — `RestartActive()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -10825,15 +9343,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `HY2 重载使用`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F05 — `GetRuntimeStatus()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -10846,15 +9361,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `snapshot 使用`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F06 — `QueryStats(pattern, reset)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | stats query |
@@ -10867,15 +9379,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败不清空本地计量`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F07 — `AddVLESSUser(inboundTag, user)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-004` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | tag/user |
@@ -10888,15 +9397,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败可 fallback restart`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F08 — `RemoveVLESSUser(inboundTag, email)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | tag/email |
@@ -10909,15 +9415,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Agent 额度执行`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F09 — `ReplaceHysteriaUsers(config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 新配置 |
@@ -10930,15 +9433,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `允许短暂中断`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F10 — `GetXrayBootID()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | PID/starttime |
@@ -10951,15 +9451,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `防止重启 delta 错算`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N04-F11 — `ReadRecentLogs(lines)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-005` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 行数 |
@@ -10972,13 +9469,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `UI 节点日志`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N05 — Traffic Collector
 
-- PM owner: `PM04`
-- Owned paths: `internal/node/traffic`
 - Contract version: `v1`
 - Responsibility: 周期读取 Xray Stats，计算 delta 并持久化 node/inbound/outbound/client 用量。
 - Owned state: TrafficCounter。
@@ -10988,26 +9482,24 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N01 | PM01 | 2 | N01-F03->N05-F01, N01-F06->N05-F01 |
-| N02 | PM00 | 1 | N02-F12->N05-F08 |
-| N10 | PM04 | 1 | N10-F04->N05-F07 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N01 | 2 | N01-F03->N05-F01, N01-F06->N05-F01 |
+| N02 | 1 | N02-F12->N05-F08 |
+| N10 | 1 | N10-F04->N05-F07 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N03 | PM00 | 4 | N05-F04->N03-F12, N05-F06->N03-F13, N05-F07->N03-F13, N05-F08->N03-F14 |
-| N04 | PM03 | 2 | N05-F01->N04-F10, N05-F01->N04-F06 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N03 | 4 | N05-F04->N03-F12, N05-F06->N03-F13, N05-F07->N03-F13, N05-F08->N03-F14 |
+| N04 | 2 | N05-F01->N04-F10, N05-F01->N04-F06 |
 
 
 ## N05-F01 — `CollectTrafficOnce()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | 无 |
@@ -11020,15 +9512,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `每 5 秒默认`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N05-F02 — `ParseXrayStatName(name)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-002` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | stat name |
@@ -11041,15 +9530,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `未知项忽略并 debug`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N05-F03 — `ComputeDelta(lastRaw, currentRaw, bootChanged)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-002` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 计数值 |
@@ -11062,15 +9548,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `bootChanged 时 current 作为新周期 delta 或按策略处理`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N05-F04 — `ApplyCounterDelta(scope, delta)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | scope/delta |
@@ -11083,15 +9566,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `事务`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N05-F05 — `ComputeNodeUsage(mode, deltas)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-002` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 计量模式 |
@@ -11104,15 +9584,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `模式来自本地 policy`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N05-F06 — `AggregateClientUsage(clientID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 客户端 |
@@ -11125,15 +9602,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `身份 email/tag 映射稳定`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N05-F07 — `SnapshotTraffic()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -11146,15 +9620,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `含 raw/delta/cycle/reset`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N05-F08 — `ResetScope(scopeType, scopeID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 作用域 |
@@ -11167,13 +9638,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不修改 raw baseline`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N06 — Quota & Expiry Enforcer
 
-- PM owner: `PM04`
-- Owned paths: `internal/node/quota`
 - Contract version: `v1`
 - Responsibility: 根据本地策略和流量状态实时允许/拒绝节点、入站和客户端。
 - Owned state: EnforcementState、ResetCycle。
@@ -11183,24 +9651,22 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N01 | PM01 | 1 | N01-F03->N06-F01 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N01 | 1 | N01-F03->N06-F01 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N03 | PM00 | 2 | N06-F05->N03-F16, N06-F11->N03-F14 |
-| N04 | PM03 | 3 | N06-F06->N04-F08, N06-F07->N04-F07, N06-F08->N04-F09 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N03 | 2 | N06-F05->N03-F16, N06-F11->N03-F14 |
+| N04 | 3 | N06-F06->N04-F08, N06-F07->N04-F07, N06-F08->N04-F09 |
 
 
 ## N06-F01 — `EvaluateAllPolicies(now)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | 当前时间 |
@@ -11213,15 +9679,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `每次采集后调用`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F02 — `EvaluateNodePolicy(policy, usage)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点策略/用量 |
@@ -11234,15 +9697,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `reason=node_quota/manual`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F03 — `EvaluateInboundPolicy(policy, usage, parent)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 入站策略 |
@@ -11255,15 +9715,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `独立额度`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F04 — `EvaluateClientPolicy(binding, usage, parents, now)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 客户端策略 |
@@ -11276,15 +9733,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `每节点独立`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F05 — `ApplyEnforcementPlan(plan)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 4 |
 | Kind | `service` |
 | Logical input | 状态变化 |
@@ -11297,15 +9751,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `避免每 5 秒重复重载`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F06 — `DisableVLESSClient(binding)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 客户端/入站 |
@@ -11318,15 +9769,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `多入站逐个处理`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F07 — `EnableVLESSClient(binding)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 客户端/入站 |
@@ -11339,15 +9787,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `配置仍存在于本地 policy`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F08 — `ApplyHysteriaClientChanges(changes)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | HY2 变化集合 |
@@ -11360,15 +9805,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `短暂中断允许`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F09 — `DisableInbound(inboundID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-003` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 入站 |
@@ -11381,15 +9823,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `按支持能力选择`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F10 — `DisableNodeTraffic()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-004` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 节点总额度满 |
@@ -11402,15 +9841,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `所有用户不可用`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N06-F11 — `ProcessScheduledResets(now)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 时间 |
@@ -11423,13 +9859,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `重置后重新启用满足条件对象`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N07 — Core Slot Manager
 
-- PM owner: `PM03`
-- Owned paths: `internal/node/slots`
 - Contract version: `v1`
 - Responsibility: 管理两个完整 Xray 槽的版本、配置、Active/Standby 和手动切换。
 - Owned state: CoreSlot A/B。
@@ -11439,26 +9872,24 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N02 | PM00 | 2 | N02-F10->N07-F01, N02-F11->N07-F04 |
-| N08 | PM03 | 2 | N08-F05->N07-F03, N08-F06->N07-F04 |
-| N10 | PM04 | 1 | N10-F03->N07-F01 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N02 | 2 | N02-F10->N07-F01, N02-F11->N07-F04 |
+| N08 | 2 | N08-F05->N07-F03, N08-F06->N07-F04 |
+| N10 | 1 | N10-F03->N07-F01 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N03 | PM00 | 6 | N07-F01->N03-F06, N07-F02->N03-F08, N07-F03->N03-F08, N07-F04->N03-F09, N07-F07->N03-F07, N07-F08->N03-F08 |
-| N04 | PM03 | 5 | N07-F03->N04-F01, N07-F04->N04-F03, N07-F04->N04-F02, N07-F04->N04-F05, N07-F08->N04-F05 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N03 | 6 | N07-F01->N03-F06, N07-F02->N03-F08, N07-F03->N03-F08, N07-F04->N03-F09, N07-F07->N03-F07, N07-F08->N03-F08 |
+| N04 | 5 | N07-F03->N04-F01, N07-F04->N04-F03, N07-F04->N04-F02, N07-F04->N04-F05, N07-F08->N04-F05 |
 
 
 ## N07-F01 — `GetSlots()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -11471,15 +9902,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `保证最多一个 active`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N07-F02 — `InstallCore(slot, version, source)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 槽/版本/官方 URL |
@@ -11492,15 +9920,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不做额外 checksum`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N07-F03 — `StageConfig(slot, revision, config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 4 |
 | Kind | `service` |
 | Logical input | 槽/revision/config |
@@ -11513,15 +9938,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `测试失败 slot=failed，不影响 Active`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N07-F04 — `ActivateSlot(target)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 5 |
 | Kind | `orchestrator` |
 | Logical input | A/B |
@@ -11534,15 +9956,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败重新启原槽`; always include request/task/node/module/function context when available. |
 | Required verification | 编排测试使用 fake 依赖；验证调用顺序、失败停止点和最终状态。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N07-F05 — `MarkStandby(slot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-006` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 槽 |
@@ -11555,15 +9974,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不启动`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N07-F06 — `RollbackActive()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -11576,15 +9992,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `UI 明确操作`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N07-F07 — `DeleteSlotContent(slot)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 非 Active 槽 |
@@ -11597,15 +10010,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Active 禁止`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N07-F08 — `RepairSlotState()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | systemd + DB |
@@ -11618,13 +10028,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `仅修复明显状态`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N08 — Deployment Apply
 
-- PM owner: `PM03`
-- Owned paths: `internal/node/deploy`
 - Contract version: `v1`
 - Responsibility: 接收已上传 bundle，更新节点 policy 和目标 Slot。
 - Owned state: Inbox、DeploymentRecord。
@@ -11634,24 +10041,22 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N02 | PM00 | 8 | N02-F09->N08-F01, N02-F09->N08-F02, N02-F09->N08-F03, N02-F09->N08-F04, N02-F09->N08-F05, N02-F09->N08-F06… |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N02 | 8 | N02-F09->N08-F01, N02-F09->N08-F02, N02-F09->N08-F03, N02-F09->N08-F04, N02-F09->N08-F05, N02-F09->N08-F06… |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N03 | PM00 | 2 | N08-F02->N03-F04, N08-F04->N03-F03 |
-| N07 | PM03 | 2 | N08-F05->N07-F03, N08-F06->N07-F04 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N03 | 2 | N08-F02->N03-F04, N08-F04->N03-F03 |
+| N07 | 2 | N08-F05->N07-F03, N08-F06->N07-F04 |
 
 
 ## N08-F01 — `InspectBundle(path)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-007` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | bundle path |
@@ -11664,15 +10069,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不做密码学验证`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N08-F02 — `ValidateBundleTarget(manifest)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | node_id/schema |
@@ -11685,15 +10087,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `功能性校验`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N08-F03 — `ExtractBundle(path, staging)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-007` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | bundle |
@@ -11706,15 +10105,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败清理 staging`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N08-F04 — `ApplyPolicyDocument(policy)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 流量/客户端策略 |
@@ -11727,15 +10123,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不清零 usage`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N08-F05 — `StageBundleToSlot(manifest, config)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 目标槽 |
@@ -11748,15 +10141,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Active 仍运行`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N08-F06 — `SwitchIfRequested(manifest)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | switch_after_apply |
@@ -11769,15 +10159,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `由 UI 参数控制`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N08-F07 — `RecordDeployment(result)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-007` |
 | Function points | 8 |
 | Kind | `service` |
 | Logical input | 结果 |
@@ -11790,15 +10177,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `snapshot 可回传`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N08-F08 — `CleanupInbox()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM03` |
-| Implementation owner | `Worker` / `WP-PM03-008` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -11811,13 +10195,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `保留最近 N 个`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N09 — Certificate Autonomy
 
-- PM owner: `PM05`
-- Owned paths: `internal/node/cert`
 - Contract version: `v1`
 - Responsibility: 在节点本地签发/续签证书并通知 Xray 重载。
 - Owned state: CertificatePolicy、CertificateState。
@@ -11827,26 +10208,24 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N01 | PM01 | 1 | N01-F03->N09-F04 |
-| N02 | PM00 | 2 | N02-F13->N09-F03, N02-F14->N09-F04 |
-| N10 | PM04 | 1 | N10-F05->N09-F07 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N01 | 1 | N01-F03->N09-F04 |
+| N02 | 2 | N02-F13->N09-F03, N02-F14->N09-F04 |
+| N10 | 1 | N10-F05->N09-F07 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N03 | PM00 | 2 | N09-F05->N03-F05, N09-F07->N03-F04 |
-| N04 | PM03 | 1 | N09-F06->N04-F04 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N03 | 2 | N09-F05->N03-F05, N09-F07->N03-F04 |
+| N04 | 1 | N09-F06->N04-F04 |
 
 
 ## N09-F01 — `InstallACMEClient()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `Worker` / `WP-PM05-002` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -11859,15 +10238,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `按需运行`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N09-F02 — `ApplyCertificatePolicy(policy)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `Worker` / `WP-PM05-002` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 域名/CF token/path/timer |
@@ -11880,15 +10256,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `NAS 离线可运行`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N09-F03 — `IssueCertificate(profileID)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 策略 |
@@ -11901,15 +10274,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `日志隐藏 token`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N09-F04 — `RenewDueCertificates(now)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 当前时间 |
@@ -11922,15 +10292,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `默认每日 timer`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N09-F05 — `InstallCertificateFiles(result)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | ACME 产物 |
@@ -11943,15 +10310,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `权限正确`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N09-F06 — `ReloadXrayAfterRenew()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -11964,15 +10328,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `失败保留原证书文件`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N09-F07 — `GetCertificateSnapshot()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM05` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -11985,13 +10346,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Controller 拉取`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N10 — System Metrics & Snapshot
 
-- PM owner: `PM04`
-- Owned paths: `internal/node/metrics`
 - Contract version: `v1`
 - Responsibility: 生成 Controller 所需的一次性节点快照。
 - Owned state: 无长期业务状态；读取系统和 State DB。
@@ -12001,26 +10359,24 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N02 | PM00 | 1 | N02-F08->N10-F07 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N02 | 1 | N02-F08->N10-F07 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N04 | PM03 | 1 | N10-F02->N04-F05 |
-| N05 | PM04 | 1 | N10-F04->N05-F07 |
-| N07 | PM03 | 1 | N10-F03->N07-F01 |
-| N09 | PM05 | 1 | N10-F05->N09-F07 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N04 | 1 | N10-F02->N04-F05 |
+| N05 | 1 | N10-F04->N05-F07 |
+| N07 | 1 | N10-F03->N07-F01 |
+| N09 | 1 | N10-F05->N09-F07 |
 
 
 ## N10-F01 — `CollectSystemMetrics()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `Worker` / `WP-PM04-005` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -12033,15 +10389,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `命令/文件读取失败字段标记 unavailable`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N10-F02 — `CollectXrayMetrics()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -12054,15 +10407,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不依赖公网`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N10-F03 — `CollectSlotSnapshot()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -12075,15 +10425,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `State DB`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N10-F04 — `CollectTrafficSnapshot()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -12096,15 +10443,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `State DB`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N10-F05 — `CollectCertificateSnapshot()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -12117,15 +10461,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `State DB/文件`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N10-F06 — `BuildNodeSnapshot()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 2 |
 | Kind | `pure_or_adapter` |
 | Logical input | 全部采集器 |
@@ -12138,15 +10479,12 @@ None; module is a leaf/provider.
 | Postconditions | 不修改外部状态；返回稳定、可序列化结果或明确错误。 |
 | Error/debug contract | `每段带 duration/error`; always include request/task/node/module/function context when available. |
 | Required verification | 表驱动单元测试；正常、边界、无效组合；必要时 golden/round-trip。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N10-F07 — `PrintSnapshotJSON()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | CLI |
@@ -12159,13 +10497,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Controller 解析`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N11 — Node System Operations
 
-- PM owner: `PM06`
-- Owned paths: `internal/node/systemops`
 - Contract version: `v1`
 - Responsibility: 执行 apt、kernel、优化、重启和自定义命令。
 - Owned state: 操作日志。
@@ -12175,23 +10510,21 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N02 | PM00 | 5 | N02-F15->N11-F03, N02-F16->N11-F04, N02-F17->N11-F02, N02-F18->N11-F08, N02-F19->N11-F09 |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N02 | 5 | N02-F15->N11-F03, N02-F16->N11-F04, N02-F17->N11-F02, N02-F18->N11-F08, N02-F19->N11-F09 |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N12 | PM04 | 8 | N11-F01->N12-F01, N11-F02->N12-F01, N11-F04->N12-F01, N11-F05->N12-F01, N11-F06->N12-F01, N11-F07->N12-F01… |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N12 | 8 | N11-F01->N12-F01, N11-F02->N12-F01, N11-F04->N12-F01, N11-F05->N12-F01, N11-F06->N12-F01, N11-F07->N12-F01… |
 
 
 ## N11-F01 — `AptUpdate()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -12204,15 +10537,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `流式输出`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N11-F02 — `SystemUpgrade(mode)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | upgrade/dist-upgrade |
@@ -12225,15 +10555,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `返回 reboot_required`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N11-F03 — `ListKernels()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `Worker` / `WP-PM06-002` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -12246,15 +10573,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `Debian adapter`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N11-F04 — `InstallKernel(package)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 包名 |
@@ -12267,15 +10591,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不自动重启`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N11-F05 — `SetDefaultKernel(version)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 版本 |
@@ -12288,15 +10609,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `输出最终默认`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N11-F06 — `ApplyTuningPreset(preset)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | sysctl/limits |
@@ -12309,15 +10627,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `模块脚本分文件`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N11-F07 — `RemoveSelectedServices(list)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 服务/包 |
@@ -12330,15 +10645,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `由 UI 明确选择`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N11-F08 — `Reboot()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -12351,15 +10663,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `返回后 SSH 断开正常`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N11-F09 — `RunCustomCommand(command)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM06` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | shell string |
@@ -12372,13 +10681,10 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `完整 stdout/stderr/exit code`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 # N12 — Node Events & State Export
 
-- PM owner: `PM04`
-- Owned paths: `internal/node/events`
 - Contract version: `v1`
 - Responsibility: 保存离线期间事件并支持 Controller 拉取/备份。
 - Owned state: NodeEvent、sequence cursor。
@@ -12388,25 +10694,23 @@ None; module is a leaf/provider.
 
 ## Incoming module connections
 
-| Caller module | Caller PM | Function edges | Examples |
-|---|---|---|---|
-| N01 | PM01 | 1 | N01-F03->N12-F06 |
-| N02 | PM00 | 4 | N02-F20->N12-F04, N02-F21->N12-F05, N02-F22->N12-F02, N02-F23->N12-F03 |
-| N11 | PM06 | 8 | N11-F01->N12-F01, N11-F02->N12-F01, N11-F04->N12-F01, N11-F05->N12-F01, N11-F06->N12-F01, N11-F07->N12-F01… |
+| Caller module | Function edges | Examples |
+|---|---|---|
+| N01 | 1 | N01-F03->N12-F06 |
+| N02 | 4 | N02-F20->N12-F04, N02-F21->N12-F05, N02-F22->N12-F02, N02-F23->N12-F03 |
+| N11 | 8 | N11-F01->N12-F01, N11-F02->N12-F01, N11-F04->N12-F01, N11-F05->N12-F01, N11-F06->N12-F01, N11-F07->N12-F01… |
 
 ## Outgoing module connections
 
-| Callee module | Provider PM | Function edges | Examples |
-|---|---|---|---|
-| N03 | PM00 | 6 | N12-F01->N03-F18, N12-F02->N03-F19, N12-F03->N03-F20, N12-F04->N03-F21, N12-F05->N03-F22, N12-F06->N03-F19 |
+| Callee module | Function edges | Examples |
+|---|---|---|
+| N03 | 6 | N12-F01->N03-F18, N12-F02->N03-F19, N12-F03->N03-F20, N12-F04->N03-F21, N12-F05->N03-F22, N12-F06->N03-F19 |
 
 
 ## N12-F01 — `AppendEvent(type, payload)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 事件 |
@@ -12419,15 +10723,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不要求企业审计`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N12-F02 — `ListEvents(after, limit)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | cursor |
@@ -12440,15 +10741,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `按 sequence`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N12-F03 — `AckEvents(sequence)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | cursor |
@@ -12461,15 +10759,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `不影响功能状态`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N12-F04 — `ExportRuntimeState()`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 无 |
@@ -12482,15 +10777,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `包含 traffic/reset/slot/policy`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N12-F05 — `ImportRuntimeState(package)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 恢复包 |
@@ -12503,15 +10795,12 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `避免恢复后误启用已超额用户`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |
 
 
 ## N12-F06 — `CleanupOldEvents(policy)`
 
 | Contract field | Value |
 |---|---|
-| PM/interface owner | `PM04` |
-| Implementation owner | `PM` |
 | Function points | 3 |
 | Kind | `service` |
 | Logical input | 保留策略 |
@@ -12524,4 +10813,3 @@ None; module is a leaf/provider.
 | Postconditions | 成功时行为结果可通过返回值、持久化状态或任务日志观察。 |
 | Error/debug contract | `磁盘保护`; always include request/task/node/module/function context when available. |
 | Required verification | 单元测试 + 至少一个调用方集成测试；验证副作用和错误码。 |
-| Contract-change rule | PM-owned. Worker must stop if implementation requires a new call, signature, shared schema, API route, DB owner or error/event code. |

@@ -1,5 +1,7 @@
 # N03-F03 — WithStateTx(fn)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现 Node state core 的 `WithStateTx(db *sql.DB, fn func(*sql.Tx) error) error`。
 
 包含的 Function ID：N03-F03（仅此一项）。

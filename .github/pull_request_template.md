@@ -11,8 +11,9 @@
 ## Completion evidence
 
 
-## Known limitations, workaround, and technical debt
+## Known limitations and explicitly authorized incomplete debt
+
+Only include debt explicitly allowed by the user or frozen contract; otherwise write `none`.
 
 
 ## Out of scope
-
