@@ -14,12 +14,12 @@
 - 本 Supervisor 已完成 fresh 接管。原 Reviewer Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 在额度恢复后
   连续产生空回合，保持可见、不归档且不计 Active；替代 Reviewer
   `01a05247-a5e6-7090-a90e-1ef14e6dc180` 已选择 PM06 C16-F06 `RenderFinalMask` 为唯一 ready leaf 并归档。
-- PM05 C13-F08 `BuildWireGuardOutboundIR` 已完整收口：#939 CLOSED、#940 MERGED，product merge
-  `29fd4c3fb3e2f87b7b6081a9ed870519707265e4`，durable main
-  `0cf1d1611b261ff9a93866c740c8b53eead3456d`；对应 Worker/PM 已归档并回收。一次性 Reviewer
-  `01a05295-c711-7081-83e6-f333a268a4fa` 已选择 PM05 C13-F09 `BuildSocksOutboundIR` 并归档；正式 PM05
-  Session `01a05299-9588-7292-b67a-414a42e88d18` 已启动，负责唯一 Worker 的完整 lifecycle。
-- 当前派发 baseline 是 `0cf1d1611b261ff9a93866c740c8b53eead3456d`；fresh 当前 main 仍须在每次派发前查询。
+- PM05 C13-F08/F09 已连续收口：C13-F08 #939/#940，product merge `29fd4c3fb3e2f87b7b6081a9ed870519707265e4`；
+  C13-F09 #942/#943，product merge `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15`，durable main
+  `ee1250af9e10940f6f6b5ada56c6fc1646898d71`；对应 Worker/PM 已归档并回收。一次性 Reviewer
+  `01a052a9-1861-7231-b33b-06aff2dd9c3d` 已选择 PM05 C13-F10 `BuildHTTPOutboundIR` 并归档；正式 PM05
+  Session `01a052ac-ab9b-7b22-be33-4193b9b8c808` 已启动，负责唯一 Worker 的完整 lifecycle。
+- 当前派发 baseline 是 `ee1250af9e10940f6f6b5ada56c6fc1646898d71`；fresh 当前 main 仍须在每次派发前查询。
 - 共享 `/work/xui` 已知落后且 dirty，只允许只读核验；任何新 Role 必须在创建流程分配的独立 worktree 工作。
 
 ## 近期已交付主链
@@ -49,6 +49,7 @@
 | PM06 C16-F06 FinalMask renderer | #928 CLOSED；#929/#930 MERGED | `2bf213f9d8495ca3602cb28447e62f1d44c42bb4` / `269c07456656447cca3583f06a504ffb4b0eb202` |
 | PM05 C13-F07 Hysteria2 outbound IR | #933 CLOSED；#934/#935 MERGED | `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba` / `7cf2dade5499770d762f097ea81335985e48e5de` |
 | PM05 C13-F08 WireGuard outbound IR | #939 CLOSED；#940 MERGED | `29fd4c3fb3e2f87b7b6081a9ed870519707265e4` / `0cf1d1611b261ff9a93866c740c8b53eead3456d` |
+| PM05 C13-F09 SOCKS outbound IR | #942 CLOSED；#943 MERGED | `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15` / `ee1250af9e10940f6f6b5ada56c6fc1646898d71` |
 
 上述实现 commit 均已进入 durable main；当前 `go test ./internal/xraymodel/...` 与
 `go vet ./internal/xraymodel/...` fresh 通过。Function 细节、fixed head 和领域验证由对应 PM current、Worker
@@ -77,9 +78,9 @@
    `269c07456656447cca3583f06a504ffb4b0eb202`；它解除 C17-F02/F03 的 FinalMask renderer 依赖。唯一
    Worker/PM 已归档，相关任务分支和 clean worktree 已回收。PM05 C13-F07 `BuildHysteria2OutboundIR` 也已
    完整收口：#933 CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，
-   durable main `7cf2dade5499770d762f097ea81335985e48e5de`；它解除 C11-F04 的 HY2 outbound 依赖。PM05 C13-F08
-   `BuildWireGuardOutboundIR` 也已完整收口并解除 WireGuard outbound 依赖；当前 PM05 正在执行 C13-F09
-   `BuildSocksOutboundIR` 唯一 lifecycle，不启动或预派 caller/整条链。
+   durable main `7cf2dade5499770d762f097ea81335985e48e5de`；它解除 C11-F04 的 HY2 outbound 依赖。PM05 C13-F08/F09
+   也已完整收口并解除 WireGuard/SOCKS outbound 依赖；当前 PM05 正在执行 C13-F10
+   `BuildHTTPOutboundIR` 唯一 lifecycle，不启动或预派 caller/整条链。
 6. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
@@ -91,8 +92,8 @@
   stop/restart/status/boot-id/log/stats leaves；这些能力不代表完整 Agent runtime 或 deployment 主链。
 - N05-F01 相关已完成 prerequisites 包括 N05-F02/F03/F04/F05、N03-F10/F12/F23/F24、N04-F06/F10、
   N08-F04 与 PM04 C09-F08；compiler maps 和 C23-F09 仍是当前真实 blocker。
-- active catalog：543 Functions / 1602 points。保守完成进度：100/543 Functions（18.42%）、263/1602 points
-  （16.42%）；合同纠正、文档与 bounded slice 不重复计数。
+- active catalog：543 Functions / 1602 points。保守完成进度：101/543 Functions（18.60%）、265/1602 points
+  （16.54%）；合同纠正、文档与 bounded slice 不重复计数。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
 ## 状态维护规则
