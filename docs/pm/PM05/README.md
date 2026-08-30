@@ -87,17 +87,19 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C13-F11 `BuildBlackholeOutboundIR(outbound)` 已通过 PM fixed-head 验收。Function Issue #920 OPEN；唯一产品
-  branch `pm05/c13-f11-build-blackhole-outbound-ir`，唯一产品 PR #921 OPEN；PM tracking #22 保持 OPEN。baseline 为
+- 状态：C13-F11 `BuildBlackholeOutboundIR(outbound)` lifecycle 已完成。Function Issue #920 CLOSED；唯一产品
+  PR #921 以 merge commit `f88bcb5350213ada92b87147ff850e88e3568122` 合入 `main`；PM tracking #22
+  保持 OPEN。baseline 为
   Supervisor #919 merge `c97876e94a62d95a9f0428665c42b965716b5e56`，已包含 C13-F05 product #916
   `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` 与 durable #917
   `3fa2e3a3b885a584237e0711b8e5266449b51035`。
-- 当前任务：仅 C13-F11。创建 PM05-owned Blackhole typed arm 与 builder，保留 neutral outbound identity，
-  并真实调用已完成 C13-F12；direct caller C11-F04 只交接，不实现、不启动。
-- Active Worker：唯一正式 Worker Session `01a0522b-1042-7850-b8af-61d283bee53a`，模型
-  `gpt-5.6-luna` / reasoning `max`，assigned worktree `/home/capi/.codex/worktrees/2035/xui`，已通过 fresh
-  用户/HOME/CODEX_HOME/完全访问/权限/cwd/worktree/Git/GitHub 与 branch attach 启动验收。Worker 在唯一
-  branch/PR #921 工作并已提交 Ready handoff，等待产品合并后的最终清理指令。
+- 当前任务：无；本 PM 不自行启动下一 Function。
+- Active Worker：无。唯一正式 Worker Session `01a0522b-1042-7850-b8af-61d283bee53a`
+  （`gpt-5.6-luna` / reasoning `max`）已归档；assigned worktree
+  `/home/capi/.codex/worktrees/2035/xui`、本地/远端 product branch
+  `pm05/c13-f11-build-blackhole-outbound-ir` 已 clean 回收。Worker task
+  [`workers/c13-f11-build-blackhole-outbound-ir-920.md`](workers/c13-f11-build-blackhole-outbound-ir-920.md)
+  保留完整启动、实现、Reference、验证、验收与清理证据。
 - 合同边界：pinned Xray-core v26.7.28 的 Blackhole response 只支持 `none` 与 `http`；非法 response 和
   protocol mismatch 返回零值输出与稳定 typed error。不得改变既有 Freedom 行为或复制最终 Xray renderer。
 - 组合边界：调用 C13-F12 时使用 `ProtocolBlackhole`、`transport.Config{}`、
@@ -116,8 +118,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `c3af218c5672082d3fdab9e514e1fae6c9f23486`。PM fixed-head 已核对 allowlist、typed none/http、neutral
   identity、真实 C13-F12 调用、非法/空 response、protocol mismatch、错误零值、确定性与输入不变；现场通过
   outbound/full xraymodel tests、xraymodel vet、gofmt 与 full-branch diff check。技术债/blocker none。
+- 已交付 provider：`ResolvedOutbound` 与 `OutboundIR` 新增 PM05-owned typed Blackhole arm；
+  `BuildBlackholeOutboundIR` 显式映射 `none`/`http`，保留 ID/tag/protocol/send-through/dependency，真实调用
+  C13-F12，错误返回零值。direct consumer C11-F04 尚未启动。
 - 前序 C13-F05 current 已迁至
   [`2026-08-30_PM05_PRE_C13_F11.md`](../../archive/2026-08-30_PM05_PRE_C13_F11.md) 并同步 archive 索引。
 - 不处理：C13-F06–F10、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
   后续链，不自行裁决 C13-F06 relay 标识或 C15-F03 冲突。
-- 下一步：PM 合并 #921，并完成 Issue/current/history/index、branch/worktree/Worker Session lifecycle 收口。
+- merged-main `f88bcb5350213ada92b87147ff850e88e3568122` 已再次通过 outbound/full xraymodel tests、xraymodel vet、
+  gofmt 与 diff check。PM docs-only closeout 由 PR #922 持久化；技术债/blocker none。
+- 下一步：向 Supervisor 返回短证据包；不自行归档 PM，不启动下一 Function。
