@@ -69,6 +69,13 @@ Active/完成能力，不堆积流水。
   explicitly outside this product PR and is handed to Supervisor/future catalog integration. Draft PR #1005 remains
   unmerged for PM closeout.
 
+## PM acceptance
+
+- PM independently reviewed Worker handoff head `99465c9592e9fa9cf981482d8f354e3faf49deb1`; Standards 0 / Spec 0。
+- Fresh PM checks passed: focused tests, focused race, full `go test ./...`, gofmt, diff check, exact nine-path audit and
+  live PR mergeability. No fifth PM00 path, product conflict, fallback or authorized debt was introduced。
+- Worker Session `01a054e9-0228-7522-b6ae-2c7311064b2c` completed its turn; PM owns merge and lifecycle cleanup。
+
 上下文规则：遵守 `docs/README.md` 唯一启动链。Worker 不读取公共 PM 启动链或历史；本任务不需要历史。
 
 Active gate：Worker 第一条报告必须给出 session ID、`gpt-5.6-luna/max`、真实用户/uid、HOME/CODEX_HOME、
