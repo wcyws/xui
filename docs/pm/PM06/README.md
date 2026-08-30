@@ -107,8 +107,11 @@ consumer；本轮不自行改 catalog，也不接入 inbound。
 - baseline：`origin/main@fff647cb213ab31870c51ce4ba21ce9b2647cf63`，包含 C13-F10 product merge
   `811de79b049d62116bd73910f9ebad17c2109c0e`。启动前无重复 C16-F09 Function Issue、普通产品 PR 或远端
   实现分支；Supervisor 启动 PR #947 已合并，不是产品 PR。
-- Worker：待从 capi saved project 的唯一独立 worktree 创建，固定 `gpt-5.6-luna` / reasoning `max`；创建后
-  在本节与 tracking #298 记录 exact Session ID、权限、cwd/worktree、baseline 和唯一 branch。
+- Worker：唯一正式 Worker Session `01a052c6-8d5d-7940-9fe2-0191a0189637`，固定 `gpt-5.6-luna` /
+  reasoning `max`，由 capi saved project 创建并分配独立 worktree `/home/capi/.codex/worktrees/2878/xui`；
+  filesystem unrestricted、approval never、用户 `capi` 自有 HOME/CODEX_HOME/GitHub 认证已核验。初始
+  detached materialization 正在同一 Worker 内附着既有唯一 branch `pm06/c16-f09-render-mux`；baseline
+  `fff647cb213ab31870c51ce4ba21ce9b2647cf63`，启动文档 HEAD `697f9dc`。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F09.md`。不得修改 transport/security/compiler/IR、catalog 或其他 PM 产品路径。
 - 排除 C16-F10、C13-F06、C15-F03、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链。C13-F06 与
