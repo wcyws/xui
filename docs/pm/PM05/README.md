@@ -87,43 +87,27 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`C13-F12 ValidateOutboundCombination(outbound)` lifecycle 已完成。Function Issue #910 CLOSED；
-  唯一产品 PR #911 以 merge commit `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 合入 `main`；PM tracking
-  #22 保持 OPEN。
-  baseline 为 Supervisor dispatch #909 merge `f0f731fe41f7bbd5d453d4964d9979dee29d05dd`，其中已包含
-  C16-F05 product `f31001d614cee9022ff6615716d376cd50bfb32c` 与 durable closeout
-  `4768ff0ee873475bdef39846ac256e99bcee517c`。
-- 当前任务：无；本 PM 不自行启动下一 Function。
-- Active Worker：无。唯一正式 Worker Session `01a051f3-0f9c-7f82-aa38-0f26ba09d41b`
-  （`gpt-5.6-luna` / reasoning `max`）已归档；assigned worktree `/home/capi/.codex/worktrees/a097/xui`、
-  本地/远端产品 branch `pm05/c13-f12-validate-outbound-combination` 已 clean 回收。Worker task
-  [`workers/c13-f12-validate-outbound-combination-910.md`](workers/c13-f12-validate-outbound-combination-910.md)
-  保留完整 preflight、实现、Reference、验证、返修与验收证据。启动时 Worker 的一次全局 worktree 枚举已
-  由 PM 立即纠正，未再扩张。旧 C12-F10 完整近期快照已迁至
-  [`2026-08-30_PM05_PRE_C13_F12.md`](../../archive/2026-08-30_PM05_PRE_C13_F12.md)。
-- 冻结组合边界：VLESS 接受 RAW/XHTTP/WebSocket/gRPC 与 None/TLS/REALITY，REALITY 不接受 WebSocket；
-  Hysteria2 仅接受 Hysteria transport + TLS。Freedom、WireGuard/WARP、SOCKS5、HTTP 与 Blackhole 的当前
-  builder 合同不携带 stream/security/FinalMask，组合 validator 拒绝这些额外配置。FinalMask 只在 VLESS 与
-  Hysteria2 组合层允许；嵌套内容仍由 PM06-owned validator 负责，本 Function 不复制或调用其规则。
-- 失败语义：unsupported protocol/transport/security、transport-security 冲突或不允许的 FinalMask 返回稳定
-  machine code、`error` severity 与 UI field path；不纠正、不替换、不修改输入。findings 顺序确定。
+- 状态：`C13-F05 BuildFreedomOutboundIR(outbound)` lifecycle 启动中；PM tracking #22 保持 OPEN。baseline 为
+  Supervisor dispatch #914 merge `4b8e1373586fc66a5f48f123bf88bb21972c472b`，已包含 C13-F12 product #911
+  `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 与 closeout #912
+  `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。
+- 当前任务：只实现 C13-F05 Freedom builder；唯一 direct callee 是已完成 C13-F12，direct caller 是 C11-F04。
+  Function Issue、Worker Session 与产品 PR 待创建并回填。
+- Active Worker：无；正式 Worker 创建前需完成 Function Issue、唯一 branch、Worker task 与启动清单。旧
+  C13-F12 current 已迁至
+  [`2026-08-30_PM05_PRE_C13_F05.md`](../../archive/2026-08-30_PM05_PRE_C13_F05.md)。
+- 合同边界：最小与完整 Freedom 输入均稳定映射为 PM05-owned `OutboundIR`，保持可序列化、确定性和输入
+  不变，并真实调用 `ValidateOutboundCombination`。只支持 pinned Xray-core v26.7.28 的 `noises` 与
+  `finalRules`；不恢复 removed singular `noise` 或 legacy `ipsBlocked`。
+- 组合边界：调用 C13-F12 时 `ProtocolFreedom`，且 PM06-owned `transport.Config`、
+  `security.SecurityConfig`、`advanced.FinalMaskConfig` 保持零值；不复制其类型或 nested validation 规则。
 - 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅 `docs/pm/PM05/workers/**`。PM 维护本
-  README、#22、PM-owned archive/index 与 GitHub lifecycle。`internal/xraymodel/transport/**`、
-  `security/**`、`advanced/**`、`ir/**` 只读；如确需修改先上报 Supervisor。
-- 最小验证：合法/非法 P0 outbound 组合、稳定 UI field path、确定性、输入不变；执行 outbound/full
+  README、#22、PM-owned archive/index 与 GitHub lifecycle。`internal/xraymodel/ir/**`、`transport/**`、
+  `security/**`、`advanced/**` 只读；如确需修改先上报 Supervisor。
+- 最小验证：最小/完整 Freedom 映射、序列化确定性、输入不变、真实 validator 调用；执行 outbound/full
   xraymodel tests、xraymodel vet、gofmt 与 diff check。
-- Ready/验收：Worker implementation commit `bae253801b87a5004f417d0386a2b192274b9d15`，repaired Ready head
-  `dabf8e579c646cdd60f04c000984c7373b473cb5`。PM fixed-head 已核对 allowlist、typed aggregate、完整 frozen
-  矩阵、无 direct callee、stable paths/codes、确定性与输入不变，并现场通过两组 tests、xraymodel vet、gofmt
-  与 diff check；final PR head `286c26d7d4e2207193d421a18916f4651ac7078d` 与 merged-main
-  `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 复验通过。
-- Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；实际核对
-  `infra/conf/xray.go`、`infra/conf/transport_internet.go`、`infra/conf/hysteria.go`。采用 outbound
-  `streamSettings` typed 组合、REALITY transport 限制与 Hysteria v2；拒绝超出 current P0 builder 合同的
-  其他协议/通用 stream 扩张及 PM06 nested validation 复制。
-- 不处理：C13-F05–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
-  后续链，不裁决 allowInsecure/removed-feature 冲突。
-- 已交付 provider：C13-F05/F06/F07/F08/F09/F10/F11 可构造 `outbound.Config` 并调用
-  `ValidateOutboundCombination`；这些 caller 尚未实现。C13-F12 只解除七个 builder 的 validator 前置，
-  不直接解除 C11-F04。
-- 下一步：仅向 Supervisor 返回短证据包；不自行启动下一 Function。
+- Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；C13-F05 需记录实际
+  Freedom 文件、采用与拒绝内容。
+- 不处理：C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
+  后续链，不裁决 C15-F03 冲突。
+- 下一步：创建唯一 Function Issue、Worker task 和唯一正式 Worker，完成启动验收后只推进本 Function。
