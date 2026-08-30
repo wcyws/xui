@@ -87,7 +87,22 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C13-F07 `BuildHysteria2OutboundIR(outbound)` lifecycle 已完成。Function Issue #933 CLOSED；唯一产品
+- 状态：C13-F08 `BuildWireGuardOutboundIR(outbound)` lifecycle 已启动。Function Issue #939 OPEN；唯一实现
+  branch `pm05/c13-f08-build-wireguard-outbound-ir`；唯一产品 PR 尚未创建；PM tracking #22 保持 OPEN。fresh
+  baseline 为 `dbef4b48724181c0f0ac44d2d2c67ee9b11adc41`。
+- 当前任务：C13-F08。依据 pinned Xray-core `v26.7.28@5ca6f4b7` 冻结 typed WireGuard/WARP surface：private
+  key、addresses、peers（endpoint/public key/pre-shared key）、reserved bytes、interface、MTU、workers。
+  validator-first；字段/协议错误返回 zero output typed error；保持 neutral identity、确定性和输入不变。
+- Active Worker：正式 Worker Session 待创建；task
+  [`workers/c13-f08-build-wireguard-outbound-ir-939.md`](workers/c13-f08-build-wireguard-outbound-ir-939.md)。
+- 调用边：direct callee 为 C13-F12 `ValidateOutboundCombination`；future direct caller 为 C11-F04，本轮不启动。
+- 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅本 task。PM 维护本 README、#22、
+  archive/index 与 GitHub lifecycle。
+- 最小验证：完整合法映射、reserved/interface、协议不匹配、validator failure、caller-shaped seam、确定性/
+  输入不变；focused outbound/full xraymodel tests、xraymodel vet、gofmt 与 allowlist diff。
+- 不处理：WARP 账户向导、renderer/compiler、C11-F04、C13-F06/F09/F10 或 C15-F03；不触碰或裁决 relay 与
+  allowInsecure/removed-feature。
+- 上一已完成状态：C13-F07 `BuildHysteria2OutboundIR(outbound)` lifecycle 已完成。Function Issue #933 CLOSED；唯一产品
   PR #934 以 merge commit `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba` 合入 `main`；PM tracking #22
   保持 OPEN。baseline 为 Reviewer selection #932 merge `c3af37da5464aa922301dacd2616e9d380661b20`。
 - 当前任务：无；本 PM 不自行启动下一 Function。
