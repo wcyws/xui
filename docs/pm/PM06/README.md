@@ -99,10 +99,14 @@ partial/fallback/retry。C16-F05 closeout 已迁入
   approval never 与 sudo/root capability 已 fresh 验证。
 - baseline：`HEAD=origin/main@72b1dfcafc5dca373fddaa5b255ec6dde047d9f7`，包含 #921–#927；唯一实现 branch
   `pm06/c16-f06-render-final-mask`。fresh 查询确认启动前无重复 C16-F06 Function Issue、普通产品 PR 或远端实现分支。
-- Worker：尚未启动；启动后只允许一个正式 Worker Session，固定 `gpt-5.6-luna` / reasoning `max`，独立
-  worktree，并完成模型、权限、用户环境、Git/GitHub、baseline、branch 与重复 Role 验收后才记 Active。
+- Worker：唯一正式 Worker Session `01a0524f-0d5b-7bd2-a85b-6bdf892fb511`，固定 `gpt-5.6-luna` /
+  reasoning `max`，系统分配 worktree `/home/capi/.codex/worktrees/38b6/xui`；用户 `capi` 自有
+  HOME/CODEX_HOME/GitHub 认证、filesystem unrestricted、approval never 与 sudo/root capability 已 fresh
+  验证。初始 detached materialization 已在同一 Worker 内纠正，现附着唯一 branch/upstream
+  `pm06/c16-f06-render-final-mask`，HEAD `e1c5927e8ed653a02d6b26af410d21b2446c1220`，工作区干净；PM 启动验收通过。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F06.md`。不得修改 transport/security/compiler/IR 或其他 PM 产品路径。
 - 排除 C13-F06–F10、C15-F03、其他 C16、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链；
   C13-F06 relay 标识与 C15-F03 allowInsecure/removed-feature 冲突保持未裁决。
-- 下一步：创建并验收唯一正式 Worker；实现、fixed-head review、同一 PR 返修、PM 合并与完整 lifecycle 收口。
+- 下一步：授权同一 Worker 实现与创建唯一产品 PR；随后由 PM fixed-head review、同一 PR 返修、合并与完整
+  lifecycle 收口。
