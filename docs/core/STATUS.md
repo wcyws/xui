@@ -11,9 +11,9 @@
   `/home/capi/.codex/worktrees/f2e1/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
   源 Supervisor `01a051c2-7408-7012-8bc3-5bd59c954754` 已在本 Session fresh 接管确认后归档。
-- 本 Supervisor 已完成 fresh 接管。一次性 Reviewer Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 已创建，
-  先前 capi 额度为零的等待不计项目 blocker，Session 保持可见且未归档。用户已发送“继续”，按最新裁决
-  视为同用户额度恢复，现由原 Reviewer 直接续跑并选择唯一 ready leaf，不创建替代 Reviewer。
+- 本 Supervisor 已完成 fresh 接管。原 Reviewer Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 在额度恢复后
+  连续产生空回合，保持可见、不归档且不计 Active；替代 Reviewer
+  `01a05247-a5e6-7090-a90e-1ef14e6dc180` 已选择 PM06 C16-F06 `RenderFinalMask` 为唯一 ready leaf 并归档。
 - 最近 PM durable baseline 是 `cd9b5eaddb503d54e1633ea250e34414b484d885`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
   worktree 已回收。
@@ -65,8 +65,11 @@
    `f88bcb5350213ada92b87147ff850e88e3568122`，durable main
    `cd9b5eaddb503d54e1633ea250e34414b484d885`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；
    C11-F04 尚缺 C13-F06–F10。C13-F06 relay 标识与 C15-F03 冲突均不得自行裁决；也不直接启动 C11-F04、
-   C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
-5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
+   C17-F02/F03/F01、C23-F09 或 N05-F01。
+5. fresh Reviewer 已选择 C16-F06 `RenderFinalMask` 为唯一下一项：唯一直接 callee/provider C16-F05 已合入，
+   直接 callers/consumers 为 C17-F02/F03；相关普通 Issue/PR/branch 均不存在。下一步只启动唯一 PM06，
+   由 PM 管理唯一 Worker 的完整 lifecycle；本批不启动或预派任何 caller/相邻 Function。
+6. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
 ## 当前能力基线
