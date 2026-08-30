@@ -55,4 +55,107 @@ cwd/worktree、GitHub token、origin/main、#22/#939、唯一 branch/PR 与 Acti
 main/branch head。合同、文档或路径冲突立即停止并报 PM，不自行猜测。仅 token/credits/usage 不可用时保留
 Session/branch/worktree，等待 PM 恢复；不记项目 blocker、不归档、不替换、不跨用户。
 
-启动状态：等待 PM 记录 exact Worker Session、assigned cwd/worktree 和 baseline 后开始实现。
+## Worker preflight / resumed execution
+
+- 2026-08-30 fresh startup was accepted by PM05. The exact Worker Session is
+  `01a05285-403d-7f43-9421-4f113e0a7071`; Role is the sole C13-F08 Worker;
+  model/reasoning is `gpt-5.6-luna` / `max`.
+- The current Linux user is `capi` (`uid=1002`, `gid=0`, groups include
+  `root`/`sudo`), using `HOME=/home/capi`, `CODEX_HOME=/home/capi/.codex`, its
+  own configuration/authentication/token, and fully accessible filesystem with
+  approval policy `never`; Linux user was not switched to `root`.
+- Assigned cwd/worktree is `/home/capi/.codex/worktrees/91bb/xui`. The Worker
+  uses only this worktree and did not enter or clean `/work/xui` or another
+  Role worktree.
+- The fresh task branch is
+  `pm05/c13-f08-build-wireguard-outbound-ir`, tracking the same remote branch.
+  PM-authorized resumed HEAD is `7597c371c11761ab00d19e9c76ea3c8d812a5528`;
+  `origin/main` is `dbef4b48724181c0f0ac44d2d2c67ee9b11adc41`. Function Issue
+  #939 and PM tracking #22 are OPEN; no duplicate product PR existed at
+  resume.
+- PM05 resolved the pinned-source surface discrepancy: `Interface string` and
+  `Workers int32` are PM05-owned neutral fields. `Interface` is an opaque
+  selector/hint and is not `noKernelTun` or the runtime tun name; `Workers` is
+  a neutral tuning hint, with `0` unset and negative values invalid. This
+  builder maps both without claiming pinned-renderer support.
+
+## Implementation
+
+- Implementation commit: `dcec07c3f722370d47c9b3fa1b3925604420e6b7`
+  (`feat(pm05): build wireguard outbound ir`).
+- Added the typed `WireGuardConfig` arm to `ResolvedOutbound` and `OutboundIR`
+  and implemented `BuildWireGuardOutboundIR` in
+  `internal/xraymodel/outbound/wireguard.go`.
+- The builder first calls C13-F12 with the input protocol, zero transport,
+  `KindNone` security, and an empty FinalMask. Unknown protocols stop at that
+  validator failure; valid standalone non-WireGuard protocols then stop at the
+  explicit protocol mismatch.
+- The accepted neutral surface is exactly `PrivateKey`, `Addresses`, typed
+  `Peers` (`Endpoint`, `PublicKey`, `PreSharedKey`), `Reserved`, `Interface`,
+  `MTU`, and `Workers`. It checks only the task boundaries: required/nonblank
+  key/address/peer fields, no edge whitespace on addresses and required peer
+  text, optional nonblank pre-shared key, nil/empty-or-three reserved bytes,
+  and non-negative MTU/Workers. Key decoding, normalization, network probing,
+  WARP account generation, and renderer behavior are not implemented.
+- Address, peer, and reserved slices are copied before returning the typed arm;
+  neutral identity (`ID`, `Tag`, `Protocol`, `SendThrough`, and
+  `DependencyOutboundID`) is preserved. All failures return zero `OutboundIR`
+  and a typed `xray.outbound.wireguard_invalid` error with only safe path/code
+  context.
+- Focused tests are in `internal/xraymodel/outbound/wireguard_test.go` and
+  `wireguard_external_test.go`; the latter proves the exported future-caller
+  shape without starting C11-F04.
+
+## Reference evidence
+
+- Manifest entry `docs/catalog/reference_manifest.yaml` pins Xray-core
+  `v26.7.28` at
+  `5ca6f4b7d4dc20a881d4330e498892697627ec0c`; the current detached checkout in
+  this assigned worktree was verified at that exact commit.
+- Direct files read: `infra/conf/wireguard.go` and
+  `proxy/wireguard/config.proto`. The current source provides the SecretKey,
+  Address, peer Endpoint/PublicKey/PreSharedKey, MTU, and Reserved surfaces;
+  it validates Reserved as empty or exactly three bytes. The builder adopts
+  those field meanings as neutral concepts while exposing the user-frozen
+  `PrivateKey`/`Addresses` names.
+- Historical worker evidence read from `e18b52a` and `8626311^`:
+  `WireGuardConfig.NumWorkers` existed as the historical `json:"workers"`
+  int/int32 surface; commit `8626311` removed it from the pinned current
+  config. The neutral `Workers int32` field is therefore retained only by the
+  explicit current PM05 contract, with no claim that the pinned renderer
+  consumes it.
+- `Interface` is neutral-only because neither the pinned config nor proto has
+  that field. The runtime `CalculateInterfaceName`/tun helper and
+  `NoKernelTun` were explicitly rejected as mappings. Also rejected are Xray
+  key decoding/normalization, `AllowedIPs`, `KeepAlive`, `DomainStrategy`,
+  and all renderer/schema behavior. Renderer consumer reconciliation is a
+  handoff limitation, not a blocker or tech-debt Issue for this Function.
+
+## Verification
+
+- `go test -count=1 ./internal/xraymodel/outbound/...`: PASS.
+- `go test -count=1 ./internal/xraymodel/...`: PASS for advanced, compiler,
+  inbound, ir, outbound, security, and transport packages.
+- `go vet ./internal/xraymodel/...`: PASS (no output, exit 0).
+- `test -z "$(gofmt -l internal/xraymodel/outbound)"`: PASS.
+- `git diff --check`: PASS; staged product diff check also passed.
+- Product allowlist at implementation commit contains only
+  `internal/xraymodel/outbound/freedom.go`, `wireguard.go`,
+  `wireguard_test.go`, and `wireguard_external_test.go`; no PM06/shared IR,
+  renderer/compiler, caller, fallback, downgrade, or compatibility logic was
+  changed.
+
+## Handoff data flow and document follow-up
+
+`ResolvedOutbound` WireGuard arm → C13-F12 `ValidateOutboundCombination` →
+field-boundary checks → copied typed WireGuard arm in `OutboundIR` → future
+compiler. Every failure stops before output construction; C11-F04 remains a
+future caller and was not started.
+
+Technical debt: none. Blocker: none after PM05's explicit neutral-field
+裁决. PM-owned follow-up remains necessary at
+`docs/pm/PM05/README.md:90-111` and tracking #22: replace the pre-implementation
+status/head and record the implementation/Ready head, PR, and Reference
+decision. The archive index entry for the pre-C13-F08 snapshot should remain a
+historical pointer; any closeout/current migration is outside this Worker's
+allowed document path.
