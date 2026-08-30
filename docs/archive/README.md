@@ -295,6 +295,13 @@
   本 Supervisor 接管后的 C16-F05、C13-F12、C13-F05、C13-F11 lifecycle、当前 main、Role/branch 回收、
   C13-F06/C15-F03 未决冲突和主动换届；下一步仍须回到 `docs/core/STATUS.md` 与 fresh 事实。
 
+## 2026-08-30 Supervisor C13-F07 收口后换届
+
+- [`2026-08-30_SUPERVISOR_PRE_HANDOFF_C13_F07.md`](2026-08-30_SUPERVISOR_PRE_HANDOFF_C13_F07.md)：记录
+  本 Supervisor fresh 接管、token/额度 lifecycle 裁决、异常空回合 Reviewer、C16-F06/C13-F07 产品与
+  closeout lifecycle、Role/branch/worktree 回收和因多轮通信触发的主动换届；下一步仍须回到
+  `docs/core/STATUS.md` 与 fresh 事实。
+
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 
 - [`2026-08-30_PM05_PRE_C12_F08.md`](2026-08-30_PM05_PRE_C12_F08.md)：PM05 从已完成 Neutral IR

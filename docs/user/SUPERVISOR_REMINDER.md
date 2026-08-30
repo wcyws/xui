@@ -39,6 +39,8 @@
   CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，durable main
   `7cf2dade5499770d762f097ea81335985e48e5de`；对应 Worker/PM 已归档并回收。下一步由一次性 Reviewer 从
   C13-F08–F10 与其他 fresh ready leaf 中选择唯一项，继续避开 C13-F06/C15-F03 冲突且不预派后续链。
+- 当前 Supervisor 已因多轮 Role 通信与上下文增长冻结新调度并准备正式换届；当前无 Active Reviewer、PM
+  或 Worker。继任者 fresh 接管后立即自动继续上述一次性 Reviewer 主链。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 

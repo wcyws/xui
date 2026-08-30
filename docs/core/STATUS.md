@@ -14,6 +14,8 @@
 - 本 Supervisor 已完成 fresh 接管。原 Reviewer Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 在额度恢复后
   连续产生空回合，保持可见、不归档且不计 Active；替代 Reviewer
   `01a05247-a5e6-7090-a90e-1ef14e6dc180` 已选择 PM06 C16-F06 `RenderFinalMask` 为唯一 ready leaf 并归档。
+- 本 Supervisor 已完成 C16-F06 与 C13-F07 两轮完整 lifecycle，现因多轮 Role 通信与上下文增长冻结新调度，
+  等待继任 Supervisor fresh 接管。当前无 Active Reviewer、PM 或 Worker。
 - 最近 PM durable baseline 是 `7cf2dade5499770d762f097ea81335985e48e5de`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
   worktree 已回收。
