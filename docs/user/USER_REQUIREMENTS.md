@@ -96,6 +96,9 @@
   env/CLI/fallback。
 - runnable Controller configuration/startup contract 与实现已完成；当前主线按 `STATUS.md` 的 fresh
   依赖选择继续推进，不恢复旧 PM00/PM16/Worker，也不重复启动已完成合同或 bounded slice。
+- C14-F07 gRPC transport 使用 pinned Xray-core `v26.7.28@5ca6f4b7` 的八字段完整 typed surface：
+  `serviceName`、`authority`、`multiMode`、`idle_timeout`、`health_check_timeout`、
+  `permit_without_stream`、`initial_windows_size`、`user_agent`；不得缩减为仅三字段或改用 Raw passthrough。
 - 测试保持最小化，功能测试满足当前明确需求即可。旧 source 的大型测试清单只作候选案例参考，不是
   固定 DoD、全量矩阵或额外 Gate。
 - Codex 产品主线优先。Zcode 仅在用户明确启用且存在合同冻结、路径独占、低状态风险、易机械验收、

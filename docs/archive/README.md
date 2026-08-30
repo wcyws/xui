@@ -160,6 +160,13 @@
   发生上下文或理解漂移时主动冻结新调度、等待活动 PM 返回、持久化并换届的六条逐字原文。current 规则
   仍以 `USER_REQUIREMENTS.md`、Supervisor route、`DELIVERY.md` 与 fresh Role/Git/GitHub 事实为准。
 
+## 2026-08-30 C14-F07 gRPC surface 裁决
+
+- [`2026-08-30_USER_DIALOGUE_C14_F07_GRPC_SURFACE.md`](2026-08-30_USER_DIALOGUE_C14_F07_GRPC_SURFACE.md)：
+  关键词 `C14-F07`、`gRPC`、`八字段`、`serviceName`、`idle_timeout`、`user_agent`；保存用户在三字段与
+  pinned Xray-core 八字段方案之间选择完整八字段 surface 的原始回复与解释上下文。current 产品合同见
+  `docs/core/PRODUCT.md`。
+
 ## 2026-08-30 PM04 C09-F08 启动前 current 整理
 
 - [`2026-08-30_PM04_PRE_C09_F08.md`](2026-08-30_PM04_PRE_C09_F08.md)：PM04 从已闭环

@@ -33,7 +33,8 @@
 - **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、
   HTTPS、IPC、Xray IR/compiler、deployment 与自治能力。出现合同缺口时先查已登记 Reference，并按需
   横向抽查同类高关注项目；把可复用事实与架构差异整理后，再将真正剩余的产品选择交给用户。官方
-  Xray/sing-box Core 复用、XUI 只做外围、P0 Xray-only 及最小 Core Adapter 裁决见 archive 索引对应专题。
+  Xray/sing-box Core 复用、XUI 只做外围、P0 Xray-only、最小 Core Adapter，以及 C14-F07 gRPC 八字段
+  完整 surface 裁决见 archive 索引对应专题。
 - **Zcode 协作裁决**：只有用户当轮明确要求时才管理 live Zcode；历史队列、计数和称谓不构成当前授权。
 - **历史 Function 与交付证据**：按 Function ID、日期、Issue/PR、commit 或模块关键词读取 Reviewer、PM、
   Worker 和状态快照；读取后仍须以 fresh 代码/Git/GitHub/Role 事实为准。
