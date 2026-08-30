@@ -23,11 +23,12 @@
 
 ## Current
 
-- Active task 是 `C03-F06 TestNodeSSH(nodeID)`：Function Issue
-  [#995](https://github.com/wcyws/xui/issues/995)、branch `pm02/c03-f06-test-node-ssh` 与
-  [`workers/c03-f06-test-node-ssh.md`](workers/c03-f06-test-node-ssh.md)。唯一 Worker Session 创建后以 fresh
-  Session/PR metadata 回填；Role 活动状态同时以 tracking
-  [#38](https://github.com/wcyws/xui/issues/38) 为准。
+- Active task `C03-F06 TestNodeSSH(nodeID)` 的唯一 Worker 已 Ready：Function Issue
+  [#995](https://github.com/wcyws/xui/issues/995)、PR [#996](https://github.com/wcyws/xui/pull/996)、branch
+  `pm02/c03-f06-test-node-ssh`、实现 commit
+  `b7fd4e1a16dddfd6c3ecb1e86ceba840d2381e8f` 与
+  [`workers/c03-f06-test-node-ssh.md`](workers/c03-f06-test-node-ssh.md) 已关联；PM02 负责 fresh exact-head
+  验收，Role 活动状态同时以 tracking [#38](https://github.com/wcyws/xui/issues/38) 为准。
 - `C05-F02-HOST-KEY-PROVIDER` 前置切片由任务
   [#972](https://github.com/wcyws/xui/issues/972)、PR [#973](https://github.com/wcyws/xui/pull/973) 和
   [`workers/c05-f02-host-key-provider.md`](workers/c05-f02-host-key-provider.md) 完成交付。它提供

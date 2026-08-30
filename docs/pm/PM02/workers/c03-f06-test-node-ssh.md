@@ -40,6 +40,23 @@ GitHub PM issue / Worker issue：PM tracking #38；Function Issue #995；branch
 
 明确允许但尚未完成的技术债及退出条件：无。
 
+## Ready 证据
+
+- Worker 状态：Ready；实现 commit `b7fd4e1a16dddfd6c3ecb1e86ceba840d2381e8f` 已 push 到唯一 branch
+  `pm02/c03-f06-test-node-ssh`，PR [#996](https://github.com/wcyws/xui/pull/996) 待 PM02 exact-head 验收。
+- 修改路径仅为 `internal/controller/nodes/test_ssh.go`、`internal/controller/nodes/test_ssh_test.go` 与
+  `internal/controller/nodes/test_ssh_integration_test.go`。
+- Fresh 验证：`gofmt`、`go test -count=1 ./internal/controller/nodes` 与
+  `go test -race -count=1 ./internal/controller/nodes` 通过；`git diff --cached --check` 通过。
+- 行为证据：固定以 nil stdin 依次执行 `true`、`uname`、`cat /etc/os-release`，首错停止并返回两份原始
+  stdout；真实 integration 以 migration 后持久化 Credential/Node，经过 `C03-F06 -> C05-F04 Run ->
+  GetConnection -> NodeRepo.Get -> AuthResolver.ResolveAuth -> HostKeyProvider.VerifyHostKey -> Dial`，核对
+  host-key 持久化、单次 SSH handshake 与三次 remote exec。
+- 错误证据：`SSH_DNS`、`SSH_CONNECT`、`SSH_AUTH`、`SSH_RUN` 分别稳定映射 `dns`、`connect`、`auth`、
+  `command` phase 并保留 cause；未知 provider error 原样传播；取消/deadline 可检测并停止后续命令；错误
+  文本/context 不包含 credential、secret、配置、stderr 或命令输出。
+- 遗留项：无；未 merge、关闭 Issue、删除 branch/worktree 或归档 Session。
+
 不在本任务处理：`internal/controller/sshtransport/**`、credential/store provider、Bootstrap、C02-F13 handler、
 PM01 agent/systemd、catalog/core/status；C05-F06、C07-F03 或任何其他 Function；retry、keepalive、health、
 eviction、coalescing、output limit、fallback。catalog 将 C04-F04/C05-F01列作 direct callees 的漂移只交回
@@ -53,4 +70,3 @@ Supervisor，本 PR 不修。
 文档冲突：无；若 current/代码出现会改变关键行为的冲突，立即报 PM02，不自行猜测。
 
 Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
-
