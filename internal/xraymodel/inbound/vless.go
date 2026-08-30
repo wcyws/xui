@@ -30,8 +30,8 @@ type ResolvedInbound struct {
 	Security  security.SecurityConfig
 }
 
-// InboundIR is the typed PM05 view of one VLESS inbound. It intentionally does
-// not contain Xray JSON aliases or the source protocol/client payloads.
+// InboundIR is the typed PM05 view of one VLESS or Hysteria2 inbound. It
+// intentionally does not contain Xray JSON aliases or source payloads.
 type InboundIR struct {
 	ID                 string                  `json:"id"`
 	Tag                string                  `json:"tag"`
@@ -44,16 +44,18 @@ type InboundIR struct {
 	Transport          transport.Config        `json:"transport"`
 	Security           security.SecurityConfig `json:"security"`
 	Decryption         string                  `json:"decryption,omitempty"`
+	Hysteria2Version   int                     `json:"hysteria2_version,omitempty"`
 	Clients            []ClientIR              `json:"clients"`
 }
 
-// ClientIR is one typed VLESS client entry. Flow is derived from the inbound
-// protocol payload and remains independent from server security.
+// ClientIR is one typed protocol client entry. VLESS UUID/flow and Hysteria2
+// auth remain separate fields and are never treated as server security.
 type ClientIR struct {
-	ID    string `json:"id"`
-	UUID  string `json:"uuid"`
-	Email string `json:"email,omitempty"`
-	Flow  string `json:"flow,omitempty"`
+	ID            string `json:"id"`
+	UUID          string `json:"uuid"`
+	Email         string `json:"email,omitempty"`
+	Flow          string `json:"flow,omitempty"`
+	Hysteria2Auth string `json:"hysteria2_auth,omitempty"`
 }
 
 // BuildVLESSInboundIR validates the inbound combination first, then maps the

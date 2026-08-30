@@ -63,3 +63,24 @@ Zcode 对象。
 - PM seam 裁决：基于现有 `ir.GlobalClient.Identity` 注释、PM04 `HY2Auth` typed caller field 与 source
   `version=2/users/auth` 行为，采用上述 `hy2_auth` 输入与 `Hysteria2Version`/`Hysteria2Auth` typed output；不把
   final JSON alias 当 typed seam。Worker须先附着唯一 branch、fast-forward 到 PM 授权 head，再开始实现。
+
+## Implementation evidence
+
+- 已附着唯一 branch `pm05/c12-f10-build-hysteria2-inbound-ir`，fast-forward 到授权 head
+  `329cf0d60f60d115d5c2693e5beab1b461a66aee`；实现仅修改 `internal/xraymodel/inbound/**` 与本任务文件。
+- 新增 `BuildHysteria2InboundIR`：首先调用 C12-F08 validator；只接受 Hysteria2 + Hysteria transport + TLS，严格解析
+  protocol payload `{"version":2}` 与 client identity `{"hy2_auth":"<non-empty trimmed auth>"}`。
+- 复用 F09 typed seam，最小增加 `InboundIR.Hysteria2Version` 与 `ClientIR.Hysteria2Auth`；保留稳定 inbound 字段、typed
+  transport/security、按传入顺序的 client ID/email/auth，不写最终 Xray JSON alias，不把 auth 写入 UUID。
+- 组合错误、non-HY2、malformed payload、missing/invalid auth/client ID 均返回 zero `InboundIR` + namespaced typed
+  error；context 只含稳定 ID、精确 path/code/client ID，不泄漏 credential/raw payload。输入不变，无 partial/fallback/retry。
+- 新增 direct tests 与 external-package caller-shaped test，覆盖合法多 client、validator/non-HY2 stop、严格 payload/auth、
+  deterministic、input unchanged、zero output、typed no-leak error 与无 import cycle。
+
+## Verification evidence
+
+- `go test -count=1 ./internal/xraymodel/inbound ./internal/xraymodel/ir ./internal/xraymodel/transport ./internal/xraymodel/security`：通过。
+- `go test -race ./internal/xraymodel/inbound`：通过。
+- `go vet ./internal/xraymodel/inbound`、`go build ./internal/xraymodel/inbound`：通过。
+- `test -z "$(gofmt -l internal/xraymodel/inbound)"`、`git diff --check`：通过。
+- 未修改 `internal/xraymodel/ir/types.go`、`go.mod`、shared error kernel、PM README、archive/index 或其他 Function。
