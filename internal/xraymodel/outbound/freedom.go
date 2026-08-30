@@ -19,24 +19,26 @@ const (
 // ErrBuildFreedomOutboundIR matches errors returned by BuildFreedomOutboundIR.
 var ErrBuildFreedomOutboundIR = derr.New(CodeBuildFreedomOutbound, "freedom outbound input is invalid")
 
-// ResolvedOutbound is the caller-shaped input for BuildFreedomOutboundIR. The
-// neutral resolved outbound carries stable identity fields and the Freedom
-// settings remain a PM05-owned typed arm.
+// ResolvedOutbound is the caller-shaped input for outbound builders. The
+// neutral resolved outbound carries stable identity fields and protocol
+// settings remain PM05-owned typed arms.
 type ResolvedOutbound struct {
 	ir.ResolvedOutbound
-	Freedom FreedomConfig
+	Freedom   FreedomConfig
+	Blackhole BlackholeConfig
 }
 
 // OutboundIR is the PM05-owned, neutral view returned by an outbound builder.
-// It carries no final Xray JSON aliases; Freedom is represented by its typed
-// neutral settings arm.
+// It carries no final Xray JSON aliases; protocol settings are represented by
+// typed neutral arms.
 type OutboundIR struct {
-	ID                   string          `json:"id"`
-	Tag                  string          `json:"tag"`
-	Protocol             ir.ProtocolKind `json:"protocol"`
-	SendThrough          string          `json:"send_through,omitempty"`
-	DependencyOutboundID string          `json:"dependency_outbound_id,omitempty"`
-	Freedom              FreedomConfig   `json:"freedom"`
+	ID                   string           `json:"id"`
+	Tag                  string           `json:"tag"`
+	Protocol             ir.ProtocolKind  `json:"protocol"`
+	SendThrough          string           `json:"send_through,omitempty"`
+	DependencyOutboundID string           `json:"dependency_outbound_id,omitempty"`
+	Freedom              FreedomConfig    `json:"freedom"`
+	Blackhole            *BlackholeConfig `json:"blackhole,omitempty"`
 }
 
 // FreedomConfig is the typed PM05 view of the pinned Freedom configuration
