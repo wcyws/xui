@@ -72,8 +72,8 @@
 
 ## 当前 Security 顺序
 
-当前唯一任务是 `C15-F08 RenderVLESSEncryption(protocolConfig, side)`，Function Issue
-[#901](https://github.com/wcyws/xui/issues/901)。它是无 callee 的协议层 provider，为未来 C17-F02/F03 一次
+最新完成任务是 `C15-F08 RenderVLESSEncryption(protocolConfig, side)`，Function Issue
+[#901](https://github.com/wcyws/xui/issues/901) CLOSED。它是无 callee 的协议层 provider，为未来 C17-F02/F03 一次
 补齐 inbound `decryption`/`flow` 与 outbound `encryption`/`flow` edge；不写 stream security，不实现 caller。
 
 pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
@@ -91,9 +91,9 @@ pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
 
 ## 当前状态
 
-- 状态：C15-F08 Worker Ready、PM fixed-head 验收通过；Function Issue
-  [#901](https://github.com/wcyws/xui/issues/901) OPEN；唯一普通产品 PR
-  [#902](https://github.com/wcyws/xui/pull/902) OPEN；唯一 branch `pm06/c15-f08-render-vless-encryption`。
+- 状态：C15-F08 lifecycle 已完成；Function Issue [#901](https://github.com/wcyws/xui/issues/901) CLOSED；
+  唯一普通产品 PR [#902](https://github.com/wcyws/xui/pull/902) MERGED；product merge
+  `99ee1c9b18a3e8a477968489a4eb946585ab4db7`。
 - PM Session：`01a051ae-be7f-79c0-86f7-0372f12434c2`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/17ce/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
   unrestricted、approval never 与 sudo/root capability 已 fresh 验证。
@@ -102,18 +102,19 @@ pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
   `d99bdf7b18dcdc86362948092dcacd3fbebb89f1` 与 Supervisor closeout #900；tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。
 - fresh duplicate search：#901 创建前无 C15-F08/RenderVLESSEncryption 普通 Function Issue、PR 或实现 branch。
-- Active Worker：唯一正式 Worker Session `01a051b3-1625-7082-87e9-643fe84b8766`，固定
+- Worker：唯一正式 Worker Session `01a051b3-1625-7082-87e9-643fe84b8766`，固定
   `gpt-5.6-luna` / reasoning `max`，系统分配 worktree `/home/capi/.codex/worktrees/2360/xui`；用户 `capi`
   自有 HOME/CODEX_HOME/GitHub 认证，filesystem unrestricted、approval never 与 sudo/root capability 已
-  fresh 验证。启动 detached HEAD/本地与远端 branch 均为 `cbb51f6`，PM 启动验收通过；由 Worker 在 PM
-  worktree detach 后接管唯一 branch 实现。
+  fresh 验证。启动 detached HEAD/本地与远端 branch 均为 `cbb51f6`，PM 启动验收通过；实现完成后已
+  归档，远端 branch 已由 merge lifecycle 删除，clean worktree/local branch 已回收。
 - 冻结边界：只改 `internal/xraymodel/security/**` 与 Worker task；若需要 PM05 IR/inbound/outbound 变更则
   停止并上报契约缺口。未启动 C15-F03/F05-F07、C16、C13、C17-F01/F02/F03、C23-F09 或 N05-F01。
 - Worker implementation `4f9d462edd080097cce78c3d9e2bc58ed2507dd6`；Ready head
-  `bd528ccd83f30e6116712c3cc4f3a0c1bf3a59a8`。PM 已核对完整 diff/allowlist、typed input/output、精确 JSON
+  `bd528ccd83f30e6116712c3cc4f3a0c1bf3a59a8`；PM accepted/final PR head
+  `523107edb33c046cd91997943a3bb204862ac9cb`。PM 已核对完整 diff/allowlist、typed input/output、精确 JSON
   名、side filtering、invalid-side zero typed output、确定性与输入不变；调用数据闭环为 typed protocol config
   → C15-F08 provider → 未来 C17-F02/F03 consumer，caller 保持未启动。
 - PM fixed-head 验证：focused、race、全 `internal/xraymodel` test/vet/build、gofmt 与 diff-check 全部通过；
-  无返修、PM05 变更、技术债或 blocker。
+  merged main 独立复验同样通过。无返修、PM05 变更、技术债或 blocker；未预排下一 Function。
 - 旧 remote/local `codex/pm06-c14-f01` 的两个未入 main commit 经 `git cherry` 均确认 patch 已进入 current
   main，且无 PR/blocker/未交接价值，已按 lifecycle 回收；未删除业务、fallback、兼容、备用或降级逻辑。
