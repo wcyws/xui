@@ -92,9 +92,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `origin/main@de6dfd7f0eed95b7654ed845f6a7f3a8e637b242`；启动前无 C12-F09 PR 或 branch。
 - 当前任务：仅 C12-F09。先复用 C12-F08 `ValidateInboundCombination`，仅接受 VLESS；不启动 C12-F10、
   C11-F04、C13、C17-F02、C23-F09、N05-F01 或其他 Function。
-- Active Worker：无；唯一 Worker task 为
-  [`workers/c12-f09-build-vless-inbound-ir-863.md`](workers/c12-f09-build-vless-inbound-ir-863.md)。PM 将在唯一
-  branch `pm05/c12-f09-build-vless-inbound-ir` 固化启动文档后创建正式 Worker `gpt-5.6-luna` / reasoning `max`。
+- Active Worker：唯一正式 Session `01a0508a-6167-7a73-ab91-649a9a2bb776`（`gpt-5.6-luna` /
+  reasoning `max`）已通过 preflight并获授权；任务文件为
+  [`workers/c12-f09-build-vless-inbound-ir-863.md`](workers/c12-f09-build-vless-inbound-ir-863.md)，assigned
+  worktree `/home/capi/.codex/worktrees/7471/xui`。用户 `capi`（uid/gid `1002/0`）、HOME `/home/capi`、
+  CODEX_HOME `/home/capi/.codex`、GitHub auth/token、danger-full-access、approval never 与 sudo root capability
+  已验证；创建流程初始 detached，PM 已授权同一 Worker 附着唯一 branch，不创建第二链。
 - 冻结输入/输出：输入为 resolved inbound 与 clients；输出 PM05-owned typed `InboundIR`。保留稳定
   inbound ID/tag/listen/port/default outbound/policy 引用及 typed transport/security；clients 确定性映射
   stable client ID、VLESS UUID 与 email；decryption 与 flow 独立表达。不生成、替换或猜测凭据，不写最终

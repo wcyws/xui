@@ -56,4 +56,13 @@ catalog/source、现有 inbound/IR/transport/security API 与直接测试；旧�
 
 ## Worker preflight / handoff
 
-- 待 PM 在正式 Worker materialize 并完成只读 preflight 后填写；未授权前不得实现或创建 PR。
+- Session：`01a0508a-6167-7a73-ab91-649a9a2bb776`（正式独立 Worker，`gpt-5.6-luna` / reasoning
+  `max`）。
+- 用户/环境：`capi`，uid/gid `1002/0`，HOME `/home/capi`，CODEX_HOME `/home/capi/.codex`；
+  danger-full-access、approval never、sudo root capability 与 GitHub auth/repo token 可用性已验证。
+- cwd/worktree：`/home/capi/.codex/worktrees/7471/xui`；不得进入共享 `/work/xui` 或其他 Role worktree。
+- baseline：`origin/main@de6dfd7f0eed95b7654ed845f6a7f3a8e637b242`；preflight head
+  `bb18606abebe23a2705b1a1e846900233a56e860`；相对远端唯一 branch ahead/behind `0/0`，clean。
+- GitHub：#22/#863 OPEN；无普通 C12-F09 PR。创建流程初始为 detached HEAD；PM 已明确授权同一 Worker
+  fetch 后附着到唯一 `pm05/c12-f09-build-vless-inbound-ir`，不得创建第二 branch/Worker。
+- PM 授权：上述 preflight 通过；附着唯一 branch并确认包含本记录后开始实现。
