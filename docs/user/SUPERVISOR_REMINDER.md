@@ -12,11 +12,11 @@
 
 ## 当前消费点
 
-- 正式 Supervisor Session `01a051c2-7408-7012-8bc3-5bd59c954754` 位于 `capi` host 的系统分配 worktree
-  `/home/capi/.codex/worktrees/0abc/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
+- 正式 Supervisor Session `01a0523a-e360-7e50-9625-709d4012e7fb` 位于 `capi` host 的系统分配 worktree
+  `/home/capi/.codex/worktrees/f2e1/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
   HOME/CODEX_HOME/认证/token并具备 sudo/root 级权限能力，`root` 不表示切换 Linux `root` 用户。源
-  Supervisor `01a0516a-4bce-76e2-92e7-c020a3121312` 已在本 Session fresh 接管确认后归档。当前无 Active
-  Reviewer、PM 或 Worker。
+  Supervisor `01a051c2-7408-7012-8bc3-5bd59c954754` 已在本 Session fresh 接管确认后归档。当前无 Active
+  Reviewer、PM 或 Worker；下一步创建一次性 Reviewer 选择唯一 ready leaf。
 - 近期主链已闭环：PM04 C09-F08 #845/#846/#847；C17 maps Review #849 与旧 Supervisor current #850；PM06
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、
@@ -30,8 +30,9 @@
 - PM05 C13-F11 已完成 Blackhole outbound IR；#920 CLOSED、#921/#922 MERGED，product merge
   `f88bcb5350213ada92b87147ff850e88e3568122`，durable main
   `cd9b5eaddb503d54e1633ea250e34414b484d885`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；
-  C11-F04 尚缺 C13-F06–F10。C13-F06 relay 标识与 C15-F03 冲突仍未裁决；不直接启动 C11-F04、C16-F06、
-  C17-F02/F03/F01、C23-F09 或 N05-F01。当前 Supervisor 已冻结新调度并准备正式换届。
+  C11-F04 尚缺 C13-F06–F10。C13-F06 relay 标识与 C15-F03 冲突仍未裁决；不直接启动 C11-F04、
+  C17-F02/F03/F01、C23-F09 或 N05-F01。一次性 Reviewer 将从 C13-F06–F10、C16-F06 与其他 fresh ready
+  leaf 中选择唯一下一项，不预派后续链。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 

@@ -7,11 +7,11 @@
 
 ## 当前工作锁
 
-- 正式 Supervisor Session `01a051c2-7408-7012-8bc3-5bd59c954754` 位于 `capi` host，系统分配 worktree
-  `/home/capi/.codex/worktrees/0abc/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
+- 正式 Supervisor Session `01a0523a-e360-7e50-9625-709d4012e7fb` 位于 `capi` host，系统分配 worktree
+  `/home/capi/.codex/worktrees/f2e1/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
-  源 Supervisor `01a0516a-4bce-76e2-92e7-c020a3121312` 已在本 Session fresh 接管确认后归档。
-- 本 Supervisor 已完成多轮 lifecycle 并冻结新调度，等待继任 Supervisor fresh 接管。
+  源 Supervisor `01a051c2-7408-7012-8bc3-5bd59c954754` 已在本 Session fresh 接管确认后归档。
+- 本 Supervisor 已完成 fresh 接管；当前进入一次性 Reviewer 选择唯一 ready leaf 的主链。
 - 最近 PM durable baseline 是 `cd9b5eaddb503d54e1633ea250e34414b484d885`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
   worktree 已回收。
