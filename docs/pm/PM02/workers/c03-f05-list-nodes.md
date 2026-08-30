@@ -45,7 +45,7 @@ Reference 文件：无。current 代码与冻结 Issue 足够。
 persisted []Node -> exact []NodeSummary mapping`。不得将 consumer 或 Snapshot 拼入此链。
 
 GitHub PM issue / Worker issue / PR：tracking #38；Function Issue #1001；branch
-`pm02/c03-f05-list-nodes`；Draft PR 由 PM 创建并维护。
+`pm02/c03-f05-list-nodes`；Draft PR #1002，由 PM 创建并维护。
 
 明确允许但尚未完成的技术债及退出条件：无。
 
