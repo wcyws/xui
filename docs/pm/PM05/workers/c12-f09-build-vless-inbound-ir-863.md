@@ -67,6 +67,30 @@ catalog/source、现有 inbound/IR/transport/security API 与直接测试；旧�
   fetch 后附着到唯一 `pm05/c12-f09-build-vless-inbound-ir`，不得创建第二 branch/Worker。
 - PM 授权：上述 preflight 通过；附着唯一 branch并确认包含本记录后开始实现。
 
+## 实现与 Ready 证据
+
+- 产品实现仅新增 `internal/xraymodel/inbound/vless.go`：`ResolvedInbound` 把既有
+  `ir.ResolvedInbound` 与 typed transport/security 组合；`InboundIR`/`ClientIR` 保持 PM05 typed 语义。
+- `BuildVLESSInboundIR` 先调用 C12-F08；组合失败或非 VLESS 停止并返回 zero output。合法路径严格读取
+  protocol `decryption`/`flow` 与 client identity `uuid`，按传入 client 顺序映射 stable ID、UUID、ref email
+  和 flow；不修改输入、不生成凭据、不输出最终 settings/client JSON alias。
+- typed error code 为 `xray.inbound.vless_invalid`；context 仅含可用的 `inbound_id`、`client_id`、`path` 或
+  validator code，不包含 UUID、原始 payload 或其他凭据。
+- 直接测试与 external-package caller-shaped 测试覆盖冻结矩阵；Worker focused test/race/vet/build、gofmt、
+  diff check 均通过。
+- 唯一产品 PR：[#864](https://github.com/wcyws/xui/pull/864)，关联 `Closes #863`、`Refs #22`；Worker Ready
+  head `66762a5dee11b1bd551b7f98cb405fb30f47812f`，branch clean、ahead/behind `0/0`。
+
+## PM fixed-head acceptance
+
+- PM 在 exact Worker Ready head `66762a5dee11b1bd551b7f98cb405fb30f47812f` 核对：相对 `origin/main`
+  仅修改 PM05-owned docs、`internal/xraymodel/inbound/**`，未使用共享 `ir/types.go` 例外，未扩张排除范围。
+- 调用链为 `BuildVLESSInboundIR` → `ValidateInboundCombination`；失败均返回 zero `InboundIR` + typed error，
+  合法路径完整保留 inbound identity/references 与 typed transport/security，clients 与 decryption/flow 数据闭环。
+- PM 现场复跑 focused package tests、inbound race/vet/build、gofmt、diff check 全部通过；external-package test
+  证明 caller-shaped 使用且无 import cycle。PR #864 为 CLEAN/MERGEABLE。
+- 未删除业务代码、fallback、兼容、备用或降级逻辑。允许合并原 PR。
+
 ## Implementation evidence
 
 - `internal/xraymodel/inbound/vless.go` 新增 PM05-owned `ResolvedInbound` 输入聚合，嵌入现有

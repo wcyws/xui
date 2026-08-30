@@ -109,7 +109,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   #22、archive/index 与 PR lifecycle。
 - 最小验证：双 client RAW+REALITY、另一合法组合、WS+REALITY 在 C12-F08 停止、非 VLESS、UUID 错误、
   deterministic、input unchanged、error no-leak，以及 caller-shaped 外部使用无 import cycle。
+- Ready/验收：唯一产品 PR #864，Worker Ready head
+  `66762a5dee11b1bd551b7f98cb405fb30f47812f`。PM fixed-head 已核对 allowlist、调用链、zero-output typed
+  error/no-leak、typed transport/security 与 identity/reference 数据流，并现场通过 focused test、race、vet、
+  build、gofmt、diff check；PR CLEAN/MERGEABLE，允许合并。
 - 已交付依赖：C11-F01/F02/F03/F05 与 C12-F08 仍是有效 provider；C12-F08 旧 lifecycle 已迁至
   [`2026-08-30_PM05_PRE_C12_F09.md`](../../archive/2026-08-30_PM05_PRE_C12_F09.md)。
-- 下一步：创建唯一 Function Issue，固化 Worker task/branch 后创建并验收唯一 Worker；完成后由 PM fixed-head
-  验收、合并唯一产品 PR并完整收口，不自行启动下一 Function。
+- 下一步：合并唯一产品 PR #864，关闭 #863，更新 #22/current，归档 Worker并回收 clean 资源；不自行启动
+  下一 Function。
