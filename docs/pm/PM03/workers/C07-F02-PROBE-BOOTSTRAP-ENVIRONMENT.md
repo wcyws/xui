@@ -80,6 +80,7 @@ Keep this file accurate as the Worker handoff and evidence record. Delete obsole
 
 - Implementation is limited to `internal/controller/bootstrap/environment.go` and its focused tests in `environment_test.go`; PM01 types and C05 transport files are unchanged.
 - Implementation commit: `26a15ce7364afea20a62370322c35e80f707f25e`; unique PR: [#984](https://github.com/wcyws/xui/pull/984), open against `main` from `pm03/c07-f02-probe-bootstrap-environment`.
+- Relative to the frozen HEAD, the Worker diff is limited to the three allowed paths listed above. The PR comparison also shows the inherited `docs/pm/PM03/README.md` change from the freeze commit; this Worker did not modify that PM-owned file.
 - The probe calls the five frozen commands in order with nil stdin, maps Debian 12/13 and all four known architecture classes, returns filled reports for unsupported environments, and preserves safe failure/cancellation semantics.
 - Fresh verification on 2026-08-31: `go test -count=1 ./internal/controller/bootstrap ./internal/controller/sshtransport ./internal/node/install` passed; `go test -race -count=1 ./internal/controller/bootstrap` passed; `gofmt -l` on both changed Go files was empty; `git diff --check` passed.
 - The integration test uses persisted Node/auth/host-key providers, a real `ConnectionManager.Run`, and an in-process SSH server; it observed one pooled handshake, five exact sessions, and zero remote writes.
