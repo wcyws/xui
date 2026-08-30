@@ -22,8 +22,8 @@
 
 ## Current
 
-- 当前无 Active PM03 Worker；实时 lifecycle 以 tracking
-  [#269](https://github.com/wcyws/xui/issues/269) 为准。
+- 当前无 Active PM03 Worker；实时 lifecycle 以 tracking [#269](https://github.com/wcyws/xui/issues/269)
+  为准。
 - `C05-F01` authenticated Dial、`C05-F02` minimal authenticated connection pool 与 `C05-F03`
   per-node eviction 已交付。C05-F02 精确消费 PM02 的持久 Node/Auth/HostKey providers；cache hit 不建物理
   连接，只有成功 publish 的 authenticated connection 计入 `connect_count`，未 publish/race loser 会关闭，
@@ -32,10 +32,14 @@
   [#978](https://github.com/wcyws/xui/pull/978)。
 - `C05-F04 Run(ctx, nodeID, command, stdin)` 已交付，成为 C05-F02 authenticated pool 的第一个
   production-capable consumer；实现证据见 [`workers/C05-F04-RUN.md`](workers/C05-F04-RUN.md) 与
-  [#981](https://github.com/wcyws/xui/pull/981)。当前仍无真实上层 production caller，不宣称 SSH 用户链闭环。
-- 下一 leaf 建议 fresh 冻结 `C07-F02 ProbeBootstrapEnvironment(nodeID)`，让已交付的 Run 获得第一个真实
-  上层 consumer；keepalive、retry/backoff、health probe、dead-connection eviction 与
-  concurrent-miss coalescing 仍未冻结。
+  [#981](https://github.com/wcyws/xui/pull/981)。
+- `C07-F02 ProbeBootstrapEnvironment(ctx, nodeID)` 已交付，成为 `Run` 的第一个真实上层 production
+  caller；它按固定顺序执行五个只读命令，复用 PM01 稳定 `EnvironmentReport`，只接受 Debian 12/13 与
+  known arch，并保持安全错误与取消语义。实现证据见
+  [`workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md`](workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md) 与
+  [#984](https://github.com/wcyws/xui/pull/984)。`C07-F09` 尚未实现，因此一键 Bootstrap 编排仍未闭环。
+- 下一 leaf 建议 fresh 冻结 `C05-F05 RunStream`，它直接解锁 C07-F04/F05/F06/F07 的任务日志主链；
+  keepalive、retry/backoff、health probe、dead-connection eviction 与 concurrent-miss coalescing 仍未冻结。
 
 ## 完成责任
 
