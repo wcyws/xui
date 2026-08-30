@@ -182,6 +182,175 @@ func TestHandleCreateNodePreservesServiceAndWriterCauses(t *testing.T) {
 	}
 }
 
+func TestHandleListNodesSuccessUsesExactContextEmptyFilterAndOrderedWire(t *testing.T) {
+	ctx := common.WithRequestID(context.WithValue(context.Background(), nodeContextKey{}, "caller"), "node-list-request")
+	wantSummaries := []domainnodes.NodeSummary{
+		{
+			ID:           "node-a",
+			Alias:        "first",
+			Host:         "first.example",
+			SSHPort:      22,
+			CredentialID: "credential-a",
+			CreatedAt:    time.Date(2026, time.August, 13, 1, 2, 3, 4, time.UTC),
+			UpdatedAt:    time.Date(2026, time.August, 13, 1, 3, 3, 4, time.UTC),
+		},
+		{
+			ID:           "node-b",
+			Alias:        "second",
+			Host:         "second.example",
+			SSHPort:      2222,
+			CredentialID: "credential-b",
+			CreatedAt:    time.Date(2026, time.August, 14, 2, 3, 4, 5, time.UTC),
+			UpdatedAt:    time.Date(2026, time.August, 14, 2, 4, 4, 5, time.UTC),
+		},
+	}
+	reader := &recordingNodeListReader{summaries: wantSummaries}
+	h := httpnodes.NewListHandler(reader)
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/nodes?alias=ignored", panicRequestBody{}).WithContext(ctx)
+	rec := httptest.NewRecorder()
+
+	if err := h.HandleListNodes(rec, req); err != nil {
+		t.Fatalf("HandleListNodes() error = %v", err)
+	}
+	if reader.calls != 1 {
+		t.Fatalf("reader calls = %d, want 1", reader.calls)
+	}
+	if reader.ctx != ctx {
+		t.Fatalf("reader context = %p, want exact context %p", reader.ctx, ctx)
+	}
+	if !reflect.DeepEqual(reader.filter, domainnodes.NodeFilter{}) {
+		t.Fatalf("reader filter = %#v, want empty NodeFilter", reader.filter)
+	}
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+	if got := rec.Header().Get(common.RequestIDHeader); got != "node-list-request" {
+		t.Fatalf("request ID header = %q, want node-list-request", got)
+	}
+	var envelope struct {
+		OK        bool            `json:"ok"`
+		RequestID string          `json:"request_id"`
+		Data      json.RawMessage `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode success envelope: %v; body=%s", err, rec.Body.String())
+	}
+	wantWire := make([]httpnodes.NodeSummaryResponse, len(wantSummaries))
+	for index, summary := range wantSummaries {
+		wantWire[index] = httpnodes.NodeSummaryResponse{
+			ID:           summary.ID,
+			Alias:        summary.Alias,
+			Host:         summary.Host,
+			SSHPort:      summary.SSHPort,
+			CredentialID: summary.CredentialID,
+			CreatedAt:    summary.CreatedAt,
+			UpdatedAt:    summary.UpdatedAt,
+		}
+	}
+	wantData, err := json.Marshal(wantWire)
+	if err != nil {
+		t.Fatalf("marshal expected wire data: %v", err)
+	}
+	if !envelope.OK || envelope.RequestID != "node-list-request" || string(envelope.Data) != string(wantData) {
+		t.Fatalf("success envelope = %#v, want ordered seven-field data %s", envelope, wantData)
+	}
+}
+
+func TestHandleListNodesSuccessEmitsNonNilEmptyData(t *testing.T) {
+	reader := &recordingNodeListReader{}
+	h := httpnodes.NewListHandler(reader)
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/nodes", panicRequestBody{})
+	rec := httptest.NewRecorder()
+
+	if err := h.HandleListNodes(rec, req); err != nil {
+		t.Fatalf("HandleListNodes() error = %v", err)
+	}
+	if reader.calls != 1 {
+		t.Fatalf("reader calls = %d, want 1", reader.calls)
+	}
+	var envelope struct {
+		OK   bool            `json:"ok"`
+		Data json.RawMessage `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode empty success envelope: %v; body=%s", err, rec.Body.String())
+	}
+	if !envelope.OK || string(envelope.Data) != "[]" {
+		t.Fatalf("empty success envelope = %#v, want ok=true and non-nil [] data", envelope)
+	}
+}
+
+func TestHandleListNodesDependencyFailureUsesAPINodeListContext(t *testing.T) {
+	var typedNil *recordingNodeListReader
+	for _, tc := range []struct {
+		name   string
+		reader httpnodes.NodeListReader
+	}{
+		{name: "nil dependency", reader: nil},
+		{name: "typed nil dependency", reader: typedNil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := httpnodes.NewListHandler(tc.reader)
+			req := httptest.NewRequest(http.MethodGet, "/api/v1/nodes", panicRequestBody{})
+			rec := httptest.NewRecorder()
+
+			err := h.HandleListNodes(rec, req)
+			var domainErr *derrors.DomainError
+			if !errors.As(err, &domainErr) {
+				t.Fatalf("error = %v, want *DomainError", err)
+			}
+			if domainErr.Code != derrors.CodeUnavailable || domainErr.Op != "httpapi.nodes.HandleListNodes" {
+				t.Fatalf("domain error = code %q/op %q, want unavailable/httpapi.nodes.HandleListNodes", domainErr.Code, domainErr.Op)
+			}
+			wantContext := []derrors.KeyValue{{Key: "event", Value: "API_NODE_LIST"}, {Key: "phase", Value: "dependencies"}}
+			if !reflect.DeepEqual(domainErr.Context, wantContext) {
+				t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusServiceUnavailable, "UNAVAILABLE")
+		})
+	}
+}
+
+func TestHandleListNodesPreservesProviderErrorAndCancellation(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		err  error
+	}{
+		{name: "provider error", err: errors.New("node list provider sentinel")},
+		{name: "cancellation", err: context.Canceled},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			reader := &recordingNodeListReader{err: tc.err}
+			h := httpnodes.NewListHandler(reader)
+			req := httptest.NewRequest(http.MethodGet, "/api/v1/nodes", panicRequestBody{})
+			rec := httptest.NewRecorder()
+
+			gotErr := h.HandleListNodes(rec, req)
+			if gotErr != tc.err {
+				t.Fatalf("HandleListNodes() error = %p/%v, want exact provider cause %p/%v", gotErr, gotErr, tc.err, tc.err)
+			}
+			if reader.calls != 1 {
+				t.Fatalf("reader calls = %d, want 1", reader.calls)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusInternalServerError, "INTERNAL_ERROR")
+		})
+	}
+}
+
+func TestHandleListNodesPreservesProviderAndWriterCauses(t *testing.T) {
+	providerCause := errors.New("node list provider sentinel")
+	h := httpnodes.NewListHandler(&recordingNodeListReader{err: providerCause})
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/nodes", panicRequestBody{})
+
+	err := h.HandleListNodes(&brokenResponseWriter{}, req)
+	if !errors.Is(err, providerCause) {
+		t.Fatalf("error = %v, want provider cause %v", err, providerCause)
+	}
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("error = %v, want writer cause %v", err, io.ErrClosedPipe)
+	}
+}
+
 func TestHandleTestNodeSSHSuccessUsesExactPathContextAndStringOutputs(t *testing.T) {
 	ctx := common.WithRequestID(context.WithValue(context.Background(), nodeContextKey{}, "caller"), "ssh-test-request")
 	tester := &recordingNodeSSHTester{result: domainnodes.SSHTestResult{
@@ -349,6 +518,14 @@ type recordingNodeCreator struct {
 	input   domainnodes.CreateNodeInput
 }
 
+type recordingNodeListReader struct {
+	summaries []domainnodes.NodeSummary
+	err       error
+	calls     int
+	ctx       context.Context
+	filter    domainnodes.NodeFilter
+}
+
 type recordingNodeSSHTester struct {
 	result domainnodes.SSHTestResult
 	err    error
@@ -375,6 +552,16 @@ func (c *recordingNodeCreator) CreateNode(ctx context.Context, input domainnodes
 		return domainnodes.Node{}, c.err
 	}
 	return c.created, nil
+}
+
+func (r *recordingNodeListReader) ListNodes(ctx context.Context, filter domainnodes.NodeFilter) ([]domainnodes.NodeSummary, error) {
+	r.calls++
+	r.ctx = ctx
+	r.filter = filter
+	if r.err != nil {
+		return nil, r.err
+	}
+	return r.summaries, nil
 }
 
 type brokenResponseWriter struct{}

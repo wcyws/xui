@@ -15,7 +15,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 9
+	routerRouteCount = 10
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -28,12 +28,13 @@ type Services struct {
 	CredentialUpdater      credentialhttp.CredentialUpdater
 	CredentialDeleter      credentialhttp.CredentialDeleter
 	NodeCreator            nodehttp.NodeCreator
+	NodeListReader         nodehttp.NodeListReader
 	NodeSSHTester          nodehttp.NodeSSHTester
 	DashboardSummaryReader controllerdashboard.SummaryReader
 	SPA                    http.Handler
 }
 
-// BuildRouter composes the credential, Node create, Node SSH test, and
+// BuildRouter composes the credential, Node list/create, Node SSH test, and
 // dashboard summary API routes with the caller-owned SPA fallback without
 // constructing services, repositories, databases, or other process
 // dependencies.
@@ -44,6 +45,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/credentials/{id}", credentialhttp.NewHandler(services.CredentialReader))
 	api.Handle("PATCH /api/v1/credentials/{id}", credentialhttp.NewUpdateHandler(services.CredentialUpdater))
 	api.Handle("DELETE /api/v1/credentials/{id}", credentialhttp.NewDeleteHandler(services.CredentialDeleter))
+	api.Handle("GET /api/v1/nodes", nodehttp.NewListHandler(services.NodeListReader))
 	api.Handle("POST /api/v1/nodes", nodehttp.NewCreateHandler(services.NodeCreator))
 	api.Handle("POST /api/v1/nodes/{id}/test-ssh", nodehttp.NewTestSSHHandler(services.NodeSSHTester))
 	api.Handle("GET /api/v1/dashboard/summary", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

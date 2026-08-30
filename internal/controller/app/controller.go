@@ -67,9 +67,9 @@ type Controller struct {
 }
 
 // BuildController composes one real credential repository and its five
-// services plus the real Node repository and creator over the caller-owned,
-// already-migrated database. It opens, migrates, or closes no resource and
-// starts no consumer.
+// services plus the real Node repository, list reader, and creator over the
+// caller-owned, already-migrated database. It opens, migrates, or closes no
+// resource and starts no consumer.
 func BuildController(deps Dependencies) (*Controller, error) {
 	if dependency, cause := invalidBuildDependency(deps); cause != nil {
 		return nil, buildControllerError(dependency, cause)
@@ -93,6 +93,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		CredentialUpdater:      domaincredentials.NewCredentialUpdater(repository, deps.SecretCodec),
 		CredentialDeleter:      domaincredentials.NewCredentialDeleter(repository),
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
+		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),
 		NodeSSHTester:          domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}),
 		DashboardSummaryReader: deps.DashboardSummaryReader,
 		SPA:                    deps.SPA,

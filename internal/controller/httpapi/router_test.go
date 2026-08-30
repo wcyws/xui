@@ -25,6 +25,7 @@ func TestBuildRouter(t *testing.T) {
 
 	services := routerTestServices{}
 	nodeCreator := &routerNodeCreator{}
+	nodeListReader := &routerNodeListReader{}
 	nodeSSHTester := &routerNodeSSHTester{}
 	spaCalls := 0
 	router := BuildRouter(Services{
@@ -34,6 +35,7 @@ func TestBuildRouter(t *testing.T) {
 		CredentialUpdater:    &services.updater,
 		CredentialDeleter:    &services.deleter,
 		NodeCreator:          nodeCreator,
+		NodeListReader:       nodeListReader,
 		NodeSSHTester:        nodeSSHTester,
 		SPA: http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 			spaCalls++
@@ -154,6 +156,18 @@ func TestBuildRouter(t *testing.T) {
 		t.Fatalf("node creator calls = %d, want 1", nodeCreator.calls)
 	}
 
+	nodeListResponse := httptest.NewRecorder()
+	router.ServeHTTP(nodeListResponse, httptest.NewRequest(http.MethodGet, "/api/v1/nodes?alias=ignored", nil))
+	if nodeListResponse.Code != http.StatusOK {
+		t.Fatalf("node list status = %d, want %d; body=%s", nodeListResponse.Code, http.StatusOK, nodeListResponse.Body.String())
+	}
+	if nodeListReader.calls != 1 {
+		t.Fatalf("node list reader calls = %d, want 1", nodeListReader.calls)
+	}
+	if !reflect.DeepEqual(nodeListReader.filter, domainnodes.NodeFilter{}) {
+		t.Fatalf("node list reader filter = %#v, want empty NodeFilter", nodeListReader.filter)
+	}
+
 	nodeSSHResponse := httptest.NewRecorder()
 	router.ServeHTTP(nodeSSHResponse, httptest.NewRequest(
 		http.MethodPost,
@@ -188,7 +202,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=9") {
+	if !strings.Contains(logs.String(), "route_count=10") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -370,6 +384,17 @@ type routerNodeCreator struct {
 func (s *routerNodeCreator) CreateNode(context.Context, domainnodes.CreateNodeInput) (domainnodes.Node, error) {
 	s.calls++
 	return domainnodes.Node{ID: "router-node-id"}, nil
+}
+
+type routerNodeListReader struct {
+	calls  int
+	filter domainnodes.NodeFilter
+}
+
+func (r *routerNodeListReader) ListNodes(_ context.Context, filter domainnodes.NodeFilter) ([]domainnodes.NodeSummary, error) {
+	r.calls++
+	r.filter = filter
+	return []domainnodes.NodeSummary{}, nil
 }
 
 type routerNodeSSHTester struct {

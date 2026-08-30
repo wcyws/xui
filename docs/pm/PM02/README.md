@@ -28,7 +28,12 @@ GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前无
 - `C03-F05 ListNodes(filter)` 由 Function Issue [#1001](https://github.com/wcyws/xui/issues/1001) 与 PR
   [#1002](https://github.com/wcyws/xui/pull/1002) 交付。`NodeListReader.ListNodes` 恰好一次消费真实 C01-F10
   `Repository.List`，保持 ID 升序、非 nil 空列表与 exact provider error/cancel，返回只含 7 个 persisted Node
-  字段的 PM02-owned `[]NodeSummary`；C02-F08/C28-F01/C28-F02 consumer 尚未实现，下一纵向依赖为 C02-F08。
+  字段的 PM02-owned `[]NodeSummary`；C02-F08 已接通真实 production GET route，C28-F01/C28-F02 consumer 仍未实现。
+- `C02-F08 HandleListNodes` 已由 Function Issue [#1004](https://github.com/wcyws/xui/issues/1004) 与 PR
+  [#1005](https://github.com/wcyws/xui/pull/1005) 交付 implementation：bodyless `GET /api/v1/nodes` 只调用一次
+  empty `NodeFilter`，通过统一 envelope 返回 non-nil、七字段有序 persisted Node wire，并贯通
+  `BuildController` 真实 SQLite composition；provider error/cancel 与 writer join 行为已验证。下一 consumer
+  仍为 C28-F01/C28-F02，启动前须由 Supervisor fresh 选择。
 - `C03-F06 TestNodeSSH(nodeID)` 由 Function Issue [#995](https://github.com/wcyws/xui/issues/995) 与 PR
   [#996](https://github.com/wcyws/xui/pull/996) 交付。`NodeSSHTester.TestNodeSSH` 通过窄 C05-F04 `Run`
   adapter，对 exact non-empty `nodeID` 依次执行 `true`、`uname`、`cat /etc/os-release`，返回四阶段结果与两份
