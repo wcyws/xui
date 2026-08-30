@@ -21,6 +21,16 @@
 - PM02 的连接测试消费 PM03 接口；Node/Credential CRUD 不等待完整 Bootstrap。
 - Reference 仅在具体对象关系问题需要时查 `remnawave/panel`，不复制其主动回连模型。
 
+## Active Worker
+
+- `C02-F13 HandleTestNodeSSH` 与不可分离的 production route/composition 接入正在 Function Issue
+  [#998](https://github.com/wcyws/xui/issues/998) 和分支 `pm02/c02-f13-handle-test-node-ssh` 上执行；唯一 Worker
+  task 是 [`workers/c02-f13-handle-test-node-ssh.md`](workers/c02-f13-handle-test-node-ssh.md)。
+- 允许的 PM00 窄路径仅为 `internal/controller/httpapi/router.go`、`internal/controller/app/controller.go`、
+  `internal/controller/app/start_controller.go` 及三者直接测试；需要第四处 production composition 路径即停止。
+- active catalog 的 `C02-F13 → C02-F02` edge 与 path-only POST 合同漂移，本产品 PR 不改 catalog，收口后交回
+  Supervisor/owning 文档链。
+
 ## 已交付能力
 
 - `C03-F06 TestNodeSSH(nodeID)` 由 Function Issue [#995](https://github.com/wcyws/xui/issues/995) 与 PR
