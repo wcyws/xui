@@ -102,8 +102,8 @@ renderer，无需额外 Reference。C14-F08 完整收口已迁入
   worktree `/home/capi/.codex/worktrees/5dd0/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo/root capability 已 fresh 验证。
 - baseline：`origin/main@e5d330f90655e6ea0aa3f70e3635ee098880fb4a`（#877 merge）；PM tracking
-  [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无 C14-F04/函数名普通 Issue、
-  产品 PR、本地或远端 branch；正式 Session 列表确认无 Active Worker。
+  [#298](https://github.com/wcyws/xui/issues/298) OPEN。启动前 fresh duplicate search确认无既有 C14-F04/
+  函数名普通 Issue、产品 PR、本地或远端 branch；启动前正式 Session 列表确认无 Active Worker。
 - Active Worker：唯一正式 Worker Session `01a050ed-6d78-7311-952d-ff8717618856`
   (`gpt-5.6-luna` / `max`) 已归档；assigned worktree `/home/capi/.codex/worktrees/bd4f/xui` 在确认 clean 后
   已回收，已合并本地产品 branch 与远端产品 branch 均已删除。未创建第二 Worker、branch、Issue 或 PR。
