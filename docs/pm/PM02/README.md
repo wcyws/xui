@@ -30,6 +30,10 @@
   `internal/controller/app/start_controller.go` 及三者直接测试；需要第四处 production composition 路径即停止。
 - active catalog 的 `C02-F13 → C02-F02` edge 与 path-only POST 合同漂移，本产品 PR 不改 catalog，收口后交回
   Supervisor/owning 文档链。
+- 当前 blocker：`go test ./...` 精确失败链为 `internal/controller/sshtransport` → `internal/controller/app`
+  （`manager_test.go`）→ `internal/controller/sshtransport`（`controller.go`）：`import cycle not allowed in test`。
+  两条最小解除路径均需额外授权：修改 forbidden PM03 `internal/controller/sshtransport/manager_test.go` 的测试包/依赖边界，
+  或将 composition 移至 forbidden 第四 production path `cmd/xpanel-controller/main.go` 并注入。
 
 ## 已交付能力
 
