@@ -11,10 +11,13 @@ GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。
 
 - `C03-F05 ListNodes(filter)`：Function Issue [#1001](https://github.com/wcyws/xui/issues/1001)，branch
   `pm02/c03-f05-list-nodes`，Draft PR [#1002](https://github.com/wcyws/xui/pull/1002)；Worker current 为
-  [`workers/c03-f05-list-nodes.md`](workers/c03-f05-list-nodes.md)。
+  [`workers/c03-f05-list-nodes.md`](workers/c03-f05-list-nodes.md)，现为 Ready handoff；实现提交为 `a12544b`，
+  已推送原 PR，等待 PM02 exact-head 验收。
 - 冻结范围只交付 `internal/controller/nodes` provider：消费一次真实 C01-F10 `Repository.List`，返回仅由
   persisted Node 事实组成的 `[]NodeSummary`，保持 ID 升序与非 nil 空列表；不实现 C02-F08/C28-F01/C28-F02
   consumer，不引入 Snapshot、filter/sort 扩展或伪状态。
+- C03-F05 fresh 验证已通过：focused `go test`、focused `go test -race`、真实 SQLite close/reopen integration、
+  exact provider error/context/call-count tests、dynamic multi-row negative control、gofmt、diff-check 与允许路径审计。
 
 ## 负责
 

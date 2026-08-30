@@ -1,5 +1,22 @@
 # C03-F05 ListNodes(filter)
 
+## Ready handoff
+
+- Status: Ready handoff on `pm02/c03-f05-list-nodes`; implementation commit `a12544b` is pushed to Draft PR
+  [#1002](https://github.com/wcyws/xui/pull/1002).
+- Changed paths: `internal/controller/nodes/types.go`, `internal/controller/nodes/list.go`,
+  `internal/controller/nodes/list_test.go`, and `internal/controller/nodes/list_integration_test.go`.
+- Call chain verified: `context + empty NodeFilter -> C03-F05 NodeListReader.ListNodes -> exactly one C01-F10
+  Repository.List -> persisted []Node -> []NodeSummary`.
+- Behavior evidence: ordered persisted-field projection, dynamic multi-row provider negative control, exact provider
+  input/context and call count, non-nil empty success, exact provider error identity/cause, canceled-context
+  propagation, and real SQLite create/close/reopen integration all pass.
+- Fresh checks pass: `go test -count=1 ./internal/controller/nodes`, `go test -race -count=1
+  ./internal/controller/nodes`, touched-Go `gofmt -l` empty, `git diff --check origin/main...HEAD` clean, and
+  exact allowed-path audit clean.
+- Remaining handoff: PM02 exact-head acceptance and normal PR/Issue/lifecycle closeout. No authorized debt. Catalog
+  filter/sort/Snapshot drift remains unmodified and is returned to PM02 for the existing escalation path.
+
 任务：实现 PM02 的 Node list service provider。
 
 目标：把已交付的 C01-F10 `NodeRepo.List` 接入 PM02 service 层，为后续 C02-F08
