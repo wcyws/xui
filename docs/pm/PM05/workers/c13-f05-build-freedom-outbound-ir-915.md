@@ -1,0 +1,88 @@
+# C13-F05 Worker — BuildFreedomOutboundIR
+
+## 任务
+
+- Function：C13-F05 `BuildFreedomOutboundIR(outbound)`。
+- PM：PM05；tracking #22；Function Issue #915。
+- baseline：Supervisor dispatch #914 merge
+  `4b8e1373586fc66a5f48f123bf88bb21972c472b`；其中包含 C13-F12 product #911
+  `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 与 closeout #912
+  `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。
+- 唯一实现 branch：`pm05/c13-f05-build-freedom-outbound-ir`；唯一产品 PR 在创建后回填。
+
+## 启动与环境
+
+严格从 `docs/README.md` 唯一启动链开始：完整读取 current 用户要求、对话索引、archive 索引，再按 Worker
+route 读取本任务文件，并只展开本文件点名的历史。不得递归读取全部 `docs/`。Zcode 未启用，禁止列举、
+读取、恢复或管理任何 Zcode 对象。
+
+fresh 核验自身正式 Session、Worker Role、`gpt-5.6-luna` / reasoning `max`、当前 Linux 用户 `capi`、
+`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、完全访问/approval、cwd 与创建流程分配的独立 worktree、
+Git/GitHub auth/token、HEAD/branch/origin/main。root 只表示当前用户具备 sudo/root 级权限能力，不切换 Linux
+`root` 用户。只在分配 worktree 工作，不进入、切换或清理共享 `/work/xui`、Supervisor、PM 或旧 Role
+worktree；不要做全局 worktree/Session 枚举。
+
+启动后先向 PM 返回 exact Session ID、模型/reasoning、uid/gid、HOME/CODEX_HOME、权限、cwd/worktree、
+branch、HEAD/origin/main、GitHub 登录与 #22/#915/产品 PR 状态；未通过 PM 启动验收前不得实现。
+
+## 输入、输出与调用关系
+
+- 输入：PM05-owned Freedom input，加 neutral `ir.ResolvedOutbound` 身份字段；具体 public type 保持最小并沿用
+  已有 inbound builder 风格。
+- 输出：PM05-owned、稳定可 JSON 序列化的 `OutboundIR`；不使用最终 Xray JSON 字段别名。
+- direct callee：已完成 C13-F12 `ValidateOutboundCombination`。必须真实调用，传入 `ProtocolFreedom` 和零值
+  `transport.Config`、`security.SecurityConfig`、`advanced.FinalMaskConfig`；不得复制 PM06 类型/规则。
+- direct caller：C11-F04，仅交接，不实现、不启动。
+
+## Freedom surface 与错误边界
+
+以 pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 为权威，最小和完整输入覆盖：
+
+- `domainStrategy`；
+- `redirect`；
+- `userLevel`；
+- `fragment`：`packets`、`length`、`interval`、`maxSplit`；
+- `noises[]`：`type`、`packet`、`delay`、`applyTo`；
+- `proxyProtocol`；
+- `finalRules`：`action`、`network`、`port`、`ip`、`blockDelay`。
+
+只支持 pinned plural `noises` 与 `finalRules`。不恢复 removed singular `noise` 或 legacy `ipsBlocked`；不增加
+`targetStrategy` alias。builder 只承担当前 typed mapping 和 caller-local 最小输入有效性；不复制 Xray-core
+完整 renderer validation，也不增加无需求 fallback、防御性工程或抽象层。C13-F12 失败时返回零值输出和稳定
+typed error/context，且不得修改输入。
+
+## 允许路径与文档责任
+
+- 产品允许修改：`internal/xraymodel/outbound/**`。
+- Worker 文档允许修改：本文件及 `docs/pm/PM05/workers/**` 中本任务必要内容。
+- 只读：`internal/xraymodel/ir/**`、`transport/**`、`security/**`、`advanced/**`、PM README、catalog、archive。
+- 若必须越界、修改共享 schema/signature、删除 fallback/备用流程/降级或历史兼容代码，立即停止并向 PM
+  写明路径、影响和所需选择；PM 再上报 Supervisor，不自行裁决。
+- 阶段性整理本任务 current/证据；Reference 实际文件、采用与拒绝必须写入本文件。若发现相关历史需迁移
+  或索引缺口，只给 PM 精确位置与建议，由 PM 收口。
+
+## Reference
+
+- manifest：`docs/catalog/reference_manifest.yaml` 的 Xray-core 条目。
+- pinned commit：`5ca6f4b7d4dc20a881d4330e498892697627ec0c`。
+- 至少核对 `infra/conf/freedom.go`、`proxy/freedom/config.proto` 与相关 pinned test；记录实际文件、采用和
+  拒绝内容。
+- 仅在当前实现问题需要时读取；不拉取无关项目或扩大 Reference 范围。
+
+## 完成证据
+
+- 最小与完整 Freedom 映射；稳定 JSON 序列化。
+- 输入不变与重复构建确定性。
+- 真实 C13-F12 调用证据；非法/错误路径返回零值输出。
+- `go test -count=1 ./internal/xraymodel/outbound/...`
+- `go test -count=1 ./internal/xraymodel/...`
+- `go vet ./internal/xraymodel/...`
+- `gofmt`、`git diff --check` 与 baseline allowlist diff。
+- Ready handoff 给 PM：exact head/commits、PR、实际路径、provider/consumer 与数据流、验证、Reference、
+  技术债/blocker、文档整理建议。Worker 不合并 PR、不关闭 Issue、不启动下一 Function。
+
+## 不在本任务处理
+
+C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派任何后续链，
+不裁决 C15-F03 冲突。
+
