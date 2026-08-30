@@ -97,7 +97,7 @@ Bundle/deployment/policy，也不删除业务代码。
 
 ## 当前状态
 
-- 状态：C14-F05 pre-Worker 准备中；Active Worker 无，产品 PR 无。
+- 状态：C14-F05 Worker 启动验收通过；产品实现待授权，产品 PR 无。
 - PM Session：`01a050b1-dba2-7e72-a9dd-8ce9f4bee81d`，模型 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/7314/xui`，用户 `capi`，自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo root capability 已 fresh 验证。
@@ -107,6 +107,11 @@ Bundle/deployment/policy，也不删除业务代码。
 - 唯一 Function Issue [#869](https://github.com/wcyws/xui/issues/869) OPEN；唯一 branch：
   `pm06/c14-f05-render-xhttp-settings`。Worker 只允许在同一
   branch、独立 assigned worktree 内工作。
+- Active Worker：唯一正式 Session `01a050b5-1da9-7ce0-9f62-810286cc17e8`，`gpt-5.6-luna` / reasoning
+  `max`，独立 assigned worktree/cwd `/home/capi/.codex/worktrees/4722/xui`；用户 `capi`，自有
+  HOME/CODEX_HOME/token，full/unrestricted access、approval never、sudo root capability 与 GitHub repo auth
+  已 fresh 验证。Worker 从 detached prep head 附着到唯一现有 branch，未创建第二 branch；preflight commit
+  `4e01a70cb9ec23299b76ef14fae0e52ef6157e4c`，worktree clean。
 - 合同与依赖：C14-F01 typed Config/XHTTP arm 与 C14-F03 validator 已在 main；C14-F05 先调用 validator，
   输出 typed `XHTTPSettingsJSON`。当前 typed surface 无 side-specific 字段，两侧输出相同；非法 side 严格失败。
 - 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅 `docs/pm/PM06/workers/**`；PM current、
@@ -115,4 +120,4 @@ Bundle/deployment/policy，也不删除业务代码。
   output、deterministic/input unchanged，以及 focused test/race/vet 和 `go test ./internal/xraymodel/...`。
 - blocker：无。若实现要求改变 frozen signature、typed output、side/error 语义或扩张字段，Worker 停止并向
   PM 报告精确冲突，不自行发明。
-- 下一步：完成 branch/prep commit，再创建并验收唯一正式 Worker；不启动其他 Function。
+- 下一步：PM 持久化本启动验收后，授权同一 Worker 实现、验证并创建唯一产品 PR；不启动其他 Function。
