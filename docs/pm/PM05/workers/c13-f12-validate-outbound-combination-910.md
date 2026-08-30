@@ -152,3 +152,18 @@ cwd/worktree、Git/GitHub、branch/baseline；发现 current/代码/GitHub 冲�
   zero transport、`KindNone`、空 FinalMask。各 caller 仍负责自己的 nested settings/build fields，
   本 validator 不检查或替换这些值。
 - Reference 采用/拒绝、allowlist 与完整验证命令已在上文记录；技术债为 none，blocker 为 none。
+
+## PM fixed-head acceptance
+
+- PM 在 exact repaired Ready head `dabf8e579c646cdd60f04c000984c7373b473cb5` 核对完整 diff 与 allowlist：
+  产品仅新增 `internal/xraymodel/outbound/outbound.go`、`outbound_test.go`；Worker 文档仅本任务文件；其余
+  变更是 PM05 README 与 PM-owned archive/index lifecycle。未修改 PM06-owned transport/security/advanced、
+  shared IR、`go.mod` 或其他 Function。
+- `outbound.Config` 直接引用四个既有 typed seam；validator 无 direct callee，只检查 frozen combination，
+  不复制 nested schema/validator。VLESS/Hysteria2 与五类 standalone 协议的数据流、稳定 codes/paths、固定
+  finding 顺序、unsupported protocol 单 finding、non-nil empty slice、确定性与输入不变均有直接测试。
+- PM 现场通过 `go test -count=1 ./internal/xraymodel/outbound/...`、
+  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 baseline diff check。
+  docs-only repair 仅修正 Worker Session ID 与 FinalMask wording，`git diff --check` 通过。
+- Reference 记录与 pinned source 一致；未删除 fallback、备用流程、降级或历史兼容逻辑。技术债 none，
+  blocker none；允许合并原 PR #911。

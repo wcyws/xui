@@ -115,11 +115,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `security/**`、`advanced/**`、`ir/**` 只读；如确需修改先上报 Supervisor。
 - 最小验证：合法/非法 P0 outbound 组合、稳定 UI field path、确定性、输入不变；执行 outbound/full
   xraymodel tests、xraymodel vet、gofmt 与 diff check。
+- Ready/验收：Worker implementation commit `bae253801b87a5004f417d0386a2b192274b9d15`，repaired Ready head
+  `dabf8e579c646cdd60f04c000984c7373b473cb5`。PM fixed-head 已核对 allowlist、typed aggregate、完整 frozen
+  矩阵、无 direct callee、stable paths/codes、确定性与输入不变，并现场通过两组 tests、xraymodel vet、gofmt
+  与 diff check；允许合并原 PR #911。
 - Reference：固定 Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；实际核对
   `infra/conf/xray.go`、`infra/conf/transport_internet.go`、`infra/conf/hysteria.go`。采用 outbound
   `streamSettings` typed 组合、REALITY transport 限制与 Hysteria v2；拒绝超出 current P0 builder 合同的
   其他协议/通用 stream 扩张及 PM06 nested validation 复制。
 - 不处理：C13-F05–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
   后续链，不裁决 allowInsecure/removed-feature 冲突。
-- 下一步：完成唯一 Worker 启动验收；Worker Ready 后由 PM fixed-head 验收、
-  必要返修、合并并完成 Issue/current/branch/worktree/Session 收口，然后只向 Supervisor 返回短证据包。
+- 下一步：合并唯一产品 PR #911，并完成 Issue/current/branch/worktree/Session 收口；不启动下一 Function。
