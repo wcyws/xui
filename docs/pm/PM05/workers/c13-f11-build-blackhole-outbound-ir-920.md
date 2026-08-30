@@ -80,3 +80,17 @@ typed error/context。不要把 Reference 的 absent response 当作本产品输
 
 不得启动 C13-F06–F10、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不得预派
 下一 Function，不自行裁决 C13-F06 relay 标识或 C15-F03 冲突。只做最低安全边界与最小功能测试。
+
+## 启动验收
+
+- exact Worker Session `01a0522b-1042-7850-b8af-61d283bee53a`，host
+  `remote-ssh-codex-managed:capi`，模型 `gpt-5.6-luna` / reasoning `max`。
+- 环境为 `uid=1002(capi)`、`gid=0(root)`，保留 `HOME=/home/capi` 与
+  `CODEX_HOME=/home/capi/.codex`；完全访问/danger-full-access、approval `never`，具备 sudo/root 权限能力且
+  未切换 Linux `root`。
+- 创建流程分配的独立 worktree 为 `/home/capi/.codex/worktrees/2035/xui`。初始 detached HEAD
+  `d59840205584b6689b8ae1ffbb89743c95cbb54a` 经 PM clean 释放 branch 后，Worker 已附着唯一
+  `pm05/c13-f11-build-blackhole-outbound-ir`，local/remote 一致且 worktree clean。
+- fresh `origin/main` 为 `c97876e94a62d95a9f0428665c42b965716b5e56`；#919、#916、#917 三个要求的
+  baseline SHA 均为 HEAD ancestor。GitHub 账号 `wcyws`，#22/#920/#921 OPEN，PR 非 draft且 base/head 正确。
+- PM 启动验收通过；Worker 先 fast-forward 到 PM 的启动验收提交，再开始实现。
