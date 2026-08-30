@@ -87,21 +87,18 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C13-F10 `BuildHTTPOutboundIR(outbound)` Worker Ready 已通过 PM fixed-head 验收。Function Issue #945
-  与唯一产品 PR #946 当前 OPEN；PM tracking #22 保持 OPEN；唯一实现 branch
-  `pm05/c13-f10-build-http-outbound-ir`。产品修改前 integrated upstream baseline 为
-  `ac6981e077ca19b3c3a595c7d052053e347b5431`，包含 C13-F09 product merge
-  `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15`。
-- 当前任务：交付 typed neutral HTTP client arm/builder，映射单一 TCP endpoint address/port、可选成对
-  username/password 与 user level。依据 pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`
-  的 `infra/conf/http.go` 与 `proxy/http/config.proto`；validator-first，保持 neutral identity、确定性与输入不变，
-  错误返回 zero output typed no-leak error。
-- Active Worker：唯一正式 Worker Session `01a052af-dd9f-77b1-8e03-0ecc06653619` 已 materialize 且 fresh
-  状态为 `active`；创建参数固定 `gpt-5.6-luna` / reasoning `max`，当前 Linux 用户 `capi`，完全访问，assigned
-  cwd/worktree `/home/capi/.codex/worktrees/4550/xui`，启动 baseline
-  `07596b1cac930f9ca2b4497e55ea3904eae383bc`。本 PM Session
-  `01a052ac-ab9b-7b22-be33-4193b9b8c808` 是唯一管理者。task
-  [`workers/c13-f10-build-http-outbound-ir-945.md`](workers/c13-f10-build-http-outbound-ir-945.md)。
+- 状态：C13-F10 `BuildHTTPOutboundIR(outbound)` lifecycle 已完成。Function Issue #945 CLOSED；唯一产品 PR
+  #946 以 merge commit `811de79b049d62116bd73910f9ebad17c2109c0e` 合入 `main`；PM tracking #22
+  保持 OPEN。产品修改前 integrated upstream baseline 为 `ac6981e077ca19b3c3a595c7d052053e347b5431`。
+- 当前任务：无；本 PM 不自行启动下一 Function。已交付 typed neutral HTTP client arm/builder，映射单一 TCP
+  endpoint address/port、可选成对 username/password 与 user level。依据 pinned Xray-core
+  `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/http.go` 与
+  `proxy/http/config.proto`；validator-first，保持 neutral identity、确定性与输入不变，错误返回 zero output
+  typed no-leak error。
+- Active Worker：无。唯一正式 Worker Session `01a052af-dd9f-77b1-8e03-0ecc06653619`
+  （`gpt-5.6-luna` / reasoning `max`）已归档；assigned worktree
+  `/home/capi/.codex/worktrees/4550/xui`、本地/远端 branch `pm05/c13-f10-build-http-outbound-ir` 已 clean
+  回收。task [`workers/c13-f10-build-http-outbound-ir-945.md`](workers/c13-f10-build-http-outbound-ir-945.md)。
 - 调用边：direct callee 为 C13-F12 `ValidateOutboundCombination`；future direct caller 为 C11-F04，本轮不启动。
 - 允许路径：产品仅 `internal/xraymodel/outbound/**`；Worker 文档仅本 task。PM 维护本 README、#22、
   archive/index 与 GitHub lifecycle。
@@ -116,5 +113,6 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 仍消费的 provider：C13-F12 outbound validator，以及 C13-F05/F11/F07/F08/F09 的 typed builder/error/
   caller-seam 形态。C13-F09 lifecycle 已迁至
   [`2026-08-30_PM05_PRE_C13_F10.md`](../../archive/2026-08-30_PM05_PRE_C13_F10.md) 并同步 archive 索引。
-- provider/consumer：完成后 C11-F04 可消费 typed HTTP arm，但仍等待 C13-F06；本轮不启动 caller。
-- blocker/技术债：无。
+- provider/consumer：C11-F04 现可消费 typed HTTP arm，但仍等待 C13-F06；本轮未启动 caller。
+- merged-main `811de79b049d62116bd73910f9ebad17c2109c0e` 已复验通过 focused/full xraymodel tests、xraymodel vet、
+  gofmt 与 diff check；无 fallback、备用、降级或兼容业务逻辑被删除，技术债/blocker none。

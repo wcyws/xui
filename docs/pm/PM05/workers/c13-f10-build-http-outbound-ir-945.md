@@ -91,10 +91,10 @@ blocker、不归档、不替换、不跨用户。
 
 ## Ready handoff
 
-- 产品实现 commit：`3fb0d21f8eea913242e4160e7e1484d5ca02865a`，已推送唯一 branch
+- Ready 时产品实现 commit 为 `3fb0d21f8eea913242e4160e7e1484d5ca02865a`，已推送当时唯一 branch
   `pm05/c13-f10-build-http-outbound-ir`；唯一产品 PR 为
-  [#946](https://github.com/wcyws/xui/pull/946)，标题含 `[PM05][C13-F10]`，已关联 #945 与 #22，当前
-  OPEN，等待 PM review/返修/验收/合并/收口。
+  [#946](https://github.com/wcyws/xui/pull/946)，标题含 `[PM05][C13-F10]`，关联 #945 与 #22，并以该状态交由
+  PM review/返修/验收/合并/收口；最终状态见下方 Lifecycle closeout。
 - 实际 Worker 修改路径仅为 `internal/xraymodel/outbound/freedom.go`、`http.go`、`http_test.go`、
   `http_external_test.go` 与本 task；产品 allowlist 仅 `internal/xraymodel/outbound/**`，未修改
   `internal/xraymodel/ir`、validator、transport/security/advanced、renderer/compiler、go.mod 或其他
@@ -106,3 +106,15 @@ blocker、不归档、不替换、不跨用户。
   no-leak、导出 caller seam、确定性与输入不变。
 - 遗留/阻塞：无。C13-F12 → C13-F10 → future C11-F04 的调用链已闭环到本 provider；C11-F04、C13-F06、
   headers/runtime、renderer/compiler、relay/C15-F03 仍按合同未启动，未删除或裁决 fallback/备用/降级/兼容逻辑。
+
+## Lifecycle closeout
+
+- PM05 accepted fixed head `5322f20753329ccc3246236d0ec4dee89f358430` without rework；PM acceptance docs head
+  `95bf038c1658b478ca0b4460ac69d9682a70b7a8`。PR #946 merged as
+  `811de79b049d62116bd73910f9ebad17c2109c0e`；Function Issue #945 is CLOSED。
+- PM 在 fixed head 现场复跑 focused/full xraymodel tests、xraymodel vet、gofmt、diff check，并核对完整 branch
+  allowlist、PR metadata、调用链和 no-leak error；全部通过。merged main 再次通过同一最小验证。
+- Worker Session `01a052af-dd9f-77b1-8e03-0ecc06653619` 已归档；其 clean assigned worktree
+  `/home/capi/.codex/worktrees/4550/xui` 与本地/远端唯一 task branch 已回收。
+- C13-F10 完成且无 blocker/技术债。C11-F04 可消费 typed HTTP arm，但仍等待 C13-F06；caller、headers、
+  runtime、renderer/compiler、relay/C15-F03 均未在本轮启动。
