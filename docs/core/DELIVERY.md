@@ -18,10 +18,10 @@ Supervisor（长期、轻量、面向用户）
 
 | Role | 创建/管理对象 | 负责 | 不负责 |
 |---|---|---|---|
-| Supervisor | 创建 Reviewer/PM，管理其 Session 生命周期 | 用户裁决、产品方向、高层状态、跨 PM 冲突、全局路由/索引一致性、下级文档责任提醒与生命周期核对；启用 Zcode 时只核对异步任务价值、主线依赖与冲突 | 创建或管理 Worker、亲自为 Zcode 找活/冻结任务、包办领域文档、实现、代码终验、返修、普通 PR 合并 |
-| Reviewer | 无下级 Role | 阶段性全局分析；整理本次分析输出并指出受影响 route/index/archive；允许路径明确时落盘文档集成 | 普通 PR 审批、PM 日常进度、Worker 管理、领域实现、越权修改未授权文档 |
-| PM | 创建并管理自己的 Worker | 领域拆解、Worker 启动/指导/返修/验收、本领域集成、普通产品 PR 合并与收口、领域 current/route/index/archive、PM README/tracking；启用 Zcode 时在正常工作中低成本投递并异步回收本领域任务 | 其他 PM 状态、为 Zcode 另做高成本选题/合同工程、把 Worker 管理或领域文档整理上交 Supervisor |
-| Worker | 无正式下级 Role | 自己的最小任务、实现、最小验证、任务 current/证据；在允许路径内标记和整理本任务历史/索引 | PM tracking、ownership、其他 PM 或全局 canonical 状态、越权迁移历史、读取或管理 Zcode 接口 |
+| Supervisor | 创建 Reviewer/PM，管理其 Session 生命周期 | 用户裁决、产品方向、高层状态、跨 PM 冲突、全局入口/路由一致性、下级文档责任提醒与生命周期核对；启用 Zcode 时只核对异步任务价值、主线依赖与冲突 | 创建或管理 Worker、亲自为 Zcode 找活/冻结任务、包办领域文档、实现、代码终验、返修、普通 PR 合并 |
+| Reviewer | 无下级 Role | 阶段性全局分析；整理本次输出并指出漂移、无效内容和 owning Role；允许路径明确时落盘文档集成 | 普通 PR 审批、PM 日常进度、Worker 管理、领域实现、越权修改未授权文档 |
+| PM | 创建并管理自己的 Worker | 领域拆解、Worker 启动/指导/返修/验收、本领域集成、普通产品 PR 合并与收口、领域 current/route、PM README/tracking 及无效文档清理；启用 Zcode 时在正常工作中低成本投递并异步回收本领域任务 | 其他 PM 状态、为 Zcode 另做高成本选题/合同工程、把 Worker 管理或领域文档整理上交 Supervisor |
+| Worker | 无正式下级 Role | 自己的最小任务、实现、最小验证、任务 current/证据；在允许路径内清理本任务文档 | PM tracking、ownership、其他 PM 或全局 canonical 状态、越权整理其他文档、读取或管理 Zcode 接口 |
 
 在 Codex 正式 Role 链内，用户只与 Supervisor 对话。独立 Zcode 执行端的单次 bootstrap 不属于正式 Role。
 普通工具、权限、环境、拆分和实现选择由对应 Role 在职责内解决；只有会改变
@@ -43,7 +43,8 @@ Supervisor（长期、轻量、面向用户）
   不复制协议。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 创建者必须在每个 Supervisor/Reviewer/PM/Worker 启动提示中显式写明：唯一启动链、Role route、权属 current、
-  允许的代码与文档路径、阶段性整理责任、按相关性归档及同步索引责任、需要展开的历史对象和冲突上报链。
+  允许的代码与文档路径、阶段性整理责任、无效内容删除/必要历史保留责任和冲突上报链。历史不是默认
+  intake；只有任务确实需要时才点名一份需要展开的历史对象。
   新 Supervisor 的提示还必须明确其轻量职责边界、主动监控上下文污染、与 Reviewer/PM 多轮通信后的
   职责漂移自检，以及以 fresh Role/Git/GitHub/catalog/代码事实接管；口头假设“对方会自行知道”不算
   完成启动交接。
@@ -75,8 +76,8 @@ Supervisor（长期、轻量、面向用户）
   尚未返回的已指派 PM 返回。PM 返回是指向 Supervisor 提交最终短证据包或明确 blocker，不以某一时刻
   是否显示 running 判断；生命周期异常时可恢复/替换同一任务链，但不得启动新 Function。PM 全部返回后，
   把用户要求、真实 Git/GitHub、Role、阻塞和下一步同步到持久文档，再由当前 Supervisor 创建新的正式
-  Supervisor，或提供完整提示词由用户创建。只有确认继任者已完成 fresh 接管后，旧 Supervisor 才能归档
-  自己；没有待返回 PM 时可直接进入持久化与交接。
+  Supervisor，或提供完整提示词由用户创建。继任者完成 fresh 接管并确认后，由继任者归档旧 Supervisor；
+  没有待返回 PM 时可直接进入持久化与交接。
 
 ### Role lifecycle truth
 
@@ -260,26 +261,28 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 
 ## 文档与完成责任
 
-- 所有 Role 都必须在启动、执行关键节点和收口时检查自己 ownership 内的 current、route/index、历史迁移
-  与交接：去重、修正过时“当前”、保留有效事实，并按 [`archive/README.md`](../archive/README.md#维护规则)
-  判断是否迁移历史。文档责任不扩大路径权限；跨 ownership 问题必须给 owning Role 精确交接。
-- 整理必须产生实际效果：current 能独立恢复职责、状态、阻塞、依赖和下一步；同一事实不在多个 current
-  文档重复展开；已收口流水移出 current；所有受影响 route/index/archive 在同一 lifecycle 内同步。只追加
-  “需要整理”、只改日期或把旧段落移到文件顶部，不算完成。
+- 所有 Role 都必须在启动、执行关键节点和收口时检查自己 ownership 内的 current、入口/路由、历史与
+  交接：去重、修正过时“当前”、保留有效事实。已经落实且仍需追溯当时裁决或证据的内容才进入 archive；
+  完全作废、错误且无追溯价值的文档直接删除，不创建 archive、索引或路由占位。文档责任不扩大路径权限；
+  跨 ownership 问题必须给 owning Role 精确交接。
+- 整理必须产生实际效果：current 能独立恢复职责、状态、阻塞、依赖和下一步；同一事实只在 owning
+-  canonical 展开，其他文件只给短摘要和链接；已收口流水移出 current；保留下来的入口、路由或历史索引
+  在同一 lifecycle 内同步。只追加“需要整理”、只改日期或把旧段落移到文件顶部，不算完成。
 - Supervisor 更新用户裁决、Supervisor current、高层状态和全局路由/索引一致性，并检查创建的 Reviewer/PM
   是否完成各自文档收口；不替它们整理领域细节。
-- Reviewer 整理本次分析输出，列出需要修正的 route/index/archive 和 owning Role。普通只读 Review 不直接
+- Reviewer 整理本次分析输出，列出应修正的入口/current、应删除的无效内容和 owning Role。普通只读 Review 不直接
   改未授权文件；若结论需要落盘，创建者必须明确文档集成任务和允许路径后再结束该链。
-- PM 更新自己的 README/PLAN、tracking issue、Active Worker/branch/PR、领域状态、领域路由/索引、交接
-  和技术债；验收 Worker 时负责完成超出 Worker 允许路径的迁移、去重和索引更新。
+- PM 更新自己的 README/PLAN、tracking issue、Active Worker/branch/PR、领域状态、领域路由、交接和技术债；
+  验收 Worker 时负责完成超出 Worker 允许路径的删除、迁移和去重。
 - Worker 更新自己的任务文件、实现、Function Issue/PR 证据，并在允许文档路径内标记 current/历史边界。
   若迁移需要修改领域或全局索引，Worker 给 PM 精确位置和建议，PM 在验收时完成。
 - Subagent 只向父 Session 返回结果，不拥有独立 Role 状态。
 
 整理频率由 Role 对自己的生命周期负责：Supervisor 至少在换届前；Reviewer 在返回最终结论或文档集成
 PR 前；PM 在启动/验收每个 Worker、Function 收口和自身交接前；Worker 在 Ready handoff 前。任一 Role
-发现重复、过时 current、索引漏项或历史堆积时，不等待固定周期，立即在允许路径内整理或向 owning Role
-提交精确交接。创建者/上级 Role 在 lifecycle 收口时核对结果，不以提示词里写过文档责任代替实际检查。
+发现重复、过时 current、索引漏项、无用文档或历史堆积时，不等待固定周期，立即在允许路径内整理、删除
+或向 owning Role 提交精确交接。创建者/上级 Role 在 lifecycle 收口时核对结果，不以提示词里写过文档责任
+代替实际检查。
 
 任何“完成”声明都必须有实际差异、GitHub 状态和可复现验证证据。普通产品 PR 由 integrating PM 合并并
 同步收口 Issue、PM current、Worker/PM Session、远端分支和 worktree；Supervisor 只核对高层生命周期，

@@ -150,10 +150,5 @@
   C09-F08 completion only removes PM04's client identity provider blocker; it does not unlock or authorize
   compiler maps, C23-F09, or N05-F01.
 
-## Historical boundary
-
-- The completed C01-F12 lifecycle moved to
-  [`archive/2026-08-30_PM04_PRE_C09_F08.md`](../../archive/2026-08-30_PM04_PRE_C09_F08.md); earlier PM04
-  lifecycle snapshots remain indexed only in `docs/archive/README.md`.
-- 该已完成 lifecycle 当时未启用 Zcode，未列举、读取、恢复或管理任何历史/open Zcode Issue/PR；当前
-  Zcode 启用状态只认全局 current 和 fresh 公开接口。
+Completed lifecycle evidence remains in Git/GitHub and the relevant Worker task files. Current Zcode state only follows
+the global current requirements and fresh public interface.

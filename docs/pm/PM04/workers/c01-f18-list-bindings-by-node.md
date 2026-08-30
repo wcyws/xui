@@ -36,8 +36,7 @@ PM04 README、全局 route/index 或其他 Worker 文件。发现 current 冲突
 不自行猜测或越权修改。
 
 上下文规则：严格从 `docs/README.md` 唯一启动链开始，读 Worker route 所需 current、本任务文件、目标代码、
-catalog C01-F18 exact row 与现有 migration 2004；历史只展开
-`docs/archive/2026-08-29_PM04_PRE_C01_F18.md` 中与现有 seam 冲突的精确证据。Worker 不列举、读取、恢复、
+catalog C01-F18 exact row 与现有 migration 2004；旧 seam 证据只从 Git/GitHub 与相关 Worker task 精确核对。Worker 不列举、读取、恢复、
 管理或等待 Zcode，候选只报 PM。
 
 Session / baseline：正式 Worker Session `01a04d3e-f42b-7f13-bfee-9fcbd9a686f0`，`gpt-5.6-luna/max`；

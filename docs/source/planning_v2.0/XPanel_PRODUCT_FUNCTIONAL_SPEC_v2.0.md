@@ -16,18 +16,8 @@
 - Controller 运行形态：Docker 容器，主流 Linux/NAS
 - Node 运行形态：Debian 12/13，root 管理，256 MB 起步
 
-> 本文档是重新设计后的唯一功能基线。旧的“单机面板”或“中心持续控制节点”文档不得继续作为实现依据。
-
-
-> Delivery decomposition, function ownership, direct call graph and concurrent agent workflow are canonical in:
->
-> - `00_REQUIREMENTS_BASELINE_AND_TRACEABILITY.md`
-> - `01_THREE_ROLE_DELIVERY_SPEC.md`
-> - `02_PM_LANE_AND_MODULE_OWNERSHIP.md`
-> - `03_FUNCTION_CONTRACT_CATALOG.md`
-> - `04_WORKER_PACKAGE_CATALOG.md`
->
-> When this document names a function but the detailed catalog assigns an ID/owner/call edge, the detailed catalog controls implementation decomposition. Product behavior remains controlled by the Requirements Baseline.
+> 本文档曾是 v2.0 功能基线，现在只用于追溯最初产品设计。当前产品行为只认
+> [`docs/core/PRODUCT.md`](../../core/PRODUCT.md)，当前 ownership 和调用边只认 `docs/catalog/active_*`。
 
 
 ---

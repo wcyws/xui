@@ -62,8 +62,8 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
     纠正、返修、停止或替换，并向 Supervisor 只返回短证据和真实 blocker。
 12. PM 创建 Worker 时，必须显式提醒其文档责任，并完整采用
     [`docs/core/DELIVERY.md`](../core/DELIVERY.md#role-模型与-session-生命周期) 的启动提示清单；不得只给实现目标。
-13. PM 按 [`docs/core/DELIVERY.md`](../core/DELIVERY.md#文档与完成责任) 维护领域文档责任，按
-    [`docs/archive/README.md`](../archive/README.md#维护规则) 判断归档；禁止只追加不优化。
+13. PM 按 [`docs/core/DELIVERY.md`](../core/DELIVERY.md#文档与完成责任) 日常维护领域文档；禁止只追加不
+    优化。已落实且仍需追溯的证据才进 archive，完全作废且无追溯价值的文档直接删除。
 14. current 要求启用 Zcode 时，PM 必须完整读取并执行
     [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)：在正常领域工作中自然发现并直接
     发布合格任务，返回最短标记后继续主线；被派回收时在自然边界做最小验收，不向运行中的 PM/Worker
@@ -91,10 +91,10 @@ Reference 文件（没有则写无）：
 完成后如何证明行为：
 修改链路、调用关系与数据流闭环：
 GitHub PM issue / Worker issue：
-允许的临时变通和后续技术债：
+明确允许但尚未完成的技术债（没有则写无；不得据此发明 fallback）：
 不在本任务处理：
-文档整理：本任务 current/证据保留位置；仅有相关内容需要迁移时填写历史位置与索引：
-上下文规则：遵守 docs/README.md“唯一启动链”；本任务需要展开的历史对象：
+文档整理：本任务 current/证据位置；完全作废内容删除；确需保留的已落实历史及索引：
+上下文规则：遵守 docs/README.md“唯一启动链”；需要历史时才填写一份精确对象，否则写无：
 文档冲突：无；如有，写明路径、冲突事实、影响和已上报对象，不自行猜测：
 Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记：
 ```

@@ -1,7 +1,7 @@
 # XUI 产品基线
 
-本文件是 current 规范化产品合同，所有 Role 以此判断产品行为。`docs/source/planning_v2.0/` 只保留原始
-规划与细节证据；与本文件冲突时，不得用旧 source 覆盖 current 裁决。
+本文件是 current 规范化产品合同，所有 Role 以此判断产品行为。`docs/source/planning_v2.0/` 只保留旧
+规划中仍有查阅价值的产品与函数细节；与本文件冲突时，不得用旧 source 覆盖 current 裁决。
 
 ## 产品定义
 
@@ -138,3 +138,13 @@ health adapter 仍检查 `xray.service`。
 
 - 当前没有与 runnable Controller startup 相关的未决产品事项；其他领域出现会改变产品行为的选择时，
   由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
+
+## SSH 节点身份自动持久化
+
+- 首次连接节点时，系统自动接受该节点返回的 SSH host key，并按 Node 持久化。
+- 已保存的 key 与节点当前 key 不同时，系统自动以新 key 替换旧值并继续连接；节点重装或地址变化不要求
+  用户确认，也不提供交互式信任步骤。
+- key 属于每个 Node 的动态状态，保存在 Controller 现有持久 SQLite 中并随数据库卷跨容器 rebuild 保留；
+  不使用环境变量、临时 `$HOME/.ssh/known_hosts`、容器内临时文件或第二套 registry。
+- 首次记录和自动替换只写一条可排错事件，包含 Node ID、endpoint 和新旧 fingerprint，不记录 credential、
+  private key 或其他 secret。该事件不阻断连接。

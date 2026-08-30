@@ -30,14 +30,12 @@ Browser
   address、配置字段/文件/env wire 尚未冻结时不得自行猜测。
 - polling/telemetry 是 optional capability，不是 HTTP/API/SPA startup hard dependency。缺失或失败只改变
   read-side availability，并保留真实诊断；不得阻止主 listener，也不得伪造 ready。
-- `SecretCodec` key 由 startup/config 边界从持久化文件和/或环境变量取得；同一 key 必须可跨容器 rebuild
-  复用，缺失/无效时 fail closed，不得换钥匙。输入名称、优先级、编码、长度与校验待 PM00 canonical
-  contract，codec/repository 不自行加载配置。
+- `SecretCodec` key 由 startup/config 边界按 [`PRODUCT.md`](PRODUCT.md#controller-运行与交付裁决) 的唯一
+  合同读取；codec/repository 不自行加载配置，不静默生成或替换密钥。
 - production SPA build artifacts 通过 compile-time embedding 进入 Go executable；PM16 拥有 Web build，
-  PM00 拥有 Controller embed/provider/composition，精确 build-provider seam 待合同冻结。运行时不读取外置
-  `web/dist`。
-- HTTPS certificate/key 是显式 production input；来源尚未裁决，禁止 fake/self-signed 自动兜底。PM12 的
-  Node certificate autonomy 不自动成为 Controller HTTPS certificate provider。
+  PM00 拥有 Controller embed/provider/composition，运行时不读取外置 `web/dist`。
+- Controller HTTPS certificate/key 按 [`PRODUCT.md`](PRODUCT.md#controller-运行与交付裁决) 的显式输入合同
+  读取；禁止 fake/self-signed 自动兜底，也不使用 PM12 的 Node certificate autonomy 作为隐式来源。
 
 ## 代码组织原则
 

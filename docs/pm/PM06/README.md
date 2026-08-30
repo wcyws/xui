@@ -78,8 +78,8 @@
 保留范围字符串且不修改输入；最小表驱动测试覆盖空值、单侧合法和互斥非法。
 
 本 lifecycle 只实现 provider，唯一 caller C16-F08 已解除依赖但尚未启动；不实现 C16-F10 或任何 compiler caller，也不触碰
-C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 closeout 已迁入
-[`2026-08-30_PM06_PRE_C16_F07.md`](../../archive/2026-08-30_PM06_PRE_C16_F07.md)。
+C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 closeout 证据留在 Git/GitHub
+和对应 Worker task。
 
 ## 完成定义
 
@@ -116,7 +116,8 @@ C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 clos
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F07.md`。PM 可维护本 README 与本 lifecycle 必需的 PM06 archive/index。
 - 排除 C16-F08、C16-F10、任何 compiler caller、C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、
-  C23-F09、N05-F01；不预派后续链，不自行裁决 relay 标识、allowInsecure 或 removed-feature。
+  C23-F09、N05-F01；不预派后续链。C13-F06 的 VLESS 出站与 C15-F03 的 TLS renderer 分别冻结合同，
+  不再沿用没有事实依据的“二者冲突”表述。
 - 生命周期收口：Worker Session 已归档；远端实现分支已删除；clean Worker worktree 与 merged local branch
   已回收。C16-F08 是唯一下游 caller，是否启动仍由 Supervisor fresh 决定；不预派。
 - blocker / 技术债：无。

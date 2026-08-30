@@ -11,7 +11,7 @@
 严格从 `docs/README.md` 开始，完整读取 `docs/user/USER_REQUIREMENTS.md`、
 `docs/user/USER_DIALOGUE.md` 索引和 `docs/archive/README.md` 索引，再按 Worker 路由读取本 task 与
 `docs/pm/PM05/README.md` current；随后读取 C13-F07 active ownership/call edges/Reference manifest、目标代码
-和测试。只精确展开 `docs/archive/2026-08-30_PM05_PRE_C13_F07.md`、C13-F12/F05/F11 Worker 证据、
+和测试。旧证据只精确查 C13-F12/F05/F11 Worker 证据、
 C16-F06 Worker 证据与直接 provider 代码，不递归通读 docs。Worker 不列举、读取、恢复、管理或等待
 Zcode，候选只报 PM。
 

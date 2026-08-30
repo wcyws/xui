@@ -1,6 +1,6 @@
 # 10 — HTTP API and Node Command Adapter Catalog
 
-This file makes the adapter layer explicit. Handler/command routing is PM-owned integration work.
+> 历史 API/command 细节，仅用于查来源；当前接口以 active catalog 和代码为准。
 
 # 1. HTTP routes
 

@@ -1,6 +1,6 @@
 # 03 — Function Contract Catalog
 
-This is the canonical function-level contract registry.
+> 历史函数细节，不是 current ownership、调用边或执行入口。使用前核对 `docs/catalog/active_*` 和代码。
 
 - Logical signatures may be mapped to concrete Go types, but semantic input/output and direct-call edges are frozen.
 - `Implementation owner = PM` means the function contains interface/glue/orchestration responsibility and is not delegated as a Worker decision.

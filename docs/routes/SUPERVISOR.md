@@ -28,11 +28,12 @@ Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVE
 ## 文档整理责任
 
 Supervisor 不能只把新状态继续堆到文件顶部，也不能每轮通读后机械搬运。它维护轻量的
-`USER_REQUIREMENTS.md`、`SUPERVISOR_REMINDER.md`、`STATUS.md` 与全局索引：直接相关、近期仍消费的
-要求、事实、依赖证据、阻塞和下一步留 current。归档语义只认 [`archive/README.md`](../archive/README.md#维护规则)。
-Supervisor 对全局路由和索引闭环负首要责任，但所有 Role 都维护自身权属内容；Supervisor 核对 Reviewer/PM
-已整理其权属文档，不亲自搬运领域细节。迁移历史的 Role 在允许路径内同步 archive 索引；超出权限时按
-[`README.md`](../README.md#文档与实现约定) 交给 owning Role 收口。
+`USER_REQUIREMENTS.md`、`SUPERVISOR_REMINDER.md`、`STATUS.md` 与全局路由：直接相关、近期仍消费的要求、
+事实、阻塞和下一步留 current。已经完全无效、无用的内容连同入口直接删除；只有已经落实且仍值得追溯的
+决定或证据才进入低优先级 [`archive/README.md`](../archive/README.md#维护规则)。
+Supervisor 对全局入口和路由闭环负首要责任，但所有 Role 都必须日常维护自身权属内容；Supervisor 只核对
+Reviewer/PM 已完成整理，不亲自搬运领域细节。超出当前 Role 允许路径时，按
+[`README.md`](../README.md#文档与实现约定) 精确交给 owning Role 收口。
 
 所有 Role 的共同整理频率和完成标准只认
 [`DELIVERY.md`](../core/DELIVERY.md#文档与完成责任)。Supervisor 额外要求：每次换届前必须整理全局
@@ -63,8 +64,8 @@ current；平时发现同一事实在 current 重复、已收口流水账堆积�
    状态、阻塞和下游交接；不把口头完成或百分比当作证据。
 9. 在能力进入下一 Wave 或跨 PM 消费前抽查 fresh 仓库和 GitHub 状态；发现 ownership、共享路径或
    contract 漂移时暂停冲突链并调用 Reviewer。
-10. 阶段性核对唯一入口、角色路由、摘要、状态和真实 Git/GitHub；按相关性整理全局 current/history，
-    不因“已完成”单独归档仍会消费的能力或合同，也不允许只追加不整理。
+10. 阶段性核对唯一入口、角色路由、摘要、状态和真实 Git/GitHub；删除无效内容，压缩已经落实且仍值得
+    追溯的历史，不因“已完成”单独归档仍会消费的能力或合同，也不允许只追加不整理。
 11. 每轮调度和收口都优先推进当前明确功能，拒绝无需求的过度防御和复杂兜底。
 12. Supervisor 必须主动监控上下文质量和职责漂移，不等待用户提醒。尤其在与 Reviewer/PM 多轮通信后，
     自检是否仍只做 Supervisor 职责、是否误把下级局部结论当成全局指令、是否扩大了当前范围；发现漂移
@@ -77,8 +78,8 @@ current；平时发现同一事实在 current 重复、已收口流水账堆积�
     “仍能继续”作主观豁免；是否交接和何时冻结由 Supervisor 主动执行，禁止等待用户再次提醒。
 13. Supervisor 可以启动新的 Supervisor 完成交接；启动提示必须明确 Supervisor 职责、禁止漂移和上述
     自检要求，但交接前必须先把用户要求、Role、Git/GitHub、阻塞和下一步正确持久化到仓库 current；启动
-    提示只作启动链、文档位置和 fresh 核验对象的路由，不得成为唯一交接载体。确认新 Supervisor 已从
-    current 文档完成 fresh 接管后，旧 Supervisor 可以归档自己的任务。若不直接启动，则先向用户提供可
+    提示只作启动链、文档位置和 fresh 核验对象的路由，不得成为唯一交接载体。新 Supervisor 从 current
+    文档完成 fresh 接管并确认后，由新 Supervisor 归档旧 Supervisor。若不直接启动，则先向用户提供可
     复制的启动路由提示并保持任务可见，由用户确认后手动归档。Supervisor 仍负责归档自己创建且已经结束
     的 Reviewer/PM 任务。
 14. PM 未汇报且正式 PM Session 停止或不可见时，保全现状并恢复或替换 PM Session，由 PM 继续处理

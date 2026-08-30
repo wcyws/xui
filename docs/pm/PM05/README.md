@@ -108,11 +108,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `5322f20753329ccc3246236d0ec4dee89f358430`。PM fixed-head 已核对单 TCP endpoint typed surface、真实 C13-F12
   调用、auth pairing、neutral identity、zero-output no-leak typed error、确定性/输入不变与 exported caller seam；
   现场通过 focused/full xraymodel tests、xraymodel vet、gofmt、完整 branch diff/allowlist 与 PR metadata 检查。
-- 排除：headers、runtime、renderer/compiler、C13-F06、C11-F04、后续链、relay 裁决与 C15-F03；不删除
+- 排除：headers、runtime、renderer/compiler、C13-F06、C11-F04、后续链与独立的 C15-F03；不删除
   fallback、备用、降级或兼容业务逻辑。
 - 仍消费的 provider：C13-F12 outbound validator，以及 C13-F05/F11/F07/F08/F09 的 typed builder/error/
-  caller-seam 形态。C13-F09 lifecycle 已迁至
-  [`2026-08-30_PM05_PRE_C13_F10.md`](../../archive/2026-08-30_PM05_PRE_C13_F10.md) 并同步 archive 索引。
+  caller-seam 形态。已完成 lifecycle 的详细证据留在 Git/GitHub 和对应 Worker task。
 - provider/consumer：C11-F04 现可消费 typed HTTP arm，但仍等待 C13-F06；本轮未启动 caller。
 - merged-main `811de79b049d62116bd73910f9ebad17c2109c0e` 已复验通过 focused/full xraymodel tests、xraymodel vet、
   gofmt 与 diff check；无 fallback、备用、降级或兼容业务逻辑被删除，技术债/blocker none。

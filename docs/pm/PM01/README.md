@@ -3,9 +3,8 @@
 PM01 owns `cmd/xnode`, `cmd/xnode-agent`, `internal/contracts/command`, `internal/node/install`,
 `internal/node/agent`, `internal/node/ipc/common`, `internal/node/state/core`, and
 `migrations/node/core`. The stable scope remains 24 Function IDs / 68 points; corrections do not add a
-Function ID or points. Detailed completed lifecycle history is indexed in
-[`../../archive/2026-08-29_PM01_CURRENT_PRE_V5_ASSERTION_CORRECTION.md`](../../archive/2026-08-29_PM01_CURRENT_PRE_V5_ASSERTION_CORRECTION.md)
-and the task files under [`workers/`](workers/).
+Function ID or points. Completed lifecycle evidence remains in Git/GitHub and the relevant task files under
+[`workers/`](workers/); it is not copied into a separate pre-task snapshot.
 
 ## Current status — N03-F02 production v5 consumer assertions correction closed
 

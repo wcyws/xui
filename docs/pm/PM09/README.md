@@ -146,9 +146,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前能力与历史边界
 
-- N10-F03 首次实现、PR #807 和旧 Worker lifecycle 的完整收口证据已迁至
-  [`../../archive/2026-08-29_PM09_CURRENT_PRE_V5_ASSERTION_CORRECTION.md`](../../archive/2026-08-29_PM09_CURRENT_PRE_V5_ASSERTION_CORRECTION.md)。
-  它只用于追溯既有能力与资源回收，不作为本次 Active Worker 或 v5 production contract。
+- N10-F03 首次实现和旧 Worker lifecycle 的详细收口证据留在 Git/GitHub 与对应 Worker task，不另存完整
+  current 快照。
 - 已完成：PR #626、#628、#630、#632 分别提供 Dashboard summary read-side、shared route、production REST
   consumer 与 concrete HTTP lifecycle；缺少可信 provider/read model 时继续诚实返回/显示 `503 UNAVAILABLE`。
 - C28-F01/C02-F58 Dashboard read-side 与 C22-F01 polling/provider 的详细已交付合同、Issue/PR 证据和当时
