@@ -22,17 +22,20 @@
 
 ## Current
 
-- Active Worker：`C05-F04 Run(ctx, nodeID, command, stdin)`，Issue
-  [#980](https://github.com/wcyws/xui/issues/980)，branch `pm03/c05-f04-run`。它是 C05-F02 authenticated
-  pool 的第一个 production-capable consumer；尚未接入任何真实上层 production caller。
+- 当前无 Active PM03 Worker；实时 lifecycle 以 tracking
+  [#269](https://github.com/wcyws/xui/issues/269) 为准。
 - `C05-F01` authenticated Dial、`C05-F02` minimal authenticated connection pool 与 `C05-F03`
   per-node eviction 已交付。C05-F02 精确消费 PM02 的持久 Node/Auth/HostKey providers；cache hit 不建物理
   连接，只有成功 publish 的 authenticated connection 计入 `connect_count`，未 publish/race loser 会关闭，
   manager shutdown 停止 publish 并幂等关闭全池。实现证据见
   [`workers/C05-F02-CONNECTION-POOL.md`](workers/C05-F02-CONNECTION-POOL.md) 与
   [#978](https://github.com/wcyws/xui/pull/978)。
-- 当前仍无真实上层 production caller，不宣称 SSH 用户链闭环。C05-F04 只消费已冻结的 C05-F02 pool；
-  keepalive、retry/backoff、health probe、dead-connection eviction 与 concurrent-miss coalescing 不在任务范围内。
+- `C05-F04 Run(ctx, nodeID, command, stdin)` 已交付，成为 C05-F02 authenticated pool 的第一个
+  production-capable consumer；实现证据见 [`workers/C05-F04-RUN.md`](workers/C05-F04-RUN.md) 与
+  [#981](https://github.com/wcyws/xui/pull/981)。当前仍无真实上层 production caller，不宣称 SSH 用户链闭环。
+- 下一 leaf 建议 fresh 冻结 `C07-F02 ProbeBootstrapEnvironment(nodeID)`，让已交付的 Run 获得第一个真实
+  上层 consumer；keepalive、retry/backoff、health probe、dead-connection eviction 与
+  concurrent-miss coalescing 仍未冻结。
 
 ## 完成责任
 
