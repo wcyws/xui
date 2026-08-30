@@ -94,10 +94,14 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前任务：建立 PM05-owned 最小 typed outbound aggregate，并实现只读、确定性的组合 validator，返回现有
   `ir.ValidationReport`。只引用 PM06-owned `transport.Config`、`security.SecurityConfig` 与
   `advanced.FinalMaskConfig`，不复制其类型或嵌套字段规则。
-- Active Worker：尚未创建；Function Issue #910、唯一 branch `pm05/c13-f12-validate-outbound-combination`
-  与 Worker task
+- Active Worker：唯一正式 Worker Session `01a051f3-0f9c-7f82-aa38-0f26ba09d41b`
+  （`gpt-5.6-luna` / reasoning `max`），assigned worktree `/home/capi/.codex/worktrees/a097/xui`，授权 head
+  `1e8eb510f68ebf5eba94c46da18cc679e2aa3f34`；`capi` 自有 HOME/CODEX_HOME/GitHub token、完全访问与
+  sudo/root 权限已核验。Function Issue #910、唯一 branch `pm05/c13-f12-validate-outbound-combination` 与
+  Worker task
   [`workers/c13-f12-validate-outbound-combination-910.md`](workers/c13-f12-validate-outbound-combination-910.md)
-  已建立，唯一产品 PR 为 #911。旧 C12-F10
+  已对齐，唯一产品 PR 为 #911。启动时 Worker 的一次全局 worktree 枚举已由 PM 立即纠正；Worker 已停止
+  扩张，后续只核验自身 worktree 与本任务对象。旧 C12-F10
   Worker 已归档且资源已回收，其完整近期快照已迁至
   [`2026-08-30_PM05_PRE_C13_F12.md`](../../archive/2026-08-30_PM05_PRE_C13_F12.md)。
 - 冻结组合边界：VLESS 接受 RAW/XHTTP/WebSocket/gRPC 与 None/TLS/REALITY，REALITY 不接受 WebSocket；
