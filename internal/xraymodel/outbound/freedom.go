@@ -27,6 +27,7 @@ type ResolvedOutbound struct {
 	Freedom   FreedomConfig
 	Blackhole BlackholeConfig
 	Hysteria2 Hysteria2Config
+	WireGuard WireGuardConfig
 }
 
 // OutboundIR is the PM05-owned, neutral view returned by an outbound builder.
@@ -41,6 +42,7 @@ type OutboundIR struct {
 	Freedom              FreedomConfig    `json:"freedom"`
 	Blackhole            *BlackholeConfig `json:"blackhole,omitempty"`
 	Hysteria2            *Hysteria2Config `json:"hysteria2,omitempty"`
+	WireGuard            *WireGuardConfig `json:"wireguard,omitempty"`
 }
 
 // FreedomConfig is the typed PM05 view of the pinned Freedom configuration
