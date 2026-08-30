@@ -56,4 +56,28 @@ blocker、不归档、不替换、不跨用户。
 
 ## Worker 状态
 
-- 尚未创建；由 PM 在正式 Session materialize 后记录 exact Session/model/reasoning/cwd/worktree/baseline。
+- 正式 Worker Session `01a0529d-4bc0-77f3-9615-ab50241a9107` 已 materialize，fresh 状态为 `active`；固定
+  `gpt-5.6-luna` / reasoning `max`，当前 Linux 用户 `capi`，完全访问，assigned cwd/worktree
+  `/home/capi/.codex/worktrees/e77e/xui`。PM Session `01a05299-9588-7292-b67a-414a42e88d18` 是唯一管理者。
+- 唯一 branch `pm05/c13-f09-build-socks-outbound-ir` 的启动 baseline 为
+  `ec8f5cc26aa755d457b8742c8897202bf8ad215c`；产品修改前已在本 worktree `git pull --ff-only`，当前包含 PM
+  lifecycle commit `bf9ea6b269377980c913d1dfe1e7963ae7b12eab`。产品实现 commit 为
+  `401d84af027a0b1c9715646d6a90476b3b52fd67`，已推送。
+
+## Ready 证据
+
+- 唯一产品 PR：[#943](https://github.com/wcyws/xui/pull/943)，标题含 `[PM05][C13-F09]`，关联 Function
+  Issue #942 与 PM tracking #22；当前由 PM review/返修/验收/合并/收口。
+- 实际产品修改路径仅 `internal/xraymodel/outbound/freedom.go`、`socks.go`、`socks_test.go` 与
+  `socks_external_test.go`；新增 `ResolvedOutbound.Socks`、`OutboundIR.Socks`、`SocksConfig` 与 exported
+  `BuildSocksOutboundIR`。数据流为 `ResolvedOutbound.Socks` → `ValidateOutboundCombination` → 单 endpoint/auth
+  与字段校验 → typed `OutboundIR.Socks`；失败均返回 zero output + typed no-leak error。本轮不连接 C11-F04。
+- Reference 实际位于本 assigned worktree 的 `reference_projects/Xray-core`，detached commit
+  `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；读取 `infra/conf/socks.go` 与 `proxy/socks/config.proto`。
+  采用单一 `server` endpoint 的 address/port、可选 typed username/password account 与 `uint32` user level；拒绝
+  `Servers`/raw-user 兼容输入、Email、client-side UDP/runtime 与 Xray final JSON aliases。
+- 验证已通过：`go test ./internal/xraymodel/outbound`、`go test ./internal/xraymodel/...`、
+  `go vet ./internal/xraymodel/...`、gofmt、`git diff --check`；相对 baseline 的修改保持在产品 outbound 路径与
+  本 task 文档 allowlist 内。
+- 遗留/阻塞：无。未删除或裁决 fallback、备用、降级或兼容业务逻辑；C13-F10、C13-F06、C11-F04、
+  renderer/compiler、relay 与 C13-F08 Interface/Workers 返工均排除。
