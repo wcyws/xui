@@ -83,6 +83,13 @@ Fresh commands:
 - `gofmt -l internal/controller/sshtransport/run_stream.go internal/controller/sshtransport/run_stream_test.go`
 - `git diff --check`
 
+## Current implementation evidence
+
+- `RunStream` now uses one `GetConnection` result and one per-call SSH session; stdout/stderr are captured separately and delivered through a serialized typed sink. Session cancellation and sink failure close only that session; provider errors and context causes remain unchanged.
+- Tests cover persisted Node/auth/host-key providers with the in-process SSH server, pool reuse with independent sessions, complete separated output, non-zero exit and safe diagnostics, sink failure, cancellation, provider failure, and concurrent sink serialization.
+- Fresh 2026-08-31 checks passed: `go test -count=1 ./internal/controller/sshtransport`; `go test -race -count=1 ./internal/controller/sshtransport -run 'RunStream'`; `gofmt -l` on both implementation/test files; `git diff --check`.
+- Provider/consumer boundary remains `RunStream -> GetConnection -> persisted Node/Auth/HostKey providers -> authenticated pooled SSHConnection -> one new session`; no upper production consumer or out-of-scope Function was changed.
+
 Commit implementation and concise evidence to the existing unique branch, push the same PR, and report exact head, changed paths, results, provider/consumer boundary, and any conflict or current-document drift. Explicit allowed unfinished technical debt: none.
 
 ## Documentation and escalation
