@@ -98,20 +98,18 @@ compiler/identity maps、C23-F09 或 N05-F01 blocker。完整 lifecycle 证据�
 
 ## 当前状态
 
-- 状态：C15-F01 已由 PM fixed-head 验收，唯一产品 PR
-  [#858](https://github.com/wcyws/xui/pull/858) 待合并。PM Session
+- 状态：C15-F01 lifecycle 已完成。唯一产品 PR
+  [#858](https://github.com/wcyws/xui/pull/858) 已合并。PM Session
   `01a05060-95c2-7ea0-8c38-3001310046a7`，模型
   `gpt-5.6-sol` / reasoning `medium`；assigned worktree `/home/capi/.codex/worktrees/245c/xui`，用户 `capi`
   自有 HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、认证/token，full access、approval never、sudo root
   capability 已 fresh 验证。
-- baseline：`origin/main` = `08343e0bad7c33cebb99d15f036c12611abcfb9f`；唯一 branch
-  `pm06/c15-f01-create-security`；普通 Function Issue [#857](https://github.com/wcyws/xui/issues/857) OPEN；
-  PM tracking [#298](https://github.com/wcyws/xui/issues/298) OPEN；产品 PR 尚未创建。
-- Active Worker：唯一正式 Session `01a05065-218a-71f0-bdd5-3fcc0f1824a0`，`gpt-5.6-luna` / reasoning
-  `max`，assigned worktree `/home/capi/.codex/worktrees/122b/xui`。用户 `capi`、自有 HOME/CODEX_HOME、
-  full access、approval never、sudo root capability、GitHub token、baseline 和唯一 branch 均已通过 preflight；
-  preflight commit `a1df1b37ffc899fb9c6f52b0e3d323b6cf0155d2`。初始 detached materialization 已在同一 Worker 内附着
-  到唯一 branch，没有创建第二 Worker/branch。
+- baseline：`08343e0bad7c33cebb99d15f036c12611abcfb9f`；普通 Function Issue
+  [#857](https://github.com/wcyws/xui/issues/857) CLOSED；PM tracking
+  [#298](https://github.com/wcyws/xui/issues/298) OPEN。
+- Active Worker：无。唯一 Worker Session `01a05065-218a-71f0-bdd5-3fcc0f1824a0` 已归档；clean worktree
+  `/home/capi/.codex/worktrees/122b/xui` 与已合并本地 branch 已回收；远端产品 branch 已由 GitHub merge
+  lifecycle 删除。初始 detached materialization 已在同一 Worker 内附着到唯一 branch，没有创建第二 Worker。
 - 合同与依赖：catalog/source 的有效最小事实是 `none/tls/reality → SecurityConfig` 且 none 不产生 settings；
   current canonical 与同包代码不存在冲突。现有 `CreateTransport` 提供相邻 typed constructor 风格；PM05
   C12-F08 是后续 consumer，本任务只提供真实类型面，不修改或启动 C12-F08。
@@ -122,13 +120,18 @@ compiler/identity maps、C23-F09 或 N05-F01 blocker。完整 lifecycle 证据�
 - blocker：无。若真实字段或 none/tls/reality 初始语义出现会改变产品行为的冲突/缺口，则冻结实现并向
   Supervisor 返回精确待裁决项。
 - 产品交付：实现 commit `5ecb7a9e98da297f5b7c56e4d26115cda0e16cf4`，Worker Ready head
-  `9474939eb850015fb61b7c1dc65ba0e3adbbbb11`。产品路径仅 `security.go`、`security_test.go` 与
+  `9474939eb850015fb61b7c1dc65ba0e3adbbbb11`，final PR head
+  `c7ec562622b2b5f7a6594ddbb34f5e590a8c20a0`，merge
+  `98bbccb80bea2e5dd132d938a0cf042cf1b9a6d0`。产品路径仅 `security.go`、`security_test.go` 与
   `security_external_test.go`（均位于 `internal/xraymodel/security/`）。
 - PM fixed-head 验收：`none` 无 settings arm；`tls`/`reality` 仅匹配的空 typed arm；unknown kind 返回
   `SecurityConfig{}` + `ErrUnsupportedKind`；external caller-shaped typed usage 可编译。allowlist、调用面、
   数据流与错误语义通过；focused `go test -count=1`、race、vet、build、gofmt、`git diff --check` 均 PASS。
   未删除业务代码、fallback、兼容、备用或降级逻辑；未修改 C12-F08。
-- 下一步：合并 #858，确认 #857 关闭，更新 #298/PM06 current，停止归档 Worker并回收 clean branch/worktree。
+- merged-main 验收：`origin/main` 在 merge `98bbccb80bea2e5dd132d938a0cf042cf1b9a6d0` 上再次通过同包
+  test/race/vet/build 与 diff check。
+- 下一步：向 Supervisor 返回短证据包；仅允许 Supervisor 随后 fresh 重评 C12-F08，本 PM 不启动它或其他
+  Function。
 - 已完成能力：C17-F08/F04 近期 provider 事实如上；C14-F01 constructor、C14-F03 validation、C15-F06
   REALITY short ID generator 均已在 main。旧 lifecycle 不作为当前 Session/branch 恢复入口。
 - Reference：当前 catalog/source contract、canonical 与现有相邻 Go 风格已足够；仅出现具体 Xray 字段语义

@@ -30,8 +30,8 @@
 
 ## 当前状态
 
-- 状态：C15-F01 已实现并完成最小验证，Ready handoff。
-- 下一步：PR #858 已创建，等待 PM review/merge。
+- 状态：C15-F01 已由 PM 验收并合并，Worker lifecycle 已归档。
+- 下一步：无；不得恢复本 Worker 处理其他 Function。
 
 ## 启动 preflight 证据
 
@@ -52,7 +52,8 @@
   token 已由 `/home/capi/.config/gh/hosts.yml` 提供且具备 `repo` scope；未输出 token 明文。
 - Preflight 阶段仅更新本 Worker 文档；授权实现后只修改了允许的 `internal/xraymodel/security/**` 与本 Worker 文档，
   尚未创建产品 PR。
-- 当前结论：等待 PM review/merge；实现 commit 为 `5ecb7a9e98da297f5b7c56e4d26115cda0e16cf4`。
+- 当前结论：PM fixed-head 与 merged-main 验收通过；实现 commit 为
+  `5ecb7a9e98da297f5b7c56e4d26115cda0e16cf4`。
 
 ## 实现与 Ready handoff 证据
 
@@ -74,7 +75,10 @@
   `security_test` caller-shaped typed usage。
 - 删除事实：未删除任何业务代码、fallback、兼容、备用或降级逻辑；未修改 C12-F08 或其他 PM 范围。
 - 环境证据：因容器初始缺少 Go，按交付规则安装 Ubuntu `golang-go`；Go 1.25 toolchain 已就绪用于验证。
-- 产品 PR：[#858](https://github.com/wcyws/xui/pull/858) OPEN，标题
+- 产品 PR：[#858](https://github.com/wcyws/xui/pull/858) MERGED，标题
   `[PM06][C15-F01] add typed security constructor`，base `main`，head
-  `pm06/c15-f01-create-security`。PR 创建时 exact head 为
-  `da0af348be89af193fe9e513ea76a18f9a8fd165`；描述已包含 `Closes #857` 与 tracking `#298`。
+  `pm06/c15-f01-create-security`。final PR head 为
+  `c7ec562622b2b5f7a6594ddbb34f5e590a8c20a0`，merge 为
+  `98bbccb80bea2e5dd132d938a0cf042cf1b9a6d0`；#857 已关闭。
+- 回收：Worker Session 已归档；clean worktree `/home/capi/.codex/worktrees/122b/xui` 与已合并本地 branch
+  已回收；远端产品 branch 已删除。
