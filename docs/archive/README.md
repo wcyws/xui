@@ -176,6 +176,14 @@
   Active Worker、#854、branch/PR、合同和下一步必须回到 `docs/pm/PM06/README.md`、本轮 Worker task 与
   fresh 代码/GitHub。
 
+## 2026-08-30 PM06 C15-F01 启动前 current 整理
+
+- [`2026-08-30_PM06_PRE_C15_F01.md`](2026-08-30_PM06_PRE_C15_F01.md)：PM06 从已闭环 C17-F08/C17-F04
+  进入 C15-F01 前的近期 provider 与 lifecycle 证据；关键词 `PM06`、`C15-F01`、`C17-F08`、`C17-F04`、
+  `#854/#855/#856`、`CompileMinimalRouting`、`RenderCanonicalJSON`。仅用于追溯已交付 provider、旧 Worker、
+  SHA、验证和资源回收；C15-F01 Active Worker、#857、branch/PR、合同和下一步必须回到
+  `docs/pm/PM06/README.md`、本轮 Worker task 与 fresh 代码/GitHub。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
