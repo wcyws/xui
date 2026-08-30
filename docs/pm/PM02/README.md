@@ -23,15 +23,21 @@
 
 ## Current
 
-- 当前无 Active PM02 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
+- 当前无 Active PM02 Worker；Role 活动状态以 fresh Session 与 tracking
   [#38](https://github.com/wcyws/xui/issues/38) 为准。
+- `C05-F02-HOST-KEY-PROVIDER` 前置切片由任务
+  [#972](https://github.com/wcyws/xui/issues/972)、PR [#973](https://github.com/wcyws/xui/pull/973) 和
+  [`workers/c05-f02-host-key-provider.md`](workers/c05-f02-host-key-provider.md) 完成交付。它提供
+  `VerifyHostKey(ctx, nodeID, endpoint, algorithm, marshaledPublicKey) error`：在 Controller SQLite 中按 Node
+  保存唯一完整 SSH public key，首次自动记录、相同 key no-op、变化时单事务替换并继续连接；仅 first/change
+  写含 Node ID、endpoint、old/new fingerprint 的安全事件。它不是新增 active Function，也未实现或关闭
+  C05-F02 connection pool；PM03 后续在 fresh C05-F02 中绑定该 seam。
 - 已交付：Node Repository create/get/update/delete/list、CreateNode service/handler；Credential Repository
   create/get/update/delete/list、SecretCodec、create/update/delete/get/list/resolve/mask services 与对应 REST
   adapters。精确实现状态仍须与 main、代码和 live Issue/PR 交叉核对，本文件不复制 PR/Session/hash 流水。
-- SSH host-key 已裁决为按 Node 存入 Controller SQLite：首次自动保存，变化时自动替换并继续连接，不要求
-  用户确认。PM02 负责最小 schema/repository/provider；不增加环境变量、临时 known-hosts、独立文件或
-  第二套 registry。完整行为见 [`PRODUCT.md`](../../core/PRODUCT.md#ssh-节点身份自动持久化)。
-- 恢复时先 fresh 确认 tracking、catalog 和代码，再冻结该持久化 provider 或其他最小 Worker 任务。
+- SSH host-key schema 为 migration 2005 / `node_ssh_host_keys`；PM00 已通过 #974/#975 同步 production
+  migration 测试的 5/current 2005/table-list 预期。完整产品行为见
+  [`PRODUCT.md`](../../core/PRODUCT.md#ssh-节点身份自动持久化)。
 
 ## 完成责任
 

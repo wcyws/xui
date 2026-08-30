@@ -26,6 +26,9 @@
 
 - 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
   [#17](https://github.com/wcyws/xui/issues/17) 为准。
+- Controller production migration composition test 已覆盖 Node migration 2005 与 `node_ssh_host_keys`；该测试
+  集成只确认既有 composition 结果，不改变 schema、provider 或 production code，也不代表 PM02 provider 或
+  C05-F02 已收口。
 - runnable Controller、持久 SecretCodec 输入、HTTP/HTTPS、embedded SPA、真实命令与关停链已合入；精确
   行为只认 [`PRODUCT.md`](../../core/PRODUCT.md)、[`ARCHITECTURE.md`](../../core/ARCHITECTURE.md) 和代码。
 - 不从本文件选择下一 Function。恢复时先查 active catalog、tracking issue、main 和代码，再建立一个最小
