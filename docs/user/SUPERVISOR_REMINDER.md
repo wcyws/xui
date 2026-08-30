@@ -12,11 +12,11 @@
 
 ## 当前消费点
 
-- 正式 Supervisor Session `01a0516a-4bce-76e2-92e7-c020a3121312` 位于 `capi` host 的系统分配 worktree
-  `/home/capi/.codex/worktrees/111e/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
+- 正式 Supervisor Session `01a051c2-7408-7012-8bc3-5bd59c954754` 位于 `capi` host 的系统分配 worktree
+  `/home/capi/.codex/worktrees/0abc/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
   HOME/CODEX_HOME/认证/token并具备 sudo/root 级权限能力，`root` 不表示切换 Linux `root` 用户。源
-  Supervisor `01a050e6-b5ff-7e30-aae8-bca9d1818535` 已在本次 fresh 接管确认后归档。当前无 Active
-  Reviewer、PM 或 Worker。
+  Supervisor `01a0516a-4bce-76e2-92e7-c020a3121312` 已冻结新调度，待本 Session 发出 fresh 接管确认后归档。
+  当前无 Active Reviewer、PM 或 Worker。
 - 近期主链已闭环：PM04 C09-F08 #845/#846/#847；C17 maps Review #849 与旧 Supervisor current #850；PM06
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、
