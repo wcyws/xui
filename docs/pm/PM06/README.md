@@ -70,23 +70,22 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 当前 Transport 顺序
+## 当前 Security 顺序
 
-当前唯一任务是 `C14-F07 RenderGRPCSettings(config)`。复用 package-owned `transport.Config`、`KindGRPC`、
-placeholder `GRPCSettings{}` 与 C14-F03 `ValidateTransport`，且必须 validator-first。仅为本 Function 扩充
-八字段 typed surface：`serviceName`、`authority`、`multiMode`、`idle_timeout`、`health_check_timeout`、
-`permit_without_stream`、`initial_windows_size`、`user_agent`，并渲染 typed `GRPCSettingsJSON`。
+当前唯一任务是 `C15-F02 ValidateSecurity(config, protocol, transport, side)`，Function Issue
+[#893](https://github.com/wcyws/xui/issues/893)。复用 C15-F01 `SecurityConfig`/kind/typed arms、
+`ir.ProtocolKind`/`ir.ValidationReport`、transport typed kind/config 与 inbound/outbound `Side`；不新增通用
+validation framework。
 
-validator 失败返回 zero typed output + typed `DomainError`，code
-`xray.transport.grpc_settings_invalid`，context 至少含 path/validation_code；无 partial/fallback/retry。
-非正 `idle_timeout`/`health_check_timeout` 归零，负 `initial_windows_size` 归零；其他值原样映射且不修改输入。
-精确调用边为 C14-F07 → C14-F03，C17-F02/F03 → C14-F07。产品仅修改
-`internal/xraymodel/transport/**`；Worker 文档仅修改 `docs/pm/PM06/workers/C14-F07.md`。不做其他 renderer、
-C15/C16/C13/compiler，不启动 C17-F02/F03/F01、C23-F09 或 N05-F01。
+validator 纯内存、确定性且不修改输入：检查 security kind/settings arm 结构和冻结的 P0 组合。VLESS 接受
+RAW/XHTTP/WS/gRPC + None/TLS，REALITY 仅接受 RAW/XHTTP/gRPC；Hysteria2 仅接受 Hysteria + TLS；side 仅接受
+inbound/outbound。错误使用稳定 code/path/order；合法报告含 non-nil empty findings；绝不纠正配置或降级为
+none。直接 caller 仅 C15-F03/F04，再由 C17-F02/F03 消费；本任务不启动这些下游。
 
-pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 已 fresh 确认八字段 Go 类型、
-JSON names 与三项归零语义，和 current 产品裁决一致。C14-F06 收口与相关 provider 证据已迁入
-[`2026-08-30_PM06_PRE_C14_F07.md`](../../archive/2026-08-30_PM06_PRE_C14_F07.md)。
+Worker 产品仅允许 `internal/xraymodel/security/**`，任务文档仅
+`docs/pm/PM06/workers/C15-F02.md`。不做 C15-F03/F04/F08、C13/C16/C17、证书/密钥、compiler 或额外安全工程。
+C14-F07 lifecycle 与旧 current 已迁入
+[`2026-08-30_PM06_PRE_C15_F02.md`](../../archive/2026-08-30_PM06_PRE_C15_F02.md)。
 
 ## 完成定义
 
@@ -98,33 +97,24 @@ JSON names 与三项归零语义，和 current 产品裁决一致。C14-F06 收�
 
 ## 当前状态
 
-- 状态：C14-F07 lifecycle 已完成；唯一 Function Issue
-  [#889](https://github.com/wcyws/xui/issues/889) CLOSED，唯一普通产品 PR
-  [#890](https://github.com/wcyws/xui/pull/890) MERGED。
-- PM Session：`01a05157-fcb9-7fb2-aff7-47b59c8e3b1f`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
-  worktree `/home/capi/.codex/worktrees/cdb3/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
-  approval never、sudo/root capability 已 fresh 验证。
-- baseline：`HEAD=origin/main@996b634a4562bea666a8b539b1fc874334e219fd`（产品裁决 PR #888 merge）；PM tracking
-  [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无既有 C14-F07/函数名普通
-  实现 Issue、产品 PR 或实现 branch；正式 Session 列表确认启动前无 Active Worker。
-- Active Worker：无。唯一正式 Worker Session `01a0515b-8f4f-7700-bce8-73f0a8d27f75`
-  (`gpt-5.6-luna` / `max`) assigned worktree `/home/capi/.codex/worktrees/7986/xui`，使用用户 `capi` 自有
-  HOME/CODEX_HOME/认证/token，filesystem unrestricted、approval never；已在 Ready handoff 后归档。启动时
-  唯一 branch 短暂被 PM worktree占用，PM 在同一 clean `c55cd66` detach 后 Worker 恢复 checkout；未创建
-  replacement Worker/branch/Issue/PR。Worker 环境 `sudo -n` 不可用但 gid 0/属于 sudo group，且本 Function
-  无特权系统操作，未影响实现或验证。
-- 合同与依赖：C14-F01 `Config`/`KindGRPC`/placeholder `GRPCSettings{}`、C14-F03 validator 与相邻 typed renderer
-  风格已在 main；pinned Xray-core 八字段 surface 与 current 冻结合同一致，无产品冲突。
-- 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅
-  `docs/pm/PM06/workers/C14-F07.md`；PM current、archive/index 与 #298 由 PM 维护。
-- Worker Ready：implementation `df1b8ea38a9dd1d8b212ecb4e86c37372b8e6e8b`；evidence correction/product
-  Ready `128780da0bb803e064b2a848eb0484713a6f8cdd`；Worker docs head
-  `6476ee123d2d49a6685b3faf859e3e9017c82cc7`。实际产品路径仅
-  `internal/xraymodel/transport/**`，Worker 文档仅 `docs/pm/PM06/workers/C14-F07.md`。
-- PM fixed-head 验收：allowlist PASS；C14-F07 → C14-F03 且 validator-first；八字段 typed/exact JSON mapping、
-  zero-value、三项归一化、wrong/missing/multiple arm、zero typed DomainError path/validation_code、deterministic、
-  normalization input unchanged 与 internal/external caller-shaped tests PASS。transport focused/race、
-  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 diff-check 全部 PASS。
-- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无技术债或 blocker。
-- 下游：仅解除 C17-F02/F03 的 gRPC renderer edge；不使 C17-F02/F03 或 C17-F01 ready，不解除
-  C23-F09/N05-F01；不预派下一 Function。
+- 状态：C15-F02 Worker Ready 已通过 PM fixed-head 验收；唯一 Function Issue
+  [#893](https://github.com/wcyws/xui/issues/893) OPEN；唯一普通产品 PR
+  [#894](https://github.com/wcyws/xui/pull/894) OPEN/CLEAN；唯一 branch `pm06/c15-f02-validate-security`。
+- PM Session：`01a05171-ad6d-7813-bb43-def12c0a4a7b`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
+  worktree `/home/capi/.codex/worktrees/24cc/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、完全访问、
+  approval never 与 sudo/root capability 已 fresh 验证。
+- baseline：`HEAD=origin/main@96b1af93a25e3e3e819d209f507e5060be360b54`，包含 Supervisor takeover #892、
+  closeout #891 与 C14-F07 product merge `b8e94821e2fa39b20a2a1ca5351d48af3909e58d`；PM tracking
+  [#298](https://github.com/wcyws/xui/issues/298) OPEN。
+- fresh duplicate search：创建前无 C15-F02/ValidateSecurity 普通 Issue、PR 或实现 branch。旧远端
+  `codex/pm06-c15-f06-seed` 无 PR、head 已在 main、#305 CLOSED，已按 lifecycle 删除。
+- Active Worker：唯一正式 Session `01a05176-1452-7ff2-bcf5-defbc92583a9`（`gpt-5.6-luna` / `max`），
+  assigned worktree `/home/capi/.codex/worktrees/033d/xui`；用户 `capi` 自有 HOME/CODEX_HOME/认证/token，
+  filesystem unrestricted、approval never、sudo/root capability 已验收。Ready head
+  `f143fe1689cbc9bef1e575d6f346f302a6643dd7`，实现 commit
+  `253da828e6cd03c5e52d40598399cbcd61237ec0`。
+- PM fixed-head 验收：Worker 增量 allowlist 仅 `internal/xraymodel/security/**` 与任务文档；结构 arm、冻结矩阵、
+  stable code/path/order、valid non-nil findings、determinism/input unchanged 与 external caller-shaped tests 通过。
+  PM 在 exact head 复跑 security focused/race、`go test -count=1 ./internal/xraymodel/...`、vet/build、gofmt 与
+  diff-check 全部通过；允许合并原 PR。
+- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；当前无 blocker。
