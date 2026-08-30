@@ -47,6 +47,14 @@ Reference 文件：无；当前仓库 provider、consumer、catalog 与冻结合
 - fresh 执行 `go test -count=1 ./internal/controller/sshtransport ./internal/controller/nodes ./internal/controller/store/nodes ./internal/controller/credentials`。
 - 运行 `gofmt`、`git diff --check`，核对只修改 allowed paths。
 
+Worker completion evidence (2026-08-31):
+
+- Implemented `ConnectionManager.GetConnection(ctx, nodeID)` with caller-owned Node/Auth dependencies, a per-operation host-key callback bound to the same `ctx` and `nodeID`, authenticated Dial, race-safe per-node publication, post-publish `connect_count`, loser cleanup, and shutdown publication rejection.
+- Preserved per-node `CloseConnection`; added idempotent manager `Close` that detaches and closes all published connections without holding the cache lock.
+- Added package tests for the real SQLite Node/Credential/Auth path, local SSH host-key first persistence, cache hit, provider/Dial/cancellation non-publication, exact operation context propagation, concurrent loser close, `connect_count`, per-node close, and manager close idempotence.
+- Verification: `go test -count=1 ./internal/controller/sshtransport ./internal/controller/nodes ./internal/controller/store/nodes ./internal/controller/credentials`; `go test -race -count=1 ./internal/controller/sshtransport`; `gofmt -d internal/controller/sshtransport/manager.go internal/controller/sshtransport/manager_test.go`; `git diff --check`.
+- Changed paths: `internal/controller/sshtransport/manager.go`, `internal/controller/sshtransport/manager_test.go`, and this task file only. No known incomplete debt.
+
 修改链路、调用关系与数据流闭环：Node metadata → decoded caller-owned auth → mandatory persistent host-key callback → authenticated Dial → race-safe pool publish → later cache hit；任何失败或未 publish 连接均不进入 pool/计数并被清理。
 
 GitHub PM issue / Worker issue：#269 / #977。
