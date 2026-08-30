@@ -106,9 +106,13 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   PM-owned archive/index 与 GitHub lifecycle。IR/inbound/transport/security/advanced/compiler 只读。
 - 最小验证：合法 HY2、validator failure、协议不匹配、endpoint 边界、typed error、确定性/输入不变、
   caller-shaped seam；outbound/full xraymodel tests、xraymodel vet、gofmt 与 diff check。
+- Ready/验收：Worker Ready head `84a711f5db9868f56124f3add0e24c94b195711b`，实现 commit
+  `a733fd244bf06b5b674e95cec723fdd307b8fc0d`。PM fixed-head 已核对唯一 allowlist、typed
+  `version=2/address/port`、neutral identity、输入 transport/TLS/FinalMask 保留、真实 C13-F12 调用、
+  validator-first、protocol/endpoint 错误零值与 no-leak、确定性/输入不变和 exported caller seam；现场通过
+  outbound/full xraymodel tests、xraymodel vet、gofmt 与 full-branch diff check。技术债/blocker none。
 - 前序 C13-F11 current 已迁至
   [`2026-08-30_PM05_PRE_C13_F07.md`](../../archive/2026-08-30_PM05_PRE_C13_F07.md) 并同步 archive 索引。
 - 不处理：C13-F06/F08/F09/F10、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链，
   不裁决 relay 或 allowInsecure 冲突，不删除业务/fallback/备用/降级/兼容逻辑。
-- 下一步：Worker 从 PM 验收提交 fast-forward 后实现；随后只在同一 PR 完成指导、fixed-head 验收、合并和
-  lifecycle 收口。
+- 下一步：合并唯一产品 PR #934，关闭 #933，并完成 PM current/tracking 与 Worker/branch/worktree 收口。

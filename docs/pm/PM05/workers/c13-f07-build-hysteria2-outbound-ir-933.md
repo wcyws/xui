@@ -142,3 +142,19 @@ relay 或 allowInsecure 冲突，不做无关安全、覆盖率、审计、兼�
 - Reference 采用/拒绝边界、测试与 allowlist 证据如上；技术债/blocker：无。文档整理建议：PM05 lifecycle 收口时
   将本 task 的启动、实现、Reference、验证与 Ready 证据按 Function 归档，并在 archive index 保留 commit、PR
   与 pinned Reference 关键词；本 Worker 不修改 PM README、catalog 或 archive/index。
+
+## PM fixed-head acceptance
+
+- PM 在 exact Worker Ready head `84a711f5db9868f56124f3add0e24c94b195711b`（实现 commit
+  `a733fd244bf06b5b674e95cec723fdd307b8fc0d`）核对完整 diff 与 allowlist；Worker 产品修改仅为
+  `internal/xraymodel/outbound/freedom.go`、`hysteria2.go`、`hysteria2_test.go`、
+  `hysteria2_external_test.go`，文档仅本 task。未修改 IR、inbound、transport、security、advanced、compiler、
+  `go.mod` 或其他 Function。
+- `ResolvedOutbound` → `BuildHysteria2OutboundIR` → C13-F12 `ValidateOutboundCombination` 调用链完整；validator
+  接收输入 protocol、Hysteria transport、TLS security 与 FinalMask。合法结果保留 neutral identity 与完整 typed
+  Hysteria2 arm，固定 version 2，address/port 最小边界明确；组合/protocol/version/endpoint 错误均返回 zero
+  `OutboundIR` 和 `xray.outbound.hysteria2_invalid` typed no-leak error，无 partial/fallback/retry。
+- PM 在该 exact head 独立通过 `go test -count=1 ./internal/xraymodel/outbound/...`、
+  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 baseline full-branch
+  `git diff --check`；PR #934 head 精确一致。Reference 记录与 pinned source 一致，技术债/blocker none；允许合并
+  原 PR #934。
