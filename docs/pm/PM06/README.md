@@ -101,8 +101,11 @@ pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
   `d99bdf7b18dcdc86362948092dcacd3fbebb89f1` 与 Supervisor closeout #900；tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。
 - fresh duplicate search：#901 创建前无 C15-F08/RenderVLESSEncryption 普通 Function Issue、PR 或实现 branch。
-- Active Worker：待创建；唯一正式 Worker 固定 `gpt-5.6-luna` / reasoning `max`，必须使用系统分配独立
-  worktree，从本 branch 启动并由 PM 完成环境/baseline 验收。
+- Active Worker：唯一正式 Worker Session `01a051b3-1625-7082-87e9-643fe84b8766`，固定
+  `gpt-5.6-luna` / reasoning `max`，系统分配 worktree `/home/capi/.codex/worktrees/2360/xui`；用户 `capi`
+  自有 HOME/CODEX_HOME/GitHub 认证，filesystem unrestricted、approval never 与 sudo/root capability 已
+  fresh 验证。启动 detached HEAD/本地与远端 branch 均为 `cbb51f6`，PM 启动验收通过；由 Worker 在 PM
+  worktree detach 后接管唯一 branch 实现。
 - 冻结边界：只改 `internal/xraymodel/security/**` 与 Worker task；若需要 PM05 IR/inbound/outbound 变更则
   停止并上报契约缺口。未启动 C15-F03/F05-F07、C16、C13、C17-F01/F02/F03、C23-F09 或 N05-F01。
 - 旧 remote/local `codex/pm06-c14-f01` 的两个未入 main commit 经 `git cherry` 均确认 patch 已进入 current
