@@ -100,16 +100,20 @@ C14-F01 typed Config/Hysteria arm、C14-F03 validator 与 C14-F05 shared Side/er
 
 ## 当前状态
 
-- 状态：C14-F08 lifecycle 初始化中；唯一 Function Issue
-  [#873](https://github.com/wcyws/xui/issues/873) OPEN，当前尚无产品 PR 或 Worker。
+- 状态：C14-F08 lifecycle active；唯一 Function Issue
+  [#873](https://github.com/wcyws/xui/issues/873) OPEN，当前尚无产品 PR。
 - PM Session：`01a050cf-a4a0-7143-87bb-7e0cf9edcdd5`，模型 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/7fd8/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo/root capability 已 fresh 验证。
 - baseline：`origin/main@5f32ab985747e68ec0dbaf8990183bd7bde38ca4`（docs-only #872 merge）；PM tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无普通 C14-F08 Function
   Issue、产品 PR、本地或远端 branch；`RenderHysteriaSettings` 无普通 Issue/PR 命中。
-- Active Worker：无；下一步是创建单一产品 branch 与正式 Worker Session，完成启动验收后才授权实现。
-  启动失败或 Session 非 active 时不创建第二 Worker。
+- Active Worker：唯一正式 Worker Session `01a050d2-2365-7412-8f5c-64b5a8d2580a`
+  (`gpt-5.6-luna` / `max`) active；assigned worktree `/home/capi/.codex/worktrees/dbec/xui`，用户 `capi` 自有
+  HOME/CODEX_HOME/认证/token、完全访问、approval never 与 sudo/root capability 已 fresh 验证。唯一产品
+  branch `pm06/c14-f08-render-hysteria`；启动验收时 HEAD `b727d740e9095428d1630febc48bb466e5bae982`、parent
+  与 origin/main baseline 均为 `5f32ab985747e68ec0dbaf8990183bd7bde38ca4`，worktree clean。PM 正在释放
+  自己对产品 branch 的占用并要求 Worker 绑定该 branch，复核后授权实现；不创建第二 Worker。
 - 合同与依赖：C14-F01 typed Config/Hysteria arm、C14-F03 validator、C14-F05 shared Side/error style 已在 main；
   C14-F08 必须 validator-first，timeout 0→60，输出 typed `HysteriaSettingsJSON`，严格 side 与 zero typed error。
 - 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅 `docs/pm/PM06/workers/**`；PM current、
