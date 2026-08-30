@@ -64,6 +64,16 @@ Use the smallest proof set:
 5. Diagnostics contain only the safe command name and do not contain arguments, input, output, or secrets.
 6. `go test -count=1 ./internal/controller/sshtransport`, `gofmt -l` on changed Go files, and `git diff --check` pass.
 
+## Implementation evidence
+
+- Implemented `CommandResult` and `ConnectionManager.Run` in `internal/controller/sshtransport/run.go`.
+- `Run` obtains the authenticated pooled connection through `GetConnection`, creates one `ssh.Client.NewSession`, assigns exact stdin and separate stdout/stderr buffers, starts the exact command without a PTY or environment changes, waits for completion, and closes only that session.
+- Session/start/wait failures use `CodeSSHRun` with `event`, `phase`, `node_id`, and the first command token; non-zero exits add `exit_code` and preserve the `*ssh.ExitError` cause. Start and other non-exit causes remain unwrap-able while their diagnostic text is sanitized.
+- `ctx` cancellation closes the current session, waits for the execution goroutine, returns the context cause with captured output, and leaves the pooled connection available for another session.
+- `internal/controller/sshtransport/run_test.go` uses a real in-process SSH server and persisted Node, credential, and host-key repositories to prove exact command/stdin, separated output, exit 0/non-zero behavior, safe diagnostics, cancellation cleanup, and pooled-connection reuse.
+- Fresh checks: `go test -count=1 ./internal/controller/sshtransport` and `go test -race -count=1 ./internal/controller/sshtransport` pass; `gofmt -l internal/controller/sshtransport/run.go internal/controller/sshtransport/run_test.go` is empty; `git diff --check` passes.
+- No upper production caller is connected by this Function. No approved unfinished technical debt.
+
 Commit the implementation and task evidence, push the unique branch, and open one PR linked to #980 and tracking #269. Report exact head, changed paths, fresh results, limitations, and any conflict/current-document drift to PM03. Worker does not read, manage, or wait for Zcode; report any candidate only as a short marker.
 
 ## Documentation responsibility
