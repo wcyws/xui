@@ -80,13 +80,15 @@ func (p *HostKeyProvider) VerifyHostKey(ctx context.Context, nodeID, endpoint, a
 	if !validHostKeyText(nodeID) || !validHostKeyText(endpoint) || !validHostKeyText(algorithm) {
 		return hostKeyProviderError(derrors.CodeInvalid, "host-key provider input is invalid", "input", nodeID, nil)
 	}
-	if p == nil || isNilHostKeyRepository(p.repository) {
-		return hostKeyProviderError(derrors.CodeUnavailable, "host-key provider is unavailable", "dependencies", nodeID, nil)
-	}
-
 	publicKey, err := ssh.ParsePublicKey(marshaledPublicKey)
 	if err != nil {
 		return hostKeyProviderError(derrors.CodeInvalid, "host-key material is invalid", "key", nodeID, err)
+	}
+	if algorithm != publicKey.Type() {
+		return hostKeyProviderError(derrors.CodeInvalid, "host-key algorithm does not match key material", "algorithm", nodeID, nil)
+	}
+	if p == nil || isNilHostKeyRepository(p.repository) {
+		return hostKeyProviderError(derrors.CodeUnavailable, "host-key provider is unavailable", "dependencies", nodeID, nil)
 	}
 
 	record := HostKeyRecord{
@@ -108,10 +110,8 @@ func (p *HostKeyProvider) VerifyHostKey(ctx context.Context, nodeID, endpoint, a
 			"change", string(observation.Change),
 			"node_id", nodeID,
 			"endpoint", endpoint,
+			"old_fingerprint", observation.PreviousFingerprint,
 			"new_fingerprint", record.Fingerprint,
-		}
-		if observation.Change == HostKeyReplaced {
-			attrs = append(attrs, "old_fingerprint", observation.PreviousFingerprint)
 		}
 		slog.DebugContext(ctx, EventNodeHostKeyTrust, attrs...)
 	case HostKeyUnchanged:

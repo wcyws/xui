@@ -60,10 +60,38 @@ func TestHostKeyProviderFingerprintsAndEmitsOnlyCommittedChanges(t *testing.T) {
 	if !strings.Contains(logOutput.String(), "endpoint=node.example:2222") || !strings.Contains(logOutput.String(), "old_fingerprint="+ssh.FingerprintSHA256(publicOne)) || !strings.Contains(logOutput.String(), "new_fingerprint="+ssh.FingerprintSHA256(publicTwo)) {
 		t.Fatalf("replacement diagnostic = %q, want endpoint and old/new fingerprints", logOutput.String())
 	}
+	if !strings.Contains(logOutput.String(), "change=first_seen") || !strings.Contains(logOutput.String(), "old_fingerprint=\"\"") {
+		t.Fatalf("first-seen diagnostic = %q, want stable empty old_fingerprint", logOutput.String())
+	}
 	for _, forbidden := range []string{"public_key", "marshaled", "credential", "private", "secret"} {
 		if strings.Contains(strings.ToLower(logOutput.String()), forbidden) {
 			t.Fatalf("diagnostic = %q, contains forbidden material label %q", logOutput.String(), forbidden)
 		}
+	}
+}
+
+func TestHostKeyProviderRejectsAlgorithmMismatchBeforeRepositoryAndEvent(t *testing.T) {
+	key, publicKey := generateHostKey(t)
+	repository := &hostKeyProviderRepository{}
+	logOutput := captureHostKeyLogs(t)
+	err := nodes.NewHostKeyProvider(repository).VerifyHostKey(context.Background(), "node-host-key", "node.example:22", "ssh-rsa", key)
+	if err == nil {
+		t.Fatal("algorithm mismatch error = nil, want invalid rejection")
+	}
+	if code, ok := derrors.CodeOf(err); !ok || code != derrors.CodeInvalid {
+		t.Fatalf("algorithm mismatch code = %q (ok=%v), want %q; err=%v", code, ok, derrors.CodeInvalid, err)
+	}
+	if !errors.Is(err, derrors.ErrInvalid) {
+		t.Fatalf("algorithm mismatch error = %v, want invalid cause", err)
+	}
+	if repository.calls != 0 {
+		t.Fatalf("algorithm mismatch repository calls = %d, want 0", repository.calls)
+	}
+	if strings.Contains(logOutput.String(), nodes.EventNodeHostKeyTrust) {
+		t.Fatalf("algorithm mismatch diagnostics = %q, want no event", logOutput.String())
+	}
+	if publicKey.Type() == "ssh-rsa" {
+		t.Fatal("test key unexpectedly uses ssh-rsa")
 	}
 }
 
