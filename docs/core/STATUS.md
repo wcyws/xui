@@ -48,11 +48,12 @@
    N05-F01 继续等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的完整真实 build/apply/read 链。不得直接启动
    C17-F01、C23-F09 或 N05-F01。
 4. PM06 C14-F06 `RenderWebSocketSettings(config)` 已完整收口，仅解除 C17-F02/F03 的 WebSocket renderer
-   edge。后续一次性 Reviewer `01a0510f-f857-74b0-9ce7-f0c43898f5b7` 已确认 C14-F07 存在 catalog 三字段
-   与 pinned Core 八字段的产品 surface 歧义，C13-F12 也缺少可承载完整职责的 `OutboundConfig`，但在完成
-   C15/C16 provider-first 候选核验前因当前 `capi` 用户额度为 0 收到 403 并失败归档。额度恢复后创建新的
-   正式 Reviewer 继续同一选择任务；不得切换 Linux 用户/token、用 subagent 代替，或直接启动
-   C17-F02/F03/F01、C23-F09、N05-F01。
+   edge。替代 Reviewer `01a05148-b021-7e01-b703-d9d614ff21db` 已完成 C15/C16 与其余 compiler leaf 的 fresh
+   核验并归档；当前没有现成 typed provider 足够的 ready Function。唯一最小产品 blocker 是 PM06 C14-F07
+   gRPC surface：catalog 仅列 `serviceName/authority/multiMode`，pinned Xray-core `v26.7.28@5ca6f4b7` 还支持
+   `idle_timeout/health_check_timeout/permit_without_stream/initial_windows_size/user_agent`。需用户选择三字段
+   最小 surface 或八字段完整 surface（Reviewer 推荐）；裁决前不启动 PM/Worker，且 C17-F02/F03/F01、
+   C23-F09、N05-F01 保持 blocked。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
