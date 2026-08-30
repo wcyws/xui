@@ -97,7 +97,9 @@
   N08-F04 与 PM04 C09-F08；compiler maps 和 C23-F09 仍是当前真实 blocker。
 - active catalog：543 Functions / 1602 points。保守完成进度：103/543 Functions（18.97%）、269/1602 points
   （16.79%）；合同纠正、文档与 bounded slice 不重复计数。
-- Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
+- Zcode 已启用；Codex 主线绝对优先。PM 只在正常领域工作中低成本投递非下一步依赖且路径隔离的任务，
+  发布后立即继续主线；Supervisor 在自然调度点检查返回并交 owning/integrating PM 异步回收，不等待、
+  不亲自准备或验收 Zcode 工作。具体协议只认 `ZCODE_COLLABORATION.md`，动态队列必须 fresh 查询。
 
 ## 状态维护规则
 

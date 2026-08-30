@@ -64,8 +64,15 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
     [`docs/core/DELIVERY.md`](../core/DELIVERY.md#role-模型与-session-生命周期) 的启动提示清单；不得只给实现目标。
 13. PM 按 [`docs/core/DELIVERY.md`](../core/DELIVERY.md#文档与完成责任) 维护领域文档责任，按
     [`docs/archive/README.md`](../archive/README.md#维护规则) 判断归档；禁止只追加不优化。
-14. 用户明确启用并由 Supervisor 指派 Zcode 时，PM 只按
-    [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 执行；本路由不复制协议。
+14. current 用户要求启用 Zcode 时，PM 按
+    [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 在本来就在进行的领域工作中自然
+    发现任务；只有能在正常工作中约 10–15 分钟完成额外冻结、不是 Codex 下一步必需依赖、路径隔离且
+    总成本明显更低时才发布
+    `zcode-ready`，无需逐项等待 Supervisor 批准。发布后只返回最短标记，不等待、不重复创建 Worker；
+    返回时由同领域 owning/integrating PM 最小验收，与主线冲突或回收不再划算时 Zcode 让路。本路由不
+    复制具体队列协议。
+    已收口 Worker 文件中的“当轮未启用”或“不处理 Zcode”只记录该 lifecycle 的历史边界，不能覆盖
+    current `USER_REQUIREMENTS.md` 和本路由。
 15. PM 或 Worker 发现 current 文档缺失、互相冲突、语义不明或与 fresh 代码/GitHub 不一致时，不得自行
     猜测产品合同或关键业务行为。Worker 立即报 PM，PM 写明路径、影响和待裁决项并报 Supervisor，最终
     由 Supervisor 反馈用户；受影响实现保持 blocked。

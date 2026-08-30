@@ -155,4 +155,5 @@
 - The completed C01-F12 lifecycle moved to
   [`archive/2026-08-30_PM04_PRE_C09_F08.md`](../../archive/2026-08-30_PM04_PRE_C09_F08.md); earlier PM04
   lifecycle snapshots remain indexed only in `docs/archive/README.md`.
-- Zcode 未启用。本 lifecycle 不列举、读取、恢复或管理任何历史/open Zcode Issue/PR。
+- 该已完成 lifecycle 当时未启用 Zcode，未列举、读取、恢复或管理任何历史/open Zcode Issue/PR；当前
+  Zcode 启用状态只认全局 current 和 fresh 公开接口。

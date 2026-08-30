@@ -1,5 +1,8 @@
 # 2026-08-13 Zcode 非阻塞 Sidecar Backlog 评审
 
+> **HISTORICAL — SUPERSEDED — DO NOT EXECUTE.** 本报告保留当时评审原文，不定义当前 Zcode 选题、职责
+> 或启动方式；当前只认 [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)。
+
 ## 检查范围与固定证据
 
 - Reviewer 启动环境：`uid=0(root)`、`HOME=/root`，cwd

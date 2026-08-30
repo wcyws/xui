@@ -93,8 +93,8 @@ Reviewer 沙盘、Repository Intake、旧队列和扩容方案均为按需证据
    禁止每轮重读全部原始对话后再做全量分离。
 8. current 文档缺失、冲突、歧义或与 fresh 事实不一致时，不自行补造产品含义；按
    Worker → PM → Supervisor 或 Reviewer → Supervisor 上报，由 Supervisor 向用户确认关键业务裁决。
-9. 仅当用户明确启用 Zcode 工作时，才读取并执行
-   [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md)；本入口不复制其协议。
+9. 仅当 current `USER_REQUIREMENTS.md` 记录用户已启用 Zcode 时，才读取并执行
+   [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md)；启用持续到用户明确关闭，本入口不复制其协议。
 
 ## Codex 启动语句
 

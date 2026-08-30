@@ -1,5 +1,10 @@
 # 2026-08-16 Zcode 高并发协作方案审计与最终纠偏
 
+> **HISTORICAL — SUPERSEDED — DO NOT EXECUTE.** 本报告保留当时审计原文，其中“最终方案”、用户当轮
+> 触发和 Supervisor 选题/冻结均已失效。当前只认
+> [`USER_REQUIREMENTS.md`](../user/USER_REQUIREMENTS.md) 与
+> [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)。
+
 ## 结论
 
 最终方案是：**Supervisor 一种角色 + 公开接口解耦 + 一个新 Zcode 对话内多子 agent + P 类真实产品任务为主 +

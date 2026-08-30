@@ -328,6 +328,13 @@
   记录 pinned Xray-core 下 C16-F09 只属于 outbound 的 catalog 修正、fresh ready-leaf 比较与唯一
   选择 PM06 C16-F07 的 baseline、允许路径、直接依赖、最小 DoD、排除项和去重证据。
 
+## 2026-08-30 Zcode 自然异步、Codex 非阻塞协作
+
+- [`2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md`](2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md)：
+  关键词 `Codex两小时/Zcode十五分钟`、`一个Supervisor`、`发现后提Issue并跳过`、`异步返回`、
+  `不冲突/不block Codex`、`自然化/自动化/异步化`；核对 Zcode 投递性价比、唯一 Supervisor、PM 自然
+  投递、Codex 主线优先和异步回收的用户原始表达时读取。
+
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 
 - [`2026-08-30_PM05_PRE_C12_F08.md`](2026-08-30_PM05_PRE_C12_F08.md)：PM05 从已完成 Neutral IR
