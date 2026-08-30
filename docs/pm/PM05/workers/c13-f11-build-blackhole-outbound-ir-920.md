@@ -149,3 +149,19 @@ typed error/context。不要把 Reference 的 absent response 当作本产品输
 - 技术债/blocker：无。文档整理建议：C13-F11 生命周期收口后，PM05 可将本 task 的启动/实现/Reference/验证
   证据按 archive 相关性迁移，并在 archive 索引保留 Function、commit、PR 与 Reference 关键词；本 Worker 不
   修改 PM README、catalog 或 archive/index。
+
+## PM fixed-head acceptance
+
+- PM 在 exact Ready head `d987d2bed8f58551210d111609915833fb2f7fa3`（实现 commit
+  `c3af218c5672082d3fdab9e514e1fae6c9f23486`）核对完整 diff 与 allowlist：Worker 产品修改仅
+  `internal/xraymodel/outbound/blackhole.go`、`blackhole_test.go`、`freedom.go`，文档仅本 task；其余 PM
+  README/archive/index 变化来自 lifecycle 提交。未修改 IR、transport、security、advanced、compiler、
+  `go.mod` 或其他 Function。
+- `ResolvedOutbound` → `BuildBlackholeOutboundIR` → C13-F12 `ValidateOutboundCombination` 调用链完整；传入
+  `ProtocolBlackhole`、zero transport、semantic None security、empty FinalMask。输出保留 neutral identity 并
+  映射显式 `none`/`http` typed response；非法/空 response 与 protocol mismatch 返回零值输出和稳定 typed
+  error。既有 Freedom builder 与序列化测试保持通过。
+- PM 现场通过 `go test -count=1 ./internal/xraymodel/outbound/...`、
+  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt、full-branch diff check 与
+  Worker allowlist check；PR #921 head 精确一致且 mergeable/CLEAN。Reference 记录与 pinned source 一致，
+  技术债/blocker none；允许合并原 PR #921。

@@ -87,7 +87,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：C13-F11 `BuildBlackholeOutboundIR(outbound)` lifecycle 已启动。Function Issue #920 OPEN；唯一产品
+- 状态：C13-F11 `BuildBlackholeOutboundIR(outbound)` 已通过 PM fixed-head 验收。Function Issue #920 OPEN；唯一产品
   branch `pm05/c13-f11-build-blackhole-outbound-ir`，唯一产品 PR #921 OPEN；PM tracking #22 保持 OPEN。baseline 为
   Supervisor #919 merge `c97876e94a62d95a9f0428665c42b965716b5e56`，已包含 C13-F05 product #916
   `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` 与 durable #917
@@ -97,7 +97,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Active Worker：唯一正式 Worker Session `01a0522b-1042-7850-b8af-61d283bee53a`，模型
   `gpt-5.6-luna` / reasoning `max`，assigned worktree `/home/capi/.codex/worktrees/2035/xui`，已通过 fresh
   用户/HOME/CODEX_HOME/完全访问/权限/cwd/worktree/Git/GitHub 与 branch attach 启动验收。Worker 在唯一
-  branch/PR #921 工作；授权 head 为本次启动验收提交，Worker fast-forward 后开始实现。
+  branch/PR #921 工作并已提交 Ready handoff，等待产品合并后的最终清理指令。
 - 合同边界：pinned Xray-core v26.7.28 的 Blackhole response 只支持 `none` 与 `http`；非法 response 和
   protocol mismatch 返回零值输出与稳定 typed error。不得改变既有 Freedom 行为或复制最终 Xray renderer。
 - 组合边界：调用 C13-F12 时使用 `ProtocolBlackhole`、`transport.Config{}`、
@@ -112,9 +112,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `infra/conf/blackhole.go`、`proxy/blackhole/config.proto`、`infra/conf/blackhole_test.go`。采用 `none`/`http`
   typed response 与 absent-response evidence；当前产品合同只接受显式 `none`/`http`，拒绝未知 response、
   renderer Raw passthrough 与无关完整 Xray 校验。
+- Ready/验收：Worker Ready head `d987d2bed8f58551210d111609915833fb2f7fa3`，实现 commit
+  `c3af218c5672082d3fdab9e514e1fae6c9f23486`。PM fixed-head 已核对 allowlist、typed none/http、neutral
+  identity、真实 C13-F12 调用、非法/空 response、protocol mismatch、错误零值、确定性与输入不变；现场通过
+  outbound/full xraymodel tests、xraymodel vet、gofmt 与 full-branch diff check。技术债/blocker none。
 - 前序 C13-F05 current 已迁至
   [`2026-08-30_PM05_PRE_C13_F11.md`](../../archive/2026-08-30_PM05_PRE_C13_F11.md) 并同步 archive 索引。
 - 不处理：C13-F06–F10、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派
   后续链，不自行裁决 C13-F06 relay 标识或 C15-F03 冲突。
-- 下一步：Worker fast-forward 到 PM 授权 head 后实现；PM 负责指导、返修、fixed-head 验收、合并和
-  lifecycle 收口。
+- 下一步：PM 合并 #921，并完成 Issue/current/history/index、branch/worktree/Worker Session lifecycle 收口。
