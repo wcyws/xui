@@ -92,28 +92,32 @@ partial/fallback/retry。C16-F05 closeout 已迁入
 
 ## 当前状态
 
-- 状态：C16-F06 fixed-head 已验收，等待 PM 合并；唯一 Function Issue
-  [#928](https://github.com/wcyws/xui/issues/928) OPEN；唯一普通产品 PR
-  [#929](https://github.com/wcyws/xui/pull/929) OPEN/Ready；tracking
+- 状态：C16-F06 lifecycle 已完成；唯一 Function Issue
+  [#928](https://github.com/wcyws/xui/issues/928) CLOSED；唯一普通产品 PR
+  [#929](https://github.com/wcyws/xui/pull/929) MERGED；product merge
+  `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`；tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。
 - PM Session：本次正式 PM06 Session，固定 `gpt-5.6-sol` / reasoning `medium`；assigned worktree
   `/home/capi/.codex/worktrees/a78a/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem unrestricted、
   approval never 与 sudo/root capability 已 fresh 验证。
-- baseline：`HEAD=origin/main@72b1dfcafc5dca373fddaa5b255ec6dde047d9f7`，包含 #921–#927；唯一实现 branch
-  `pm06/c16-f06-render-final-mask`。fresh 查询确认启动前无重复 C16-F06 Function Issue、普通产品 PR 或远端实现分支。
+- baseline：启动基线 `origin/main@72b1dfcafc5dca373fddaa5b255ec6dde047d9f7`，包含 #921–#927；merged main
+  `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`。启动前无重复 C16-F06 Function Issue、普通产品 PR 或远端实现分支。
 - Worker：唯一正式 Worker Session `01a0524f-0d5b-7bd2-a85b-6bdf892fb511`，固定 `gpt-5.6-luna` /
   reasoning `max`，系统分配 worktree `/home/capi/.codex/worktrees/38b6/xui`；用户 `capi` 自有
   HOME/CODEX_HOME/GitHub 认证、filesystem unrestricted、approval never 与 sudo/root capability 已 fresh
   验证。初始 detached materialization 已在同一 Worker 内纠正，现附着唯一 branch/upstream
   `pm06/c16-f06-render-final-mask`，HEAD `e1c5927e8ed653a02d6b26af410d21b2446c1220`，工作区干净；PM 启动验收通过。
 - Worker implementation `c4468c417c658a285a7c2688eba99303492a76f2`；Worker Ready head
-  `0140d1476a57e2b821bd8d8f5b745ee86d658f8c`。PM 已核对 exact diff/allowlist、validator-first 调用、typed
+  `0140d1476a57e2b821bd8d8f5b745ee86d658f8c`；final accepted PR head
+  `a306b8ef8c280569129f70a7cdc6a85af0f5aaa4`。PM 已核对 exact diff/allowlist、validator-first 调用、typed
   output/error、空数组省略、完整 settings/QUIC 映射、确定性、输入保持与深拷贝隔离；没有产品返修项。
 - PM fixed-head 验证：`go test -count=1 ./internal/xraymodel/advanced/...`、
   `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 diff-check 全部通过。
+  merged main 独立复验同样通过。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F06.md`。不得修改 transport/security/compiler/IR 或其他 PM 产品路径。
 - 排除 C13-F06–F10、C15-F03、其他 C16、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链；
   C13-F06 relay 标识与 C15-F03 allowInsecure/removed-feature 冲突保持未裁决。
-- 下一步：将本 PM acceptance commit 推入同一 PR 后核对 final head，合并 #929 并完成 Issue、tracking、
-  README/history/index、Worker/branch/worktree/Session 回收。
+- 生命周期收口：Worker Session 已归档；远端实现 branch 已由 merge lifecycle 删除；clean Worker worktree 与
+  merged local implementation branch 已回收。无技术债或 blocker；未启动或预派下一 Function，后续由
+  Supervisor 基于 fresh provider 状态选择唯一下一项。
