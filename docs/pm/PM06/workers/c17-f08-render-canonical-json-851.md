@@ -11,7 +11,7 @@
 - 完成证明：有效 tree deterministic bytes；等价 key order 同输出；invalid/unsupported input 失败且无 partial；
   一个 package-level caller-shaped test；必要的 focused `go test -race`、`go vet` 与 build。
 - 修改链路与数据流：caller-owned value → pure canonical render → returned bytes/error；不拥有外部状态。
-- GitHub：PM tracking #298；Function Issue #851；唯一产品 branch `pm06/c17-f08-render-canonical-json`；PR 待创建。
+- GitHub：PM tracking #298；Function Issue #851；唯一产品 branch `pm06/c17-f08-render-canonical-json`；PR [#852](https://github.com/wcyws/xui/pull/852) OPEN。
 - 不在本任务处理：其他 C17 Function、CompiledNode、identity maps、C23-F09、N05-F01、Bundle、Draft/deployment、
   catalog、PM05 IR、PM10 trafficpolicy、Xray 业务结构校验、patch、cache/retry/fallback。
 - 删除边界：未授权删除任何业务代码、fallback、兼容、备用或降级逻辑；如确有需要，停止并向 PM 上报。
