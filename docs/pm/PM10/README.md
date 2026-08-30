@@ -110,8 +110,9 @@
 
 1. [N03-F23/N03-F24 full collection policy correction](workers/n03-f23-n03-f24-full-collection-policy.md)
    已合入并完整回收 lifecycle；
-2. 仍等待 PM04 C09-F08、compiler-applied identities 与 C23-F09→N08-F04 真实调用链；
-   全部 fresh 闭合后才可启动单一 `N05-F01 CollectTrafficOnce(ctx)` Worker。
+2. PM04 C09-F08 已完成；仍等待 PM06 C17-F01 `CompiledNode.AppliedIdentities`、C23-F09→N08-F04 真实调用链；
+   全部 fresh 闭合后才可启动单一 `N05-F01 CollectTrafficOnce(ctx)` Worker。C17-F01 provider 与
+   `C23-F09 → C17-F01` edge 见 `REVIEW_2026-08-30_C17_COMPILER_IDENTITY_MAP_PROVIDER.md`。
 
 每项开始前重新核对 active catalog、真实代码和 GitHub；同一时间只保持一个 Active Worker。
 
@@ -152,8 +153,9 @@
 - 已完成能力：N05-F02 parser、N05-F03 delta provider、N03-F12 SQLite atomic repository（含独立
   `cycle_delta`、raw/boot 同 statement 写回）、N05-F04 exact-once thin service 与 N05-F05 MAX/SUM/outbound
   三模式 pure leaf 已交付。
-- 阻塞/依赖：本 correction 无产品裁决 blocker。N05-F01 仍等待 PM04 stable client/stat identity view、最终
-  compiler-applied identity/tag maps、本任务 full-policy store/read，以及未来 C23-F09→N08-F04 的真实 apply 消费。
+- 阻塞/依赖：本 correction 无产品裁决 blocker。PM04 stable client/stat identity view 与本任务 full-policy
+  store/read 已完成；N05-F01 仍等待 C17-F01 raw-patch 后 final-JSON-consistent identity/tag maps，以及未来
+  C23-F09→N08-F04 的真实 build/apply 消费。C17-F08 是 PM06 下一条最小 leaf，但其完成不解除 maps blocker。
 - `TrafficCollectReport`：精确五字段为 `raw_stats int`、`ignored_stats int`、`counters_updated int`、
   `committed_node_usage_delta int64`、`boot_changed bool`；完整含义和失败停止点只在上述 canonical Review 展开。
 - Reference：Review 使用官方 `XTLS/Xray-core v26.7.28@5ca6f4b...` 与 focused

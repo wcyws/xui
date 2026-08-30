@@ -70,11 +70,12 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 建议起步
+## 当前起步
 
-1. `C14-F01` — `CreateTransport(kind)`
-2. `C14-F03` — `ValidateTransport(kind, config)`
-3. `C15-F01` — `CreateSecurity(kind)`
+下一条只启动 `C17-F08 RenderCanonicalJSON(config)` 单 Function。它是无 direct callee 的 2-point leaf，为
+C17-F01 raw-patch 后 final JSON 与 identity maps 一致性提供稳定 render 边界，但其完成不代表 compiler maps、
+C17-F01、C23-F09 或 N05-F01 可用。合同与顺序见
+[`REVIEW_2026-08-30_C17_COMPILER_IDENTITY_MAP_PROVIDER.md`](../../core/REVIEW_2026-08-30_C17_COMPILER_IDENTITY_MAP_PROVIDER.md)。
 
 PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一个简短任务说明。任务完成后更新本文件的状态区。
 
@@ -87,6 +88,25 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 
 ## 当前状态
+
+- 状态：PM06 空闲；旧 PM/Worker 已结束，不恢复。下一条由 Supervisor 创建新的 root 正式 PM06 Session，
+  只派发 C17-F08。
+- 当前任务：无；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持 OPEN；Active Worker：无。
+- fresh baseline：`origin/main@60ccdbf7688e1a5599332f68ed412337025f0a9d`。当前没有
+  `internal/xraymodel/compiler` package；PM05 C11-F04 完整 NodeIR 仍等待 C12/C13 builders，不能启动 C17-F01
+  并把整个 compiler 塞进一个 Worker。
+- compiler identity 合同：C17-F01 `CompiledNode.AppliedIdentities` 是 client/inbound/outbound maps 唯一 provider；
+  maps 在 raw patch 后基于同一 final tree/provenance 生成，与最终 Xray JSON 原子一致。C17-F02/F03/F08/F09
+  均不是完整 maps provider；active edge 为 `C23-F09 → C17-F01`。
+- 当前 blocker：C17-F08 完成后仍缺 C11-F04/C12/C13 实际 input/builders 与其余 C17 compiler leaves；
+  C17-F01、C23-F09、N05-F01 均不可声称可用。后续每次只选择一个既有 Function，不新增 cache/retry/fallback、
+  第二套 map store 或一次性 compiler 实现。
+- 已完成能力：C14-F01 constructor、C14-F03 validation 与 C15-F06 REALITY short ID generator 已在 main；
+  旧 lifecycle 证据如下，但不作为 current Session/branch/main 恢复入口。
+- Reference：本阶段 Review 未新增或读取 Reference；只有后续具体 Xray config 字段语义在 current 文档和代码
+  仍不足时，才按本 README 的 Reference 提示精确查看。
+
+## 已完成历史证据（不作为 current 恢复入口）
 
 - 状态：C14-F01、C14-F03 与 C15-F06 已合入 `main`；PM06 当前空闲，本 closeout 不启动下一 Function
 - 当前任务：无；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放，C14-F03 Function Issue [#337](https://github.com/wcyws/xui/issues/337) 已关闭/completed，C15-F06 Function Issue [#305](https://github.com/wcyws/xui/issues/305) 已关闭
