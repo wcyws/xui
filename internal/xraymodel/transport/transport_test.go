@@ -2,6 +2,7 @@ package transport
 
 import (
 	"errors"
+	"reflect"
 	"testing"
 )
 
@@ -33,7 +34,7 @@ func TestCreateTransport(t *testing.T) {
 			name: "ws",
 			kind: KindWS,
 			check: func(t *testing.T, got Config) {
-				if got.WS == nil || *got.WS != (WSSettings{}) {
+				if got.WS == nil || !reflect.DeepEqual(*got.WS, WSSettings{}) {
 					t.Fatalf("ws settings = %#v, want zero settings", got.WS)
 				}
 			},

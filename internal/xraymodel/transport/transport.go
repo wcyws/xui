@@ -25,7 +25,13 @@ type XHTTPSettings struct {
 }
 
 // WSSettings contains WebSocket transport settings.
-type WSSettings struct{}
+type WSSettings struct {
+	Host                string
+	Path                string
+	Headers             map[string]string
+	AcceptProxyProtocol bool
+	HeartbeatPeriod     uint32
+}
 
 // GRPCSettings contains gRPC transport settings.
 type GRPCSettings struct{}
