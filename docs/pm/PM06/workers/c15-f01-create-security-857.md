@@ -31,7 +31,7 @@
 ## 当前状态
 
 - 状态：C15-F01 已实现并完成最小验证，Ready handoff。
-- 下一步：创建唯一普通产品 PR，关联 #857/#298，等待 PM review/merge。
+- 下一步：PR #858 已创建，等待 PM review/merge。
 
 ## 启动 preflight 证据
 
@@ -74,4 +74,7 @@
   `security_test` caller-shaped typed usage。
 - 删除事实：未删除任何业务代码、fallback、兼容、备用或降级逻辑；未修改 C12-F08 或其他 PM 范围。
 - 环境证据：因容器初始缺少 Go，按交付规则安装 Ubuntu `golang-go`；Go 1.25 toolchain 已就绪用于验证。
-- 产品 PR：尚未创建；将使用同一 branch 创建唯一 PR，关联 `Closes #857` 与 tracking `#298`。
+- 产品 PR：[#858](https://github.com/wcyws/xui/pull/858) OPEN，标题
+  `[PM06][C15-F01] add typed security constructor`，base `main`，head
+  `pm06/c15-f01-create-security`。PR 创建时 exact head 为
+  `da0af348be89af193fe9e513ea76a18f9a8fd165`；描述已包含 `Closes #857` 与 tracking `#298`。
