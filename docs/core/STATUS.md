@@ -10,15 +10,17 @@
 - 正式 Supervisor Session `01a052d9-ead5-7041-b8cf-3dab7c325819` 位于 `capi` host，系统分配 worktree
   `/home/capi/.codex/worktrees/9bea/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
-- 一次性 Reviewer Session `01a052db-6c43-7af2-ab7f-5a105ae8c1b5` 位于独立 worktree
-  `/home/capi/.codex/worktrees/3c6b/xui`，同样使用 `capi` 自有环境、`gpt-5.6-sol` / reasoning `medium`，并已在
-  fresh baseline `origin/main@a8e845defbe1fc9996ec685c9ef66859ded3df07` 上完成评审。当前没有 Active PM 或 Worker。
-- PM05 C13-F08/F09/F10 和 PM06 C16-F09 `RenderMux` 均已完整收口；C16-F09 #948 CLOSED、#949
-  MERGED，product merge `14a90577752111f27c59d7f65567cd5af935a776`，#950 handoff 也已进入当前 baseline。
-- 本次 fresh Reviewer 已收敛 C16-F09 catalog caller 冲突，并在当前主链真实
-  ready leaf 中选定 PM06 C16-F07 `ValidateXMUX` 为唯一下一项；它无直接依赖，完成后直接解锁
-  C16-F08 `RenderXMUX`。C16-F10 本轮未选中，不预派后续链。
-- 本次评审 baseline 是 `a8e845defbe1fc9996ec685c9ef66859ded3df07`；fresh 当前 main 仍须在每次派发前查询。
+- 一次性 Reviewer `01a052db-6c43-7af2-ab7f-5a105ae8c1b5` 与 PM06
+  `01a052e4-a93c-7be1-93a6-c463f08a9d57` 均已返回并归档；PM06 的唯一 Worker 也已归档。当前无 Active
+  Reviewer、PM 或 Worker；原异常 Reviewer `01a0523d-4aee-7f50-97b4-afefaa3100e8` 继续保持
+  visible/non-Active/未归档。
+- Reviewer 已通过 #951 删除错误的 C17-F02 → C16-F09 inbound edge、保留 C17-F03 outbound edge。PM06
+  C16-F07 `ValidateXMUX` 已完整收口：#952 CLOSED、#953 MERGED，product merge
+  `ea8ebf2c806ec64cf626ba2202d7887ae1234150`，closeout #954 MERGED，durable main
+  `4551730872eb1e66c45a853ef3cdc2e9fc4dfd75`；它已解除 C16-F08 的唯一依赖，但未启动后续项。
+- 用户已要求本轮自然停止后暂停；当前冻结新调度，不创建下一 Reviewer/PM。恢复时以 fresh main、Role、
+  GitHub、catalog 与 Zcode 公开接口重新判断，不从本快照直接启动 C16-F08。
+- 当前 durable baseline 是 `4551730872eb1e66c45a853ef3cdc2e9fc4dfd75`；fresh 当前 main 仍须在每次派发前查询。
 - 共享 `/work/xui` 已知落后且 dirty，只允许只读核验；任何新 Role 必须在创建流程分配的独立 worktree 工作。
 
 ## 近期已交付主链
@@ -51,6 +53,7 @@
 | PM05 C13-F09 SOCKS outbound IR | #942 CLOSED；#943 MERGED | `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15` / `ee1250af9e10940f6f6b5ada56c6fc1646898d71` |
 | PM05 C13-F10 HTTP outbound IR | #945 CLOSED；#946 MERGED | `811de79b049d62116bd73910f9ebad17c2109c0e` / `bf03032f17f3a4e9682fb7141f76c9ccba214131` |
 | PM06 C16-F09 Mux/XUDP renderer | #948 CLOSED；#949 MERGED | `14a90577752111f27c59d7f65567cd5af935a776` / `0cec368cd83ca9ddd4a8977558410621ec7e2e92` |
+| PM06 C16-F07 XMUX validation | #952 CLOSED；#953/#954 MERGED | `ea8ebf2c806ec64cf626ba2202d7887ae1234150` / `4551730872eb1e66c45a853ef3cdc2e9fc4dfd75` |
 
 上述实现 commit 均已进入 durable main；当前 `go test ./internal/xraymodel/...` 与
 `go vet ./internal/xraymodel/...` fresh 通过。Function 细节、fixed head 和领域验证由对应 PM current、Worker
@@ -83,7 +86,8 @@
    也已完整收口并解除 WireGuard/SOCKS/HTTP outbound 依赖。C16-F09 `RenderMux` 已提供独立 Mux/XUDP
    renderer；不启动或预派 caller/整条链。pinned Xray-core 只在 outbound 配置持有
    `MuxSettings`，因此 catalog 已删除 C17-F02 → C16-F09 inbound edge，保留 C17-F03 → C16-F09
-   outbound edge。当前唯一建议下一项是 C16-F07，不预派 C16-F08 或后续 compiler 链。
+   outbound edge。C16-F07 `ValidateXMUX` 已完成并解除 C16-F08 的唯一依赖；用户要求本轮自然停止后暂停，
+   因此 C16-F08 与后续 compiler 链均未启动或预派。
 6. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
@@ -95,11 +99,12 @@
   stop/restart/status/boot-id/log/stats leaves；这些能力不代表完整 Agent runtime 或 deployment 主链。
 - N05-F01 相关已完成 prerequisites 包括 N05-F02/F03/F04/F05、N03-F10/F12/F23/F24、N04-F06/F10、
   N08-F04 与 PM04 C09-F08；compiler maps 和 C23-F09 仍是当前真实 blocker。
-- active catalog：543 Functions / 1602 points。保守完成进度：103/543 Functions（18.97%）、269/1602 points
-  （16.79%）；合同纠正、文档与 bounded slice 不重复计数。
+- active catalog：543 Functions / 1602 points。保守完成进度：104/543 Functions（19.15%）、271/1602 points
+  （16.92%）；合同纠正、文档与 bounded slice 不重复计数。
 - Zcode 已启用；Codex 主线绝对优先。PM 只在正常领域工作中低成本投递非下一步依赖且路径隔离的任务，
   发布后立即继续主线；Supervisor 在自然调度点检查返回并交 owning/integrating PM 异步回收，不等待、
   不亲自准备或验收 Zcode 工作。具体协议只认 `ZCODE_COLLABORATION.md`，动态队列必须 fresh 查询。
+  本次自然收口点 fresh 查询没有 open `codex-review` 项。
 
 ## 状态维护规则
 

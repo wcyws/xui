@@ -12,10 +12,10 @@
 
 ## 当前消费点
 
-- 正式 Supervisor Session `01a0527b-6195-7480-a50b-cabdd1831b43` 位于 `capi` host 的系统分配 worktree
-  `/home/capi/.codex/worktrees/c4c4/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
+- 正式 Supervisor Session `01a052d9-ead5-7041-b8cf-3dab7c325819` 位于 `capi` host 的系统分配 worktree
+  `/home/capi/.codex/worktrees/9bea/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
   HOME/CODEX_HOME/认证/token并具备 sudo/root 级权限能力，`root` 不表示切换 Linux `root` 用户。前任
-  Supervisor `01a0523a-e360-7e50-9625-709d4012e7fb` 已在本 Session fresh 接管确认后归档。原 Reviewer
+  Supervisor `01a0527b-6195-7480-a50b-cabdd1831b43` 已在本 Session fresh 接管确认后归档。原 Reviewer
   Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 在额度恢复后连续产生空回合，保持可见、不归档且不计
   Active；替代 Reviewer `01a05247-a5e6-7090-a90e-1ef14e6dc180` 已完成并归档。
 - 近期主链已闭环：PM04 C09-F08 #845/#846/#847；C17 maps Review #849 与旧 Supervisor current #850；PM06
@@ -43,13 +43,17 @@
   product merge `14a90577752111f27c59d7f65567cd5af935a776`，durable main
   `0cec368cd83ca9ddd4a8977558410621ec7e2e92`。对应 Worker/PM/Reviewer 已归档并回收，当前无 Active
   Reviewer、PM 或 Worker。
-- C16-F09 到 C17-F02 的 catalog caller edge 与 outbound mux 职责冲突尚待 Reviewer 在启动 C17-F02 前收敛；
-  当前 Supervisor 已因多轮 Role 通信与上下文增长冻结新调度并准备正式换届。继任者 fresh 接管后立即从
-  其他真实 ready leaf 中选择唯一下一项。
+- 一次性 Reviewer `01a052db-6c43-7af2-ab7f-5a105ae8c1b5` 已通过 #951 收敛 C16-F09 catalog caller edge，
+  并选择 PM06 C16-F07；Reviewer 已归档。PM06 `01a052e4-a93c-7be1-93a6-c463f08a9d57` 已完成 C16-F07：
+  #952 CLOSED、#953/#954 MERGED，product merge `ea8ebf2c806ec64cf626ba2202d7887ae1234150`，durable main
+  `4551730872eb1e66c45a853ef3cdc2e9fc4dfd75`；PM 与唯一 Worker 均已归档并回收。C16-F08 已解除依赖但未启动。
+- 用户要求本轮自然停止后暂停；当前无 Active Reviewer、PM 或 Worker，不再创建下一任务。恢复时先 fresh
+  查询 main、Role、GitHub、catalog 与 Zcode 公开接口。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 已启用：PM 只顺手投递已冻结、非下一步依赖、路径隔离且有净收益的任务；Supervisor 不找活、
   不等待，在 PM 返回或下一次派发等自然节点检查 `codex-review` 并交同领域 integrating PM 异步回收。
   Codex 主线绝对优先，冲突时 Zcode 让路；完整规则只读 `ZCODE_COLLABORATION.md`。
+  本次自然收口点 fresh 查询没有 open `codex-review` 项。
 
 ## 执行边界
 
