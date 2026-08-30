@@ -93,14 +93,15 @@ accept-all、memory-only、先接受后异步保存、fingerprint-only 和非原
 
 ## Ready evidence
 
-Ready（Worker implementation commit: `418ded6`；本节仅为 allowlist 内的证据回填；C05-F02 connection pool、PM03 transport/pool integration 未实现）。
+Ready（Worker fixed-head repair implementation commit: `108589eab93b6a0dc95f7a8dc63d0d633ad2343c`；本节仅为 allowlist 内的证据回填；C05-F02 connection pool、PM03 transport/pool integration 未实现）。
 
-- Branch: `pm02/c05-f02-host-key-provider`; implementation head: `418ded6`; source base: `6ec7104258479eb8aeb06cbc9e07a0694a73ec6b`.
+- Branch: `pm02/c05-f02-host-key-provider`; fixed-head implementation: `108589eab93b6a0dc95f7a8dc63d0d633ad2343c` (prior implementation `418ded6`); source base: `6ec7104258479eb8aeb06cbc9e07a0694a73ec6b`.
 - Changed paths: `internal/controller/nodes/host_key_provider.go`, `internal/controller/nodes/host_key_provider_test.go`, `internal/controller/store/nodes/host_key.go`, `internal/controller/store/nodes/host_key_test.go`, `migrations/controller/nodes/migrations.go`, `migrations/controller/nodes/migrations_test.go`, `docs/pm/PM02/workers/c05-f02-host-key-provider.md`.
 - Focused PASS: `go test ./internal/controller/nodes ./internal/controller/store/nodes ./migrations/controller/nodes -count=1`.
+- Fixed-head repair PASS: after `ssh.ParsePublicKey`, algorithm mismatch returns invalid before the repository call; focused test proves zero repository calls and zero events.
 - Real SQLite PASS: first insert stores full marshaled key/algorithm/fingerprint/timestamps; same key performs no DML and emits no event; close/reopen compares persisted state; changed key atomically replaces material while retaining `first_seen_at`.
 - Negative-control PASS: injected replacement commit failure preserves the old row, returns the injected cause, and emits no replacement event. Node not-found, invalid/nil/canceled context, invalid key, repository unavailable, transaction, read, and write failures reject and preserve causes/phases.
-- Event PASS: first/replacement each emit one post-commit `NODE_HOST_KEY_TRUSTED` diagnostic with node ID, endpoint, new fingerprint, and replacement old fingerprint; unchanged/error paths emit none; no key bytes, credential, private-key, or secret fields are logged.
+- Event PASS: first/replacement each emit one post-commit `NODE_HOST_KEY_TRUSTED` diagnostic with node ID, endpoint, both fingerprint fields; first-seen uses stable `old_fingerprint=""`, replacement uses the real old fingerprint; unchanged/error/mismatch paths emit none; no key bytes, credential, private-key, or secret fields are logged.
 - Migration PASS: `Definitions()` returns 2002 plus 2005 `create_node_ssh_host_keys`; production composition test observes version 2005 and `node_ssh_host_keys`.
 - Required `go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`: expected FAIL only in PM00-owned `internal/controller/app/migrations_test.go`, whose three existing assertions still hard-code four migrations/current 2004/pre-2005 table metadata; observed production result is five migrations/current 2005. Worker did not modify that path.
 - Full `go test ./... -count=1`: same sole PM00-owned app-test failure; all other packages passed. `git diff --check`: PASS.
