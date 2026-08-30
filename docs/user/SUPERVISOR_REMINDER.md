@@ -39,9 +39,11 @@
   CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，durable main
   `7cf2dade5499770d762f097ea81335985e48e5de`；对应 Worker/PM 已归档并回收。C13-F06/C15-F03 冲突继续保持
   未决，不预派后续链。
-- 一次性 Reviewer `01a0527d-4cd9-7d01-9242-a3af2417127d` 已 fresh 选择 PM05 C13-F08
-  `BuildWireGuardOutboundIR` 为唯一 ready leaf 并归档；未发现精确重复 Issue/PR/branch。正式 PM05 Session
-  `01a05281-1409-77c3-becd-7b94b07ec745` 已启动并负责唯一 Worker 的完整 lifecycle。
+- PM05 C13-F08 `BuildWireGuardOutboundIR` 已完整收口：#939 CLOSED、#940 MERGED，product merge
+  `29fd4c3fb3e2f87b7b6081a9ed870519707265e4`，durable main
+  `0cf1d1611b261ff9a93866c740c8b53eead3456d`；对应 Worker/PM 已归档并回收。一次性 Reviewer
+  `01a05295-c711-7081-83e6-f333a268a4fa` 已选择 PM05 C13-F09 `BuildSocksOutboundIR` 并归档；正式 PM05
+  Session `01a05299-9588-7292-b67a-414a42e88d18` 已启动并负责唯一 Worker 的完整 lifecycle。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
