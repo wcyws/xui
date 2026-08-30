@@ -11,7 +11,8 @@
   `/home/capi/.codex/worktrees/0abc/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
   源 Supervisor `01a0516a-4bce-76e2-92e7-c020a3121312` 已在本 Session fresh 接管确认后归档。
-- 最近 PM durable baseline 是 `3fa2e3a3b885a584237e0711b8e5266449b51035`；fresh 当前 main 仍须在每次
+- 本 Supervisor 已完成多轮 lifecycle 并冻结新调度，等待继任 Supervisor fresh 接管。
+- 最近 PM durable baseline 是 `cd9b5eaddb503d54e1633ea250e34414b484d885`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
   worktree 已回收。
 - 共享 `/work/xui` 已知落后且 dirty，只允许只读核验；任何新 Role 必须在创建流程分配的独立 worktree 工作。
@@ -39,6 +40,7 @@
 | PM06 C16-F05 FinalMask validation | #906 CLOSED；#907/#908 MERGED | `f31001d614cee9022ff6615716d376cd50bfb32c` / `4768ff0ee873475bdef39846ac256e99bcee517c` |
 | PM05 C13-F12 outbound validation | #910 CLOSED；#911/#912 MERGED | `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` / `13b11c650a341f4e67fe08646240f9d9d96e0ba4` |
 | PM05 C13-F05 Freedom outbound IR | #915 CLOSED；#916/#917 MERGED | `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` / `3fa2e3a3b885a584237e0711b8e5266449b51035` |
+| PM05 C13-F11 Blackhole outbound IR | #920 CLOSED；#921/#922 MERGED | `f88bcb5350213ada92b87147ff850e88e3568122` / `cd9b5eaddb503d54e1633ea250e34414b484d885` |
 
 上述实现 commit 均已进入 durable main；当前 `go test ./internal/xraymodel/...` 与
 `go vet ./internal/xraymodel/...` fresh 通过。Function 细节、fixed head 和领域验证由对应 PM current、Worker
@@ -47,9 +49,8 @@
 ## 当前 blocker 与下一步
 
 1. C12-F09/F10 已完成 inbound builder；PM06 C16-F05 已提供唯一 typed FinalMask seam，PM05 C13-F12 已提供
-   outbound aggregate/combination validator，C13-F05 已提供 Freedom outbound IR。fresh Reviewer
-   `01a05220-de83-73f0-b41f-24b51bf111da` 已归档并唯一选择 PM05 C13-F11
-   `BuildBlackholeOutboundIR` 为下一项 ready Function。C11-F04 `BuildNodeIR` 仍等待 C13-F06–F11，尚未启动。
+   outbound aggregate/combination validator，C13-F05/F11 已提供 Freedom/Blackhole outbound IR。C11-F04
+   `BuildNodeIR` 仍等待 C13-F06–F10；继任 Supervisor 接管后由一次性 Reviewer 选择唯一下一项，C11-F04 未启动。
 2. C14-F04/F05/F06/F07/F08 已提供 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer；C15-F02/F04/F08 已提供
    security combination validator、side-filtered REALITY renderer 与 VLESS encryption/flow renderer。
    C17-F02/F03 仍等待其余 C14/C15/C16
@@ -58,12 +59,11 @@
 3. C23-F09 继续等待 C17-F01 提供 raw-patch 后与 final JSON 一致的 `CompiledNode.AppliedIdentities`；
    N05-F01 继续等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的完整真实 build/apply/read 链。不得直接启动
    C17-F01、C23-F09 或 N05-F01。
-4. PM05 C13-F05 `BuildFreedomOutboundIR` 已完整收口；#915 CLOSED、#916/#917 MERGED，产品 merge
-   `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5`，durable main
-   `3fa2e3a3b885a584237e0711b8e5266449b51035`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；
-   C11-F04 的该项 prerequisite 已解除但仍等待 C13-F06–F11。fresh 无重复 C13-F11 Function Issue、PR 或
-   实现 branch。C15-F03 未裁决前不得启动；也不预派 C13-F06–F10，且不直接启动
-   C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
+4. PM05 C13-F11 `BuildBlackholeOutboundIR` 已完整收口；#920 CLOSED、#921/#922 MERGED，产品 merge
+   `f88bcb5350213ada92b87147ff850e88e3568122`，durable main
+   `cd9b5eaddb503d54e1633ea250e34414b484d885`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；
+   C11-F04 尚缺 C13-F06–F10。C13-F06 relay 标识与 C15-F03 冲突均不得自行裁决；也不直接启动 C11-F04、
+   C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
@@ -75,8 +75,8 @@
   stop/restart/status/boot-id/log/stats leaves；这些能力不代表完整 Agent runtime 或 deployment 主链。
 - N05-F01 相关已完成 prerequisites 包括 N05-F02/F03/F04/F05、N03-F10/F12/F23/F24、N04-F06/F10、
   N08-F04 与 PM04 C09-F08；compiler maps 和 C23-F09 仍是当前真实 blocker。
-- active catalog：543 Functions / 1602 points。保守完成进度：96/543 Functions（17.68%）、253/1602 points
-  （15.79%）；合同纠正、文档与 bounded slice 不重复计数。
+- active catalog：543 Functions / 1602 points。保守完成进度：97/543 Functions（17.86%）、255/1602 points
+  （15.92%）；合同纠正、文档与 bounded slice 不重复计数。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
 ## 状态维护规则
