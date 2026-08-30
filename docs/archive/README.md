@@ -347,7 +347,7 @@
 
 - [`2026-08-30_PM05_PRE_C13_F07.md`](2026-08-30_PM05_PRE_C13_F07.md)：PM05 从已闭环 C13-F11 进入
   C13-F07 前的 outbound builder/validator、FinalMask provider、lifecycle 与 baseline 证据；关键词 `PM05`、
-  `C13-F07`、`C13-F11`、`C13-F12`、`C16-F06`、`#920/#921/#922/#929/#930/#932/#933`、
+  `C13-F07`、`C13-F11`、`C13-F12`、`C16-F06`、`#920/#921/#922/#929/#930/#932/#933/#934`、
   `BuildHysteria2OutboundIR`。仅用于追溯旧 Worker、SHA、验证、回收与直接 provider；C13-F07 Active Worker、
   branch/PR、合同和下一步必须回到 `docs/pm/PM05/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
 

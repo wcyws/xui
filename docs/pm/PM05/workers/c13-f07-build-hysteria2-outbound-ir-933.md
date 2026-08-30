@@ -158,3 +158,17 @@ relay 或 allowInsecure 冲突，不做无关安全、覆盖率、审计、兼�
   `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 baseline full-branch
   `git diff --check`；PR #934 head 精确一致。Reference 记录与 pinned source 一致，技术债/blocker none；允许合并
   原 PR #934。
+
+## Lifecycle closeout
+
+- 唯一产品 PR #934 已以 merge commit `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba` 合入 `main`；Function
+  Issue #933 已关闭。final PR head `80f38ae04ea571074ef5279b7e161dcef0277f87`，Worker Ready head
+  `84a711f5db9868f56124f3add0e24c94b195711b`，实现 commit
+  `a733fd244bf06b5b674e95cec723fdd307b8fc0d`。
+- merged-main 上 outbound/full xraymodel tests、xraymodel vet、gofmt 与 baseline diff check 全部通过。
+- Worker 最终确认 clean detached worktree、无未推送 commit，所有 Worker/branch commits 均为 product merge
+  ancestor；随后正式 Session `01a05268-e278-7c90-bd0e-8ae5d4bab43b` 已归档，assigned worktree、本地 branch
+  与远端 product branch 已 clean 回收。
+- C13-F07 解除 future C11-F04 的 Hysteria2 outbound direct-callee blocker；C11-F04 仍等待 C13-F06/F08/F09/F10。
+  未启动相邻 Function，未裁决 relay/allowInsecure，未删除业务/fallback/备用/降级/兼容逻辑。技术债/blocker
+  none。
