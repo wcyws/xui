@@ -73,19 +73,25 @@ func TestRenderGRPCSettingsReturnsZeroValueForZeroSettings(t *testing.T) {
 }
 
 func TestRenderGRPCSettingsNormalizesCoreNonPositiveValues(t *testing.T) {
-	got, err := RenderGRPCSettings(Config{
+	config := Config{
 		Kind: KindGRPC,
 		GRPC: &GRPCSettings{
 			IdleTimeout:        -1,
 			HealthCheckTimeout: 0,
 			InitialWindowsSize: -1,
 		},
-	})
+	}
+	wantSettings := *config.GRPC
+
+	got, err := RenderGRPCSettings(config)
 	if err != nil {
 		t.Fatalf("RenderGRPCSettings() error = %v", err)
 	}
 	if got.IdleTimeout != 0 || got.HealthCheckTimeout != 0 || got.InitialWindowsSize != 0 {
 		t.Fatalf("RenderGRPCSettings() = %#v, want all three normalized values zero", got)
+	}
+	if *config.GRPC != wantSettings {
+		t.Fatalf("RenderGRPCSettings() mutated source GRPC settings: got=%#v, want=%#v", *config.GRPC, wantSettings)
 	}
 }
 
