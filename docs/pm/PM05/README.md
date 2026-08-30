@@ -87,17 +87,17 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`C12-F09 BuildVLESSInboundIR(inbound, clients)` 已由 Supervisor 选定并创建唯一普通 Function
-  Issue #863；PM tracking #22 OPEN。fresh baseline 为
-  `origin/main@de6dfd7f0eed95b7654ed845f6a7f3a8e637b242`；启动前无 C12-F09 PR 或 branch。
-- 当前任务：仅 C12-F09。先复用 C12-F08 `ValidateInboundCombination`，仅接受 VLESS；不启动 C12-F10、
-  C11-F04、C13、C17-F02、C23-F09、N05-F01 或其他 Function。
-- Active Worker：唯一正式 Session `01a0508a-6167-7a73-ab91-649a9a2bb776`（`gpt-5.6-luna` /
-  reasoning `max`）已通过 preflight并获授权；任务文件为
+- 状态：`C12-F09 BuildVLESSInboundIR(inbound, clients)` lifecycle 已完成。唯一普通 Function Issue #863
+  CLOSED；唯一产品 PR #864 以 merge commit `3db5c63ac1949b0f438281f80d70b354c37389ea` 合入 `main`；
+  PM tracking #22 保持 OPEN。启动 baseline 为 `de6dfd7f0eed95b7654ed845f6a7f3a8e637b242`。
+- 当前任务：无；本 PM 不自行启动下一 Function。C12-F10、C11-F04、C13、C17-F02、C23-F09、N05-F01
+  及其他 Function 均未启动。
+- Active Worker：无。唯一正式 Worker Session `01a0508a-6167-7a73-ab91-649a9a2bb776`
+  （`gpt-5.6-luna` / reasoning `max`）已归档；任务文件为
   [`workers/c12-f09-build-vless-inbound-ir-863.md`](workers/c12-f09-build-vless-inbound-ir-863.md)，assigned
-  worktree `/home/capi/.codex/worktrees/7471/xui`。用户 `capi`（uid/gid `1002/0`）、HOME `/home/capi`、
-  CODEX_HOME `/home/capi/.codex`、GitHub auth/token、danger-full-access、approval never 与 sudo root capability
-  已验证；创建流程初始 detached，PM 已授权同一 Worker 附着唯一 branch，不创建第二链。
+  worktree `/home/capi/.codex/worktrees/7471/xui` 已 clean 回收，本地/远端产品 branch 已删除。用户 `capi`
+ （uid/gid `1002/0`）、HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、GitHub auth/token、
+  danger-full-access、approval never 与 sudo root capability 均已验证。
 - 冻结输入/输出：输入为 resolved inbound 与 clients；输出 PM05-owned typed `InboundIR`。保留稳定
   inbound ID/tag/listen/port/default outbound/policy 引用及 typed transport/security；clients 确定性映射
   stable client ID、VLESS UUID 与 email；decryption 与 flow 独立表达。不生成、替换或猜测凭据，不写最终
@@ -112,8 +112,11 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - Ready/验收：唯一产品 PR #864，Worker Ready head
   `66762a5dee11b1bd551b7f98cb405fb30f47812f`。PM fixed-head 已核对 allowlist、调用链、zero-output typed
   error/no-leak、typed transport/security 与 identity/reference 数据流，并现场通过 focused test、race、vet、
-  build、gofmt、diff check；PR CLEAN/MERGEABLE，允许合并。
+  build、gofmt、diff check；final PR head `0276b82dd79e6611538f9ecae08f2ca62a88a56d` 与 merged-main
+  `3db5c63ac1949b0f438281f80d70b354c37389ea` 复验通过。
 - 已交付依赖：C11-F01/F02/F03/F05 与 C12-F08 仍是有效 provider；C12-F08 旧 lifecycle 已迁至
   [`2026-08-30_PM05_PRE_C12_F09.md`](../../archive/2026-08-30_PM05_PRE_C12_F09.md)。
-- 下一步：合并唯一产品 PR #864，关闭 #863，更新 #22/current，归档 Worker并回收 clean 资源；不自行启动
-  下一 Function。
+- 已交付能力：`BuildVLESSInboundIR` 使用 inbound-package `ResolvedInbound` 聚合 neutral resolved inbound 与
+  typed transport/security，先调用 C12-F08，映射 typed `InboundIR`/`ClientIR`。失败返回 zero output 与
+  `xray.inbound.vless_invalid` typed error；context 只含稳定 ID/path，不泄漏 UUID/payload/凭据。
+- 下一步：仅向 Supervisor 返回短证据包；不自行启动下一 Function。

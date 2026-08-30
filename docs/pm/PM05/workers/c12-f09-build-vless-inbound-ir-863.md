@@ -91,6 +91,18 @@ catalog/source、现有 inbound/IR/transport/security API 与直接测试；旧�
   证明 caller-shaped 使用且无 import cycle。PR #864 为 CLEAN/MERGEABLE。
 - 未删除业务代码、fallback、兼容、备用或降级逻辑。允许合并原 PR。
 
+## Lifecycle closeout
+
+- 产品 PR #864 已以 merge commit `3db5c63ac1949b0f438281f80d70b354c37389ea` 合入 `main`；Function
+  Issue #863 已关闭。final PR head 为 `0276b82dd79e6611538f9ecae08f2ca62a88a56d`；实现 commit 为
+  `c2620d40e0c1089f7300e072799b809de762a346`。
+- merged-main 上 focused inbound/IR/transport/security tests、inbound race/vet/build、gofmt 与 diff check
+  均通过。
+- Worker Session `01a0508a-6167-7a73-ab91-649a9a2bb776` 已归档。Worker 最终确认 assigned worktree clean、
+  无未推送 commit；PM 已回收 `/home/capi/.codex/worktrees/7471/xui`、本地 branch，远端产品 branch 已删除。
+- C12-F09 只提供 typed VLESS inbound builder；未启动 C12-F10、C11-F04、C13、C17-F02、C23-F09、
+  N05-F01 或下一 Function。
+
 ## Implementation evidence
 
 - `internal/xraymodel/inbound/vless.go` 新增 PM05-owned `ResolvedInbound` 输入聚合，嵌入现有
