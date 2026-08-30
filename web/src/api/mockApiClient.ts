@@ -1,9 +1,10 @@
 /**
  * Mock implementation of `ApiClient`.
  *
- * This is the default data provider for the web shell. It serves the in-memory
- * fixtures in `mockData.ts` and simulates an observable, progressing Task so
- * the phase/log presentation components have something live to render.
+ * This is an explicit development/test/demo provider for the web shell. It
+ * serves the in-memory fixtures in `mockData.ts` and simulates an observable,
+ * progressing Task so the phase/log presentation components have something
+ * live to render.
  *
  * Failure handling: read methods always resolve to a `Result`. Unknown ids
  * resolve to a `not_found` error rather than throwing. The contract is: the

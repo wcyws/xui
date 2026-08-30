@@ -65,31 +65,39 @@ export interface Task {
   logs: TaskLogEntry[];
 }
 
-/** coarse-grained health rollup shown on the Dashboard. */
-export type NodeHealth = 'healthy' | 'degraded' | 'offline';
-
+/**
+ * The seven persisted fields returned by the production node-list route.
+ * Status, health, and Xray data belong to richer detail/mock views and are not
+ * part of this list DTO.
+ */
 export interface NodeSummary {
   id: string;
+  alias: string;
+  host: string;
+  sshPort: number;
+  credentialId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Coarse-grained health rollup retained for the explicit detail/mock view. */
+export type NodeHealth = 'healthy' | 'degraded' | 'offline';
+
+/**
+ * Rich node detail shape retained for the existing explicit mock/Xray view.
+ * The production persisted list does not consume these status fields.
+ */
+export interface NodeDetail extends NodeSummary {
   name: string;
   address: string;
-  /** Region/zone label, opaque to the UI. */
   region: string;
   online: boolean;
   health: NodeHealth;
-  /** Xray version string reported by the node, if any. */
   xrayVersion?: string;
-  /** Active inbound count for quick display. */
   inboundCount: number;
-  /** Most recent round-trip latency in ms, if measured. */
   latencyMs?: number;
-  /** id of the most recent task touching this node, if any. */
   lastTaskId?: string;
-}
-
-export interface NodeDetail extends NodeSummary {
-  /** Free-form notes, optional. */
   notes?: string;
-  /** ISO-8601 timestamp of last successful contact, if any. */
   lastSeenAt?: string;
 }
 

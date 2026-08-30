@@ -1,6 +1,8 @@
 # C29-F02 — NodesPage persisted-node-list consumer
 
-- 状态：Worker provisioning；完成 Active gate 后改为 Active，并记录正式 task/session。
+- 状态：Ready for PM review。
+- 正式 task/session：`01a05501-f455-7113-875b-32dc9d6dbb2e`（host `remote-ssh-codex-managed:wcyws`，独立可见、可恢复；`gpt-5.6-luna` / `max`）。
+- Active gate（fresh）：`USER=wcyws`、`uid=1001`、`HOME=/home/wcyws`、`CODEX_HOME=/home/wcyws/.codex`；cwd 为本 worktree；branch `pm16/c29-f02-nodes-page`；HEAD `e7d8d35553742772c75a5051d5e71b029178ff50`，包含源基线 `17b5a231cd7e2c82fd8c7e37454e9ac39bcbb0f4`；filesystem unrestricted、approval disabled；sudo/root 能力与 GitHub wcyws auth 已核验。
 - PM / tracking / Worker Issue：PM16 / [#5](https://github.com/wcyws/xui/issues/5) / [#1008](https://github.com/wcyws/xui/issues/1008)
 - branch / base / target：`pm16/c29-f02-nodes-page` / `17b5a231cd7e2c82fd8c7e37454e9ac39bcbb0f4` / `main`
 
@@ -39,6 +41,15 @@
 修改链路、调用关系与数据流闭环：必须从真实 HTTP response 到 browser DOM 可复查；不得以 fixture、静态 HTML 或 source assertion 代替真实 smoke。
 
 明确允许但尚未完成的技术债及退出条件：无。
+
+## Ready handoff evidence
+
+- 修改路径：`web/src/api/types.ts`、`web/src/api/errors.ts`、`web/src/api/restApiClient.ts`、`web/src/api/mockApiClient.ts`、`web/src/api/mockData.ts`、`web/src/pages/NodesPage.tsx`、`web/README.md`、`web/tests/restApiClient.contract.test.mjs`，以及本 task/PM16 current 文档。
+- Fresh checks：`npm ci`、`npm run typecheck`、`npm run build`、`bash web/build-production.sh` 均通过；contract test `node tests/restApiClient.contract.test.mjs` 通过。
+- Focused contract proof：两行顺序与七字段、空数组、非法 JSON/envelope/row、network `phase=network,cause=unreachable`、backend `phase=fetch,cause=backend_error` 及 code/request id/details、单次 bodyless/queryless GET 均通过；status-rich response extra 字段未进入 browser DTO。
+- Built SPA browser proof：Chrome for Testing 149 对临时同源 API harness 真实渲染两行、`No nodes registered.`、loading/error 分类；真实 Controller/SQLite + embedded built SPA 在 `127.0.0.1:18081/nodes` 渲染数据库中的 `c29-alpha` 与 `c29-zulu` 两行及七列，保持后端 provider ID 顺序。生产 bundle 静态核验无 `mockApiClient`/`mockNodes` 引用。
+- Synthetic socket-reset network harness 中 Chromium 对幂等 GET 发生了传输层重试；这是浏览器网络栈行为，应用仅执行一次 `fetch`，由 contract test 的 invocation count 复核。
+- 遗留项/blocker：无。为 browser smoke 补装了当前用户环境缺失的 Chromium 运行库，不改变仓库代码或产品行为。
 
 文档整理：Ready handoff 前把本文件和 PM16 README 更新为准确 current/证据；无追溯价值的旧文字直接修正，不创建额外计划文档。
 
