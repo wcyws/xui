@@ -13,9 +13,6 @@ const (
 	// CodeUnsupportedRealityKind identifies a supported security kind that is
 	// not REALITY.
 	CodeUnsupportedRealityKind = "security.reality_kind_unsupported"
-	// CodeUnsupportedRealitySide identifies a side outside the REALITY
-	// renderer's inbound/outbound surface.
-	CodeUnsupportedRealitySide = "security.reality_side_unsupported"
 
 	renderRealitySettingsOperation = "security.RenderRealitySettings"
 )
@@ -53,9 +50,6 @@ func RenderRealitySettings(config SecurityConfig, side transport.Side) (RealityS
 	}
 	if config.Kind != KindReality {
 		return RealitySettingsJSON{}, renderRealitySettingsError(side, "config.kind", CodeUnsupportedRealityKind)
-	}
-	if side != transport.SideInbound && side != transport.SideOutbound {
-		return RealitySettingsJSON{}, renderRealitySettingsError(side, "side", CodeUnsupportedRealitySide)
 	}
 
 	settings := config.Reality
