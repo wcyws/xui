@@ -32,18 +32,18 @@
 - PM05 C13-F11 已完成 Blackhole outbound IR；#920 CLOSED、#921/#922 MERGED，product merge
   `f88bcb5350213ada92b87147ff850e88e3568122`，durable main
   `cd9b5eaddb503d54e1633ea250e34414b484d885`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；
-  C11-F04 尚缺 C13-F06–F10。C13-F06 relay 标识与 C15-F03 冲突仍未裁决；不直接启动 C11-F04、
+  C11-F04 尚缺 C13-F06。C13-F06 relay 标识与 C15-F03 冲突仍未裁决；不直接启动 C11-F04、
   C17-F02/F03/F01、C23-F09 或 N05-F01。PM06 C16-F06 `RenderFinalMask` 已完整收口：#928 CLOSED、
   #929/#930 MERGED，product merge `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`，durable main
   `269c07456656447cca3583f06a504ffb4b0eb202`。PM05 C13-F07 `BuildHysteria2OutboundIR` 也已完整收口：#933
   CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，durable main
   `7cf2dade5499770d762f097ea81335985e48e5de`；对应 Worker/PM 已归档并回收。C13-F06/C15-F03 冲突继续保持
   未决，不预派后续链。
-- PM05 C13-F08/F09 已连续收口：C13-F08 #939/#940，product merge `29fd4c3fb3e2f87b7b6081a9ed870519707265e4`；
-  C13-F09 #942/#943，product merge `38a912cb1f69cc94f3d0ec30031c1bd15e90fb15`，durable main
-  `ee1250af9e10940f6f6b5ada56c6fc1646898d71`；对应 Worker/PM 已归档并回收。一次性 Reviewer
-  `01a052a9-1861-7231-b33b-06aff2dd9c3d` 已选择 PM05 C13-F10 `BuildHTTPOutboundIR` 并归档；正式 PM05
-  Session `01a052ac-ab9b-7b22-be33-4193b9b8c808` 已启动并负责唯一 Worker 的完整 lifecycle。
+- PM05 C13-F08/F09/F10 已连续收口；C13-F10 #945/#946，product merge
+  `811de79b049d62116bd73910f9ebad17c2109c0e`，durable main
+  `bf03032f17f3a4e9682fb7141f76c9ccba214131`；对应 Worker/PM 已归档并回收。一次性 Reviewer
+  `01a052bd-3923-73b3-ab2c-5a353efb76c2` 已选择 PM06 C16-F09 `RenderMux` 并归档；正式 PM06 Session
+  `01a052c2-2b9c-7850-b332-e11d25ff80b3` 已启动并负责唯一 Worker 的完整 lifecycle。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
