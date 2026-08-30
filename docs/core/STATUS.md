@@ -46,8 +46,9 @@
 ## 当前 blocker 与下一步
 
 1. C12-F09/F10 已完成 inbound builder；PM06 C16-F05 已提供唯一 typed FinalMask seam，PM05 C13-F12 已提供
-   outbound aggregate/combination validator。C11-F04 `BuildNodeIR` 仍等待 C13-F05–F11 outbound builders；
-   当前由 fresh Reviewer 从这些 builders 与其他 ready leaf 中选择唯一下一项，C11-F04 未启动。
+   outbound aggregate/combination validator。fresh Reviewer `01a05203-0624-7111-817d-42dfac600a2c` 已归档并
+   唯一选择 PM05 C13-F05 `BuildFreedomOutboundIR` 为下一项 ready Function。C11-F04 `BuildNodeIR` 仍等待
+   C13-F05–F11 outbound builders，尚未启动。
 2. C14-F04/F05/F06/F07/F08 已提供 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer；C15-F02/F04/F08 已提供
    security combination validator、side-filtered REALITY renderer 与 VLESS encryption/flow renderer。
    C17-F02/F03 仍等待其余 C14/C15/C16
@@ -59,8 +60,9 @@
 4. PM05 C13-F12 `ValidateOutboundCombination(outbound)` 已完整收口；#910 CLOSED、#911/#912 MERGED，产品
    merge `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3`，durable main
    `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。outbound typed aggregate 与组合 validator 已进入 main，
-   唯一 Worker/PM 已归档，产品与 closeout 分支已回收；未预派任何 caller。C15-F03 未裁决前不得启动；
-   也不直接启动 C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
+   唯一 Worker/PM 已归档，产品与 closeout 分支已回收。fresh 无重复 C13-F05 Function Issue 或实现 branch；
+   搜索到的 #909 只是已合并 Supervisor 文档 PR。C15-F03 未裁决前不得启动；也不预派 C13-F06–F11、
+   C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 

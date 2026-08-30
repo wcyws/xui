@@ -29,9 +29,11 @@
   C17-F01，N05-F01 继续等待 C23-F09 完整 build/apply/read 链。
 - PM05 C13-F12 已完成 outbound aggregate/combination validator；#910 CLOSED、#911/#912 MERGED，product merge
   `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3`，durable main
-  `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；未预派
-  C13-F05–F11。C15-F03 的旧 allowInsecure 合同与 pinned Xray-core removed-feature 行为存在未裁决冲突；
-  不直接启动 C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
+  `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收。fresh
+  Reviewer `01a05203-0624-7111-817d-42dfac600a2c` 已归档，唯一选择 PM05 C13-F05
+  `BuildFreedomOutboundIR` 为下一项 ready Function；它建立后续 outbound builders 共用的 `OutboundIR` seam，
+  并把 C11-F04 尚缺 builder 从七个降至六个。C15-F03 冲突仍未裁决；不预派 C13-F06–F11、C11-F04、
+  C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
