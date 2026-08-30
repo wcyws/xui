@@ -24,8 +24,12 @@
 
 ## Current
 
-- 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
-  [#17](https://github.com/wcyws/xui/issues/17) 为准。
+- 当前唯一 Active Worker 处理 [#974](https://github.com/wcyws/xui/issues/974)：在 PM02
+  `pm02/c05-f02-host-key-provider` 精确 head `9b3bddc4a6a89a66bebeba41a60357af1c8ff211`
+  上，只修复 PM00-owned `internal/controller/app/migrations_test.go` 对 Node migration 2005 的硬编码期望。
+  branch 为 `pm00/c05-f02-host-key-migration-integration`，stacked PR target 必须保持 PM02 branch；本链不改
+  production、PM02 资产或 Zcode，也不宣称 provider/C05-F02 收口。Role 活动状态以 fresh Session 与 GitHub
+  tracking [#17](https://github.com/wcyws/xui/issues/17) 为准。
 - runnable Controller、持久 SecretCodec 输入、HTTP/HTTPS、embedded SPA、真实命令与关停链已合入；精确
   行为只认 [`PRODUCT.md`](../../core/PRODUCT.md)、[`ARCHITECTURE.md`](../../core/ARCHITECTURE.md) 和代码。
 - 不从本文件选择下一 Function。恢复时先查 active catalog、tracking issue、main 和代码，再建立一个最小
