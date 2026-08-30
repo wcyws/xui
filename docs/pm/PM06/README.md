@@ -97,22 +97,19 @@ Bundle/deployment/policy，也不删除业务代码。
 
 ## 当前状态
 
-- 状态：C14-F05 fixed-head PM 验收通过；唯一产品 PR
-  [#870](https://github.com/wcyws/xui/pull/870) OPEN/Ready/MERGEABLE，待 integrating PM 合并。
+- 状态：C14-F05 lifecycle 已完成；唯一产品 PR
+  [#870](https://github.com/wcyws/xui/pull/870) 已合并，Function Issue #869 已关闭。
 - PM Session：`01a050b1-dba2-7e72-a9dd-8ce9f4bee81d`，模型 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/7314/xui`，用户 `capi`，自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo root capability 已 fresh 验证。
 - baseline：`origin/main@cf8ee6e8003213303cb88bf6c91833c5ebf419b5`；PM tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无普通 C14-F05 Function
   Issue、产品 PR 或 branch；历史 #395/#402 仅为旧 blocker 文档 PR。
-- 唯一 Function Issue [#869](https://github.com/wcyws/xui/issues/869) OPEN；唯一 branch：
-  `pm06/c14-f05-render-xhttp-settings`。Worker 只允许在同一
-  branch、独立 assigned worktree 内工作。
-- Active Worker：唯一正式 Session `01a050b5-1da9-7ce0-9f62-810286cc17e8`，`gpt-5.6-luna` / reasoning
-  `max`，独立 assigned worktree/cwd `/home/capi/.codex/worktrees/4722/xui`；用户 `capi`，自有
-  HOME/CODEX_HOME/token，full/unrestricted access、approval never、sudo root capability 与 GitHub repo auth
-  已 fresh 验证。Worker 从 detached prep head 附着到唯一现有 branch，未创建第二 branch；preflight commit
-  `4e01a70cb9ec23299b76ef14fae0e52ef6157e4c`，worktree clean。
+- 唯一 Function Issue [#869](https://github.com/wcyws/xui/issues/869) CLOSED。
+- Active Worker：无。唯一正式 Worker Session `01a050b5-1da9-7ce0-9f62-810286cc17e8`
+  (`gpt-5.6-luna` / `max`) 已归档；clean worktree `/home/capi/.codex/worktrees/4722/xui` 与已合并本地产品
+  branch 已回收，远端产品 branch 已删除。启动环境为用户 `capi` 自有 HOME/CODEX_HOME/token、完全访问、
+  approval never 与 sudo root capability；未创建 replacement Worker 或第二产品 branch。
 - 合同与依赖：C14-F01 typed Config/XHTTP arm 与 C14-F03 validator 已在 main；C14-F05 先调用 validator，
   输出 typed `XHTTPSettingsJSON`。当前 typed surface 无 side-specific 字段，两侧输出相同；非法 side 严格失败。
 - 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅 `docs/pm/PM06/workers/**`；PM current、
@@ -120,12 +117,16 @@ Bundle/deployment/policy，也不删除业务代码。
 - 最小验证：inbound/outbound caller-shaped、空 mode→auto、四个明确合法 mode、validator/side failure、zero
   output、deterministic/input unchanged，以及 focused test/race/vet 和 `go test ./internal/xraymodel/...`。
 - 产品交付：implementation commit `203d2e861e6788d07e77223fe686bff46701c1a5`；Worker Ready head
-  `e6b265afb5ca600d87b4c4f5db88a7446eea4ea1`。新增 typed `Side`、`XHTTPSettingsJSON`、
+  `e6b265afb5ca600d87b4c4f5db88a7446eea4ea1`；final accepted PR head
+  `07ff8030b063652043882751675f45618166cc6d`；merge
+  `f156234706f386ba2df1624474b0e51e9442b1d4`。新增 typed `Side`、`XHTTPSettingsJSON`、
   `RenderXHTTPSettings` 与最小 internal/external tests；产品改动仅在 `internal/xraymodel/transport/**`。
 - PM fixed-head 验收：C14-F05 → C14-F03 调用成立；validator-first；空 mode→auto，四个明确 mode 保持；
   inbound/outbound caller-shaped 输出一致；invalid validator/side 返回 zero output + `DomainError`，context 含
   side/path/validation_code；JSON 仅 mode；deterministic/input unchanged。focused test/race/vet、
   `go test ./internal/xraymodel/...`、gofmt、diff-check 全部 PASS；allowlist 与 PR/Issue linkage PASS。
 - 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无新增技术债。当前无 blocker。
-- 下一步：integrating PM 合并唯一产品 PR #870，执行 merged-main 验收，关闭/核对 #869，归档 Worker 并回收
-  clean branch/worktree，再完成 durable closeout；不启动其他 Function。
+- merged-main 验收：在 `origin/main@f156234706f386ba2df1624474b0e51e9442b1d4` 重跑 focused test/race/vet、
+  `go test ./internal/xraymodel/...`、gofmt 与 merge diff-check，全部 PASS。
+- 下一步：完成本 durable closeout 后向 Supervisor 返回短证据包；仅解除 C17-F02/F03 的一个 renderer 依赖，
+  本 PM 不启动下一 Function。

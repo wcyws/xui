@@ -34,8 +34,8 @@
 
 ## 当前状态
 
-- 状态：PM 启动验收通过并已授权；实现与 Ready handoff 已完成。PR 保持 OPEN，未合并、未关闭 Issue，未启动下一 Function。
-- 正式 Worker Session：`01a050b5-1da9-7ce0-9f62-810286cc17e8`；当前任务列表状态 `active`。
+- 状态：C14-F05 已由 PM fixed-head 验收并合并；Worker lifecycle 已归档，未启动下一 Function。
+- 正式 Worker Session：`01a050b5-1da9-7ce0-9f62-810286cc17e8`；启动验收时任务列表状态 `active`。
 - assigned worktree/cwd：`/home/capi/.codex/worktrees/4722/xui`；当前 Linux 用户：`capi`；`HOME=/home/capi`；
   `CODEX_HOME=/home/capi/.codex`。
 - 访问能力：`access=full`、`filesystem=unrestricted`、`sandbox=danger-full-access`、`approval=never`；
@@ -78,3 +78,16 @@
   `[PM06][C14-F05] Render typed XHTTP settings`，关联 `Closes #869` 与 `Refs #298`；当前 branch head
   在 implementation commit 时为 `203d2e861e6788d07e77223fe686bff46701c1a5`，Ready handoff 待本 note
   evidence commit 推送后以 PR fresh head 为准。Worker 不合并 PR、不关闭 Issue、不启动下一 Function。
+
+## PM 验收与 lifecycle closeout
+
+- Worker Ready head：`e6b265afb5ca600d87b4c4f5db88a7446eea4ea1`；PM fixed-head 验收为 0 findings。
+- Final accepted PR head：`07ff8030b063652043882751675f45618166cc6d`；唯一产品 PR #870 已合并，merge
+  commit 为 `f156234706f386ba2df1624474b0e51e9442b1d4`；Function Issue #869 已关闭。
+- PM 在 fixed head 与 merged main 分别验证 allowlist、调用链、数据流、错误结构、输入不变，并运行 focused
+  test/race/vet、`go test ./internal/xraymodel/...`、gofmt 与 diff-check，均 PASS。
+- Worker 终态核验确认 PR merged、Issue closed、远端产品 branch 已删除、accepted head 为 origin/main 祖先；
+  worktree detach 到 exact merged main 且 clean。随后 Session 已归档，clean Worker worktree 与已合并本地
+  产品 branch 已安全回收。
+- 未删除业务代码、fallback、兼容、备用或降级逻辑；无新增技术债。C17-F02/F03 仅解除一个 renderer 依赖，
+  本 lifecycle 未启动它们或其他 Function。
