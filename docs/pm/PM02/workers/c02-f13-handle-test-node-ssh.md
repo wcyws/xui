@@ -44,7 +44,7 @@ production composition 与 manager shutdown；复用现有真实 persisted SSH i
 修改链路、调用关系与数据流闭环：成功 DTO 必须从 C03-F06 输出显式转换为 string；错误不得丢失内部 cause；
 production service 必须由实际 migrated DB 与 SecretCodec 构造，并由 StartController 关闭其 manager。
 
-GitHub PM issue / Worker issue：PM tracking `#38`；Function Issue `#998`；PR 由 PM 在本分支创建并回填。
+GitHub PM issue / Worker issue：PM tracking `#38`；Function Issue `#998`；draft PR `#999`。
 
 明确允许但尚未完成的技术债及退出条件：无。
 
