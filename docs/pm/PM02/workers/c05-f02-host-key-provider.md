@@ -89,11 +89,11 @@ accept-all、memory-only、先接受后异步保存、fingerprint-only 和非原
   branch/base、GitHub `wcyws` auth、catalog/code 与 Issue/PR。
 - Worker 维护本 task 的实现证据，清理自己引入的无效内容；不管理 #38、PM README 或 Zcode。
 - current/代码冲突不得猜测，立即按 Worker -> PM02 -> Supervisor 报告；不向用户请求审批。
-- 明确允许但尚未完成的技术债：只有上述 PM00 test 断言更新与后续 PM03 C05-F02 integration；无其他债或 fallback。
+- 明确允许但尚未完成的技术债：只有后续 PM03 C05-F02 integration；无其他债或 fallback。
 
-## Ready evidence
+## Completed evidence
 
-Ready（Worker fixed-head repair implementation commit: `108589eab93b6a0dc95f7a8dc63d0d633ad2343c`；本节仅为 allowlist 内的证据回填；C05-F02 connection pool、PM03 transport/pool integration 未实现）。
+Completed by PR #973 after PM02 accepted integrated head `2ad2c717177451391a9a969f86b765a035d3f628`；C05-F02 connection pool、PM03 transport/pool integration 未实现。
 
 - Branch: `pm02/c05-f02-host-key-provider`; fixed-head implementation: `108589eab93b6a0dc95f7a8dc63d0d633ad2343c` (prior implementation `418ded6`); source base: `6ec7104258479eb8aeb06cbc9e07a0694a73ec6b`.
 - Changed paths: `internal/controller/nodes/host_key_provider.go`, `internal/controller/nodes/host_key_provider_test.go`, `internal/controller/store/nodes/host_key.go`, `internal/controller/store/nodes/host_key_test.go`, `migrations/controller/nodes/migrations.go`, `migrations/controller/nodes/migrations_test.go`, `docs/pm/PM02/workers/c05-f02-host-key-provider.md`.
@@ -103,6 +103,10 @@ Ready（Worker fixed-head repair implementation commit: `108589eab93b6a0dc95f7a8
 - Negative-control PASS: injected replacement commit failure preserves the old row, returns the injected cause, and emits no replacement event. Node not-found, invalid/nil/canceled context, invalid key, repository unavailable, transaction, read, and write failures reject and preserve causes/phases.
 - Event PASS: first/replacement each emit one post-commit `NODE_HOST_KEY_TRUSTED` diagnostic with node ID, endpoint, both fingerprint fields; first-seen uses stable `old_fingerprint=""`, replacement uses the real old fingerprint; unchanged/error/mismatch paths emit none; no key bytes, credential, private-key, or secret fields are logged.
 - Migration PASS: `Definitions()` returns 2002 plus 2005 `create_node_ssh_host_keys`; production composition test observes version 2005 and `node_ssh_host_keys`.
-- Required `go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`: expected FAIL only in PM00-owned `internal/controller/app/migrations_test.go`, whose three existing assertions still hard-code four migrations/current 2004/pre-2005 table metadata; observed production result is five migrations/current 2005. Worker did not modify that path.
-- Full `go test ./... -count=1`: same sole PM00-owned app-test failure; all other packages passed. `git diff --check`: PASS.
-- Remaining debt is exactly the documented PM00 migration-test expectation update and later PM03 integration; PR `#973` remains draft/open for PM02 fixed-head review.
+- PM00 integration PASS: #974/#975 changed only `internal/controller/app/migrations_test.go` and PM00 evidence docs,
+  updating production expectations to five migrations/current 2005/`node_ssh_host_keys`; provider/schema tree objects are
+  unchanged from PM02 fixed head `e416d6d071a0903dfd593b486f7b0b42386db615`.
+- PM02 integrated-head PASS: provider/store/migration packages, full `internal/controller/app`, focused
+  `TestRunControllerMigrations`, targeted first/same/reopen/replacement and failure negative controls, `gofmt -d`, and
+  `git diff --check`.
+- Remaining dependency is only PM03 binding the exact `VerifyHostKey` seam in a fresh C05-F02 task; no blocker or fallback.
