@@ -80,7 +80,7 @@ Worker 从 `docs/README.md` 启动，按其 Worker route 只读本文件、目�
 
 ## 实现证据
 
-- implementation head：待代码提交后补写。
+- implementation head：`a2ac1e4` (`a2ac1e45bb67b468e54b241a1939965a389bd2ba`)。
 - changed paths：`internal/controller/bootstrap/layout.go`、`internal/controller/bootstrap/layout_test.go`、本文件。
 - 实现：本地 `InstallNodeLayoutPlan` 仅含稳定 `NodeID`；`LayoutInstaller` 通过窄 C05-F05 `RunStream` 接口将
   固定当前 layout command 精确调用一次，并把 caller sink 原样传入；不持有连接或 transport lifecycle。
