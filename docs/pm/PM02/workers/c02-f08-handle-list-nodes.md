@@ -51,6 +51,24 @@ GitHub：PM tracking #38；Function Issue #1004；draft PR #1005。
 文档整理：Ready handoff 前把本文件更新为 exact head、changed paths、验证和遗留项；PM README 只维护当前
 Active/完成能力，不堆积流水。
 
+## Ready handoff evidence
+
+- Exact implementation head: `0b43fc4d2c624118da91759c9a85ccf03eb7f04e`。
+- Changed paths: `internal/controller/httpapi/nodes/handler.go`、
+  `internal/controller/httpapi/nodes/handler_test.go`、
+  `internal/controller/httpapi/nodes/handler_integration_test.go`、
+  `internal/controller/httpapi/router.go`、`internal/controller/httpapi/router_test.go`、
+  `internal/controller/app/controller.go`、`internal/controller/app/controller_test.go`、
+  `docs/pm/PM02/README.md`、`docs/pm/PM02/workers/c02-f08-handle-list-nodes.md`。
+- Call chain: `GET /api/v1/nodes` → `httpapi.nodes.HandleListNodes` →
+  `NodeListReader.ListNodes(ctx, nodes.NodeFilter{})` → C03-F05 → C01-F10 SQLite。
+- Verification passed: focused `go test ./internal/controller/httpapi/nodes ./internal/controller/httpapi ./internal/controller/app`;
+  focused `go test -race ./internal/controller/httpapi/nodes ./internal/controller/httpapi ./internal/controller/app`;
+  repository `go test ./...`; `gofmt -d`; `git diff --check`; exact-path audit。
+- Remaining: no work remains inside the frozen C02-F08 contract. Catalog C02-F02 body/filter/Snapshot edge drift remains
+  explicitly outside this product PR and is handed to Supervisor/future catalog integration. Draft PR #1005 remains
+  unmerged for PM closeout.
+
 上下文规则：遵守 `docs/README.md` 唯一启动链。Worker 不读取公共 PM 启动链或历史；本任务不需要历史。
 
 Active gate：Worker 第一条报告必须给出 session ID、`gpt-5.6-luna/max`、真实用户/uid、HOME/CODEX_HOME、
