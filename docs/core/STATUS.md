@@ -11,8 +11,9 @@
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
-  输出，C07-F02 已成为 Run 的首个真实上层 caller，C07-F04 已成为 RunStream 的首个真实上层 caller，
-  C07-F06 已通过 RunStream 接入真实 `xnode init --json` provider。
+  输出，C03-F06 已通过 Run 接通 persisted Node/Credential/host-key 的真实 SSH 测试链，C07-F02 已成为 Run
+  的 Bootstrap caller，C07-F04 已成为 RunStream 的首个真实上层 caller，C07-F06 已通过 RunStream 接入真实
+  `xnode init --json` provider。
   其下游是否 Active、Ready 或已收口仍只认 fresh Issue/PR/Role/代码与 owning PM current，不从本页恢复
   动态结论。
 - 实现只在 assigned worktree；共享树仅作 fresh 只读核验。PM 可按职责检查/回收自己的 Worker worktree，Supervisor 只查高层 metadata；具体边界见 `DELIVERY.md`。
@@ -32,6 +33,12 @@
   与下述 PM01 provider 合同漂移，不得从本页预选。keepalive、retry/
   backoff、health、dead-connection eviction、concurrent-miss coalescing 与 output limits 仍未冻结，不得顺带
   发明。
+- `C03-F06 TestNodeSSH` 已通过窄 Run seam 消费 C05-F04：对 exact non-empty NodeID 依次执行 `true`、
+  `uname`、读取 `/etc/os-release`，在 persisted Node/Credential/host-key 与 authenticated connection 上验证
+  DNS/connect/auth/command 阶段并保留底层 cause；`C02-F13` HTTP consumer 仍未实现。catalog 当前把
+  C04-F04/C05-F01 泛列为 C03-F06 direct callees，实际 direct provider 是 C05-F04，其余为 transitive；该
+  非阻断漂移只在获授权 catalog 文档集成时整理，不混入产品 PR。C05-F06 是否已成为下一 ready leaf 仍须
+  fresh Reviewer 与其他候选全局比较，且不得顺带发明 transfer retry/output/fallback 合同。
 - PM01 当前生成的 agent systemd unit 仍传递 socket 等 CLI 参数，但 `PRODUCT.md` 的 current 合同要求 Agent
   只读取 `/etc/xui/agent/config.json`、无 CLI fallback。该 provider 合同漂移归 PM01 owning chain，阻断
   C07-F05 与完整 Bootstrap/systemd 链；它不是需要用户裁决的产品未决，必须由下一次 fresh Reviewer 与其他
@@ -53,12 +60,13 @@
 ## 当前能力摘要
 
 - Controller：真实 SQLite、Repository、按 Node 持久 SSH host-key trust provider、最小 authenticated SSH
-  connection pool、非交互远程命令执行、实时 stdout/stderr 分流、Bootstrap environment probe 与远程 XUI
-  layout 安装、通过 `xnode init --json` 的远程 Node state 初始化、HTTP/API/SPA、HTTP/HTTPS lifecycle、
-  compile-time embedded SPA 和 production binary smoke；一键 Bootstrap 编排尚未闭环。
+  connection pool、非交互远程命令执行、persisted Node SSH 测试、实时 stdout/stderr 分流、Bootstrap
+  environment probe 与远程 XUI layout 安装、通过 `xnode init --json` 的远程 Node state 初始化、
+  HTTP/API/SPA、HTTP/HTTPS lifecycle、compile-time embedded SPA 和 production binary smoke；一键 Bootstrap
+  编排尚未闭环。
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；尚不代表完整 Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 110/543 Functions、290/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 111/543 Functions、293/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
