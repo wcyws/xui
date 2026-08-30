@@ -21,19 +21,17 @@
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、
   C14-F06 #882–#884、C14-F07 #889/#890、C15-F02 #893–#895、C15-F04 #897–#899、C15-F08 #901/#902、
-  C16-F05 #906–#908。
+  C16-F05 #906–#908、C13-F12 #910–#912。
   对应 Role 已归档，
   相关产品分支与 clean 临时 worktree 已回收。
 - C14-F04/F05/F06/F07/F08 各自只解除 C17-F02/F03 的 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer 依赖。C11-F04
   仍等待 C13 outbound builders；C17-F02/F03 仍等待其他 C14/C15/C16 renderer，C17-F01 仍等待完整 NodeIR 与 compiler callees；C23-F09 继续等待
   C17-F01，N05-F01 继续等待 C23-F09 完整 build/apply/read 链。
-- PM06 C16-F05 已完成 typed FinalMask/QUIC validation；#906 CLOSED、#907/#908 MERGED，product merge
-  `f31001d614cee9022ff6615716d376cd50bfb32c`，durable main
-  `4768ff0ee873475bdef39846ac256e99bcee517c`。fresh 一次性 Reviewer
-  `01a051e8-0f5f-7a53-b78a-f84bc652b1d2` 已归档，唯一选择下一项 ready Function 为 PM05 C13-F12
-  `ValidateOutboundCombination(outbound)`；它消费 PM06-owned typed FinalMask seam 并直接解除 C13-F05–F11。
-  C15-F03 的旧 allowInsecure 合同与 pinned Xray-core removed-feature 行为存在未裁决冲突；不预派 C13-F05–F11、
-  C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
+- PM05 C13-F12 已完成 outbound aggregate/combination validator；#910 CLOSED、#911/#912 MERGED，product merge
+  `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3`，durable main
+  `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；未预派
+  C13-F05–F11。C15-F03 的旧 allowInsecure 合同与 pinned Xray-core removed-feature 行为存在未裁决冲突；
+  不直接启动 C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
