@@ -52,6 +52,11 @@ Zcode：Worker 不读取、管理、投递或等待；发现候选只向 PM00 �
 - Negative control（修改前，HEAD `1e2137e032d5a5aabe08799093ac9b310ea01781`）：
   - 命令：`go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`
   - 结果：exit `1`（预期失败）。production 实际日志为 `APP_DB_MIGRATION_DONE applied_count=5 current_version=2005`；旧断言分别报告实际 `Applied` 含 `{Version:2005, Name:"create_node_ssh_host_keys"}`/`CurrentVersion:2005` 而期望四项/`2004`，成功日志旧期望为 `applied_count=4`/`current_version=2004`，metadata conflict 旧期望为 current `2004`。
+- Fixed-head table-list negative control（临时 mutation 已恢复）：
+  - 临时仅从 `migrations_test.go` 的 expected table list 移除 `node_ssh_host_keys`，保持 migration count/current 为 `5`/`2005`。
+  - 命令：`go test ./internal/controller/app -run '^TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen$' -count=1`
+  - 结果：exit `1`（预期失败）；日志为 `APP_DB_MIGRATION_DONE applied_count=5 current_version=2005`，断言为 `first tables = []string{"clients", "node_client_bindings", "node_ssh_host_keys", "nodes", "schema_migrations", "ssh_credentials"}`，证明 actual table list 含 `node_ssh_host_keys` 而临时期望缺失。
+  - 随后恢复 `node_ssh_host_keys` expected table entry；`git diff -- internal/controller/app/migrations_test.go` 无输出，临时 mutation 未保留。
 - 修改后验证：
   - 命令：`gofmt -w internal/controller/app/migrations_test.go`
   - 结果：exit `0`。
