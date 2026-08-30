@@ -89,44 +89,36 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：PM06 空闲；旧 PM/Worker 已结束，不恢复。下一条由 Supervisor 创建新的 root 正式 PM06 Session，
-  只派发 C17-F08。
-- 当前任务：无；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持 OPEN；Active Worker：无。
-- fresh baseline：`origin/main@60ccdbf7688e1a5599332f68ed412337025f0a9d`。当前没有
-  `internal/xraymodel/compiler` package；PM05 C11-F04 完整 NodeIR 仍等待 C12/C13 builders，不能启动 C17-F01
-  并把整个 compiler 塞进一个 Worker。
+- 状态：替代 PM06 Session `01a05035-6cfe-7af2-ab52-1a5530675082` 正在接续同一条 C17-F08 lifecycle；
+  assigned cwd 为 `/home/capi/.codex/worktrees/e2ff/xui`，使用当前 `capi` 用户自己的 HOME/CODEX_HOME、认证和
+  token，并具备 root 级权限。旧 PM06 Session `01a05012-2e84-7680-b1c4-70082cd79e2e` 已停止且不可加载；
+  最近两次 turn 因 usage limit 失败（上级归类 systemError），其 worktree 未留下修改，也未创建 Worker、产品
+  branch 或产品 PR，不恢复为 Active Role。
+- 当前任务：仅 C17-F08 `RenderCanonicalJSON(config)`；PM tracking
+  [#298](https://github.com/wcyws/xui/issues/298) 与唯一普通 Function Issue
+  [#851](https://github.com/wcyws/xui/issues/851) 均 OPEN。创建 Worker 前 fresh 核验无既存 C17-F08 Worker、
+  产品 branch 或产品 PR；Active Worker：`01a05039-7113-7100-a4a9-f1dca2e3fbe1`，`gpt-5.6-luna` / `max`，
+  status active，assigned worktree `/home/capi/.codex/worktrees/f1b2/xui`。
+- fresh baseline：`origin/main@50a8fe42868f556b2207ade7ecfd4f7a265c369d`。当前没有
+  `internal/xraymodel/compiler` package；C17-F08 是 2-point pure/adapter leaf，direct callers 为 C17-F01/C17-F09、
+  direct callees 为空。产品允许路径仅 `internal/xraymodel/compiler/**`，Worker 文档仅
+  `docs/pm/PM06/workers/**`。
+- C17-F08 合同：caller-owned JSON tree/value → deterministic canonical bytes；等价 object 不受 key 输入顺序影响；
+  invalid JSON/tree 或 unsupported value 返回 nil/zero bytes 与 error，不得 partial。只做稳定序列化，不 patch、
+  不校验 Xray 业务结构、不生成 maps、不 cache/retry/fallback、不拥有外部状态。
 - compiler identity 合同：C17-F01 `CompiledNode.AppliedIdentities` 是 client/inbound/outbound maps 唯一 provider；
   maps 在 raw patch 后基于同一 final tree/provenance 生成，与最终 Xray JSON 原子一致。C17-F02/F03/F08/F09
   均不是完整 maps provider；active edge 为 `C23-F09 → C17-F01`。
 - 当前 blocker：C17-F08 完成后仍缺 C11-F04/C12/C13 实际 input/builders 与其余 C17 compiler leaves；
   C17-F01、C23-F09、N05-F01 均不可声称可用。后续每次只选择一个既有 Function，不新增 cache/retry/fallback、
   第二套 map store 或一次性 compiler 实现。
+- Worker 启动验收：`uid=1002(capi)`；`HOME=/home/capi`；`CODEX_HOME=/home/capi/.codex`；filesystem
+  unrestricted / danger-full-access；approval never；`sudo -n id -u=0`；GitHub account `wcyws`、HTTPS/token 可用；
+  clean detached `HEAD@f6f2d152d5dc50ecf4e299bc3ae08537388442dd`，目标唯一 branch
+  `pm06/c17-f08-render-canonical-json` 同 SHA，`origin/main@50a8fe42868f556b2207ade7ecfd4f7a265c369d`。
+- 下一步：已验收的同一 Worker 在唯一 branch 实现、验证并创建唯一产品 PR；返修、fixed-head 验收、合并与资源
+  回收均由本 PM 完成。跨 ownership 冲突沿 Worker → PM → Supervisor 上报。
 - 已完成能力：C14-F01 constructor、C14-F03 validation 与 C15-F06 REALITY short ID generator 已在 main；
-  旧 lifecycle 证据如下，但不作为 current Session/branch/main 恢复入口。
+  旧 lifecycle 证据按相关性归档，不作为 current Session/branch/main 恢复入口。
 - Reference：本阶段 Review 未新增或读取 Reference；只有后续具体 Xray config 字段语义在 current 文档和代码
   仍不足时，才按本 README 的 Reference 提示精确查看。
-
-## 已完成历史证据（不作为 current 恢复入口）
-
-- 状态：C14-F01、C14-F03 与 C15-F06 已合入 `main`；PM06 当前空闲，本 closeout 不启动下一 Function
-- 当前任务：无；PM tracking [#298](https://github.com/wcyws/xui/issues/298) 保持开放，C14-F03 Function Issue [#337](https://github.com/wcyws/xui/issues/337) 已关闭/completed，C15-F06 Function Issue [#305](https://github.com/wcyws/xui/issues/305) 已关闭
-- PM Session：`019ffb7b-b057-7e43-bd17-9e9e55610e5b`
-- 当前 main / closeout 分支：`main == origin/main@f9a5faadc7c6e7af7a82b81236831d7405444a7c`；`codex/pm06-c14-f03-closeout`
-- Active Worker：无；C14-F03 Worker Session `019ffb7e-8ebc-7b43-9147-f08f952d32ee`（`gpt-5.6-luna` / `max`）已归档，clean/ancestor checks 通过，独立 worktree `/home/wcyws/.codex/worktrees/ca0f/xui` 与本地/远端 Worker 分支已安全回收
-- Worker startup acceptance：`status=active`（independently visible/resumable）；`uid=1001(wcyws)`；`HOME=/home/wcyws`；`CODEX_HOME=/home/wcyws/.codex`；`filesystem=unrestricted`；`sandbox=danger-full-access`；`approval=never`；`access=full`；`cwd=/home/wcyws/.codex/worktrees/ca0f/xui`；GitHub `account=wcyws active`、HTTPS、`gist/read:org/repo`。
-- C14-F03 交接：provider 为 package-owned C14-F01 `Kind` / `Config` 与 Raw/XHTTP/WS/GRPC/Hysteria arms/defaults；唯一 direct callers 为 C14-F04..F08，direct callee none；纯内存稳定 `ValidationReport`，不调用 IR/renderer/外部状态。
-- C14-F03 terminal PM fixed-head review：在 head `8dc8b40515414cf511d4de59a0c549f28cc1c463`，Standards 0 findings、Spec 0 findings；旧 head 的 2 个 P2 documentation findings 均已修复；product code/tests unchanged。
-- C14-F03 Supervisor-gate compatibility snapshot：fresh fetch 已验证 `origin/main@02890a4d08721ce7aa4ccb42d940522c26b31ac2` 与 reviewed head `8dc8b40515414cf511d4de59a0c549f28cc1c463` 兼容，PR 当时为 `CLEAN / MERGEABLE`。
-- C14-F03 PM compatibility snapshot（`2026-08-13T23:04:09+08:00`）：该时点观察到 live `origin/main@90c87b67f244011f2f536a8679ee86deaa0cf014`、branch/PR tip `eb499d4ba3badc787562486634de811b6a67a99b`，PR #338 为 `CLEAN / MERGEABLE`；这是交接时点快照，不是 enduring current/new-main claim。
-- C14-F03 证明：`go test -count=1 ./internal/xraymodel/transport` PASS；touched Go `gofmt -l` 与 `git diff --check` 无输出。
-- C14-F03 路径/变更边界：四个 allowed paths 为 `internal/xraymodel/transport/validation.go`、`internal/xraymodel/transport/validation_test.go`、`docs/pm/PM06/README.md`、`docs/pm/PM06/workers/c14-f03-validate-transport-337.md`；本轮仅同步文档，产品代码/tests unchanged。
-- C14-F03 Supervisor acceptance：accepted product head `3282bb765bee82a15713bfdee73cafa72257271c` 已通过独立 Standards 0 / Spec 0；PR [#338](https://github.com/wcyws/xui/pull/338) 已以 merge commit `f9a5faadc7c6e7af7a82b81236831d7405444a7c` 合入 `main`，Issue #337 已关闭/completed；Supervisor post-merge `go test -count=1 ./internal/xraymodel/transport` PASS，`main == origin/main` clean。
-- C14-F03 closeout：唯一 Ready docs-only PR [#378](https://github.com/wcyws/xui/pull/378) 仅更新本 README 与既有 Worker note并保持未合并；未运行产品测试、未修改产品代码或 `docs/core/STATUS.md`，未启动下一 Function。
-- C14-F03 限制：XMUX 留给 C16；不扩 C14-F01 types，不做 aliases/额外字段/full/final compatibility、full suite、coverage 或 exact-Xray config tests；无产品代码 blocker/debt。
-- 已完成能力：C14-F01 package-owned transport constructor；C15-F06 无状态 `GenerateRealityShortID()` 使用 `crypto/rand.Reader` exact read 8 bytes 并返回 16-char lowercase hex，随机源失败返回空串与原 error
-- 阻塞/待协作：无
-- C15-F06 冻结边界：8 个 `crypto/rand` 字节编码为 16 个 lowercase hex 字符；成功非空，随机源失败返回空串与 error；public API 无输入，只允许 package-private reader test seam
-- Reference：Xray-core `v26.7.28` / `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；本任务只查看 `infra/conf/transport_security.go`，采用 8-byte 槽位、hex 与 16-char 上限，拒绝复制完整 REALITY config/build
-- 调用与依赖：active catalog owner 为 PM06、active call graph 无 C15-F06 边；无需 side、shared IR/schema、keypair/certificate provider 或产品裁决
-- 合并与证明：PR [#306](https://github.com/wcyws/xui/pull/306) product head `8e17f8622a4f186aaaec47bde59b66e5b832ff91` 已以 merge commit `cd4c3b4fa1cb30adb719c31890c5d3f0f897d88d` 合入；Supervisor merged-main fresh `go test -count=1 ./internal/xraymodel/security` PASS；Issue #305 已关闭
-- 相邻 C15 未开始：C15-F01..F05/F07/F08、security config、keypair、certificate、UI/API/cache 与 IR/compiler 均未启动；本 closeout 不启动下一 Function/Worker，不修改产品代码或 `docs/core/STATUS.md`

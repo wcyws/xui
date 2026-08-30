@@ -160,6 +160,14 @@
   资源回收；C09-F08 Active Worker、Function Issue/PR、baseline、合同和下一步必须回到
   `docs/pm/PM04/README.md`、本轮 Worker task 与 fresh 代码/GitHub。
 
+## 2026-08-30 PM06 C17-F08 启动前 current 整理
+
+- [`2026-08-30_PM06_PRE_C17_F08.md`](2026-08-30_PM06_PRE_C17_F08.md)：PM06 从旧 C14-F01/C14-F03/C15-F06
+  lifecycle 进入 C17-F08 前的历史摘要；关键词 `PM06`、`C17-F08`、`C14-F03`、`C15-F06`、
+  `#298/#306/#337/#338`、旧 Worker 回收。仅用于追溯已交付能力、旧 SHA/验证和历史环境；C17-F08 Active
+  Worker、#851、产品 branch/PR、baseline、合同与下一步必须回到 `docs/pm/PM06/README.md`、本轮 Worker task
+  与 fresh 代码/GitHub。
+
 ## `docs/core/REVIEW_*.md` 模式化索引
 
 这些 Reviewer 报告保留在 `docs/core/`，不移动，也不属于默认 current intake。先用文件名中的日期和
