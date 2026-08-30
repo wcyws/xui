@@ -85,3 +85,15 @@ typed error/context，且不得修改输入。
 
 C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F01；不预派任何后续链，
 不裁决 C15-F03 冲突。
+
+## 启动验收
+
+- exact Worker Session：`01a0520e-c2b2-71e0-a4ec-789a6ddc6829`，host
+  `remote-ssh-codex-managed:capi`，模型 `gpt-5.6-luna` / reasoning `max`。
+- 环境：`uid=1002(capi)`、`gid=0(root)`，保留 `/home/capi` 与 `/home/capi/.codex`；完全访问、approval
+  `never`、具备 sudo/root 权限能力且未切换 Linux `root`。
+- assigned worktree：`/home/capi/.codex/worktrees/5e2a/xui`，启动时 clean、detached at
+  `07d13a5cc64fc7a4c06567d0797c6d9e2d19b6d3`；同名 local/origin branch 指向同一 head。
+- fresh `origin/main` 为 `4b8e1373586fc66a5f48f123bf88bb21972c472b`；三个要求的 baseline SHA 均为 ancestor。
+- GitHub：账号 `wcyws`，#22/#915/#916 OPEN，PR base/head 正确；未发现路径或产品合同冲突。
+- PM 启动验收通过；Worker 可附着唯一 branch 并开始实现。

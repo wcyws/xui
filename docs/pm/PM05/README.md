@@ -92,10 +92,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `b55f98c78c444ceaa5bb6bdd4cf3936efc2443f3` 与 closeout #912
   `13b11c650a341f4e67fe08646240f9d9d96e0ba4`。
 - 当前任务：只实现 C13-F05 Freedom builder；唯一 direct callee 是已完成 C13-F12，direct caller 是 C11-F04。
-  Function Issue #915 OPEN；唯一 branch `pm05/c13-f05-build-freedom-outbound-ir`；产品 PR #916 OPEN；
-  Worker Session 待创建并回填。
-- Active Worker：无；正式 Worker 创建前需完成 Worker task 与启动清单。Worker task 为
-  [`workers/c13-f05-build-freedom-outbound-ir-915.md`](workers/c13-f05-build-freedom-outbound-ir-915.md)。旧
+  Function Issue #915 OPEN；唯一 branch `pm05/c13-f05-build-freedom-outbound-ir`；产品 PR #916 OPEN。
+- Active Worker：唯一正式 Worker Session `01a0520e-c2b2-71e0-a4ec-789a6ddc6829`
+  （`gpt-5.6-luna` / reasoning `max`），assigned worktree `/home/capi/.codex/worktrees/5e2a/xui`。PM 已验收
+  `capi` uid/gid、own HOME/CODEX_HOME、完全访问/approval、clean worktree、GitHub token、#22/#915/#916 与
+  baseline；创建初态 detached at `07d13a5cc64fc7a4c06567d0797c6d9e2d19b6d3`，待附着唯一 branch。Worker task
+  为 [`workers/c13-f05-build-freedom-outbound-ir-915.md`](workers/c13-f05-build-freedom-outbound-ir-915.md)。旧
   C13-F12 current 已迁至
   [`2026-08-30_PM05_PRE_C13_F05.md`](../../archive/2026-08-30_PM05_PRE_C13_F05.md)。
 - 合同边界：最小与完整 Freedom 输入均稳定映射为 PM05-owned `OutboundIR`，保持可序列化、确定性和输入
