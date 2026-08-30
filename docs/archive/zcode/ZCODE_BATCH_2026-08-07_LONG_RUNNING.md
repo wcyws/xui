@@ -1,8 +1,5 @@
 # Zcode Long-Running Batch — 2026-08-07
 
-> **HISTORICAL — DO NOT RUN.** 本文件只保留历史证据；当前唯一启动提示词在
-> `docs/core/ZCODE_COLLABORATION.md`。不得从本文恢复旧 PM/Reviewer、独立 Session 或批次规则。
-
 > 状态：已结束。用户于 2026-08-08 明确停止当时的 Zcode 批次。本文件仅保留历史审计，永不作为
 > current 投放入口；当前任务只按 canonical 协议和 live frozen Issue 发现。
 
