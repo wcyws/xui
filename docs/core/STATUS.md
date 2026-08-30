@@ -11,7 +11,8 @@
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
-  输出，C07-F02 已成为 Run 的首个真实上层 caller，C07-F04 已成为 RunStream 的首个真实上层 caller。
+  输出，C07-F02 已成为 Run 的首个真实上层 caller，C07-F04 已成为 RunStream 的首个真实上层 caller，
+  C07-F06 已通过 RunStream 接入真实 `xnode init --json` provider。
   其下游是否 Active、Ready 或已收口仍只认 fresh Issue/PR/Role/代码与 owning PM current，不从本页恢复
   动态结论。
 - 实现只在 assigned worktree；共享树仅作 fresh 只读核验。PM 可按职责检查/回收自己的 Worker worktree，Supervisor 只查高层 metadata；具体边界见 `DELIVERY.md`。
@@ -23,11 +24,18 @@
   连接上为每次调用创建独立 session；`C05-F05 RunStream` 复用同一 pool 和独立 session，通过 typed
   `stdout|stderr` sink 串行实时送达并返回完整分离结果；`C07-F02 ProbeBootstrapEnvironment` 通过 Run 按
   固定顺序完成五项只读探测并产出 PM01 `EnvironmentReport`；`C07-F04 InstallNodeLayout` 通过 RunStream 用
-  一条幂等命令创建 PM01 current 的七项 XUI layout，并原样转发 typed 输出。C07-F09 现已有 C07-F02/C07-F04
-  两个真实 provider，但其余依赖仍未实现，因此一键 Bootstrap 用户链仍未闭环。下一次 fresh Reviewer 必须
-  全局比较唯一 ready leaf；C07-F05/F06/F07/F08 只是 provider-level 候选，不是派发授权。keepalive、retry/
+  一条幂等命令创建 PM01 current 的七项 XUI layout，并原样转发 typed 输出；`C07-F06 InitializeNodeState`
+  通过 RunStream 调用 `/usr/local/bin/xnode init --json`，校验完整 JSON 结果与期望 NodeID，接入 N00-F01
+  state DB/meta provider。现有 `xnode init` 同时执行 detect/layout/state/agent/unit/daemon-reload，这是既有 provider
+  副作用，不代表 C07-F05 或 C07-F09 已完成。C07-F09 现已有 C07-F02/C07-F04/C07-F06 三个真实 provider，
+  其余依赖仍未实现，因此一键 Bootstrap 用户链仍未闭环。下一次 fresh Reviewer 必须全局比较唯一 ready leaf
+  与下述 PM01 provider 合同漂移，不得从本页预选。keepalive、retry/
   backoff、health、dead-connection eviction、concurrent-miss coalescing 与 output limits 仍未冻结，不得顺带
   发明。
+- PM01 当前生成的 agent systemd unit 仍传递 socket 等 CLI 参数，但 `PRODUCT.md` 的 current 合同要求 Agent
+  只读取 `/etc/xui/agent/config.json`、无 CLI fallback。该 provider 合同漂移归 PM01 owning chain，阻断
+  C07-F05 与完整 Bootstrap/systemd 链；它不是需要用户裁决的产品未决，必须由下一次 fresh Reviewer 与其他
+  ready leaf 全局比较后再决定是否派发。
 - C11-F04 仍缺 C13-F06 的 VLESS 出站构造；C13-F06 relay 标识与 C15-F03
   `allowInsecure`/removed-feature 是两个独立的未决产品选择，均不得直接启动或自行选边。完整冻结范围见
   [`PRODUCT.md`](PRODUCT.md#未决事项)。
@@ -46,11 +54,11 @@
 
 - Controller：真实 SQLite、Repository、按 Node 持久 SSH host-key trust provider、最小 authenticated SSH
   connection pool、非交互远程命令执行、实时 stdout/stderr 分流、Bootstrap environment probe 与远程 XUI
-  layout 安装、HTTP/API/SPA、HTTP/HTTPS lifecycle、compile-time embedded SPA 和 production binary smoke；
-  一键 Bootstrap 编排尚未闭环。
+  layout 安装、通过 `xnode init --json` 的远程 Node state 初始化、HTTP/API/SPA、HTTP/HTTPS lifecycle、
+  compile-time embedded SPA 和 production binary smoke；一键 Bootstrap 编排尚未闭环。
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；尚不代表完整 Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 109/543 Functions、287/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 110/543 Functions、290/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
