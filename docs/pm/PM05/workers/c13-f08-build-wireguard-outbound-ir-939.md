@@ -153,12 +153,9 @@ compiler. Every failure stops before output construction; C11-F04 remains a
 future caller and was not started.
 
 Technical debt: none. Blocker: none after PM05's explicit neutral-field
-裁决. PM-owned follow-up remains necessary at
-`docs/pm/PM05/README.md:90-111` and tracking #22: replace the pre-implementation
-status/head and record the implementation/Ready head, PR, and Reference
-decision. The archive index entry for the pre-C13-F08 snapshot should remain a
-historical pointer; any closeout/current migration is outside this Worker's
-allowed document path.
+裁决. PM-owned README, tracking #22, Issue/PR metadata and archive/index were
+completed during lifecycle closeout. The archive index entry remains the
+historical pointer for the pre-C13-F08 snapshot.
 
 ## Ready handoff
 

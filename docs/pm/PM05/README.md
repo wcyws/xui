@@ -118,5 +118,5 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - provider/consumer 交接：C11-F04 可调用 `BuildWireGuardOutboundIR` 并消费 typed WireGuard arm，但仍不得
   启动直到其余 C13-F06/F09/F10 依赖完成。未来 renderer 必须显式消费或裁决 neutral-only
   Interface/Workers；本轮未伪造 renderer 支持。
-- merged-main `29fd4c3fb3e2f87b7b6081a9ed870519707265e4` 将在本 lifecycle 收口提交前复验；无 fallback、备用、
-  降级或兼容业务逻辑被删除，技术债/blocker none。
+- merged-main `29fd4c3fb3e2f87b7b6081a9ed870519707265e4` 已复验通过 outbound/full xraymodel tests、xraymodel vet、
+  gofmt 与 diff check；无 fallback、备用、降级或兼容业务逻辑被删除，技术债/blocker none。
