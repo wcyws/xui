@@ -142,8 +142,6 @@
   Issue/PR、SHA 与资源回收；C01-F18 Active Worker、#838、branch/PR、baseline、合同和下一步必须回到
   `docs/pm/PM04/README.md`、本轮 Worker task 与 fresh 代码/GitHub。
 
-## `docs/core/REVIEW_*.md` 模式化索引
-
 ## 2026-08-29 PM04 C01-F12 启动前 current 整理
 
 - [`2026-08-29_PM04_PRE_C01_F12.md`](2026-08-29_PM04_PRE_C01_F12.md)：PM04 从已闭环
@@ -267,6 +265,12 @@
 - [`2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md`](2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md)：记录
   C14-F07 高层 lifecycle、#889/#890、产品 main、Role/branch/worktree 回收和因上下文压缩触发的正式
   Supervisor 换届；当前下一步仍须回到 `docs/core/STATUS.md` 与 fresh 事实。
+
+## 2026-08-30 Supervisor C15-F08 收口后换届
+
+- [`2026-08-30_SUPERVISOR_PRE_HANDOFF_C15_F08.md`](2026-08-30_SUPERVISOR_PRE_HANDOFF_C15_F08.md)：记录
+  本 Supervisor 接管后的 C15-F02/F04/F08 高层 lifecycle、当前 main、Role/branch/worktree 回收、C15-F03
+  未裁决冲突和主动换届；下一步仍须回到 `docs/core/STATUS.md` 与 fresh 事实。
 
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 

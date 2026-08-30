@@ -20,17 +20,17 @@
 - 近期主链已闭环：PM04 C09-F08 #845/#846/#847；C17 maps Review #849 与旧 Supervisor current #850；PM06
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、
-  C14-F06 #882–#884、C14-F07 #889/#890、C15-F02 #893–#895、C15-F04 #897–#899。
+  C14-F06 #882–#884、C14-F07 #889/#890、C15-F02 #893–#895、C15-F04 #897–#899、C15-F08 #901/#902。
   对应 Role 已归档，
   相关产品分支与 clean 临时 worktree 已回收。
 - C14-F04/F05/F06/F07/F08 各自只解除 C17-F02/F03 的 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer 依赖。C11-F04
   仍等待 C13 outbound builders；C17-F02/F03 仍等待其他 C14/C15/C16 renderer，C17-F01 仍等待完整 NodeIR 与 compiler callees；C23-F09 继续等待
   C17-F01，N05-F01 继续等待 C23-F09 完整 build/apply/read 链。
-- PM06 C15-F04 已以 pinned Xray-core typed surface 完成 side-filtered REALITY renderer；#897 CLOSED、#898/#899
-  MERGED，product merge `aced414419a4f3eeaf9d1d32894e0972456e087d`，durable main
-  `d99bdf7b18dcdc86362948092dcacd3fbebb89f1`。唯一 PM/Worker 已归档，branch/worktree 已回收；仅解除
-  C17-F02/F03 的 REALITY renderer edge。下一步创建一次性 Reviewer，以 fresh catalog、调用边和代码选择唯一 ready Function；
-  不预派 C17-F02/F03/F01、C23-F09 或 N05-F01。
+- PM06 C15-F08 已完成 typed VLESS encryption/decryption/flow side renderer；#901 CLOSED、#902 MERGED，
+  product merge `99ee1c9b18a3e8a477968489a4eb946585ab4db7`，durable main
+  `1e98eb4a69b4a321f03fb10c4108d066385e6e8f`。唯一 PM/Worker 已归档，branch/worktree 已回收。当前 Supervisor
+  在多轮 lifecycle 后主动换届并冻结新调度；继任者接管后创建一次性 Reviewer。C15-F03 的旧 allowInsecure
+  合同与 pinned Xray-core removed-feature 行为存在未裁决冲突；不预派 C17-F02/F03/F01、C23-F09 或 N05-F01。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
