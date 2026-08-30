@@ -1,5 +1,7 @@
 # N07-F01 — `GetSlots()`
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 状态：已交付并完成产品 lifecycle 收口；无 Active Worker。
 - Function IDs：N07-F01。
 - PM tracking：#41；Function Issue：#798；product PR：#799。

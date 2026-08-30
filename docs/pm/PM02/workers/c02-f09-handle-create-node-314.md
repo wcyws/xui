@@ -1,5 +1,7 @@
 # C02-F09 — HandleCreateNode HTTP adapter
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Worker startup acceptance
 
 - Formal Worker Session: `019ffab2-c7c4-7bd1-91dd-e945eae5f9c6`; source PM Session:

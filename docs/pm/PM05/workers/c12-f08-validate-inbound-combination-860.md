@@ -1,5 +1,7 @@
 # C12-F08 — ValidateInboundCombination
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现单 Function `C12-F08 ValidateInboundCombination(inbound)`。
 
 目标：接收 PM05-owned inbound aggregate，其中包含 P0 protocol 与 PM06 已合入的 typed

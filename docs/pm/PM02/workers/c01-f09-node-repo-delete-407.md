@@ -1,5 +1,7 @@
 # PM02 Worker — C01-F09 `NodeRepo.Delete(ctx,nodeID)`
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Task
 
 - Function: C01-F09 `Repository.Delete(ctx context.Context, nodeID string) error`

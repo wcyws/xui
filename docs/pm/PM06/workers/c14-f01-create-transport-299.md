@@ -1,5 +1,7 @@
 # C14-F01 — CreateTransport(kind)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：建立 PM06-owned transport config/value 与明确的 kind/default。
 
 目标：`CreateTransport(kind)` 对五个 canonical kind 返回一个 kind 与 settings arm 一致的内存值；未知/空 kind 明确失败。

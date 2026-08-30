@@ -1,5 +1,7 @@
 # PM00 Worker brief — dashboard summary shared-router wiring (#627)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：消费已合入 PM09 dashboard read-side seam，完成最小 shared router wiring。
 
 目标：把 `internal/controller/dashboard.SummaryReader` 从 `app.Dependencies` 注入 `httpapi.Services`，并在 `BuildRouter` 注册 exact `GET /api/v1/dashboard/summary`。无 provider 时真实返回 common `503 UNAVAILABLE`；可信 `ready` / `not_ready` reader 透传 PM09 `200` DTO。

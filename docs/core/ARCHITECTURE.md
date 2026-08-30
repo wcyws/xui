@@ -26,8 +26,9 @@ Browser
 - `cmd/xpanel-controller` 是唯一用户可运行的 Controller composition root。它必须消费 canonical config，
   打开/迁移 DB，构造既有真实 services/router，提供真实 HTTP/HTTPS listener，并按 context 完成 bounded
   shutdown；不得使用 fake/no-op provider制造启动完成。
-- HTTP/HTTPS 是两个独立 transport，至少启用一个；默认 HTTP 端口 `80` 开、HTTPS 端口 `443` 关。具体 bind
-  address、配置字段/文件/env wire 尚未冻结时不得自行猜测。
+- HTTP/HTTPS 是两个独立 transport，至少启用一个；默认 HTTP 端口 `80` 开、HTTPS 端口 `443` 关。bind、
+  port、PEM certificate/key JSON/env 输入和失败行为已冻结并实现，以 [`PRODUCT.md`](PRODUCT.md#controller-运行与交付裁决)
+  与 `internal/controller/app/config.go` 为准。
 - polling/telemetry 是 optional capability，不是 HTTP/API/SPA startup hard dependency。缺失或失败只改变
   read-side availability，并保留真实诊断；不得阻止主 listener，也不得伪造 ready。
 - `SecretCodec` key 由 startup/config 边界按 [`PRODUCT.md`](PRODUCT.md#controller-运行与交付裁决) 的唯一

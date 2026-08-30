@@ -1,5 +1,7 @@
 # N04-F10 — GetXrayBootID production provider
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：纠正并闭合 N04-F10 production provider，使 PM10/N05-F01 无需自行发现 Xray 进程即可调用。
 
 目标：保留现有 pure `GetXrayBootID(pid, starttime) string` formatter；在 PM08 既有 production provider 上新增 context-aware 零业务输入 seam，内部读取固定 `xray.service` 的主 PID 和 `/proc/<pid>/stat` starttime，返回稳定 process-lifetime identity 与真实错误。

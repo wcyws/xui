@@ -1,5 +1,7 @@
 # C04-F02 Worker Handoff — UpdateCredential
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - Function: C04-F02 `UpdateCredential(id, patch)` only
 - Native issue: [#117](https://github.com/wcyws/xui/issues/117); PM tracking [#38](https://github.com/wcyws/xui/issues/38)
 - Formal Worker task: `019fe635-73ba-7ff3-8d27-ce57e313c0cb`

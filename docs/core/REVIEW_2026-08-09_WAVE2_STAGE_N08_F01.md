@@ -16,7 +16,7 @@ N08-F01 已包含在 541 个 Function / 1598 points 中，值为 3 points。本�
 - `python3 docs/source/planning_v2.0/tools/audit_spec.py` fresh 通过 22/22；source manifest 的 23 个 hash entries 逐项 `OK`。
 - active catalog fresh 统计：541 rows、541 unique Function IDs、0 duplicate、0 missing active PM、1598 points；645 rows、645 unique active edges、0 duplicate、0 missing endpoint。
 - N08-F01 的 active owner/Worker/路径由 `docs/catalog/active_function_ownership.csv:383` 固定；唯一既有 caller edge 是 `N02-F09 -> N08-F01`（`docs/catalog/active_call_edges.csv:550`），均为 PM08 内部 ownership。
-- 原始合同要求读取 Bundle path、返回 BundleManifest、只读且不做密码学验证（`docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md:11649-11667`）。active ownership 已将历史 PM03 owner 正式映射为 PM08，不得按原始旧 PM 列越权。
+- 原始合同要求读取 Bundle path、返回 BundleManifest、只读且不做密码学验证（按 N08-F01 在旧 source catalog 精确查询）。current ownership 只认 active catalog，不得按历史角色信息越权。
 - `bundle.Bundle` 已提供 `Manifest()` 与稳定 JSON `MarshalJSON/UnmarshalJSON`（`internal/contracts/bundle/bundle.go:143-155,225-250`）；N08-F01 不得复制 wire struct 或建立第二份 Manifest。当前 `Manifest()` 复制 descriptor slice，但其中 `json.RawMessage` backing bytes 不承诺 deep copy，N08-F01 不得把它描述成 payload immutability contract。
 - N08-F02 已显式消费 `bundle.Manifest`，按 schema、Node ID、Slot 后读取一次 `node.id`（`internal/node/deploy/bundle_target.go:92-139`）。N08-F01 不得吞并或重复这段验证。
 

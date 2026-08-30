@@ -1,5 +1,7 @@
 # PM03 Worker — C05-F01 SSH Dial
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Identity and gate evidence
 
 - Function: `C05-F01` — `Dial(ctx, endpoint, auth) -> *SSHConnection`

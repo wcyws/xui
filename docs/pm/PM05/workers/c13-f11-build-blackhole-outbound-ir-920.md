@@ -1,5 +1,7 @@
 # C13-F11 Worker — BuildBlackholeOutboundIR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## 任务与 GitHub
 
 - Function：C13-F11 `BuildBlackholeOutboundIR(outbound)`；PM05 tracking #22；Function Issue #920。

@@ -1,5 +1,7 @@
 # C01-F01 `Migrate(ctx)` — Worker handoff
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：建立 Controller SQLite 唯一 migration core。
 
 包含的 Function IDs：`C01-F01`（仅此一个 Function）。

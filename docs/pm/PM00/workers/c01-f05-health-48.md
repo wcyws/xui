@@ -1,5 +1,7 @@
 # C01-F05 — Controller DB Health(ctx)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 任务：C01-F05 `Health(ctx)`
 - 目标：为后续 C00-F02 提供唯一的 Controller SQLite 健康检查 seam。
 - 包含的 Function IDs：仅 C01-F05。

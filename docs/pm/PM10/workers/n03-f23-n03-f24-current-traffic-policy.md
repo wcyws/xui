@@ -1,5 +1,7 @@
 # N03-F23 / N03-F24 — Current Node TrafficPolicy
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：在一个 PM10-owned deep module 内实现 shared typed TrafficPolicy contract、Node-local singleton current-policy 原子替换与 typed mode reader。
 
 包含 Function IDs：N03-F23 `ReplaceCurrentTrafficPolicy(ctx, policy)`、N03-F24 `CurrentNodeUsageMode(ctx)`。Function Issue #768；PM tracking #715；唯一 branch `pm10/n03-f23-n03-f24-current-policy-768`；只允许一个产品 PR。

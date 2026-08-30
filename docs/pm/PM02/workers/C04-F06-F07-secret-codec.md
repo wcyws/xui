@@ -1,5 +1,7 @@
 # Worker — C04-F06-F07 SECRET CODEC
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM：PM02 — Node Inventory, Credentials & Repositories
 - GitHub PM tracking issue：#38
 - GitHub Worker issue：#39 — `[PM02][C04-F06/C04-F07] implement SecretCodec Encode/Decode`

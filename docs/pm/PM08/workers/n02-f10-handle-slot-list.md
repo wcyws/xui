@@ -1,5 +1,7 @@
 # N02-F10 — `HandleSlotList(req)`
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 状态：已交付并完成产品 lifecycle 收口；无 Active Worker。
 - Function IDs：N02-F10 only。
 - PM tracking：[#41](https://github.com/wcyws/xui/issues/41)；Function Issue：

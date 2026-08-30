@@ -1,5 +1,7 @@
 # C13-F07 Worker — BuildHysteria2OutboundIR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## 任务与 GitHub
 
 - 唯一 Function：C13-F07 `BuildHysteria2OutboundIR(outbound)`；PM05 tracking #22；Function Issue #933。

@@ -23,3 +23,4 @@
 需要旧规划中的函数细节时可直接按 Function ID 查询
 [`planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md`](planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md)；发现 source
 与 current catalog、代码或 fresh Git/GitHub 不一致时，只把它当历史线索，不据此执行或修改 current 合同。
+旧需求到模块映射按需查 [`planning_v2.0/00_REQUIREMENTS_TRACE_MATRIX.md`](planning_v2.0/00_REQUIREMENTS_TRACE_MATRIX.md)。

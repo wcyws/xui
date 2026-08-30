@@ -26,9 +26,10 @@
   [#269](https://github.com/wcyws/xui/issues/269) 为准。
 - `C05-F01` authenticated Dial 与 `C05-F03` per-node connection eviction 已合入；不据此声称连接池、
   keepalive、SFTP 或 Bootstrap 已闭环。细节按需查对应 Worker、PR 和代码。
-- `C05-F02` 需要 PM02 提供真实 endpoint/auth/trust source。产品已裁决首次 key 自动保存、变化时自动替换
+- `C05-F02` 通过 PM02 的 C01-F07/credential provider 获取真实 endpoint/auth/trust source。产品已裁决首次 key 自动保存、变化时自动替换
   并继续连接；PM03 只消费该持久 provider，不自建临时 map、known-hosts 或第二套存储。完整行为见
   [`PRODUCT.md`](../../core/PRODUCT.md#ssh-节点身份自动持久化)。
+- C05-F02 连接池仍须保留这些工程边界：operation context 透传到 Node/Auth/Dial；连接成功 publish 后才转为 pool ownership，未 publish 或被替代的连接必须关闭；`connect_count` 只计成功 publish 的新 authenticated physical connection，cache hit、失败/取消或竞争后未 publish 都不计；caller cancellation 只结束自己的等待，不能关闭已发布给其他 caller 的连接；manager shutdown 停止新 publish、detach 并幂等关闭全部连接，等待 manager-owned goroutine 退出，再由 PM00 process lifecycle 消费唯一 Close seam。具体 health probe、keepalive、retry/backoff 和 concurrent-miss coalescing 尚未冻结，不得从 lock/map 偶然行为推断。
 - 恢复时先 fresh 核对 tracking、catalog 和代码，再冻结连接池最小合同或选择其他无阻塞任务。
 
 ## 完成责任

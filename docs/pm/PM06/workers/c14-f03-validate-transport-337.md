@@ -1,5 +1,7 @@
 # C14-F03 — ValidateTransport(kind, config)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：为 PM06-owned 的 C14-F01 transport `Kind` / `Config` surface 建立第一个真实的 pre-render validity boundary。
 
 包含的 Function ID：仅 `C14-F03`。

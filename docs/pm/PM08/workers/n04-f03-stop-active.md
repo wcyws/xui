@@ -1,5 +1,7 @@
 # N04-F03 — StopActive
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Current
 
 - 状态：已交付并完成产品生命周期收口；无 Active Worker。

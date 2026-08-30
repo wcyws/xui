@@ -35,6 +35,7 @@ body:
     attributes:
       label: Out of scope
   - type: textarea
-    id: workaround
+    id: authorized_debt
     attributes:
-      label: Allowed workaround and follow-up technical debt
+      label: Explicitly authorized incomplete debt
+      description: Only debt explicitly allowed by the user or frozen contract; otherwise write none.

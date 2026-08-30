@@ -33,6 +33,9 @@
   仍有效含义压缩进本文件或对应 canonical，不复制完整原话。
 - 发现 current 缺失、冲突、歧义或与 fresh 代码/Git/GitHub/Role 不一致时，不补造产品含义；写明具体
   路径和影响，沿 Worker → PM → Supervisor 或 Reviewer → Supervisor 上报。
+- 文档精简可以删除无用内容和合并重复表达，但不得丢失仍有效的规则、合同、依赖、恢复条件或语境；大规模
+  压缩须逐份对照基线检查信息偏移。大量文档审计应分区交给 Subagent，父 Session 保持全局范围、合并结论
+  和最终决策；修订后再做一轮不限定角度的 fresh Subagent 复审。
 
 ## Role 与执行裁决
 
@@ -41,10 +44,9 @@
 - PM 管理并验收自己的唯一 Active Worker；Reviewer 只处理真实的跨 PM、架构、ownership、Reference 或
   阶段收敛问题。Subagent 只能辅助父 Session，不能冒充正式 Role 或改变 ownership。
 - 当前 Supervisor 可以创建新的正式 Supervisor。交接前先把 current 文档整理正确；新 Supervisor fresh
-  接管并确认后，由新 Supervisor 归档旧 Supervisor。启动提示只是路由，不能替代仓库 current。
-- 接管确认、阶段汇报和单个 PM/Function 收口都不是默认停点；只有用户明确暂停、重大产品裁决、真实
-  blocker 或正式换届才暂停新增推进。
-- 当前用户已明确要求 C16-F07 自然收口后暂停；恢复前不创建新的 Reviewer、PM 或 Worker。
+  接管并确认后通知前任，由前任归档自己。启动提示只是路由，不能替代仓库 current。
+- 接管确认、阶段汇报和单个 PM/Function 收口都不是默认停点。只有用户明确暂停、必须由用户裁决、阻断
+  全部安全推进且 Role 无法恢复的真实故障、同用户额度等待或正式换届才允许全局暂停；局部 blocker 只冻结冲突链。
 - 同一 Role/任务链默认留在创建者当前 Linux 用户及其环境；不同 Role 不要求共用账号。每个用户保留自己
   的 HOME、Codex HOME、认证和 token，`root` 只表示具备完整系统权限，不表示切换 Linux `root` 用户。
   token/credits/usage limit 不可用时保留原 Session，不跨用户借 token，不记项目 blocker；用户发送“继续”

@@ -1,5 +1,7 @@
 # N03-F23/N03-F24 — full collection policy contract and persistence correction
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：把 PM10-owned `TrafficPolicyDocument` collection contract 与 N03-F23/N03-F24 singleton store/read 从
 既有 mode-only v3 修正为完整 typed policy；这是同一不可拆 persistence seam，不新增 Function ID/points。
 

@@ -1,5 +1,7 @@
 # PM00 Worker — Controller startup/lifecycle contract (#619)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Task identity
 
 - PM tracking: [#17](https://github.com/wcyws/xui/issues/17)

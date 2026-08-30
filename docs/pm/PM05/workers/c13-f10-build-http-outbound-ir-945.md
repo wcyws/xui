@@ -1,5 +1,7 @@
 # PM05 Worker — C13-F10 BuildHTTPOutboundIR
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：C13-F10 `BuildHTTPOutboundIR(outbound)`。
 
 目标：依据 pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`，把 resolved HTTP

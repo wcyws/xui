@@ -12,6 +12,8 @@ PM 把已经写清楚、与主线隔离的任务放到 `zcode-ready`，然后立
 完成后停在 `codex-review`；Supervisor 在正常调度时发现返回项，再让对应 PM 异步验收。Codex 从不等待
 Zcode，发生冲突时 Zcode 让路。
 
+Zcode 外部 Builder/Checker 不计入 Codex 正式 Session 总数，也不占 PM 的 Active Worker 槽；同一任务仍禁止重复派 Codex Worker。
+
 ## 工具边界
 
 Codex 与 Zcode 看不到对方的对话、记忆、子 agent 或运行状态，也不能直接唤醒、暂停或通知对方。双方只

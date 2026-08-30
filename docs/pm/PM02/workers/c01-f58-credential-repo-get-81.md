@@ -1,5 +1,7 @@
 # C01-F58 `CredentialRepo.Get` — Worker handoff
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - PM：PM02 — Node Inventory, Credentials & Repositories
 - Worker issue：[#81](https://github.com/wcyws/xui/issues/81)（OPEN，等待 PR review）
 - PM tracking：[#38](https://github.com/wcyws/xui/issues/38)（OPEN）

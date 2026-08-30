@@ -1,5 +1,7 @@
 # PM16 Worker — Dashboard REST consumer (#629)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：在 PM16 ownership 内消费唯一已合入的 Dashboard summary REST contract。
 
 目标：production Dashboard 只显示该合同真实证明的 readiness、provenance 和 freshness；所有不可用或非法响应均诚实显示 unavailable，且没有 mock fallback 或旧 fixture counts。

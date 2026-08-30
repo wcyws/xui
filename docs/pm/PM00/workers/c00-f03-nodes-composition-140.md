@@ -1,5 +1,7 @@
 # C00-F03 — compose Nodes migration provider (#140)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：既有 `C00-F03 RunControllerMigrations` 的最小 composition correction。
 
 目标：在公开 seam `app.RunControllerMigrations` 中，显式导入 `migrations/controller/nodes`，并在 `credentials.Definitions()` 之后 append `nodes.Definitions()`；继续消费唯一 PM00 `storecore.Migrator`。

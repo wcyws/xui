@@ -1,5 +1,7 @@
 # C28-F01/C02-F58 — Dashboard summary read-side contract
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：落盘第一条诚实的 Dashboard read-side service/HTTP contract。
 
 目标：让 PM16 后续能实现 real REST client；没有可信 PM09 provider/read model 时严格返回现有 common HTTP 503 `UNAVAILABLE`，不得返回空 snapshot、fixture、fake online 或 placeholder success。

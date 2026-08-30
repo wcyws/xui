@@ -1,5 +1,7 @@
 # C13-F12 — ValidateOutboundCombination
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：实现单 Function `C13-F12 ValidateOutboundCombination(outbound)`。
 
 目标：在 `internal/xraymodel/outbound/**` 建立 PM05-owned 最小 typed outbound aggregate，并实现只读、

@@ -1,5 +1,7 @@
 # Worker Task — N02-F04 ValidateCommandVersion
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - Function ID: `N02-F04`
 - PM: PM01 — Node Platform Foundation
 - Function Issue: #665

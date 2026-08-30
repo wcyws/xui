@@ -9,6 +9,7 @@ canonical 和 fresh 事实。
 - 2026-08-20：文档重组、Supervisor 行为纠正。
   - [`2026-08-20_USER_DIALOGUE_DOCUMENT_REORGANIZATION.md`](2026-08-20_USER_DIALOGUE_DOCUMENT_REORGANIZATION.md)
   - [`2026-08-20_SUPERVISOR_BEHAVIOR_CORRECTIONS.md`](2026-08-20_SUPERVISOR_BEHAVIOR_CORRECTIONS.md)
+  - 只有短记录不足、必须核对更早用户原话时，才查 [`历史分层前完整快照`](2026-08-20_USER_DIALOGUE_FULL_PRE_HISTORY_SPLIT.md) 或 [`分层后原始表达`](2026-08-20_USER_DIALOGUE_POST_HISTORY_SPLIT.md)；不得通读作为启动上下文。
 - 2026-08-23：连续执行、正式 Role/环境、Supervisor 接管、Reference、Core/Agent 边界。
   - 使用文件名中的 `CONTINUOUS_EXECUTION`、`FRESH_SUPERVISOR`、`ROLE_ENVIRONMENT`、
     `SUPERVISOR_CONTEXT_HANDOFF`、`REFERENCE_FIRST_AGENT_CONFIG`、`CORE_REUSE_AND_ADAPTER` 定位。
@@ -16,15 +17,16 @@ canonical 和 fresh 事实。
   - 使用文件名中的 `SUPERVISOR`、`MULTI_USER`、`TRAFFIC_COUNTER`、`NODE_USAGE_MODES` 定位。
 - 2026-08-25 至 2026-08-28：同用户交接、N08-F03 收口、接管后自动继续。
   - 使用日期和 `SAME_USER_HANDOFF`、`N08_F03`、`REVIEWER_CLOSEOUT`、`NO_MANUAL_CONTINUE` 定位。
-- 2026-08-30：Supervisor 接管连续性、C14-F07 gRPC surface、Zcode 异步协作、C16-F07 后暂停。
+- 2026-08-30：Supervisor 接管连续性、C14-F07 gRPC surface、Zcode 异步协作、文档治理和 SSH host key 自动记忆。
   - 使用文件名中的 `SUPERVISOR_TAKEOVER`、`C14_F07`、`ZCODE_ASYNC`、`PAUSE_AFTER_C16_F07` 定位。
+  - 本轮文档治理与 SSH 原始表达：[`2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md`](2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md)。
 
 ## 已落实合同的历史证据
 
 - [`2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md`](2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md)：
   PM09 dashboard polling 合同形成时的证据；当前行为仍须核对 PM09 current 和代码。
-- `docs/core/REVIEW_<日期>_<Function或主题>.md`：已落实的阶段性合同评审。先按 Function ID 或主题搜索
-  文件名，只读取命中的一份；它们不是 current 状态或启动入口。
+- `docs/core/REVIEW_<日期>_<Function或主题>.md`：阶段性评审历史。只有仍需追溯来源时按 Function ID 或主题
+  搜索并读取一份；它们不定义 current，若与 owning current 或代码冲突即失效并应清理。
 
 ## 维护规则
 
@@ -36,3 +38,4 @@ canonical 和 fresh 事实。
    不等待 Supervisor 大扫除。
 6. 新增历史证据时优先使用现有日期/专题分组；只有出现新的稳定专题才增加一行索引，禁止恢复逐文件
    长说明。
+7. 用户原始表达是独立证据类别，可在 current 已落实后继续保留；它只用于核对原话，不覆盖 current。

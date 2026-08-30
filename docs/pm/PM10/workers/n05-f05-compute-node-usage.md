@@ -1,5 +1,7 @@
 # N05-F05 — ComputeNodeUsage(mode, deltas)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## 2026-08-24 three-mode correction
 
 任务：修正 N05-F05 `ComputeNodeUsage(mode, deltas)`，完整支持用户已裁决的逐 Node 计量模式。

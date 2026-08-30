@@ -1,5 +1,7 @@
 # PM00 Worker task — C00-F05/F06 embedded SPA and runnable command (#652)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Identity
 
 - PM tracking: [#17](https://github.com/wcyws/xui/issues/17)

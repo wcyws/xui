@@ -1,5 +1,7 @@
 # PM16 Worker task — retain production Controller artifact (#656)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Identity and startup
 
 - PM tracking: [#5](https://github.com/wcyws/xui/issues/5)

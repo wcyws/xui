@@ -1,5 +1,7 @@
 # Worker Task — N03-F02 MigrateStateDB(db)
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 - 状态：Worker complete；待 PM 按固定证据接手
 - Function ID：`N03-F02`（2 points）
 - PM / tracking issue：PM01 / #21

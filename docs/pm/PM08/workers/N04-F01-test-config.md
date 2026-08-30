@@ -1,5 +1,7 @@
 # PM08 Worker handoff: N04-F01 `TestConfig`
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 ## Task identity
 
 - Role: unique formal PM08 Worker; Function ID: `N04-F01`.

@@ -1,5 +1,7 @@
 # C01-F18 — ClientRepo.ListBindingsByNode
 
+> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+
 任务：C01-F18 `ClientRepo.ListBindingsByNode(ctx, nodeID)`。
 
 目标：在现有 Controller SQLite repository seam 上，按 node ID 返回该节点的完整 typed
