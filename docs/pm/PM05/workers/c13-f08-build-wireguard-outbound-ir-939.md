@@ -167,7 +167,8 @@ allowed document path.
   https://github.com/wcyws/xui/pull/940.
 - Unique branch:
   `pm05/c13-f08-build-wireguard-outbound-ir`; implementation commit is
-  `dcec07c3f722370d47c9b3fa1b3925604420e6b7`; exact pushed Ready head is
+  `dcec07c3f722370d47c9b3fa1b3925604420e6b7`; exact pushed Ready evidence
+  head before the PR-link-only document commit is
   `a2f9e50c76699145274948b8853981bfd1a86410`.
 - Actual modified paths are only `internal/xraymodel/outbound/freedom.go`,
   `internal/xraymodel/outbound/wireguard.go`,
