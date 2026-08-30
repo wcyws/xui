@@ -39,11 +39,13 @@
   CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，durable main
   `7cf2dade5499770d762f097ea81335985e48e5de`；对应 Worker/PM 已归档并回收。C13-F06/C15-F03 冲突继续保持
   未决，不预派后续链。
-- PM05 C13-F08/F09/F10 已连续收口；C13-F10 #945/#946，product merge
-  `811de79b049d62116bd73910f9ebad17c2109c0e`，durable main
-  `bf03032f17f3a4e9682fb7141f76c9ccba214131`；对应 Worker/PM 已归档并回收。一次性 Reviewer
-  `01a052bd-3923-73b3-ab2c-5a353efb76c2` 已选择 PM06 C16-F09 `RenderMux` 并归档；正式 PM06 Session
-  `01a052c2-2b9c-7850-b332-e11d25ff80b3` 已启动并负责唯一 Worker 的完整 lifecycle。
+- PM05 C13-F08/F09/F10 已连续收口；PM06 C16-F09 `RenderMux` 也已完整收口：#948 CLOSED、#949 MERGED，
+  product merge `14a90577752111f27c59d7f65567cd5af935a776`，durable main
+  `0cec368cd83ca9ddd4a8977558410621ec7e2e92`。对应 Worker/PM/Reviewer 已归档并回收，当前无 Active
+  Reviewer、PM 或 Worker。
+- C16-F09 到 C17-F02 的 catalog caller edge 与 outbound mux 职责冲突尚待 Reviewer 在启动 C17-F02 前收敛；
+  当前 Supervisor 已因多轮 Role 通信与上下文增长冻结新调度并准备正式换届。继任者 fresh 接管后立即从
+  其他真实 ready leaf 中选择唯一下一项。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 

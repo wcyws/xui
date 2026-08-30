@@ -310,6 +310,13 @@
   closeout lifecycle、Role/branch/worktree 回收和因多轮通信触发的主动换届；下一步仍须回到
   `docs/core/STATUS.md` 与 fresh 事实。
 
+## 2026-08-30 Supervisor C16-F09 收口后换届
+
+- [`2026-08-30_SUPERVISOR_PRE_HANDOFF_C16_F09.md`](2026-08-30_SUPERVISOR_PRE_HANDOFF_C16_F09.md)：记录
+  本 Supervisor fresh 接管后的 C13-F08/F09/F10、C16-F09 lifecycle、Role/branch/worktree 回收、C13-F06/
+  C15-F03 未决项、C16-F09 → C17-F02 catalog caller-edge 冲突和因多轮通信触发的主动换届；下一步仍须回到
+  `docs/core/STATUS.md` 与 fresh 事实。
+
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 
 - [`2026-08-30_PM05_PRE_C12_F08.md`](2026-08-30_PM05_PRE_C12_F08.md)：PM05 从已完成 Neutral IR
