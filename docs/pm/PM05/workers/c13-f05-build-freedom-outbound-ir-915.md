@@ -105,3 +105,10 @@ C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F0
   `SecurityConfig{}` 会稳定产生 `outbound.security_unsupported` at `security.kind`，Freedom builder 无法成功。
 - Worker 已停止编码且未改产品代码。PM 已向 Supervisor 上报两个会改变合同的选择：把“零值”解释为
   语义 None 并传 `KindNone`，或修改已交付 C13-F12 接受字面零值；等待唯一裁决后只恢复本 Function。
+
+## Supervisor 裁决
+
+- 选择语义 None：C13-F05 调用 C13-F12 时显式传
+  `security.SecurityConfig{Kind: security.KindNone}`；这表示未启用/无 security 配置，不要求 Go 字面零值。
+- `transport.Config{}` 与 `advanced.FinalMaskConfig{}` 仍保持字面零值。
+- 不修改 C13-F12 已交付 validator，不扩大其他 standalone protocol 行为；blocker 已解除，恢复同一 Worker。
