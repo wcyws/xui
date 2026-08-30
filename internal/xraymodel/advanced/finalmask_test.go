@@ -1,6 +1,7 @@
 package advanced
 
 import (
+	"encoding/json"
 	"reflect"
 	"testing"
 
@@ -357,9 +358,11 @@ func TestValidateFinalMaskReportsStableOrderAndPaths(t *testing.T) {
 }
 
 func TestValidateFinalMaskIsInputPreserving(t *testing.T) {
+	tcpSettings := json.RawMessage(`{"mode":"prefix"}`)
+	udpSettings := json.RawMessage(`{"password":"secret"}`)
 	config := FinalMaskConfig{
-		TCP: []TCPMask{{Type: "header-custom"}},
-		UDP: []UDPMask{{Type: "sudoku"}},
+		TCP: []TCPMask{{Type: "header-custom", Settings: &tcpSettings}},
+		UDP: []UDPMask{{Type: "sudoku", Settings: &udpSettings}},
 		QuicParams: &QuicParamsConfig{
 			Congestion:                  "FORCE-BRUTAL",
 			Debug:                       true,
@@ -403,6 +406,18 @@ func cloneFinalMaskConfig(config FinalMaskConfig) FinalMaskConfig {
 	clone := config
 	clone.TCP = append([]TCPMask(nil), config.TCP...)
 	clone.UDP = append([]UDPMask(nil), config.UDP...)
+	for i := range clone.TCP {
+		if config.TCP[i].Settings != nil {
+			settings := append(json.RawMessage(nil), (*config.TCP[i].Settings)...)
+			clone.TCP[i].Settings = &settings
+		}
+	}
+	for i := range clone.UDP {
+		if config.UDP[i].Settings != nil {
+			settings := append(json.RawMessage(nil), (*config.UDP[i].Settings)...)
+			clone.UDP[i].Settings = &settings
+		}
+	}
 	if config.QuicParams != nil {
 		params := *config.QuicParams
 		params.UdpHop.PortList.Range = append([]PortRange(nil), config.QuicParams.UdpHop.PortList.Range...)

@@ -2,6 +2,7 @@
 package advanced
 
 import (
+	"encoding/json"
 	"sort"
 	"strconv"
 	"strings"
@@ -66,16 +67,18 @@ const (
 	minimumReceiveWindow   = uint64(16384)
 )
 
-// Mask is the typed mask identity shared by the TCP and UDP mask lists.
-// Mask settings are intentionally outside this validation function's scope.
+// Mask is the typed mask identity shared by the TCP and UDP mask lists. Its
+// settings payload matches pinned Xray's optional Mask.Settings field; this
+// function carries it without inspecting or rendering it.
 type Mask struct {
-	Type string `json:"type"`
+	Type     string           `json:"type"`
+	Settings *json.RawMessage `json:"settings"`
 }
 
-// TCPMask and UDPMask name the two typed mask-list entries while retaining the
-// common Xray mask shape.
-type TCPMask = Mask
-type UDPMask = Mask
+// TCPMask and UDPMask are nominal typed mask-list entries with the common Xray
+// mask shape.
+type TCPMask Mask
+type UDPMask Mask
 
 // Int32Range is the endpoint shape used by Xray's interval fields.
 type Int32Range struct {
