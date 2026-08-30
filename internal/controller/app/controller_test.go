@@ -192,7 +192,8 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.CredentialCreator == nil ||
 		controller.Services.CredentialUpdater == nil ||
 		controller.Services.CredentialDeleter == nil ||
-		controller.Services.NodeCreator == nil {
+		controller.Services.NodeCreator == nil ||
+		controller.Services.NodeSSHTester == nil {
 		t.Fatal("Controller.Services has a nil credential or Node seam")
 	}
 	if controller.Services.SPA != deps.SPA {
@@ -311,6 +312,26 @@ WHERE id = ?`, createdNode.ID).Scan(
 
 	if spa.calls != 0 || server.calls != 0 || scheduler.calls != 0 {
 		t.Fatalf("consumer calls after composition = spa:%d server:%d scheduler:%d, want all 0", spa.calls, server.calls, scheduler.calls)
+	}
+}
+
+func TestStartControllerClosesComposedSSHConnectionManager(t *testing.T) {
+	deps, _, _, server, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	if err != nil {
+		t.Fatalf("BuildController() error = %v", err)
+	}
+
+	if err := StartController(context.Background(), controller); !errors.Is(err, errBuildControllerServerCalled) {
+		t.Fatalf("StartController() error = %v, want HTTP server cause", err)
+	}
+	if _, err := controller.connectionManager.GetConnection(context.Background(), "closed-manager-node"); err == nil {
+		t.Fatal("StartController() left composed SSH connection manager open")
+	} else if code, ok := derrors.CodeOf(err); !ok || code != derrors.CodeUnavailable {
+		t.Fatalf("closed manager error code = %q (ok=%v), want unavailable", code, ok)
+	}
+	if server.calls != 1 {
+		t.Fatalf("HTTPServer.Start calls = %d, want 1", server.calls)
 	}
 }
 
