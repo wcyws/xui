@@ -87,36 +87,38 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`C12-F09 BuildVLESSInboundIR(inbound, clients)` lifecycle 已完成。唯一普通 Function Issue #863
-  CLOSED；唯一产品 PR #864 以 merge commit `3db5c63ac1949b0f438281f80d70b354c37389ea` 合入 `main`；
-  PM tracking #22 保持 OPEN。启动 baseline 为 `de6dfd7f0eed95b7654ed845f6a7f3a8e637b242`。
-- 当前任务：无；本 PM 不自行启动下一 Function。C12-F10、C11-F04、C13、C17-F02、C23-F09、N05-F01
-  及其他 Function 均未启动。
-- Active Worker：无。唯一正式 Worker Session `01a0508a-6167-7a73-ab91-649a9a2bb776`
-  （`gpt-5.6-luna` / reasoning `max`）已归档；任务文件为
-  [`workers/c12-f09-build-vless-inbound-ir-863.md`](workers/c12-f09-build-vless-inbound-ir-863.md)，assigned
-  worktree `/home/capi/.codex/worktrees/7471/xui` 已 clean 回收，本地/远端产品 branch 已删除。用户 `capi`
- （uid/gid `1002/0`）、HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、GitHub auth/token、
-  danger-full-access、approval never 与 sudo root capability 均已验证。
-- 冻结输入/输出：输入为 resolved inbound 与 clients；输出 PM05-owned typed `InboundIR`。保留稳定
-  inbound ID/tag/listen/port/default outbound/policy 引用及 typed transport/security；clients 确定性映射
-  stable client ID、VLESS UUID 与 email；decryption 与 flow 独立表达。不生成、替换或猜测凭据，不写最终
-  Xray JSON alias，不修改输入。
-- 冻结失败语义：组合错误、非 VLESS、缺失/非法 UUID 或 payload 错误返回 zero output + typed error；错误
-  包含稳定 inbound/client ID 和 field path，但不得包含 UUID、payload 或其他凭据。无 partial、fallback 或 retry。
-- 允许路径：产品 `internal/xraymodel/inbound/**`；共享输出类型只有确有必要时才可精确修改
+- 状态：`C12-F10 BuildHysteria2InboundIR(inbound, clients)` lifecycle 已启动。唯一普通 Function Issue #866
+  OPEN；PM tracking #22 OPEN；唯一产品 branch `pm05/c12-f10-build-hysteria2-inbound-ir`，启动 baseline
+  `origin/main@2f2fc1ce63ab76bec78e3ac2285773994adbe106`；普通产品 PR 待 Worker 创建。
+- 当前任务：仅 C12-F10。C11-F04、C17-F02、C13、C23-F09、N05-F01 及其他 Function 均未启动。
+- Active Worker：唯一正式 Worker Session `01a0509c-702b-7da3-81d8-fbc152d6aeb4`（`gpt-5.6-luna` /
+  reasoning `max`），assigned worktree `/home/capi/.codex/worktrees/4b14/xui`；任务文件为
+  [`workers/c12-f10-build-hysteria2-inbound-ir-866.md`](workers/c12-f10-build-hysteria2-inbound-ir-866.md)。
+  `capi` uid/gid `1002/0`、HOME/CODEX_HOME、自有 GitHub token、danger-full-access、approval never 与 sudo
+  root capability 已验证；preflight HEAD `3a2170e364237dd94b1f185df630f89e7442a33b`，worktree clean/detached，
+  待 Worker fast-forward/附着唯一 branch 后授权实现。materialization pending 产生的两个重复 Session 已停止、
+  归档并 clean 回收，未修改或实现，不计 Active。
+- 冻结输入/输出：输入 resolved Hysteria2 inbound + clients，复用 C12-F09 的 PM05-owned
+  `ResolvedInbound`/typed `InboundIR` seam；保留稳定 inbound 字段、typed transport/security，按输入顺序确定性
+  映射 stable client ID 与合法 HY2 auth identity。protocol payload 严格为 `{"version":2}`，client identity
+  严格为 `{"hy2_auth":"<non-empty trimmed auth>"}`；typed seam 最小增加 `Hysteria2Version` 与
+  `Hysteria2Auth`，不引入最终 `settings/users/auth` alias。仅接受 Hysteria transport + TLS security；不生成、
+  替换或猜测 credential，不修改输入。
+- 冻结失败语义：组合错误、非 HY2、malformed payload、缺失/非法 auth identity 返回 zero output + typed
+  error；context 只含稳定 inbound/client ID 与 field path/code，不泄漏 credential/raw payload。无 partial、
+  fallback 或 retry。
+- 允许路径：产品 `internal/xraymodel/inbound/**`；共享类型仅确需时最小修改
   `internal/xraymodel/ir/types.go` 及直接测试；Worker 文档仅 `docs/pm/PM05/workers/**`。PM 维护本 README、
   #22、archive/index 与 PR lifecycle。
-- 最小验证：双 client RAW+REALITY、另一合法组合、WS+REALITY 在 C12-F08 停止、非 VLESS、UUID 错误、
-  deterministic、input unchanged、error no-leak，以及 caller-shaped 外部使用无 import cycle。
-- Ready/验收：唯一产品 PR #864，Worker Ready head
-  `66762a5dee11b1bd551b7f98cb405fb30f47812f`。PM fixed-head 已核对 allowlist、调用链、zero-output typed
-  error/no-leak、typed transport/security 与 identity/reference 数据流，并现场通过 focused test、race、vet、
-  build、gofmt、diff check；final PR head `0276b82dd79e6611538f9ecae08f2ca62a88a56d` 与 merged-main
-  `3db5c63ac1949b0f438281f80d70b354c37389ea` 复验通过。
-- 已交付依赖：C11-F01/F02/F03/F05 与 C12-F08 仍是有效 provider；C12-F08 旧 lifecycle 已迁至
-  [`2026-08-30_PM05_PRE_C12_F09.md`](../../archive/2026-08-30_PM05_PRE_C12_F09.md)。
-- 已交付能力：`BuildVLESSInboundIR` 使用 inbound-package `ResolvedInbound` 聚合 neutral resolved inbound 与
-  typed transport/security，先调用 C12-F08，映射 typed `InboundIR`/`ClientIR`。失败返回 zero output 与
-  `xray.inbound.vless_invalid` typed error；context 只含稳定 ID/path，不泄漏 UUID/payload/凭据。
-- 下一步：仅向 Supervisor 返回短证据包；不自行启动下一 Function。
+- 最小验证：合法多 client HY2、validator failure、non-HY2、credential/payload 错误、deterministic、input
+  unchanged、zero-output/no-leak 与 caller-shaped no-import-cycle；必要 focused test/race/vet/build。
+- Ready/验收：唯一产品 PR #867；Worker repaired Ready head
+  `2ce620b7972d246c9e66a2c01406d15c7bbdd93f`。PM fixed-head 已核对 allowlist、C12-F08-first 调用链、typed
+  version/auth 数据流、strict credential preservation、zero-output/no-leak 与 caller-shaped seam，并现场通过
+  focused test、race、vet、build、gofmt、diff check；允许合并原 PR。
+- 已交付 provider：C11-F01/F02/F03/F05、C12-F08 与 C12-F09。C12-F09 启动前 lifecycle 见
+  [`2026-08-30_PM05_PRE_C12_F09.md`](../../archive/2026-08-30_PM05_PRE_C12_F09.md)；C12-F10 启动前完整
+  快照见 [`2026-08-30_PM05_PRE_C12_F10.md`](../../archive/2026-08-30_PM05_PRE_C12_F10.md)。
+- 下一步：创建并验收唯一正式 Worker；同一 Worker 完成实现、返修与 Ready handoff 后，PM 做 fixed-head
+  验收、合并唯一产品 PR、关闭 #866、更新 #22/current、归档 Worker 并 clean 回收资源。完成只解除
+  C11-F04 的 HY2 inbound builder blocker，不启动下一 Function。
