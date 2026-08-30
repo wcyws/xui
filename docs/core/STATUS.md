@@ -7,13 +7,13 @@
 
 ## 当前工作锁
 
-- 正式 Supervisor Session `01a050c2-ee58-7eb0-9088-7087ce62f2f4` 位于 `capi` host，系统分配 worktree
-  `/home/capi/.codex/worktrees/1db7/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
+- 正式 Supervisor Session `01a050e6-b5ff-7e30-aae8-bca9d1818535` 位于 `capi` host，系统分配 worktree
+  `/home/capi/.codex/worktrees/adbb/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
-  因上下文增长及一次误归档中断，本 Session 已冻结新 PM 派发并进入正式换届。
-- 最近 PM durable baseline 是 `93fc1c3d355344bef799a4ac5ff8ea00daeb3481`；fresh 当前 main 仍须在每次
+  源 Supervisor `01a050c2-ee58-7eb0-9088-7087ce62f2f4` 已在 fresh 接管确认后归档。
+- 最近 PM durable baseline 是 `8a9fedc53df3feba1ddd5adbe72789fff2b00f42`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
-  worktree 已回收。源 Supervisor `01a0502a-03c6-7e62-9d1c-d75b7f0e8077` 已确认接管并归档。
+  worktree 已回收。
 - 共享 `/work/xui` 已知落后且 dirty，只允许只读核验；任何新 Role 必须在创建流程分配的独立 worktree 工作。
 
 ## 近期已交付主链
@@ -30,6 +30,7 @@
 | PM05 C12-F10 Hysteria2 inbound IR | #866 CLOSED；#867/#868 MERGED | `f90e8b5406c3438eae512fbe13b5dca5d020b552` / `cf8ee6e8003213303cb88bf6c91833c5ebf419b5` |
 | PM06 C14-F05 XHTTP renderer | #869 CLOSED；#870/#871 MERGED | `f156234706f386ba2df1624474b0e51e9442b1d4` / `43aa049ab04aa2e17c514e773a4ac9454cb62471` |
 | PM06 C14-F08 Hysteria renderer | #873 CLOSED；#874/#875 MERGED | `d615998b10bc92d9aee8cbf6d4beabf775443f9d` / `93fc1c3d355344bef799a4ac5ff8ea00daeb3481` |
+| PM06 C14-F04 RAW renderer | #878 CLOSED；#879 MERGED | `22a19ebf305da68aa1c509c34624af24b3515d40` / `8a9fedc53df3feba1ddd5adbe72789fff2b00f42` |
 
 上述实现 commit 均已进入 durable main；当前 `go test ./internal/xraymodel/...` 与
 `go vet ./internal/xraymodel/...` fresh 通过。Function 细节、fixed head 和领域验证由对应 PM current、Worker
@@ -39,16 +40,15 @@
 
 1. C12-F09/F10 已完成 inbound builder，但 C11-F04 `BuildNodeIR` 仍等待 C13-F05–F11 outbound builders；
    这些 builders 又依赖 C13-F12 outbound combination validator。C11-F04 未启动。
-2. C14-F05/F08 分别只解除 C17-F02/F03 的 XHTTP/Hysteria renderer 依赖。两者仍等待其余 C14/C15/C16
+2. C14-F04/F05/F08 分别只解除 C17-F02/F03 的 RAW/XHTTP/Hysteria renderer 依赖。两条 compiler 链仍等待其余 C14/C15/C16
    renderer；C17-F01 的
    direct callees 中仅 C17-F04/F08 已完成，且完整 C11-F04 NodeIR 尚不可用，因此 C17-F02/F03/F01 均未启动。
 3. C23-F09 继续等待 C17-F01 提供 raw-patch 后与 final JSON 一致的 `CompiledNode.AppliedIdentities`；
    N05-F01 继续等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的完整真实 build/apply/read 链。不得直接启动
    C17-F01、C23-F09 或 N05-F01。
-4. 一次性 Reviewer `01a050de-4001-7de2-8932-c944a6410e3f` 已 fresh 选择 PM06 C14-F04
-   `RenderRawSettings(config)`：复用现有 C14-F01 `KindRaw`/`RawSettings{}` 与 C14-F03 validator，新增 typed
-   `RawSettingsJSON{}`，成功 JSON 精确为 `{}`；只解除 C17-F02/F03 的 RAW renderer edge。Reviewer 已归档，
-   当前 Supervisor 换届冻结期间不派 PM；继任 Supervisor fresh 接管后创建唯一 PM06，不预派后续链。
+4. PM06 C14-F04 `RenderRawSettings(config)` 已完整收口，仅解除 C17-F02/F03 的 RAW renderer edge。下一步由
+   一次性 Reviewer fresh 检查 remaining dependency graph 并选择一个最小 ready Function；不得直接启动
+   C17-F02/F03/F01、C23-F09 或 N05-F01，也不预派后续链。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
@@ -60,8 +60,8 @@
   stop/restart/status/boot-id/log/stats leaves；这些能力不代表完整 Agent runtime 或 deployment 主链。
 - N05-F01 相关已完成 prerequisites 包括 N05-F02/F03/F04/F05、N03-F10/F12/F23/F24、N04-F06/F10、
   N08-F04 与 PM04 C09-F08；compiler maps 和 C23-F09 仍是当前真实 blocker。
-- active catalog：543 Functions / 1602 points。保守完成进度：87/543 Functions（16.02%）、235/1602 points
-  （14.67%）；合同纠正、文档与 bounded slice 不重复计数。
+- active catalog：543 Functions / 1602 points。保守完成进度：88/543 Functions（16.21%）、237/1602 points
+  （14.79%）；合同纠正、文档与 bounded slice 不重复计数。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
 ## 状态维护规则
