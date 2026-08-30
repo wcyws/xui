@@ -110,8 +110,8 @@ consumer；本轮不自行改 catalog，也不接入 inbound。
 - Worker：唯一正式 Worker Session `01a052c6-8d5d-7940-9fe2-0191a0189637`，固定 `gpt-5.6-luna` /
   reasoning `max`，由 capi saved project 创建并分配独立 worktree `/home/capi/.codex/worktrees/2878/xui`；
   filesystem unrestricted、approval never、用户 `capi` 自有 HOME/CODEX_HOME/GitHub 认证已核验。初始
-  detached materialization 正在同一 Worker 内附着既有唯一 branch `pm06/c16-f09-render-mux`；baseline
-  `fff647cb213ab31870c51ce4ba21ce9b2647cf63`，启动文档 HEAD `697f9dc`。
+  detached materialization 已在同一 Worker 内纠正并附着既有唯一 branch `pm06/c16-f09-render-mux`；
+  baseline `fff647cb213ab31870c51ce4ba21ce9b2647cf63`，启动验收通过。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F09.md`。不得修改 transport/security/compiler/IR、catalog 或其他 PM 产品路径。
 - 排除 C16-F10、C13-F06、C15-F03、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链。C13-F06 与
