@@ -42,13 +42,21 @@
   最小 `NodeID` plan，通过一次 streamed command 幂等创建 PM01 current 的七项 XUI layout，并将 typed
   stdout/stderr 原样交给 caller sink；不创建 systemd unit 目录，也不上传、安装、启动服务或初始化状态。
   实现证据见 [`workers/C07-F04-INSTALL-NODE-LAYOUT.md`](workers/C07-F04-INSTALL-NODE-LAYOUT.md) 与
-  [#990](https://github.com/wcyws/xui/pull/990)。C07-F05/F06/F07 等其他 catalog consumer 仍未接入。
+  [#990](https://github.com/wcyws/xui/pull/990)。C07-F05/F07 等其他 catalog consumer 仍未接入。
+- `C07-F06 InitializeNodeState(plan)` 已交付：它只消费本 Function 私有的 exact `NodeID` 与已上传 agent
+  binary path，通过一次 `RunStream` 安全构造并执行 `/usr/local/bin/xnode init --json`，原样转发 typed
+  stdout/stderr，复用 PM01 `install.InitResult` 并验证 provider 返回的 NodeID 与请求严格相同。真实链为
+  persisted Node/Auth/HostKey → C05-F02 pool → C05-F05 RunStream → C07-F06 → N00-F01；实现证据见
+  [`workers/C07-F06-INITIALIZE-NODE-STATE.md`](workers/C07-F06-INITIALIZE-NODE-STATE.md) 与
+  [#993](https://github.com/wcyws/xui/pull/993)。现有 `xnode init` 同时执行 detect/layout/state/agent/unit 是
+  PM01 provider 的既有副作用；C07-F06 不代表 C07-F05 或完整 Bootstrap 已完成。agent unit 与 PRODUCT
+  config-only 边界的漂移仍是 PM01 owning chain 的独立完整 Bootstrap blocker。
 - `C07-F02 ProbeBootstrapEnvironment(ctx, nodeID)` 已交付，成为 `Run` 的第一个真实上层 production
   caller；它按固定顺序执行五个只读命令，复用 PM01 稳定 `EnvironmentReport`，只接受 Debian 12/13 与
   known arch，并保持安全错误与取消语义。实现证据见
   [`workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md`](workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md) 与
   [#984](https://github.com/wcyws/xui/pull/984)。`C07-F09` 尚未实现，因此一键 Bootstrap 编排仍未闭环。
-- `C07-F09` 现在已有 C07-F02/C07-F04 两个真实 provider，但其余冻结依赖仍须 fresh 核对；本次不宣称
+- `C07-F09` 现在已有 C07-F02/C07-F04/C07-F06 三个真实 provider，但其余冻结依赖仍须 fresh 核对；本次不宣称
   C07-F09 或后续 C02-F15/C26-F06 已实现。下一 Function 仍须 fresh 比较真实 consumer/provider 与当前依赖；keepalive、retry/backoff、health probe、
   dead-connection eviction、concurrent-miss coalescing 与 output limits 仍未冻结。
 
