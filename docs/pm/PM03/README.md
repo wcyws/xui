@@ -30,9 +30,12 @@
   manager shutdown 停止 publish 并幂等关闭全池。实现证据见
   [`workers/C05-F02-CONNECTION-POOL.md`](workers/C05-F02-CONNECTION-POOL.md) 与
   [#978](https://github.com/wcyws/xui/pull/978)。
-- 当前仍无下游 production caller，因此只形成 trust → authenticated Dial → pool publish seam，不宣称 SSH
-  用户链闭环。下一 ready leaf 是首个直接消费者 `C05-F04 Run(ctx, nodeID, command, stdin)`；keepalive、
-  retry/backoff、health probe 与 concurrent-miss coalescing 仍未冻结，也不由 C05-F02 偶然行为定义。
+- `C05-F04 Run(ctx, nodeID, command, stdin)` 已交付，成为 C05-F02 authenticated pool 的第一个
+  production-capable consumer；实现证据见 [`workers/C05-F04-RUN.md`](workers/C05-F04-RUN.md) 与
+  [#981](https://github.com/wcyws/xui/pull/981)。当前仍无真实上层 production caller，不宣称 SSH 用户链闭环。
+- 下一 leaf 建议 fresh 冻结 `C07-F02 ProbeBootstrapEnvironment(nodeID)`，让已交付的 Run 获得第一个真实
+  上层 consumer；keepalive、retry/backoff、health probe、dead-connection eviction 与
+  concurrent-miss coalescing 仍未冻结。
 
 ## 完成责任
 
