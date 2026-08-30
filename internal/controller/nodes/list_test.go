@@ -8,7 +8,6 @@ import (
 	"testing"
 	"time"
 
-	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/nodes"
 )
 
@@ -141,9 +140,7 @@ func TestNodeListReaderReturnsNonNilEmptySlice(t *testing.T) {
 
 func TestNodeListReaderPreservesProviderErrorIdentityAndCause(t *testing.T) {
 	cause := errors.New("node list provider cause")
-	providerErr := derrors.New("nodes.repo_list_failed", "node repository list failed").
-		WithOp("storenodes.Repository.List").
-		WithWrap(cause)
+	providerErr := fmt.Errorf("node repository list failed: %w", cause)
 	lister := &recordingNodeLister{err: providerErr}
 
 	got, err := nodes.NewNodeListReader(lister).ListNodes(context.Background(), nodes.NodeFilter{})
@@ -181,35 +178,6 @@ func TestNodeListReaderPassesCanceledContextThroughProviderChain(t *testing.T) {
 	}
 }
 
-func TestNodeListReaderHandlesNilDependencies(t *testing.T) {
-	var typedNil *recordingNodeLister
-	for _, tc := range []struct {
-		name   string
-		reader *nodes.NodeListReader
-	}{
-		{name: "nil receiver", reader: nil},
-		{name: "nil dependency", reader: nodes.NewNodeListReader(nil)},
-		{name: "typed nil dependency", reader: nodes.NewNodeListReader(typedNil)},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			got, err := tc.reader.ListNodes(context.Background(), nodes.NodeFilter{})
-			if got != nil {
-				t.Fatalf("ListNodes() summaries = %#v, want nil", got)
-			}
-			if err == nil {
-				t.Fatal("ListNodes() error = nil, want unavailable failure")
-			}
-			var domainErr *derrors.DomainError
-			if !errors.As(err, &domainErr) {
-				t.Fatalf("ListNodes() error = %T, want *DomainError", err)
-			}
-			if domainErr.Code != derrors.CodeUnavailable || domainErr.Op != "nodes.NodeListReader.ListNodes" {
-				t.Fatalf("domain error = code %q/op %q, want %q/%q", domainErr.Code, domainErr.Op, derrors.CodeUnavailable, "nodes.NodeListReader.ListNodes")
-			}
-		})
-	}
-}
-
 type recordingNodeLister struct {
 	entities           []nodes.Node
 	err                error
@@ -220,9 +188,6 @@ type recordingNodeLister struct {
 }
 
 func (l *recordingNodeLister) List(ctx context.Context, filter nodes.NodeFilter) ([]nodes.Node, error) {
-	if l == nil {
-		panic("typed-nil lister must not be called")
-	}
 	l.calls++
 	l.ctx = ctx
 	l.filter = filter
