@@ -132,3 +132,12 @@ C13-F06–F11、C11-F04、C16-F06、C15-F03、C17-F01/F02/F03、C23-F09、N05-F0
   `targetStrategy`、singular `noise`、`ipsBlocked`，不引入 Reference 中与本 Function 无关的 renderer 校验。
 - 数据流：C11-F04 → `BuildFreedomOutboundIR` → C13-F12 `ValidateOutboundCombination`；本 Function 不启动
   caller、compiler 或其他 outbound Function。当前技术债/blocker：无。
+
+## Ready handoff（2026-08-30）
+
+- 实现 commit：`1141a56780a0b6341a57c298aac2a76b1455fe7f`；已 push 到唯一 branch
+  `pm05/c13-f05-build-freedom-outbound-ir`，本地 HEAD 与远端同步，worktree clean。
+- 产品 PR #916：<https://github.com/wcyws/xui/pull/916>，OPEN、非 draft、未 merge；Ready 评论：
+  <https://github.com/wcyws/xui/pull/916#issuecomment-5468009865>。#915 与 tracking #22 保持 OPEN；未合并 PR、未关闭 Issue、未启动后续 Function。
+- 变更范围仅 `internal/xraymodel/outbound/freedom.go`、`internal/xraymodel/outbound/freedom_test.go` 与本 Worker task；无 shared schema/signature、PM06、fallback/备用流程/降级/历史兼容代码变更。
+- Ready 验证证据：outbound/full `go test`、`go vet`、`gofmt`、`git diff --check` 均通过；无已知 blocker/technical debt。
