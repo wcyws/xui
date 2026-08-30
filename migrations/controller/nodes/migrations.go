@@ -16,6 +16,12 @@ const (
 	// NodesMigrationName is the stable migration name paired with the version in
 	// schema_migrations.
 	NodesMigrationName = "create_nodes"
+	// NodeSSHHostKeysMigrationVersion is the stable Controller migration ID
+	// for the per-Node SSH host-key trust table.
+	NodeSSHHostKeysMigrationVersion = 2005
+	// NodeSSHHostKeysMigrationName is the stable migration name paired with
+	// the host-key table version in schema_migrations.
+	NodeSSHHostKeysMigrationName = "create_node_ssh_host_keys"
 )
 
 // CreateNodesSQL is intentionally a plain CREATE TABLE statement. PM00's
@@ -37,6 +43,22 @@ CREATE TABLE nodes (
 );
 CREATE INDEX idx_nodes_credential_id ON nodes(credential_id)`
 
+// CreateNodeSSHHostKeysSQL stores exactly one current, complete public key per
+// Node. PM00's migration runner owns metadata and atomic execution.
+const CreateNodeSSHHostKeysSQL = `
+CREATE TABLE node_ssh_host_keys (
+    node_id       TEXT PRIMARY KEY,
+    algorithm     TEXT NOT NULL,
+    public_key    BLOB NOT NULL,
+    fingerprint   TEXT NOT NULL,
+    first_seen_at TEXT NOT NULL,
+    updated_at    TEXT NOT NULL,
+    FOREIGN KEY (node_id)
+        REFERENCES nodes(id)
+        ON UPDATE RESTRICT
+        ON DELETE CASCADE
+)`
+
 // Definitions returns a fresh list of the Nodes domain migrations. The caller
 // passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
@@ -46,6 +68,14 @@ func Definitions() []storecore.Migration {
 			Name:    NodesMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateNodesSQL)
+				return err
+			},
+		},
+		{
+			Version: NodeSSHHostKeysMigrationVersion,
+			Name:    NodeSSHHostKeysMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(CreateNodeSSHHostKeysSQL)
 				return err
 			},
 		},
