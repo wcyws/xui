@@ -1,6 +1,6 @@
 # C07-F04 — InstallNodeLayout
 
-状态：已实现，等待 PM03 exact-head review。
+状态：PM03 exact-head review 通过，等待 PR merge/lifecycle 收口。
 
 ## 目标与 Function
 
@@ -94,4 +94,6 @@ Worker 从 `docs/README.md` 启动，按其 Worker route 只读本文件、目�
   - touched Go `gofmt -l` 为空；`git diff --check` 待提交前复核。
 - 调用链：persisted Node/Auth/HostKey → C05-F02 authenticated pool → C05-F05 `RunStream` → C07-F04 layout
   command → caller typed sink。
-- remaining blocker：无技术或产品 blocker；等待 PM03 对 exact implementation head review。C07-F09 及其消费者仍不在本任务声明范围内。
+- PM03 acceptance：exact head `c9e81ccd14696ab6fd2f1a0eb7cd9a717291d14b`，0 findings；PM 独立 fresh 三包
+  测试、全部 `TestLayoutInstaller*` race、gofmt 与 diff-check 均通过。
+- remaining blocker：无技术或产品 blocker；只剩 PR merge/lifecycle 收口。C07-F09 及其消费者仍不在本任务声明范围内。
