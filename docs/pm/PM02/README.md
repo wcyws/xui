@@ -29,6 +29,11 @@
   [`workers/c05-f02-host-key-provider.md`](workers/c05-f02-host-key-provider.md)。它只交付按 Node 持久化的
   SSH host-key trust provider，不是新增 active Function，不实现或关闭 C05-F02 connection pool；Active
   Worker 的 Session/PR 以 fresh 事实与 tracking [#38](https://github.com/wcyws/xui/issues/38) 为准。
+- PM02 已独立验收 Worker fixed head `e416d6d071a0903dfd593b486f7b0b42386db615`：allowlist、完整 key
+  material、single-transaction insert/no-op/replace、reopen、失败回滚、cause、算法错配拒绝和 first/change
+  安全事件均通过 focused tests。当前状态为 integration-ready，Worker Session
+  `01a053d0-4230-7a13-8088-693c8452fa1b` 与独立 worktree 保留，等待下述唯一 PM00 集成修复后由同一
+  PM02 做 final merged-head 验收；PR 仍为 draft/open。
 - 已交付：Node Repository create/get/update/delete/list、CreateNode service/handler；Credential Repository
   create/get/update/delete/list、SecretCodec、create/update/delete/get/list/resolve/mask services 与对应 REST
   adapters。精确实现状态仍须与 main、代码和 live Issue/PR 交叉核对，本文件不复制 PR/Session/hash 流水。
