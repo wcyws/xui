@@ -1,6 +1,6 @@
 # C29-F02 — NodesPage persisted-node-list consumer
 
-- 状态：Ready for PM review。
+- 状态：PM accepted / merge-ready。
 - 正式 task/session：`01a05501-f455-7113-875b-32dc9d6dbb2e`（host `remote-ssh-codex-managed:wcyws`，独立可见、可恢复；`gpt-5.6-luna` / `max`）。
 - Active gate（fresh）：`USER=wcyws`、`uid=1001`、`HOME=/home/wcyws`、`CODEX_HOME=/home/wcyws/.codex`；cwd 为本 worktree；branch `pm16/c29-f02-nodes-page`；HEAD `e7d8d35553742772c75a5051d5e71b029178ff50`，包含源基线 `17b5a231cd7e2c82fd8c7e37454e9ac39bcbb0f4`；filesystem unrestricted、approval disabled；sudo/root 能力与 GitHub wcyws auth 已核验。
 - PM / tracking / Worker Issue：PM16 / [#5](https://github.com/wcyws/xui/issues/5) / [#1008](https://github.com/wcyws/xui/issues/1008)
@@ -50,6 +50,13 @@
 - Built SPA browser proof：Chrome for Testing 149 对临时同源 API harness 真实渲染两行、`No nodes registered.`、loading/error 分类；真实 Controller/SQLite + embedded built SPA 在 `127.0.0.1:18081/nodes` 渲染数据库中的 `c29-alpha` 与 `c29-zulu` 两行及七列，保持后端 provider ID 顺序。生产 bundle 静态核验无 `mockApiClient`/`mockNodes` 引用。
 - Synthetic socket-reset network harness 中 Chromium 对幂等 GET 发生了传输层重试；这是浏览器网络栈行为，应用仅执行一次 `fetch`，由 contract test 的 invocation count 复核。
 - 遗留项/blocker：无。为 browser smoke 补装了当前用户环境缺失的 Chromium 运行库，不改变仓库代码或产品行为。
+
+## PM acceptance / merge-ready
+
+- PM 独立验收：exact head `ab9081bd`（`ab9081bd148457447a0e36b0a9d0ea570b9797e2`）已通过 review，无代码 finding。
+- Fresh 验收：`npm ci`、`npm run typecheck`、`npm run build`、`node tests/restApiClient.contract.test.mjs` 均通过。
+- 真实验收：Controller/SQLite + embedded built SPA browser smoke 通过，真实数据库两行节点按七列顺序展示；无 blocker、无 tech debt。
+- 生命周期：由 [PR #1009](https://github.com/wcyws/xui/pull/1009) merge 完成；此处不伪造 merge SHA。
 
 文档整理：Ready handoff 前把本文件和 PM16 README 更新为准确 current/证据；无追溯价值的旧文字直接修正，不创建额外计划文档。
 
