@@ -95,9 +95,9 @@ renderer，无需额外 Reference。C14-F08 完整收口已迁入
 
 ## 当前状态
 
-- 状态：C14-F04 Worker Ready，PM fixed-head 验收通过；唯一 Function Issue
-  [#878](https://github.com/wcyws/xui/issues/878) OPEN，唯一普通产品 PR
-  [#879](https://github.com/wcyws/xui/pull/879) OPEN。
+- 状态：C14-F04 lifecycle 已完成；唯一 Function Issue
+  [#878](https://github.com/wcyws/xui/issues/878) CLOSED，唯一普通产品 PR
+  [#879](https://github.com/wcyws/xui/pull/879) MERGED。
 - PM Session：`01a050e9-71bd-7f81-b04a-c8ffe6c5d1d2`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/5dd0/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo/root capability 已 fresh 验证。
@@ -105,9 +105,8 @@ renderer，无需额外 Reference。C14-F08 完整收口已迁入
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无 C14-F04/函数名普通 Issue、
   产品 PR、本地或远端 branch；正式 Session 列表确认无 Active Worker。
 - Active Worker：唯一正式 Worker Session `01a050ed-6d78-7311-952d-ff8717618856`
-  (`gpt-5.6-luna` / `max`)；assigned worktree `/home/capi/.codex/worktrees/bd4f/xui`，用户 `capi` 自有
-  HOME/CODEX_HOME/认证/token、完全访问、approval never 与 sudo/root capability。Worker Ready 后已 detach
-  到 exact Ready head 并确认 clean；未创建第二 Worker、branch、Issue 或 PR。
+  (`gpt-5.6-luna` / `max`) 已归档；assigned worktree `/home/capi/.codex/worktrees/bd4f/xui` 在确认 clean 后
+  已回收，已合并本地产品 branch 与远端产品 branch 均已删除。未创建第二 Worker、branch、Issue 或 PR。
 - 合同与依赖：C14-F01 typed RAW arm、C14-F03 validator 及 C14-F05/F08 renderer 风格已在 main；C14-F04
   必须 validator-first，成功输出 typed zero-value `RawSettingsJSON{}` 且 JSON 精确 `{}`；失败为 zero typed
   output + typed `DomainError`，context 含 path/validation_code。
@@ -123,4 +122,8 @@ renderer，无需额外 Reference。C14-F08 完整收口已迁入
   且 marshal 精确 `{}`；invalid kind/arm/config 返回 zero typed `DomainError`，context 含 path/validation_code；
   deterministic/input unchanged。focused test、transport race、xraymodel vet/test、gofmt 与 diff-check 全部 PASS。
 - 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无新增技术债或 blocker。
-- 下一步：合并唯一产品 PR，关闭 Function Issue，回收 Worker/branch/worktree/Session，并完成领域文档收口。
+- 产品交付：final accepted PR head `173945c560d2d156ff901ea6b72553c4cf6a7839`；product merge
+  `22a19ebf305da68aa1c509c34624af24b3515d40`。merged-main 再次执行 focused test、transport race、xraymodel
+  vet/test、gofmt 与 diff-check，全部 PASS。
+- 下游：仅解除 C17-F02/F03 的 RAW renderer edge，不使 C17-F02/F03 或 C17-F01 ready，不解除
+  C23-F09/N05-F01；本 PM 不启动下一 Function，向 Supervisor 返回短证据包。
