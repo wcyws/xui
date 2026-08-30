@@ -285,6 +285,14 @@
   C16-F09 Active Worker、branch/PR、合同、catalog 冲突和下一步必须回到 `docs/pm/PM06/README.md`、
   本轮 Worker task 与 fresh GitHub/Session 事实。
 
+## 2026-08-30 PM06 C16-F07 启动前 current 整理
+
+- [`2026-08-30_PM06_PRE_C16_F07.md`](2026-08-30_PM06_PRE_C16_F07.md)：PM06 从已闭环 C16-F09 进入
+  C16-F07 前的 typed Mux/XUDP provider、lifecycle、catalog 修正与 baseline 证据；关键词 `PM06`、
+  `C16-F07`、`C16-F09`、`#948/#949/#951/#952`、`RenderMux`、`ValidateXMUX`。仅用于追溯旧 Worker、SHA、
+  验证和回收；C16-F07 Active Worker、branch/PR、合同和下一步必须回到 `docs/pm/PM06/README.md`、
+  本轮 Worker task与 fresh GitHub/Session 事实。
+
 ## 2026-08-30 Supervisor C14-F07 收口后换届
 
 - [`2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md`](2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md)：记录
