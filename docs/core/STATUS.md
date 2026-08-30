@@ -70,8 +70,9 @@
 5. C16-F06 `RenderFinalMask` 已完整收口：#928 CLOSED、#929/#930 MERGED，product merge
    `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`，durable main
    `269c07456656447cca3583f06a504ffb4b0eb202`；它解除 C17-F02/F03 的 FinalMask renderer 依赖。唯一
-   Worker/PM 已归档，相关任务分支和 clean worktree 已回收。下一步由一次性 Reviewer 从 C13-F07–F10 与
-   其他 fresh ready leaf 中选择唯一项，不启动或预派 caller/整条链。
+   Worker/PM 已归档，相关任务分支和 clean worktree 已回收。fresh Reviewer 已选择 PM05 C13-F07
+   `BuildHysteria2OutboundIR` 为唯一下一项：它只依赖已合入的 C13-F12，并复用现有 HY2/transport/TLS/
+   FinalMask typed seam；不启动或预派 caller/整条链。
 6. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
