@@ -23,7 +23,8 @@
 - 冲突边界：若实现要求改变 frozen signature、typed output、side/error 语义或扩张字段，停止并向 PM 返回
   精确位置、影响与待裁决项，不自行发明。
 - GitHub：PM tracking #298；Function Issue #869；唯一 branch
-  `pm06/c14-f05-render-xhttp-settings`；唯一产品 PR 尚未创建，完成后由同一 branch 创建并关联 #869/#298。
+  `pm06/c14-f05-render-xhttp-settings`；唯一产品 PR [#870](https://github.com/wcyws/xui/pull/870) OPEN，
+  由同一 branch 创建并关联 #869/#298。
 - baseline：`origin/main@cf8ee6e8003213303cb88bf6c91833c5ebf419b5`。
 - Reference：无需额外读取；本任务精确合同与现有 C14-F01/F03 代码已足够。
 - 文档整理：Worker 仅在本文件记录 Session、环境、branch/head、实现、验证、PR 和 Ready handoff；PM current、
@@ -33,7 +34,7 @@
 
 ## 当前状态
 
-- 状态：preflight 已完成；等待 PM 明确授权后实现。本轮未实现、未改写测试、未创建 PR，未运行测试。
+- 状态：PM 启动验收通过并已授权；实现与 Ready handoff 已完成。PR 保持 OPEN，未合并、未关闭 Issue，未启动下一 Function。
 - 正式 Worker Session：`01a050b5-1da9-7ce0-9f62-810286cc17e8`；当前任务列表状态 `active`。
 - assigned worktree/cwd：`/home/capi/.codex/worktrees/4722/xui`；当前 Linux 用户：`capi`；`HOME=/home/capi`；
   `CODEX_HOME=/home/capi/.codex`。
@@ -44,7 +45,36 @@
 - fresh fetch 后 baseline：`origin/main@cf8ee6e8003213303cb88bf6c91833c5ebf419b5`。
 - 初始为 detached HEAD，HEAD=`106d26f4957f3f6bd9d1112f5523d52e0be343ea`；本地与远端唯一目标分支
   `pm06/c14-f05-render-xhttp-settings` 均指向该 prep head，已附着到现有本地分支，未创建第二分支。
-- 当前 branch/head：`pm06/c14-f05-render-xhttp-settings@106d26f4957f3f6bd9d1112f5523d52e0be343ea`；
-  final worktree status：clean。
+- implementation branch/head：`pm06/c14-f05-render-xhttp-settings@203d2e861e6788d07e77223fe686bff46701c1a5`；
+  note evidence commit 后的 final worktree status：clean。
 - 相关性 intake：按 `docs/README.md` 唯一启动链读取当前要求/对话与历史索引、Worker route/common delivery 规则、
   PM06 current、C14-F05/C14-F03 合同及 `internal/xraymodel/transport/**` 目标代码；无需额外 Reference，未读取或管理 Zcode。
+
+## 实现与 Ready handoff 证据
+
+- PM acceptance head：先将同一唯一 branch fast-forward 到
+  `3ad6fda569b2d3d16fa8da8002153e75f5b0c76d`，保持 clean 后实施。
+- Implementation commit：`203d2e861e6788d07e77223fe686bff46701c1a5`。
+- 实现：新增严格 `Side`（仅 `inbound`/`outbound`）、typed `XHTTPSettingsJSON`（仅 JSON `mode`）、
+  `RenderXHTTPSettings`；先调用 `ValidateTransport(KindXHTTP, config)`，空 mode 规范化为 `auto`，四个明确
+  合法 mode 保持不变，两侧当前输出相同。validator/side failure 返回 zero output 与 namespaced typed
+  `DomainError`，Context 稳定包含 `side`、`path`、`validation_code`；不修改输入，无 partial/fallback/retry。
+- 修改路径仅为：
+  - `internal/xraymodel/transport/xhttp.go`
+  - `internal/xraymodel/transport/xhttp_test.go`
+  - `internal/xraymodel/transport/transport_external_test.go`
+  - 本 Worker note
+  未修改 PM README、archive/index、其他 PM 路径或 Zcode。
+- 测试覆盖：inbound/outbound external caller-shaped、空 mode→auto、`auto`/`packet-up`/`stream-up`/`stream-one`、
+  missing settings arm、invalid mode、invalid side、validator-before-side 顺序、zero output、JSON 仅含 `mode`、
+  deterministic 与 input unchanged。
+- 验证结果：`go test -count=1 ./internal/xraymodel/transport`、
+  `go test -race -count=1 ./internal/xraymodel/transport`、`go vet ./internal/xraymodel/transport`、
+  `go test ./internal/xraymodel/...` 均通过；`gofmt -l` 无输出；`git diff --check` 通过。
+- 删除事实：未删除任何业务代码、fallback、兼容、备用或降级逻辑。
+- 限制/债务：当前 typed surface 无 side-specific 字段，inbound/outbound 有意输出相同；C17-F02/F03 caller、
+  其他 renderer、Bundle/deployment/policy 不在本 Function 内；无新增技术债。
+- 产品 PR：[#870](https://github.com/wcyws/xui/pull/870)，标题
+  `[PM06][C14-F05] Render typed XHTTP settings`，关联 `Closes #869` 与 `Refs #298`；当前 branch head
+  在 implementation commit 时为 `203d2e861e6788d07e77223fe686bff46701c1a5`，Ready handoff 待本 note
+  evidence commit 推送后以 PR fresh head 为准。Worker 不合并 PR、不关闭 Issue、不启动下一 Function。
