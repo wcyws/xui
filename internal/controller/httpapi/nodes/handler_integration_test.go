@@ -14,6 +14,7 @@ import (
 	"net/http/httptest"
 	"path/filepath"
 	"reflect"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -77,6 +78,101 @@ func TestHandleCreateNodeRealC03F01ServiceChain(t *testing.T) {
 	}
 	if envelope.Data.CreatedAt.IsZero() || !envelope.Data.CreatedAt.Equal(envelope.Data.UpdatedAt) || envelope.Data.CreatedAt.Location() != time.UTC {
 		t.Fatalf("response timestamps = %#v/%#v, want one UTC timestamp", envelope.Data.CreatedAt, envelope.Data.UpdatedAt)
+	}
+}
+
+func TestHandleListNodesRealBuildControllerSQLiteReflectsDynamicRows(t *testing.T) {
+	ctx := context.Background()
+	db := openNodeHandlerDB(t, ctx)
+	codecResult := controllercredentials.NewSecretCodec(bytes.Repeat([]byte{0x64}, 32))
+	if codecResult.IsErr() {
+		t.Fatalf("NewSecretCodec() error = %v", codecResult.Err())
+	}
+	controller, err := app.BuildController(app.Dependencies{
+		DB:          db,
+		SecretCodec: codecResult.Value(),
+		SPA:         http.NotFoundHandler(),
+		HTTPServer:  &httpNodeSSHIntegrationHTTPServer{},
+	})
+	if err != nil {
+		t.Fatalf("BuildController() error = %v", err)
+	}
+
+	createdCredential, err := controller.Services.CredentialCreator.CreateCredential(ctx, controllercredentials.CreateCredentialInput{
+		Name:     "http-node-list-credential",
+		Type:     controllercredentials.CredentialKindPassword,
+		Username: "root",
+		Secret:   []byte("http-node-list-secret"),
+	})
+	if err != nil {
+		t.Fatalf("CredentialCreator.CreateCredential() error = %v", err)
+	}
+	var credentialID string
+	if err := db.QueryRowContext(ctx, "SELECT id FROM ssh_credentials WHERE name = ?", createdCredential.Name).Scan(&credentialID); err != nil {
+		t.Fatalf("query credential ID: %v", err)
+	}
+
+	createNode := func(alias string) controllernodes.Node {
+		t.Helper()
+		created, createErr := controller.Services.NodeCreator.CreateNode(ctx, controllernodes.CreateNodeInput{
+			Alias:      alias,
+			Host:       alias + ".example",
+			Port:       22,
+			Credential: credentialID,
+		})
+		if createErr != nil {
+			t.Fatalf("NodeCreator.CreateNode(%q) error = %v", alias, createErr)
+		}
+		return created
+	}
+
+	first := createNode("http-node-list-first")
+	router := httpapi.BuildRouter(controller.Services)
+	listNodes := func() []httpnodes.NodeSummaryResponse {
+		t.Helper()
+		req := httptest.NewRequest(http.MethodGet, "/api/v1/nodes?alias=ignored", panicRequestBody{})
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("list status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+		}
+		var envelope struct {
+			OK   bool                            `json:"ok"`
+			Data []httpnodes.NodeSummaryResponse `json:"data"`
+		}
+		if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+			t.Fatalf("decode list envelope: %v; body=%s", err, rec.Body.String())
+		}
+		if !envelope.OK || envelope.Data == nil {
+			t.Fatalf("list envelope = %#v, want ok=true with non-nil data", envelope)
+		}
+		return envelope.Data
+	}
+
+	got := listNodes()
+	if len(got) != 1 || got[0].ID != first.ID || got[0].Alias != first.Alias {
+		t.Fatalf("initial list = %#v, want only first persisted node %#v", got, first)
+	}
+
+	second := createNode("http-node-list-second")
+	got = listNodes()
+	if len(got) != 2 {
+		t.Fatalf("dynamic list = %#v, want two persisted nodes", got)
+	}
+	wantIDs := []string{first.ID, second.ID}
+	sort.Strings(wantIDs)
+	if got[0].ID != wantIDs[0] || got[1].ID != wantIDs[1] {
+		t.Fatalf("list IDs = [%q %q], want provider ID order [%q %q]", got[0].ID, got[1].ID, wantIDs[0], wantIDs[1])
+	}
+	byID := map[string]httpnodes.NodeSummaryResponse{got[0].ID: got[0], got[1].ID: got[1]}
+	for _, want := range []controllernodes.Node{first, second} {
+		listed, ok := byID[want.ID]
+		if !ok {
+			t.Fatalf("list omitted persisted node %q: %#v", want.ID, got)
+		}
+		if listed.Alias != want.Alias || listed.Host != want.Host || listed.SSHPort != want.SSHPort || listed.CredentialID != want.CredentialID || !listed.CreatedAt.Equal(want.CreatedAt) || !listed.UpdatedAt.Equal(want.UpdatedAt) {
+			t.Fatalf("listed node = %#v, want persisted node %#v", listed, want)
+		}
 	}
 }
 

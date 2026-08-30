@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"reflect"
+	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/result"
@@ -16,6 +17,8 @@ import (
 const (
 	eventNodeCreate      = "API_NODE_CREATE"
 	operationCreate      = "httpapi.nodes.HandleCreateNode"
+	eventNodeList        = "API_NODE_LIST"
+	operationList        = "httpapi.nodes.HandleListNodes"
 	eventNodeSSHTest     = "API_NODE_SSH_TEST"
 	operationNodeSSHTest = "httpapi.nodes.HandleTestNodeSSH"
 )
@@ -25,6 +28,13 @@ const (
 // persistence details.
 type NodeCreator interface {
 	CreateNode(context.Context, domainnodes.CreateNodeInput) (domainnodes.Node, error)
+}
+
+// NodeListReader is the narrow C03-F05 seam consumed by this handler. The HTTP
+// adapter does not know about repositories, databases, transactions, or Node
+// persistence details.
+type NodeListReader interface {
+	ListNodes(context.Context, domainnodes.NodeFilter) ([]domainnodes.NodeSummary, error)
 }
 
 // NodeSSHTester is the narrow C03-F06 seam consumed by this handler. The HTTP
@@ -55,11 +65,25 @@ type NodeSSHTestResponse struct {
 	OSRelease string `json:"os_release"`
 }
 
-// Handler serves the Node create endpoint owned by this package. Its
-// dependency is caller-owned and remains at the existing C03-F01 seam.
+// NodeSummaryResponse is the persisted seven-field wire DTO for C02-F08. It
+// intentionally contains no status, Snapshot, or Xray data.
+type NodeSummaryResponse struct {
+	ID           string    `json:"id"`
+	Alias        string    `json:"alias"`
+	Host         string    `json:"host"`
+	SSHPort      int       `json:"ssh_port"`
+	CredentialID string    `json:"credential_id"`
+	CreatedAt    time.Time `json:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at"`
+}
+
+// Handler serves the Node endpoints owned by this package. Its dependencies
+// are caller-owned and remain at their existing C03 seams.
 type Handler struct {
 	creator      NodeCreator
+	listReader   NodeListReader
 	sshTester    NodeSSHTester
+	serveList    bool
 	serveSSHTest bool
 }
 
@@ -67,6 +91,12 @@ type Handler struct {
 // database, create a repository, or register a route.
 func NewCreateHandler(creator NodeCreator) *Handler {
 	return &Handler{creator: creator}
+}
+
+// NewListHandler binds the existing C03-F05 Node list reader. It does not open
+// a database, create a repository, or register a route.
+func NewListHandler(reader NodeListReader) *Handler {
+	return &Handler{listReader: reader, serveList: true}
 }
 
 // NewTestSSHHandler binds the existing C03-F06 Node SSH tester. It does not
@@ -80,11 +110,14 @@ func NewTestSSHHandler(tester NodeSSHTester) *Handler {
 // HandleCreateNode directly; ServeHTTP has no error return in the net/http
 // contract.
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	if h != nil && h.serveSSHTest {
+	switch {
+	case h != nil && h.serveSSHTest:
 		_ = h.HandleTestNodeSSH(w, r)
-		return
+	case h != nil && h.serveList:
+		_ = h.HandleListNodes(w, r)
+	default:
+		_ = h.HandleCreateNode(w, r)
 	}
-	_ = h.HandleCreateNode(w, r)
 }
 
 // HandleCreateNode implements C02-F09. It decodes the four request fields
@@ -126,6 +159,47 @@ func (h *Handler) HandleCreateNode(w http.ResponseWriter, r *http.Request) error
 		return joinErrors(createErr, writeErr)
 	}
 	return common.WriteAPIResultContext(w, ctx, result.Ok(created))
+}
+
+// HandleListNodes implements C02-F08 for the bodyless GET /api/v1/nodes
+// route. It passes the exact request context and one empty NodeFilter to
+// C03-F05, never reads the request body or query values, and emits only the
+// persisted seven-field Node summary. Provider and writer failures remain
+// observable, with errors.Join preserving both causes when both fail.
+func (h *Handler) HandleListNodes(w http.ResponseWriter, r *http.Request) error {
+	if isNilLike(w) {
+		return errors.New("node HTTP response writer is unavailable")
+	}
+	if r == nil {
+		return errors.New("node HTTP request is unavailable")
+	}
+
+	ctx := r.Context()
+	if h == nil || isNilLike(h.listReader) {
+		dependencyErr := nodeListHandlerError()
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[[]NodeSummaryResponse](dependencyErr))
+		return joinErrors(dependencyErr, writeErr)
+	}
+
+	nodeSummaries, listErr := h.listReader.ListNodes(ctx, domainnodes.NodeFilter{})
+	if listErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[[]NodeSummaryResponse](listErr))
+		return joinErrors(listErr, writeErr)
+	}
+
+	wireSummaries := make([]NodeSummaryResponse, len(nodeSummaries))
+	for index, summary := range nodeSummaries {
+		wireSummaries[index] = NodeSummaryResponse{
+			ID:           summary.ID,
+			Alias:        summary.Alias,
+			Host:         summary.Host,
+			SSHPort:      summary.SSHPort,
+			CredentialID: summary.CredentialID,
+			CreatedAt:    summary.CreatedAt,
+			UpdatedAt:    summary.UpdatedAt,
+		}
+	}
+	return common.WriteAPIResultContext(w, ctx, result.Ok(wireSummaries))
 }
 
 // HandleTestNodeSSH implements C02-F13 for the bodyless canonical route
@@ -173,6 +247,15 @@ func nodeCreateHandlerError() error {
 		WithOp(operationCreate).
 		WithContext(
 			"event", eventNodeCreate,
+			"phase", "dependencies",
+		)
+}
+
+func nodeListHandlerError() error {
+	return derrors.New(derrors.CodeUnavailable, "node list HTTP handler is unavailable").
+		WithOp(operationList).
+		WithContext(
+			"event", eventNodeList,
 			"phase", "dependencies",
 		)
 }

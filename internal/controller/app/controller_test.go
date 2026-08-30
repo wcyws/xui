@@ -193,6 +193,7 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.CredentialUpdater == nil ||
 		controller.Services.CredentialDeleter == nil ||
 		controller.Services.NodeCreator == nil ||
+		controller.Services.NodeListReader == nil ||
 		controller.Services.NodeSSHTester == nil {
 		t.Fatal("Controller.Services has a nil credential or Node seam")
 	}
@@ -262,6 +263,16 @@ WHERE id = ?`, createdNode.ID).Scan(
 	}
 	if persistedNode.Alias != createdNode.Alias || persistedNode.Host != createdNode.Host || persistedNode.SSHPort != createdNode.SSHPort || persistedNode.CredentialID != createdNode.CredentialID {
 		t.Fatalf("persisted node = %#v, want returned Node fields", persistedNode)
+	}
+	listedNodes, err := controller.Services.NodeListReader.ListNodes(ctx, domainnodes.NodeFilter{})
+	if err != nil {
+		t.Fatalf("ListNodes() error = %v", err)
+	}
+	if len(listedNodes) != 1 {
+		t.Fatalf("listed nodes = %#v, want one persisted node", listedNodes)
+	}
+	if listedNodes[0].ID != createdNode.ID || listedNodes[0].Alias != createdNode.Alias || listedNodes[0].Host != createdNode.Host || listedNodes[0].SSHPort != createdNode.SSHPort || listedNodes[0].CredentialID != createdNode.CredentialID || !listedNodes[0].CreatedAt.Equal(createdNode.CreatedAt) || !listedNodes[0].UpdatedAt.Equal(createdNode.UpdatedAt) {
+		t.Fatalf("listed node = %#v, want persisted Node summary %#v", listedNodes[0], createdNode)
 	}
 	got, err := controller.Services.CredentialReader.GetCredential(ctx, credentialID)
 	if err != nil {
