@@ -1,7 +1,7 @@
 # Zcode Prompt — PM01 Node Install Foundation
 
-> **HISTORICAL — DO NOT RUN.** 当前 Zcode 不冒充 Codex PM/Reviewer，也不使用独立正式 Session；
-> 唯一启动提示词见 `docs/core/ZCODE_COLLABORATION.md`。
+> **历史 prompt，不得运行。** 当前 Zcode 不冒充正式 Codex PM/Reviewer；唯一执行协议见
+> [`../../core/ZCODE_COLLABORATION.md`](../../core/ZCODE_COLLABORATION.md)。
 
 你是 XUI 项目的正式 PM01。为本任务新建独立 Session，在隔离环境中工作；需要权限时直接使用 root/`sudo -n`。
 

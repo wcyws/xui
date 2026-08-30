@@ -328,6 +328,15 @@
   记录 pinned Xray-core 下 C16-F09 只属于 outbound 的 catalog 修正、fresh ready-leaf 比较与唯一
   选择 PM06 C16-F07 的 baseline、允许路径、直接依赖、最小 DoD、排除项和去重证据。
 
+## 2026-08-30 Zcode 自然异步、Codex 非阻塞协作
+
+- [`2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md`](2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md)：
+  关键词 `Codex两小时/Zcode十五分钟`、`一个Supervisor`、`发现后提Issue并跳过`、`异步返回`、
+  `不冲突/不block Codex`、`自然化/自动化/异步化`、`PM必读协议`、`全局文档审核`、`精简不漂移`；核对
+  Zcode 投递性价比、唯一 Supervisor、PM 自然投递、Codex 主线优先、异步回收和文档单一权威链的用户
+  原始表达时读取。
+- 旧 Zcode 评审、批次与提示词统一从 [`zcode/README.md`](zcode/README.md) 精确定位。
+
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 
 - [`2026-08-30_PM05_PRE_C12_F08.md`](2026-08-30_PM05_PRE_C12_F08.md)：PM05 从已完成 Neutral IR
@@ -425,10 +434,7 @@ Function/主题关键词筛选，再打开精确文件；例如查 `C01-F61` 只
   `C00-F04/F05`、`C05-F01/F02`、`C22-F01` 读取。
 - `REVIEW_2026-08-11_PM02_*.md`：PM02 SQLite FK 与 credential HTTP 合同；按 `C01-F61` 或 `C02-F75` 读取。
 - `REVIEW_2026-08-13_C05_F02_POST_C01_F07.md`：C01-F07 后的 SSH trust/pool lifecycle 复核。
-- `REVIEW_2026-08-13_ZCODE_*.md`：历史 Zcode stacks 与 sidecar backlog；只审计对应旧方案或候选来源，
-  不作为 live 队列。
 - `REVIEW_2026-08-16_N02_F01_LISTEN_UNIX_SOCKET.md`：N02-F01 Unix socket listener 合同与边界。
-- `REVIEW_2026-08-16_ZCODE_SCALE_STRATEGY.md`：历史 Zcode 协作扩容方案与纠偏；不构成当前启动授权。
 - `REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md`：N05-F01 cross-PM client/Xray stat identity、
   policy-first collector、independent cycle delta 与最小 `TrafficCollectReport` canonical 合同；按 `N05-F01`、
   `TrafficCollectReport`、`C09-F08`、`N03-F10/F12/F24` 追溯。产品实现与 live blocker 仍须回到 PM04/PM10

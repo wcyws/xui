@@ -155,7 +155,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   已合入 adapter 只接收 `alias/host/port/credential`，不读取 path/query，传递 exact request
   context，decode 成功后 exact-once 调用 C03-F01，并通过既有 C02 common serializer 返回
   exact `Node`；未注册 router/process，未扩张其他 Node CRUD、SSH/deploy/probe/snapshot、
-  shared common/service/store/migration/catalog 或 Zcode。下游若要形成用户可达 REST 能力，
+  shared common/service/store/migration/catalog；该 lifecycle 未处理 Zcode。下游若要形成用户可达 REST 能力，
   必须由未来独立 router/process composition slice 显式注册该 handler；本 closeout 不提前实现。
   详细验收与生命周期见
   [`workers/c02-f09-handle-create-node-314.md`](workers/c02-f09-handle-create-node-314.md)。
@@ -180,7 +180,7 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   （`0.010s` / `0.073s` / `0.013s`），touched Go `gofmt -l` empty、baseline
   `git diff --check`、exact five allowed paths 与 local/remote/PR alignment 均 PASS。
   不包含 C02-F09、router/process、SSH/deploy/probe/snapshot、相邻 CRUD、shared ID、
-  store/schema/migration/app 或 Zcode。Supervisor 随后在 exact head
+  store/schema/migration/app；该 lifecycle 未处理 Zcode，未来委派只按全局 current 与 PM route。Supervisor 随后在 exact head
   `58ac3e72b0296e3d10e8199ef5eab10f05f2d8f1` 判定 Standards `0`、Spec `1` P1：
   Issue #311 明确要求 nil/typed-nil repository 或 missing ID generator 在 ID generation /
   persistence 前 controlled stop。唯一 formal remediation Worker Session
@@ -201,7 +201,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   并 PASS；`main==origin/main==35a39cb8a570004090377651dceddf6af734aacc`。所有 C03-F01
   formal Workers 均已归档且无 Active Worker；旧远端产品分支已删除，旧本地产品分支在确认
   clean/merged 后安全删除，Worker worktree 已回收。本 closeout 只修改 PM02 README 与 Worker
-  note；next consumer C02-F09 保持 unstarted，不启动其他 Function，不触碰 Zcode。
+  note；next consumer C02-F09 保持 unstarted，不启动其他 Function。该 lifecycle 未处理 Zcode；未来委派只按
+  全局 current 与 PM route。
 
 - C01-F07 `NodeRepo.Get(ctx,nodeID)` 已完成：Function Issue
   [#190](https://github.com/wcyws/xui/issues/190) 已关闭，产品 PR

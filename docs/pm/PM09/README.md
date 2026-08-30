@@ -136,9 +136,10 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   `SlotService.GetSlots()` → N10-F03 collector 的 production composition/slot snapshot 闭环仍由测试证明。
 - 修改路径：`internal/node/metrics/slot_snapshot_test.go`，以及 PM09 README、Worker task、相关 PM09 archive
   与索引文档；没有 production code、schema、migration、PM01/PM10 contract 或其他 collector 变更。
-- 明确不在范围：N05-F01、C23-F09、PM04 identity/compiler maps、N10-F06 与其他 metrics/telemetry
-  collectors、scheduler/quota、PM08 deploy/N08-F04、IPC permission probe、其他 Function、跨 PM 代码、
-  global canonical、fallback/retry/兼容逻辑与 Zcode。`go test ./...` 的 IPC permission probe 不扩大范围。
+- 本次已完成 lifecycle 明确不在范围：N05-F01、C23-F09、PM04 identity/compiler maps、N10-F06 与其他
+  metrics/telemetry collectors、scheduler/quota、PM08 deploy/N08-F04、IPC permission probe、其他 Function、
+  跨 PM 代码、global canonical、fallback/retry/兼容逻辑。该 lifecycle 未处理 Zcode，未来委派只按全局
+  current 与 PM route；`go test ./...` 的 IPC permission probe 不扩大范围。
 - 验收：PM fixed-head review 无 findings；独立 non-cached focused/affected tests、build、vet、race、
   diff/allowlist 均通过。无 workaround、functional debt、blocker、fallback 或兼容路径变化。下一步只向
   Supervisor 返回短证据包；不得把 correction 计为新能力或借此启动其他 Function。

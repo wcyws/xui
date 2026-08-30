@@ -126,8 +126,9 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   gofmt/diff/path checks 均 PASS。无 workaround、functional technical debt、blocker 或业务代码删除。
 - 唯一 Worker Session `01a04923-f417-7862-8eba-f2c6c0a121bb` 已归档；clean assigned worktree
   `/root/.codex/worktrees/dcae/xui` 已回收；本地/远端产品 branch 已删除。Active Worker：无。
-- 不在范围保持：N02-F09、C23-F09、N05-F01、PM01/PM09 migration assertions、PM04 identity、
-  compiler/applied maps、scheduler、telemetry、quota、其他 Function、cross-PM code/global canonical 与 Zcode。
+- 本次已完成 lifecycle 不在范围：N02-F09、C23-F09、N05-F01、PM01/PM09 migration assertions、PM04
+  identity、compiler/applied maps、scheduler、telemetry、quota、其他 Function、cross-PM code/global canonical；
+  该 lifecycle 未处理 Zcode，未来委派只按全局 current 与 PM route。
 
 ### Current capabilities and recovery
 

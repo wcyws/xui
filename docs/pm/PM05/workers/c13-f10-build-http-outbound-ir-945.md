@@ -43,8 +43,8 @@ README 或 archive index，给 PM 精确位置、影响与建议，不越权修�
 
 上下文规则：严格从 `docs/README.md` 唯一启动链开始；完整读取 USER_REQUIREMENTS、USER_DIALOGUE 索引、
 archive 索引、PM_INDEX route、本 task，再按需读取 PRODUCT/DELIVERY/GITHUB、active catalog/call edges、
-C13-F12、C13-F09 精确历史与上述 Reference；不得递归通读 docs、全部 PM/catalog/历史。Zcode 未启用，禁止
-列举、读取、恢复或管理任何 Zcode 对象。
+C13-F12、C13-F09 精确历史与上述 Reference；不得递归通读 docs、全部 PM/catalog/历史。Worker 不列举、
+读取、恢复、管理或等待 Zcode，候选只报 PM。
 
 环境与冲突上报：只使用当前 Linux 用户 capi 自己的 HOME/CODEX_HOME/认证/token 和 sudo/root 级权限；
 只在创建流程分配的独立 cwd/worktree 工作，不进入、切换或清理 `/work/xui`、PM/Supervisor/Reviewer/其他

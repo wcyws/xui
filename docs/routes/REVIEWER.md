@@ -22,6 +22,10 @@ owning Role、精确路径和修改要求。默认只读限制的是落盘权限
 
 不要一次性加载 543 个 active Function，只查询受影响 PM、模块或 Function ID。
 `source/planning_v2.0/` 只提供历史产品/函数细节证据，其中旧 Role、PM、路径、合并和并发规则不执行。
+需要推荐下一 ready Function 且 current 已启用 Zcode 时，fresh 报告 live `zcode-ready`、`zcode-claimed`、
+`zcode-review`、`codex-review` Issue 的外部 ownership；仍非主线依赖、未终止且未过期时避免重复推荐。
+若已成为 Codex 下一步依赖，或有终止接管标记，由 PM/Supervisor 结束外部 ownership 后允许 Codex 选择；
+Reviewer 不管理或等待 Zcode 队列。
 
 ## 适用场景
 

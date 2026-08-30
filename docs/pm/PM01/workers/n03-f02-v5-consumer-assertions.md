@@ -31,8 +31,8 @@ This is a formal Worker Session, fixed to `gpt-5.6-luna / max`, created from the
 system-assigned independent worktree and full access. Work only in the cwd/worktree allocated by Codex creation.
 Never `cd` or switch to `/work/xui`, Supervisor/PM/other Role worktrees, or any old Role worktree. Never read or clean
 old Role worktrees. Use the current root Linux user's own `HOME`, Codex HOME, configuration, GitHub authentication,
-and token; no cross-user fallback. Zcode is not enabled: do not read, restore, inspect, or manage historical/open
-Zcode Issues or PRs.
+and token; no cross-user fallback. Worker does not read, restore, inspect, manage, or wait for Zcode; report candidates
+only to PM.
 
 Start only from assigned-cwd `docs/README.md`, then fully read `docs/user/USER_REQUIREMENTS.md`, the
 `docs/user/USER_DIALOGUE.md` index, the `docs/archive/README.md` index, `docs/routes/PM_INDEX.md`, and this file.

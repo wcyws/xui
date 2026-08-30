@@ -18,12 +18,13 @@ Supervisor（长期、轻量、面向用户）
 
 | Role | 创建/管理对象 | 负责 | 不负责 |
 |---|---|---|---|
-| Supervisor | 创建 Reviewer/PM，管理其 Session 生命周期 | 用户裁决、产品方向、高层状态、跨 PM 冲突、全局路由/索引一致性、下级文档责任提醒与生命周期核对 | 创建或管理 Worker、包办领域文档、实现、代码终验、返修、普通 PR 合并 |
+| Supervisor | 创建 Reviewer/PM，管理其 Session 生命周期 | 用户裁决、产品方向、高层状态、跨 PM 冲突、全局路由/索引一致性、下级文档责任提醒与生命周期核对；启用 Zcode 时只核对异步任务价值、主线依赖与冲突 | 创建或管理 Worker、亲自为 Zcode 找活/冻结任务、包办领域文档、实现、代码终验、返修、普通 PR 合并 |
 | Reviewer | 无下级 Role | 阶段性全局分析；整理本次分析输出并指出受影响 route/index/archive；允许路径明确时落盘文档集成 | 普通 PR 审批、PM 日常进度、Worker 管理、领域实现、越权修改未授权文档 |
-| PM | 创建并管理自己的 Worker | 领域拆解、Worker 启动/指导/返修/验收、本领域集成、普通产品 PR 合并与收口、领域 current/route/index/archive、PM README/tracking | 其他 PM 状态、把 Worker 管理或领域文档整理上交 Supervisor |
-| Worker | 无正式下级 Role | 自己的最小任务、实现、最小验证、任务 current/证据；在允许路径内标记和整理本任务历史/索引 | PM tracking、ownership、其他 PM 或全局 canonical 状态、越权迁移历史 |
+| PM | 创建并管理自己的 Worker | 领域拆解、Worker 启动/指导/返修/验收、本领域集成、普通产品 PR 合并与收口、领域 current/route/index/archive、PM README/tracking；启用 Zcode 时在正常工作中低成本投递并异步回收本领域任务 | 其他 PM 状态、为 Zcode 另做高成本选题/合同工程、把 Worker 管理或领域文档整理上交 Supervisor |
+| Worker | 无正式下级 Role | 自己的最小任务、实现、最小验证、任务 current/证据；在允许路径内标记和整理本任务历史/索引 | PM tracking、ownership、其他 PM 或全局 canonical 状态、越权迁移历史、读取或管理 Zcode 接口 |
 
-用户只与 Supervisor 对话。普通工具、权限、环境、拆分和实现选择由对应 Role 在职责内解决；只有会改变
+在 Codex 正式 Role 链内，用户只与 Supervisor 对话。独立 Zcode 执行端的单次 bootstrap 不属于正式 Role。
+普通工具、权限、环境、拆分和实现选择由对应 Role 在职责内解决；只有会改变
 产品方向或扩大授权范围的 blocker 沿 Worker → PM → Supervisor 或 Reviewer → Supervisor 上报。
 
 ## Role 模型与 Session 生命周期
@@ -36,8 +37,10 @@ Supervisor（长期、轻量、面向用户）
 | Worker | `gpt-5.6-luna` | `max` | 所属 PM |
 
 - 本表仅适用于 XUI；后续模型升级必须由用户明确通知。
-- 本表与本节只适用于 Codex 正式 Role。仅当用户明确启用 Zcode 时，才读取并执行
-  [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)；本文件不复制其协议。
+- 本表与本节只适用于 Codex 正式 Role。current 要求记录 Zcode 已启用时，Supervisor、PM 按唯一启动链
+  读取并执行 [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)；Reviewer 仅在任务涉及 Zcode
+  ownership、队列或下一 Function 排重时读；普通 Worker 不读取或管理 Zcode，只向 PM 报告候选。本文件
+  不复制协议。
 - 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 创建者必须在每个 Supervisor/Reviewer/PM/Worker 启动提示中显式写明：唯一启动链、Role route、权属 current、
   允许的代码与文档路径、阶段性整理责任、按相关性归档及同步索引责任、需要展开的历史对象和冲突上报链。
@@ -107,8 +110,12 @@ Supervisor（长期、轻量、面向用户）
 
 ### 全局并发规则
 
-- 非 Zcode 场景下，活动正式 Session 总数最多 5 个并包含 Supervisor：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。允许 `Supervisor + 2 PM + 2 Worker` 两条完整链并行；Reviewer 也计入总数，创建 Reviewer 时必须保证总数不超过 5，并由 Supervisor 判断是否暂停一条实现链以避免全局判断与冲突实现同时推进。
+- Codex 活动正式 Session 总数最多 5 个并包含 Supervisor：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。允许 `Supervisor + 2 PM + 2 Worker` 两条完整链并行；Reviewer 也计入总数，创建 Reviewer 时必须保证总数不超过 5，并由 Supervisor 判断是否暂停一条实现链以避免全局判断与冲突实现同时推进。Zcode 委派项不是正式 Codex Worker/Session，其外部 Builder/Checker 不占 Codex Session 或 PM Active Worker 槽；同一任务仍禁止重复派 Codex Worker。
 - Supervisor 在上述总额度内安排 Role；Wave 表示依赖阶段，不表示同一 Wave 的全部 PM 必须同时启动。最多只能有 2 个活动 PM，每个 PM 只能有 1 个 Active Worker。Subagent 不能作为绕过正式 Session、PM 数或 Active Worker 上限的替代 Role。
+- 启用 Zcode 时仍只有一个正式 Supervisor。Codex 主线 PM/Worker 持续推进；返回项可由第二个、路径隔离
+  的 integrating PM 在现有“最多 2 PM”额度内异步验收；已有 PM 只在当前主线任务的自然边界接收，不得
+  向运行中的 PM/Worker 插单。没有空闲额度时停放在 `codex-review`，不得暂停主线腾位。任何冲突都由
+  Zcode 让路。
 - PM 默认隔离 owned paths 和状态生命周期；共享 contract 必须只有一个落盘负责人，consumer/reviewer 不并发修改同一文件。
 - 并发前检查 owned paths、共享 contracts、`go.mod`、router、migration 与 provider/consumer 依赖；任何一项存在未解决交集时先冻结最小接口。
 - 每个 PM 仍只维护一个 Active Worker。不同 PM 的 Worker 可以并行，前提是不会修改同一文件或等待彼此尚未定义的契约。

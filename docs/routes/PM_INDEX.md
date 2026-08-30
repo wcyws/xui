@@ -1,8 +1,8 @@
 # PM 路由索引
 
-PM 与 Worker 只按 [`docs/README.md` 的“唯一启动链”](../README.md#唯一启动链) 启动。PM 进入本文件后
-只选自己的 README，默认不读取其他 PM 工作包；PM 给 Worker 的任务文件必须包含完成当前任务所需的
-业务目标、接口、路径、边界和证据。
+PM 与 Worker 只按 [`docs/README.md` 的“唯一启动链”](../README.md#唯一启动链) 启动。PM 必须先读完
+本 route 的“PM 通用约定”，再从列表选择自己的 README；默认不读取其他 PM 工作包。PM 给 Worker 的
+任务文件必须包含完成当前任务所需的业务目标、接口、路径、边界和证据。
 
 PM 开始或恢复任务前，必须把 `docs/core/STATUS.md` 的高层阶段/阻塞/最近观察、自己 README、fresh Git
 和 live GitHub Issue/PR metadata 交叉核对。Ready handoff 尚未合并时，PR 分支可能已经包含最新 PM README，
@@ -64,8 +64,12 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
     [`docs/core/DELIVERY.md`](../core/DELIVERY.md#role-模型与-session-生命周期) 的启动提示清单；不得只给实现目标。
 13. PM 按 [`docs/core/DELIVERY.md`](../core/DELIVERY.md#文档与完成责任) 维护领域文档责任，按
     [`docs/archive/README.md`](../archive/README.md#维护规则) 判断归档；禁止只追加不优化。
-14. 用户明确启用并由 Supervisor 指派 Zcode 时，PM 只按
-    [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 执行；本路由不复制协议。
+14. current 要求启用 Zcode 时，PM 必须完整读取并执行
+    [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)：在正常领域工作中自然发现并直接
+    发布合格任务，返回最短标记后继续主线；被派回收时在自然边界做最小验收，不向运行中的 PM/Worker
+    插单。准入、成本、冻结包、队列、返修和容量只认该 canonical，本路由不复制。
+    PM README/Worker 文件中属于旧、bounded 或已收口 lifecycle 的 Zcode 边界只作历史事实，不能覆盖
+    current `USER_REQUIREMENTS.md`、唯一启动链和本路由。
 15. PM 或 Worker 发现 current 文档缺失、互相冲突、语义不明或与 fresh 代码/GitHub 不一致时，不得自行
     猜测产品合同或关键业务行为。Worker 立即报 PM，PM 写明路径、影响和待裁决项并报 Supervisor，最终
     由 Supervisor 反馈用户；受影响实现保持 blocked。
@@ -92,6 +96,7 @@ GitHub PM issue / Worker issue：
 文档整理：本任务 current/证据保留位置；仅有相关内容需要迁移时填写历史位置与索引：
 上下文规则：遵守 docs/README.md“唯一启动链”；本任务需要展开的历史对象：
 文档冲突：无；如有，写明路径、冲突事实、影响和已上报对象，不自行猜测：
+Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记：
 ```
 
 模板是上下文传递工具，不是审批表。实际代码清楚时可以保持很短。

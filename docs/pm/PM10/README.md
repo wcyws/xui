@@ -168,6 +168,7 @@
   回收；tracking #715 保持 OPEN 以承载 PM10 剩余范围。
 - 路由/归档检查：`docs/routes/PM_INDEX.md` 已准确路由 PM10 与 Worker 文档责任；本任务未迁移/新增历史，
   `docs/archive/README.md` 不修改。
-- 当前边界：已完成 full collection policy typed contract 与 N03-F23/N03-F24 persistence correction；不得直接启动
-  N05-F01、N08-F04、C23-F09、PM04 identity、compiler maps、scheduler、telemetry、quota/enforcement、
-  Controller/UI、Agent startup、其他 Function 或 Zcode。
+- 当前边界：已完成 full collection policy typed contract 与 N03-F23/N03-F24 persistence correction；不得仅据
+  本次 correction 直接启动 N05-F01、N08-F04、C23-F09、PM04 identity、compiler maps、scheduler、telemetry、
+  quota/enforcement、Controller/UI、Agent startup 或其他 Function。未来正常领域工作中的 Zcode 委派只按
+  全局 current 与 PM route 判断。

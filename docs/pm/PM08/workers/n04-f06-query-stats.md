@@ -75,8 +75,8 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 - Model/reasoning: `gpt-5.6-luna` / `max`.
 - Linux environment: user `root` (UID 0), `HOME=/root`, `CODEX_HOME=/root/.codex`; the user's
   `config.toml` and `auth.json` are present, with no credential values read or recorded.
-- Access: root-level system capability, filesystem unrestricted/full access, approval `never`; Zcode is
-  not enabled or read.
+- Access: root-level system capability, filesystem unrestricted/full access, approval `never`; Worker does not read,
+  manage, or wait for Zcode and reports candidates only to PM.
 - Assigned cwd/worktree: `/root/.codex/worktrees/3208/xui`.
 - Git: branch `pm08/n04-f06-query-stats-734`, upstream
   `origin/pm08/n04-f06-query-stats-734`, startup HEAD

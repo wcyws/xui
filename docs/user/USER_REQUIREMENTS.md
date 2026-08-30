@@ -63,7 +63,8 @@
   `DELIVERY.md` 的正式 Codex Role 规则为准。
 - 产品合同出现缺口时，先定向检查已登记 Reference；样本不足则抽查同类高关注项目（包括相关节点程序
   与安装脚本），先收敛可复用事实和架构差异，再把确实无依据的产品选择交给用户。
-- 用户只与 Supervisor 对话。正式 Role 必须是独立、可见、可恢复的 Session，并使用当前 Linux 用户自己
+- 在 Codex 正式 Role 链内，用户只与 Supervisor 对话；bootstrap 独立 Zcode 执行端不属于正式 Role。
+  正式 Role 必须是独立、可见、可恢复的 Session，并使用当前 Linux 用户自己
   的环境、凭据和 token；项目 Role 不绑定 Linux 用户名，“root 级权限”只要求当前用户具备完全访问及
   所需系统操作能力，不要求有效 UID 或用户名为 `root`，也不得把用户所说的“root 账号/Root 账号权限”
   解释成切换 Linux `root` 用户。具体模型、并发和活动状态以 current Role 路由及 fresh 状态为准。
@@ -103,8 +104,15 @@
   `permit_without_stream`、`initial_windows_size`、`user_agent`；不得缩减为仅三字段或改用 Raw passthrough。
 - 测试保持最小化，功能测试满足当前明确需求即可。旧 source 的大型测试清单只作候选案例参考，不是
   固定 DoD、全量矩阵或额外 Gate。
-- Codex 产品主线优先。Zcode 仅在用户明确启用且存在合同冻结、路径独占、低状态风险、易机械验收、
-  有真实用户价值的独立叶子任务时使用；不得维护或复述动态队列，不得为保持并发制造工作。
+- Codex 产品主线绝对优先；Zcode 已启用并自然持续到用户明确关闭。PM 只在正常领域工作中顺手投递已经
+  冻结、非下一步必需依赖、路径隔离、低状态风险、易机械验收且有真实用户价值的任务，发布后 Codex
+  立即继续其他工作，不等待 Zcode。Supervisor 不亲自找活或准备任务，只核对价值、依赖和冲突，并在
+  自然调度点主动 fresh 查询并发现返回项、交 owning/integrating PM 异步回收。准备与验收不明显轻于直接实现时由
+  Codex 自己完成；单任务额外冻结不能在正常领域工作中约 10–15 分钟完成，或需要专项分析、Reviewer、
+  实验时也由 Codex 完成。不得为保持并发制造工作、让 Zcode 与主线争用，或维护/复述动态队列。
+- Zcode 相关指令必须形成单一权威链：PM 经唯一启动链和 PM route 必读协作协议，18 份 PM README 不复制
+  通用协议；Worker 不管理 Zcode，候选只报 PM。current、历史 prompt/report、Worker lifecycle 与 mirror
+  必须边界清楚，指令精简、可直接执行且不产生第二真相源。
 
 ## 未决事项
 

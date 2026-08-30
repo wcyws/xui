@@ -180,7 +180,8 @@ unit 模板最小集：`xnode-agent.service`（`ExecStart` 指向 agent binary +
 ## 完成后
 
 - PR：#31 `[PM01][N00-F01..F06] Node install/bootstrap foundation`（`pm01/node-install-foundation` → `main`）。
-- 实现、测试、文档、PR 完成后暂停，等待独立 Zcode Reviewer。不自行合并，不启动 N01/N02/N03 或其他 PM01 任务。
+- 原历史外部评审等待条件已失效，不得据此恢复或暂停主线；当前由 PM 验收，Worker 不读取、管理或等待
+  Zcode。
 
 ## PR31 评审修复交接（2026-08-08）
 

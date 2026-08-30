@@ -1,5 +1,8 @@
 # 2026-08-16 Zcode 高并发协作方案审计与最终纠偏
 
+> **历史归档，已被取代，不得执行。** 本文保留当时方案原文，不定义当前 Zcode 角色、投递或验收流程；
+> current 规则只认 [`../../core/ZCODE_COLLABORATION.md`](../../core/ZCODE_COLLABORATION.md)。
+
 ## 结论
 
 最终方案是：**Supervisor 一种角色 + 公开接口解耦 + 一个新 Zcode 对话内多子 agent + P 类真实产品任务为主 +
@@ -182,7 +185,7 @@ frozen Issue -> zcode-ready -> zcode-claimed -> zcode-review -> codex-review
 1. 平时直接使用 Codex Supervisor，不需要提 Zcode。
 2. 要准备、检查、继续、验收或收口 Zcode 时，直接对当前 Supervisor 自然说明需求；无需授权口令。
 3. Supervisor 完成任务冻结和冲突排除后，只创建一个新的 Zcode 对话，粘贴
-   [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md) 末尾固定提示词。
+   [`ZCODE_COLLABORATION.md`](../../core/ZCODE_COLLABORATION.md) 末尾固定提示词。
 4. Zcode 本轮停止领取任务后，不必复制其对话；回到当前 Supervisor 自然要求检查/继续即可。若原
    Supervisor 已结束，在新的 Supervisor 对话自然提出同样需求即可，由 live Git/GitHub 恢复。
 5. 队列为空时不需要做任何事；Supervisor 不造任务，Zcode 如实结束。

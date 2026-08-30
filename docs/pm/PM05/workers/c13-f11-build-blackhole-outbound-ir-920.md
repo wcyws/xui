@@ -15,8 +15,8 @@
 `docs/pm/PM05/README.md` current；随后读取 C13-F11 active catalog/call edges/Reference manifest、目标代码。
 只展开本任务点名历史：`docs/archive/2026-08-30_PM05_PRE_C13_F11.md`、
 `docs/pm/PM05/workers/c13-f12-validate-outbound-combination-910.md` 和
-`docs/pm/PM05/workers/c13-f05-build-freedom-outbound-ir-915.md`。不得递归读取全部文档。Zcode 未启用，禁止
-列举、读取、恢复或管理任何 Zcode 对象。
+`docs/pm/PM05/workers/c13-f05-build-freedom-outbound-ir-915.md`。不得递归读取全部文档。Worker 不列举、
+读取、恢复、管理或等待 Zcode，候选只报 PM。
 
 启动后先向唯一 PM 返回并等待验收：exact Session ID/Role、`gpt-5.6-luna` / reasoning `max`、当前 Linux
 用户/uid/gid、`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、完全访问/approval、sudo/root 能力且未

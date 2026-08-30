@@ -45,8 +45,8 @@ compiler、WARP 账户生成/导入；不得删除或裁决任何 fallback、备
 
 上下文规则：严格从 `docs/README.md` 唯一启动链开始；读取 USER_REQUIREMENTS、USER_DIALOGUE 索引、archive
 索引、Worker route（本文件）、本文件、PRODUCT/DELIVERY/GITHUB、active catalog/call edges、C13-F12/C13-F07
-精确任务历史与上述 Reference；不得递归通读 docs、全部 PM、全部 catalog 或历史。Zcode 未启用，禁止读取、
-列举、恢复或管理任何 Zcode 对象。
+精确任务历史与上述 Reference；不得递归通读 docs、全部 PM、全部 catalog 或历史。Worker 不读取、列举、
+恢复、管理或等待 Zcode，候选只报 PM。
 
 环境与冲突上报：只使用当前 Linux 用户 capi 自己的 HOME/CODEX_HOME/认证/token 和 sudo/root 级权限；只在
 创建流程分配的独立 cwd/worktree 工作，不进入或清理 `/work/xui`、PM/Supervisor/Reviewer/其他 Role

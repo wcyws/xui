@@ -84,7 +84,8 @@ counter/cycle 行为修改。
 上下文规则：遵守 `docs/README.md` 唯一启动链；精确读取
 `docs/core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md`；fresh 核验 #715/#820、active catalog 的
 N03-F23/N03-F24/N08-F04/N05-F01 与直接 edges、相关代码和 #817/#818/#819 production migration composition。
-共享 `/work/xui` 只读；只在 Codex 创建流程分配的 cwd/worktree 工作；不得跨 Linux 用户 fallback；Zcode 未启用。
+共享 `/work/xui` 只读；只在 Codex 创建流程分配的 cwd/worktree 工作；不得跨 Linux 用户 fallback；Worker
+不读取、管理或等待 Zcode，候选只报 PM。
 
 文档冲突：无。发现新的 product/canonical 冲突时停止受影响实现并报 PM，不自行猜测。
 

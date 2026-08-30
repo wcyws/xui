@@ -1,5 +1,8 @@
 # 2026-08-13 Zcode 产品 Stacks 阶段评审
 
+> **历史归档，已被取代，不得执行。** 本文保留当时评审原文，不定义当前 Zcode 选题、职责或启动方式；
+> current 规则只认 [`../../core/ZCODE_COLLABORATION.md`](../../core/ZCODE_COLLABORATION.md)。
+
 ## 检查范围与固定证据
 
 - Reviewer 环境：`uid=0(root)`，`HOME=/root`，cwd

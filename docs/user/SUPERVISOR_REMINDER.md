@@ -47,7 +47,9 @@
   当前 Supervisor 已因多轮 Role 通信与上下文增长冻结新调度并准备正式换届。继任者 fresh 接管后立即从
   其他真实 ready leaf 中选择唯一下一项。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
-- Zcode 未启用。
+- Zcode 已启用：PM 只顺手投递已冻结、非下一步依赖、路径隔离且有净收益的任务；Supervisor 不找活、
+  不等待，在 PM 返回或下一次派发等自然节点检查 `codex-review` 并交同领域 integrating PM 异步回收。
+  Codex 主线绝对优先，冲突时 Zcode 让路；完整规则只读 `ZCODE_COLLABORATION.md`。
 
 ## 执行边界
 

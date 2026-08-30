@@ -5,8 +5,9 @@ GitHub 仓库：`wcyws/xui`。GitHub 保存开发事实、讨论、代码差异�
 正式 Role/Session 与职责只认 [`DELIVERY.md`](DELIVERY.md)。Issue/PR 记录任务、Role、Session 和
 Function IDs；Subagent 不是正式 Role。
 
-仅当用户明确启用 Zcode 时，才读取并执行 [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)；本文件
-不复制 Zcode branch、mailbox、验收或接管协议。
+current 要求记录 Zcode 已启用时，Supervisor、PM 按唯一启动链读取并执行
+[`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)；Reviewer 仅在任务涉及 Zcode ownership、队列或
+下一 Function 排重时读，普通 Worker 不读。本文件不复制 Zcode branch、mailbox、验收或接管协议。
 
 ## 层级映射
 

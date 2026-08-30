@@ -52,7 +52,7 @@ UI、商业计费、retry、fallback、新抽象层、共享合同修改、其�
   route（本文件）→ fresh Role/Git/GitHub/catalog/代码事实。按需再读 PM08 README、core/DELIVERY、core/GITHUB。
 - 本任务需要精确展开：active N08-F04/N03-F23/N02-F09 catalog 与 call edges、PM10 typed contract/store、
   PM07 opaque `TrafficPolicy()`、现有 `internal/node/deploy/**`；旧 source 仅用于确认已被 active catalog 替代的
-  `N03-F03` 历史线索。Zcode 未经用户当轮明确启用不得读取、恢复或管理。
+  `N03-F03` 历史线索。Worker 不读取、恢复、管理或等待 Zcode，候选只报 PM。
 - current 缺失、合同/ownership 冲突或实现需要越权修改时立即停止，按 Worker → PM08 → Supervisor 上报
   exact path、影响和待裁决项，不自行补造产品含义。
 - 正式 Worker 必须只使用系统为其实际分配的 cwd/worktree；不得 cd 或切换共享 `/work/xui` 到产品 branch。
