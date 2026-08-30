@@ -111,3 +111,14 @@ cwd/worktree、当前 `capi` 用户自己的 HOME/CODEX_HOME/认证/token 与完
 - PM 现场复跑 focused packages、inbound race/vet/build、gofmt 与 diff check 全部通过；PR #861 为
   CLEAN/MERGEABLE。错误 code/path、deterministic order、合法 non-nil empty findings 与冻结矩阵通过验收。
 - 未删除业务、fallback、兼容、备用或降级逻辑；未扩张到 C12-F09/F10 或其他排除范围。允许合并原 PR。
+
+## Lifecycle closeout
+
+- 产品 PR #861 已以 merge commit `d3e16098916582b0d68bc98cb5c48c9963d6ca36` 合入 `main`；Function Issue
+  #860 已关闭。
+- final PR head `f9284b20e184aeab82f4a6c652e2d59a62d96024`；产品实现 commit
+  `14391f70246766a913b345503c61b94b3771ad89`。
+- Worker Session `01a05075-7c3c-7fb0-8fad-52af3bdc8986` 已归档。Worker 最终确认 worktree clean、无未推送
+  commit；PM 已回收 `/home/capi/.codex/worktrees/bfb3/xui`、本地 branch 与远端产品 branch。
+- C12-F08 完成只解除 C12-F09/F10 的共同 validator blocker；不直接解除 C17-F02、完整 NodeIR、C17-F01、
+  C23-F09 或 N05-F01，不启动下一 Function。
