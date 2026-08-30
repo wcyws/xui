@@ -10,7 +10,7 @@
 - 正式 Supervisor Session `01a051c2-7408-7012-8bc3-5bd59c954754` 位于 `capi` host，系统分配 worktree
   `/home/capi/.codex/worktrees/0abc/xui`，模型 `gpt-5.6-sol` / reasoning `medium`。本 Session 使用当前 Linux
   用户自己的 HOME、Codex HOME、认证和 token，并具备 sudo/root 级权限能力；没有切换 Linux `root` 用户。
-  源 Supervisor `01a0516a-4bce-76e2-92e7-c020a3121312` 已冻结新调度，待本 Session 发出 fresh 接管确认后归档。
+  源 Supervisor `01a0516a-4bce-76e2-92e7-c020a3121312` 已在本 Session fresh 接管确认后归档。
 - 最近 PM durable baseline 是 `1e98eb4a69b4a321f03fb10c4108d066385e6e8f`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
   worktree 已回收。
@@ -44,7 +44,8 @@
 ## 当前 blocker 与下一步
 
 1. C12-F09/F10 已完成 inbound builder，但 C11-F04 `BuildNodeIR` 仍等待 C13-F05–F11 outbound builders；
-   这些 builders 又依赖 C13-F12 outbound combination validator。C11-F04 未启动。
+   这些 builders 又依赖 C13-F12 outbound combination validator。fresh Reviewer 确认 C13-F12 还需要
+   PM06 C16-F05 先提供唯一 typed FinalMask seam，不能由 PM05 在 outbound 包复制或猜测该类型。C11-F04 未启动。
 2. C14-F04/F05/F06/F07/F08 已提供 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer；C15-F02/F04/F08 已提供
    security combination validator、side-filtered REALITY renderer 与 VLESS encryption/flow renderer。
    C17-F02/F03 仍等待其余 C14/C15/C16
@@ -55,10 +56,11 @@
    C17-F01、C23-F09 或 N05-F01。
 4. PM06 C15-F08 `RenderVLESSEncryption(protocolConfig, side)` 已完整收口；#901 CLOSED、#902 MERGED，产品 merge
    `99ee1c9b18a3e8a477968489a4eb946585ab4db7`，durable main
-   `1e98eb4a69b4a321f03fb10c4108d066385e6e8f`。唯一 PM/Worker 已归档，branch/worktree 已回收。当前 Supervisor
-   因多轮 lifecycle 后主动换届，冻结新调度；继任者 fresh 接管后创建一次性 Reviewer，选择唯一下一项
-   ready Function。C15-F03 存在旧 allowInsecure 合同与 pinned Xray-core removed-feature 行为冲突，未获产品
-   裁决前不得启动；也不直接启动 C17-F02/F03/F01、C23-F09 或 N05-F01。
+   `1e98eb4a69b4a321f03fb10c4108d066385e6e8f`。fresh 一次性 Reviewer
+   `01a051c4-c364-78d2-81ae-607b9ee7448f` 已归档，唯一选择下一项 ready Function 为 PM06 C16-F05
+   `ValidateFinalMask(config, transport)`；fresh 无重复 Function Issue、PR 或实现 branch。C15-F03 存在旧
+   allowInsecure 合同与 pinned Xray-core removed-feature 行为冲突，未获产品裁决前不得启动；也不预派
+   C16-F06、C13-F12/F05–F11、C17-F02/F03/F01、C23-F09 或 N05-F01。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 

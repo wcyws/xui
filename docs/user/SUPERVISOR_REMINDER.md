@@ -15,8 +15,8 @@
 - 正式 Supervisor Session `01a051c2-7408-7012-8bc3-5bd59c954754` 位于 `capi` host 的系统分配 worktree
   `/home/capi/.codex/worktrees/0abc/xui`，模型 `gpt-5.6-sol` / reasoning `medium`；使用当前用户自己的
   HOME/CODEX_HOME/认证/token并具备 sudo/root 级权限能力，`root` 不表示切换 Linux `root` 用户。源
-  Supervisor `01a0516a-4bce-76e2-92e7-c020a3121312` 已冻结新调度，待本 Session 发出 fresh 接管确认后归档。
-  当前无 Active Reviewer、PM 或 Worker。
+  Supervisor `01a0516a-4bce-76e2-92e7-c020a3121312` 已在本 Session fresh 接管确认后归档。当前无 Active
+  Reviewer、PM 或 Worker。
 - 近期主链已闭环：PM04 C09-F08 #845/#846/#847；C17 maps Review #849 与旧 Supervisor current #850；PM06
   C17-F08 #851–#853、C17-F04 #854–#856、C15-F01 #857–#859、C14-F05 #869–#871；PM05 C12-F08
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、
@@ -28,9 +28,11 @@
   C17-F01，N05-F01 继续等待 C23-F09 完整 build/apply/read 链。
 - PM06 C15-F08 已完成 typed VLESS encryption/decryption/flow side renderer；#901 CLOSED、#902 MERGED，
   product merge `99ee1c9b18a3e8a477968489a4eb946585ab4db7`，durable main
-  `1e98eb4a69b4a321f03fb10c4108d066385e6e8f`。唯一 PM/Worker 已归档，branch/worktree 已回收。当前 Supervisor
-  在多轮 lifecycle 后主动换届并冻结新调度；继任者接管后创建一次性 Reviewer。C15-F03 的旧 allowInsecure
-  合同与 pinned Xray-core removed-feature 行为存在未裁决冲突；不预派 C17-F02/F03/F01、C23-F09 或 N05-F01。
+  `1e98eb4a69b4a321f03fb10c4108d066385e6e8f`。fresh 一次性 Reviewer
+  `01a051c4-c364-78d2-81ae-607b9ee7448f` 已归档，唯一选择下一项 ready Function 为 PM06 C16-F05
+  `ValidateFinalMask(config, transport)`；它先建立 PM06-owned typed FinalMask seam，再解除 PM05 C13-F12 的
+  真实类型前置。C15-F03 的旧 allowInsecure 合同与 pinned Xray-core removed-feature 行为存在未裁决冲突；
+  不预派 C16-F06、C13-F12/F05–F11、C17-F02/F03/F01、C23-F09 或 N05-F01。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
