@@ -14,7 +14,7 @@
 - 本 Supervisor 已完成 fresh 接管。原 Reviewer Session `01a0523d-4aee-7f50-97b4-afefaa3100e8` 在额度恢复后
   连续产生空回合，保持可见、不归档且不计 Active；替代 Reviewer
   `01a05247-a5e6-7090-a90e-1ef14e6dc180` 已选择 PM06 C16-F06 `RenderFinalMask` 为唯一 ready leaf 并归档。
-- 最近 PM durable baseline 是 `269c07456656447cca3583f06a504ffb4b0eb202`；fresh 当前 main 仍须在每次
+- 最近 PM durable baseline 是 `7cf2dade5499770d762f097ea81335985e48e5de`；fresh 当前 main 仍须在每次
   派发前查询。当前无 Active Reviewer、PM 或 Worker；前序 Role 均已结束归档，相关产品分支与 clean 临时
   worktree 已回收。
 - 共享 `/work/xui` 已知落后且 dirty，只允许只读核验；任何新 Role 必须在创建流程分配的独立 worktree 工作。
@@ -44,6 +44,7 @@
 | PM05 C13-F05 Freedom outbound IR | #915 CLOSED；#916/#917 MERGED | `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5` / `3fa2e3a3b885a584237e0711b8e5266449b51035` |
 | PM05 C13-F11 Blackhole outbound IR | #920 CLOSED；#921/#922 MERGED | `f88bcb5350213ada92b87147ff850e88e3568122` / `cd9b5eaddb503d54e1633ea250e34414b484d885` |
 | PM06 C16-F06 FinalMask renderer | #928 CLOSED；#929/#930 MERGED | `2bf213f9d8495ca3602cb28447e62f1d44c42bb4` / `269c07456656447cca3583f06a504ffb4b0eb202` |
+| PM05 C13-F07 Hysteria2 outbound IR | #933 CLOSED；#934/#935 MERGED | `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba` / `7cf2dade5499770d762f097ea81335985e48e5de` |
 
 上述实现 commit 均已进入 durable main；当前 `go test ./internal/xraymodel/...` 与
 `go vet ./internal/xraymodel/...` fresh 通过。Function 细节、fixed head 和领域验证由对应 PM current、Worker
@@ -70,9 +71,10 @@
 5. C16-F06 `RenderFinalMask` 已完整收口：#928 CLOSED、#929/#930 MERGED，product merge
    `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`，durable main
    `269c07456656447cca3583f06a504ffb4b0eb202`；它解除 C17-F02/F03 的 FinalMask renderer 依赖。唯一
-   Worker/PM 已归档，相关任务分支和 clean worktree 已回收。fresh Reviewer 已选择 PM05 C13-F07
-   `BuildHysteria2OutboundIR` 为唯一下一项：它只依赖已合入的 C13-F12，并复用现有 HY2/transport/TLS/
-   FinalMask typed seam；不启动或预派 caller/整条链。
+   Worker/PM 已归档，相关任务分支和 clean worktree 已回收。PM05 C13-F07 `BuildHysteria2OutboundIR` 也已
+   完整收口：#933 CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，
+   durable main `7cf2dade5499770d762f097ea81335985e48e5de`；它解除 C11-F04 的 HY2 outbound 依赖。下一步由
+   一次性 Reviewer 从 C13-F08–F10 与其他 fresh ready leaf 中选择唯一项，不启动或预派 caller/整条链。
 6. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
 
@@ -84,8 +86,8 @@
   stop/restart/status/boot-id/log/stats leaves；这些能力不代表完整 Agent runtime 或 deployment 主链。
 - N05-F01 相关已完成 prerequisites 包括 N05-F02/F03/F04/F05、N03-F10/F12/F23/F24、N04-F06/F10、
   N08-F04 与 PM04 C09-F08；compiler maps 和 C23-F09 仍是当前真实 blocker。
-- active catalog：543 Functions / 1602 points。保守完成进度：98/543 Functions（18.05%）、259/1602 points
-  （16.17%）；合同纠正、文档与 bounded slice 不重复计数。
+- active catalog：543 Functions / 1602 points。保守完成进度：99/543 Functions（18.23%）、261/1602 points
+  （16.29%）；合同纠正、文档与 bounded slice 不重复计数。
 - Zcode 未经用户当轮明确启用，不得读取、恢复或管理。
 
 ## 状态维护规则

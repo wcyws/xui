@@ -23,7 +23,7 @@
   #860–#862、C12-F09 #863–#865、C12-F10 #866–#868、PM06 C14-F08 #873–#875、C14-F04 #878/#879、
   C14-F06 #882–#884、C14-F07 #889/#890、C15-F02 #893–#895、C15-F04 #897–#899、C15-F08 #901/#902、
   C16-F05 #906–#908、C13-F12 #910–#912、C13-F05 #915–#917、C13-F11 #920–#922、C16-F06
-  #928–#930。
+  #928–#930、C13-F07 #933–#935。
   对应 Role 已归档，
   相关产品分支与 clean 临时 worktree 已回收。
 - C14-F04/F05/F06/F07/F08 各自只解除 C17-F02/F03 的 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer 依赖。C11-F04
@@ -35,9 +35,10 @@
   C11-F04 尚缺 C13-F06–F10。C13-F06 relay 标识与 C15-F03 冲突仍未裁决；不直接启动 C11-F04、
   C17-F02/F03/F01、C23-F09 或 N05-F01。PM06 C16-F06 `RenderFinalMask` 已完整收口：#928 CLOSED、
   #929/#930 MERGED，product merge `2bf213f9d8495ca3602cb28447e62f1d44c42bb4`，durable main
-  `269c07456656447cca3583f06a504ffb4b0eb202`；唯一 Worker/PM 已归档并回收。一次性 Reviewer 已选择 PM05
-  C13-F07 `BuildHysteria2OutboundIR` 为唯一下一项：它只依赖已合入的 C13-F12，并复用现有 HY2/transport/
-  TLS/FinalMask typed seam；继续避开 C13-F06/C15-F03 冲突且不预派后续链。
+  `269c07456656447cca3583f06a504ffb4b0eb202`。PM05 C13-F07 `BuildHysteria2OutboundIR` 也已完整收口：#933
+  CLOSED、#934/#935 MERGED，product merge `23f15a3bcda4043fa7881744d93c5e6a1ccf28ba`，durable main
+  `7cf2dade5499770d762f097ea81335985e48e5de`；对应 Worker/PM 已归档并回收。下一步由一次性 Reviewer 从
+  C13-F08–F10 与其他 fresh ready leaf 中选择唯一项，继续避开 C13-F06/C15-F03 冲突且不预派后续链。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 
