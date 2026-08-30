@@ -1,7 +1,8 @@
 # C07-F06 — InitializeNodeState
 
-Status: frozen for the unique PM03 Worker. This file is the Worker's only Role
-current; closed-task instructions elsewhere are historical evidence only.
+Status: Ready handoff for PM03 exact-head review. This file remains the
+Worker's only Role current; closed-task instructions elsewhere are historical
+evidence only.
 
 ## Goal and ownership
 
@@ -108,22 +109,28 @@ Tests must also prove diagnostics do not expose stdout/stderr, full command,
 agent path, credentials or config. Keep the proof minimal and tied to this
 Function.
 
-## Worker handoff and document responsibility
+## Ready handoff
 
-Worker records the final implementation head, exact changed paths, focused
-commands/results, provider/consumer chain, side-effect boundary and remaining
-blocker here. Keep this document concise; remove stale lifecycle text instead
-of appending contradictory state. Fully obsolete material is deleted; only
-implemented evidence that remains necessary is retained.
+- Implementation commit: `5c5d0291f0551ee1dba6d1dc8760a87d672f2786`.
+- Changed paths: `internal/controller/bootstrap/node_state.go`,
+  `internal/controller/bootstrap/node_state_test.go`, and this task file only.
+- Verification passed: `go test -count=1 ./internal/controller/bootstrap
+  ./internal/controller/sshtransport ./internal/node/install`; `go test -race
+  -count=1 ./internal/controller/bootstrap`; `gofmt -l` on both touched Go
+  files; `git diff --check`.
+- Provider/consumer chain: persisted Node/Auth/HostKey → C05-F02 pool →
+  C05-F05 `RunStream` → C07-F06 → `/usr/local/bin/xnode init` → PM01 N00-F01
+  state initialization → existing `install.InitResult` → future C07-F09 and
+  downstream consumers.
+- Existing side-effect boundary: C07-F06 only consumes the existing xnode
+  provider's detect, layout, state DB migration/`node.id`, agent install, and
+  unit write/daemon-reload effects; it does not change PM01 or claim later
+  Functions complete.
+- Remaining blocker: none in this Function; PM03 exact-head review is pending.
+  PM01's existing agent-unit/config boundary drift remains a separate
+  complete-Bootstrap blocker.
 
 Follow `docs/README.md`'s unique startup chain, but as Worker use this file as
-the Role route/current. Historical lookup: none unless current/code conflict,
-then report the exact conflict to PM03 before reading one named historical
-object. Document conflict: none at freeze. If one appears, report path, facts
-and impact to PM03 and do not invent product behavior. Worker does not read,
-manage or wait for Zcode; report any candidate to PM03 only.
-
-The Worker must fresh verify its task/session ID, assigned `gpt-5.6-luna/max`,
-uid/USER/HOME/CODEX_HOME, unrestricted filesystem/disabled approval, independent
-cwd/worktree, exact branch/baseline/upstream, sudo/root ability and GitHub
-`wcyws` authentication before editing. Work only in the assigned worktree.
+the Role route/current. Historical lookup remains unnecessary unless current
+or code facts conflict; report any exact conflict to PM03 before reading one
+named historical object. Worker does not read, manage or wait for Zcode.
