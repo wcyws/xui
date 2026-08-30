@@ -35,21 +35,21 @@ Reference 文件：无。
 修改链路、调用关系与数据流闭环：service 只消费 C05-F04 窄 seam；integration 必须证明 persisted Node 的
 CredentialRef 被解析、host key 被持久信任、认证连接执行三条固定只读命令并回传 typed result。
 
-GitHub PM issue / Worker issue：PM tracking #38；Function Issue #995；branch
-`pm02/c03-f06-test-node-ssh`；PR 创建后回填。
+GitHub PM issue / Worker issue：PM tracking #38；Function Issue [#995](https://github.com/wcyws/xui/issues/995)；
+branch `pm02/c03-f06-test-node-ssh`；PR [#996](https://github.com/wcyws/xui/pull/996)。
 
 明确允许但尚未完成的技术债及退出条件：无。
 
 ## Ready 证据
 
-- Worker 状态：Ready；实现 commit `b7fd4e1a16dddfd6c3ecb1e86ceba840d2381e8f` 已 push 到唯一 branch
+- Worker 状态：Ready；最新修复 commit `9e695ffa71e46388ecd81570e88db76cd427a680` 已 push 到唯一 branch
   `pm02/c03-f06-test-node-ssh`，PR [#996](https://github.com/wcyws/xui/pull/996) 待 PM02 exact-head 验收。
 - 修改路径仅为 `internal/controller/nodes/test_ssh.go`、`internal/controller/nodes/test_ssh_test.go` 与
   `internal/controller/nodes/test_ssh_integration_test.go`。
 - Fresh 验证：`gofmt`、`go test -count=1 ./internal/controller/nodes` 与
   `go test -race -count=1 ./internal/controller/nodes` 通过；`git diff --cached --check` 通过。
 - 行为证据：固定以 nil stdin 依次执行 `true`、`uname`、`cat /etc/os-release`，首错停止并返回两份原始
-  stdout；真实 integration 以 migration 后持久化 Credential/Node，经过 `C03-F06 -> C05-F04 Run ->
+  stdout；非空带首尾空白的 opaque nodeID 按原值传递；真实 integration 以 migration 后持久化 Credential/Node，经过 `C03-F06 -> C05-F04 Run ->
   GetConnection -> NodeRepo.Get -> AuthResolver.ResolveAuth -> HostKeyProvider.VerifyHostKey -> Dial`，核对
   host-key 持久化、单次 SSH handshake 与三次 remote exec。
 - 错误证据：`SSH_DNS`、`SSH_CONNECT`、`SSH_AUTH`、`SSH_RUN` 分别稳定映射 `dns`、`connect`、`auth`、

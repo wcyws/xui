@@ -25,8 +25,8 @@
 
 - Active task `C03-F06 TestNodeSSH(nodeID)` 的唯一 Worker 已 Ready：Function Issue
   [#995](https://github.com/wcyws/xui/issues/995)、PR [#996](https://github.com/wcyws/xui/pull/996)、branch
-  `pm02/c03-f06-test-node-ssh`、实现 commit
-  `b7fd4e1a16dddfd6c3ecb1e86ceba840d2381e8f` 与
+  `pm02/c03-f06-test-node-ssh`、最新修复 commit
+  `9e695ffa71e46388ecd81570e88db76cd427a680` 与
   [`workers/c03-f06-test-node-ssh.md`](workers/c03-f06-test-node-ssh.md) 已关联；PM02 负责 fresh exact-head
   验收，Role 活动状态同时以 tracking [#38](https://github.com/wcyws/xui/issues/38) 为准。
 - `C05-F02-HOST-KEY-PROVIDER` 前置切片由任务
