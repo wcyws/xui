@@ -152,6 +152,14 @@
   provider、SHA 与资源回收；C01-F12 Active Worker、#842、branch/PR、baseline、合同和下一步必须回到
   `docs/pm/PM04/README.md`、本轮 Worker task 与 fresh 代码/GitHub。
 
+## 2026-08-30 Supervisor 接管、权限与连续执行纠正
+
+- [`2026-08-30_USER_DIALOGUE_SUPERVISOR_TAKEOVER_CONTINUITY.md`](2026-08-30_USER_DIALOGUE_SUPERVISOR_TAKEOVER_CONTINUITY.md)：
+  关键词 `你是supervisor`、`Root账号权限`、`继续接替`、`不该停`、`不要我每次提醒`；保存本轮关于接替
+  旧 Supervisor、root 是当前用户权限能力、Supervisor 不越级、接管/阶段汇报/单 Function 收口不停顿，以及
+  发生上下文或理解漂移时主动冻结新调度、等待活动 PM 返回、持久化并换届的五条逐字原文。current 规则
+  仍以 `USER_REQUIREMENTS.md`、Supervisor route、`DELIVERY.md` 与 fresh Role/Git/GitHub 事实为准。
+
 ## 2026-08-30 PM04 C09-F08 启动前 current 整理
 
 - [`2026-08-30_PM04_PRE_C09_F08.md`](2026-08-30_PM04_PRE_C09_F08.md)：PM04 从已闭环

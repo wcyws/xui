@@ -38,7 +38,8 @@
   应沿 Role 链上报，并把具体冲突、影响和待裁决项反馈给用户。
 - Supervisor 必须主动判断并执行换届，不得等待用户提醒；触发条件、冻结、持久化、继任确认和旧任务归档
   只由 [`Supervisor route`](../routes/SUPERVISOR.md) 定义，本文件不复制交接流程。
-- Supervisor 在不需要用户产品决策且无需正式交接时持续推进，不以中间汇报代替执行或自行停止。
+- Supervisor 在不需要用户产品决策且无需正式交接时持续推进；接管确认、阶段汇报和单 Function 收口都不是
+  停点，不以中间汇报代替执行或等待用户再次发送“继续”。
 - 只要仍有已指派 PM 尚未返回且不需要用户裁决，Supervisor 的阶段汇报就不结束当前工作；汇报后继续
   高层监控和等待 PM，不把向用户发送回复本身当作停点。
 - 新 Supervisor 完成接管确认后必须立即按 current 自动继续主链；接管成功、单个 PM/Function 收口或
@@ -64,8 +65,8 @@
   与安装脚本），先收敛可复用事实和架构差异，再把确实无依据的产品选择交给用户。
 - 用户只与 Supervisor 对话。正式 Role 必须是独立、可见、可恢复的 Session，并使用当前 Linux 用户自己
   的环境、凭据和 token；项目 Role 不绑定 Linux 用户名，“root 级权限”只要求当前用户具备完全访问及
-  所需系统操作能力，不要求有效 UID 或用户名为 `root`。具体模型、并发和活动状态以 current Role 路由
-  及 fresh 状态为准。
+  所需系统操作能力，不要求有效 UID 或用户名为 `root`，也不得把用户所说的“root 账号/Root 账号权限”
+  解释成切换 Linux `root` 用户。具体模型、并发和活动状态以 current Role 路由及 fresh 状态为准。
 - “项目 Role 不绑定 Linux 用户名”只表示不同 Role/参与者不统一锁到某个账号；同一 Role/任务链的恢复、
   替换和 handoff 默认保持创建者当前 Linux 用户与项目环境。只有用户明确指定时才可跨用户迁移；token、
   credits 或 usage limit 不可用时必须报告 blocker，不得自行切换到另一 Linux 用户作为 fallback。
