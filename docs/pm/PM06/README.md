@@ -72,16 +72,15 @@
 
 ## 当前 Advanced Stream 顺序
 
-当前唯一任务是 `C16-F05 ValidateFinalMask(config, transport)`。它在 PM06-owned
-`internal/xraymodel/advanced/**` 建立唯一 typed `FinalMaskConfig`/QUIC seam，输出现有
-`ir.ValidationReport`；直接 caller 为后续 C16-F06，无 direct callee。C16-F06 后续由 C17-F02/F03 消费，
-本 lifecycle 不实现任何 caller，也不修改只读消费的 `transport.Config` 或 `ir.ValidationReport`。
+当前唯一任务是 `C16-F06 RenderFinalMask(config)`。它只在 PM06-owned
+`internal/xraymodel/advanced/**` 复用已合入的 typed `FinalMaskConfig` 和 C16-F05 `ValidateFinalMask`，输出
+typed JSON object。调用链为 `FinalMaskConfig -> C16-F05 -> C16-F06 -> future C17-F02/F03`；本 lifecycle
+不实现 callers，也不修改 transport/security/compiler/IR。
 
-pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
-`infra/conf/transport_finalmask.go`、`infra/conf/transport_internet.go` 与相关 Hysteria transport 配置冻结
-TCP/UDP mask 类型、QUIC congestion/profile 和关键范围。采用其实际允许集合和边界；拒绝其 Build 期间
-lowercase/default 写回、debug 环境变量副作用及旧 Hysteria 字段兼容路径。C15-F08 closeout 已迁入
-[`2026-08-30_PM06_PRE_C16_F05.md`](../../archive/2026-08-30_PM06_PRE_C16_F05.md)。
+冻结行为：validator-first；非法配置返回 zero typed output + stable typed error；合法配置忠实渲染 TCP/UDP
+masks、可选 settings 与完整 QUIC params/settings；空 TCP/UDP arrays 省略；确定、不修改输入、无
+partial/fallback/retry。C16-F05 closeout 已迁入
+[`2026-08-30_PM06_PRE_C16_F06.md`](../../archive/2026-08-30_PM06_PRE_C16_F06.md)。
 
 ## 完成定义
 
@@ -93,35 +92,17 @@ lowercase/default 写回、debug 环境变量副作用及旧 Hysteria 字段兼�
 
 ## 当前状态
 
-- 状态：C16-F05 lifecycle 已完成；唯一 Function Issue
-  [#906](https://github.com/wcyws/xui/issues/906) CLOSED；唯一普通产品 PR
-  [#907](https://github.com/wcyws/xui/pull/907) MERGED；product merge
-  `f31001d614cee9022ff6615716d376cd50bfb32c`；tracking
-  [#298](https://github.com/wcyws/xui/issues/298) OPEN。
-- PM Session：`01a051cb-3fd8-7503-bd7c-97ca51639591`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
-  worktree `/home/capi/.codex/worktrees/c1fa/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
-  unrestricted、approval never 与 sudo/root capability 已 fresh 验证。
-- baseline：`HEAD=origin/main@9a3b57a094de34dd485c56511b7413ea5817f5fc`，包含 Supervisor dispatch
-  #905；唯一实现 branch `pm06/c16-f05-validate-final-mask`。
-- Worker：唯一正式 Worker Session `01a051d2-6052-7b61-94e1-f0d98eaf3995`，固定
-  `gpt-5.6-luna` / reasoning `max`，系统分配 worktree `/home/capi/.codex/worktrees/7ae8/xui`；用户 `capi`
-  自有 HOME/CODEX_HOME/GitHub 认证，filesystem unrestricted、approval never 与 sudo/root capability 已
-  fresh 验证。启动 HEAD `bd7cebc49a4af8801386620880f22bf633b359ec`，branch/upstream 已收敛到唯一
-  `pm06/c16-f05-validate-final-mask`，工作区干净；PM 启动验收通过。完成后 Session 已归档，remote branch
-  已由 merge lifecycle 删除，clean Worker worktree 与 merged local branch 已回收。
+- 状态：C16-F06 pre-Worker；唯一 Function Issue [#928](https://github.com/wcyws/xui/issues/928) OPEN；唯一普通
+  产品 PR 尚未创建；tracking [#298](https://github.com/wcyws/xui/issues/298) OPEN。
+- PM Session：本次正式 PM06 Session，固定 `gpt-5.6-sol` / reasoning `medium`；assigned worktree
+  `/home/capi/.codex/worktrees/a78a/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem unrestricted、
+  approval never 与 sudo/root capability 已 fresh 验证。
+- baseline：`HEAD=origin/main@72b1dfcafc5dca373fddaa5b255ec6dde047d9f7`，包含 #921–#927；唯一实现 branch
+  `pm06/c16-f06-render-final-mask`。fresh 查询确认启动前无重复 C16-F06 Function Issue、普通产品 PR 或远端实现分支。
+- Worker：尚未启动；启动后只允许一个正式 Worker Session，固定 `gpt-5.6-luna` / reasoning `max`，独立
+  worktree，并完成模型、权限、用户环境、Git/GitHub、baseline、branch 与重复 Role 验收后才记 Active。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
-  `docs/pm/PM06/workers/C16-F05.md`。`internal/xraymodel/transport/**` 与 `internal/xraymodel/ir/**` 只读；
-  如需修改则停止并上报 Supervisor。
-- 不启动 C16-F06、C13-F12/F05-F11、C11-F04、C15-F03、C17-F02/F03/F01、C23-F09、N05-F01，
-  不预派后续链；C15-F03 的 allowInsecure/removed-feature 冲突保持未裁决。
-- Worker implementation `b8d643fa6017afb89cd2b88f3b3d97e84239cff1`；首次 Ready head
-  `08ed8c357aad0d69ec01bf9f4232bf6e87d7c23b`；PM 要求补齐 mask settings 数据 seam 后的 accepted head
-  `feb797ae3bd878ba290c207976996ed1f7a86145`；PM acceptance/final PR head
-  `ec1c61deeaadb9d517f526ac064323464f246b9d`。
-- PM 已核对完整 diff/allowlist：typed `FinalMaskConfig` 携带 nominal TCP/UDP mask、可选 pinned-compatible
-  settings 与完整 QUIC 参数；validator 使用 pinned mask/congestion/profile/bandwidth/range 规则，稳定输出
-  `ir.ValidationReport`，不修改输入，也不按 transport kind 额外禁止 mask。调用链为 typed config → C16-F05
-  provider → 后续 C16-F06 consumer；caller 保持未启动。
-- PM fixed-head 验证：`go test -count=1 ./internal/xraymodel/advanced/...`、
-  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 diff-check 全部通过。
-  merged main 独立复验同样通过。当前没有技术债或 blocker；未启动或预派下一 Function。
+  `docs/pm/PM06/workers/C16-F06.md`。不得修改 transport/security/compiler/IR 或其他 PM 产品路径。
+- 排除 C13-F06–F10、C15-F03、其他 C16、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01；不预派后续链；
+  C13-F06 relay 标识与 C15-F03 allowInsecure/removed-feature 冲突保持未裁决。
+- 下一步：创建并验收唯一正式 Worker；实现、fixed-head review、同一 PR 返修、PM 合并与完整 lifecycle 收口。

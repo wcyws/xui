@@ -269,6 +269,14 @@
   C16-F05 Active Worker、Function Issue/PR、branch、合同和下一步必须回到 `docs/pm/PM06/README.md`、
   本轮 Worker task 与 fresh GitHub/Session 事实。
 
+## 2026-08-30 PM06 C16-F06 启动前 current 整理
+
+- [`2026-08-30_PM06_PRE_C16_F06.md`](2026-08-30_PM06_PRE_C16_F06.md)：PM06 从已闭环 C16-F05 进入
+  C16-F06 前的 typed FinalMask provider、lifecycle、baseline 与冻结渲染边界证据；关键词 `PM06`、
+  `C16-F06`、`C16-F05`、`#906/#907/#928`、`RenderFinalMask`、`FinalMaskConfig`。仅用于追溯旧 Worker、
+  SHA、验证、回收与直接 provider；C16-F06 Active Worker、branch/PR、合同和下一步必须回到
+  `docs/pm/PM06/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
+
 ## 2026-08-30 Supervisor C14-F07 收口后换届
 
 - [`2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md`](2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md)：记录
