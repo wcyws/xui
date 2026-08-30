@@ -44,3 +44,15 @@ builders、Bundle、Draft/deployment、通用用户路由，以及 cache/retry/f
 读取、列举、恢复或管理 Zcode。
 
 文档冲突：无。发现冲突或会改变业务行为的缺口时停止实现，按 Worker → PM → Supervisor 上报，不自行猜测。
+
+## 实施证据（2026-08-30）
+
+- Implementation commit：`48aea18a0294a44d9596219502474d45d8ef6d13`。
+- 修改路径仅为 `internal/xraymodel/compiler/minimal_routing.go` 和
+  `internal/xraymodel/compiler/minimal_routing_test.go`；未修改 IR、其他 PM 或 Supervisor 文档。
+- 已实现冻结签名、显式映射、`rules` non-nil 空数组、`(tag,id,port)` 副本排序、输入不变、严格
+  `inbound_id` 错误和 nil-on-error；成功结果已交给 `RenderCanonicalJSON` 做 caller-shaped 验证。
+- 验证通过：`go test -count=1 ./internal/xraymodel/compiler`、`go test -race -count=1
+  ./internal/xraymodel/compiler`、`go vet ./internal/xraymodel/compiler`、`go build
+  ./internal/xraymodel/compiler`、gofmt 与 staged `git diff --check`。
+- 未删除任何业务代码、fallback、兼容、备用或降级逻辑；未扩张到合同外 Function。产品 PR 创建后补录实际 PR/head。
