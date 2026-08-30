@@ -42,7 +42,7 @@
 - PM tracking：[#269](https://github.com/wcyws/xui/issues/269)
 - Branch：`pm03/c07-f04-install-node-layout`
 - Exact source baseline：`origin/main@2df292e502c412682486d2d16896b10562a7a22e`
-- PR：PM 在 Worker 启动前创建并在本文件补齐。
+- PR：[#990](https://github.com/wcyws/xui/pull/990)，target `main`。
 
 ## 允许与禁止路径
 
