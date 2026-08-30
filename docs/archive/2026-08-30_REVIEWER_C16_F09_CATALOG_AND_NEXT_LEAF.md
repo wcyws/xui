@@ -1,7 +1,7 @@
 # 2026-08-30 Reviewer：C16-F09 catalog 与下一 ready leaf
 
 本报告保存一次性 Reviewer 在 `origin/main@a8e845defbe1fc9996ec685c9ef66859ded3df07`
-上的阶段结论。动态 GitHub、Role 和代码状态仍须 fresh 查询。
+上的阶段结论，文档集成 PR 为 #951。动态 GitHub、Role 和代码状态仍须 fresh 查询。
 
 ## Catalog 事实修正
 
