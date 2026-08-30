@@ -18,3 +18,13 @@
 - 文档整理：本文件保存任务 current 与证据；需要修改 PM06 README/archive index 的事项精确交接 PM。
 - 上下文：遵守 `docs/README.md` 唯一启动链；只展开 PM06 route/current、DELIVERY/GITHUB 与指定 C17 Review。
 - 文档冲突：无；发现冲突或会改变产品行为且无 current/代码依据时，按 Worker → PM → Supervisor 上报。
+
+## 启动验收
+
+- Worker Session：`01a05039-7113-7100-a4a9-f1dca2e3fbe1`，status active，`gpt-5.6-luna` / `max`。
+- 环境：`uid=1002(capi)`；`HOME=/home/capi`；`CODEX_HOME=/home/capi/.codex`；filesystem unrestricted /
+  danger-full-access；approval never；root 级能力可用；GitHub `wcyws` token 可用。
+- Worktree：`/home/capi/.codex/worktrees/f1b2/xui`，clean detached
+  `HEAD@f6f2d152d5dc50ecf4e299bc3ae08537388442dd`；`origin/main@50a8fe42868f556b2207ade7ecfd4f7a265c369d`。
+- 唯一实现 branch：`pm06/c17-f08-render-canonical-json`；启动时无目标 PR、无第二 Worker/branch。
+- PM 验收结论：通过；允许同一 Worker 开始实现。

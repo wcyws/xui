@@ -97,7 +97,8 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前任务：仅 C17-F08 `RenderCanonicalJSON(config)`；PM tracking
   [#298](https://github.com/wcyws/xui/issues/298) 与唯一普通 Function Issue
   [#851](https://github.com/wcyws/xui/issues/851) 均 OPEN。创建 Worker 前 fresh 核验无既存 C17-F08 Worker、
-  产品 branch 或产品 PR；Active Worker：待创建并验收。
+  产品 branch 或产品 PR；Active Worker：`01a05039-7113-7100-a4a9-f1dca2e3fbe1`，`gpt-5.6-luna` / `max`，
+  status active，assigned worktree `/home/capi/.codex/worktrees/f1b2/xui`。
 - fresh baseline：`origin/main@50a8fe42868f556b2207ade7ecfd4f7a265c369d`。当前没有
   `internal/xraymodel/compiler` package；C17-F08 是 2-point pure/adapter leaf，direct callers 为 C17-F01/C17-F09、
   direct callees 为空。产品允许路径仅 `internal/xraymodel/compiler/**`，Worker 文档仅
@@ -111,9 +112,12 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 - 当前 blocker：C17-F08 完成后仍缺 C11-F04/C12/C13 实际 input/builders 与其余 C17 compiler leaves；
   C17-F01、C23-F09、N05-F01 均不可声称可用。后续每次只选择一个既有 Function，不新增 cache/retry/fallback、
   第二套 map store 或一次性 compiler 实现。
-- 下一步：先创建并验收唯一正式 Worker（`gpt-5.6-luna` / `max`、当前 saved project、独立 worktree/完全访问），
-  回写 exact Session/环境/baseline/branch/token 后再授权实现；返修、fixed-head 验收、唯一产品 PR 合并与资源回收
-  均由本 PM 完成。跨 ownership 冲突沿 Worker → PM → Supervisor 上报。
+- Worker 启动验收：`uid=1002(capi)`；`HOME=/home/capi`；`CODEX_HOME=/home/capi/.codex`；filesystem
+  unrestricted / danger-full-access；approval never；`sudo -n id -u=0`；GitHub account `wcyws`、HTTPS/token 可用；
+  clean detached `HEAD@f6f2d152d5dc50ecf4e299bc3ae08537388442dd`，目标唯一 branch
+  `pm06/c17-f08-render-canonical-json` 同 SHA，`origin/main@50a8fe42868f556b2207ade7ecfd4f7a265c369d`。
+- 下一步：已验收的同一 Worker 在唯一 branch 实现、验证并创建唯一产品 PR；返修、fixed-head 验收、合并与资源
+  回收均由本 PM 完成。跨 ownership 冲突沿 Worker → PM → Supervisor 上报。
 - 已完成能力：C14-F01 constructor、C14-F03 validation 与 C15-F06 REALITY short ID generator 已在 main；
   旧 lifecycle 证据按相关性归档，不作为 current Session/branch/main 恢复入口。
 - Reference：本阶段 Review 未新增或读取 Reference；只有后续具体 Xray config 字段语义在 current 文档和代码
