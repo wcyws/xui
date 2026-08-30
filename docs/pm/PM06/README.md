@@ -70,14 +70,14 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 当前 Advanced Stream 任务
+## 最新 Advanced Stream 能力
 
-当前唯一任务是 `C16-F07 ValidateXMUX(config)`。它只在 PM06-owned
+最新完成的是 `C16-F07 ValidateXMUX(config)`。它只在 PM06-owned
 `internal/xraymodel/advanced/**` 建立 pinned Xray-core `v26.7.28@5ca6f4b7` 六字段 typed XMUX 输入并返回
 确定性的 `ValidationReport`。校验仅拒绝解析后正上界同时启用的 `maxConcurrency` 与 `maxConnections`，
 保留范围字符串且不修改输入；最小表驱动测试覆盖空值、单侧合法和互斥非法。
 
-本 lifecycle 只实现 provider，不实现唯一 caller C16-F08，不实现 C16-F10 或任何 compiler caller；也不触碰
+本 lifecycle 只实现 provider，唯一 caller C16-F08 已解除依赖但尚未启动；不实现 C16-F10 或任何 compiler caller，也不触碰
 C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 closeout 已迁入
 [`2026-08-30_PM06_PRE_C16_F07.md`](../../archive/2026-08-30_PM06_PRE_C16_F07.md)。
 
@@ -91,10 +91,11 @@ C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 clos
 
 ## 当前状态
 
-- 状态：C16-F07 Worker 已通过 PM fixed-head 验收；唯一 Function Issue
-  [#952](https://github.com/wcyws/xui/issues/952) OPEN；tracking
+- 状态：C16-F07 lifecycle 已完成；唯一 Function Issue
+  [#952](https://github.com/wcyws/xui/issues/952) CLOSED；tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN；唯一普通产品 PR
-  [#953](https://github.com/wcyws/xui/pull/953) OPEN/MERGEABLE；唯一实现 branch `pm06/c16-f07-validate-xmux`。
+  [#953](https://github.com/wcyws/xui/pull/953) MERGED；product merge 与 durable main
+  `ea8ebf2c806ec64cf626ba2202d7887ae1234150`。
 - PM Session：正式 Session `01a052e4-a93c-7be1-93a6-c463f08a9d57`，固定 `gpt-5.6-sol` / reasoning
   `medium`；assigned worktree `/home/capi/.codex/worktrees/b232/xui`。当前 Linux 用户 `capi`（uid 1002），
   HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、GitHub 认证、filesystem unrestricted、approval never
@@ -102,7 +103,7 @@ C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 clos
 - baseline：fresh `origin/main@f67e8c26f1968fc7a03008e6168c1a53b27f5163`；创建前确认没有重复
   C16-F07 Function Issue、产品 PR 或远端实现分支，Reviewer PR #951 已合并且不属于产品实现。
 - Worker：唯一正式 Session `01a052ea-9f9f-7ce2-a200-807c6341d701`，固定 `gpt-5.6-luna` / reasoning
-  `max`，由 capi saved project 创建并分配独立 worktree `/home/capi/.codex/worktrees/2640/xui`；当前状态 active。
+  `max`，由 capi saved project 创建并分配独立 worktree `/home/capi/.codex/worktrees/2640/xui`；现已归档。
   用户 `capi`（uid 1002）、HOME/CODEX_HOME、filesystem unrestricted、approval never、`sudo -n true`、
   GitHub 认证、唯一 branch 与 merge-base 已核验；初始 detached materialization 已在同一 Worker worktree 内
   附着既有 `pm06/c16-f07-validate-xmux`，启动验收通过。
@@ -111,9 +112,11 @@ C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、C23-F09、N05-F01。C16-F09 clos
   `To > 0` 互斥语义、范围字符串保持、确定性、输入不变、无 caller 与 allowlist；没有产品返修项。
 - PM fixed-head 验证：`gofmt -d internal/xraymodel/advanced/xmux.go internal/xraymodel/advanced/xmux_test.go`、
   `go test -count=1 ./internal/xraymodel/advanced/...`、`go test -count=1 ./internal/xraymodel/...` 与
-  `git diff --check origin/main...HEAD` 全部通过。
+  `git diff --check origin/main...HEAD` 全部通过；merged-main 同范围验证也已通过。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F07.md`。PM 可维护本 README 与本 lifecycle 必需的 PM06 archive/index。
 - 排除 C16-F08、C16-F10、任何 compiler caller、C13-F06、C15-F03、C11-F04、C17-F02/F03/F01、
   C23-F09、N05-F01；不预派后续链，不自行裁决 relay 标识、allowInsecure 或 removed-feature。
+- 生命周期收口：Worker Session 已归档；远端实现分支已删除；clean Worker worktree 与 merged local branch
+  已回收。C16-F08 是唯一下游 caller，是否启动仍由 Supervisor fresh 决定；不预派。
 - blocker / 技术债：无。
