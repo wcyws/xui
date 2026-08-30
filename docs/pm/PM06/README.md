@@ -95,16 +95,19 @@ renderer，无需额外 Reference。C14-F08 完整收口已迁入
 
 ## 当前状态
 
-- 状态：C14-F04 lifecycle 已启动；唯一 Function Issue [#878](https://github.com/wcyws/xui/issues/878) OPEN；
-  尚未创建产品 PR。
+- 状态：C14-F04 Worker Ready，PM fixed-head 验收通过；唯一 Function Issue
+  [#878](https://github.com/wcyws/xui/issues/878) OPEN，唯一普通产品 PR
+  [#879](https://github.com/wcyws/xui/pull/879) OPEN。
 - PM Session：`01a050e9-71bd-7f81-b04a-c8ffe6c5d1d2`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/5dd0/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo/root capability 已 fresh 验证。
 - baseline：`origin/main@e5d330f90655e6ea0aa3f70e3635ee098880fb4a`（#877 merge）；PM tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无 C14-F04/函数名普通 Issue、
   产品 PR、本地或远端 branch；正式 Session 列表确认无 Active Worker。
-- Active Worker：等待创建唯一正式 Worker `gpt-5.6-luna` / `max`；唯一产品 branch 预定为
-  `pm06/c14-f04-render-raw-settings`。
+- Active Worker：唯一正式 Worker Session `01a050ed-6d78-7311-952d-ff8717618856`
+  (`gpt-5.6-luna` / `max`)；assigned worktree `/home/capi/.codex/worktrees/bd4f/xui`，用户 `capi` 自有
+  HOME/CODEX_HOME/认证/token、完全访问、approval never 与 sudo/root capability。Worker Ready 后已 detach
+  到 exact Ready head 并确认 clean；未创建第二 Worker、branch、Issue 或 PR。
 - 合同与依赖：C14-F01 typed RAW arm、C14-F03 validator 及 C14-F05/F08 renderer 风格已在 main；C14-F04
   必须 validator-first，成功输出 typed zero-value `RawSettingsJSON{}` 且 JSON 精确 `{}`；失败为 zero typed
   output + typed `DomainError`，context 含 path/validation_code。
@@ -113,5 +116,11 @@ renderer，无需额外 Reference。C14-F08 完整收口已迁入
 - 最小验证：合法 RAW、精确 `{}`、validator-first、invalid kind/arm/config zero typed error/context、
   deterministic/input unchanged、内部与外部 caller-shaped focused tests、相关 package test/race/vet 及
   `go test ./internal/xraymodel/...`。
-- 删除/债务：不得删除业务代码、fallback、兼容、备用或降级逻辑；当前无计划技术债或 blocker。
-- 下一步：创建并验收唯一正式 Worker，随后由 PM fixed-head review、合并唯一产品 PR并完成 lifecycle 收口。
+- Worker Ready：implementation commit `92a7270efaf5be90824b538308f095fc81dadb97`；Ready head
+  `2aba5b53379269ad6731d8a16a49b80d0a74880e`。新增 `RawSettingsJSON{}`、validator-first
+  `RenderRawSettings` 与最小 internal/external caller-shaped tests。
+- PM fixed-head 验收：allowlist PASS；C14-F04 → C14-F03 且 validator-first；合法 RAW 返回 typed zero value
+  且 marshal 精确 `{}`；invalid kind/arm/config 返回 zero typed `DomainError`，context 含 path/validation_code；
+  deterministic/input unchanged。focused test、transport race、xraymodel vet/test、gofmt 与 diff-check 全部 PASS。
+- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无新增技术债或 blocker。
+- 下一步：合并唯一产品 PR，关闭 Function Issue，回收 Worker/branch/worktree/Session，并完成领域文档收口。
