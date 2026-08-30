@@ -98,23 +98,33 @@ JSON names 与三项归零语义，和 current 产品裁决一致。C14-F06 收�
 
 ## 当前状态
 
-- 状态：C14-F07 lifecycle active；唯一 Function Issue
-  [#889](https://github.com/wcyws/xui/issues/889) OPEN；产品 PR 尚未创建。
+- 状态：C14-F07 lifecycle 已完成；唯一 Function Issue
+  [#889](https://github.com/wcyws/xui/issues/889) CLOSED，唯一普通产品 PR
+  [#890](https://github.com/wcyws/xui/pull/890) MERGED。
 - PM Session：`01a05157-fcb9-7fb2-aff7-47b59c8e3b1f`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/cdb3/xui`，用户 `capi` 自有 HOME/CODEX_HOME/认证/token，完全访问、
   approval never、sudo/root capability 已 fresh 验证。
 - baseline：`HEAD=origin/main@996b634a4562bea666a8b539b1fc874334e219fd`（产品裁决 PR #888 merge）；PM tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。fresh duplicate search确认无既有 C14-F07/函数名普通
   实现 Issue、产品 PR 或实现 branch；正式 Session 列表确认启动前无 Active Worker。
-- Active Worker：等待创建唯一正式 Worker；固定 `gpt-5.6-luna` / `max`，基于唯一实现 branch
-  `pm06/c14-f07-render-grpc`。启动验收后补充 exact Session/worktree/权限/baseline。
+- Active Worker：无。唯一正式 Worker Session `01a0515b-8f4f-7700-bce8-73f0a8d27f75`
+  (`gpt-5.6-luna` / `max`) assigned worktree `/home/capi/.codex/worktrees/7986/xui`，使用用户 `capi` 自有
+  HOME/CODEX_HOME/认证/token，filesystem unrestricted、approval never；已在 Ready handoff 后归档。启动时
+  唯一 branch 短暂被 PM worktree占用，PM 在同一 clean `c55cd66` detach 后 Worker 恢复 checkout；未创建
+  replacement Worker/branch/Issue/PR。Worker 环境 `sudo -n` 不可用但 gid 0/属于 sudo group，且本 Function
+  无特权系统操作，未影响实现或验证。
 - 合同与依赖：C14-F01 `Config`/`KindGRPC`/placeholder `GRPCSettings{}`、C14-F03 validator 与相邻 typed renderer
   风格已在 main；pinned Xray-core 八字段 surface 与 current 冻结合同一致，无产品冲突。
 - 允许路径：产品仅 `internal/xraymodel/transport/**`；Worker 文档仅
   `docs/pm/PM06/workers/C14-F07.md`；PM current、archive/index 与 #298 由 PM 维护。
-- 最小验证：八字段 typed/JSON、zero-value、三项归一化、wrong/missing/multiple arm、validator-first、zero typed
-  DomainError/path/validation_code、deterministic/input unchanged、internal/external caller-shaped tests；transport
-  focused/race 与 `go test`/`go vet ./internal/xraymodel/...`。
-- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；当前无技术债或 blocker。
-- 下游：本轮完成后仅解除 C17-F02/F03 的 gRPC renderer edge；不使 C17-F02/F03 或 C17-F01 ready，不解除
+- Worker Ready：implementation `df1b8ea38a9dd1d8b212ecb4e86c37372b8e6e8b`；evidence correction/product
+  Ready `128780da0bb803e064b2a848eb0484713a6f8cdd`；Worker docs head
+  `6476ee123d2d49a6685b3faf859e3e9017c82cc7`。实际产品路径仅
+  `internal/xraymodel/transport/**`，Worker 文档仅 `docs/pm/PM06/workers/C14-F07.md`。
+- PM fixed-head 验收：allowlist PASS；C14-F07 → C14-F03 且 validator-first；八字段 typed/exact JSON mapping、
+  zero-value、三项归一化、wrong/missing/multiple arm、zero typed DomainError path/validation_code、deterministic、
+  normalization input unchanged 与 internal/external caller-shaped tests PASS。transport focused/race、
+  `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 diff-check 全部 PASS。
+- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无技术债或 blocker。
+- 下游：仅解除 C17-F02/F03 的 gRPC renderer edge；不使 C17-F02/F03 或 C17-F01 ready，不解除
   C23-F09/N05-F01；不预派下一 Function。
