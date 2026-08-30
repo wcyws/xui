@@ -10,21 +10,21 @@
 
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
-  authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C07-F02 已成为 Run 的首个
-  真实上层 caller。其下游是否 Active、Ready 或已收口仍只认 fresh Issue/PR/Role/代码与 owning PM
-  current，不从本页恢复动态结论。
+  authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
+  输出，C07-F02 已成为 Run 的首个真实上层 caller。其下游是否 Active、Ready 或已收口仍只认 fresh
+  Issue/PR/Role/代码与 owning PM current，不从本页恢复动态结论。
 - 实现只在 assigned worktree；共享树仅作 fresh 只读核验。PM 可按职责检查/回收自己的 Worker worktree，Supervisor 只查高层 metadata；具体边界见 `DELIVERY.md`。
 
 ## 当前 blocker 与下一步
 
-- SSH host-key、最小连接池、非交互命令执行与首个 Bootstrap consumer 已收口：`C05-F02 GetConnection`
+- SSH host-key、最小连接池、非交互命令执行、实时分流输出与首个 Bootstrap consumer 已收口：`C05-F02 GetConnection`
   只把通过按 Node 持久 `HostKeyProvider` 验证的 authenticated connection 纳入 pool；`C05-F04 Run` 在共享
-  连接上为每次调用创建独立 session；`C07-F02 ProbeBootstrapEnvironment` 通过 Run 按固定顺序完成五项
-  只读探测并产出 PM01 `EnvironmentReport`。这已闭合 persisted provider → pool → Run → bootstrap-domain
-  consumer，但 `C07-F09` 尚未实现，因此一键 Bootstrap 用户链仍未闭环。下一次 fresh Reviewer 必须全局
-  比较唯一 ready leaf；PM03 current 的 `C05-F05 RunStream` 只是候选，不是派发授权。keepalive、retry/
-  backoff、health、dead-connection eviction、concurrent-miss coalescing 与 output limits 仍未冻结，不得顺带
-  发明。
+  连接上为每次调用创建独立 session；`C05-F05 RunStream` 复用同一 pool 和独立 session，通过 typed
+  `stdout|stderr` sink 串行实时送达并返回完整分离结果；`C07-F02 ProbeBootstrapEnvironment` 通过 Run 按
+  固定顺序完成五项只读探测并产出 PM01 `EnvironmentReport`。RunStream 尚无真实上层 production caller，
+  `C07-F09` 也尚未实现，因此一键 Bootstrap 用户链仍未闭环。下一次 fresh Reviewer 必须全局比较唯一 ready
+  leaf；PM03 current 的 `C07-F04` 只是首个已解锁 consumer 候选，不是派发授权。keepalive、retry/backoff、
+  health、dead-connection eviction、concurrent-miss coalescing 与 output limits 仍未冻结，不得顺带发明。
 - C11-F04 仍缺 C13-F06 的 VLESS 出站构造；C13-F06 relay 标识与 C15-F03
   `allowInsecure`/removed-feature 是两个独立的未决产品选择，均不得直接启动或自行选边。完整冻结范围见
   [`PRODUCT.md`](PRODUCT.md#未决事项)。
@@ -42,11 +42,11 @@
 ## 当前能力摘要
 
 - Controller：真实 SQLite、Repository、按 Node 持久 SSH host-key trust provider、最小 authenticated SSH
-  connection pool、非交互远程命令执行与 Bootstrap environment probe、HTTP/API/SPA、HTTP/HTTPS lifecycle、
-  compile-time embedded SPA 和 production binary smoke；一键 Bootstrap 编排尚未闭环。
+  connection pool、非交互远程命令执行、实时 stdout/stderr 分流与 Bootstrap environment probe、HTTP/API/SPA、
+  HTTP/HTTPS lifecycle、compile-time embedded SPA 和 production binary smoke；一键 Bootstrap 编排尚未闭环。
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；尚不代表完整 Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 107/543 Functions、280/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 108/543 Functions、284/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
