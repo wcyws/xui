@@ -9,18 +9,18 @@
 ## 当前工作锁
 
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
-- C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 的持久 SSH host-key
-  provider 前置切片也已合入。其下游是否 Active、Ready 或已收口仍只认 fresh Issue/PR/Role/代码与
-  owning PM current，不从本页恢复动态结论。
+- C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已把持久 SSH
+  host-key provider 绑定到 mandatory verifier，并交付最小 authenticated connection pool。其下游是否
+  Active、Ready 或已收口仍只认 fresh Issue/PR/Role/代码与 owning PM current，不从本页恢复动态结论。
 - 实现只在 assigned worktree；共享树仅作 fresh 只读核验。PM 可按职责检查/回收自己的 Worker worktree，Supervisor 只查高层 metadata；具体边界见 `DELIVERY.md`。
 
 ## 当前 blocker 与下一步
 
-- SSH host-key 产品行为与 PM02 持久 provider 已收口：migration 2005 `node_ssh_host_keys` 保存每 Node 当前
-  完整 key，`HostKeyProvider.VerifyHostKey` 提供首次保存、相同 key no-op、变化时原子替换并继续连接的
-  seam。下一步由 fresh PM03 冻结 C05-F02，将该 seam 绑定到 C05-F01 mandatory callback 并实现最小
-  connection pool；keepalive/retry/health/concurrent-miss 仍未冻结。PM03 tracking #269 中旧的“等待用户
-  host-key 裁决”已过时，PM03 启动时必须先整理。
+- SSH host-key 与最小连接池主链已收口：migration 2005 `node_ssh_host_keys` 按 Node 保存当前完整 key，
+  `C05-F02 GetConnection` 使用同一 operation context 将 `HostKeyProvider.VerifyHostKey` 绑定到 C05-F01
+  mandatory callback，并只把 authenticated connection 纳入 pool。当前尚无 production caller，不能宣称
+  SSH 用户链闭环；下一次 fresh Reviewer 应全局比较，当前直接 consumer 候选为 PM03 C05-F04 `Run`。
+  keepalive/retry/health/concurrent-miss coalescing 仍未冻结，不得顺带发明。
 - C11-F04 仍缺 C13-F06 的 VLESS 出站构造；C13-F06 relay 标识与 C15-F03
   `allowInsecure`/removed-feature 是两个独立的未决产品选择，均不得直接启动或自行选边。完整冻结范围见
   [`PRODUCT.md`](PRODUCT.md#未决事项)。
@@ -37,11 +37,12 @@
 
 ## 当前能力摘要
 
-- Controller：真实 SQLite、Repository、按 Node 持久 SSH host-key trust provider、HTTP/API/SPA、HTTP/HTTPS
-  lifecycle、compile-time embedded SPA 和 production binary smoke。
+- Controller：真实 SQLite、Repository、按 Node 持久 SSH host-key trust provider、最小 authenticated SSH
+  connection pool、HTTP/API/SPA、HTTP/HTTPS lifecycle、compile-time embedded SPA 和 production binary
+  smoke；SSH pool 尚无 production caller。
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；尚不代表完整 Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 104/543 Functions、271/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 105/543 Functions、274/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
