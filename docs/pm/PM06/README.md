@@ -93,9 +93,10 @@ lowercase/default 写回、debug 环境变量副作用及旧 Hysteria 字段兼�
 
 ## 当前状态
 
-- 状态：C16-F05 pre-Worker 启动；唯一 Function Issue
-  [#906](https://github.com/wcyws/xui/issues/906) OPEN；fresh 无重复 C16-F05/ValidateFinalMask Function Issue、
-  产品 PR 或实现 branch；唯一 draft 产品 PR [#907](https://github.com/wcyws/xui/pull/907)；tracking
+- 状态：C16-F05 lifecycle 已完成；唯一 Function Issue
+  [#906](https://github.com/wcyws/xui/issues/906) CLOSED；唯一普通产品 PR
+  [#907](https://github.com/wcyws/xui/pull/907) MERGED；product merge
+  `f31001d614cee9022ff6615716d376cd50bfb32c`；tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。
 - PM Session：`01a051cb-3fd8-7503-bd7c-97ca51639591`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
   worktree `/home/capi/.codex/worktrees/c1fa/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
@@ -106,7 +107,8 @@ lowercase/default 写回、debug 环境变量副作用及旧 Hysteria 字段兼�
   `gpt-5.6-luna` / reasoning `max`，系统分配 worktree `/home/capi/.codex/worktrees/7ae8/xui`；用户 `capi`
   自有 HOME/CODEX_HOME/GitHub 认证，filesystem unrestricted、approval never 与 sudo/root capability 已
   fresh 验证。启动 HEAD `bd7cebc49a4af8801386620880f22bf633b359ec`，branch/upstream 已收敛到唯一
-  `pm06/c16-f05-validate-final-mask`，工作区干净；PM 启动验收通过。
+  `pm06/c16-f05-validate-final-mask`，工作区干净；PM 启动验收通过。完成后 Session 已归档，remote branch
+  已由 merge lifecycle 删除，clean Worker worktree 与 merged local branch 已回收。
 - 冻结边界：产品只改 `internal/xraymodel/advanced/**`；Worker 文档只改
   `docs/pm/PM06/workers/C16-F05.md`。`internal/xraymodel/transport/**` 与 `internal/xraymodel/ir/**` 只读；
   如需修改则停止并上报 Supervisor。
@@ -114,11 +116,12 @@ lowercase/default 写回、debug 环境变量副作用及旧 Hysteria 字段兼�
   不预派后续链；C15-F03 的 allowInsecure/removed-feature 冲突保持未裁决。
 - Worker implementation `b8d643fa6017afb89cd2b88f3b3d97e84239cff1`；首次 Ready head
   `08ed8c357aad0d69ec01bf9f4232bf6e87d7c23b`；PM 要求补齐 mask settings 数据 seam 后的 accepted head
-  `feb797ae3bd878ba290c207976996ed1f7a86145`。唯一产品 PR #907 已 Ready。
+  `feb797ae3bd878ba290c207976996ed1f7a86145`；PM acceptance/final PR head
+  `ec1c61deeaadb9d517f526ac064323464f246b9d`。
 - PM 已核对完整 diff/allowlist：typed `FinalMaskConfig` 携带 nominal TCP/UDP mask、可选 pinned-compatible
   settings 与完整 QUIC 参数；validator 使用 pinned mask/congestion/profile/bandwidth/range 规则，稳定输出
   `ir.ValidationReport`，不修改输入，也不按 transport kind 额外禁止 mask。调用链为 typed config → C16-F05
   provider → 后续 C16-F06 consumer；caller 保持未启动。
 - PM fixed-head 验证：`go test -count=1 ./internal/xraymodel/advanced/...`、
   `go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 diff-check 全部通过。
-  当前没有技术债或 blocker，等待 integrating PM 合并与 lifecycle 收口。
+  merged main 独立复验同样通过。当前没有技术债或 blocker；未启动或预派下一 Function。
