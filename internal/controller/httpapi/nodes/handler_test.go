@@ -182,6 +182,138 @@ func TestHandleCreateNodePreservesServiceAndWriterCauses(t *testing.T) {
 	}
 }
 
+func TestHandleTestNodeSSHSuccessUsesExactPathContextAndStringOutputs(t *testing.T) {
+	ctx := common.WithRequestID(context.WithValue(context.Background(), nodeContextKey{}, "caller"), "ssh-test-request")
+	tester := &recordingNodeSSHTester{result: domainnodes.SSHTestResult{
+		DNS:       true,
+		Connect:   true,
+		Auth:      true,
+		Command:   true,
+		Uname:     []byte("Linux xui-test\n"),
+		OSRelease: []byte("ID=debian\nVERSION_ID=12\n"),
+	}}
+	h := httpnodes.NewTestSSHHandler(tester)
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/api/v1/nodes/path-id/test-ssh?node_id=query-id",
+		panicRequestBody{},
+	).WithContext(ctx)
+	req.SetPathValue("id", " exact-node-id ")
+	rec := httptest.NewRecorder()
+
+	if err := h.HandleTestNodeSSH(rec, req); err != nil {
+		t.Fatalf("HandleTestNodeSSH() error = %v", err)
+	}
+	if tester.calls != 1 {
+		t.Fatalf("tester calls = %d, want 1", tester.calls)
+	}
+	if tester.ctx != ctx {
+		t.Fatalf("tester context = %p, want exact context %p", tester.ctx, ctx)
+	}
+	if tester.nodeID != " exact-node-id " {
+		t.Fatalf("tester node ID = %q, want exact path value", tester.nodeID)
+	}
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+	if got := rec.Header().Get(common.RequestIDHeader); got != "ssh-test-request" {
+		t.Fatalf("request ID header = %q, want ssh-test-request", got)
+	}
+	var envelope struct {
+		OK        bool                          `json:"ok"`
+		RequestID string                        `json:"request_id"`
+		Data      httpnodes.NodeSSHTestResponse `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode success envelope: %v; body=%s", err, rec.Body.String())
+	}
+	want := httpnodes.NodeSSHTestResponse{
+		DNS:       true,
+		Connect:   true,
+		Auth:      true,
+		Command:   true,
+		Uname:     "Linux xui-test\n",
+		OSRelease: "ID=debian\nVERSION_ID=12\n",
+	}
+	if !envelope.OK || envelope.RequestID != "ssh-test-request" || !reflect.DeepEqual(envelope.Data, want) {
+		t.Fatalf("success envelope = %#v, want ok/request ID/data %#v", envelope, want)
+	}
+	if strings.Contains(rec.Body.String(), "TGludXg") {
+		t.Fatalf("success response encoded command output as base64: %s", rec.Body.String())
+	}
+}
+
+func TestHandleTestNodeSSHMapsKnownStageErrorsToSafeWirePhase(t *testing.T) {
+	for _, phase := range []string{"dns", "connect", "auth", "command"} {
+		t.Run(phase, func(t *testing.T) {
+			cause := errors.New("credential-secret command-secret stderr-secret")
+			testerErr := derrors.New(domainnodes.CodeNodeSSHTestFailed, "provider secret detail").
+				WithOp("nodes.NodeSSHTester.TestNodeSSH").
+				WithContext(
+					"event", domainnodes.EventNodeSSHTest,
+					"phase", phase,
+					"node_id", "safe-phase-node",
+				).
+				WithWrap(cause)
+			h := httpnodes.NewTestSSHHandler(&recordingNodeSSHTester{err: testerErr})
+			req := httptest.NewRequest(http.MethodPost, "/api/v1/nodes/safe-phase-node/test-ssh", nil)
+			rec := httptest.NewRecorder()
+
+			gotErr := h.HandleTestNodeSSH(rec, req)
+			if gotErr != testerErr {
+				t.Fatalf("HandleTestNodeSSH() error = %p/%v, want original tester error %p/%v", gotErr, gotErr, testerErr, testerErr)
+			}
+			if !errors.Is(gotErr, cause) {
+				t.Fatalf("error = %v, want preserved cause %v", gotErr, cause)
+			}
+			if rec.Code != http.StatusServiceUnavailable {
+				t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusServiceUnavailable, rec.Body.String())
+			}
+			var envelope struct {
+				OK    bool `json:"ok"`
+				Error struct {
+					Code    string `json:"code"`
+					Message string `json:"message"`
+				} `json:"error"`
+			}
+			if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+				t.Fatalf("decode error envelope: %v", err)
+			}
+			if envelope.OK || envelope.Error.Code != "UNAVAILABLE" || envelope.Error.Message != "node SSH test failed at "+phase {
+				t.Fatalf("error envelope = %#v, want safe %s phase", envelope, phase)
+			}
+			if strings.Contains(rec.Body.String(), "secret") {
+				t.Fatalf("error response leaked provider material: %s", rec.Body.String())
+			}
+		})
+	}
+}
+
+func TestHandleTestNodeSSHPreservesCancellationAndWriterFailure(t *testing.T) {
+	canceled, cancel := context.WithCancel(context.Background())
+	cancel()
+	tester := &recordingNodeSSHTester{err: context.Canceled}
+	h := httpnodes.NewTestSSHHandler(tester)
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/nodes/canceled/test-ssh", nil).WithContext(canceled)
+	rec := httptest.NewRecorder()
+
+	err := h.HandleTestNodeSSH(rec, req)
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("error = %v, want context.Canceled", err)
+	}
+	if tester.ctx != canceled {
+		t.Fatalf("tester context = %p, want exact canceled context %p", tester.ctx, canceled)
+	}
+	assertNodeErrorEnvelope(t, rec, http.StatusInternalServerError, "INTERNAL_ERROR")
+
+	serviceCause := errors.New("SSH tester sentinel")
+	broken := httpnodes.NewTestSSHHandler(&recordingNodeSSHTester{err: serviceCause})
+	err = broken.HandleTestNodeSSH(&brokenResponseWriter{}, httptest.NewRequest(http.MethodPost, "/api/v1/nodes/broken/test-ssh", nil))
+	if !errors.Is(err, serviceCause) || !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("error = %v, want tester and writer causes", err)
+	}
+}
+
 func validNodeBody() string {
 	return `{"alias":"alias","host":"host.example","port":22,"credential":"credential"}`
 }
@@ -217,6 +349,24 @@ type recordingNodeCreator struct {
 	input   domainnodes.CreateNodeInput
 }
 
+type recordingNodeSSHTester struct {
+	result domainnodes.SSHTestResult
+	err    error
+	calls  int
+	ctx    context.Context
+	nodeID string
+}
+
+func (t *recordingNodeSSHTester) TestNodeSSH(ctx context.Context, nodeID string) (domainnodes.SSHTestResult, error) {
+	t.calls++
+	t.ctx = ctx
+	t.nodeID = nodeID
+	if t.err != nil {
+		return domainnodes.SSHTestResult{}, t.err
+	}
+	return t.result, nil
+}
+
 func (c *recordingNodeCreator) CreateNode(ctx context.Context, input domainnodes.CreateNodeInput) (domainnodes.Node, error) {
 	c.calls++
 	c.ctx = ctx
@@ -236,3 +386,9 @@ func (*brokenResponseWriter) Write([]byte) (int, error) {
 }
 
 type nodeContextKey struct{}
+
+type panicRequestBody struct{}
+
+func (panicRequestBody) Read([]byte) (int, error) {
+	panic("bodyless Node SSH test handler read the request body")
+}
