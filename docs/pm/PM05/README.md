@@ -87,19 +87,20 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：`C12-F08 ValidateInboundCombination(inbound)` fixed-head 已由 PM 验收；普通产品 PR #861
-  OPEN/CLEAN/MERGEABLE，PM tracking #22 与 Function Issue #860 保持开放。启动 baseline 为
+- 状态：`C12-F08 ValidateInboundCombination(inbound)` lifecycle 已完成；普通产品 PR #861 以 merge commit
+  `d3e16098916582b0d68bc98cb5c48c9963d6ca36` 合入 `main`，Function Issue #860 CLOSED，PM tracking #22
+  保持开放。启动 baseline 为
   `70105b0c68289912c20014f907b6dcd7106a03df`；唯一 branch 为
   `pm05/c12-f08-validate-inbound-combination`。
-- 当前唯一任务：只实现 protocol/transport/security compatibility validator；不启动 C12-F09/F10、C13、
-  C11-F04、compiler、raw patch、identity maps、C23-F09 或 N05-F01。
-- Active Worker：正式 Session `01a05075-7c3c-7fb0-8fad-52af3bdc8986`，`gpt-5.6-luna` / reasoning
-  `max`，状态 active；唯一 Worker task 为
+- 当前任务：无；本 PM 不自行启动下一 Function。C12-F09/F10、C13、C11-F04、compiler、raw patch、identity
+  maps、C23-F09 与 N05-F01 均未启动。
+- Active Worker：无。唯一 Worker Session `01a05075-7c3c-7fb0-8fad-52af3bdc8986`（`gpt-5.6-luna` /
+  reasoning `max`）已归档；唯一 Worker task 为
   [`workers/c12-f08-validate-inbound-combination-860.md`](workers/c12-f08-validate-inbound-combination-860.md)；
   assigned worktree `/home/capi/.codex/worktrees/bfb3/xui`，用户 `capi`（uid/gid `1002/0`），HOME
   `/home/capi`、CODEX_HOME `/home/capi/.codex`、GitHub token/auth 可用，danger-full-access、approval never、
-  sudo root capability 已验证。初始 detached materialization 已在同一 Worker 内附着到唯一 branch；clean
-  HEAD `4c9bc2f3f88e5eb1e1f129e2b883408b808e40ed`，upstream ahead/behind `0/0`。
+  sudo root capability 已验证。初始 detached materialization 已在同一 Worker 内附着到唯一 branch；合并后
+  clean worktree `/home/capi/.codex/worktrees/bfb3/xui` 与本地 branch 已回收，远端产品 branch 已删除。
 - 输入/输出：PM05-owned inbound aggregate 包含 `ir.ProtocolKind`、PM06 `transport.Config` 与
   `security.SecurityConfig`；输出确定性、non-nil `ValidationReport`。不修改输入，不静默替换、降级或补选
   用户配置，不返回 corrected config。
@@ -112,10 +113,17 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
   README、#22、archive/index 与 PR lifecycle；不得修改 PM06、catalog、其他 PM current 或 Supervisor current。
 - 最小验证：VLESS 合法组合、Hysteria2 合法/非法组合、unsupported protocol、stable findings order、合法
   输入 non-nil empty findings、输入不变；Worker Ready head `725eff8356a720e51016d5b1ebe0ea0d1caed3b6`
-  已通过 PM 现场 focused test、race、vet、build、gofmt 与 diff/path check。
+  与 final PR head `f9284b20e184aeab82f4a6c652e2d59a62d96024` 已通过 PM 现场 focused test、race、vet、build、
+  gofmt 与 diff/path check。
+- 已交付能力：`internal/xraymodel/inbound.Config` 组合 PM05 `ir.ProtocolKind` 与 PM06 typed
+  `transport.Config`/`security.SecurityConfig`；`ValidateInboundCombination` 只读校验冻结矩阵并返回现有
+  `ir.ValidationReport`。稳定 code 为 `inbound.protocol_unsupported`、`inbound.transport_unsupported`、
+  `inbound.security_unsupported`、`inbound.transport_security_incompatible`，path 为 `protocol`、
+  `transport.kind`、`security.kind`；合法结果包含 non-nil empty findings。
 - 已完成能力与旧 lifecycle：Neutral IR C11-F01/F02/F03/F05 仍是有效 provider；详细旧状态已迁至
   [`2026-08-30_PM05_PRE_C12_F08.md`](../../archive/2026-08-30_PM05_PRE_C12_F08.md)，不作为恢复旧 Worker 或
   启动相邻 Function 的入口。
 - 依赖/解除边界：PM06 C15-F01 已通过 #857/#858/#859 提供 typed SecurityConfig。C12-F08 完成仅解除
   C12-F09/F10 的共同 validator blocker；不直接解除 C17-F02、完整 NodeIR、C17-F01、C23-F09 或 N05-F01。
-- 下一步：合并 #861，关闭 #860，归档 Worker Session，更新 #22/current 并回收 clean branch/worktree。
+- 下一步：仅向 Supervisor 返回短证据包。C12-F08 只解除 C12-F09/F10 的共同 validator blocker；是否启动
+  后续 Function 由 Supervisor fresh 重评，本 PM 不自行推进。
