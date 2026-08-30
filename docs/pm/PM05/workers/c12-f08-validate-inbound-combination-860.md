@@ -1,0 +1,57 @@
+# C12-F08 — ValidateInboundCombination
+
+任务：实现单 Function `C12-F08 ValidateInboundCombination(inbound)`。
+
+目标：接收 PM05-owned inbound aggregate，其中包含 P0 protocol 与 PM06 已合入的 typed
+`transport.Config` / `security.SecurityConfig`；返回确定性、non-nil `ValidationReport`。只验证
+protocol/transport/security 兼容性，不修改输入，不静默替换、降级或补选用户配置，不返回 partial corrected
+config。
+
+输入/输出与调用接口：在 `internal/xraymodel/inbound` 定义最小 inbound aggregate 与 validator。协议复用
+`ir.ProtocolKind`；transport/security 复用 PM06 typed public types。无效组合用最小稳定 code 和精确字段 path；
+合法输入必须 `Valid=true` 且 `Findings` 为 non-nil empty slice。未来直接调用方是 C12-F09/F10，但本任务不
+实现或伪装调用方。
+
+冻结兼容矩阵：
+
+- VLESS + RAW/XHTTP/WS/gRPC + None/TLS 合法；
+- VLESS + RAW/XHTTP/gRPC + REALITY 合法，VLESS + WS + REALITY 非法；
+- Hysteria2 仅 Hysteria transport + TLS 合法；
+- 其他 protocol 非法；矩阵外 transport/security 组合均报告 finding，不修正输入。
+
+依据：current product 要求 P0 inbound 仅 VLESS/Hysteria2；source spec
+`XPanel_PRODUCT_FUNCTIONAL_SPEC_v2.0.md` 的 9.1 规定 VLESS transport 为 RAW/XHTTP/WS/gRPC、security 为
+None/TLS/REALITY，Hysteria2 固定 Hysteria transport，且 `hysteria2_tls` preset 明确 TLS；精确 Reference
+`XTLS/Xray-core@c1958dba04ba065cd82a05b65bfe877e2323f0cc` 的
+`infra/conf/transport_internet.go` 明确 REALITY 只支持 RAW、XHTTP 与 gRPC。采用这些兼容事实；不采用
+Reference 的额外协议、字段、渲染或默认行为。
+
+允许产品路径：`internal/xraymodel/inbound/**`。允许 Worker 文档路径：
+`docs/pm/PM05/workers/**`。不得修改 PM06、catalog、其他 PM current、Supervisor global current、C12-F09/F10、
+C13、C11-F04、compiler、raw patch、identity maps、C23-F09 或 N05-F01。
+
+最小证明：VLESS 合法组合；Hysteria2 合法/非法组合；unsupported protocol；稳定 findings 顺序；合法输入
+non-nil empty findings；输入不变；按需要运行 focused test/race/vet/build、gofmt 与 diff/path check。
+
+错误/行为边界：结构校验限于组合兼容性，不重复 PM06 transport/security 包内部 settings-arm/value validation；
+不新增 retry、fallback、通用 schema/registry、compiler orchestration 或无需求防御。不得删除业务代码、
+fallback、兼容、备用或降级逻辑；确需删除必须停止并报告 PM。
+
+GitHub：PM tracking #22；Function Issue #860；唯一 branch
+`pm05/c12-f08-validate-inbound-combination`；产品 PR 待创建。
+
+文档整理：本文件保存 Worker current/实现证据；Worker 在 Ready handoff 前更新本文件。PM 负责 PM05 README、
+tracking #22、archive/index、PR 合并与 lifecycle 收口。发现 current/code/Reference 冲突或会改变业务行为的
+歧义时停止并向 PM 返回精确选项，PM 再报 Supervisor，不自行发明。
+
+上下文：严格从 `docs/README.md` 唯一启动链进入 Worker route，只展开本文件、C12-F08 catalog/source、
+PM06 C15-F01 public API、上述一个精确 Reference 与直接相关代码/测试；旧提示仅作线索。使用创建流程分配的
+cwd/worktree、当前 `capi` 用户自己的 HOME/CODEX_HOME/认证/token 与完全访问；不得进入共享 `/work/xui`、
+其他 Role worktree或管理 Zcode 对象。
+
+## Worker preflight / handoff
+
+- Session：待创建。
+- 模型/reasoning：`gpt-5.6-luna` / `max`。
+- 权限、cwd/worktree、baseline、branch、token：待 PM 启动验收后回写。
+- 实现/验证/PR：待 Worker 回写。

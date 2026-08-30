@@ -87,23 +87,30 @@ PM 开始时先核对真实代码和已有接口，再在 `workers/` 下写一�
 
 ## 当前状态
 
-- 状态：Neutral IR 基础层 C11-F01/F02/F03/F05 已通过 PR #30 以 merge commit `71f45f8` 合入 `main`
-- 当前任务：无；Worker issue #25 已完成，PM tracking #22 保持开放
-- Active Worker：无；历史任务与验收见 [`workers/neutral-ir-foundation.md`](workers/neutral-ir-foundation.md)
-- 已完成能力（`internal/xraymodel/ir`，仅依赖标准库 + `internal/contracts/errors` + `internal/contracts/result`）：
-  - `C11-F01 NormalizeDraft`：稳定处理顺序（inbound → outbound，按 tag/id/port 排序）、完整 warnings 确定性排序、空集合返回非 nil 空切片、补默认值（Listen 默认 `0.0.0.0`、SchemaVersion 默认 `xray-ir.xui/v1`）、清理 UI-only 字段；**不修改调用方输入**（深拷贝 slices/`RawMessage`）。
-  - `C11-F02 ResolveReferences`：解析 client / default-outbound / 显式 profile 引用并输出 opaque resolved profiles；空或缺失引用返回 `result.Err`，error code 为 `xray.ir.validation_ref_missing`（`ErrValidationRefMissing`），`Context` 含 `object_id`/`object_type`/`ref`/`path`。
-  - `C11-F03 ValidateGraph`：检查重复 ID/tag、悬空 outbound/default dependency、端口冲突、未设端口、真实 outbound dependency cycle、不可达 outbound（Freedom/Blackhole 例外），并强制 P0 inbound 仅 VLESS/Hysteria2；返回结构化稳定 `ValidationReport`，**不生成 Xray JSON**。
-  - `C11-F05 ComputeIRFingerprint`：使用保留 `json.Number` 的 canonical JSON，并以“去零 coefficient + 任意精度 exponent”的结构化 scientific 形式规范数字；不经 `float64`、不按巨大 exponent 展开零。对 map/集合顺序、JSON key 顺序、空白和任意大正/负指数的等值表示稳定，对大整数、dependency edge、profile payload 等真实语义变化生成不同 SHA-256；`Profile.Name` 作为展示字段不进入 fingerprint。
-  - 自有稳定 code：`xray.ir.validation_ref_missing` / `xray.ir.validation_graph` / `xray.ir.validation_normalize`（基于 PM00 `errors.Code`）。
-- 阻塞/待协作：C11-F04 `BuildNodeIR` 仍等待 C12-F09/F10 与 C13-F05..F11 的真实 builder provider；当前最小 Neutral IR 不等于 PM06 可直接消费的完整 compiler input。
-- 下游交接（PM17 `C10-F05`/`C10-F06` 经 C11-F04、PM06 Compiler、PM07/PM15）：
-  - 管道：`NormalizeDraft` → `ResolveReferences` → `ValidateGraph` → `ComputeIRFingerprint`（见 `example_test.go`，**不伪装 BuildNodeIR**）。
-  - 错误匹配：`errors.Is(err, ir.ErrValidationRefMissing)`；读取上下文用 `errors.As` 取 `*errors.DomainError`，`Context` 提供 object id/type、ref、path。
-  - Neutral IR 类型为本包自有最小视图，**不**别名 PM17 Draft repository、PM04 client repository、PM10 Traffic Policy 状态或 UI DTO；Traffic Policy 仅作为独立引用 ID（`InboundConfig.TrafficPolicyRef`）携带，不保存额度、不修改 Draft。
-  - P0 入站协议仅 VLESS/Hysteria2；类型为二者预留中性扩展点（`Protocol` + 不透明 `ProtocolConfig`）。
-- 限制/技术债：
-  - 未实现 C11-F04 `BuildNodeIR`、C11-F06 `UpgradeIRSchema`、C11-F07 `MergeRawPatch`、C12 Inbound builder、C13 Outbound builder、PM06 Compiler、最终 Xray JSON、Traffic Policy 持久化与 Draft 修改；本任务不声称这些能力。
-  - Neutral IR 当前只提供单个 `OutboundConfig.DependencyOutboundID` 建图边用于悬空/环校验；更丰富的 relay/route 语义仍属于后续 builder。
-  - 未引入反射框架、通用 schema engine、插件系统或安全校验（按产品边界不做）。
-- 建议下一项：由后续 Stage Reviewer 在 C12/C13 builder 与其他高价值 provider 间重新选择；PM05 不自行推进 C11-F04。
+- 状态：`C12-F08 ValidateInboundCombination(inbound)` lifecycle 已启动；PM tracking #22 保持开放，普通
+  Function Issue #860 OPEN。启动 baseline 与 `origin/main` 均为
+  `70105b0c68289912c20014f907b6dcd7106a03df`；唯一 branch 为
+  `pm05/c12-f08-validate-inbound-combination`。
+- 当前唯一任务：只实现 protocol/transport/security compatibility validator；不启动 C12-F09/F10、C13、
+  C11-F04、compiler、raw patch、identity maps、C23-F09 或 N05-F01。
+- Active Worker：待创建。唯一 Worker task 为
+  [`workers/c12-f08-validate-inbound-combination-860.md`](workers/c12-f08-validate-inbound-combination-860.md)；
+  创建后必须记录 exact Session、模型/reasoning、权限、cwd/worktree、baseline、branch 与 token 状态。
+- 输入/输出：PM05-owned inbound aggregate 包含 `ir.ProtocolKind`、PM06 `transport.Config` 与
+  `security.SecurityConfig`；输出确定性、non-nil `ValidationReport`。不修改输入，不静默替换、降级或补选
+  用户配置，不返回 corrected config。
+- 冻结矩阵：VLESS 接受 RAW/XHTTP/WS/gRPC + None/TLS；REALITY 只接受 RAW/XHTTP/gRPC。Hysteria2 只接受
+  Hysteria transport + TLS。其他 protocol 或矩阵外组合返回稳定 code + 精确字段 path。
+- 依据：current/source 已明确 P0 protocol、transport/security 分层与 `hysteria2_tls`；精确 Reference
+  `XTLS/Xray-core@c1958dba04ba065cd82a05b65bfe877e2323f0cc` 的
+  `infra/conf/transport_internet.go` 明确 REALITY 仅支持 RAW/XHTTP/gRPC。不存在需自行发明的剩余业务歧义。
+- 允许路径：产品仅 `internal/xraymodel/inbound/**`；Worker 文档仅 `docs/pm/PM05/workers/**`。PM 维护本
+  README、#22、archive/index 与 PR lifecycle；不得修改 PM06、catalog、其他 PM current 或 Supervisor current。
+- 最小验证：VLESS 合法组合、Hysteria2 合法/非法组合、unsupported protocol、stable findings order、合法
+  输入 non-nil empty findings、输入不变，以及必要 focused test/race/vet/build。
+- 已完成能力与旧 lifecycle：Neutral IR C11-F01/F02/F03/F05 仍是有效 provider；详细旧状态已迁至
+  [`2026-08-30_PM05_PRE_C12_F08.md`](../../archive/2026-08-30_PM05_PRE_C12_F08.md)，不作为恢复旧 Worker 或
+  启动相邻 Function 的入口。
+- 依赖/解除边界：PM06 C15-F01 已通过 #857/#858/#859 提供 typed SecurityConfig。C12-F08 完成仅解除
+  C12-F09/F10 的共同 validator blocker；不直接解除 C17-F02、完整 NodeIR、C17-F01、C23-F09 或 N05-F01。
+- 下一步：创建并验收唯一正式 Worker；验收通过后授权其在同一 branch 完成实现、最小验证与产品 PR。
