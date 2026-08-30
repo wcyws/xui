@@ -246,6 +246,14 @@
   冻结组合矩阵来源；C15-F02 Active Worker、branch/PR、合同和下一步必须回到
   `docs/pm/PM06/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
 
+## 2026-08-30 PM06 C15-F04 启动前 current 整理
+
+- [`2026-08-30_PM06_PRE_C15_F04.md`](2026-08-30_PM06_PRE_C15_F04.md)：PM06 从已闭环 C15-F02 进入
+  C15-F04 前的 validator、lifecycle、baseline 与 pinned Xray-core REALITY surface 证据；关键词 `PM06`、
+  `C15-F04`、`C15-F02`、`#893/#894/#895/#896/#897`、`RenderRealitySettings`、`REALITY`。仅用于追溯旧
+  Worker、SHA、验证、回收与字段来源；C15-F04 Active Worker、branch/PR、合同和下一步必须回到
+  `docs/pm/PM06/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
+
 ## 2026-08-30 Supervisor C14-F07 收口后换届
 
 - [`2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md`](2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md)：记录
