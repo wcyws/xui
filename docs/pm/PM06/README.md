@@ -72,18 +72,14 @@
 
 ## 当前 Security 顺序
 
-最新完成任务是 `C15-F04 RenderRealitySettings(config, side)`，Function Issue
-[#897](https://github.com/wcyws/xui/issues/897) CLOSED。renderer 固定消费已完成的 C15-F02
-`ValidateSecurity`，并为未来 C17-F02/F03 caller 提供 typed REALITY settings；这些 caller 与相邻 Function
-均未启动。
+当前唯一任务是 `C15-F08 RenderVLESSEncryption(protocolConfig, side)`，Function Issue
+[#901](https://github.com/wcyws/xui/issues/901)。它是无 callee 的协议层 provider，为未来 C17-F02/F03 一次
+补齐 inbound `decryption`/`flow` 与 outbound `encryption`/`flow` edge；不写 stream security，不实现 caller。
 
 pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
-`infra/conf/transport_security.go` 已冻结最小 typed surface：inbound/server 为 `target`、`serverNames`、
-`privateKey`、`shortIds`；outbound/client 为 `fingerprint`、`serverName`、`publicKey`、`shortId`、`spiderX`。
-输出按 side 互斥过滤，错误返回 zero typed output 与稳定 context，不回显 private key；确定性、不修改输入。
-
-C15-F02 完整 closeout 已迁入
-[`2026-08-30_PM06_PRE_C15_F04.md`](../../archive/2026-08-30_PM06_PRE_C15_F04.md)。
+`infra/conf/vless.go` 冻结 wire 字段和 side 归属。最小 typed 输入/输出、invalid side 错误和测试边界见
+[`workers/C15-F08.md`](workers/C15-F08.md)。C15-F04 closeout 已迁入
+[`2026-08-30_PM06_PRE_C15_F08.md`](../../archive/2026-08-30_PM06_PRE_C15_F08.md)。
 
 ## 完成定义
 
@@ -95,30 +91,19 @@ C15-F02 完整 closeout 已迁入
 
 ## 当前状态
 
-- 状态：C15-F04 lifecycle 已完成；唯一 Function Issue [#897](https://github.com/wcyws/xui/issues/897) CLOSED；
-  唯一普通产品 PR [#898](https://github.com/wcyws/xui/pull/898) MERGED；product merge/main
-  `aced414419a4f3eeaf9d1d32894e0972456e087d`。
-- PM Session：`01a0518b-643f-7120-97ef-82406f041050`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
-  worktree `/home/capi/.codex/worktrees/fb3e/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
+- 状态：C15-F08 lifecycle 启动；Function Issue [#901](https://github.com/wcyws/xui/issues/901) OPEN；唯一 branch
+  `pm06/c15-f08-render-vless-encryption`；PR 待 Worker 首个实现 commit 后创建。
+- PM Session：`01a051ae-be7f-79c0-86f7-0372f12434c2`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
+  worktree `/home/capi/.codex/worktrees/17ce/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
   unrestricted、approval never 与 sudo/root capability 已 fresh 验证。
-- baseline：`HEAD=origin/main@646838bb4b8c85f88ce9e52fe516b4018c386591`，包含 C15-F02 product merge #894
-  `35cb37898e87fd2a61d69d57d61b5ac2a944ed84`、PM closeout #895
-  `9d57b31dfcf5aa88f7c501b3f310f826f1c48657` 与 Supervisor closeout #896；tracking
+- baseline：`HEAD=origin/main@2df1192aa643810d5a19a8603e4a04386f976c71`，包含 C15-F04 product merge #898
+  `aced414419a4f3eeaf9d1d32894e0972456e087d`、PM closeout #899
+  `d99bdf7b18dcdc86362948092dcacd3fbebb89f1` 与 Supervisor closeout #900；tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。
-- fresh duplicate search：创建前无 C15-F04/RenderRealitySettings 普通 Function Issue、PR 或实现 branch。
-- Worker：唯一正式 Worker Session `01a05191-eebc-72a3-b9da-bede9fd1f06f`，固定
-  `gpt-5.6-luna` / reasoning `max`，assigned worktree `/home/capi/.codex/worktrees/1e65/xui`；创建流程先以
-  correct seed detached materialize，后在同 Session/同 worktree 安全切换唯一既有 branch 并完成启动验收。
-  用户 `capi` 自有 HOME/CODEX_HOME/GitHub 认证，filesystem unrestricted、approval never 与 sudo/root
-  capability 已 fresh 验证。实现 commit `29a6b9c35b8c701c5047865ab8b804a574b9a14d`；最小性返修
-  `b3ed16c`；Worker Ready head `c4da3c1e2a65ca8539099a2a9a2be73134baafb1`；PM accepted/final PR head
-  `d3fb267f9c08b35158378c419d78fc6e091f64f4`。Session 已归档；remote/local branch 与 clean worktree 已回收。
-- 实际修改仅 `internal/xraymodel/security/**`、Worker task、PM06 README/archive/index；未启动或修改
-  C15-F03/F05-F08、C16/C17、C23-F09 或 N05-F01。
-- PM fixed-head 验收：完整 diff/allowlist、typed fields、validator-first、side filtering、zero output、stable
-  non-secret error context、determinism/input unchanged/output isolation 与 external caller-shaped test 已核对；
-  PM 在 final PR head 与 merged main 独立复跑 security focused/race、全 `internal/xraymodel`
-  test/vet/build、gofmt 与 diff-check，全部通过。
-- 回收与债务：远端实现 branch 已由 merge lifecycle 删除；未删除业务、fallback、兼容、备用或降级逻辑；
-  无技术债或 blocker。C15-F04 只解除 C17-F02/F03 的 REALITY renderer edge，不使这些 caller、C17-F01、
-  C23-F09 或 N05-F01 ready；未预派下一 Function。
+- fresh duplicate search：#901 创建前无 C15-F08/RenderVLESSEncryption 普通 Function Issue、PR 或实现 branch。
+- Active Worker：待创建；唯一正式 Worker 固定 `gpt-5.6-luna` / reasoning `max`，必须使用系统分配独立
+  worktree，从本 branch 启动并由 PM 完成环境/baseline 验收。
+- 冻结边界：只改 `internal/xraymodel/security/**` 与 Worker task；若需要 PM05 IR/inbound/outbound 变更则
+  停止并上报契约缺口。未启动 C15-F03/F05-F07、C16、C13、C17-F01/F02/F03、C23-F09 或 N05-F01。
+- 旧 remote/local `codex/pm06-c14-f01` 的两个未入 main commit 经 `git cherry` 均确认 patch 已进入 current
+  main，且无 PR/blocker/未交接价值，已按 lifecycle 回收；未删除业务、fallback、兼容、备用或降级逻辑。
