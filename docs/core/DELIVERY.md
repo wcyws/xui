@@ -36,7 +36,8 @@
 - root 表示当前 Linux 用户具备系统权限，不表示切换 Linux root 用户。保留当前用户自己的 `HOME`、`CODEX_HOME`、配置、认证和 token。
 - 缺少编译器、运行时、系统包、CLI 或普通权限时由 owning Role 在当前用户环境内处理，不上报为产品 blocker；只记录影响复现的环境变更。
 - token/credits/usage 不可用不是项目 blocker：保留原 Session、worktree 和分支，不归档、不替换、不跨用户。用户发送“继续”即表示同用户额度恢复，直接续跑。
-- 正式交接先把 current 与 Git/GitHub 事实持久化，再创建继任者；继任者 fresh 接管并确认后通知前任，由前任归档自己。
+- Supervisor 正式交接先把 current 与 fresh Git/GitHub/Role 事实持久化，再创建继任者。创建成功后，前任立即停止新增
+  调度和继续执行、保持可见；继任者 fresh 接管后直接归档前任。
 
 ## 生命周期事实
 
@@ -44,12 +45,15 @@
 - PM 创建 Worker 后核验 task/session ID、模型/reasoning、权限、cwd/worktree、branch 和 baseline。启动未 materialize、prompt conflict、`stopped` 或 `systemError` 都是失败：保全现场，更新 PM current/tracking，不创建第二个 Worker；token 例外按上节等待。
 - 等待 Worker 必须 bounded wait；超时或工具错误后 fresh 查询正式 Session 终态，不能把未返回、worktree diff 或运行进程猜成进度。
 - PM 是 Worker 的唯一控制者，负责联系、继续、返修、停止、恢复、替换和验收。Supervisor 只接收 PM 短证据包并管理 PM lifecycle。
+- PM 在 Worker 完成并收口后归档自己创建的 Worker；token/credits 等待时保留原 Session，不归档。
 - PM 未汇报且 Session 已停止或不可见时，Supervisor 保全 branch/worktree/Issue 并恢复或替换 PM；恢复后的 PM 处理 Worker，Supervisor 不越级。
-- Supervisor 上下文污染开始影响判断时，冻结新调度，等待已派 PM 返回，持久化 current 后创建继任 Supervisor；只有确需追溯的已落实证据才同步 history。接管确认后由继任者通知旧 Supervisor 归档。
+- Supervisor 上下文污染开始影响判断时，冻结新调度，等待已派 PM 返回，持久化 current 后创建继任
+  Supervisor；只有确需追溯的已落实证据才同步 history。继任者创建成功后，前任停止继续执行并保持可见；
+  接管确认后由继任者归档前任。
 
 ## 并发与选择任务
 
-- Codex 正式 Session 总数最多 5：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`；Reviewer 也占额度。
+- 正常运行时 Codex 正式 Session 总数最多 5：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`；Reviewer 也占额度。正式 Supervisor 换届窗口允许旧/新两个 Supervisor 短暂重叠，二者都计入 5 个槽；前任仅保持可见，不再执行或创建 Reviewer/PM/Worker。继任者 fresh 接管并归档前任后恢复单 Supervisor。
 - 并发前核对 owned paths、共享合同、migration、router 和 provider/consumer 依赖；共享合同只有一个落盘负责人。
 - 唯一 PM 列表和领域路由见 [`PM_INDEX.md`](../routes/PM_INDEX.md)。任务选择从 [`STATUS.md`](STATUS.md)、active catalog、fresh Issue/PR/branch、代码和真实调用边恢复，不在本文件保存静态 Wave、推荐下一项或技术链路。
 - Worker 默认一个 Function；只有不可分离的 encode/decode、constructor+validate 或必须一起编译的薄 adapter 才组成最小内聚任务。

@@ -25,8 +25,9 @@
 
 - 当前无 Active PM02 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
   [#38](https://github.com/wcyws/xui/issues/38) 为准。
-- 既有 Node/Credential Repository、service 和 adapter 的完成范围必须从 active catalog、main 和 live
-  Issue/PR 核对；本文件不再复制每个 PR、Session、hash 与测试流水。
+- 已交付：Node Repository create/get/update/delete/list、CreateNode service/handler；Credential Repository
+  create/get/update/delete/list、SecretCodec、create/update/delete/get/list/resolve/mask services 与对应 REST
+  adapters。精确实现状态仍须与 main、代码和 live Issue/PR 交叉核对，本文件不复制 PR/Session/hash 流水。
 - SSH host-key 已裁决为按 Node 存入 Controller SQLite：首次自动保存，变化时自动替换并继续连接，不要求
   用户确认。PM02 负责最小 schema/repository/provider；不增加环境变量、临时 known-hosts、独立文件或
   第二套 registry。完整行为见 [`PRODUCT.md`](../../core/PRODUCT.md#ssh-节点身份自动持久化)。

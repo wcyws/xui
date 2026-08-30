@@ -59,7 +59,7 @@ UI 展示、read-only CLI、准确局部 Bug。
 
 - schema、migration 编号/注册、composition root、shared contract；
 - 跨 PM ownership/架构裁决或 Codex 下一步必须等待的 provider；
-- 密钥、危险删除/恢复、事务一致性、并发、生命周期、Slot apply、traffic/quota enforcement；
+- 密钥、危险删除/恢复、事务一致性、并发、生命周期、polling、Slot apply、traffic/quota enforcement；
 - 需要猜产品语义、扩类型、发明默认值或先做专项实验的任务；
 - 覆盖率、fuzz、安全/合规专项、重复索引、低价值 mock/test 矩阵或其他 busywork。
 
@@ -70,13 +70,23 @@ UI 展示、read-only CLI、准确局部 Bug。
 每个 `zcode-ready` Issue 必须写清：
 
 - Function ID 或不可分离最小组、用户价值、exact source base、branch 和 PR target；
+- task class、verification tier、adoption note 和 `repair_round=used/budget`（budget 1–5）；
 - contract source/hash、输入、输出、错误、直接依赖和最短 root chain；
-- allowed/forbidden paths、conflict/drift keys；
-- 核心验证、至少一个能识别空实现/硬编码/表面修复的 negative control；
+- allowed/forbidden paths、allowlist hash、conflict/drift keys；
+- 可判定正确结果的 oracle、核心验证、至少一个能识别空实现/硬编码/表面修复的 negative control；
 - changed paths、预计规模、验收证据格式和停止条件。
 
+公开取值和选择规则：
+
+- task class：`P` 是目标为 `main` 的产品实现；`C` 是不直接合入 `main`、等待 Codex 决定是否采用的候选
+  patch/evidence，Frozen Issue 必须写明 exact branch/PR target 和 adoption note；`E` 是 reproduction/
+  fixture/negative control 等证据；`M` 是有新增消费价值的机械转换或索引。
+- verification tier：只有完全确定性的 `M` 或静态 `E` 可用 `standard`；`P`、`C`、Bug/返修和重要 `E`
+  必须用 `reinforced`。具体 Checker、锁和恢复步骤只认 mirror 执行手册。
+- repair budget 为 1–5，首次实现不计返修轮；每个新 head 必须重新完成对应 tier 的 fresh Checker。
+
 缺字段、合同漂移、任务过大或仍需产品判断时，不得实现；退回 PM 修订或留给 Codex。Zcode 不修改 frozen
-合同。完整的 Zcode 内部验证等级、repair budget、锁和恢复规则只认 mirror 执行手册。
+合同。
 
 ## 公开状态
 
@@ -91,7 +101,7 @@ zcode-ready -> zcode-claimed -> zcode-review -> codex-review -> done
 - `done`：PM 验收并完成合并/关闭和生命周期收口。
 
 ```text
-ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> contract=<sha256-or-none> blocked_by=<stable-id-or-none>
+ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> contract=<sha256-or-none> repair_round=<used>/<budget> blocked_by=<stable-id-or-none>
 ```
 
 动态数量、队列顺序和执行状态不得写进本协议、requirements、reminder、PM README 或历史报告。每次使用接口
@@ -100,6 +110,11 @@ ZCODE_STATUS state=<state> issue=<n> branch=<branch-or-none> pr=<n-or-none> head
 ## 返回与验收
 
 - Zcode 进入 `codex-review` 后不再修改 fixed head，也不自行合并。
+- 终止接管标记只有 `zcode-repair-budget-exhausted`、`zcode-contract-invalid-after-start`、
+  `risk-escalated`、`repeated-root-finding` 四种。终止接管包必须包含原 Issue/PR/branch、committed exact
+  head、历轮 finding 摘要、最后失败证据和未解决问题；没有 committed head 不得进入 `codex-review`。
+- 只有 finding 仍在 frozen contract 内、风险未升级、没有重复 root finding/终止标记且返修预算未耗尽时，
+  原 Issue 才能退回 `zcode-review` 继续返修；否则由 Codex 接管，不得再次退回 Zcode。
 - PM 最小独立验收 exact head、合同/路径、关键调用链和核心 fresh 命令；没有具体疑点时不重复整套内部
   Checker。
 - 与最新 main 冲突、合同已变或回收成本不再划算时，Codex 主线优先；PM 可以停放、关闭或终止接管。

@@ -1,5 +1,7 @@
 # PM02 C02-F75 delete credential HTTP contract review (2026-08-11)
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer output
 
 - 检查范围：clean `main==origin/main==9d76cc7479d403601049b95c1d8c7ff8c759b3c7`、Reviewer route、XUI delivery skill、相关用户红线、STATUS/DELIVERY/GITHUB/PM index、PM02 README、C02-F75/C04-F03/C02-F02/C02-F03 active rows/edges、immutable C02-F75 contract/API catalog、merged C04-F03、现有 credential handlers/focused tests/common adapters，以及 C02-F73/C02-F74 已合并 Reviewer 裁决。

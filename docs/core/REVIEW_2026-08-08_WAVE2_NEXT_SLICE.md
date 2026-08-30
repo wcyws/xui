@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核（2026-08-08）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## 结论
 
 从 `origin/main` `371433c413880a9b70495630c59b44bce70253f5` 唯一启动 PM00 `C01-F01 Migrate(ctx)`。这是单 Function Worker，不与 `C01-F02 WithTx`、`C00-F02 OpenControllerDB` 或 `C00-F03 RunControllerMigrations` 合并。

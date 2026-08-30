@@ -1,5 +1,7 @@
 # C22-F01 real dependency and NodeSnapshot seam review
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 - Reviewer Session: `019ff017-4b1d-73f3-aad7-b6253e00f0ab`
 - GitHub: [Issue #176](https://github.com/wcyws/xui/issues/176)
 - Baseline: `main == origin/main == d8d6506e6724f118e9292c538289303f55a51d3a`

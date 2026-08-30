@@ -17,16 +17,17 @@ canonical 和 fresh 事实。
   - 使用文件名中的 `SUPERVISOR`、`MULTI_USER`、`TRAFFIC_COUNTER`、`NODE_USAGE_MODES` 定位。
 - 2026-08-25 至 2026-08-28：同用户交接、N08-F03 收口、接管后自动继续。
   - 使用日期和 `SAME_USER_HANDOFF`、`N08_F03`、`REVIEWER_CLOSEOUT`、`NO_MANUAL_CONTINUE` 定位。
-- 2026-08-30：Supervisor 接管连续性、C14-F07 gRPC surface、Zcode 异步协作、文档治理和 SSH host key 自动记忆。
+- 2026-08-30：Supervisor 接管连续性与最新换届归档裁决、C14-F07 gRPC surface、Zcode 异步协作、文档治理和 SSH host key 自动记忆。
   - 使用文件名中的 `SUPERVISOR_TAKEOVER`、`C14_F07`、`ZCODE_ASYNC`、`PAUSE_AFTER_C16_F07` 定位。
-  - 本轮文档治理与 SSH 原始表达：[`2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md`](2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md)。
+  - 本轮文档治理、SSH 与最新 Supervisor 换届原话：[`2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md`](2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md#同日最新-supervisor-换届裁决)。
 
 ## 已落实合同的历史证据
 
 - [`2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md`](2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md)：
   PM09 dashboard polling 合同形成时的证据；当前行为仍须核对 PM09 current 和代码。
 - `docs/core/REVIEW_<日期>_<Function或主题>.md`：阶段性评审历史。只有仍需追溯来源时按 Function ID 或主题
-  搜索并读取一份；它们不定义 current，若与 owning current 或代码冲突即失效并应清理。
+  搜索并读取一份；它们不定义 current，与 owning current 或代码冲突时不得执行。只有确认内容错误或已
+  无追溯价值才删除，否则保留历史标识供来源追溯。
 
 ## 维护规则
 

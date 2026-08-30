@@ -1,5 +1,7 @@
 # C17 compiler-applied identity/tag map provider Review
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 - 日期：2026-08-30
 - Reviewer Session：`01a05008-d430-7362-b16e-a93085656dfd`
 - Fresh baseline：`origin/main@60ccdbf7688e1a5599332f68ed412337025f0a9d`

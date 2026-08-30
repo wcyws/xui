@@ -1,5 +1,7 @@
 # Wave 2 persistence contract review: C01-F06 NodeRepo.Create (2026-08-09)
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer output
 
 - 检查范围：`origin/main@2910408fa00077bda74632257cf105433f271c7c`、Reviewer route、XUI delivery skill、用户规则、PM02 README、tracking [#38](https://github.com/wcyws/xui/issues/38)、Reviewer issue [#128](https://github.com/wcyws/xui/issues/128)、C00-F02/C01-F06/C03-F01/C03-F09/C04-F03/C01-F61 active rows/edges、immutable source Node/credential contracts、merged Controller DB/migration/TxRunner/credential migration/repository code。

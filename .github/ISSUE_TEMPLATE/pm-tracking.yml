@@ -32,4 +32,6 @@ body:
     id: authorized_debt
     attributes:
       label: Explicitly authorized incomplete debt
-      description: Only debt explicitly allowed by the user or frozen contract; otherwise write none.
+      description: State the explicitly allowed debt and its exit condition; otherwise write none.
+    validations:
+      required: true

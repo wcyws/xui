@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核：C04-F05 MaskCredential（2026-08-09）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer 输出摘要
 
 - 检查范围：`main@90101cfc32d69b94c78357ba02bacf729c1f6e33` 的真实 root/Linux 干净 worktree、canonical Reviewer 路由与 delivery skill、完整用户要求、PRODUCT/ARCHITECTURE/DELIVERY/REFERENCES/STATUS、最新 C04-F04 Stage 与 PM02 交接、active catalog、原始 v2.0 合同以及真实 Go/HTTP common 代码。

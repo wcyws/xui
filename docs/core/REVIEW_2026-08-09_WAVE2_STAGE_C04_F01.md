@@ -1,5 +1,7 @@
 # Wave 2 ownership/API/catalog conflict review: C04-F01 CreateCredential (2026-08-09)
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer output
 
 - 检查范围：`origin/main@0f7904cee9302e9bcf169cfd5adf2a8ed239d1ca`、canonical Reviewer route、XUI delivery skill、完整用户要求与 Supervisor 摘要、产品/架构/交付/状态、PM02 README、tracking [#38](https://github.com/wcyws/xui/issues/38#issuecomment-5230760645)、Reviewer issue [#104](https://github.com/wcyws/xui/issues/104)、C04-F01/C04-F05/C02-F72/C01-F57 source 与 active contracts/call edges，以及已合并的 entity/codec/repository/projection 代码。

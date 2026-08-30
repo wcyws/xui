@@ -1,5 +1,7 @@
 # Wave 2 HTTP contract review: C02-F74 HandleUpdateCredential (2026-08-09)
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer output
 
 - 检查范围：`origin/main@c333053ef0ca1ec7314480d75f3f6552e93c5850`、Reviewer route、XUI delivery skill、最新用户规则、PM02 README、tracking [#38](https://github.com/wcyws/xui/issues/38)、Reviewer issue [#120](https://github.com/wcyws/xui/issues/120)、C02-F74/C04-F02/C02-F02/C02-F03 active rows/edges、immutable source contracts、merged C04-F02 与现有 C02-F71/F72/F73/common handler 代码和 focused tests。

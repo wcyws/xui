@@ -10,16 +10,17 @@
 
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16-F07 `ValidateXMUX` 已收口：#952 CLOSED、#953/#954 MERGED，durable main
-  `4551730872eb1e66c45a853ef3cdc2e9fc4dfd75`；C16-F08 的唯一依赖已解除，但未启动。
-- C16-F07 收口后的临时暂停已由用户手动启动新 Supervisor 明确解除；下一项仍须 fresh 比较所有 ready leaf，不能从本页直接启动 C16-F08。
+  `4551730872eb1e66c45a853ef3cdc2e9fc4dfd75`。其下游是否 Active、Ready 或已收口只认 fresh
+  Issue/PR/Role/代码与 owning PM current，不从本页恢复动态结论。
 - 实现只在 assigned worktree；共享树仅作 fresh 只读核验。PM 可按职责检查/回收自己的 Worker worktree，Supervisor 只查高层 metadata；具体边界见 `DELIVERY.md`。
 
 ## 当前 blocker 与下一步
 
 - SSH host-key 产品行为已裁决为自动首次保存、变化时自动替换并继续连接，持久化归 PM02 的 Controller
   SQLite；该产品 blocker 已解除，C05-F02 仍需按该合同冻结最小 schema/provider 与连接池工程合同。
-- C11-F04 仍缺 C13-F06 的 VLESS 出站构造。旧记录把它与 C15-F03 写成“冲突”，但没有给出同一字段或
-  调用链上的实际矛盾；C15-F03 是另一项尚未完成的 TLS renderer，不再把两者捆成一个阻塞。
+- C11-F04 仍缺 C13-F06 的 VLESS 出站构造；C13-F06 relay 标识与 C15-F03
+  `allowInsecure`/removed-feature 是两个独立的未决产品选择，均不得直接启动或自行选边。完整冻结范围见
+  [`PRODUCT.md`](PRODUCT.md#未决事项)。
 - C17-F02/F03 仍等待其余 transport/security/advanced renderer；C17-F01 仍等待完整 NodeIR 和 compiler
   callees。C23-F09 等待 C17-F01，N05-F01 再等待 C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
 - N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。

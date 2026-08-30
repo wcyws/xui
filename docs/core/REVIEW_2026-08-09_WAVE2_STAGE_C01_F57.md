@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核：C01-F57 CredentialRepo.Create（2026-08-09）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## 结论
 
 从精确基线 `5abd92e36113ed550d5b00d34d028c0841e7410f` 唯一启动 **PM02 `C01-F57 CredentialRepo.Create(ctx, credential)`**。PM02 创建一个 Worker，只完成这个既有 2-point Function，以及让它能够在真实 Controller SQLite 上运行所不可分离的 `SSHCredential` persistence entity 和 credentials 领域 migration provider。

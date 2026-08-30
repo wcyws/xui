@@ -1,5 +1,7 @@
 # N02-F01 ListenUnixSocket shared contract review
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 - Reviewer task/session: `01a009be-6d96-7e20-b3c3-0e8f21bfd3a7`
 - Delegating Supervisor: `01a0090d-a73a-71e0-9ac8-db428e351c65`
 - Fresh intake base: task start `HEAD == origin/main == c047c14ac5547536698889aabce92362e304a0f8`; P1 repair rebased onto `origin/main == 03d17058bddadd59b2f2b63fb3a72e03525ab87c`; published review head is recorded in the PR

@@ -1,5 +1,7 @@
 # Wave 2 contract/catalog conflict review: C04-F02 UpdateCredential (2026-08-09)
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer output
 
 - 检查范围：`origin/main@8c4aa44f7787fb854229cded8e46e430b8ddcef2`、Reviewer route、XUI delivery skill、最新用户规则、PM02 README、tracking [#38](https://github.com/wcyws/xui/issues/38#issuecomment-5231154692)、Reviewer issue [#115](https://github.com/wcyws/xui/issues/115)、C04-F02/C04-F05/C04-F06/C01-F58/C01-F59/C02-F74/C00-F08/C05-F03 source 与 active catalogs/edges，以及真实 credentials/provider 代码。

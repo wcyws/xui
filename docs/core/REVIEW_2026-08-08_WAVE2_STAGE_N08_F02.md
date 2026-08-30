@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核：N08-F02（2026-08-08）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## 结论
 
 从 `main` `4f2324c` 唯一启动 PM08 `N08-F02 ValidateBundleTarget(manifest)`，2 points。只实现一个 Function，不与 N08-F01/F03/F04、N03-F03/F05 或 deployment IPC 合并。

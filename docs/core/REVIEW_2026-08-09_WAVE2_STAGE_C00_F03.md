@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核：C00-F03 RunControllerMigrations（2026-08-09）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer 输出摘要
 
 - 检查范围：`main@d153286d` 后的 C00-F03、C01-F58、C04-F01/C04-F04、C01-F06，以及 PM08/PM05/PM06 对照候选；核对 canonical docs、active catalogs、原始合同与真实代码。

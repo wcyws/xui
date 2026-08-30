@@ -5,9 +5,9 @@ PM 与 Worker 只按 [`docs/README.md` 的“唯一启动链”](../README.md#�
 任务文件必须包含完成当前任务所需的业务目标、接口、路径、边界和证据。
 
 PM 开始或恢复任务前，必须把 `docs/core/STATUS.md` 的高层阶段/阻塞/最近观察、自己 README、fresh Git
-和 live GitHub Issue/PR metadata 交叉核对。Ready handoff 尚未合并时，PR 分支可能已经包含最新 PM README，
-而 `main` 上的副本仍短暂停留在启动前状态；此时以 fresh PR metadata、exact PR head、PR 分支 README 和
-实际代码为当前任务事实，不得据 `main` 的旧副本或 STATUS 的历史观察重复启动同一 Function。integrating PM
+和 live GitHub Issue/PR metadata 交叉核对。Active/Ready 生命周期尚未合并时，PR 分支可能已经包含最新
+PM README，而 `main` 上的副本仍短暂停留在启动前状态；此时以 fresh PR metadata、exact PR head、PR 分支
+README 和实际代码为当前任务事实，不得据 `main` 的旧副本或 STATUS 的历史观察重复启动同一 Function。integrating PM
 合并后，Supervisor 同轮核对 PM README 已随 PR 回到 `main` 且生命周期已收口。
 
 Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)，GitHub
@@ -50,6 +50,8 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
 2. 同时聚焦一个 Active Worker；Worker 默认一个函数，也可处理不可再拆的最小内聚任务。
 3. PM 自己 review Worker，并维护本领域集成和下游交接。
 4. 一般跨 PM 接口由相关 PM 直接对齐；只有 ownership 或全局架构冲突才调用 Reviewer。
+   交接至少在 owning current、task 或 PR 中记录 `Provider`、`Consumer`、`Type/interface/DTO/command`、
+   最小示例和兼容性说明；不另建重复文档。
 5. Reference 只围绕具体功能问题使用，结论记录实际 commit、查看文件、采用和拒绝内容。
 6. GitHub PM tracking issue 保存领域进度；Worker issue 默认对应一个 Function ID 或不可拆最小组，PR 必须关联两者并写明完成证据和明确获准的未完成债。
 7. 系统或权限操作需要特权时直接使用 root/`sudo -n`；不要把权限问题扩张成设计任务。
@@ -93,7 +95,7 @@ Reference 文件（没有则写无）：
 完成后如何证明行为：
 修改链路、调用关系与数据流闭环：
 GitHub PM issue / Worker issue：
-明确允许但尚未完成的技术债（没有则写无；不得据此发明 fallback）：
+明确允许但尚未完成的技术债及退出条件（没有则写无；不得据此发明 fallback）：
 不在本任务处理：
 文档整理：本任务 current/证据位置；完全作废内容删除；确需保留的已落实历史及索引：
 上下文规则：遵守 docs/README.md“唯一启动链”；需要历史时才填写一份精确对象，否则写无：

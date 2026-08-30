@@ -15,7 +15,7 @@ Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVE
 |---|---|
 | 以什么身份运行 | 创建流程分配的正式 Supervisor Session；固定 `gpt-5.6-sol/medium`；使用当前 Linux 用户自己的 HOME、CODEX_HOME、认证和 token；具备 root/sudo 权限但不切换 Linux 用户；只在自己的 worktree 工作 |
 | 什么时候交接 | 上下文压缩；用户指出一次需求理解或关键术语漂移；或自检发现上下文污染/职责漂移开始影响判断 |
-| 怎么交接 | 冻结新调度，等待已派 PM 返回，持久化 current 与 fresh Git/GitHub/Role 事实，再创建继任者；继任者确认接管后通知前任，由前任归档自己 |
+| 怎么交接 | 冻结新调度，等待已派 PM 返回，持久化 current 与 fresh Git/GitHub/Role 事实，再创建继任者；创建成功后前任立即停止新增调度和继续执行、保持可见；继任者 fresh 接管后直接归档前任 |
 | 什么时候可以停 | 用户明确暂停；必须由用户裁决；阻断全部安全推进且 Role 无法恢复的真实故障；token/credits 等待同用户恢复；或正式换届期间等待既有 PM 返回。局部 blocker 只冻结冲突链，不是全局停点 |
 | 什么时候不能停 | fresh 接管、阶段汇报、单个 Reviewer/PM/Function 收口、Zcode 暂无返回或无验收额度、普通任务完成都不是停点；无上述停因时自动继续主链 |
 
@@ -59,6 +59,8 @@ current；平时发现同一事实在 current 重复、已收口流水账堆积�
    不得由 Supervisor 或下级 Role 自行补造产品含义。
 4. 需要全局拆分、跨 PM 判断、Reference 选择或阶段收敛时调用 Reviewer。
 5. 创建 Reviewer/PM 时按本路由写全启动提示中的文档责任；按产品能力和依赖协调当前 PM，不管理逐函数细节。
+   每次新派发前都 fresh 核对 `main/origin/main`、open Issue/PR、Active Role、branch/worktree、catalog、依赖、
+   实际代码和 Zcode ownership；接管时查过一次不能替代后续派发前重查。
    启用 Zcode 时，PM 对单项准入和当前路径隔离负责，可在正常领域工作中快速冻结并直接发布非下一步
    依赖、路径隔离且有净收益的任务；发布后立即继续原主线，不为维持队列另开选题工程。Supervisor 在
    自然调度点做跨链异步核对，不构成发布门禁；发现后续冲突时让 Zcode 停放，Codex 不停。
@@ -88,13 +90,12 @@ current；平时发现同一事实在 current 重复、已收口流水账堆积�
     “仍能继续”作主观豁免；是否交接和何时冻结由 Supervisor 主动执行，禁止等待用户再次提醒。
 13. Supervisor 可以启动新的 Supervisor 完成交接；启动提示必须明确 Supervisor 职责、禁止漂移和上述
     自检要求，但交接前必须先把用户要求、Role、Git/GitHub、阻塞和下一步正确持久化到仓库 current；启动
-    提示只作启动链、文档位置和 fresh 核验对象的路由，不得成为唯一交接载体。新 Supervisor 从 current
-    文档完成 fresh 接管并确认后，由新 Supervisor 通知前任，前任归档自己。若不直接启动，则先向用户提供可
-    复制的启动路由提示并保持任务可见，由用户确认后手动归档。Supervisor 仍负责归档自己创建且已经结束
-    的 Reviewer/PM 任务。
+    提示只作启动链、文档位置和 fresh 核验对象的路由，不得成为唯一交接载体。新 Supervisor 创建成功后，
+    前任立即停止新增调度和继续执行、只保持可见；新 Supervisor 从 current 文档完成 fresh 接管并确认后，
+    直接归档前任。Supervisor 仍负责归档自己创建且已经结束的 Reviewer/PM 任务。
 14. PM 未汇报且正式 PM Session 停止或不可见时，保全现状并恢复或替换 PM Session，由 PM 继续处理
     Worker；Supervisor 不越级接管。
-15. 阶段或 Wave 收口必须验证可运行的端到端用户能力；Function 数、Points 或 PR 数不能代替产品进度。
+15. 阶段或 Wave 收口必须按 [`ARCHITECTURE.md`](../core/ARCHITECTURE.md#端到端能力地图与失败边界) 验证可运行的端到端用户能力；Function 数、Points 或 PR 数不能代替产品进度。
 
 ## 不承担
 

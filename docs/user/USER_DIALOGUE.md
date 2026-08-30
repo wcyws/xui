@@ -10,8 +10,9 @@
 - 文档治理：唯一入口、current/history 分层、去重、失效内容删除、所有 Role 的日常文档责任。2026-08-30
   原始修正见 archive 的 `USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY`。
 - Role 与环境：Supervisor/Reviewer/PM/Worker 边界、正式 Session、同用户交接、root 权限和 token 边界。
-- Supervisor 连续执行与换届：不停在阶段汇报、污染触发换届、继任者确认后通知前任归档自己、用户明确
-  暂停例外。
+- Supervisor 连续执行与换届：不停在阶段汇报、污染触发换届、前任创建继任者后停止执行并保持可见、
+  继任者 fresh 接管后归档前任、用户明确暂停例外；最新原话见 archive 的
+  [`2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md`](../archive/2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md#同日最新-supervisor-换届裁决)。
 - 产品裁决：Core 复用、Agent 配置、traffic counter、Node usage mode、gRPC surface 等已落实决定。
 - SSH 自动化：host key 首次自动保存、变化时自动替换、由 Controller 持久数据库保存且不打扰用户；原始
   选择见 archive 的 `USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY`。

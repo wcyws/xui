@@ -1,5 +1,7 @@
 # C05-F01 SSH Dial transport contract review
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 - Reviewer Session: `019ff045-aae7-7182-9004-0736a642c18e`
 - GitHub: [Issue #181](https://github.com/wcyws/xui/issues/181)
 - Baseline: `main == origin/main == 1586796cd3728c2f5b1da2afbb0c590a2fec029c`

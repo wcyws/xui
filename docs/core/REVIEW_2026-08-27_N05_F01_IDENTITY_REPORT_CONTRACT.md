@@ -1,5 +1,7 @@
 # N05-F01 identity、collector 与 report canonical Review
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 - 日期：2026-08-27
 - Reviewer Session：`01a0421a-208b-7313-b30a-b297f6d2b794`
 - Fresh baseline：`origin/main@149f578291998b197a1f69523fe4fd946121e12f`

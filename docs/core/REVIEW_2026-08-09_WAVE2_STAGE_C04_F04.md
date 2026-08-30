@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核：C04-F04 ResolveAuth（2026-08-09）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## Reviewer 输出摘要
 
 - 检查范围：`main@0439fcd196ccb4fe83eb4d7b979ad5f4a0eaf00b` 的 canonical Reviewer 路由、完整用户要求、PRODUCT/ARCHITECTURE/DELIVERY/REFERENCES/STATUS、最新 C01-F58 Stage Review、PM00/PM01/PM02/PM03/PM04/PM05/PM06/PM07/PM08/PM17 README、active catalog、原始 v2.0 合同以及真实 Go 代码。

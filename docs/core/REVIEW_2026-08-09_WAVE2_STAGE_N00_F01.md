@@ -1,5 +1,7 @@
 # Wave 2 下一切片复核：N00-F01 合同补正（2026-08-09）
 
+> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
+
 ## 结论
 
 从不早于 `main` `46d348f064fc24ff32bd69ae97c874aa77e0a9bd` 的干净基线，唯一启动 PM01 既有 `N00-F01 InitNode(config)` 合同补正。该 Function 已随 PR #31 计入完成，本切片不新增 Function ID、不重复增加 1 个完成 Function，也不重复增加 3 points；只把原始合同仍缺失的权威 Node ID、`state.db` 和最小默认 meta 接入现有生产 CLI。

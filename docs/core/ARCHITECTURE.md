@@ -151,6 +151,57 @@ web                         → REST DTO；不依赖 Go 内部实现
 
 依赖方向用代码 review 和清晰包边界维持，不设置额外审批脚本。
 
+## 端到端能力地图与失败边界
+
+本节只固定跨模块集成顺序和事务边界；跨模块依赖图必须保持无环，必要时可在 composition 阶段用
+callback/event injection 解环，但不得改变 ownership 或事件合同。具体 Function 是否已实现、直接调用边
+是否仍成立，必须 fresh 检查 active catalog 与代码；不得从历史图恢复旧 PM ownership。Worker 不得自行
+移动下列边界；确需修改时由相关 owning PM 对齐并更新本节。
+
+Program 集成收口至少覆盖：
+
+1. Node 添加与 bootstrap。
+2. Client、Draft 与 Xray 编译。
+3. Slot A/B 部署与切换。
+4. Controller 离线时，Node 的流量、配额和证书自治。
+5. Relay、Template、Export、System 与 DD restore。
+6. UI 能查看最终 JSON、Diff、Task 阶段、日志与状态。
+
+稳定的端到端能力链如下；箭头表示集成顺序，不表示跨 Role 指挥权：
+
+- 添加/管理 Node：Web → Node/Credential → SSH/Bootstrap → Node Platform → Snapshot。
+- 编辑/部署 Xray：Web → Draft → IR → Compiler → Deployment → SSH → Apply。
+- 流量/配额/自治：Traffic → Bundle/Deployment → Apply/runtime → Snapshot → Web。
+- 域名/证书：Web → Controller policy/Cloudflare → transport → Node ACME → reload → Snapshot。
+- DD/恢复：Web → backup/DD → reconnect → bootstrap → Apply/Certificate/Traffic restore。
+- 模板/复制/导出：Web → Template → Client → Draft → IR/Compiler semantics。
+
+下列工作流序列用于核对端到端覆盖；编号是 active catalog 的 Function ID，不是当前状态声明：
+
+| 工作流 | 业务能力 | 集成序列 |
+|---|---|---|
+| WF1 | Controller startup | `C00-F01 → C00-F02 → C00-F03 → C00-F04 → C00-F05 → C02-F01 → C22-F01` |
+| WF2 | Create/edit/Push node config | `C10-F01 → C10-F02 → C10-F05 → C11-F04 → C17-F01 → C10-F08 → C17-F09 → C19-F01 → C19-F02 → C19-F03 → N08-F01 → N08-F04 → N08-F05 → N08-F06 → C19-F06` |
+| WF3 | Clone configuration | `C08-F05 → C10-F01 → C10-F03 → C08-F09 → C10-F05 → C19-F04` |
+| WF4 | One-click bootstrap | `C07-F09 → C07-F01 → C07-F02 → C07-F03 → C07-F04 → N00-F01 → C07-F05 → C07-F06 → C07-F07 → C07-F08` |
+| WF5 | Traffic and quota autonomy | `N01-F03 → N05-F01 → N04-F06 → N05-F02 → N05-F03 → N05-F04 → N06-F01 → N06-F05 → N06-F06 → N06-F08` |
+| WF6 | Manual traffic reset | `C23-F06 → C05-F05 → N02-F03 → N05-F08 → N06-F11` |
+| WF7 | Stage/switch A/B Slot | `C18-F03 → C19-F01 → N08-F05 → N07-F03 → N04-F01 → C18-F06 → N07-F04 → N04-F03 → N04-F02 → N04-F05` |
+| WF8 | Encrypted relay | `C20-F01 → C20-F02 → C20-F03 → C20-F04 → C12-F01 → C20-F05 → C13-F01 → C20-F06 → C12-F06 → C20-F09 → C20-F10 → C19-F04` |
+| WF9 | Certificate autonomy | `C21-F05 → C21-F06 → C05-F06 → C05-F05 → N09-F02 → N09-F04 → N09-F03 → N09-F05 → N09-F06` |
+| WF10 | Poll/display node status | `C22-F02 → C05-F04 → N10-F06 → N10-F07 → C22-F03 → C22-F04 → C28-F02 → C29-F03` |
+| WF11 | System/kernel update | `C25-F04 → C25-F05 → C05-F05 → N11-F03 → N11-F04 → N11-F05 → N11-F08` |
+| WF12 | DD/reinstall and restore | `C26-F01 → C26-F02 → C27-F03 → C26-F03 → C26-F05 → C26-F06 → C07-F09 → C26-F07 → C27-F04 → C26-F08` |
+
+跨模块事务与失败边界：
+
+- Controller 数据库事务不得跨越 SSH 调用。
+- Draft/Revision 创建必须先完成，再上传 Bundle。
+- Node policy 与 Slot staging 是两个独立本地事务；Apply runtime 负责执行顺序。
+- Xray stats 读取失败不得把累计计数清零。
+- 证书任务失败不得停止流量与配额调度器。
+- Slot 激活失败必须回到此前的 Active Slot。
+
 ## 实现风格
 
 - 先完成最小可用纵向能力，再补高级选项。
