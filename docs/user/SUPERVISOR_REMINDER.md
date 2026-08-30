@@ -30,8 +30,10 @@
 - PM05 C13-F05 已完成 Freedom outbound IR；#915 CLOSED、#916/#917 MERGED，product merge
   `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5`，durable main
   `3fa2e3a3b885a584237e0711b8e5266449b51035`。Supervisor 已裁决无 security 应使用显式 `KindNone`，未改
-  C13-F12 合同。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；C11-F04 尚缺 C13-F06–F11。
-  C15-F03 冲突仍未裁决；不直接启动 C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
+  C13-F12 合同。唯一 Worker/PM 已归档，产品与 closeout 分支已回收。fresh Reviewer
+  `01a05220-de83-73f0-b41f-24b51bf111da` 已归档，唯一选择 PM05 C13-F11
+  `BuildBlackholeOutboundIR`；完成后 C11-F04 尚缺 C13-F06–F10。C13-F06 的 relay 标识仍需未来冻结，
+  C15-F03 冲突仍未裁决；不预派 C13-F06–F10、C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
 - 节点三种 mode 是流量用量统计/计量，不是商业计费；完整产品语义只读 `PRODUCT.md`。
 - Zcode 未启用。
 

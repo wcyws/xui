@@ -47,9 +47,9 @@
 ## 当前 blocker 与下一步
 
 1. C12-F09/F10 已完成 inbound builder；PM06 C16-F05 已提供唯一 typed FinalMask seam，PM05 C13-F12 已提供
-   outbound aggregate/combination validator，C13-F05 已提供 Freedom outbound IR。C11-F04 `BuildNodeIR`
-   仍等待 C13-F06–F11 outbound builders；当前由 fresh Reviewer 从剩余 builders 与其他 ready leaf 中选择
-   唯一下一项，C11-F04 尚未启动。
+   outbound aggregate/combination validator，C13-F05 已提供 Freedom outbound IR。fresh Reviewer
+   `01a05220-de83-73f0-b41f-24b51bf111da` 已归档并唯一选择 PM05 C13-F11
+   `BuildBlackholeOutboundIR` 为下一项 ready Function。C11-F04 `BuildNodeIR` 仍等待 C13-F06–F11，尚未启动。
 2. C14-F04/F05/F06/F07/F08 已提供 RAW/XHTTP/WebSocket/gRPC/Hysteria renderer；C15-F02/F04/F08 已提供
    security combination validator、side-filtered REALITY renderer 与 VLESS encryption/flow renderer。
    C17-F02/F03 仍等待其余 C14/C15/C16
@@ -61,7 +61,8 @@
 4. PM05 C13-F05 `BuildFreedomOutboundIR` 已完整收口；#915 CLOSED、#916/#917 MERGED，产品 merge
    `5c9db6f247663cd3fbdf3d6d8f2d89055f47efe5`，durable main
    `3fa2e3a3b885a584237e0711b8e5266449b51035`。唯一 Worker/PM 已归档，产品与 closeout 分支已回收；
-   C11-F04 的该项 prerequisite 已解除但仍等待 C13-F06–F11。C15-F03 未裁决前不得启动；也不直接启动
+   C11-F04 的该项 prerequisite 已解除但仍等待 C13-F06–F11。fresh 无重复 C13-F11 Function Issue、PR 或
+   实现 branch。C15-F03 未裁决前不得启动；也不预派 C13-F06–F10，且不直接启动
    C11-F04、C16-F06、C17-F02/F03/F01、C23-F09 或 N05-F01。
 5. N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。N04-F02 `StartSlot` 仍缺真实
    CoreSlot/systemd environment/symlink 合同；N02 仍无 accept/serve loop、startup composition 和用户可达 IPC。
