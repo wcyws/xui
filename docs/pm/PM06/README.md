@@ -72,20 +72,17 @@
 
 ## 当前 Security 顺序
 
-最新完成任务是 `C15-F02 ValidateSecurity(config, protocol, transport, side)`，Function Issue
-[#893](https://github.com/wcyws/xui/issues/893) CLOSED。实现复用 C15-F01 `SecurityConfig`/kind/typed arms、
-`ir.ProtocolKind`/`ir.ValidationReport`、transport typed kind/config 与 inbound/outbound `Side`；不新增通用
-validation framework。
+当前唯一任务是 `C15-F04 RenderRealitySettings(config, side)`，Function Issue
+[#897](https://github.com/wcyws/xui/issues/897) OPEN。唯一依赖 C15-F02 已完成；renderer 固定消费其
+`ValidateSecurity`，并服务未来 C17-F02/F03 caller。本任务不启动这些 caller 或相邻 Function。
 
-validator 纯内存、确定性且不修改输入：检查 security kind/settings arm 结构和冻结的 P0 组合。VLESS 接受
-RAW/XHTTP/WS/gRPC + None/TLS，REALITY 仅接受 RAW/XHTTP/gRPC；Hysteria2 仅接受 Hysteria + TLS；side 仅接受
-inbound/outbound。错误使用稳定 code/path/order；合法报告含 non-nil empty findings；绝不纠正配置或降级为
-none。直接 caller 仅 C15-F03/F04，再由 C17-F02/F03 消费；本任务不启动这些下游。
+pinned Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的
+`infra/conf/transport_security.go` 已冻结最小 typed surface：inbound/server 为 `target`、`serverNames`、
+`privateKey`、`shortIds`；outbound/client 为 `fingerprint`、`serverName`、`publicKey`、`shortId`、`spiderX`。
+输出按 side 互斥过滤，错误返回 zero typed output 与稳定 context，不回显 private key；确定性、不修改输入。
 
-产品实际修改仅 `internal/xraymodel/security/**`，Worker 文档仅
-`docs/pm/PM06/workers/C15-F02.md`。未扩张 C15-F03/F04/F08、C13/C16/C17、证书/密钥、compiler 或额外安全工程。
-C14-F07 lifecycle 与旧 current 已迁入
-[`2026-08-30_PM06_PRE_C15_F02.md`](../../archive/2026-08-30_PM06_PRE_C15_F02.md)。
+C15-F02 完整 closeout 已迁入
+[`2026-08-30_PM06_PRE_C15_F04.md`](../../archive/2026-08-30_PM06_PRE_C15_F04.md)。
 
 ## 完成定义
 
@@ -97,30 +94,16 @@ C14-F07 lifecycle 与旧 current 已迁入
 
 ## 当前状态
 
-- 状态：C15-F02 lifecycle 已完成；唯一 Function Issue
-  [#893](https://github.com/wcyws/xui/issues/893) CLOSED；唯一普通产品 PR
-  [#894](https://github.com/wcyws/xui/pull/894) MERGED。
-- PM Session：`01a05171-ad6d-7813-bb43-def12c0a4a7b`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
-  worktree `/home/capi/.codex/worktrees/24cc/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、完全访问、
-  approval never 与 sudo/root capability 已 fresh 验证。
-- baseline：`HEAD=origin/main@96b1af93a25e3e3e819d209f507e5060be360b54`，包含 Supervisor takeover #892、
-  closeout #891 与 C14-F07 product merge `b8e94821e2fa39b20a2a1ca5351d48af3909e58d`；PM tracking
+- 状态：C15-F04 已启动；唯一 Function Issue [#897](https://github.com/wcyws/xui/issues/897) OPEN；唯一 branch
+  `pm06/c15-f04-render-reality-settings`；普通产品 PR 尚未创建。
+- PM Session：`01a0518b-643f-7120-97ef-82406f041050`，固定 `gpt-5.6-sol` / reasoning `medium`；assigned
+  worktree `/home/capi/.codex/worktrees/fb3e/xui`。用户 `capi` 自有 HOME/CODEX_HOME/认证/token、filesystem
+  unrestricted、approval never 与 sudo/root capability 已 fresh 验证。
+- baseline：`HEAD=origin/main@646838bb4b8c85f88ce9e52fe516b4018c386591`，包含 C15-F02 product merge #894
+  `35cb37898e87fd2a61d69d57d61b5ac2a944ed84`、PM closeout #895
+  `9d57b31dfcf5aa88f7c501b3f310f826f1c48657` 与 Supervisor closeout #896；tracking
   [#298](https://github.com/wcyws/xui/issues/298) OPEN。
-- fresh duplicate search：创建前无 C15-F02/ValidateSecurity 普通 Issue、PR 或实现 branch。旧远端
-  `codex/pm06-c15-f06-seed` 无 PR、head 已在 main、#305 CLOSED，已按 lifecycle 删除。
-- Active Worker：无。唯一正式 Worker Session `01a05176-1452-7ff2-bcf5-defbc92583a9`（`gpt-5.6-luna` / `max`），
-  assigned worktree `/home/capi/.codex/worktrees/033d/xui`；用户 `capi` 自有 HOME/CODEX_HOME/认证/token，
-  filesystem unrestricted、approval never、sudo/root capability 已验收；现已归档。Ready head
-  `f143fe1689cbc9bef1e575d6f346f302a6643dd7`，实现 commit
-  `253da828e6cd03c5e52d40598399cbcd61237ec0`，PM accepted head
-  `3c6963402fc990bc8853243176ef7d7d25592a8a`，product merge/main
-  `35cb37898e87fd2a61d69d57d61b5ac2a944ed84`。
-- PM fixed-head 验收：Worker 增量 allowlist 仅 `internal/xraymodel/security/**` 与任务文档；结构 arm、冻结矩阵、
-  stable code/path/order、valid non-nil findings、determinism/input unchanged 与 external caller-shaped tests 通过。
-  PM 在 exact head 复跑 security focused/race、`go test -count=1 ./internal/xraymodel/...`、vet/build、gofmt 与
-  diff-check 全部通过；merged main 同组验证再次通过。
-- 回收：远端实现 branch 已由 merge lifecycle 删除；Worker worktree 与本地实现 branch 在 clean、无未推送
-  commit 核验后回收。
-- 删除/债务：未删除业务代码、fallback、兼容、备用或降级逻辑；无技术债或 blocker。
-- 下游：C15-F03/F04 的唯一 validator blocker 已解除；两者完成后才向 C17-F02/F03 提供 TLS/REALITY renderer。
-  本 lifecycle 不使 C17-F02/F03/F01、C23-F09 或 N05-F01 ready；未预派下一 Function。
+- fresh duplicate search：创建前无 C15-F04/RenderRealitySettings 普通 Function Issue、PR 或实现 branch。
+- Active Worker：等待唯一正式 `gpt-5.6-luna` / `max` Worker Session materialize 与启动验收。
+- 边界：只允许产品路径 `internal/xraymodel/security/**` 与 Worker 文档
+  `docs/pm/PM06/workers/C15-F04.md`；不启动 C15-F03/F05-F08、C16/C17、C23-F09 或 N05-F01。
