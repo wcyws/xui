@@ -238,6 +238,12 @@
   回收与八字段来源；C14-F07 Active Worker、branch/PR、合同和下一步必须回到
   `docs/pm/PM06/README.md`、本轮 Worker task 与 fresh GitHub/Session 事实。
 
+## 2026-08-30 Supervisor C14-F07 收口后换届
+
+- [`2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md`](2026-08-30_SUPERVISOR_PRE_HANDOFF_C14_F07.md)：记录
+  C14-F07 高层 lifecycle、#889/#890、产品 main、Role/branch/worktree 回收和因上下文压缩触发的正式
+  Supervisor 换届；当前下一步仍须回到 `docs/core/STATUS.md` 与 fresh 事实。
+
 ## 2026-08-30 PM05 C12-F08 启动前 current 整理
 
 - [`2026-08-30_PM05_PRE_C12_F08.md`](2026-08-30_PM05_PRE_C12_F08.md)：PM05 从已完成 Neutral IR
