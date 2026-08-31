@@ -64,6 +64,10 @@
   获得全部 PM05 outbound builder provider，但尚未实现或启动；是否成为下一 ready leaf 仍须 fresh Reviewer
   与全部候选全局比较。C15-F03 `allowInsecure`/removed-feature 仍是独立未决事项，本次交付没有扩展到
   C15-F03。完整范围见 [`PRODUCT.md`](PRODUCT.md#中转入口身份与内部凭据)。
+- C11-F04 的 catalog direct callees 已交付，但 typed 合同仍未闭合：当前 C12-F09 只接受普通
+  `GlobalClient`，不能表达 landing inbound 的内部 relay service identity；同时尚未冻结 RelayLink resolution
+  到 source outbound/landing inbound 的共享 seam、typed NodeIR hydration/input/output 与 fingerprint 边界。
+  恢复前不得把 service identity 塞进 GlobalClient，也不得启动 C11-F04 猜合同。
 - C17-F02/F03 已获得 C16-F03 Sockopt renderer，但仍受未决 C15-F03 阻塞；启动前还必须 fresh 验证完整
   provider。C17-F01 仍等待完整 NodeIR 和 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
   C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
@@ -74,8 +78,9 @@
 - `active_function_ownership.csv` 的 C16-F04 `called_by_or_actor` 仍泛写 `Xray compiler`；active edge 与代码
   的直接事实是 `C16-F01 → C16-F04`。它不阻断当前产品主链，下一次 C16/C17 catalog 文档集成时由获授权的
   Reviewer 按 PM06 领域事实整理，不混入其他 PM 产品 PR。
-- 最近一次 fresh Reviewer 选择的唯一 ready leaf C13-F06 已完整收口；下一轮必须基于新 main fresh 全局
-  选择，旧建议和本页 Function 名称都不是派发授权。
+- 最近一次 fresh Reviewer 在 C13-F06 收口后全局选择了 PM03/C05-F06 `Upload`；任务必须显式授权窄改
+  `go.mod`/`go.sum` 引入 SFTP 依赖，并保持 provider、partial result、取消与 pool 生命周期合同。是否派发及
+  exact baseline 仍须创建 PM 前 fresh 排重；旧建议和本页 Function 名称都不是跨轮授权。
 
 ## 当前能力摘要
 
