@@ -20,6 +20,8 @@ canonical 和 fresh 事实。
 - 2026-08-30：Supervisor 接管连续性与最新换届归档裁决、C14-F07 gRPC surface、Zcode 异步协作、文档治理和 SSH host key 自动记忆。
   - 使用文件名中的 `SUPERVISOR_TAKEOVER`、`C14_F07`、`ZCODE_ASYNC`、`PAUSE_AFTER_C16_F07` 定位。
   - 本轮文档治理、SSH 与最新 Supervisor 换届原话：[`2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md`](2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md#同日最新-supervisor-换届裁决)。
+- 2026-08-31：入口用户身份与系统内部 relay transport credential 分离。
+  - 最新原话：[`2026-08-31_USER_RELAY_ENTRY_IDENTITY.md`](2026-08-31_USER_RELAY_ENTRY_IDENTITY.md)。
 
 ## 已落实合同的历史证据
 

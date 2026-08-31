@@ -89,6 +89,20 @@ Xray 专有配置与 API 只能留在 Xray adapter 内。为未来 sing-box 保�
 Bundle 的共享边界使用 Core 类型判别和通用 Core 配置组件，不以 `XrayJSON` 作为跨模块 API；现有 Xray
 compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大为完整多 Core 能力。
 
+## 中转入口身份与内部凭据
+
+- 用户只管理和使用入口，不管理内部转发账号。用户连接入口节点（例如 JP），通过不同端口或其他明确入口
+  选择该节点直接出网或经指定 RelayLink（例如 JP → SG）后由落地节点出网。
+- RelayLink hop 是系统内部链路。用户入口身份只负责进入入口节点；系统为每条内部链路维护协议配置和
+  relay transport credential，该凭据只负责中转节点与落地节点之间的加密转发，不属于普通 global Client，
+  也不得暴露为用户可选择、创建或管理的 Client。
+- C13-F06 构造 VLESS outbound 时使用对应 RelayLink 的系统内部 VLESS service credential/UUID；landing
+  inbound 只接受该内部转发所需的 service identity，不复用普通 global Client 身份。
+- 协议无关模型必须允许不同 relay 协议使用各自类型的内部凭据，例如 VLESS UUID 或 SS2022 PSK；不得把
+  所有中转凭据写死为 UUID。但当前 P0 中转仍只授权 VLESS + RAW + REALITY，本轮不新增 Shadowsocks/
+  SS2022 outbound、复杂路由、Balancer 或其他协议。
+- 本合同没有决定流量统计、配额归属、共享链路复用方式或多跳链路；实现遇到这些选择时不得自行扩张。
+
 ## Agent 配置合同
 
 `xnode-agent` 必须从 `/etc/xui/agent/config.json` 读取配置；文件缺失、不可读或无效时启动失败，不从环境
@@ -140,8 +154,8 @@ health adapter 仍检查 `xray.service`。
 ## 未决事项
 
 - 当前没有与 runnable Controller startup 相关的未决产品事项。
-- C13-F06 的 VLESS outbound relay 标识语义仍未裁决；不得从 catalog、历史 Worker 或现有类型猜字段、默认值
-  或取舍，也不得直接启动 C13-F06/C11-F04。owning PM 必须把真实产品选择交 Supervisor 向用户确认。
+- C13-F06 的 VLESS outbound relay identity 产品阻塞已由“中转入口身份与内部凭据”合同解除；是否成为下一
+  ready leaf 仍须 fresh Reviewer 全局排重并验证 provider/consumer 与依赖闭环，不得直接预派。
 - C15-F03 的 `allowInsecure` 与 removed-feature 行为仍未裁决；不得自行决定保留、忽略、拒绝或兼容，也
   不得直接启动 C15-F03。它与 C13-F06 是两个独立未决事项，不是已证实的同一调用链冲突。
 - 其他领域出现会改变产品行为的选择时，由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
