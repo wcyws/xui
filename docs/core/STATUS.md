@@ -33,8 +33,10 @@
   不再接受 `--uds-socket`；Agent socket 等配置只来自 `/etc/xui/agent/config.json`，无 CLI fallback。现有
   `xnode init` 同时执行 detect/layout/state/agent/unit/daemon-reload，这是既有 provider 副作用，不代表
   C07-F05 或 C07-F09 已完成。C07-F09 现已有 C07-F02/C07-F04/C07-F06 三个真实 provider，
-  其余依赖仍未实现，因此一键 Bootstrap 用户链仍未闭环。下一次 fresh Reviewer 必须全局比较唯一 ready leaf
-  与全部候选，不得从本页预选。keepalive、retry/
+  但仍缺 C07-F01/F03/F05/F07/F08 与真实 C06-F01 Task provider；C07-F05 还缺跨 PM 的 Xray/cert unit/timer、
+  初始 Slot 和 Snapshot verification 合同，并须明确其与 C07-F06 现有 `xnode init` unit 副作用的唯一责任边界。
+  因此一键 Bootstrap 用户链仍未闭环。下一次 fresh Reviewer 必须在上述 provider/合同恢复后全局比较唯一
+  ready leaf，不得从本页预选。keepalive、retry/
   backoff、health、dead-connection eviction、concurrent-miss coalescing 与 output limits 仍未冻结，不得顺带
   发明。
 - `C03-F06 TestNodeSSH` 已通过窄 Run seam 消费 C05-F04：对 exact non-empty NodeID 依次执行 `true`、
@@ -62,13 +64,15 @@
 - C17-F02/F03 已获得 C16-F03 Sockopt renderer，但仍受未决 C15-F03 阻塞；启动前还必须 fresh 验证完整
   provider。C17-F01 仍等待完整 NodeIR 和 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
   C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
-- N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。
-- N04-F02 `StartSlot` 缺真实 CoreSlot/systemd environment/symlink 合同；N02 尚无完整 accept/serve loop、
-  startup composition 和用户可达 IPC。
+- N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞；现有 Listener、registry、AgentHealth
+  handler 与单连接 dispatch leaves 不能代替缺失的 `cmd/xnode-agent` composition、accept/serve loop 和用户可达 IPC。
+- N04-F02 `StartSlot` 缺 CoreSlot 到 systemd environment/symlink 的 exact mapping、启动失败恢复旧 Active
+  Slot 的原子边界与 rollback 合同；N02-F09 outer deployment caller 也未实现。
 - `active_function_ownership.csv` 的 C16-F04 `called_by_or_actor` 仍泛写 `Xray compiler`；active edge 与代码
   的直接事实是 `C16-F01 → C16-F04`。它不阻断当前产品主链，下一次 C16/C17 catalog 文档集成时由获授权的
   Reviewer 按 PM06 领域事实整理，不混入其他 PM 产品 PR。
-- 每次选择前先 fresh 复核上述依赖，再决定下一项；旧建议和本页 Function 名称都不是派发授权。
+- 最近一次 fresh Reviewer 未找到合同冻结且真实依赖闭环的唯一 ready leaf。只有上述任一恢复条件或当前产品
+  未决获得裁决后，才重新启动 fresh 全局选择；旧建议和本页 Function 名称都不是派发授权。
 
 ## 当前能力摘要
 
