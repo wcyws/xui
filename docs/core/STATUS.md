@@ -58,10 +58,12 @@
   Snapshot/health/online/offline。catalog 的 DecodeJSON/body/filter/Snapshot 描述及缺少 C01-F36 edge 与
   current 代码不一致；该非阻断漂移只在获授权 catalog 文档集成时整理，不混入产品 PR。C28-F01/C28-F02
   仍缺真实 Snapshot provider；下一次 fresh Reviewer 必须与全部 ready leaf 一起比较，不因 UI 看似简单而预选。
-- C11-F04 仍缺 C13-F06 的 VLESS 出站构造。用户已冻结入口身份与内部 relay transport credential 分离的
-  产品合同，C13-F06 relay identity 阻塞已解除；是否派发仍须 fresh Reviewer 与全部候选全局排重并验证
-  provider/consumer 和依赖闭环。C15-F03 `allowInsecure`/removed-feature 仍是独立未决事项，本次裁决没有
-  扩展到 C15-F03。完整范围见 [`PRODUCT.md`](PRODUCT.md#中转入口身份与内部凭据)。
+- C13-F06 已交付 typed VLESS relay outbound：单一 landing endpoint、对应 RelayLink 的系统内部 service
+  UUID、RAW、REALITY 与 FinalMask；builder 先真实调用 C13-F12，不复用 GlobalClient/ClientRef/email，
+  失败保持 zero output typed no-leak error，成功保持确定性、输入不变且不 alias typed seams。C11-F04 现已
+  获得全部 PM05 outbound builder provider，但尚未实现或启动；是否成为下一 ready leaf 仍须 fresh Reviewer
+  与全部候选全局比较。C15-F03 `allowInsecure`/removed-feature 仍是独立未决事项，本次交付没有扩展到
+  C15-F03。完整范围见 [`PRODUCT.md`](PRODUCT.md#中转入口身份与内部凭据)。
 - C17-F02/F03 已获得 C16-F03 Sockopt renderer，但仍受未决 C15-F03 阻塞；启动前还必须 fresh 验证完整
   provider。C17-F01 仍等待完整 NodeIR 和 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
   C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
@@ -72,8 +74,8 @@
 - `active_function_ownership.csv` 的 C16-F04 `called_by_or_actor` 仍泛写 `Xray compiler`；active edge 与代码
   的直接事实是 `C16-F01 → C16-F04`。它不阻断当前产品主链，下一次 C16/C17 catalog 文档集成时由获授权的
   Reviewer 按 PM06 领域事实整理，不混入其他 PM 产品 PR。
-- 最近一次 fresh Reviewer 未找到合同冻结且真实依赖闭环的唯一 ready leaf；其结论早于 C13-F06 产品阻塞
-  解除，已经不能复用。下一轮必须 fresh 全局选择；旧建议和本页 Function 名称都不是派发授权。
+- 最近一次 fresh Reviewer 选择的唯一 ready leaf C13-F06 已完整收口；下一轮必须基于新 main fresh 全局
+  选择，旧建议和本页 Function 名称都不是派发授权。
 
 ## 当前能力摘要
 
