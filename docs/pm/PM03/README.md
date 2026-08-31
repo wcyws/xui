@@ -22,8 +22,8 @@
 
 ## Current
 
-- 当前无 Active PM03 Worker；实时 lifecycle 以 tracking [#269](https://github.com/wcyws/xui/issues/269)
-  为准。
+- 当前无 Active PM03 Worker；实时 lifecycle 以 tracking
+  [#269](https://github.com/wcyws/xui/issues/269) 为准。
 - `C05-F01` authenticated Dial、`C05-F02` minimal authenticated connection pool 与 `C05-F03`
   per-node eviction 已交付。C05-F02 精确消费 PM02 的持久 Node/Auth/HostKey providers；cache hit 不建物理
   连接，只有成功 publish 的 authenticated connection 计入 `connect_count`，未 publish/race loser 会关闭，
@@ -38,6 +38,12 @@
   failure、取消、non-zero exit 与 provider 错误均保持安全 cause/lifecycle 边界。实现证据见
   [`workers/C05-F05-RUN-STREAM.md`](workers/C05-F05-RUN-STREAM.md) 与
   [#987](https://github.com/wcyws/xui/pull/987)。
+- `C05-F06 Upload(ctx, nodeID, localPath, remotePath)` 已交付：它通过 C05-F02 pooled authenticated SSH
+  为每次调用创建独立 SFTP client 与本地/远端 handles，上传到 exact remote path，并返回 bytes、duration
+  与速度；copy/remote-close/取消失败保留 partial bytes 与稳定 `SSH_UPLOAD` phase error，不关闭 pooled
+  connection。实现证据见 [`workers/C05-F06-UPLOAD.md`](workers/C05-F06-UPLOAD.md) 与
+  [#1021](https://github.com/wcyws/xui/pull/1021)。C07-F03 是优先 consumer，随后为
+  C19-F02/C21-F06/C27-F04；本次均未接入。
 - `C07-F04 InstallNodeLayout(plan)` 已交付，成为 `RunStream` 的首个上层 production consumer：它只消费本地
   最小 `NodeID` plan，通过一次 streamed command 幂等创建 PM01 current 的七项 XUI layout，并将 typed
   stdout/stderr 原样交给 caller sink；不创建 systemd unit 目录，也不上传、安装、启动服务或初始化状态。
