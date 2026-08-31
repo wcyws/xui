@@ -5,7 +5,8 @@
 
 ## Current
 
-- Active task/Worker：无。N03-F02 production v5 consumer assertion correction 已由 [#826](https://github.com/wcyws/xui/pull/826) 合入；证据见 [`workers/n03-f02-v5-consumer-assertions.md`](workers/n03-f02-v5-consumer-assertions.md)。
+- Active task/Worker：[N00-F03 config-only Agent systemd unit](workers/n00-f03-agent-config-only-unit.md)，Worker Issue [#1011](https://github.com/wcyws/xui/issues/1011)，branch `pm01/n00-f03-agent-config-only-unit`；正式 Worker Session 待创建并核验，PR 待创建。
+- 本任务纠正 `RenderAgentUnit`：Agent unit 的 `ExecStart` 只包含 binary；同时删除不可分离的 N00-F01 `xnode init --uds-socket` 死输入。用户已批准该删除：旧入口原本把自定义 socket 注入 service，删除用于落实 Agent 只读固定 `/etc/xui/agent/config.json`、无 CLI fallback 的 current 合同；旧调用须在安装副作用前 unknown flag 失败，socket 必须改写进固定 Agent JSON，不保留兼容 fallback、静默 ignore 或 no-op。
 - production `MigrateStateDB` 组合 core v1、PM10 traffic v2/v3/v5 和 PM08 slots v4，再按 v1→v5 执行；PM10 拥有 current traffic migration version，PM01 只消费。
 - 本 correction 只修正 PM01-owned production migration tests 对真实 v1→v5 的断言，不改变 production 行为、调用边或 Function accounting。
 - active edges 仍为 `N00-F01 -> N03-F02`、`N01-F01 -> N03-F02`。跨 ownership 的 stale assertions 交回 owning PM，不在本领域顺手修改。
