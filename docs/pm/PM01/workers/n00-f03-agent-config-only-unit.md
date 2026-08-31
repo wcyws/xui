@@ -28,6 +28,7 @@
 - 明确允许但尚未完成的技术债：无。
 - 文档整理：Worker Ready 时更新本文件证据和 PM01 README；完全作废内容删除；普通 lifecycle 由 GitHub/Git 保存，不另建 archive。
 - Ready 证据：实现 commit `dd91c5ec13a28bef1c880e2fb8d5bbe2c605a58b`；changed paths 为 `cmd/xnode/bootstrap.go`、`cmd/xnode/cli_test.go`、`cmd/xnode/version.go`、`internal/node/install/bootstrap.go`、`internal/node/install/bootstrap_test.go`、`internal/node/install/templates.go`、`internal/node/install/units_test.go`；`go test -count=1 ./internal/node/install` 与 `go test -count=1 ./cmd/xnode` 均通过。测试证明无参数 `ExecStart`、custom binary/user/description、0644 写入参数、首次/幂等写入和 daemon-reload 次数、write/reload cause 保留、unit 无 `--socket`/`--config`/`Environment=`，以及旧 `--uds-socket` 在副作用前 unknown flag 失败。
+- 生命周期收口：PM 独立验收 exact PR head `07741f726c16bf11c724c7750ef358b08433d4b5` 通过；PR #1012 squash merge 为 `6ce2866169b034d6505bc071c9df043e0deb2a1f`，Issue #1011 已关闭。Worker Session `01a05549-9492-7c12-8284-deef3b1dee4b` 已归档，干净 worktree、本地分支和远端分支均已回收；无遗留项、approved debt 或 blocker。
 - 上下文规则：遵守 `docs/README.md` 唯一启动链；历史无需读取。
 - 文档冲突：无；若发现则写明路径、影响并上报 PM，不自行猜测。
 - Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
