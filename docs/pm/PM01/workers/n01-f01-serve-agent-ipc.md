@@ -16,6 +16,16 @@ is returned with its underlying cause preserved. Per-connection malformed
 requests, response write failures, and handler failures do not stop later
 accepts.
 
+Cancellation classification uses an explicit watcher marker closed immediately
+before this leaf calls `listener.Close`; it never infers cause from a later
+`ctx.Err()` observation. An Accept failure observed without that marker is
+returned with `%w`. An Accept failure observed after the marker waits for the
+cancel-close cleanup to finish and returns nil. The real-socket public-seam
+tests prove both marked cancellation cleanup and unmarked external-close cause
+preservation. A public seam cannot deterministically pause the Serve goroutine
+between `Accept` returning and its branch, so the marker-before-close ordering
+is also a PM code-review invariant; no private hook or call-count test is used.
+
 Direct providers are N02-F01 `ListenUnixSocket`, N02-F02 `CommandRegistry`, and
 N02-F03 `(*CommandRegistry).HandleCommand`. The direct future consumer is
 N01-F01 `RunAgent`; future `cmd/xnode-agent` and the systemd actor are not part
@@ -26,6 +36,9 @@ of this task.
 - RED commit: `0a05723`; the frozen focused command failed to compile at all
   three public-seam call sites with `undefined: ServeCommands`.
 - Verified implementation head: `4c91c6e462635bab367d40512b8e9ea8ee536db5`.
+- PM fixed-head review correction replaces `ctx.Err()` classification with the
+  explicit cancellation-close marker; the corrected exact head is recorded in
+  the final handoff and PR evidence.
 - GREEN: `go test -count=1 ./internal/node/ipc/common -run '^TestServeCommands'`.
 - Race GREEN: `go test -race -count=1 ./internal/node/ipc/common -run '^TestServeCommands'`.
 - Existing `^TestCommandRegistryHandleCommand` focused tests pass. The exact

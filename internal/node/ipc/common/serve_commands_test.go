@@ -49,7 +49,7 @@ func TestServeCommandsDispatchesMultipleConnectionsAndCleansUpOnCancel(t *testin
 	}
 }
 
-func TestServeCommandsPreservesAcceptFailure(t *testing.T) {
+func TestServeCommandsPreservesUnmarkedAcceptFailure(t *testing.T) {
 	path := serveCommandsSocketPath(t)
 	listener, err := ListenUnixSocket(path)
 	if err != nil {
