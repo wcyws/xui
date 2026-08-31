@@ -80,11 +80,12 @@
 - `active_function_ownership.csv` 的 C16-F04 `called_by_or_actor` 仍泛写 `Xray compiler`；active edge 与代码
   的直接事实是 `C16-F01 → C16-F04`。它不阻断当前产品主链，下一次 C16/C17 catalog 文档集成时由获授权的
   Reviewer 按 PM06 领域事实整理，不混入其他 PM 产品 PR。
-- C05-F06 收口后的 Reviewer no-leaf 结论早于最新产品裁决，不能复用。用户现已明确 Bootstrap 二进制由
-  VPS/Node 部署链自行下载，所有所需文件先校验通过，再安装或执行；Controller 不上传这些二进制。现有
-  `xnode init/bootstrap` 仍要求本地已有 agent binary，真实下载/校验链尚未接通。下一轮 fresh Reviewer 必须
-  重新收敛旧 C07-F03 ownership/Function 语义及可执行 leaf；详见
-  [`PRODUCT.md`](PRODUCT.md#节点自下载与执行前校验)。旧建议和本页 Function 名称都不是跨轮授权。
+- 最新 Reviewer 已收敛旧 C07-F03 应保留 Function ID、改为节点侧
+  `AcquireVerifiedBootstrapArtifacts(plan)`，通过 C05-F04 在 Node shell 运行下载/校验脚本，不再调用
+  C05-F06 Upload。Xray 官方 release 已有精确 tag/arch asset 与 SHA-256 校验路径；但 XUI 仓库目前没有
+  `xnode`/`xnode-agent` Release、asset 命名、支持架构或 SHA-256 manifest，因此仍无安全 ready leaf。
+  首版发布架构和真实 release manifest 冻结后，才可重新派发。详见
+  [`PRODUCT.md`](PRODUCT.md#未决事项)。旧建议和本页 Function 名称都不是跨轮授权。
 
 ## 当前能力摘要
 

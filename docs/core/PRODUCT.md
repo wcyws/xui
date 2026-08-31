@@ -176,6 +176,9 @@ health adapter 仍检查 `xray.service`。
 - C07-F03 的旧 `UploadNodeBinaries` 语义已被“节点自下载与执行前校验”裁决否定；不再等待用户选择
   Controller 上传还是 Node 下载。它是否改为节点下载/校验 orchestration、拆分或由其他 Function 承担，
   必须由 fresh Reviewer 按 current ownership、调用边和实际代码收敛，不得直接保留旧上传行为。
+- XUI 自有 `xnode`/`xnode-agent` 的首版发布架构范围尚未裁决。仓库当前没有 GitHub Release、release
+  workflow、asset 命名或 SHA-256 manifest；在支持架构和发布合同冻结并真实产生可下载 asset 前，不得
+  假装节点自下载链可用。Xray 可独立使用官方 release 的精确 tag/arch asset 与 SHA-256 digest。
 - 其他领域出现会改变产品行为的选择时，由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
 
 ## SSH 节点身份自动持久化
