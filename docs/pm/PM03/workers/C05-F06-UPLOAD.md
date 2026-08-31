@@ -30,7 +30,7 @@ Reference：`github.com/pkg/sftp v1.13.11` 的 public API/实现；只围绕每�
 
 完成证明：真实 in-process SSH+SFTP happy path、exact bytes/content、provider/cancellation/local-open/remote-create/copy/remote-close failure、partial result、pool 后续仍可用；不得用 mock/no-op 冒充 SFTP。最小 fresh 命令至少包括 `go test -count=1 ./internal/controller/sshtransport`、针对 Upload 的 race 测试、touched Go `gofmt -l`、`git diff --check`，并核对 `go.mod`/`go.sum` 只新增指定依赖所需变化。
 
-Ready 证据（2026-08-31）：RED commit `cc2340bf2852fd03a0eb1d2afc545b652a15e949`；GREEN implementation commit `ad682cdc900536ced176d592a0cbdc054ece4238`。fresh `go test -count=1 ./internal/controller/sshtransport`、`go test -race -run 'TestConnectionManagerUpload' -count=1 ./internal/controller/sshtransport`、touched Go `gofmt -l`、`go mod tidy -diff`、`git diff --check` 均通过。依赖仅为 pinned `github.com/pkg/sftp v1.13.11` 及其 go module 要求的 `github.com/kr/fs`/MVS 变化；无其他业务依赖或路径变更。剩余 blocker/debt：无。
+Ready 证据（2026-08-31）：RED commit `cc2340bf2852fd03a0eb1d2afc545b652a15e949`；GREEN implementation commit `ad682cdc900536ced176d592a0cbdc054ece4238`；PR #1021。fresh `go test -count=1 ./internal/controller/sshtransport`、`go test -race -run 'TestConnectionManagerUpload' -count=1 ./internal/controller/sshtransport`、touched Go `gofmt -l`、`go mod tidy -diff`、`git diff --check` 均通过。额外 `go test -count=1 ./...` 仅在无关的 root-only `internal/node/ipc/common` permission probe 失败；未修改该路径，不构成 C05-F06 blocker。依赖仅为 pinned `github.com/pkg/sftp v1.13.11` 及其 go module 要求的 `github.com/kr/fs`/MVS 变化；无其他业务依赖或路径变更。剩余 C05-F06 blocker/debt：无。
 
 修改链路与数据流：persisted Node/Auth/HostKey → C05-F02 pooled authenticated SSH → per-call SFTP client/handles → exact remote file → `TransferResult`。直接下游优先 C07-F03，随后 C19-F02/C21-F06/C27-F04；本轮不实现 consumer。
 
