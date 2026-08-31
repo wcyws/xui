@@ -25,6 +25,7 @@ var ErrBuildFreedomOutboundIR = derr.New(CodeBuildFreedomOutbound, "freedom outb
 type ResolvedOutbound struct {
 	ir.ResolvedOutbound
 	Freedom   FreedomConfig
+	VLESS     VLESSConfig
 	Blackhole BlackholeConfig
 	Hysteria2 Hysteria2Config
 	Socks     SocksConfig
@@ -42,6 +43,7 @@ type OutboundIR struct {
 	SendThrough          string           `json:"send_through,omitempty"`
 	DependencyOutboundID string           `json:"dependency_outbound_id,omitempty"`
 	Freedom              FreedomConfig    `json:"freedom"`
+	VLESS                *VLESSConfig     `json:"vless,omitempty"`
 	Blackhole            *BlackholeConfig `json:"blackhole,omitempty"`
 	Hysteria2            *Hysteria2Config `json:"hysteria2,omitempty"`
 	Socks                *SocksConfig     `json:"socks,omitempty"`

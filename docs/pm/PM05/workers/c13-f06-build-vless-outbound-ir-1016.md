@@ -44,6 +44,13 @@
 - GitHub: root-owned auth `wcyws`; #22 OPEN records Active C13-F06; #1016 OPEN records the frozen contract, branch, baseline and `Refs #22`; no open or historical PR for the exact task branch, and no duplicate C13-F06 Worker Issue/PR/branch.
 - No product implementation or product-path change has been made; this preflight is the only task-file update in this commit.
 
+## Implementation and Reference evidence
+
+- RED→GREEN: the initial public-seam test compile failed because `BuildVLESSOutboundIR`, `VLESSConfig`, and the VLESS arms did not exist; the focused outbound suite then passed after the minimum implementation was added.
+- Implementation: `VLESSConfig` contains one landing `Address`/`Port`, one internal `ServiceUUID`, and the existing typed transport/security/final-mask seams. `BuildVLESSOutboundIR` calls C13-F12 first with the actual four typed inputs, narrows P0 to VLESS+RAW+REALITY, preserves neutral identity fields, returns zero output with `xray.outbound.vless_invalid` typed context on failure, and deep-copies the VLESS typed seams on success.
+- Pinned Reference checked at Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`: `infra/conf/vless.go` builds a single `vnext` endpoint and enforces one `vnext`/one `users` member; `proxy/vless/outbound/config.proto` carries one `ServerEndpoint vnext`; `proxy/vless/account.proto` carries the UUID `id` on one VLESS account. Adopted only the one-endpoint/one-user/UUID shape; rejected Xray renderer/schema details and extra account fields (`email`, `flow`, `encryption`, reverse/test fields) from this neutral builder.
+- Verification: `go test -count=1 ./internal/xraymodel/outbound/...`, `go test -count=1 ./internal/xraymodel/...`, `go vet ./internal/xraymodel/...`, `test -z "$(gofmt -l internal/xraymodel/outbound)"`, and `git diff --check` all pass. Tests cover public caller shape, validator-first stop, P0 restriction, protocol/endpoint/UUID failures with zero output and no secret leakage, neutral identity mapping, determinism, no input mutation, and no nested seam aliasing.
+
 ## 禁止范围与交接
 
 不实现 SS2022/Shadowsocks、复杂路由、Balancer、流量/配额、共享复用、多跳、C15-F03、landing inbound、C11-F04、compiler/renderer、Relay repository/schema；不删除任何业务 fallback、备用/降级或历史兼容代码。发现 shared contract、越界修改、产品歧义或 current 冲突时立即按 Worker → PM → Supervisor 上报，不自行裁决。
