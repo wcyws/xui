@@ -75,6 +75,9 @@
   C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
 - N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞；现有 Listener、registry、AgentHealth
   handler 与单连接 dispatch leaves 不能代替缺失的 `cmd/xnode-agent` composition、accept/serve loop 和用户可达 IPC。
+- PM12 N09-F06 已由 PR #1032 交付 `ReloadXrayAfterRenew(ctx)`：一次调用 PM08 N04-F04
+  `RestartActive(ctx)`、忽略非必要 RuntimeStatus，并原样透传 provider 错误；它不读写证书文件，也尚未接入
+  N09-F03、N09-F04 或 Agent composition，因此只关闭证书续签链的一个真实 adapter 前置。
 - N04-F02 `StartSlot` 缺 CoreSlot 到 systemd environment/symlink 的 exact mapping、启动失败恢复旧 Active
   Slot 的原子边界与 rollback 合同；N02-F09 outer deployment caller 也未实现。
 - `active_function_ownership.csv` 的 C16-F04 `called_by_or_actor` 仍泛写 `Xray compiler`；active edge 与代码
