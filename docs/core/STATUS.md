@@ -84,10 +84,11 @@
   `AcquireVerifiedBootstrapArtifacts(plan)`，通过 C05-F04 在 Node shell 运行下载/校验脚本，不再调用
   C05-F06 Upload。用户已裁决 P0 支持 Linux `amd64` 与 `arm64`，并由节点脚本用 `uname -m` 自动识别、选择
   对应 asset；平台判断不再是卡点。Xray 官方 release 已有精确 tag/arch asset 与 SHA-256 校验路径；XUI
-  仓库仍缺 `xnode`/`xnode-agent` Release、asset 命名和 SHA-256 manifest，这属于待实现的技术 provider，
-  不是产品未决。下一位 fresh Reviewer 应全局排重后确定先实现发布 provider 还是其唯一可交付前置，随后
-  再接 C07-F03 节点下载/校验链。详见 [`PRODUCT.md`](PRODUCT.md#节点自下载与执行前校验)。旧建议和本页
-  Function 名称都不是跨轮授权。
+  已由 PR #1028 提供版本化 Linux `amd64`/`arm64` `xnode` 产物和双项 `SHA256SUMS` 的 bounded build seam；
+  完整 Release 仍缺真实 `cmd/xnode-agent` 入口、agent 产物及 release workflow，不能假装节点已可下载。
+  这些属于待实现的技术 provider，不是产品未决。下一位 fresh Reviewer 应全局排重后选择其唯一可交付
+  前置，再接完整 release 与 C07-F03 节点下载/校验链。详见
+  [`PRODUCT.md`](PRODUCT.md#节点自下载与执行前校验)。旧建议和本页 Function 名称都不是跨轮授权。
 
 ## 当前能力摘要
 
@@ -98,7 +99,8 @@
   HTTP/API/SPA、HTTP/HTTPS lifecycle、compile-time embedded SPA 和 production binary smoke；一键 Bootstrap
   编排尚未闭环。
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
-  stop/restart/status/boot-id/log/stats leaves；尚不代表完整 Agent runtime 或 deployment 主链。
+  stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
+  SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
 - active catalog：543 Functions / 1602 points；保守完成 115/543 Functions、304/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
