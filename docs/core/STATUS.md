@@ -82,10 +82,12 @@
   Reviewer 按 PM06 领域事实整理，不混入其他 PM 产品 PR。
 - 最新 Reviewer 已收敛旧 C07-F03 应保留 Function ID、改为节点侧
   `AcquireVerifiedBootstrapArtifacts(plan)`，通过 C05-F04 在 Node shell 运行下载/校验脚本，不再调用
-  C05-F06 Upload。Xray 官方 release 已有精确 tag/arch asset 与 SHA-256 校验路径；但 XUI 仓库目前没有
-  `xnode`/`xnode-agent` Release、asset 命名、支持架构或 SHA-256 manifest，因此仍无安全 ready leaf。
-  首版发布架构和真实 release manifest 冻结后，才可重新派发。详见
-  [`PRODUCT.md`](PRODUCT.md#未决事项)。旧建议和本页 Function 名称都不是跨轮授权。
+  C05-F06 Upload。用户已裁决 P0 支持 Linux `amd64` 与 `arm64`，并由节点脚本用 `uname -m` 自动识别、选择
+  对应 asset；平台判断不再是卡点。Xray 官方 release 已有精确 tag/arch asset 与 SHA-256 校验路径；XUI
+  仓库仍缺 `xnode`/`xnode-agent` Release、asset 命名和 SHA-256 manifest，这属于待实现的技术 provider，
+  不是产品未决。下一位 fresh Reviewer 应全局排重后确定先实现发布 provider 还是其唯一可交付前置，随后
+  再接 C07-F03 节点下载/校验链。详见 [`PRODUCT.md`](PRODUCT.md#节点自下载与执行前校验)。旧建议和本页
+  Function 名称都不是跨轮授权。
 
 ## 当前能力摘要
 

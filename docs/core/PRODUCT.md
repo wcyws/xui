@@ -138,8 +138,11 @@ health adapter 仍检查 `xray.service`。
   未通过时立即失败，不得安装、替换、启动或执行该文件。
 - 每个下载文件只有校验通过后，才可进入对应的安装或执行阶段；不得边下载边执行，也不得把下载成功当作
   校验成功。
-- Controller 只负责选择明确的目标版本/架构、触发节点部署链并接收分阶段结果；下载、校验、安装/执行的
-  具体步骤和失败位置必须由节点侧真实报告，不得用 Controller 上传或 fake 成功替代。
+- P0 支持 Linux `amd64` 与 `arm64`。节点脚本必须用 `uname -m` 自动识别平台：`x86_64`/`amd64` 映射
+  `amd64`，`aarch64`/`arm64` 映射 `arm64`，再自动选择该平台的精确版本 asset 与 digest；用户不手工选择
+  架构。其他架构必须在下载、安装或执行前明确报不支持。
+- Controller 只负责选择明确的目标版本、触发节点部署链并接收分阶段结果；下载、平台识别、asset 选择、
+  校验、安装/执行的具体步骤和失败位置必须由节点侧真实报告，不得用 Controller 上传或 fake 成功替代。
 - 当前 `xnode init/bootstrap` 仍要求本地已有 `-agent-binary`，不代表节点自下载链已经实现；后续 Function
   必须按 fresh Reviewer 的 ownership/provider/consumer 分析接通真实下载与校验，不得沿用旧 C07-F03
   `UploadNodeBinaries` 语义。
@@ -176,9 +179,10 @@ health adapter 仍检查 `xray.service`。
 - C07-F03 的旧 `UploadNodeBinaries` 语义已被“节点自下载与执行前校验”裁决否定；不再等待用户选择
   Controller 上传还是 Node 下载。它是否改为节点下载/校验 orchestration、拆分或由其他 Function 承担，
   必须由 fresh Reviewer 按 current ownership、调用边和实际代码收敛，不得直接保留旧上传行为。
-- XUI 自有 `xnode`/`xnode-agent` 的首版发布架构范围尚未裁决。仓库当前没有 GitHub Release、release
-  workflow、asset 命名或 SHA-256 manifest；在支持架构和发布合同冻结并真实产生可下载 asset 前，不得
-  假装节点自下载链可用。Xray 可独立使用官方 release 的精确 tag/arch asset 与 SHA-256 digest。
+- XUI 自有 `xnode`/`xnode-agent` 的首版架构已裁决为 Linux `amd64` 与 `arm64`，由节点脚本自动识别并选择。
+  仓库当前仍没有 GitHub Release、release workflow、asset 命名或 SHA-256 manifest；这是需要实现的技术
+  provider，不是产品未决事项。在真实产生可下载 asset 前不得假装节点自下载链可用。Xray 可独立使用官方
+  release 的精确 tag/arch asset 与 SHA-256 digest。
 - 其他领域出现会改变产品行为的选择时，由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
 
 ## SSH 节点身份自动持久化
