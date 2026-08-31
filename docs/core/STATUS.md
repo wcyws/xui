@@ -73,8 +73,10 @@
 - C17-F02/F03 已获得 C16-F03 Sockopt renderer，但仍受未决 C15-F03 阻塞；启动前还必须 fresh 验证完整
   provider。C17-F01 仍等待完整 NodeIR 和 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
   C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
-- N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞；现有 Listener、registry、AgentHealth
-  handler 与单连接 dispatch leaves 不能代替缺失的 `cmd/xnode-agent` composition、accept/serve loop 和用户可达 IPC。
+- N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。PR #1036 已交付真实 Unix socket
+  多连接 `ServeCommands(ctx, listener, registry)` accept→dispatch 循环、取消清理和单连接失败隔离；它与现有
+  Listener、registry、AgentHealth handler、单连接 dispatch 仍不能代替缺失的 `cmd/xnode-agent`
+  composition/startup 和用户可达 Agent IPC。
 - PM12 N09-F06 已由 PR #1032 交付 `ReloadXrayAfterRenew(ctx)`：一次调用 PM08 N04-F04
   `RestartActive(ctx)`、忽略非必要 RuntimeStatus，并原样透传 provider 错误；它不读写证书文件，也尚未接入
   N09-F03、N09-F04 或 Agent composition，因此只关闭证书续签链的一个真实 adapter 前置。
