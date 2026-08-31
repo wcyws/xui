@@ -15,7 +15,7 @@
   的 Bootstrap caller，C02-F13 已把 C03-F06 接入真实 HTTP route/composition，C07-F04 已成为 RunStream 的
   首个真实上层 caller，C07-F06 已通过 RunStream 接入真实 `xnode init --json` provider；C03-F05 已接入
   persisted Node list provider，C02-F08 已把该列表接入生产 HTTP route/composition，C29-F02 已把真实列表
-  接入 production SPA 的 Nodes 页面。
+  接入 production SPA 的 Nodes 页面；N00-F03 已生成无 CLI 参数的 config-only agent systemd unit。
   其下游是否 Active、Ready 或已收口仍只认 fresh Issue/PR/Role/代码与 owning PM current，不从本页恢复
   动态结论。
 - 实现只在 assigned worktree；共享树仅作 fresh 只读核验。PM 可按职责检查/回收自己的 Worker worktree，Supervisor 只查高层 metadata；具体边界见 `DELIVERY.md`。
@@ -29,10 +29,12 @@
   固定顺序完成五项只读探测并产出 PM01 `EnvironmentReport`；`C07-F04 InstallNodeLayout` 通过 RunStream 用
   一条幂等命令创建 PM01 current 的七项 XUI layout，并原样转发 typed 输出；`C07-F06 InitializeNodeState`
   通过 RunStream 调用 `/usr/local/bin/xnode init --json`，校验完整 JSON 结果与期望 NodeID，接入 N00-F01
-  state DB/meta provider。现有 `xnode init` 同时执行 detect/layout/state/agent/unit/daemon-reload，这是既有 provider
-  副作用，不代表 C07-F05 或 C07-F09 已完成。C07-F09 现已有 C07-F02/C07-F04/C07-F06 三个真实 provider，
+  state DB/meta provider。N00-F03 生成的 `xnode-agent.service` 现只执行无参数 Agent binary，`xnode init`
+  不再接受 `--uds-socket`；Agent socket 等配置只来自 `/etc/xui/agent/config.json`，无 CLI fallback。现有
+  `xnode init` 同时执行 detect/layout/state/agent/unit/daemon-reload，这是既有 provider 副作用，不代表
+  C07-F05 或 C07-F09 已完成。C07-F09 现已有 C07-F02/C07-F04/C07-F06 三个真实 provider，
   其余依赖仍未实现，因此一键 Bootstrap 用户链仍未闭环。下一次 fresh Reviewer 必须全局比较唯一 ready leaf
-  与下述 PM01 provider 合同漂移，不得从本页预选。keepalive、retry/
+  与全部候选，不得从本页预选。keepalive、retry/
   backoff、health、dead-connection eviction、concurrent-miss coalescing 与 output limits 仍未冻结，不得顺带
   发明。
 - `C03-F06 TestNodeSSH` 已通过窄 Run seam 消费 C05-F04：对 exact non-empty NodeID 依次执行 `true`、
@@ -54,10 +56,6 @@
   Snapshot/health/online/offline。catalog 的 DecodeJSON/body/filter/Snapshot 描述及缺少 C01-F36 edge 与
   current 代码不一致；该非阻断漂移只在获授权 catalog 文档集成时整理，不混入产品 PR。C28-F01/C28-F02
   仍缺真实 Snapshot provider；下一次 fresh Reviewer 必须与全部 ready leaf 一起比较，不因 UI 看似简单而预选。
-- PM01 当前生成的 agent systemd unit 仍传递 socket 等 CLI 参数，但 `PRODUCT.md` 的 current 合同要求 Agent
-  只读取 `/etc/xui/agent/config.json`、无 CLI fallback。该 provider 合同漂移归 PM01 owning chain，阻断
-  C07-F05 与完整 Bootstrap/systemd 链；它不是需要用户裁决的产品未决，必须由下一次 fresh Reviewer 与其他
-  ready leaf 全局比较后再决定是否派发。
 - C11-F04 仍缺 C13-F06 的 VLESS 出站构造；C13-F06 relay 标识与 C15-F03
   `allowInsecure`/removed-feature 是两个独立的未决产品选择，均不得直接启动或自行选边。完整冻结范围见
   [`PRODUCT.md`](PRODUCT.md#未决事项)。
