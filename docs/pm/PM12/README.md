@@ -1,6 +1,6 @@
 # PM12 — Domain, Cloudflare & Certificate Autonomy
 
-- 范围：39 Functions / 109 Points；Role/Worker 通用规则见 `routes/PM_INDEX.md` 与 `core/DELIVERY.md`。
+- 范围：39 Functions / 109 Points；tracking [#1030](https://github.com/wcyws/xui/issues/1030)；Role/Worker 通用规则见 `routes/PM_INDEX.md` 与 `core/DELIVERY.md`。
 
 ## 任务目标
 
@@ -27,8 +27,8 @@
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：无。Controller HTTPS 已冻结为显式 PEM JSON/env 输入；PM12 的 Node ACME 自治不是其隐式来源，也不得生成或信任 fake certificate。
-- 下一项：启动前 fresh 核对 active catalog、代码、Issue/PR/branch 和 Zcode ownership，再选择本领域唯一 ready leaf。
+- Active task/Worker：无。
+- 稳定能力：N09-F06 由 PR #1032 交付；`ReloadXrayAfterRenew(ctx)` 一次消费 PM08 `RestartActive(ctx)` 并透传错误，尚未接入 N09-F03 或 composition root。
+- 依赖：已交付的 PM08 N04-F04 `RuntimeStatusProvider.RestartActive`。Controller HTTPS 仍只接受显式 PEM JSON/env 输入，不以本能力作为隐式来源。
+- Blocker/授权未完成债：无。
+- 下一项：启动前 fresh 核对 tracking、代码、Issue/PR/branch、依赖和路径冲突后再选择，不在 current 预选。
