@@ -36,6 +36,14 @@
 - pinned Reference：Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`。只核对 `infra/conf/vless.go`、`proxy/vless/outbound/config.proto`、`proxy/vless/account.proto`，记录采用的 one endpoint/one user/UUID 事实与拒绝的 renderer/schema/extra account fields。
 - fresh 验证：`go test -count=1 ./internal/xraymodel/outbound/...`、`go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、`test -z "$(gofmt -l internal/xraymodel/outbound)"`、`git diff --check` 与 baseline allowlist。
 
+## 2026-08-31 Worker preflight evidence
+
+- Formal Session/Role: session/thread `01a05583-24f7-7651-b666-f7281e5166a2`, unique PM05 Worker, created with `gpt-5.6-luna` and reasoning `max`; fresh task status `active`.
+- Environment: Linux `root`, uid 0; `HOME=/root`; `CODEX_HOME=/root/.codex`; filesystem unrestricted and approval disabled; assigned cwd/worktree `/root/.codex/worktrees/911f/xui`.
+- Git: branch `pm05/c13-f06-build-vless-outbound-ir`; HEAD `9beee1e502e3c3fb12128f6eda7d9f07d14c8e16`; upstream `origin/pm05/c13-f06-build-vless-outbound-ir` at the same commit; `origin/main`/baseline `d3529e1cd84b2372c155e1313b25ae80e1959546`; ahead/behind `0/0`; worktree clean; remote branch resolves to the same HEAD.
+- GitHub: root-owned auth `wcyws`; #22 OPEN records Active C13-F06; #1016 OPEN records the frozen contract, branch, baseline and `Refs #22`; no open or historical PR for the exact task branch, and no duplicate C13-F06 Worker Issue/PR/branch.
+- No product implementation or product-path change has been made; this preflight is the only task-file update in this commit.
+
 ## 禁止范围与交接
 
 不实现 SS2022/Shadowsocks、复杂路由、Balancer、流量/配额、共享复用、多跳、C15-F03、landing inbound、C11-F04、compiler/renderer、Relay repository/schema；不删除任何业务 fallback、备用/降级或历史兼容代码。发现 shared contract、越界修改、产品歧义或 current 冲突时立即按 Worker → PM → Supervisor 上报，不自行裁决。
