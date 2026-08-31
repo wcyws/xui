@@ -22,8 +22,10 @@
 
 ## Current
 
-- 当前无 Active PM03 Worker；实时 lifecycle 以 tracking [#269](https://github.com/wcyws/xui/issues/269)
-  为准。
+- 当前唯一 Active Worker 是 `C05-F06 Upload`：Issue
+  [#1020](https://github.com/wcyws/xui/issues/1020)、branch `pm03/c05-f06-upload`，正式 Worker Session
+  `01a055a5-2ef4-7c82-b3d5-43d4df5d0f50`；实时 lifecycle 以 tracking
+  [#269](https://github.com/wcyws/xui/issues/269) 为准。
 - `C05-F01` authenticated Dial、`C05-F02` minimal authenticated connection pool 与 `C05-F03`
   per-node eviction 已交付。C05-F02 精确消费 PM02 的持久 Node/Auth/HostKey providers；cache hit 不建物理
   连接，只有成功 publish 的 authenticated connection 计入 `connect_count`，未 publish/race loser 会关闭，
