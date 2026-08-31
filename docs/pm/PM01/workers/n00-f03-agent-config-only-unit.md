@@ -3,7 +3,7 @@
 - 任务：纠正 `InstallSystemdUnits` / `RenderAgentUnit` 的 Agent 配置合同。
 - 包含的 Function IDs：N00-F03；删除 N00-F01 `xnode init --uds-socket` 死输入是不可分离接口纠正，不另计 Function。
 - 用户价值：生成的 `xnode-agent.service` 不再通过 CLI 配置 socket，解除 C07-F05/full Bootstrap 的 current provider 漂移。
-- GitHub：PM tracking #21；Worker Issue #1011；branch `pm01/n00-f03-agent-config-only-unit`；PR 待 Worker 创建。
+- GitHub：PM tracking #21；Worker Issue [#1011](https://github.com/wcyws/xui/issues/1011)；branch `pm01/n00-f03-agent-config-only-unit`；PR [#1012](https://github.com/wcyws/xui/pull/1012)。
 - 基线：`89e0531ed6770b6f95604894156a1a4040b848f6` (`origin/main`)。
 - 冲突键：`PM01:N00-F01/N00-F03:xnode-init-cli:agent-systemd-unit`。
 
@@ -27,7 +27,7 @@
 - 最小验证：`go test ./internal/node/install`；`go test ./cmd/xnode`；精确无参数默认 ExecStart；保留 custom binary/user/description；首次及幂等重放仍写 unit 且 daemon-reload 次数不变；write/reload failure 保留原错误/cause；unit 不含 `--socket`、`--config`、`Environment=`；旧 flag 在所有副作用前失败。可附 `go test ./internal/node/agent`，只证明固定 loader 未改。
 - 明确允许但尚未完成的技术债：无。
 - 文档整理：Worker Ready 时更新本文件证据和 PM01 README；完全作废内容删除；普通 lifecycle 由 GitHub/Git 保存，不另建 archive。
+- Ready 证据：实现 commit `dd91c5ec13a28bef1c880e2fb8d5bbe2c605a58b`；changed paths 为 `cmd/xnode/bootstrap.go`、`cmd/xnode/cli_test.go`、`cmd/xnode/version.go`、`internal/node/install/bootstrap.go`、`internal/node/install/bootstrap_test.go`、`internal/node/install/templates.go`、`internal/node/install/units_test.go`；`go test -count=1 ./internal/node/install` 与 `go test -count=1 ./cmd/xnode` 均通过。测试证明无参数 `ExecStart`、custom binary/user/description、0644 写入参数、首次/幂等写入和 daemon-reload 次数、write/reload cause 保留、unit 无 `--socket`/`--config`/`Environment=`，以及旧 `--uds-socket` 在副作用前 unknown flag 失败。
 - 上下文规则：遵守 `docs/README.md` 唯一启动链；历史无需读取。
 - 文档冲突：无；若发现则写明路径、影响并上报 PM，不自行猜测。
 - Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
-
