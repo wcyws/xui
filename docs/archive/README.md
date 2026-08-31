@@ -22,6 +22,8 @@ canonical 和 fresh 事实。
   - 本轮文档治理、SSH 与最新 Supervisor 换届原话：[`2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md`](2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md#同日最新-supervisor-换届裁决)。
 - 2026-08-31：入口用户身份与系统内部 relay transport credential 分离。
   - 最新原话：[`2026-08-31_USER_RELAY_ENTRY_IDENTITY.md`](2026-08-31_USER_RELAY_ENTRY_IDENTITY.md)。
+- 2026-08-31：VPS 节点自下载与执行前校验。
+  - 最新原话：[`2026-08-31_USER_NODE_SELF_DOWNLOAD.md`](2026-08-31_USER_NODE_SELF_DOWNLOAD.md)。
 
 ## 已落实合同的历史证据
 

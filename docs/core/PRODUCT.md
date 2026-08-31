@@ -129,6 +129,21 @@ compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大
 公共 `AgentHealth` 返回 active `core_type` 与 `core_healthy`，不得以 `xray_healthy` 固化消费者；P0 的具体
 health adapter 仍检查 `xray.service`。
 
+## 节点自下载与执行前校验
+
+- Bootstrap 所需的 `xnode`、`xnode-agent`、Xray 等二进制由 VPS/Node 上的部署链自行下载；Controller 不为
+  Bootstrap 通过 SFTP 上传这些二进制。C05-F06 仍是其他明确文件传输场景可复用的通用能力，但不是节点
+  Bootstrap 二进制来源。
+- 节点部署链必须先根据冻结的目标版本、架构和可信发布信息校验下载文件；文件身份、完整性或目标版本校验
+  未通过时立即失败，不得安装、替换、启动或执行该文件。
+- 每个下载文件只有校验通过后，才可进入对应的安装或执行阶段；不得边下载边执行，也不得把下载成功当作
+  校验成功。
+- Controller 只负责选择明确的目标版本/架构、触发节点部署链并接收分阶段结果；下载、校验、安装/执行的
+  具体步骤和失败位置必须由节点侧真实报告，不得用 Controller 上传或 fake 成功替代。
+- 当前 `xnode init/bootstrap` 仍要求本地已有 `-agent-binary`，不代表节点自下载链已经实现；后续 Function
+  必须按 fresh Reviewer 的 ownership/provider/consumer 分析接通真实下载与校验，不得沿用旧 C07-F03
+  `UploadNodeBinaries` 语义。
+
 ## 非目标
 
 不做支付、套餐、经销商、工单、TG 通知、企业 RBAC/审计/SIEM、复杂路由、GeoIP/GeoSite、Balancer、多 Controller、节点 Web Panel、公网订阅或节点主动回连。
@@ -158,11 +173,9 @@ health adapter 仍检查 `xray.service`。
   ready leaf 仍须 fresh Reviewer 全局排重并验证 provider/consumer 与依赖闭环，不得直接预派。
 - C15-F03 的 `allowInsecure` 与 removed-feature 行为仍未裁决；不得自行决定保留、忽略、拒绝或兼容，也
   不得直接启动 C15-F03。它与 C13-F06 是两个独立未决事项，不是已证实的同一调用链冲突。
-- C07-F03 的多 artifact bootstrap 传输合同尚未裁决：必须明确 Controller-local artifact 的来源及
-  version/arch 选择、Xray 是由 Controller 上传还是由 Node 下载、每个 artifact 的 staging/final path、
-  多文件顺序与部分成功语义、`TransferResult` 到 `TransferReport` 的聚合、上传路径如何交给 C07-F06，
-  以及 C07-F03 自身稳定 error/event/phase 边界。C05-F06 只提供单文件 exact-path SFTP copy，不得反向替
-  C07-F03 决定这些产品行为；合同冻结前不得启动 C07-F01/F03 猜测 `BootstrapPlan`。
+- C07-F03 的旧 `UploadNodeBinaries` 语义已被“节点自下载与执行前校验”裁决否定；不再等待用户选择
+  Controller 上传还是 Node 下载。它是否改为节点下载/校验 orchestration、拆分或由其他 Function 承担，
+  必须由 fresh Reviewer 按 current ownership、调用边和实际代码收敛，不得直接保留旧上传行为。
 - 其他领域出现会改变产品行为的选择时，由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
 
 ## SSH 节点身份自动持久化
