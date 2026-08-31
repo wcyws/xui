@@ -49,6 +49,18 @@ type bootstrapOrderFS struct {
 	seen   map[string]bool
 }
 
+type countingUnitWritesFS struct {
+	Filesystem
+	unitWrites int
+}
+
+func (f *countingUnitWritesFS) WriteFile(path string, data []byte, perm os.FileMode) error {
+	if strings.HasSuffix(path, "xnode-agent.service") {
+		f.unitWrites++
+	}
+	return f.Filesystem.WriteFile(path, data, perm)
+}
+
 func (f *bootstrapOrderFS) mark(step string) {
 	if f.seen == nil {
 		f.seen = make(map[string]bool)
@@ -88,6 +100,8 @@ func (f *bootstrapOrderFS) WriteFile(path string, data []byte, perm os.FileMode)
 
 func TestBootstrapper_InitNode_FullAndIdempotent(t *testing.T) {
 	b, fs, runner := newTestBootstrapper(t)
+	writeFS := &countingUnitWritesFS{Filesystem: fs}
+	b.fs = writeFS
 	src := "/tmp/agent-src"
 	writeBinary(t, fs, src, "agent-bytes")
 
@@ -124,8 +138,20 @@ func TestBootstrapper_InitNode_FullAndIdempotent(t *testing.T) {
 	if !fs.Exists("/etc/systemd/system/xnode-agent.service") {
 		t.Errorf("agent unit not written")
 	}
-	if !runner.callsContaining("daemon-reload") {
-		t.Errorf("daemon-reload not called")
+	countDaemonReloads := func() int {
+		count := 0
+		for _, call := range runner.calls {
+			if call == "systemctl daemon-reload" {
+				count++
+			}
+		}
+		return count
+	}
+	if writeFS.unitWrites != 1 {
+		t.Errorf("first run unit writes = %d, want 1", writeFS.unitWrites)
+	}
+	if got := countDaemonReloads(); got != 1 {
+		t.Errorf("first run daemon-reload calls = %d, want 1", got)
 	}
 
 	// Second run: idempotent. No new dirs created, agent replaced (same path),
@@ -143,6 +169,12 @@ func TestBootstrapper_InitNode_FullAndIdempotent(t *testing.T) {
 	}
 	if len(second.Steps) != 5 {
 		t.Errorf("second run Steps = %v, want 5", second.Steps)
+	}
+	if writeFS.unitWrites != 2 {
+		t.Errorf("idempotent run unit writes = %d, want 2", writeFS.unitWrites)
+	}
+	if got := countDaemonReloads(); got != 2 {
+		t.Errorf("idempotent run daemon-reload calls = %d, want 2", got)
 	}
 }
 

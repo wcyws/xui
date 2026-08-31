@@ -2,6 +2,7 @@ package install
 
 import (
 	"errors"
+	"os"
 	"strings"
 	"testing"
 
@@ -12,7 +13,8 @@ func TestUnitInstaller_Install_WritesAndReloads(t *testing.T) {
 	fs := newMemFS(t)
 	mkdir(t, fs, "/etc/systemd/system")
 	runner := newFakeRunner()
-	u := UnitInstaller{fs: fs, runner: runner, Layout: Layout{}, UnitDir: "/etc/systemd/system"}
+	writeFS := &recordingWriteFS{Filesystem: fs}
+	u := UnitInstaller{fs: writeFS, runner: runner, Layout: Layout{}, UnitDir: "/etc/systemd/system"}
 
 	tmpl := RenderAgentUnit(AgentUnitSpec{})
 	if err := u.Install([]UnitTemplate{tmpl}); err != nil {
@@ -26,6 +28,9 @@ func TestUnitInstaller_Install_WritesAndReloads(t *testing.T) {
 	got, _ := fs.ReadFile(path)
 	if got2 := string(got); got2 != tmpl.Content {
 		t.Errorf("unit content mismatch:\nwant:\n%s\ngot:\n%s", tmpl.Content, got2)
+	}
+	if writeFS.lastPerm != 0o644 {
+		t.Errorf("unit write mode = %o, want 0644", writeFS.lastPerm)
 	}
 	// daemon-reload invoked exactly once
 	if !runner.callsContaining("daemon-reload") {
@@ -64,7 +69,8 @@ func TestUnitInstaller_Install_DaemonReloadFails(t *testing.T) {
 	fs := newMemFS(t)
 	mkdir(t, fs, "/etc/systemd/system")
 	runner := newFakeRunner()
-	runner.errs["systemctl daemon-reload"] = errors.New("boom")
+	reloadErr := errors.New("boom")
+	runner.errs["systemctl daemon-reload"] = reloadErr
 	u := UnitInstaller{fs: fs, runner: runner, Layout: Layout{}, UnitDir: "/etc/systemd/system"}
 
 	err := u.Install([]UnitTemplate{RenderAgentUnit(AgentUnitSpec{})})
@@ -78,12 +84,16 @@ func TestUnitInstaller_Install_DaemonReloadFails(t *testing.T) {
 	if de.Code != "node.daemon_reload_failed" {
 		t.Errorf("Code = %q, want node.daemon_reload_failed", de.Code)
 	}
+	if !errors.Is(err, reloadErr) {
+		t.Errorf("error = %v, want original reload cause", err)
+	}
 }
 
 func TestUnitInstaller_Install_WriteFailsIncludesPath(t *testing.T) {
-	fs := newMemFS(t)
-	mkdir(t, fs, "/etc/systemd/system")
-	fs.failWrite = "xnode-agent.service"
+	baseFS := newMemFS(t)
+	mkdir(t, baseFS, "/etc/systemd/system")
+	writeErr := errors.New("unit write boom")
+	fs := failingWriteFS{Filesystem: baseFS, err: writeErr}
 	runner := newFakeRunner()
 	u := UnitInstaller{fs: fs, runner: runner, Layout: Layout{}, UnitDir: "/etc/systemd/system"}
 
@@ -106,6 +116,9 @@ func TestUnitInstaller_Install_WriteFailsIncludesPath(t *testing.T) {
 	}
 	if pathVal == "" {
 		t.Errorf("Context missing path")
+	}
+	if !errors.Is(err, writeErr) {
+		t.Errorf("error = %v, want original write cause", err)
 	}
 }
 
@@ -133,8 +146,13 @@ func TestRenderAgentUnit_Defaults(t *testing.T) {
 	if !strings.Contains(u.Content, "User=xui") {
 		t.Errorf("default User missing in:\n%s", u.Content)
 	}
-	if !strings.Contains(u.Content, "ExecStart=/usr/local/bin/xnode-agent --socket /run/xui/agent.sock") {
-		t.Errorf("ExecStart not rendered in:\n%s", u.Content)
+	if !strings.Contains(u.Content, "ExecStart=/usr/local/bin/xnode-agent\n") {
+		t.Errorf("exact no-argument ExecStart not rendered in:\n%s", u.Content)
+	}
+	for _, forbidden := range []string{"--socket", "--config", "Environment="} {
+		if strings.Contains(u.Content, forbidden) {
+			t.Errorf("unit contains forbidden %q:\n%s", forbidden, u.Content)
+		}
 	}
 	if !strings.Contains(u.Content, "WantedBy=multi-user.target") {
 		t.Errorf("Install section missing")
@@ -145,14 +163,33 @@ func TestRenderAgentUnit_Defaults(t *testing.T) {
 }
 
 func TestRenderAgentUnit_Overrides(t *testing.T) {
-	u := RenderAgentUnit(AgentUnitSpec{User: "nobody", AgentBinary: "/custom/agent", UDSSocket: "/run/x.sock", Description: "Custom"})
+	u := RenderAgentUnit(AgentUnitSpec{User: "nobody", AgentBinary: "/custom/agent", Description: "Custom"})
 	if !strings.Contains(u.Content, "User=nobody") {
 		t.Errorf("User override missing")
 	}
-	if !strings.Contains(u.Content, "ExecStart=/custom/agent --socket /run/x.sock") {
+	if !strings.Contains(u.Content, "ExecStart=/custom/agent\n") {
 		t.Errorf("ExecStart override missing")
 	}
 	if !strings.Contains(u.Content, "Description=Custom") {
 		t.Errorf("Description override missing")
 	}
+}
+
+type failingWriteFS struct {
+	Filesystem
+	err error
+}
+
+func (f failingWriteFS) WriteFile(path string, data []byte, perm os.FileMode) error {
+	return f.err
+}
+
+type recordingWriteFS struct {
+	Filesystem
+	lastPerm os.FileMode
+}
+
+func (f *recordingWriteFS) WriteFile(path string, data []byte, perm os.FileMode) error {
+	f.lastPerm = perm
+	return f.Filesystem.WriteFile(path, data, perm)
 }

@@ -10,7 +10,6 @@
 //	xnode bootstrap [flags]            - N00-F01: compatibility alias for init
 //	  -agent-binary string             - source xnode-agent binary to install
 //	  -service-user string             - systemd unit User (default "xui")
-//	  -uds-socket string               - agent UDS path (default /run/xui/agent.sock)
 //	  -dry-run                         - write units but skip daemon-reload (smoke)
 //	xnode upgrade -agent-binary string - N00-F06: atomically upgrade the agent
 //
