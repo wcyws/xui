@@ -32,14 +32,12 @@ type AgentUnitSpec struct {
 	User string
 	// AgentBinary is the ExecStart binary path (Layout.AgentBinaryPath()).
 	AgentBinary string
-	// UDSSocket is the UDS socket path the agent listens on; rendered into the
-	// Environment for the future agent. Defaults to /run/xui/agent.sock.
-	UDSSocket string
 	// Description overrides the unit Description; defaults when empty.
 	Description string
 }
 
-// DefaultAgentUDSSocket is the conventional XUI agent UDS path.
+// DefaultAgentUDSSocket is the conventional runtime UDS path used by the
+// Agent IPC contract. It is not rendered into the systemd unit.
 const DefaultAgentUDSSocket = "/run/xui/agent.sock"
 
 // DefaultAgentUser is the conventional XUI service user.
@@ -54,9 +52,6 @@ func RenderAgentUnit(spec AgentUnitSpec) UnitTemplate {
 	if spec.AgentBinary == "" {
 		spec.AgentBinary = Layout{}.AgentBinaryPath()
 	}
-	if spec.UDSSocket == "" {
-		spec.UDSSocket = DefaultAgentUDSSocket
-	}
 	if spec.Description == "" {
 		spec.Description = "XUI Node Agent"
 	}
@@ -64,7 +59,6 @@ func RenderAgentUnit(spec AgentUnitSpec) UnitTemplate {
 		"{{Description}}", spec.Description,
 		"{{User}}", spec.User,
 		"{{AgentBinary}}", spec.AgentBinary,
-		"{{UDSSocket}}", spec.UDSSocket,
 	).Replace(agentUnitTemplate)
 	return UnitTemplate{Name: "xnode-agent.service", Content: content}
 }
@@ -80,7 +74,7 @@ After=network.target
 [Service]
 Type=simple
 User={{User}}
-ExecStart={{AgentBinary}} --socket {{UDSSocket}}
+ExecStart={{AgentBinary}}
 Restart=on-failure
 RestartPreventExitStatus=23
 RuntimeDirectory=xui

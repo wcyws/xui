@@ -179,6 +179,42 @@ func TestRun_BootstrapDiagnosticsUseBootstrapInvocationLabel(t *testing.T) {
 	}
 }
 
+func TestRun_InitRejectsRemovedUDSSocketBeforeSideEffects(t *testing.T) {
+	root := t.TempDir()
+	var out, diagnostics bytes.Buffer
+	oldStdout, oldStderr := stdout, stderr
+	stdout, stderr = &out, &diagnostics
+	defer func() { stdout, stderr = oldStdout, oldStderr }()
+
+	err := run([]string{
+		"init",
+		"--uds-socket", "/tmp/custom-agent.sock",
+		"--node-id", "removed-uds-socket",
+		"--agent-binary", "/bin/true",
+		"--root", root,
+		"--dry-run",
+	})
+	if err == nil {
+		t.Fatal("run(init --uds-socket) error = nil, want unknown flag")
+	}
+	if !strings.Contains(err.Error(), "flag provided but not defined: -uds-socket") {
+		t.Fatalf("run(init --uds-socket) error = %v, want unknown flag", err)
+	}
+	if out.Len() != 0 {
+		t.Fatalf("removed flag wrote stdout: %q", out.String())
+	}
+	if !strings.Contains(diagnostics.String(), "flag provided but not defined: -uds-socket") {
+		t.Fatalf("diagnostics = %q, want unknown flag", diagnostics.String())
+	}
+	entries, readErr := os.ReadDir(root)
+	if readErr != nil {
+		t.Fatalf("read temp root after removed flag: %v", readErr)
+	}
+	if len(entries) != 0 {
+		t.Fatalf("removed flag caused filesystem side effects: %v", entries)
+	}
+}
+
 func TestRealCLI_InitJSONPersistsIdentityAndRejectsDifferentID(t *testing.T) {
 	_, sourceFile, _, ok := runtime.Caller(0)
 	if !ok {

@@ -59,7 +59,6 @@ func parseInitConfig(command string, args []string) (install.InitNodeConfig, boo
 	fs.SetOutput(stderr)
 	agentBinary := fs.String("agent-binary", "", "source xnode-agent binary to install")
 	serviceUser := fs.String("service-user", "", "systemd unit User (defaults to xui)")
-	udsSocket := fs.String("uds-socket", "", "agent UDS path (defaults to /run/xui/agent.sock)")
 	dryRun := fs.Bool("dry-run", false, "write units but skip the daemon-reload (smoke)")
 	nodeID := fs.String("node-id", "", "authoritative exact Node ID (required)")
 	stateDBPath := fs.String("state-db", "", "state database path (defaults to <var>/state.db)")
@@ -72,7 +71,6 @@ func parseInitConfig(command string, args []string) (install.InitNodeConfig, boo
 		NodeID:      *nodeID,
 		AgentBinary: *agentBinary,
 		ServiceUser: *serviceUser,
-		UDSSocket:   *udsSocket,
 		DryRun:      *dryRun,
 		StateDBPath: *stateDBPath,
 		Root:        *root,

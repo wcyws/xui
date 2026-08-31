@@ -14,7 +14,7 @@ import (
 
 // InitNodeConfig is the input to N00-F01 InitNode. It carries the agent source
 // binary path, the exact authoritative Node ID, optional state/layout overrides,
-// and optional service user/UDS values used when rendering the systemd unit. The
+// and optional service user value used when rendering the systemd unit. The
 // orchestration is idempotent: running InitNode twice with the same config
 // leaves the host in the same state.
 type InitNodeConfig struct {
@@ -23,8 +23,6 @@ type InitNodeConfig struct {
 	AgentBinary string
 	// ServiceUser overrides the unit User (defaults to "xui").
 	ServiceUser string
-	// UDSSocket overrides the agent UDS path (defaults to /run/xui/agent.sock).
-	UDSSocket string
 	// DryRun, when true, writes units but skips the daemon-reload (passed
 	// through to the unit installer). Detection, directories and agent install
 	// still run.
@@ -198,7 +196,6 @@ func (b Bootstrapper) InitNode(cfg InitNodeConfig) result.Result[InitResult] {
 	tmpl := RenderAgentUnit(AgentUnitSpec{
 		User:        cfg.ServiceUser,
 		AgentBinary: b.Layout.AgentBinaryPath(),
-		UDSSocket:   cfg.UDSSocket,
 	})
 	if err := ui.Install([]UnitTemplate{tmpl}); err != nil {
 		return result.Err[InitResult](errBootstrapFailed("units", err))
