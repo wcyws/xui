@@ -55,4 +55,14 @@
 
 不实现 SS2022/Shadowsocks、复杂路由、Balancer、流量/配额、共享复用、多跳、C15-F03、landing inbound、C11-F04、compiler/renderer、Relay repository/schema；不删除任何业务 fallback、备用/降级或历史兼容代码。发现 shared contract、越界修改、产品歧义或 current 冲突时立即按 Worker → PM → Supervisor 上报，不自行裁决。
 
-Ready handoff 必须给 exact head/commits、PR、changed paths、调用和数据闭环、fresh tests、Reference、blocker/debt 与本文件整理结果。Worker 不合并 PR、不关闭 Issue、不归档自己、不启动下一 Function。
+## Ready handoff
+
+- Exact branch/head: `pm05/c13-f06-build-vless-outbound-ir` at `ab85cc1666996e77f69e4e2a73c64f0b86c46497`, pushed and synchronized with `origin/pm05/c13-f06-build-vless-outbound-ir`; preflight commit `3769a15ce7c69a8da536bf61fc10377a393f5767`, implementation commit `ab85cc1666996e77f69e4e2a73c64f0b86c46497`.
+- Unique PR: [#1017](https://github.com/wcyws/xui/pull/1017), target `main`, `Closes #1016`, `Refs #22`; Worker created and maintains it, and has not merged the PR or closed either Issue.
+- Changed paths: `internal/xraymodel/outbound/freedom.go`, `internal/xraymodel/outbound/vless.go`, `internal/xraymodel/outbound/vless_external_test.go`, `internal/xraymodel/outbound/vless_test.go`, and this task file only. The pre-existing branch setup commit retains the PM README/task creation diff; Worker did not edit PM README lifecycle content.
+- Call/data flow: future RelayLink resolution/C11-F04 supplies `ResolvedOutbound.VLESS`; `BuildVLESSOutboundIR` passes the actual four typed seams to C13-F12 first, applies the frozen P0 check, then returns neutral identity plus copied typed `OutboundIR.VLESS` for the future compiler. C11-F04, compiler, landing inbound, Relay repository/schema and matrix remain untouched.
+- Fresh tests: `go test -count=1 ./internal/xraymodel/outbound/...`; `go test -count=1 ./internal/xraymodel/...`; `go vet ./internal/xraymodel/...`; `test -z "$(gofmt -l internal/xraymodel/outbound)"`; `git diff --check` — all PASS before PR creation. RED compile evidence and the implementation/Reference notes are recorded above.
+- Reference: Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`, limited to the three pinned VLESS files; one endpoint/one user/UUID was adopted, renderer/schema and extra account fields were rejected.
+- Blocker/debt: none; no authorized unfinished debt. Task document 已整理并记录 preflight、implementation、Reference、verification 与本 handoff；PM05 README/#22 lifecycle remains PM-owned。
+
+Worker 不合并 PR、不关闭 Issue、不归档自己、不启动下一 Function。
