@@ -5,7 +5,9 @@
 
 ## Current
 
-- Active task/Worker：无。N00-F03 config-only Agent systemd unit 已由 [#1012](https://github.com/wcyws/xui/pull/1012) 合入，Worker Issue [#1011](https://github.com/wcyws/xui/issues/1011) 已关闭；证据见 [`workers/n00-f03-agent-config-only-unit.md`](workers/n00-f03-agent-config-only-unit.md)。
+- Active task/Worker：无。Bounded `BuildVersionedXnodeArtifacts(version, outDir)` production build seam 已由 [#1028](https://github.com/wcyws/xui/pull/1028) 交付；证据见 [`workers/node-artifact-build.md`](workers/node-artifact-build.md)。
+- `tools/release/xnode/build-artifacts.sh` 现一次生成 versioned Linux `amd64`/`arm64` static xnode 产物与只含两个产物的 `SHA256SUMS`，并清理目标目录旧产物；PM fixed-head `45afc56ff4cfdf1d0f79f4897e1e354a6ebc87a7` 验收通过 focused test、双架构 metadata/版本、manifest、失败零产物、stale cleanup 与 allowed-path audit。本能力无 catalog Function ID；不代表 Release、`xnode-agent` 或 C07-F03 已实现，无 approved debt/blocker。
+- 上一任务 N00-F03 config-only Agent systemd unit 已由 [#1012](https://github.com/wcyws/xui/pull/1012) 合入，Worker Issue [#1011](https://github.com/wcyws/xui/issues/1011) 已关闭；证据见 [`workers/n00-f03-agent-config-only-unit.md`](workers/n00-f03-agent-config-only-unit.md)。
 - 已交付的 `RenderAgentUnit` 只生成无参数 Agent `ExecStart=<binary>`，保留 user/binary/description；不可分离的 N00-F01 `xnode init --uds-socket` 死输入已按用户授权删除。旧调用在安装副作用前以 unknown flag 失败，socket 只从固定 `/etc/xui/agent/config.json` 配置，无兼容 fallback、静默 ignore 或 no-op。
 - PM fixed-head 验收在 `07741f726c16bf11c724c7750ef358b08433d4b5` 通过，squash merge `6ce2866169b034d6505bc071c9df043e0deb2a1f`；`go test -count=1 ./internal/node/install`、`go test -count=1 ./cmd/xnode` 均 fresh 通过。Worker Session 已归档，干净 worktree、本地分支和远端分支均已回收；无 approved debt 或 blocker。
 - production `MigrateStateDB` 组合 core v1、PM10 traffic v2/v3/v5 和 PM08 slots v4，再按 v1→v5 执行；PM10 拥有 current traffic migration version，PM01 只消费。
