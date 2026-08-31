@@ -46,8 +46,9 @@
   使用真实 Node/Credential/Auth/HostKey/ConnectionManager/Run providers，并在 Controller shutdown 关闭连接池。
   catalog 当前把 C04-F04/C05-F01 泛列为 C03-F06 direct callees，实际 direct provider 是 C05-F04，其余为
   transitive；同时 C02-F13 仍泛列无业务 body 的 C02-F02 decoder。两项均为非阻断漂移，只在获授权 catalog
-  文档集成时整理，不混入产品 PR。C05-F06 是否已成为下一 ready leaf 仍须 fresh Reviewer 与其他候选全局
-  比较，且不得顺带发明 transfer retry/output/fallback 合同。
+  文档集成时整理，不混入产品 PR。C05-F06 `Upload` 已在同一 authenticated pool 上交付真实 SFTP exact-path
+  上传，返回 bytes/duration/rate；失败保留 partial bytes 与 `SSH_UPLOAD` phase/cause，取消不关闭 pooled SSH。
+  它已成为 C07-F03 的真实 provider；不得顺带发明 transfer retry/output/fallback 合同。
 - `C03-F05 ListNodes` 已通过窄 repository seam 恰好调用一次 C01-F10，返回只含七个持久字段的 PM02
   `[]NodeSummary`，保持 ID 升序、非 nil 空列表与原始 error/cancel；不伪造 online、health、latency、region、
   Xray version 或 Snapshot 数据。`C02-F08 HandleListNodes` 已将其接入生产 `GET /api/v1/nodes`，统一
@@ -78,9 +79,8 @@
 - `active_function_ownership.csv` 的 C16-F04 `called_by_or_actor` 仍泛写 `Xray compiler`；active edge 与代码
   的直接事实是 `C16-F01 → C16-F04`。它不阻断当前产品主链，下一次 C16/C17 catalog 文档集成时由获授权的
   Reviewer 按 PM06 领域事实整理，不混入其他 PM 产品 PR。
-- 最近一次 fresh Reviewer 在 C13-F06 收口后全局选择了 PM03/C05-F06 `Upload`；任务必须显式授权窄改
-  `go.mod`/`go.sum` 引入 SFTP 依赖，并保持 provider、partial result、取消与 pool 生命周期合同。是否派发及
-  exact baseline 仍须创建 PM 前 fresh 排重；旧建议和本页 Function 名称都不是跨轮授权。
+- 最近一次 fresh Reviewer 选择的 PM03/C05-F06 `Upload` 已完整收口；下一轮必须基于新 main fresh 全局
+  选择，旧建议和本页 Function 名称都不是跨轮授权。
 
 ## 当前能力摘要
 
