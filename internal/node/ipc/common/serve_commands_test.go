@@ -15,7 +15,7 @@ import (
 )
 
 func TestServeCommandsDispatchesMultipleConnectionsAndCleansUpOnCancel(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "agent.sock")
+	path := serveCommandsSocketPath(t)
 	listener, err := ListenUnixSocket(path)
 	if err != nil {
 		t.Fatalf("ListenUnixSocket() error = %v", err)
@@ -50,14 +50,15 @@ func TestServeCommandsDispatchesMultipleConnectionsAndCleansUpOnCancel(t *testin
 }
 
 func TestServeCommandsPreservesAcceptFailure(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "agent.sock")
+	path := serveCommandsSocketPath(t)
 	listener, err := ListenUnixSocket(path)
 	if err != nil {
 		t.Fatalf("ListenUnixSocket() error = %v", err)
 	}
+	registry := successRegistry(t)
 	done := make(chan error, 1)
 	go func() {
-		done <- ServeCommands(context.Background(), listener, successRegistry(t))
+		done <- ServeCommands(context.Background(), listener, registry)
 	}()
 
 	if err := listener.Close(); err != nil {
@@ -110,13 +111,10 @@ func TestServeCommandsContinuesAfterConnectionFailures(t *testing.T) {
 				t.Fatalf("conn.Write() error = %v", err)
 			}
 			<-handlerStarted
-			if err := conn.CloseRead(); err != nil {
-				t.Fatalf("conn.CloseRead() error = %v", err)
-			}
-			close(allowResponse)
 			if err := conn.Close(); err != nil {
 				t.Fatalf("conn.Close() error = %v", err)
 			}
+			close(allowResponse)
 
 			assertSuccessResponse(t, sendUnixCommand(t, path, request("after-write-failure", "test.success")), "after-write-failure")
 		})
@@ -155,7 +153,7 @@ func successRegistry(t *testing.T) *CommandRegistry {
 
 func withServingRegistry(t *testing.T, registry *CommandRegistry, run func(path string)) {
 	t.Helper()
-	path := filepath.Join(t.TempDir(), "agent.sock")
+	path := serveCommandsSocketPath(t)
 	listener, err := ListenUnixSocket(path)
 	if err != nil {
 		t.Fatalf("ListenUnixSocket() error = %v", err)
@@ -171,6 +169,15 @@ func withServingRegistry(t *testing.T, registry *CommandRegistry, run func(path 
 	if err := waitServeCommands(t, done); err != nil {
 		t.Fatalf("ServeCommands() after cancel error = %v", err)
 	}
+}
+
+func serveCommandsSocketPath(t *testing.T) string {
+	t.Helper()
+	parent := t.TempDir()
+	if err := os.Chmod(parent, 0700); err != nil {
+		t.Fatalf("os.Chmod(socket parent) error = %v", err)
+	}
+	return filepath.Join(parent, "agent.sock")
 }
 
 func sendUnixCommand(t *testing.T, path string, request []byte) []byte {
