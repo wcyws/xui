@@ -66,3 +66,9 @@
 - Blocker/debt: none; no authorized unfinished debt. Task document 已整理并记录 preflight、implementation、Reference、verification 与本 handoff；PM05 README/#22 lifecycle remains PM-owned。
 
 Worker 不合并 PR、不关闭 Issue、不归档自己、不启动下一 Function。
+
+## PM fixed-head acceptance
+
+- PM 在 exact Worker Ready head `644babc4b009e59b5a46e8efeedbe3f049d40989` 独立核对完整 diff 与 baseline allowlist：产品仅修改 `internal/xraymodel/outbound/**`，Worker 证据仅本文件；PM README 是 branch setup 中的 PM-owned lifecycle 修改。未触碰 catalog、compiler、Relay repository/schema 或其他 ownership。
+- public seam 与实现直接证明 `BuildVLESSOutboundIR` 第一阶段把 actual protocol/transport/security/final-mask 传给 C13-F12；随后只接受 VLESS+RAW+REALITY，并映射单一 endpoint、内部 service UUID 和 neutral identity。错误均为 zero `OutboundIR`、稳定 typed no-leak context；成功结果确定、不修改或 alias nested typed seams。
+- PM fresh 通过 `go test -count=1 ./internal/xraymodel/outbound/...`、`go test -count=1 ./internal/xraymodel/...`、`go vet ./internal/xraymodel/...`、gofmt 与 `git diff --check`。Reference 记录与 pinned source 一致；无 fallback、兼容、matrix 或越界扩张。允许合并原 PR #1017。

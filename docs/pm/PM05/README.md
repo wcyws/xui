@@ -6,9 +6,10 @@
 
 ## Current
 
-- Active task/Worker：C13-F06 `BuildVLESSOutboundIR`，Function [#1016](https://github.com/wcyws/xui/issues/1016)，branch `pm05/c13-f06-build-vless-outbound-ir`；Worker task 为 [`workers/c13-f06-build-vless-outbound-ir-1016.md`](workers/c13-f06-build-vless-outbound-ir-1016.md)。唯一正式 Worker 待 PM 完成 fresh 启动验收。
-- 产品合同已由 PR #1015 冻结：VLESS relay outbound 使用对应 RelayLink 的系统内部 service UUID，不复用 GlobalClient/ClientRef/email；P0 仅 VLESS + RAW + REALITY。C13-F06 先真实调用 C13-F12，并向 future C11-F04 提供 typed neutral seam。
+- Active task/Worker：无。C13-F06 `BuildVLESSOutboundIR` 的产品 PR [#1017](https://github.com/wcyws/xui/pull/1017) 已通过 PM fixed-head 验收；证据见 [`workers/c13-f06-build-vless-outbound-ir-1016.md`](workers/c13-f06-build-vless-outbound-ir-1016.md)。
+- 已交付 typed neutral VLESS relay outbound arm：单一 landing endpoint、对应 RelayLink 的系统内部 service UUID、RAW transport、REALITY security 与 FinalMask；不复用 GlobalClient/ClientRef/email。builder 先真实调用 C13-F12，失败返回 zero output typed no-leak error，成功保持确定性、输入不变且不 alias typed seams。
+- C11-F04 已获得全部 PM05 outbound builder provider，但本轮未实现或启动；是否成为下一项仍须 fresh 排重。C15-F03 仍是独立未决选择。
 - C13-F10 `BuildHTTPOutboundIR` 已由 [#946](https://github.com/wcyws/xui/pull/946) 合入；证据见 [`workers/c13-f10-build-http-outbound-ir-945.md`](workers/c13-f10-build-http-outbound-ir-945.md)。
-- C15-F03 仍是独立未决选择，本任务不处理。冻结范围见 [`PRODUCT.md`](../../core/PRODUCT.md#中转入口身份与内部凭据)。
+- 冻结范围见 [`PRODUCT.md`](../../core/PRODUCT.md#中转入口身份与内部凭据)。
 
 完成的 lifecycle 与验证流水只查 Worker、Git 与 GitHub。
