@@ -25,6 +25,7 @@ of this task.
 
 - RED commit: `0a05723`; the frozen focused command failed to compile at all
   three public-seam call sites with `undefined: ServeCommands`.
+- Verified implementation head: `4c91c6e462635bab367d40512b8e9ea8ee536db5`.
 - GREEN: `go test -count=1 ./internal/node/ipc/common -run '^TestServeCommands'`.
 - Race GREEN: `go test -race -count=1 ./internal/node/ipc/common -run '^TestServeCommands'`.
 - Existing `^TestCommandRegistryHandleCommand` focused tests pass. The exact
