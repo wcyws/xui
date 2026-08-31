@@ -79,8 +79,10 @@
 - `active_function_ownership.csv` 的 C16-F04 `called_by_or_actor` 仍泛写 `Xray compiler`；active edge 与代码
   的直接事实是 `C16-F01 → C16-F04`。它不阻断当前产品主链，下一次 C16/C17 catalog 文档集成时由获授权的
   Reviewer 按 PM06 领域事实整理，不混入其他 PM 产品 PR。
-- 最近一次 fresh Reviewer 选择的 PM03/C05-F06 `Upload` 已完整收口；下一轮必须基于新 main fresh 全局
-  选择，旧建议和本页 Function 名称都不是跨轮授权。
+- C05-F06 收口后的 fresh Reviewer 没有找到安全 ready leaf。最接近的 C07-F03 已获得真实 Upload provider，
+  但 artifact 来源/version/arch、Xray 上传或节点下载、staging/final path、多文件/部分成功、结果聚合、
+  C07-F06 路径交接与稳定错误边界仍是未决产品合同；详见 [`PRODUCT.md`](PRODUCT.md#未决事项)。其他候选
+  仍受本节列出的真实 provider/合同 blocker。旧建议和本页 Function 名称都不是跨轮授权。
 
 ## 当前能力摘要
 

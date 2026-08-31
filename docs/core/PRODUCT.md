@@ -158,6 +158,11 @@ health adapter 仍检查 `xray.service`。
   ready leaf 仍须 fresh Reviewer 全局排重并验证 provider/consumer 与依赖闭环，不得直接预派。
 - C15-F03 的 `allowInsecure` 与 removed-feature 行为仍未裁决；不得自行决定保留、忽略、拒绝或兼容，也
   不得直接启动 C15-F03。它与 C13-F06 是两个独立未决事项，不是已证实的同一调用链冲突。
+- C07-F03 的多 artifact bootstrap 传输合同尚未裁决：必须明确 Controller-local artifact 的来源及
+  version/arch 选择、Xray 是由 Controller 上传还是由 Node 下载、每个 artifact 的 staging/final path、
+  多文件顺序与部分成功语义、`TransferResult` 到 `TransferReport` 的聚合、上传路径如何交给 C07-F06，
+  以及 C07-F03 自身稳定 error/event/phase 边界。C05-F06 只提供单文件 exact-path SFTP copy，不得反向替
+  C07-F03 决定这些产品行为；合同冻结前不得启动 C07-F01/F03 猜测 `BootstrapPlan`。
 - 其他领域出现会改变产品行为的选择时，由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
 
 ## SSH 节点身份自动持久化
