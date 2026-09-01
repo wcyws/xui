@@ -24,6 +24,8 @@ canonical 和 fresh 事实。
   - 最新原话：[`2026-08-31_USER_RELAY_ENTRY_IDENTITY.md`](2026-08-31_USER_RELAY_ENTRY_IDENTITY.md)。
 - 2026-08-31：VPS 节点自下载与执行前校验。
   - 最新原话：[`2026-08-31_USER_NODE_SELF_DOWNLOAD.md`](2026-08-31_USER_NODE_SELF_DOWNLOAD.md)。
+- 2026-09-01：解除换届暂停，并授权当前及后续继任 Supervisor 在既有明确裁决点外自动连续推进。
+  - 最新原话：[`2026-09-01_USER_AUTONOMOUS_CONTINUATION.md`](2026-09-01_USER_AUTONOMOUS_CONTINUATION.md)。
 
 ## 已落实合同的历史证据
 
