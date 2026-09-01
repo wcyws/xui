@@ -8,6 +8,8 @@
 
 ## 当前工作锁
 
+- 用户已要求上一轮完整收口后暂停，并在暂停状态下执行正式 Supervisor 换届；换届只恢复 Supervisor，
+  不启动 Reviewer、PM、Worker 或下一 Function。后续产品调度须等用户明确“继续”后再 fresh 排重。
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
