@@ -6,7 +6,8 @@
 
 ## Current
 
-- Active task/Worker：无。C09-F08 `ListNodeClients(nodeID)` 已由 [#846](https://github.com/wcyws/xui/pull/846) 合入；实现证据见 [`workers/C09-F08.md`](workers/C09-F08.md)。动态 lifecycle 必须 fresh 查询。
+- Active task：C09-F11 `GetClient(clientID) -> GlobalClient`，Function [#1046](https://github.com/wcyws/xui/issues/1046)，唯一分支 `pm04/C09-F11-get-client`；冻结合同与 Worker lifecycle 见 [`workers/C09-F11.md`](workers/C09-F11.md)。正式 Worker 尚未通过启动 gate。
+- 最近交付：C09-F08 `ListNodeClients(nodeID)` 已由 [#846](https://github.com/wcyws/xui/pull/846) 合入；实现证据见 [`workers/C09-F08.md`](workers/C09-F08.md)。动态 lifecycle 必须 fresh 查询。
 - 已交付 provider：C01-F11、C01-F12、C01-F16、C01-F18 和 C09-F08。C09-F08 直接依赖 C01-F18/C01-F12，直接 consumer 为 C23-F09。
 - `NodeClientView` 只包含 `ClientID`、完整 `Binding` 和 `XrayUserStatIdentity`，不包含显示信息或凭据。先调用 C01-F18 一次，再按 provider 顺序逐项调用 C01-F12；失败不返回部分结果，不重试、缓存或 fallback。
 - 本领域已解除 client identity provider blocker，但不因此自动启动 compiler maps、C23-F09 或 N05-F01。下一项必须结合 active catalog、代码和 fresh ownership 判断。
