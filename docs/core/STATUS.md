@@ -49,7 +49,10 @@
   文档集成时整理，不混入产品 PR。C05-F06 `Upload` 已在同一 authenticated pool 上交付真实 SFTP exact-path
   上传，返回 bytes/duration/rate；失败保留 partial bytes 与 `SSH_UPLOAD` phase/cause，取消不关闭 pooled SSH。
   最新产品裁决已否定 Controller 为 Bootstrap 上传节点二进制，因此它不再是旧 C07-F03 语义的 provider；
-  仍可供其他明确文件传输 consumer 使用，不得顺带发明 transfer retry/output/fallback 合同。
+  仍可供其他明确文件传输 consumer 使用。C05-F07 `Download` 已在同一 pool 上交付真实 SFTP exact-path
+  下载，保持 remote/local/copy/cancel/remote-close 的 `SSH_DOWNLOAD` phase、partial local bytes 与 pooled
+  connection；它与 C05-F04 已闭合 PM14 C27-F03 的直接 provider，C27-F03 尚未实现。上传和下载均不得
+  顺带发明 transfer retry、mkdir、atomic rename、output 或 fallback 合同。
 - `C03-F05 ListNodes` 已通过窄 repository seam 恰好调用一次 C01-F10，返回只含七个持久字段的 PM02
   `[]NodeSummary`，保持 ID 升序、非 nil 空列表与原始 error/cancel；不伪造 online、health、latency、region、
   Xray version 或 Snapshot 数据。`C02-F08 HandleListNodes` 已将其接入生产 `GET /api/v1/nodes`，统一
@@ -99,14 +102,14 @@
 
 - Controller：真实 SQLite、Repository、按 Node 持久 SSH host-key trust provider、最小 authenticated SSH
   connection pool、用户可达的持久 Node 列表 API 与 production Nodes 页面、非交互远程命令执行、用户可达的 persisted Node SSH
-  测试 API、实时 stdout/stderr 分流、Bootstrap environment probe 与远程 XUI layout 安装、通过
+  测试 API、真实 SFTP exact-path 上传/下载、实时 stdout/stderr 分流、Bootstrap environment probe 与远程 XUI layout 安装、通过
   `xnode init --json` 的远程 Node state 初始化、
   HTTP/API/SPA、HTTP/HTTPS lifecycle、compile-time embedded SPA 和 production binary smoke；一键 Bootstrap
   编排尚未闭环。
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 115/543 Functions、304/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 116/543 Functions、307/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
