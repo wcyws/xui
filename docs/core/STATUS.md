@@ -22,6 +22,11 @@
 
 ## 当前 blocker 与下一步
 
+- C01-F03 `BackupControllerDB(dest)` 已交付打开中 WAL-mode Controller SQLite 的一致性 Online Backup：
+  snapshot 包含 current migrations 与已提交 WAL-only 业务行，备份后的源写入不进入目标；既有目标保持不变，
+  调用创建后失败的 partial artifact 会清理，源 DB 始终由 caller 持有。它已成为 PM14 C27-F01 的唯一 DB
+  provider；C27-F01 及其 artifact/task/HTTP consumer 尚未实现，下一次恢复仍须由 fresh Reviewer 与全部 leaf
+  比较，不从本页直接预派。
 - SSH host-key、最小连接池、非交互命令执行、实时分流输出与首个 Bootstrap consumer 已收口：`C05-F02 GetConnection`
   只把通过按 Node 持久 `HostKeyProvider` 验证的 authenticated connection 纳入 pool；`C05-F04 Run` 在共享
   连接上为每次调用创建独立 session；`C05-F05 RunStream` 复用同一 pool 和独立 session，通过 typed
@@ -100,7 +105,7 @@
 
 ## 当前能力摘要
 
-- Controller：真实 SQLite、Repository、按 Node 持久 SSH host-key trust provider、最小 authenticated SSH
+- Controller：真实 SQLite、打开中 WAL-mode DB 一致性备份、Repository、按 Node 持久 SSH host-key trust provider、最小 authenticated SSH
   connection pool、用户可达的持久 Node 列表 API 与 production Nodes 页面、非交互远程命令执行、用户可达的 persisted Node SSH
   测试 API、真实 SFTP exact-path 上传/下载、实时 stdout/stderr 分流、Bootstrap environment probe 与远程 XUI layout 安装、通过
   `xnode init --json` 的远程 Node state 初始化、
@@ -109,7 +114,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 116/543 Functions、307/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 117/543 Functions、309/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
