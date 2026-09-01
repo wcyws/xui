@@ -30,3 +30,11 @@
 - 上下文：遵守 `docs/README.md` 唯一启动链；无需读取历史。
 - 文档冲突：无；若发现 current/代码/consumer 漂移，立即停止并报 PM，不自行猜测。
 - Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
+
+## Worker fixed-head 证据
+
+- 实现固定提交：`82941b68db0601b52ec72d25dd508aacc167b9ee`；branch：`pm00/c01-f03-backup-controller-db`；merge-base：`4eab7aae56899719646d7eec7e0b4cc6e084cefb`。
+- 修改路径严格为 `internal/controller/store/core/backup.go` 与 `internal/controller/store/core/backup_test.go`；使用 SQLite Online Backup API，目标以 `O_EXCL` 占位，失败清理 partial artifact，保留底层 cause，成功后记录 `DB_BACKUP_DONE`。
+- focused evidence：真实 WAL-mode source、当前 credentials/nodes/clients migrations、WAL-only committed client row、raw DB-file copy negative control、source 写入隔离、schema/business row 重开校验、invalid/existing destination 不破坏 source 且 existing 内容不变、closed-source partial cleanup。
+- 验证：`go test -count=1 ./internal/controller/store/core ./internal/controller/app` PASS；gofmt clean；`git diff --check` clean；allowlist 仅上述两条代码路径。
+- 已推送至唯一 PR `#1042`；无未完成技术债、无 current/consumer/代码合同漂移。
