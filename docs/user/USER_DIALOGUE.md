@@ -11,8 +11,9 @@
   原始修正见 archive 的 `USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY`。
 - Role 与环境：Supervisor/Reviewer/PM/Worker 边界、正式 Session、同用户交接、root 权限和 token 边界。
 - Supervisor 连续执行与换届：不停在阶段汇报、污染触发换届、前任创建继任者后停止执行并保持可见、
-  继任者 fresh 接管后归档前任、用户明确暂停例外；最新原话见 archive 的
-  [`2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md`](../archive/2026-08-30_USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY.md#同日最新-supervisor-换届裁决)。
+  继任者 fresh 接管后归档前任、用户明确暂停例外；2026-09-01 解除暂停并把连续执行授权延续到后续
+  Supervisor 的最新原话见
+  [`2026-09-01_USER_AUTONOMOUS_CONTINUATION.md`](../archive/2026-09-01_USER_AUTONOMOUS_CONTINUATION.md)。
 - 产品裁决：Core 复用、Agent 配置、traffic counter、Node usage mode、gRPC surface 等已落实决定；入口身份与
   内部中转凭据分离的最新原话见
   [`2026-08-31_USER_RELAY_ENTRY_IDENTITY.md`](../archive/2026-08-31_USER_RELAY_ENTRY_IDENTITY.md)；VPS 节点
