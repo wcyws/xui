@@ -42,8 +42,17 @@
   为每次调用创建独立 SFTP client 与本地/远端 handles，上传到 exact remote path，并返回 bytes、duration
   与速度；copy/remote-close/取消失败保留 partial bytes 与稳定 `SSH_UPLOAD` phase error，不关闭 pooled
   connection。实现证据见 [`workers/C05-F06-UPLOAD.md`](workers/C05-F06-UPLOAD.md) 与
-  [#1021](https://github.com/wcyws/xui/pull/1021)。C07-F03 是优先 consumer，随后为
-  C19-F02/C21-F06/C27-F04；本次均未接入。
+  [#1021](https://github.com/wcyws/xui/pull/1021)。仍有效的 catalog consumers 为
+  C19-F02/C21-F06/C27-F04；本次均未接入。catalog 仍把旧 C07-F03 列为 Upload consumer，但 current
+  PRODUCT 已裁决 Bootstrap 二进制由 Node 自下载并校验，C07-F03 已收敛为通过 Run 执行节点侧下载/校验；
+  这是待 owning catalog 集成修正的非阻断漂移，不在 PM03 产品 PR 修改。
+- `C05-F07 Download(ctx, nodeID, remotePath, localPath)` 已交付：它复用 C05-F02 pooled authenticated SSH
+  与现有 `TransferResult`，先打开 exact remote source 再创建/截断 exact caller-owned local destination；
+  copy/取消失败保留一致的 partial bytes 与稳定 `SSH_DOWNLOAD` phase/cause，任何失败都不关闭 pool。它为
+  PM14 C27-F03 提供远端状态/备份文件下载，C27-F03 的另一 direct provider C05-F04 已交付；consumer 尚未
+  接入。实现证据见 [`workers/C05-F07-DOWNLOAD.md`](workers/C05-F07-DOWNLOAD.md) 与
+  [#1039](https://github.com/wcyws/xui/pull/1039)。最短 root chain 是
+  C05-F02 → C05-F07 → C27-F03 → C26-F02 → C26-F01 → C02-F54。
 - `C07-F04 InstallNodeLayout(plan)` 已交付，成为 `RunStream` 的首个上层 production consumer：它只消费本地
   最小 `NodeID` plan，通过一次 streamed command 幂等创建 PM01 current 的七项 XUI layout，并将 typed
   stdout/stderr 原样交给 caller sink；不创建 systemd unit 目录，也不上传、安装、启动服务或初始化状态。
