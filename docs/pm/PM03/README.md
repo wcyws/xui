@@ -22,7 +22,9 @@
 
 ## Current
 
-- 当前无 Active PM03 Worker；实时 lifecycle 以 tracking
+- Active task 是 `C05-F07 Download(ctx, nodeID, remotePath, localPath)`：唯一 Worker lifecycle 为
+  [#1038](https://github.com/wcyws/xui/issues/1038)、branch `pm03/c05-f07-download` 与对应 PR；冻结合同见
+  [`workers/C05-F07-DOWNLOAD.md`](workers/C05-F07-DOWNLOAD.md)。实时 Session/lifecycle 以 tracking
   [#269](https://github.com/wcyws/xui/issues/269) 为准。
 - `C05-F01` authenticated Dial、`C05-F02` minimal authenticated connection pool 与 `C05-F03`
   per-node eviction 已交付。C05-F02 精确消费 PM02 的持久 Node/Auth/HostKey providers；cache hit 不建物理
@@ -42,8 +44,13 @@
   为每次调用创建独立 SFTP client 与本地/远端 handles，上传到 exact remote path，并返回 bytes、duration
   与速度；copy/remote-close/取消失败保留 partial bytes 与稳定 `SSH_UPLOAD` phase error，不关闭 pooled
   connection。实现证据见 [`workers/C05-F06-UPLOAD.md`](workers/C05-F06-UPLOAD.md) 与
-  [#1021](https://github.com/wcyws/xui/pull/1021)。C07-F03 是优先 consumer，随后为
-  C19-F02/C21-F06/C27-F04；本次均未接入。
+  [#1021](https://github.com/wcyws/xui/pull/1021)。仍有效的 catalog consumers 为
+  C19-F02/C21-F06/C27-F04；本次均未接入。catalog 仍把旧 C07-F03 列为 Upload consumer，但 current
+  PRODUCT 已裁决 Bootstrap 二进制由 Node 自下载并校验，C07-F03 已收敛为通过 Run 执行节点侧下载/校验；
+  这是待 owning catalog 集成修正的非阻断漂移，不在 PM03 产品 PR 修改。
+- `C05-F07 Download` 正在交付：它复用 C05-F02 pool 与现有 `TransferResult`，为 PM14 C27-F03 提供远端
+  状态/备份文件下载；C27-F03 的另一 direct provider C05-F04 已交付。最短 root chain 是
+  C05-F02 → C05-F07 → C27-F03 → C26-F02 → C26-F01 → C02-F54。
 - `C07-F04 InstallNodeLayout(plan)` 已交付，成为 `RunStream` 的首个上层 production consumer：它只消费本地
   最小 `NodeID` plan，通过一次 streamed command 幂等创建 PM01 current 的七项 XUI layout，并将 typed
   stdout/stderr 原样交给 caller sink；不创建 systemd unit 目录，也不上传、安装、启动服务或初始化状态。
