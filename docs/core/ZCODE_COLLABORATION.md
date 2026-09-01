@@ -35,7 +35,12 @@ Codex 与 Zcode 看不到对方的对话、记忆、子 agent 或运行状态，
 
 - 只在正常领域工作中顺手发现并发布合格任务；不另开高成本 Zcode 选题或合同工程。
 - 负责 frozen Issue、branch/PR、返回验收、必要返修或终止接管，以及本领域文档收口。
-- 发布后只向 Supervisor 返回 `issue/function/conflict keys` 短标记，立即继续原主线，不重复创建 Codex Worker。
+- 已有 Reserve 不是待 Supervisor 解锁的队列。触发条件在正常领域工作中自然出现时，owning/integrating
+  PM 才 fresh 复核价值、主线依赖、路径和合同：合格就补成完整 frozen Issue 并发布，不合格则继续保留，
+  已无价值则关闭。Zcode 不得直接领取 Reserve。
+- 在自然调度或 Function 收口点，PM 只向 Supervisor 留一行 `Zcode: published #<issue>` 或
+  `Zcode: none(<short reason>)`；这是结果回执，不是选题清单、形式 gate 或单独工作。发布后立即继续原
+  主线，同一任务不再创建 Codex Worker。
 - Zcode 返回不要求原 PM 常驻。只有 PM 槽位可用且不打断主线时，Supervisor 才恢复或创建同领域 PM 验收。
 - 验收通过不创建 Worker；确需 Codex 技术返修时才按普通规则创建 Worker。
 
