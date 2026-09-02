@@ -169,13 +169,25 @@ health adapter 仍检查 `xray.service`。
 - 中心 Push 覆盖节点手工配置，不做反向合并。
 - 配额、到期和证书续签不得依赖 Controller 在线。
 
+## TLS `allowInsecure` 与 pinned Xray 映射
+
+- 原始 v2.0 要求保留 `allowInsecure`，因此 XUI 的 TLS 保存模型必须继续承载该字段，不能删除、改名或在
+  round-trip 中静默丢失。
+- 当前唯一 pinned runtime 是 Xray-core `v26.7.28@5ca6f4b7`。该版本仍解析 `allowInsecure`，但值为
+  `true` 时明确返回 removed-feature error，并要求改用显式 `pinnedPeerCertSha256` 或
+  `verifyPeerCertByName`；两种替代字段不是 `allowInsecure` 的等价默认值，XUI 不得自动生成、代填或改写。
+- 因此 C15-F03 对当前 pinned runtime 的映射固定为：`false` 不输出旧 wire field；`true` 返回稳定 typed
+  unsupported/version-mapping error 和零输出。renderer 仍分别保留显式 pin/name、证书路径及其他已授权 TLS
+  字段，不得静默忽略、伪装成功或放宽证书验证。若未来新增其他 Xray target version，再由版本 capability
+  映射决定其 wire 行为。
+
+这是既有产品保存合同到 pinned runtime 的技术版本映射，不是新的用户业务选择。
+
 ## 未决事项
 
 - 当前没有与 runnable Controller startup 相关的未决产品事项。
 - C13-F06 的 VLESS outbound relay identity 产品阻塞已由“中转入口身份与内部凭据”合同解除；是否成为下一
   ready leaf 仍须 fresh Reviewer 全局排重并验证 provider/consumer 与依赖闭环，不得直接预派。
-- C15-F03 的 `allowInsecure` 与 removed-feature 行为仍未裁决；不得自行决定保留、忽略、拒绝或兼容，也
-  不得直接启动 C15-F03。它与 C13-F06 是两个独立未决事项，不是已证实的同一调用链冲突。
 - C07-F03 的旧 `UploadNodeBinaries` 语义已被“节点自下载与执行前校验”裁决否定；不再等待用户选择
   Controller 上传还是 Node 下载。它是否改为节点下载/校验 orchestration、拆分或由其他 Function 承担，
   必须由 fresh Reviewer 按 current ownership、调用边和实际代码收敛，不得直接保留旧上传行为。
