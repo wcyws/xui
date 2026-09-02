@@ -15,10 +15,12 @@
   把 PM Session 错报为 Worker Session；同用户额度恢复后，原 Worker 连续三次恢复都只产生空 turn，未能
   返回更正 gate。原 PM/Worker、branch/worktree 均保留且未授权实现、无 PR；该冲突链局部冻结，不得替换
   Worker、重复派发或改投 Zcode。
-- 排除上述冲突链后的 fresh 全局 Reviewer 未找到第二个可直接启动的 dependency-closed Function。最接近
-  的 PM13 C25-F01 `GetSystemInfo(nodeID)` 仍缺用户可见的 `SystemInfo` 精确字段、唯一数据来源及 partial
-  failure 语义；裁决前不得从旧 source 猜合同或启动 PM13。其余前沿仍有 provider、shared contract 或实际
-  调用链缺口。
+- 2026-09-01 fresh 全局 Reviewer 已确认近期四项“用户裁决门”均为技术收敛，不是用户产品选择：C25-F01
+  的 DTO/采集/失败语义由既有 System Operations 目标和 C05-F04 direct edge 推出；C15-F03 是原 v2.0 保存
+  合同到 pinned Xray 的版本映射；C11-F04 是 PM05 typed aggregate 与 PM11 relay provider 的 ownership/seam
+  收敛；C07-F03 已由 current 裁决为节点侧下载与校验。排除 PM04 C09-F11 冲突链和 live ownership 后，当前
+  唯一可直接启动的 dependency-closed leaf 是 PM06 C15-F03 `RenderTLSSettings(config, side)`；启动前仍须
+  fresh 复核 Role/GitHub/Zcode 与 conflict keys，不能从本页跨轮直接派发。
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
@@ -82,15 +84,16 @@
 - C13-F06 已交付 typed VLESS relay outbound：单一 landing endpoint、对应 RelayLink 的系统内部 service
   UUID、RAW、REALITY 与 FinalMask；builder 先真实调用 C13-F12，不复用 GlobalClient/ClientRef/email，
   失败保持 zero output typed no-leak error，成功保持确定性、输入不变且不 alias typed seams。C11-F04 现已
-  获得全部 PM05 outbound builder provider，但尚未实现或启动；是否成为下一 ready leaf 仍须 fresh Reviewer
-  与全部候选全局比较。C15-F03 `allowInsecure`/removed-feature 仍是独立未决事项，本次交付没有扩展到
-  C15-F03。完整范围见 [`PRODUCT.md`](PRODUCT.md#中转入口身份与内部凭据)。
-- C11-F04 的 catalog direct callees 已交付，但 typed 合同仍未闭合：当前 C12-F09 只接受普通
-  `GlobalClient`，不能表达 landing inbound 的内部 relay service identity；同时尚未冻结 RelayLink resolution
-  到 source outbound/landing inbound 的共享 seam、typed NodeIR hydration/input/output 与 fingerprint 边界。
-  恢复前不得把 service identity 塞进 GlobalClient，也不得启动 C11-F04 猜合同。
-- C17-F02/F03 已获得 C16-F03 Sockopt renderer，但仍受未决 C15-F03 阻塞；启动前还必须 fresh 验证完整
-  provider。C17-F01 仍等待完整 NodeIR 和 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
+  获得全部 catalog direct callee implementation，但尚未实现或启动。完整范围见
+  [`PRODUCT.md`](PRODUCT.md#中转入口身份与内部凭据)。
+- C11-F04 的剩余缺口是技术 seam/ownership 收敛，不是用户裁决：现有 `ir.NodeIR` 仍只承载旧 resolved
+  形状，而 inbound/outbound builders 各自返回 typed IR；C12-F09 又只接受普通 `GlobalClient`，不能承载
+  landing inbound 的内部 relay service identity。PM05 负责唯一 NodeIR aggregate/build seam 和 fingerprint
+  输入，PM11 提供 RelayLink/internal credential resolution，PM17 只消费；不得把 service identity 塞进
+  `GlobalClient`。完成这一 bounded provider/consumer 对齐前不启动 C11-F04。
+- C17-F02/F03 已获得 C16-F03 Sockopt renderer；当前唯一直接技术前置是 C15-F03，`allowInsecure` 行为按
+  [`PRODUCT.md`](PRODUCT.md#tls-allowinsecure-与-pinned-xray-映射) 的 pinned version mapping 执行，不再等待
+  用户裁决。C17-F01 仍等待完整 NodeIR 和 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
   C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
 - N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。PR #1036 已交付真实 Unix socket
   多连接 `ServeCommands(ctx, listener, registry)` accept→dispatch 循环、取消清理和单连接失败隔离；它与现有
