@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
+	clienthttp "github.com/wcyws/xui/internal/controller/httpapi/clients"
 	credentialhttp "github.com/wcyws/xui/internal/controller/httpapi/credentials"
 	dashboardhttp "github.com/wcyws/xui/internal/controller/httpapi/dashboard"
 	nodehttp "github.com/wcyws/xui/internal/controller/httpapi/nodes"
@@ -15,13 +16,14 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 10
+	routerRouteCount = 11
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
-// the existing credential, Node create, and Node SSH test service seams, the
-// optional dashboard summary reader, and the injected SPA handler.
+// the existing client, credential, Node create, and Node SSH test service
+// seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	ClientReader           clienthttp.ClientReader
 	CredentialReader       credentialhttp.CredentialReader
 	CredentialListReader   credentialhttp.CredentialListReader
 	CredentialCreator      credentialhttp.CredentialCreator
@@ -40,6 +42,7 @@ type Services struct {
 // dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("GET /api/v1/clients/{id}", clienthttp.NewHandler(services.ClientReader))
 	api.Handle("GET /api/v1/credentials", credentialhttp.NewListHandler(services.CredentialListReader))
 	api.Handle("POST /api/v1/credentials", credentialhttp.NewCreateHandler(services.CredentialCreator))
 	api.Handle("GET /api/v1/credentials/{id}", credentialhttp.NewHandler(services.CredentialReader))

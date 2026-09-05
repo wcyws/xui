@@ -9,11 +9,13 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
+	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
@@ -53,8 +55,8 @@ type Dependencies struct {
 	NodePollingScheduler   NodePollingScheduler
 }
 
-// Controller retains the five real credential service seams, the real Node
-// creator and SSH tester, the optional dashboard summary reader, the
+// Controller retains the real client and credential service seams, the real
+// Node creator and SSH tester, the optional dashboard summary reader, the
 // caller-owned SPA handler, and the caller-owned server and polling consumer
 // seams. It owns the production SSH connection manager so StartController can
 // close the pool at process shutdown; all other dependencies remain caller
@@ -66,7 +68,7 @@ type Controller struct {
 	connectionManager    *sshtransport.ConnectionManager
 }
 
-// BuildController composes one real credential repository and its five
+// BuildController composes the real client and credential repositories and
 // services plus the real Node repository, list reader, and creator over the
 // caller-owned, already-migrated database. It opens, migrates, or closes no
 // resource and starts no consumer.
@@ -76,6 +78,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 
 	transactor := storecore.NewTransactor(deps.DB)
+	clientRepository := storeclients.NewRepository(deps.DB, transactor)
 	repository := storecredentials.NewRepository(deps.DB, transactor)
 	nodeRepository := storenodes.NewRepository(deps.DB, transactor)
 	authResolver := domaincredentials.NewAuthResolver(repository, deps.SecretCodec)
@@ -87,6 +90,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		controllerSSHConnectTimeout,
 	)
 	services := httpapi.Services{
+		ClientReader:           domainclients.NewClientReader(clientRepository),
 		CredentialReader:       domaincredentials.NewCredentialReader(repository),
 		CredentialListReader:   domaincredentials.NewCredentialListReader(repository),
 		CredentialCreator:      domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),

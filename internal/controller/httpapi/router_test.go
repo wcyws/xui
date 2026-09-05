@@ -12,6 +12,7 @@ import (
 	"testing"
 	"time"
 
+	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
@@ -202,8 +203,35 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=10") {
+	if !strings.Contains(logs.String(), "route_count=11") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
+	}
+}
+
+func TestBuildRouterClientGet(t *testing.T) {
+	ctx := context.WithValue(context.Background(), routerClientContextKey("caller"), "value")
+	reader := &routerClientReader{value: domainclients.GlobalClient{ID: "client-route-id"}}
+	router := BuildRouter(Services{
+		ClientReader: reader,
+		SPA:          http.NotFoundHandler(),
+	})
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/clients/client-route-id", nil).WithContext(ctx)
+	req.SetPathValue("id", "client-route-id")
+	recorder := httptest.NewRecorder()
+
+	router.ServeHTTP(recorder, req)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("client route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	if reader.calls != 1 {
+		t.Fatalf("client reader calls = %d, want 1", reader.calls)
+	}
+	if reader.ctx != ctx {
+		t.Fatalf("client reader context = %p, want exact request context %p", reader.ctx, ctx)
+	}
+	if reader.id != "client-route-id" {
+		t.Fatalf("client reader ID = %q, want %q", reader.id, "client-route-id")
 	}
 }
 
@@ -330,6 +358,22 @@ type routerCredentialReader struct {
 	calls int
 	id    string
 }
+
+type routerClientReader struct {
+	value domainclients.GlobalClient
+	calls int
+	ctx   context.Context
+	id    string
+}
+
+func (r *routerClientReader) GetClient(ctx context.Context, clientID string) (domainclients.GlobalClient, error) {
+	r.calls++
+	r.ctx = ctx
+	r.id = clientID
+	return r.value, nil
+}
+
+type routerClientContextKey string
 
 func (s *routerCredentialReader) GetCredential(_ context.Context, id string) (domaincredentials.CredentialView, error) {
 	s.calls++
