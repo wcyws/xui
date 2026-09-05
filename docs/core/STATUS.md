@@ -11,11 +11,10 @@
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
-- 2026-09-01 fresh 全局 Reviewer 已确认近期四项“用户裁决门”均为技术收敛，不是用户产品选择：C25-F01
-  的 DTO/采集/失败语义由既有 System Operations 目标和 C05-F04 direct edge 推出；C15-F03 是原 v2.0 保存
-  合同到 pinned Xray 的版本映射；C11-F04 是 PM05 typed aggregate 与 PM11 relay provider 的 ownership/seam
-  收敛；C07-F03 已由 current 裁决为节点侧下载与校验。C15-F03 与 C09-F11 均已交付；下一项仍须由 fresh
-  Reviewer 全局排重并复核 Role/GitHub/Zcode、依赖与 conflict keys，不能从本页跨轮直接派发。
+- 2026-09-05 fresh 全局 Reviewer 已在 C15-F03 与 C09-F11 合并后完成 Role/GitHub/Zcode、依赖、代码调用边
+  与 conflict keys 排重：唯一下一项是 PM04 C02-F27 `HandleGetClient(w,r)`。它直接消费已交付的 C09-F11，
+  可用一个 Function 接通 `GET /api/v1/clients/{id}` 的生产 HTTP route/composition，无重复 Issue/PR/branch
+  或 Zcode ownership，也不需要用户产品裁决。PM04 启动前仍须 fresh 复核这些动态事实。
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
