@@ -14,8 +14,38 @@ const (
 // ErrUnsupportedKind is returned when a security kind is not supported.
 var ErrUnsupportedKind = errors.New("unsupported security kind")
 
-// TLSSettings contains TLS security settings.
-type TLSSettings struct{}
+// TLSCertificate contains one inbound TLS certificate entry.
+type TLSCertificate struct {
+	CertificateFile string `json:"certificateFile,omitempty"`
+	KeyFile         string `json:"keyFile,omitempty"`
+	Usage           string `json:"usage,omitempty"`
+	OCSPStapling    uint64 `json:"ocspStapling,omitempty"`
+	OneTimeLoading  bool   `json:"oneTimeLoading,omitempty"`
+	BuildChain      bool   `json:"buildChain,omitempty"`
+}
+
+// TLSCertificateSettings is an alias for the typed TLS certificate entry.
+type TLSCertificateSettings = TLSCertificate
+
+// TLSSettings contains the typed TLS security settings.
+type TLSSettings struct {
+	ServerName              string
+	ALPN                    []string
+	MinVersion              string
+	MaxVersion              string
+	CipherSuites            string
+	AllowInsecure           bool
+	Fingerprint             string
+	RejectUnknownSNI        bool
+	DisableSystemRoot       bool
+	EnableSessionResumption bool
+	CurvePreferences        []string
+	PinnedPeerCertSHA256    string
+	VerifyPeerCertByName    string
+	ECHServerKeys           string
+	ECHConfigList           string
+	Certificates            []TLSCertificate
+}
 
 // RealitySettings contains the typed REALITY security settings used by both
 // Xray configuration sides.

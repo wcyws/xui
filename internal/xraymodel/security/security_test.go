@@ -28,7 +28,7 @@ func TestCreateSecurity(t *testing.T) {
 			name: "tls",
 			kind: KindTLS,
 			check: func(t *testing.T, got SecurityConfig) {
-				if got.TLS == nil || *got.TLS != (TLSSettings{}) {
+				if got.TLS == nil || !reflect.DeepEqual(*got.TLS, TLSSettings{}) {
 					t.Fatalf("tls settings = %#v, want zero settings", got.TLS)
 				}
 				if got.Reality != nil {

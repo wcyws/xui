@@ -57,3 +57,21 @@ func TestRenderRealitySettingsExternalConsumer(t *testing.T) {
 		t.Fatalf("RenderRealitySettings() = %#v, want typed inbound fields", got)
 	}
 }
+
+func TestRenderTLSSettingsExternalConsumer(t *testing.T) {
+	config, err := security.CreateSecurity(security.KindTLS)
+	if err != nil {
+		t.Fatalf("CreateSecurity() error = %v", err)
+	}
+	config.TLS.ALPN = []string{"h2"}
+	config.TLS.MinVersion = security.TLSVersion12
+	config.TLS.MaxVersion = security.TLSVersion13
+
+	got, err := security.RenderTLSSettings(config, transport.SideOutbound)
+	if err != nil {
+		t.Fatalf("RenderTLSSettings() error = %v", err)
+	}
+	if len(got.ALPN) != 1 || got.ALPN[0] != "h2" || got.MinVersion != security.TLSVersion12 || got.MaxVersion != security.TLSVersion13 {
+		t.Fatalf("RenderTLSSettings() = %#v, want typed outbound fields", got)
+	}
+}
