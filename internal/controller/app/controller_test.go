@@ -3,16 +3,22 @@ package app
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"net/http"
+	"net/http/httptest"
 	"path/filepath"
 	"testing"
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
+	"github.com/wcyws/xui/internal/controller/httpapi"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
+	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	_ "modernc.org/sqlite"
 )
 
@@ -151,6 +157,55 @@ func TestBuildController(t *testing.T) {
 	}
 }
 
+func TestBuildControllerComposesClientReaderThroughProductionRouter(t *testing.T) {
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	if err != nil {
+		t.Fatalf("BuildController() error = %v", err)
+	}
+
+	ctx := context.Background()
+	persisted, err := storeclients.NewRepository(db, storecore.NewTransactor(db)).Create(ctx, domainclients.GlobalClient{
+		ID:                   "app-composed-client",
+		Name:                 "app composed",
+		Email:                "app-composed@example.com",
+		VLESSUUID:            "app-composed-vless",
+		HY2Auth:              "app-composed-hy2",
+		XrayUserStatIdentity: "app-composed-stat",
+	})
+	if err != nil {
+		t.Fatalf("ClientRepo.Create() error = %v", err)
+	}
+
+	router := httpapi.BuildRouter(controller.Services)
+	recorder := httptest.NewRecorder()
+	router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/v1/clients/"+persisted.ID, nil))
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("client route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	var envelope struct {
+		OK   bool               `json:"ok"`
+		Data clientHTTPResponse `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode client response: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK {
+		t.Fatalf("client response envelope = %#v, want success", envelope)
+	}
+	if envelope.Data.ID != persisted.ID ||
+		envelope.Data.Name != persisted.Name ||
+		envelope.Data.Email != persisted.Email ||
+		envelope.Data.VLESSUUID != persisted.VLESSUUID ||
+		envelope.Data.HY2Auth != persisted.HY2Auth ||
+		envelope.Data.XrayUserStatIdentity != persisted.XrayUserStatIdentity ||
+		!envelope.Data.CreatedAt.Equal(persisted.CreatedAt) ||
+		!envelope.Data.UpdatedAt.Equal(persisted.UpdatedAt) {
+		t.Fatalf("client response data = %#v, want persisted %#v", envelope.Data, persisted)
+	}
+}
+
 func buildControllerTestDependencies(t *testing.T) (Dependencies, *sql.DB, *buildControllerSPA, *buildControllerServer, *buildControllerScheduler) {
 	t.Helper()
 
@@ -187,7 +242,8 @@ func buildControllerTestDependencies(t *testing.T) (Dependencies, *sql.DB, *buil
 func assertBuildControllerServices(t *testing.T, controller *Controller, deps Dependencies, db *sql.DB, spa *buildControllerSPA, server *buildControllerServer, scheduler *buildControllerScheduler) {
 	t.Helper()
 
-	if controller.Services.CredentialReader == nil ||
+	if controller.Services.ClientReader == nil ||
+		controller.Services.CredentialReader == nil ||
 		controller.Services.CredentialListReader == nil ||
 		controller.Services.CredentialCreator == nil ||
 		controller.Services.CredentialUpdater == nil ||
@@ -324,6 +380,17 @@ WHERE id = ?`, createdNode.ID).Scan(
 	if spa.calls != 0 || server.calls != 0 || scheduler.calls != 0 {
 		t.Fatalf("consumer calls after composition = spa:%d server:%d scheduler:%d, want all 0", spa.calls, server.calls, scheduler.calls)
 	}
+}
+
+type clientHTTPResponse struct {
+	ID                   string    `json:"id"`
+	Name                 string    `json:"name"`
+	Email                string    `json:"email"`
+	VLESSUUID            string    `json:"vless_uuid"`
+	HY2Auth              string    `json:"hy2_auth"`
+	XrayUserStatIdentity string    `json:"xray_user_stat_identity"`
+	CreatedAt            time.Time `json:"created_at"`
+	UpdatedAt            time.Time `json:"updated_at"`
 }
 
 func TestStartControllerClosesComposedSSHConnectionManager(t *testing.T) {
