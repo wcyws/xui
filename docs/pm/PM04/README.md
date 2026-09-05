@@ -6,11 +6,13 @@
 
 ## Current
 
-- Active：C09-F01 `CreateClient(ctx,input) -> GlobalClient`，Issue
-  [#1056](https://github.com/wcyws/xui/issues/1056)，唯一分支
-  `pm04/C09-F01-create-client`；frozen contract 与 Worker 证据见
-  [`workers/C09-F01.md`](workers/C09-F01.md)。直接 provider 是已交付 C01-F11；C02-F26 是后续独立
-  consumer，C20-F03 catalog edge 是非阻断文档漂移，不属于本产品任务。
+- Active：无。
+- 最近交付：C09-F01 `CreateClient(ctx,input) -> GlobalClient` 由
+  [#1057](https://github.com/wcyws/xui/pull/1057) 合入；accepted head
+  `4aebce497e551ed671e7f8923f24eefb5667a368`，merge SHA
+  `74f24f8db0a785869167849441c7121039f7b10d`，实现与 Worker lifecycle 证据见
+  [`workers/C09-F01.md`](workers/C09-F01.md)。服务精确调用 C01-F11 一次并完整返回持久化结果；C02-F26
+  是后续独立 consumer，C20-F03 catalog edge 是非阻断文档漂移。
 - 最近交付：C02-F27 `HandleGetClient(w,r)` 由 [#1055](https://github.com/wcyws/xui/pull/1055) 合入；
   accepted head `e7891a8d24e0f247c06d56bd587c05982d1561b4`，merge SHA
   `17499d950d4e88c03fde1b29b41dc08120fd2a66`，实现与 Worker lifecycle 证据见
