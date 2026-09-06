@@ -1,0 +1,136 @@
+// Package tasks contains the PM00 Task HTTP adapter.
+package tasks
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"reflect"
+	"time"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/contracts/result"
+	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/httpapi/common"
+)
+
+const (
+	eventTaskGet = "API_TASK_GET"
+	operationGet = "httpapi.tasks.HandleGetTask"
+)
+
+// TaskReader is the narrow C06-F10 service seam consumed by this handler. The
+// HTTP adapter does not know about repositories, databases, or task storage.
+type TaskReader interface {
+	GetTask(context.Context, string) (contracttask.Task, error)
+}
+
+// TaskResponse is the complete nine-field HTTP DTO for C02-F56. Status is a
+// wire-only string so the persisted success state can be rendered as
+// succeeded without changing the domain contract.
+type TaskResponse struct {
+	ID        string          `json:"id"`
+	Kind      string          `json:"kind"`
+	NodeID    *string         `json:"node_id"`
+	Payload   json.RawMessage `json:"payload"`
+	Status    string          `json:"status"`
+	Phase     string          `json:"phase"`
+	Progress  int             `json:"progress"`
+	CreatedAt time.Time       `json:"created_at"`
+	UpdatedAt time.Time       `json:"updated_at"`
+}
+
+// Handler serves the Task read endpoint. Its reader is caller-owned and the
+// handler does not construct a repository or database.
+type Handler struct {
+	reader TaskReader
+}
+
+// NewHandler binds the existing C06-F10 Task reader without registering a
+// route or constructing a process dependency.
+func NewHandler(reader TaskReader) *Handler {
+	return &Handler{reader: reader}
+}
+
+// ServeHTTP makes Handler usable as a standard library http.Handler. Callers
+// that need to observe reader or response-writer failures should invoke
+// HandleGetTask directly; ServeHTTP has no error return in net/http.
+func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	_ = h.HandleGetTask(w, r)
+}
+
+// HandleGetTask implements GET /api/v1/tasks/{id}. It passes the exact request
+// context and path value to C06-F10 once, maps only the HTTP success status
+// spelling, and writes the complete Task through the shared response envelope.
+// Provider and response-writer failures remain observable, including when
+// both occur.
+func (h *Handler) HandleGetTask(w http.ResponseWriter, r *http.Request) error {
+	ctx := r.Context()
+	taskID := r.PathValue("id")
+	if isNilLike(h.reader) {
+		dependencyErr := taskHandlerError(taskID)
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[TaskResponse](dependencyErr))
+		return joinErrors(dependencyErr, writeErr)
+	}
+
+	task, readErr := h.reader.GetTask(ctx, taskID)
+	if readErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[TaskResponse](readErr))
+		return joinErrors(readErr, writeErr)
+	}
+
+	return common.WriteAPIResultContext(w, ctx, result.Ok(taskResponseFromDomain(task)))
+}
+
+func taskResponseFromDomain(input contracttask.Task) TaskResponse {
+	status := string(input.Status)
+	if input.Status == contracttask.StatusSuccess {
+		status = "succeeded"
+	}
+	return TaskResponse{
+		ID:        input.ID,
+		Kind:      input.Kind,
+		NodeID:    input.NodeID,
+		Payload:   input.Payload,
+		Status:    status,
+		Phase:     input.Phase,
+		Progress:  input.Progress,
+		CreatedAt: input.CreatedAt,
+		UpdatedAt: input.UpdatedAt,
+	}
+}
+
+func taskHandlerError(taskID string) error {
+	return derrors.Unavailable(
+		"task HTTP handler is unavailable",
+		operationGet,
+		"event", eventTaskGet,
+		"phase", "dependencies",
+		"task_id", taskID,
+	)
+}
+
+func joinErrors(primary, secondary error) error {
+	switch {
+	case primary == nil:
+		return secondary
+	case secondary == nil:
+		return primary
+	default:
+		return errors.Join(primary, secondary)
+	}
+}
+
+func isNilLike(value any) bool {
+	if value == nil {
+		return true
+	}
+	reflected := reflect.ValueOf(value)
+	switch reflected.Kind() {
+	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice:
+		return reflected.IsNil()
+	default:
+		return false
+	}
+}

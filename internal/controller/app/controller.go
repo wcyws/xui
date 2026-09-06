@@ -19,7 +19,9 @@ import (
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
+	domaintasks "github.com/wcyws/xui/internal/controller/tasks"
 )
 
 const (
@@ -56,8 +58,8 @@ type Dependencies struct {
 	NodePollingScheduler   NodePollingScheduler
 }
 
-// Controller retains the real client and credential service seams, the real
-// Node creator and SSH tester, the optional dashboard summary reader, the
+// Controller retains the real client, credential, and Task service seams, the
+// real Node creator and SSH tester, the optional dashboard summary reader, the
 // caller-owned SPA handler, and the caller-owned server and polling consumer
 // seams. It owns the production SSH connection manager so StartController can
 // close the pool at process shutdown; all other dependencies remain caller
@@ -69,10 +71,10 @@ type Controller struct {
 	connectionManager    *sshtransport.ConnectionManager
 }
 
-// BuildController composes the real client and credential repositories and
-// services plus the real Node repository, list reader, and creator over the
-// caller-owned, already-migrated database. It opens, migrates, or closes no
-// resource and starts no consumer.
+// BuildController composes the real client, credential, and Task repositories
+// and services plus the real Node repository, list reader, and creator over
+// the caller-owned, already-migrated database. It opens, migrates, or closes
+// no resource and starts no consumer.
 func BuildController(deps Dependencies) (*Controller, error) {
 	if dependency, cause := invalidBuildDependency(deps); cause != nil {
 		return nil, buildControllerError(dependency, cause)
@@ -81,6 +83,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	transactor := storecore.NewTransactor(deps.DB)
 	clientRepository := storeclients.NewRepository(deps.DB, transactor)
 	repository := storecredentials.NewRepository(deps.DB, transactor)
+	taskRepository := storetasks.NewRepository(deps.DB, transactor)
 	nodeRepository := storenodes.NewRepository(deps.DB, transactor)
 	authResolver := domaincredentials.NewAuthResolver(repository, deps.SecretCodec)
 	hostKeyProvider := domainnodes.NewHostKeyProvider(nodeRepository)
@@ -101,6 +104,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),
 		NodeSSHTester:          domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}),
+		TaskReader:             domaintasks.NewTaskReader(taskRepository),
 		KernelListReader:       domainsystemops.NewKernelListReader(connectionManager),
 		DashboardSummaryReader: deps.DashboardSummaryReader,
 		SPA:                    deps.SPA,
