@@ -24,12 +24,13 @@
 
 ## Current
 
-- C02-F56 `HandleGetTask(w,r)` remains the sole Active PM00 task: Issue
+- C02-F56 `HandleGetTask(w,r)` was accepted by PM00 and delivered via PR
+  [#1107](https://github.com/wcyws/xui/pull/1107): Issue
   [#1106](https://github.com/wcyws/xui/issues/1106), branch `pm00/C02-F56-handle-get-task`, frozen contract in
-  [`workers/C02-F56.md`](workers/C02-F56.md). Worker Ready handoff is in PR
-  [#1107](https://github.com/wcyws/xui/pull/1107), implementation commit `6ad3f42`; it delivers production
+  [`workers/C02-F56.md`](workers/C02-F56.md). Implementation commit `6ad3f42` delivers production
   `GET /api/v1/tasks/{id}`, the HTTP-only `success` → `succeeded` mapping, real Task read composition, and router
   registration. No Task list/events/log/artifact/cancel/retry/scheduler work is included; unfinished debt is none.
+  PM00 currently has no Active Worker.
 - C06-F10 `GetTask(ctx, taskID)` 已由 PM 验收，记录在 Issue
   [#1103](https://github.com/wcyws/xui/issues/1103)，PR [#1104](https://github.com/wcyws/xui/pull/1104)，branch
   `pm00/C06-F10-get-task`，冻结合同见
