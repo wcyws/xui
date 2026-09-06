@@ -19,7 +19,9 @@
   分别由 PR #1061、#1065、#1069、#1063 合入；对应 Issue #1060、#1064、#1068、#1062 已关闭，分支与
   Role lifecycle 已收口。Controller 现具备真实持久化 queued Task 的创建、读取和 caller-supplied 状态更新
   leaves；C06-F03/C06-F04 尚未实现，catalog `success` 与 web `succeeded` 的 cross-surface drift 必须在其或
-  真实 Task API 接入前收敛。公共文档责任与 Zcode 核验流程已由 commit `bf56baf` 收敛，PM00 历次 task
+  真实 Task API 接入前收敛。C06-F02 已交付 caller-owned process-local handler registry，重复 kind 明确失败
+  且保留原 handler，known/unknown lookup 为 C06-F03 提供最小前置；它不包含 runner、composition 或状态机。
+  公共文档责任与 Zcode 核验流程已由 commit `bf56baf` 收敛，PM00 历次 task
   evidence 与 tracking #17 已完成最终态整理；下一 Function 仍须每轮 fresh 核验 Role/GitHub/Zcode、catalog、
   依赖与代码调用边后选择。
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
@@ -145,7 +147,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 124/543 Functions、331/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 125/543 Functions、334/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
