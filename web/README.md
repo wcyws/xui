@@ -2,9 +2,10 @@
 
 React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for the frozen
-Dashboard summary and persisted node-list contracts; routes without a contract
-remain visibly unavailable. The mock client remains available only for explicit
-development, test, or demo injection.
+Dashboard summary, persisted node-list, and read-only available-kernel
+contracts; routes without a contract remain visibly unavailable. The mock
+client remains available only for explicit development, test, or demo
+injection.
 
 ## Stack
 
@@ -29,7 +30,7 @@ web/
       index.ts        # public barrel
     hooks/        # useAsync + domain data hooks (useNodes, useWatchTask, ...)
     components/   # TaskPhases, Logs, ErrorBlock/ErrorList, TaskCard, common
-    pages/        # Dashboard, Nodes, Xray, NotFound, Placeholder (Wave 3-5)
+    pages/        # Dashboard, Nodes, System, Xray, NotFound, Placeholder
     App.tsx       # route table
     AppShell.tsx  # layout + nav
     main.tsx      # entry
@@ -51,7 +52,8 @@ npm run preview    # preview the production build
 
 The UI talks only to an `ApiClient` (see `src/api/ApiClient.ts`). The production
 default is the same-origin `restApiClient`. Its active routes are
-`GET /api/v1/dashboard/summary` and the bodyless/queryless `GET /api/v1/nodes`.
+`GET /api/v1/dashboard/summary`, the bodyless/queryless `GET /api/v1/nodes`, and
+the bodyless/queryless `GET /api/v1/nodes/{encoded-node-id}/system/kernels`.
 The node response maps each persisted row to exactly `id`, `alias`, `host`,
 `sshPort`, `credentialId`, `createdAt`, and `updatedAt`, preserving provider
 order. The Dashboard response maps the frozen common envelope to the browser
@@ -75,6 +77,11 @@ Contract:
   `phase=fetch,cause=invalid_response`, and preserves valid backend error
   `code`, `message`, `request_id`, and `details` with
   `cause=backend_error`.
+- The System page requires an explicit persisted Node selection before reading
+  available kernels. Selection changes and the read-only Refresh control each
+  issue one kernel-list GET, preserving backend order and rendering only
+  `name`, `version`, and `architecture`. Loading, empty, backend, network, and
+  malformed responses remain visible.
 - Observable tasks stream phase + log updates via `watchTask`, which returns an
   unsubscribe function.
 
@@ -84,6 +91,6 @@ Contract:
   explicitly unavailable until their contracts exist.
 - Mock data is for explicit development, test, or demo injection only.
 - Minimal styling; no design system yet.
-- Wave 3-5 pages are reserved placeholder routes only.
+- Unimplemented Wave 3-5 pages remain reserved placeholder routes.
 
 See `/work/xui/.superpowers/sdd/task-1-report.md` for the full task report.

@@ -1,11 +1,19 @@
 /**
- * Route table. Dashboard/Nodes/Xray/Deployments/NotFound are implemented; the
- * remaining Wave 3-5 pages are reserved placeholder slots.
+ * Route table. Dashboard/Nodes/Xray/Deployments/System/NotFound are
+ * implemented; the remaining Wave 3-5 pages are reserved placeholder slots.
  */
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { AppShell } from './AppShell';
-import { DashboardPage, DeploymentsPage, NodesPage, XrayPage, NotFoundPage, PlaceholderPage } from './pages';
+import {
+  DashboardPage,
+  DeploymentsPage,
+  NodesPage,
+  NotFoundPage,
+  PlaceholderPage,
+  SystemPage,
+  XrayPage,
+} from './pages';
 
 const router = createBrowserRouter([
   {
@@ -23,7 +31,7 @@ const router = createBrowserRouter([
       { path: 'deployments', element: <DeploymentsPage /> },
       { path: 'statistics', element: <PlaceholderPage title="Statistics" wave="Wave 4" /> },
       { path: 'certificates', element: <PlaceholderPage title="Certificates" wave="Wave 5" /> },
-      { path: 'system', element: <PlaceholderPage title="System" wave="Wave 5" /> },
+      { path: 'system', element: <SystemPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

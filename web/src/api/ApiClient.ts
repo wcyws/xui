@@ -16,6 +16,7 @@
 import type { Result } from './errors';
 import type {
   DashboardSummary,
+  KernelPackage,
   NodeDetail,
   NodeSummary,
   Task,
@@ -39,6 +40,7 @@ export interface ApiClient {
 
   // --- Nodes ---
   listNodes(): Promise<Result<NodeSummary[]>>;
+  listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>>;
   getNode(id: string): Promise<Result<NodeDetail>>;
   getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>>;
 

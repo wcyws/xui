@@ -47,3 +47,10 @@
 唯一启动链：`docs/README.md → docs/user/USER_REQUIREMENTS.md → docs/core/DELIVERY.md → docs/core/GITHUB.md → 本文件`。普通 Worker 不读取、管理或等待 Zcode；发现候选只向 PM 返回短标记。历史：无，除非为解决明确冲突再精确读取。
 
 Worker 启动后 fresh 核验 task/session ID、`gpt-5.6-luna`/`max`、当前 Linux 用户自己的 HOME/CODEX_HOME/认证、权限、独立 cwd/worktree、branch/baseline、GitHub 身份、Issue/PR、实际代码；不得进入或修改其他 Role worktree。承担本 task、允许路径内实现与文档证据整理责任；current 缺失/冲突/歧义不得自行猜测，按 Worker → PM 上报。Ready handoff 返回 Function ID、exact commit/PR、changed paths、验证结果、调用/数据链、遗留项；PM 是唯一控制者。
+
+## Worker 证据（2026-09-06）
+
+- Fresh frozen task head：`515981e2e54665a5b70d291aeee7050d8f474f2d`；task source base：`09059a7476a74d70a049ba96361c72664398b184`（`origin/main`）。两者分别表示冻结任务起点与源基线，不是同一 commit。
+- Assigned worktree `/home/capi/.codex/worktrees/816a/xui` 已切换到 `pm16/C29-F13-system-page`，跟踪 `origin/pm16/C29-F13-system-page`；实现仅触及本文件声明的 allowlist。
+- 实现链：`SystemPage → useNodes → ApiClient.listNodes → restApiClient.listNodes → GET /api/v1/nodes`；明确选择或 Refresh 后 `SystemPage → useAvailableKernels → ApiClient.listAvailableKernels → restApiClient.listAvailableKernels → GET /api/v1/nodes/{encodeURIComponent(nodeID)}/system/kernels`。生产 `ApiProvider` 仍默认 REST，无 mock fallback；页面仅有只读 Refresh，无安装、升级、重启或命令按钮。
+- 验证：`npm ci`、`npm run typecheck`、`npm run build`、`node tests/restApiClient.contract.test.mjs`、`node tests/SystemPage.component.test.mjs` 均通过；待最终提交后补 exact commit/PR 与 diff/allowlist 收口结果。遗留项：无。
