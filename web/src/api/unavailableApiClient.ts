@@ -10,6 +10,7 @@ import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, type Result } from './errors';
 import type {
   DashboardSummary,
+  KernelPackage,
   NodeDetail,
   NodeSummary,
   Task,
@@ -29,6 +30,10 @@ class UnavailableApiClient implements ApiClient {
   }
 
   listNodes(): Promise<Result<NodeSummary[]>> {
+    return unavailable();
+  }
+
+  listAvailableKernels(_nodeId: string): Promise<Result<KernelPackage[]>> {
     return unavailable();
   }
 

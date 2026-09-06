@@ -27,6 +27,7 @@ import {
 } from './mockData';
 import type {
   DashboardSummary,
+  KernelPackage,
   NodeDetail,
   NodeSummary,
   Task,
@@ -134,6 +135,14 @@ function buildRunningTaskScript(): RunningTaskScript[] {
 const notFound = (refId: string, what: string): Result<never> =>
   err('not_found', 'not_found', `${what} not found`, { refId });
 
+const mockAvailableKernels: KernelPackage[] = [
+  {
+    name: 'linux-image-6.1.0-31-amd64',
+    version: '6.1.0-31',
+    architecture: 'amd64',
+  },
+];
+
 class MockApiClient implements ApiClient {
   readonly kind = 'mock' as const;
 
@@ -155,6 +164,11 @@ class MockApiClient implements ApiClient {
   async listNodes(): Promise<Result<NodeSummary[]>> {
     await delay(READ_LATENCY_MS);
     return ok(clone(mockNodes));
+  }
+
+  async listAvailableKernels(_nodeId: string): Promise<Result<KernelPackage[]>> {
+    await delay(READ_LATENCY_MS);
+    return ok(clone(mockAvailableKernels));
   }
 
   async getNode(id: string): Promise<Result<NodeDetail>> {

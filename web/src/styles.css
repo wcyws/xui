@@ -216,7 +216,8 @@ a:hover {
 
 /* Tables */
 .node-table,
-.config-table {
+.config-table,
+.kernel-table {
   width: 100%;
   border-collapse: collapse;
   background: var(--panel);
@@ -227,13 +228,16 @@ a:hover {
 .node-table th,
 .node-table td,
 .config-table th,
-.config-table td {
+.config-table td,
+.kernel-table th,
+.kernel-table td {
   text-align: left;
   padding: 9px 12px;
   border-bottom: 1px solid var(--border);
 }
 .node-table th,
-.config-table th {
+.config-table th,
+.kernel-table th {
   background: var(--panel-2);
   font-size: 12px;
   text-transform: uppercase;
@@ -241,7 +245,8 @@ a:hover {
   color: var(--muted);
 }
 .node-table tr:last-child td,
-.config-table tr:last-child td {
+.config-table tr:last-child td,
+.kernel-table tr:last-child td {
   border-bottom: none;
 }
 

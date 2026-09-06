@@ -46,6 +46,14 @@ try {
     assert.equal(Object.hasOwn(calls[0][1], 'body'), false);
   };
 
+  const assertOneBodylessKernelGet = (path) => {
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0][0], path);
+    assert.deepEqual(calls[0][1], { method: 'GET' });
+    assert.equal(new URL(calls[0][0], 'http://same-origin').search, '');
+    assert.equal(Object.hasOwn(calls[0][1], 'body'), false);
+  };
+
   setFetch({
     ok: true,
     request_id: 'req-success',
@@ -138,6 +146,100 @@ try {
     error: { phase: 'network', cause: 'unreachable', message: 'Node list request is unreachable' },
   });
   assertOneBodylessGet();
+
+  setFetch({
+    ok: true,
+    request_id: 'req-kernels',
+    data: [
+      {
+        name: 'linux-image-6.1.0-31-amd64',
+        version: '6.1.0-31',
+        architecture: 'amd64',
+        package: 'ignored',
+      },
+      {
+        name: 'linux-image-6.1.0-30-arm64',
+        version: '6.1.0-30',
+        architecture: 'arm64',
+      },
+    ],
+  });
+  result = await restApiClient.listAvailableKernels('node/alpha one');
+  assert.deepEqual(result, {
+    ok: true,
+    value: [
+      {
+        name: 'linux-image-6.1.0-31-amd64',
+        version: '6.1.0-31',
+        architecture: 'amd64',
+      },
+      {
+        name: 'linux-image-6.1.0-30-arm64',
+        version: '6.1.0-30',
+        architecture: 'arm64',
+      },
+    ],
+  });
+  assert.deepEqual(Object.keys(result.value[0]), ['name', 'version', 'architecture']);
+  assertOneBodylessKernelGet('/api/v1/nodes/node%2Falpha%20one/system/kernels');
+
+  setFetch({ ok: true, request_id: 'req-kernels-empty', data: [] });
+  result = await restApiClient.listAvailableKernels('node-empty');
+  assert.deepEqual(result, { ok: true, value: [] });
+  assertOneBodylessKernelGet('/api/v1/nodes/node-empty/system/kernels');
+
+  setFetch({
+    ok: false,
+    request_id: 'req-kernels-backend',
+    error: {
+      code: 'KERNEL_LIST_FAILED',
+      message: 'kernel read failed',
+      details: { phase: 'query', source: 'apt' },
+    },
+  }, 503);
+  result = await restApiClient.listAvailableKernels('node-backend');
+  assert.deepEqual(result, {
+    ok: false,
+    error: {
+      phase: 'fetch',
+      cause: 'backend_error',
+      message: 'kernel read failed',
+      code: 'KERNEL_LIST_FAILED',
+      requestId: 'req-kernels-backend',
+      details: { phase: 'query', source: 'apt' },
+    },
+  });
+  assertOneBodylessKernelGet('/api/v1/nodes/node-backend/system/kernels');
+
+  for (const body of [
+    'not-json',
+    { ok: true, request_id: 'req-kernels-bad-envelope', data: {} },
+    { ok: true, request_id: 'req-kernels-bad-row', data: [{ name: 'linux-image-bad' }] },
+  ]) {
+    setFetch(body);
+    result = await restApiClient.listAvailableKernels('node-invalid');
+    assert.deepEqual(result, {
+      ok: false,
+      error: {
+        phase: 'fetch',
+        cause: 'invalid_response',
+        message: 'Kernel list response is invalid',
+      },
+    });
+    assertOneBodylessKernelGet('/api/v1/nodes/node-invalid/system/kernels');
+  }
+
+  setFetch(null, 200, true);
+  result = await restApiClient.listAvailableKernels('node-network');
+  assert.deepEqual(result, {
+    ok: false,
+    error: {
+      phase: 'network',
+      cause: 'unreachable',
+      message: 'Kernel list request is unreachable',
+    },
+  });
+  assertOneBodylessKernelGet('/api/v1/nodes/node-network/system/kernels');
 
   console.log('restApiClient contract test: PASS');
 } finally {

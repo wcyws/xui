@@ -101,6 +101,13 @@ export interface NodeDetail extends NodeSummary {
   lastSeenAt?: string;
 }
 
+/** Read-only kernel package available from a node's Debian package sources. */
+export interface KernelPackage {
+  name: string;
+  version: string;
+  architecture: string;
+}
+
 export interface InboundSummary {
   id: string;
   /** Protocol label, e.g. "vless", "vmess", "trojan". */

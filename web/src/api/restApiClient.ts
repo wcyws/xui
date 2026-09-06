@@ -2,8 +2,9 @@
  * Production same-origin REST client.
  *
  * Dashboard summary and persisted node list are the REST routes covered by
- * the current frozen contracts. Other methods retain the existing honest
- * unavailable behavior until their routes exist.
+ * the current frozen contracts. The kernel-list route is also a read-only REST
+ * contract; other methods retain the existing honest unavailable behavior until
+ * their routes exist.
  */
 
 import type { ApiClient, TaskObserver } from './ApiClient';
@@ -11,6 +12,7 @@ import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
   DashboardSummary,
+  KernelPackage,
   NodeDetail,
   NodeSummary,
   Task,
@@ -19,6 +21,8 @@ import type {
 
 const DASHBOARD_SUMMARY_PATH = '/api/v1/dashboard/summary';
 const NODES_PATH = '/api/v1/nodes';
+const KERNELS_PATH = (nodeId: string) =>
+  `/api/v1/nodes/${encodeURIComponent(nodeId)}/system/kernels`;
 const RFC3339 = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})$/;
 
 type JsonObject = Record<string, unknown>;
@@ -134,6 +138,38 @@ function parseNodeList(body: unknown): NodeSummary[] | null {
   return nodes;
 }
 
+function parseKernelPackage(value: unknown): KernelPackage | null {
+  if (!isObject(value)) return null;
+  if (
+    !isNonEmptyString(value.name) ||
+    !isNonEmptyString(value.version) ||
+    !isNonEmptyString(value.architecture)
+  ) {
+    return null;
+  }
+
+  return {
+    name: value.name,
+    version: value.version,
+    architecture: value.architecture,
+  };
+}
+
+function parseKernelList(body: unknown): KernelPackage[] | null {
+  if (!isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id)) {
+    return null;
+  }
+  if (!Array.isArray(body.data)) return null;
+
+  const kernels: KernelPackage[] = [];
+  for (const row of body.data) {
+    const kernel = parseKernelPackage(row);
+    if (!kernel) return null;
+    kernels.push(kernel);
+  }
+  return kernels;
+}
+
 function parseBackendError(body: unknown): ApiError | null {
   if (!isObject(body) || body.ok !== false || !isNonEmptyString(body.request_id)) {
     return null;
@@ -158,6 +194,10 @@ function parseBackendError(body: unknown): ApiError | null {
 
 function nodeListInvalidResponse(): Result<never> {
   return err('fetch', 'invalid_response', 'Node list response is invalid');
+}
+
+function kernelListInvalidResponse(): Result<never> {
+  return err('fetch', 'invalid_response', 'Kernel list response is invalid');
 }
 
 function dashboardUnavailable(
@@ -223,6 +263,29 @@ class RestApiClient implements ApiClient {
     if (response.status !== 200) return nodeListInvalidResponse();
     const nodes = parseNodeList(body);
     return nodes ? ok(nodes) : nodeListInvalidResponse();
+  }
+
+  async listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>> {
+    let response: Response;
+    try {
+      response = await fetch(KERNELS_PATH(nodeId), { method: 'GET' });
+    } catch {
+      return err('network', 'unreachable', 'Kernel list request is unreachable');
+    }
+
+    let body: unknown;
+    try {
+      body = await response.json();
+    } catch {
+      return kernelListInvalidResponse();
+    }
+
+    const backendError = parseBackendError(body);
+    if (backendError) return { ok: false, error: backendError };
+
+    if (response.status !== 200) return kernelListInvalidResponse();
+    const kernels = parseKernelList(body);
+    return kernels ? ok(kernels) : kernelListInvalidResponse();
   }
 
   getNode(id: string): Promise<Result<NodeDetail>> {

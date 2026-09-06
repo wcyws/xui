@@ -11,6 +11,7 @@ import type {
   Task,
   XrayConfigSnapshot,
 } from '../api';
+import type { KernelPackage } from '../api/types';
 import { useAsync } from './useAsync';
 
 export function useDashboardSummary() {
@@ -21,6 +22,18 @@ export function useDashboardSummary() {
 export function useNodes() {
   const client = useApiClient();
   return useAsync<NodeSummary[]>(client, (c) => c.listNodes(), []);
+}
+
+export function useAvailableKernels(nodeId: string | undefined, refreshKey = 0) {
+  const client = useApiClient();
+  return useAsync<KernelPackage[] | null>(
+    client,
+    async (c) => {
+      if (!nodeId) return { ok: true, value: null };
+      return c.listAvailableKernels(nodeId);
+    },
+    [nodeId, refreshKey],
+  );
 }
 
 export function useNode(id: string | undefined) {
