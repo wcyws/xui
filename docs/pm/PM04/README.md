@@ -6,7 +6,9 @@
 
 ## Current
 
-- Active：无。
+- Active：C02-F26 `HandleCreateClient(w,r)`；Issue #1058，branch
+  `pm04/C02-F26-handle-create-client`，formal Worker 正在启动。目标是把已交付 C09-F01 接入生产
+  `POST /api/v1/clients`；`router.go` 与 `app/controller.go` 已作为 exclusive conflict keys 在 #830 协调。
 - 最近交付：C09-F01 `CreateClient(ctx,input) -> GlobalClient` 由
   [#1057](https://github.com/wcyws/xui/pull/1057) 合入；accepted head
   `4aebce497e551ed671e7f8923f24eefb5667a368`，merge SHA
