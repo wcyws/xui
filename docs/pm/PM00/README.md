@@ -24,8 +24,11 @@
 
 ## Current
 
-- 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
-  [#17](https://github.com/wcyws/xui/issues/17) 为准。
+- C06-F01 `CreateTask(kind, nodeID, payload)` 是唯一 Active task；Function Issue
+  [#1062](https://github.com/wcyws/xui/issues/1062) 与分支 `pm00/C06-F01-create-task` 已从
+  `origin/main@c589d00bf763d9c6833f780a7633bbd33711fc10` 冻结，正式 Worker 尚未通过 Active gate。
+  合同与 Worker current 见 [`workers/C06-F01.md`](workers/C06-F01.md)，Role 活动状态以 fresh Session
+  与 GitHub tracking [#17](https://github.com/wcyws/xui/issues/17) 为准。
 - C01-F27 `TaskRepo.Create(ctx, task)` 已提供最小 Task record、Controller migration
   `2006/create_tasks` 与 caller-owned transaction Create leaf；direct consumer C06-F01 可使用 public seam，
   但 C06-F01、runner/registry、HTTP、artifact/log 均不在该能力内。实现证据见
