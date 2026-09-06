@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"log/slog"
 	"path/filepath"
@@ -138,6 +139,30 @@ func TestRepositoryCreateDuplicateDoesNotOverwriteAndReturnsConflict(t *testing.
 	}
 	if kind != first.Kind || payload != string(first.Payload) {
 		t.Fatalf("original task = (%q, %q), want unchanged (%q, %q)", kind, payload, first.Kind, first.Payload)
+	}
+}
+
+func TestRepositoryCreateCanBeConsumedByCallerShapedC06CreateTask(t *testing.T) {
+	db, _ := openTaskDB(t)
+	defer db.Close()
+	runner := &countingRunner{runner: storecore.NewTransactor(db)}
+	caller := callerShapedC06Consumer{
+		repository: storetasks.NewRepository(db, runner),
+		taskID:     "task-from-c06",
+	}
+	nodeID := "node-c06"
+	payload := json.RawMessage(`{"caller":"c06","opaque":"payload"}`)
+
+	created, err := caller.CreateTask(context.Background(), "probe", &nodeID, payload)
+	if err != nil {
+		t.Fatalf("caller-shaped CreateTask() error = %v", err)
+	}
+	if runner.calls != 1 {
+		t.Fatalf("repository WithTx calls = %d, want 1", runner.calls)
+	}
+	if created.ID != caller.taskID || created.Kind != "probe" || created.NodeID == nil || *created.NodeID != nodeID ||
+		!bytes.Equal(created.Payload, payload) || created.Status != contracttask.StatusQueued || created.Phase != "" || created.Progress != 0 {
+		t.Fatalf("caller-shaped CreateTask() result = %#v, want persisted queued task", created)
 	}
 }
 
@@ -314,6 +339,23 @@ type failureRunner struct {
 	mode  string
 	cause error
 	calls int
+}
+
+type callerShapedC06Consumer struct {
+	repository interface {
+		Create(context.Context, contracttask.Task) (contracttask.Task, error)
+	}
+	taskID string
+}
+
+func (c callerShapedC06Consumer) CreateTask(ctx context.Context, kind string, nodeID *string, payload json.RawMessage) (contracttask.Task, error) {
+	return c.repository.Create(ctx, contracttask.Task{
+		ID:      c.taskID,
+		Kind:    kind,
+		NodeID:  nodeID,
+		Payload: payload,
+		Status:  contracttask.StatusQueued,
+	})
 }
 
 func (r *failureRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) error {
