@@ -24,6 +24,9 @@ var ErrBuildFreedomOutboundIR = derr.New(CodeBuildFreedomOutbound, "freedom outb
 // settings remain PM05-owned typed arms.
 type ResolvedOutbound struct {
 	ir.ResolvedOutbound
+	Sockopt   advanced.SockoptConfig
+	XMUX      advanced.XMUXConfig
+	Mux       advanced.MuxConfig
 	Freedom   FreedomConfig
 	VLESS     VLESSConfig
 	Blackhole BlackholeConfig
@@ -37,18 +40,21 @@ type ResolvedOutbound struct {
 // It carries no final Xray JSON aliases; protocol settings are represented by
 // typed neutral arms.
 type OutboundIR struct {
-	ID                   string           `json:"id"`
-	Tag                  string           `json:"tag"`
-	Protocol             ir.ProtocolKind  `json:"protocol"`
-	SendThrough          string           `json:"send_through,omitempty"`
-	DependencyOutboundID string           `json:"dependency_outbound_id,omitempty"`
-	Freedom              FreedomConfig    `json:"freedom"`
-	VLESS                *VLESSConfig     `json:"vless,omitempty"`
-	Blackhole            *BlackholeConfig `json:"blackhole,omitempty"`
-	Hysteria2            *Hysteria2Config `json:"hysteria2,omitempty"`
-	Socks                *SocksConfig     `json:"socks,omitempty"`
-	HTTP                 *HTTPConfig      `json:"http,omitempty"`
-	WireGuard            *WireGuardConfig `json:"wireguard,omitempty"`
+	ID                   string                 `json:"id"`
+	Tag                  string                 `json:"tag"`
+	Protocol             ir.ProtocolKind        `json:"protocol"`
+	SendThrough          string                 `json:"send_through,omitempty"`
+	DependencyOutboundID string                 `json:"dependency_outbound_id,omitempty"`
+	Sockopt              advanced.SockoptConfig `json:"-"`
+	XMUX                 advanced.XMUXConfig    `json:"-"`
+	Mux                  advanced.MuxConfig     `json:"-"`
+	Freedom              FreedomConfig          `json:"freedom"`
+	VLESS                *VLESSConfig           `json:"vless,omitempty"`
+	Blackhole            *BlackholeConfig       `json:"blackhole,omitempty"`
+	Hysteria2            *Hysteria2Config       `json:"hysteria2,omitempty"`
+	Socks                *SocksConfig           `json:"socks,omitempty"`
+	HTTP                 *HTTPConfig            `json:"http,omitempty"`
+	WireGuard            *WireGuardConfig       `json:"wireguard,omitempty"`
 }
 
 // FreedomConfig is the typed PM05 view of the pinned Freedom configuration
@@ -130,6 +136,9 @@ func BuildFreedomOutboundIR(outbound ResolvedOutbound) (OutboundIR, error) {
 		Protocol:             outbound.Protocol,
 		SendThrough:          outbound.SendThrough,
 		DependencyOutboundID: outbound.DependencyOutboundID,
+		Sockopt:              cloneOutboundSockopt(outbound.Sockopt),
+		XMUX:                 outbound.XMUX,
+		Mux:                  outbound.Mux,
 		Freedom:              outbound.Freedom,
 	}, nil
 }

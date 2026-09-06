@@ -23,6 +23,7 @@ const (
 	codeVLESSAddressInvalid     = "outbound.vless_address_invalid"
 	codeVLESSPortInvalid        = "outbound.vless_port_invalid"
 	codeVLESSServiceUUIDInvalid = "outbound.vless_service_uuid_invalid"
+	codeVLESSEncryptionInvalid  = "outbound.vless_encryption_invalid"
 )
 
 // ErrBuildVLESSOutboundIR matches errors returned by BuildVLESSOutboundIR.
@@ -35,6 +36,8 @@ type VLESSConfig struct {
 	Address     string                   `json:"address"`
 	Port        int                      `json:"port"`
 	ServiceUUID string                   `json:"service_uuid"`
+	Encryption  string                   `json:"encryption"`
+	Flow        string                   `json:"flow,omitempty"`
 	Transport   transport.Config         `json:"transport"`
 	Security    security.SecurityConfig  `json:"security"`
 	FinalMask   advanced.FinalMaskConfig `json:"final_mask"`
@@ -78,6 +81,14 @@ func BuildVLESSOutboundIR(outbound ResolvedOutbound) (OutboundIR, error) {
 			codeVLESSSecurityInvalid,
 		)
 	}
+	if outbound.VLESS.Encryption == "" {
+		return OutboundIR{}, buildVLESSError(
+			outbound.ID,
+			"vless encryption is invalid",
+			"vless.encryption",
+			codeVLESSEncryptionInvalid,
+		)
+	}
 	if outbound.VLESS.Address == "" || strings.TrimSpace(outbound.VLESS.Address) != outbound.VLESS.Address {
 		return OutboundIR{}, buildVLESSError(
 			outbound.ID,
@@ -110,6 +121,9 @@ func BuildVLESSOutboundIR(outbound ResolvedOutbound) (OutboundIR, error) {
 		Protocol:             outbound.Protocol,
 		SendThrough:          outbound.SendThrough,
 		DependencyOutboundID: outbound.DependencyOutboundID,
+		Sockopt:              cloneOutboundSockopt(outbound.Sockopt),
+		XMUX:                 outbound.XMUX,
+		Mux:                  outbound.Mux,
 		VLESS:                &vless,
 	}, nil
 }
