@@ -24,8 +24,10 @@
 
 ## Current
 
-- 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
-  [#17](https://github.com/wcyws/xui/issues/17) 为准。
+- 当前唯一任务为 C01-F27 `TaskRepo.Create(ctx, task)`，Function Issue
+  [#1060](https://github.com/wcyws/xui/issues/1060)，分支 `pm00/C01-F27-task-repo-create`，冻结合同见
+  [`workers/C01-F27.md`](workers/C01-F27.md)。唯一正式 Worker 启动验收完成前不计为 Active；Role 活动
+  状态以 fresh Session 与 GitHub tracking [#17](https://github.com/wcyws/xui/issues/17) 为准。
 - C01-F03 `BackupControllerDB(dest)` 已提供打开中 WAL-mode Controller SQLite 的一致性快照，返回
   C27-F01 打包所需的目标路径；不包含 Restore、HTTP、Task/artifact 或 schema。
 - Controller production migration composition test 已覆盖 Node migration 2005 与 `node_ssh_host_keys`；该测试
