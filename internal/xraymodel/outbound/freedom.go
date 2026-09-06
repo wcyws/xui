@@ -45,9 +45,9 @@ type OutboundIR struct {
 	Protocol             ir.ProtocolKind        `json:"protocol"`
 	SendThrough          string                 `json:"send_through,omitempty"`
 	DependencyOutboundID string                 `json:"dependency_outbound_id,omitempty"`
-	Sockopt              advanced.SockoptConfig `json:"-"`
-	XMUX                 advanced.XMUXConfig    `json:"-"`
-	Mux                  advanced.MuxConfig     `json:"-"`
+	Sockopt              advanced.SockoptConfig `json:"sockopt"`
+	XMUX                 advanced.XMUXConfig    `json:"xmux"`
+	Mux                  advanced.MuxConfig     `json:"mux"`
 	Freedom              FreedomConfig          `json:"freedom"`
 	VLESS                *VLESSConfig           `json:"vless,omitempty"`
 	Blackhole            *BlackholeConfig       `json:"blackhole,omitempty"`

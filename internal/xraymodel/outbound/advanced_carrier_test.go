@@ -1,6 +1,8 @@
 package outbound
 
 import (
+	"bytes"
+	"encoding/json"
 	"errors"
 	"reflect"
 	"strings"
@@ -82,6 +84,46 @@ func TestOutboundBuildersPreserveCarrierNilAndEmptySlices(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestOutboundIRSerializesTypedCarriersWithNeutralKeys(t *testing.T) {
+	input := newOutboundCarrierInput(ir.ProtocolFreedom)
+
+	got, err := BuildFreedomOutboundIR(input)
+	if err != nil {
+		t.Fatalf("build() error = %v", err)
+	}
+
+	encoded, err := json.Marshal(got)
+	if err != nil {
+		t.Fatalf("json.Marshal() error = %v", err)
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(encoded, &fields); err != nil {
+		t.Fatalf("json.Unmarshal() error = %v", err)
+	}
+
+	for _, carrier := range []struct {
+		name  string
+		value any
+	}{
+		{name: "sockopt", value: input.Sockopt},
+		{name: "xmux", value: input.XMUX},
+		{name: "mux", value: input.Mux},
+	} {
+		want, err := json.Marshal(carrier.value)
+		if err != nil {
+			t.Fatalf("json.Marshal(%s) error = %v", carrier.name, err)
+		}
+		if !bytes.Equal(fields[carrier.name], want) {
+			t.Fatalf("JSON %s = %s, want exact typed carrier %s", carrier.name, fields[carrier.name], want)
+		}
+	}
+	for _, finalAlias := range []string{"streamSettings", "stream_settings", "sockoptSettings", "xmuxSettings", "muxSettings"} {
+		if _, ok := fields[finalAlias]; ok {
+			t.Fatalf("JSON = %s, contains rendered/inferred final alias %q", encoded, finalAlias)
+		}
 	}
 }
 
