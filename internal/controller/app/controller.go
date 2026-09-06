@@ -91,6 +91,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	)
 	services := httpapi.Services{
 		ClientReader:           domainclients.NewClientReader(clientRepository),
+		ClientCreator:          domainclients.NewClientCreator(clientRepository),
 		CredentialReader:       domaincredentials.NewCredentialReader(repository),
 		CredentialListReader:   domaincredentials.NewCredentialListReader(repository),
 		CredentialCreator:      domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),

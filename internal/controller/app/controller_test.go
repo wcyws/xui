@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -206,6 +208,59 @@ func TestBuildControllerComposesClientReaderThroughProductionRouter(t *testing.T
 	}
 }
 
+func TestBuildControllerComposesClientCreatorThroughProductionRouter(t *testing.T) {
+	deps, _, _, _, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	if err != nil {
+		t.Fatalf("BuildController() error = %v", err)
+	}
+
+	router := httpapi.BuildRouter(controller.Services)
+	createResponse := httptest.NewRecorder()
+	router.ServeHTTP(createResponse, httptest.NewRequest(
+		http.MethodPost,
+		"/api/v1/clients",
+		strings.NewReader(`{"id":"app-created-client","name":"app created","email":"app-created@example.com","vless_uuid":"app-created-vless","hy2_auth":"app-created-hy2","xray_user_stat_identity":"app-created-stat","created_at":"2020-01-01T00:00:00Z","updated_at":"2020-01-02T00:00:00Z"}`),
+	))
+
+	if createResponse.Code != http.StatusOK {
+		t.Fatalf("client create status = %d, want %d; body=%s", createResponse.Code, http.StatusOK, createResponse.Body.String())
+	}
+	var createEnvelope struct {
+		OK   bool               `json:"ok"`
+		Data clientHTTPResponse `json:"data"`
+	}
+	if err := json.Unmarshal(createResponse.Body.Bytes(), &createEnvelope); err != nil {
+		t.Fatalf("decode client create response: %v; body=%s", err, createResponse.Body.String())
+	}
+	if !createEnvelope.OK {
+		t.Fatalf("client create response = %#v, want success", createEnvelope)
+	}
+	created := createEnvelope.Data
+	if created.ID != "app-created-client" || created.Name != "app created" || created.Email != "app-created@example.com" || created.VLESSUUID != "app-created-vless" || created.HY2Auth != "app-created-hy2" || created.XrayUserStatIdentity != "app-created-stat" {
+		t.Fatalf("created client = %#v, want all persisted request fields", created)
+	}
+	if created.CreatedAt.IsZero() || created.UpdatedAt.IsZero() || !created.CreatedAt.Equal(created.UpdatedAt) {
+		t.Fatalf("created timestamps = %#v/%#v, want persisted non-zero equal timestamps", created.CreatedAt, created.UpdatedAt)
+	}
+
+	readResponse := httptest.NewRecorder()
+	router.ServeHTTP(readResponse, httptest.NewRequest(http.MethodGet, "/api/v1/clients/"+created.ID, nil))
+	if readResponse.Code != http.StatusOK {
+		t.Fatalf("client readback status = %d, want %d; body=%s", readResponse.Code, http.StatusOK, readResponse.Body.String())
+	}
+	var readEnvelope struct {
+		OK   bool               `json:"ok"`
+		Data clientHTTPResponse `json:"data"`
+	}
+	if err := json.Unmarshal(readResponse.Body.Bytes(), &readEnvelope); err != nil {
+		t.Fatalf("decode client readback response: %v; body=%s", err, readResponse.Body.String())
+	}
+	if !readEnvelope.OK || !reflect.DeepEqual(readEnvelope.Data, created) {
+		t.Fatalf("client readback = %#v, want created %#v", readEnvelope.Data, created)
+	}
+}
+
 func buildControllerTestDependencies(t *testing.T) (Dependencies, *sql.DB, *buildControllerSPA, *buildControllerServer, *buildControllerScheduler) {
 	t.Helper()
 
@@ -243,6 +298,7 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 	t.Helper()
 
 	if controller.Services.ClientReader == nil ||
+		controller.Services.ClientCreator == nil ||
 		controller.Services.CredentialReader == nil ||
 		controller.Services.CredentialListReader == nil ||
 		controller.Services.CredentialCreator == nil ||
@@ -251,7 +307,7 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.NodeCreator == nil ||
 		controller.Services.NodeListReader == nil ||
 		controller.Services.NodeSSHTester == nil {
-		t.Fatal("Controller.Services has a nil credential or Node seam")
+		t.Fatal("Controller.Services has a nil client, credential, or Node seam")
 	}
 	if controller.Services.SPA != deps.SPA {
 		t.Fatal("Controller.Services.SPA is not the injected SPA")

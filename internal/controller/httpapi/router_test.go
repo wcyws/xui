@@ -25,6 +25,7 @@ func TestBuildRouter(t *testing.T) {
 	t.Cleanup(func() { slog.SetDefault(previousLogger) })
 
 	services := routerTestServices{}
+	clientCreator := &routerClientCreator{value: domainclients.GlobalClient{ID: "router-client-id"}}
 	nodeCreator := &routerNodeCreator{}
 	nodeListReader := &routerNodeListReader{}
 	nodeSSHTester := &routerNodeSSHTester{}
@@ -35,6 +36,7 @@ func TestBuildRouter(t *testing.T) {
 		CredentialCreator:    &services.creator,
 		CredentialUpdater:    &services.updater,
 		CredentialDeleter:    &services.deleter,
+		ClientCreator:        clientCreator,
 		NodeCreator:          nodeCreator,
 		NodeListReader:       nodeListReader,
 		NodeSSHTester:        nodeSSHTester,
@@ -144,6 +146,27 @@ func TestBuildRouter(t *testing.T) {
 		})
 	}
 
+	clientCreateContext := context.WithValue(context.Background(), routerClientContextKey("caller"), "value")
+	clientCreateResponse := httptest.NewRecorder()
+	clientCreateRequest := httptest.NewRequest(
+		http.MethodPost,
+		"/api/v1/clients",
+		strings.NewReader(`{"id":"router-client-id","name":"router client","email":"router@example.com","vless_uuid":"router-vless","hy2_auth":"router-hy2","xray_user_stat_identity":"router-stat"}`),
+	).WithContext(clientCreateContext)
+	router.ServeHTTP(clientCreateResponse, clientCreateRequest)
+	if clientCreateResponse.Code != http.StatusOK {
+		t.Fatalf("client create status = %d, want %d; body=%s", clientCreateResponse.Code, http.StatusOK, clientCreateResponse.Body.String())
+	}
+	if clientCreator.calls != 1 {
+		t.Fatalf("client creator calls = %d, want 1", clientCreator.calls)
+	}
+	if clientCreator.ctx != clientCreateContext {
+		t.Fatalf("client creator context = %p, want exact request context %p", clientCreator.ctx, clientCreateContext)
+	}
+	if clientCreator.input.ID != "router-client-id" || clientCreator.input.Name != "router client" || clientCreator.input.Email != "router@example.com" || clientCreator.input.VLESSUUID != "router-vless" || clientCreator.input.HY2Auth != "router-hy2" || clientCreator.input.XrayUserStatIdentity != "router-stat" {
+		t.Fatalf("client creator input = %#v, want decoded request fields", clientCreator.input)
+	}
+
 	nodeResponse := httptest.NewRecorder()
 	router.ServeHTTP(nodeResponse, httptest.NewRequest(
 		http.MethodPost,
@@ -203,7 +226,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=11") {
+	if !strings.Contains(logs.String(), "route_count=12") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -364,6 +387,20 @@ type routerClientReader struct {
 	calls int
 	ctx   context.Context
 	id    string
+}
+
+type routerClientCreator struct {
+	value domainclients.GlobalClient
+	calls int
+	ctx   context.Context
+	input domainclients.GlobalClient
+}
+
+func (r *routerClientCreator) CreateClient(ctx context.Context, input domainclients.GlobalClient) (domainclients.GlobalClient, error) {
+	r.calls++
+	r.ctx = ctx
+	r.input = input
+	return r.value, nil
 }
 
 func (r *routerClientReader) GetClient(ctx context.Context, clientID string) (domainclients.GlobalClient, error) {

@@ -18,10 +18,30 @@ type ClientReader interface {
 	GetClient(context.Context, string) (domainclients.GlobalClient, error)
 }
 
+// ClientCreator is the narrow C09-F01 service seam consumed by this handler.
+// The HTTP adapter passes the decoded GlobalClient through without owning
+// validation, timestamps, repositories, or persistence.
+type ClientCreator interface {
+	CreateClient(context.Context, domainclients.GlobalClient) (domainclients.GlobalClient, error)
+}
+
+// CreateClientRequest is the complete HTTP body contract for C02-F26. The
+// service/provider owns timestamps; they are not accepted as request data.
+type CreateClientRequest struct {
+	ID                   string `json:"id"`
+	Name                 string `json:"name"`
+	Email                string `json:"email"`
+	VLESSUUID            string `json:"vless_uuid"`
+	HY2Auth              string `json:"hy2_auth"`
+	XrayUserStatIdentity string `json:"xray_user_stat_identity"`
+}
+
 // Handler serves the client HTTP endpoint. Its dependency is caller-owned and
 // the handler does not construct a repository or database.
 type Handler struct {
-	reader ClientReader
+	reader      ClientReader
+	creator     ClientCreator
+	serveCreate bool
 }
 
 // NewHandler binds the existing C09-F11 client reader without registering a
@@ -30,9 +50,20 @@ func NewHandler(reader ClientReader) *Handler {
 	return &Handler{reader: reader}
 }
 
+// NewCreateHandler binds the existing C09-F01 client creator without
+// registering a route or constructing any process dependency.
+func NewCreateHandler(creator ClientCreator) *Handler {
+	return &Handler{creator: creator, serveCreate: true}
+}
+
 // ServeHTTP makes Handler usable by net/http. Callers that need to observe
-// service or response-writer failures should invoke HandleGetClient directly.
+// service or response-writer failures should invoke the matching Handle method
+// directly.
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if h != nil && h.serveCreate {
+		_ = h.HandleCreateClient(w, r)
+		return
+	}
 	_ = h.HandleGetClient(w, r)
 }
 
@@ -51,6 +82,35 @@ func (h *Handler) HandleGetClient(w http.ResponseWriter, r *http.Request) error 
 	}
 
 	return common.WriteAPIResultContext(w, ctx, result.Ok(clientResponseFromDomain(client)))
+}
+
+// HandleCreateClient implements C02-F26 for POST /api/v1/clients. It decodes
+// exactly the six request fields through the shared PM00 decoder, passes the
+// exact request context and complete input to C09-F01 once, and writes all
+// eight persisted GlobalClient fields through the common response envelope.
+// Decode, creator, and writer failures remain observable, with errors.Join
+// preserving both causes when a response write also fails.
+func (h *Handler) HandleCreateClient(w http.ResponseWriter, r *http.Request) error {
+	ctx := r.Context()
+	var request CreateClientRequest
+	if decodeErr := common.DecodeJSON(r, &request); decodeErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[clientResponse](decodeErr))
+		return joinErrors(decodeErr, writeErr)
+	}
+
+	created, createErr := h.creator.CreateClient(ctx, domainclients.GlobalClient{
+		ID:                   request.ID,
+		Name:                 request.Name,
+		Email:                request.Email,
+		VLESSUUID:            request.VLESSUUID,
+		HY2Auth:              request.HY2Auth,
+		XrayUserStatIdentity: request.XrayUserStatIdentity,
+	})
+	if createErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[clientResponse](createErr))
+		return joinErrors(createErr, writeErr)
+	}
+	return common.WriteAPIResultContext(w, ctx, result.Ok(clientResponseFromDomain(created)))
 }
 
 type clientResponse struct {
