@@ -28,6 +28,8 @@ canonical 和 fresh 事实。
   - 最新原话：[`2026-09-01_USER_AUTONOMOUS_CONTINUATION.md`](2026-09-01_USER_AUTONOMOUS_CONTINUATION.md)。
 - 2026-09-06：Supervisor 应主动核对并汇报 Zcode live 队列与 Reserve 解锁情况，不等待用户重复提醒。
   - 最新原话：[`2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md`](2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md)。
+- 2026-09-06：Supervisor 再次把阶段汇报当停点后，用户要求立即恢复连续执行并正式换届。
+  - 最新原话：[`2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md`](2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md)。
 
 ## 已落实合同的历史证据
 

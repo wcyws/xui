@@ -8,6 +8,11 @@
 
 ## 当前工作锁
 
+- 用户于 2026-09-06 再次指出 Supervisor 把阶段汇报当停点并要求正式换届；新调度已冻结，已分配 Reviewer
+  已返回并归档，当前无 Active Reviewer/PM/Worker。其 fresh 结论唯一推荐 PM14/C27-F01
+  `BackupController()`：C01-F03 是已交付 direct provider，且无重复 Issue/PR/branch；继任 Supervisor 必须
+  fresh 核验 Role/GitHub/code/catalog/Zcode 后再创建 owning PM，不从本段直接派发。PM13 tracking #1075/#1076
+  重复，README 认 #1076；#1075 由下一次 owning PM13 lifecycle 关闭，不阻塞 PM14 主线。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
