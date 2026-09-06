@@ -24,8 +24,11 @@
 
 ## Current
 
-- 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
-  [#17](https://github.com/wcyws/xui/issues/17) 为准。
+- C01-F29 `TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress)` 已提供 caller-owned SQLite 状态更新
+  leaf；关联 [#1068](https://github.com/wcyws/xui/issues/1068) 与 PR
+  [#1069](https://github.com/wcyws/xui/pull/1069)，实现证据见
+  [`workers/C01-F29.md`](workers/C01-F29.md)。本 leaf 原样持久化 caller-supplied status/phase/progress
+  并返回完整 Task，不定义 terminal literal 或状态机。
 - C01-F28 `TaskRepo.Get(ctx, taskID)` 已提供 caller-owned DB 上的单条只读 Task 查询：按 exact non-empty
   ID 保真返回九个持久字段、nullable NodeID、opaque payload 与 RFC3339Nano 时间，missing 返回 typed
   not-found 并保留 cause；不使用 transaction，不泄露 payload。实现证据见
