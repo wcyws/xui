@@ -40,28 +40,34 @@
 - Baseline: `origin/main@35ea35938486becc6480b30cc9a197cd501a6856`.
 - Branch: `pm05/outbound-typed-carrier-1087`.
 - State: Ready handoff on the unique Worker branch; PR [#1088](https://github.com/wcyws/xui/pull/1088) is open and unmerged.
-- Implementation head: `7f404cc4dc22adc4222c34d2874a86ea5f2c4134`.
+- Implementation head: `2929da5b0d5581ad8c271c5ef685f592c54c8f86`.
 - Implementation: `ResolvedOutbound` and `OutboundIR` now carry typed `Sockopt`, `XMUX`, and `Mux`. Every
   C13-F05–F11 builder copies those carriers into the returned IR; `Sockopt` mutable slices/pointers are cloned while
-  nil-versus-empty state is preserved, and XMUX/Mux scalar fields are copied by value. Carrier fields are excluded from
-  JSON marshaling so PM05 does not render final Xray aliases. VLESS now carries exact `Encryption` and `Flow` strings;
+  nil-versus-empty state is preserved, and XMUX/Mux scalar fields are copied by value. Carrier fields use neutral
+  `sockopt`, `xmux`, and `mux` JSON keys for typed IR serialization; no final renderer alias or generated wrapper is
+  emitted. VLESS now carries exact `Encryption` and `Flow` strings;
   missing encryption returns zero output with `CodeBuildVLESSOutbound`, `path=vless.encryption`, and stable validation
   code `outbound.vless_encryption_invalid`, without defaulting or exposing input values. Existing VLESS + RAW + REALITY
   restriction and all existing P0 validation behavior remain unchanged.
+- Review correction: the fixed-head PM review identified that `json:"-"` dropped the required neutral carrier
+  intent. This implementation restores `sockopt`, `xmux`, and `mux` serialization, adds exact byte-retention and
+  no-rendered-wrapper coverage, and keeps final Xray rendering outside this provider.
 - Call/data flow closed for this provider correction: caller/future C11-F04 -> `ResolvedOutbound` typed carriers ->
   C13-F05–F11 builder -> typed `OutboundIR` -> PM06/C17-F03 renderer after its original chain rebases. No compiler,
   renderer, transport, security, advanced, catalog, C11-F04, PM06, or PR #1086 files were changed.
 - Changed implementation paths: `internal/xraymodel/outbound/advanced_clone.go`,
   `internal/xraymodel/outbound/advanced_carrier_test.go`, `blackhole.go`, `freedom.go`, `http.go`, `hysteria2.go`,
-  `socks.go`, `vless.go`, `vless_external_test.go`, `vless_test.go`, and `wireguard.go`.
+  `freedom_test.go`, `socks.go`, `vless.go`, `vless_external_test.go`, `vless_test.go`, and `wireguard.go`.
 - Verification at implementation head: PASS `go test -count=1 ./internal/xraymodel/outbound/...`; PASS
   `go test -count=1 ./internal/xraymodel/...`; PASS `go vet ./internal/xraymodel/...`; PASS
   `test -z "$(gofmt -l internal/xraymodel/outbound)"`; PASS `git diff --check`. Baseline allowlist is limited to
   `internal/xraymodel/outbound/**` plus this task file; no business code, fallback, alternate flow, degradation, or
-  historical compatibility code was deleted.
-- PR: [#1088](https://github.com/wcyws/xui/pull/1088), created from pushed head `8460c7d9bf2e657bfeec4d01b8b402ab6b7e33ce`; it contains
-  `Closes #1087`, `Refs #22`, `Refs #1085`, and `Refs #1086`. The task evidence update is the only subsequent
-  documentation commit; PM should use the final PR head and this file together for acceptance.
+  historical compatibility code was deleted. Focused serialization coverage proves exact carrier retention under
+  neutral keys and no generated final renderer alias.
+- PR: [#1088](https://github.com/wcyws/xui/pull/1088), with the repaired implementation pushed at
+  `2929da5b0d5581ad8c271c5ef685f592c54c8f86`; it contains `Closes #1087`, `Refs #22`, `Refs #1085`, and
+  `Refs #1086`. This task evidence update is the only subsequent documentation commit; PM should use the final PR
+  head and this file together for acceptance.
 - Debt/blocker: none within PM05 provider correction. Downstream PM06/C17-F03 must rebase and consume this accepted
   carrier; that downstream work, merge, Issue closure, Worker archival, and worktree cleanup remain outside Worker scope.
 - Zcode: not eligible because this provider correction is a mainline blocker. #291 remains reserved until real compiler/final output is accepted.
