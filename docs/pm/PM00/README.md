@@ -24,7 +24,10 @@
 
 ## Current
 
-- 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
+- C01-F29 `TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress)` 正在交付，唯一 Active Worker 处理
+  [#1068](https://github.com/wcyws/xui/issues/1068)，分支 `pm00/C01-F29-update-status`；本 leaf 只原样持久化
+  caller-supplied 状态字段并返回完整 Task，不定义 terminal literal 或状态机。任务边界见
+  [`workers/C01-F29.md`](workers/C01-F29.md)，Role 活动状态以 fresh Session 与 tracking
   [#17](https://github.com/wcyws/xui/issues/17) 为准。
 - C01-F28 `TaskRepo.Get(ctx, taskID)` 已提供 caller-owned DB 上的单条只读 Task 查询：按 exact non-empty
   ID 保真返回九个持久字段、nullable NodeID、opaque payload 与 RFC3339Nano 时间，missing 返回 typed
