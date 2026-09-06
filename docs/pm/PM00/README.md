@@ -26,9 +26,13 @@
 
 - 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
   [#17](https://github.com/wcyws/xui/issues/17) 为准。
+- C06-F01 `CreateTask(kind, nodeID, payload)` 已提供最小 task creation service：校验 caller 输入，生成
+  一次 opaque ID，构造 queued 初态并恰好调用一次 C01-F27，完整返回持久化 Task；不包含 consumer、
+  runner、registry、HTTP 或 production composition。实现证据见
+  [`workers/C06-F01.md`](workers/C06-F01.md) 与 [#1063](https://github.com/wcyws/xui/pull/1063)。
 - C01-F27 `TaskRepo.Create(ctx, task)` 已提供最小 Task record、Controller migration
   `2006/create_tasks` 与 caller-owned transaction Create leaf；direct consumer C06-F01 可使用 public seam，
-  但 C06-F01、runner/registry、HTTP、artifact/log 均不在该能力内。实现证据见
+  但 runner/registry、HTTP、artifact/log 均不在该能力内。实现证据见
   [`workers/C01-F27.md`](workers/C01-F27.md) 与 [#1061](https://github.com/wcyws/xui/pull/1061)。
 - C01-F03 `BackupControllerDB(dest)` 已提供打开中 WAL-mode Controller SQLite 的一致性快照，返回
   C27-F01 打包所需的目标路径；不包含 Restore、HTTP、Task/artifact 或 schema。
