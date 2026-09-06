@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -15,6 +16,127 @@ import (
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	httpclients "github.com/wcyws/xui/internal/controller/httpapi/clients"
 )
+
+func TestHandleCreateClientUsesExactContextAndInputOnceAndReturnsCompleteClient(t *testing.T) {
+	ctx := context.WithValue(context.Background(), clientContextKey("caller"), "value")
+	input := domainclients.GlobalClient{
+		ID:                   "client-create-id",
+		Name:                 "display name",
+		Email:                "client@example.com",
+		VLESSUUID:            "vless-uuid",
+		HY2Auth:              "hy2-auth",
+		XrayUserStatIdentity: "xray-stat-identity",
+	}
+	persisted := input
+	persisted.CreatedAt = time.Date(2026, time.September, 6, 1, 2, 3, 4, time.UTC)
+	persisted.UpdatedAt = time.Date(2026, time.September, 6, 2, 3, 4, 5, time.UTC)
+	creator := &recordingClientCreator{value: persisted}
+	handler := httpclients.NewCreateHandler(creator)
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/api/v1/clients",
+		strings.NewReader(`{"id":"client-create-id","name":"display name","email":"client@example.com","vless_uuid":"vless-uuid","hy2_auth":"hy2-auth","xray_user_stat_identity":"xray-stat-identity","created_at":"2020-01-01T00:00:00Z","updated_at":"2020-01-02T00:00:00Z"}`),
+	).WithContext(ctx)
+	recorder := httptest.NewRecorder()
+
+	if err := handler.HandleCreateClient(recorder, req); err != nil {
+		t.Fatalf("HandleCreateClient() error = %v", err)
+	}
+	if creator.calls != 1 {
+		t.Fatalf("provider calls = %d, want 1", creator.calls)
+	}
+	if creator.ctx != ctx {
+		t.Fatalf("provider context = %p, want exact request context %p", creator.ctx, ctx)
+	}
+	if !reflect.DeepEqual(creator.input, input) {
+		t.Fatalf("provider input = %#v, want exact input %#v", creator.input, input)
+	}
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	var envelope struct {
+		OK        bool                       `json:"ok"`
+		RequestID string                     `json:"request_id"`
+		Data      map[string]json.RawMessage `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode success envelope: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK || envelope.RequestID == "" {
+		t.Fatalf("success envelope = %#v, want ok and request ID", envelope)
+	}
+	if got, wantKeys := sortedJSONKeys(envelope.Data), []string{
+		"created_at",
+		"email",
+		"hy2_auth",
+		"id",
+		"name",
+		"updated_at",
+		"vless_uuid",
+		"xray_user_stat_identity",
+	}; !reflect.DeepEqual(got, wantKeys) {
+		t.Fatalf("client data keys = %v, want %v", got, wantKeys)
+	}
+	var got clientJSON
+	if err := json.Unmarshal(recorder.Body.Bytes(), &struct {
+		Data *clientJSON `json:"data"`
+	}{Data: &got}); err != nil {
+		t.Fatalf("decode client data: %v", err)
+	}
+	if !reflect.DeepEqual(got, clientJSONFromDomain(persisted)) {
+		t.Fatalf("client data = %#v, want %#v", got, clientJSONFromDomain(persisted))
+	}
+}
+
+func TestHandleCreateClientReturnsBadJSONWithoutCallingProvider(t *testing.T) {
+	creator := &recordingClientCreator{}
+	handler := httpclients.NewCreateHandler(creator)
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/clients", strings.NewReader("{"))
+	recorder := httptest.NewRecorder()
+
+	if err := handler.HandleCreateClient(recorder, req); err == nil {
+		t.Fatal("HandleCreateClient() error = nil, want bad JSON error")
+	}
+	if creator.calls != 0 {
+		t.Fatalf("provider calls = %d, want 0", creator.calls)
+	}
+	assertErrorEnvelope(t, recorder, http.StatusBadRequest, "API_BAD_JSON")
+}
+
+func TestHandleCreateClientPreservesProviderAndWriterErrors(t *testing.T) {
+	conflict := derrors.New(derrors.CodeConflict, "client already exists")
+	for _, tc := range []struct {
+		name       string
+		err        error
+		writer     http.ResponseWriter
+		wantStatus int
+	}{
+		{name: "conflict", err: conflict, writer: httptest.NewRecorder(), wantStatus: http.StatusConflict},
+		{name: "provider and writer", err: errors.New("client provider sentinel"), writer: &brokenResponseWriter{}, wantStatus: 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			creator := &recordingClientCreator{err: tc.err}
+			handler := httpclients.NewCreateHandler(creator)
+			req := httptest.NewRequest(http.MethodPost, "/api/v1/clients", strings.NewReader(`{"id":"client-error"}`))
+
+			gotErr := handler.HandleCreateClient(tc.writer, req)
+			if !errors.Is(gotErr, tc.err) {
+				t.Fatalf("HandleCreateClient() error = %v, want provider error %v", gotErr, tc.err)
+			}
+			if creator.calls != 1 {
+				t.Fatalf("provider calls = %d, want 1", creator.calls)
+			}
+			if tc.name == "conflict" {
+				assertErrorEnvelope(t, tc.writer.(*httptest.ResponseRecorder), tc.wantStatus, "CONFLICT")
+				return
+			}
+			if !errors.Is(gotErr, io.ErrClosedPipe) {
+				t.Fatalf("HandleCreateClient() error = %v, want writer error %v", gotErr, io.ErrClosedPipe)
+			}
+		})
+	}
+}
 
 func TestHandleGetClientUsesOnlyPathValueAndReturnsCompleteClient(t *testing.T) {
 	ctx := context.WithValue(context.Background(), clientContextKey("caller"), "value")
@@ -152,6 +274,24 @@ type recordingClientReader struct {
 	calls int
 	ctx   context.Context
 	id    string
+}
+
+type recordingClientCreator struct {
+	value domainclients.GlobalClient
+	err   error
+	calls int
+	ctx   context.Context
+	input domainclients.GlobalClient
+}
+
+func (r *recordingClientCreator) CreateClient(ctx context.Context, input domainclients.GlobalClient) (domainclients.GlobalClient, error) {
+	r.calls++
+	r.ctx = ctx
+	r.input = input
+	if r.err != nil {
+		return domainclients.GlobalClient{}, r.err
+	}
+	return r.value, nil
 }
 
 func (r *recordingClientReader) GetClient(ctx context.Context, clientID string) (domainclients.GlobalClient, error) {
