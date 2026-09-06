@@ -24,13 +24,12 @@
 
 ## Current
 
-- 当前唯一任务为 C01-F27 `TaskRepo.Create(ctx, task)`，Function Issue
-  [#1060](https://github.com/wcyws/xui/issues/1060)，draft PR
-  [#1061](https://github.com/wcyws/xui/pull/1061)，分支 `pm00/C01-F27-task-repo-create`，冻结合同见
-  [`workers/C01-F27.md`](workers/C01-F27.md)。唯一正式 Worker Session
-  `01a074ce-87df-73e1-982b-2fe9bfa452df` 已通过 Active gate：`gpt-5.6-luna/max`、当前用户独立 worktree
-  `/home/capi/.codex/worktrees/1638/xui`、detached clean tip `1ba2fd1281000c6adc8028706bff896e1bf3ca52`，
-  merge-base `07c89cbcba38c93fef190b6be3be5e288a60463f`。PM00 是唯一管理者。
+- 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
+  [#17](https://github.com/wcyws/xui/issues/17) 为准。
+- C01-F27 `TaskRepo.Create(ctx, task)` 已提供最小 Task record、Controller migration
+  `2006/create_tasks` 与 caller-owned transaction Create leaf；direct consumer C06-F01 可使用 public seam，
+  但 C06-F01、runner/registry、HTTP、artifact/log 均不在该能力内。实现证据见
+  [`workers/C01-F27.md`](workers/C01-F27.md) 与 [#1061](https://github.com/wcyws/xui/pull/1061)。
 - C01-F03 `BackupControllerDB(dest)` 已提供打开中 WAL-mode Controller SQLite 的一致性快照，返回
   C27-F01 打包所需的目标路径；不包含 Restore、HTTP、Task/artifact 或 schema。
 - Controller production migration composition test 已覆盖 Node migration 2005 与 `node_ssh_host_keys`；该测试
