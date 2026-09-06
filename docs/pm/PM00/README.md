@@ -24,7 +24,7 @@
 
 ## Current
 
-- C06-F02 `RegisterHandler(kind, handler)` 已冻结为当前唯一 Active Worker：提供 process-local Task handler
+- C06-F02 `RegisterHandler(kind, handler)` 已 Ready for PM00 acceptance：提供 process-local Task handler
   registry，重复 kind 明确失败并保留原 handler，known/unknown lookup 为后续 C06-F03 提供最小 seam；
   Worker Issue [#1097](https://github.com/wcyws/xui/issues/1097)，唯一分支
   `pm00/C06-F02-register-task-handler`，任务合同见 [`workers/C06-F02.md`](workers/C06-F02.md)。本任务不
