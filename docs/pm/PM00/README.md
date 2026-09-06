@@ -24,6 +24,7 @@
 
 ## Current
 
+- 当前无 Active PM00 Worker。
 - C01-F29 `TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress)` 已提供 caller-owned SQLite 状态更新
   leaf；关联 [#1068](https://github.com/wcyws/xui/issues/1068) 与 PR
   [#1069](https://github.com/wcyws/xui/pull/1069)，实现证据见
