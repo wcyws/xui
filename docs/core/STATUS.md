@@ -94,9 +94,11 @@
   输入，PM11 提供 RelayLink/internal credential resolution，PM17 只消费；不得把 service identity 塞进
   `GlobalClient`。完成这一 bounded provider/consumer 对齐前不启动 C11-F04。
 - C15-F03 已交付 side-filtered typed TLS renderer；`allowInsecure` 行为按
-  [`PRODUCT.md`](PRODUCT.md#tls-allowinsecure-与-pinned-xray-映射) 的 pinned version mapping 执行。C17-F02/F03
-  已获得 C15-F03 与 C16-F03 renderer providers，但是否启动仍须 fresh 全局排重。C17-F01 仍等待完整 NodeIR
-  和 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
+  [`PRODUCT.md`](PRODUCT.md#tls-allowinsecure-与-pinned-xray-映射) 的 pinned version mapping 执行。C12-F09/F10
+  已为共享 inbound carrier 补齐并保真复制 typed Sockopt/FinalMask/XMUX；C17-F02 `CompileInbounds` 已由 PR
+  #1074 交付 ordered VLESS/Hysteria2 final inbound JSON，组合 C14 transport、C15 security/VLESS encryption
+  与 C16 Sockopt/FinalMask/XMUX renderers，失败返回 nil output 和带 `inbound_id` 的 typed error。C17-F03 尚未
+  启动；C17-F01 仍等待完整 NodeIR 和其他 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
   C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
 - N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。PR #1036 已交付真实 Unix socket
   多连接 `ServeCommands(ctx, listener, registry)` accept→dispatch 循环、取消清理和单连接失败隔离；它与现有
@@ -131,7 +133,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 117/543 Functions、309/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 118/543 Functions、313/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
