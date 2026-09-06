@@ -24,13 +24,16 @@
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
-- 已完成能力：无
-- 阻塞/待协作：C25-F01 不存在用户裁决 blocker；它消费已交付 C05-F04 `Run`，不引入 Snapshot
-  repository 或第二数据源。PM13 可从即时命令冻结最小 `SystemInfo`：`/etc/os-release` 的 ID/VERSION_ID、
-  `uname -r`、`uname -m`、`dpkg-query` 的 package/version 列表，以及 `systemctl list-units --type=service
-  --all` 的 unit/load/active/sub 列表。任一必需采集或解析失败返回零 `SystemInfo` 与保留 phase/cause 的 typed
-  error；不拼装 partial success。字段、数据源和失败语义均为现有产品目标与 direct edge 的技术合同，不是
-  用户业务选择。
-- 下一项：启动前 fresh 核对 active catalog、代码、Issue/PR/branch 和 Zcode ownership，再选择本领域唯一 ready leaf。
+- 状态：C25-F01 已完成
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)
+- 当前任务/Active Worker：无。
+- 已完成能力：C25-F01 `GetSystemInfo(nodeID)`（Issue
+  [#1077](https://github.com/wcyws/xui/issues/1077)，PR
+  [#1078](https://github.com/wcyws/xui/pull/1078)）通过 C05-F04 `Run` 按固定顺序读取并解析 Debian
+  OS ID/version、kernel、architecture、package name/version 与 systemd service unit/load/active/sub；任一
+  必需命令、解析或取消失败返回零 `SystemInfo` 和保留 phase/cause 的 typed error，不使用 partial、retry、
+  fallback、cache 或 Snapshot 第二数据源。
+- 阻塞/待协作：无。直接 consumer 仍是后续 PM13 HTTP/task adapter，最终 PM16 C29-F13；C25-F01 本身不
+  宣称用户可达。
+- 下一项：下一次 PM13 调度 fresh 核对 catalog、代码、Issue/PR/branch、provider/consumer 与 Zcode 后选择
+  唯一 ready leaf。
