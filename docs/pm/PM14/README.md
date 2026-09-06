@@ -23,15 +23,16 @@
 
 ## 当前状态
 
-- 状态：C27-F01 实施中
+- 状态：领域 current，无 Active Worker
 - tracking：[#1081](https://github.com/wcyws/xui/issues/1081)
-- 当前任务：C27-F01 `BackupController()`；Function Issue
-  [#1082](https://github.com/wcyws/xui/issues/1082)，branch
-  `pm14/C27-F01-backup-controller`，task
-  [`workers/C27-F01.md`](workers/C27-F01.md)。
-- Active Worker：待本 task/branch 基线提交后创建并 fresh 核验。
-- 已完成能力：无
+- 当前任务：无
+- Active Worker：无
+- 已完成能力：C27-F01 `BackupController()` 已提供内部 Controller SQLite backup Artifact leaf：为每次调用
+  创建唯一临时输出，恰好调用一次 C01-F03，一致性快照可由后续 consumer 读取；成功 Artifact 保留供调用方
+  消费后清理，失败返回零值、保留 provider cause 并回收临时输出。实现证据见
+  [`workers/C27-F01.md`](workers/C27-F01.md) 与 [PR #1083](https://github.com/wcyws/xui/pull/1083)。
 - 阻塞/待协作：无
-- 下游边界：本轮只生成供后续 backup/import/export HTTP API、task handler 与 UI 下载链消费的内部
-  Controller backup Artifact；不宣称这些 consumer 已接入。
-- 下一项：验收 C27-F01 fixed head，完成普通产品 PR 合并与 lifecycle 收口。
+- 下游边界：backup/import/export HTTP API、task handler、artifact registry 与 UI 下载尚未接入；Restore、DD、
+  配置文件打包和 archive 格式也未包含在 C27-F01。
+- 下一项：下一次恢复时 fresh 核对 catalog、代码、Issue/PR/branch 和 Zcode ownership，再选择本领域唯一
+  ready leaf。
