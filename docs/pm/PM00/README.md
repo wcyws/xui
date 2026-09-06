@@ -24,6 +24,10 @@
 
 ## Current
 
+- C06-F10 `GetTask(ctx, taskID)` 正在唯一 Active Worker 链交付：Issue
+  [#1103](https://github.com/wcyws/xui/issues/1103)，branch `pm00/C06-F10-get-task`，冻结合同见
+  [`workers/C06-F10.md`](workers/C06-F10.md)。本能力只通过窄接口读取 C01-F28 并完整返回持久 Task；不包含
+  HTTP/Web、状态映射、production composition、List/Log/Artifact/Cancel/Retry。
 - C06-F03 `RunTask(ctx, taskID)` 已由 PM 验收，记录在
   [`workers/C06-F03.md`](workers/C06-F03.md)，Issue [#1100](https://github.com/wcyws/xui/issues/1100)，PR
   [#1101](https://github.com/wcyws/xui/pull/1101)，branch `pm00/C06-F03-run-task`。范围仅闭合
