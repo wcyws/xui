@@ -88,6 +88,9 @@ func BuildSocksOutboundIR(outbound ResolvedOutbound) (OutboundIR, error) {
 		Protocol:             outbound.Protocol,
 		SendThrough:          outbound.SendThrough,
 		DependencyOutboundID: outbound.DependencyOutboundID,
+		Sockopt:              cloneOutboundSockopt(outbound.Sockopt),
+		XMUX:                 outbound.XMUX,
+		Mux:                  outbound.Mux,
 		Socks:                &socks,
 	}, nil
 }

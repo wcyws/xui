@@ -92,6 +92,9 @@ func BuildHysteria2OutboundIR(outbound ResolvedOutbound) (OutboundIR, error) {
 		Protocol:             outbound.Protocol,
 		SendThrough:          outbound.SendThrough,
 		DependencyOutboundID: outbound.DependencyOutboundID,
+		Sockopt:              cloneOutboundSockopt(outbound.Sockopt),
+		XMUX:                 outbound.XMUX,
+		Mux:                  outbound.Mux,
 		Hysteria2:            &hysteria2,
 	}, nil
 }

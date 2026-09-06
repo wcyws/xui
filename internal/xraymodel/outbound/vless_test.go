@@ -221,6 +221,7 @@ func newVLESSOutbound() ResolvedOutbound {
 			Address:     "relay.example",
 			Port:        443,
 			ServiceUUID: validVLESSServiceUUID,
+			Encryption:  "none",
 			Transport: transport.Config{
 				Kind: transport.KindRaw,
 				Raw:  &transport.RawSettings{},

@@ -22,6 +22,7 @@ func TestBuildVLESSOutboundIRUsesExportedCallerShape(t *testing.T) {
 			Address:     "relay.example",
 			Port:        443,
 			ServiceUUID: "11111111-1111-4111-8111-111111111111",
+			Encryption:  "none",
 			Transport: transport.Config{
 				Kind: transport.KindRaw,
 			},

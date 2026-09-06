@@ -97,15 +97,19 @@ func TestBuildFreedomOutboundIRMapsFullFreedomSurfaceAndUsesNeutralJSONNames(t *
 	if !reflect.DeepEqual(first, second) {
 		t.Fatalf("JSON is not deterministic: first=%s second=%s", first, second)
 	}
-	jsonText := string(first)
+	var document map[string]json.RawMessage
+	if err := json.Unmarshal(first, &document); err != nil {
+		t.Fatalf("json.Unmarshal() error = %v", err)
+	}
+	freedomJSON := string(document["freedom"])
 	for _, field := range []string{"domain_strategy", "proxy_protocol", "apply_to", "max_split", "block_delay", "final_rules"} {
-		if !strings.Contains(jsonText, `"`+field+`"`) {
-			t.Fatalf("JSON = %s, missing neutral field %q", jsonText, field)
+		if !strings.Contains(freedomJSON, `"`+field+`"`) {
+			t.Fatalf("freedom JSON = %s, missing neutral field %q", freedomJSON, field)
 		}
 	}
 	for _, alias := range []string{"domainStrategy", "proxyProtocol", "maxSplit", "blockDelay", "targetStrategy", "ipsBlocked"} {
-		if strings.Contains(jsonText, `"`+alias+`"`) {
-			t.Fatalf("JSON = %s, contains forbidden Xray alias %q", jsonText, alias)
+		if strings.Contains(freedomJSON, `"`+alias+`"`) {
+			t.Fatalf("freedom JSON = %s, contains forbidden Xray alias %q", freedomJSON, alias)
 		}
 	}
 }
