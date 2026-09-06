@@ -24,8 +24,11 @@
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
+- 状态：C25-F01 实现中
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)
+- 当前任务：C25-F01 `GetSystemInfo(nodeID)`；Function Issue
+  [#1077](https://github.com/wcyws/xui/issues/1077)；分支 `pm13/c25-f01-get-system-info`；唯一 Active Worker
+  待正式创建并回链。
 - 已完成能力：无
 - 阻塞/待协作：C25-F01 不存在用户裁决 blocker；它消费已交付 C05-F04 `Run`，不引入 Snapshot
   repository 或第二数据源。PM13 可从即时命令冻结最小 `SystemInfo`：`/etc/os-release` 的 ID/VERSION_ID、
@@ -33,4 +36,5 @@
   --all` 的 unit/load/active/sub 列表。任一必需采集或解析失败返回零 `SystemInfo` 与保留 phase/cause 的 typed
   error；不拼装 partial success。字段、数据源和失败语义均为现有产品目标与 direct edge 的技术合同，不是
   用户业务选择。
-- 下一项：启动前 fresh 核对 active catalog、代码、Issue/PR/branch 和 Zcode ownership，再选择本领域唯一 ready leaf。
+- 下一项：由唯一正式 Worker 在 `internal/controller/systemops/**` 实现并验证 C25-F01，PM13 负责验收、
+  返修、PR 合并与完整收口。
