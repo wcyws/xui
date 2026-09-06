@@ -8,9 +8,9 @@
 
 ## 当前工作锁
 
-- 用户于 2026-09-06 对阶段汇报停点的纠正已由正式 Supervisor 换届落实。PM14 C27-F01
-  `BackupController()` 已由 PR #1083 合入，Function Issue #1082 已关闭；下一轮仍须 fresh 核验
-  Role/GitHub/code/catalog/Zcode 后全局排重，不从本段直接派发。PM13 tracking #1075/#1076 重复，README 认
+- 用户于 2026-09-06 再次指出阶段汇报被错误当作停点，当前已冻结新增调度并进入正式换届。PM14 C27-F01
+  与 PM06 C17-F03 均已收口；继任 Supervisor 接管后须 fresh 核验 Role/GitHub/code/catalog/Zcode，再恢复
+  全局排重和连续主链，不从本段直接派发。PM13 tracking #1075/#1076 重复，README 认
   #1076；#1075 由下一次 owning PM13 lifecycle 关闭，不阻塞主线。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
@@ -107,8 +107,9 @@
   [`PRODUCT.md`](PRODUCT.md#tls-allowinsecure-与-pinned-xray-映射) 的 pinned version mapping 执行。C12-F09/F10
   已为共享 inbound carrier 补齐并保真复制 typed Sockopt/FinalMask/XMUX；C17-F02 `CompileInbounds` 已由 PR
   #1074 交付 ordered VLESS/Hysteria2 final inbound JSON，组合 C14 transport、C15 security/VLESS encryption
-  与 C16 Sockopt/FinalMask/XMUX renderers，失败返回 nil output 和带 `inbound_id` 的 typed error。C17-F03 尚未
-  启动；C17-F01 仍等待完整 NodeIR 和其他 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
+  与 C16 Sockopt/FinalMask/XMUX renderers，失败返回 nil output 和带 `inbound_id` 的 typed error。C17-F03 已
+  交付七类 P0 outbound final JSON，保留顺序与真实 Encryption/Flow、Sockopt/XMUX/Mux carriers，并通过 pinned
+  Xray config-test；C17-F01 仍等待完整 NodeIR 和其他 compiler callees。C23-F09 等待 C17-F01，N05-F01 再等待
   C23-F09 → N08-F04 → N03-F23/N03-F24 的真实链路。
 - N01-F01 仍受 N01-F03 及 N05-F01/N06-F01/N09-F04/N12-F06 阻塞。PR #1036 已交付真实 Unix socket
   多连接 `ServeCommands(ctx, listener, registry)` accept→dispatch 循环、取消清理和单连接失败隔离；它与现有
@@ -143,7 +144,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 120/543 Functions、319/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 121/543 Functions、323/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
