@@ -24,8 +24,10 @@
 
 ## Current
 
-- 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
-  [#17](https://github.com/wcyws/xui/issues/17) 为准。
+- Active：C01-F28 `TaskRepo.Get(ctx, taskID)`，Worker Issue
+  [#1064](https://github.com/wcyws/xui/issues/1064)，branch `pm00/C01-F28-task-repo-get`；冻结合同与
+  Worker 证据见 [`workers/C01-F28.md`](workers/C01-F28.md)。Role 活动状态以 fresh Session 与 GitHub
+  tracking [#17](https://github.com/wcyws/xui/issues/17) 为准。
 - C06-F01 `CreateTask(kind, nodeID, payload)` 已提供最小 task creation service：校验 caller 输入，生成
   一次 opaque ID，构造 queued 初态并恰好调用一次 C01-F27，完整返回持久化 Task；不包含 consumer、
   runner、registry、HTTP 或 production composition。实现证据见
