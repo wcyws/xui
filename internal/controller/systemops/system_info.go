@@ -261,6 +261,12 @@ func parseServices(output []byte) ([]ServiceInfo, error) {
 		if len(fields) == 0 {
 			continue
 		}
+		if fields[0] == "●" {
+			fields = fields[1:]
+			if len(fields) == 0 {
+				return nil, errors.New("service output is malformed")
+			}
+		}
 		if isServiceHeaderOrLegend(fields) || isServiceSummary(fields) {
 			continue
 		}

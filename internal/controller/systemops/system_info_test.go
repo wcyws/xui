@@ -31,6 +31,7 @@ func TestSystemInfoReaderGetSystemInfoUsesFixedRunOrderAndParsesResults(t *testi
 		Services: []ServiceInfo{
 			{Unit: "ssh.service", Load: "loaded", Active: "active", Sub: "running"},
 			{Unit: "xray.service", Load: "loaded", Active: "inactive", Sub: "dead"},
+			{Unit: "failed.service", Load: "loaded", Active: "failed", Sub: "failed"},
 		},
 	}
 	if !reflect.DeepEqual(got, want) {
@@ -257,6 +258,6 @@ func successfulResponses() []runResponse {
 		{stdout: "6.1.0-xui\n"},
 		{stdout: "x86_64\n"},
 		{stdout: "curl\t7.88.1-10+deb12u8\nopenssh-server\t1:9.2p1-2+deb12u3\n"},
-		{stdout: " UNIT LOAD ACTIVE SUB DESCRIPTION\n ssh.service loaded active running OpenSSH server\n xray.service loaded inactive dead Xray\n Legend:\n LOAD → Reflects whether the unit definition was properly loaded.\n ACTIVE → The high-level unit activation state.\n SUB → The low-level unit activation state.\n 2 loaded units listed.\n"},
+		{stdout: " UNIT LOAD ACTIVE SUB DESCRIPTION\n ssh.service loaded active running OpenSSH server\n xray.service loaded inactive dead Xray\n ● failed.service loaded failed failed Failed service\n Legend:\n LOAD → Reflects whether the unit definition was properly loaded.\n ACTIVE → The high-level unit activation state.\n SUB → The low-level unit activation state.\n 3 loaded units listed.\n"},
 	}
 }
