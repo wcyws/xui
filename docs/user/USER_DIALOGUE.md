@@ -21,7 +21,9 @@
   [`2026-08-31_USER_NODE_SELF_DOWNLOAD.md`](../archive/2026-08-31_USER_NODE_SELF_DOWNLOAD.md)。
 - SSH 自动化：host key 首次自动保存、变化时自动替换、由 Controller 持久数据库保存且不打扰用户；原始
   选择见 archive 的 `USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY`。
-- Zcode：已启用、异步投递和回收、Codex 主线不等待。
+- Zcode：已启用、异步投递和回收、Codex 主线不等待；Supervisor 主动核对并汇报 live 队列与 Reserve
+  解锁情况的最新原话见
+  [`2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md`](../archive/2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md)。
 
 查询时使用专题、日期、Function ID、Issue/PR 或关键词定位；读取后仍以 current canonical 和 fresh 事实
 为准。新增用户原始表达时，只登记一份原始记录并更新相关专题；仍有效含义压缩进 owning canonical，禁止

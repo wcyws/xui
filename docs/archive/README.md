@@ -26,6 +26,8 @@ canonical 和 fresh 事实。
   - 最新原话：[`2026-08-31_USER_NODE_SELF_DOWNLOAD.md`](2026-08-31_USER_NODE_SELF_DOWNLOAD.md)。
 - 2026-09-01：解除换届暂停，并授权当前及后续继任 Supervisor 在既有明确裁决点外自动连续推进。
   - 最新原话：[`2026-09-01_USER_AUTONOMOUS_CONTINUATION.md`](2026-09-01_USER_AUTONOMOUS_CONTINUATION.md)。
+- 2026-09-06：Supervisor 应主动核对并汇报 Zcode live 队列与 Reserve 解锁情况，不等待用户重复提醒。
+  - 最新原话：[`2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md`](2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md)。
 
 ## 已落实合同的历史证据
 

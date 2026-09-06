@@ -65,6 +65,7 @@
 
 - Codex 产品主线优先。
 - Zcode 已启用并异步运行：PM 只投递已冻结、非主线下一步依赖、路径隔离且有净收益的任务；发布后继续
-  Codex 主线。Supervisor 不为 Zcode 找活或等待，只在自然调度点检查返回；结果由对应 PM 异步验收。
+  Codex 主线。Supervisor 不为 Zcode 找活或等待，在 Reviewer 选题、PM 收口等自然调度点主动 fresh 核对并
+  汇报 live 队列与 Reserve 解锁情况，不等待用户提醒；结果由对应 PM 异步验收。
   具体公共接口只认 [`../core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)。
 - 产品合同和未决产品事项只认 [`../core/PRODUCT.md`](../core/PRODUCT.md)，本文件不复制产品字段和实现状态。
