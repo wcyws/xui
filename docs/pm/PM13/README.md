@@ -24,16 +24,19 @@
 
 ## 当前状态
 
-- 状态：C25-F01 已完成
+- 状态：C25-F04 已完成
 - PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)
-- 当前任务/Active Worker：无。
 - 已完成能力：C25-F01 `GetSystemInfo(nodeID)`（Issue
   [#1077](https://github.com/wcyws/xui/issues/1077)，PR
   [#1078](https://github.com/wcyws/xui/pull/1078)）通过 C05-F04 `Run` 按固定顺序读取并解析 Debian
   OS ID/version、kernel、architecture、package name/version 与 systemd service unit/load/active/sub；任一
   必需命令、解析或取消失败返回零 `SystemInfo` 和保留 phase/cause 的 typed error，不使用 partial、retry、
   fallback、cache 或 Snapshot 第二数据源。
-- 阻塞/待协作：无。直接 consumer 仍是后续 PM13 HTTP/task adapter，最终 PM16 C29-F13；C25-F01 本身不
-  宣称用户可达。
-- 下一项：下一次 PM13 调度 fresh 核对 catalog、代码、Issue/PR/branch、provider/consumer 与 Zcode 后选择
-  唯一 ready leaf。
+- 已完成能力：C25-F04 `ListAvailableKernels(nodeID)`（Issue
+  [#1090](https://github.com/wcyws/xui/issues/1090)，PR
+  [#1091](https://github.com/wcyws/xui/pull/1091)）通过 C05-F04 `Run` 按固定顺序读取 Debian 12/13 的
+  可用内核包，返回排序去重的 typed non-nil 结果；无效输入、OS/provider/non-zero/cancel/parse 失败返回
+  零结果并保留 typed phase/cause，操作保持只读。
+- 阻塞/待协作：无。直接 consumer C02-F50 与最终 PM16 C29-F13
+  尚未实现，本 Function 不宣称用户可达。
+- 下一项：fresh 核对当前 catalog、代码与 GitHub 状态后，选择唯一 ready leaf。
