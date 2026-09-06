@@ -26,6 +26,10 @@
 
 - 当前无 Active PM00 Worker；Role 活动状态以 fresh Session 与 GitHub tracking
   [#17](https://github.com/wcyws/xui/issues/17) 为准。
+- C01-F28 `TaskRepo.Get(ctx, taskID)` 已提供 caller-owned DB 上的单条只读 Task 查询：按 exact non-empty
+  ID 保真返回九个持久字段、nullable NodeID、opaque payload 与 RFC3339Nano 时间，missing 返回 typed
+  not-found 并保留 cause；不使用 transaction，不泄露 payload。实现证据见
+  [`workers/C01-F28.md`](workers/C01-F28.md) 与 [#1065](https://github.com/wcyws/xui/pull/1065)。
 - C06-F01 `CreateTask(kind, nodeID, payload)` 已提供最小 task creation service：校验 caller 输入，生成
   一次 opaque ID，构造 queued 初态并恰好调用一次 C01-F27，完整返回持久化 Task；不包含 consumer、
   runner、registry、HTTP 或 production composition。实现证据见
