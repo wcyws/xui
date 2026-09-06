@@ -78,13 +78,27 @@
 
 ## 文档责任
 
-- 同一事实只在 owning canonical 展开，其他位置用短摘要和链接。current 只保留职责、当前能力、Active task/Worker、真实依赖/blocker 和 fresh 下一步。
-- 已落实且仍需追溯当时裁决或证据的内容才进入 archive。完全作废、错误、无用的文档直接删除；Git/Issue/PR 足以恢复的普通生命周期不另存 archive。
-- 原始用户表达是独立证据类别：按 [`USER_DIALOGUE.md`](../user/USER_DIALOGUE.md) 的索引精确路由保存，但不自动成为 current；现行规则只认 `USER_REQUIREMENTS.md`、`PRODUCT.md` 和相应 owning current。
-- Supervisor 维护用户裁决、高层 current 与全局入口；Reviewer 整理本次输出；PM 维护自己的 README、tracking 和领域文档；Worker 维护 task 文件和允许路径内证据。
-- PM README 是领域唯一 current，不创建 `PLAN.md`。已关闭 Worker 文件仅作实现证据，其中旧启动、Role、Session、Zcode 或 lifecycle 指令全部失效。
-- 各 Role 在启动、关键节点和收口时随手修正漂移、删除无效内容，不等待大扫除。跨 ownership 问题给 owning Role 精确交接。
-- 整理必须同步入口、路由和索引；只追加“待整理”、只改日期或把旧段落移到文件顶部不算完成。文档责任不扩大路径权限。
-- 最低检查点：Supervisor 换届前；Reviewer 最终返回或文档 PR 前；PM 启动/验收每个 Worker、Function 收口和自身交接前；Worker Ready handoff 前。创建者或上级 Role 在 lifecycle 收口时核验实际结果，不能以提示词中写过责任代替。
+共同流程只在本节定义，Role route 只补充本 Role 特有动作：
+
+1. **定位**：先确认本 Role 的 owning canonical、允许路径和当前检查点，用 fresh 代码、Git/GitHub 与 Role
+   事实核对内容；同一事实只选一个 canonical 展开，其他位置只留短摘要和链接。
+2. **整理**：current 只保留仍会消费的职责、能力、Active task/Worker、真实依赖/blocker 和下一步；合并
+   重复表达，直接删除完全作废、错误或无用内容，不把旧段落移到顶部继续累积。
+3. **收口**：同步本 Role 权属的 current 与本任务证据；只有导航关系实际变化才改 route/index。已落实且
+   仍需追溯当时裁决或证据的内容才进 archive，Git/Issue/PR 足以恢复的普通 lifecycle 不另存历史。
+4. **交接**：跨 ownership 问题只提交精确路径、冲突事实、影响和 owning Role；文档责任不扩大修改权限。
+5. **核验**：创建者或上级 Role 在 lifecycle 收口时检查实际文件和链接，不能以启动提示写过责任或下级
+   口头声称完成代替。
+
+| Role | 权属输出 | 最低检查点 |
+|---|---|---|
+| Supervisor | 用户裁决、高层 current、全局入口和路由 | 换届前；Reviewer/PM 收口时核验下级实际结果 |
+| Reviewer | 本次结论、漂移清单及 owning Role；获授权时才集成允许路径 | 最终返回或文档 PR 前 |
+| PM | 自己的 README、tracking 和领域文档；README 是领域唯一 current，不创建 `PLAN.md` | Worker 启动/验收、Function 收口和 PM 交接前 |
+| Worker | 自己的 task 文件及允许路径内实现/验证证据 | Ready handoff 前 |
+
+已关闭 Worker 文件仅作实现证据，其中旧启动、Role、Session、Zcode 或 lifecycle 指令全部失效。原始用户
+表达按 [`USER_DIALOGUE.md`](../user/USER_DIALOGUE.md) 的索引精确路由保存，但不自动成为 current；现行
+规则只认 `USER_REQUIREMENTS.md`、`PRODUCT.md` 和相应 owning current。
 
 普通产品 PR 由 integrating PM 合并并同步关闭 Issue、回收 Worker/branch/worktree。Supervisor 只核对高层闭环。

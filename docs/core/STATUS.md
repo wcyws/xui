@@ -11,11 +11,12 @@
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
-- PM00 C01-F27 `TaskRepo.Create(ctx, task)` 与 C06-F01 `CreateTask(kind,nodeID,payload)` 已分别由
-  PR #1061、#1063 合入：Controller 现具备真实持久化 queued Task 的最小创建链，C06-F01 的五个 direct
-  consumers 仍未实现。对应 Issue #1060、#1062 已关闭，分支与 Role lifecycle 已收口且无遗留债务。
-  下一次产品调度必须重新创建 fresh 全局 Reviewer，对 Role/GitHub/Zcode、catalog、依赖与代码调用边全局排重，
-  不得从本页预选任一 consumer。
+- PM00 C01-F27 `TaskRepo.Create(ctx, task)`、C01-F28 `TaskRepo.Get(ctx, taskID)` 与 C06-F01
+  `CreateTask(kind,nodeID,payload)` 已分别由 PR #1061、#1065、#1063 合入：Controller 现具备真实持久化
+  queued Task 的最小创建/读取链。对应 Issue #1060、#1064、#1062 已关闭，分支与 Role lifecycle 已收口。
+  fresh Reviewer 已建议下一候选 C01-F29 `TaskRepo.UpdateStatus`，但用户指出 Role 文档整理与 Zcode 核验执行漂移后，
+  新产品调度已冻结；完成文档收口与正式 Supervisor 交接前不得据此创建 PM/Worker，继任 Supervisor 仍须 fresh
+  核验 Role/GitHub/Zcode、catalog、依赖与代码调用边。
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流

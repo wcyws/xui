@@ -64,8 +64,7 @@
 ## 当前协作状态
 
 - Codex 产品主线优先。
-- Zcode 已启用并异步运行：PM 只投递已冻结、非主线下一步依赖、路径隔离且有净收益的任务；发布后继续
-  Codex 主线。Supervisor 不为 Zcode 找活或等待，在 Reviewer 选题、PM 收口等自然调度点主动 fresh 核对并
-  汇报 live 队列与 Reserve 解锁情况，不等待用户提醒；结果由对应 PM 异步验收。
-  具体公共接口只认 [`../core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)。
+- Zcode 已启用并异步运行，Codex 主线不等待。PM 在每次自然调度和 Function 收口时判断相关 Reserve 是否
+  因当前事实解锁，无论发布与否都返回短原因；Supervisor 当轮实际核对并向用户汇报，不等待提醒。准入、
+  回执和验收只认 [`../core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)。
 - 产品合同和未决产品事项只认 [`../core/PRODUCT.md`](../core/PRODUCT.md)，本文件不复制产品字段和实现状态。

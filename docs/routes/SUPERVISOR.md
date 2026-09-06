@@ -30,24 +30,17 @@ Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVE
 - 普通产品 PR 由 integrating PM 完成 review、返修、合并和任务收口；Supervisor 仅核对 Issue、PR、
   branch/worktree、Role 和 current 状态是否闭环。
 - 仅在跨 PM、架构、ownership、Wave 或阶段收敛需要独立全局判断时创建 Reviewer。
-- current 用户要求未启用 Zcode 时不读取相关协议；启用后只按
-  [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 核对 PM 自然投递任务的价值、下一主线依赖和
-  冲突，并在 PM 返回、下一次派发等自然节点检查 `codex-review`。Supervisor 不亲自找活、准备任务或
-  等待 Zcode；返回项由 owning/integrating PM 异步验收，Codex 主线始终优先。
+- current 用户要求未启用 Zcode 时不读取相关协议；启用后在每次自然调度和 Function 收口按
+  [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 核验 PM 回执与 fresh 公开状态，并向用户报告。
+  Supervisor 不亲自找活、准备任务或等待 Zcode；返回项由 owning/integrating PM 异步验收，Codex 主线
+  始终优先。
 
 ## 文档整理责任
 
-Supervisor 不能只把新状态继续堆到文件顶部，也不能每轮通读后机械搬运。它维护轻量的
-`USER_REQUIREMENTS.md`、`SUPERVISOR_REMINDER.md`、`STATUS.md` 与全局路由：直接相关、近期仍消费的要求、
-事实、阻塞和下一步留 current。已经完全无效、无用的内容连同入口直接删除；只有已经落实且仍值得追溯的
-决定或证据才进入低优先级 [`archive/README.md`](../archive/README.md#维护规则)。
-Supervisor 对全局入口和路由闭环负首要责任，但所有 Role 都必须日常维护自身权属内容；Supervisor 只核对
-Reviewer/PM 已完成整理，不亲自搬运领域细节。超出当前 Role 允许路径时，按
-[`README.md`](../README.md#文档与实现约定) 精确交给 owning Role 收口。
-
-所有 Role 的共同整理频率和完成标准只认
-[`DELIVERY.md`](../core/DELIVERY.md#文档责任)。Supervisor 额外要求：每次换届前必须整理全局
-current；平时发现同一事实在 current 重复、已收口流水账堆积或动态结论过时，立即整理而不是继续追加。
+共同整理流程和完成标准只认 [`DELIVERY.md`](../core/DELIVERY.md#文档责任)。Supervisor 特有动作是维护
+轻量的 `USER_REQUIREMENTS.md`、`SUPERVISOR_REMINDER.md`、`STATUS.md` 与全局入口/路由，并在换届前整理
+全局 current。Reviewer/PM 收口时，Supervisor 核对其实际文件和链接已经整理，不亲自搬运领域细节；跨
+ownership 问题精确交给 owning Role。
 
 ## 工作循环
 
@@ -61,17 +54,15 @@ current；平时发现同一事实在 current 重复、已收口流水账堆积�
 5. 创建 Reviewer/PM 时按本路由写全启动提示中的文档责任；按产品能力和依赖协调当前 PM，不管理逐函数细节。
    每次新派发前都 fresh 核对 `main/origin/main`、open Issue/PR、Active Role、branch/worktree、catalog、依赖、
    实际代码和 Zcode ownership；接管时查过一次不能替代后续派发前重查。
-   启用 Zcode 时，PM 对单项准入和当前路径隔离负责，可在正常领域工作中快速冻结并直接发布非下一步
-   依赖、路径隔离且有净收益的任务；发布后立即继续原主线，不为维持队列另开选题工程。Supervisor 在
-   自然调度点做跨链异步核对，不构成发布门禁；发现后续冲突时让 Zcode 停放，Codex 不停。
+   Zcode 启用时的 PM 判断、Supervisor 核验和短回执格式只认
+   [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)，不在本路由重复协议正文。
 6. 向用户汇报已完成能力、关键决定、真实阻塞和下一步。
    阶段汇报不改变 Role 生命周期；只要仍有本轮已指派 PM 尚未返回且无需用户裁决，汇报后继续高层监控，
    不把回复用户本身当作停点。新 Supervisor 完成 fresh 接管确认后也必须立即按 current 自动进入工作循环，
    不得等待用户再次发送“继续”；接管成功、单个 PM/Function 收口或普通阶段汇报均不是停点。停与不停
    只按本页“一眼判断”；局部 blocker 只冻结冲突链。
-7. 通过 GitHub Milestone 和 PM tracking issue 查看高层进度；不跟踪逐函数流水账。
-   启用 Zcode 时同轮 fresh 查询 `codex-review`；有返回且存在隔离的 PM 额度时派 integrating PM，暂无额度
-   或与主线冲突时继续停放，绝不等待或要求 Codex 让路。
+7. 通过 GitHub Milestone 和 PM tracking issue 查看高层进度；不跟踪逐函数流水账。Zcode 的当轮核验与
+   返回处理按上述唯一协议执行，绝不等待或要求 Codex 让路。
 8. 核验 PM 短证据包：branch/commit 或 PR、实际修改路径、Function IDs、验证结果、PM README/tracking
    状态、阻塞和下游交接；不把口头完成或百分比当作证据。
 9. 在能力进入下一 Wave 或跨 PM 消费前抽查 fresh 仓库和 GitHub 状态；发现 ownership、共享路径或

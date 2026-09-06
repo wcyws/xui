@@ -94,11 +94,8 @@ Reviewer 沙盘、Repository Intake、旧队列和扩容方案均为按需证据
 1. 用户重要要求在同一轮增量合并到 `user/USER_REQUIREMENTS.md`；产品行为和动态状态分别只更新其 owning
    canonical，不在多个 current 文件大段复制。原始表达由 `USER_DIALOGUE.md` 路由到历史数据，任何 Role
    不默认通读原始对话。
-2. 所有 Role 都对文档整理负责：在自己的 ownership 和允许路径内维护 current、route/index、历史迁移与
-   交接；发现跨 ownership 问题时提交精确位置和所需修改给 owning Role，不得静默忽略，也不得借文档
-   责任扩大修改权限。日常发现重复、错误、已失效或完全无用内容时立即整理：仍需追溯且已落实的证据才
-   进入 archive，完全作废且无追溯价值的内容直接删除。具体分工见
-   [`core/DELIVERY.md`](core/DELIVERY.md#文档责任)。
+2. 所有 Role 都按 [`core/DELIVERY.md`](core/DELIVERY.md#文档责任) 的唯一共同流程整理自己 ownership 和
+   允许路径内的文档；本入口不复制步骤或各 Role 的收口标准。
 3. Supervisor 创建 Reviewer/PM、PM 创建 Worker 时，必须显式提醒下级承担文档整理责任和上述正式 Role
    多用户环境要求；启动提示清单
    统一按 [`core/DELIVERY.md`](core/DELIVERY.md#模型session-与工作区) 执行，不在各入口重复定义。

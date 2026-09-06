@@ -64,8 +64,8 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
     纠正、返修、停止或替换，并向 Supervisor 只返回短证据和真实 blocker。
 12. PM 创建 Worker 时，必须显式提醒其文档责任，并完整采用
     [`docs/core/DELIVERY.md`](../core/DELIVERY.md#模型session-与工作区) 的启动提示清单；不得只给实现目标。
-13. PM 按 [`docs/core/DELIVERY.md`](../core/DELIVERY.md#文档责任) 日常维护领域文档；禁止只追加不
-    优化。已落实且仍需追溯的证据才进 archive，完全作废且无追溯价值的文档直接删除。
+13. PM 按 [`docs/core/DELIVERY.md`](../core/DELIVERY.md#文档责任) 的共同流程，在 Worker 启动/验收和
+    Function 收口时实际核对 README、tracking、task 证据与链接；本路由不重复通用整理步骤。
 14. current 要求启用 Zcode 时，PM 必须完整读取并执行
     [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)：在正常领域工作中自然发现并直接
     发布合格任务，返回最短标记后继续主线；被派回收时在自然边界做最小验收，不向运行中的 PM/Worker

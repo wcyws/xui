@@ -27,7 +27,11 @@ Codex 与 Zcode 看不到对方的对话、记忆、子 agent 或运行状态，
 ### Supervisor
 
 - 持续推进 Codex 主线，不为 Zcode 专门找活、写任务或等待结果。
-- 在 PM 返回、下一次派发等自然调度点 fresh 查询 `codex-review`，核对价值、主线依赖和路径冲突。
+- 在每次自然调度和每个 Function 收口时，fresh 查询公开 label/status，并核验 PM 的 Zcode 回执是否与本轮
+  Function、相关 Reserve 触发条件、主线依赖和路径冲突一致；不能只转述 PM 结论。
+- 同轮向用户报告核验后的 `published #<issue>` 或 `none(<short reason>)`。缺少短原因、只写笼统
+  `Zcode none` 或没有覆盖相关 Reserve 的回执不算完成核验；PM 仍 Active 时补齐，已收口时 Supervisor
+  只报告 fresh 可证事实和缺口，不猜测理由，也不因此阻塞 Codex 主线。
 - 返回项只交给 owning/integrating PM 验收；Supervisor 不做 fixed-head 终验、技术返修、实现或合并。
 - 队列为空就接受为空，不制造任务；与 Codex 主线冲突时让 Zcode 停放或终止。
 
@@ -38,9 +42,10 @@ Codex 与 Zcode 看不到对方的对话、记忆、子 agent 或运行状态，
 - 已有 Reserve 不是待 Supervisor 解锁的队列。触发条件在正常领域工作中自然出现时，owning/integrating
   PM 才 fresh 复核价值、主线依赖、路径和合同：合格就补成完整 frozen Issue 并发布，不合格则继续保留，
   已无价值则关闭。Zcode 不得直接领取 Reserve。
-- 在自然调度或 Function 收口点，PM 只向 Supervisor 留一行 `Zcode: published #<issue>` 或
-  `Zcode: none(<short reason>)`；这是结果回执，不是选题清单、形式 gate 或单独工作。发布后立即继续原
-  主线，同一任务不再创建 Codex Worker。
+- 在每次自然调度和每个 Function 收口点，PM 都 fresh 判断相关 Reserve 的既有触发条件是否因当前事实
+  满足，并只向 Supervisor 留一行 `Zcode: published #<issue>` 或 `Zcode: none(<short reason>)`。短原因应
+  说明未触发、不可投递、冲突或没有相关 Reserve，不能只写 `none`；这是结果回执，不是选题清单、形式
+  gate 或单独工作。发布后立即继续原主线，同一任务不再创建 Codex Worker。
 - Zcode 返回不要求原 PM 常驻。只有 PM 槽位可用且不打断主线时，Supervisor 才恢复或创建同领域 PM 验收。
 - 验收通过不创建 Worker；确需 Codex 技术返修时才按普通规则创建 Worker。
 

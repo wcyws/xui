@@ -2,5 +2,11 @@
 
 > 额外问下zcode解锁情况, 不要让我每次提醒
 
-当前有效含义：Supervisor 在 Reviewer 选题、PM 收口等自然调度点主动 fresh 核对并汇报 Zcode live 队列与
-Reserve 解锁情况，不等待用户重复提醒；仍遵守 Zcode 不阻塞 Codex、不为维持队列专门找活的边界。
+> 之前的文档应该打了补丁,  我不太确定是哪个role, 每次都会顺手解锁Zcode任务, 无论解锁与否, 都会给原因返回? role遵守了吗
+
+> 请不要复杂化文档, 而且不要只打补丁, 从全局入手修改, 只打补丁会让文档变得臃肿难读, 派subagent处理吧, 另外你没有每轮都和对吧? 返回了你也没核对?
+
+> 如果没做到, 那就考虑下文档是不是哪里没写对, 或者role职责没写清楚? AI偷懒未读还是具体什么情况, subagent去处理好, 如果确实有问题, 你来最小化处理文档保证守规矩
+
+当前有效含义只在 `docs/user/USER_REQUIREMENTS.md` 与 `docs/core/ZCODE_COLLABORATION.md` 维护；本文件仅保留
+原始表达。

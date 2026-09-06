@@ -16,8 +16,9 @@
 
 - 任何接管或恢复都必须 fresh 查询 Session、`main/origin/main`、GitHub、catalog、实际代码和 Zcode 公共接口，不能从
   本页直接派发旧建议。
-- Zcode 已启用但不阻塞 Codex：在 Reviewer 选题、PM 收口等自然调度点主动 fresh 核对并汇报 live 队列与
-  Reserve 解锁情况，不等待用户提醒；返回项由对应 PM 异步验收。
+- Zcode 已启用但不阻塞 Codex：每次自然调度和 Function 收口都按
+  [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 核验 PM 回执与 fresh 公开状态，并向用户报告
+  发布结果或未发布短原因，不能只转述结论。
 - 交接时先整理 current/fresh 事实并创建继任者；创建成功后前任立即停止新增调度和继续执行、保持可见；
   继任者 fresh 接管后直接归档前任。
 - 接管、阶段汇报和单项收口都不是停点。只有必须由用户裁决、阻断全部安全推进且 Role 无法恢复的故障、同用户 token 等待、用户明确暂停或正式换届冻结才允许全局暂停；局部 blocker 只冻结冲突链。完整判断见 [`routes/SUPERVISOR.md`](../routes/SUPERVISOR.md#一眼判断)。
