@@ -8,10 +8,9 @@
 
 ## 当前工作锁
 
-- 用户于 2026-09-06 再次指出阶段汇报被错误当作停点，当前已冻结新增调度并进入正式换届。PM14 C27-F01
-  与 PM06 C17-F03 均已收口；继任 Supervisor 接管后须 fresh 核验 Role/GitHub/code/catalog/Zcode，再恢复
-  全局排重和连续主链，不从本段直接派发。PM13 tracking #1075/#1076 重复，README 认
-  #1076；#1075 由下一次 owning PM13 lifecycle 关闭，不阻塞主线。
+- 2026-09-06 Supervisor 换届已完成，连续主线调度已恢复。C27-F01、C17-F03、C25-F04、C02-F50 与
+  C29-F13 均已收口；PM13 重复 tracking #1075 已关闭，README 与 live tracking 统一使用 #1076。下一项仍须
+  每轮 fresh 核验 Role/GitHub/code/catalog/Zcode 并全局排重，不从本段直接派发。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
@@ -27,7 +26,9 @@
 - C25-F01 `GetSystemInfo(nodeID)` 已交付真实 Debian 节点系统信息读侧：通过 C05-F04 `Run` 按固定顺序读取
   OS ID/version、kernel、architecture、package name/version 与 systemd service unit/load/active/sub；任一
   必需命令、解析或取消失败返回零结果和保留 phase/cause 的 typed error，不使用 partial、retry、fallback、
-  cache 或 Snapshot 第二数据源。后续 PM13 HTTP/task adapter 与最终 PM16 C29-F13 尚未实现。
+  cache 或 Snapshot 第二数据源。C25-F04 已通过同一 Run provider 交付 Debian 12/13 可用内核读侧，C02-F50
+  已将其接入 production `GET /api/v1/nodes/{id}/system/kernels`，C29-F13 已在 production `/system` 提供
+  persisted Node 选择、只读刷新与内核列表展示；安装、升级、重启和其他 system operations 仍未实现。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
   输出，C03-F06 已通过 Run 接通 persisted Node/Credential/host-key 的真实 SSH 测试链，C07-F02 已成为 Run
@@ -144,7 +145,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 121/543 Functions、323/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 124/543 Functions、331/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
