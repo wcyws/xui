@@ -54,7 +54,10 @@ func cloneInboundRawMessage(value *json.RawMessage) *json.RawMessage {
 	if value == nil {
 		return nil
 	}
-	clone := make(json.RawMessage, len(*value))
-	copy(clone, *value)
+	clone := json.RawMessage(nil)
+	if *value != nil {
+		clone = make(json.RawMessage, len(*value))
+		copy(clone, *value)
+	}
 	return &clone
 }

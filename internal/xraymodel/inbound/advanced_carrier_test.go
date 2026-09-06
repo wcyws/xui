@@ -55,6 +55,49 @@ func TestBuildInboundIRKeepsZeroAdvancedStreamConfigZero(t *testing.T) {
 	}
 }
 
+func TestBuildInboundIRPreservesRawMessageNilVsEmpty(t *testing.T) {
+	tests := []struct {
+		name    string
+		inbound func() ResolvedInbound
+		build   func(ResolvedInbound, []ir.GlobalClient) (InboundIR, error)
+	}{
+		{name: "vless", inbound: newVLESSInboundForAdvancedCarrier, build: BuildVLESSInboundIR},
+		{name: "hysteria2", inbound: newHysteria2InboundForAdvancedCarrier, build: BuildHysteria2InboundIR},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			nilRaw := json.RawMessage(nil)
+			emptyRaw := json.RawMessage{}
+			if emptyRaw == nil {
+				t.Fatal("test fixture must distinguish empty from nil raw message")
+			}
+
+			inbound := tc.inbound()
+			inbound.FinalMask = advanced.FinalMaskConfig{
+				TCP: []advanced.TCPMask{
+					{Settings: &nilRaw},
+					{Settings: &emptyRaw},
+				},
+			}
+
+			got, err := tc.build(inbound, nil)
+			if err != nil {
+				t.Fatalf("build() error = %v", err)
+			}
+			for i, want := range []*json.RawMessage{&nilRaw, &emptyRaw} {
+				settings := got.FinalMask.TCP[i].Settings
+				if settings == nil || settings == inbound.FinalMask.TCP[i].Settings {
+					t.Fatalf("TCP[%d].Settings pointer = %p, want distinct non-nil pointer", i, settings)
+				}
+				if !reflect.DeepEqual(*settings, *want) {
+					t.Fatalf("TCP[%d].Settings = %#v, want %#v", i, *settings, *want)
+				}
+			}
+		})
+	}
+}
+
 func assertAdvancedCarrierCopied(
 	t *testing.T,
 	inbound ResolvedInbound,
