@@ -51,7 +51,7 @@ Worker 启动后 fresh 核验 task/session ID、`gpt-5.6-luna`/`max`、当前 Li
 ## Worker 证据（2026-09-06）
 
 - Fresh frozen task head：`515981e2e54665a5b70d291aeee7050d8f474f2d`；task source base：`09059a7476a74d70a049ba96361c72664398b184`（`origin/main`）。两者分别表示冻结任务起点与源基线，不是同一 commit。
-- Assigned worktree `/home/capi/.codex/worktrees/816a/xui` 已切换到 `pm16/C29-F13-system-page`，跟踪 `origin/pm16/C29-F13-system-page`；实现仅触及本文件声明的 allowlist。
+- Assigned independent App worktree 已切换到 `pm16/C29-F13-system-page`，跟踪 `origin/pm16/C29-F13-system-page`；当前 handoff head 为 `6edaf639631624d523f6c989372942fed46ddc01`；实现仅触及本文件声明的 allowlist。
 - 实现链：`SystemPage → useNodes → ApiClient.listNodes → restApiClient.listNodes → GET /api/v1/nodes`；明确选择或 Refresh 后 `SystemPage → useAvailableKernels → ApiClient.listAvailableKernels → restApiClient.listAvailableKernels → GET /api/v1/nodes/{encodeURIComponent(nodeID)}/system/kernels`。生产 `ApiProvider` 仍默认 REST，无 mock fallback；页面仅有只读 Refresh，无安装、升级、重启或命令按钮。
 - Exact implementation commit：`af4a0b1cfda5ef89dffcd4c10feb9bf43c46a9d9`；唯一 PR：[#1095](https://github.com/wcyws/xui/pull/1095)，目标 `main`，已关联 Worker Issue #1094 与 PM tracking #5，未合并。
 - 验证：`npm ci`、`npm run typecheck`、`npm run build`、`node tests/restApiClient.contract.test.mjs`、`node tests/SystemPage.component.test.mjs`、`git diff --check` 与 changed-path allowlist audit 均通过。component test 覆盖 SSR loading/empty/error/success 视图与未选择时零 kernel 请求；未引入 browser test dependency。遗留项：无。

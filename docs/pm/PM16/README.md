@@ -6,7 +6,7 @@
 
 ## Current
 
-- Active task：C29-F13 `SystemPage(nodeID)` 可用内核只读展示，[Issue #1094](https://github.com/wcyws/xui/issues/1094)，branch `pm16/C29-F13-system-page`，task [`workers/c29-f13-system-page.md`](workers/c29-f13-system-page.md)。Worker 启动核验完成前不记为 Active Worker；本任务只接入已交付的 persisted Node list 与 production kernel-list REST，不包含安装、升级、重启、命令执行、轮询、retry 或 mock fallback。
+- Ready：C29-F13 `SystemPage(nodeID)` 可用内核只读展示，[Issue #1094](https://github.com/wcyws/xui/issues/1094)，branch `pm16/C29-F13-system-page`，task [`workers/c29-f13-system-page.md`](workers/c29-f13-system-page.md)，实现 commit `af4a0b1cfda5ef89dffcd4c10feb9bf43c46a9d9`，PR [#1095](https://github.com/wcyws/xui/pull/1095) 当前 OPEN，待 PM 合并验收。本任务只接入已交付的 persisted Node list 与 production kernel-list REST，不包含安装、升级、重启、命令执行、轮询、retry 或 mock fallback。
 - 已完成：C29-F02 `NodesPage()` persisted-node-list production consumer 已由 [PR #1009](https://github.com/wcyws/xui/pull/1009) 交付；production `NodesPage` 现消费真实七字段节点列表。
 - production `ApiProvider` 默认使用同源 REST；Dashboard 只消费真实 summary readiness/provenance/freshness。其他尚无 provider 的方法明确返回 unavailable；mock 仅可显式注入 dev/test/demo。
 - production build 将 `web/dist` 编译期嵌入 `xpanel-controller`，运行时不读取外置 dist。部署页当前只读展示真实 task history，不提供 mutation control。
