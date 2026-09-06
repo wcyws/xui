@@ -1,0 +1,311 @@
+package compiler_test
+
+import (
+	"encoding/json"
+	"errors"
+	"reflect"
+	"strings"
+	"testing"
+
+	derr "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/xraymodel/advanced"
+	"github.com/wcyws/xui/internal/xraymodel/compiler"
+	"github.com/wcyws/xui/internal/xraymodel/ir"
+	"github.com/wcyws/xui/internal/xraymodel/outbound"
+	"github.com/wcyws/xui/internal/xraymodel/security"
+	"github.com/wcyws/xui/internal/xraymodel/transport"
+)
+
+func TestCompileOutboundsMapsAllP0Protocols(t *testing.T) {
+	protocols := []ir.ProtocolKind{
+		ir.ProtocolFreedom,
+		ir.ProtocolBlackhole,
+		ir.ProtocolVLESS,
+		ir.ProtocolHysteria2,
+		ir.ProtocolSocks,
+		ir.ProtocolHTTP,
+		ir.ProtocolWireGuard,
+	}
+	inputs := make([]outbound.OutboundIR, 0, len(protocols))
+	for i, protocol := range protocols {
+		input := minimalOutbound(protocol)
+		input.ID = "outbound-" + string(rune('a'+i))
+		input.Tag = "tag-" + string(rune('a'+i))
+		inputs = append(inputs, input)
+	}
+
+	compiled, err := compiler.CompileOutbounds(inputs)
+	if err != nil {
+		t.Fatalf("CompileOutbounds() error = %v", err)
+	}
+	if len(compiled) != len(inputs) {
+		t.Fatalf("compiled length = %d, want %d", len(compiled), len(inputs))
+	}
+	for i, value := range compiled {
+		wantProtocol := string(protocols[i])
+		if protocols[i] == ir.ProtocolHysteria2 {
+			wantProtocol = "hysteria"
+		}
+		if got := value["protocol"]; got != wantProtocol {
+			t.Errorf("compiled[%d].protocol = %v, want %q", i, got, wantProtocol)
+		}
+		if got := value["tag"]; got != inputs[i].Tag {
+			t.Errorf("compiled[%d].tag = %v, want %q", i, got, inputs[i].Tag)
+		}
+		if _, ok := value["mux"].(advanced.MuxJSON); !ok {
+			t.Errorf("compiled[%d].mux has type %T, want advanced.MuxJSON", i, value["mux"])
+		}
+		settings, ok := value["settings"].(map[string]any)
+		if !ok {
+			t.Fatalf("compiled[%d].settings has type %T, want map[string]any", i, value["settings"])
+		}
+		switch protocols[i] {
+		case ir.ProtocolFreedom:
+			if settings["domainStrategy"] != "UseIPv4" {
+				t.Errorf("freedom domainStrategy = %v, want UseIPv4", settings["domainStrategy"])
+			}
+			fragment := settings["fragment"].(map[string]any)
+			if fragment["packets"] != "tlshello" || fragment["maxSplit"].(map[string]any)["to"] != int32(4) {
+				t.Errorf("freedom fragment = %#v", fragment)
+			}
+			noises := settings["noises"].([]map[string]any)
+			if noises[0]["type"] != "rand" || noises[0]["applyTo"] != "tcp" {
+				t.Errorf("freedom noises = %#v", noises)
+			}
+			rules := settings["finalRules"].([]map[string]any)
+			if rules[0]["action"] != "proxy" || rules[0]["network"].([]string)[0] != "tcp" {
+				t.Errorf("freedom finalRules = %#v", rules)
+			}
+		case ir.ProtocolBlackhole:
+			response, ok := settings["response"].(map[string]any)
+			if !ok || response["type"] != string(outbound.BlackholeResponseType("none")) {
+				t.Errorf("blackhole response = %#v, want type none", settings["response"])
+			}
+		case ir.ProtocolVLESS:
+			if settings["address"] != "relay.example" || settings["port"] != 443 || settings["id"] != "00000000-0000-4000-8000-000000000001" {
+				t.Errorf("vless settings = %#v", settings)
+			}
+			if _, ok := value["streamSettings"].(map[string]any); !ok {
+				t.Errorf("vless streamSettings has type %T", value["streamSettings"])
+			}
+			stream := value["streamSettings"].(map[string]any)
+			if stream["network"] != "tcp" || stream["security"] != "reality" {
+				t.Errorf("vless stream identity = %#v", stream)
+			}
+			if _, ok := stream["tcpSettings"].(transport.RawSettingsJSON); !ok {
+				t.Errorf("vless tcpSettings has type %T", stream["tcpSettings"])
+			}
+			if _, ok := stream["realitySettings"].(security.RealitySettingsJSON); !ok {
+				t.Errorf("vless realitySettings has type %T", stream["realitySettings"])
+			}
+		case ir.ProtocolHysteria2:
+			if settings["address"] != "hy2.example" || settings["port"] != 443 || settings["version"] != 2 {
+				t.Errorf("hysteria2 settings = %#v", settings)
+			}
+			if _, ok := value["streamSettings"].(map[string]any); !ok {
+				t.Errorf("hysteria2 streamSettings has type %T", value["streamSettings"])
+			}
+			stream := value["streamSettings"].(map[string]any)
+			if stream["network"] != "hysteria" || stream["security"] != "tls" {
+				t.Errorf("hysteria2 stream identity = %#v", stream)
+			}
+			if _, ok := stream["hysteriaSettings"].(transport.HysteriaSettingsJSON); !ok {
+				t.Errorf("hysteria2 hysteriaSettings has type %T", stream["hysteriaSettings"])
+			}
+			if _, ok := stream["tlsSettings"].(security.TLSSettingsJSON); !ok {
+				t.Errorf("hysteria2 tlsSettings has type %T", stream["tlsSettings"])
+			}
+		case ir.ProtocolSocks:
+			if settings["address"] != "socks.example" || settings["port"] != 1080 || settings["level"] != uint32(1) || settings["user"] != "user" || settings["pass"] != "pass" {
+				t.Errorf("socks settings = %#v", settings)
+			}
+		case ir.ProtocolHTTP:
+			if settings["address"] != "http.example" || settings["port"] != 8080 || settings["level"] != uint32(2) || settings["user"] != "user" || settings["pass"] != "pass" {
+				t.Errorf("http settings = %#v", settings)
+			}
+		case ir.ProtocolWireGuard:
+			if settings["secretKey"] != "private-key" || settings["address"].([]string)[0] != "10.0.0.2/32" || settings["mtu"] != int32(1420) {
+				t.Errorf("wireguard settings = %#v", settings)
+			}
+			peers := settings["peers"].([]map[string]any)
+			if peers[0]["endpoint"] != "wg.example:51820" || peers[0]["publicKey"] != "public-key" || peers[0]["preSharedKey"] != "pre-shared-key" {
+				t.Errorf("wireguard peers = %#v", peers)
+			}
+			if !reflect.DeepEqual(settings["reserved"], []byte{1, 2, 3}) {
+				t.Errorf("wireguard reserved = %#v", settings["reserved"])
+			}
+		}
+	}
+}
+
+func TestCompileOutboundsPreservesOrderAndRejectsDuplicateTags(t *testing.T) {
+	inputs := []outbound.OutboundIR{
+		{ID: "first", Tag: "first-tag", Protocol: ir.ProtocolFreedom},
+		{ID: "second", Tag: "second-tag", Protocol: ir.ProtocolBlackhole, Blackhole: &outbound.BlackholeConfig{Response: outbound.BlackholeResponse{Type: "none"}}},
+	}
+	compiled, err := compiler.CompileOutbounds(inputs)
+	if err != nil {
+		t.Fatalf("CompileOutbounds() error = %v", err)
+	}
+	if compiled[0]["tag"] != "first-tag" || compiled[1]["tag"] != "second-tag" {
+		t.Fatalf("compiled order = %#v", []any{compiled[0]["tag"], compiled[1]["tag"]})
+	}
+
+	inputs[1].Tag = inputs[0].Tag
+	compiled, err = compiler.CompileOutbounds(inputs)
+	if compiled != nil {
+		t.Fatalf("duplicate tag compiled output = %#v, want nil", compiled)
+	}
+	if err == nil || !strings.Contains(err.Error(), "second") {
+		t.Fatalf("duplicate tag error = %v, want outbound id", err)
+	}
+}
+
+func TestCompileOutboundsRendererFailureIncludesOutboundID(t *testing.T) {
+	input := minimalOutbound(ir.ProtocolVLESS)
+	input.ID = "broken-vless"
+	input.VLESS.FinalMask.TCP = []advanced.TCPMask{{Type: "unsupported"}}
+
+	compiled, err := compiler.CompileOutbounds([]outbound.OutboundIR{input})
+	if compiled != nil {
+		t.Fatalf("renderer failure compiled output = %#v, want nil", compiled)
+	}
+	if err == nil || !strings.Contains(err.Error(), input.ID) {
+		t.Fatalf("renderer failure error = %v, want outbound id", err)
+	}
+	if !errors.Is(err, compiler.ErrCompileOutbounds) {
+		t.Fatalf("renderer failure error = %v, want ErrCompileOutbounds", err)
+	}
+	if code, ok := derr.CodeOf(err); !ok || code != compiler.CodeCompileOutbounds {
+		t.Fatalf("renderer failure code = %q, want %q", code, compiler.CodeCompileOutbounds)
+	}
+}
+
+func TestCompileOutboundsLaterFailureDoesNotExposePartial(t *testing.T) {
+	broken := minimalOutbound(ir.ProtocolVLESS)
+	broken.ID = "later-broken"
+	broken.VLESS.FinalMask.TCP = []advanced.TCPMask{{Type: "unsupported"}}
+
+	compiled, err := compiler.CompileOutbounds([]outbound.OutboundIR{
+		{ID: "first", Tag: "first", Protocol: ir.ProtocolFreedom},
+		broken,
+	})
+	if compiled != nil {
+		t.Fatalf("later failure compiled output = %#v, want nil", compiled)
+	}
+	if err == nil || !strings.Contains(err.Error(), broken.ID) {
+		t.Fatalf("later failure error = %v, want outbound id", err)
+	}
+}
+
+func TestCompileOutboundsDoesNotMutateOrAliasInput(t *testing.T) {
+	input := minimalOutbound(ir.ProtocolWireGuard)
+	input.ID = "wireguard-isolation"
+	input.Tag = "wireguard"
+	want := input
+
+	compiled, err := compiler.CompileOutbounds([]outbound.OutboundIR{input})
+	if err != nil {
+		t.Fatalf("CompileOutbounds() error = %v", err)
+	}
+	if !reflect.DeepEqual(input, want) {
+		t.Fatalf("input changed: got %#v, want %#v", input, want)
+	}
+
+	settings := compiled[0]["settings"].(map[string]any)
+	settings["address"].([]string)[0] = "changed.example"
+	settings["reserved"].([]byte)[0] = 9
+	settings["peers"].([]map[string]any)[0]["endpoint"] = "changed:1"
+	if !reflect.DeepEqual(input, want) {
+		t.Fatalf("compiled output aliases input: got %#v, want %#v", input, want)
+	}
+}
+
+func TestCompileOutboundsDoesNotAliasRendererOutputs(t *testing.T) {
+	raw := json.RawMessage(`{"mode":"prefix"}`)
+	input := minimalOutbound(ir.ProtocolVLESS)
+	input.ID = "vless-renderer-isolation"
+	input.VLESS.Transport = transport.Config{
+		Kind: transport.KindWS,
+		WS:   &transport.WSSettings{Headers: map[string]string{"Host": "relay.example"}},
+	}
+	input.VLESS.Security = security.SecurityConfig{
+		Kind: security.KindTLS,
+		TLS:  &security.TLSSettings{ALPN: []string{"h2"}},
+	}
+	input.VLESS.FinalMask = advanced.FinalMaskConfig{
+		TCP: []advanced.TCPMask{{Type: "header-custom", Settings: &raw}},
+	}
+	want := input
+
+	compiled, err := compiler.CompileOutbounds([]outbound.OutboundIR{input})
+	if err != nil {
+		t.Fatalf("CompileOutbounds() error = %v", err)
+	}
+	stream := compiled[0]["streamSettings"].(map[string]any)
+	ws := stream["wsSettings"].(transport.WebSocketSettingsJSON)
+	ws.Headers["Host"] = "changed.example"
+	tls := stream["tlsSettings"].(security.TLSSettingsJSON)
+	tls.ALPN[0] = "http/1.1"
+	finalMask := stream["finalmask"].(advanced.FinalMaskJSON)
+	finalMask.TCP[0].Type = "changed"
+	(*finalMask.TCP[0].Settings)[0] = 'X'
+
+	if !reflect.DeepEqual(input, want) {
+		t.Fatalf("renderer output aliases input: got %#v, want %#v", input, want)
+	}
+}
+
+func minimalOutbound(protocol ir.ProtocolKind) outbound.OutboundIR {
+	input := outbound.OutboundIR{Protocol: protocol}
+	switch protocol {
+	case ir.ProtocolFreedom:
+		input.Freedom.DomainStrategy = "UseIPv4"
+		input.Freedom.Fragment = &outbound.FreedomFragment{
+			Packets:  "tlshello",
+			Length:   &outbound.FreedomRange{From: 1, To: 2},
+			Interval: &outbound.FreedomRange{From: 3, To: 4},
+			MaxSplit: &outbound.FreedomRange{From: 2, To: 4},
+		}
+		input.Freedom.Noises = []outbound.FreedomNoise{{Type: "rand", Packet: "4-8", ApplyTo: "tcp"}}
+		input.Freedom.FinalRules = []outbound.FreedomFinalRule{{Action: "proxy", Network: []string{"tcp"}}}
+	case ir.ProtocolBlackhole:
+		input.Blackhole = &outbound.BlackholeConfig{Response: outbound.BlackholeResponse{Type: "none"}}
+	case ir.ProtocolVLESS:
+		input.VLESS = &outbound.VLESSConfig{
+			Address:     "relay.example",
+			Port:        443,
+			ServiceUUID: "00000000-0000-4000-8000-000000000001",
+			Transport:   transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}},
+			Security: security.SecurityConfig{
+				Kind:    security.KindReality,
+				Reality: &security.RealitySettings{ServerName: "relay.example", PublicKey: "public-key"},
+			},
+		}
+	case ir.ProtocolHysteria2:
+		input.Hysteria2 = &outbound.Hysteria2Config{
+			Version:   2,
+			Address:   "hy2.example",
+			Port:      443,
+			Transport: transport.Config{Kind: transport.KindHysteria, Hysteria: &transport.HysteriaSettings{Version: 2}},
+			Security:  security.SecurityConfig{Kind: security.KindTLS, TLS: &security.TLSSettings{}},
+		}
+	case ir.ProtocolSocks:
+		input.Socks = &outbound.SocksConfig{Address: "socks.example", Port: 1080, Username: "user", Password: "pass", UserLevel: 1}
+	case ir.ProtocolHTTP:
+		input.HTTP = &outbound.HTTPConfig{Address: "http.example", Port: 8080, Username: "user", Password: "pass", UserLevel: 2}
+	case ir.ProtocolWireGuard:
+		input.WireGuard = &outbound.WireGuardConfig{
+			PrivateKey: "private-key",
+			Addresses:  []string{"10.0.0.2/32"},
+			Peers: []outbound.WireGuardPeerConfig{{
+				Endpoint:     "wg.example:51820",
+				PublicKey:    "public-key",
+				PreSharedKey: "pre-shared-key",
+			}},
+			Reserved: []byte{1, 2, 3},
+			MTU:      1420,
+		}
+	}
+	return input
+}
