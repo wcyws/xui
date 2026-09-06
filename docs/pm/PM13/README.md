@@ -29,7 +29,9 @@
 - 当前任务：C25-F04 `ListAvailableKernels(nodeID)`；Worker Issue
   [#1090](https://github.com/wcyws/xui/issues/1090)，branch
   `pm13/C25-F04-list-available-kernels`，task
-  [`workers/C25-F04.md`](workers/C25-F04.md)。Active Worker 在正式 Session materialize 后记录。
+  [`workers/C25-F04.md`](workers/C25-F04.md)。Active Worker：Session
+  `01a07695-4b00-74d2-a5ab-671b963ca13d`，branch
+  `pm13/C25-F04-list-available-kernels`。
 - 已完成能力：C25-F01 `GetSystemInfo(nodeID)`（Issue
   [#1077](https://github.com/wcyws/xui/issues/1077)，PR
   [#1078](https://github.com/wcyws/xui/pull/1078)）通过 C05-F04 `Run` 按固定顺序读取并解析 Debian
