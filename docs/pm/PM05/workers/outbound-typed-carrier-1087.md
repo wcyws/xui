@@ -39,5 +39,27 @@
 
 - Baseline: `origin/main@35ea35938486becc6480b30cc9a197cd501a6856`.
 - Branch: `pm05/outbound-typed-carrier-1087`.
-- State: PM setup; unique formal Worker pending creation and fresh preflight verification.
+- State: implementation complete on the unique Worker branch; PR creation and PM acceptance remain.
+- Implementation head: `7f404cc4dc22adc4222c34d2874a86ea5f2c4134`.
+- Implementation: `ResolvedOutbound` and `OutboundIR` now carry typed `Sockopt`, `XMUX`, and `Mux`. Every
+  C13-F05–F11 builder copies those carriers into the returned IR; `Sockopt` mutable slices/pointers are cloned while
+  nil-versus-empty state is preserved, and XMUX/Mux scalar fields are copied by value. Carrier fields are excluded from
+  JSON marshaling so PM05 does not render final Xray aliases. VLESS now carries exact `Encryption` and `Flow` strings;
+  missing encryption returns zero output with `CodeBuildVLESSOutbound`, `path=vless.encryption`, and stable validation
+  code `outbound.vless_encryption_invalid`, without defaulting or exposing input values. Existing VLESS + RAW + REALITY
+  restriction and all existing P0 validation behavior remain unchanged.
+- Call/data flow closed for this provider correction: caller/future C11-F04 -> `ResolvedOutbound` typed carriers ->
+  C13-F05–F11 builder -> typed `OutboundIR` -> PM06/C17-F03 renderer after its original chain rebases. No compiler,
+  renderer, transport, security, advanced, catalog, C11-F04, PM06, or PR #1086 files were changed.
+- Changed implementation paths: `internal/xraymodel/outbound/advanced_clone.go`,
+  `internal/xraymodel/outbound/advanced_carrier_test.go`, `blackhole.go`, `freedom.go`, `http.go`, `hysteria2.go`,
+  `socks.go`, `vless.go`, `vless_external_test.go`, `vless_test.go`, and `wireguard.go`.
+- Verification at implementation head: PASS `go test -count=1 ./internal/xraymodel/outbound/...`; PASS
+  `go test -count=1 ./internal/xraymodel/...`; PASS `go vet ./internal/xraymodel/...`; PASS
+  `test -z "$(gofmt -l internal/xraymodel/outbound)"`; PASS `git diff --check`. Baseline allowlist is limited to
+  `internal/xraymodel/outbound/**` plus this task file; no business code, fallback, alternate flow, degradation, or
+  historical compatibility code was deleted.
+- PR: unique PR for #1087 is pending creation from this branch; it will `Closes #1087` and `Refs #22 #1085 #1086`.
+- Debt/blocker: none within PM05 provider correction. Downstream PM06/C17-F03 must rebase and consume this accepted
+  carrier; that downstream work, merge, Issue closure, Worker archival, and worktree cleanup remain outside Worker scope.
 - Zcode: not eligible because this provider correction is a mainline blocker. #291 remains reserved until real compiler/final output is accepted.
