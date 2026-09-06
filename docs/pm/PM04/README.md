@@ -6,9 +6,11 @@
 
 ## Current
 
-- Active：C02-F26 `HandleCreateClient(w,r)`；Issue #1058，branch
-  `pm04/C02-F26-handle-create-client`，formal Worker 正在启动。目标是把已交付 C09-F01 接入生产
-  `POST /api/v1/clients`；`router.go` 与 `app/controller.go` 已作为 exclusive conflict keys 在 #830 协调。
+- Active：无。
+- 最近交付：C02-F26 `HandleCreateClient(w,r)` 由 [#1059](https://github.com/wcyws/xui/pull/1059)
+  交付；accepted head `b6f660325457778f6a673e40058c317ea80a9233`，实现与 Worker lifecycle
+  证据见 [`workers/C02-F26.md`](workers/C02-F26.md)。生产 `POST /api/v1/clients` 精确调用
+  C09-F01 一次并通过统一 envelope 返回完整八字段持久化结果；直接依赖 C09-F01、C02-F02、C02-F03。
 - 最近交付：C09-F01 `CreateClient(ctx,input) -> GlobalClient` 由
   [#1057](https://github.com/wcyws/xui/pull/1057) 合入；accepted head
   `4aebce497e551ed671e7f8923f24eefb5667a368`，merge SHA
