@@ -52,8 +52,11 @@ func TestCompileOutboundsMapsAllP0Protocols(t *testing.T) {
 		if got := value["tag"]; got != inputs[i].Tag {
 			t.Errorf("compiled[%d].tag = %v, want %q", i, got, inputs[i].Tag)
 		}
-		if _, ok := value["mux"].(advanced.MuxJSON); !ok {
+		mux, ok := value["mux"].(advanced.MuxJSON)
+		if !ok {
 			t.Errorf("compiled[%d].mux has type %T, want advanced.MuxJSON", i, value["mux"])
+		} else if !mux.Enabled || mux.Concurrency != 2 || mux.XudpConcurrency != 3 || mux.XudpProxyUDP443 != "allow" {
+			t.Errorf("compiled[%d].mux = %#v, want caller carrier", i, mux)
 		}
 		settings, ok := value["settings"].(map[string]any)
 		if !ok {
@@ -65,7 +68,7 @@ func TestCompileOutboundsMapsAllP0Protocols(t *testing.T) {
 				t.Errorf("freedom domainStrategy = %v, want UseIPv4", settings["domainStrategy"])
 			}
 			fragment := settings["fragment"].(map[string]any)
-			if fragment["packets"] != "tlshello" || fragment["maxSplit"].(map[string]any)["to"] != int32(4) {
+			if fragment["packets"] != "tlshello" || fragment["maxSplit"] != "2-4" {
 				t.Errorf("freedom fragment = %#v", fragment)
 			}
 			noises := settings["noises"].([]map[string]any)
@@ -82,7 +85,7 @@ func TestCompileOutboundsMapsAllP0Protocols(t *testing.T) {
 				t.Errorf("blackhole response = %#v, want type none", settings["response"])
 			}
 		case ir.ProtocolVLESS:
-			if settings["address"] != "relay.example" || settings["port"] != 443 || settings["id"] != "00000000-0000-4000-8000-000000000001" {
+			if settings["address"] != "relay.example" || settings["port"] != 443 || settings["id"] != "00000000-0000-4000-8000-000000000001" || settings["encryption"] != "none" || settings["flow"] != "xtls-rprx-vision" {
 				t.Errorf("vless settings = %#v", settings)
 			}
 			if _, ok := value["streamSettings"].(map[string]any); !ok {
@@ -97,6 +100,10 @@ func TestCompileOutboundsMapsAllP0Protocols(t *testing.T) {
 			}
 			if _, ok := stream["realitySettings"].(security.RealitySettingsJSON); !ok {
 				t.Errorf("vless realitySettings has type %T", stream["realitySettings"])
+			}
+			sockopt, ok := stream["sockopt"].(advanced.SockoptJSON)
+			if !ok || sockopt.Mark != 17 {
+				t.Errorf("vless sockopt = %#v, want caller carrier", stream["sockopt"])
 			}
 		case ir.ProtocolHysteria2:
 			if settings["address"] != "hy2.example" || settings["port"] != 443 || settings["version"] != 2 {
@@ -136,9 +143,16 @@ func TestCompileOutboundsMapsAllP0Protocols(t *testing.T) {
 			}
 		}
 	}
+	canonical, err := compiler.RenderCanonicalJSON(compiled)
+	if err != nil {
+		t.Fatalf("RenderCanonicalJSON() error = %v", err)
+	}
+	if !strings.Contains(string(canonical), `"encryption":"none"`) || !strings.Contains(string(canonical), `"flow":"xtls-rprx-vision"`) || !strings.Contains(string(canonical), `"mark":17`) || !strings.Contains(string(canonical), `"xudpProxyUDP443":"allow"`) {
+		t.Fatalf("carrier final JSON = %s", canonical)
+	}
 }
 
-func TestCompileOutboundsPreservesOrderAndRejectsDuplicateTags(t *testing.T) {
+func TestCompileOutboundsPreservesOrderAndRejectsDuplicateIDsAndTags(t *testing.T) {
 	inputs := []outbound.OutboundIR{
 		{ID: "first", Tag: "first-tag", Protocol: ir.ProtocolFreedom},
 		{ID: "second", Tag: "second-tag", Protocol: ir.ProtocolBlackhole, Blackhole: &outbound.BlackholeConfig{Response: outbound.BlackholeResponse{Type: "none"}}},
@@ -159,6 +173,24 @@ func TestCompileOutboundsPreservesOrderAndRejectsDuplicateTags(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "second") {
 		t.Fatalf("duplicate tag error = %v, want outbound id", err)
 	}
+
+	emptyID := minimalOutbound(ir.ProtocolFreedom)
+	emptyID.Tag = "empty-id"
+	compiled, err = compiler.CompileOutbounds([]outbound.OutboundIR{emptyID})
+	if compiled != nil || err == nil || !strings.Contains(err.Error(), "outbound_id=") {
+		t.Fatalf("empty id result = %#v, %v; want typed outbound_id error", compiled, err)
+	}
+
+	first := minimalOutbound(ir.ProtocolFreedom)
+	first.ID = "same-id"
+	first.Tag = "first"
+	second := minimalOutbound(ir.ProtocolBlackhole)
+	second.ID = first.ID
+	second.Tag = "second"
+	compiled, err = compiler.CompileOutbounds([]outbound.OutboundIR{first, second})
+	if compiled != nil || err == nil || !strings.Contains(err.Error(), "outbound_id=same-id") {
+		t.Fatalf("duplicate id result = %#v, %v; want typed outbound_id error", compiled, err)
+	}
 }
 
 func TestCompileOutboundsRendererFailureIncludesOutboundID(t *testing.T) {
@@ -178,6 +210,54 @@ func TestCompileOutboundsRendererFailureIncludesOutboundID(t *testing.T) {
 	}
 	if code, ok := derr.CodeOf(err); !ok || code != compiler.CodeCompileOutbounds {
 		t.Fatalf("renderer failure code = %q, want %q", code, compiler.CodeCompileOutbounds)
+	}
+}
+
+func TestCompileOutboundsRejectsMissingVLESSEncryption(t *testing.T) {
+	input := minimalOutbound(ir.ProtocolVLESS)
+	input.ID = "missing-encryption"
+	input.VLESS.Encryption = ""
+
+	compiled, err := compiler.CompileOutbounds([]outbound.OutboundIR{input})
+	if compiled != nil {
+		t.Fatalf("missing encryption compiled output = %#v, want nil", compiled)
+	}
+	if err == nil || !strings.Contains(err.Error(), "outbound_id=missing-encryption") || !strings.Contains(err.Error(), "encryption") {
+		t.Fatalf("missing encryption error = %v, want outbound_id and encryption", err)
+	}
+}
+
+func TestCompileOutboundsRendersXHTTPXMUXCarrier(t *testing.T) {
+	input := minimalOutbound(ir.ProtocolVLESS)
+	input.ID = "xhttp-xmux"
+	// This direct IR fixture exercises the compiler's XHTTP carrier path;
+	// PM05's builder still owns the P0 VLESS + RAW + REALITY restriction.
+	input.VLESS.Security = security.SecurityConfig{Kind: security.KindNone}
+	input.VLESS.Transport = transport.Config{
+		Kind:  transport.KindXHTTP,
+		XHTTP: &transport.XHTTPSettings{Mode: "stream-up"},
+	}
+	input.XMUX = advanced.XMUXConfig{MaxConnections: "3-5"}
+
+	compiled, err := compiler.CompileOutbounds([]outbound.OutboundIR{input})
+	if err != nil {
+		t.Fatalf("CompileOutbounds() error = %v", err)
+	}
+	stream := compiled[0]["streamSettings"].(map[string]any)
+	xhttp := stream["xhttpSettings"].(map[string]any)
+	if xhttp["mode"] != "stream-up" {
+		t.Fatalf("xhttp mode = %#v, want stream-up", xhttp["mode"])
+	}
+	xmux, ok := xhttp["xmux"].(advanced.XMUXJSON)
+	if !ok || xmux.MaxConnections != "3-5" {
+		t.Fatalf("xhttp xmux = %#v, want caller carrier", xhttp["xmux"])
+	}
+	canonical, err := compiler.RenderCanonicalJSON(compiled)
+	if err != nil {
+		t.Fatalf("RenderCanonicalJSON() error = %v", err)
+	}
+	if !strings.Contains(string(canonical), `"maxConnections":"3-5"`) {
+		t.Fatalf("xhttp xmux final JSON = %s", canonical)
 	}
 }
 
@@ -236,6 +316,11 @@ func TestCompileOutboundsDoesNotAliasRendererOutputs(t *testing.T) {
 	input.VLESS.FinalMask = advanced.FinalMaskConfig{
 		TCP: []advanced.TCPMask{{Type: "header-custom", Settings: &raw}},
 	}
+	input.Sockopt = advanced.SockoptConfig{
+		Mark:                 17,
+		CustomSockopt:        []advanced.CustomSockoptConfig{{System: "linux"}},
+		TrustedXForwardedFor: []string{"10.0.0.1"},
+	}
 	want := input
 
 	compiled, err := compiler.CompileOutbounds([]outbound.OutboundIR{input})
@@ -247,6 +332,9 @@ func TestCompileOutboundsDoesNotAliasRendererOutputs(t *testing.T) {
 	ws.Headers["Host"] = "changed.example"
 	tls := stream["tlsSettings"].(security.TLSSettingsJSON)
 	tls.ALPN[0] = "http/1.1"
+	sockopt := stream["sockopt"].(advanced.SockoptJSON)
+	sockopt.CustomSockopt[0].System = "changed"
+	sockopt.TrustedXForwardedFor[0] = "192.0.2.1"
 	finalMask := stream["finalmask"].(advanced.FinalMaskJSON)
 	finalMask.TCP[0].Type = "changed"
 	(*finalMask.TCP[0].Settings)[0] = 'X'
@@ -257,7 +345,15 @@ func TestCompileOutboundsDoesNotAliasRendererOutputs(t *testing.T) {
 }
 
 func minimalOutbound(protocol ir.ProtocolKind) outbound.OutboundIR {
-	input := outbound.OutboundIR{Protocol: protocol}
+	input := outbound.OutboundIR{
+		Protocol: protocol,
+		Mux: advanced.MuxConfig{
+			Enabled:         true,
+			Concurrency:     2,
+			XudpConcurrency: 3,
+			XudpProxyUDP443: "allow",
+		},
+	}
 	switch protocol {
 	case ir.ProtocolFreedom:
 		input.Freedom.DomainStrategy = "UseIPv4"
@@ -276,12 +372,15 @@ func minimalOutbound(protocol ir.ProtocolKind) outbound.OutboundIR {
 			Address:     "relay.example",
 			Port:        443,
 			ServiceUUID: "00000000-0000-4000-8000-000000000001",
+			Encryption:  "none",
+			Flow:        "xtls-rprx-vision",
 			Transport:   transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}},
 			Security: security.SecurityConfig{
 				Kind:    security.KindReality,
 				Reality: &security.RealitySettings{ServerName: "relay.example", PublicKey: "public-key"},
 			},
 		}
+		input.Sockopt = advanced.SockoptConfig{Mark: 17}
 	case ir.ProtocolHysteria2:
 		input.Hysteria2 = &outbound.Hysteria2Config{
 			Version:   2,

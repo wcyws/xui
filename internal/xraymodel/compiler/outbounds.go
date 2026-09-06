@@ -2,6 +2,7 @@ package compiler
 
 import (
 	"fmt"
+	"strings"
 
 	derr "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel/advanced"
@@ -27,11 +28,12 @@ var ErrCompileOutbounds = derr.New(CodeCompileOutbounds, "outbound compilation f
 // typed PM06 renderer or a fresh protocol-settings map.
 func CompileOutbounds(inputs []outbound.OutboundIR) ([]map[string]any, error) {
 	compiled := make([]map[string]any, 0, len(inputs))
+	seenIDs := make(map[string]struct{}, len(inputs))
 	seenTags := make(map[string]struct{}, len(inputs))
 
 	for i := range inputs {
 		input := &inputs[i]
-		if err := validateOutboundIdentity(*input, seenTags); err != nil {
+		if err := validateOutboundIdentity(*input, seenIDs, seenTags); err != nil {
 			return nil, err
 		}
 
@@ -45,14 +47,21 @@ func CompileOutbounds(inputs []outbound.OutboundIR) ([]map[string]any, error) {
 	return compiled, nil
 }
 
-func validateOutboundIdentity(input outbound.OutboundIR, seenTags map[string]struct{}) error {
-	if input.Tag == "" {
-		return nil
+func validateOutboundIdentity(input outbound.OutboundIR, seenIDs, seenTags map[string]struct{}) error {
+	if input.ID == "" {
+		return compileOutboundError(input.ID, "outbound id is empty", nil)
 	}
-	if _, exists := seenTags[input.Tag]; exists {
-		return compileOutboundError(input.ID, "duplicate outbound tag", nil)
+	if _, exists := seenIDs[input.ID]; exists {
+		return compileOutboundError(input.ID, "duplicate outbound id", nil)
 	}
-	seenTags[input.Tag] = struct{}{}
+	seenIDs[input.ID] = struct{}{}
+
+	if input.Tag != "" {
+		if _, exists := seenTags[input.Tag]; exists {
+			return compileOutboundError(input.ID, "duplicate outbound tag", nil)
+		}
+		seenTags[input.Tag] = struct{}{}
+	}
 	return nil
 }
 
@@ -67,7 +76,7 @@ func compileOutbound(input outbound.OutboundIR) (map[string]any, error) {
 		return nil, err
 	}
 
-	mux, err := advanced.RenderMux(advanced.MuxConfig{})
+	mux, err := advanced.RenderMux(input.Mux)
 	if err != nil {
 		return nil, err
 	}
@@ -102,20 +111,24 @@ func renderOutboundProtocol(input outbound.OutboundIR) (string, map[string]any, 
 		if input.VLESS == nil {
 			return "", nil, fmt.Errorf("vless settings are missing")
 		}
+		if input.VLESS.Encryption == "" {
+			return "", nil, fmt.Errorf("vless encryption is missing")
+		}
 		encryption, err := security.RenderVLESSEncryption(
-			security.VLESSProtocolConfig{},
+			security.VLESSProtocolConfig{
+				Encryption: input.VLESS.Encryption,
+				Flow:       input.VLESS.Flow,
+			},
 			transport.SideOutbound,
 		)
 		if err != nil {
 			return "", nil, err
 		}
 		settings := map[string]any{
-			"address": input.VLESS.Address,
-			"port":    input.VLESS.Port,
-			"id":      input.VLESS.ServiceUUID,
-		}
-		if encryption.Encryption != "" {
-			settings["encryption"] = encryption.Encryption
+			"address":    input.VLESS.Address,
+			"port":       input.VLESS.Port,
+			"id":         input.VLESS.ServiceUUID,
+			"encryption": encryption.Encryption,
 		}
 		if encryption.Flow != "" {
 			settings["flow"] = encryption.Flow
@@ -187,7 +200,7 @@ func renderOutboundStreamSettings(input outbound.OutboundIR) (map[string]any, er
 		return nil, err
 	}
 
-	sockopt, err := advanced.RenderSockopt(advanced.SockoptConfig{})
+	sockopt, err := advanced.RenderSockopt(input.Sockopt)
 	if err != nil {
 		return nil, err
 	}
@@ -216,7 +229,7 @@ func renderOutboundStreamSettings(input outbound.OutboundIR) (map[string]any, er
 		if !ok {
 			return nil, fmt.Errorf("xhttp renderer returned unexpected output type %T", transportSettings)
 		}
-		xmux, err := advanced.RenderXMUX(advanced.XMUXConfig{})
+		xmux, err := advanced.RenderXMUX(input.XMUX)
 		if err != nil {
 			return nil, err
 		}
@@ -320,11 +333,11 @@ func renderFreedomSettings(config outbound.FreedomConfig) map[string]any {
 				compiled["network"] = append([]string(nil), rule.Network...)
 			}
 			if rule.Port != nil {
-				ports := make([]map[string]any, len(rule.Port))
+				ports := make([]string, len(rule.Port))
 				for j, port := range rule.Port {
-					ports[j] = map[string]any{"from": port.From, "to": port.To}
+					ports[j] = formatFreedomRange(int64(port.From), int64(port.To))
 				}
-				compiled["port"] = ports
+				compiled["port"] = strings.Join(ports, ",")
 			}
 			if rule.IP != nil {
 				compiled["ip"] = append([]string(nil), rule.IP...)
@@ -339,8 +352,15 @@ func renderFreedomSettings(config outbound.FreedomConfig) map[string]any {
 	return settings
 }
 
-func renderFreedomRange(value outbound.FreedomRange) map[string]any {
-	return map[string]any{"from": value.From, "to": value.To}
+func renderFreedomRange(value outbound.FreedomRange) string {
+	return formatFreedomRange(int64(value.From), int64(value.To))
+}
+
+func formatFreedomRange(from, to int64) string {
+	if from == to {
+		return fmt.Sprintf("%d", from)
+	}
+	return fmt.Sprintf("%d-%d", from, to)
 }
 
 func renderBlackholeSettings(config outbound.BlackholeConfig) map[string]any {
