@@ -15,8 +15,7 @@
 
 ## Delivery
 
-- Issue [#1071](https://github.com/wcyws/xui/issues/1071)；PR [#1072](https://github.com/wcyws/xui/pull/1072)。
-- Merge commit：待本 PR 合并后由 PM 写入最终 closeout。
+- Issue [#1071](https://github.com/wcyws/xui/issues/1071) 已关闭；PR [#1072](https://github.com/wcyws/xui/pull/1072) 已合并，final PR head `9c8acba7426d13c32186c421fa29f7211caf09e9`，merge commit `92b5349d3f7268ffcaed75ce1ae1dacc493f64f7`。
 
 ## Downstream and residuals
 
