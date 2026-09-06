@@ -20,6 +20,10 @@
   evidence 与 tracking #17 已完成最终态整理；下一 Function 仍须每轮 fresh 核验 Role/GitHub/Zcode、catalog、
   依赖与代码调用边后选择。
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
+- C25-F01 `GetSystemInfo(nodeID)` 已交付真实 Debian 节点系统信息读侧：通过 C05-F04 `Run` 按固定顺序读取
+  OS ID/version、kernel、architecture、package name/version 与 systemd service unit/load/active/sub；任一
+  必需命令、解析或取消失败返回零结果和保留 phase/cause 的 typed error，不使用 partial、retry、fallback、
+  cache 或 Snapshot 第二数据源。后续 PM13 HTTP/task adapter 与最终 PM16 C29-F13 尚未实现。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
   输出，C03-F06 已通过 Run 接通 persisted Node/Credential/host-key 的真实 SSH 测试链，C07-F02 已成为 Run
@@ -126,14 +130,14 @@
 
 - Controller：真实 SQLite、打开中 WAL-mode DB 一致性备份、Repository、按 Node 持久 SSH host-key trust provider、最小 authenticated SSH
   connection pool、用户可达的持久 Node 列表 API 与 production Nodes 页面、非交互远程命令执行、用户可达的 persisted Node SSH
-  测试 API、真实 SFTP exact-path 上传/下载、实时 stdout/stderr 分流、Bootstrap environment probe 与远程 XUI layout 安装、通过
+  测试 API、真实 SFTP exact-path 上传/下载、实时 stdout/stderr 分流、真实 Debian 节点系统信息读侧、Bootstrap environment probe 与远程 XUI layout 安装、通过
   `xnode init --json` 的远程 Node state 初始化、
   HTTP/API/SPA、HTTP/HTTPS lifecycle、compile-time embedded SPA 和 production binary smoke；一键 Bootstrap
   编排尚未闭环。
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 118/543 Functions、313/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 119/543 Functions、316/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
