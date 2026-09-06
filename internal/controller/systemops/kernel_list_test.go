@@ -94,7 +94,7 @@ func TestKernelListReaderReturnsZeroResultAndTypedErrorForFailures(t *testing.T)
 			wantCode:    derrors.CodeInvalid,
 			wantPhase:   phaseNodeID,
 			wantCalls:   0,
-			wantWrapped: false,
+			wantWrapped: true,
 		},
 		{
 			name: "provider failure",
@@ -160,7 +160,7 @@ func TestKernelListReaderReturnsZeroResultAndTypedErrorForFailures(t *testing.T)
 			name: "apt parse failure",
 			responses: []kernelListRunResponse{
 				successfulOS,
-				{stdout: "not an apt field\n"},
+				{stdout: "Package: linux-image-6.1.0-30-amd64\nVersion: 6.1.0-30\nArchitecture: amd64\nPackage: linux-image-6.1.0-30-arm64\nVersion: 6.1.0-30\nArchitecture: arm64\n"},
 			},
 			wantCode:    CodeKernelListFailed,
 			wantPhase:   phaseAptPackages,

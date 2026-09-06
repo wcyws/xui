@@ -51,7 +51,7 @@ func (r *KernelListReader) ListAvailableKernels(ctx context.Context, nodeID stri
 			"kernel list node ID is invalid",
 			phaseNodeID,
 			nodeID,
-			nil,
+			errors.New("node ID is empty"),
 		)
 	}
 
@@ -162,7 +162,11 @@ func parseAvailableKernels(output []byte) ([]KernelPackage, error) {
 		if !ok || strings.TrimSpace(key) == "" {
 			return nil, errors.New("apt package output is malformed")
 		}
-		fields[strings.TrimSpace(key)] = strings.TrimSpace(value)
+		key = strings.TrimSpace(key)
+		if _, exists := fields[key]; exists {
+			return nil, errors.New("apt package output is malformed")
+		}
+		fields[key] = strings.TrimSpace(value)
 		hasField = true
 	}
 	if hasField {
