@@ -15,8 +15,9 @@
   `CreateTask(kind,nodeID,payload)` 已分别由 PR #1061、#1065、#1063 合入：Controller 现具备真实持久化
   queued Task 的最小创建/读取链。对应 Issue #1060、#1064、#1062 已关闭，分支与 Role lifecycle 已收口。
   fresh Reviewer 已建议下一候选 C01-F29 `TaskRepo.UpdateStatus`，但用户指出 Role 文档整理与 Zcode 核验执行漂移后，
-  新产品调度已冻结；完成文档收口与正式 Supervisor 交接前不得据此创建 PM/Worker，继任 Supervisor 仍须 fresh
-  核验 Role/GitHub/Zcode、catalog、依赖与代码调用边。
+  新产品调度已冻结。公共文档责任与 Zcode 核验流程已由 commit `bf56baf` 收敛，PM00 权属的三个 task 文件和
+  tracking #17 已由 PR #1066/#1067 整体整理；正式 Supervisor 交接完成前不得据此创建 PM/Worker，继任
+  Supervisor 仍须 fresh 核验 Role/GitHub/Zcode、catalog、依赖与代码调用边。
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
