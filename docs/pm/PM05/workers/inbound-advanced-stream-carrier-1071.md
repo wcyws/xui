@@ -40,6 +40,15 @@ GitHub PM issue / Worker issue：tracking #22 / task #1071。唯一 branch `pm05
 
 Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。本修正是 C17-F02 主线 blocker，不投递 Zcode。
 
+## Ready evidence
+
+- 实现提交：`8b827f661ef9e5eb658e828578ab6d6761ee26cb`；Worker baseline：`c173c813370ce4c10933d3008790fadb9a5ec9ab`。
+- PR：[#1072](https://github.com/wcyws/xui/pull/1072)，target `main`；创建时 head：`8b827f661ef9e5eb658e828578ab6d6761ee26cb`。本文件本次为 task evidence-only 更新。
+- Worker delta 路径：`internal/xraymodel/inbound/vless.go`、`internal/xraymodel/inbound/hysteria2.go`、`internal/xraymodel/inbound/advanced_clone.go`、`internal/xraymodel/inbound/advanced_carrier_test.go` 与本文件；未新增 Issue，未新增重复 PR。
+- 合同核对：`ResolvedInbound`/`InboundIR` 携带三个 exact typed carrier；VLESS/HY2 原样携带并深拷贝 mutable slices/pointers；不解析 source、不查存储、不设默认、不推导、不改变既有 validation/error/zero-output。
+- 验证：`go test -count=1 ./internal/xraymodel/inbound/...` 通过；`go test -count=1 ./internal/xraymodel/...` 通过；gofmt、`git diff --check` 通过；Standards/Spec review 无剩余 findings。
+- 遗留：无；PM 负责 PR fixed-head 验收、合并、Issue/README 收口与 Worker lifecycle 回收。
+
 ## Active Worker
 
 - Session：`01a0755d-241f-7172-8f3d-329bba203686`（App 分配，active）；source PM Session：`01a0755b-1e65-7703-bed7-ac469341e3d6`。
@@ -48,4 +57,4 @@ Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标�
 - 权限：当前用户具备 root 级权限（root group/sudo 能力）；不切换用户，不使用其他用户环境。
 - cwd/worktree：App 分配的独立 Worker worktree；仅使用本 worktree，未进入或修改 `/root/.codex/**`、`/work/xui` 或其他 Role worktree。
 - Git fresh 核验：启动时 clean；branch `pm05/inbound-advanced-stream-carrier` 已附着；baseline `c173c813370ce4c10933d3008790fadb9a5ec9ab`；实现与验证提交见 Ready evidence。
-- GitHub fresh 核验：#1071、PM tracking #22 均 open；唯一 branch 为 `pm05/inbound-advanced-stream-carrier`；无重复 PR；未创建 Issue/PR。
+- GitHub fresh 核验：#1071、PM tracking #22 均 open；唯一 branch 为 `pm05/inbound-advanced-stream-carrier`；PR #1072 open、target `main`；未创建 Issue，未创建重复 PR。
