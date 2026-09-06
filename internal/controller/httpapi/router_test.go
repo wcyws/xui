@@ -16,6 +16,7 @@ import (
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
+	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 )
 
 func TestBuildRouter(t *testing.T) {
@@ -226,8 +227,52 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=12") {
+	if !strings.Contains(logs.String(), "route_count=13") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
+	}
+}
+
+func TestBuildRouterKernelListUsesExactPathIDAndContext(t *testing.T) {
+	ctx := context.WithValue(context.Background(), routerKernelContextKey{}, "caller")
+	reader := &routerKernelListReader{}
+	router := BuildRouter(Services{
+		KernelListReader: reader,
+		SPA:              http.NotFoundHandler(),
+	})
+	request := httptest.NewRequest(
+		http.MethodGet,
+		"/api/v1/nodes/route-node-id/system/kernels?node_id=query-node-id",
+		nil,
+	).WithContext(ctx)
+	recorder := httptest.NewRecorder()
+
+	router.ServeHTTP(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("kernel list route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	if reader.calls != 1 {
+		t.Fatalf("kernel list reader calls = %d, want 1", reader.calls)
+	}
+	if reader.ctx != ctx {
+		t.Fatalf("kernel list reader context = %p, want exact context %p", reader.ctx, ctx)
+	}
+	if reader.nodeID != "route-node-id" {
+		t.Fatalf("kernel list reader node ID = %q, want route-node-id", reader.nodeID)
+	}
+	var envelope struct {
+		OK   bool `json:"ok"`
+		Data []struct {
+			Name         string `json:"name"`
+			Version      string `json:"version"`
+			Architecture string `json:"architecture"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode kernel list route response: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK || len(envelope.Data) != 1 || envelope.Data[0].Name != "linux-image-route" {
+		t.Fatalf("kernel list route envelope = %#v, want one kernel success", envelope)
 	}
 }
 
@@ -360,6 +405,21 @@ type routerSummaryReader struct {
 	summary controllerdashboard.Summary
 	calls   int
 }
+
+type routerKernelListReader struct {
+	calls  int
+	ctx    context.Context
+	nodeID string
+}
+
+func (r *routerKernelListReader) ListAvailableKernels(ctx context.Context, nodeID string) ([]domainsystemops.KernelPackage, error) {
+	r.calls++
+	r.ctx = ctx
+	r.nodeID = nodeID
+	return []domainsystemops.KernelPackage{{Name: "linux-image-route", Version: "1", Architecture: "amd64"}}, nil
+}
+
+type routerKernelContextKey struct{}
 
 func (r *routerSummaryReader) GetDashboardSummary(context.Context) (controllerdashboard.Summary, error) {
 	if r == nil {

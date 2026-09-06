@@ -21,6 +21,7 @@ import (
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 	_ "modernc.org/sqlite"
 )
 
@@ -261,6 +262,37 @@ func TestBuildControllerComposesClientCreatorThroughProductionRouter(t *testing.
 	}
 }
 
+func TestBuildControllerComposesKernelListReaderThroughProductionRouter(t *testing.T) {
+	deps, _, _, _, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	if err != nil {
+		t.Fatalf("BuildController() error = %v", err)
+	}
+	if _, ok := controller.Services.KernelListReader.(*domainsystemops.KernelListReader); !ok {
+		t.Fatalf("KernelListReader = %T, want real C25-F04 reader", controller.Services.KernelListReader)
+	}
+
+	router := httpapi.BuildRouter(controller.Services)
+	recorder := httptest.NewRecorder()
+	router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/v1/nodes/missing-node/system/kernels", nil))
+
+	if recorder.Code != http.StatusInternalServerError {
+		t.Fatalf("kernel list route status = %d, want %d; body=%s", recorder.Code, http.StatusInternalServerError, recorder.Body.String())
+	}
+	var envelope struct {
+		OK    bool `json:"ok"`
+		Error struct {
+			Code string `json:"code"`
+		} `json:"error"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode kernel list route error: %v; body=%s", err, recorder.Body.String())
+	}
+	if envelope.OK || envelope.Error.Code != "INTERNAL_ERROR" {
+		t.Fatalf("kernel list route error envelope = %#v, want INTERNAL_ERROR", envelope)
+	}
+}
+
 func buildControllerTestDependencies(t *testing.T) (Dependencies, *sql.DB, *buildControllerSPA, *buildControllerServer, *buildControllerScheduler) {
 	t.Helper()
 
@@ -306,8 +338,9 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.CredentialDeleter == nil ||
 		controller.Services.NodeCreator == nil ||
 		controller.Services.NodeListReader == nil ||
-		controller.Services.NodeSSHTester == nil {
-		t.Fatal("Controller.Services has a nil client, credential, or Node seam")
+		controller.Services.NodeSSHTester == nil ||
+		controller.Services.KernelListReader == nil {
+		t.Fatal("Controller.Services has a nil client, credential, Node, or system operations seam")
 	}
 	if controller.Services.SPA != deps.SPA {
 		t.Fatal("Controller.Services.SPA is not the injected SPA")

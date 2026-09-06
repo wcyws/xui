@@ -24,8 +24,9 @@
 
 ## 当前状态
 
-- 状态：C25-F04 已完成
+- 状态：C02-F50 已验收，随 PR #1093 合并收口
 - PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)
+- Active Worker：无。
 - 已完成能力：C25-F01 `GetSystemInfo(nodeID)`（Issue
   [#1077](https://github.com/wcyws/xui/issues/1077)，PR
   [#1078](https://github.com/wcyws/xui/pull/1078)）通过 C05-F04 `Run` 按固定顺序读取并解析 Debian
@@ -37,6 +38,11 @@
   [#1091](https://github.com/wcyws/xui/pull/1091)）通过 C05-F04 `Run` 按固定顺序读取 Debian 12/13 的
   可用内核包，返回排序去重的 typed non-nil 结果；无效输入、OS/provider/non-zero/cancel/parse 失败返回
   零结果并保留 typed phase/cause，操作保持只读。
-- 阻塞/待协作：无。直接 consumer C02-F50 与最终 PM16 C29-F13
-  尚未实现，本 Function 不宣称用户可达。
-- 下一项：fresh 核对当前 catalog、代码与 GitHub 状态后，选择唯一 ready leaf。
+- 已完成能力：C02-F50 `HandleKernelList(w,r)`（Issue
+  [#1092](https://github.com/wcyws/xui/issues/1092)，PR
+  [#1093](https://github.com/wcyws/xui/pull/1093)）提供 production
+  `GET /api/v1/nodes/{id}/system/kernels`，通过真实 C25-F04/C05-F04 链返回保持顺序的三字段 non-nil 数组；
+  provider/cancel/writer 错误经共享 envelope 映射并保留 cause。PM13 已在 exact head 完成相关
+  systemops/httpapi/app 测试与 `git diff --check`；PM00 shared integration notice 已同步至 tracking #17。
+- 阻塞/待协作：无。最终 PM16 C29-F13 仍未实现。
+- 下一项：fresh 核对当前 catalog、代码、GitHub 和 Zcode 后选择唯一 ready leaf。

@@ -19,6 +19,7 @@ import (
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 )
 
 const (
@@ -100,6 +101,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),
 		NodeSSHTester:          domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}),
+		KernelListReader:       domainsystemops.NewKernelListReader(connectionManager),
 		DashboardSummaryReader: deps.DashboardSummaryReader,
 		SPA:                    deps.SPA,
 	}
