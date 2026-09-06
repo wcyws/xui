@@ -8,11 +8,10 @@
 
 ## 当前工作锁
 
-- 用户于 2026-09-06 再次指出 Supervisor 把阶段汇报当停点并要求正式换届；新调度已冻结，已分配 Reviewer
-  已返回并归档，当前无 Active Reviewer/PM/Worker。其 fresh 结论唯一推荐 PM14/C27-F01
-  `BackupController()`：C01-F03 是已交付 direct provider，且无重复 Issue/PR/branch；继任 Supervisor 必须
-  fresh 核验 Role/GitHub/code/catalog/Zcode 后再创建 owning PM，不从本段直接派发。PM13 tracking #1075/#1076
-  重复，README 认 #1076；#1075 由下一次 owning PM13 lifecycle 关闭，不阻塞 PM14 主线。
+- 用户于 2026-09-06 对阶段汇报停点的纠正已由正式 Supervisor 换届落实。PM14 C27-F01
+  `BackupController()` 已由 PR #1083 合入，Function Issue #1082 已关闭；下一轮仍须 fresh 核验
+  Role/GitHub/code/catalog/Zcode 后全局排重，不从本段直接派发。PM13 tracking #1075/#1076 重复，README 认
+  #1076；#1075 由下一次 owning PM13 lifecycle 关闭，不阻塞主线。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
@@ -45,8 +44,10 @@
 - C01-F03 `BackupControllerDB(dest)` 已交付打开中 WAL-mode Controller SQLite 的一致性 Online Backup：
   snapshot 包含 current migrations 与已提交 WAL-only 业务行，备份后的源写入不进入目标；既有目标保持不变，
   调用创建后失败的 partial artifact 会清理，源 DB 始终由 caller 持有。它已成为 PM14 C27-F01 的唯一 DB
-  provider；C27-F01 及其 artifact/task/HTTP consumer 尚未实现，下一次恢复仍须由 fresh Reviewer 与全部 leaf
-  比较，不从本页直接预派。
+  provider。C27-F01 已交付内部 backup Artifact service：每次创建唯一临时输出并恰好调用一次 C01-F03，
+  返回可读 SQLite snapshot 的 path、稳定下载文件名与 media type；失败返回零 Artifact、保留 cause 并清理
+  本次临时目录。artifact registry、Task、HTTP 与 UI consumer 尚未实现，下一次恢复仍须由 fresh Reviewer
+  与全部 leaf 比较，不从本页直接预派。
 - SSH host-key、最小连接池、非交互命令执行、实时分流输出与首个 Bootstrap consumer 已收口：`C05-F02 GetConnection`
   只把通过按 Node 持久 `HostKeyProvider` 验证的 authenticated connection 纳入 pool；`C05-F04 Run` 在共享
   连接上为每次调用创建独立 session；`C05-F05 RunStream` 复用同一 pool 和独立 session，通过 typed
@@ -142,7 +143,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 119/543 Functions、316/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 120/543 Functions、319/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
