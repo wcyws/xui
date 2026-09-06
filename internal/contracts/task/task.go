@@ -12,6 +12,12 @@ type Status string
 const (
 	// StatusQueued is the only state accepted when a Task is first created.
 	StatusQueued Status = "queued"
+	// StatusRunning identifies a Task whose registered handler is executing.
+	StatusRunning Status = "running"
+	// StatusSuccess identifies a Task whose registered handler completed.
+	StatusSuccess Status = "success"
+	// StatusFailed identifies a Task whose registered handler failed.
+	StatusFailed Status = "failed"
 )
 
 // Task is the caller-visible Controller task persistence record. Payload is
