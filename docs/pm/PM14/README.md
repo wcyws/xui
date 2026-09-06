@@ -23,8 +23,15 @@
 
 ## 当前状态
 
-- 状态：未启动
-- 当前任务：无
+- 状态：C27-F01 实施中
+- tracking：[#1081](https://github.com/wcyws/xui/issues/1081)
+- 当前任务：C27-F01 `BackupController()`；Function Issue
+  [#1082](https://github.com/wcyws/xui/issues/1082)，branch
+  `pm14/C27-F01-backup-controller`，task
+  [`workers/C27-F01.md`](workers/C27-F01.md)。
+- Active Worker：待本 task/branch 基线提交后创建并 fresh 核验。
 - 已完成能力：无
 - 阻塞/待协作：无
-- 下一项：启动前 fresh 核对 active catalog、代码、Issue/PR/branch 和 Zcode ownership，再选择本领域唯一 ready leaf。
+- 下游边界：本轮只生成供后续 backup/import/export HTTP API、task handler 与 UI 下载链消费的内部
+  Controller backup Artifact；不宣称这些 consumer 已接入。
+- 下一项：验收 C27-F01 fixed head，完成普通产品 PR 合并与 lifecycle 收口。
