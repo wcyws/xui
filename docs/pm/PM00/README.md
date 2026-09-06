@@ -26,7 +26,9 @@
 
 - C06-F01 `CreateTask(kind, nodeID, payload)` 是唯一 Active task；Function Issue
   [#1062](https://github.com/wcyws/xui/issues/1062) 与分支 `pm00/C06-F01-create-task` 已从
-  `origin/main@c589d00bf763d9c6833f780a7633bbd33711fc10` 冻结，正式 Worker 尚未通过 Active gate。
+  `origin/main@c589d00bf763d9c6833f780a7633bbd33711fc10` 冻结；唯一正式 Worker Session
+  `01a074e6-5eaf-7250-9ff2-fcf98636dcb7` 已通过 `gpt-5.6-luna/max`、当前用户环境、独立 worktree、
+  detached clean task tip、权限与 GitHub 身份的 Active gate。
   单一 draft PR 为 [#1063](https://github.com/wcyws/xui/pull/1063)。合同与 Worker current 见
   [`workers/C06-F01.md`](workers/C06-F01.md)，Role 活动状态以 fresh Session
   与 GitHub tracking [#17](https://github.com/wcyws/xui/issues/17) 为准。
