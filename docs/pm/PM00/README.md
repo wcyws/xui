@@ -24,11 +24,11 @@
 
 ## Current
 
-- C06-F03 `RunTask(ctx, taskID)` 已完成 Ready handoff，记录在
+- C06-F03 `RunTask(ctx, taskID)` 已由 PM 验收，记录在
   [`workers/C06-F03.md`](workers/C06-F03.md)，Issue [#1100](https://github.com/wcyws/xui/issues/1100)，PR
   [#1101](https://github.com/wcyws/xui/pull/1101)，branch `pm00/C06-F03-run-task`。范围仅闭合
   `Get → running → registered Handler → success/failed`，不包含调度、取消、日志、artifact、HTTP/Web 或
-  production composition；等待 PM review/merge 收口。
+  production composition。
 - C06-F02 `RegisterHandler(kind, handler)` 已提供 process-local Task handler registry：重复 kind 明确失败并
   保留原 handler，known/unknown lookup 为后续 C06-F03 提供最小 seam；实现证据见
   [`workers/C06-F02.md`](workers/C06-F02.md) 与 PR
