@@ -24,7 +24,11 @@
 
 ## Current
 
-- 当前无 Active PM00 Worker。
+- C06-F02 `RegisterHandler(kind, handler)` 已冻结为当前唯一 Active Worker：提供 process-local Task handler
+  registry，重复 kind 明确失败并保留原 handler，known/unknown lookup 为后续 C06-F03 提供最小 seam；
+  Worker Issue [#1097](https://github.com/wcyws/xui/issues/1097)，唯一分支
+  `pm00/C06-F02-register-task-handler`，任务合同见 [`workers/C06-F02.md`](workers/C06-F02.md)。本任务不
+  实现 runner/composition 或 Task 状态机，且不处理 catalog `success` 与 web `succeeded` 漂移。
 - C01-F29 `TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress)` 已提供 caller-owned SQLite 状态更新
   leaf；关联 [#1068](https://github.com/wcyws/xui/issues/1068) 与 PR
   [#1069](https://github.com/wcyws/xui/pull/1069)，实现证据见
