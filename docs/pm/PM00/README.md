@@ -24,6 +24,11 @@
 
 ## Current
 
+- C06-F03 `RunTask(ctx, taskID)` 当前唯一 Active Worker lifecycle 已冻结在
+  [`workers/C06-F03.md`](workers/C06-F03.md) 与 Issue
+  [#1100](https://github.com/wcyws/xui/issues/1100)，branch `pm00/C06-F03-run-task`。范围仅闭合
+  `Get → running → registered Handler → success/failed`，不包含调度、取消、日志、artifact、HTTP/Web 或
+  production composition。
 - C06-F02 `RegisterHandler(kind, handler)` 已提供 process-local Task handler registry：重复 kind 明确失败并
   保留原 handler，known/unknown lookup 为后续 C06-F03 提供最小 seam；实现证据见
   [`workers/C06-F02.md`](workers/C06-F02.md) 与 PR
