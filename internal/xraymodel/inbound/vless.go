@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	derr "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/xraymodel/advanced"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
 	"github.com/wcyws/xui/internal/xraymodel/security"
 	"github.com/wcyws/xui/internal/xraymodel/transport"
@@ -28,24 +29,30 @@ type ResolvedInbound struct {
 	ir.ResolvedInbound
 	Transport transport.Config
 	Security  security.SecurityConfig
+	Sockopt   advanced.SockoptConfig
+	FinalMask advanced.FinalMaskConfig
+	XMUX      advanced.XMUXConfig
 }
 
 // InboundIR is the typed PM05 view of one VLESS or Hysteria2 inbound. It
 // intentionally does not contain Xray JSON aliases or source payloads.
 type InboundIR struct {
-	ID                 string                  `json:"id"`
-	Tag                string                  `json:"tag"`
-	Protocol           ir.ProtocolKind         `json:"protocol"`
-	Listen             string                  `json:"listen,omitempty"`
-	Port               int                     `json:"port"`
-	DefaultOutboundID  string                  `json:"default_outbound_id,omitempty"`
-	ResolvedOutboundID string                  `json:"resolved_outbound_id,omitempty"`
-	TrafficPolicyRef   string                  `json:"traffic_policy_ref,omitempty"`
-	Transport          transport.Config        `json:"transport"`
-	Security           security.SecurityConfig `json:"security"`
-	Decryption         string                  `json:"decryption,omitempty"`
-	Hysteria2Version   int                     `json:"hysteria2_version,omitempty"`
-	Clients            []ClientIR              `json:"clients"`
+	ID                 string                   `json:"id"`
+	Tag                string                   `json:"tag"`
+	Protocol           ir.ProtocolKind          `json:"protocol"`
+	Listen             string                   `json:"listen,omitempty"`
+	Port               int                      `json:"port"`
+	DefaultOutboundID  string                   `json:"default_outbound_id,omitempty"`
+	ResolvedOutboundID string                   `json:"resolved_outbound_id,omitempty"`
+	TrafficPolicyRef   string                   `json:"traffic_policy_ref,omitempty"`
+	Transport          transport.Config         `json:"transport"`
+	Security           security.SecurityConfig  `json:"security"`
+	Sockopt            advanced.SockoptConfig   `json:"sockopt"`
+	FinalMask          advanced.FinalMaskConfig `json:"final_mask"`
+	XMUX               advanced.XMUXConfig      `json:"xmux"`
+	Decryption         string                   `json:"decryption,omitempty"`
+	Hysteria2Version   int                      `json:"hysteria2_version,omitempty"`
+	Clients            []ClientIR               `json:"clients"`
 }
 
 // ClientIR is one typed protocol client entry. VLESS UUID/flow and Hysteria2
@@ -96,6 +103,9 @@ func BuildVLESSInboundIR(inbound ResolvedInbound, clients []ir.GlobalClient) (In
 		TrafficPolicyRef:   inbound.TrafficPolicyRef,
 		Transport:          inbound.Transport,
 		Security:           inbound.Security,
+		Sockopt:            cloneInboundSockopt(inbound.Sockopt),
+		FinalMask:          cloneInboundFinalMask(inbound.FinalMask),
+		XMUX:               inbound.XMUX,
 		Decryption:         payload.Decryption,
 		Clients:            make([]ClientIR, 0, len(clients)),
 	}

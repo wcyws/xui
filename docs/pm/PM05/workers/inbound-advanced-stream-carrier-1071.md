@@ -42,6 +42,10 @@ Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标�
 
 ## Active Worker
 
-- Session：等待 PM 通过 App 创建并核验。
+- Session：`01a0755d-241f-7172-8f3d-329bba203686`（App 分配，active）；source PM Session：`01a0755b-1e65-7703-bed7-ac469341e3d6`。
 - 模型：`gpt-5.6-luna` / reasoning `max`。
-- branch/baseline：`pm05/inbound-advanced-stream-carrier` / 启动提交待写入。
+- 用户环境：当前 Linux 用户自己的 HOME、CODEX_HOME、认证与 token；用户名不写入项目文档。
+- 权限：当前用户具备 root 级权限（root group/sudo 能力）；不切换用户，不使用其他用户环境。
+- cwd/worktree：App 分配的独立 Worker worktree；仅使用本 worktree，未进入或修改 `/root/.codex/**`、`/work/xui` 或其他 Role worktree。
+- Git fresh 核验：启动时 clean；branch `pm05/inbound-advanced-stream-carrier` 已附着；baseline `c173c813370ce4c10933d3008790fadb9a5ec9ab`；实现与验证提交见 Ready evidence。
+- GitHub fresh 核验：#1071、PM tracking #22 均 open；唯一 branch 为 `pm05/inbound-advanced-stream-carrier`；无重复 PR；未创建 Issue/PR。

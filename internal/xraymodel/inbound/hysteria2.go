@@ -60,6 +60,9 @@ func BuildHysteria2InboundIR(inbound ResolvedInbound, clients []ir.GlobalClient)
 		TrafficPolicyRef:   inbound.TrafficPolicyRef,
 		Transport:          inbound.Transport,
 		Security:           inbound.Security,
+		Sockopt:            cloneInboundSockopt(inbound.Sockopt),
+		FinalMask:          cloneInboundFinalMask(inbound.FinalMask),
+		XMUX:               inbound.XMUX,
 		Hysteria2Version:   payload.Version,
 		Clients:            make([]ClientIR, 0, len(clients)),
 	}
