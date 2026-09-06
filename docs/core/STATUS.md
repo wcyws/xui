@@ -11,10 +11,10 @@
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
-- 2026-09-06 fresh 全局 Reviewer 已在 C09-F01 收口后完成 Role/GitHub/Zcode、catalog、依赖与代码调用边
-  排重，唯一选定 PM04 C02-F26 `HandleCreateClient(w,r)`：将已交付的 C09-F01 接入生产
-  `POST /api/v1/clients`。其直接依赖已实现，当前无重复 Issue/PR/branch 或活动产品 ownership；下一步由
-  fresh PM04 建立唯一 Function lifecycle，并独占 `router.go`、`app/controller.go` 两个共享 conflict keys。
+- PM04 C02-F26 `HandleCreateClient(w,r)` 已由 PR #1059 合入：生产 `POST /api/v1/clients`
+  已接入 C09-F01，Function Issue #1058 已关闭，冲突键已释放，PM04/Worker lifecycle 已收口且无遗留债务。
+  下一次产品调度必须重新创建 fresh 全局 Reviewer，对 Role/GitHub/Zcode、catalog、依赖与代码调用边全局排重，
+  不得从本页预选下一项。
 - 正式 Role、Session、用户、worktree 和 Active 状态是动态事实，接管与每次调度前必须 fresh 查询；本页不保存可漂移的 Session 清单。
 - C16 Sockopt provider 链已交付 normalization、validation 与 typed renderer；C05-F02 已交付最小
   authenticated connection pool，C05-F04 已在其上交付非交互式远程命令执行，C05-F05 已交付实时分流
