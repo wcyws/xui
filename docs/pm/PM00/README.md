@@ -24,6 +24,12 @@
 
 ## Current
 
+- C06-F09 `ListTasks(ctx, filter)` 已由 PM00 验收并随 PR
+  [#1112](https://github.com/wcyws/xui/pull/1112) 交付：service seam 把 exact `TaskFilter` 与 caller context
+  透传给 C01-F34 一次，并原样返回 provider 的完整有序结果和 error；实现证据见
+  [`workers/C06-F09.md`](workers/C06-F09.md) 与 Issue
+  [#1111](https://github.com/wcyws/xui/issues/1111)。范围不含 composition、HTTP/Web/dashboard、
+  limit/pagination、log/artifact/scheduler/cancel/retry，也未改变 C06-F10 constructor；PM00 当前无 Active Worker。
 - C01-F34 `TaskRepo.List(ctx, filter)` 已由 PM00 验收并通过 PR
   [#1110](https://github.com/wcyws/xui/pull/1110) 交付：真实 SQLite read leaf 只接受 bounded
   node/kind/status filter，按用户裁决固定 `updated_at DESC, id DESC`，完整返回持久化 Task。实现证据见
