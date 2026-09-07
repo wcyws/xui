@@ -11,6 +11,9 @@
 - 2026-09-06 Supervisor 换届已完成，连续主线调度已恢复。C27-F01、C17-F03、C25-F04、C02-F50 与
   C29-F13 均已收口；PM13 重复 tracking #1075 已关闭，README 与 live tracking 统一使用 #1076。下一项仍须
   每轮 fresh 核验 Role/GitHub/code/catalog/Zcode 并全局排重，不从本段直接派发。
+- 2026-09-07 当前 Supervisor 按用户要求冻结新增调度并进入手动换届收口；C06-F02、C06-F03、C06-F10 与
+  C02-F56 已连续交付，最后一项由 PR #1107 合入，Issue #1106 已关闭。当前没有 Active 产品 Role；下一任
+  Supervisor 完成 fresh gate 后仍须创建一次 fresh 全局 Reviewer 重新选择唯一 ready leaf，不得沿用旧候选。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
@@ -21,8 +24,10 @@
   leaves；C06-F04 尚未实现，catalog `success` 与 web `succeeded` 的 cross-surface drift 必须在真实 Task API
   接入前收敛。C06-F02 已交付 caller-owned process-local handler registry，重复 kind 明确失败
   且保留原 handler；C06-F03 已在其上闭合单次 `Get → running → handler → success/failed` 执行与持久化，
-  handler 失败保留原 cause；C06-F10 已通过 C01-F28 提供完整持久 Task 的只读 service seam。三者均不包含
-  生产 composition、HTTP adapter、重试、并发调度、日志或 artifact。
+  handler 失败保留原 cause；C06-F10 已通过 C01-F28 提供完整持久 Task 的只读 service seam。C02-F56 已将
+  该 seam 接入 production `GET /api/v1/tasks/{id}`：返回完整九字段 Task 与 opaque payload，只在 HTTP wire
+  DTO 映射 `success` 为 `succeeded`，并由真实 repository/reader composition 与 router 提供用户可达路径。
+  Task list/events/log/artifact/cancel/retry/scheduler 仍未实现。
   公共文档责任与 Zcode 核验流程已由 commit `bf56baf` 收敛，PM00 历次 task
   evidence 与 tracking #17 已完成最终态整理；下一 Function 仍须每轮 fresh 核验 Role/GitHub/Zcode、catalog、
   依赖与代码调用边后选择。
@@ -149,7 +154,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 127/543 Functions、340/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 128/543 Functions、343/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
