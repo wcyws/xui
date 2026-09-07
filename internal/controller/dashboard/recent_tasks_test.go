@@ -3,6 +3,8 @@ package dashboard_test
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"reflect"
 	"testing"
 	"time"
@@ -73,8 +75,57 @@ func TestRecentTaskReaderGetRecentTasksReturnsExactLimitInProviderOrder(t *testi
 	}
 }
 
+func TestRecentTaskReaderGetRecentTasksKeepsShortProviderList(t *testing.T) {
+	items := []contracttask.Task{{
+		ID:      "task-only",
+		Kind:    "opaque-kind",
+		Payload: json.RawMessage(`{"opaque":"short"}`),
+		Status:  contracttask.StatusQueued,
+		Phase:   "queued",
+	}}
+	provider := &recordingRecentTaskProvider{items: items}
+	reader := controllerdashboard.NewRecentTaskReader(controllertasks.NewTaskLister(provider))
+
+	got, err := reader.GetRecentTasks(context.Background(), 3)
+	if err != nil {
+		t.Fatalf("GetRecentTasks() error = %v", err)
+	}
+	if !reflect.DeepEqual(got, items) {
+		t.Fatalf("GetRecentTasks() = %#v, want short provider list %#v", got, items)
+	}
+}
+
+func TestRecentTaskReaderGetRecentTasksPreservesItemsAndErrorIdentity(t *testing.T) {
+	cause := errors.New("task list provider cause")
+	providerErr := fmt.Errorf("task list provider failed: %w", cause)
+	items := []contracttask.Task{
+		{ID: "task-error-newest", Payload: json.RawMessage(`{"opaque":"newest"}`)},
+		{ID: "task-error-older", Payload: json.RawMessage(`{"opaque":"older"}`)},
+	}
+	provider := &recordingRecentTaskProvider{items: items, err: providerErr}
+	reader := controllerdashboard.NewRecentTaskReader(controllertasks.NewTaskLister(provider))
+
+	got, err := reader.GetRecentTasks(context.Background(), 1)
+	if !reflect.DeepEqual(got, items) {
+		t.Fatalf("GetRecentTasks() result = %#v, want exact provider items %#v", got, items)
+	}
+	if len(got) != len(items) {
+		t.Fatalf("GetRecentTasks() returned %d items with error, want %d", len(got), len(items))
+	}
+	if &got[0] != &items[0] {
+		t.Fatalf("GetRecentTasks() result does not retain provider slice backing storage")
+	}
+	if err != providerErr {
+		t.Fatalf("GetRecentTasks() error = %p, want exact provider error %p", err, providerErr)
+	}
+	if !errors.Is(err, cause) {
+		t.Fatalf("GetRecentTasks() error = %v, want original cause %v", err, cause)
+	}
+}
+
 type recordingRecentTaskProvider struct {
 	items  []contracttask.Task
+	err    error
 	calls  int
 	ctx    context.Context
 	filter contracttask.TaskFilter
@@ -84,7 +135,7 @@ func (p *recordingRecentTaskProvider) List(ctx context.Context, filter contractt
 	p.calls++
 	p.ctx = ctx
 	p.filter = filter
-	return p.items, nil
+	return p.items, p.err
 }
 
 type taskListContextKey string
