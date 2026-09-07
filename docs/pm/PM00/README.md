@@ -24,6 +24,11 @@
 
 ## Current
 
+- C06-F09 `ListTasks(ctx, filter)` 是 PM00 唯一 Active Worker 链：Issue
+  [#1111](https://github.com/wcyws/xui/issues/1111)，branch `pm00/C06-F09-list-tasks`，冻结合同见
+  [`workers/C06-F09.md`](workers/C06-F09.md)。范围只把 exact `TaskFilter` 透传给 C01-F34 一次并原样返回
+  provider 的完整有序结果或原始 error；不包含 composition、HTTP/Web/dashboard、limit/pagination、
+  log/artifact/scheduler/cancel/retry，也不改变 C06-F10 constructor。
 - C01-F34 `TaskRepo.List(ctx, filter)` 已由 PM00 验收并通过 PR
   [#1110](https://github.com/wcyws/xui/pull/1110) 交付：真实 SQLite read leaf 只接受 bounded
   node/kind/status filter，按用户裁决固定 `updated_at DESC, id DESC`，完整返回持久化 Task。实现证据见
