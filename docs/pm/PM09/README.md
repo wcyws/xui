@@ -6,7 +6,8 @@
 
 ## Current
 
-- Active task/Worker：无。N10-F03 migration v5 consumer assertion correction 已由 [#828](https://github.com/wcyws/xui/pull/828) 合入；证据见 [`workers/n10-f03-v5-consumer-assertion.md`](workers/n10-f03-v5-consumer-assertion.md)。
+- Active task/Worker：C28-F04 `GetRecentTasks(limit)`，Issue [#1114](https://github.com/wcyws/xui/issues/1114)，branch `pm09/c28-f04-recent-tasks`；任务与 Worker 证据见 [`workers/c28-f04-recent-tasks.md`](workers/c28-f04-recent-tasks.md)。
+- C28-F04 只交付 dashboard service leaf：通过已交付的 C06-F09 `TaskLister.ListTasks` 读取默认倒序的完整 Task，并按 caller 已校验的正 `limit` 截取；不包含 HTTP、router、composition、UI 或 Task lifecycle。
 - production `MigrateStateDB` 依次组合 v1–v5；N10-F03 经 N07-F01 读取 SlotPair，真实 migration → repository → service → collector 闭环由测试证明。
 - Dashboard summary read-side、shared route、production REST consumer 与 HTTP lifecycle 已交付；缺少可信 provider/read model 时诚实返回 `503 UNAVAILABLE`，不伪造状态。
 - N05-F01、C23-F09、identity/compiler maps、其他 telemetry collectors 和 quota 不因本 correction 解锁。下一项须 fresh 判断。

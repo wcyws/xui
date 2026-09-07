@@ -1,0 +1,26 @@
+# C28-F04 — GetRecentTasks(limit)
+
+- 目标：交付 dashboard 最近任务只读 service leaf，供后续 dashboard HTTP actor 消费。
+- Function ID：C28-F04。
+- 输入/输出与调用接口：caller 已校验的正 `limit` → `[]task.Task`；`C28-F04 → C06-F09 TaskLister.ListTasks(ctx, task.TaskFilter{})`。成功时保持 provider 顺序与完整 Task/opaque payload，仅返回前 `min(limit, len(items))` 项；provider 同时返回 items/error 时不做成功截取，原样保留结果与 error/cause。
+- 主要代码路径：`internal/controller/dashboard`。
+- 允许修改的代码路径：`internal/controller/dashboard/recent_tasks.go`、`internal/controller/dashboard/recent_tasks_test.go`。
+- 允许修改的文档路径：本文件、`docs/pm/PM09/README.md`。
+- 禁止路径：除上述四个 exact path 外全部禁止，尤其 `internal/contracts/**`、`internal/controller/tasks/**`、`internal/controller/store/**`、`internal/controller/httpapi/**`、`cmd/**`、`web/**`、`migrations/**`、`docs/catalog/**` 与 shared/core docs。
+- 错误/日志：read-only；保持 provider items、exact error 与 cause；不新增业务日志、fallback、retry 或错误包装。
+- Reference：原始 C28-F04 catalog 只规定“数量 / []Task / 最近操作与结果”，precondition 明确基础输入由 actor 校验；当前 C01-F34/C06-F09 已冻结 `updated_at DESC, id DESC` 与透传语义，故无需外部 Reference 决定实现。
+- 行为证明：先提交 public-seam RED，再最小 GREEN；覆盖 exact limit、短列表、顺序、全部 Task 字段与 opaque payload、items+error/cause；至少一个测试组合真实 C06-F09 `tasks.TaskLister` 与受控 provider。运行 focused tests、affected package test/build、gofmt、`git diff --check` 和 exact allowlist。
+- 修改链路、调用关系与数据流：later dashboard HTTP actor → C28-F04 → C06-F09 → C01-F34 → SQLite tasks；本任务停在 C28-F04 service leaf。
+- GitHub：PM tracking [#805](https://github.com/wcyws/xui/issues/805)；Worker Issue [#1114](https://github.com/wcyws/xui/issues/1114)；PR 待 Worker 创建。
+- 明确允许但尚未完成的技术债及退出条件：无。
+- 不在本任务处理：C28-F01、C02-F58、dashboard HTTP/router/composition、web/UI、Snapshot、telemetry、schema/migration、Task lifecycle、scheduler、cancel/retry/log/artifact、shared contracts/catalog。
+- 文档整理：本文件保存任务合同与实现证据；PM09 README 只保存 current 摘要；普通 lifecycle 由 Issue/PR/Git 恢复，不另建 archive。
+- 上下文规则：遵守 `docs/README.md` 唯一启动链；无需读取历史或 archive。
+- 文档冲突：无。
+- Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
+
+## Active Worker
+
+- Session/task ID、model/reasoning、assigned worktree、baseline：待 PM 创建并 fresh 核验。
+- Branch：`pm09/c28-f04-recent-tasks`，baseline `7fbe0a70d3e02574bec88b8e0e5670998d444fa5`。
+- 状态：启动准备中。
