@@ -24,6 +24,12 @@
 
 ## Current
 
+- C01-F34 `TaskRepo.List(ctx, filter)` 已由 PM00 验收并通过 PR
+  [#1110](https://github.com/wcyws/xui/pull/1110) 交付：真实 SQLite read leaf 只接受 bounded
+  node/kind/status filter，按用户裁决固定 `updated_at DESC, id DESC`，完整返回持久化 Task。实现证据见
+  [`workers/C01-F34.md`](workers/C01-F34.md) 与 Issue
+  [#1109](https://github.com/wcyws/xui/issues/1109)。范围不含 service、composition、router、HTTP/Web、
+  migration、Task log/artifact/scheduler；PM00 当前无 Active Worker。
 - C02-F56 `HandleGetTask(w,r)` was accepted by PM00 and delivered via PR
   [#1107](https://github.com/wcyws/xui/pull/1107): Issue
   [#1106](https://github.com/wcyws/xui/issues/1106), branch `pm00/C02-F56-handle-get-task`, frozen contract in
