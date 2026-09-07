@@ -12,6 +12,7 @@ import (
 	"testing"
 	"time"
 
+	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
@@ -227,7 +228,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=13") {
+	if !strings.Contains(logs.String(), "route_count=14") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -300,6 +301,36 @@ func TestBuildRouterClientGet(t *testing.T) {
 	}
 	if reader.id != "client-route-id" {
 		t.Fatalf("client reader ID = %q, want %q", reader.id, "client-route-id")
+	}
+}
+
+func TestBuildRouterTaskGetUsesExactPathAndContext(t *testing.T) {
+	ctx := context.WithValue(context.Background(), routerTaskContextKey{}, "caller")
+	reader := &routerTaskReader{task: contracttask.Task{ID: "route-task-id", Payload: []byte(`{}`)}}
+	router := BuildRouter(Services{
+		TaskReader: reader,
+		SPA:        http.NotFoundHandler(),
+	})
+	req := httptest.NewRequest(
+		http.MethodGet,
+		"/api/v1/tasks/route-task-id?task_id=query-task-id",
+		nil,
+	).WithContext(ctx)
+	recorder := httptest.NewRecorder()
+
+	router.ServeHTTP(recorder, req)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("task route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	if reader.calls != 1 {
+		t.Fatalf("task reader calls = %d, want 1", reader.calls)
+	}
+	if reader.ctx != ctx {
+		t.Fatalf("task reader context = %p, want exact context %p", reader.ctx, ctx)
+	}
+	if reader.id != "route-task-id" {
+		t.Fatalf("task reader ID = %q, want route-task-id", reader.id)
 	}
 }
 
@@ -471,6 +502,22 @@ func (r *routerClientReader) GetClient(ctx context.Context, clientID string) (do
 }
 
 type routerClientContextKey string
+
+type routerTaskContextKey struct{}
+
+type routerTaskReader struct {
+	task  contracttask.Task
+	calls int
+	ctx   context.Context
+	id    string
+}
+
+func (r *routerTaskReader) GetTask(ctx context.Context, taskID string) (contracttask.Task, error) {
+	r.calls++
+	r.ctx = ctx
+	r.id = taskID
+	return r.task, nil
+}
 
 func (s *routerCredentialReader) GetCredential(_ context.Context, id string) (domaincredentials.CredentialView, error) {
 	s.calls++

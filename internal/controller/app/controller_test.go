@@ -14,6 +14,7 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
@@ -21,7 +22,9 @@ import (
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
+	domaintasks "github.com/wcyws/xui/internal/controller/tasks"
 	_ "modernc.org/sqlite"
 )
 
@@ -209,6 +212,71 @@ func TestBuildControllerComposesClientReaderThroughProductionRouter(t *testing.T
 	}
 }
 
+func TestBuildControllerComposesTaskReaderThroughProductionRouter(t *testing.T) {
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	if err != nil {
+		t.Fatalf("BuildController() error = %v", err)
+	}
+	if _, ok := controller.Services.TaskReader.(*domaintasks.TaskReader); !ok {
+		t.Fatalf("TaskReader = %T, want real C06-F10 reader", controller.Services.TaskReader)
+	}
+
+	ctx := context.Background()
+	nodeID := "app-task-node"
+	payload := json.RawMessage(`{"opaque":["app",{"secret":"must-survive"}]}`)
+	taskRepository := storetasks.NewRepository(db, storecore.NewTransactor(db))
+	created, err := taskRepository.Create(ctx, contracttask.Task{
+		ID:      "app-composed-task",
+		Kind:    "probe",
+		NodeID:  &nodeID,
+		Payload: payload,
+		Status:  contracttask.StatusQueued,
+	})
+	if err != nil {
+		t.Fatalf("TaskRepository.Create() error = %v", err)
+	}
+	persisted, err := taskRepository.UpdateStatus(ctx, created.ID, contracttask.StatusSuccess, "terminal", 100)
+	if err != nil {
+		t.Fatalf("TaskRepository.UpdateStatus() error = %v", err)
+	}
+	if persisted.Status != contracttask.StatusSuccess {
+		t.Fatalf("persisted task status = %q, want success", persisted.Status)
+	}
+
+	router := httpapi.BuildRouter(controller.Services)
+	recorder := httptest.NewRecorder()
+	router.ServeHTTP(recorder, httptest.NewRequest(
+		http.MethodGet,
+		"/api/v1/tasks/"+created.ID+"?task_id=query-task-id",
+		nil,
+	))
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("task route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	var envelope struct {
+		OK   bool `json:"ok"`
+		Data struct {
+			ID        string          `json:"id"`
+			Kind      string          `json:"kind"`
+			NodeID    *string         `json:"node_id"`
+			Payload   json.RawMessage `json:"payload"`
+			Status    string          `json:"status"`
+			Phase     string          `json:"phase"`
+			Progress  int             `json:"progress"`
+			CreatedAt time.Time       `json:"created_at"`
+			UpdatedAt time.Time       `json:"updated_at"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode task response: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK || envelope.Data.ID != persisted.ID || envelope.Data.Kind != persisted.Kind || envelope.Data.NodeID == nil || *envelope.Data.NodeID != nodeID || string(envelope.Data.Payload) != string(payload) || envelope.Data.Status != "succeeded" || envelope.Data.Phase != persisted.Phase || envelope.Data.Progress != persisted.Progress || !envelope.Data.CreatedAt.Equal(persisted.CreatedAt) || !envelope.Data.UpdatedAt.Equal(persisted.UpdatedAt) {
+		t.Fatalf("task response data = %#v, want complete persisted DTO with wire status succeeded", envelope.Data)
+	}
+}
+
 func TestBuildControllerComposesClientCreatorThroughProductionRouter(t *testing.T) {
 	deps, _, _, _, _ := buildControllerTestDependencies(t)
 	controller, err := BuildController(deps)
@@ -339,8 +407,9 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.NodeCreator == nil ||
 		controller.Services.NodeListReader == nil ||
 		controller.Services.NodeSSHTester == nil ||
+		controller.Services.TaskReader == nil ||
 		controller.Services.KernelListReader == nil {
-		t.Fatal("Controller.Services has a nil client, credential, Node, or system operations seam")
+		t.Fatal("Controller.Services has a nil client, credential, Node, Task, or system operations seam")
 	}
 	if controller.Services.SPA != deps.SPA {
 		t.Fatal("Controller.Services.SPA is not the injected SPA")
