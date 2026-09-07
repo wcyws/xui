@@ -11,13 +11,13 @@
 - 2026-09-06 Supervisor 换届已完成，连续主线调度已恢复。C27-F01、C17-F03、C25-F04、C02-F50 与
   C29-F13 均已收口；PM13 重复 tracking #1075 已关闭，README 与 live tracking 统一使用 #1076。下一项仍须
   每轮 fresh 核验 Role/GitHub/code/catalog/Zcode 并全局排重，不从本段直接派发。
-- 2026-09-07 本任 Supervisor 因上下文压缩冻结新增调度并进入正式换届。冻结前已完成一次 fresh 全局
-  Reviewer；其从 `a6eda853a46035c6355693b1cd66ac884a33acd6` 的 clean `origin/main` 比较全部 543 个
-  active Function 与 653 条 call edge，唯一推荐 PM09 `C28-F04 GetRecentTasks(limit)`。C28-F01 仍缺可信
-  persisted Snapshot provider，不能借 Task seam 改写 readiness-only Summary 合同。Reviewer 已只读收口并
-  归档；当前没有 Active 产品 Reviewer/PM/Worker。下一任 Supervisor 完成 fresh gate 后须重查 Role、GitHub、
-  code、catalog 与 Zcode，并在推荐仍无重复或冲突时直接创建唯一 owning PM09；不得把该结论扩为 C28-F01、
-  HTTP、UI 或新契约任务，也不得再沿用更早候选。
+- 2026-09-07 Supervisor 换届与 C28-F04 主线已收口。继任 Supervisor 从 clean
+  `7fbe0a70d3e02574bec88b8e0e5670998d444fa5` 完成 fresh gate 并归档前任；PM09 随后通过 PR #1115 交付
+  `C28-F04 GetRecentTasks(limit)`：复用 C06-F09 的默认倒序完整 Task 结果，成功时按 caller 已校验的正
+  `limit` 截取，provider 同时返回 items/error 时保持 items、exact error 与 cause。Issue #1114 已关闭，
+  PM/Worker、分支和 worktree 生命周期已收口。C28-F01 仍缺可信 persisted Snapshot provider，不能借该
+  Task seam 改写 readiness-only Summary 合同。下一项必须从 fresh `origin/main` 重新全局比较、排重并核验
+  Zcode，不沿用本轮或更早候选。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
